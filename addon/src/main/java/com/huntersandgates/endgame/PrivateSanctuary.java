@@ -41,7 +41,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-/** Private native-dimension residence pilot; no gate escape, simulations, rewards or world-resource generation. */
+/** Private native-dimension residence with bounded practice; no gate escape,
+ * progression rewards or world-resource generation. */
 public final class PrivateSanctuary {
     public static final int UNLOCK_LEVEL=200;
     public static final ResourceKey<Level> DIMENSION=ResourceKey.create(Registries.DIMENSION,
@@ -219,7 +220,8 @@ public final class PrivateSanctuary {
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void join(EntityJoinLevelEvent event){
         if(isSanctuary(event.getLevel())&&event.getLevel() instanceof ServerLevel
                 &&!(event.getEntity() instanceof ServerPlayer)&&!(event.getEntity() instanceof ItemEntity)
-                &&!SanctuaryFacilities.admittingDisplay(event.getEntity()))event.setCanceled(true);
+                &&!SanctuaryFacilities.admittingDisplay(event.getEntity())
+                &&!SanctuaryCombatPractice.admitting(event.getEntity()))event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void blockBreak(BlockEvent.BreakEvent event){
         if(event.getLevel() instanceof ServerLevel level&&isSanctuary(level))event.setCanceled(true);
@@ -243,7 +245,8 @@ public final class PrivateSanctuary {
         }
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void incoming(LivingIncomingDamageEvent event){
-        if(isSanctuary(event.getEntity().level())&&event.getSource().getEntity()!=null)event.setCanceled(true);
+        if(isSanctuary(event.getEntity().level())&&event.getSource().getEntity()!=null
+                &&!SanctuaryCombatPractice.allowsMelee(event.getEntity(),event.getSource()))event.setCanceled(true);
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer player)||!isSanctuary(player.level())||TRAVEL.get()==player)return;

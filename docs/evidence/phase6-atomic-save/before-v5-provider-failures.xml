@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.AtomicSocietySaveProviderTest" tests="4" skipped="1" failures="2" errors="0" timestamp="2026-12-03T07:56:46.021Z" hostname="e432000c7302" time="1.395">
+  <properties/>
+  <testcase name="failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.202">
+    <failure message="org.opentest4j.AssertionFailedError: Expected java.io.IOException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected java.io.IOException to be thrown, but nothing was thrown.
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at app//org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at app//com.huntersandgates.society.AtomicSocietySaveProviderTest.failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry(AtomicSocietySaveProviderTest.java:82)
+	at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="1.16">
+    <failure message="org.opentest4j.AssertionFailedError: WARN StatusConsoleListener Advanced terminal features are not available in this environment&#10;[02:56:47] [main/ERROR] [minecraft/Util]: Failed to write NBT String&#10;java.io.UTFDataFormatException: encoded string (xxxxxxxx...xxxxxxxx) too long: 65536 bytes&#10;&#9;at java.base/java.io.DataOutputStream.writeUTF(DataOutputStream.java:363) ~[?:?] {}&#10;&#9;at java.base/java.io.DataOutputStream.writeUTF(DataOutputStream.java:327) ~[?:?] {}&#10;&#9;at net.minecraft.util.DelegateDataOutput.writeUTF(DelegateDataOutput.java:80) ~[neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.NbtIo$StringFallbackDataOutput.writeUTF(NbtIo.java:210) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.StringTag.write(StringTag.java:69) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.CompoundTag.writeNamedTag(CompoundTag.java:518) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.CompoundTag.write(CompoundTag.java:192) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.CompoundTag.writeNamedTag(CompoundTag.java:518) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.CompoundTag.write(CompoundTag.java:192) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.NbtIo.writeUnnamedTag(NbtIo.java:171) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.NbtIo.writeUnnamedTagWithFallback(NbtIo.java:176) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.NbtIo.write(NbtIo.java:130) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.NbtIo.writeCompressed(NbtIo.java:85) [neoforge-21.1.259.jar:?] {}&#10;&#9;at net.minecraft.nbt.NbtIo.writeCompressed(NbtIo.java:79) [neoforge-21.1.259.jar:?] {}&#10;&#9;at com.huntersandgates.society.AtomicSocietySave.write(AtomicSocietySave.java:21) [main/:?] {}&#10;&#9;at com.huntersandgates.society.AtomicSocietySaveProviderTest$RestartWorker.main(AtomicSocietySaveProviderTest.java:209) [test/:?] {}&#10;Exception in thread &quot;main&quot; java.io.IOException: Failed checkpoint replaced the original&#10;&#9;at com.huntersandgates.society.AtomicSocietySaveProviderTest$RestartWorker.main(AtomicSocietySaveProviderTest.java:211)&#10; ==&gt; expected: &lt;73&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[02:56:47] [main/ERROR] [minecraft/Util]: Failed to write NBT String
+java.io.UTFDataFormatException: encoded string (xxxxxxxx...xxxxxxxx) too long: 65536 bytes
+	at java.base/java.io.DataOutputStream.writeUTF(DataOutputStream.java:363) ~[?:?] {}
+	at java.base/java.io.DataOutputStream.writeUTF(DataOutputStream.java:327) ~[?:?] {}
+	at net.minecraft.util.DelegateDataOutput.writeUTF(DelegateDataOutput.java:80) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo$StringFallbackDataOutput.writeUTF(NbtIo.java:210) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.StringTag.write(StringTag.java:69) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.CompoundTag.writeNamedTag(CompoundTag.java:518) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.CompoundTag.write(CompoundTag.java:192) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.CompoundTag.writeNamedTag(CompoundTag.java:518) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.CompoundTag.write(CompoundTag.java:192) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.writeUnnamedTag(NbtIo.java:171) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.writeUnnamedTagWithFallback(NbtIo.java:176) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.write(NbtIo.java:130) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.writeCompressed(NbtIo.java:85) [neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.writeCompressed(NbtIo.java:79) [neoforge-21.1.259.jar:?] {}
+	at com.huntersandgates.society.AtomicSocietySave.write(AtomicSocietySave.java:21) [main/:?] {}
+	at com.huntersandgates.society.AtomicSocietySaveProviderTest$RestartWorker.main(AtomicSocietySaveProviderTest.java:209) [test/:?] {}
+Exception in thread &quot;main&quot; java.io.IOException: Failed checkpoint replaced the original
+	at com.huntersandgates.society.AtomicSocietySaveProviderTest$RestartWorker.main(AtomicSocietySaveProviderTest.java:211)
+ ==&gt; expected: &lt;73&gt; but was: &lt;1&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at app//com.huntersandgates.society.AtomicSocietySaveProviderTest.runWorker(AtomicSocietySaveProviderTest.java:192)
+	at app//com.huntersandgates.society.AtomicSocietySaveProviderTest.failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry(AtomicSocietySaveProviderTest.java:156)
+	at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="windowsDeleteSharingLockRejectsPublicationAndRecoversOriginal()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.005">
+    <skipped/>
+  </testcase>
+  <testcase name="realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.024"/>
+  <system-out><![CDATA[[02:56:46] [Test worker/ERROR] [minecraft/Util]: Failed to write NBT String
+java.io.UTFDataFormatException: encoded string (xxxxxxxx...xxxxxxxx) too long: 65536 bytes
+	at java.base/java.io.DataOutputStream.writeUTF(DataOutputStream.java:363) ~[?:?] {}
+	at java.base/java.io.DataOutputStream.writeUTF(DataOutputStream.java:327) ~[?:?] {}
+	at net.minecraft.util.DelegateDataOutput.writeUTF(DelegateDataOutput.java:80) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo$StringFallbackDataOutput.writeUTF(NbtIo.java:210) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.StringTag.write(StringTag.java:69) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.CompoundTag.writeNamedTag(CompoundTag.java:518) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.CompoundTag.write(CompoundTag.java:192) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.CompoundTag.writeNamedTag(CompoundTag.java:518) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.CompoundTag.write(CompoundTag.java:192) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.writeUnnamedTag(NbtIo.java:171) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.writeUnnamedTagWithFallback(NbtIo.java:176) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.write(NbtIo.java:130) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.writeCompressed(NbtIo.java:85) ~[neoforge-21.1.259.jar:?] {}
+	at net.minecraft.nbt.NbtIo.writeCompressed(NbtIo.java:79) ~[neoforge-21.1.259.jar:?] {}
+	at com.huntersandgates.society.AtomicSocietySave.write(AtomicSocietySave.java:21) ~[main/:?] {}
+	at com.huntersandgates.society.AtomicSocietySaveProviderTest.lambda$failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry$1(AtomicSocietySaveProviderTest.java:82) ~[test/:?] {}
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53) ~[junit-jupiter-api-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35) ~[junit-jupiter-api-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128) ~[junit-jupiter-api-5.11.4.jar:5.11.4] {}
+	at com.huntersandgates.society.AtomicSocietySaveProviderTest.failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry(AtomicSocietySaveProviderTest.java:82) ~[test/:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:767) ~[junit-platform-commons-1.11.4.jar:1.11.4] {}
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$8(TestMethodTestDescriptor.java:217) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68) ~[junit-jupiter-engine-5.11.4.jar:5.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[?:?] {}
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[?:?] {}
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198) ~[junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169) ~[junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93) ~[junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58) ~[junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141) [junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57) [junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103) [junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85) [junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.11.4.jar:1.11.4] {}
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor.processAllTestClasses(JUnitPlatformTestClassProcessor.java:135) [gradle-testing-junit-platform-9.2.1.jar:9.2.1] {}
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor$CollectAllTestClassesExecutor.access$000(JUnitPlatformTestClassProcessor.java:110) [gradle-testing-junit-platform-9.2.1.jar:9.2.1] {}
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestClassProcessor.stop(JUnitPlatformTestClassProcessor.java:104) [gradle-testing-junit-platform-9.2.1.jar:9.2.1] {}
+	at org.gradle.api.internal.tasks.testing.SuiteTestClassProcessor.stop(SuiteTestClassProcessor.java:64) [gradle-testing-base-infrastructure-9.2.1.jar:9.2.1] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77) [gradle-messaging-9.2.1.jar:9.2.1] {}
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28) [gradle-messaging-9.2.1.jar:9.2.1] {}
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19) [gradle-messaging-9.2.1.jar:9.2.1] {}
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33) [gradle-messaging-9.2.1.jar:9.2.1] {}
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88) [gradle-messaging-9.2.1.jar:9.2.1] {}
+	at jdk.proxy1/jdk.proxy1.$Proxy4.stop(Unknown Source) [?:?] {}
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$3.run(TestWorker.java:194) [gradle-testing-base-infrastructure-9.2.1.jar:9.2.1] {}
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126) [gradle-testing-base-infrastructure-9.2.1.jar:9.2.1] {}
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103) [gradle-testing-base-infrastructure-9.2.1.jar:9.2.1] {}
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63) [gradle-testing-base-infrastructure-9.2.1.jar:9.2.1] {}
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56) [gradle-worker-main-9.2.1.jar:9.2.1] {}
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122) [gradle-worker-main-9.2.1.jar:9.2.1] {}
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72) [gradle-worker-main-9.2.1.jar:9.2.1] {}
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69) [gradle-worker.jar:?] {}
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74) [gradle-worker.jar:?] {}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

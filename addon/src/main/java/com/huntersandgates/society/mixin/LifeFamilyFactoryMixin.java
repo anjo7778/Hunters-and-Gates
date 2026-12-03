@@ -1,6 +1,7 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.life.LifeFamilyService;
+import com.huntersandgates.society.generation.NativeOriginalEliteFactory;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.util.Random;
 import net.solocraft.guild.GuildHunter;
@@ -16,6 +17,7 @@ public abstract class LifeFamilyFactoryMixin {
     @Inject(method = "createProfile(Lnet/solocraft/guild/GuildHunter;Ljava/lang/String;Ljava/lang/String;Ljava/util/Random;J)Lcom/nexshey/huntersociety/data/SocietyHunterProfile;", at = @At("HEAD"))
     private static void huntersgates$familyCandidate(GuildHunter recruit, String rank, String country, Random random,
                                                     long cycle, CallbackInfoReturnable<SocietyHunterProfile> callback) {
-        LifeFamilyService.prepareNativeReplacement(recruit, country, cycle);
+        if (!NativeOriginalEliteFactory.isFoundingRecruit(recruit))
+            LifeFamilyService.prepareNativeReplacement(recruit, country, cycle);
     }
 }

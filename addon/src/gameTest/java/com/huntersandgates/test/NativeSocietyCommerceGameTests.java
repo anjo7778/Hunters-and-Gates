@@ -1477,7 +1477,9 @@ public final class NativeSocietyCommerceGameTests {
         var f=new Fixture(helper);var seller=TestHunters.unawakened(helper);
         var level=helper.getLevel();var foe=EntityType.HUSK.create(level);
         final boolean[] closed={false};
-        Runnable cleanup=()->{if(!closed[0]){closed[0]=true;if(foe!=null)foe.discard();seller.close();f.close();}};
+        Runnable cleanup=()->{if(!closed[0]){closed[0]=true;if(foe!=null)foe.discard();
+            if(level.players().contains(seller.player))level.removePlayerImmediately(seller.player,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            seller.close();f.close();}};
         try{
             helper.assertTrue(foe!=null,"Real native threatening monster");
             var buyer=f.hunter("Night awareness owner",1000,"Fighter");
@@ -1493,6 +1495,19 @@ public final class NativeSocietyCommerceGameTests {
             var start=helper.absolutePos(new BlockPos(2,2,2));var threat=helper.absolutePos(new BlockPos(5,2,2));
             hunter.setPos(start.getX()+.5,start.getY(),start.getZ()+.5);
             hunter.setHealth(hunter.getMaxHealth());hunter.setOnGround(true);
+            // This test advances the real native clock. Give the original
+            // managed actor an actual presence anchor and nearby level player,
+            // as ordinary timed native combat fixtures do. An unanchored body
+            // is correctly discarded by Society reconciliation before the
+            // light engine's two observation intervals have completed.
+            buyer.presenceAnchored=true;buyer.presenceAmbient=false;
+            buyer.presenceGroupId=UUID.randomUUID();buyer.presenceEntityId=hunter.getUUID();
+            buyer.presenceExpiresTick=0;
+            buyer.presenceX=hunter.getX();buyer.presenceY=hunter.getY();buyer.presenceZ=hunter.getZ();
+            buyer.presenceLastSeenTick=level.getGameTime();
+            seller.player.setNoGravity(true);
+            seller.player.setPos(start.getX()+.5,start.getY(),start.getZ()+2.5);
+            level.addNewPlayer(seller.player);
             foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(threat.getX()+.5,threat.getY(),threat.getZ()+.5);
             helper.assertTrue(level.addFreshEntity(foe),"Native threat is loaded in the enclosed chamber");
             foe.setTarget(hunter);
@@ -1514,6 +1529,9 @@ public final class NativeSocietyCommerceGameTests {
                 }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
             }).thenIdle(25).thenExecute(()->{
                 try{
+                    helper.assertTrue(hunter.isAlive()&&!hunter.isRemoved()
+                        &&level.getEntity(hunter.getUUID())==hunter&&hunter.getUUID().equals(buyer.presenceEntityId),
+                        "The same real anchored Hunter survives native reconciliation during the light-engine wait");
                     helper.assertTrue(level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))<=7
                         &&level.getMaxLocalRawBrightness(BlockPos.containing(foe.getEyePosition()))<=7,
                         "Actual native light engine establishes dark chamber");
@@ -1521,7 +1539,9 @@ public final class NativeSocietyCommerceGameTests {
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore),"A dark but peaceful actor cannot spend the finite charge");
                     foe.setTarget(hunter);foe.setInvisible(true);
-                    helper.assertTrue(foe.getTarget()==hunter&&foe.isInvisible(),"Actual native invisible target fixture");
+                    helper.assertTrue(foe.getTarget()==hunter&&foe.isInvisible(),"Actual native invisible target fixture: target="
+                        +(foe.getTarget()==hunter)+", invisible="+foe.isInvisible()+", alive="+foe.isAlive()
+                        +", removed="+foe.isRemoved()+", hunterAlive="+hunter.isAlive()+", hunterRemoved="+hunter.isRemoved());
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore)&&hunter.getTarget()==null,
                         "Native invisibility never becomes an accessory target");
@@ -2700,7 +2720,7 @@ public final class NativeSocietyCommerceGameTests {
             "Presentation observation never changes original stock, native mana, controller NBT or transaction state");
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
         final SocietyServicesState previous;final Tag quarantine;final CommerceState state;final long cycle;
         final List<SocietyHunterProfile> profiles=new ArrayList<>();final List<HunterEntity> entities=new ArrayList<>();

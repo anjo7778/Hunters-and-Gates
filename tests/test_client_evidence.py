@@ -327,6 +327,9 @@ class ClientEvidenceTests(unittest.TestCase):
             "show restored gate status through real command", "connected client receives restored gate status",
             "gate_access_status screenshot saved", "clean gate command fixture without changing native ownership"]
         self.result["checks"] = [name for name in self.result["checks"] if name not in lifecycle] + lifecycle
+        self.result["phone"] = {key: True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
+            "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored")}
+        self.result["phone"].update({"native_wallet": 10000, "map_sites": 7})
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -335,6 +338,10 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
+        for name, page in client.PHONE_LIFECYCLE_PAGES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_phone", "page": page,
+                "construct_kind": -2, "non_pausing": True, "gui_width": 320, "gui_height": 240,
+                "gui_scale": 0 if name == "phone_map_auto" else 2})
         self.result["screenshots"]["gate_access_status"].update({"actor": "native_gate_command_status", "construct_kind": -1,
             "gate_uuid": gate_id, "status_feedback_received": True, "client_gate_synced": True})
         for key in client.BEAMS:
@@ -439,6 +446,50 @@ class ClientEvidenceTests(unittest.TestCase):
                 "last_rejection": "CONSTRUCT_TOO_YOUNG", "minimum_construct_age": 2, "max_construct_age": 3,
                 "max_source_client_age": 3, "max_source_server_age": 5, "max_visible_source_client_age": 3,
                 "source_draw_frames": 3, "source_visible_frames": 3})
+        owner="10000000-0000-4000-8000-000000000001"
+        target="10000000-0000-4000-8000-000000000002"
+        spar="10000000-0000-4000-8000-000000000003"
+        self.result["phase6_sanctuary"]={key:True for key in (
+            "native_entry","owner_checkpoint_verified","foreign_checkpoint_rejected","native_gallery",
+            "native_lab_preview","client_melee_packet_observed","native_sparring","health_not_refunded",
+            "no_progression_rewards","native_return","transient_cleanup","native_save_rejoin","reentered_same_plot","rejoin_return",
+            "inside_disconnect","inside_logout_cleanup","inside_rejoin","inside_checkpoint_retained","inside_no_resumed_simulation",
+            "vault_deposited","vault_first_rejoin","vault_inside_rejoin","vault_withdrawn")}
+        serial="10000000-0000-4000-8000-000000000008"
+        self.result["phase6_sanctuary"].update({"owner_uuid":owner,"practice_target_uuid":target,"spar_target_uuid":spar,
+            "plot_index":0,"unlock_level":200,"native_ai_ticks":40,"native_ai_displacement":2,
+            "native_ai_health_damage":3,"target_health_damage":1,"target_finisher_intercepted":False,
+            "logout_target_uuid":"10000000-0000-4000-8000-000000000007","vault_serial":serial,
+            "vault_item":"minecraft:iron_sword","vault_damage":37,"vault_slots":54,
+            "vault_stack_sha256":"a"*64,"vault_deposited_sha256":"a"*64,"vault_rejoined_sha256":"a"*64,"vault_withdrawn_sha256":"a"*64,
+            "vault_deposit_inventory_count":0,"vault_deposit_storage_count":1,"vault_withdrawn_inventory_count":1,"vault_withdrawn_storage_count":0})
+        self.result["checks"] += ["native sanctuary owner checkpoint and residence verified","sanctuary_residence screenshot saved",
+            "native vault debits inventory and persists the exact original","sanctuary_vault_deposit native screen captured",
+            "sanctuary_gallery screenshot saved","native sanctuary laboratory preserves held materials",
+            "sanctuary_target screenshot saved","native sanctuary observes real client melee hit",
+            "sanctuary_sparring screenshot saved","native sanctuary AI moves and lands nonlethal melee",
+            "native sanctuary returns owner and cleans temporary bodies","private sanctuary ownership survives actual save rejoin",
+            "sanctuary_rejoined screenshot saved","retain exact inside sanctuary checkpoint before actual disconnect",
+            "save and disconnect while inside the owned sanctuary","actual sanctuary logout retires its exact live practice body",
+            "reopen actual world saved inside sanctuary","actual inside sanctuary rejoin restores owner checkpoint without simulation",
+            "sanctuary_inside_rejoined screenshot saved","new native menu retains the exact stored original",
+            "sanctuary_vault_rejoined native screen captured","native vault withdrawal returns one unchanged original",
+            "saved sanctuary returns without a resumed simulation"]
+        for name in client.SANCTUARY_CAPTURES:
+            frame={"dimension":"huntersgates:system_sanctuary","owner_uuid":owner,"plot_index":0,
+                   "physical_layout_verified":True,"scene_frames":7}
+            if name in ("sanctuary_target","sanctuary_sparring"):
+                frame.update({"target_uuid":target if name=="sanctuary_target" else spar,
+                    "entity_type":"minecraft:husk","renderer":"net.minecraft.client.renderer.entity.HuskRenderer"})
+            if name=="sanctuary_gallery":
+                frame["display_uuids"]=["10000000-0000-4000-8000-00000000000"+str(i) for i in (4,5,6)]
+            if name.startswith("sanctuary_vault_"):
+                frame.update({"menu_type":"minecraft:generic_9x6","menu_id":2,"vault_slots":54,
+                    "screen_class":"net.minecraft.client.gui.screens.inventory.ContainerScreen",
+                    "menu_class":"net.minecraft.world.inventory.ChestMenu","screen_menu_identity":True,
+                    "stack_sha256":"a"*64,"stack_serial":serial,"stack_count":1})
+            self.result["screenshots"][name].update({"construct_kind":-2 if name.startswith("sanctuary_vault_") else -1,"sanctuary":frame})
+            diagnostics[name]["construct_kind"]=self.result["screenshots"][name]["construct_kind"]
         self.save()
 
     def save(self):
@@ -448,6 +499,69 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_sanctuary_requires_actual_native_combat_return_and_saved_owner(self):
+        proof=self.result["phase6_sanctuary"]
+        for field,value in (("native_return",False),("native_save_rejoin",False),("transient_cleanup",False),
+                            ("native_ai_health_damage",0),("native_ai_displacement",0),("native_ai_ticks",600),
+                            ("target_health_damage",0),("spar_target_uuid",proof["practice_target_uuid"])):
+            with self.subTest(field=field):
+                changed=deepcopy(proof);changed[field]=value
+                with self.assertRaises(ValueError):
+                    client.verify_sanctuary(changed,self.result["screenshots"],self.result["checks"])
+
+    def test_sanctuary_capture_cannot_substitute_foreign_plot_or_opponent(self):
+        for field,value in (("owner_uuid","10000000-0000-4000-8000-000000000099"),("plot_index",1),
+                            ("target_uuid",self.result["phase6_sanctuary"]["spar_target_uuid"]),
+                            ("dimension","minecraft:overworld"),("physical_layout_verified",False),("scene_frames",0),
+                            ("entity_type","minecraft:zombie")):
+            with self.subTest(field=field):
+                captures=deepcopy(self.result["screenshots"]);captures["sanctuary_target"]["sanctuary"][field]=value
+                with self.assertRaises(ValueError):
+                    client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
+
+    def test_sanctuary_vault_requires_actual_custody_and_inside_disconnect_cleanup(self):
+        proof=self.result["phase6_sanctuary"]
+        for field,value in (("inside_disconnect",False),("inside_logout_cleanup",False),("inside_rejoin",False),
+                            ("inside_checkpoint_retained",False),("inside_no_resumed_simulation",False),
+                            ("vault_first_rejoin",False),("vault_inside_rejoin",False),("vault_withdrawn",False),
+                            ("vault_rejoined_sha256","b"*64),("vault_withdrawn_sha256","b"*64),
+                            ("vault_deposit_inventory_count",1),("vault_withdrawn_storage_count",1),
+                            ("logout_target_uuid",proof["practice_target_uuid"])):
+            with self.subTest(field=field):
+                changed=deepcopy(proof);changed[field]=value
+                with self.assertRaises(ValueError):client.verify_sanctuary(changed,self.result["screenshots"],self.result["checks"])
+        for field,value in (("menu_type","minecraft:generic_9x3"),("menu_id",0),("vault_slots",27),
+                            ("stack_serial",proof["owner_uuid"]),("stack_sha256","b"*64),("stack_count",2)):
+            with self.subTest(field=field):
+                captures=deepcopy(self.result["screenshots"]);captures["sanctuary_vault_rejoined"]["sanctuary"][field]=value
+                with self.assertRaises(ValueError):client.verify_sanctuary(proof,captures,self.result["checks"])
+
+    def test_sanctuary_vault_capture_requires_exact_native_screen_menu_and_gui_classification(self):
+        for name in ("sanctuary_vault_deposit","sanctuary_vault_rejoined"):
+            for field,value in (("screen_class","com.huntersandgates.client.PowerSettingsScreen"),
+                                ("screen_class","net.minecraft.client.gui.screens.inventory.InventoryScreen"),
+                                ("menu_class","net.minecraft.world.inventory.InventoryMenu"),
+                                ("screen_menu_identity",False),("scene_frames",2),
+                                ("owner_uuid","10000000-0000-4000-8000-000000000099"),
+                                ("dimension","minecraft:overworld")):
+                with self.subTest(name=name,field=field):
+                    captures=deepcopy(self.result["screenshots"]);captures[name]["sanctuary"][field]=value
+                    with self.assertRaises(ValueError):
+                        client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
+            with self.subTest(name=name,field="construct_kind"):
+                captures=deepcopy(self.result["screenshots"]);captures[name]["construct_kind"]=-1
+                with self.assertRaises(ValueError):
+                    client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
+
+    def test_sanctuary_finisher_requires_real_return_order_and_three_displays(self):
+        proof=deepcopy(self.result["phase6_sanctuary"]);proof.update({"target_health_damage":0,"target_finisher_intercepted":True})
+        client.verify_sanctuary(proof,self.result["screenshots"],self.result["checks"])
+        checks=self.result["checks"]+ ["sanctuary_sparring screenshot saved"]
+        with self.assertRaises(ValueError):client.verify_sanctuary(proof,self.result["screenshots"],checks)
+        captures=deepcopy(self.result["screenshots"])
+        captures["sanctuary_gallery"]["sanctuary"]["display_uuids"]*=2
+        with self.assertRaises(ValueError):client.verify_sanctuary(proof,captures,self.result["checks"])
 
     def test_expansion_layouts_require_actual_distinct_bounded_proof(self):
         original=deepcopy(self.result)
@@ -899,6 +1013,20 @@ class ClientEvidenceTests(unittest.TestCase):
         sequence[first], sequence[last] = sequence[last], sequence[first]
         self.save()
         with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+            client.verify(self.evidence, "abc123")
+
+    def test_phone_requires_real_owner_and_original_reconnect(self):
+        good = deepcopy(self.result)
+        for key in ("foreign_denied", "owner_rejoined", "authenticated_payload"):
+            self.result = deepcopy(good)
+            self.result["phone"][key] = False
+            self.save()
+            with self.assertRaisesRegex(ValueError, "smartphone"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["screenshots"]["phone_map_auto"]["gui_scale"] = 2
+        self.save()
+        with self.assertRaisesRegex(ValueError, "smartphone"):
             client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):

@@ -166,7 +166,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         });
     }
 
-    private static boolean capitalReady(ServerLevel level) {
+    static boolean capitalReady(ServerLevel level) {
         var city = new CountryState(56, new CountryConfig(1, 65_536, 0)).country(0).cities().getFirst();
         ChunkPos center = new ChunkPos(new BlockPos(city.x(), 80, city.z()));
         for (int x = center.x - 1; x <= center.x + 1; x++) for (int z = center.z - 1; z <= center.z + 1; z++) {
@@ -176,7 +176,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         return true;
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final NativeSocietyGateRightsGameTests.Fixture civic;
         final ServerLevel overworld;
@@ -624,6 +624,19 @@ public final class NativeSocietyGateLifecycleGameTests {
             if (stage == 3) {
                 if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")) return false;
                 String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                var returnTarget = BlockPos.containing(hunter.state().DunX + 3,
+                        hunter.state().DunY, hunter.state().DunZ);
+                String returnState = "dungeoning=" + hunter.state().dungeoning
+                        + ", instanceTag=" + hunter.player.getPersistentData().getString("slr_dungeon_instance")
+                        + ", retainedParticipant=" + instance.participants().contains(hunter.player.getUUID())
+                        + ", position=" + hunter.player.position() + ", fixture=" + civic.fixtureOrigin
+                        + ", savedReturn=" + returnTarget
+                        + ", standingBlocks=" + List.of(overworld.getBlockState(returnTarget.below()),
+                                overworld.getBlockState(returnTarget), overworld.getBlockState(returnTarget.above()))
+                        + ", clearedFirst=" + cleared.indexOf(gate.getStringUUID())
+                        + ", clearedLast=" + cleared.lastIndexOf(gate.getStringUUID())
+                        + ", registeredInstance=" + DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isPresent()
+                        + ", occupied=" + GateEntryManager.isOccupied(gate);
                 helper.assertTrue(!hunter.state().dungeoning
                                 && hunter.player.getPersistentData().getString("slr_dungeon_instance").isEmpty()
                                 && !instance.participants().contains(hunter.player.getUUID())
@@ -632,7 +645,8 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 && cleared.indexOf(gate.getStringUUID()) == cleared.lastIndexOf(gate.getStringUUID())
                                 && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
                                 && !GateEntryManager.isOccupied(gate),
-                        "The actual scoped native return restores the original world and clears the same native session once");
+                        "The actual scoped native return restores the original world and clears the same native session once: "
+                                + returnState);
                 com.mojang.logging.LogUtils.getLogger().info(
                         hidden?"HG_NATIVE_HIDDEN_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true nativeSeal=true objective=true nativeReturn=true elapsedNativeTicks={}":
                             "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks={}",

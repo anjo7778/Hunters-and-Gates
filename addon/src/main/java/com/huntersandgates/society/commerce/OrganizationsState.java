@@ -25,12 +25,14 @@ public final class OrganizationsState {
         long lastChallenge=-1;
         long resolveChallenge=-1;
         String outcome="Native leadership";
+        GuildFiscalRecovery fiscal=GuildFiscalRecovery.initial();
         final LinkedHashMap<Integer,Branch> branches=new LinkedHashMap<>();
         Organization(UUID guildId){this.guildId=Objects.requireNonNull(guildId);}
         public UUID leaderId(){return leader;}
         public UUID challengerId(){return challenger;}
         public long lastCycle(){return lastCycle;}
         public String outcome(){return outcome;}
+        public GuildFiscalRecovery fiscal(){return fiscal;}
         public List<Branch> branches(){return List.copyOf(branches.values());}
     }
     public static final class Branch {
@@ -68,6 +70,10 @@ public final class OrganizationsState {
             optional(row,"leader",organization.leader);optional(row,"challenger",organization.challenger);
             row.putLong("last_cycle",organization.lastCycle);row.putLong("leader_since",organization.leaderSince);
             row.putLong("last_challenge",organization.lastChallenge);row.putLong("resolve",organization.resolveChallenge);row.putString("outcome",organization.outcome);
+            CompoundTag fiscal=new CompoundTag();fiscal.putString("stage",organization.fiscal.stage().name());
+            fiscal.putLong("observed",organization.fiscal.observedCycle());
+            fiscal.putInt("shortfall",organization.fiscal.shortfallDays());fiscal.putInt("recovery",organization.fiscal.recoveryDays());
+            row.put("fiscal_recovery",fiscal);
             ListTag branches=new ListTag();for(Branch branch:organization.branches.values()){
                 CompoundTag tag=new CompoundTag();tag.putInt("country",branch.country);tag.putLong("opened",branch.openedCycle);
                 tag.putLong("last_work",branch.lastWorkCycle);tag.putLong("last_offer",branch.lastOfferCycle);tag.putInt("candidate_cursor",branch.candidateCursor);
@@ -85,6 +91,15 @@ public final class OrganizationsState {
             org.leader=optional(row,"leader");org.challenger=optional(row,"challenger");org.lastCycle=number(row,"last_cycle",-1);
             org.leaderSince=number(row,"leader_since",-1);org.lastChallenge=number(row,"last_challenge",-1);org.resolveChallenge=number(row,"resolve",-1);
             org.outcome=string(row,"outcome");
+            if(row.contains("fiscal_recovery")){
+                if(!(row.get("fiscal_recovery") instanceof CompoundTag fiscal)
+                        ||!fiscal.getAllKeys().equals(java.util.Set.of("stage","observed","shortfall","recovery")))
+                    throw new IllegalArgumentException("Invalid guild recovery record");
+                org.fiscal=new GuildFiscalRecovery(GuildFiscalRecovery.Stage.valueOf(string(fiscal,"stage")),
+                        number(fiscal,"observed",-1),integer(fiscal,"shortfall",0,GuildFiscalRecovery.CONFIRM_DAYS),
+                        integer(fiscal,"recovery",0,GuildFiscalRecovery.CONFIRM_DAYS-1));
+                if(org.fiscal.observedCycle()>org.lastCycle)throw new IllegalArgumentException("Guild recovery predates reconciliation");
+            }
             if((org.challenger==null)!=(org.resolveChallenge==-1)||Objects.equals(org.challenger,org.leader)&&org.challenger!=null)
                 throw new IllegalArgumentException("Invalid leadership dispute");
             for(Tag entry:list(row,"branches",MAX_BRANCHES)){

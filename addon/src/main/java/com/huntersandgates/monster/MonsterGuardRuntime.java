@@ -124,8 +124,35 @@ public final class MonsterGuardRuntime {
         var campaign=state.campaign(lease.home()).map(MonsterCampaigns.Plan::objective).orElse(MonsterCampaigns.Objective.SUSTAIN);
         var next=EliteTactics.choose(elite.trait(),campaign,guard.getHealth()/guard.getMaxHealth(),
             colony.stock(),colony.population());
+        var personal=state.objectives().current(elite.id()).filter(p->!p.terminal()).orElse(null);
+        guard.personalRecovery(personal!=null&&personal.goal()==EliteObjectives.Goal.RECOVER);
+        if(personal!=null)next=personal.goal()==EliteObjectives.Goal.RECOVER?EliteTactics.Posture.RECOVER:
+            personal.status()==EliteObjectives.Status.ACTIVE?EliteTactics.Posture.PURSUE:EliteTactics.Posture.WATCH;
         guard.elitePosture(next);
         return true;
+    }
+
+    /** The personal planner may control only the exact live body admitted by this owner. */
+    static MonsterSocietySavedData exceptionalOwner(MonsterGuardEntity guard){
+        if(guard==null||guard.lease()==null||guard.role()!=MonsterPresences.Role.EXCEPTIONAL
+                ||!guard.isAlive()||guard.isRemoved()||!(guard.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||level!=level.getServer().overworld()
+                ||level.getEntity(guard.getUUID())!=guard)return null;
+        var active=ACTIVE.get(level.getServer());var record=active==null?null:active.get(guard.lease().id());
+        var saved=MonsterSocietyServer.existingData(level.getServer());
+        if(record==null||record.entity()!=guard||saved==null)return null;
+        var state=saved.state();var lease=guard.lease();
+        if(state.presence(lease.home()).filter(lease::equals).isEmpty()
+                ||!state.controller(lease.home()).equals(record.faction())
+                ||state.colony(lease.home()).filter(c->!c.extinct()).isEmpty()
+                ||state.elite(lease.home()).filter(e->e.alive()&&e.id().equals(guard.individualId())).isEmpty())return null;
+        return saved;
+    }
+    static boolean threatensHome(MonsterGuardEntity guard,LivingEntity target){
+        if(!(target instanceof Mob mob))return false;
+        if(mob.getTarget()==guard)return true;
+        var cores=CORES.get(guard.level().getServer());var core=cores==null?null:cores.get(guard.lease().home());
+        return core!=null&&core.entity().isAlive()&&!core.entity().isRemoved()&&mob.getTarget()==core.entity();
     }
 
     /** Called with the actual native entity. A canceled death is not a confirmed casualty. */
@@ -193,8 +220,10 @@ public final class MonsterGuardRuntime {
                         || admitted&&!saved.state().controller(lease.home()).equals(record.faction());
                 if (admitted && !guard.isRemoved() && !guard.confirmedDead() && guard.getHealth()>0) {
                     if (saved.state().updatePresenceHealth(lease.home(),lease.id(),guard.getHealth()/guard.getMaxHealth())) saved.setDirty();
-                    if(!outside&&guard.role()==MonsterPresences.Role.EXCEPTIONAL&&guard.tickCount%20==0)
+                    if(!outside&&guard.role()==MonsterPresences.Role.EXCEPTIONAL&&guard.tickCount%20==0){
+                        EliteObjectiveRuntime.observe(guard);
                         refreshExceptionalTactics(saved.state(),guard);
+                    }
                     if (!outside && viewer!=null && viewer.distanceToSqr(guard)<=32*32
                             && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(viewer,guard)) {
                         if (saved.state().observePresence(lease.home(),lease.id(),guard.getBlockX(),guard.getBlockZ())) saved.setDirty();

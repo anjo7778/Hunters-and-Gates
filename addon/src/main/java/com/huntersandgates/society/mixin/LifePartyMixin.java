@@ -19,6 +19,8 @@ public abstract class LifePartyMixin {
     @Inject(method = "selectTeam(Ljava/util/List;Ljava/util/Set;ILjava/util/Random;)Ljava/util/List;", at = @At("RETURN"), cancellable = true)
     private static void huntersgates$partyCompatibility(List<SocietyHunterProfile> candidates, Set<UUID> assigned,
                                                         int rank, Random random, CallbackInfoReturnable<List<SocietyHunterProfile>> callback) {
-        if (!LifeService.partyCompatible(callback.getReturnValue())) callback.setReturnValue(List.of());
+        if (!LifeService.partyCompatible(callback.getReturnValue())
+                || !com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(callback.getReturnValue(),rank))
+            callback.setReturnValue(List.of());
     }
 }

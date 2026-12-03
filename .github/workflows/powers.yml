@@ -8,6 +8,7 @@ on:
       - 'addon/**'
       - 'tools/fetch_addon_dependencies.py'
       - 'tools/audit_phase6_native_resources.py'
+      - 'tools/verify_god_acquisition.py'
       - 'tools/verify_city_smoke.py'
       - 'tools/verify_city_terrain_audit.py'
       - 'tools/summarize_city_generation_failures.py'
@@ -87,6 +88,12 @@ jobs:
       - name: Test native System integration in a disposable game world
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+      - name: Earn the authentic God discovery in a separate always-fresh native world
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true runGodAcquisitionGameTest
+      - name: Require exactly one genuine God acquisition and original saved receipts
+        if: always()
+        run: python tools/verify_god_acquisition.py --source "${{ github.sha }}" --output test-results/powers/god-acquisition
       - name: Verify player powers with optional Hunter Society absent
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true runGameTestServer

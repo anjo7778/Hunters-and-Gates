@@ -119,6 +119,32 @@ class LifeStateTest {
                 Career.SOLDIER, Specialty.GENERAL, "Learn", false, 15, false, 0, 0, 0));
     }
 
+    @Test void academyCertificatesRequirePaidLessonAndFieldEvidenceAndSurviveReload() {
+        LifeState state = people(2);
+        assertTrue(state.changeCareer(id(1), Career.INSTRUCTOR, 1));
+        assertTrue(state.assignMentor(id(2), id(1), 2));
+        assertNull(state.assessPaidLesson(id(2), id(1), 3, 100, 20, 10));
+        for (int n = 1; n <= 40; n++) {
+            long cycle = n + 2L;
+            assertTrue(state.completeLesson(id(2), id(1), cycle, n));
+            var earned = state.assessPaidLesson(id(2), id(1), cycle, n, n >= 20 ? 12 : 0, n >= 20 ? 6 : 0);
+            if (n == 8) assertEquals(AcademyQualifications.Tier.FOUNDATIONS, earned.tier());
+            else if (n == 20) assertEquals(AcademyQualifications.Tier.FIELD_READY, earned.tier());
+            else if (n == 40) assertEquals(AcademyQualifications.Tier.ADVANCED, earned.tier());
+            else assertNull(earned);
+            assertNull(state.assessPaidLesson(id(2), id(1), cycle, n, 12, 6));
+            if (n == 20) state = LifeState.fromJson(state.toJson());
+        }
+        var restored = LifeState.fromJson(state.toJson());
+        assertEquals(state.person(id(2)).credential(), restored.person(id(2)).credential());
+        assertEquals(40, restored.person(id(2)).observedTraining());
+        assertEquals(40, restored.person(id(2)).lessons());
+        assertEquals(AcademyQualifications.Tier.ADVANCED, restored.person(id(2)).credential().tier());
+        var malformed = JsonParser.parseString(state.toJson()).getAsJsonObject();
+        malformed.getAsJsonArray("people").get(1).getAsJsonObject().getAsJsonObject("credential").addProperty("nativeWins", 99);
+        assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(malformed.toString()));
+    }
+
     @Test void changedCareerIsReversibleWithoutChangingNativeIdentityOrMasteryCounters() {
         LifeState state = people(1);
         assertTrue(state.changeCareer(id(1), Career.BLACKSMITH, 1));
@@ -172,7 +198,7 @@ class LifeStateTest {
     }
 
     @Test void allLogicalCapacityFitsTheCodecBudgetWithoutAllocatingAHugeWorld() {
-        assertEquals(437_043_200L, maximumValidJsonBytes());
+        assertEquals(445_431_808L, maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes() < MAX_JSON_BYTES,
                 "All biographies, full histories, stream checkpoints, academies, lineage and work queues fit together");
         JsonObject person = JsonParser.parseString(people(1).toJson()).getAsJsonObject().getAsJsonArray("people").get(0).getAsJsonObject();
@@ -186,7 +212,13 @@ class LifeStateTest {
         var conversations = new JsonObject();
         for (int i = 0; i < 16; i++) conversations.addProperty(id(i + 100).toString(), Long.MAX_VALUE);
         person.add("playerConversations", conversations); person.add("memories", new JsonArray());
-        assertTrue(person.toString().getBytes(StandardCharsets.UTF_8).length <= 2_560, "Biography scalar reserve includes every optional reference");
+        var credential = new JsonObject();
+        credential.addProperty("tier", "ADVANCED"); credential.addProperty("instructor", id(2).toString());
+        credential.addProperty("cycle", Long.MAX_VALUE); credential.addProperty("country", 63);
+        credential.addProperty("paidLessons", Integer.MAX_VALUE);
+        for (String field : List.of("nativeTraining", "nativeRaids", "nativeWins")) credential.addProperty(field, Long.MAX_VALUE);
+        person.add("credential", credential);
+        assertTrue(person.toString().getBytes(StandardCharsets.UTF_8).length <= 3_072, "Biography reserve includes academy evidence and every optional reference");
         var memory = new JsonObject(); memory.addProperty("cycle", Long.MAX_VALUE); memory.addProperty("kind", "K".repeat(32));
         memory.addProperty("other", id(2).toString()); memory.addProperty("text", "漢".repeat(180)); memory.addProperty("publicRecord", false);
         assertTrue(memory.toString().getBytes(StandardCharsets.UTF_8).length + 1 <= 736, "Full Unicode narrative plus metadata fits one memory allowance");

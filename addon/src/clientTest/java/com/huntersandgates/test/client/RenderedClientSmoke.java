@@ -1,7 +1,10 @@
 package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.client.PhoneScreen;
 import com.huntersandgates.client.PowerConstructRenderer;
+import com.huntersandgates.client.HistoryArchiveScreen;
+import com.huntersandgates.history.HistoryArchiveView;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
 import com.huntersandgates.client.settings.PowerSettingsScreen;
@@ -790,6 +793,7 @@ public final class RenderedClientSmoke {
         serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
         serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
         serverAction("actual Curios equipped artifact activation and shared cooldown",CuriosArtifactClientProbe::run);
+        sanctuaryPlan();
         serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
         // Real admission goes first: the direct upper-generation fixture
         // can retire native site reservations and generation guards, so never
@@ -816,6 +820,10 @@ public final class RenderedClientSmoke {
         action("exceptional monster native model rendered",MonsterClientProbe::observeExceptionalGallery);
         serverAction("remove monster gallery bodies",MonsterClientProbe::cleanupGallery);
         if (ModList.get().isLoaded("hunter_society")) {
+            serverAction("ordinary world history remains absent", NativeHistoryClientProbe::absent);
+            serverAction("owner enables history through the real command", NativeHistoryClientProbe::enable);
+            serverAction("publish disposable history UI reports through native civic ledger", NativeHistoryClientProbe::publish);
+            serverAwait("native history archives publications and excludes private records", NativeHistoryClientProbe::ready);
             serverAction("native gate escape supplies public Association report",NativeSocietyMonsterClientProbe::prepare);
             openSocietyPlan("monster response"); societyPage(SocietyView.Page.ASSOCIATION);
             action("show actual native monster response card",() -> scrollSocietyRow(NativeSocietyMonsterClientProbe.rowId()));
@@ -823,7 +831,15 @@ public final class RenderedClientSmoke {
             screenCapture("society_monster_response");
             action("native monster response card rendered",NativeSocietyMonsterClientProbe::shown);
             action("close monster response page",() -> mc.setScreen(null));
+            serverAwait("actual native incident offers eligible scout objective", NativeHistoryClientProbe::scoutReady);
+            serverAction("accept exact native incident reconnaissance", NativeHistoryClientProbe::acceptScout);
+            serverAction("survey the real living escaped monster", NativeHistoryClientProbe::surveyScout);
+            serverAwait("actual native incident offers eligible defense objective",NativeHistoryClientProbe::defenseReady);
+            serverAction("accept defense through the real command",NativeHistoryClientProbe::acceptDefense);
+            serverAction("defeat the original escapee with player attributed damage",NativeHistoryClientProbe::defeatDefense);
+            serverAwait("native casualty and private defense receipt are committed once",NativeHistoryClientProbe::defenseRecorded);
             serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
+            historyArchivePlan();
         }
         serverAction("prepare production monster owner command and persistence fixture",MonsterClientProbe::preparePersistence);
         if (ModList.get().isLoaded("hunter_society"))
@@ -856,6 +872,7 @@ public final class RenderedClientSmoke {
             Phase2AppearanceProbe.installProject(mc, output);
             Phase2AppearanceProbe.beforeDisconnect();
         });
+        phoneBeforeSave();
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -874,6 +891,7 @@ public final class RenderedClientSmoke {
             Phase2AppearanceProbe.reset(mc);
         });
         serverAction("restore equipment after saved contour proof",Phase2AppearanceProbe::restore);
+        phoneAfterReconnect();
         serverAction("family and native progress survive actual reconnect", p -> {
             check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
             check(savedClass.equals(NativeHunterAccess.hunterClass(p).toString()), "Native class changed after reconnect");
@@ -919,9 +937,19 @@ public final class RenderedClientSmoke {
             action("restore client chat size after gate capture", NativeGateRightsClientProbe::restoreClientStatus);
             serverAction("clean gate command fixture without changing native ownership", NativeGateRightsClientProbe::cleanup);
         }
-        if (ModList.get().isLoaded("hunter_society")) societyReconnectPlan();
+        if (ModList.get().isLoaded("hunter_society")) {
+            societyReconnectPlan();
+            serverAction("history publications and private objective survive actual world reopen", NativeHistoryClientProbe::rejoined);
+            serverAction("open retained archive after rejoin through real command", NativeHistoryClientProbe::open);
+            waitFor("rejoined client receives retained public archive", () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                    !archive.pending() && archive.snapshot().status() == HistoryArchiveView.Status.READY &&
+                    archive.snapshot().total() >= NativeHistoryClientProbe.publicFloor());
+            screenCapture("history_archive_rejoined");
+            action("close rejoined archive", () -> clickWidget("Close"));
+        }
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
+        sanctuaryRejoinPlan();
         serverAction("enter generated native ore-trial fixture in survival", NativeOreTrialLiveProbe::begin);
         serverAwait("native trigger independently spawns two slimes before boss", NativeOreTrialLiveProbe::awaitSlimes);
         serverAction("real survival-player ore break and native first-wave deaths", NativeOreTrialLiveProbe::mineAndDefeatSlimes);
@@ -1167,6 +1195,39 @@ public final class RenderedClientSmoke {
         serverAction("stale society packet preserves current policy", NativeSocietyServicesClientProbe::staleRejected);
         screenCapture("society_conflict");
         action("close society UI after verification", () -> mc.setScreen(null));
+    }
+
+    private void historyArchivePlan() {
+        var first = new HistoryArchiveView.View[1];
+        openSocietyPlan("world history");
+        societyPage(SocietyView.Page.NEWS);
+        action("show World History action in News", () -> scrollSocietyRow("world-history"));
+        waitTicks("settle visible archive entry", 3);
+        action("open public history through authenticated News widget", () -> clickSocietyRowAction("world-history","Open archive"));
+        waitFor("connected client receives populated public archive", () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                !archive.pending() && archive.snapshot().status() == HistoryArchiveView.Status.READY &&
+                archive.snapshot().total() >= NativeHistoryClientProbe.publicFloor() &&
+                archive.snapshot().page() == 0 && archive.snapshot().rows().size() == 8);
+        action("freeze first archive page ceiling", () -> first[0] = ((HistoryArchiveScreen)mc.screen).snapshot());
+        screenCapture("history_archive_first");
+        waitTicks("respect archive request budget", 20);
+        action("request next public archive page", () -> clickWidget("Next"));
+        waitFor("second page retains frozen public prefix", () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                !archive.pending() && archive.snapshot().page() == 1 &&
+                archive.snapshot().total() == first[0].total() && archive.snapshot().ceiling() == first[0].ceiling());
+        screenCapture("history_archive_second");
+        waitTicks("respect archive filter request budget", 20);
+        action("choose Hunter history filter", () -> clickWidget("All records >"));
+        waitFor("filtered page uses same public prefix", () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                !archive.pending() && archive.snapshot().filter() == HistoryArchiveView.Filter.HUNTERS &&
+                archive.snapshot().page() == 0 && archive.snapshot().ceiling() == first[0].ceiling() &&
+                archive.snapshot().total() >= 18 && archive.snapshot().rows().stream().allMatch(
+                        row -> row.group() == HistoryArchiveView.Group.HUNTERS));
+        screenCapture("history_archive_hunters");
+        action("close archive to its calling News page", () -> clickWidget("Close"));
+        waitFor("calling News page receives its acknowledged action reply", () -> societyReady(SocietyView.Page.NEWS)
+                && societyScreen().snapshot().status().equals("applied"));
+        action("return to world after history verification", () -> mc.setScreen(null));
     }
 
     private void societyReconnectPlan() {
@@ -1648,6 +1709,70 @@ public final class RenderedClientSmoke {
         return result;
     }
 
+    private void phoneBeforeSave() {
+        serverAction("prepare blank smartphone on real connected owner",PhoneClientProbe::prepare);
+        serverAwait("native phone cooldown permits initial use",PhoneClientProbe::ready);
+        serverAction("registered smartphone main-hand use sends native payload",p->PhoneClientProbe.use(p,InteractionHand.MAIN_HAND));
+        waitFor("phone opens from actual server payload",()->mc.screen instanceof PhoneScreen);
+        action("phone reads native wallet and public map",()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
+        action("open actual phone News tab",()->clickWidget("News"));
+        screenCapture("phone_news");
+        if (ModList.get().isLoaded("hunter_society")) phoneHistoryPlan("first");
+        action("open actual phone Bank tab",()->clickWidget("Bank"));
+        screenCapture("phone_owned_bank");
+        action("open actual phone Market tab",()->clickWidget("Market"));
+        screenCapture("phone_owned_market");
+        action("open actual phone Map tab",()->clickWidget("Map"));
+        screenCapture("phone_map");
+        action("resize actual phone to automatic GUI scale",()->{
+            mc.options.guiScale().set(0);mc.resizeDisplay();
+            check(mc.screen instanceof PhoneScreen phone&&phone.activeTab().equals("MAP"),"Phone scale change lost the selected tab");
+        });
+        screenCapture("phone_map_auto");
+        action("restore ordinary phone scale and close",()->{
+            mc.options.guiScale().set(2);mc.resizeDisplay();clickWidget("Close");
+        });
+        serverAwait("native phone cooldown expires without bypass",PhoneClientProbe::ready);
+        serverAction("real item use rejects foreign and malformed phone owners",PhoneClientProbe::invalidOwners);
+        action("denied phone use never opens a screen",()->check(mc.screen==null,"A denied device opened a screen"));
+    }
+
+    private void phoneHistoryPlan(String stage) {
+        var parent = new PhoneScreen[1];
+        action("open World History from actual phone " + stage, () -> {
+            check(mc.screen instanceof PhoneScreen phone && phone.activeTab().equals("NEWS"),
+                    "History must open from the original phone News tab");
+            parent[0] = (PhoneScreen)mc.screen;
+            clickWidget("World History");
+        });
+        waitFor("phone receives authoritative archive " + stage,
+                () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                        !archive.pending() && archive.parentScreen() == parent[0] &&
+                        archive.snapshot().status() == HistoryArchiveView.Status.READY &&
+                        archive.snapshot().filter() == HistoryArchiveView.Filter.ALL &&
+                        archive.snapshot().page() == 0 && archive.snapshot().rows().size() == 8 &&
+                        archive.snapshot().total() >= NativeHistoryClientProbe.publicFloor());
+        screenCapture("history_archive_phone_" + stage);
+        action("close archive to original phone " + stage, () -> {
+            clickWidget("Close");
+            check(mc.screen == parent[0] && parent[0].activeTab().equals("NEWS"),
+                    "Closing history must restore the same authenticated phone and News tab");
+        });
+    }
+
+    private void phoneAfterReconnect() {
+        serverAction("original bound phone survives actual reconnect",PhoneClientProbe::rejoined);
+        serverAwait("native phone cooldown permits off-hand use",PhoneClientProbe::ready);
+        serverAction("registered smartphone off-hand use sends native payload",p->PhoneClientProbe.use(p,InteractionHand.OFF_HAND));
+        waitFor("rejoined phone opens from actual server payload",()->mc.screen instanceof PhoneScreen);
+        action("rejoined phone reads the authoritative records",()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
+        action("open rejoined phone News tab",()->clickWidget("News"));
+        screenCapture("phone_rejoined");
+        if (ModList.get().isLoaded("hunter_society")) phoneHistoryPlan("rejoined");
+        action("close rejoined phone",()->clickWidget("Close"));
+        serverAction("restore original hand items after phone proof",PhoneClientProbe::cleanup);
+    }
+
     private void clickWidget(String message) {
         var widget = widgets(mc.screen.children()).stream()
                 .filter(candidate -> candidate.active && candidate.visible && candidate.getMessage().getString().equals(message))
@@ -2111,6 +2236,69 @@ public final class RenderedClientSmoke {
         serverAction("restore disposable gear health and position",p->{NativeHandLifecycleProbe.restore(p);resetPosition(p);});
     }
 
+    private void sanctuaryPlan(){
+        serverAwait("prepare disposable native sanctuary eligibility",SanctuaryClientProbe::prepare);
+        action("request sanctuary entry through actual client command",SanctuaryClientProbe::enterClient);
+        serverAwait("native sanctuary owner checkpoint and residence verified",SanctuaryClientProbe::entered);
+        waitFor("native sanctuary residence reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_residence",-1);
+        serverAction("prepare one original worn native vault custody fixture",SanctuaryClientProbe::prepareVault);
+        action("open actual sanctuary vault through client command",()->SanctuaryClientProbe.openVaultClient(false));
+        waitFor("native vault menu and original inventory stack reach client",()->SanctuaryClientProbe.vaultMenuReady(false));
+        action("deposit original through actual client native inventory click",()->SanctuaryClientProbe.transferVaultClient(false));
+        serverAwait("native vault debits inventory and persists the exact original",SanctuaryClientProbe::depositedVault);
+        waitFor("deposited native vault slot reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenCapture("sanctuary_vault_deposit");
+        action("close deposited native vault through client",SanctuaryClientProbe::closeVaultClient);
+        serverAwait("native deposited vault menu closes",SanctuaryClientProbe::vaultClosed);
+        serverAction("open actual private sanctuary trophy gallery",SanctuaryClientProbe::gallery);
+        waitFor("native sanctuary trophy displays reach rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_gallery",-1);
+        serverAction("native sanctuary laboratory preserves held materials",SanctuaryClientProbe::laboratory);
+        serverAwait("start actual sanctuary target practice",p->SanctuaryClientProbe.beginCombat(p,false));
+        waitFor("native sanctuary target reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_target",-1);
+        action("attack sanctuary target through actual client melee packet",SanctuaryClientProbe::attackClient);
+        serverAwait("native sanctuary observes real client melee hit",SanctuaryClientProbe::observedClientAttack);
+        serverAwait("start actual sanctuary native AI sparring",p->SanctuaryClientProbe.beginCombat(p,true));
+        waitFor("native sanctuary sparring opponent reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_sparring",-1);
+        serverAwait("native sanctuary AI moves and lands nonlethal melee",SanctuaryClientProbe::observedNativeSpar);
+        serverAction("native sanctuary returns owner and cleans temporary bodies",SanctuaryClientProbe::returnHome);
+        waitFor("native sanctuary return reaches connected client",SanctuaryClientProbe::returnedClient);
+        action("restore native client combat mode after sanctuary",SanctuaryClientProbe::restoreClient);
+    }
+    private void sanctuaryRejoinPlan(){
+        serverAwait("private sanctuary ownership survives actual save rejoin",SanctuaryClientProbe::prepareRejoin);
+        action("request saved sanctuary through actual client command",SanctuaryClientProbe::enterClient);
+        serverAwait("native sanctuary reentry retains exact owner plot",SanctuaryClientProbe::entered);
+        waitFor("saved sanctuary residence reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_rejoined",-1);
+        serverAwait("start live passive sanctuary lease before inside disconnect",p->SanctuaryClientProbe.beginCombat(p,false));
+        serverAction("retain exact inside sanctuary checkpoint before actual disconnect",SanctuaryClientProbe::beforeInsideDisconnect);
+        action("save and disconnect while inside the owned sanctuary",()->{reloading=true;disconnectTestWorld();});
+        waitFor("inside sanctuary world fully disconnected",()->mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null);
+        action("actual sanctuary logout retires its exact live practice body",SanctuaryClientProbe::disconnected);
+        action("reopen actual world saved inside sanctuary",()->mc.createWorldOpenFlows().openWorld(savedWorldFolder,
+            ()->fail(new IllegalStateException("Saved inside-sanctuary world did not reopen"))));
+        waitFor("saved inside sanctuary client reconnects",()->mc.player!=null&&mc.level!=null&&mc.getSingleplayerServer()!=null&&mc.screen==null);
+        serverAwait("actual inside sanctuary rejoin restores owner checkpoint without simulation",SanctuaryClientProbe::insideRejoined);
+        waitFor("inside sanctuary saved geometry reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_inside_rejoined",-1);
+        action("open retained native vault after both actual world reopens",()->SanctuaryClientProbe.openVaultClient(true));
+        waitFor("retained original native vault slot reaches client",()->SanctuaryClientProbe.vaultMenuReady(true));
+        serverAction("new native menu retains the exact stored original",SanctuaryClientProbe::rejoinedVault);
+        waitFor("retained original vault reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenCapture("sanctuary_vault_rejoined");
+        action("withdraw original through actual client native inventory click",()->SanctuaryClientProbe.transferVaultClient(true));
+        serverAwait("native vault withdrawal returns one unchanged original",SanctuaryClientProbe::withdrawnVault);
+        action("close withdrawn native vault through client",SanctuaryClientProbe::closeVaultClient);
+        serverAwait("native withdrawn vault menu closes",SanctuaryClientProbe::vaultClosed);
+        serverAction("retire only the verified disposable vault original",SanctuaryClientProbe::removeVaultFixture);
+        serverAction("saved sanctuary returns without a resumed simulation",SanctuaryClientProbe::returnHome);
+        waitFor("saved sanctuary return reaches connected client",SanctuaryClientProbe::returnedClient);
+        action("restore native client combat mode after sanctuary rejoin",SanctuaryClientProbe::restoreClient);
+    }
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
     private void pressMapping(String name, java.util.function.Supplier<KeyMapping> mapping) {
         action(name + " down", () -> mapping.get().setDown(true));
@@ -2353,6 +2541,7 @@ public final class RenderedClientSmoke {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
         MonsterClientProbe.frame(event.getFrustum());
+        SanctuaryClientProbe.frame(event.getFrustum());
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -2441,14 +2630,16 @@ public final class RenderedClientSmoke {
         if(!finished){try{NativeParkourProbe.frame(mc,output);NativeCameraProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);NativeHandLifecycleProbe.frame(mc,output);Phase2RenderBudgetProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
+        boolean nativeVaultCapture=guiCapture&&SanctuaryClientProbe.vaultCaptureReady(captureName);
         var diagnostic=captureDiagnostics.get(captureName);
         if(diagnostic!=null)diagnostic.observe(captureSource,captureMinimumAge,frameConstructAge,
                 frameSourceConstructAge,frameSourceVisualAge,frameVisibleSourceConstructAge,
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen
-                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof HistoryArchiveScreen || mc.screen instanceof PhoneScreen
+                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || isNativeHubScreen()
+                    || nativeVaultCapture)) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2466,7 +2657,7 @@ public final class RenderedClientSmoke {
         }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
-        if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+        if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) {captureRejected(CaptureBlocker.MONSTER_NOT_READY);return;}
         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
         if(directionalCapture(captureName)){
             if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty()){captureRejected(CaptureBlocker.DIRECTIONAL_POSE_NOT_READY);return;}
@@ -2492,7 +2683,7 @@ public final class RenderedClientSmoke {
                 // A deliberately limited dashboard palette is not a blank frame.
                 // Use spatial contrast for our opaque, flat screens; preserve
                 // the existing >32-color guard for every world and donor capture.
-                boolean flatDashboard=guiCapture&&!isNativeHubScreen();
+                boolean flatDashboard=guiCapture&&!isNativeHubScreen()&&!nativeVaultCapture;
                 Set<Integer> colors = new HashSet<>();
                 int stride=flatDashboard?2:11;
                 int[] minimum=new int[48],maximum=new int[48];
@@ -2533,6 +2724,7 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
+                if(name.startsWith("sanctuary_"))capture.put("sanctuary",SanctuaryClientProbe.captureProof(name));
                 if(directionalCapture(name)){
                     var draw=SansFacingAudit.current(directionalSkull);
                     check(draw.get("muzzle_dot") instanceof Number dot&&dot.doubleValue()>.9999,"Actual captured typed renderer pose is misaligned: "+draw);
@@ -2643,10 +2835,23 @@ public final class RenderedClientSmoke {
                         capture.put("dashboard_metrics", screen.hasDashboardMetrics());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
+                    } else if (mc.screen instanceof HistoryArchiveScreen archive) {
+                        var view = archive.snapshot();
+                        capture.put("screen", "huntersgates_history");
+                        capture.put("page", view.page());
+                        capture.put("filter", view.filter().name());
+                        capture.put("status", view.status().name());
+                        capture.put("total", view.total());
+                        capture.put("ceiling", view.ceiling());
+                        capture.put("rows", view.rows().size());
+                        capture.put("gui_width", archive.width);
+                        capture.put("gui_height", archive.height);
                     } else if(mc.screen instanceof PhoneScreen phone){
                         capture.put("screen","huntersgates_phone");
                         capture.put("page",phone.activePage());
                         capture.put("gui_width",phone.width);capture.put("gui_height",phone.height);
+                        capture.put("gui_scale",mc.options.guiScale().get());
+                        capture.put("non_pausing",!phone.isPauseScreen());
                     } else if(phoneScreen("PhoneFinanceScreen")||phoneScreen("PhoneTransactionScreen")){
                         capture.put("screen","huntersgates_phone");
                         capture.put("page",phoneScreen("PhoneFinanceScreen")?"PAYMENTS":"CONFIRM");
@@ -2711,7 +2916,7 @@ public final class RenderedClientSmoke {
         KIND_NOT_VISIBLE,CAMERA_NOT_APPLIED,SOURCE_NOT_DRAWN,
         TRANSFORMATION_NOT_SYNCED,SUMMON_NOT_VISIBLE,CONSTRUCT_TOO_YOUNG,
         NPC_BEAM_NOT_FIRING,NPC_WAVE_NOT_READY,NAMEPLATES_NOT_READY,NATIVE_LOOT_NOT_READY,
-        DIRECTIONAL_POSE_NOT_READY,DIRECTIONAL_PHASE_NOT_READY
+        DIRECTIONAL_POSE_NOT_READY,DIRECTIONAL_PHASE_NOT_READY,MONSTER_NOT_READY
     }
 
     /** Fixed counters only: no unbounded per-frame or per-entity diagnostic log. */
@@ -2842,9 +3047,14 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_upper_outcrops", NativeExpansionOutcropClientProbe.evidence());
             evidence.put("phase6_upper_generated_ores", NativeUpperGeneratedOreProbe.evidence());
             evidence.put("phase6_curios_artifacts",CuriosArtifactClientProbe.evidence());
+            evidence.put("phase6_sanctuary",SanctuaryClientProbe.evidence());
             evidence.put("monster_society",MonsterClientProbe.evidence());
+            evidence.put("phone",PhoneClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
-            if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) {
+                evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
+                evidence.put("world_history", NativeHistoryClientProbe.evidence());
+            }
             if (ModList.get().isLoaded("hunter_society")) evidence.put("tournaments", NativeTournamentClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {

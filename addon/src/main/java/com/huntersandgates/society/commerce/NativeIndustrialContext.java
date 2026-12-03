@@ -4,8 +4,9 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.equipment.EquipmentMarketValue;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
-import java.util.Optional;
-import java.util.UUID;
+import com.huntersandgates.history.ChronicleCarrier;
+import com.huntersandgates.history.ChronicleStorage;
+import com.huntersandgates.history.CivicChronicleSource;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -31,7 +32,7 @@ final class NativeIndustrialContext {
         var key=key(server,specialist,recipe,result);
         if(key==null)return new Quote(null,new IndustrialKnowledge.Terms(IndustrialKnowledge.Status.UNOBSERVED,0));
         var grade=EquipmentMarketValue.profile(result).orElseThrow().grade();
-        return new Quote(key,IndustrialKnowledge.terms(HistoryReader.era(data,key),grade,state.productionEvidence(key).orElse(null)));
+        return new Quote(key,IndustrialKnowledge.terms(era(data,key),grade,state.productionEvidence(key).orElse(null)));
     }
     static boolean sameWorkshopRegion(MinecraftServer server,SocietyHunterProfile specialist,IndustrialKnowledge.Key key){
         var countries=CountryServer.data(server);
@@ -39,38 +40,23 @@ final class NativeIndustrialContext {
         var citizen=countries.state().citizen(specialist.hunterId);
         return citizen!=null&&citizen.residence()==key.country()&&key.country()<countries.state().config().countryCount();
     }
-    /** Temporary optional cross-branch adapter; never guesses an era from calendar age or absent metadata. */
-    private static final class HistoryReader{
-        private record Api(Class<?> carrier,java.lang.reflect.Method snapshot,java.lang.reflect.Method status,
-                           java.lang.reflect.Method chronicle,java.lang.reflect.Method region,
-                           java.lang.reflect.Method contains,java.lang.reflect.Method era){}
-        private static final Api API=resolve();
-        private static Api resolve(){
-            try{
-                var carrier=Class.forName("com.huntersandgates.history.ChronicleCarrier",false,NativeIndustrialContext.class.getClassLoader());
-                var snapshot=carrier.getMethod("hg$getChronicleSnapshot");
-                var snapshotType=snapshot.getReturnType();
-                var chronicle=snapshotType.getMethod("chronicle");
-                var history=chronicle.getReturnType();
-                var civic=Class.forName("com.huntersandgates.history.CivicChronicleSource",false,carrier.getClassLoader());
-                return new Api(carrier,snapshot,snapshotType.getMethod("status"),chronicle,
-                    civic.getMethod("countryRegion",long.class,int.class),history.getMethod("containsRegion",UUID.class),
-                    history.getMethod("recognizedEra",UUID.class));
-            }catch(ReflectiveOperationException|LinkageError|RuntimeException missing){return null;}
-        }
-        static IndustrialKnowledge.Era era(HunterSocietySavedData data,IndustrialKnowledge.Key key){
-            if(API==null||!API.carrier.isInstance(data))return IndustrialKnowledge.Era.UNKNOWN;
-            try{
-                var snapshot=API.snapshot.invoke(data);
-                var status=API.status.invoke(snapshot);
-                if(!(status instanceof Enum<?> e)||!e.name().equals("CONFIGURED"))return IndustrialKnowledge.Era.UNKNOWN;
-                var chronicle=API.chronicle.invoke(snapshot);
-                var region=API.region.invoke(null,key.countrySeed(),key.country());
-                if(!Boolean.TRUE.equals(API.contains.invoke(chronicle,region)))return IndustrialKnowledge.Era.UNKNOWN;
-                var era=API.era.invoke(chronicle,region);
-                return era instanceof Enum<?> value?IndustrialKnowledge.Era.valueOf(value.name()):IndustrialKnowledge.Era.UNKNOWN;
-            }catch(ReflectiveOperationException|LinkageError|RuntimeException invalid){return IndustrialKnowledge.Era.UNKNOWN;}
-        }
+    /** Read the configured native SavedData owner. Missing or foreign chronology never supplies an era. */
+    static IndustrialKnowledge.Era era(HunterSocietySavedData data,IndustrialKnowledge.Key key){
+        if(data==null||key==null||!((Object)data instanceof ChronicleCarrier carrier))
+            return IndustrialKnowledge.Era.UNKNOWN;
+        var snapshot=carrier.hg$getChronicleSnapshot();
+        if(snapshot==null||snapshot.status()!=ChronicleStorage.Status.CONFIGURED)
+            return IndustrialKnowledge.Era.UNKNOWN;
+        var history=snapshot.chronicle();
+        if(history.seed()!=key.countrySeed())return IndustrialKnowledge.Era.UNKNOWN;
+        var region=CivicChronicleSource.countryRegion(key.countrySeed(),key.country());
+        if(!history.containsRegion(region))return IndustrialKnowledge.Era.UNKNOWN;
+        return switch(history.recognizedEra(region)){
+            case FIRST_AWAKENING -> IndustrialKnowledge.Era.FIRST_AWAKENING;
+            case DEVELOPING -> IndustrialKnowledge.Era.DEVELOPING;
+            case ESTABLISHED -> IndustrialKnowledge.Era.ESTABLISHED;
+            case VETERAN -> IndustrialKnowledge.Era.VETERAN;
+        };
     }
     private NativeIndustrialContext(){}
 }

@@ -4,6 +4,7 @@ import com.google.gson.JsonParser;
 import com.huntersandgates.endgame.PrivateSanctuary;
 import com.huntersandgates.endgame.SanctuaryLayout;
 import com.huntersandgates.endgame.SanctuaryLedger;
+import com.huntersandgates.endgame.SanctuaryCombatPractice;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -126,6 +127,7 @@ public final class SystemSanctuaryGameTests {
                 var inventory=player.getInventory().getItem(0).copy();
                 helper.assertTrue(PrivateSanctuary.enter(player)&&player.serverLevel()==target,
                     "Actual native command implementation creates the owned residence and changes dimension");
+                SanctuaryRecoveryControls.acknowledgeTravel(helper,player);
                 var point=PrivateSanctuary.ReturnPoint.load(player.getData(PrivateSanctuary.RETURN),player.getUUID()).orElseThrow();
                 var plot=new SanctuaryLedger.Plot(player.getUUID(),point.plot());
                 var landing=SanctuaryLayout.landing(plot);
@@ -173,12 +175,15 @@ public final class SystemSanctuaryGameTests {
                 com.huntersandgates.endgame.SanctuaryFacilities.close(player);
                 helper.assertTrue(displays.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),
                     "Closing private facilities retires their real physical displays");
+                combatPractice(helper,fixture,target,plot);
                 fixture.state().Player=false;
                 helper.assertTrue(PrivateSanctuary.leave(player)&&player.serverLevel()==home
                     &&player.position().distanceToSqr(before)<1&&!player.hasData(PrivateSanctuary.RETURN)
                     &&net.minecraft.world.item.ItemStack.matches(inventory,player.getInventory().getItem(0)),
                     "Loss of System eligibility cannot strand the owner; native return restores the actual prior location and inventory");
+                SanctuaryRecoveryControls.acknowledgeTravel(helper,player);
                 helper.assertTrue(!PrivateSanctuary.leave(player),"Return is single-use and cannot be replayed outside");
+                SanctuaryRecoveryControls.run(helper,fixture,target,plot,origin,byId,players);
             }finally{
                 if(player.serverLevel()==target&&player.isAlive())PrivateSanctuary.leave(player);
                 byId.remove(player.getUUID(),player);players.remove(player);
@@ -192,6 +197,119 @@ public final class SystemSanctuaryGameTests {
             }
         }
         helper.succeed();
+    }
+    private static void combatPractice(GameTestHelper helper,TestHunters fixture,
+            net.minecraft.server.level.ServerLevel level,SanctuaryLedger.Plot plot)throws Exception{
+        var player=fixture.player;var server=level.getServer();
+        var area=new net.minecraft.world.phys.AABB(plot.x()+2,63,plot.z()-4,plot.x()+11,69,plot.z()+1);
+        double xp=fixture.state().Xp,gold=fixture.state().golds,nativeLevel=fixture.state().Level;
+        int vanillaXp=player.totalExperience;
+        int kills=player.getStats().getValue(net.minecraft.stats.Stats.ENTITY_KILLED,net.minecraft.world.entity.EntityType.HUSK);
+        int originalItems=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,area).size();
+        int originalOrbs=level.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class,area).size();
+        player.setPos(plot.x()+4.5,64,plot.z()-1.5);player.setOnGround(true);
+        try(var stranger=TestHunters.awakened(helper)){
+            helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.TARGET)
+                &&!SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.SPAR)
+                &&!com.huntersandgates.endgame.SanctuaryFacilities.beginCourse(player),
+                "One real owner lease excludes concurrent combat and movement practice");
+            var target=practiceTarget(level,area);
+            helper.assertTrue(target.isNoAi(),"Target practice leaves the real native target passive");
+            var clone=net.minecraft.world.entity.EntityType.HUSK.create(level);
+            clone.load(target.saveWithoutId(new CompoundTag()));clone.setUUID(UUID.randomUUID());
+            helper.assertTrue(!level.addFreshEntity(clone)&&clone.isRemoved(),
+                "A serialized target with copied metadata cannot enter or resume a simulation lease");
+            float before=target.getHealth();
+            helper.assertTrue(!target.hurt(level.damageSources().playerAttack(stranger.player),3)
+                &&!target.hurt(level.damageSources().magic(),3)&&target.getHealth()==before,
+                "Foreign attackers and unattributed environmental/spell damage cannot touch the leased target");
+            float health=player.getHealth();target.doHurtTarget(player);
+            helper.assertTrue(player.getHealth()==health&&!player.hasEffect(net.minecraft.world.effect.MobEffects.HUNGER),
+                "Passive mode cannot damage the owner or transfer native Husk hunger");
+            player.setPos(plot.x()+6.5,64,plot.z()-1.5);
+            player.attack(target);
+            helper.assertTrue(target.getHealth()<before&&target.isAlive(),
+                "The owner's actual native melee attack reaches the target through the real damage pipeline");
+            float damage=before-target.getHealth();target.invulnerableTime=0;
+            target.hurt(level.damageSources().playerAttack(player),1_000_000);
+            var report=SanctuaryCombatPractice.report(player).orElseThrow();
+            helper.assertTrue(target.isRemoved()&&!SanctuaryCombatPractice.active(player)
+                &&report.reason().equals("Opponent defeated")&&report.hits()==1
+                &&Math.abs(report.damage()-damage)<.001,
+                "The lethal finishing hit retires the target before death; reports count only observed native health loss");
+            helper.assertTrue(fixture.state().Xp==xp&&fixture.state().golds==gold&&fixture.state().Level==nativeLevel
+                &&player.totalExperience==vanillaXp
+                &&player.getStats().getValue(net.minecraft.stats.Stats.ENTITY_KILLED,net.minecraft.world.entity.EntityType.HUSK)==kills
+                &&level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,area).size()==originalItems
+                &&level.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class,area).size()==originalOrbs,
+                "Actual practice gives no native XP, gold, levels, vanilla kill/XP credit, dropped items or experience orbs");
+            player.setOnGround(true);
+            helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.SPAR),
+                "The owner can explicitly request a real native melee sparring opponent");
+            var spar=practiceTarget(level,area);
+            spar.setTarget(stranger.player);
+            helper.assertTrue(!spar.isNoAi()&&spar.getTarget()==player,
+                "Sparring retains native melee AI and target changes remain bound to its exact original owner");
+            spar.setPos(plot.x()+8,64,plot.z()-1.5);
+            // This synchronous fixture has just constructed its ServerPlayer.
+            // Its native 60-tick spawn shield rejects hurt() before the event
+            // pipeline; explicitly expire that fixture-only shield to exercise
+            // an ordinary vulnerable survival owner, without changing damage.
+            var spawnShield=net.minecraft.server.level.ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+            spawnShield.setAccessible(true);spawnShield.setInt(player,0);
+            player.invulnerableTime=0;health=player.getHealth();
+            boolean admitted=SanctuaryCombatPractice.allowsMelee(player,level.damageSources().mobAttack(spar));
+            boolean hit=spar.doHurtTarget(player);
+            helper.assertTrue(player.getHealth()<health&&player.isAlive()
+                &&!player.hasEffect(net.minecraft.world.effect.MobEffects.HUNGER),
+                "Native sparring attacks deal actual mitigated health damage without leaking the opponent's Hunger status"
+                    +" admitted="+admitted+" hit="+hit+" health="+health+"->"+player.getHealth()
+                    +" absorption="+player.getAbsorptionAmount()+" alive="+player.isAlive()
+                    +" hunger="+player.hasEffect(net.minecraft.world.effect.MobEffects.HUNGER)
+                    +" attack="+spar.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
+                    +" armor="+player.getArmorValue()+" difficulty="+level.getDifficulty()
+                    +" changingDimension="+player.isChangingDimension()
+                    +" invulnerableToMelee="+player.isInvulnerableTo(level.damageSources().mobAttack(spar))
+                    +" active="+SanctuaryCombatPractice.active(player));
+            float spentHealth=player.getHealth();player.invulnerableTime=0;
+            player.hurt(level.damageSources().mobAttack(spar),1_000_000);
+            report=SanctuaryCombatPractice.report(player).orElseThrow();
+            helper.assertTrue(player.isAlive()&&player.getHealth()==spentHealth&&spar.isRemoved()
+                &&!SanctuaryCombatPractice.active(player)&&report.received()>0
+                &&report.reason().equals("Safety stop before a lethal hit"),
+                "A lethal native counterattack safely ends sparring without death or refunding previously spent health");
+            player.setPos(plot.x()+4.5,64,plot.z()-1.5);player.setOnGround(true);
+            helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.TARGET),"Containment fixture starts");
+            var escaped=practiceTarget(level,area);escaped.setPos(plot.x()+11.5,64,plot.z()-1.5);
+            var tick=new net.neoforged.neoforge.event.tick.EntityTickEvent.Pre(escaped);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(tick);
+            helper.assertTrue(tick.isCanceled()&&escaped.isRemoved()&&!SanctuaryCombatPractice.active(player),
+                "Crossing the real training floor boundary prevents the next native entity tick and removes the target");
+            helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.TARGET),"Expiry fixture starts");
+            var expired=practiceTarget(level,area);long time=server.overworld().getGameTime();
+            try{
+                // Advance only the native clock for this synchronous deadline
+                // control; no background simulation ticks are manufactured.
+                server.getWorldData().overworldData().setGameTime(time+SanctuaryCombatPractice.MAX_TICKS);
+                SanctuaryCombatPractice.tick(new net.neoforged.neoforge.event.tick.ServerTickEvent.Post(()->true,server));
+                helper.assertTrue(expired.isRemoved()&&!SanctuaryCombatPractice.active(player)
+                    &&SanctuaryCombatPractice.report(player).orElseThrow().reason().equals("Time limit reached"),
+                    "The exact native world-clock deadline expires the lease without requiring a target to tick");
+            }finally{server.getWorldData().overworldData().setGameTime(time);}
+            helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.TARGET),"Disconnect fixture starts");
+            var interrupted=practiceTarget(level,area);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
+                new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(player));
+            helper.assertTrue(interrupted.isRemoved()&&!SanctuaryCombatPractice.active(player)
+                &&SanctuaryCombatPractice.report(player).isEmpty(),"Actual logout event retires the target and private transient report");
+        }finally{com.huntersandgates.endgame.SanctuaryFacilities.close(player);}
+    }
+    private static net.minecraft.world.entity.Mob practiceTarget(net.minecraft.server.level.ServerLevel level,
+            net.minecraft.world.phys.AABB area){
+        var found=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,area,
+            entity->entity.getPersistentData().getBoolean(SanctuaryCombatPractice.TARGET_TAG));
+        if(found.size()!=1)throw new AssertionError("Expected one physically admitted practice target, found "+found.size());
+        return found.getFirst();
     }
     private static Object field(Object owner,Class<?> type,String name)throws ReflectiveOperationException{
         var field=type.getDeclaredField(name);field.setAccessible(true);return field.get(owner);

@@ -40,6 +40,49 @@ REQUIRED = {
     "NativeSocietyWorkshopCityGameTests": (
         "assignedPublicCityWorkshopFurnishesRealNativePairOnlyOnce",
     ),
+    "NativeSocietyWorkshopSchedulerGameTests": (
+        "autonomousCityWorkshopCompletesPaidStockThroughRealNativeTicks",
+    ),
+    "NativeSocietyGatePreparationGameTests": (
+        "nativePreparedGateEntrySurvivesActualOverworldBiomePoll",
+        "invalidatedNativeEntryTokenCannotRetainPreparedDungeonState",
+    ),
+    "NativeLevelCapGameTests": (
+        "newNativeWorldRulesDefaultToUnlimitedPlayerLevels",
+        "explicitNativeLevelCapsSurviveCompressedSaveAndReload",
+    ),
+    "NativeSocietyExpandedWeaponGameTests": (
+        "nativeFighterUsesPaidWornBattleaxeWithoutReplacingItsCustody",
+        "nativeFighterUsesPaidWornXGradeBattleaxeWithoutRankGrant",
+        "nativeTankerUsesPaidWornBattleaxeWithoutReplacingItsCustody",
+        "nativeTankerUsesPaidWornXGradeBattleaxeWithoutRankGrant",
+        "paidExpandedMeleeOwnershipPreservesUnsupportedNativeLoadouts",
+    ),
+    "NativeSocietyExpandedMeleeGameTests": (
+        "nativeFighterUsesPaidWornPolearmThroughNativeMelee",
+        "nativeFighterUsesPaidWornHighPolearmWithoutRankGrant",
+        "nativeTankerUsesPaidWornPolearmThroughNativeMelee",
+        "nativeTankerUsesPaidWornHighPolearmWithoutRankGrant",
+        "nativeFighterUsesPaidWornKatanaThroughNativeMelee",
+        "nativeFighterUsesPaidWornHighKatanaWithoutRankGrant",
+        "nativeTankerUsesPaidWornKatanaThroughNativeMelee",
+        "nativeTankerUsesPaidWornHighKatanaWithoutRankGrant",
+        "nativeFighterUsesPaidWornMaceThroughNativeMelee",
+        "nativeFighterUsesPaidWornWarhammerWithoutRankGrant",
+        "nativeTankerUsesPaidWornMaceThroughNativeMelee",
+        "nativeTankerUsesPaidWornWarhammerWithoutRankGrant",
+    ),
+    "TournamentExpandedWeaponGameTests": (
+        "expandedBattleaxesKeepNativeDivisionCapsAndResources",
+        "expandedPolearmsKeepNativeDivisionCapsAndResources",
+        "expandedKatanasKeepNativeDivisionCapsAndResources",
+        "expandedBluntWeaponsKeepNativeDivisionCapsAndResources",
+        "paidExpandedMeleeReinforcementRetainsCapsAndExactCosts",
+        "expandedMeleeRejectsUnreviewedEnhancementsAndSpecialFamilies",
+    ),
+    "NativeSocietyExceptionalObjectiveGameTests": (
+        "exceptionalIndividualPursuesObservedThreatThroughRealNativeCombatAndReload",
+    ),
     "UniqueAegisGameTests": ("worldUniqueAegisHasOneIdentityAndGuardedPaidTokenTransitions",),
 }
 

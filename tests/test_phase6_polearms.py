@@ -13,8 +13,8 @@ class PolearmTests(unittest.TestCase):
         self.assertEqual(spec["items"],[i["id"] for i in entries])
         self.assertEqual(spec["reach_bonus"],1.0)
         self.assertFalse(spec["epic_fight_verified"])
-        self.assertFalse(spec["npc_weapon_selection_enabled"])
-        self.assertFalse(spec["tournament_enabled"])
+        self.assertTrue(spec["npc_weapon_selection_enabled"])
+        self.assertTrue(spec["tournament_enabled"])
         caps=DATA/"capabilities/weapons"
         for family,preset in ((spec,"epicfight:spear"),(catalog["battleaxe_contract"],"epicfight:axe")):
             self.assertEqual(family["epic_fight_preset"],preset)

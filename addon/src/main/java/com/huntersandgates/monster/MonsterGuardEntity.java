@@ -32,6 +32,7 @@ public final class MonsterGuardEntity extends Monster {
     private MonsterPresences.Lease lease;
     private BlockPos homeAnchor;
     private EliteTactics.Posture elitePosture=EliteTactics.Posture.DEFEND;
+    private boolean personalRecovery;
     private boolean terrainSafe = true;
     private long lastAbility = Long.MIN_VALUE / 2;
     public MonsterGuardEntity(EntityType<? extends Monster> type, Level level) { super(type, level); }
@@ -86,6 +87,7 @@ public final class MonsterGuardEntity extends Monster {
             role()==MonsterPresences.Role.SCOUT?28:20);
     }
     public EliteTactics.Posture elitePosture(){return elitePosture;}
+    void personalRecovery(boolean active){personalRecovery=active;}
     void elitePosture(EliteTactics.Posture next){
         if(role()!=MonsterPresences.Role.EXCEPTIONAL||next==null||elitePosture==next)return;
         elitePosture=next;
@@ -111,6 +113,7 @@ public final class MonsterGuardEntity extends Monster {
     }
     public boolean retreating() {
         if (level().isClientSide) return entityData.get(RETREAT);
+        if(role()==MonsterPresences.Role.EXCEPTIONAL&&personalRecovery)return true;
         double threshold = switch (role()) { case SCOUT -> .45; case DEFENDER -> .20; case STRIKER -> .30; case EXCEPTIONAL -> elitePosture.retreatBelow; };
         return getHealth() < getMaxHealth()*threshold;
     }
@@ -145,6 +148,15 @@ public final class MonsterGuardEntity extends Monster {
         goalSelector.addGoal(5,new WaterAvoidingRandomStrollGoal(this,.8));
         goalSelector.addGoal(6,new LookAtPlayerGoal(this,Player.class,8));
         goalSelector.addGoal(7,new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1,new Goal(){
+            private LivingEntity chosen;
+            {setFlags(java.util.EnumSet.of(Goal.Flag.TARGET));}
+            @Override public boolean canUse(){chosen=retreating()?null:EliteObjectiveRuntime.target(MonsterGuardEntity.this);return chosen!=null;}
+            @Override public boolean canContinueToUse(){return !retreating()&&chosen!=null&&chosen==EliteObjectiveRuntime.target(MonsterGuardEntity.this);}
+            @Override public void start(){setTarget(chosen);}
+            @Override public void tick(){if(getTarget()!=chosen)setTarget(chosen);}
+            @Override public void stop(){if(getTarget()==chosen)setTarget(null);chosen=null;}
+        });
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<Player>(this,Player.class,true) {
             @Override public boolean canUse() { return !retreating() && super.canUse() && withinHome(target); }
             @Override public boolean canContinueToUse() { return !retreating() && withinHome(getTarget()) && super.canContinueToUse(); }
@@ -163,13 +175,20 @@ public final class MonsterGuardEntity extends Monster {
     private boolean withinHome(LivingEntity target) { return target != null && (!hasRestriction() || isWithinRestriction(target.blockPosition())); }
     @Override public boolean doHurtTarget(Entity target) {
         if (retreating()) return false;
+        double before=target instanceof LivingEntity living?living.getHealth()+living.getAbsorptionAmount():0;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity living) {
+            EliteObjectiveRuntime.hit(this,living,before);
             if (species()==MonsterSocietyState.Species.FUNGAL) living.addEffect(new MobEffectInstance(MobEffects.POISON,60,0),this);
             if (species()==MonsterSocietyState.Species.UNDEAD) living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,0),this);
             if (role()==MonsterPresences.Role.EXCEPTIONAL) living.knockback(.5F,getX()-living.getX(),getZ()-living.getZ());
         }
         return hit;
+    }
+    @Override public boolean killedEntity(ServerLevel level,LivingEntity victim){
+        boolean accepted=super.killedEntity(level,victim);
+        EliteObjectiveRuntime.killed(this,level,victim);
+        return accepted;
     }
     @Override public void tick() {
         if (!level().isClientSide && lease == null) { discard(); return; }

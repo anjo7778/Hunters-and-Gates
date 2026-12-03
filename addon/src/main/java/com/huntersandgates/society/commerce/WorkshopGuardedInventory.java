@@ -1,5 +1,7 @@
 package com.huntersandgates.society.commerce;
 
+import com.huntersandgates.society.SocietyServices;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -10,7 +12,8 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 /** Dynamic protection of native inventory handles, including cached handles
  * obtained before a saved reservation exists. Simulations do not move stock.
- * No privileged write path is exposed in this pre-transfer checkpoint. */
+ * No generic bypass or raw handler is exposed. A package-private insertion
+ * is restricted to a persisted intent, exact native block and exact slot. */
 public class WorkshopGuardedInventory implements IItemHandler {
     private static final ResourceLocation ANVIL=ResourceLocation.parse("slrforge:mana_anvil");
     private static final ResourceLocation PYLON=ResourceLocation.parse("slrforge:mana_pylon");
@@ -46,6 +49,22 @@ public class WorkshopGuardedInventory implements IItemHandler {
         @Override public void setStackInSlot(int slot,ItemStack stack){
             if(((WorkshopGuardedInventory)this).mayWrite())original.setStackInSlot(slot,stack);
         }
+    }
+    /** Called once per intended occupied slot by the unscheduled transfer
+     * transaction. No arbitrary set, extraction, or Pylon writes. */
+    boolean insertReserved(CommerceState state,WorkshopReservations.Job job,int slot,ItemStack stack){
+        if(!live()||!(owner.getLevel() instanceof ServerLevel level)||stack.isEmpty()
+                ||!owner.getBlockPos().equals(job.station())||!ANVIL.equals(BuiltInRegistries.BLOCK.getKey(owner.getBlockState().getBlock()))
+                ||!WorkshopMachineCustody.marked(owner,job.id())||!WorkshopMachineCustody.marked(level,job)
+                ||!WorkshopReservations.currentOriginals(state,job))return false;
+        var services=SocietyServices.state(level.getServer());
+        var transfer=state.workshopTransfers.get(job.id());
+        if(services==null||services.commerce()!=state||transfer==null||transfer.phase()!=WorkshopTransfers.Phase.INTENT
+                ||slot<0||slot>=delegate.getSlots()||!delegate.getStackInSlot(slot).isEmpty())return false;
+        CompoundTag intended=transfer.insertion(slot);
+        if(intended.isEmpty()||!ItemStack.matches(ItemStack.parseOptional(level.registryAccess(),intended),stack)
+                ||!delegate.insertItem(slot,stack.copy(),true).isEmpty())return false;
+        return delegate.insertItem(slot,stack.copy(),false).isEmpty()&&ItemStack.matches(delegate.getStackInSlot(slot),stack);
     }
     @Override public int getSlots(){return delegate.getSlots();}
     @Override public ItemStack getStackInSlot(int slot){

@@ -19,13 +19,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Native collision-shape planning checks, not paid-cast or forced-movement acceptance. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansJudgmentEnvironmentGameTests {
+    // Native GameTest structures start near minimum build height. Keep the
+    // complete downward search inside known terrain before testing real floors.
+    private static final int SUBJECT_Y = 18;
     private SansJudgmentEnvironmentGameTests() {}
 
     private static Husk target(GameTestHelper h) {
         // This read-only geometry subject is never added to the world or given a combat source.
         var target = new Husk(EntityType.HUSK, h.getLevel());
-        var at = h.absolutePos(new BlockPos(16, 6, 16));
+        var at = h.absolutePos(new BlockPos(16, SUBJECT_Y, 16));
         target.setPos(at.getX() + .5, at.getY(), at.getZ() + .5);
+        h.assertTrue(target.getBoundingBox().minY - SansJudgmentTimeline.SURFACE_RANGE >= h.getLevel().getMinBuildHeight() + 1
+                        && target.getBoundingBox().maxY + SansJudgmentTimeline.SURFACE_RANGE <= h.getLevel().getMaxBuildHeight() - 1,
+                "Known-surface fixtures keep the full twelve-block search and shape neighbors within native build height");
         return target;
     }
     private static SansJudgmentTimeline.Plane plane(Husk target) {
@@ -33,7 +39,7 @@ public final class SansJudgmentEnvironmentGameTests {
         return new SansJudgmentTimeline.Plane(new SansJudgmentTimeline.Point(at.x, at.y, at.z), 0);
     }
     private static void clearCross(GameTestHelper h) {
-        for (int x = 2; x <= 30; x++) for (int y = 2; y <= 24; y++) for (int z = 16; z <= 17; z++)
+        for (int x = 2; x <= 30; x++) for (int y = SUBJECT_Y - 12; y <= SUBJECT_Y + 14; y++) for (int z = 16; z <= 17; z++)
             h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
     }
     private static SansJudgmentEnvironment.Plan plan(GameTestHelper h, Husk target, Direction direction) {
@@ -50,20 +56,20 @@ public final class SansJudgmentEnvironmentGameTests {
         var open = plan(h, target, Direction.RIGHT);
         h.assertTrue(!open.surfaceHit() && Math.abs(open.delta().length() - 8) < 1e-9,
                 "A wholly known clear twelve-block search selects the eight-block floating formation");
-        h.setBlock(new BlockPos(21, 6, 16), Blocks.STONE);
-        h.setBlock(new BlockPos(21, 7, 16), Blocks.STONE);
+        h.setBlock(new BlockPos(21, SUBJECT_Y, 16), Blocks.STONE);
+        h.setBlock(new BlockPos(21, SUBJECT_Y + 1, 16), Blocks.STONE);
         var wall = plan(h, target, Direction.RIGHT);
-        double wallX = h.absolutePos(new BlockPos(21, 6, 16)).getX();
+        double wallX = h.absolutePos(new BlockPos(21, SUBJECT_Y, 16)).getX();
         h.assertTrue(wall.surfaceHit() && Math.abs(wall.destinationBody().maxX - (wallX - .02)) < .001,
                 "The entire native body stops just before the actual wall face");
-        h.setBlock(new BlockPos(16, 12, 16), Blocks.STONE);
+        h.setBlock(new BlockPos(16, SUBJECT_Y + 6, 16), Blocks.STONE);
         var ceiling = plan(h, target, Direction.UP);
-        double ceilingY = h.absolutePos(new BlockPos(16, 12, 16)).getY();
+        double ceilingY = h.absolutePos(new BlockPos(16, SUBJECT_Y + 6, 16)).getY();
         h.assertTrue(ceiling.surfaceHit() && Math.abs(ceiling.destinationBody().maxY - (ceilingY - .02)) < .001,
                 "Ceiling clearance includes the victim's actual height");
-        h.setBlock(new BlockPos(16, 4, 16), Blocks.STONE_SLAB);
+        h.setBlock(new BlockPos(16, SUBJECT_Y - 2, 16), Blocks.STONE_SLAB);
         var floor = plan(h, target, Direction.DOWN);
-        double slabTop = h.absolutePos(new BlockPos(16, 4, 16)).getY() + .5;
+        double slabTop = h.absolutePos(new BlockPos(16, SUBJECT_Y - 2, 16)).getY() + .5;
         h.assertTrue(floor.surfaceHit() && Math.abs(floor.destinationBody().minY - (slabTop + .02)) < .001,
                 "The native half-slab collision shape determines floor contact, not a full block assumption");
         h.assertTrue(target.position().equals(start), "Surface planning does not move the victim");
@@ -78,7 +84,7 @@ public final class SansJudgmentEnvironmentGameTests {
         var frozen = plane(target);
         var original = plan(h, target, Direction.RIGHT);
         // This low side corner misses the eye ray but overlaps the actual victim body.
-        h.setBlock(new BlockPos(21, 6, 17), Blocks.STONE);
+        h.setBlock(new BlockPos(21, SUBJECT_Y, 17), Blocks.STONE);
         Vec3 eye = target.getEyePosition(), end = eye.add(12, 0, 0);
         h.assertTrue(PowerCombat.blockedEnd(h.getLevel(), target, eye, end).distanceToSqr(end) < 1e-9,
                 "The fixture's low side obstruction genuinely misses the center eye ray");

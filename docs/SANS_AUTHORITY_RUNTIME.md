@@ -7,9 +7,10 @@ combat outcomes. SLR 1.3.3 does not supply a built-in God qualification API.
 The separately earned God quest is the user-approved solution to that missing
 prerequisite. The native rank display and job identity are not rewritten.
 
-This source change does not update `pack.lock.json`, publish a release or activate
-an installed profile. The separate Wukong/Osteoforge release work remains on its
-own integration branch.
+This follow-up does not update `pack.lock.json`, publish a release or activate
+an installed profile. The base Sans/Wukong/Osteoforge work is separately released
+as 0.6.0-alpha.1. This earned Authority/God extension retains its own review,
+release and installed-pack activation.
 
 ## Earned route
 

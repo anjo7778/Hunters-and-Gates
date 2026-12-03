@@ -58,7 +58,7 @@ public final class SansJudgmentMotionGameTests {
         final SansGasterController source;final FamilyExecution execution;
         final Consumer<EntityTickEvent.Post> observer;
         final Consumer<LivingFallEvent> fallObserver;
-        FamilyExecution.TargetMotion motion;int samples;boolean closed,waitingLanding;Vec3 previous;float rawFall;
+        FamilyExecution.TargetMotion motion;int samples;boolean closed,waitingLanding,completed;Vec3 previous;float rawFall;Throwable failure;
         Fixture(GameTestHelper h,Case test){
             this.h=h;this.test=test;f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);
             Husk created=null;SansGasterController admitted=null;
@@ -101,7 +101,17 @@ public final class SansJudgmentMotionGameTests {
         void start(){
             NeoForge.EVENT_BUS.addListener(EntityTickEvent.Post.class,observer);
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGH,false,LivingFallEvent.class,fallObserver);
-            h.onEachTick(()->{if(!closed)guard(()->{f.player.doTick();if(waitingLanding)landed();});});
+            h.onEachTick(()->{
+                // GameTestInfo dispatches completion listeners only when its
+                // own tick observes the transition to done. EntityTickEvent
+                // therefore records outcomes; it never completes the test.
+                if(completed){
+                    if(failure instanceof RuntimeException error)throw error;
+                    if(failure!=null)throw new IllegalStateException("Native motion observation failed: "+failure,failure);
+                    h.succeed();return;
+                }
+                if(!closed)guard(()->{f.player.doTick();if(waitingLanding)landed();});
+            });
         }
         void observe(){
             int age=source.controllerAge();if(age<2)return;
@@ -179,9 +189,14 @@ public final class SansJudgmentMotionGameTests {
         void finish(){
             h.assertTrue(HunterMana.current(f.player)==paid&&AbilityCooldowns.isOnCooldown(f.player,"huntersgates",ID),
                     "Movement never charges again, refunds the source, or clears its original cooldown");
-            close();h.succeed();
+            close();completed=true;
         }
-        void guard(Runnable work){try{work.run();}catch(RuntimeException|Error failure){close();throw failure;}}
+        void guard(Runnable work){
+            try{work.run();}catch(RuntimeException|Error error){
+                failure=error;completed=true;
+                try{close();}catch(RuntimeException|Error cleanup){error.addSuppressed(cleanup);}
+            }
+        }
         @Override public void close(){
             if(closed)return;closed=true;NeoForge.EVENT_BUS.unregister(observer);NeoForge.EVENT_BUS.unregister(fallObserver);source.discard();target.discard();
             PowerCombat.clear(f.player);SansAuthorityQualificationFixture.releaseNativeClaim(f.player);f.close();

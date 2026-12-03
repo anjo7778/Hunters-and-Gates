@@ -1,0 +1,119 @@
+{
+  "source_commit": "b601fceaacb1c6168fbfa9bc62d322fa32e22d45",
+  "original_failure_source_commit": "79e2c76c5190018095b67c4af73cfee2d119d2cd",
+  "original_failure_reproduced": false,
+  "original_failure_sequence": "Unknown: the original assertion message omitted elapsed/output-count/position values. Two fresh diagnostic runs retaining that predicate both passed.",
+  "scope": "Test-only assertion placement and observations. Production is unchanged; optional-MTR guard is the separate earlier commit 949438f07cf891d3532ed65d1a7f53a86d59b888.",
+  "unchanged_requirements": {
+    "minimum_elapsed_ticks": 40,
+    "distance_squared_greater_than": 4,
+    "maximum_step_squared": 4,
+    "total_tick_deadline": 950,
+    "continuous_original_entity_identity": true
+  },
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java": "486ec7fc3525068a9dcd7118fcc90a75bb18b1f55297ee01248857b206b75e38",
+    "addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java": "09bd6f36b424726d349492c09882e2cdb44954dd067a241d2b82b0235eb10966"
+  },
+  "validation": {
+    "ordinary": {
+      "cases": 1,
+      "failures": 0,
+      "timestamp": "2026-12-03T08:29:19.751927826Z",
+      "seconds": "4.185",
+      "runtime": {
+        "fullPackRuntime": true,
+        "cityRuntime": false,
+        "transportRuntime": false
+      },
+      "world_preparation": "Removed only the actual disposable build/gametest-world/world save before this run",
+      "observations": [
+        {
+          "elapsed": 211,
+          "worldTick": 306,
+          "bodyTicks": 211,
+          "outputs": 1,
+          "previousOutputs": 0,
+          "replayTicks": 0,
+          "distanceSq": 8.080334254956771,
+          "position": "(-4075.657407124656, 100.0, -4063.5)"
+        },
+        {
+          "elapsed": 360,
+          "worldTick": 455,
+          "bodyTicks": 360,
+          "outputs": 2,
+          "previousOutputs": 1,
+          "replayTicks": 0,
+          "distanceSq": 8.080334254956771,
+          "position": "(-4075.657407124656, 100.0, -4063.5)"
+        },
+        {
+          "elapsed": 500,
+          "worldTick": 595,
+          "bodyTicks": 500,
+          "outputs": 3,
+          "previousOutputs": 2,
+          "replayTicks": 0,
+          "distanceSq": 8.080334254956771,
+          "position": "(-4075.657407124656, 100.0, -4063.5)"
+        }
+      ]
+    },
+    "modern": {
+      "cases": 1,
+      "failures": 0,
+      "timestamp": "2026-12-03T08:30:26.948093748Z",
+      "seconds": "3.803",
+      "runtime": {
+        "fullPackRuntime": true,
+        "cityRuntime": true,
+        "transportRuntime": true
+      },
+      "world_preparation": "Removed only the actual disposable build/gametest-world/world save before this run",
+      "observations": [
+        {
+          "elapsed": 211,
+          "worldTick": 318,
+          "bodyTicks": 211,
+          "outputs": 1,
+          "previousOutputs": 0,
+          "replayTicks": 0,
+          "distanceSq": 8.080334254956771,
+          "position": "(-4075.657407124656, 100.0, -4063.5)"
+        },
+        {
+          "elapsed": 360,
+          "worldTick": 467,
+          "bodyTicks": 360,
+          "outputs": 2,
+          "previousOutputs": 1,
+          "replayTicks": 0,
+          "distanceSq": 8.080334254956771,
+          "position": "(-4075.657407124656, 100.0, -4063.5)"
+        },
+        {
+          "elapsed": 500,
+          "worldTick": 607,
+          "bodyTicks": 500,
+          "outputs": 3,
+          "previousOutputs": 2,
+          "replayTicks": 0,
+          "distanceSq": 8.080334254956771,
+          "position": "(-4075.657407124656, 100.0, -4063.5)"
+        }
+      ]
+    }
+  },
+  "command": "./gradlew --no-daemon --offline --init-script /tmp/phase7-forestry-heap.gradle -Dorg.gradle.jvmargs=-Xmx512m -PfullPackRuntime=true -PcityRuntime=<false ordinary / true modern> -PtransportRuntime=<false ordinary / true modern> -PgameTestFilter=originalCollectorWalksChopsAndListsFiniteOriginalOak runGameTestServer",
+  "evidence_sha256": {
+    "modern.log.gz": "ef855146ff9529f09c58827b8ff4443671231564b3420885dd5593799553e63b",
+    "modern.xml": "bd8d4fc315f995f9ddadc070bea2a5b4e64f758ecf6d2650cf5719b049446dc2",
+    "old-assertion-diagnostic-1.log.gz": "969a55831516dfa9648cc2d06bc4d596f867a3aed52fce2b323fe08b34f0b245",
+    "old-assertion-diagnostic-2.log.gz": "316442b228f0558fd4ece8631d8885b55f7214b9c2e9ec43b71b0d241420cde4",
+    "ordinary.log.gz": "4320b15129877d7ee2d625ae2ce636b834cb36722eab9bf8bfd6343a8526efcf",
+    "ordinary.xml": "b97639be1466e441f80e4515458805e3f1c53384178b251758c0077597b7c250",
+    "original-fresh-suite-failure.log.gz": "8829743017d6b7f9f50a7a167f795a23fd7148f42f1abbb5e95a7d9696a37520",
+    "original-fresh-suite-failure.xml": "62911afbf87b8176718ecaf13e8c12304e9557d753769bb28ffb250cff6c14b7"
+  }
+}

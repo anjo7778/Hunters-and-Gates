@@ -85,6 +85,7 @@ public final class NativeSocietyTimberGameTests {
             HunterEntity[] actor={null};SocietyHunterProfile[] worker={null};TimberState.Job[] permission={null};
             UUID[] axeId={null};
             int[] ticks={0},elapsed={0},replayTicks={0};Vec3[] last={null};boolean[] reloaded={false};
+            int[] previousOutputs={0};
             boolean[] interrupted={false},interruptionObserved={false};
             boolean[] wasWorking={false};String[] firstStop={"none"};
             cleanup.add(()->{if(actor[0]!=null)TimberService.stop(actor[0]);if(worker[0]!=null){HunterPresenceManager.clearProfile(server,worker[0]);data.allHunterProfiles().remove(worker[0]);}TimberService.stopped(server);});
@@ -184,8 +185,16 @@ public final class NativeSocietyTimberGameTests {
                                 "The next ordinary native entity tick cancels interrupted work without output or source removal");
                     }
                     if(!harvested.isEmpty()){
-                        helper.assertTrue(elapsed[0]>=40&&body.position().distanceToSqr(Vec3.atBottomCenterOf(origin))>4,
-                                "The original collector actually walks and spends native chopping time before output");
+                        // Observe movement at each new output. Ordinary native
+                        // idle AI resumes between chops and after the job ends.
+                        if(harvested.size()>previousOutputs[0]){
+                            String observation="elapsed="+elapsed[0]+" worldTick="+level.getGameTime()+" bodyTicks="+body.tickCount
+                                    +" outputs="+harvested.size()+" previousOutputs="+previousOutputs[0]+" replayTicks="+replayTicks[0]
+                                    +" position="+body.position()+" distanceSq="+body.position().distanceToSqr(Vec3.atBottomCenterOf(origin));
+                            com.mojang.logging.LogUtils.getLogger().info("HG_TIMBER_OUTPUT_OBSERVATION {}",observation);
+                            helper.assertTrue(elapsed[0]>=40&&body.position().distanceToSqr(Vec3.atBottomCenterOf(origin))>4,
+                                    "The original collector actually walks and spends native chopping time before output; "+observation);
+                        }
                         helper.assertTrue(harvested.stream().allMatch(l->l.status==LotStatus.FIXED_PRICE&&l.stockCountry==0
                                 &&ItemStack.matches(ItemStack.parseOptional(server.registryAccess(),l.stack),new ItemStack(Items.OAK_LOG))),
                                 "Only exact native original oak outputs become ordinary local supplier offers");
@@ -199,6 +208,7 @@ public final class NativeSocietyTimberGameTests {
                                     "The actual native save envelope retains original-cell retirement and exact output together");reloaded[0]=true;
                         }
                     }
+                    previousOutputs[0]=harvested.size();
                     if(harvested.size()!=3)return;
                     var originalAxe=ItemStack.parseOptional(server.registryAccess(),state.lot(axeId[0]).stack);
                     helper.assertTrue(interruptionObserved[0]&&!permission[0].active()&&state.timber().forWorker(p.hunterId)==null

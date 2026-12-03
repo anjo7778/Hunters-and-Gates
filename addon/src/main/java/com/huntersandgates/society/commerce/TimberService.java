@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.EventHooks;
 import net.solocraft.entity.HunterEntity;
 import static com.huntersandgates.society.commerce.CommerceState.*;
@@ -131,8 +132,11 @@ public final class TimberService {
         if(roads==null&&com.huntersandgates.transport.RoadNetworkServer.planFor(level).isPresent())return false;
         if(roads!=null)for(int x=p.getX()-3;x<=p.getX()+3;x++)for(int z=p.getZ()-3;z<=p.getZ()+3;z++)
             if(roads.surface(x,z).isPresent())return false;
-        return !com.huntersandgates.transport.service.RailInfrastructureServer.reservesChunk(level,p.getX()>>4,p.getZ()>>4)
-                &&!com.huntersandgates.citylife.NativeCampProtection.protectedProperty(level,p);
+        // Resolve the rail owner only when its optional native runtime exists.
+        // Facility and road protections above apply in every runtime profile.
+        if(ModList.get().isLoaded("mtr")
+                &&com.huntersandgates.transport.service.RailInfrastructureServer.reservesChunk(level,p.getX()>>4,p.getZ()>>4))return false;
+        return !com.huntersandgates.citylife.NativeCampProtection.protectedProperty(level,p);
     }
     private static boolean safeCell(ServerLevel level,BlockPos p){
         return loaded(level,p,1)&&level.getWorldBorder().isWithinBounds(p)

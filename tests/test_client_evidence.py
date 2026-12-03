@@ -248,6 +248,12 @@ class ClientEvidenceTests(unittest.TestCase):
                 "damage": 87, "comparison_damage": 31, "reserve": 1_000_000_000, "comparison_reserve": 999_999_999,
                 "side_by_side": comparing, "gui_width": 960 if name.endswith("_wide") else 480,
                 "gui_height": 540 if name.endswith("_wide") else 270})
+        self.result["checks"] += ["open actual personal academy qualification", "verify no unearned certificates",
+            "personal course reader leaves enrollment and certificates unchanged"]
+        for name, certificates in client.PLAYER_ACADEMY_FRAMES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_player_academy", "construct_kind": -2,
+                "ready": True, "certificates": certificates, "certificate_count": 0, "enrolled": False,
+                "progress": 0, "required": 1, "can_exam": False, "snapshot_day": 5})
         for name, (kind, actions) in client.SERVICE_RECORD_FRAMES.items():
             quote = kind == "QUOTE"
             self.result["screenshots"][name].update({"screen": "huntersgates_service_record", "construct_kind": -2,
@@ -479,6 +485,16 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
             client.verify(self.evidence, "abc123")
+
+    def test_personal_academy_does_not_invent_exam_credit(self):
+        good = deepcopy(self.result)
+        for name, key, bad in (("society_player_course", "can_exam", True),
+                ("society_player_course", "progress", 1), ("society_player_certificates", "certificate_count", 1),
+                ("society_player_certificates", "certificates", False)):
+            self.result = deepcopy(good); self.result["screenshots"][name][key] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "personal academy"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
 
     def test_service_details_require_exact_native_record_and_conservation(self):
         good = deepcopy(self.result)

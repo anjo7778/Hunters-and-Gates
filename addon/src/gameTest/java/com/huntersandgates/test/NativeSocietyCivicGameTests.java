@@ -271,20 +271,38 @@ public final class NativeSocietyCivicGameTests {
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void personalAcademyCoursesRequireActualNewNativeClearsAndRetainCertificates(GameTestHelper helper) throws Exception{
-        try(Fixture f=new Fixture(helper);var student=TestHunters.awakened(helper);var stranger=TestHunters.unawakened(helper)){
+        try(Fixture f=new Fixture(helper,true);var student=TestHunters.awakened(helper);var stranger=TestHunters.unawakened(helper)){
             student.state().HunterRank=student.state().prevRank=student.state().rankingnum=1;
             student.state().ranking=net.solocraft.util.HunterEvaluationRules.rankName(1);
             var city=f.countries.country(0).cities().getFirst();
             student.player.setPos(city.x()+.5,80,city.z()+.5);
-            f.enrollPlayer(student);CivicService.registerPlayer(student.player);
+            f.enrollPlayer(student);
+            String registrationReceipt=CivicService.registerPlayer(student.player);
+            var registration=f.state.registration(student.player.getUUID());
+            var citizen=f.countries.citizen(student.player.getUUID());
+            helper.assertTrue(registration!=null&&registration.status()==CivicState.LicenseStatus.ACTIVE
+                    &&registration.player()&&!registration.concealed()&&registration.country()==0,
+                    "Native student registration must be active, disclosed and local: "+registrationReceipt+" / "+registration);
+            helper.assertTrue(citizen!=null&&citizen.active()&&citizen.residence()==0
+                    &&f.countries.countryAt(student.player.getX(),student.player.getZ())==0
+                    &&student.player.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)
+                    &&student.player.isAlive()&&!student.player.isRemoved()&&!student.player.isSpectator(),
+                    "Native student's active residence and physical country must both be 0: "+citizen
+                            +" at "+student.player.position());
             var teacher=f.hunter("Available academy examiner",100,false);
-            teacher.level=90;teacher.status=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE;
+            teacher.level=90;teacher.injuryDaysRemaining=0;teacher.status=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE;
             teacher.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
             helper.assertTrue(LifeService.changeCareer(f.server,teacher.hunterId,LifeState.Career.INSTRUCTOR),"Native examiner becomes a real instructor");
             var services=SocietyServices.state(f.server);services.life().registerInstructor(teacher.hunterId);
+            helper.assertTrue(LifeService.hasAvailablePlayerInstructor(f.server,0),
+                    "Actual local instructor must be registered and available: life="+services.life().person(teacher.hunterId).career()
+                            +" region="+services.life().person(teacher.hunterId).country()
+                            +" citizenship="+f.countries.citizen(teacher.hunterId)
+                            +" registration="+f.state.registration(teacher.hunterId)
+                            +" native availability="+teacher.isAvailable());
             var svc=com.huntersandgates.society.life.PlayerAcademyService.view(student.player,services);
             helper.assertTrue(svc.canEnroll()&&!svc.card().enrolled()&&svc.card().certificates().isEmpty(),
-                    "Actual awake registered local player receives a genuine first practical course");
+                    "Actual awake registered local player receives a genuine first practical course: "+svc.notice()+" / "+svc.card());
             // Earlier achievements cannot be reused in the course.
             RankerCareerManager.recordGateClear(student.player,UUID.randomUUID(),1,false,true);
             for(var course:com.huntersandgates.society.life.PlayerAcademyProgress.Course.values()){
@@ -387,8 +405,20 @@ public final class NativeSocietyCivicGameTests {
         final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
         final SocietyServicesState prior;final Tag quarantine;final CivicState state;final CountryState countries;final long cycle;
         final List<SocietyHunterProfile> profiles=new ArrayList<>();final List<HunterEntity> bodies=new ArrayList<>();
-        Fixture(GameTestHelper helper) {
+        final java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData> countryCache;
+        final com.huntersandgates.country.CountrySavedData priorCountry;
+        Fixture(GameTestHelper helper){this(helper,false);}
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean isolateCountries) {
             this.helper=helper;server=helper.getLevel().getServer();data=HunterSocietySavedData.get(server.overworld());
+            if(isolateCountries){
+                priorCountry=CountryServer.data(server);
+                try{
+                    var field=CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+                    countryCache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+                }catch(ReflectiveOperationException failure){throw new AssertionError("Pinned country fixture seam changed",failure);}
+                countryCache.put(server,new com.huntersandgates.country.CountrySavedData(new CountryState(56,
+                        new com.huntersandgates.country.CountryConfig(2,4096,1))));
+            }else{countryCache=null;priorCountry=null;}
             carrier=(SocietyServicesCarrier)(Object)data;prior=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();
             carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(server).civic();countries=CountryServer.data(server).state();cycle=Math.max(0,data.getSimulationCycle());
@@ -411,6 +441,10 @@ public final class NativeSocietyCivicGameTests {
             HunterPresenceManager.syncIdentity(profile,body,helper.getLevel().getGameTime());helper.getLevel().addFreshEntity(body);profile.presenceEntityId=body.getUUID();bodies.add(body);return body;
         }
         void advance(long nextCycle){state.beginCycle(nextCycle,profiles.stream().map(p -> p.hunterId).toList());CivicService.advance(server,data,state,nextCycle,64);}
-        @Override public void close(){for(var body:bodies)body.discard();for(var p:profiles)data.allHunterProfiles().remove(p);carrier.hg$setServices(prior);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+        @Override public void close(){
+            try{for(var body:bodies)body.discard();for(var p:profiles)data.allHunterProfiles().remove(p);
+                carrier.hg$setServices(prior);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();
+            }finally{if(countryCache!=null)countryCache.put(server,priorCountry);}
+        }
     }
 }

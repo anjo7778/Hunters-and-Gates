@@ -81,7 +81,9 @@ public final class SocietyPortal {
         if (scope != null) all = scope.project(request.page(), all);
         String filter = FILTERS.getOrDefault(viewer, Map.of()).getOrDefault(request.page(), "");
         if (!filter.isBlank()) {
-            all = all.stream().filter(row -> row.actions().stream().anyMatch(a -> a.verb().equals("accept_offer"))
+            if(request.page()==Page.MARKET&&com.huntersandgates.society.commerce.MarketListingDetails.structured(filter))
+                all=all.stream().filter(row->com.huntersandgates.society.commerce.MarketListingDetails.matches(row,filter)).toList();
+            else all = all.stream().filter(row -> row.actions().stream().anyMatch(a -> a.verb().equals("accept_offer"))
                     || (row.title() + " " + String.join(" ", row.lines())).toLowerCase(Locale.ROOT).contains(filter)).toList();
             if (status.equals("loaded")) message = "Filtered by “" + filter + "”. Clear the input and choose Filter to show all records.";
         }
@@ -484,7 +486,8 @@ public final class SocietyPortal {
         var commerce = CommerceService.snapshot(viewer, data, state.commerce());
         if (page == Page.MARKET) {
             result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " gold ready to collect",
-                    "Auction bids and fixed-price items use the same original warehouse escrow."), commerce.pendingProceeds() > 0
+                    "Auction bids and fixed-price items use the same original warehouse escrow.",
+                    "Filter with grade:S, rarity:RARE or type:WEAPON. Clear the filter to show all listings."), commerce.pendingProceeds() > 0
                     ? List.of(action("proceeds_claim", "Collect gold", "Collect your settled sales and outbid refunds.")) : List.of()));
             var held=viewer.getMainHandItem();
             if(viewer.isAlive()&&!viewer.isRemoved()&&!viewer.isSpectator()&&CommerceService.listingEligible(held,true))
@@ -501,15 +504,15 @@ public final class SocietyPortal {
                     if(auction.ownSeller())actions.add(action("fixed_price_cancel","Cancel listing",
                         "Enter the displayed total "+quoted+" gold to confirm cancellation. Claim your original item from the warehouse."));
                     result.add(row(auction.id().toString(),auction.title(),
-                        List.of("Fixed price · "+quoted+" gold total",
+                        com.huntersandgates.society.commerce.MarketListingDetails.append(List.of("Fixed price · "+quoted+" gold total",
                             "Closes on society day "+auction.endsCycle()+(auction.ownSeller()?" · your listing":""),
-                            "Enter the exact displayed price to confirm. Collect purchased equipment from your warehouse."),actions));
+                            "Enter the exact displayed price to confirm. Collect purchased equipment from your warehouse."),auction.details()),actions));
                     continue;
                 }
                 if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a gold amount. The bid is funded from your native wallet."));
                 if (auction.ownSeller() && auction.currentBid() == 0) actions.add(action("auction_cancel", "Cancel auction", "Unbid lots can be withdrawn and claimed."));
-                result.add(row(auction.id().toString(), auction.title(), List.of("Reserve " + auction.reserve() + " gold · funded bid " + auction.currentBid(),
-                        "Closes on society day " + auction.endsCycle() + (auction.ownSeller() ? " · your auction" : "")), actions));
+                result.add(row(auction.id().toString(), auction.title(), com.huntersandgates.society.commerce.MarketListingDetails.append(List.of("Reserve " + auction.reserve() + " gold · funded bid " + auction.currentBid(),
+                        "Closes on society day " + auction.endsCycle() + (auction.ownSeller() ? " · your auction" : "")),auction.details()), actions));
             }
             for (var lot : commerce.lots()) if (lot.mayClaim()) result.add(row(lot.id().toString(), "Warehouse · " + lot.title(),
                     List.of("Your item is ready to collect with its saved components."), List.of(action("lot_claim", "Collect item", "Keep one inventory slot empty."))));

@@ -134,6 +134,8 @@ public final class LifeState {
     private final Map<UUID, Person> people = new LinkedHashMap<>();
     private final Map<String, Relationship> relationships = new LinkedHashMap<>();
     private final Map<Integer, Academy> academies = new LinkedHashMap<>();
+    // Academic enrolment and certificates live in the existing native life checkpoint.
+    private final Map<UUID, PlayerAcademyProgress.Profile> playerAcademies = new LinkedHashMap<>();
     private final Map<UUID, Integer> relationshipCounts = new HashMap<>();
     private final Map<UUID, Integer> pupilCounts = new HashMap<>();
     private final Map<String, LinkedHashSet<UUID>> instructorsByRegion = new HashMap<>();
@@ -161,7 +163,8 @@ public final class LifeState {
         long schools = (long) MAX_ACADEMIES * (512 + MAX_PEOPLE * 40L);
         long lineage = (long) FamilyState.MAX_DEPENDENTS * 2_048;
         long work = ((long) MAX_PEOPLE + FamilyState.MAX_DEPENDENTS) * 40;
-        return biographies + bonds + schools + lineage + work + 65_536;
+        long playerCourses = (long) PlayerAcademyProgress.MAX_STUDENTS * 2_048;
+        return biographies + bonds + schools + lineage + work + playerCourses + 65_536;
     }
     public long changes() { return changes + families.changes(); }
     public FamilyState families() { return families; }
@@ -181,6 +184,30 @@ public final class LifeState {
     public Collection<Person> people() { return List.copyOf(people.values()); }
     public Person person(UUID id) { return people.get(id); }
     public Collection<Academy> academies() { return List.copyOf(academies.values()); }
+    public PlayerAcademyProgress.Profile playerAcademy(UUID player){
+        return playerAcademies.getOrDefault(Objects.requireNonNull(player),PlayerAcademyProgress.Profile.EMPTY);
+    }
+    public boolean canTrackPlayerAcademy(UUID player){
+        return player!=null&&(playerAcademies.containsKey(player)||playerAcademies.size()<PlayerAcademyProgress.MAX_STUDENTS);
+    }
+    /** Server-thread service supplies an exact previously checked transition; never resets a student's serial. */
+    public boolean storePlayerAcademy(UUID player,PlayerAcademyProgress.Profile expected,PlayerAcademyProgress.Profile next){
+        if(player==null||expected==null||next==null||!canTrackPlayerAcademy(player)||!playerAcademy(player).equals(expected)
+                ||expected.revision()==Long.MAX_VALUE||next.revision()!=expected.revision()+1)return false;
+        // Accept only the shape of a real enrollment, withdrawal or one successful exam.
+        boolean valid;
+        if(expected.enrollment()==null){
+            var e=next.enrollment();
+            valid=e!=null&&expected.enroll(e.country(),e.started(),e.baseline()).equals(next);
+        }else if(next.certificates().equals(expected.certificates())){
+            valid=expected.withdraw().equals(next);
+        }else{
+            var c=next.certificates().isEmpty()?null:next.certificates().getLast();
+            valid=c!=null&&expected.exam(c.country(),c.awarded(),c.verifiedClears()).equals(next);
+        }
+        if(!valid)return false;
+        playerAcademies.put(player,next);changes++;return true;
+    }
     public int untrackedPopulation() { return untrackedPopulation; }
     public boolean needsCycle(long cycle) { return nextWork() == null && cycle > completedCycle; }
     public List<UUID> candidateMentors(int country, Specialty specialty) {
@@ -480,7 +507,7 @@ public final class LifeState {
     }
 
     public String toJson() {
-        JsonObject root = new JsonObject(); root.addProperty("schema", 1);
+        JsonObject root = new JsonObject(); root.addProperty("schema", 2);
         root.addProperty("autonomousCareers", autonomousCareers); root.addProperty("relationshipsEnabled", relationshipsEnabled);
         root.addProperty("workCycle", workCycle); root.addProperty("completedCycle", completedCycle); root.addProperty("cursor", cursor);
         root.addProperty("establishedCycle", establishedCycle);
@@ -491,6 +518,13 @@ public final class LifeState {
         people.values().forEach(p -> persons.add(JSON.toJsonTree(p))); root.add("people", persons);
         JsonArray bonds = new JsonArray(); relationships.values().forEach(r -> bonds.add(JSON.toJsonTree(r))); root.add("relationships", bonds);
         JsonArray schools = new JsonArray(); academies.values().forEach(a -> schools.add(JSON.toJsonTree(a))); root.add("academies", schools);
+        JsonArray courses=new JsonArray();
+        playerAcademies.forEach((id,profile)->{
+            JsonObject row=new JsonObject();row.addProperty("id",id.toString());row.addProperty("revision",profile.revision());
+            row.add("certificates",JSON.toJsonTree(profile.certificates()));
+            if(profile.enrollment()!=null)row.add("enrollment",JSON.toJsonTree(profile.enrollment()));
+            courses.add(row);
+        });root.add("playerAcademies",courses);
         String json = JSON.toJson(root);
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_JSON_BYTES) throw new IllegalStateException("Life checkpoint too large");
         return json;
@@ -500,7 +534,8 @@ public final class LifeState {
     public static LifeState fromJson(String json) {
         if (json == null || json.getBytes(StandardCharsets.UTF_8).length > MAX_JSON_BYTES) throw new IllegalArgumentException("Life checkpoint too large");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported life schema");
+        long schema=number(root,"schema",1,2);
+        if(schema==1&&root.has("playerAcademies"))throw new IllegalArgumentException("Academy records require life schema 2");
         LifeState state = new LifeState();
         state.autonomousCareers = bool(root, "autonomousCareers"); state.relationshipsEnabled = bool(root, "relationshipsEnabled");
         state.workCycle = number(root, "workCycle", -1, Long.MAX_VALUE); state.completedCycle = number(root, "completedCycle", -1, state.workCycle);
@@ -565,6 +600,27 @@ public final class LifeState {
                 academy.instructors.add(instructor);
             }
             if (state.academies.put(country, academy) != null) throw new IllegalArgumentException("Duplicate academy");
+        }
+        if(schema==2)for(JsonElement item:array(root,"playerAcademies",PlayerAcademyProgress.MAX_STUDENTS)){
+            JsonObject row=item.getAsJsonObject();UUID id=uuid(row,"id",false);
+            var certificates=new ArrayList<PlayerAcademyProgress.Certificate>();
+            for(JsonElement entry:array(row,"certificates",PlayerAcademyProgress.Course.values().length)){
+                JsonObject c=entry.getAsJsonObject();
+                int region=(int)number(c,"country",0,63);
+                if(!state.academies.containsKey(region))throw new IllegalArgumentException("Unknown certificate academy");
+                certificates.add(new PlayerAcademyProgress.Certificate(
+                        PlayerAcademyProgress.Course.valueOf(string(c,"course",32)),region,
+                        number(c,"started",0,Long.MAX_VALUE),number(c,"awarded",0,Long.MAX_VALUE),
+                        number(c,"baseline",0,Long.MAX_VALUE),number(c,"verifiedClears",0,Long.MAX_VALUE)));
+            }
+            PlayerAcademyProgress.Enrollment enrollment=null;
+            if(row.has("enrollment")){
+                JsonObject e=row.getAsJsonObject("enrollment");int region=(int)number(e,"country",0,63);
+                if(!state.academies.containsKey(region))throw new IllegalArgumentException("Unknown enrolled academy");
+                enrollment=new PlayerAcademyProgress.Enrollment(region,number(e,"started",0,Long.MAX_VALUE),number(e,"baseline",0,Long.MAX_VALUE));
+            }
+            var profile=new PlayerAcademyProgress.Profile(number(row,"revision",1,Long.MAX_VALUE),certificates,enrollment);
+            if(state.playerAcademies.put(id,profile)!=null)throw new IllegalArgumentException("Duplicate player academy record");
         }
         if (root.has("families")) state.families = FamilyState.fromJson(root.get("families").toString());
         state.families.validateReferences(state.people.keySet());

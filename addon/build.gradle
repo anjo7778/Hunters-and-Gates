@@ -90,6 +90,16 @@ if (foodTestsOnly) {
     sourceSets.gameTest.output.classesDirs.setFrom(layout.buildDirectory.dir('classes/java/foodGameTest'))
     sourceSets.gameTest.output.classesDirs.builtBy(tasks.named('compileGameTestJava'))
 }
+tasks.named('processGameTestResources', ProcessResources).configure {
+    inputs.property 'foodTestsOnly', foodTestsOnly
+    if (foodTestsOnly) {
+        // The shared test mod metadata still loads this configuration. Its
+        // city-only class is deliberately absent from the focused source set.
+        filesMatching('huntersgates.game_test.city.mixins.json') {
+            filter { String line -> line.replace('"CityGenerationStepTestMixin"', '') }
+        }
+    }
+}
 
 configurations {
     localRuntime

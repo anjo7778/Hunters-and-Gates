@@ -168,6 +168,7 @@ public final class FoodEconomy {
         registerFoodRemainder("minecraft:milk_bucket","minecraft:bucket",1);
         registerFoodRemainder("minecraft:beetroot_soup","minecraft:bowl",1);
         registerFoodRemainder("minecraft:potion","minecraft:glass_bottle",1);
+        registerFoodRemainder("huntersgates:coffee","minecraft:glass_bottle",1);
     }
 
     public long now() { return now; }
@@ -652,7 +653,7 @@ public final class FoodEconomy {
     private void seed(Business b){
         switch(b.kind){
             case FARM,AGRICULTURAL_CENTER -> stock(b,"wheat_seeds",24,"carrot",12,"potato",12,"pumpkin_seeds",12);
-            case GREENHOUSE -> stock(b,"beetroot_seeds",24,"sugar_cane",12,"cocoa_beans",12);
+            case GREENHOUSE -> stock(b,"beetroot_seeds",24,"sugar_cane",12,"cocoa_beans",12,"huntersgates:coffee_beans",8);
             case LIVESTOCK -> stock(b,"wheat",24,"wheat_seeds",24,"carrot",24,"bucket",8);
             case FISHERY -> stock(b,"kelp",24,"bucket",8);
             case FOOD_FACTORY -> stock(b,"wheat",24,"sugar_cane",12,"beef",12,"cod",12,"potato",12,"bowl",12,"glass_bottle",24,"bucket",8);

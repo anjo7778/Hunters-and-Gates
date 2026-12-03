@@ -60,6 +60,9 @@ jobs:
         run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx768m ${{ matrix.args }} runGameTestServer --max-workers=2
       - name: Require every current food GameTest
         run: python tools/verify_food_results.py native --root . --xml '${{ matrix.xml }}' --source-sha "$GITHUB_SHA" --output 'test-results/food/${{ matrix.profile }}.json' ${{ matrix.evidence_args }}
+      - name: Summarize bounded native evidence
+        if: always()
+        run: python tools/food_ci_diagnostics.py --xml '${{ matrix.xml }}'
       - name: Upload isolated native evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -102,6 +105,9 @@ jobs:
         run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx768m -PfullPackRuntime=true -PfoodRuntime=true runFoodClientSmoke --max-workers=2
       - name: Require current paid purchase and rendered save/rejoin evidence
         run: python tools/verify_food_results.py client --root . --evidence addon/build/food-client-test-world/food-evidence --source-sha "$GITHUB_SHA" --output test-results/food/client.json
+      - name: Expose original captures for remote visual review
+        if: always()
+        run: python tools/food_ci_diagnostics.py --client addon/build/food-client-test-world/food-evidence
       - name: Upload food client evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

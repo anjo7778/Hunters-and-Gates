@@ -6,6 +6,7 @@ import com.huntersandgates.food.compat.NativeCropCatalog;
 import com.huntersandgates.food.compat.NativeKitchenEquipment;
 import com.huntersandgates.food.compat.NativeRiceFarm;
 import com.huntersandgates.food.compat.NativeKoreanPresser;
+import com.huntersandgates.food.compat.CoffeeCropProduction;
 import com.huntersandgates.food.economy.FoodCatalog;
 import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.food.world.FoodDistrictBuilder;
@@ -152,9 +153,11 @@ public final class FoodRuntime {
         }
     }
     private static void plantFounders(MinecraftServer server,FoodSavedData saved,ServerLevel level,FoodDistrictPlan.Site site){
-        if(site.optionalPlots().isEmpty()&&site.riceBeds().isEmpty()||saved.cropAssignments.containsKey(site.id()))return;
+        if(site.optionalPlots().isEmpty()&&site.riceBeds().isEmpty()&&site.coffeePlots().isEmpty()||saved.cropAssignments.containsKey(site.id()))return;
         var sources=new ArrayList<>(CROPS.getOrDefault(server,Map.of()).values());
         var assigned=new HashMap<Long,String>();
+        for(var plot:site.coffeePlots())if(CoffeeCropProduction.plant(level,plot,saved.economy,site.id()))
+            assigned.put(plot.asLong(),CoffeeCropProduction.ID);
         if(!site.riceBeds().isEmpty()&&NativeRiceFarm.plants().isPresent()
                 &&saved.economy.importStock(site.id(),NativeRiceFarm.RICE,8)){
             for(var bed:site.riceBeds())if(NativeRiceFarm.plant(level,bed,saved.economy,site.id()))
@@ -284,6 +287,11 @@ public final class FoodRuntime {
             // until actual mature plants or finite animals are available again; never request a chunk here.
             if(s==null||level==null||FoodProductionSites.requiresPhysicalProduction(s.kind(),recipe)
                     &&!FoodDistrictBuilder.fullyLoaded(level,s))return false;
+            if(recipe.id().equals(CoffeeCropProduction.ID)){
+                var plots=saved.cropAssignments.getOrDefault(business.id(),Map.of()).entrySet().stream()
+                        .filter(e->e.getValue().equals(recipe.id())).map(e->BlockPos.of(e.getKey())).toList();
+                return !plots.isEmpty()&&FoodDistrictBuilder.fullyLoaded(level,s)&&CoffeeCropProduction.harvest(level,plots,recipe);
+            }
             if(recipe.id().equals(NativeRiceFarm.RECIPE_ID)){
                 var beds=saved.cropAssignments.getOrDefault(business.id(),Map.of()).entrySet().stream()
                         .filter(e->e.getValue().equals(recipe.id())).map(e->BlockPos.of(e.getKey())).toList();

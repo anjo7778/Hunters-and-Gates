@@ -52,7 +52,8 @@ public final class FoodProductionSites {
             // Missing plants require an explicit replant with the economy's seeds; no free restoration of player harvests.
             for (BlockPos plot : site.cropPlots()) {
                 BlockState state = level.getBlockState(plot);
-                if (state.isAir() && site.optionalPlots().contains(plot) && level.getBlockState(plot.below()).is(Blocks.FARMLAND)) continue;
+                if (state.isAir() && (site.optionalPlots().contains(plot)||site.coffeePlots().contains(plot))
+                        && level.getBlockState(plot.below()).is(Blocks.FARMLAND)) continue;
                 if (!(state.getBlock() instanceof CropBlock) && !state.is(Blocks.SUGAR_CANE) && !state.is(Blocks.COCOA)
                         && !state.is(Blocks.PUMPKIN_STEM) && !state.is(Blocks.ATTACHED_PUMPKIN_STEM)) return false;
             }
@@ -172,7 +173,7 @@ public final class FoodProductionSites {
     /** Native animals are finite, persistent identities; read only already loaded entities. */
     public static int population(ServerLevel level, FoodDistrictPlan.Site site) { return animals(level, site).size(); }
     public static List<Mob> animals(ServerLevel level, FoodDistrictPlan.Site site) {
-        if (!level.hasChunkAt(site.floorOrigin()) || !level.hasChunkAt(site.floorOrigin().offset(16, 0, 16))) return List.of();
+        if (!FoodDistrictBuilder.fullyLoaded(level,site)) return List.of();
         return level.getEntitiesOfClass(Mob.class, site.bounds().inflate(2), animal -> animal.isAlive()
                 && animal.getPersistentData().getBoolean(STOCK_KEY) && animal.getPersistentData().getString(SITE_KEY).equals(site.id()))
                 .stream().sorted(Comparator.comparing(a -> a.getUUID().toString())).toList();

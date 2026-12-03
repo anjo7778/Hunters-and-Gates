@@ -1,9 +1,14 @@
 package com.huntersandgates.food.world;
 
+import com.google.common.collect.ImmutableList;
+import com.mojang.datafixers.util.Pair;
 import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -11,12 +16,23 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.world.entity.ai.behavior.DoNothing;
+import net.minecraft.world.entity.ai.behavior.InteractWithDoor;
+import net.minecraft.world.entity.ai.behavior.LookAtTargetSink;
+import net.minecraft.world.entity.ai.behavior.MoveToTargetSink;
+import net.minecraft.world.entity.ai.behavior.Swim;
+import net.minecraft.world.entity.ai.behavior.VillagerGoalPackages;
+import net.minecraft.world.entity.ai.behavior.VillagerPanicTrigger;
+import net.minecraft.world.entity.ai.behavior.WakeUp;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerType;
+import net.minecraft.world.entity.schedule.Activity;
+import net.minecraft.world.entity.schedule.Schedule;
 import net.minecraft.world.phys.Vec3;
 
 /** Stable native villagers for a food district. Native navigation supplies all movement and arrival evidence. */
@@ -27,6 +43,7 @@ public final class FoodWorldActors {
     private static final String LAST_REQUEST = "huntersgates_food_last_path";
     private static final String LAST_PROGRESS = "huntersgates_food_last_progress";
     private static final String LAST_POSITION = "huntersgates_food_last_pos";
+    private static final Map<Villager,Brain<?>> MANAGED_BRAINS = new WeakHashMap<>();
     public enum Status { ARRIVED, MOVING, BLOCKED, UNLOADED, MISSING, FOREIGN, DEAD }
     public record EnsureResult(Status status, Villager actor, boolean created) {}
     private FoodWorldActors() {}
@@ -43,6 +60,7 @@ public final class FoodWorldActors {
             if (!(existing instanceof Villager actor) || !actor.getPersistentData().getBoolean(OWNER_KEY))
                 return new EnsureResult(Status.FOREIGN, null, false);
             if (!actor.isAlive()) return new EnsureResult(Status.DEAD, actor, false);
+            configureFoodBrain(level,actor);
             return new EnsureResult(Status.ARRIVED, actor, false);
         }
         if (!allowCreate) return new EnsureResult(level.hasChunkAt(home) ? Status.MISSING : Status.UNLOADED, null, false);
@@ -59,6 +77,7 @@ public final class FoodWorldActors {
         actor.getPersistentData().putString(BUSINESS_KEY, businessId);
         actor.setVillagerData(actor.getVillagerData().setProfession(profession(role)));
         actor.getBrain().setMemory(MemoryModuleType.HOME, GlobalPos.of(level.dimension(), home));
+        configureFoodBrain(level,actor);
         if (!level.noCollision(actor)) return new EnsureResult(Status.BLOCKED, null, false);
         if (!level.addFreshEntity(actor)) return new EnsureResult(Status.BLOCKED, null, false);
         return new EnsureResult(Status.ARRIVED, actor, true);
@@ -71,6 +90,9 @@ public final class FoodWorldActors {
         if (entity == null) return level.hasChunkAt(destination) ? Status.MISSING : Status.UNLOADED;
         if (!(entity instanceof Villager actor) || !actor.getPersistentData().getBoolean(OWNER_KEY)) return Status.FOREIGN;
         if (!actor.isAlive()) return Status.DEAD;
+        configureFoodBrain(level,actor);
+        // Panic retains its real native escape target; a paid job does not force an endangered worker back.
+        if (actor.getBrain().isActive(Activity.PANIC)) return Status.BLOCKED;
         if (!level.hasChunkAt(destination) || !level.hasChunkAt(actor.blockPosition())) return Status.UNLOADED;
         if (!FoodDistrictBuilder.walkable(level, destination)) return Status.BLOCKED;
         Vec3 target = Vec3.atBottomCenterOf(destination);
@@ -144,6 +166,49 @@ public final class FoodWorldActors {
             previous = corner;
         }
         return List.copyOf(route);
+    }
+
+    /**
+     * FoodEconomy owns work, dining and delivery schedules. Vanilla job-seeking is a second scheduler:
+     * GoToPotentialJobSite replaces WALK_TARGET every tick and can redirect a courier to a nearby barrel.
+     * Rebuild only these tagged villagers' behavior packages, retaining Minecraft's actual locomotion,
+     * door interaction, swimming, looking and panic escape. Native sensors and persistent identity remain.
+     * A reloaded/refreshed Brain is configured once on its next materialization or movement request.
+     */
+    private static void configureFoodBrain(ServerLevel level,Villager actor) {
+        Brain<Villager> brain=actor.getBrain();
+        if(MANAGED_BRAINS.get(actor)==brain)return;
+        brain.stopAll(level,actor);
+        actor.getNavigation().stop();
+        releaseJobPoi(level,brain,MemoryModuleType.POTENTIAL_JOB_SITE);
+        releaseJobPoi(level,brain,MemoryModuleType.JOB_SITE);
+        brain.eraseMemory(MemoryModuleType.WALK_TARGET);
+        brain.eraseMemory(MemoryModuleType.PATH);
+        brain.eraseMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
+        brain.removeAllBehaviors();
+        brain.setSchedule(Schedule.EMPTY);
+        brain.addActivity(Activity.CORE,ImmutableList.of(
+                Pair.of(0,new Swim(.8f)),
+                Pair.of(0,InteractWithDoor.create()),
+                Pair.of(0,new LookAtTargetSink(45,90)),
+                Pair.of(0,new VillagerPanicTrigger()),
+                Pair.of(0,WakeUp.create()),
+                Pair.of(1,new MoveToTargetSink())));
+        brain.addActivity(Activity.IDLE,ImmutableList.of(Pair.of(0,new DoNothing(20,40))));
+        brain.addActivity(Activity.PANIC,VillagerGoalPackages.getPanicPackage(actor.getVillagerData().getProfession(),.65f));
+        brain.setCoreActivities(Set.of(Activity.CORE));
+        brain.setDefaultActivity(Activity.IDLE);
+        brain.useDefaultActivity();
+        actor.setCanPickUpLoot(false);
+        MANAGED_BRAINS.put(actor,brain);
+    }
+    private static void releaseJobPoi(ServerLevel level,Brain<Villager> brain,MemoryModuleType<GlobalPos> key) {
+        brain.getMemory(key).ifPresent(poi->{
+            ServerLevel owner=level.getServer().getLevel(poi.dimension());
+            if(owner!=null&&owner.hasChunkAt(poi.pos())&&owner.getPoiManager().exists(poi.pos(),ignored->true))
+                owner.getPoiManager().release(poi.pos());
+        });
+        brain.eraseMemory(key);
     }
 
     public static Villager loaded(ServerLevel level, UUID id) {

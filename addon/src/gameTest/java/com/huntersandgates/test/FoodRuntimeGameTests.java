@@ -1,17 +1,24 @@
 package com.huntersandgates.test;
 
-import com.google.gson.JsonParser;
 import com.huntersandgates.food.FoodItems;
 import com.huntersandgates.food.FoodMeals;
 import com.huntersandgates.food.FoodRuntime;
 import com.huntersandgates.food.FoodSavedData;
 import com.huntersandgates.food.FoodSettings;
 import com.huntersandgates.food.economy.FoodEconomy;
+import com.huntersandgates.food.economy.FoodCatalog;
+import com.huntersandgates.food.compat.NativeFoodCatalog;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -57,9 +64,9 @@ public final class FoodRuntimeGameTests {
         var saved=new FoodSavedData();var who=UUID.randomUUID();
         saved.economy().addCitizen(who,"Recorded customer",FoodEconomy.CitizenKind.PLAYER,POS,50);
         var original=saved.save(new CompoundTag(),helper.getLevel().registryAccess());
-        var json=JsonParser.parseString(original.getString("economy")).getAsJsonObject();
+        var json=saved.economy().toJson();
         json.getAsJsonObject("citizens").getAsJsonObject(who.toString()).addProperty("balance",-100);
-        original.putString("economy",json.toString());
+        original.putByteArray("economy",json.toString().getBytes(StandardCharsets.UTF_8));
         var loaded=FoodSavedData.load(original,helper.getLevel().registryAccess());
         helper.assertTrue(!loaded.healthy(),"Invalid native-backed balances fail closed");
         helper.assertTrue(original.equals(loaded.save(new CompoundTag(),helper.getLevel().registryAccess())),
@@ -78,7 +85,12 @@ public final class FoodRuntimeGameTests {
         helper.assertTrue(economy.purchase(tx,player,"market","minecraft:bread",1,false).success(),"Actual finite ledger purchase succeeds");
         var original=saved.save(new CompoundTag(),helper.getLevel().registryAccess());
         var loaded=FoodSavedData.load(original,helper.getLevel().registryAccess());
-        helper.assertTrue(loaded.healthy()&&original.equals(loaded.save(new CompoundTag(),helper.getLevel().registryAccess())),
+        helper.assertTrue(loaded.healthy(),"A valid native food ledger must remain readable");
+        var beforeMetadata=original.copy();beforeMetadata.remove("economy");
+        var afterMetadata=loaded.save(new CompoundTag(),helper.getLevel().registryAccess());afterMetadata.remove("economy");
+        // JSON object key order is not ownership: immutable ingredient maps can
+        // enumerate equivalent keys differently after record reconstruction.
+        helper.assertTrue(beforeMetadata.equals(afterMetadata)&&economy.toJson().equals(loaded.economy().toJson()),
                 "Native NBT stores the complete food world, including payment and stock custody");
         var after=loaded.economy();
         helper.assertTrue(after.citizen(player).pantry().getOrDefault("minecraft:bread",0)==1
@@ -104,6 +116,65 @@ public final class FoodRuntimeGameTests {
             helper.assertTrue(Math.abs(player.getFoodData().getExhaustionLevel()-1)<.0001,
                     "An unenabled development feature leaves the real vanilla exhaustion request unchanged");
         }finally{saved.settings(previous);}
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void fullFoodDistrictSurvivesActualCompressedNbtBeyondTheStringLimit(GameTestHelper helper)throws Exception{
+        var saved=new FoodSavedData();saved.settings(new FoodSettings(true,FoodSettings.Hunger.RELAXED));
+        var economy=saved.economy();NativeFoodCatalog.apply(helper.getLevel(),economy);economy.bootstrap("binary_save",POS);
+        for(int i=0;i<1024;i++)economy.addCitizen(new UUID(419,i+1),"Recorded customer · 客人 "+i,
+                FoodEconomy.CitizenKind.PLAYER,POS,25);
+        var expected=economy.toJson();
+        helper.assertTrue(expected.toString().getBytes(StandardCharsets.UTF_8).length>426_447,
+                "The native catalog/district fixture must exceed the observed 426,447-byte failed save");
+        var original=saved.save(new CompoundTag(),helper.getLevel().registryAccess());
+        var encoded=new ByteArrayOutputStream();NbtIo.writeCompressed(original,encoded);
+        var decoded=NbtIo.readCompressed(new ByteArrayInputStream(encoded.toByteArray()),NbtAccounter.unlimitedHeap());
+        var loaded=FoodSavedData.load(decoded,helper.getLevel().registryAccess());
+        helper.assertTrue(loaded.healthy()&&loaded.settings().enabled()&&loaded.settings().hunger()==FoodSettings.Hunger.RELAXED,
+                "A real binary native save retains enabled food and hunger settings without truncating its world ledger");
+        helper.assertTrue(expected.equals(loaded.economy().toJson())&&economy.totalMoney()==loaded.economy().totalMoney(),
+                "Every native stock, wallet, commissioning marker and Unicode owner name survives compressed disk encoding");
+        helper.assertTrue(!loaded.economy().bootstrap("binary_save",POS),"Reload cannot issue a second district founding grant");
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void corruptBinaryFoodLedgerKeepsEveryOriginalByteForRecovery(GameTestHelper helper)throws Exception{
+        var registries=helper.getLevel().registryAccess();var saved=new FoodSavedData();
+        byte[][] invalid={new byte[0],new byte[]{(byte)0xc3,0x28},new byte[]{(byte)0xc0,(byte)0xaf},
+                "{\"schema\":".getBytes(StandardCharsets.UTF_8),new byte[4_000_001]};
+        for(byte[] bytes:invalid){
+            var original=saved.save(new CompoundTag(),registries);original.putByteArray("economy",bytes);
+            var encoded=new ByteArrayOutputStream();NbtIo.writeCompressed(original,encoded);
+            var decoded=NbtIo.readCompressed(new ByteArrayInputStream(encoded.toByteArray()),NbtAccounter.unlimitedHeap());
+            var loaded=FoodSavedData.load(decoded,registries);
+            helper.assertTrue(!loaded.healthy()&&decoded.equals(loaded.save(new CompoundTag(),registries)),
+                    "Invalid, truncated or oversized binary ledgers quarantine without replacing their original custody");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void shortLegacyFoodStringsMigrateWithoutAcceptingOversizedModifiedUtf(GameTestHelper helper)throws Exception{
+        var registries=helper.getLevel().registryAccess();var saved=new FoodSavedData();
+        saved.economy().addCitizen(new UUID(419,9999),"Legacy customer 客人",FoodEconomy.CitizenKind.PLAYER,POS,75);
+        var legacy=saved.save(new CompoundTag(),registries);legacy.putString("economy",saved.economy().toJson().toString());
+        var encoded=new ByteArrayOutputStream();NbtIo.writeCompressed(legacy,encoded);
+        var decoded=NbtIo.readCompressed(new ByteArrayInputStream(encoded.toByteArray()),NbtAccounter.unlimitedHeap());
+        var loaded=FoodSavedData.load(decoded,registries);
+        helper.assertTrue(loaded.healthy()&&loaded.economy().toJson().equals(saved.economy().toJson()),
+                "A previously valid short schema-1 StringTag retains its accounts and Unicode names");
+        helper.assertTrue(loaded.save(new CompoundTag(),registries).contains("economy",Tag.TAG_BYTE_ARRAY),
+                "The next normal save upgrades only the encoding to bounded UTF-8 bytes");
+        saved.economy().registerFood(new FoodCatalog.Food("legacy:unicode_name","客".repeat(22_000),0,1,false,false));
+        String tooLarge=saved.economy().toJson().toString();
+        helper.assertTrue(tooLarge.length()<65_535&&tooLarge.getBytes(StandardCharsets.UTF_8).length>65_535,
+                "The legacy regression distinguishes byte length from character count");
+        legacy.putString("economy",tooLarge);var quarantined=FoodSavedData.load(legacy,registries);
+        helper.assertTrue(!quarantined.healthy()&&legacy.equals(quarantined.save(new CompoundTag(),registries)),
+                "Oversized legacy strings are never silently decoded, truncated or reset");
         helper.succeed();
     }
 

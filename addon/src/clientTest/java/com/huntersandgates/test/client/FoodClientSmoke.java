@@ -124,7 +124,7 @@ public final class FoodClientSmoke {
             var data=FoodRuntime.data(p.server);require(data.healthy()&&data.settings().enabled()&&data.settings().hunger()==FoodSettings.Hunger.RELAXED,
                     "The actual created world must consume its enabled/relaxed draft");
             p.setGameMode(GameType.CREATIVE);p.getAbilities().flying=true;p.onUpdateAbilities();
-            p.teleportTo(-8.5,160,-8.5);p.setYRot(0);p.setXRot(10);p.serverLevel().setDayTime(6000);
+            p.teleportTo(p.serverLevel(),-8.5,160,-8.5,0,10);p.serverLevel().setDayTime(6000);
             // Explicit disposable fixture preparation: the production builder never force-loads these chunks.
             for(int x=-1;x<=6;x++)for(int z=-1;z<=7;z++)p.serverLevel().getChunk(x,z);
             String result=FoodRuntime.commission(p,DISTRICT);require(result.startsWith("Food district queued:"),result);
@@ -147,14 +147,17 @@ public final class FoodClientSmoke {
                 p.getInventory().setItem(slot++,stack);
             }
             p.getInventory().selected=6;p.containerMenu.broadcastChanges();
-            p.teleportTo(site.floorOrigin().getX()+8.5,site.floorOrigin().getY()+2,site.floorOrigin().getZ()-8.5);p.setYRot(0);p.setXRot(10);
+            // The previous row occupies the straight-on camera location. Frame from outside the left
+            // service lane and synchronize orientation in the actual teleport packet sent to this client.
+            p.teleportTo(p.serverLevel(),site.floorOrigin().getX()-10.5,site.floorOrigin().getY()+3,
+                    site.floorOrigin().getZ()-10.5,-52,8);
             p.getAbilities().flying=true;p.onUpdateAbilities();
         });
         waitTicks("allow actual store and items to render",60);
         capture("03-convenience-store-six-hunter-meals");
         serverAction("frame the functional restaurant tables and kitchen",p->{
             var site=site(FoodEconomy.BusinessKind.KOREAN_RESTAURANT);
-            p.teleportTo(site.floorOrigin().getX()+2.5,site.floorOrigin().getY()+1,site.floorOrigin().getZ()+2.5);p.setYRot(-35);p.setXRot(12);
+            p.teleportTo(p.serverLevel(),site.floorOrigin().getX()+2.5,site.floorOrigin().getY()+1,site.floorOrigin().getZ()+2.5,-35,12);
             p.getAbilities().flying=false;p.onUpdateAbilities();
         });
         waitTicks("allow dining room rendering",30);capture("04-restaurant-tables-kitchen-menu");
@@ -166,7 +169,7 @@ public final class FoodClientSmoke {
         });
         serverAction("open real funded convenience-store quote",p->{
             var site=site(FoodEconomy.BusinessKind.CONVENIENCE_STORE);
-            p.teleportTo(site.counter().getX()+.5,site.counter().getY(),site.counter().getZ()+.5);p.setYRot(0);p.setXRot(5);
+            p.teleportTo(p.serverLevel(),site.counter().getX()+.5,site.counter().getY(),site.counter().getZ()+.5,0,5);
             PlayerGuildFunds.add(p,1000);walletBefore=PlayerGuildFunds.balance(p);breadBefore=count(p,Items.BREAD);
             require(FoodRuntime.open(p,site.id(),""),"Connected nearby player must receive an authenticated native stock menu");
         });
@@ -195,7 +198,7 @@ public final class FoodClientSmoke {
             evidence.put("purchase",Map.of("item",selectedItem,"price",selectedPrice,"wallet_before",walletBefore,"wallet_after",walletAfter,"native_item_count",count(p,item)));
             return true;
         });
-        waitTicks("updated receipt and stock render",15);capture("06-paid-menu-receipt");
+        waitTicks("updated receipt and stock render after the native recipe toast",110);capture("06-paid-menu-receipt");
         action("close actual food shop",()->click("Done"));
         serverAction("record physical store and funds before actual save",p->{
             var data=FoodRuntime.data(p.server);savedFoodMoney=data.economy().totalMoney();data.setDirty();
@@ -255,7 +258,10 @@ public final class FoodClientSmoke {
         }
         waitFor(name,new Poll());
     }
-    private void capture(String name){steps.add(new Step("capture "+name,()->{capture=name;captureAfter=frames+12;},()->capture==null));}
+    private void capture(String name){steps.add(new Step("capture "+name,()->{
+        if(mc.level!=null)mc.gui.getChat().clearMessages(false);
+        capture=name;captureAfter=frames+12;
+    },()->capture==null));}
     private void render(RenderFrameEvent.Post event){
         if(finished)return;frames++;
         if(capture==null||frames<captureAfter)return;

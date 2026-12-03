@@ -20,6 +20,8 @@ public final class HuntersGates {
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.food.FoodItems.ITEMS.register(modBus);
+        com.huntersandgates.food.FoodStaples.BLOCKS.register(modBus);
+        com.huntersandgates.food.FoodStaples.ITEMS.register(modBus);
         modBus.addListener(com.huntersandgates.food.FoodNetwork::register);
         com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
         com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);

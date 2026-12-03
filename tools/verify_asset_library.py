@@ -20,7 +20,9 @@ PHONE_PATHS = {PREFIX + "assets/huntersgates/models/item/smartphone.json"}
 FOOD_SOURCE = "Hunters & Gates original food resources"
 FOOD_PATHS = {PREFIX + "assets/huntersgates/models/item/" + name + ".json" for name in
               ("edible_monster_cut", "hunter_breakfast", "high_protein_meal", "mana_infused_meal",
-               "dungeon_ration", "monster_steak", "pre_raid_feast")}
+               "dungeon_ration", "monster_steak", "pre_raid_feast", "coffee_beans", "coffee", "fries")}
+FOOD_PATHS.add(PREFIX + "assets/huntersgates/blockstates/coffee_crop.json")
+FOOD_PATHS.update(PREFIX + "assets/huntersgates/models/block/coffee_crop_age" + str(age) + ".json" for age in range(8))
 FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
               for family in ("Inter", "Rajdhani", "Orbitron")}
 NOTICES = {FOOD_SOURCE: "Food-Original.txt", PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt",

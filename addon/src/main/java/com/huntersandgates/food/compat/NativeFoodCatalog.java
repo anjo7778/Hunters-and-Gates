@@ -240,6 +240,7 @@ public final class NativeFoodCatalog {
         for (NativeCropCatalog.CropSource crop : NativeCropCatalog.sources(level).stream().limit(24).toList())
             sources.put(crop.productId(), crop.recipeId());
         if (NativeRiceFarm.plants().isPresent()) sources.put(NativeRiceFarm.PANICLE, NativeRiceFarm.RECIPE_ID);
+        if (CoffeeCropProduction.available()) sources.put(CoffeeCropProduction.BEANS, CoffeeCropProduction.ID);
         var recipes = new ArrayList<>(FoodCatalog.recipes()); recipes.addAll(inspection.recipes());
         var foods = new LinkedHashMap<String,FoodCatalog.Food>();
         FoodCatalog.items().forEach(food -> foods.put(food.id(), food)); foods.putAll(inspection.foods());

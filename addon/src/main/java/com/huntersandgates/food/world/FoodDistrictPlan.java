@@ -38,12 +38,12 @@ public final class FoodDistrictPlan {
     public record Site(String id, String kind, String name, BlockPos floorOrigin, AABB bounds,
                        BlockPos entrance, BlockPos counter, BlockPos kitchen, BlockPos storage,
                        BlockPos production, BlockPos loadingDock, List<BlockPos> tables,
-                       List<BlockPos> seats, List<BlockPos> cropPlots, List<BlockPos> livestockPens, List<BlockPos> optionalPlots, List<BlockPos> optionalKitchenSlots, List<BlockPos> riceBeds) {
+                       List<BlockPos> seats, List<BlockPos> cropPlots, List<BlockPos> livestockPens, List<BlockPos> optionalPlots, List<BlockPos> optionalKitchenSlots, List<BlockPos> riceBeds, List<BlockPos> coffeePlots) {
         public Site {
             floorOrigin = floorOrigin.immutable(); entrance = entrance.immutable(); counter = counter.immutable();
             kitchen = kitchen.immutable(); storage = storage.immutable(); production = production.immutable();
             loadingDock = loadingDock.immutable(); tables = List.copyOf(tables); seats = List.copyOf(seats);
-            cropPlots = List.copyOf(cropPlots); livestockPens = List.copyOf(livestockPens); optionalPlots = List.copyOf(optionalPlots); optionalKitchenSlots = List.copyOf(optionalKitchenSlots); riceBeds = List.copyOf(riceBeds);
+            cropPlots = List.copyOf(cropPlots); livestockPens = List.copyOf(livestockPens); optionalPlots = List.copyOf(optionalPlots); optionalKitchenSlots = List.copyOf(optionalKitchenSlots); riceBeds = List.copyOf(riceBeds); coffeePlots = List.copyOf(coffeePlots);
         }
         public BlockPos workStation(String role) {
             return switch (role.toUpperCase(Locale.ROOT)) {
@@ -156,7 +156,7 @@ public final class FoodDistrictPlan {
         BlockPos sign = base.offset(8, 2, 5);
         put(out, sign, Blocks.OAK_SIGN.defaultBlockState());
         signs.add(new SignLabel(sign, List.of(shortName(spec.name()), readable(kind), "Food menu", "Right-click staff")));
-        var tables = new ArrayList<BlockPos>(); var seats = new ArrayList<BlockPos>(); var crops = new ArrayList<BlockPos>(); var pens = new ArrayList<BlockPos>(); var optionalPlots = new ArrayList<BlockPos>(); var optionalKitchenSlots = new ArrayList<BlockPos>(); var riceBeds = new ArrayList<BlockPos>();
+        var tables = new ArrayList<BlockPos>(); var seats = new ArrayList<BlockPos>(); var crops = new ArrayList<BlockPos>(); var pens = new ArrayList<BlockPos>(); var optionalPlots = new ArrayList<BlockPos>(); var optionalKitchenSlots = new ArrayList<BlockPos>(); var riceBeds = new ArrayList<BlockPos>(); var coffeePlots = new ArrayList<BlockPos>();
         if (restaurant || kind.equals("FOOD_FACTORY")) for (int x = 5; x <= 10; x++) {
             BlockPos slot = base.offset(x, 2, 15); put(out, slot.below(), Blocks.BRICKS.defaultBlockState()); optionalKitchenSlots.add(slot);
         }
@@ -200,6 +200,11 @@ public final class FoodDistrictPlan {
                 BlockPos bed = base.offset(x, 0, 3); put(out, bed.below(), Blocks.DIRT.defaultBlockState());
                 put(out, bed, Blocks.WATER.defaultBlockState()); riceBeds.add(bed);
             }
+            if (greenhouse) for (int x : new int[]{6, 9}) {
+                BlockPos plot = base.offset(x, 1, 2);
+                put(out, plot.below(), Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+                crops.add(plot); coffeePlots.add(plot);
+            }
             production = base.offset(7, 1, 10);
             if (!greenhouse) for (int x : new int[]{2, 4, 12, 14}) {
                 put(out, base.offset(x, 0, 4), Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
@@ -236,7 +241,7 @@ public final class FoodDistrictPlan {
             if (kind.equals("FOOD_FACTORY")) for (int x = 5; x <= 10; x++) put(out, base.offset(x, 1, 12), Blocks.SMOOTH_STONE_SLAB.defaultBlockState());
         }
         return new Site(spec.id(), kind, spec.name(), base, new AABB(base.getX(), base.getY(), base.getZ(), base.getX() + 17, base.getY() + 6, base.getZ() + 17),
-                entrance, counter, kitchen, storage, production, dock, tables, seats, crops, pens, optionalPlots, optionalKitchenSlots, riceBeds);
+                entrance, counter, kitchen, storage, production, dock, tables, seats, crops, pens, optionalPlots, optionalKitchenSlots, riceBeds, coffeePlots);
     }
     public static boolean isRestaurant(String kind) {
         return List.of("KOREAN_RESTAURANT", "JAPANESE_RESTAURANT", "FAST_FOOD", "STEAKHOUSE", "CAFE", "BAKERY", "HUNTER_CAFETERIA", "GUILD_CAFETERIA").contains(kind);

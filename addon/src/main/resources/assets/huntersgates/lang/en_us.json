@@ -15,5 +15,9 @@
   "item.huntersgates.dungeon_ration.benefit": "Half hunger consumption · 5 minutes",
   "item.huntersgates.monster_steak.benefit": "Gradual health recovery · 2 minutes",
   "item.huntersgates.pre_raid_feast.benefit": "Stamina, mana and hunger resistance · 5 minutes",
-  "item.huntersgates.food.refresh": "Eating again refreshes the benefit; rates do not stack."
+  "item.huntersgates.food.refresh": "Eating again refreshes the benefit; rates do not stack.",
+  "item.huntersgates.coffee_beans": "Coffee Beans",
+  "item.huntersgates.coffee": "Coffee",
+  "item.huntersgates.fries": "Oven Fries",
+  "block.huntersgates.coffee_crop": "Coffee Plant"
 }

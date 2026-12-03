@@ -330,4 +330,22 @@ class FoodEconomyTest {
         assertEquals(16,e.citizen(id(1)).hunger());assertTrue(e.now()>e.citizen(id(1)).rationUntil());
         assertEquals(12,e.totalMoney());assertEquals(1,e.citizen(id(1)).mealsEaten());
     }
+    @Test void coffeeAndFriesUseFiniteInputsAndCoffeeReturnsItsOneOwnedBottleOnlyAfterDrinking(){
+        FoodEconomy e=new FoodEconomy();e.bootstrap("staples",POS);
+        assertEquals(8,e.totalCommodity("huntersgates:coffee_beans"));
+        assertEquals(0,e.totalCommodity("huntersgates:coffee"));assertEquals(0,e.totalCommodity("huntersgates:fries"));
+        e=new FoodEconomy();e.addBusiness("cafe",BusinessKind.CAFE,"Cafe",POS,1000,128,1);staff(e,"cafe",WorkerRole.CHEF,1);
+        e.tick(0,128,UNLOADED);e.tick(2400,128,UNLOADED);assertEquals(0,e.productions());
+        e.importStock("cafe","huntersgates:coffee_beans",1);e.tick(2500,128,UNLOADED);assertEquals(0,e.productions());
+        e.importStock("cafe",mc("potion"),1);e.tick(2600,128,UNLOADED);e=FoodEconomy.fromJson(e.toJson());e.tick(2800,128,UNLOADED);
+        assertEquals(1,e.totalCommodity("huntersgates:coffee"));assertEquals(0,e.totalCommodity("huntersgates:coffee_beans"));
+        assertEquals(0,e.totalCommodity(mc("potion")));assertEquals(0,e.totalCommodity(mc("glass_bottle")));
+        staff(e,"cafe",WorkerRole.CLERK,3);e.tick(2900,128,UNLOADED);e.addCitizen(id(2),"Resident",CitizenKind.CIVILIAN,POS,20);
+        assertTrue(e.purchase(e.nextTransactionId(id(2)),id(2),"cafe","huntersgates:coffee",1,false).success());
+        long money=e.totalMoney();simulate(e,8000);
+        assertEquals(1,e.citizen(id(2)).mealsEaten());assertEquals(1,e.citizen(id(2)).pantry().get(mc("glass_bottle")));
+        assertEquals(0,e.totalCommodity("huntersgates:coffee"));assertEquals(money,e.totalMoney());
+        var fries=e.recipes().stream().filter(recipe->recipe.id().equals("huntersgates:food_fries")).findFirst().orElseThrow();
+        assertEquals(Map.of(mc("potato"),1),fries.inputs());assertEquals(Map.of("huntersgates:fries",1),fries.outputs());
+    }
 }

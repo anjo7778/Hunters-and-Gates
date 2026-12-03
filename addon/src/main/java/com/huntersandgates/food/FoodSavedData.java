@@ -3,6 +3,11 @@ package com.huntersandgates.food;
 import com.google.gson.JsonParser;
 import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.food.world.FoodDistrictPlan;
+import java.nio.ByteBuffer;
+import java.nio.CharBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -13,15 +18,21 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ByteArrayTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/** One authoritative world ledger. Malformed/future data is preserved and quarantined, never reseeded. */
+/**
+ * One authoritative world ledger. Malformed/future data is preserved and quarantined, never reseeded.
+ * Schema 1 writes its economy JSON as bounded UTF-8 bytes; earlier short StringTags remain readable
+ * and become ByteArrayTags on the next normal save. NBT strings cannot hold a complete district.
+ */
 public final class FoodSavedData extends SavedData {
     public static final String NAME="huntersgates_food_economy";
     public static final int SCHEMA=1;
+    private static final int MAX_ECONOMY_BYTES=4_000_000;
     public static final class District {
         public final String id,dimension,fingerprint;
         public final BlockPos origin;
@@ -69,11 +80,10 @@ public final class FoodSavedData extends SavedData {
         var data=new FoodSavedData();
         try{
             if(!tag.contains("schema",Tag.TAG_INT)||tag.getInt("schema")!=SCHEMA
-                    ||!tag.contains("enabled",Tag.TAG_BYTE)||!tag.contains("hunger",Tag.TAG_STRING)
-                    ||!tag.contains("economy",Tag.TAG_STRING)||tag.getString("economy").length()>4_000_000)
+                    ||!tag.contains("enabled",Tag.TAG_BYTE)||!tag.contains("hunger",Tag.TAG_STRING))
                 throw new IllegalArgumentException("Unknown or invalid food save schema");
             data.settings=new FoodSettings(tag.getBoolean("enabled"),FoodSettings.Hunger.parse(tag.getString("hunger")));
-            data.economy=FoodEconomy.fromJson(JsonParser.parseString(tag.getString("economy")).getAsJsonObject());
+            data.economy=FoodEconomy.fromJson(JsonParser.parseString(readEconomy(tag)).getAsJsonObject());
             requireList(tag,"districts",Tag.TAG_COMPOUND);
             ListTag districts=tag.getList("districts",Tag.TAG_COMPOUND);
             if(districts.size()>6)throw new IllegalArgumentException("Too many food districts");
@@ -103,7 +113,8 @@ public final class FoodSavedData extends SavedData {
             var crops=tag.getList("crop_assignments",Tag.TAG_COMPOUND);
             if(crops.size()>192)throw new IllegalArgumentException("Too many assigned crop plots");
             for(Tag raw:crops){var row=(CompoundTag)raw;String business=row.getString("business"),recipe=row.getString("recipe");
-                if(data.economy.business(business)==null||!recipe.startsWith("huntersgates:native_crop/"))throw new IllegalArgumentException("Unknown crop owner");
+                if(data.economy.business(business)==null||!(recipe.startsWith("huntersgates:native_crop/")
+                        ||recipe.equals(com.huntersandgates.food.compat.CoffeeCropProduction.ID)))throw new IllegalArgumentException("Unknown crop owner");
                 if(data.cropAssignments.computeIfAbsent(business,ignored->new HashMap<>()).put(row.getLong("plot"),recipe)!=null)
                     throw new IllegalArgumentException("Duplicate assigned crop plot");}
             data.setDirty(false);
@@ -123,10 +134,40 @@ public final class FoodSavedData extends SavedData {
         if(!(tag.get(key) instanceof ListTag list)||!list.isEmpty()&&list.getElementType()!=element)
             throw new IllegalArgumentException("Invalid food list: "+key);
     }
+    private static String readEconomy(CompoundTag tag){
+        Tag stored=tag.get("economy");
+        if(stored instanceof ByteArrayTag binary){
+            byte[] bytes=binary.getAsByteArray();
+            if(bytes.length==0||bytes.length>MAX_ECONOMY_BYTES)throw new IllegalArgumentException("Invalid food ledger byte length");
+            try{return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes)).toString();}
+            catch(CharacterCodingException invalid){throw new IllegalArgumentException("Invalid food ledger UTF-8",invalid);}
+        }
+        if(stored instanceof StringTag legacy){
+            String text=legacy.getAsString();int length=0;
+            // NBT's original DataOutput.writeUTF encoding counts UTF-16 code units,
+            // represents NUL with two bytes, and uses three bytes per surrogate.
+            for(int i=0;i<text.length();i++){
+                char value=text.charAt(i);length+=value>=1&&value<=127?1:value<=2047?2:3;
+                if(length>65_535)throw new IllegalArgumentException("Oversized legacy food ledger string");
+            }
+            if(length==0)throw new IllegalArgumentException("Empty legacy food ledger string");
+            return text;
+        }
+        throw new IllegalArgumentException("Missing or invalid food ledger encoding");
+    }
+    private byte[] encodeEconomy(){
+        try{
+            ByteBuffer encoded=StandardCharsets.UTF_8.newEncoder().onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT).encode(CharBuffer.wrap(economy.toJson().toString()));
+            if(encoded.remaining()==0||encoded.remaining()>MAX_ECONOMY_BYTES)throw new IllegalStateException("Food ledger exceeds bounded save size");
+            byte[] bytes=new byte[encoded.remaining()];encoded.get(bytes);return bytes;
+        }catch(CharacterCodingException invalid){throw new IllegalStateException("Food ledger cannot be encoded as valid UTF-8",invalid);}
+    }
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries){
         if(quarantine!=null)return quarantine.copy();
         tag.putInt("schema",SCHEMA);tag.putBoolean("enabled",settings.enabled());tag.putString("hunger",settings.hunger().name());
-        tag.putString("economy",economy.toJson().toString());
+        tag.putByteArray("economy",encodeEconomy());
         var ds=new ListTag();
         for(var d:districts){var row=new CompoundTag();row.putString("id",d.id);row.putString("dimension",d.dimension);
             row.putLong("origin",d.origin.asLong());row.putString("fingerprint",d.fingerprint);row.putInt("cursor",d.nextBlock);row.putBoolean("commissioned",d.commissioned);ds.add(row);}

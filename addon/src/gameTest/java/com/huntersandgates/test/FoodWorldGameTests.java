@@ -156,14 +156,29 @@ public final class FoodWorldGameTests {
         final boolean[] barrierRemoved = {false};
         helper.runAfterDelay(300, () -> {
             helper.assertTrue(spawned.actor().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(target.loadingDock())) > 4,
-                    "A physical service-road obstruction must prevent final delivery arrival");
+                    "A physical service-road obstruction must prevent final delivery arrival: "+routeDiagnostics(spawned.actor()));
+            helper.assertTrue(spawned.actor().getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.POTENTIAL_JOB_SITE).isEmpty()
+                            &&spawned.actor().getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE).isEmpty(),
+                    "Nearby warehouse barrels and restaurant smokers must not recruit an assigned courier into a second native job: "+routeDiagnostics(spawned.actor()));
             barriers.forEach(p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), 3)); barrierRemoved[0] = true;
         });
         helper.succeedWhen(() -> {
             var status = FoodWorldActors.moveAlongDistrict(level, id, plan, target.loadingDock(), 1.4);
-            helper.assertTrue(barrierRemoved[0] && status == FoodWorldActors.Status.ARRIVED, "Courier must walk the complete cleared service route");
+            helper.assertTrue(barrierRemoved[0] && status == FoodWorldActors.Status.ARRIVED,
+                    "Courier must walk the complete cleared service route; status="+status+", barrierRemoved="+barrierRemoved[0]+", "+routeDiagnostics(spawned.actor()));
             helper.assertTrue(spawned.actor().position().distanceToSqr(before) > 32 * 32, "The real entity must travel more than thirty-two blocks");
         });
+    }
+
+    private static String routeDiagnostics(net.minecraft.world.entity.npc.Villager actor) {
+        var data=actor.getPersistentData();var brain=actor.getBrain();var path=actor.getNavigation().getPath();
+        return "position="+actor.blockPosition().toShortString()+", alive="+actor.isAlive()+", health="+actor.getHealth()
+                +", waypoint="+data.getInt("huntersgates_food_route_index")+"/"+data.getLongArray("huntersgates_food_route").length
+                +", activity="+brain.getActiveNonCoreActivity().map(Object::toString).orElse("none")
+                +", nativeTarget="+brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET)
+                        .map(w->w.getTarget().currentBlockPosition().toShortString()).orElse("none")
+                +", path="+(path==null?"none":path.getNextNodeIndex()+"/"+path.getNodeCount()+", canReach="+path.canReach())
+                +", navigationDone="+actor.getNavigation().isDone()+", stuck="+actor.getNavigation().isStuck();
     }
 
     private static FoodDistrictPlan single(GameTestHelper helper, String kind) {

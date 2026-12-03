@@ -50,9 +50,9 @@ premises.
 | Convenience store | Ready-to-eat food, snacks and quick purchases. |
 | Korean restaurant | A sustainable subset of verified native Korean recipes. |
 | Japanese restaurant | Verified native rice dishes and sushi/roll recipes. |
-| Fast-food restaurant | Quick meals from the installed recipe catalog and base staples. |
+| Fast-food restaurant | Burgers, oven fries and other quick meals from supported native recipes. |
 | Steakhouse | Cooked meats, sides and inspected monster meals. |
-| Café | Desserts and available native drinks. |
+| Café | Coffee brewed from finite greenhouse-grown beans, desserts and supported native drinks. |
 | Bakery | Bread, pastries and native baking equipment. |
 | Butcher | Meat distribution and inspected monster ingredients. |
 | Fish market | Fish and other supported aquatic ingredients. |
@@ -119,7 +119,10 @@ Native crop harvesting checks actual loot and plant states. It credits the ledge
 without also spawning duplicate dropped items. Farmer's Delight rice has a
 separate adapter for its waterlogged lower plant and mature upper panicles. The
 founding seed allocation is finite, planting consumes a seed, and harvested plants
-are reset using already reserved replacement seeds. Known food workers cannot
+are reset using already reserved replacement seeds. Two dedicated greenhouse beds
+grow the original coffee crop; beans, canonical water bottles and returned glass
+bottles are accounted for through harvesting, brewing and drinking. Oven fries
+use real potato smelting/smoking recipes. Known food workers cannot
 also run vanilla farmer harvesting against the same plots.
 
 ## Optional food mod profile
@@ -249,7 +252,9 @@ desktop display or software OpenGL/Xvfb on a headless runner.
 
 `huntersgates_food_economy` saves settings, identities, balances, inventories,
 reservations, orders, cargo, shifts, meal timers, district progress, planted crop
-ownership and suspended facilities. UUIDs remain stable. A previously materialized
+ownership and suspended facilities. The ledger uses bounded, strictly decoded
+UTF-8 bytes inside NBT, avoiding the 65,535-byte NBT string limit; valid short
+legacy string saves migrate on their next normal save. UUIDs remain stable. A previously materialized
 worker who dies is marked unavailable rather than silently respawned for free.
 
 Malformed data, unsupported schemas, invalid lists or changed district geometry

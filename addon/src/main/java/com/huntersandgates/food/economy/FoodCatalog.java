@@ -57,6 +57,8 @@ public final class FoodCatalog {
                 item("bowl", "Reusable bowl", 0, 1), item("beetroot_soup", "Beetroot soup", 6, 6),
                 item("pumpkin", "Pumpkin", 0, 3), item("pumpkin_seeds", "Pumpkin seeds", 0, 1),
                 item("pumpkin_pie", "Pumpkin pie", 8, 6), item("leather", "Leather", 0, 2),
+                hunter("coffee_beans", "Coffee beans", 0, 2, false),
+                hunter("coffee", "Coffee", 2, 3, false), hunter("fries", "Fries", 5, 4, false),
                 hunter("edible_monster_cut", "Inspected monster cut", 0, 12, true),
                 hunter("hunter_breakfast", "Hunter's breakfast", 8, 15, false),
                 hunter("high_protein_meal", "High-protein meal", 10, 20, false),
@@ -85,6 +87,7 @@ public final class FoodCatalog {
         result.add(recipe("beetroot", greenhouse, quantities("beetroot_seeds", 1), quantities("beetroot", 4, "beetroot_seeds", 2), 2200, FoodEconomy.WorkerRole.FARMER));
         result.add(recipe("sugar_cane", greenhouse, quantities("sugar_cane", 1), quantities("sugar_cane", 3), 2000, FoodEconomy.WorkerRole.FARMER));
         result.add(recipe("cocoa", greenhouse, quantities("cocoa_beans", 1), quantities("cocoa_beans", 3), 3000, FoodEconomy.WorkerRole.FARMER));
+        result.add(recipe("coffee_crop", greenhouse, quantities("huntersgates:coffee_beans", 1), quantities("huntersgates:coffee_beans", 2), 2400, FoodEconomy.WorkerRole.FARMER));
         result.add(recipe("pumpkin", fields, quantities("pumpkin_seeds", 1), quantities("pumpkin", 2, "pumpkin_seeds", 2), 3200, FoodEconomy.WorkerRole.FARMER));
         result.add(new Recipe("huntersgates:herd_breeding", livestock, quantities("wheat", 2), Map.of(), 4000, FoodEconomy.WorkerRole.RANCHER, 1, 2));
         result.add(new Recipe("huntersgates:herd_harvest", livestock, Map.of(), quantities("beef", 3, "leather", 1), 4000, FoodEconomy.WorkerRole.RANCHER, -1, 4));
@@ -110,6 +113,10 @@ public final class FoodCatalog {
                 FoodEconomy.BusinessKind.HUNTER_CAFETERIA, FoodEconomy.BusinessKind.GUILD_CAFETERIA);
         var waterKitchens = new java.util.LinkedHashSet<>(kitchens); waterKitchens.add(FoodEconomy.BusinessKind.BAKERY);
         result.add(recipe("water_bottle", waterKitchens, quantities("water_bucket", 1, "glass_bottle", 3), quantities("potion", 3, "bucket", 1), 200, FoodEconomy.WorkerRole.CHEF));
+        result.add(recipe("coffee", Set.of(FoodEconomy.BusinessKind.CAFE,FoodEconomy.BusinessKind.FOOD_FACTORY),
+                quantities("huntersgates:coffee_beans", 1, "potion", 1), quantities("huntersgates:coffee", 1), 200, FoodEconomy.WorkerRole.CHEF));
+        result.add(recipe("fries", Set.of(FoodEconomy.BusinessKind.FAST_FOOD,FoodEconomy.BusinessKind.FOOD_FACTORY),
+                quantities("potato", 1), quantities("huntersgates:fries", 1), 200, FoodEconomy.WorkerRole.CHEF));
         result.add(recipe("pork", kitchens, quantities("porkchop", 1), quantities("cooked_porkchop", 1), 500, FoodEconomy.WorkerRole.CHEF));
         result.add(recipe("chicken", kitchens, quantities("chicken", 1), quantities("cooked_chicken", 1), 450, FoodEconomy.WorkerRole.CHEF));
         result.add(recipe("steak", kitchens, quantities("beef", 1), quantities("cooked_beef", 1), 500, FoodEconomy.WorkerRole.CHEF));
@@ -140,12 +147,12 @@ public final class FoodCatalog {
     public static Map<String,Integer> menus(FoodEconomy.BusinessKind kind) {
         return switch (kind) {
             case SUPERMARKET -> quantities("bread", 6, "carrot", 3, "potato", 3, "beef", 8, "cod", 5, "milk_bucket", 7, "egg", 3, "cookie", 4);
-            case CONVENIENCE_STORE -> quantities("bread", 7, "cookie", 4, "baked_potato", 6, "cooked_cod", 9, "pumpkin_pie", 10);
+            case CONVENIENCE_STORE -> quantities("bread", 7, "cookie", 4, "baked_potato", 6, "cooked_cod", 9, "pumpkin_pie", 10, "huntersgates:coffee", 6, "huntersgates:fries", 8);
             case KOREAN_RESTAURANT -> quantities("cooked_beef", 13, "baked_potato", 7, "beetroot_soup", 10);
             case JAPANESE_RESTAURANT -> quantities("cooked_cod", 10, "cooked_salmon", 12, "dried_kelp", 3);
-            case FAST_FOOD -> quantities("cooked_beef", 12, "bread", 6, "baked_potato", 6);
+            case FAST_FOOD -> quantities("cooked_beef", 12, "bread", 6, "baked_potato", 6, "huntersgates:fries", 7);
             case STEAKHOUSE -> quantities("cooked_beef", 16, "baked_potato", 8, "huntersgates:monster_steak", 40);
-            case CAFE -> quantities("cookie", 5, "pumpkin_pie", 12, "milk_bucket", 8);
+            case CAFE -> quantities("cookie", 5, "pumpkin_pie", 12, "milk_bucket", 8, "huntersgates:coffee", 5);
             case BAKERY -> quantities("bread", 5, "cookie", 4, "pumpkin_pie", 10);
             case BUTCHER -> quantities("beef", 7, "chicken", 6, "porkchop", 7, "huntersgates:edible_monster_cut", 18);
             case FISH_MARKET -> quantities("cod", 5, "salmon", 6, "kelp", 2);

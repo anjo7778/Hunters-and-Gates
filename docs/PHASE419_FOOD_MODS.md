@@ -63,7 +63,7 @@ These are strict native GameTest targets, not a statement that a combined playth
 
 Native rice is a two-block water crop. `NativeRiceFarm` supplies its dedicated source contract and physical beds. The source graph starts with harvested panicles; the real `farmersdelight:rice` recipe processes them into rice. It does not treat the finite founding rice stack as an ongoing source. Optional ordinary crop sources are limited to the 24 actual optional plots across the district’s three agricultural sites. Actual assignment, crop survival, maturity and installed kitchen equipment remain separate settlement gates.
 
-Cafés can offer the real Farmer’s Delight hot cocoa and Bakery desserts; fast-food shops can offer Cultural Delights eggplant burgers when their source proof resolves. The selected nine JARs do not supply a registered coffee or fries item/recipe. Those named offerings need separately implemented original content or a separately reviewed dependency; no fictional item IDs are installed for them.
+Cafés can offer the real Farmer’s Delight hot cocoa and Bakery desserts; fast-food shops can offer Cultural Delights eggplant burgers when their source proof resolves. The selected nine JARs do not supply coffee or fries, so those exact offerings are implemented as clearly named **original Hunters & Gates staples**, described below. They are not misattributed to a donor mod.
 
 Salt-dependent Korean main dishes, unsupported cutting or assembly dishes, inaccessible ingredients and recipes with unresolved container losses are discoverable but excluded from autonomous menus. Players can still use the mods’ own native workflows. No salt, fish, monster material or cooked meal is silently substituted or periodically generated to hide a missing supply path.
 
@@ -74,6 +74,18 @@ Original district kitchens reserve six empty appliance positions above their own
 `NativeCropCatalog` discovers optional single-block `CropBlock` plants, their actual seed items and their mature native loot. Discovery does not place crops or grant stock. It exposes a bounded founding seed proposal that the district commissioner must apply once and save.
 
 Optional plots start empty over hydrated farmland. Planting requires an already debited seed, an empty destination and the native crop's survival check. A mature crop can settle a production job only when its actual drop result contains all promised outputs. Replanting uses the recipe's escrowed seed. The helper places the young state without spawning duplicate item entities; the economic ledger becomes the sole owner of the credited harvest. Unrecognized double plants, fluid crops and incompatible seed types are left to their native systems.
+
+## Original coffee and oven fries
+
+`FoodStaples` registers `huntersgates:coffee_beans`, `huntersgates:coffee`, `huntersgates:fries` and a real `huntersgates:coffee_crop` CropBlock. The English menu calls the potato dish **Oven Fries**, matching its furnace/smoker preparation without pretending an unsupplied oil ingredient exists. Cafés sell coffee, fast-food businesses sell oven fries, and convenience stores can stock both.
+
+Two dedicated greenhouse beds are separate from the 24 optional mod-crop plots. The greenhouse receives eight finite founding coffee beans; each commissioned plant debits one. Mature native loot yields exactly two beans. A paid harvest escrows one replacement bean, verifies that exact native drop result, resets the actual crop to age zero, and credits only the ledger. The helper emits no duplicate item entities and refuses occupied plots, immature plants, changed loot or replayed harvests. `CoffeeCropProduction` supplies the physical gate for `huntersgates:food_coffee_crop`.
+
+The actual native coffee recipe consumes one bean and one exact WATER potion bottle. Its strict NeoForge component ingredient rejects Healing and Poison potions. The bottle is carried into the coffee and returned when it is drunk; it is not simultaneously returned during crafting. Oven fries use one potato for one serving in both native furnace and smoker recipes. No café receives free finished coffee or fries. Those businesses procure ingredients through the same finite stock and transport system.
+
+The crop’s eight growth models and three staple item models are original JSON definitions that reference existing vanilla textures at runtime. No vanilla texture pixels or donor artwork are copied. All 12 new asset files are explicitly allowlisted, hashed and attributed in `asset-library/manifest.json`, with matching original-resource notices in the source library and packaged addon. The English localization digest is updated after the new names.
+
+Three additional native `FoodStapleGameTests` require actual ingredient-component matching, the native potato yield, paid planting, real mature loot, no duplicate physical drops, rejected harvest replay, and source proofs for the café/fast-food menus. They run in both the optional-food presence and absence profiles because these staples belong to the first-party addon.
 
 ## Reproducible preparation and checks
 

@@ -35,8 +35,10 @@ public final class FoodShopScreen extends Screen {
         if((page+1)*per<shop.rows().size())addRenderableWidget(Button.builder(Component.literal("Next"),b->{page++;rebuildWidgets();}).bounds(left+98,bottom,84,20).build());
         addRenderableWidget(Button.builder(Component.literal("Done"),b->onClose()).bounds(left+widthBox-92,bottom,84,20).build());
     }
-    @Override public void render(GuiGraphics g,int mouseX,int mouseY,float partial){
-        renderBackground(g,mouseX,mouseY,partial);
+    @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float partial){
+        // Screen.render invokes this once before native widgets. Drawing the panel before super.render
+        // would run Minecraft's background blur over the wallet, stock, item icons and receipt a second time.
+        super.renderBackground(g,mouseX,mouseY,partial);
         int box=Math.min(440,width-24),left=(width-box)/2,top=48,per=visible();
         g.fill(left,top-28,left+box,top+61+per*30,0xF21A232D);
         g.fill(left,top-28,left+box,top-25,0xFFDEAD60);
@@ -53,7 +55,6 @@ public final class FoodShopScreen extends Screen {
             g.drawString(font,offer.stock()+" in stock",left+35,y+12,offer.stock()==0?0xFFDE8E83:0xFF9FC8B2,false);
         }
         if(!shop.notice().isBlank())g.drawWordWrap(font,Component.literal(shop.notice()),left+8,top+68+per*30,box-16,0xFFDEE3E8);
-        super.render(g,mouseX,mouseY,partial);
     }
     @Override public boolean isPauseScreen(){return false;}
 }

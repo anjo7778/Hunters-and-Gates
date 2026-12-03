@@ -79,3 +79,29 @@ Client pose comparisons apply while the leg is travelling. If the existing
 server observer has already confirmed native arrival, later distance checkpoints
 retain their existing completed behavior and do not wait for a disembarked player
 to resume riding. The original actual alighting and reload checks still follow.
+
+
+## Native passenger mode ordering
+
+The f182aa9 real flight passed the earlier 512m point and reached cruise height
+and over 3.2km before its original 240-second watchdog failed. The server stack
+was handling a native passenger movement packet through vanilla Entity.move's
+collision chunk loading. MTR 4.1.0-beta.2 applies its own passenger mode during
+ServerTick.Pre; vanilla Player.tick then resets noPhysics to isSpectator.
+
+An exact-version optional compatibility hook now reapplies the original native
+MTR updatePlayer operation immediately after that vanilla reset. It requires the
+current live ServerPlayer, MTR's existing rider registry, a materialized canonical
+player passenger trip, the same dimension-specific fleet record, the original
+siding's actual vehicle and actual simulator rider membership. It creates no
+passenger, ledger, mover, chunk request, clock, flag-cleanup registry or fare.
+Original native dismount/logout remain the lifecycle owner.
+
+A real native regression purchases the ticket with native gold, boards through
+the original authenticated MTR packet and survives eight ordinary player body
+ticks before original native dismount restores normal collision and gravity.
+Removing only the new hook makes the identical test fail exactly at the vanilla
+reset; restoring it passes. A separate current-but-unadmitted rider case passes
+with Society present and physically absent. These focused cases certify the
+ordering boundary only. The full flight, complete journey and final release
+gates remain pending; the earlier failed world and watchdog remain preserved.

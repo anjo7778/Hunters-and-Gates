@@ -167,6 +167,81 @@ public final class NativeTransportNpcMtrGameTests {
         });
     }
 
+    @GameTest(template="empty",batch="huntersgates_native_npc_mtr",timeoutTicks=4000)
+    public static void paidNativePassengerModeSurvivesVanillaResetAndNativeDismountRestoresCollision(GameTestHelper helper)throws Exception {
+        var fixture=new Fixture(helper);
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
+            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info){}
+            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner){fixture.close();}
+            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner){fixture.close();}
+            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo a,net.minecraft.gametest.framework.GameTestInfo b,net.minecraft.gametest.framework.GameTestRunner runner){fixture.close();}
+        });
+        var player=fixture.observer.player;
+        // Ordinary supported Survival body, before any ticket or native admission.
+        player.setNoGravity(false);fixture.observer.state().golds=100_000;
+        player.doTick();helper.assertTrue(!player.noPhysics&&!player.isNoGravity(),"An ordinary player retains vanilla collision and gravity");
+        org.mtr.MTR.updateRidingEntity(player,false);
+        player.doTick();helper.assertTrue(!player.noPhysics,"A native registry entry alone cannot regrant collision bypass without an admitted ticket");
+        org.mtr.MTR.updateRidingEntity(player,true);
+        int[] phase={0},ticks={0},observed={0};UUID[] ticket={null};long[] nativeId={0},sidingId={0},balance={0};
+        helper.startSequence().thenExecuteFor(3900,()->{
+            if(fixture.closed)return;
+            ticks[0]++;
+            try {
+                var state=TransportService.state(fixture.level.getServer());
+                var simulator=MtrNativeAdapter.simulator(fixture.level).orElseThrow();
+                if(phase[0]==0){
+                    if(!RailInfrastructureServer.nativeReady(fixture.level))return;
+                    var quote=TransportService.quote(player.server,fixture.origin.id(),fixture.destination.id(),100_000,Set.of(TransportState.Mode.METRO));
+                    if(!quote.available())return;
+                    balance[0]=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(player);
+                    var purchase=TransportService.requestPassengerTrip(player,fixture.origin.id(),fixture.destination.id(),Set.of(TransportState.Mode.METRO),100_000);
+                    helper.assertTrue(purchase.ok(),"Actual passenger ticket purchase succeeds: "+purchase.message());ticket[0]=purchase.tripId();
+                    var trip=state.trip(ticket[0]);
+                    helper.assertTrue(trip.paid()>0&&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(player)==balance[0]-trip.paid(),"The original native wallet pays the canonical ticket once");
+                    phase[0]=1;
+                } else if(phase[0]==1){
+                    var from=simulator.platforms.stream().filter(p->p.containsPos(fixture.origin.inside())&&p.containsPos(fixture.origin.entrance())).findFirst().orElseThrow();
+                    var to=simulator.platforms.stream().filter(p->p.containsPos(fixture.destination.inside())&&p.containsPos(fixture.destination.entrance())).findFirst().orElseThrow();
+                    var vehicle=MtrJourneyServer.fleet(simulator,fixture.rail).values().stream().filter(v->v.vehicleExtraData.getThisPlatformId()==from.getId()
+                            &&v.vehicleExtraData.getNextPlatformId()==to.getId()&&v.vehicleExtraData.getDoorMultiplier()>0).findFirst().orElse(null);
+                    if(vehicle==null)return;
+                    nativeId[0]=vehicle.getId();sidingId[0]=vehicle.vehicleExtraData.getSidingId();
+                    nativePlayerRidingPacket(player,sidingId[0],nativeId[0],0);
+                    helper.assertTrue(state.trip(ticket[0]).materialized(),"The original authenticated native packet binds the paid ticket before rider mode is restored");
+                    phase[0]=2;
+                } else if(phase[0]==2){
+                    if(!simulator.isRiding(player.getUUID(),nativeId[0]))return;
+                    helper.assertTrue(com.huntersandgates.transport.service.mixin.MtrMainAccessor.huntersgates$ridingPlayers().containsKey(player.getUUID()),"MTR owns the actual current rider registry");
+                    // This is the ordinary server connection body path, including
+                    // vanilla Player.tick's reset, not a direct compatibility call.
+                    player.doTick();
+                    helper.assertTrue(player.noPhysics&&player.isNoGravity(),"Paid native passenger mode survives the real vanilla Player.tick reset");
+                    helper.assertTrue(com.nexshey.huntersociety.market.PlayerGuildFunds.balance(player)==balance[0]-state.trip(ticket[0]).paid(),"Body ticks cannot debit another fare");
+                    if(++observed[0]<8)return;
+                    nativePlayerRidingPacket(player,sidingId[0],nativeId[0],-1);phase[0]=3;
+                } else {
+                    if(simulator.isRiding(player.getUUID(),nativeId[0]))return;
+                    player.doTick();
+                    helper.assertTrue(!player.noPhysics&&!player.isNoGravity()
+                                    &&!com.huntersandgates.transport.service.mixin.MtrMainAccessor.huntersgates$ridingPlayers().containsKey(player.getUUID()),
+                            "Original native dismount removes its registry and restores ordinary collision/gravity");
+                    helper.succeed();return;
+                }
+            } catch(ReflectiveOperationException failure){throw new AssertionError(failure);}
+        }).thenExecute(()->helper.fail("Paid native rider lifecycle not completed in bounded real ticks; phase="+phase[0]+" ticks="+ticks[0]));
+    }
+
+    private static void nativePlayerRidingPacket(net.minecraft.server.level.ServerPlayer player,long siding,long vehicle,int car)throws ReflectiveOperationException {
+        var update=new org.mtr.core.operation.UpdateVehicleRidingEntities(siding,vehicle);
+        update.add(new VehicleRidingEntity(player.getUUID(),car,0,0,0,false,false,false,false,false,false,false));
+        String content=org.mtr.core.tool.Utilities.getJsonObjectFromData(update).toString();
+        // Pinned server-side packet constructor; create() itself is client-only.
+        var constructor=org.mtr.packet.PacketUpdateVehicleRidingEntities.class.getDeclaredConstructor(String.class,boolean.class);constructor.setAccessible(true);
+        var packet=constructor.newInstance(content,car<0);
+        packet.runServer(player.server,player);
+    }
+
     private static final class Fixture implements AutoCloseable{
         final NativeSocietyCityLifeGameTests.Fixture society;final ServerLevel level;final TestHunters observer;
         final RailInfrastructurePlan rail;final RailInfrastructurePlan.Stop origin,destination;final UUID civilian;final BlockPos start;
@@ -271,7 +346,7 @@ public final class NativeTransportNpcMtrGameTests {
                     }).toList();
         }
         @Override public void close(){
-            if(closed)return;closed=true;Entity body=level.getEntity(civilian);if(body!=null)body.discard();observer.close();
+            if(closed)return;closed=true;org.mtr.MTR.updateRidingEntity(observer.player,true);Entity body=level.getEntity(civilian);if(body!=null)body.discard();observer.close();
             MtrNpcPassengers.stopped(level);active.remove(level);
             MtrNativeAdapter.simulator(level).ifPresent(simulator->{
                 simulator.stopRiding(civilian);

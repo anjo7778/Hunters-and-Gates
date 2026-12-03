@@ -153,6 +153,38 @@ public final class NativeTransportAirDispatchGameTests {
         });
     }
     private static final class Progress {int stage;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,maxY=Double.NEGATIVE_INFINITY;}
+    @GameTest(template="empty",batch="huntersgates_native_air_start",timeoutTicks=100)
+    @SuppressWarnings("unchecked")
+    public static void nativeRiderRegistryWithoutPassengerRecordsCannotOverrideVanillaCollision(GameTestHelper helper)throws Exception {
+        var fixture=new Fixture(helper);var observer=TestHunters.unawakened(helper);var player=observer.player;
+        var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
+        var players=(Map<UUID,net.minecraft.server.level.ServerPlayer>)field.get(player.server.getPlayerList());
+        helper.assertTrue(!players.containsKey(player.getUUID()),"The independent current-player identity is unused");
+        players.put(player.getUUID(),player);fixture.level.addNewPlayer(player);
+        boolean[] closed={false};Runnable cleanup=()->{
+            if(closed[0])return;closed[0]=true;
+            org.mtr.MTR.updateRidingEntity(player,true);players.remove(player.getUUID(),player);observer.close();fixture.close();
+        };
+        helper.testInfo.addListener(new GameTestListener(){
+            public void testStructureLoaded(GameTestInfo info){}
+            public void testPassed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            public void testFailed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            public void testAddedForRerun(GameTestInfo a,GameTestInfo b,GameTestRunner runner){cleanup.run();}
+        });
+        org.mtr.MTR.updateRidingEntity(player,false);
+        helper.startSequence().thenIdle(2).thenExecute(()->{
+            helper.assertTrue(RailInfrastructureServer.planFor(fixture.level).isPresent()
+                            &&com.huntersandgates.transport.service.mixin.MtrMainAccessor.huntersgates$ridingPlayers().containsKey(player.getUUID()),
+                    "The real managed native network and MTR rider registry exist before testing denial");
+            if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
+                helper.assertTrue(TransportService.state(player.server)==null,"Absent Society provides no substitute passenger ledger");
+            player.doTick();
+            helper.assertTrue(!player.noPhysics,"A current native registry entry without an admitted canonical passenger record cannot override vanilla collision");
+            org.mtr.MTR.updateRidingEntity(player,true);player.doTick();
+            helper.assertTrue(!player.noPhysics&&!player.isNoGravity(),"Original native dismissal restores ordinary movement without a private cleanup owner");
+        }).thenSucceed();
+    }
+
     private static final class Fixture implements AutoCloseable {
         static final int X=1_225_000,Z=1_225_000,Y=72;
         final ServerLevel level;final RailInfrastructurePlan plan;

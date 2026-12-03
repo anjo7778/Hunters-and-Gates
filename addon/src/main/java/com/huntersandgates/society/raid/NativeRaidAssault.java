@@ -94,7 +94,8 @@ public final class NativeRaidAssault {
         // The pinned native findRaidTarget returns null for an empty list.
         // In tickRaidSquad this uses its existing assault follow branch.
         // Do not create a path, cancel an action, or modify bodyguard selection.
-        if(deferNewPursuit(viewer,helpers.values(),assault,conditions,samples,byId))return List.of();
+        if(deferNewPursuit(viewer,helpers.values(),assault,conditions,samples,byId,
+                NativeRaidRetreatOrder.active(viewer,scoped)))return List.of();
         UUID chosen=RaidAssaultPriority.prefer(samples,nearest.getUUID());
         if(chosen==null)return nativeCandidates;
         var preferred=byId.get(chosen);
@@ -107,7 +108,7 @@ public final class NativeRaidAssault {
 
     private static boolean deferNewPursuit(ServerPlayer viewer,Collection<HunterEntity> helpers,
             List<HunterEntity> assault,Map<UUID,Integer> fatigue,List<RaidAssaultPriority.Target> samples,
-            Map<UUID,LivingEntity> byId){
+            Map<UUID,LivingEntity> byId,boolean withdraw){
         if(samples.size()>RaidRegroupPolicy.MAX_ENEMIES)return false;
         var conditions=new ArrayList<RaidRegroupPolicy.Hunter>();
         for(var hunter:assault){
@@ -129,7 +130,7 @@ public final class NativeRaidAssault {
                 immediate|=target.distanceToSqr(helper)<=64||helper.getTarget()==target;
             enemies.add(new RaidRegroupPolicy.Enemy(sample.id(),sample.reviewed(),immediate));
         }
-        if(!RaidRegroupPolicy.defer(conditions,enemies))return false;
+        if(!RaidRegroupPolicy.defer(conditions,enemies,withdraw))return false;
         // Only after all non-spatial checks pass, verify both identity and
         // visibility of every reviewed candidate for each assault member.
         // At most 4 * 6 checks. No additional native query or chunk loading.

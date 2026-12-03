@@ -31,9 +31,11 @@ jobs:
       - name: Run focused audit regressions
         run: python -m unittest discover -s tools -p test_audit_raid_lifecycle.py -v
       - name: Prepare verified native dependencies
-        run: python tools/fetch_addon_dependencies.py
+        run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Audit exact pinned actor and exit lifecycle
-        run: python tools/audit_raid_content.py --lifecycle-only --output test-results/raid-lifecycle/symbols.txt
+        run: |
+          python tools/audit_raid_content.py --lifecycle-only --output test-results/raid-lifecycle/symbols.txt
+          cat test-results/raid-lifecycle/symbols.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: raid-lifecycle-contract-symbols

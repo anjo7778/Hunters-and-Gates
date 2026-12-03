@@ -50,7 +50,7 @@ Korean Delight’s presser uses a public built-in `PresserRecipe.RECIPES` table 
 
 ### Representative ongoing supply paths
 
-These are strict native GameTest targets, not a statement that a combined playthrough has already passed. The source proof records every processing recipe and physical source that justifies each dish.
+These are strict native GameTest targets. They passed in the all-food native profile at commit `900b50b515974fd3d2dcfa7dfddf842d1c026385`; the verification record and PR contain the current combined-runtime outcome. The source proof records every processing recipe and physical source that justifies each dish.
 
 | Candidate | Representative menu output | Native path required by the test |
 | --- | --- | --- |
@@ -103,4 +103,4 @@ The ten Python fixture tests passed during implementation. Twelve pure Java test
 
 Native `FoodCompatibilityGameTests` cover registered edible components, native bread yields, paid serving containers, complete component identity for WATER/Healing/Poison, actual Bakery bucket input and return, finite optional crop identities, native presser contracts, and a bounded ongoing menu for every requested cuisine. The optional-absence profile requires all nine artifacts actually absent; the food profile requires all nine exact versions actually READY. The native test writes `food-runtime.json` beside the GameTest XML, recording the mode, source commit, actual loaded versions/status, original JAR filenames and SHA-256 digests of the loaded bytes. This lets the strict results verifier distinguish a real full fixture run from an empty or misconfigured test invocation.
 
-**Combined gameplay remains unverified until the native evidence passes.** Acceptance requires a real Java 21 / NeoForge 21.1.259 launch with the existing Hunter dependencies, all nine external artifact hashes matching the isolated lock, required GameTests present and passing, the full cuisine source assertions above, and the isolated physical gameplay/client scenarios. Artifact metadata, a successful Java compilation, a running title screen, or an incomplete XML file cannot substitute for that evidence. Consult the feature’s final verification report for the native execution outcome; this catalog does not mark an unrun combined profile successful.
+**Combined gameplay acceptance uses commit-specific native and rendered evidence.** It requires a real Java 21 / NeoForge 21.1.259 launch with the existing Hunter dependencies, all nine external artifact hashes matching the isolated lock, required GameTests present and passing, the full cuisine source assertions above, and the isolated physical gameplay/client scenarios. Artifact metadata, a successful Java compilation, a running title screen, or an incomplete XML file cannot substitute for that evidence. Consult the feature’s verification record and PR for the latest observed outcomes.

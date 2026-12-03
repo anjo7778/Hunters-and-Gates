@@ -215,6 +215,12 @@ public final class FoodClientSmoke {
             require(count(p,BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(selectedItem)))>=1,"The delivered item must survive actual player save");
             require(FoodDistrictBuilder.ready(p.serverLevel(),site(FoodEconomy.BusinessKind.CONVENIENCE_STORE)),"The same physical shop must survive rejoin");
             evidence.put("actual_save_rejoin",true);evidence.put("food_money_at_save",savedFoodMoney);evidence.put("food_money_after_rejoin",data.economy().totalMoney());
+            // Inspect the saved interior after all persistence assertions; the purchase counter
+            // leaves the player's camera directly against the back of its standing menu sign.
+            var store=site(FoodEconomy.BusinessKind.CONVENIENCE_STORE);
+            p.teleportTo(p.serverLevel(),store.floorOrigin().getX()+2.5,store.floorOrigin().getY()+1,
+                    store.floorOrigin().getZ()+2.5,-35,12);
+            p.getAbilities().flying=false;p.onUpdateAbilities();
         });
         waitTicks("rejoined store renders",20);capture("07-same-store-after-save-rejoin");
     }

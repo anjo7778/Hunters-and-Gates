@@ -57,7 +57,7 @@ CLIENT_CHECKS = (
     "server menu reaches actual client screen", "check live menu wallet stock and non-pausing behavior",
     "capture " + CAPTURES[4], "buy one serving through the rendered native buy button",
     "paid menu purchase settles against native wallet and returns one real stack",
-    "updated receipt and stock render", "capture " + CAPTURES[5], "close actual food shop",
+    "updated receipt and stock render after the native recipe toast", "capture " + CAPTURES[5], "close actual food shop",
     "record physical store and funds before actual save", "save and disconnect actual food world",
     "food world fully disconnects", "reopen original saved food world", "original saved food world rejoins",
     "verify same district native wallet and real purchased item after rejoin",

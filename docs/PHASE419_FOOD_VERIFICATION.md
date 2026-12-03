@@ -36,6 +36,32 @@ Evidence for that snapshot:
 [food workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47147831827)
 and [baseline workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47147831686).
 
+## Native acceptance and completed rendered journey
+
+Commit `900b50b515974fd3d2dcfa7dfddf842d1c026385` passed all three native food
+profiles in [run 47152062311](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47152062311):
+all nine food artifacts, food with Hunter Society absent, and optional food mods
+absent. Each passed 478 Java unit tests and all 40 current food GameTests, with
+zero failures, errors or skips. The strict source/fixture/hash verifier accepted
+each native profile. This includes large compressed NBT saves, legacy migration,
+quarantine, real crop/coffee custody and the physically blocked courier route.
+
+The rendered fixture on that commit completed all 43 scheduled checks and seven
+captures, including an actual six-gold baked-potato purchase (1000 to 994 gold),
+disconnect and rejoin. The purchased native item and the same nineteen-premise
+district survived. Total food-ledger money remained 68,560 across save/rejoin.
+All seven original captures were retained for visual inspection. The final
+evidence command exposed a renamed receipt-wait label in its expected checklist;
+the following correction matches the exact runtime label and adds a regression
+that compares every scheduled Java step and capture with the verifier contract.
+It does not reduce the 43 checks or seven required captures.
+
+The existing NeoForge compatibility workflow also passed all 379 Python tests
+and the real baseline pack startup, tick, save and shutdown on that commit.
+Its [run 47152077254](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47152077254)
+is separate from the optional food fixture. Final current-source workflow status
+and artifacts remain linked from PR #192.
+
 ## Corrections following that source snapshot
 
 - Strict bounded UTF-8 ByteArrayTag persistence, legacy short-string migration,

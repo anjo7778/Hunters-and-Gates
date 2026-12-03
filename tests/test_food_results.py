@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import struct
 import sys
@@ -215,6 +216,29 @@ class FoodEvidenceTests(unittest.TestCase):
     def test_source_sha_cannot_override_ci_identity(self):
         with self.assertRaisesRegex(food.FoodEvidenceError, "contradicts"):
             food.verify_native(self.root, self.xml, "b" * 40)
+
+    def test_client_gate_matches_every_native_scheduled_step_and_capture_in_order(self):
+        source = (ROOT / food.CLIENT_SOURCE).read_text(encoding="utf-8")
+        schedule = source.split("private void schedule(){", 1)[1].split("private FoodDistrictPlan.Site site(", 1)[0]
+        literal = r'"(?:\\.|[^"\\])*"'
+        helpers = r"waitFor|action|serverAction|serverAwait|waitTicks|capture"
+        events = []
+        for call in re.finditer(r"\b(" + helpers + r")\s*\(\s*(" + literal + r")\s*[,)]", schedule):
+            label = json.loads(call.group(2))
+            events.append((call.start(), ["capture " + label if call.group(1) == "capture" else label]))
+        # The only repeated queued steps are the actual world-creation mode buttons.
+        # Expand their declared labels instead of copying the verifier's expectations.
+        loop = (r"for\s*\(\s*String\s+label\s*:\s*List\.of\((?P<values>[^)]*)\)\s*\)\s*"
+                r"action\(\s*(?P<prefix>" + literal + r")\s*\+\s*label\s*,")
+        for call in re.finditer(loop, schedule):
+            values = json.loads("[" + call.group("values") + "]")
+            events.append((call.start(), [json.loads(call.group("prefix")) + value for value in values]))
+        self.assertEqual(len(re.findall(r"\b(?:" + helpers + r")\s*\(", schedule)), len(events),
+                         "Every queued client step must have a statically checked label; update this contract for a new scheduling form")
+        declared = tuple(label for _, labels in sorted(events) for label in labels)
+        self.assertEqual(declared, food.CLIENT_CHECKS)
+        self.assertEqual(tuple(label.removeprefix("capture ") for label in declared if label.startswith("capture ")),
+                         food.CAPTURES)
 
     def test_client_requires_seven_actual_pngs_native_purchase_and_real_rejoin(self):
         result = self.rendered()

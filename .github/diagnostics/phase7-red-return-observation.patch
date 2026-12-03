@@ -1,0 +1,72 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java
+index 4b45de801..ac743772a 100644
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java
+@@ -514,12 +514,15 @@ public final class NativeSocietyGateLifecycleGameTests {
+                 if (portals.isEmpty()) return false;
+                 helper.assertTrue(portals.size() == 1, "Native completion creates exactly one scoped actual return portal");
+                 hunter.player.setPos(portals.getFirst().position());
++                observeRedReturn("before-native-interaction", instance);
+                 portals.getFirst().mobInteract(hunter.player, InteractionHand.MAIN_HAND);
++                observeRedReturn("after-native-interaction", instance);
+                 stage = 3;
+             }
+             if (stage == 3) {
+                 if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")) return false;
+                 String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
++                observeRedReturn("before-original-return-assertion", instance);
+                 helper.assertTrue(!hunter.state().dungeoning
+                                 && hunter.player.getPersistentData().getString("slr_dungeon_instance").isEmpty()
+                                 && !instance.participants().contains(hunter.player.getUUID())
+@@ -537,6 +540,51 @@ public final class NativeSocietyGateLifecycleGameTests {
+             return false;
+         }
+ 
++        /** Diagnostic snapshot only. Keep the original return predicate and
++         * native state untouched while identifying its exact failed condition. */
++        void observeRedReturn(String moment, DungeonInstanceSavedData.Instance instance) {
++            String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
++            String gateId = gate.getStringUUID();
++            var current = DungeonInstanceSavedData.get(dungeon).getInstance(instanceId);
++            var values = new LinkedHashMap<String, Object>();
++            values.put("moment", moment);
++            values.put("worldTick", overworld.getGameTime());
++            values.put("dungeonTick", dungeon.getGameTime());
++            values.put("elapsedNativeTicks", overworld.getGameTime() - tickStarted);
++            values.put("playerTicks", hunter.player.tickCount);
++            values.put("player", hunter.player.getUUID());
++            values.put("dimension", hunter.player.serverLevel().dimension().location().toString());
++            values.put("returnedOverworld", hunter.player.serverLevel() == overworld);
++            values.put("hasActiveGate", hunter.player.getPersistentData().hasUUID("hs_active_gate"));
++            values.put("dungeoningCleared", !hunter.state().dungeoning);
++            values.put("bossKilled", hunter.state().BossKilled);
++            values.put("instanceTag", hunter.player.getPersistentData().getString("slr_dungeon_instance"));
++            values.put("instanceTagCleared", hunter.player.getPersistentData().getString("slr_dungeon_instance").isEmpty());
++            values.put("participantRemoved", !instance.participants().contains(hunter.player.getUUID()));
++            values.put("participants", List.copyOf(instance.participants()).toString());
++            values.put("position", hunter.player.position().toString());
++            values.put("savedDunX", hunter.state().DunX);
++            values.put("savedDunY", hunter.state().DunY);
++            values.put("savedDunZ", hunter.state().DunZ);
++            values.put("nativeRequestedReturn", new Vec3(hunter.state().DunX + 3, hunter.state().DunY, hunter.state().DunZ).toString());
++            values.put("expectedReturnOrigin", civic.fixtureOrigin.toString());
++            values.put("gatePosition", gate.position().toString());
++            values.put("returnDistanceSquared", hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)));
++            values.put("nearOriginalWorldPosition", hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)) < 100);
++            values.put("gate", gateId);
++            values.put("gateRemoved", gate.isRemoved());
++            values.put("gateClearRecorded", cleared.contains(gateId));
++            values.put("gateClearNotDuplicated", cleared.indexOf(gateId) == cleared.lastIndexOf(gateId));
++            values.put("gatesCleared", cleared);
++            values.put("instance", instanceId);
++            values.put("nativeInstanceRemoved", current.isEmpty());
++            values.put("sameNativeInstance", current.orElse(null) == instance);
++            values.put("gateUnoccupied", !GateEntryManager.isOccupied(gate));
++            values.put("playerPersistentData", hunter.player.getPersistentData().toString());
++            values.put("gatePersistentData", gate.getPersistentData().toString());
++            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RED_RETURN {}", values);
++        }
++
+         void enterNextEncounter(DungeonInstanceSavedData.Instance instance) {
+             instance.encounters().stream().filter(encounter -> !encounter.completed())
+                     .sorted(Comparator.comparing(DungeonInstanceSavedData.EncounterState::boss)

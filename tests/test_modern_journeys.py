@@ -153,6 +153,38 @@ def synthetic():
 
 
 class ModernJourneyGateTests(unittest.TestCase):
+    def test_completed_native_aircraft_may_retire_before_the_later_saved_fleet(self):
+        result = synthetic()
+        # The basic synthetic fixture reuses one ID across all native modes;
+        # give only AIR its own departed bodies so the saved train remains.
+        import json
+        for name, vehicle in (("passenger_flight", "456"), ("private_charter", "789")):
+            journey = result["journeys"][name + "_journey"]
+            journey["legs"][0] = json.loads(json.dumps(journey["legs"][0]).replace('"123"', '"' + vehicle + '"'))
+            if name == "private_charter":
+                journey["chartered_native_aircraft"] = vehicle
+        self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
+
+    def test_air_retirement_cannot_replace_the_actual_boarding_fleet_or_alighting(self):
+        for change in (lambda leg: leg["native_wait"].update(final_fleet=[]),
+                       lambda leg: leg["alighting"].update(native_vehicle="999"),
+                       lambda leg: leg["native_wait"]["final_fleet"][0].update(vehicle="999")):
+            result = synthetic()
+            import json
+            journey = result["journeys"]["passenger_flight_journey"]
+            journey["legs"][0] = json.loads(json.dumps(journey["legs"][0]).replace('"123"', '"456"'))
+            leg = journey["legs"][0]
+            change(leg)
+            with self.assertRaises(ValueError):
+                gate.validate_journeys(result)
+
+    def test_air_retirement_does_not_relax_original_train_identity_persistence(self):
+        result = synthetic()
+        native = result["journeys"]["international_train_journey"]["legs"][0]["native_vehicle"]
+        result["services"]["native_fleet_saved"] = ["999"]
+        with self.assertRaisesRegex(ValueError, "absent from the original saved fleet"):
+            gate.validate_journeys(result)
+
     def test_public_flight_and_charter_require_their_actual_bound_air_wait(self):
         changes=[lambda leg:leg.pop("native_wait"),lambda leg:leg["native_wait"].update(policy="finite_native_train_rotation_v1"),
             lambda leg:leg["native_wait"].update(deadline_native_millis=9_999_999),lambda leg:leg.update(origin_platform="99"),

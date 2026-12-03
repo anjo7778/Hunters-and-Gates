@@ -237,7 +237,29 @@ public final class RenderedModernTransitJourneys {
         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
         h.serverAction("approach the generated "+ride.name+" origin platform",p->{
             require(!inJourney,"Fixture cannot relocate a passenger during a journey");var stop=ride.legs.getFirst().origin;
-            viewpoint=Vec3.atBottomCenterOf(stop.boarding());p.setGameMode(GameType.SURVIVAL);
+            // A native parked/departing AIR body can overlap the stair-top pad.
+            // Start this disposable observer at the existing ground-level stair
+            // foot, then let supported walking and actual open doors decide entry.
+            // This setup occurs before the journey; no actor is relocated aboard.
+            if (airMode(ride)) {
+                var facility = stop.facility();var bounds = facility.footprint();
+                int direction = Long.signum(stop.entrance().getX()-stop.inside().getX());
+                var waiting = new ArrayList<BlockPos>();
+                for (int door : new int[]{38,66}) {
+                    int localX = direction>0?door:bounds.width()-1-door;
+                    var feet = new BlockPos(bounds.minX()+localX,facility.groundY()+1,bounds.minZ()+36);
+                    var position = Vec3.atBottomCenterOf(feet);
+                    if (p.serverLevel().hasChunkAt(feet)
+                            && p.serverLevel().getBlockState(feet.below()).is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE)
+                            && p.serverLevel().noCollision(new AABB(position.add(-.3,0,-.3),position.add(.3,1.8,.3)))) waiting.add(feet);
+                }
+                require(!waiting.isEmpty(),"The actual airport has no loaded clear original stair foot");
+                waiting.sort(Comparator.comparingDouble(v->v.distSqr(stop.boarding())));
+                viewpoint=Vec3.atBottomCenterOf(waiting.getFirst());
+                h.receipt(ride.name+"_air_waiting_pose",Map.of("setup_only",true,"stairs",point(viewpoint),
+                        "boarding_pad",point(Vec3.atBottomCenterOf(stop.boarding())),"support","minecraft:smooth_stone"));
+            } else viewpoint=Vec3.atBottomCenterOf(stop.boarding());
+            p.setGameMode(GameType.SURVIVAL);
             require(p.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),"Actual origin platform is obstructed");
             p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
         });
@@ -427,6 +449,9 @@ public final class RenderedModernTransitJourneys {
             leg.diagnosticAt=now;leg.diagnosticSamples++;
             Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("sample",leg.diagnosticSamples);
             facts.put("client_tick",mc.level.getGameTime());facts.put("player",point(mc.player.position()));
+            facts.put("client_health",mc.player.getHealth());facts.put("client_velocity",point(mc.player.getDeltaMovement()));
+            facts.put("client_native_riding",MinecraftClientData.getInstance().vehicles.stream().limit(64)
+                    .filter(body->VehicleRidingMovement.isRiding(body.getId())).map(body->Long.toString(body.getId())).toList());
             facts.put("origin_platform",Long.toString(leg.originPlatform));facts.put("destination_platform",Long.toString(leg.destinationPlatform));
             facts.put("route",Long.toString(leg.nativeRoute));facts.put("counts",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]));
             facts.put("counts_order",List.of("visible_vehicles","at_origin","matching_itinerary","open_stopped_fleet","native_door_boxes","platform_valid_boxes"));

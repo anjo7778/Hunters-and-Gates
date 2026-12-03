@@ -510,3 +510,54 @@ all four source sets/JAR and 512 fresh JVM cases. Earlier fixture setup, asserti
 reporting and test compilation failures remain separate unsuccessful receipts.
 Fresh whole-source native, rendered full journey and release/delivery acceptance
 are still required.
+
+## Native AIR pool identity and the final save checkpoint
+
+The original `407ecd3` local journey executes all 1,376 checks and 58 captures,
+including public flight, charter, owned plane/helicopter and same-world reopen.
+Its original wrapper remains failed: the independent checker incorrectly required
+an earlier public-flight aircraft to exist in the final saved fleet, after later
+charter and private-aircraft journeys had completed.
+
+Pinned MTR's actual `Siding.simulateVehicles` removes excess off-route bodies and
+can create replacement native bodies within the original finite max-two pool.
+The original AIR observations show the earlier boarded body disappearing before
+the later charter boarding snapshot. The final saved and reopened fleets match
+exactly; no original result, screenshot, saved world or failed receipt was edited.
+
+The AIR checker now authenticates the boarded identity against the complete actual
+boarding fleet and original siding, model, adjacent platforms, route, immutable
+schedule, native clock and destination alighting. All original paid movement,
+cruise-altitude, 240-second stall, single 45-minute wait and 75-minute complete
+journey bounds remain. Train/ferry saved-identity checks remain unchanged. The
+foundation still requires exact final-save/reopen fleet equality, and original
+arrived tickets and owned private-aircraft identities must still survive reload.
+Synthetic controls reject missing/foreign AIR boarding bodies and any relaxed
+train persistence. A separate review of the unchanged local evidence and fresh
+combined source CI are required; this is not a Phase 4 release declaration.
+
+## Native gate completion handoff
+
+Three original-production 508-case trials reproduce exactly one required failure:
+the original native consumer removes the completion token while the entered
+player is still returning, so native durable clear credit stays at zero. The
+other 507 cases pass. The bounded fix defers that original consumer only while
+its gate is natively occupied by an actually entered online player session.
+The existing native raid/career owner awards credit and clears the session;
+then the original consumer retires the source/token normally. No reward, token,
+counter, timer, refund or competing lifecycle owner is introduced. Its mixin
+configuration is loaded only when the actual optional Hunter Society mod exists.
+
+The identical required tests pass in all three fixed 508-case trials: native
+publication once, actual durable credit +1, source/token cleanup once and stable
+state over 20 real ticks. Fresh combined and Society-absent gates remain required.
+
+The current `407ecd3` GitHub full journey separately fails during public-flight
+boarding; its original report and archive remain failed. The disposable observer
+had been standing on the stair-top native boarding pad, and was displaced far
+from the airport before any required door/boarding witness. The new test setup
+waits at an existing supported ground-level stair foot and then uses the same
+ordinary walking, native geometry and actual open-door admission. It also records
+bounded client health/velocity and actual native rider IDs. This is a fixture
+correction to be verified, not a claim that the earlier death is accepted or that
+fresh combined flight/Phase4 release gates already pass.

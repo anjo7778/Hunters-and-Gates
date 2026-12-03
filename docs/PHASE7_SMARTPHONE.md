@@ -1,7 +1,22 @@
 # Phase 7 — smartphone development checkpoint
 
-This is an isolated, unverified Phase 7.1/7.4 source candidate, not a released or activated feature.
-The roadmap remains the accepted authority. Do not merge over the other Phase 2–6 lanes.
+See [Phase 7 implemented scope and completion gates](PHASE7_COMPLETION.md) for the current status and exact-source acceptance authority. This document preserves the historical development checkpoints below; statements about missing features or pending tests apply to their recorded revisions. The roadmap remains the requirements authority, and this history does not authorize release or activation.
+
+## Recorded integration checkpoint — 2026-12-03
+
+Implementation is complete within the documented Phase 7 scope; current
+exact-source PR checks determine combined acceptance. At this checkpoint,
+[Canonical run 47101146169](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47101146169)
+finished 9/11 required jobs on merge `159160a3edd2928cfd28da425a2a2082cf5001e0`;
+its normal-client startup and full-modern native fixture failures remain
+preserved. The later test-only isolation tree
+`341282e043c5b89c8b7d851ba66d012cd2a64a37` passed 746/746 local full-modern
+native cases; no complete canonical result for that later tree is claimed by
+this dated note. The
+[completion record](PHASE7_COMPLETION.md#recorded-acceptance-checkpoint--2026-12-03)
+binds these distinct sources and profiles. Historical checkpoint statements
+below do not supersede that record, authorize promotion, or expand another
+phase's implementation scope.
 
 ## First playable slice
 
@@ -371,3 +386,7 @@ A new distinct GameTest batch exercises an actual loaded Hunter blacksmith with 
 ### Phase 6/7 reconciled hammer and elapsed-workstation candidate (2026-12-03)
 
 The exact Phase 6/7 checkpoint c27959721dd0b5a86ad78bb1c9266dfae8a7ebf1 preserves the Phase 6 native workshop-activity exclusion. Import the hammer renderer/entity, native registered visual, focused native assertions and separate elapsed fixture from 52f7a2253a5cdd984236bf0f45706fb088c5d267 and 38dd433e6fb6862213af50de943e4f675d0bc5ab. The visual admission also yields to Phase 6 WorkshopPresentation ownership; the new Society-dependent fixture is excluded from the optional-Society-absent runtime, not from the full native suite. Existing monster renderers and native forge checks retained. The standalone hammer diagnostic [47041432166](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47041432166) passed; the separate elapsed fixture diagnostic [47044668901](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47044668901) was running at integration. Neither constitutes verification of this combined candidate. No diagnostic-only workflow imported, no actual resource extraction or hand-attached animation claim, no release or managed pack changes. The newer Phase 6 private System archive/vault branch remains an independent unverified successor; this candidate stays stacked on #170 for its own CI.
+
+### Paid ordinary wood supply and exact custody checkpoint
+
+Ordinary blacksmiths can acquire plain oak logs or planks through the existing exact-price native marketplace, after preferring direct sticks and existing owned stock. The actual registered oak-planks and stick crafting recipes are matched against copies of the original paid warehouse stacks; only the exact expected four-unit plain result with no container remainder is accepted. At most one acquisition or crafting conversion occurs in the existing queue entry. Stock already in native freight prevents redundant purchasing of that material; the old bounded funded municipal supplier remains the fallback. Original ordinary supply selection now rejects all separate dungeon-source, duty, press, unique, refining, physical workshop, equipped and in-transit custody, retaining existing unlocated legacy stock behavior and requiring known stock to match actual residence. Added focused custody unit checks and controlled native purchase/log/plank/stick/sword, funded payment and save/reload assertions. The latter uses individual decisions on one real clock as the prior controlled fixture does, not natural multi-day timing. No physical tree harvesting, custom forestry permissions, new currency, source duplication or release claim. Keep the prior exact Phase 7 CI branches unchanged; this source candidate requires its own compile and native acceptance.

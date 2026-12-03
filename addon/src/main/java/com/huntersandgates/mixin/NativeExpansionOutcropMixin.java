@@ -62,9 +62,9 @@ public abstract class NativeExpansionOutcropMixin {
                 ||!"hunters-gates-client-smoke".equals(player.getServer().getWorldData().getLevelName()))return;
         var variables=player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
         var persistent=player.getPersistentData();
-        LogUtils.getLogger().info("HG_PHASE6_NATIVE_PREPARED accepted={} tokenPresent={} nativeCapabilityPresent={} tagMatches={} procedural={} instancePresent={}",
+        LogUtils.getLogger().info("HG_PHASE6_NATIVE_PREPARED accepted={} tokenPresent={} nativeCapabilityPresent={} dungeoning={} tagMatches={} procedural={} instancePresent={}",
             callback.getReturnValue(),tokens.containsKey(player.getUUID()),
-            variables.isPresent(),gateKey.equals(persistent.getString("dungeon_tag")),
+            variables.isPresent(),variables.map(state->state.dungeoning).orElse(false),gateKey.equals(persistent.getString("dungeon_tag")),
             persistent.getBoolean("slr_procedural_dungeon"),!persistent.getString("slr_dungeon_instance").isBlank());
     }
     @WrapOperation(method="lambda$currentPreparedEntrants$5(Ljava/util/Map;Ljava/lang/String;Lnet/minecraft/server/level/ServerPlayer;)Z",

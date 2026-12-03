@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "scope": "Successful original coastal gameplay and strict verifier on the unchanged e7145/CBC production tree; failed diagnostic profile export; not latest combined acceptance",
+  "pull_request": 184,
+  "run_id": 47072089194,
+  "job_id": 144133810943,
+  "job_conclusion": "failure",
+  "diagnostic_head": "cc83f7577e4ddf6a40373e077a59e9db427f0df2",
+  "diagnostic_checkout": "39470a45e54ddbc775f0dee30365ed2bf05c5043",
+  "production_reference": "e7145eadc212f66037f95d459cfdb7bb1977ca48",
+  "production_tree": "6d4d6778e8c62e9ff651b6644859b2283e372bbd",
+  "original_files_proven_unchanged": 3117,
+  "original_manifest_sha256": "a1e9a1f6fc130972a60c31b95131b33ea456083945253d7d5aa429cac48e60c1",
+  "artifact": {
+    "id": 15703857411,
+    "bytes": 3117510,
+    "sha256": "c55350d3ab45f41c8957141bdf1337dd589c974b4f06c5aa26b14d9d74e9519e",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47072089194/artifacts/15703857411"
+  },
+  "gameplay": {
+    "fixture_status": "passed",
+    "native_command_exit_code": 0,
+    "coastal_command_elapsed_seconds": 1436.9293488140002,
+    "strict_ferry_verifier": "passed in CI and independently rerun locally",
+    "verified_ferry_journeys": 2,
+    "checks": 179,
+    "original_screenshots": 9
+  },
+  "endpoint_observation": {
+    "entered": {
+      "name": "explore only coastal_ferry endpoint footprints",
+      "observed_at": "2026-12-03T09:09:39.263962+00:00",
+      "elapsed_seconds": 411.09450911100004
+    },
+    "completed": {
+      "name": "verify completed coastal_ferry endpoints",
+      "observed_at": "2026-12-03T09:13:00.888538+00:00",
+      "elapsed_seconds": 612.7193796060001
+    },
+    "elapsed_seconds": 201.62487049500004,
+    "method": "External log observer timestamps, polled every 0.5 seconds; not a CPU or generation-cost attribution"
+  },
+  "unchanged_bounds": {
+    "heap_mib": 4096,
+    "fixture_step_seconds": 240,
+    "fixture_total_seconds": 2700,
+    "process_minutes": 35,
+    "job_minutes": 45,
+    "native_clock_pause_probe": true
+  },
+  "existing_fixture_observer_protection": {
+    "saved_game_mode": "survival",
+    "exit_server_tick": 6584,
+    "saved_ability_invulnerable": false,
+    "entry_entity_invulnerable": false,
+    "cancelled_mob_damage_events": 0,
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "reopened_original_state_verified": true,
+    "entry_game_mode": "spectator",
+    "active": false,
+    "removed_before_checkpoint": true,
+    "entry_server_tick": 172,
+    "entity_or_ability_state_modified": false,
+    "entry_ability_invulnerable": true,
+    "saved_entity_invulnerable": false,
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative."
+  },
+  "profiling": {
+    "successful_explicit_dumps": 5,
+    "jfr_files_retained_in_uploaded_artifact": 0,
+    "cpu_attribution_available": false,
+    "export_failure": "Post-run helper misclassified jdk.Checkpoint metadata as a forbidden event (it expected jdk.CheckPoint); four 128 MiB scrub calls also exhausted their tool JVM heap. The running game had already completed successfully."
+  },
+  "original_file_sha256": {
+    "result.json": "bfdc610fa3b5048ab7e40cb53835185359d7712bd41e73e0e16b9baeb04f29ce",
+    "source.json": "9c46bb80ff0c34feb1e66144dad224b746a03b3583db32532799ee65eb4d4d8c",
+    "profiler-receipt.json": "0b2b3edde1bc55a554a143554e2e8c625395133595d9f8d68ba52222fd874711",
+    "artifact-receipt.json": "0896cf4ade72e8eea8c854b2041dc078278e64171fac08f032bfe09cc4aa0c45",
+    "modern-gc.log": "141861c034cc02ad5cc438a7285a71a3f512e2e2f661440158736a54bcc493e2",
+    "console-tail.log": "1e64d35655f2a1e9d915fb65b58d4f32fe06f534c5d213ac3532e21dc6e2f0db"
+  },
+  "original_png_sha256": {
+    "coastal_ferry_leg1_arrival.png": "af2923e09fe4cf285144512ba150ad77f1bde2188166086788bf8e258fefe270",
+    "coastal_ferry_leg1_boarded.png": "e6fb1e6b6d3af5cfc982e6272f0531f2d9ef6657e4f03cd3b3ff0fd1c077c3d3",
+    "coastal_ferry_leg1_moving.png": "a9146083233c69f6a2f2e742bea8efbb9baf19d2048923ce12680f59e6e015b8",
+    "coastal_ferry_ticket.png": "285dd246b510efc305fbca78675d3a2393d1d3d7872a8db334aafde203ae8831",
+    "creation.png": "8306a8cec587baa0f116acdfb076dec457152e80c626a3871e793cecbacfcc8f",
+    "return_ferry_leg1_arrival.png": "e3e7efae8e4806e89e611f7680e72c0f3ae66e1df807cb47609d594a714e9d21",
+    "return_ferry_leg1_boarded.png": "3bd54e4517527f3de683d2651c300e3363b4706ff0241f60dd886ceffd1d2e4f",
+    "return_ferry_leg1_moving.png": "79082a6cd884a2280f17aba4418b7692d7006f70c37d29f20d42ca434d690fbe",
+    "return_ferry_ticket.png": "478461870270872488857af079b74e07755b8f4b649cc18f55fb7678512b1adc"
+  },
+  "retained_file_sha256": {
+    "artifact-receipt.json": "0896cf4ade72e8eea8c854b2041dc078278e64171fac08f032bfe09cc4aa0c45",
+    "console-tail.log.gz": "d805609f39eaf78de57c2bff9c451c1bb50c42b50d777f02628400a5bd6ca6b6",
+    "modern-gc.log.gz": "3d45c72a358a58d9facb160d3259604558e3c4659d5e0ce22be2bacd05783c52",
+    "profiler-receipt.json": "0b2b3edde1bc55a554a143554e2e8c625395133595d9f8d68ba52222fd874711",
+    "result.json.gz": "4fb7b583b119a8b0c7b3d882adc5aafb7a390cc64432532fac4ff59c20d450ff",
+    "source.json": "9c46bb80ff0c34feb1e66144dad224b746a03b3583db32532799ee65eb4d4d8c"
+  }
+}

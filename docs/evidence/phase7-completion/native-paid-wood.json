@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "source_commit": "51e9cffa35e8c1729de66069b7cb1abdb156e934",
+  "source_tree": "baad366ea6901fdb036588a802b46ae899e040be",
+  "runtime": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true
+  },
+  "reports": [
+    {
+      "file": "native-paid-wood.xml",
+      "sha256": "9878b49cb01f1412a9a79cfa24344906b3e5e07d35b8b3443ea85c2eca97ef82",
+      "passed": 2,
+      "tests": [
+        "localsupplierfundsseveralnativerecipesandactualforgepresentation",
+        "paidoriginaloaksuppliesnativeplankssticksandblacksmithsword"
+      ]
+    },
+    {
+      "file": "unit-ordinary-workshop-stock.xml",
+      "sha256": "b8294e320e3fda864aa9c352ceef77af32409bea3095df76bdff79dad110195a",
+      "passed": 1,
+      "tests": [
+        "consumesOnlyOriginalAvailableWarehouseSupply()"
+      ]
+    }
+  ],
+  "scope": "Two real native supply/production fixtures plus custody unit checks. Controlled decisions and actual recipe/currency/item checks, not wall-clock multi-day gameplay."
+}

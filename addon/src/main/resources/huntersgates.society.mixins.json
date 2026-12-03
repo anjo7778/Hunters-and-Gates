@@ -43,6 +43,7 @@
     "HunterCombatAIManagerMixin",
     "HunterPresenceManagerMixin",
     "HunterPresentationMixin",
+    "ForgeMovementGoalMixin",
     "HunterSocietyHubPresentationMixin",
     "HunterCountryOperationMixin",
     "HunterCountryEmergencyMixin",

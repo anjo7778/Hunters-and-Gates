@@ -1653,7 +1653,14 @@ or source of unbounded resources. Validate dimension creation, containment,
 terrain templates, ownership, travel, exit on death/disconnect, save/reload
 and cleanup. Preserve existing world saves and normal solo gameplay.
 
-## 7. Smartphones, communications and modern services — planned
+## 7. Smartphones, communications and modern services — implemented; acceptance tracked in PR 182
+
+Implementation is complete within the [documented Phase 7 scope](PHASE7_COMPLETION.md).
+The current exact-source [PR 182 checks](https://github.com/anjo7778/Hunters-and-Gates/pull/182/checks)
+and their artifacts determine combined development acceptance; the completion
+record preserves dated checkpoints. Publication and managed-pack activation
+are separate steps under [RELEASING.md](RELEASING.md). The requirements below
+and the authority of the other development phases remain unchanged.
 
 Add a functional modern smartphone as a public-world interface distinct
 from the private SLR System. Provide contact lists, messages, guild and

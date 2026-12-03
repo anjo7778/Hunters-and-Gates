@@ -1,0 +1,46 @@
+{
+  "diagnostic_checkout_commit": "39470a45e54ddbc775f0dee30365ed2bf05c5043",
+  "diagnostic_pr_head_commit": "cc83f7577e4ddf6a40373e077a59e9db427f0df2",
+  "production_reference_commit": "e7145eadc212f66037f95d459cfdb7bb1977ca48",
+  "equivalent_base_commit": "cbc7e88d04fb9da365f45b61521d43b827b648c3",
+  "production_reference_tree": "6d4d6778e8c62e9ff651b6644859b2283e372bbd",
+  "unchanged_original_files": 3117,
+  "unchanged_original_manifest_sha256": "a1e9a1f6fc130972a60c31b95131b33ea456083945253d7d5aa429cac48e60c1",
+  "original_source_git_ids": {
+    "addon/src/main": "63933a6bc8964e3169324d4d3c1781eb5c44f257",
+    "addon/src/clientTest": "3649684f84a1ad04d23cf63b7c66a3461d3f4128",
+    "addon/src/modernClientTest": null,
+    "addon/src/gameTest": "a9c3a3cfa76ecd233a2ad9640981bd11ddb156bf",
+    "addon/build.gradle": "d22db2ed3516020a99651956bd5cecbc0a42ef7a",
+    "addon/gradle.properties": "544a58126d2965747ba0c8226eaaad0976ff20d9",
+    "pack.lock.json": "540df5302e792994743473dcf114124dd1ef289e",
+    "overrides": "9b60c6beab11499912680425177c8abd90371554",
+    ".github/workflows/modern-world.yml": "fb0e3b2165201f54ba8307ec6e762f1d0d1e3243"
+  },
+  "absent_reference_paths": [
+    "addon/src/modernClientTest"
+  ],
+  "diagnostic_additions": {
+    ".github/workflows/coastal-profile.yml": "8d5e04c5bd415c12194112a94d6b6f0884e84946e202768eaa72285ed0f20e86",
+    "tools/diagnostics/coastal_profile.gradle": "60272adf797186fcd2587a3a018e3cecb995c7e0ca58fb91e5cf8b977d2aab4e",
+    "tools/diagnostics/coastal_profile.py": "e26bd6457be6c1bc9ce59bdce8523451df29bf7c2b89ce3fc06da2a8eded8db1"
+  },
+  "fixture_source_commit": "39470a45e54ddbc775f0dee30365ed2bf05c5043",
+  "github_run_id": "47072089194",
+  "github_run_attempt": "1",
+  "sampler_sha256": "8dcef968bcd240f3422944d0f03f55480b79e956ac0a3df097d5fdc700db74d3",
+  "sampler_base_sha256": "485fb90dbecee9a950c45247464351162b1eb0c35387fbb929f002c600807251",
+  "enabled_events": [
+    "jdk.CPULoad",
+    "jdk.DataLoss",
+    "jdk.ExecutionSample",
+    "jdk.GCHeapSummary",
+    "jdk.GCPhasePause",
+    "jdk.GarbageCollection",
+    "jdk.JavaMonitorEnter",
+    "jdk.NativeMethodSample",
+    "jdk.ObjectAllocationSample",
+    "jdk.ThreadAllocationStatistics",
+    "jdk.ThreadCPULoad"
+  ]
+}

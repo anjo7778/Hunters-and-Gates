@@ -9,7 +9,6 @@ import com.huntersandgates.society.commerce.CommerceState;
 import com.huntersandgates.society.network.SocietyNetwork;
 import com.huntersandgates.society.network.SocietyView.*;
 import io.netty.buffer.Unpooled;
-import java.util.Map;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -88,14 +87,12 @@ public final class NativeSocietyInstitutionGameTests {
         helper.succeed();
     }
 
-    @SuppressWarnings("unchecked")
     private static final class Activation implements AutoCloseable {
-        private final ServerLevel level;private final Map<ServerLevel,Boolean> active;private final Boolean previous;
+        private final NativeRoadHookTestControl.Scope scope;
         Activation(ServerLevel level)throws Exception {
-            this.level=level;var field=ModernWorldServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
-            active=(Map<ServerLevel,Boolean>)field.get(null);previous=active.put(level,true);
+            scope=NativeRoadHookTestControl.activationOnly(level);
         }
-        @Override public void close(){active.remove(level);if(previous!=null)active.put(level,previous);}
+        @Override public void close(){scope.close();}
     }
     private static SocietyNetwork.Request request(Page page,String verb,String target,String value){return new SocietyNetwork.Request(1,0,page,0,verb,target,value);}
 }

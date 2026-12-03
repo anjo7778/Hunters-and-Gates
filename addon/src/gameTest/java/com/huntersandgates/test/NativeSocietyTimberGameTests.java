@@ -1,0 +1,386 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.country.*;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.commerce.*;
+import com.huntersandgates.society.life.LifeState;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent;
+import net.neoforged.neoforge.event.level.BlockEvent.NeighborNotifyEvent;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.init.SololevelingModEntities;
+import static com.huntersandgates.society.commerce.CommerceState.*;
+
+/** Real elapsed movement/harvest on an explicit disposable timber permission.
+ * Native test host identity is installed/restored for the genuine owner API;
+ * ordinary visitors remain unable to grant any terrain rights. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyTimberGameTests {
+    private NativeSocietyTimberGameTests(){}
+
+    @GameTest(template="empty",batch="huntersgates_native_timber",timeoutTicks=1000)
+    @SuppressWarnings("unchecked")
+    public static void originalCollectorWalksChopsAndListsFiniteOriginalOak(GameTestHelper helper)throws Exception{
+        var cleanup=new ArrayList<Runnable>();boolean[] closed={false},armed={false};
+        Runnable close=()->{if(closed[0])return;closed[0]=true;for(int i=cleanup.size()-1;i>=0;i--)cleanup.get(i).run();};
+        try{
+            var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true);cleanup.add(fixture::close);
+            var level=fixture.level;var server=level.getServer();var data=fixture.data;
+            var services=SocietyServices.state(server);services.life().settings(false,true);var state=services.commerce();
+            var field=CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cached=(Map<MinecraftServer,CountrySavedData>)field.get(null);var previous=cached.get(server);
+            var countries=new CountryState(level.getSeed(),CountryConfig.defaults());cached.put(server,new CountrySavedData(countries));
+            cleanup.add(()->{if(previous==null)cached.remove(server);else cached.put(server,previous);});
+            var home=countries.country(0).cities().getFirst();
+            BlockPos origin=new BlockPos(home.x()+48,100,home.z()+48),root=origin.east(6);
+            var chunks=new ArrayList<ChunkPos>();var forced=new ArrayList<ChunkPos>();
+            for(int cx=(origin.getX()-3)>>4;cx<=(origin.getX()+10)>>4;cx++)for(int cz=(origin.getZ()-4)>>4;cz<=(origin.getZ()+4)>>4;cz++){
+                var chunk=new ChunkPos(cx,cz);chunks.add(chunk);
+                if(!level.getForcedChunks().contains(chunk.toLong())){level.setChunkForced(cx,cz,true);forced.add(chunk);}
+            }
+            cleanup.add(()->{for(var chunk:forced)level.setChunkForced(chunk.x,chunk.z,false);});
+            var originalBlocks=new LinkedHashMap<BlockPos,BlockState>();
+            cleanup.add(()->originalBlocks.forEach((p,b)->level.setBlock(p,b,3)));
+            for(int x=-3;x<=10;x++)for(int z=-4;z<=4;z++)for(int y=-1;y<=5;y++){
+                var p=origin.offset(x,y,z);level.getChunkAt(p);
+                helper.assertTrue(level.getBlockEntity(p)==null,"Disposable timber lane preserves all pre-existing block entities");
+                originalBlocks.put(p,level.getBlockState(p));level.setBlock(p,(y<0?Blocks.DIRT:Blocks.AIR).defaultBlockState(),3);
+            }
+            for(int y=0;y<3;y++)level.setBlock(root.above(y),Blocks.OAK_LOG.defaultBlockState(),3);
+            for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)level.setBlock(root.offset(x,3,z),Blocks.OAK_LEAVES.defaultBlockState(),3);
+            var observer=TestHunters.unawakened(helper);cleanup.add(observer::close);
+            observer.player.setPos(Vec3.atBottomCenterOf(origin.south(3)));observer.player.setNoGravity(true);
+            level.addNewPlayer(observer.player);fixture.registerPlayer(observer.player);
+            observer.state().golds=100_000;
+            helper.assertTrue(com.huntersandgates.citylife.CityLifeService.purchase(observer.player,fixture.home.id(),0).ok(),
+                    "The protected property control uses a real purchased native player deed");
+            var oldHost=server.getSingleplayerProfile();cleanup.add(()->server.setSingleplayerProfile(oldHost));
+            boolean oldGrief=level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+            level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(true,server);
+            cleanup.add(()->level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(oldGrief,server));
+            var lotsField=CommerceState.class.getDeclaredField("lots");lotsField.setAccessible(true);
+            var lots=(Map<UUID,Lot>)lotsField.get(state);
+            HunterEntity[] actor={null};SocietyHunterProfile[] worker={null};TimberState.Job[] permission={null};
+            UUID[] axeId={null};
+            int[] ticks={0},elapsed={0},replayTicks={0};Vec3[] last={null};boolean[] reloaded={false};
+            int[] previousOutputs={0};
+            boolean[] interrupted={false},interruptionObserved={false};
+            boolean[] wasWorking={false};String[] firstStop={"none"};
+            cleanup.add(()->{if(actor[0]!=null)TimberService.stop(actor[0]);if(worker[0]!=null){HunterPresenceManager.clearProfile(server,worker[0]);data.allHunterProfiles().remove(worker[0]);}TimberService.stopped(server);});
+            helper.onEachTick(()->{
+                if(closed[0])return;
+                try{
+                    if(++ticks[0]>=950)helper.fail("Native timber did not complete; elapsed="+elapsed[0]+" original="+(actor[0]==null?"uncreated":actor[0].position())
+                            +" nativeTicks="+(actor[0]==null?-1:actor[0].tickCount)+" active="+TimberService.ownsActivity(actor[0])
+                            +" remaining="+(permission[0]==null?"uncommissioned":permission[0].remaining().size())+" stopped="+firstStop[0]
+                            +" now="+(actor[0]==null?"none":diagnostic(actor[0],worker[0])));
+                    if(actor[0]==null){
+                        for(var chunk:chunks)if(!level.areEntitiesLoaded(chunk.toLong())
+                                ||!level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),origin.getY(),chunk.getMiddleBlockZ())))return;
+                        long cycle=Math.max(0,data.getSimulationCycle());
+                        var p=new SocietyHunterProfile(UUID.randomUUID(),null,"HG original timber collector","E","Fighter");
+                        p.level=1;p.potential=50;p.awakeningPower=100;p.powerCeiling=500;p.marketGold=1000;p.markIndependent();
+                        HunterProgressionRules.recalculatePower(p);data.putHunterProfile(p);worker[0]=p;
+                        countries.enroll(p.hunterId,false,"HG timber fixture",home.x(),home.z(),true,null,cycle);
+                        services.life().enroll(p.hunterId,LifeState.Career.MATERIAL_COLLECTOR,LifeState.Specialty.GENERAL,"Original timber",false,25,false,cycle,0,0);
+                        services.life().observe(p.hunterId,cycle,0,0,true,false,0,LifeState.Routine.WORKING);
+                        helper.assertTrue(HunterPresenceManager.anchorProfileAt(server,p,origin,UUID.randomUUID()),
+                                "The native presence owner admits the collector's actual supported anchor");
+                        var actual=p.presenceEntityId==null?null:level.getEntity(p.presenceEntityId);
+                        helper.assertTrue(actual instanceof HunterEntity,"The genuine native presence factory supplies the actual collector");
+                        var body=(HunterEntity)actual;actor[0]=body;body.setOnGround(true);
+                        helper.assertTrue(p.presenceAnchored&&!p.presenceAmbient&&!body.isNoAi(),"Original native AI and anchored lifetime remain enabled");
+                        countries.enroll(observer.player.getUUID(),true,"HG actual axe seller",home.x(),home.z(),true,null,cycle);
+                        var axe=new ItemStack(Items.IRON_AXE);observer.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,axe.copy());
+                        long sellerGold=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(observer.player);
+                        var offeredAxe=CommerceService.openFixedPrice(observer.player,data,state,1,3);
+                        helper.assertTrue(offeredAxe.ok()&&observer.player.getMainHandItem().isEmpty(),
+                                "One real player-held iron axe enters ordinary finite fixed-price escrow");axeId[0]=offeredAxe.id();
+                        helper.assertTrue(!CommerceService.buyFixedPriceHunter(server,data,state,p.hunterId,offeredAxe.id(),1).ok()
+                                &&p.marketGold==1000&&state.lot(offeredAxe.id()).owner.equals(Owner.player(observer.player.getUUID())),
+                                "The existing combat-equipment purchase API still refuses work axes without transferring money or custody");
+                        helper.assertTrue(!CountryServer.canEdit(observer.player)&&!TimberService.commission(observer.player,body,root).ok()
+                                &&state.timber().size()==0&&p.marketGold==1000&&state.lot(offeredAxe.id()).owner.equals(Owner.player(observer.player.getUUID())),
+                                "An ordinary visitor cannot grant timber permission, purchase an axe or transfer original stock");
+                        server.setSingleplayerProfile(observer.player.getGameProfile());
+                        helper.assertTrue(CountryServer.canEdit(observer.player),"Actual native test host is the singleplayer world owner");
+                        p.marketGold=0;
+                        helper.assertTrue(!TimberService.commission(observer.player,body,root).ok()&&p.marketGold==0&&state.timber().size()==0
+                                &&state.lot(offeredAxe.id()).owner.equals(Owner.player(observer.player.getUUID())),
+                                "An unfunded collector cannot acquire the original axe or gain a harvest permission");p.marketGold=1000;
+                        state.lot(offeredAxe.id()).stockCountry=1;
+                        helper.assertTrue(!TimberService.commission(observer.player,body,root).ok()&&p.marketGold==1000&&state.timber().size()==0,
+                                "Foreign axe stock is not silently relocated to this physical worksite");state.lot(offeredAxe.id()).stockCountry=0;
+                        var filled=new ArrayList<UUID>();
+                        try{
+                            while(lots.size()<MAX_LOTS){var fill=new Lot(UUID.randomUUID(),Owner.player(observer.player.getUUID()),
+                                    (CompoundTag)new ItemStack(Items.DIRT).save(server.registryAccess()),"Tool capacity fixture",cycle);filled.add(fill.id);lots.put(fill.id,fill);}
+                            helper.assertTrue(!TimberService.commission(observer.player,body,root).ok()&&p.marketGold==1000&&state.timber().size()==0,
+                                    "A full warehouse prevents an unplanned tool purchase without charging the collector");
+                        }finally{for(UUID id:filled)lots.remove(id);}
+                        var grant=TimberService.commission(observer.player,body,root);
+                        helper.assertTrue(grant.ok(),"Native owner commissioning validates real collector, original axe, tree and country: "+grant.message());
+                        var boughtAxe=state.lot(axeId[0]);
+                        helper.assertTrue(boughtAxe.owner.equals(Owner.hunter(p.hunterId))&&boughtAxe.equipped&&p.marketGold==999
+                                &&ItemStack.matches(axe,body.getMainHandItem())&&body.getPersistentData().getUUID("huntersgates:commerce_owned_view").equals(boughtAxe.id)
+                                &&CommerceService.claimProceeds(observer.player,data,state).ok()
+                                &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(observer.player)==sellerGold+1,
+                                "The actual collector buys, selects and draws the original axe while its real seller is paid exactly once");
+                        var sameAxe=CommerceService.prepareTimberAxe(body);
+                        helper.assertTrue(sameAxe.ok()&&sameAxe.id().equals(boughtAxe.id)&&p.marketGold==999&&state.payments().isEmpty()
+                                &&state.lots().stream().filter(l->l.owner.equals(Owner.hunter(p.hunterId))).count()==1,
+                                "Repeated tool preparation reuses the same original without a second purchase, debit, payable or item");
+                        permission[0]=state.timber().job(grant.job());
+                        helper.assertTrue(permission[0]!=null,"One exact finite original trunk is commissioned through the production owner API");
+                        negativeControls(helper,fixture,observer.player,body,p,permission[0],root,lots);
+                        var restarted=TimberService.commission(observer.player,body,root);
+                        helper.assertTrue(restarted.ok(),"An explicit new owner grant is required after cancellation: "+restarted.message());
+                        permission[0]=state.timber().job(restarted.job());
+                        last[0]=body.position();return;
+                    }
+                    var body=actor[0];var p=worker[0];elapsed[0]++;
+                    boolean working=TimberService.ownsActivity(body);
+                    if(wasWorking[0]&&!working&&firstStop[0].equals("none"))firstStop[0]=diagnostic(body,p);
+                    wasWorking[0]=working;
+                    helper.assertTrue(level.getEntity(body.getUUID())==body&&body.isAlive()&&HunterPresenceManager.profileFor(data,body)==p,
+                            "Only the original live native collector owns the work");
+                    helper.assertTrue(body.position().distanceToSqr(last[0])<=4,"Real native walking has no discontinuous relocation");last[0]=body.position();
+                    var harvested=state.lots().stream().filter(l->l.owner.equals(Owner.hunter(p.hunterId))
+                            &&ItemStack.parseOptional(server.registryAccess(),l.stack).is(Items.OAK_LOG)).toList();
+                    helper.assertTrue(p.marketGold==999&&state.payments().isEmpty(),"Harvesting creates neither money nor an unfunded buyer after the funded axe purchase");
+                    helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class,body.getBoundingBox().inflate(14),e->e.getItem().is(Items.OAK_LOG)).isEmpty(),
+                            "The native block emits no duplicate ground log after exact escrow transfer");
+                    if(working&&!interrupted[0]){
+                        com.nexshey.huntersociety.equipment.HunterEquipmentManager.clearHands(body);interrupted[0]=true;
+                        helper.assertTrue(body.getMainHandItem().isEmpty()&&!body.getPersistentData().hasUUID("huntersgates:commerce_owned_view")
+                                &&permission[0].remaining().size()==3&&harvested.isEmpty()
+                                &&ItemStack.parseOptional(server.registryAccess(),state.lot(axeId[0]).stack).getDamageValue()==0,
+                                "An explicit native clearHands interruption remains authoritative and retains the unspent original axe and tree");return;
+                    }
+                    if(interrupted[0]&&!interruptionObserved[0]&&!working){
+                        interruptionObserved[0]=true;
+                        helper.assertTrue(permission[0].remaining().size()==3&&harvested.isEmpty(),
+                                "The next ordinary native entity tick cancels interrupted work without output or source removal");
+                    }
+                    if(!harvested.isEmpty()){
+                        // Observe movement at each new output. Ordinary native
+                        // idle AI resumes between chops and after the job ends.
+                        if(harvested.size()>previousOutputs[0]){
+                            String observation="elapsed="+elapsed[0]+" worldTick="+level.getGameTime()+" bodyTicks="+body.tickCount
+                                    +" outputs="+harvested.size()+" previousOutputs="+previousOutputs[0]+" replayTicks="+replayTicks[0]
+                                    +" position="+body.position()+" distanceSq="+body.position().distanceToSqr(Vec3.atBottomCenterOf(origin));
+                            com.mojang.logging.LogUtils.getLogger().info("HG_TIMBER_OUTPUT_OBSERVATION {}",observation);
+                            helper.assertTrue(elapsed[0]>=40&&body.position().distanceToSqr(Vec3.atBottomCenterOf(origin))>4,
+                                    "The original collector actually walks and spends native chopping time before output; "+observation);
+                        }
+                        helper.assertTrue(harvested.stream().allMatch(l->l.status==LotStatus.FIXED_PRICE&&l.stockCountry==0
+                                &&ItemStack.matches(ItemStack.parseOptional(server.registryAccess(),l.stack),new ItemStack(Items.OAK_LOG))),
+                                "Only exact native original oak outputs become ordinary local supplier offers");
+                        if(!reloaded[0]){
+                            var saved=data.save(new CompoundTag(),level.registryAccess());
+                            var load=NativeSocietyCityLifeGameTests.class.getDeclaredMethod("load",CompoundTag.class,net.minecraft.core.HolderLookup.Provider.class);load.setAccessible(true);
+                            var restored=(SocietyServicesCarrier)(Object)load.invoke(null,saved,level.registryAccess());
+                            var recovered=restored.hg$getServices().commerce();
+                            helper.assertTrue(recovered.timber().job(permission[0].id()).remaining().equals(permission[0].remaining())
+                                    &&recovered.lot(harvested.getFirst().id).stack.equals(harvested.getFirst().stack),
+                                    "The actual native save envelope retains original-cell retirement and exact output together");reloaded[0]=true;
+                        }
+                    }
+                    previousOutputs[0]=harvested.size();
+                    if(harvested.size()!=3)return;
+                    var originalAxe=ItemStack.parseOptional(server.registryAccess(),state.lot(axeId[0]).stack);
+                    helper.assertTrue(interruptionObserved[0]&&!permission[0].active()&&state.timber().forWorker(p.hunterId)==null
+                            &&originalAxe.is(Items.IRON_AXE)&&originalAxe.getDamageValue()==3
+                            &&(body.getMainHandItem().isEmpty()||ItemStack.matches(originalAxe,body.getMainHandItem())),
+                            "Three actual log removals exhaust the finite commission and wear the original axe exactly three times");
+                    if(replayTicks[0]++==0){
+                        helper.assertTrue(level.getBlockState(root).isAir()&&level.getBlockState(root.above()).isAir()&&level.getBlockState(root.above(2)).isAir(),
+                                "All credited original blocks were actually removed");
+                        level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),3);
+                    }
+                    if(replayTicks[0]<100)return;
+                    helper.assertTrue(level.getBlockState(root).is(Blocks.OAK_LOG)&&harvested.size()==3
+                            &&originalAxe.getDamageValue()==3,"An identical replacement cannot replay the retired permission");
+                    var buyer=new SocietyHunterProfile(UUID.randomUUID(),null,"HG timber buyer","E","Fighter");
+                    buyer.level=1;buyer.potential=50;buyer.awakeningPower=100;buyer.powerCeiling=500;buyer.marketGold=1000;buyer.markIndependent();
+                    HunterProgressionRules.recalculatePower(buyer);data.putHunterProfile(buyer);cleanup.add(()->data.allHunterProfiles().remove(buyer));
+                    long cycle=data.getSimulationCycle();countries.enroll(buyer.hunterId,false,"HG wood buyer",home.x(),home.z(),true,null,cycle);
+                    services.life().enroll(buyer.hunterId,LifeState.Career.BLACKSMITH,LifeState.Specialty.GENERAL,"Buy original timber",false,25,false,cycle,0,0);
+                    services.life().observe(buyer.hunterId,cycle,0,0,true,false,0,LifeState.Routine.WORKING);
+                    var iron=new ItemStack(Items.IRON_INGOT,2);var input=new Lot(UUID.randomUUID(),Owner.hunter(buyer.hunterId),(CompoundTag)iron.save(server.registryAccess()),"Original iron fixture",cycle);
+                    input.stockCountry=0;lots.put(input.id,input);
+                    Lot offered=harvested.getFirst();long quote=offered.reserve;
+                    var step=CommerceService.class.getDeclaredMethod("autonomousBlacksmith",MinecraftServer.class,
+                            com.nexshey.huntersociety.data.HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class);step.setAccessible(true);
+                    step.invoke(null,server,data,state,buyer,cycle);
+                    helper.assertTrue(offered.owner.equals(Owner.hunter(buyer.hunterId))&&offered.status==LotStatus.STORED
+                            &&buyer.marketGold==1000-quote&&p.marketGold==999
+                            &&state.payments().stream().anyMatch(payment->payment.owner.equals(Owner.hunter(p.hunterId))&&payment.amount==quote),
+                            "The blacksmith pays the existing real wallet and the supplier receives one funded payable for the same harvested original");
+                    postDestroyControls(helper,fixture,observer.player,body,p,root,axeId[0]);
+                    close.run();helper.succeed();
+                }catch(Exception failure){close.run();throw new RuntimeException(failure);}catch(Error failure){close.run();throw failure;}
+            });armed[0]=true;
+        }finally{if(!armed[0])close.run();}
+    }
+
+    private static String diagnostic(HunterEntity body,SocietyHunterProfile profile)throws Exception{
+        var eligible=TimberService.class.getDeclaredMethod("eligible",HunterEntity.class);eligible.setAccessible(true);
+        return "tick="+body.tickCount+" eligible="+(eligible.invoke(null,body)==profile)+" hand="+body.getMainHandItem()
+                +" view="+body.getPersistentData().get("huntersgates:commerce_owned_view")+" navDone="+body.getNavigation().isDone()
+                +" target="+body.getTarget()+" ai="+!body.isNoAi()+" ground="+body.onGround()+" idle="+profile.isOperationallyIdle()
+                +" independent="+profile.hasIndependentWorldActivity()+" damage="+body.getLastDamageSource();
+    }
+
+    private static void negativeControls(GameTestHelper helper,NativeSocietyCityLifeGameTests.Fixture fixture,
+            net.minecraft.server.level.ServerPlayer owner,HunterEntity body,SocietyHunterProfile worker,
+            TimberState.Job permission,BlockPos root,Map<UUID,Lot> lots)throws Exception{
+        var level=fixture.level;var server=level.getServer();var state=SocietyServices.state(server).commerce();
+        var target=permission.next();var before=body.getMainHandItem().copy();int originalLots=lots.size();
+        Vec3 setupPosition=body.position();
+        // Independent denial controls finish before the elapsed walking clock.
+        // Their real attempted native mutation is within reach, so a different
+        // range denial cannot accidentally make the callback tests pass.
+        body.setPos(Vec3.atBottomCenterOf(root.west(2)));body.setOnGround(true);
+        try{
+        var reach=TimberService.class.getDeclaredMethod("inReach",HunterEntity.class,BlockPos.class);reach.setAccessible(true);
+        var actualHit=level.clip(new net.minecraft.world.level.ClipContext(body.getEyePosition(),Vec3.atCenterOf(root),
+                net.minecraft.world.level.ClipContext.Block.OUTLINE,net.minecraft.world.level.ClipContext.Fluid.NONE,body));
+        helper.assertTrue((Boolean)reach.invoke(null,body,root),"Callback denial controls use actual physical reach; root="+root
+                +" block="+level.getBlockState(root)+" position="+body.position()+" eye="+body.getEyePosition()+" box="+body.getBoundingBox()
+                +" hit="+actualHit.getType()+":"+actualHit.getBlockPos());
+        var safe=TimberService.class.getDeclaredMethod("safeCell",net.minecraft.server.level.ServerLevel.class,BlockPos.class);safe.setAccessible(true);
+        helper.assertTrue((Boolean)safe.invoke(null,level,root)&&!(Boolean)safe.invoke(null,level,fixture.workshop.entrance()),
+                "A finite woodland site is admitted while even a public registered facility remains protected");
+        helper.assertTrue(fixture.state.property(fixture.home.id()).owner().kind()==com.huntersandgates.citylife.CityLifeState.OwnerKind.PLAYER
+                &&!(Boolean)safe.invoke(null,level,fixture.home.entrance().atY(fixture.home.privateFloorY())),
+                "The real player-owned property is denied even to the world's forestry commissioner");
+        var capacity=TimberService.class.getDeclaredMethod("capacity",CommerceState.class,TimberState.Job.class,TimberState.Cell.class);capacity.setAccessible(true);
+        var fillers=new ArrayList<UUID>();
+        try{
+            while(lots.size()<MAX_LOTS){var dirt=new ItemStack(Items.DIRT);var fill=new Lot(UUID.randomUUID(),Owner.player(owner.getUUID()),
+                    (CompoundTag)dirt.save(server.registryAccess()),"Capacity fixture",0);fillers.add(fill.id);lots.put(fill.id,fill);}
+            helper.assertTrue(!(Boolean)capacity.invoke(null,state,permission,target)&&level.getBlockState(root).is(Blocks.OAK_LOG),
+                    "A full original-item warehouse refuses extraction before any original block is removed");
+        }finally{for(UUID id:fillers)lots.remove(id);}
+        var settle=TimberService.class.getDeclaredMethod("settle",HunterEntity.class,
+                com.nexshey.huntersociety.data.HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,
+                TimberState.Job.class,TimberState.Cell.class,ItemStack.class);settle.setAccessible(true);
+        boolean grief=level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+        level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(false,server);
+        try{helper.assertTrue(!(Boolean)settle.invoke(null,body,fixture.data,state,worker,permission,target,before),
+                "The native mob-griefing policy vetoes timber settlement");}
+        finally{level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(grief,server);}
+        boolean[] called={false};java.util.function.Consumer<LivingDestroyBlockEvent> veto=event->{if(event.getEntity()==body){called[0]=true;event.setCanceled(true);}};
+        NeoForge.EVENT_BUS.addListener(LivingDestroyBlockEvent.class,veto);
+        try{helper.assertTrue(!(Boolean)settle.invoke(null,body,fixture.data,state,worker,permission,target,before)&&called[0],
+                "An actual native block-protection listener can veto the attempted chop");}
+        finally{NeoForge.EVENT_BUS.unregister(veto);}
+        var carrier=(SocietyServicesCarrier)(Object)fixture.data;var previous=carrier.hg$getServices();
+        var load=NativeSocietyCityLifeGameTests.class.getDeclaredMethod("load",CompoundTag.class,net.minecraft.core.HolderLookup.Provider.class);load.setAccessible(true);
+        var reloaded=(SocietyServicesCarrier)(Object)load.invoke(null,fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+        boolean[] swapped={false};java.util.function.Consumer<LivingDestroyBlockEvent> swap=event->{
+            if(event.getEntity()==body){swapped[0]=true;carrier.hg$setServices(reloaded.hg$getServices());}
+        };
+        NeoForge.EVENT_BUS.addListener(LivingDestroyBlockEvent.class,swap);
+        try{helper.assertTrue(!(Boolean)settle.invoke(null,body,fixture.data,state,worker,permission,target,before)&&swapped[0],
+                "A native protection callback replacing the authoritative save cannot settle into the detached original warehouse");}
+        finally{NeoForge.EVENT_BUS.unregister(swap);carrier.hg$setServices(previous);}
+        helper.assertTrue(reloaded.hg$getServices().commerce().timber().job(permission.id()).remaining().size()==3
+                &&reloaded.hg$getServices().commerce().lots().size()==originalLots,
+                "The live reloaded authority receives neither a hidden source retirement nor an original output from a stale transaction");
+        helper.assertTrue(permission.remaining().size()==3&&lots.size()==originalLots&&ItemStack.matches(before,body.getMainHandItem())
+                &&level.getBlockState(root).is(Blocks.OAK_LOG),"Denials preserve original cells, inventory, tool wear and permission");
+        level.setBlock(root.above(2),Blocks.AIR.defaultBlockState(),3);level.setBlock(root.above(2),Blocks.OAK_LOG.defaultBlockState(),3);
+        helper.assertTrue(permission.remaining().size()==2&&!permission.remaining().contains(new TimberState.Cell(root.getX(),root.getY()+2,root.getZ())),
+                "Actual loaded-chunk mutation permanently retires a changed original, including an identical replacement");
+        helper.assertTrue(TimberService.cancel(owner,permission.id()).ok()&&!permission.active()
+                &&state.timber().forWorker(worker.hunterId)==null&&!TimberService.cancel(owner,permission.id()).ok(),
+                "The genuine world owner revokes only remaining work and a canceled job cannot replay");
+        }finally{body.setPos(setupPosition);body.setDeltaMovement(Vec3.ZERO);body.setOnGround(true);}
+    }
+
+    /** Adversarial native callbacks are separate from the completed elapsed
+     * movement/conservation run above. Each control gets a new explicit grant. */
+    private static void postDestroyControls(GameTestHelper helper,NativeSocietyCityLifeGameTests.Fixture fixture,
+            net.minecraft.server.level.ServerPlayer owner,HunterEntity body,SocietyHunterProfile worker,
+            BlockPos root,UUID axeId)throws Exception{
+        var level=fixture.level;var server=level.getServer();var state=SocietyServices.state(server).commerce();
+        var carrier=(SocietyServicesCarrier)(Object)fixture.data;var services=carrier.hg$getServices();
+        var settle=TimberService.class.getDeclaredMethod("settle",HunterEntity.class,
+                com.nexshey.huntersociety.data.HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,
+                TimberState.Job.class,TimberState.Cell.class,ItemStack.class);settle.setAccessible(true);
+        var initial=body.position();TimberService.stop(body);body.setPos(Vec3.atBottomCenterOf(root.west(2)));body.setOnGround(true);
+        try{
+            for(int y=0;y<3;y++)level.setBlock(root.above(y),Blocks.OAK_LOG.defaultBlockState(),3);
+            var grant=TimberService.commission(owner,body,root);
+            helper.assertTrue(grant.ok(),"Post-destroy hand replacement has its own explicit native owner grant: "+grant.message());
+            var job=state.timber().job(grant.job());var cell=job.next();var tool=body.getMainHandItem().copy();
+            int lotsBefore=state.lots().size();boolean[] swapped={false};
+            var replacement=new ItemStack(Items.IRON_PICKAXE);
+            java.util.function.Consumer<NeighborNotifyEvent> replace=event->{
+                if(!swapped[0]&&event.getLevel()==level&&event.getPos().equals(root)&&level.getBlockState(root).isAir()){
+                    swapped[0]=true;CommerceService.captureOwnedEquipment(body,true);
+                    body.setItemSlot(EquipmentSlot.MAINHAND,replacement);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(NeighborNotifyEvent.class,replace);
+            try{helper.assertTrue((Boolean)settle.invoke(null,body,fixture.data,state,worker,job,cell,tool)&&swapped[0],
+                    "An actual native neighbor callback replaces the hand only after the original log is removed");}
+            finally{NeoForge.EVENT_BUS.unregister(replace);}
+            helper.assertTrue(level.getBlockState(root).isAir()&&job.remaining().size()==2&&state.lots().size()==lotsBefore+1
+                    &&state.lot(job.lotId(cell))!=null&&state.lot(job.lotId(cell)).status==LotStatus.FIXED_PRICE
+                    &&ItemStack.matches(tool,ItemStack.parseOptional(server.registryAccess(),state.lot(axeId).stack))
+                    &&body.getMainHandItem()==replacement&&replacement.getDamageValue()==0,
+                    "The changed original is credited once, and neither the stored original nor unrelated replacement is charged wear after the swap");
+            helper.assertTrue(TimberService.cancel(owner,job.id()).ok(),"The callback control revokes its unworked original cells");
+            // The unmarked replacement is fixture-owned and removed before the
+            // next control; the genuine purchased axe remains the same lot.
+            body.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+            for(int y=0;y<3;y++)level.setBlock(root.above(y),Blocks.OAK_LOG.defaultBlockState(),3);
+            var nextGrant=TimberService.commission(owner,body,root);
+            helper.assertTrue(nextGrant.ok(),"Post-destroy authority replacement has its own explicit native owner grant: "+nextGrant.message());
+            var nextJob=state.timber().job(nextGrant.job());var nextCell=nextJob.next();var nextTool=body.getMainHandItem().copy();
+            var load=NativeSocietyCityLifeGameTests.class.getDeclaredMethod("load",CompoundTag.class,net.minecraft.core.HolderLookup.Provider.class);load.setAccessible(true);
+            var restored=(SocietyServicesCarrier)(Object)load.invoke(null,fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            int before=state.lots().size();boolean[] reloaded={false};
+            java.util.function.Consumer<NeighborNotifyEvent> reload=event->{
+                if(!reloaded[0]&&event.getLevel()==level&&event.getPos().equals(root)&&level.getBlockState(root).isAir()){
+                    reloaded[0]=true;carrier.hg$setServices(restored.hg$getServices());
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(NeighborNotifyEvent.class,reload);
+            try{helper.assertTrue(!(Boolean)settle.invoke(null,body,fixture.data,state,worker,nextJob,nextCell,nextTool)&&reloaded[0],
+                    "A native neighbor callback replacing the save after removal cannot credit a detached or newly loaded warehouse");}
+            finally{NeoForge.EVENT_BUS.unregister(reload);carrier.hg$setServices(services);}
+            var recovered=restored.hg$getServices().commerce();
+            helper.assertTrue(level.getBlockState(root).isAir()&&state.lots().size()==before&&recovered.lots().size()==before
+                    &&nextJob.remaining().size()==2&&recovered.timber().job(nextJob.id()).remaining().size()==2
+                    &&state.lot(nextJob.lotId(nextCell))==null&&recovered.lot(nextJob.lotId(nextCell))==null,
+                    "Both authorities retire the observed changed original; fail-closed loss has no paid output or identical-cell replay");
+            helper.assertTrue(TimberService.cancel(owner,nextJob.id()).ok(),"The last callback control revokes its remaining source permission");
+        }finally{carrier.hg$setServices(services);body.setPos(initial);body.setDeltaMovement(Vec3.ZERO);body.setOnGround(true);}
+    }
+}

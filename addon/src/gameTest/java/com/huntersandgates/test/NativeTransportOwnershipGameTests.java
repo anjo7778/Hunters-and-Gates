@@ -53,16 +53,11 @@ public final class NativeTransportOwnershipGameTests {
             }catch(Exception|Error error){done[0]=true;f.close();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
         });
     }
-    @SuppressWarnings("unchecked")
     private static void transactions(GameTestHelper h,Fixture f)throws Exception{
         // The fixture explicitly supplies completed facilities in a disposable
         // non-modern test world. Scope the normal modern activation receipt to
         // this synchronous transaction test; never change production admission.
-        var activeField=ModernWorldServer.class.getDeclaredField("ACTIVE");activeField.setAccessible(true);
-        var modern=(Map<net.minecraft.server.level.ServerLevel,Boolean>)activeField.get(null);
-        Boolean previous=modern.put(f.city.level,true);
-        try{transactionsActive(h,f);}
-        finally{if(previous==null)modern.remove(f.city.level);else modern.put(f.city.level,previous);}
+        try(var activation=NativeRoadHookTestControl.activationOnly(f.city.level)){transactionsActive(h,f);}
     }
     private static void transactionsActive(GameTestHelper h,Fixture f)throws Exception{
         var server=f.city.level.getServer();var state=TransportService.state(server);

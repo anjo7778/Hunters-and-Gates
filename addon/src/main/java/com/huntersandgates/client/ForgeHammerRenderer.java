@@ -15,15 +15,26 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.phys.Vec3;
 
-/** Original block-model forging mallet. A workstation-local tool arc, not a
- * native skeleton hand attachment or an equipable weapon. */
+/** Cosmetic mallet drawn from the original native hand layer. The synchronized
+ * entity owns lifetime/admission; its world renderer draws no detached copy. */
 public final class ForgeHammerRenderer extends EntityRenderer<ForgeHammerEntity> {
     private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/entity/automobile/city_palette.png");
-    private final ModelPart tool;
+    private static final ModelPart TOOL=bakeTool();
+    // Opt-in test witness; no accumulation or per-entity state during normal play.
+    // palmOffset is the configured native grip offset, not a measured mesh/hand error.
+    public record Frame(java.util.UUID actor,java.util.UUID hammer,net.minecraft.core.BlockPos anvil,
+                        int age,float partial,float angle,String attachment,String joint,
+                        float palmOffset){}
+    private static java.util.UUID watchedActor;
+    private static Frame frame;
+    public static void watch(java.util.UUID actor){watchedActor=actor;frame=null;}
+    public static void beginFrame(){frame=null;}
+    public static Frame currentFrame(){return frame;}
     public ForgeHammerRenderer(EntityRendererProvider.Context context){
         super(context);shadowRadius=0;
+    }
+    private static ModelPart bakeTool(){
         var mesh=new MeshDefinition();var root=mesh.getRoot();
         // Pivot at the lower grip; model extends 16 pixels toward the head.
         box(root,"haft",11,-1,-14,-1,2,14,2);
@@ -32,36 +43,35 @@ public final class ForgeHammerRenderer extends EntityRenderer<ForgeHammerEntity>
         box(root,"head",7,-3,-18,-4.5f,6,5,9);
         box(root,"face_front",0,-3.3f,-18.3f,-5.4f,6.6f,5.6f,1.2f);
         box(root,"face_back",0,-3.3f,-18.3f,4.2f,6.6f,5.6f,1.2f);
-        tool=LayerDefinition.create(mesh,256,2048).bakeRoot();
+        return LayerDefinition.create(mesh,256,2048).bakeRoot();
     }
     private static void box(PartDefinition root,String name,int color,float x,float y,float z,float w,float h,float d){
         root.addOrReplaceChild(name,CubeListBuilder.create().texOffs(0,color*128).addBox(x,y,z,w,h,d),PartPose.ZERO);
     }
     private static float smooth(float t){t=Math.clamp(t,0f,1f);return t*t*(3-2*t);}
-    /** Explicit raised, contact, rebound and recovery keyframes. At contact
-     * the hammer head is at the anvil rather than the actor's attack target. */
+    /** Raised, angled downward contact, rebound and recovery around the actual palm.
+     * The native palm is below the anvil top; a horizontal shaft would bury
+     * the head in its side instead of bringing the leading face to the top. */
     public static float strikeAngle(float age){
-        if(age<=ForgeHammerEntity.IMPACT_TICK)return -35+125*smooth(age/ForgeHammerEntity.IMPACT_TICK);
-        if(age<=6)return 90-32*smooth((age-ForgeHammerEntity.IMPACT_TICK)/2);
-        return 58-93*smooth((age-6)/4);
+        if(age<=ForgeHammerEntity.IMPACT_TICK)return -35+80*smooth(age/ForgeHammerEntity.IMPACT_TICK);
+        if(age<=6)return 45-25*smooth((age-ForgeHammerEntity.IMPACT_TICK)/2);
+        return 20-55*smooth((age-6)/4);
     }
     @Override public void render(ForgeHammerEntity e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+        // Rendered from the actor's actual native hand matrices below. Drawing
+        // here would introduce a second floating mallet at the anvil.
+    }
+    public static void renderHeld(ForgeHammerEntity e,PoseStack pose,MultiBufferSource buffers,int light,float partial,
+                                  String attachment,String joint,float palmOffset){
         if(!(e.actor() instanceof net.minecraft.world.entity.LivingEntity smith)||!smith.isAlive())return;
-        Vec3 center=Vec3.atCenterOf(e.anvil());
-        Vec3 toward=center.subtract(smith.position()).multiply(1,0,1);
-        if(toward.lengthSqr()<.0001)return;
-        Vec3 forward=toward.normalize();
-        // The model is a local representation of the tool at the anvil.
-        // It deliberately never alters the native actor renderer or held item.
-        Vec3 grip=center.subtract(forward.scale(1.0)).add(0,.64,0).subtract(e.position());
-        float heading=(float)Math.toDegrees(Math.atan2(forward.x,forward.z));
         pose.pushPose();
-        pose.translate(grip.x,grip.y,grip.z);
-        pose.mulPose(Axis.YP.rotationDegrees(heading));
-        pose.mulPose(Axis.XP.rotationDegrees(strikeAngle(e.age()+partial)));
-        pose.scale(.92f,-.92f,.92f);
-        tool.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,OverlayTexture.NO_OVERLAY);
+        float angle=strikeAngle(e.age()+partial);
+        pose.mulPose(Axis.XP.rotationDegrees(angle));
+        pose.scale(.92f,.92f,.92f);
+        TOOL.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,OverlayTexture.NO_OVERLAY);
         pose.popPose();
+        if(smith.getUUID().equals(watchedActor))
+            frame=new Frame(smith.getUUID(),e.getUUID(),e.anvil().immutable(),e.age(),partial,angle,attachment,joint,palmOffset);
     }
     @Override public ResourceLocation getTextureLocation(ForgeHammerEntity e){return TEXTURE;}
 }

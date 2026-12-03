@@ -24,7 +24,6 @@ import com.huntersandgates.worldgen.WorldCityServer;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
 import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.Map;
@@ -295,7 +294,18 @@ public final class LostCitiesRoadConstructionGameTests {
             default -> throw new AssertionError("New-world grade hook unexpectedly queried mutable native data: " + method.getName());
         });
         var anchor = f.roads().snapshot().anchors().getFirst().anchors().junction().point(); var coordinate = new ChunkCoord(Level.OVERWORLD, anchor.x() >> 4, anchor.z() >> 4);
+        var originalQueries = HookQueries.read(level, coordinate);
         try (var fixture = new Published(level, f, plan)) {
+            helper.assertTrue(ModernWorldServer.enabled(level) && WorldCityServer.planFor(level).orElseThrow() == f.cities()
+                            && RoadConstructionServer.planFor(level).orElseThrow() == plan,
+                    "The synchronous native hooks receive the same actual plan objects through their original lookup logic");
+            var observed = new java.util.concurrent.CompletableFuture<HookQueries>();
+            Thread.ofPlatform().daemon(true).name("HG-native-road-hook-observer").start(() -> {
+                try { observed.complete(HookQueries.read(level, coordinate)); }
+                catch (Throwable failure) { observed.completeExceptionally(failure); }
+            });
+            helper.assertTrue(originalQueries.sameValues(observed.get(5, java.util.concurrent.TimeUnit.SECONDS)),
+                    "A background thread sees only the world's original activation, plans, factor and grade while the hook scope is open");
             helper.assertTrue(City.getCityFactor(coordinate, provider, profile) == 0F,
                     "The actual native City hook must remove reserved road building occupancy before selection");
             helper.assertTrue(BuildingInfo.computeCityLevel(coordinate, provider) == 0,
@@ -304,7 +314,32 @@ public final class LostCitiesRoadConstructionGameTests {
             helper.assertTrue(City.getCityFactor(coordinate, provider, profile) == 1F,
                     "Removing only the full-world activation restores the historical city factor exactly");
         }
+        helper.assertTrue(originalQueries.sameValues(HookQueries.read(level, coordinate)),
+                "Normal hook-scope cleanup restores the caller's original query inputs without changing world maps");
+        var sentinel = new IllegalStateException("isolated native road-hook failure");
+        boolean propagated = false;
+        try (var fixture = new Published(level, f, plan)) {
+            throw sentinel;
+        } catch (IllegalStateException expected) {
+            if (expected != sentinel) throw expected;
+            propagated = true;
+        }
+        helper.assertTrue(propagated && originalQueries.sameValues(HookQueries.read(level, coordinate)),
+                "Exceptional hook-scope cleanup preserves the exact failure and restores every original query input");
         helper.succeed();
+    }
+
+    private record HookQueries(boolean modern, CitySitePlan cities, RoadConstructionPlan roads, float factor,
+                               java.util.OptionalInt grade) {
+        static HookQueries read(ServerLevel level, ChunkCoord coordinate) {
+            return new HookQueries(ModernWorldServer.enabled(level), WorldCityServer.planFor(level).orElse(null),
+                    RoadConstructionServer.planFor(level).orElse(null), WorldCityServer.cityFactor(level, coordinate.chunkX(), coordinate.chunkZ()),
+                    RoadConstructionServer.cityLevelFor(level, coordinate.chunkX(), coordinate.chunkZ()));
+        }
+        boolean sameValues(HookQueries other) {
+            return modern == other.modern && cities == other.cities && roads == other.roads
+                    && Float.compare(factor, other.factor) == 0 && grade.equals(other.grade);
+        }
     }
 
     private static Fixture fixture(long seed, CountryConfig config) {
@@ -319,24 +354,16 @@ public final class LostCitiesRoadConstructionGameTests {
         return new Fixture(cities, terrain, roads);
     }
     private static final class Published implements AutoCloseable {
-        private final ServerLevel level;
-        private final Map<ServerLevel, Object> modern, city, roads;
-        private final Object previousModern, previousCity, previousRoads;
+        private final NativeRoadHookTestControl.Scope scope;
         Published(ServerLevel level, Fixture f, RoadConstructionPlan plan) throws Exception {
-            this.level = level; modern = map(ModernWorldServer.class, "ACTIVE"); city = map(WorldCityServer.class, "PLANS"); roads = map(RoadConstructionServer.class, "ACTIVE");
             Constructor<?> cityConstructor = Class.forName(WorldCityServer.class.getName() + "$ActivePlan").getDeclaredConstructor(CitySitePlan.class, CityTerrainSurvey.Result.class, CityTerrainSampler.Diagnostics.class, List.class);
             cityConstructor.setAccessible(true);
             Constructor<?> roadConstructor = Class.forName(RoadConstructionServer.class.getName() + "$Active").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class);
             roadConstructor.setAccessible(true);
-            previousCity = city.put(level, cityConstructor.newInstance(f.cities(), f.terrain(), null, null));
-            previousRoads = roads.put(level, roadConstructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(true, 0, 0)));
-            previousModern = modern.put(level, true);
+            scope = NativeRoadHookTestControl.open(level, cityConstructor.newInstance(f.cities(), f.terrain(), null, null),
+                    roadConstructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(true, 0, 0)));
         }
-        void disable() { modern.remove(level); }
-        @Override public void close() { restore(modern, previousModern); restore(city, previousCity); restore(roads, previousRoads); }
-        private void restore(Map<ServerLevel, Object> values, Object original) { if (original == null) values.remove(level); else values.put(level, original); }
-        @SuppressWarnings("unchecked") private static Map<ServerLevel, Object> map(Class<?> type, String name) throws Exception {
-            Field field = type.getDeclaredField(name); field.setAccessible(true); return (Map<ServerLevel, Object>) field.get(null);
-        }
+        void disable() { scope.disableModern(); }
+        @Override public void close() { scope.close(); }
     }
 }

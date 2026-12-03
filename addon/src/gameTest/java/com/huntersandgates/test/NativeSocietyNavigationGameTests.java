@@ -3,7 +3,6 @@ package com.huntersandgates.test;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
-import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.city.ui.CityNavigationService;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.city.ui.CityTerminalPortal;
@@ -196,21 +195,21 @@ public final class NativeSocietyNavigationGameTests {
     }
     @SuppressWarnings("unchecked")
     private static final class Activation implements AutoCloseable {
-        final ServerLevel level; final Map<ServerLevel, Boolean> modern; final Map<ServerLevel, Object> roads;
-        final Boolean previousModern; final Object previousRoads;
+        final ServerLevel level; final Map<ServerLevel, Object> roads;
+        final NativeRoadHookTestControl.Scope activation; final Object previousRoads;
         Activation(ServerLevel level, RoadConstructionPlan plan) throws Exception {
             this.level = level;
-            var modernField = ModernWorldServer.class.getDeclaredField("ACTIVE"); modernField.setAccessible(true);
-            modern = (Map<ServerLevel, Boolean>) modernField.get(null); previousModern = modern.put(level, true);
             var roadsField = RoadConstructionServer.class.getDeclaredField("ACTIVE"); roadsField.setAccessible(true);
             roads = (Map<ServerLevel, Object>) roadsField.get(null);
             var type = Class.forName(RoadConstructionServer.class.getName() + "$Active");
             var constructor = type.getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class);
             constructor.setAccessible(true);
-            previousRoads = roads.put(level, constructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(false, 0, 0)));
+            var active = constructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(false, 0, 0));
+            activation = NativeRoadHookTestControl.activationOnly(level);
+            previousRoads = roads.put(level, active);
         }
         @Override public void close() {
-            modern.remove(level); if (previousModern != null) modern.put(level, previousModern);
+            activation.close();
             roads.remove(level); if (previousRoads != null) roads.put(level, previousRoads);
         }
     }

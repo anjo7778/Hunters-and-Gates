@@ -234,6 +234,7 @@ public final class CommerceState {
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Contract> contracts = new LinkedHashMap<>();
     OrganizationsState organizations = new OrganizationsState();
+    private TimberState timber = new TimberState();
     final ArrayList<UUID> pendingHunters = new ArrayList<>();
     long pendingCycle = -1;
     int hunterCursor;
@@ -307,6 +308,7 @@ public final class CommerceState {
     public List<Contract> contracts() { return List.copyOf(contracts.values()); }
     public List<Payment> payments() { return List.copyOf(payments.values()); }
     public OrganizationsState organizations() { return organizations; }
+    public TimberState timber() { return timber; }
     public Lot lot(UUID id) { return lots.get(id); }
     public Order order(UUID id) { return orders.get(id); }
     public long insuranceReserve() { return insuranceReserve; }
@@ -315,6 +317,7 @@ public final class CommerceState {
 
     public CompoundTag toTag() {
         CompoundTag root = new CompoundTag(); root.putInt("schema", 1);
+        if(timber.size()>0)root.put("timber",timber.toTag());
         root.putLong("insurance_reserve", insuranceReserve); root.putLong("pending_cycle", pendingCycle);
         root.putInt("hunter_cursor", hunterCursor); root.putInt("lot_cursor", lotCursor);
         root.putInt("order_cursor", orderCursor); root.putInt("contract_cursor", contractCursor);
@@ -435,6 +438,7 @@ public final class CommerceState {
     public static CommerceState fromTag(CompoundTag root) {
         if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") != 1) throw new IllegalArgumentException("Unknown commerce schema");
         CommerceState state = new CommerceState();
+        if(root.contains("timber"))state.timber=TimberState.fromTag(compound(root,"timber"));
         if(root.contains("organizations"))state.organizations=OrganizationsState.fromTag(compound(root,"organizations"));
         state.insuranceReserve = number(root, "insurance_reserve", 0, MAX_PRICE);
         state.pendingCycle = number(root, "pending_cycle", -1, Long.MAX_VALUE);

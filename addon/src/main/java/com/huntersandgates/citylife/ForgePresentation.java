@@ -9,6 +9,7 @@ import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.EnumSet;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -19,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.pathfinder.Path;
@@ -27,13 +29,46 @@ import net.solocraft.entity.HunterEntity;
 /** Bounded local presentation of completed native crafting. No weapon equips,
  * attacks, extra drops, inventory changes, teleportation or remote entity materialization. */
 public final class ForgePresentation {
-    private static final double REACH_SQUARED=3.5*3.5;
+    private static final double WORKSTATION_REACH_SQUARED=1.5*1.5;
     private static final int APPROACH_RADIUS=8,MAX_PATH_NODES=32;
     private static final long APPROACH_TICKS=160;
     private record Sequence(UUID owner,String facility,BlockPos anvil,long next,int remaining,Path approach,long deadline){}
     private record Workstation(BlockPos anvil,BlockPos stand,double distance){}
     private static final Map<HunterEntity,Sequence> ACTIVE=new WeakHashMap<>();
     private ForgePresentation(){}
+
+    /** Registered before native idle wandering. Native combat (2/3) and owner
+     * following (4) retain their higher priorities; this goal owns only MOVE. */
+    public static void registerMovementGoal(HunterEntity body){
+        body.goalSelector.addGoal(6,new WorkstationGoal(body));
+    }
+    private static final class WorkstationGoal extends Goal{
+        private final HunterEntity body;
+        WorkstationGoal(HunterEntity body){this.body=body;setFlags(EnumSet.of(Flag.MOVE));}
+        @Override public boolean canUse(){return ownsMovement(body);}
+        @Override public boolean canContinueToUse(){return ownsMovement(body);}
+        @Override public void stop(){
+            var sequence=ACTIVE.get(body);if(sequence!=null)cancel(body,sequence);
+        }
+        // begin and the ordinary entity Post tick retain the single path and
+        // swing sequence. The native selector only arbitrates its ownership.
+    }
+    private static boolean ownsMovement(HunterEntity body){
+        var sequence=ACTIVE.get(body);
+        if(sequence==null||sequence.anvil()==null||body.isNoAi()
+                ||!(body.level() instanceof ServerLevel level)
+                ||com.huntersandgates.society.commerce.WorkshopPresentation.ownsActivity(body))return false;
+        var data=SocietyServices.nativeData(level.getServer());
+        var smith=data.getHunterProfile(sequence.owner());
+        var facility=smith==null||HunterPresenceManager.profileFor(data,body)!=smith?null:workplace(body,smith);
+        if(facility==null||!sequence.facility().equals(facility.id())
+                ||!existingAnvil(level,facility,sequence.anvil()))return false;
+        if(sequence.approach()!=null)return level.getGameTime()<=sequence.deadline()
+                &&body.getNavigation().getPath()==sequence.approach()
+                &&localPath(level,facility,sequence.approach())
+                &&(!body.getNavigation().isDone()||reachableAnvil(level,body,facility,sequence.anvil()));
+        return body.getNavigation().isDone()&&reachableAnvil(level,body,facility,sequence.anvil());
+    }
     private static InfrastructurePlan.Facility workplace(HunterEntity body,SocietyHunterProfile smith){
         if(!(body.level() instanceof ServerLevel level)||level!=level.getServer().overworld()||!body.isAlive()
                 ||body.isRemoved()||body.isPassenger()||body.getTarget()!=null||!level.hasChunkAt(body.blockPosition())
@@ -65,8 +100,10 @@ public final class ForgePresentation {
         return block.is(Blocks.ANVIL)||block.is(Blocks.CHIPPED_ANVIL)||block.is(Blocks.DAMAGED_ANVIL);
     }
     private static boolean reachableAnvil(ServerLevel level,HunterEntity body,InfrastructurePlan.Facility facility,BlockPos pos){
-        return body.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos))<=REACH_SQUARED
-                &&existingAnvil(level,facility,pos);
+        // A hand-held tool needs the adjacent station on the same floor. The
+        // wider network visual safety radius is not a physical work position.
+        return body.position().distanceToSqr(Vec3.atBottomCenterOf(pos))<=WORKSTATION_REACH_SQUARED
+                &&Math.abs(body.getY()-pos.getY())<=.5&&existingAnvil(level,facility,pos);
     }
     private static boolean safeStand(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos pos){
         if(!facility.usableBounds().contains(Vec3.atBottomCenterOf(pos))

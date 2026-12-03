@@ -24,4 +24,8 @@ public abstract class CommerceEquipmentMixin {
         com.huntersandgates.society.commerce.DutyArmamentService.release(hunter);
         CommerceService.captureOwnedEquipment(hunter,true);
     }
+    @Inject(method="sheath(Lnet/solocraft/entity/HunterEntity;)V",at=@At("HEAD"),cancellable=true)
+    private static void huntersgates$keepOriginalWorkingAxe(HunterEntity hunter,CallbackInfo callback) {
+        if(com.huntersandgates.society.commerce.TimberService.retainAxeDuringWork(hunter))callback.cancel();
+    }
 }

@@ -536,6 +536,8 @@ public final class NativeSocietyGateLifecycleGameTests {
             if (stage == 3) {
                 if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")) return false;
                 String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RED_RETURN_AFTER gate={} marks={} publications={} consumptions={} removed={} profileClears={}/{} queued={}",
+                        gate.getUUID(), nativeMarkCalls, nativePublications, nativeConsumptions, gate.isRemoved(), nativeProfileClearsBefore, nativeProfileClears(), cleared);
                 helper.assertTrue(!hunter.state().dungeoning
                                 && hunter.player.getPersistentData().getString("slr_dungeon_instance").isEmpty()
                                 && !instance.participants().contains(hunter.player.getUUID())
@@ -581,10 +583,12 @@ public final class NativeSocietyGateLifecycleGameTests {
         }
         @Override public void consumed(net.minecraft.world.level.LevelAccessor world, Entity body, String before, String after) {
             if (!(world instanceof net.minecraft.world.level.ServerLevelAccessor access) || access.getLevel().getServer() != server
-                    || gate == null || body != gate) return;
+                    || gate == null || !gate.getUUID().equals(body.getUUID())) return;
             if (net.solocraft.util.GateCompletionTokens.contains(before, gate.getStringUUID())
                     && !net.solocraft.util.GateCompletionTokens.contains(after, gate.getStringUUID())) nativeConsumptions++;
-            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_GATE_CONSUMPTION gate={} count={} removed={} before={} after={}", gate.getUUID(), nativeConsumptions, gate.isRemoved(), before, after);
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_GATE_CONSUMPTION gate={} count={} removed={} before={} after={} actorWorld={} dungeoning={} entered={}",
+                    gate.getUUID(), nativeConsumptions, body.isRemoved(), before, after, hunter.player.serverLevel().dimension().location(), hunter.state().dungeoning,
+                    hunter.player.getPersistentData().getBoolean("hs_active_gate_entered"));
         }
 
         void enterNextEncounter(DungeonInstanceSavedData.Instance instance) {

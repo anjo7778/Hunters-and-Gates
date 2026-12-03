@@ -50,3 +50,12 @@ progress and remains subject to the original 240-second step deadline.
 The recorded delayed/catch-up sequence, genuine one-tick jump and permanently
 lagging negatives are covered by JVM regressions. Actual rider-transform
 alignment and the complete corrected real flight remain unaccepted until replay.
+
+A source audit caught that the original render constructor also reads client
+lighting. The f9d95eb attempt was explicitly interrupted before paid travel and
+is not acceptance. The server observer now uses only the pinned native vector
+and car/bogie geometry in NativeAirCarPose, with no renderer/client/world access.
+A client-thread startup comparison covers 54 yaw/pitch/roll/direction cases and
+three local rider points against the actual original render constructor. Actual
+flight checkpoints also compare current car transforms on that client thread.
+Neither comparison can grant movement progress or replace the real flight.

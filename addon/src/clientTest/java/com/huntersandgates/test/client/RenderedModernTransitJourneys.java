@@ -9,6 +9,7 @@ import com.huntersandgates.test.NativeTimetableBound;
 import com.huntersandgates.test.NativeAirArrivalPreview;
 import com.huntersandgates.test.BoardingApproachPath;
 import com.huntersandgates.test.NativePassengerObservation;
+import com.huntersandgates.test.NativeAirCarPose;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -123,6 +124,8 @@ public final class RenderedModernTransitJourneys {
         int approachPoint;
         long deferredRiderSamples;
         double maximumRiderPoseError;
+        int nativePoseComparisons;
+        double maximumComparedPitch;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
             nativeRoute=MtrNativeAdapter.stableId("route/"+route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElseThrow());
@@ -131,7 +134,40 @@ public final class RenderedModernTransitJourneys {
     private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance){}
     private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}
 
-    public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal){h=harness;ui=terminal;mc=h.mc();}
+    public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal){
+        h=harness;ui=terminal;mc=h.mc();
+        h.action("lighting-free A320 geometry matches the original native renderer",this::verifyAirPoseMath);
+    }
+    private void verifyAirPoseMath(){
+        require(mc.level==null,"Air geometry comparison must precede the fresh world");
+        var car=MtrNativeAdapter.car(org.mtr.core.data.TransportMode.AIRPLANE);
+        int cases=0;double maximumError=0;
+        for(double yaw:new double[]{-Math.PI/2,0,Math.PI/2})for(double pitch:new double[]{-.5,0,.5})
+            for(double roll:new double[]{-.2,0,.2})for(boolean reversed:new boolean[]{false,true}){
+                var axis=new org.mtr.core.tool.Vector(0,0,1).rotateX(pitch).rotateY(yaw);
+                var bogies=new ObjectArrayList<org.mtr.core.data.Vehicle.BogiePosition>();
+                for(double at:new double[]{car.getBogie1Position(),car.getBogie2Position()}){
+                    var a=axis.multiply(at+.1,at+.1,at+.1).add(new org.mtr.core.tool.Vector(100,72,-300));
+                    var b=axis.multiply(at-.1,at-.1,at-.1).add(new org.mtr.core.tool.Vector(100,72,-300));
+                    bogies.add(new org.mtr.core.data.Vehicle.BogiePosition(new org.mtr.core.data.Vehicle.PositionAndTiltAngle(a,roll),
+                            new org.mtr.core.data.Vehicle.PositionAndTiltAngle(b,roll)));
+                }
+                var originalBogies=new ObjectArrayList<PositionAndRotation>();int sign=reversed?-1:1;
+                for(var bogie:bogies){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
+                    originalBogies.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}
+                var original=new PositionAndRotation(originalBogies,car,true);
+                var pure=NativeAirCarPose.read(car,bogies,reversed);
+                for(var local:List.of(new Vec3(0,0,0),new Vec3(2,3,-14),new Vec3(-2,5,14))){
+                    var expected=original.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                    double error=expected.distanceTo(pure.transform(local));maximumError=Math.max(maximumError,error);
+                    require(error<1e-5,"Lighting-free A320 pose differs from original native geometry");
+                }
+                cases++;
+            }
+        require(cases==54,"All finite native A320 geometry comparison cases must run");
+        h.receipt("air_pose_math",Map.of("cases",cases,"points_per_case",3,"maximum_error",maximumError,"tolerance",1e-5,
+                "scope","Geometry equivalence only; no native journey or movement acceptance"));
+    }
 
     public void appendJourneys(){
         append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);
@@ -245,6 +281,7 @@ public final class RenderedModernTransitJourneys {
         for(int i=1;i<=MAX_CHECKPOINTS;i++){
             final int distance=i*CHECKPOINT_METRES;
             h.serverAwait(name+" native movement checkpoint "+distance+"m",p->observe(p,ride,index,distance));
+            if(airMode(ride))h.waitFor(name+" actual renderer matches native rider geometry at "+distance+"m",()->nativeScene(ride.legs.get(index)));
         }
         h.serverAwait("native doors and destination alighting for "+name,p->{observe(p,ride,index,Double.POSITIVE_INFINITY);return ride.legs.get(index).arrived;});
         h.waitFor(name+" native client disembarked",()->{
@@ -582,8 +619,30 @@ public final class RenderedModernTransitJourneys {
      * This permits a progressing scheduled wait to exceed 240s wall time. */
     private static boolean boundedNativeWait(Ride ride){return ride.filter.equals("FERRY")||ride.filter.equals("RAIL")||ride.filter.equals("METRO");}
     private void stopWalking(){mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);}
-    private boolean nativeScene(Leg leg){return mc.player!=null&&mc.level!=null&&mc.screen==null&&leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)
-            &&MinecraftClientData.getInstance().vehicles.stream().anyMatch(v->v.getId()==leg.vehicle);}
+    private boolean nativeScene(Leg leg){
+        if(mc.player==null||mc.level==null||mc.screen!=null||leg.vehicle==0||!VehicleRidingMovement.isRiding(leg.vehicle))return false;
+        var vehicle=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).findFirst().orElse(null);
+        if(vehicle==null)return false;
+        if(vehicle.getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE){
+            for(var pair:vehicle.getVehicleCarsAndPositions()){
+                var expected=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
+                for(var bogie:pair.right()){
+                    var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
+                    expected.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));
+                }
+                // Original renderer constructor is used ONLY on this client
+                // thread. Its lighting lookup is never called by the server.
+                var original=new PositionAndRotation(expected,pair.left(),true);
+                var pure=NativeAirCarPose.read(pair.left(),pair.right(),vehicle.getReversed());
+                for(var local:List.of(new Vec3(0,0,0),new Vec3(2,3,-14),new Vec3(-2,5,14))){
+                    var nativePoint=original.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                    require(pure.transform(local).distanceToSqr(nativePoint)<1e-10,"Lighting-free native rider pose differs from the actual renderer");
+                }
+                leg.nativePoseComparisons++;leg.maximumComparedPitch=Math.max(leg.maximumComparedPitch,Math.abs(pure.pitch()));
+            }
+        }
+        return true;
+    }
     private boolean observe(ServerPlayer p,Ride ride,int index,double checkpoint){
         if(!ride.filter.equals("FERRY")||ride.legs.get(index).arrived)return observePassenger(p,ride,index,checkpoint);
         try{
@@ -649,15 +708,9 @@ public final class RenderedModernTransitJourneys {
         var rider=riders.getFirst();var cars=vehicle.getVehicleCarsAndPositions();
         require(rider.isOnVehicle()&&!rider.getIsOnGangway()&&cars.size()==1&&rider.getRidingCar()==0,
                 "Air continuity requires the original single-car native rider");
-        var pair=cars.getFirst();require(pair.left().getVehicleId().equals("a320"),"Unsupported native air rider model");
-        var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
-        for(var bogie:pair.right()){
-            var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
-            poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));
-        }
-        var pose=new PositionAndRotation(poses,pair.left(),true);
-        var local=new Vec3(rider.getX(),rider.getY(),rider.getZ());
-        Vec3 point=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+        var pair=cars.getFirst();
+        var pose=NativeAirCarPose.read(pair.left(),pair.right(),vehicle.getReversed());
+        Vec3 point=pose.transform(new Vec3(rider.getX(),rider.getY(),rider.getZ()));
         require(Double.isFinite(point.x)&&Double.isFinite(point.y)&&Double.isFinite(point.z),"Non-finite actual native rider pose");
         return point;
     }
@@ -787,7 +840,8 @@ public final class RenderedModernTransitJourneys {
             }
             if(!l.clockPause.isEmpty())values.put("native_clock_pause_probe",l.clockPause);
             if(airMode(ride))values.put("rider_observation",Map.of("deferred_samples",l.deferredRiderSamples,"maximum_pose_error",l.maximumRiderPoseError,
-                    "coherent_pose_limit",NativePassengerObservation.MAX_RIDER_POSE_ERROR,"original_jump_base",8,"original_jump_per_tick",12));
+                    "coherent_pose_limit",NativePassengerObservation.MAX_RIDER_POSE_ERROR,"original_jump_base",8,"original_jump_per_tick",12,
+                    "native_renderer_comparisons",l.nativePoseComparisons,"maximum_compared_pitch",l.maximumComparedPitch));
             values.put("travelled_metres",l.travelled);values.put("maximum_observed_step",l.maxStep);values.put("maximum_altitude",l.maxAltitude);values.put("countries",List.copyOf(l.countries));values.put("samples",List.copyOf(l.samples));return values;}).toList());
         result.put("endpoint_chunk_requests",explicitRequests-ride.requestsBefore);result.put("route_preload_requests",0);
         result.put("boarding","Ordinary player movement through real rendered native doors; native platform predicate required");

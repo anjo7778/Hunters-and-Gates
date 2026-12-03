@@ -24,7 +24,7 @@ public final class NativeAbstractIndependentRaid {
         final RaidAdmissionScope<Entity> evidence=new RaidAdmissionScope<>();
         Scope(ServerLevel level){this.level=level;}
     }
-    private record Occupation(CompoundTag token,List<AbstractRaidPressure.Member> members,int rank,long due) {}
+    private record Occupation(CompoundTag token,List<AbstractRaidPressure.Member> members,int rank,long due,RaidDungeonProfile content) {}
     private NativeAbstractIndependentRaid(){}
 
     /** Record only the gate candidates actually checked by this native invocation. */
@@ -62,7 +62,7 @@ public final class NativeAbstractIndependentRaid {
         if(current!=null){
             gate.getPersistentData().put(TOKEN,current.token());
             NativeRaidForecast.begin(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),data,current.members(),
-                    current.due(),current.rank(),false,FORECAST_INTERVAL);
+                    current.due(),current.rank(),false,FORECAST_INTERVAL,current.content());
         }
     }
 
@@ -92,7 +92,7 @@ public final class NativeAbstractIndependentRaid {
         if(current==null||rank!=current.rank()||now<current.due()||!group.equals(current.token().getUUID("group"))
                 ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return null;
         return NativeRaidForecast.settlementState(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),current.members(),
-                current.due(),current.rank(),false,FORECAST_INTERVAL,now);
+                current.due(),current.rank(),false,FORECAST_INTERVAL,current.content(),now);
     }
 
     private static void revoke(Entity gate){
@@ -113,7 +113,7 @@ public final class NativeAbstractIndependentRaid {
             revoke(gate);return;
         }
         NativeRaidForecast.observe(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),current.members(),
-                current.due(),current.rank(),false,FORECAST_INTERVAL,now);
+                current.due(),current.rank(),false,FORECAST_INTERVAL,current.content(),now);
     }
 
     /** Change only the original resolver's required power, never its success roll or settlement. */
@@ -166,8 +166,11 @@ public final class NativeAbstractIndependentRaid {
             if(!NativeRaidPresence.capture(level.getServer(),p,row))return null;
             members.add(row);
         }
-        var token=new CompoundTag();token.putInt("schema",2);token.putUUID("gate",gate.getUUID());
+        var content=NativeRaidContent.snapshot(gate,rank);
+        if(content==null)return null;
+        var token=new CompoundTag();token.putInt("schema",3);token.putUUID("gate",gate.getUUID());
+        token.put("content",NativeRaidContent.identity(content));
         token.putUUID("group",group);token.putLong("due",due);token.putInt("rank",rank);token.put("members",members);
-        return new Occupation(token,List.copyOf(roster),rank,due);
+        return new Occupation(token,List.copyOf(roster),rank,due,content);
     }
 }

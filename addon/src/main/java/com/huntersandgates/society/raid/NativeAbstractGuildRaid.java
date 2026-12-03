@@ -24,7 +24,7 @@ public final class NativeAbstractGuildRaid {
     private static final String DUE="hs_live_npc_raid_due";
     private static final int FORECAST_INTERVAL=400;
     private static final ThreadLocal<RaidAdmissionScope<Entity>> SCOPE=new ThreadLocal<>();
-    private record Occupation(CompoundTag token,List<SocietyHunterProfile> profiles,int rank,boolean red,long due) {}
+    private record Occupation(CompoundTag token,List<SocietyHunterProfile> profiles,int rank,boolean red,long due,RaidDungeonProfile content) {}
     private NativeAbstractGuildRaid() {}
 
     /** Only a fresh native invocation may create a new optional ownership snapshot. */
@@ -52,7 +52,7 @@ public final class NativeAbstractGuildRaid {
         if(current!=null){
             gate.getPersistentData().put(TOKEN,current.token());
             NativeRaidForecast.begin(level,gate,NativeRaidForecast.GUILD,current.token(),data,roster(level,current),
-                    current.due(),current.rank(),current.red(),FORECAST_INTERVAL);
+                    current.due(),current.rank(),current.red(),FORECAST_INTERVAL,current.content());
         }
     }
 
@@ -97,7 +97,7 @@ public final class NativeAbstractGuildRaid {
         if(current==null||rank!=current.rank()||now<current.due()
                 ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return null;
         return NativeRaidForecast.settlementState(level,gate,NativeRaidForecast.GUILD,current.token(),roster(level,current),
-                current.due(),current.rank(),current.red(),FORECAST_INTERVAL,now);
+                current.due(),current.rank(),current.red(),FORECAST_INTERVAL,current.content(),now);
     }
 
     private static void revoke(Entity gate){
@@ -121,7 +121,7 @@ public final class NativeAbstractGuildRaid {
         var roster=roster(level,current);
         if(roster==null){NativeRaidForecast.block(gate,NativeRaidForecast.GUILD);return;}
         NativeRaidForecast.observe(level,gate,NativeRaidForecast.GUILD,current.token(),roster,current.due(),
-                current.rank(),current.red(),FORECAST_INTERVAL,now);
+                current.rank(),current.red(),FORECAST_INTERVAL,current.content(),now);
     }
 
     private static List<AbstractRaidPressure.Member> roster(ServerLevel level,Occupation current){
@@ -169,7 +169,10 @@ public final class NativeAbstractGuildRaid {
             profiles.add(profile);
         }
         boolean red=tags.getBoolean(RED);
-        var token=new CompoundTag();token.putInt("schema",3);token.putUUID("gate",gate.getUUID());
+        var content=NativeRaidContent.snapshot(gate,rank);
+        if(content==null||content.reviewed()&&content.red()!=red)return null;
+        var token=new CompoundTag();token.putInt("schema",4);token.putUUID("gate",gate.getUUID());
+        token.put("content",NativeRaidContent.identity(content));
         token.putUUID("guild",guildId);token.putLong("started",started);token.putLong("due",due);
         token.putInt("rank",rank);token.putBoolean("red",red);
         var members=new ListTag();
@@ -179,6 +182,6 @@ public final class NativeAbstractGuildRaid {
             members.add(row);
         }
         token.put("members",members);
-        return new Occupation(token,List.copyOf(profiles),rank,red,due);
+        return new Occupation(token,List.copyOf(profiles),rank,red,due,content);
     }
 }

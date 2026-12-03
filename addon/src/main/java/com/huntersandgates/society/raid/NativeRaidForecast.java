@@ -32,13 +32,13 @@ final class NativeRaidForecast {
     }
 
     static void begin(ServerLevel level,Entity gate,String key,CompoundTag token,HunterSocietySavedData data,
-            List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval){
+            List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,RaidDungeonProfile content){
         if(roster==null||!level.getServer().isSameThread())return;
         // Only invoked by the successful native admission callback, not by a load or tick.
         if(gate.getPersistentData().contains(key)||gate.getPersistentData().contains(key+"_blocked"))return;
         try{
             var state=RaidEncounterForecast.begin(gate.getUUID(),level.getSeed(),level.getGameTime(),due,rank,
-                    HunterProgressionRules.gateTeamPower(rank),red,interval,roster);
+                    HunterProgressionRules.gateTeamPower(rank),red,interval,roster,content);
             // Snapshot only actual already-bound native powers. Never enroll,
             // pay, cast or alter cooldowns on a native Hunter here.
             var members=state.members().stream().map(m->new ExpeditionProgress.Member(m.id(),m.offense(),m.guard(),
@@ -55,7 +55,7 @@ final class NativeRaidForecast {
 
     /** Do not advance or settle at this boundary; retain only the last valid observed state. */
     static ExpeditionProgress.State settlementState(ServerLevel level,Entity gate,String key,CompoundTag token,
-            List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,long now){
+            List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,RaidDungeonProfile content,long now){
         if(roster==null||now<due||!level.getServer().isSameThread()||!tracked(gate,key))return null;
         var tags=gate.getPersistentData();
         if(!tags.contains(key,Tag.TAG_COMPOUND))return null;
@@ -65,14 +65,14 @@ final class NativeRaidForecast {
                 ||!envelope.contains("state",Tag.TAG_BYTE_ARRAY))return null;
         try{
             var state=ExpeditionProgress.load(envelope.getByteArray("state"));
-            if(state.turn()<1||state.tick()>now||!RaidEncounterForecast.matches(state,gate.getUUID(),level.getSeed(),due,rank,red,interval,roster)
+            if(state.turn()<1||state.tick()>now||!RaidEncounterForecast.matches(state,gate.getUUID(),level.getSeed(),due,rank,red,interval,roster,content)
                     ||schema==2&&!validWithdrawalMetadata(envelope,state))return null;
             return state;
         }catch(IllegalArgumentException invalid){return null;}
     }
 
     static void observe(ServerLevel level,Entity gate,String key,CompoundTag token,
-            List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,long now){
+            List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,RaidDungeonProfile content,long now){
         if(!tracked(gate,key)||!level.getServer().isSameThread())return;
         var tags=gate.getPersistentData();
         if(!tags.contains(key,Tag.TAG_COMPOUND)){block(gate,key);return;}
@@ -83,7 +83,7 @@ final class NativeRaidForecast {
                 ||!envelope.contains("state",Tag.TAG_BYTE_ARRAY)){block(gate,key);return;}
         try{
             var state=ExpeditionProgress.load(envelope.getByteArray("state"));
-            if(!RaidEncounterForecast.matches(state,gate.getUUID(),level.getSeed(),due,rank,red,interval,roster)
+            if(!RaidEncounterForecast.matches(state,gate.getUUID(),level.getSeed(),due,rank,red,interval,roster,content)
                     ||now<state.tick()&&now<state.plan().deadline()){
                 block(gate,key);return;
             }

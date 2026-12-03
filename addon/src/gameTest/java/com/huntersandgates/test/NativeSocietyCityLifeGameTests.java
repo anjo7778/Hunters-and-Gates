@@ -731,14 +731,21 @@ public final class NativeSocietyCityLifeGameTests {
                             &&saved.getHunterProfile(smith.hunterId).marketGold==smith.marketGold,
                             "Day "+day+" reload retains exact inputs, products, company and original wallet");
                     fixture.carrier.hg$setServices(restored);
-                    var before=restored.commerce().toTag();String cityBefore=CityLifeCodec.encode(restored.cityLife());
-                    long beforeGold=smith.marketGold;
+                    // Snapshot each exact original item and owner separately from the
+                    // ordinary maintenance/status cursor, which is allowed to advance.
+                    var beforeLots=restored.commerce().lots().stream().collect(java.util.stream.Collectors.toMap(
+                            lot->lot.id,lot->Map.entry(lot.owner,lot.stack.copy())));
+                    String cityBefore=CityLifeCodec.encode(restored.cityLife());
+                    long beforeGold=smith.marketGold;int beforeReputation=smith.professionalReputation;
                     com.huntersandgates.society.commerce.CommerceService.advance(server,data,restored.commerce(),cycle,1);
                     // Lot inspection may advance the ordinary maintenance cursor or expire a listing,
                     // but it cannot replay a purchase or create another product on this day.
                     helper.assertTrue(restored.commerce().pendingActors()==0&&smith.marketGold==beforeGold
+                            &&smith.professionalReputation==beforeReputation
                             &&CityLifeCodec.encode(restored.cityLife()).equals(cityBefore)
-                            &&restored.commerce().toTag().getList("lots",Tag.TAG_COMPOUND).size()==before.getList("lots",Tag.TAG_COMPOUND).size(),
+                            &&restored.commerce().payments().isEmpty()
+                            &&restored.commerce().lots().stream().collect(java.util.stream.Collectors.toMap(
+                                lot->lot.id,lot->Map.entry(lot.owner,lot.stack.copy()))).equals(beforeLots),
                             "Day "+day+" completed cursor does not permit repeat workshop production after reload");
                 }
                 var finalServices=SocietyServices.state(server);

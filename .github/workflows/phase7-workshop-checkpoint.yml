@@ -1,0 +1,54 @@
+name: Phase 7 workshop scheduler checkpoint
+
+on:
+  push:
+    branches: ['checkpoint/phase7-workshop-daily-20261202']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase7-workshop-checkpoint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-workshop-days:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the verified full runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise six committed native workshop checkpoints
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=fundedWorkshopProductionUsesOneCommittedDecisionPerDayAcrossReload runGameTestServer
+      - name: Require exact focused native test and no skipped tests
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root=ET.parse(Path('addon/build/gametest-world/gametest-results.xml')).getroot()
+          cases=list(root.iter('testcase'))
+          assert len(cases)==1, f'Expected one focused native test, got {len(cases)}'
+          case=cases[0]
+          assert 'fundedworkshopproductionusesonecommitteddecisionperdayacrossreload' in case.get('name','').lower()
+          assert not any(case.find(tag) is not None for tag in ('failure','error','skipped')), 'Native checkpoint failed or was skipped'
+          print('Focused native workshop day checkpoint passed.')
+          PY
+      - name: Retain native diagnostic XML
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase7-workshop-days-${{ github.sha }}
+          path: addon/build/gametest-world/gametest-results.xml
+          if-no-files-found: warn

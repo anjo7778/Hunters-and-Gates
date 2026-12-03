@@ -730,6 +730,19 @@
       "sha256": "be6153083b75436daf7a0805124e4aca47b8ae241a725ae4ba3ef5fea3d1f29d",
       "modifications": [],
       "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/lang/en_us.json",
+      "source": "Hunters & Gates original appearance localization",
+      "source_path": "Original English key and category labels authored for the Phase 2 native appearance control.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original localization text; no donor assets.",
+      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
+      "sha256": "f0bc9b66650330d8e6ecf829fd5358d5701ea593b06a3b4c36d49c5b25e69017",
+      "modifications": [],
+      "purpose": "Configurable native appearance key label and category."
     }
   ]
 }

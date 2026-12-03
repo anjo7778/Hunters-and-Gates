@@ -10,14 +10,16 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
 ORIGINAL_SOURCE = "Hunters & Gates original civic concept"
 ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
+ORIGINAL_TEXT_SOURCE = "Hunters & Gates original appearance localization"
+ORIGINAL_TEXT_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
                   PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png"}
 MODERN_SOURCE = "Hunters & Gates original modern transport"
 MODERN_PATHS = {PREFIX + "assets/huntersgates/automobile_models/frame/" + name + ".json"
                 for name in ("city_car", "city_taxi", "city_bus", "ambulance", "delivery_van", "freight_truck")}
 MODERN_PATHS.add(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
-PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS}
-NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, ORIGINAL_TEXT_SOURCE: {ORIGINAL_TEXT_PATH}}
+NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
 def verify(root=ROOT, jar=None):

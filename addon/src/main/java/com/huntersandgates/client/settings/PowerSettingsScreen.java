@@ -121,7 +121,10 @@ public final class PowerSettingsScreen extends Screen {
             if (isCreationDraft() && parent instanceof CreateWorldScreen world) CountryClient.openCreation(this, world);
             else CountryClient.openWorld(this);
         });
-        if (!isCreationDraft()) navigation("Hunter society", 4, () -> SocietyClient.open(this));
+        if (!isCreationDraft()) {
+            navigation("Hunter society", 4, () -> SocietyClient.open(this));
+            navigation("Controls", 5, () -> minecraft.setScreen(new com.huntersandgates.client.controls.ControlReviewScreen(this)));
+        }
         int x = layout.bodyX + 7, inner = layout.bodyWidth - 14;
         int filterWidth = Math.min(116, Math.max(68, inner / 3));
         String viewLabel = page == Page.AWAKENING ? (familyOdds ? "Family weights" : "Rarity pools")

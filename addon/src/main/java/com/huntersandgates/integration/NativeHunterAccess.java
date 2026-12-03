@@ -40,6 +40,11 @@ public final class NativeHunterAccess {
         return variables(entity).map(value -> value.Player).orElse(false);
     }
 
+    /** Missing native state is not proof of being outside a dungeon. */
+    public static boolean isInDungeon(Entity entity) {
+        return variables(entity).map(value -> value.dungeoning).orElse(true);
+    }
+
     /** Native hunter controls have a separate mode from Epic Fight's battle mode. */
     public static boolean isCombatMode(Entity entity) {
         return variables(entity).map(value -> value.combatmode).orElse(false);

@@ -282,7 +282,7 @@ public final class RenderedModernTransitJourneys {
         for(int i=1;i<=MAX_CHECKPOINTS;i++){
             final int distance=i*CHECKPOINT_METRES;
             h.serverAwait(name+" native movement checkpoint "+distance+"m",p->observe(p,ride,index,distance));
-            if(airMode(ride))h.waitFor(name+" actual renderer matches native rider geometry at "+distance+"m",()->nativeScene(ride.legs.get(index)));
+            if(airMode(ride))h.waitFor(name+" verify travelling native rider geometry after "+distance+"m checkpoint",()->ride.legs.get(index).arrived||nativeScene(ride.legs.get(index)));
         }
         h.serverAwait("native doors and destination alighting for "+name,p->{observe(p,ride,index,Double.POSITIVE_INFINITY);return ride.legs.get(index).arrived;});
         h.waitFor(name+" native client disembarked",()->{

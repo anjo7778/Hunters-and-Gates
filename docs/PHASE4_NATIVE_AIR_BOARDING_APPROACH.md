@@ -74,3 +74,8 @@ There is no production movement/synchronization change or acceptance claim.
 Only one coherent position may advance a completed native game tick. Repeated
 asynchronous polls of that same tick retain the previous accepted position/time;
 a real next-tick jump is still checked against the unchanged original bound.
+
+Client pose comparisons apply while the leg is travelling. If the existing
+server observer has already confirmed native arrival, later distance checkpoints
+retain their existing completed behavior and do not wait for a disembarked player
+to resume riding. The original actual alighting and reload checks still follow.

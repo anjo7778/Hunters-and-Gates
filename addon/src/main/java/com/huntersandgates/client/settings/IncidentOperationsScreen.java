@@ -25,7 +25,8 @@ public final class IncidentOperationsScreen extends Screen {
     private boolean dispatching,confirming,details,ready,stale,selecting,confirmRecall;
     private java.util.UUID selectedHunter;
     private int focus,page,x,y,w,h;
-    private String message="Waiting for the first server observation.",actionMessage="";
+    private String message="Waiting for the first server observation.";
+    private IncidentCommandFeedback feedback=IncidentCommandFeedback.none();
     private ReadingLayout reading;
     private List<FormattedCharSequence> text=List.of();
 
@@ -64,6 +65,7 @@ public final class IncidentOperationsScreen extends Screen {
     public int responderCount(){return view==null?0:view.responders().size();}
     public int onMapResponderCount(){return fresh()?view.onMapCount():0;}
     public boolean showingDetails(){return details;}
+    public String commandFeedbackState(){return feedback.state().name();}
     // Read-only client evidence: never expose the selected identity in screenshots.
     public boolean showingHunterPicker(){return selecting;}
     public int pickerCandidateCount(){return selecting&&view!=null?view.candidates().size():0;}
@@ -83,15 +85,19 @@ public final class IncidentOperationsScreen extends Screen {
 
     void waiting(long id,String verb){
         requestId=id;dispatching=!verb.equals("incident_live");requestedAt=lastPoll=System.nanoTime();confirming=false;
-        if(dispatching)actionMessage=verb.equals("incident_cancel")?"Cancelling the queued request; do not resend.":
-                "Submitting the confirmed request; do not resend.";
+        if(dispatching)feedback=IncidentCommandFeedback.begin(verb);
         rebuildWidgets();
     }
     void receive(SocietyNetwork.Reply reply){
         if(requestId<0||reply.requestId()!=requestId||reply.snapshot().page()!=Page.ASSOCIATION)return;
         var snapshot=reply.snapshot();boolean submitted=dispatching;
         requestId=-1;dispatching=false;confirming=false;
-        if(submitted)actionMessage=snapshot.message();
+        if(submitted){
+            feedback=IncidentCommandFeedback.reply(snapshot.status(),snapshot.message());
+            // Read-only refreshes must never erase the last command's reason.
+            if(feedback.needsDetails()){selecting=false;details=true;page=0;}
+            else if(selecting){selecting=false;details=false;page=0;}
+        }
         message=snapshot.message();
         if(snapshot.healthy()&&snapshot.rows().size()==1&&snapshot.rows().getFirst().id().equals(target)
                 &&snapshot.rows().getFirst().card() instanceof IncidentOperationsView current){
@@ -116,12 +122,18 @@ public final class IncidentOperationsScreen extends Screen {
         super.tick();
         long now=System.nanoTime();
         if(pending()&&now-requestedAt>TIMEOUT_NS){
-            if(dispatching)actionMessage="Request response unavailable; outcome unknown. Refresh status, do not assume a dispatch.";
+            if(dispatching){
+                feedback=IncidentCommandFeedback.timeout();selecting=false;details=true;page=0;
+            }
             requestId=-1;dispatching=false;stale=true;message="No server observation received. Retrying read-only refresh.";
             rebuildWidgets();
         }
-        if(confirming&&(!fresh()||now-confirmStarted>STALE_NS)){
-            confirming=false;rebuildWidgets();
+        // Disable mutation controls at the actual freshness deadline, even
+        // while a read-only poll is outstanding. Never resend a mutation.
+        if(view!=null&&!stale&&now-lastReceived>STALE_NS){
+            stale=true;confirming=false;confirmRecall=false;rebuildWidgets();
+        }else if(confirming&&(!fresh()||now-confirmStarted>STALE_NS)){
+            confirming=false;confirmRecall=false;rebuildWidgets();
         }
         if(!pending()&&!confirming&&ready&&now-lastPoll>=POLL_NS)request("incident_live");
     }
@@ -180,8 +192,11 @@ public final class IncidentOperationsScreen extends Screen {
         }else if(details){
             var lines=new ArrayList<FormattedCharSequence>();
             append(lines,"Current incident operations · "+(fresh()?"recent observation":"unavailable or last received sample"));
+            if(feedback.state()!=IncidentCommandFeedback.State.NONE){
+                append(lines,feedback.label());
+                append(lines,feedback.message());
+            }
             append(lines,dispatchText());
-            if(!actionMessage.isBlank())append(lines,actionMessage);
             if(view==null)append(lines,message);
             else{
                 append(lines,"Observed game tick "+view.sampledTick()+" · area "+(view.focus()+1)+"/"+view.focusCount()
@@ -203,7 +218,7 @@ public final class IncidentOperationsScreen extends Screen {
             append(lines,"Pending requests are session-only. Cancel a queued request before its native callback consumes it. Requests also expire; reopening a world never resends one.");
             append(lines,"The original native response chooses qualified Hunters and owns movement, injuries, clearance, rewards and persistence.");
             append(lines,"Recall withdraws only verified loaded Hunters. They remain reserved for debrief; actual health and historical participation survive a save. Native clearance and release settle them. Other Hunters may respond.");
-            text=List.copyOf(lines);reading=new ReadingLayout(h-24,64,11,text.size(),page);page=reading.page;
+            text=List.copyOf(lines);reading=new ReadingLayout(h-24,64,Math.max(11,font.lineHeight+2),text.size(),page);page=reading.page;
             int fourth=(w-28)/4;
             button("Previous","Prev",x+8,y+h-26,fourth,()->{page--;rebuildWidgets();},page>0,false);
             button("More","More",x+12+fourth,y+h-26,fourth,()->{page++;rebuildWidgets();},page+1<reading.pages,false);
@@ -261,7 +276,7 @@ public final class IncidentOperationsScreen extends Screen {
             String title=candidate==null?"No current selection":candidate.name()+" · Rank "+candidate.rank();
             CivicTheme.line(g,font,"Eligible reinforcement candidates · "+n,x+10,y+61,w-20,CivicTheme.BLUE);
             CivicTheme.heading(g,font,title,x+10,y+80,w-20,1f,CivicTheme.TEXT);
-            String note=candidate==null?"No current eligible selection. Refresh or use Next Hunter to choose from the available roster.":
+            String note=!fresh()?"Last observation is stale. Refresh to confirm current eligibility. No command can be submitted.":candidate==null?"No current eligible selection. Refresh or use Next Hunter to choose from the available roster.":
                     "Candidate "+(candidateIndex()+1)+" of "+n+". Requests are rechecked by the native response. No other Hunter will substitute for this selection.";
             CivicTheme.wrap(g,font,note,x+10,y+100,w-20,Math.max(1,(h-155)/11),CivicTheme.MUTED);
         }else if(details){
@@ -276,12 +291,17 @@ public final class IncidentOperationsScreen extends Screen {
                     x+10,y+h-75,w-20,CivicTheme.MUTED);
             CivicTheme.line(g,font,(fresh()?"":"Last sample · ")+rosterText(),x+10,y+h-64,w-20,CivicTheme.GREEN);
         }
-        if(!selecting&&!details&&view!=null)
-            CivicTheme.line(g,font,"Recall eligible: "+view.recallable()+" · Withdrawn: "+view.withdrawn(),x+10,y+h-86,w-20,
+        if(!selecting&&!details&&view!=null){
+            if(feedback.state()!=IncidentCommandFeedback.State.NONE)
+                CivicTheme.line(g,font,feedback.label()+" · Details",x+10,y+h-98,w-20,
+                        feedback.needsDetails()?CivicTheme.GOLD:CivicTheme.BLUE);
+            CivicTheme.line(g,font,(fresh()?"":"Last sample · ")+"Recall eligible: "+view.recallable()+" · Withdrawn: "+view.withdrawn(),x+10,y+h-86,w-20,
                     fresh()?CivicTheme.GOLD:CivicTheme.MUTED);
+        }
     }
     private void renderTerrain(GuiGraphics g){
-        int cell=Math.max(1,Math.min(w-20,h-160)/GRID),size=cell*GRID;
+        int reserved=feedback.state()==IncidentCommandFeedback.State.NONE?160:172;
+        int cell=Math.max(1,Math.min(w-20,h-reserved)/GRID),size=cell*GRID;
         int px=x+(w-size)/2,py=y+70;
         CivicTheme.surface(g,px-1,py-1,size+2,size+2,CivicStyle.HEADER,CivicStyle.EDGE);
         int min=view.terrain().stream().mapToInt(Terrain::height).min().orElse(0),

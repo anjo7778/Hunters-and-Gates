@@ -20,6 +20,16 @@ public final class OsteoforgeNativeForms {
         public Form next(){return values()[(ordinal()+1)%values().length];}
     }
     private OsteoforgeNativeForms(){}
+    /** Release interlock: registry presence is not permission to select this unverified provider. */
+    static OsteoforgeSwitchLedger.StaffProvider admittedStaffProvider(){return OsteoforgeSwitchLedger.StaffProvider.WOM;}
+    static ResourceLocation itemId(Form form,OsteoforgeSwitchLedger.StaffProvider provider){
+        if(form==null||provider==null)throw new IllegalArgumentException("Missing native provider");
+        return form==Form.STAFF?ResourceLocation.parse(provider.itemId()):form.itemId();
+    }
+    static Optional<Item> resolve(Form form,OsteoforgeSwitchLedger.StaffProvider provider){
+        if(form==null||provider==null)return Optional.empty();
+        return BuiltInRegistries.ITEM.getOptional(itemId(form,provider)).filter(item->item!=Items.AIR);
+    }
     public static Optional<Item> resolve(Form form){
         if(form==null)return Optional.empty();
         return BuiltInRegistries.ITEM.getOptional(form.itemId()).filter(item->item!=Items.AIR);

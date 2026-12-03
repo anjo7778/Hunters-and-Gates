@@ -429,7 +429,7 @@ public final class SocietyPortal {
                     var dossier=disclosed==null?new Dossier(rank,false,"","","",0,0,0)
                             :new Dossier(rank,true,safe(countryName(viewer,disclosed.country()),128),
                                     disclosed.license().name(),safe(disclosed.title(),80),
-                                    disclosed.raids(),disclosed.rescues(),disclosed.discoveries());
+                                    disclosed.raids(),disclosed.rescues(),disclosed.discoveries(),visiblePresence(viewer,profile));
                     result.add(row(profile.hunterId.toString(), "[" + rank + "] " + safe(profile.name, 160), details, actions).withCard(dossier));
                 }
             }
@@ -663,6 +663,17 @@ public final class SocietyPortal {
                     List.of(issuer.name() + " → " + destination.name(), "Recognition: " + on(recognized)),
                     edit ? List.of(action("recognition_toggle", "Change recognition", "Set recognition for this direction of travel.")) : List.of()));
         }
+    }
+
+    /** Link only an already tracked native presence; never materialize or infer an appearance. */
+    private static UUID visiblePresence(ServerPlayer viewer,SocietyHunterProfile profile){
+        if(profile.presenceEntityId==null)return null;
+        var entity=viewer.serverLevel().getEntity(profile.presenceEntityId);
+        if(!(entity instanceof net.solocraft.entity.HunterEntity hunter)||!hunter.isAlive()||hunter.isRemoved()
+                ||hunter.isInvisibleTo(viewer)||!profile.hunterId.toString().equals(hunter.getPersistentData()
+                        .getString(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_PROFILE_ID))
+                ||!viewer.serverLevel().getChunkSource().chunkMap.getPlayersWatching(hunter).contains(viewer))return null;
+        return hunter.getUUID();
     }
 
     private static ResourceLocation recipe(ServerPlayer player, String query) {

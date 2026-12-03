@@ -11,6 +11,7 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
+from interface_journey_fixtures import add_interface_journeys
 
 
 def png_fixture():
@@ -158,6 +159,12 @@ class ClientEvidenceTests(unittest.TestCase):
                 "hidden_state_not_published": True, "native_tablet_authorized": True, "native_roster_payload_received": True,
                 "national_rankings_observed": True, "save_rejoin_verified": True, "restored_public_projection_verified": True,
                 "native_roster_tab": "hunters", "country_id": 4, "national_registered_ranks": ["SS", "SSS", "EX", "X"]}}
+        # Synthetic identity metadata for verifier rejection tests, never a native portrait capture.
+        presentation = self.result["native_presentation"]
+        presentation.update({"dossier_native_portrait": True,
+            "dossier_profile_uuid": presentation["profile_ids"][-1],
+            "dossier_entity_uuid": presentation["entity_ids"][-1],
+            "dossier_skin_key": "synthetic/native/skin"})
         self.result["society_services"] = {"registration_packet": True, "auction_packet": True, "quote_before_payment": True,
             "service_packet": True, "owner_packet": True, "stale_rejected": True, "save_rejoin_verified": True,
             "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
@@ -366,6 +373,10 @@ class ClientEvidenceTests(unittest.TestCase):
             "item_player_distance": 2.25, "item_center_dot": 1.0})
         self.result["screenshots"]["native_registered_nameplates"].update({"actor": "managed_native_npcs", "construct_kind": -1,
             "visible_actor_count": 4, "entity_ids": self.result["native_presentation"]["entity_ids"], "registered_ranks": ["SS", "SSS", "EX", "X"]})
+        self.result["screenshots"].setdefault("society_hunter_dossier", {}).update({
+            "screen": "huntersgates_society_details", "construct_kind": -2,
+            "native_portrait": True, "portrait_profile": presentation["profile_ids"][-1],
+            "portrait_entity": presentation["entity_ids"][-1], "portrait_skin": "synthetic/native/skin"})
         for name, framed, width, height, scale in (
                 ("native_registered_roster", True, 480, 270, 222/270),
                 ("native_registered_roster_wide", True, 960, 540, 492/540),
@@ -380,6 +391,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
                 "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
+        add_interface_journeys(self.result)
         # Synthetic protocol inputs for verifier rejection tests; these counters
         # and health values are not actual rendered-gameplay evidence.
         diagnostics = self.result["capture_diagnostics"] = {}
@@ -1098,6 +1110,51 @@ class ClientEvidenceTests(unittest.TestCase):
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native presentation"):
                 client.verify(self.evidence, "abc123")
+
+    def test_dossier_portrait_requires_an_actual_native_render_observation(self):
+        presentation = self.result["native_presentation"]
+        screenshots = self.result["screenshots"]
+        client.verify_presentation(presentation, screenshots)
+        for source, field, value in (("presentation", "dossier_native_portrait", False),
+                                     ("frame", "native_portrait", False),
+                                     ("frame", "screen", "static_portrait"),
+                                     ("frame", "construct_kind", -1)):
+            observed, frames = deepcopy(presentation), deepcopy(screenshots)
+            target = observed if source == "presentation" else frames["society_hunter_dossier"]
+            target[field] = value
+            with self.subTest(source=source, field=field), self.assertRaisesRegex(ValueError, "dossier must draw"):
+                client.verify_presentation(observed, frames)
+
+    def test_dossier_portrait_cannot_substitute_another_registered_profile_or_entity(self):
+        presentation = self.result["native_presentation"]
+        screenshots = self.result["screenshots"]
+        for field, wrong in (("portrait_profile", presentation["profile_ids"][0]),
+                             ("portrait_entity", presentation["entity_ids"][0]),
+                             ("portrait_entity", presentation["profile_ids"][-1])):
+            frames = deepcopy(screenshots)
+            frames["society_hunter_dossier"][field] = wrong
+            with self.subTest(field=field, wrong=wrong), self.assertRaisesRegex(ValueError, "dossier must draw"):
+                client.verify_presentation(presentation, frames)
+        for observed_field, frame_field, wrong in (
+                ("dossier_profile_uuid", "portrait_profile", presentation["profile_ids"][0]),
+                ("dossier_entity_uuid", "portrait_entity", presentation["entity_ids"][0])):
+            observed, frames = deepcopy(presentation), deepcopy(screenshots)
+            observed[observed_field] = frames["society_hunter_dossier"][frame_field] = wrong
+            with self.subTest(field=observed_field), self.assertRaisesRegex(ValueError, "dossier must draw"):
+                client.verify_presentation(observed, frames)
+
+    def test_dossier_portrait_must_use_the_exact_bounded_synchronized_skin_key(self):
+        presentation = self.result["native_presentation"]
+        screenshots = self.result["screenshots"]
+        frames = deepcopy(screenshots)
+        frames["society_hunter_dossier"]["portrait_skin"] = "synthetic/another/skin"
+        with self.assertRaisesRegex(ValueError, "dossier must draw"):
+            client.verify_presentation(presentation, frames)
+        for invalid in ("", "x" * 513, None, True):
+            observed, frames = deepcopy(presentation), deepcopy(screenshots)
+            observed["dossier_skin_key"] = frames["society_hunter_dossier"]["portrait_skin"] = invalid
+            with self.subTest(skin=invalid), self.assertRaisesRegex(ValueError, "dossier must draw"):
+                client.verify_presentation(observed, frames)
 
     def test_public_native_rank_frames_require_visible_actors_and_registered_pages(self):
         original = deepcopy(self.result)

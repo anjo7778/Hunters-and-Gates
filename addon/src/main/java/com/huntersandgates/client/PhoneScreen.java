@@ -51,8 +51,10 @@ public final class PhoneScreen extends Screen {
         previous=control("Previous",ignored->{page--;scroll=0;update();},layout.footerX(0),layout.footerY(),layout.footerWidth(),18,false);
         next=control("Next",ignored->{page++;scroll=0;update();},layout.footerX(1),layout.footerY(),layout.footerWidth(),18,false);
         control("Close",ignored->onClose(),layout.footerX(2),layout.footerY(),layout.footerWidth(),18,false);
-        up=control("↑",ignored->move(-1),layout.scrollX,layout.bodyTop+3,16,16,false);
-        down=control("↓",ignored->move(1),layout.scrollX,layout.bodyTop+21,16,16,false);
+        up=addRenderableWidget(PhoneCivicTheme.scrollButton(true,ignored->move(-1),left+layout.scrollX,top+layout.bodyTop+3));
+        down=addRenderableWidget(PhoneCivicTheme.scrollButton(false,ignored->move(1),left+layout.scrollX,top+layout.bodyTop+21));
+        up.setTooltip(net.minecraft.client.gui.components.Tooltip.create(up.getMessage()));
+        down.setTooltip(net.minecraft.client.gui.components.Tooltip.create(down.getMessage()));
         collect=control("Collect proceeds",ignored->collect(),layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
         marketAction=control("Auction action",ignored->actMarket(),layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
         mapOpen=control("Open map",ignored->{

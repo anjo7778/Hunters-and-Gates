@@ -33,7 +33,10 @@ public final class GuildAdministrationScreen extends Screen {
         this.origin=origin;this.parent=parent;this.snapshot=snapshot;this.row=row;this.guild=guild;this.admin=guild.administration();
     }
     public boolean displays(String id){return row.id().equals(id);}
+    public String guildId(){return row.id();}
     public String activeTab(){return tab.name();}
+    public String selectedMemberTarget(){return guild.members().isEmpty()?"":guild.members().get(memberIndex).managementTarget();}
+    public String selectedMemberGrade(){return guild.members().isEmpty()?"":guild.members().get(memberIndex).grade();}
     public long treasury(){return guild.treasury();}
     public int nativeRoster(){return admin.roster();}
     public boolean ready(){return reading!=null;}
@@ -41,21 +44,21 @@ public final class GuildAdministrationScreen extends Screen {
     @Override protected void init(){
         font=CivicTypography.body();w=Math.max(0,Math.min(680,width-16));h=Math.max(0,height-16);x=(width-w)/2;y=(height-h)/2;reading=null;
         int pitch=Math.max(11,font.lineHeight+2);
-        if(w<200||h<190||h-164<pitch){
+        var geometry=new GuildAdministrationLayout(w,h,pitch);
+        if(!geometry.ready){
             if(w>=40&&h>=32)button("Back",8,h-26,w-16,this::onClose,true,false,"Return without submitting");
             return;
         }
-        int cols=w>=420?4:2,bw=(w-16-(cols-1)*4)/cols,top=cols==4?64:86;
+        int top=geometry.controlsTop;
         for(Tab choice:Tab.values()){
             int i=choice.ordinal();String label=switch(choice){case FINANCES->"Finances";case PERSONNEL->"Personnel";case LOGISTICS->"Logistics";case DIPLOMACY->"Diplomacy";};
-            button(label,8+(i%cols)*(bw+4),36+(i/cols)*22,bw,()->{tab=choice;page=0;rebuildWidgets();},true,choice==tab,label);
+            button(label,geometry.tabX(i),geometry.tabY(i),geometry.tabWidth,()->{tab=choice;page=0;rebuildWidgets();},true,choice==tab,label);
         }
         var wrapped=new ArrayList<FormattedCharSequence>();
         int half=(w-24)/2,third=(w-24)/3;
         switch(tab){
             case FINANCES -> {
                 button("Native management",8,top,w-16,this::nativeHub,true,false,"Open the original Hunter Society management controls");
-                top+=23;
                 append(wrapped,"Native guild treasury: "+gold(guild.treasury()));
                 append(wrapped,"Recorded daily salaries of listed living NPCs: "+gold(admin.dailySalary()));
                 append(wrapped,"Scheduled funded regional-office upkeep: "+gold(admin.officeUpkeep())+" per society day.");
@@ -64,7 +67,6 @@ public final class GuildAdministrationScreen extends Screen {
             }
             case LOGISTICS -> {
                 button("Native management",8,top,w-16,this::nativeHub,true,false,"Open the native guild roster, team and procurement controls");
-                top+=23;
                 append(wrapped,"Native roster entries: "+admin.roster()+" / 50.");
                 append(wrapped,"Native recruitment target: "+(admin.target()<0?"Unavailable":admin.target()));
                 append(wrapped,"Recorded native teams: "+admin.teams());
@@ -93,7 +95,6 @@ public final class GuildAdministrationScreen extends Screen {
                             "This member is not currently offered for administrative changes.");
                     append(wrapped,"A grade assignment does not change combat rank, powers, salary, guild ownership or native contracts. Existing native promotion rules continue.");
                 }
-                top+=45;
             }
             case DIPLOMACY -> {
                 regionIndex=Math.clamp(regionIndex,0,Math.max(0,admin.regions().size()-1));
@@ -114,10 +115,10 @@ public final class GuildAdministrationScreen extends Screen {
                             "Office opening is not currently offered.");
                     append(wrapped,"Relations and border laws are governed by the Countries interface; guilds cannot rewrite national policy.");
                 }
-                top+=45;
             }
         }
-        lines=List.copyOf(wrapped);reading=new ReadingLayout(h,top,pitch,lines.size(),page);page=reading.page;
+        lines=List.copyOf(wrapped);
+        reading=new ReadingLayout(h,geometry.textTop(tab==Tab.PERSONNEL||tab==Tab.DIPLOMACY),pitch,lines.size(),page);page=reading.page;
         button("Previous",8,h-26,third,()->{page--;rebuildWidgets();},page>0,false,"Previous details");
         button("More",12+third,h-26,third,()->{page++;rebuildWidgets();},page+1<reading.pages,false,"More details");
         button("Back",w-third-8,h-26,third,this::onClose,true,false,"Return without submitting");
@@ -153,7 +154,7 @@ public final class GuildAdministrationScreen extends Screen {
         CivicTheme.section(g,font,"SOCIETY / GUILD ADMINISTRATION",x,y,w);
         CivicTheme.heading(g,font,row.title(),x+8,y+21,w-16,1f,CivicTheme.TEXT);
         if(reading==null){
-            if(w>=40&&h>=65)CivicTheme.line(g,font,"Increase window size or lower GUI scale.",x+8,y+48,w-16,CivicTheme.MUTED);
+            if(w>=40&&h>=65)CivicTheme.line(g,font,"Enlarge this window to view this record.",x+8,y+48,w-16,CivicTheme.MUTED);
             return;
         }
         for(int i=reading.first;i<reading.end;i++)g.drawString(font,lines.get(i),x+10,y+reading.y(i),CivicTheme.TEXT,false);

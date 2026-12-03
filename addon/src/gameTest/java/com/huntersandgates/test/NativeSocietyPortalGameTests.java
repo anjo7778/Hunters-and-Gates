@@ -86,6 +86,12 @@ public final class NativeSocietyPortalGameTests {
                     "Dossier uses actual disclosed Association records");
             helper.assertTrue(!reply.toString().contains("987654")&&!reply.toString().contains("8675309"),
                     "Public dossier never includes native potential or wallet");
+            helper.assertTrue(((Dossier)row.card()).presenceEntityId()==null,
+                    "An offline native profile does not invent a portrait entity");
+            hunter.presenceEntityId=UUID.randomUUID();
+            var absent=SocietyPortal.handle(actor.player,query).rows().stream().filter(r->r.id().equals(id.toString())).findFirst().orElseThrow();
+            helper.assertTrue(((Dossier)absent.card()).presenceEntityId()==null,
+                    "A saved presence UUID without an actual tracked native entity is not projected");
             services.civic().conceal(id,true);
             helper.assertTrue(services.civic().publicProfile(id).isEmpty()
                     &&SocietyPortal.handle(actor.player,query).rows().stream().noneMatch(r->r.id().equals(id.toString())),

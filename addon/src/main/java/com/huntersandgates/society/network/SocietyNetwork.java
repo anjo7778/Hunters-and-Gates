@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("13");
+        var registrar = event.registrar("14");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -114,7 +114,7 @@ public final class SocietyNetwork {
                 case 3 -> new QuotePreview(b.readVarLong(),b.readVarInt(),readOptionalItem(b),readOptionalItem(b),b.readBoolean());
                 case 4 -> new Provider(b.readUtf(128));
                 case 5 -> new Dossier(b.readUtf(16),b.readBoolean(),b.readUtf(128),b.readUtf(32),b.readUtf(80),
-                        b.readVarLong(),b.readVarLong(),b.readVarLong());
+                        b.readVarLong(),b.readVarLong(),b.readVarLong(),b.readBoolean()?b.readUUID():null);
                 case 6 -> readCrisis(b);
                 case 7 -> readBracket(b);
                 case 8 -> readGuild(b);
@@ -151,6 +151,8 @@ public final class SocietyNetwork {
                 b.writeByte(5);b.writeUtf(dossier.rank(),16);b.writeBoolean(dossier.registered());b.writeUtf(dossier.country(),128);
                 b.writeUtf(dossier.license(),32);b.writeUtf(dossier.title(),80);
                 b.writeVarLong(dossier.raids());b.writeVarLong(dossier.rescues());b.writeVarLong(dossier.discoveries());
+                b.writeBoolean(dossier.presenceEntityId()!=null);
+                if(dossier.presenceEntityId()!=null)b.writeUUID(dossier.presenceEntityId());
             }
             case Bracket bracket -> {
                 b.writeByte(7);b.writeByte(bracket.status().ordinal());b.writeUtf(bracket.cap(),16);b.writeByte(bracket.capacity());

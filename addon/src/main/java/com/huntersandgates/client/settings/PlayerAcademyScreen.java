@@ -42,7 +42,7 @@ public final class PlayerAcademyScreen extends Screen {
     @Override protected void init(){
         font=CivicTypography.body();w=Math.max(0,Math.min(680,width-16));h=Math.max(0,height-16);x=(width-w)/2;y=(height-h)/2;reading=null;
         int pitch=Math.max(11,font.lineHeight+2);
-        if(w<180||h<180||h-144<pitch){
+        if(w<180||!ReadingLayout.canFit(h,105,pitch)){
             if(w>=40&&h>=32)button("Back",8,h-26,w-16,this::onClose,true,false,"Return without applying");
             return;
         }
@@ -92,7 +92,7 @@ public final class PlayerAcademyScreen extends Screen {
         CivicTheme.section(g,font,"ACADEMY / YOUR QUALIFICATIONS",x,y,w);
         CivicTheme.heading(g,font,certificates?"Earned certificates":course.nextCourse(),x+8,y+21,w-16,1f,CivicTheme.TEXT);
         if(reading==null){
-            if(w>=40&&h>=65)CivicTheme.line(g,font,"Increase window size or lower GUI scale.",x+8,y+48,w-16,CivicTheme.MUTED);
+            if(w>=40&&h>=65)CivicTheme.line(g,font,"Enlarge this window to view this record.",x+8,y+48,w-16,CivicTheme.MUTED);
             return;
         }
         if(!certificates){

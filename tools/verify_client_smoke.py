@@ -10,6 +10,7 @@ import struct
 from uuid import UUID
 
 from compatibility import scrub
+from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
@@ -92,7 +93,7 @@ PHONE_PAGES = {"phone_news": "NEWS", "phone_bank": "BANK", "phone_market": "MARK
                "phone_alerts": "ALERTS", "phone_market_wide": "MARKET",
                "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
 PLAYER_ACADEMY_FRAMES = {"society_player_course": False, "society_player_certificates": True}
-FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map"} | SERVICE_RECORD_FRAMES.keys() | PLAYER_ACADEMY_FRAMES.keys()
+FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map", "society_hunter_dossier"} | SERVICE_RECORD_FRAMES.keys() | PLAYER_ACADEMY_FRAMES.keys() | INTERFACE_FRAMES
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 NATIVE_COMBAT_FRAMES = {"native_combat_hud_page1": 1, "native_combat_hud_page2": 2}
@@ -346,6 +347,7 @@ def verify(evidence=EVIDENCE, expected=None):
     if not REQUIRED.issubset(screenshots):
         raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
     verify_native_combat_interface(screenshots, result.get("checks", []))
+    verify_interface_journeys(result, screenshots, result.get("checks", []))
     phone = result.get("phone", {})
     if (any(phone.get(key) is not True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
             "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored"))
@@ -967,6 +969,17 @@ def verify_presentation(presentation, screenshots):
             or "X" not in national_ranks or any(rank not in ranks for rank in national_ranks)
             or any(key in presentation for key in ("currentRank", "potentialCeiling", "unlockedCeiling", "huntersgates_growth"))):
         raise ValueError("Native presentation must publish registered ranks, retain native skin/rank state and survive save/rejoin.")
+    dossier = screenshots.get("society_hunter_dossier", {})
+    skin = presentation.get("dossier_skin_key")
+    if (presentation.get("dossier_native_portrait") is not True
+            or presentation.get("dossier_profile_uuid") != profiles[-1]
+            or presentation.get("dossier_entity_uuid") != entities[-1]
+            or type(skin) is not str or not 1 <= len(skin) <= 512
+            or dossier.get("screen") != "huntersgates_society_details" or dossier.get("construct_kind") != -2
+            or dossier.get("native_portrait") is not True
+            or dossier.get("portrait_profile") != profiles[-1] or dossier.get("portrait_entity") != entities[-1]
+            or dossier.get("portrait_skin") != skin):
+        raise ValueError("Native presentation dossier must draw the exact tracked profile, entity and synchronized skin.")
     nameplates, roster, national = (screenshots[name] for name in
             ("native_registered_nameplates", "native_registered_roster", "countries_registered_rankings"))
     if (nameplates.get("actor") != "managed_native_npcs" or nameplates.get("construct_kind") != -1

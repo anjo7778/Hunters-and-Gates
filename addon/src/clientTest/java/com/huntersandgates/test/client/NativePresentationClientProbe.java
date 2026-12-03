@@ -111,6 +111,14 @@ public final class NativePresentationClientProbe {
     }
 
     public static List<UUID> actorIds() { return actors.stream().map(Actor::entity).toList(); }
+    public static String dossierProfileId(){return actors.getLast().profile().toString();}
+    public static String dossierName(){return actors.getLast().name();}
+    public static void observeDossierPortrait(String profile,String entity,String skin){
+        var actor=actors.getLast();
+        require(actor.profile().toString().equals(profile)&&actor.entity().toString().equals(entity)&&actor.skin().equals(skin),
+                "Dossier portrait must draw the same actual native profile, tracked entity and synchronized appearance");
+        update(Map.of("dossier_native_portrait",true,"dossier_profile_uuid",profile,"dossier_entity_uuid",entity,"dossier_skin_key",skin));
+    }
     public static List<String> registeredRanks() { return actors.stream().map(Actor::rank).toList(); }
 
     public static boolean clientReady() {

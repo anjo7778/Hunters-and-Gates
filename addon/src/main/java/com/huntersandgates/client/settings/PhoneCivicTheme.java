@@ -21,6 +21,9 @@ public final class PhoneCivicTheme {
     public static void selected(Button button,boolean selected){
         if(button instanceof CivicTheme.CivicButton civic)civic.selected=selected;
     }
+    public static Button scrollButton(boolean up,Button.OnPress action,int x,int y){
+        return CivicTheme.button(Component.literal(up?"Scroll up":"Scroll down"),action).bounds(x,y,16,16).arrow(up).build();
+    }
     public static boolean selected(Button button){
         return button instanceof CivicTheme.CivicButton civic&&civic.selected;
     }

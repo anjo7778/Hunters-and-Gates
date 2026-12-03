@@ -58,11 +58,14 @@ public final class SocietyView {
     }
     /** Only the existing public Association profile is included; no private progression or broker history. */
     public record Dossier(String rank,boolean registered,String country,String license,String title,
-                          long raids,long rescues,long discoveries) implements Card {
+                          long raids,long rescues,long discoveries,java.util.UUID presenceEntityId) implements Card {
+        public Dossier(String rank,boolean registered,String country,String license,String title,long raids,long rescues,long discoveries){
+            this(rank,registered,country,license,title,raids,rescues,discoveries,null);
+        }
         public Dossier {
             boundedText(rank,16);boundedText(country,128);boundedText(license,32);boundedText(title,80);
             if(raids<0||rescues<0||discoveries<0||(!registered&&
-                    (!country.isEmpty()||!license.isEmpty()||!title.isEmpty()||raids!=0||rescues!=0||discoveries!=0)))
+                    (!country.isEmpty()||!license.isEmpty()||!title.isEmpty()||raids!=0||rescues!=0||discoveries!=0||presenceEntityId!=null)))
                 throw new IllegalArgumentException("Invalid public dossier");
         }
     }

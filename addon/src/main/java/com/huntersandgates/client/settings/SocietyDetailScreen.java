@@ -7,15 +7,20 @@ import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.solocraft.entity.HunterEntity;
 
 /** Read-only, explicit dossier and observed incident views, not a mutation endpoint. */
 public final class SocietyDetailScreen extends Screen {
     private final SocietyScreen parent;
     private final Row record;
     private boolean map;
-    private int x,y,w,h,detailPage,visibleLines;
+    private int x,y,w,h,detailPage,visibleLines,pitch;
+    private DossierLayout dossierLayout;
+    private boolean portraitDrawn;
+    private String portraitEntity="",portraitSkin="";
     private List<FormattedCharSequence> lines=List.of();
     private Button previous,next;
     SocietyDetailScreen(SocietyScreen parent,Row record){
@@ -24,9 +29,20 @@ public final class SocietyDetailScreen extends Screen {
     }
     public boolean displays(String id){return record.id().equals(id);}
     public boolean showingMap(){return map;}
+    public boolean portraitAvailable(){return portraitDrawn;}
+    public String portraitEntityId(){return portraitEntity;}
+    public String portraitProfileId(){return record.id();}
+    public String portraitSkinKey(){return portraitSkin;}
     @Override protected void init(){
         font=CivicTypography.body();
-        w=Math.min(680,width-16);h=height-16;x=(width-w)/2;y=8;
+        w=Math.max(0,Math.min(680,width-16));h=Math.max(0,height-16);x=(width-w)/2;y=8;
+        pitch=Math.max(11,font.lineHeight+2);dossierLayout=record.card() instanceof Dossier?new DossierLayout(w,h,pitch):null;
+        portraitDrawn=false;portraitEntity="";portraitSkin="";
+        if(dossierLayout!=null&&!dossierLayout.ready){
+            if(w>=40&&h>=32)addRenderableWidget(CivicTheme.button(Component.literal("Back to directory"),b->onClose())
+                    .bounds(x+8,y+h-26,w-16,18).build());
+            return;
+        }
         if(record.card() instanceof Crisis){
             int half=(w-24)/2;
             addRenderableWidget(CivicTheme.button(Component.literal("Incident summary"),b->{map=false;detailPage=0;rebuildWidgets();})
@@ -39,11 +55,13 @@ public final class SocietyDetailScreen extends Screen {
             if(d.registered()){
                 wrapped.addAll(font.split(Component.literal("Country: "+d.country()+" · License: "+human(d.license())),w-20));
                 wrapped.addAll(font.split(Component.literal("Public title: "+d.title()),w-20));
+                wrapped.addAll(font.split(Component.literal("Recorded raids: "+number(d.raids())+" · Recorded rescues: "+number(d.rescues())
+                        +" · Discoveries: "+number(d.discoveries())),w-20));
             }else wrapped.addAll(font.split(Component.literal("No published Association registration. Achievement counters unavailable."),w-20));
         }
         for(String line:record.lines())wrapped.addAll(font.split(Component.literal(line),w-20));
         lines=List.copyOf(wrapped);
-        visibleLines=Math.max(1,(h-146)/11);
+        visibleLines=Math.max(1,(h-32-DossierLayout.TEXT_TOP)/pitch);
         detailPage=Math.min(detailPage,maxPage());
         int buttonW=(w-24)/3;
         previous=addRenderableWidget(CivicTheme.button(Component.literal("Previous details"),b->{detailPage--;update();})
@@ -65,27 +83,54 @@ public final class SocietyDetailScreen extends Screen {
         CivicTheme.background(g,width,height);CivicTheme.panel(g,x,y,w,h,false);
         CivicTheme.section(g,font,record.card() instanceof Crisis?"ASSOCIATION / INCIDENT COMMAND":"HUNTERS / PUBLIC DOSSIER",x,y,w);
         CivicTheme.heading(g,font,record.title(),x+8,y+21,w-16,1f,CivicTheme.TEXT);
+        portraitDrawn=false;portraitEntity="";portraitSkin="";
+        if(dossierLayout!=null&&!dossierLayout.ready){
+            if(w>=40&&h>=65)CivicTheme.line(g,font,"Enlarge this window to view this record.",x+8,y+48,w-16,CivicTheme.MUTED);
+            return;
+        }
         if(map&&record.card() instanceof Crisis crisis){renderMap(g,crisis);return;}
         if(record.card() instanceof Crisis c){
             metricRow(g,y+60,new String[]{"Threat assessment","Witnessed areas","Hunter deployments"},new String[]{
                     c.severity()+" / 6",number(c.witnessedAreas()),number(c.deployedHunters())});
             CivicTheme.line(g,font,"Phase: "+human(c.phase().name())+" · Confirmed losses: "+number(c.confirmedLosses()),x+10,y+104,w-20,CivicTheme.GOLD);
         } else if(record.card() instanceof Dossier d){
-            metricRow(g,y+60,new String[]{"Recorded raids","Recorded rescues","Discoveries"},new String[]{
+            renderPortrait(g,d,mouseX,mouseY);
+            metricRow(g,x+dossierLayout.metricsX,y+60,dossierLayout.metricsWidth,
+                    w<420?new String[]{"Raids","Rescues","Finds"}:new String[]{"Recorded raids","Recorded rescues","Discoveries"},new String[]{
                     d.registered()?number(d.raids()):"—",d.registered()?number(d.rescues()):"—",d.registered()?number(d.discoveries()):"—"});
-            CivicTheme.line(g,CivicTypography.rank(),"RANK "+d.rank(),x+10,y+41,w-20,CivicTheme.BLUE);
-            CivicTheme.line(g,font,"Public record · private progression not displayed",x+10,y+104,w-20,CivicTheme.MUTED);
+            CivicTheme.line(g,CivicTypography.rank(),"RANK "+d.rank(),x+dossierLayout.metricsX+2,y+41,dossierLayout.metricsWidth-4,CivicTheme.BLUE);
+            CivicTheme.line(g,font,"Public record",x+dossierLayout.metricsX+2,y+104,dossierLayout.metricsWidth-4,CivicTheme.MUTED);
         }
         int start=detailPage*visibleLines;
         for(int i=start;i<Math.min(lines.size(),start+visibleLines);i++)
-            g.drawString(font,lines.get(i),x+10,y+118+(i-start)*11,CivicTheme.TEXT,false);
+            g.drawString(font,lines.get(i),x+10,y+DossierLayout.TEXT_TOP+(i-start)*pitch,CivicTheme.TEXT,false);
     }
     private void metricRow(GuiGraphics g,int top,String[] labels,String[] values){
-        int span=w-16;
+        metricRow(g,x+8,top,w-16,labels,values);
+    }
+    private void metricRow(GuiGraphics g,int start,int top,int span,String[] labels,String[] values){
         for(int i=0;i<3;i++){
-            int left=x+8+i*span/3,cell=(i+1)*span/3-i*span/3-4;
+            int left=start+i*span/3,cell=(i+1)*span/3-i*span/3-4;
             CivicTheme.metric(g,font,left,top,cell,40,labels[i],values[i],0,CivicTheme.TEXT);
         }
+    }
+    private void renderPortrait(GuiGraphics g,Dossier dossier,int mouseX,int mouseY){
+        int px=x+DossierLayout.PORTRAIT_X,py=y+DossierLayout.PORTRAIT_Y,pw=dossierLayout.portraitWidth;
+        CivicTheme.surface(g,px,py,pw,DossierLayout.PORTRAIT_HEIGHT,CivicStyle.HEADER,CivicStyle.EDGE);
+        HunterEntity actor=null;
+        if(dossier.presenceEntityId()!=null&&minecraft!=null&&minecraft.level!=null&&minecraft.player!=null){
+            for(var entity:minecraft.level.entitiesForRendering())if(entity instanceof HunterEntity hunter
+                    &&dossier.presenceEntityId().equals(hunter.getUUID())&&hunter.isAlive()&&!hunter.isRemoved()
+                    &&!hunter.isInvisibleTo(minecraft.player)){actor=hunter;break;}
+        }
+        if(actor==null){
+            CivicTheme.wrap(g,font,"Portrait unavailable",px+5,py+26,pw-10,3,CivicTheme.MUTED);
+            return;
+        }
+        InventoryScreen.renderEntityInInventoryFollowsMouse(g,px+1,py+1,px+pw-1,py+DossierLayout.PORTRAIT_HEIGHT-1,
+                Math.min(31,(pw-8)/2),0f,mouseX,mouseY,actor);
+        portraitDrawn=true;portraitEntity=actor.getUUID().toString();
+        portraitSkin=com.nexshey.huntersociety.presence.HunterAppearanceResolver.syncedSkinKey(actor);
     }
     private void renderMap(GuiGraphics g,Crisis crisis){
         int px=x+10,py=y+61,pw=w-20,ph=h-120;

@@ -1276,3 +1276,70 @@ new badge and fixture changes is required. The original failure artifacts
 are retained. Update the existing #160 PR rather than create a new lane;
 no release, version or pack pin changes. Do not claim native acceptance
 of this updated head from the older rendered result.
+
+
+## Completion polish — tracked native portraits and short record readers
+
+Public Hunter dossiers now show the actual native model only when the server
+can link the disclosed, registered profile to its living native presence in
+the viewer's current level. The native profile tag must match, the entity
+must be visible to the viewer, and Minecraft's actual entity-tracking list
+must already include that player. The response carries only the optional
+entity UUID, not private profile data or a reconstructed appearance. The
+client renders that exact already-loaded Hunter through the native inventory
+entity renderer, with its synchronized appearance and equipment. An offline,
+untracked, missing or invisible entity displays `Portrait unavailable`. No
+entity is spawned, no chunk is loaded, and no identity is matched by name.
+The bounded Society wire protocol is now 14; matching client and server
+builds are required. Existing Dossier constructors retain the no-portrait
+default, and an unpublished registration cannot carry a portrait reference.
+
+The portrait and public metrics occupy separate regions above paged details.
+Academy qualification and guild administration readers also fit a 320-by-180
+logical viewport without changing Minecraft's global GUI scale. Short guild
+panels keep all four tabs on one row, retain native 18-pixel controls and page
+the remaining text above the footer. Truly smaller unsupported windows show
+a return control and a window-size notice. Native gameplay and economy
+authorities remain unchanged. Focused geometry, wire and disclosure tests
+are included; source-matched native and actual rendered verification remains
+the completion gate.
+
+## Completion candidate: real course and owner administration journeys
+
+The final client journey retains the empty academy reader and adds actual
+Association-registered local enrollment, examination review/cancellation,
+three earned sequential certificates and their real world save/rejoin. The
+published examiner remains excluded from native combat eligibility. A disposable
+supported platform temporarily places the existing survival player inside their
+existing licensed residence, then restores their position and the original
+blocks. Citizenship and the existing native player profile are preserved.
+The probe calls the real native clear recorder for one historical clear and
+1, 3 and 5 new clears; this is a test seam, not a claim to have played those gate
+battles. Only authenticated review widgets enroll and award certificates.
+Each examination must leave native rank, learned abilities, wallet and clear
+counters unchanged, while recording exactly one matching certificate.
+
+A separate disposable native guild supplies actual Finances, Personnel,
+Logistics and Diplomacy records, including a concealed member that must never
+appear in the public owner projection. The client dismisses an officer
+appointment review, confirms a fresh review, reads the resulting native grade,
+and reopens the saved personnel record after actual world closure. Treasury,
+wallet, salary, rank, ownership and roster are measured before and after the
+appointment. Only the original player profile's guild affiliation fields are
+borrowed during each owner read, then restored; progression is never replaced.
+
+These journeys add 19 required actual screenshots, including both readers at
+320 by 180 logical pixels with all controls within bounds and without changing
+the global GUI scale. Their verifier cross-checks screen identity, receipts,
+sequential native counters, money conservation, complete ordered interactions,
+and save/rejoin identities. Synthetic rejection-test inputs are explicitly
+labelled and are never game acceptance artifacts. The dossier capture now also
+requires its actual tracked profile/entity/native-skin match and verified PNG
+bytes. Phone scroll controls draw fixed arrows with full accessible labels.
+
+Local validation of this source passed 423 Java tests, 56 client-evidence
+verifier tests and 21 focused journey rejection tests. This is implementation
+and verifier validation; current native/runtime and rendered acceptance are
+tracked by the exact completion candidate's required workflows in PR #160.
+Publication and Test Studio pack activation continue to follow RELEASING.md;
+no prior published asset may be replaced or unverified candidate activated.

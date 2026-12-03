@@ -118,4 +118,51 @@ final class AcademyArchiveTest {
                 assertEquals(first.pages-1,new ReadingLayout(h,mode[0],mode[1],count,Integer.MAX_VALUE).page);
             }
     }
+    @Test void shortQualificationAndAdministrationPanelsKeepControlsAndReadingSeparate(){
+        // A 320x180 viewport leaves a 304x164 panel. Every tab must remain
+        // reachable at this size without changing the global GUI scale.
+        assertTrue(ReadingLayout.canFit(164,105,12));
+        var compact=new GuildAdministrationLayout(304,164,12);
+        assertTrue(compact.ready);assertEquals(4,compact.columns);
+        assertEquals(2,new GuildAdministrationLayout(304,224,12).columns);
+        assertFalse(new GuildAdministrationLayout(199,224,12).ready);
+        for(int width=200;width<=680;width+=19)for(int height=146;height<=720;height+=13)
+            for(int pitch:new int[]{11,12,14}){
+                var layout=new GuildAdministrationLayout(width,height,pitch);
+                if(!layout.ready)continue;
+                int third=(width-24)/3,half=(width-24)/2;
+                for(boolean selectors:new boolean[]{false,true}){
+                    var controls=new ArrayList<int[]>();
+                    for(int i=0;i<4;i++)controls.add(new int[]{layout.tabX(i),layout.tabY(i),layout.tabWidth,18});
+                    if(selectors){
+                        controls.add(new int[]{8,layout.controlsTop,half,18});
+                        controls.add(new int[]{16+half,layout.controlsTop,half,18});
+                        for(int i=0;i<3;i++)controls.add(new int[]{8+i*(third+4),layout.controlsTop+22,third,18});
+                    }else controls.add(new int[]{8,layout.controlsTop,width-16,18});
+                    for(int i=0;i<3;i++)controls.add(new int[]{i==2?width-third-8:8+i*(third+4),height-26,third,18});
+                    for(int i=0;i<controls.size();i++){
+                        var a=controls.get(i);
+                        assertTrue(a[0]>=0&&a[1]>=0&&a[2]>0&&a[0]+a[2]<=width&&a[1]+a[3]<=height);
+                        for(int j=i+1;j<controls.size();j++){
+                            var b=controls.get(j);
+                            assertTrue(a[0]+a[2]<=b[0]||b[0]+b[2]<=a[0]||a[1]+a[3]<=b[1]||b[1]+b[3]<=a[1],
+                                    "Administration controls must not overlap");
+                        }
+                    }
+                    var first=new ReadingLayout(height,layout.textTop(selectors),pitch,33,0);
+                    assertTrue(first.perPage>0);
+                    int seen=0;
+                    for(int page=0;page<first.pages;page++){
+                        var reading=new ReadingLayout(height,layout.textTop(selectors),pitch,33,page);
+                        for(int i=reading.first;i<reading.end;i++){
+                            int top=reading.y(i),bottom=top+pitch;
+                            for(var control:controls)assertTrue(bottom<=control[1]||top>=control[1]+control[3],
+                                    "Reading lines must not enter a control row");
+                            seen++;
+                        }
+                    }
+                    assertEquals(33,seen);
+                }
+            }
+    }
 }

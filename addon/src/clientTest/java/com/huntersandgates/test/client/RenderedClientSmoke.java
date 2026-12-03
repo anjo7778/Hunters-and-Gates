@@ -799,7 +799,6 @@ public final class RenderedClientSmoke {
                     && mc.player.position().distanceToSqr(lootViewPosition) < .01);
             screenshot("npc_squad_loot", NATIVE_LOOT_CAPTURE);
             serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
-            serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
         if (ModList.get().isLoaded("hunter_society")) societyPlan();
         for (var species : com.huntersandgates.monster.MonsterSocietyState.Species.values()) {
@@ -974,7 +973,11 @@ public final class RenderedClientSmoke {
             savedCitizenship = countries.player();
             savedCountryGeometry = countryGeometry(countries);
             countryEvidence.put("saved_revision", savedCountryRevision);
-            if (ModList.get().isLoaded("hunter_society")) NativeSocietyServicesClientProbe.beforeSave(p);
+            if (ModList.get().isLoaded("hunter_society")) {
+                NativeSocietyServicesClientProbe.beforeSave(p);
+                NativePlayerAcademyClientProbe.beforeSave(p);
+                NativeGuildAdministrationClientProbe.beforeSave(p);
+            }
         });
         serverAction("refill independent reconnect combat after limiter proof", p -> {
             if (ModList.get().isLoaded("hunter_society")) NativeTournamentClientProbe.reconnectCombatReady(p);
@@ -1019,8 +1022,10 @@ public final class RenderedClientSmoke {
             serverAction("native NPC growth survives actual reconnect", NativeSocietyClientProbe::afterReconnect);
             serverAction("native NPC family and cooldown survive actual reconnect", NativeSocietyClientProbe::afterPowerReconnect);
             serverAction("native Kinetic family and cooldown survive actual reconnect", NativeKineticClientProbe::afterReconnect);
+            serverAction("native guild administration survives actual reconnect",NativeGuildAdministrationClientProbe::afterReconnect);
             serverAction("registered native rank and skin survive actual reconnect", NativePresentationClientProbe::afterReconnect);
             serverAction("society services survive actual reconnect", NativeSocietyServicesClientProbe::afterReconnect);
+            serverAction("earned personal academy certificates survive actual reconnect",NativePlayerAcademyClientProbe::afterReconnect);
             serverAwait("gate access survives actual reconnect", NativeGateRightsClientProbe::afterReconnect);
         }
         serverAction("monster survivor identity and injury survive actual reconnect",MonsterClientProbe::afterReconnect);
@@ -1126,12 +1131,27 @@ public final class RenderedClientSmoke {
             if(page==SocietyView.Page.ACADEMY)serverAction("prepare actual local academy NPCs",NativeSocietyServicesClientProbe::prepareAcademy);
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
             if(page==SocietyView.Page.HUNTERS){
+                action("filter exact public native dossier",()->{
+                    editWidget("Search society records").setValue(NativePresentationClientProbe.dossierName());
+                    clickWidget("Filter");
+                });
+                waitFor("exact public native dossier arrives",()->societyReady(SocietyView.Page.HUNTERS)
+                        &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativePresentationClientProbe.dossierProfileId())));
+                action("scroll exact public native dossier into view",()->scrollSocietyRow(NativePresentationClientProbe.dossierProfileId()));
+                waitTicks("render exact public dossier control",3);
                 action("open public Hunter dossier",()->{
-                    var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.Dossier).findFirst().orElseThrow();
+                    var row=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativePresentationClientProbe.dossierProfileId())).findFirst().orElseThrow();
                     clickSocietyRowAction(row.id(),"Open dossier");
+                });
+                waitFor("actual tracked native portrait renders in public dossier",()->mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail
+                        &&detail.displays(NativePresentationClientProbe.dossierProfileId())&&detail.portraitAvailable());
+                action("public dossier preserves native profile model and skin",()->{
+                    var detail=(com.huntersandgates.client.settings.SocietyDetailScreen)mc.screen;
+                    NativePresentationClientProbe.observeDossierPortrait(detail.portraitProfileId(),detail.portraitEntityId(),detail.portraitSkinKey());
                 });
                 screenCapture("society_hunter_dossier");
                 action("return from read-only dossier",()->clickWidget("Back to directory"));
+                serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
             }else{
                 societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSTITUTIONS);
                 action("search exact academy fixture",()->{
@@ -1192,6 +1212,8 @@ public final class RenderedClientSmoke {
             check(record.revision()==0&&record.enrollment()==null&&record.certificates().isEmpty(),
                     "Read-only player academy navigation mutated saved progression");
         });
+        personalAcademyPlan();
+        guildAdministrationPlan();
         serverAction("prepare disposable tournament UI arena pad", NativeTournamentClientProbe::prepare);
         serverAwait("prior native combat effects expire before tournament entry", NativeTournamentClientProbe::priorCombatEffectsExpired);
         societyPage(SocietyView.Page.TOURNAMENTS);
@@ -1479,6 +1501,203 @@ public final class RenderedClientSmoke {
         action("close society UI after verification", () -> mc.setScreen(null));
     }
 
+    private void personalAcademyPlan() {
+        action("close empty academy before travelling to registered region",()->mc.setScreen(null));
+        serverAction("prepare actual local personal academy examiner",NativePlayerAcademyClientProbe::prepare);
+        waitForPersonalAcademyPosition(false);
+        openSocietyPlan("personal academy enrollment");
+        societyPage(SocietyView.Page.ACADEMY);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.PLAYER_TRAINING);
+        for(var course:com.huntersandgates.society.life.PlayerAcademyProgress.Course.values()) {
+            int index=course.ordinal(),number=index+1;
+            openPersonalAcademyRecord("eligible course "+number,index,0,course.clears(),false,false);
+            action("review actual personal academy enrollment "+number,()->{
+                clickWidget("Enroll course");
+                check(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
+                        &&mc.screen.getTitle().getString().equals("Enroll course"),"Enrollment must open its real review");
+            });
+            action("confirm personal academy enrollment "+number,()->clickWidget("Confirm action"));
+            societyApplied("personal academy enrollment "+number);
+            serverAction("personal academy enrollment uses current native checkpoint "+number,p->NativePlayerAcademyClientProbe.enrolled(p,index));
+            openPersonalAcademyRecord("enrolled course "+number,index,0,course.clears(),true,false);
+            screenCapture("society_player_enrolled_"+number);
+            if(index==0){
+                compactInterfaceRecord("academy",true);
+                screenCapture("society_player_enrolled_compact");
+                restoreInterfaceRecordSize("academy");
+            }
+            action("return from enrolled course "+number,()->clickWidget("Back"));
+            serverAction("record actual new native clears for academy course "+number,p->NativePlayerAcademyClientProbe.recordClears(p,index));
+            societyPage(SocietyView.Page.ACADEMY);
+            openPersonalAcademyRecord("exam ready course "+number,index,course.clears(),course.clears(),true,true);
+            screenCapture("society_player_exam_ready_"+number);
+            if(index==0) {
+                action("review first earned academy examination without submitting",()->{
+                    clickWidget("Take examination");
+                    check(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
+                            &&mc.screen.getTitle().getString().equals("Take examination"),"Examination must open its real review");
+                });
+                action("cancel first earned academy examination review",()->clickWidget("Cancel"));
+                serverAction("cancelled academy review awards nothing",NativePlayerAcademyClientProbe::cancelledReview);
+                openPersonalAcademyRecord("exam ready after cancelled review",index,course.clears(),course.clears(),true,true);
+            }
+            action("review earned personal academy examination "+number,()->{
+                clickWidget("Take examination");
+                check(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
+                        &&mc.screen.getTitle().getString().equals("Take examination"),"Examination must open its real review");
+            });
+            action("confirm earned personal academy examination "+number,()->clickWidget("Confirm action"));
+            societyApplied("personal academy examination "+number);
+            serverAction("personal academy exam records one certificate without native rewards "+number,p->NativePlayerAcademyClientProbe.examined(p,index));
+            int required=number==1?3:number==2?5:0;
+            openPersonalAcademyRecord("earned course "+number,number,0,required,false,false);
+            action("read earned certificate history "+number,()->clickWidget("Certificates"));
+            action("verify earned certificate history "+number,()->check(mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen academy
+                    &&academy.showingCertificates()&&academy.certificateCount()==number,"The real examination must publish its earned certificate"));
+            screenCapture("society_player_earned_"+number);
+            action("return from earned certificate history "+number,()->clickWidget("Back"));
+        }
+        action("close academy before returning from local examination",()->mc.setScreen(null));
+        serverAction("restore academy travel without rewriting citizenship",NativePlayerAcademyClientProbe::restorePosition);
+        waitForPersonalAcademyPosition(true);
+        openSocietyPlan("after personal academy examination");
+    }
+
+    private void openPersonalAcademyRecord(String label,int certificates,int progress,int required,boolean enrolled,boolean canExam) {
+        action("scroll actual personal academy record "+label,()->{
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.PlayerAcademy).findFirst().orElseThrow();
+            scrollSocietyRow(row.id());
+        });
+        waitTicks("render personal academy controls "+label,3);
+        action("open actual personal academy record "+label,()->{
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.PlayerAcademy).findFirst().orElseThrow();
+            clickSocietyRowAction(row.id(),"Open courses");
+            check(mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen academy
+                    &&academy.ready()&&academy.certificateCount()==certificates&&academy.progress()==progress
+                    &&academy.required()==required&&academy.enrolled()==enrolled&&academy.canExam()==canExam
+                    &&!academy.showingCertificates(),"Personal academy must display its exact current server record: "+label);
+        });
+    }
+
+    /** Observe position acknowledgement and native cinematics; never cancel the native cinematic owner. */
+    private void waitForPersonalAcademyPosition(boolean returning) {
+        int[] stable={-1,-1};
+        waitFor(returning?"client observes settled return from academy":"client observes settled arrival at registered academy",()->{
+            Vec3 destination=returning?NativePlayerAcademyClientProbe.returnPosition():NativePlayerAcademyClientProbe.position();
+            boolean arrived=mc.player!=null&&mc.level!=null&&destination!=null&&mc.player.isAlive()&&mc.screen==null
+                    &&mc.player.position().distanceToSqr(destination)<=.25&&mc.player.onGround()&&nativeCinematicState().clear();
+            if(!arrived){stable[0]=stable[1]=-1;return false;}
+            if(stable[0]<0){stable[0]=tick;stable[1]=worldFrames;}
+            return tick-stable[0]>=10&&worldFrames-stable[1]>=4;
+        });
+    }
+
+    private void compactInterfaceRecord(String name,boolean academy){
+        action("fit "+name+" to a compact viewport without changing global GUI scale",()->{
+            int scale=mc.options.guiScale().get();
+            mc.screen.resize(mc,320,180);
+            check(mc.options.guiScale().get()==scale&&mc.screen.width==320&&mc.screen.height==180
+                    &&(academy?mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen a&&a.ready()
+                    :mc.screen instanceof com.huntersandgates.client.settings.GuildAdministrationScreen g&&g.ready()),
+                    "Compact record must retain its controls and readable content without a global scale change");
+            for(var widget:widgets(mc.screen.children()))if(widget.visible)
+                check(widget.getX()>=0&&widget.getY()>=0&&widget.getRight()<=320&&widget.getBottom()<=180,
+                        "Compact record control is outside its logical viewport: "+widget.getMessage().getString());
+        });
+    }
+    private void restoreInterfaceRecordSize(String name){
+        action("restore ordinary "+name+" viewport",()->mc.screen.resize(mc,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight()));
+    }
+
+    private SocietyScreen guildAdministrationDirectory;
+
+    private void openGuildAdministration(boolean afterGrade) {
+        societyPage(SocietyView.Page.OVERVIEW);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.GUILDS);
+        action("filter exact native administration guild",()->{
+            editWidget("Search society records").setValue(NativeGuildAdministrationClientProbe.GUILD_NAME);
+            clickWidget("Filter");
+        });
+        waitFor("exact native administration guild snapshot arrives",()->societyReady(SocietyView.Page.OVERVIEW)
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeGuildAdministrationClientProbe.guildId())));
+        action("verify received native guild administration record",()->{
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativeGuildAdministrationClientProbe.guildId())).findFirst().orElseThrow();
+            NativeGuildAdministrationClientProbe.received(row,afterGrade);
+            guildAdministrationDirectory=societyScreen();
+            scrollSocietyRow(row.id());
+        });
+        waitTicks("render exact native guild administration opener",3);
+        action("open exact native guild management",()->clickSocietyRowAction(NativeGuildAdministrationClientProbe.guildId(),"Open guild"));
+        action("open native owner administration",()->{
+            clickWidget("Administration");
+            check(mc.screen instanceof com.huntersandgates.client.settings.GuildAdministrationScreen screen
+                    &&screen.ready()&&screen.displays(NativeGuildAdministrationClientProbe.guildId())
+                    &&screen.treasury()==NativeGuildAdministrationClientProbe.treasury()
+                    &&screen.nativeRoster()==NativeGuildAdministrationClientProbe.roster()&&!screen.isPauseScreen(),
+                    "Administration must render the actual non-pausing owner snapshot");
+        });
+    }
+    private void guildAdministrationTab(String label,String expected) {
+        action("select guild administration "+expected,()->{
+            clickWidget(label);
+            check(mc.screen instanceof com.huntersandgates.client.settings.GuildAdministrationScreen screen
+                    &&screen.ready()&&screen.displays(NativeGuildAdministrationClientProbe.guildId())
+                    &&screen.activeTab().equals(expected),"Guild administration opened a different tab or native guild");
+        });
+    }
+    private void leaveGuildAdministration() {
+        action("return from guild administration to management",()->clickWidget("Back"));
+        action("return from guild management to directory",()->clickWidget("Back to directory"));
+    }
+    private void guildAdministrationPlan() {
+        serverAction("prepare actual native guild administration fixture",NativeGuildAdministrationClientProbe::prepare);
+        openGuildAdministration(false);
+        screenCapture("society_guild_finances");
+        guildAdministrationTab("Logistics","LOGISTICS");
+        screenCapture("society_guild_logistics");
+        guildAdministrationTab("Diplomacy","DIPLOMACY");
+        screenCapture("society_guild_diplomacy");
+        guildAdministrationTab("Personnel","PERSONNEL");
+        screenCapture("society_guild_personnel");
+        compactInterfaceRecord("guild personnel",false);
+        screenCapture("society_guild_personnel_compact");
+        restoreInterfaceRecordSize("guild personnel");
+        action("review exact native guild officer assignment",()->{
+            clickWidget("Officer");
+            check(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review
+                    &&review.reviews(guildAdministrationDirectory,NativeGuildAdministrationClientProbe.guildId()+"/"+NativeGuildAdministrationClientProbe.memberId(),"Assign officer")
+                    &&!guildAdministrationDirectory.pending(),"Guild grade review must target the exact disclosed member without submitting");
+        });
+        serverAction("guild grade review conserves native state",NativeGuildAdministrationClientProbe::reviewed);
+        screenCapture("society_guild_grade_review");
+        action("dismiss native guild officer assignment",()->clickWidget("Cancel"));
+        serverAction("cancelled guild grade review conserves native state",NativeGuildAdministrationClientProbe::cancelled);
+        openGuildAdministration(false);
+        guildAdministrationTab("Personnel","PERSONNEL");
+        action("reopen exact native guild officer assignment",()->{
+            clickWidget("Officer");
+            check(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review
+                    &&review.reviews(guildAdministrationDirectory,NativeGuildAdministrationClientProbe.guildId()+"/"+NativeGuildAdministrationClientProbe.memberId(),"Assign officer")
+                    &&!guildAdministrationDirectory.pending(),"Confirmed grade must use the actual unchanged member review");
+        });
+        action("confirm native guild officer assignment",()->clickWidget("Confirm action"));
+        societyApplied("native guild officer assignment");
+        serverAction("guild officer packet changes only administrative grade",NativeGuildAdministrationClientProbe::applied);
+        openGuildAdministration(true);
+        guildAdministrationTab("Personnel","PERSONNEL");
+        screenCapture("society_guild_grade_receipt");
+        leaveGuildAdministration();
+        serverAction("restore original player membership after guild administration",NativeGuildAdministrationClientProbe::restoreMembership);
+    }
+    private void guildAdministrationReconnectPlan() {
+        serverAction("reopen persisted native guild owner account",NativeGuildAdministrationClientProbe::reopen);
+        openGuildAdministration(true);
+        guildAdministrationTab("Personnel","PERSONNEL");
+        screenCapture("society_guild_rejoined");
+        leaveGuildAdministration();
+        serverAction("restore original membership after rejoined guild read",NativeGuildAdministrationClientProbe::restoreMembership);
+    }
+
     private void societyReconnectPlan() {
         openSocietyPlan("reconnected");
         societyPage(SocietyView.Page.MARKET);
@@ -1492,6 +1711,16 @@ public final class RenderedClientSmoke {
         societyApplied("saved item claim");
         serverAction("claim after reconnect returns only original item", NativeSocietyServicesClientProbe::auctionReturned);
         screenCapture("society_rejoined_claim");
+        societyPage(SocietyView.Page.ACADEMY);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.PLAYER_TRAINING);
+        openPersonalAcademyRecord("rejoined earned history",3,0,0,false,false);
+        action("read saved earned academy certificates",()->clickWidget("Certificates"));
+        action("verify three earned academy certificates after rejoin",()->check(mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen academy
+                &&academy.showingCertificates()&&academy.certificateCount()==3&&!academy.enrolled()&&academy.required()==0,
+                "Actual saved certificate history must retain all three earned qualifications"));
+        screenCapture("society_player_certificates_rejoined");
+        action("return from saved certificate history",()->clickWidget("Back"));
+        guildAdministrationReconnectPlan();
         action("return to world after society rejoin check", () -> mc.setScreen(null));
     }
 
@@ -1508,11 +1737,12 @@ public final class RenderedClientSmoke {
                 && societyScreen().snapshot().canEdit());
     }
     private void societyPage(SocietyView.Page page) {
-        action("open society " + page.label() + " page", () -> clickWidget(page.label()));
+        action("open society " + page.label() + " page", () -> clickWidget(societyScreen().page()==page?"Refresh":page.label()));
         waitFor("society " + page.label() + " snapshot arrives", () -> societyReady(page));
     }
     private void societySection(com.huntersandgates.society.network.SocietyDirectory.Section section) {
         action("select society section "+section.label(), () -> {
+            if(societyScreen().section()==section){clickWidget("Refresh");return;}
             String compact="Section: "+societyScreen().section().label();
             if(widgets(mc.screen.children()).stream().anyMatch(w->w.active&&w.visible&&w.getMessage().getString().equals(compact)))clickWidget(compact);
             clickWidget(section.label());
@@ -2910,6 +3140,7 @@ public final class RenderedClientSmoke {
                     || mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen
                     || mc.screen instanceof EquippedAbilitiesScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.GuildAdministrationScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen
@@ -3130,6 +3361,8 @@ public final class RenderedClientSmoke {
                         capture.put("enrolled",academy.enrolled());capture.put("progress",academy.progress());
                         capture.put("required",academy.required());capture.put("can_exam",academy.canExam());
                         capture.put("snapshot_day",academy.snapshotDay());
+                        capture.put("non_pausing",!academy.isPauseScreen());
+                        capture.put("gui_width",academy.width);capture.put("gui_height",academy.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen service){
                         capture.put("screen","huntersgates_service_record");capture.put("record_id",service.recordId());
                         capture.put("record_kind",service.recordKind());capture.put("snapshot_day",service.snapshotDay());
@@ -3178,10 +3411,19 @@ public final class RenderedClientSmoke {
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail){
                         capture.put("screen","huntersgates_society_details");
                         capture.put("detail",detail.getTitle().getString());capture.put("witness_map",detail.showingMap());
+                        capture.put("native_portrait",detail.portraitAvailable());capture.put("portrait_profile",detail.portraitProfileId());
+                        capture.put("portrait_entity",detail.portraitEntityId());capture.put("portrait_skin",detail.portraitSkinKey());
                         capture.put("gui_width",detail.width);capture.put("gui_height",detail.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen bracket){
                         capture.put("screen","huntersgates_tournament_bracket");capture.put("drawn_bracket",bracket.showingBracket());
                         capture.put("gui_width",bracket.width);capture.put("gui_height",bracket.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.GuildAdministrationScreen guild){
+                        capture.put("screen","huntersgates_guild_administration");capture.put("guild_id",guild.guildId());
+                        capture.put("tab",guild.activeTab());capture.put("ready",guild.ready());
+                        capture.put("treasury",guild.treasury());capture.put("native_roster",guild.nativeRoster());
+                        capture.put("member_target",guild.selectedMemberTarget());capture.put("member_grade",guild.selectedMemberGrade());
+                        capture.put("non_pausing",!guild.isPauseScreen());
+                        capture.put("gui_width",guild.width);capture.put("gui_height",guild.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen guild){
                         capture.put("screen","huntersgates_guild_management");
                         capture.put("gui_width",guild.width);capture.put("gui_height",guild.height);
@@ -3401,6 +3643,8 @@ public final class RenderedClientSmoke {
             evidence.put("phone",PhoneClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("player_academy",NativePlayerAcademyClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("guild_administration",NativeGuildAdministrationClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("tournaments", NativeTournamentClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {

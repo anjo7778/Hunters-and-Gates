@@ -19,7 +19,7 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
     private Vec3 planned;
     private ColossusBody body;
     private ColossusNativeRuntime runtime;
-    private boolean closing,bodyCommitted;
+    private boolean closing,bodyCommitted,awaitingRebuild;
     private final ColossusRenewal renewal=new ColossusRenewal();
     private int initialCost,slot=-1;
     int slot(){return slot;}
@@ -94,11 +94,13 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
             Vec3 destroyedAt=body.position();snapshotHealth(body);
             body.prepareDismiss();if(!body.isRemoved())body.discard();
             body=null;bodyCommitted=false;
-            if(!defeated||ColossusSessions.health(actor,this)!=0||!runtime.command(getUUID(),ColossusCombatController.Command.HOLD)
-                    ||!renewal.startAutomatic(now,options.get(),percent->runtime.spendRenewal(getUUID(),percent))){
+            if(!defeated||ColossusSessions.health(actor,this)!=0||!runtime.command(getUUID(),ColossusCombatController.Command.HOLD)){
                 discard();return;
             }
-            planned=destroyedAt;
+            planned=destroyedAt;awaitingRebuild=true;
+        }
+        if(awaitingRebuild){
+            runtime.requestOptionalRecovery(getUUID());return;
         }
         if(renewal.rebuilding()){
             if(!renewal.finish(now))return;
@@ -110,13 +112,29 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
         }
         if(body==null||body.distanceToSqr(actor)>40*40){discard();return;}
         if(body.isAlive()&&leaseValid()){
-            float repair=renewal.repair(body.getHealth()/Math.max(1,body.getMaxHealth()),now,options.get(),
-                    percent->runtime.spendRenewal(getUUID(),percent));
-            if(repair>0&&!isRemoved()&&body.isAlive()&&leaseValid()){
-                body.heal(repair*body.getMaxHealth());snapshotHealth(body);
-            }
-            if(!isRemoved()&&body.isAlive()&&leaseValid())body.drive(e,runtime,getUUID());
+            body.drive(e,runtime,getUUID());
+            if(!isRemoved()&&body.isAlive()&&leaseValid())runtime.requestOptionalRecovery(getUUID());
         }
+    }
+    /** Owner scheduler calls after this tick's admitted attacks, in fair source order. True means a due opportunity was considered. */
+    boolean resolveOptionalRecovery(ColossusNativeRuntime expected,long now){
+        if(runtime!=expected||closing||isRemoved()||execution==null||!fundedActive()||!leaseValid()
+                ||execution.level().getGameTime()!=now||!(execution.actor() instanceof ServerPlayer owner))return false;
+        var settings=ColossusRecoveryStore.settings(owner);
+        if(settings.isEmpty()){discard();return false;}
+        if(awaitingRebuild){
+            awaitingRebuild=false;
+            if(!renewal.startAutomatic(now,settings.get(),percent->runtime.spendRenewal(getUUID(),percent)))discard();
+            return true;
+        }
+        if(body==null||!body.isAlive()||body.isRemoved())return false;
+        float fraction=body.getHealth()/Math.max(1,body.getMaxHealth());
+        if(!renewal.repairDue(fraction,now,settings.get()))return false;
+        float repair=renewal.repair(fraction,now,settings.get(),percent->runtime.spendRenewal(getUUID(),percent));
+        if(repair>0&&!isRemoved()&&body.isAlive()&&leaseValid()){
+            body.heal(repair*body.getMaxHealth());if(!isRemoved()&&body.isAlive()&&leaseValid())snapshotHealth(body);
+        }
+        return true;
     }
     private boolean joinBody(FamilyExecution e,ServerPlayer actor,Vec3 p,float fraction,boolean rebuilt){
         var dragon=new ColossusBody(bodyType.get(),e.level());body=dragon;

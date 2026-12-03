@@ -128,4 +128,79 @@ public final class ColossusNativeGameTests {
         catch(com.mojang.brigadier.exceptions.CommandSyntaxException invalid){throw new IllegalStateException(invalid);}
     }
 
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    public static void automaticRenewalRespectsBothGlobalAndColossusNativeManaReserve(GameTestHelper h){
+        var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED);var p=f.player;
+        try{
+            f.state().Level=50;f.state().prevLevel=50;PowerProfiles.ensureAwakening(p);
+            net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
+            h.assertTrue(SansAutomaticControls.configure(p,90,null),"Owner sets actual global automatic reserve");
+            h.assertTrue(command(p,"huntercolossus reserve 0")==1&&command(p,"huntercolossus priority high")==1
+                    &&command(p,"huntercolossus beam disabled")==1,"Set ordinary local recovery controls without a test-only runtime bypass");
+            f.state().Mana=HunterMana.maximum(p);f.state().MP=f.state().Mana;
+            HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get(ColossusSkillRules.ID).name());
+            var body=new ColossusBody[1];var wounded=new float[1];
+            h.runAfterDelay(30,()->{
+                var bodies=h.getLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(40),
+                        e->e.isAlive()&&e.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString()));
+                h.assertTrue(bodies.size()==1,"Actual paid Colossus exists before reserve observation");
+                body[0]=bodies.getFirst();body[0].setHealth(body[0].getMaxHealth()*.5f);wounded[0]=body[0].getHealth();
+            });
+            h.runAfterDelay(60,()->{
+                h.assertTrue(body[0].getHealth()==wounded[0]&&HunterMana.current(p)<HunterMana.maximum(p)*.9,
+                        "Higher global reserve prevents optional repair despite local reserve zero");
+                h.assertTrue(SansAutomaticControls.configure(p,0,null)&&command(p,"huntercolossus reserve 90")==1,
+                        "Owner reverses the two actual reserve settings");
+            });
+            h.runAfterDelay(85,()->{
+                h.assertTrue(body[0].getHealth()==wounded[0],"Higher Colossus reserve also prevents optional repair");
+                h.assertTrue(command(p,"huntercolossus reserve 0")==1,"Owner permits affordable native repair");
+            });
+            h.runAfterDelay(115,()->{try(f){
+                h.assertTrue(body[0].getHealth()>wounded[0]&&HunterMana.current(p)>0,"Repair resumes only when both reserves allow native spending and upkeep survives");
+                PowerCombat.clear(p);h.assertTrue(body[0].isRemoved(),"Reserve behavior does not retain a body after its native source ends");h.succeed();
+            }});
+        }catch(RuntimeException|Error failure){PowerCombat.clear(p);f.close();throw failure;}
+    }
+
+    /** Two previously earned slots are explicit fixture data; each real body still pays its own native summon and upkeep. */
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    public static void optionalColossusRepairAlternatesUnderOneRepairNativeBudget(GameTestHelper h){
+        var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var p=f.player;
+        try{
+            f.state().Level=50;f.state().prevLevel=50;PowerProfiles.ensureAwakening(p);
+            p.setData(ColossusRecoveryStore.STATE,new ColossusRoster(2,ColossusRoster.INITIAL.slots()).encode());
+            net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
+            h.assertTrue(SansAutomaticControls.configure(p,0,null)&&command(p,"huntercolossus reserve 0")==1
+                    &&command(p,"huntercolossus priority low")==1&&command(p,"huntercolossus beam disabled")==1,
+                    "Actual owner controls permit optional repairs after mandatory upkeep");
+            f.state().Mana=HunterMana.maximum(p);f.state().MP=f.state().Mana;
+            var ability=PowerCatalog.get().abilities().get(ColossusSkillRules.ID);
+            HunterAbilityRegistry.cast(p,ability.name());
+            AbilityCooldowns.clear(p,"huntersgates",ability.id());p.setYRot(90);
+            HunterAbilityRegistry.cast(p,ability.name());
+            var bodies=new ArrayList<ColossusBody>();var wounded=new float[2];
+            int unit=ColossusCombatController.cost(HunterMana.maximum(p),1);
+            h.runAfterDelay(30,()->{
+                bodies.addAll(h.getLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(40),
+                        e->e.isAlive()&&e.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString())));
+                h.assertTrue(bodies.size()==2,"Two independently paid assembled Colossi exist");
+                for(int i=0;i<2;i++){bodies.get(i).setHealth(bodies.get(i).getMaxHealth()*.5f);wounded[i]=bodies.get(i).getHealth();}
+                f.state().MP=unit*3; // Exactly one optional repair plus both bodies' next mandatory upkeep.
+            });
+            h.runAfterDelay(35,()->{
+                int healed=0;for(int i=0;i<2;i++)if(bodies.get(i).getHealth()>wounded[i])healed++;
+                h.assertTrue(healed==1&&HunterMana.current(p)==unit*2,"Exactly one repair may spend while both next upkeep bills remain reserved");
+                f.state().MP=HunterMana.maximum(p); // Sustain the intervening mandatory bills, never credit an optional repair.
+            });
+            h.runAfterDelay(105,()->f.state().MP=unit*3);
+            h.runAfterDelay(115,()->{try(f){
+                for(int i=0;i<2;i++)h.assertTrue(Math.abs(bodies.get(i).getHealth()-(wounded[i]+bodies.get(i).getMaxHealth()*.05f))<.001,
+                        "The next due opportunity prioritizes the other body instead of repeatedly repairing the oldest");
+                h.assertTrue(HunterMana.current(p)==unit*2,"Fair alternation preserves exactly both next native upkeep bills");
+                PowerCombat.clear(p);h.assertTrue(bodies.stream().allMatch(ColossusBody::isRemoved),"No deferred repair survives source cleanup");h.succeed();
+            }});
+        }catch(RuntimeException|Error failure){PowerCombat.clear(p);f.close();throw failure;}
+    }
+
 }

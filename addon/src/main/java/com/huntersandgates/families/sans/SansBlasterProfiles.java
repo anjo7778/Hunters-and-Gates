@@ -85,7 +85,7 @@ public final class SansBlasterProfiles {
         Hit(LivingEntity actor,LivingEntity target,PowerEngine.StepLease source,Quote quote,double armor,double magic){this.actor=actor;this.target=target;this.source=source;this.quote=quote;this.armor=armor;this.magic=magic;}
     }
     private SansBlasterProfiles(){}
-    public static boolean supports(PowerCatalog.Ability ability){return ability!=null&&ability.family().equals("sans")&&!ability.id().equals("sans_absolute_judgment")
+    public static boolean supports(PowerCatalog.Ability ability){return ability!=null&&ability.family().equals("sans")
             &&(NEW_FORMATIONS.contains(ability.id())||ability.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.BEAM));}
     public static int nodeCount(PowerCatalog.Ability ability){
         if(ability==null)return 1;
@@ -121,10 +121,15 @@ public final class SansBlasterProfiles {
     }
     /** NativeCastCommits owns when this snapshot is captured; this value alone grants no cast permission. */
     public static Quote snapshot(LivingEntity actor,PowerCatalog.Ability ability){
+        return snapshot(actor,ability,SansSustainedProfiles.snapshot(actor,ability));
+    }
+    public static Quote snapshot(LivingEntity actor,PowerCatalog.Ability ability,SansSustainedProfiles.Quote refinement){
         var fallback=local(actor,ability);if(!supports(ability)||!(actor instanceof ServerPlayer player))return fallback;
+        // The original mixed skull/bone stance keeps its exact Standard behavior. Only separately earned Legion quotes eight skulls.
+        if(ability.id().equals("sans_absolute_judgment")&&refinement.mode()!=SansSustainedProfiles.Mode.LEGION)return fallback;
         var preferences=preferences(player);
         Profile preferred=Profile.parse(preferences.getString("preferred")).orElse(Profile.STANDARD);
-        int count=nodeCount(ability);List<Profile> profiles=new ArrayList<>(Collections.nCopies(count,preferred));
+        int count=refinement.mode()==SansSustainedProfiles.Mode.LEGION?8:nodeCount(ability);List<Profile> profiles=new ArrayList<>(Collections.nCopies(count,preferred));
         String mix=preferences.getCompound("mixes").getString(ability.id());
         if(!mix.isBlank()){
             var parsed=parseMix(mix);if(parsed.size()==count)profiles=new ArrayList<>(parsed);
@@ -146,7 +151,10 @@ public final class SansBlasterProfiles {
     }
     public static boolean mix(ServerPlayer player,String abilityId,List<Profile> profiles){
         var ability=PowerCatalog.get().abilities().get(abilityId);
-        if(!owned(player)||!supports(ability)||!HunterSkills.hasLearned(player,ability.name())||profiles.size()!=nodeCount(ability)||profiles.stream().anyMatch(p->!available(player,p)))return false;
+        boolean legion=abilityId.equals("sans_absolute_judgment");
+        if(!owned(player)||!supports(ability)||!HunterSkills.hasLearned(player,ability.name())
+                ||legion&&!SansSustainedProfiles.available(player,SansSustainedProfiles.Mode.LEGION)
+                ||profiles.size()!=(legion?8:nodeCount(ability))||profiles.stream().anyMatch(p->!available(player,p)))return false;
         var preferences=preferences(player);var mixes=preferences.getCompound("mixes");
         mixes.putString(abilityId,String.join(",",profiles.stream().map(Profile::id).toList()));preferences.put("mixes",mixes);savePreferences(player,preferences);return true;
     }

@@ -83,7 +83,7 @@ public final class JudgmentProgressCommands {
         tell(source,"Native job threshold: level "+job.jobLevel()+" (current "+job.level()+"); selection pending="+job.selectionPending()+", native points met="+job.nativePointsMet());
         tell(source,"New Transcendent threshold: effective level "+SansQualification.effectiveLevel(owner,100)+"; qualification="+SansQualification.newTranscendent(owner)+"; independent of native job.");
         tell(source,"Native lineage stage: "+SansQualification.stage(owner)+".");
-        if(SansQualification.effectiveLevel(owner,100)<job.jobLevel())tell(source,"This native level cap is below the separately configured native Job Change threshold; only the native world setting can resolve that job conflict.");
+        for(String warning:SansQualification.configurationWarnings(owner))tell(source,warning);
         for(var kind:JudgmentTrialProgress.Trial.values())tell(source,kind+": "+(save.certified(kind)?"certified":save.activeTrial()==kind?"active, "+save.chambers()+"/"+JudgmentTrialRules.chamberCount(kind)+" rooms completed":SansQualification.lockReason(owner,kind).isEmpty()?"ready":SansQualification.lockReason(owner,kind)));
         tell(source,JudgmentHall.status(owner));
         tell(source,"Soul Warden: "+(job.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));

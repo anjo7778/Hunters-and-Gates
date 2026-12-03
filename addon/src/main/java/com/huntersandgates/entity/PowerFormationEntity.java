@@ -7,7 +7,11 @@ import com.huntersandgates.formation.FormationCombatBudget;
 import com.huntersandgates.formation.BoneLayout;
 import com.huntersandgates.families.sans.SkeletalCataclysmRules;
 import com.huntersandgates.families.sans.SansBlasterProfiles;
+import com.huntersandgates.families.sans.SansSustainedProfiles;
+import com.huntersandgates.families.sans.SansAutomaticControls;
+import com.huntersandgates.families.sans.SansCombatStates;
 import com.huntersandgates.families.sans.SansBlasterPlacement;
+import com.huntersandgates.families.sans.SansFormationAdmission;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -24,6 +28,7 @@ import java.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.*;
@@ -32,9 +37,10 @@ import net.minecraft.world.phys.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /** One authoritative simulation for up to 64 independently presented skulls or bones. No node entities tick. */
-public final class PowerFormationEntity extends Entity implements com.huntersandgates.platform.extensions.BoundedFamilyConstruct {
+public final class PowerFormationEntity extends Entity implements com.huntersandgates.platform.extensions.BoundedFamilyConstruct, SansCombatStates.Source {
     public static final int MAX_NODES=64,REGION_NODE_BUDGET=384,STRIDE=9;
     private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<String> SOURCE=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.STRING);
@@ -66,6 +72,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private UUID lastThreat;
     private Vec3 defenseAimPoint;
     private static final Map<LivingEntity,List<PowerFormationEntity>> DEFENSES=new WeakHashMap<>();
+    private static final Map<ServerPlayer,Set<PowerFormationEntity>> REFINEMENTS=new WeakHashMap<>();
     private Vec3 anchor,initialAim,aimPoint;
     private float damage;
     private double spacing,range;
@@ -74,10 +81,89 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private CompoundTag cachedFrame;
     private List<Node> cachedNodes=List.of();
     private boolean firedSound;
+    private SansSustainedProfiles.Quote refinement;
+    private NativeCastCommits.ProfileFunding refinementFunding;
+    private SansBlasterPlacement.Director refinementDirector;
+    private final List<RefinedShot> refinementShots=new ArrayList<>();
+    private final List<PowerConstructEntity> refinementBones=new ArrayList<>();
+    private PowerEffectEntity refinementAura;
+    private int nextRefinedSlot;private long nextAutomaticAttempt;
+    private static final class RefinedShot {
+        final int node,started,charge,duration;final UUID target;final SansBlasterPlacement.Placement placement;
+        Vec3 direction;boolean fired;
+        RefinedShot(int node,int started,int charge,int duration,LivingEntity target, SansBlasterPlacement.Placement placement){
+            this.node=node;this.started=started;this.charge=charge;this.duration=duration;this.target=target.getUUID();this.placement=placement;
+            direction=placement.aimPoint().subtract(placement.origin()).normalize();
+        }
+    }
     private static final Map<LivingEntity,String> REJECTIONS=new WeakHashMap<>();
     public static String lastRejection(LivingEntity actor){return REJECTIONS.getOrDefault(actor,"");}
     private static boolean reject(LivingEntity actor,String reason){REJECTIONS.put(actor,reason);return false;}
     public PowerFormationEntity(EntityType<? extends PowerFormationEntity> type,Level level){super(type,level);noPhysics=true;}
+    /** Original root and canonical first step are retained; all newly selected behavior waits for its real native receipt. */
+    public static boolean spawnRefinement(LivingEntity actor,String abilityId,PowerCatalog.Step step){
+        if(!(actor instanceof ServerPlayer owner)||!owner.server.isSameThread())return false;
+        var ability=PowerCombat.operationAbility(abilityId);var quote=NativeCastCommits.refinementQuote(actor,abilityId);
+        if(ability==null||ability.steps().getFirst()!=step||!quote.active()||!quote.mayBegin(actor)||!PowerCombat.canUseStep(actor,abilityId,step))return false;
+        var level=owner.serverLevel();var entity=new PowerFormationEntity(PowerEntities.FORMATION.get(),level);
+        entity.ownerId=owner.getUUID();entity.session=PowerCombat.castSession(owner);entity.spec=step;
+        entity.lease=PowerEngine.lease(owner,abilityId,step);if(entity.lease==null||entity.lease.refinement()!=quote)return false;
+        entity.refinement=quote;entity.blasters=entity.lease.blasters();entity.count=quote.nodes();entity.columns=4;entity.spacing=1.25;
+        entity.charge=step.integer("charge_ticks",20);entity.duration=step.integer("duration_ticks",20);entity.gap=0;
+        entity.shape=Shape.ORBIT;entity.mode=Mode.INDEPENDENT;entity.behavior="refinement";entity.maximumCharge=entity.charge;
+        entity.initialAim=PowerTargets.aim(owner);entity.anchor=owner.getEyePosition();entity.aimPoint=entity.anchor.add(entity.initialAim.scale(24));
+        entity.damage=PowerEngine.damage(owner,step.number("damage",0));
+        boolean skulls=quote.mode()==SansSustainedProfiles.Mode.GUARDIAN||quote.mode()==SansSustainedProfiles.Mode.ORBIT||quote.mode()==SansSustainedProfiles.Mode.LEGION;
+        if(skulls&&entity.blasters.size()!=entity.count)return false;
+        entity.range=skulls?entity.blasters.maximumRange(owner):step.number("range",16);
+        entity.bonePattern=skulls?null:BoneLayout.Pattern.ARMOR;
+        entity.entityData.set(KIND,skulls?PowerConstructEntity.BLASTER:PowerConstructEntity.BONE);
+        entity.entityData.set(SOURCE,abilityId);entity.entityData.set(FAMILY,"sans");entity.entityData.set(CHARGE,entity.charge);
+        entity.entityData.set(APPEARANCE,AppearanceProfiles.snapshotForCast(owner).encode());entity.entityData.set(VISUAL_OWNER,Optional.of(owner.getUUID()));
+        entity.entityData.set(PROFILE_ADMITTED,false);entity.setPos(owner.getEyePosition());
+        if(skulls)entity.refinementDirector=SansBlasterPlacement.forQuote(entity.blasters,entity.lease.nativeCastIdentity());
+        entity.refinementFrame(level,owner,false);
+        if(entity.visualNodes().stream().noneMatch(Node::enabled))return false;
+        if(!SansFormationAdmission.reserve(owner,entity.lease,entity,skulls?entity.count:0)){entity.discard();return false;}
+        entity.refinementFunding=NativeCastCommits.stageRefinement(owner,entity.lease,entity);
+        if(entity.refinementFunding==null||!level.addFreshEntity(entity)){entity.discard();return false;}
+        PowerCombat.trackFormation(owner,entity);return true;
+    }
+    public SansSustainedProfiles.Mode refinementMode(){return refinement==null?SansSustainedProfiles.Mode.NONE:refinement.mode();}
+    public boolean refinementPlanValid(){
+        return refinement!=null&&ownerId!=null&&level() instanceof ServerLevel level&&level.getEntity(ownerId) instanceof ServerPlayer owner
+                &&refinement.mayBegin(owner)&&lease!=null&&lease.planningValid(owner)&&!isRemoved()
+                &&owner.distanceToSqr(this)<=36&&visualNodes().stream().anyMatch(node->node.enabled()
+                    &&PowerCombat.isLoadedAndUnobstructed(level,owner,refinedBody(node.position(),node.kind(),1.5))
+                    &&PowerCombat.blockedEnd(level,owner,owner.getEyePosition(),node.position()).distanceToSqr(node.position())<.001);
+    }
+    @Override public boolean fundedActive(){return refinementFunding!=null&&refinementFunding.active();}
+    @Override public boolean leaseValid(){return lease!=null&&level() instanceof ServerLevel level&&ownerId!=null
+            &&level.getEntity(ownerId) instanceof LivingEntity owner&&lease.valid(owner)&&!isRemoved();}
+    public void refinementCommitted(NativeCastCommits.ProfileFunding token){
+        if(token!=refinementFunding||!token.active()){discard();return;}
+        var owner=token.owner();
+        if(refinement.mode().stance()&&!SansCombatStates.activate(owner,this,refinement.mode()==SansSustainedProfiles.Mode.LEGION?SansCombatStates.Mode.LEGION:SansCombatStates.Mode.AUTHORITY)){discard();return;}
+        retireSameRoot(owner,this);
+        REFINEMENTS.computeIfAbsent(owner,ignored->Collections.newSetFromMap(new IdentityHashMap<>())).add(this);
+        if(refinement.mode()==SansSustainedProfiles.Mode.ARMOR||refinement.mode()==SansSustainedProfiles.Mode.GUARDIAN)
+            DEFENSES.computeIfAbsent(owner,ignored->new ArrayList<>()).add(this);
+        entityData.set(PROFILE_ADMITTED,true);owner.serverLevel().playSound(null,blockPosition(),PowerSounds.CHARGE.get(),SoundSource.PLAYERS,.55f,1);
+        com.huntersandgates.platform.extensions.FamilyModules.afterExecution(owner,PowerCombat.operationAbility(sourceAbility()));
+    }
+    private static void retireSameRoot(LivingEntity owner,PowerFormationEntity retained){
+        owner.level().getEntitiesOfClass(PowerFormationEntity.class,owner.getBoundingBox().inflate(128),other->other!=retained&&other.ownedBy(owner)
+                &&other.sourceAbility().equals(retained.sourceAbility())&&(retained.refinement!=null||other.refinement!=null)).forEach(PowerFormationEntity::discard);
+    }
+    @SubscribeEvent public static void followRefinements(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event){
+        if(!(event.getEntity() instanceof ServerPlayer owner))return;
+        var sources=REFINEMENTS.get(owner);if(sources==null)return;
+        for(var source:List.copyOf(sources)){
+            if(source.isRemoved()||source.level()!=owner.level()||!source.leaseValid()){source.discard();continue;}
+            // Reattach the source on the real owner tick, including a permitted teleport out of its old ticking chunk.
+            source.setPos(owner.getEyePosition());
+        }
+    }
     public static boolean spawn(LivingEntity actor,String abilityId,PowerCatalog.Step step){
         if(!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
         REJECTIONS.remove(actor);
@@ -120,7 +206,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             }
             for(int i=0;i<requested;i++)entity.maximumCharge=Math.max(entity.maximumCharge,entity.blasters.chargeTicks(i,entity.charge));
             entity.entityData.set(PROFILE_ADMITTED,false);
-            if(!NativeCastCommits.stageProfile(actor,entity.lease,entity,()->{entity.entityData.set(PROFILE_ADMITTED,true);level.playSound(null,entity.blockPosition(),PowerSounds.CHARGE.get(),SoundSource.PLAYERS,.55f,1);}))return reject(actor,"no current native profile quote");
+            if(!SansFormationAdmission.reserve(actor,entity.lease,entity,requested)){entity.discard();return reject(actor,"new formation admission cap");}
+            if(!NativeCastCommits.stageProfile(actor,entity.lease,entity,()->{entity.entityData.set(PROFILE_ADMITTED,true);level.playSound(null,entity.blockPosition(),PowerSounds.CHARGE.get(),SoundSource.PLAYERS,.55f,1);})){entity.discard();return reject(actor,"no current native profile quote");}
         }
         entity.initialAim=aim;entity.anchor=actor.getEyePosition().add(0,.4,0);entity.aimPoint=entity.anchor.add(aim.scale(entity.range));
         var target=entity.profiled?SansBlasterProfiles.aimed(actor,entity.range):PowerTargets.aimed(actor,entity.range);if(target!=null)entity.aimPoint=target.getEyePosition();
@@ -148,6 +235,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         if(entity.visualNodes().stream().noneMatch(Node::enabled)){entity.discard();return reject(actor,"no loaded, unobstructed skull origin");}
         if(!level.addFreshEntity(entity)){entity.discard();return reject(actor,"world allocation canceled");}
         PowerCombat.trackFormation(actor,entity);
+        if(SansSustainedProfiles.forRoot(ability.id())!=SansSustainedProfiles.Mode.NONE)
+            NativeCastCommits.afterCommit(actor,entity.lease,receipt->retireSameRoot(actor,entity));
         if(entity.bonePattern==BoneLayout.Pattern.BLUE)
             com.huntersandgates.families.sans.SansBoneMotionRules.register(entity,actor,true,entity.anchor,3.2,2.5,
                     ()->!entity.isRemoved()&&entity.lease.valid(actor)&&entity.age>=entity.charge&&entity.age<entity.charge+entity.duration);
@@ -170,7 +259,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     public int visualProfile(int index){var profiles=entityData.get(FRAME).getIntArray("profiles");return index<profiles.length?Math.max(0,Math.min(3,profiles[index])):0;}
     public int visualCharge(int index){var charges=entityData.get(FRAME).getIntArray("charges");return index<charges.length?charges[index]:chargeTicks();}
     public int visualKind(){return entityData.get(KIND);}
-    public boolean isAutonomous(){return behavior.equals("absolute_judgment");}
+    public boolean isAutonomous(){return behavior.equals("absolute_judgment")||refinementMode()==SansSustainedProfiles.Mode.LEGION;}
     public Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
     public SansAppearance appearance(){return SansAppearance.decode(entityData.get(APPEARANCE)).orElse(SansAppearance.CLASSIC);}
     public int nodeCount(){return level().isClientSide?visualNodes().size():count;}
@@ -194,6 +283,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     }
     @Override public void tick(){
         super.tick();if(!(level() instanceof ServerLevel level))return;
+        if(refinement!=null){tickRefinement(level);return;}
         if(profiled&&level.getEntity(ownerId) instanceof LivingEntity pendingOwner&&lease.profilePending(pendingOwner))return;
         age++;var owner=ownerId==null?null:level.getEntity(ownerId);
         var ability=PowerCatalog.get().abilities().get(sourceAbility());
@@ -209,6 +299,154 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         }
         if(age%2==0&&ready(actor)&&!behavior.equals("offense"))interceptProjectiles(level,actor);
         if(age%2==0||age==1){if(isAutonomous())simulateAutonomy(level,actor,true);else if(bonePattern!=null)simulateBones(level,actor,true);else if(profiled)simulateProfiled(level,actor,true);else simulate(level,actor,true);}
+    }
+    private void tickRefinement(ServerLevel level){
+        if(ownerId==null||!(level.getEntity(ownerId) instanceof ServerPlayer owner)){discard();return;}
+        if(lease.profilePending(owner))return;
+        if(!lease.valid(owner)||PowerOperations.suppressed(owner)){discard();return;}
+        setPos(owner.getEyePosition());
+        if(!fundedActive()){discard();return;}
+        age++;
+        if(refinement.lifetimeTicks()>0&&age>refinement.lifetimeTicks()
+                ||refinement.mode().stance()&&SansCombatStates.exitRequested(owner,this)&&SansCombatStates.safeExit(owner)){discard();return;}
+        if(refinement.spends().containsKey("upkeep")&&age>1&&age%20==1&&!refinementFunding.spend("upkeep",SansAutomaticControls.reserve(owner))){discard();return;}
+        refinementBones.removeIf(Entity::isRemoved);
+        if(age%4==1)targets=SansBlasterProfiles.targets(owner,range,16);
+        if(refinement.mode()==SansSustainedProfiles.Mode.GUARDIAN&&age%2==0)refinedProjectileGuard(level,owner);
+        if(refinement.mode()==SansSustainedProfiles.Mode.AUTHORITY&&(age==1||age%20==1)){
+            if(refinementAura!=null)refinementAura.discard();
+            refinementAura=PowerEffectEntity.spawn(owner,sourceAbility(),PowerEffectEntity.AURA,owner.position(),owner.getEyePosition(),1.1f,20);
+            if(refinementAura!=null)refinementAura.follow().mode("sans_authority");
+        }
+        boolean automated=refinement.mode()==SansSustainedProfiles.Mode.LEGION&&SansAutomaticControls.blasters(owner)
+                ||refinement.mode()==SansSustainedProfiles.Mode.BONE_BARRAGE&&SansAutomaticControls.bones(owner);
+        if(automated&&level.getGameTime()>=nextAutomaticAttempt){nextAutomaticAttempt=level.getGameTime()+4;refinementVolley(owner,true);}
+        refinementFrame(level,owner,true);
+    }
+    public boolean releaseRefinement(ServerPlayer owner){
+        if(!ownedBy(owner)||!fundedActive())return false;
+        if(refinement.mode().stance())return SansCombatStates.requestExit(owner);
+        discard();return true;
+    }
+    public boolean refinementVolley(ServerPlayer owner){return refinementVolley(owner,false);}
+    private boolean refinementVolley(ServerPlayer owner,boolean automatic){
+        if(refinement==null||!ownedBy(owner)||!fundedActive()||age<charge||PowerOperations.suppressed(owner))return false;
+        if(refinement.mode()==SansSustainedProfiles.Mode.BONE_BARRAGE)return launchRefinedBones(owner,automatic);
+        if(refinement.mode()!=SansSustainedProfiles.Mode.ORBIT&&refinement.mode()!=SansSustainedProfiles.Mode.LEGION)return false;
+        var target=automatic?SansBlasterProfiles.targets(owner,range,16).stream().findFirst().orElse(null):SansBlasterProfiles.aimed(owner,range);
+        if(target==null)return false;
+        var shots=new ArrayList<RefinedShot>();int[] indices=new int[4];
+        for(int i=0;i<4;i++){
+            int index=(nextRefinedSlot+i)%count;indices[i]=index;
+            if(refinementShots.stream().anyMatch(shot->shot.node==index&&age<shot.started+shot.charge+shot.duration))return false;
+            int delay=blasters.chargeTicks(index,charge);double nodeRange=blasters.range(owner,index);
+            var placement=refinementDirector.place(owner,target,index,count,refinedOrigin(owner,index),nodeRange,range,blasters.width(index),delay);
+            if(placement==null)return false;
+            shots.add(new RefinedShot(index,age,delay,refinement.mode()==SansSustainedProfiles.Mode.LEGION?8:duration,target,placement));
+        }
+        if(!refinementFunding.spend("volley",automatic?SansAutomaticControls.reserve(owner):0,indices))return false;
+        refinementShots.addAll(shots);nextRefinedSlot=(nextRefinedSlot+4)%count;volleys++;
+        owner.serverLevel().playSound(null,blockPosition(),PowerSounds.CHARGE.get(),SoundSource.PLAYERS,.55f,1);return true;
+    }
+    private boolean launchRefinedBones(ServerPlayer owner,boolean automatic){
+        refinementBones.removeIf(Entity::isRemoved);
+        if(!refinementBones.isEmpty()||!PowerCombat.constructBudget(owner,8))return false;
+        var target=automatic?SansBlasterProfiles.targets(owner,range,16).stream().findFirst().orElse(null):SansBlasterProfiles.aimed(owner,range);
+        if(target==null)return false;
+        var origins=new ArrayList<Vec3>();
+        for(int i=0;i<8;i++){
+            Vec3 point=owner.getEyePosition().add(vector(BoneLayout.offset(BoneLayout.Pattern.ARMOR,i,8,point(initialAim),age,charge)));
+            if(!PowerCombat.isLoadedAndUnobstructed(owner.serverLevel(),owner,new AABB(point.subtract(.15,.15,.15),point.add(.15,.15,.15)))
+                    ||PowerCombat.blockedEnd(owner.serverLevel(),owner,owner.getEyePosition(),point).distanceToSqr(point)>.001)return false;
+            origins.add(point);
+        }
+        if(!refinementFunding.spend("volley",automatic?SansAutomaticControls.reserve(owner):0))return false;
+        var retained=lease.narrow(owner,()->!isRemoved()&&fundedActive());
+        for(int i=0;i<8;i++){
+            var origin=origins.get(i);var bone=PowerConstructEntity.create(owner,PowerFamily.SANS,sourceAbility(),PowerConstructEntity.BONE,
+                    origin,target.getEyePosition().subtract(origin),damage/8,i).configure(spec);
+            if(bone.inheritPaidSource(owner,retained)&&!bone.isRemoved()&&owner.serverLevel().addFreshEntity(bone))refinementBones.add(bone);else bone.discard();
+        }
+        volleys++;return true;
+    }
+    private Vec3 refinedOrigin(ServerPlayer owner,int index){
+        if(bonePattern!=null)return owner.position().add(0,.1,0).add(vector(BoneLayout.offset(BoneLayout.Pattern.ARMOR,index,count,point(initialAim),age,charge)));
+        double angle=age*.025+Math.PI*2*index/count;return owner.getEyePosition().add(Math.cos(angle)*2.2,.6+Math.sin(angle*.5)*.3,Math.sin(angle)*2.2);
+    }
+    private static AABB refinedBody(Vec3 origin,int kind,double width){
+        if(kind==PowerConstructEntity.BONE)return new AABB(origin.x-.35,origin.y,origin.z-.35,origin.x+.35,origin.y+1.8,origin.z+.35);
+        double radius=.35*Math.max(1,width);return new AABB(origin.subtract(radius,radius,radius),origin.add(radius,radius,radius));
+    }
+    private void refinementFrame(ServerLevel level,ServerPlayer owner,boolean effects){
+        refinementShots.removeIf(shot->age>=shot.started+shot.charge+shot.duration);
+        int[] packed=new int[count*STRIDE],profiles=new int[count],charges=new int[count];
+        Map<LivingEntity,List<RefinedShot>> hits=new LinkedHashMap<>();
+        for(int i=0;i<count;i++){
+            final int index=i;var shot=refinementShots.stream().filter(value->value.node==index).findFirst().orElse(null);
+            boolean skull=bonePattern==null;Vec3 origin=shot==null?refinedOrigin(owner,i):shot.placement.origin();
+            Vec3 direction=shot==null?initialAim:shot.direction,end=origin;
+            int delay=shot==null?skull?blasters.chargeTicks(i,charge):charge:shot.charge;
+            int local=shot==null?Math.min(age,skull?Math.max(0,delay-1):charge+1):age-shot.started;double width=skull?blasters.width(i):1;
+            boolean clear=PowerCombat.isLoadedAndUnobstructed(level,owner,refinedBody(origin,skull?PowerConstructEntity.BLASTER:PowerConstructEntity.BONE,width))
+                    &&PowerCombat.blockedEnd(level,owner,owner.getEyePosition(),origin).distanceToSqr(origin)<.001;
+            if(shot!=null){
+                var tracked=level.getEntity(shot.target);double nodeRange=blasters.range(owner,i);
+                boolean observed=tracked instanceof LivingEntity target&&SansBlasterProfiles.observed(owner,target,Math.min(range,nodeRange));
+                if(observed&&local<delay-4){shot.direction=SansBlasterProfiles.turn(shot.direction,((LivingEntity)tracked).getEyePosition().subtract(origin),blasters.aimRadiansPerTick(i,false));direction=shot.direction;}
+                boolean valid=clear&&observed&&SansBlasterPlacement.valid(owner,(LivingEntity)tracked,shot.placement,nodeRange,range,width);
+                if(local>=delay){
+                    if(valid)end=PowerCombat.blockedEnd(level,this,origin,origin.add(direction.scale(nodeRange)));
+                    if(effects&&!shot.fired){
+                        shot.fired=true;
+                        if(valid){
+                            level.playSound(null,BlockPos.containing(origin),PowerSounds.FIRE.get(),SoundSource.PLAYERS,.5f,1);
+                            for(var target:targets)if(SansBlasterProfiles.observed(owner,target,Math.min(range,nodeRange))
+                                    &&target.getBoundingBox().inflate(.3*width).clip(origin,end).isPresent()
+                                    &&PowerCombat.blockedEnd(level,this,origin,target.getEyePosition()).distanceToSqr(target.getEyePosition())<.001)
+                                hits.computeIfAbsent(target,ignored->new ArrayList<>()).add(shot);
+                        }
+                    }
+                }
+            }
+            profiles[i]=skull?blasters.profile(i).ordinal():0;charges[i]=delay;int offset=i*STRIDE;Vec3 relative=origin.subtract(position());
+            packed[offset]=(int)Math.round(relative.x*4096);packed[offset+1]=(int)Math.round(relative.y*4096);packed[offset+2]=(int)Math.round(relative.z*4096);
+            packed[offset+3]=(int)Math.round(direction.x*32767);packed[offset+4]=(int)Math.round(direction.y*32767);packed[offset+5]=(int)Math.round(direction.z*32767);
+            packed[offset+6]=(int)Math.round(origin.distanceTo(end)*4096);packed[offset+7]=clear?local:-1;packed[offset+8]=skull?PowerConstructEntity.BLASTER:PowerConstructEntity.BONE;
+        }
+        if(effects)for(var hit:hits.entrySet()){
+            var target=hit.getKey();if(!FormationCombatBudget.mayHit(owner,target.getUUID()))continue;
+            int[] indices=hit.getValue().stream().mapToInt(shot->shot.node).toArray();double[] shares=Arrays.stream(indices).mapToDouble(i->blasters.damageMultiplier(i)/4).toArray();
+            float amount=(float)(damage*Arrays.stream(shares).sum());
+            if(blasters.aroundHits(owner,target,lease,indices,shares,()->PowerTargets.hit(owner,target,amount,spec,lease)))FormationCombatBudget.hit(owner,target.getUUID());
+        }
+        var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);entityData.set(FRAME,frame);
+    }
+    private boolean refinedGuardianReady(ServerPlayer owner){
+        if(refinementMode()!=SansSustainedProfiles.Mode.GUARDIAN||!fundedActive()||!lease.valid(owner))return false;
+        for(int i=0;i<count;i++)if(age>=blasters.chargeTicks(i,charge)){
+            var origin=refinedOrigin(owner,i);double radius=.35*Math.max(1,blasters.width(i));
+            if(PowerCombat.isLoadedAndUnobstructed(owner.serverLevel(),owner,new AABB(origin.subtract(radius,radius,radius),origin.add(radius,radius,radius)))
+                    &&PowerCombat.blockedEnd(owner.serverLevel(),owner,owner.getEyePosition(),origin).distanceToSqr(origin)<.001)return true;
+        }
+        return false;
+    }
+    private static boolean supportedArrow(Projectile projectile){return projectile.getType()==EntityType.ARROW||projectile.getType()==EntityType.SPECTRAL_ARROW;}
+    private boolean refinedIntercept(ServerPlayer owner,LivingEntity attacker){
+        if(!refinedGuardianReady(owner)||!NativeHunterAccess.isValidTarget(owner,attacker)||!PowerCombat.hasLoadedLineOfSight(owner,attacker)
+                ||!FormationCombatBudget.mayReact(owner)||!refinementFunding.spend("intercept",SansAutomaticControls.reserve(owner)))return false;
+        FormationCombatBudget.react(owner);reactions++;lastReaction=age;
+        com.huntersandgates.progression.PowerMasteryEvents.defended(owner,attacker,sourceAbility(),com.huntersandgates.progression.MasteryEvidence.Kind.INTERCEPT,1);
+        return true;
+    }
+    private void refinedProjectileGuard(ServerLevel level,ServerPlayer owner){
+        if(!refinedGuardianReady(owner))return;
+        for(var projectile:level.getEntitiesOfClass(Projectile.class,owner.getBoundingBox().inflate(6),p->!p.isRemoved()&&supportedArrow(p)).stream().limit(16).toList()){
+            if(!(projectile.getOwner() instanceof LivingEntity attacker)||projectile.getDeltaMovement().lengthSqr()<.01
+                    ||projectile.getDeltaMovement().dot(owner.getEyePosition().subtract(projectile.position()))<=0
+                    ||owner.getBoundingBox().inflate(.5).clip(projectile.position(),projectile.position().add(projectile.getDeltaMovement().scale(4))).isEmpty()
+                    ||PowerCombat.blockedEnd(level,owner,owner.getEyePosition(),projectile.position()).distanceToSqr(projectile.position())>.001)continue;
+            if(refinedIntercept(owner,attacker)){projectile.discard();break;}
+        }
     }
     private AutomationControls controls(LivingEntity actor){return PowerPreferences.controls(actor,family()).orElse(AutomationControls.DEFAULT);}
     private void simulateAutonomy(ServerLevel level,LivingEntity actor,boolean damageEnabled){
@@ -362,7 +600,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             if(active){
                 end=PowerCombat.blockedEnd(level,this,origin,origin.add(direction.scale(nodeRange)));firing=true;
                 if(damageEnabled&&!behavior.equals("shield"))for(var victim:targets){
-                    if(!SansBlasterProfiles.observed(actor,victim,nodeRange))continue;
+                    if(!SansBlasterProfiles.observed(actor,victim,nodeRange)
+                            ||!com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,victim,i))continue;
                     int phase=i*windows+(local-nodeCharge)/10;var paid=profileExposures.get(victim.getUUID());
                     if(!blasters.standardOnly()&&paid!=null&&paid.get(phase))continue;
                     if(victim.getBoundingBox().inflate(.3*width).clip(origin,end).isPresent()
@@ -388,6 +627,12 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             }
         }
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);entityData.set(FRAME,frame);
+        if(damageEnabled){
+            var cues=new ArrayList<com.huntersandgates.families.sans.SansRemoteCues.Node>();var nodes=visualNodes();
+            for(int i=0;i<nodes.size();i++){var node=nodes.get(i);if(node.enabled())cues.add(com.huntersandgates.families.sans.SansRemoteCues.blaster(
+                    this,i,node.position(),node.direction(),node.length(),blasters.range(actor,i),node.age(),visualCharge(i),visualProfile(i),blasters.width(i)));}
+            com.huntersandgates.families.sans.SansRemoteCues.publish(this,actor.getUUID(),sourceAbility(),appearance(),cues);
+        }
     }
     private void simulate(ServerLevel level,LivingEntity actor,boolean damageEnabled){
         int[] packed=new int[count*STRIDE];
@@ -501,6 +746,13 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         for(var formation:candidates){
             var owner=formation.ownerId==null?null:((ServerLevel)actor.level()).getEntity(formation.ownerId);
             if(!(owner instanceof LivingEntity source)||!formation.protects(source,actor))continue;
+            if(formation.refinement!=null){
+                if(source instanceof ServerPlayer player&&source==actor&&formation.refinementMode()==SansSustainedProfiles.Mode.GUARDIAN
+                        &&eligibleGuardianDamage(event)&&formation.refinedIntercept(player,attacker)){
+                    event.setCanceled(true);break;
+                }
+                continue;
+            }
             float dodged=source==actor?formation.evade(source,attacker,event.getAmount()):0;
             if(dodged>0){event.setAmount(event.getAmount()-dodged);if(event.getAmount()<=0)event.setCanceled(true);break;}
             if(!formation.reaction(source,attacker,attacker.getEyePosition()))continue;
@@ -510,9 +762,39 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         }
         if(defenders!=null&&defenders.isEmpty())DEFENSES.remove(actor);
     }
+    private static boolean eligibleGuardianDamage(LivingIncomingDamageEvent event){
+        var source=event.getSource();
+        if(source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)||source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR)
+                ||source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)||source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)
+                ||source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)||source.is(yesman.epicfight.world.damagesource.EpicFightDamageTypeTags.UNBLOCKALBE))return false;
+        var direct=source.getDirectEntity();
+        if(direct instanceof Projectile projectile)return supportedArrow(projectile);
+        return direct==source.getEntity()&&direct instanceof LivingEntity attacker&&attacker.distanceToSqr(event.getEntity())<=16
+                &&!source.is(net.minecraft.world.damagesource.DamageTypes.MAGIC)&&!source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void refinedArmor(LivingDamageEvent.Pre event){
+        if(!(event.getEntity() instanceof ServerPlayer owner)||event.getNewDamage()<=0
+                ||event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)
+                ||event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_RESISTANCE)
+                ||!(event.getSource().getEntity() instanceof LivingEntity attacker)||!NativeHunterAccess.isValidTarget(owner,attacker))return;
+        var sources=DEFENSES.get(owner);if(sources==null)return;
+        for(var source:sources)if(source.refinementMode()==SansSustainedProfiles.Mode.ARMOR&&source.age>=source.charge
+                &&source.fundedActive()&&source.leaseValid()){
+            event.setNewDamage(event.getNewDamage()*.85f);break;
+        }
+    }
     public static void clearDefenses(LivingEntity actor){DEFENSES.remove(actor);FormationCombatBudget.clear(actor);}
     @Override public void remove(RemovalReason reason){
+        SansFormationAdmission.release(this);
         com.huntersandgates.families.sans.SansBoneMotionRules.remove(this);
+        if(refinementFunding!=null){
+            var owner=refinementFunding.owner();refinementFunding.retire();SansCombatStates.remove(owner,this);
+            var sources=REFINEMENTS.get(owner);if(sources!=null){sources.remove(this);if(sources.isEmpty())REFINEMENTS.remove(owner);}
+            var defenses=DEFENSES.get(owner);if(defenses!=null){defenses.remove(this);if(defenses.isEmpty())DEFENSES.remove(owner);}
+            refinementBones.forEach(PowerConstructEntity::discard);refinementBones.clear();refinementShots.clear();
+            if(refinementAura!=null)refinementAura.discard();
+        }
         if(level() instanceof ServerLevel level&&ownerId!=null&&lease!=null&&level.getEntity(ownerId) instanceof LivingEntity owner)
             PowerOperations.releaseControls(owner,lease);
         super.remove(reason);
@@ -521,7 +803,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private static Vec3 vector(Point p){return new Vec3(p.x(),p.y(),p.z());}
     @Override public AABB getBoundingBoxForCulling(){
         AABB bounds=getBoundingBox().inflate(80);
-        for(var node:visualNodes())if(node.enabled()&&node.length()>0)bounds=bounds.minmax(new AABB(node.position(),node.position().add(node.direction().scale(node.length()))).inflate(1));
+        for(var node:visualNodes())if(node.enabled())bounds=bounds.minmax(new AABB(node.position(),node.position().add(node.direction().scale(node.length()))).inflate(2));
         return bounds;
     }
     @Override public boolean shouldRenderAtSqrDistance(double distance){

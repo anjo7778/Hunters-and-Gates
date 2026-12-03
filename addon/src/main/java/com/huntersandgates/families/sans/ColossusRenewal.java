@@ -37,8 +37,12 @@ public final class ColossusRenewal {
     private boolean pay(IntPredicate debit,int percent){
         if(paying)return false;paying=true;try{return debit.test(percent);}finally{paying=false;}
     }
+    boolean repairDue(float health,long now,Settings settings){
+        return !paying&&!rebuilding()&&settings.repair&&Float.isFinite(health)&&health>0&&health<1
+                &&now>=0&&now>=repairAt&&now<=Long.MAX_VALUE-80;
+    }
     public float repair(float health,long now,Settings settings,IntPredicate debit){
-        if(paying||rebuilding()||!settings.repair||!Float.isFinite(health)||health<=0||health>=1||now<0||now<repairAt||now>Long.MAX_VALUE-80)return 0;
+        if(!repairDue(health,now,settings))return 0;
         repairAt=now+settings.priority.interval;
         return pay(debit,REPAIR_PERCENT)?Math.min(REPAIR_HEALTH,1-health):0;
     }

@@ -2,6 +2,7 @@ package com.huntersandgates.power;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.families.sans.SansBlasterProfiles;
+import com.huntersandgates.families.sans.SansSustainedProfiles;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.platform.extensions.*;
 import com.huntersandgates.policy.*;
@@ -82,6 +83,42 @@ public final class NativeCastCommits {
         private boolean activate(){if(!ready())return false;state=State.ACTIVE;return controller.leaseValid()&&controller.admitFundedPresentation(this);}
         private void abort(){state=State.RETIRED;controller.discard();}
     }
+    /** One original-root refinement source, funded by its own actual completed native admission. */
+    public static final class ProfileFunding {
+        private final Frame frame;private final PowerEngine.StepLease lease;
+        private final com.huntersandgates.entity.PowerFormationEntity source;
+        private final Map<String,Long> next=new HashMap<>();private boolean retired,spending;
+        private ProfileFunding(Frame frame,PowerEngine.StepLease lease,com.huntersandgates.entity.PowerFormationEntity source){
+            this.frame=frame;this.lease=lease;this.source=source;
+            var upkeep=frame.refinement.spends().get("upkeep");
+            if(upkeep!=null)next.put("upkeep",frame.level.getGameTime()+upkeep.intervalTicks());
+        }
+        public ServerPlayer owner(){return (ServerPlayer)frame.actor;}
+        private boolean ready(){return !retired&&frame.refinement.active()&&source.isAddedToLevel()&&!source.isRemoved()
+                &&lease.planningValid(frame.actor)&&frame.refinement.mayBegin(frame.actor)&&source.refinementPlanValid();}
+        public boolean active(){return !retired&&!frame.open&&frame.profileCommitted&&frame.spent&&frame.cooldown&&frame.paid>0
+                &&source.isAddedToLevel()&&!source.isRemoved()&&source.distanceToSqr(frame.actor)<=36
+                &&frame.level.isPositionEntityTicking(source.blockPosition())&&lease.valid(frame.actor)&&valid(frame);}
+        public void retire(){retired=true;}
+        public boolean spend(String channel,int reservePercent,int... indices){
+            var rule=frame.refinement.spends().get(channel);
+            if(rule==null||indices==null||reservePercent<0||reservePercent>90||spending||!active()||HunterMana.isFree(frame.actor))return false;
+            long now=frame.level.getGameTime();if(now<next.getOrDefault(channel,Long.MIN_VALUE))return false;
+            double multiplier=1;var mode=frame.refinement.mode();
+            if(channel.equals("volley")&&(mode==SansSustainedProfiles.Mode.ORBIT||mode==SansSustainedProfiles.Mode.LEGION)){
+                if(indices.length!=4||Arrays.stream(indices).distinct().count()!=4||Arrays.stream(indices).anyMatch(i->i<0||i>=frame.blasters.size()))return false;
+                multiplier=frame.blasters.priceMultiplier(indices);
+            }else if(indices.length!=0)return false;
+            double maximum=HunterMana.maximum(frame.actor),current=HunterMana.current(frame.actor);
+            int standard=NativePercentRules.quote(maximum,rule.percent());int amount=SansBlasterProfiles.weightedPrice(standard,multiplier);
+            if(amount<1||!Double.isFinite(current)||current-amount+1e-9<maximum*reservePercent/100.0)return false;
+            spending=true;
+            try{
+                if(!HunterMana.spend(frame.actor,amount))return false;
+                next.put(channel,now+rule.intervalTicks());return active();
+            }finally{spending=false;}
+        }
+    }
     private static final int MAX_DEPTH=16,MAX_WATCHES=256,MAX_SOURCE_WATCHES=8,MAX_DEFERRED=8;
     private static final ThreadLocal<Deque<Frame>> CALLS=ThreadLocal.withInitial(ArrayDeque::new);
     private static final ThreadLocal<Integer> DEPTH=ThreadLocal.withInitial(()->0);
@@ -96,16 +133,20 @@ public final class NativeCastCommits {
         final List<Watch> audience;
         final List<Deferred> deferred=new ArrayList<>();
         final List<ProfileAllocation> profileAllocations=new ArrayList<>();
-        final SansBlasterProfiles.Quote blasters;
+        final SansBlasterProfiles.Quote blasters;final SansSustainedProfiles.Quote refinement;
+        ProfileFunding profileFunding;
         final boolean funded,profiled;final int fixedPlayerMana;Funding funding;boolean open=true,profileCommitted;
         AbilityExecutor.AbilityContext context;boolean executing,useful,executed,spent,cooldown,managedCommitted;int paid;
         Frame(LivingEntity actor,PowerCatalog.Ability ability,PowerHolder holder,Object nativeOwner,PaymentKind payment){
             this.actor=actor;this.level=(ServerLevel)actor.level();this.ability=ability;this.holder=holder;
             this.nativeOwner=nativeOwner;this.payment=payment;session=PowerCombat.castSession(actor);fingerprint=PowerCatalog.fingerprint();
             funded=FamilyModules.requiresFunding(ability);
-            blasters=payment==PaymentKind.PLAYER_MANA?SansBlasterProfiles.snapshot(actor,ability):SansBlasterProfiles.local(actor,ability);
-            profiled=payment==PaymentKind.PLAYER_MANA&&!funded&&blasters.modified();
-            fixedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:percentPriced(ability)?exactPrice(ability,actor,blasters):profiled
+            refinement=payment==PaymentKind.PLAYER_MANA?SansSustainedProfiles.snapshot(actor,ability):SansSustainedProfiles.local(actor);
+            blasters=payment==PaymentKind.PLAYER_MANA?SansBlasterProfiles.snapshot(actor,ability,refinement):SansBlasterProfiles.local(actor,ability);
+            profiled=payment==PaymentKind.PLAYER_MANA&&!funded&&(blasters.modified()||refinement.active());
+            fixedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:refinement.active()?refinement.admissionPercent()>0
+                    ?NativePercentRules.quote(HunterMana.maximum(actor),refinement.admissionPercent()):HunterMana.cost(actor,AbilityCost.valueOf(ability.cost()))
+                    :percentPriced(ability)?exactPrice(ability,actor,blasters):profiled
                     ?SansBlasterProfiles.weightedPrice(HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())),blasters.entryPriceMultiplier()):-1;
             audience=WATCHES.getOrDefault(level.getServer(),List.of()).stream()
                     .filter(w->w.live()&&w.source==actor&&w.session.equals(session)&&w.qualifies()).toList();
@@ -134,13 +175,29 @@ public final class NativeCastCommits {
         var frame=current();return frame!=null&&frame.actor==actor&&frame.ability.id().equals(id)&&frame.open&&valid(frame)
                 ?frame.blasters:SansBlasterProfiles.local(actor,PowerCombat.operationAbility(id));
     }
+    public static SansSustainedProfiles.Quote refinementQuote(LivingEntity actor,String id){
+        var frame=current();return frame!=null&&frame.actor==actor&&frame.ability.id().equals(id)&&frame.open&&valid(frame)
+                ?frame.refinement:SansSustainedProfiles.local(actor);
+    }
+    public static ProfileFunding stageRefinement(LivingEntity actor,PowerEngine.StepLease lease,com.huntersandgates.entity.PowerFormationEntity source){
+        var frame=current();
+        if(frame==null||frame.profileFunding!=null||!frame.refinement.active()||lease==null||lease.refinement()!=frame.refinement
+                ||source==null||source.isAddedToLevel()||!frame.refinement.mayBegin(actor))return null;
+        var token=new ProfileFunding(frame,lease,source);
+        if(!stageProfile(actor,lease,source,()->source.refinementCommitted(token)))return null;
+        frame.profileFunding=token;return token;
+    }
     public static BooleanSupplier pendingProfile(LivingEntity actor,String id){
         var frame=current();return frame!=null&&frame.profiled&&frame.actor==actor&&frame.ability.id().equals(id)?()->frame.open:()->false;
+    }
+    public static BooleanSupplier retainedProfilePermission(LivingEntity actor,String id){
+        var frame=current();return frame!=null&&frame.profiled&&frame.refinement.active()&&frame.actor==actor&&frame.ability.id().equals(id)
+                ?()->frame.profileFunding!=null&&frame.profileFunding.active():()->false;
     }
     /** A new profile can allocate inert geometry during the native executor, then admit it only after actual payment and cooldown. */
     public static boolean stageProfile(LivingEntity actor,PowerEngine.StepLease lease,Entity entity,Runnable committed){
         if(lease==null||entity==null||committed==null||!lease.planningValid(actor))return false;
-        if(!lease.blasters().modified())return true;
+        if(!lease.blasters().modified()&&!lease.refinement().active())return true;
         var frame=current();
         if(frame==null||!frame.profiled||!frame.open||!frame.executing||frame.actor!=actor||lease.blasters()!=frame.blasters
                 ||!valid(frame)||!lease.abilityId().equals(frame.ability.id())||frame.profileAllocations.size()>=64||entity.level()!=frame.level||entity.isRemoved())return false;
@@ -201,6 +258,7 @@ public final class NativeCastCommits {
     private static boolean exactManaReady(Frame frame){
         return !(percentPriced(frame.ability)||frame.profiled)||frame.fixedPlayerMana>0
                 &&(!percentPriced(frame.ability)||frame.fixedPlayerMana==exactPrice(frame.ability,frame.actor,frame.blasters))
+                &&(frame.refinement.admissionPercent()<=0||frame.fixedPlayerMana==NativePercentRules.quote(HunterMana.maximum(frame.actor),frame.refinement.admissionPercent()))
                 &&com.huntersandgates.families.sans.ColossusSkillRules.affordable(HunterMana.current(frame.actor),frame.fixedPlayerMana);
     }
     private static boolean prepared(Frame frame){return frame!=null&&valid(frame)&&frame.funding!=null&&frame.funding.ready();}
@@ -210,7 +268,7 @@ public final class NativeCastCommits {
     public static boolean playerBeforePayment(AbilityExecutor.AbilityContext context){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native prepayment boundary required");
         var frame=current();if(frame!=null&&frame.profiled)return frame.context==context&&frame.executed&&frame.useful&&context.executionModifierUsed()>0
-                &&valid(frame)&&exactManaReady(frame)&&!frame.profileAllocations.isEmpty()
+                &&valid(frame)&&exactManaReady(frame)&&!frame.profileAllocations.isEmpty()&&(frame.profileFunding==null||frame.profileFunding.ready())
                 &&frame.profileAllocations.stream().allMatch(a->a.entity.isAddedToLevel()&&!a.entity.isRemoved()&&a.lease.planningValid(frame.actor));
         if(frame==null||!frame.funded)return true;
         if(frame.context==context&&frame.executed&&frame.useful&&context.executionModifierUsed()>0
@@ -224,6 +282,12 @@ public final class NativeCastCommits {
         if(frame.context==context&&frame.spent&&valid(frame)&&frame.funding!=null&&frame.funding.active()
                 &&frame.funding.controller.leaseValid())return true;
         abort(frame);return false;
+    }
+    public static int playerCooldownTicks(AbilityExecutor.AbilityContext context,Entity actor,String namespace,String path,int ticks){
+        if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cooldown boundary required");
+        var frame=current();if(frame==null||frame.actor!=actor||frame.context!=context||!namespace.equals(HuntersGates.ID)
+                ||!path.equals(frame.ability.id())||frame.refinement.minimumCooldownTicks()==0)return ticks;
+        return Math.max(Math.max(ticks,frame.refinement.minimumCooldownTicks()),AbilityCooldowns.remainingTicks(actor,namespace,path));
     }
     public static boolean funded(PowerCatalog.Ability ability){return FamilyModules.requiresFunding(ability);}
     public static boolean managedBeforePayment(HunterEntity actor,PowerCatalog.Ability ability,Object owner){
@@ -244,7 +308,7 @@ public final class NativeCastCommits {
     private static boolean valid(Frame frame){return owningThread(frame.actor)&&frame.actor.level()==frame.level&&canonical(frame.ability)
             &&Objects.equals(frame.fingerprint,PowerCatalog.fingerprint())&&PowerCombat.isCurrentSession(frame.actor,frame.session)
             &&Objects.equals(frame.holder,holder(frame.actor))&&PowerCombat.canUseAbility(frame.actor,frame.ability.id())
-            &&frame.blasters.eligible(frame.actor)
+            &&frame.blasters.eligible(frame.actor)&&frame.refinement.eligible(frame.actor)
             &&PowerCombat.eligible(frame.actor,PowerFamily.fromId(frame.ability.family()).orElse(null))
             &&(!(frame.actor instanceof ServerPlayer)||HunterSkills.hasLearned(frame.actor,frame.ability.name()))
             &&!PowerOperations.suppressed(frame.actor)&&PowerEvolution.canUse(frame.actor,frame.ability);}
@@ -286,7 +350,7 @@ public final class NativeCastCommits {
                 &&depth<MAX_DEPTH?new Frame(player,ability,holder(player),null,PaymentKind.PLAYER_MANA):null;
         // Even an unsupported/refused nested cast must hide its parent's context.
         if(frame==null){var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.call(actor,name);}finally{CALLS.set(hidden);}}
-        if(!frame.blasters.eligible(frame.actor)||frame.profiled&&HunterMana.isFree(frame.actor)||!exactManaReady(frame))return false;
+        if(!frame.blasters.eligible(frame.actor)||!frame.refinement.mayBegin(frame.actor)||frame.profiled&&HunterMana.isFree(frame.actor)||!exactManaReady(frame))return false;
         return invoke(frame,()->original.call(actor,name));
         }finally{if(depth==0)DEPTH.remove();else DEPTH.set(depth);}
     }
@@ -339,7 +403,7 @@ public final class NativeCastCommits {
         try{result=original.getAsBoolean();returned=true;}finally{
             frame.open=false;
             frame.profileCommitted=frame.profiled&&returned&&result&&frame.executed&&frame.useful&&frame.spent&&frame.cooldown
-                    &&frame.paid==frame.fixedPlayerMana&&valid(frame)&&!frame.profileAllocations.isEmpty()
+                    &&frame.paid==frame.fixedPlayerMana&&valid(frame)&&!frame.profileAllocations.isEmpty()&&(frame.profileFunding==null||frame.profileFunding.ready())
                     &&frame.profileAllocations.stream().allMatch(a->a.entity.isAddedToLevel()&&!a.entity.isRemoved()&&a.lease.planningValid(frame.actor));
             if(frame.profiled&&!frame.profileCommitted)for(var allocation:frame.profileAllocations)allocation.entity.discard();
             if(frame.funded&&!(returned&&result&&frame.funding!=null&&frame.funding.active()&&valid(frame)

@@ -2,6 +2,10 @@
 
 **Design decision record; no runtime registration, migration, balance, or release claim.**
 
+For the implementation's player controls and current qualification boundaries,
+see [Playing Sans](SANS_PLAYABLE_GUIDE.md). The tables below preserve the original
+identity and progression decisions.
+
 This document reconciles the original 64-node roadmap, the approved intelligent-combat expansion, and the verified 47-entry development catalogue. Stable native cast identities are preserved; mastery improvements, reactions, saved settings, commands and visual variants are counted separately.
 
 ## 1. Counts and catalogue budget

@@ -77,7 +77,7 @@ public final class SansNativePassives {
         if(!(actor instanceof ServerPlayer p)||lease==null||!lease.valid(actor)||!SansPassiveRules.awakened(p))return damage;
         var ability=PowerCatalog.get().abilities().get(lease.abilityId());
         if(ability==null||!ability.family().equals("sans"))return damage;
-        double bonus=SansPassiveRules.stage(p).magic()+(SansCombatStates.overdrive(p)?.20:0);
+        double bonus=SansPassiveRules.stage(p).magic()+(SansCombatStates.overdrive(p)?.20:0)+(SansCombatStates.authority(p)?.25:0);
         if(lease.abilityId().equals("sans_karmic_retribution")&&SansPassiveRules.qualified(p,80,PowerMastery.MASTER)
                 &&NativeCastCommits.paidPlayerLease(p,lease))bonus+=.10;
         return (float)Math.min(Float.MAX_VALUE,damage*(1+bonus));

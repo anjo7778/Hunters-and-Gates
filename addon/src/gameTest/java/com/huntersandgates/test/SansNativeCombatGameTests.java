@@ -184,6 +184,35 @@ public final class SansNativeCombatGameTests {
             });
         }catch(RuntimeException|Error e){projectile.discard();t.close();throw e;}
     }
+    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=80)
+    public static void reflectedNativeFireballCannotResumeDamageAfterPaidOwnerSessionEnds(GameTestHelper h){
+        var t=new Fixture(h,45,PowerMastery.ADVANCED);
+        LargeFireball projectile=EntityType.FIREBALL.create(h.getLevel());
+        try{
+            var p=t.f.player;SansReactionPreferences.set(p,"reversal",true);
+            t.attacker.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);t.attacker.setHealth(1000);
+            t.attacker.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+            t.attacker.setPos(p.getX(),p.getY(),p.getZ()+6);
+            var observation=ReflectionProbe.watch(t.attacker,p);
+            t.check(SansSpatialReversal.requestReversal(p),"Actual paid native response arms before the stale-source test");
+            projectile.setOwner(t.attacker);projectile.setPos(p.getX(),p.getEyeY(),p.getZ()+2);
+            projectile.setDeltaMovement(0,0,-1.2);h.getLevel().addFreshEntity(projectile);
+            t.later(3,()->{
+                t.check(projectile.getOwner()==p,"The projectile actually transfers ownership through native deflection");
+                var old=com.huntersandgates.power.PowerCombat.castSession(p);
+                com.huntersandgates.power.PowerCombat.clear(p);
+                var replacement=com.huntersandgates.power.PowerCombat.castSession(p);
+                t.check(!old.equals(replacement)&&SansPassiveRules.awakened(p),"A fresh same-owner Sans session cannot inherit the old paid reflection");
+                t.later(15,()->{
+                    try{
+                        t.check(observation.seen&&observation.amount==0&&t.attacker.getHealth()==1000,
+                                "The same native fireball reaches its target but old-session impact and explosion damage remain denied");
+                        projectile.discard();t.close();h.succeed();
+                    }finally{observation.close();}
+                });
+            });
+        }catch(RuntimeException|Error e){projectile.discard();t.close();throw e;}
+    }
     @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=180)
     public static void unbreakableSoulShortensActualNativeStaggerButPreservesKnockdown(GameTestHelper h){
         var baseline=new Fixture(h,77,PowerMastery.EXPERT);var qualified=new Fixture(h,78,PowerMastery.EXPERT);

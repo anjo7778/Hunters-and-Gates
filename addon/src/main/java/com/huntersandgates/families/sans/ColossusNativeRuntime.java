@@ -23,7 +23,10 @@ final class ColossusNativeRuntime {
     private final UUID session;
     private final ColossusCombatController combat=new ColossusCombatController();
     private final Map<UUID,LeasedFamilyController> sources=new LinkedHashMap<>();
-    private boolean closed,advancing;
+    private final Set<UUID> optionalRecovery=new LinkedHashSet<>();
+    private long optionalTick=-1;
+    private int optionalCursor;
+    private boolean closed,advancing,recovering;
 
     private ColossusNativeRuntime(ServerPlayer owner,ServerLevel level){
         this.owner=owner;this.level=level;this.session=PowerCombat.castSession(owner);
@@ -88,7 +91,11 @@ final class ColossusNativeRuntime {
     }
     private boolean beamAllowed(boolean manual){
         return ColossusRecoveryStore.settings(owner).map(s->s.permitsBeam(manual)
-                &&ColossusRenewal.debit(mana.current(),mana.maximum(),4,s.reserve(),combat.size())>0).orElse(false);
+                &&ColossusRenewal.debit(mana.current(),mana.maximum(),4,reserve(s,manual),combat.size())>0).orElse(false);
+    }
+    /** Automation respects both owner settings. A deliberate manual beam retains the reviewed local reserve rule. */
+    private int reserve(ColossusRenewal.Settings settings,boolean manual){
+        return manual?settings.reserve():Math.max(settings.reserve(),SansAutomaticControls.reserve(owner));
     }
     Optional<ColossusCombatController.Ticket> begin(UUID id,ColossusCombatController.Attack attack,boolean manual){
         return !advancing&&validSource(id)&&(attack!=ColossusCombatController.Attack.GASTER_BEAM||beamAllowed(manual))
@@ -104,14 +111,43 @@ final class ColossusNativeRuntime {
         if(advancing||!validSource(id)||(percent!=ColossusRenewal.REPAIR_PERCENT&&percent!=ColossusRenewal.REBUILD_PERCENT))return false;
         var settings=ColossusRecoveryStore.settings(owner);
         if(settings.isEmpty())return false;
-        int amount=ColossusRenewal.debit(mana.current(),mana.maximum(),percent,settings.get().reserve(),combat.size());
+        int amount=ColossusRenewal.debit(mana.current(),mana.maximum(),percent,reserve(settings.get(),false),combat.size());
         return amount>0&&mana.spend(amount)&&validSource(id);
+    }
+    /** A bounded current-tick request, never a durable timer or permission to spend after source loss. */
+    void requestOptionalRecovery(UUID id){
+        if(advancing||recovering||!validSource(id))return;
+        long now=level.getGameTime();
+        if(optionalTick!=now){optionalRecovery.clear();optionalTick=now;}
+        optionalRecovery.add(id);
+    }
+    /** Called after all entity actions for this server tick. Mandatory upkeep and admitted strikes run first. */
+    void finishOptionalRecovery(){
+        if(!thread()||closed||advancing||recovering)return;
+        if(!validOwner()||optionalTick!=level.getGameTime()){optionalRecovery.clear();return;}
+        var requested=Set.copyOf(optionalRecovery);optionalRecovery.clear();
+        var order=List.copyOf(sources.keySet());if(requested.isEmpty()||order.isEmpty())return;
+        int start=Math.floorMod(optionalCursor,order.size()),firstAttempt=-1;
+        recovering=true;
+        try{
+            for(int offset=0;offset<order.size();offset++){
+                int index=(start+offset)%order.size();UUID id=order.get(index);
+                if(!requested.contains(id)||!validSource(id))continue;
+                var source=sources.get(id);
+                if(source instanceof ColossusLeaseAnchor anchor&&anchor.resolveOptionalRecovery(this,optionalTick)
+                        &&firstAttempt<0)firstAttempt=index;
+            }
+            // Rotate only after a real due repair/reconstruction opportunity.
+            // Rotating every tick would starve a second body when its interval is even.
+            if(firstAttempt>=0)optionalCursor=(firstAttempt+1)%order.size();
+        }finally{recovering=false;}
     }
     boolean dismiss(UUID id){return thread()&&!advancing&&retire(id);}
     /** Called by the source's cleanup, without recursively discarding the same source. */
-    void forget(UUID id){if(thread()){sources.remove(id);combat.dismiss(id);}}
+    void forget(UUID id){if(thread()){sources.remove(id);optionalRecovery.remove(id);combat.dismiss(id);}}
     private boolean retire(UUID id){
         var source=sources.remove(id);
+        optionalRecovery.remove(id);
         combat.dismiss(id);
         if(source==null)return false;
         if(!source.isRemoved()&&source.ownedBy(owner))source.discard();
@@ -120,6 +156,7 @@ final class ColossusNativeRuntime {
     void close(){
         if(!thread()||closed)return;
         closed=true;
+        optionalRecovery.clear();
         for(UUID id:List.copyOf(sources.keySet()))retire(id);
     }
 }

@@ -1653,7 +1653,7 @@ public final class RenderedClientSmoke {
                 waitFor("family probe frame saved "+name,()->screenshots.containsKey(name));
             }
             @Override public void awaitCapture(String name){
-                if(!name.equals("family_"+skill.id())&&!name.startsWith("probe_"+skill.id()+"_"))
+                if(!name.equals("family_"+skill.id())&&!name.equals("firing_"+skill.id())&&!name.startsWith("probe_"+skill.id()+"_"))
                     throw new IllegalArgumentException("Family capture prerequisite must belong to its own ability");
                 waitFor("family prerequisite frame saved "+name,()->screenshots.containsKey(name));
             }

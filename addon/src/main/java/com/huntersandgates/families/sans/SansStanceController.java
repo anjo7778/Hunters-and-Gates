@@ -9,7 +9,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 /** The admitted native payment funds one exclusive, owner-attached combat state. */
-public final class SansStanceController extends LeasedFamilyController {
+public final class SansStanceController extends LeasedFamilyController implements SansCombatStates.Source {
     private SansCombatStates.Mode mode;
     private PowerEffectEntity aura;
     public SansStanceController(EntityType<? extends SansStanceController> type, Level level) { super(type,level); }

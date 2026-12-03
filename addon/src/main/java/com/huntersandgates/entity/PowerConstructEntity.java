@@ -165,12 +165,21 @@ public final class PowerConstructEntity extends Entity implements software.berni
                 }
                 double radius=.35*Math.max(1,blasters.width(slot));
                 if(!PowerCombat.isLoadedAndUnobstructed((ServerLevel)level(),actor,new AABB(muzzlePosition().subtract(radius,radius,radius),muzzlePosition().add(radius,radius,radius)))
+                        ||!com.huntersandgates.families.sans.SansFormationAdmission.reserve(actor,lease,this,1)
                         ||!NativeCastCommits.stageProfile(actor,lease,this,()->entityData.set(PROFILE_ADMITTED,true))){discard();return this;}
             }
         }
         entityData.set(CHARGE,chargeTicks);
         refreshEyeLifetime();
         if(kind()==BONE||kind()==SPELL)setDeltaMovement(aim.scale(projectileSpeed));return this;
+    }
+    /** A paid eight-bone refinement keeps the exact original source and its revocable native permission. */
+    public boolean inheritPaidSource(LivingEntity owner,com.huntersandgates.platform.PowerEngine.StepLease source){
+        if(source==null||kind()!=BONE||slot<0||slot>=8||!ownedBy(owner)||!source.valid(owner)
+                ||source.nativeCastIdentity()==null||source.step()!=specification||!source.abilityId().equals(abilityId)
+                ||source.refinement().mode()!=com.huntersandgates.families.sans.SansSustainedProfiles.Mode.BONE_BARRAGE
+                ||isRemoved()||isAddedToLevel())return false;
+        lease=source;return true;
     }
 
     private void refreshEyeLifetime(){
@@ -362,13 +371,16 @@ public final class PowerConstructEntity extends Entity implements software.berni
             if(point!=null)aim=SansBlasterProfiles.turn(aim,point.subtract(muzzle),blasters.aimRadiansPerTick(slot,false));
             entityData.set(AIM_X,(float)aim.x);entityData.set(AIM_Y,(float)aim.y);entityData.set(AIM_Z,(float)aim.z);face(aim);
         }
+        boolean firing=age>=chargeTicks&&age<chargeTicks+durationTicks;
+        Vec3 end=firing?PowerCombat.blockedEnd(level,this,muzzle,muzzle.add(aim.scale(beamRange))):muzzle;
+        entityData.set(BEAM_LENGTH,(float)muzzle.distanceTo(end));
+        if(profiled)com.huntersandgates.families.sans.SansRemoteCues.publish(this,ownerId,sourceAbility(),visualAppearance(),
+                java.util.List.of(com.huntersandgates.families.sans.SansRemoteCues.blaster(this,muzzle,aim,beamLength(),beamRange,age,chargeTicks,blasterProfile().ordinal(),blasterWidth())));
         if(age==1)level.playSound(null,net.minecraft.core.BlockPos.containing(muzzle),kind()==BLASTER?PowerSounds.CHARGE.get():SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.55f,1f);
         if (age < chargeTicks) {
             level.sendParticles(kind()==BLASTER?ParticleTypes.SOUL_FIRE_FLAME:com.huntersandgates.platform.FamilyParticles.ambient(family()), muzzle.x,muzzle.y,muzzle.z, 2, .18, .18, .18, .01);
         }
-        if (age >= chargeTicks && age < chargeTicks+durationTicks) {
-            Vec3 end = PowerCombat.blockedEnd(level, this, muzzle, muzzle.add(aim.scale(beamRange)));
-            entityData.set(BEAM_LENGTH,(float)muzzle.distanceTo(end));
+        if (firing) {
             PowerCombat.particles(level,kind()==BLASTER?ParticleTypes.END_ROD:com.huntersandgates.platform.FamilyParticles.tint(family()),muzzle,end,30);
             if (age == chargeTicks) {
                 level.playSound(null, net.minecraft.core.BlockPos.containing(muzzle), kind()==BLASTER?PowerSounds.FIRE.get():SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .6f, 1f);
@@ -376,6 +388,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
                 level.getEntitiesOfClass(LivingEntity.class, new AABB(muzzle, end).inflate(.7*width),
                                 target -> NativeHunterAccess.isValidTarget(player, target)
                                         && (!profiled||SansBlasterProfiles.observed(player,target,beamRange))
+                                        && (!profiled||com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,target,0))
                                         && target.getBoundingBox().inflate(.45*width).clip(muzzle, end).isPresent()
                                         && clearLineTo(level, muzzle, target))
                         .stream().sorted(Comparator.comparingDouble(target->target.position().distanceToSqr(muzzle))).limit(5)
@@ -396,6 +409,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
         // Inflated hit boxes must not let a target immediately behind a thin wall be hit.
         Vec3 point = target.getEyePosition();
         return PowerCombat.blockedEnd(level, this, start, point).distanceToSqr(point) < .0001;
+    }
+    @Override public void remove(RemovalReason reason){
+        com.huntersandgates.families.sans.SansFormationAdmission.release(this);super.remove(reason);
     }
 
     @Override protected void readAdditionalSaveData(CompoundTag tag) {

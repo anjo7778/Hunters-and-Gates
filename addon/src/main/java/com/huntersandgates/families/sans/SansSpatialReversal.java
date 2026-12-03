@@ -30,6 +30,7 @@ import net.solocraft.api.AbilityCooldowns;
 public final class SansSpatialReversal {
     public static final String REVERSAL="sans_soul_reversal",SPATIAL="sans_spatial_counter";
     private static final String REFLECTED="huntersgates_soul_reversal_owner";
+    private static final String REFLECTED_SESSION="huntersgates_soul_reversal_session";
     private record Armed(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension,long until) {}
     private record Offer(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension,UUID attacker,long until) {}
     private static final Map<ServerPlayer,Armed> ARMED=new WeakHashMap<>();
@@ -78,8 +79,10 @@ public final class SansSpatialReversal {
         // and retains its projectile source for BOTH impact and explosion damage.
         // Dragon clouds, ignition projectiles, beams and protected sources remain excluded.
         ARMED.remove(p);
+        UUID session=PowerCombat.castSession(p);
         if(!projectile.deflect(ProjectileDeflection.AIM_DEFLECT,p,p,false))return;
         projectile.getPersistentData().putUUID(REFLECTED,p.getUUID());
+        projectile.getPersistentData().putUUID(REFLECTED_SESSION,session);
         event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
@@ -88,6 +91,8 @@ public final class SansSpatialReversal {
                 ||!projectile.getPersistentData().hasUUID(REFLECTED))return;
         var owner=projectile.getOwner();
         if(!(owner instanceof ServerPlayer p)||!p.getUUID().equals(projectile.getPersistentData().getUUID(REFLECTED))
+                ||!projectile.getPersistentData().hasUUID(REFLECTED_SESSION)
+                ||!PowerCombat.isCurrentSession(p,projectile.getPersistentData().getUUID(REFLECTED_SESSION))
                 ||!permitted(p)||!SansPassiveRules.awakened(p)||!NativeHunterAccess.isValidTarget(p,event.getEntity())){
             event.setAmount(0);return;
         }

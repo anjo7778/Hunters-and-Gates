@@ -34,6 +34,18 @@ public final class WorldPowerEffects {
     public static Counts sansBeam(PoseStack pose,MultiBufferSource buffers,
                                   Vec3 start,Vec3 end,Vec3 observer,double radius,
                                   SansAppearance palette,VisualQuality quality,int packedLight) {
+        if(start==null||end==null||observer==null||!Double.isFinite(start.distanceToSqr(end))||start.distanceToSqr(end)>1024*1024+.01)
+            return new Counts(0,0,0);
+        double length=start.distanceTo(end);
+        if(length>256){
+            // The finite mesh builder deliberately caps a single primitive at
+            // 256 blocks. Expanded Sans ranges retain that bound per primitive
+            // while drawing the complete server-clipped ray at both endpoints.
+            int parts=(int)Math.ceil(length/256);Counts total=new Counts(0,0,0);
+            for(int i=0;i<parts;i++)total=total.plus(sansBeam(pose,buffers,start.lerp(end,i/(double)parts),
+                    start.lerp(end,(i+1)/(double)parts),observer,radius,palette,quality,packedLight));
+            return total;
+        }
         return beam(pose,buffers,SansEffectTexture.BEAM_PROFILE.location(),start,end,observer,radius,
                 palette.readableBeamCoreArgb(),palette.glowArgb(SansAppearance.Channel.BEAM_GLOW),
                 palette.opaqueArgb(SansAppearance.Channel.AURA),quality,packedLight);

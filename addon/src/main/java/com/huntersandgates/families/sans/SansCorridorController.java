@@ -196,7 +196,8 @@ public final class SansCorridorController extends LeasedFamilyController {
     /** Original finite attacks retain their owner, lease, pierce set and native payment; no new hit is made here. */
     public static SansCorridorGeometry.Trace trace(LivingEntity owner,PowerEngine.StepLease lease,Vec3 origin,Vec3 direction,
                                                     double range,double width,Set<UUID> used){
-        boolean paid=owner instanceof ServerPlayer player&&lease!=null&&NativeCastCommits.paidPlayerLease(player,lease);
+        boolean paid=owner instanceof ServerPlayer player&&lease!=null
+                &&(NativeCastCommits.paidPlayerLease(player,lease)||lease.livePaidProfileSource(owner));
         return trace(owner,lease,origin,direction,range,width,used,paid);
     }
     private static SansCorridorGeometry.Trace trace(LivingEntity owner,PowerEngine.StepLease lease,Vec3 origin,Vec3 direction,

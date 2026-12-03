@@ -158,18 +158,22 @@ public final class SansGasterController extends LeasedFamilyController {
         var groups=new IdentityHashMap<FamilyExecution.Exposure,Map<LivingEntity,List<Shot>>>();
         for(var shot:shots){
             var target=target(e,shot.target);int local=age-shot.start;
-            if(!clearShot(e,shot)){shot.length=0;continue;}
+            if(!clearShot(e,shot)){shot.length=0;shot.rays=List.of();continue;}
             if(shot.kind==PowerConstructEntity.BLASTER&&target!=null&&local<shot.charge-4){
                 var aim=director.aimPoint(e.actor(),target,shot.placementMode,shot.charge-local);
                 if(aim!=null)shot.direction=SansBlasterProfiles.turn(shot.direction,aim.subtract(shot.origin).normalize(),
                         mode==Mode.FINAL?Math.toRadians(90)/20:profiles.aimRadiansPerTick(shot.index,false));
             }
-            shot.length=0;if(local<shot.charge)continue;
-            var trace=SansCorridorController.trace(e,shot.origin,shot.direction,nodeRange(shot.index),.18*profiles.width(shot.index));
-            shot.rays=trace.segments();
+            shot.length=0;
+            if(shot.kind==PowerConstructEntity.BLASTER){
+                var trace=SansCorridorController.trace(e,shot.origin,shot.direction,nodeRange(shot.index),.18*profiles.width(shot.index));
+                shot.rays=trace.segments();
+            }
+            if(local<shot.charge)continue;
             if(shot.kind==PowerConstructEntity.BLASTER)shot.length=shot.rays.isEmpty()?0:shot.rays.getFirst().length();
             for(var victim:observed){
-                if(shot.attempted.contains(victim.getUUID())||!SansBlasterProfiles.observed(e.actor(),victim,nodeRange(shot.index)))continue;
+                if(shot.attempted.contains(victim.getUUID())||!SansBlasterProfiles.observed(e.actor(),victim,nodeRange(shot.index))
+                        ||!SansRemoteCues.canAffect(this,victim,shot.index))continue;
                 boolean touches=shot.kind==PowerConstructEntity.BONE
                         ?new AABB(shot.origin.subtract(.45,0,.45),shot.origin.add(.45,2,.45)).intersects(victim.getBoundingBox())
                         :shot.rays.stream().anyMatch(ray->victim.getBoundingBox().inflate(.18*profiles.width(shot.index)).clip(ray.start(),ray.end()).isPresent()
@@ -197,6 +201,8 @@ public final class SansGasterController extends LeasedFamilyController {
     }
     private void publish(FamilyExecution e,int age){
         int[] packed=new int[mode.nodes*STRIDE];Arrays.fill(packed,0);
+        boolean remoteDue=(age-1)%SansRemoteCues.REFRESH==0;
+        var remote=new ArrayList<SansRemoteCues.Node>();
         for(int i=0;i<mode.nodes;i++){
             final int index=i;var shot=shots.stream().filter(s->s.index==index).findFirst().orElse(null);
             Vec3 origin=shot==null?muzzle(e.actor(),i,mode.nodes):shot.origin;
@@ -208,6 +214,18 @@ public final class SansGasterController extends LeasedFamilyController {
             packed[offset+7]=!(shot==null?clearMuzzle(e,origin):clearShot(e,shot))||shot==null&&mode!=Mode.CONSTELLATION?-1:shot==null?0:age-shot.start;
             packed[offset+8]=shot==null?profiles.chargeTicks(i,20):shot.charge;packed[offset+9]=shot==null?PowerConstructEntity.BLASTER:shot.kind;
             packed[offset+10]=(int)Math.round(profiles.width(i)*1000);packed[offset+11]=profiles.profile(i).ordinal();
+            if(remoteDue&&packed[offset+7]>=0){
+                if(packed[offset+9]==PowerConstructEntity.BLASTER){
+                    var node=SansRemoteCues.blaster(this,i,origin,direction,shot==null?0:(float)shot.length,nodeRange(i),
+                            packed[offset+7],packed[offset+8],packed[offset+11],profiles.width(i));
+                    var legs=shot==null?List.<SansRemoteCues.Ray>of():shot.rays.stream().skip(1)
+                            .map(ray->new SansRemoteCues.Ray(ray.start(),ray.end())).toList();
+                    float preview=shot!=null&&node.age()<node.charge()?(shot.rays.isEmpty()?0:(float)shot.rays.getFirst().length()):node.previewLength();
+                    remote.add(new SansRemoteCues.Node(node.slot(),node.origin(),node.direction(),node.length(),preview,
+                            node.age(),node.charge(),node.profile(),node.width(),node.kind(),legs));
+                }else remote.add(new SansRemoteCues.Node(i,origin,direction.normalize(),0,0,packed[offset+7],packed[offset+8],
+                        packed[offset+11],(float)profiles.width(i),PowerConstructEntity.BONE));
+            }
         }
         var extra=new ArrayList<Integer>();
         for(var shot:shots)if(shot.kind==PowerConstructEntity.BLASTER&&shot.length>0)for(int i=1;i<shot.rays.size();i++){
@@ -216,6 +234,7 @@ public final class SansGasterController extends LeasedFamilyController {
             extra.add((int)Math.round(profiles.width(shot.index)*1000));
         }
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("corridor_rays",extra.stream().mapToInt(Integer::intValue).toArray());entityData.set(FRAME,frame);
+        if(remoteDue)SansRemoteCues.publish(this,e.actor().getUUID(),sourceAbility(),appearance(),remote);
     }
     public List<VisualNode> visualNodes(){
         var frame=entityData.get(FRAME);if(frame.equals(cachedFrame)&&position().equals(cachedPosition))return cached;

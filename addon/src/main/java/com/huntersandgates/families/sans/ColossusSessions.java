@@ -181,7 +181,10 @@ public final class ColossusSessions {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         for(var owner:List.copyOf(ACTIVE.keySet())){
             Session s=ACTIVE.get(owner);
-            if(s!=null&&owner.getServer()==event.getServer()&&!valid(owner,s))close(owner,s);
+            if(s!=null&&owner.getServer()==event.getServer()){
+                if(!valid(owner,s))close(owner,s);
+                else if(s.runtime!=null)s.runtime.finishOptionalRecovery();
+            }
         }
     }
     @SubscribeEvent public static void stop(ServerStoppedEvent event){

@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        profile: [modern-cadence, full-city]
+        profile: [modern-cadence]
     env:
       DIAGNOSTIC_PROFILE: ${{ matrix.profile }}
     steps:

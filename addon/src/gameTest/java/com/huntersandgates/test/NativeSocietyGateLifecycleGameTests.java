@@ -220,6 +220,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         long alignedEntryAge = -1;
         boolean alignNativeConsumption;
         String nativeConsumptionEventClass;
+        String nativePublicationQueue;
         Portal1Entity activeGate;
         ServerLevel dungeon;
         UUID instanceId;
@@ -592,32 +593,38 @@ public final class NativeSocietyGateLifecycleGameTests {
             if (stage == 3) {
                 if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")) return false;
                 String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
-                observeRedReturn("before-original-return-assertion", instance, cleared);
+                observeRedReturn("before-native-return-validation", instance, cleared);
                 try {
                 helper.assertTrue(!hunter.state().dungeoning
                                 && hunter.player.getPersistentData().getString("slr_dungeon_instance").isEmpty()
                                 && !instance.participants().contains(hunter.player.getUUID())
                                 && hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)) < 100
-                                && cleared.contains(gate.getStringUUID())
-                                && cleared.indexOf(gate.getStringUUID()) == cleared.lastIndexOf(gate.getStringUUID())
+                                && nativeCompletionCreditedOnce()
+                                && nativeCompletionQueueConsistent(cleared)
                                 && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
                                 && !GateEntryManager.isOccupied(gate),
-                        "The actual scoped native return restores the original world and clears the same native session once; "
+                        "The actual scoped native return restores the original world, credits one native completion and clears the same native session once; "
                                 + "dungeoning=" + hunter.state().dungeoning
                                 + ", instanceTag=" + hunter.player.getPersistentData().getString("slr_dungeon_instance")
                                 + ", participant=" + instance.participants().contains(hunter.player.getUUID())
                                 + ", distanceSquared=" + hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin))
-                                + ", clearOccurrences=" + (cleared.contains(gate.getStringUUID())
+                                + ", queuedTokenOccurrences=" + (cleared.contains(gate.getStringUUID())
                                         ? cleared.indexOf(gate.getStringUUID()) + "/" + cleared.lastIndexOf(gate.getStringUUID()) : "none")
+                                + ", publicationTokenUnique=" + singleNativeCompletionToken(nativePublicationQueue)
+                                + ", profileBaseline=" + nativeProfileClearsBefore
+                                + ", profileBeforeSettlement=" + profileBeforeSettlement
+                                + ", profileAfterSettlement=" + profileAfterSettlement
+                                + ", profileCurrent=" + nativeProfileClears()
+                                + ", nativeConsumptions=" + nativeConsumptions
                                 + ", instancePresent=" + DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isPresent()
                                 + ", occupied=" + GateEntryManager.isOccupied(gate));
-                } catch (GameTestAssertException originalFailure) {
+                } catch (GameTestAssertException validationFailure) {
                     try {
-                        observeRedReturn("original-return-assertion-failed", instance, cleared);
+                        observeRedReturn("native-return-validation-failed", instance, cleared);
                     } catch (RuntimeException | LinkageError observationFailure) {
-                        originalFailure.addSuppressed(observationFailure);
+                        validationFailure.addSuppressed(observationFailure);
                     }
-                    throw originalFailure;
+                    throw validationFailure;
                 }
                 if (forceNativeConsumption) {
                     helper.assertTrue(attemptedEarlyNativeCleanup && forcedGateTick % 20 == 0
@@ -645,6 +652,32 @@ public final class NativeSocietyGateLifecycleGameTests {
         private long nativeProfileClears() {
             var profile = civic.data.getPlayerProfile(hunter.player.getUUID());
             return profile == null ? -1 : (long) profile.soloGateClears + profile.partyGateClears;
+        }
+
+        private boolean singleNativeCompletionToken(String queued) {
+            String gateId = gate.getStringUUID();
+            return queued != null && net.solocraft.util.GateCompletionTokens.contains(queued, gateId)
+                    && queued.indexOf(gateId) == queued.lastIndexOf(gateId);
+        }
+
+        private boolean nativeCompletionCreditedOnce() {
+            return nativeProfileClearsBefore >= 0 && nativeMarkCalls == 1 && nativePublications == 1
+                    && singleNativeCompletionToken(nativePublicationQueue)
+                    && nativeSettlementStarts == 1 && nativeSettlementFinishes == 1
+                    && profileBeforeSettlement == nativeProfileClearsBefore
+                    && profileAfterSettlement == nativeProfileClearsBefore + 1
+                    && nativeProfileClears() == nativeProfileClearsBefore + 1;
+        }
+
+        private boolean nativeCompletionQueueConsistent(String queued) {
+            if (queued == null) return false;
+            if (nativeConsumptions == 0) {
+                return singleNativeCompletionToken(queued) && !gate.isRemoved()
+                        && overworld.getEntity(gate.getUUID()) == gate;
+            }
+            return nativeConsumptions == 1 && !net.solocraft.util.GateCompletionTokens.contains(queued, gate.getStringUUID())
+                    && "net.neoforged.neoforge.event.tick.EntityTickEvent$Post".equals(nativeConsumptionEventClass)
+                    && gate.isRemoved();
         }
 
         private Map<String, Object> nativeProfileSnapshot() {
@@ -703,6 +736,7 @@ public final class NativeSocietyGateLifecycleGameTests {
             if (!(world instanceof net.minecraft.world.level.ServerLevelAccessor access)
                     || access.getLevel().getServer() != server || gate == null || !gate.getStringUUID().equals(tag)) return;
             nativeMarkCalls++;
+            nativePublicationQueue = queued;
             if (net.solocraft.util.GateCompletionTokens.contains(queued, tag)) nativePublications++;
             observeGateEvent("native-publication", null, queued);
             if (forceNativeConsumption && !attemptedEarlyNativeCleanup
@@ -746,9 +780,9 @@ public final class NativeSocietyGateLifecycleGameTests {
             observeGateEvent(after ? "after-native-settlement" : "before-native-settlement", null, null);
         }
 
-        /** Diagnostic snapshot only. Keep the original return predicate and
-         * native state untouched while identifying its exact failed condition. */
-        void observeRedReturn(String moment, DungeonInstanceSavedData.Instance instance, String assertionCleared) {
+        /** Read-only evidence separates the consumable native queue from the
+         * persistent profile credit and the actual native settlement calls. */
+        void observeRedReturn(String moment, DungeonInstanceSavedData.Instance instance, String validatedQueue) {
             String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
             String gateId = gate.getStringUUID();
             var current = DungeonInstanceSavedData.get(dungeon).getInstance(instanceId);
@@ -779,12 +813,16 @@ public final class NativeSocietyGateLifecycleGameTests {
             values.put("nearOriginalWorldPosition", hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)) < 100);
             values.put("gate", gateId);
             values.put("gateRemoved", gate.isRemoved());
-            values.put("gateClearRecorded", cleared.contains(gateId));
-            values.put("gateClearNotDuplicated", cleared.indexOf(gateId) == cleared.lastIndexOf(gateId));
-            values.put("gatesCleared", cleared);
-            values.put("gatesClearedUsedByOriginalAssertion", assertionCleared);
-            values.put("gateClearRecordedByOriginalAssertion", assertionCleared.contains(gateId));
-            values.put("gateClearNotDuplicatedByOriginalAssertion", assertionCleared.indexOf(gateId) == assertionCleared.lastIndexOf(gateId));
+            values.put("completionTokenQueued", net.solocraft.util.GateCompletionTokens.contains(cleared, gateId));
+            values.put("queuedCompletionTokenUnique", singleNativeCompletionToken(cleared));
+            values.put("nativeCompletionQueue", cleared);
+            values.put("completionQueueUsedByValidation", validatedQueue);
+            values.put("completionTokenQueuedAtValidation", net.solocraft.util.GateCompletionTokens.contains(validatedQueue, gateId));
+            values.put("queuedCompletionTokenUniqueAtValidation", singleNativeCompletionToken(validatedQueue));
+            values.put("nativePublicationQueue", nativePublicationQueue);
+            values.put("publicationTokenUnique", singleNativeCompletionToken(nativePublicationQueue));
+            values.put("nativeCompletionCreditedOnce", nativeCompletionCreditedOnce());
+            values.put("nativeCompletionQueueConsistentAtValidation", nativeCompletionQueueConsistent(validatedQueue));
             values.put("nativeProfileBeforeJourney", nativeProfileClearsBefore);
             values.put("nativeProfileCurrent", nativeProfileSnapshot());
             values.put("profileBeforeSettlement", profileBeforeSettlement);

@@ -10,6 +10,14 @@ import net.minecraft.world.entity.Entity;
 public final class NativeRaidContent {
     private NativeRaidContent(){}
 
+    // Pinned native entryProgress and DatapackDungeonGateHandler bind this
+    // gate to a generated physical instance. Even malformed/stale binding
+    // evidence cannot establish that an occupation was never physical.
+    public static final String GENERATED_INSTANCE_KEY="slr_datapack_gate_instance";
+    static boolean hasGeneratedBinding(Entity gate){
+        return gate!=null&&gate.getPersistentData().contains(GENERATED_INSTANCE_KEY);
+    }
+
     public static RaidDungeonProfile snapshot(Entity gate,int expectedRank){
         if(gate==null||gate.isRemoved()||!(gate.level() instanceof ServerLevel level)
                 ||!level.getServer().isSameThread())return null;

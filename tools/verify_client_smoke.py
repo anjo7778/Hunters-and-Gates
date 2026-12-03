@@ -12,6 +12,7 @@ from uuid import UUID
 from compatibility import scrub
 from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_menu
 from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
+from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
@@ -35,6 +36,8 @@ REQUIRED |= {"society_art_original", "society_art_active", "epicfight_art_origin
 REQUIRED.add("fx_color_reference")
 REQUIRED |= COLOSSUS_MENU_PAGES.keys()
 REQUIRED |= set(SANS_EYE_CAPTURES)
+if "sans_osteoforge" in GALLERY:
+    REQUIRED |= set(OSTEOFORGE_CAPTURES)
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -586,6 +589,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
     verify_colossus_menu(result)
     verify_sans_eye(result)
+    if "sans_osteoforge" in GALLERY:
+        verify_osteoforge(result)
     return result
 
 

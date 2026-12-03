@@ -27,7 +27,8 @@ public final class OsteoforgeHeldVisual {
         var sources=actor.level().getEntitiesOfClass(OsteoforgeManifestation.class,actor.getBoundingBox().inflate(6),
                 e->!e.isRemoved()&&e.presentsHeld(req));
         if(sources.size()!=1)return false;
-        var palette=SansAppearance.decode(sources.getFirst().heldVisualFrame().getString("palette"));
+        var source=sources.getFirst();
+        var palette=SansAppearance.decode(source.heldVisualFrame().getString("palette"));
         if(palette.isEmpty())return false;
         // Preserve the original item's display-space rotation, hand mirror, scale
         // and offset. Epic Fight's ordinary patched hand path supplies its real
@@ -37,9 +38,23 @@ public final class OsteoforgeHeldVisual {
         pose.pushPose();
         try{
             model.getTransforms().getTransform(context).apply(left,pose);
-            OsteoforgeRenderer.drawHeld(pose,buffers,req.form().ordinal(),palette.get());
+            var transition=source.visualFrame();
+            double time=actor.level().getGameTime()-transition.getLong("start");
+            boolean morph=transition.getString("phase").equals("morph")
+                    &&transition.hasUUID("owner_uuid")&&transition.getUUID("owner_uuid").equals(req.owner())
+                    &&transition.getLong("generation")==req.generation()
+                    &&transition.getInt("from")==req.form().ordinal()
+                    &&transition.getInt("to")==req.form().next().ordinal()
+                    &&transition.getInt("duration")==OsteoforgeSkillRules.MORPH
+                    &&time>=0&&time<OsteoforgeSkillRules.MORPH;
+            if(morph){
+                OsteoforgeRenderer.drawHeldMorph(pose,buffers,req.form().ordinal(),req.form().next().ordinal(),palette.get(),time);
+                FamilyRenderAudit.drawn(OsteoforgeSkillRules.ID,"sans","osteoforge_morph");
+            }else{
+                OsteoforgeRenderer.drawHeld(pose,buffers,req.form().ordinal(),palette.get());
+                FamilyRenderAudit.drawn(OsteoforgeSkillRules.ID,"sans","osteoforge_held_"+req.form().name().toLowerCase(java.util.Locale.ROOT));
+            }
         }finally{pose.popPose();}
-        FamilyRenderAudit.drawn(OsteoforgeSkillRules.ID,"sans","osteoforge_held_"+req.form().name().toLowerCase(java.util.Locale.ROOT));
         return true;
     }
     private static boolean heldContext(ItemDisplayContext context){

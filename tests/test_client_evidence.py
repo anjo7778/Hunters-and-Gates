@@ -321,6 +321,21 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name].update(metadata)
         self.result["checks"].extend(eye["checks"])
         self.result["world_frames"] = max(self.result["world_frames"], eye["world_frames"])
+        # Synthetic verifier fixture only, never a runtime acceptance receipt.
+        if "sans_osteoforge" in client.GALLERY:
+            forms=("SPEAR","STAFF","ECLIPSE","SPEAR")
+            items={"SPEAR":"wom:agony","STAFF":"wom:netherite_staff","ECLIPSE":"wom:moonless"}
+            for i,name in enumerate(client.OSTEOFORGE_CAPTURES):
+                data=png_fixture(45+i)
+                (self.evidence/(name+".png")).write_bytes(data)
+                generation=i//2+1;form=forms[generation-1]
+                phase={"owner":"11111111-1111-1111-1111-111111111111","source":"22222222-2222-2222-2222-222222222222",
+                       "generation":generation,"form":form,"native_item":items[form],"phase":"morph" if i%2 else "held"}
+                if i%2:phase["to"]=forms[generation]
+                self.result["screenshots"][name]={"filename":name+".png","width":640,"height":360,"sampled_colors":120,
+                    "sha256":hashlib.sha256(data).hexdigest(),"world_frame":100+i,"source_ability":"sans_osteoforge","family_phase":phase}
+            self.result["family_render_audit"]["sans_osteoforge"]+=["sans:osteoforge_summon","sans:osteoforge_held_spear",
+                "sans:osteoforge_held_staff","sans:osteoforge_held_eclipse","sans:osteoforge_morph"]
         self.save()
 
     def save(self):

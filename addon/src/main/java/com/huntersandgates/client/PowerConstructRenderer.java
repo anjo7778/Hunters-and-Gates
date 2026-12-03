@@ -43,6 +43,7 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
                 pose.translate(0,-6.5/16*y,0);pose.scale(x,y,z);
             }
             sans.render(entity,yaw,partialTick,pose,buffers,15728880);
+            com.huntersandgates.families.sans.client.SansRemoteCuesClient.observeSubmittedHead(entity);
             pose.popPose();
             if(entity.kind()==PowerConstructEntity.BLASTER){
                 // The original alignment and server-clipped ray are unchanged.
@@ -55,6 +56,7 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
                     var geometry=WorldPowerEffects.sansBeam(pose,buffers,Vec3.ZERO,
                             entity.visualDirection().scale(entity.beamLength()),observer,.27*entity.blasterWidth(),
                             palette,quality,packedLight);
+                    com.huntersandgates.families.sans.client.SansRemoteCuesClient.observeSubmittedFirstRay(entity,geometry.total());
                     if(entity.beamLength()>256&&geometry.total()>0)FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"long_beam_geometry");
                     for(var ray:entity.visualCorridorRays())WorldPowerEffects.sansBeam(pose,buffers,ray.start().subtract(entity.muzzlePosition()),
                             ray.end().subtract(entity.muzzlePosition()),observer,.27*entity.blasterWidth(),palette,quality,packedLight);

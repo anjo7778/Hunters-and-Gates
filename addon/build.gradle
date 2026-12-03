@@ -32,6 +32,12 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+// Optional local diagnosis reuses selected real gallery scenarios. Its receipt
+// is deliberately not a complete client acceptance result.
+def clientSmokeGallery = providers.gradleProperty('clientSmokeGallery').orNull
+if (clientSmokeGallery != null && clientSmokeGallery.trim().isEmpty()) {
+    throw new GradleException('clientSmokeGallery requires one or more exact gallery ability IDs.')
+}
 // Optional experimental shader jars are client-test-only, not localRuntime.
 def shaderSmokeMode = providers.gradleProperty('shaderSmokeMode').getOrElse('baseline')
 if (!(shaderSmokeMode in ['baseline','iris-off','complementary','photon'])) {
@@ -59,7 +65,10 @@ if (shaderTestRuntime && (shaderTestArtifacts.size() != shaderRoles.size()
 }
 def shaderTestMods = shaderTestArtifacts.findAll { it.role in ['iris','sodium'] }
 def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find { it.role == activeShaderRole }
-def smokeDirectory = !shaderTestRuntime ? 'client-test-world' :
+if (clientSmokeGallery != null && shaderTestRuntime) {
+    throw new GradleException('Focused gallery diagnosis uses the baseline renderer profile only.')
+}
+def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
@@ -145,6 +154,7 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
             gameDirectory = layout.buildDirectory.dir(smokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
+            if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
             if (selectedShader != null) {

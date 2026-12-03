@@ -2,7 +2,9 @@
 
 Sans uses the pack's native awakening, learned skills, mana, cooldowns and skill
 slots. The expanded source contains 69 ability entries: the existing 47 entries
-and 22 additions. Several upgrades are selectable profiles or passive effects,
+and 22 additions. **This catalogue count includes four new Authority/God skills
+that remain unavailable in the pinned native runtime.** The stage section below
+names them. Several other upgrades are selectable profiles or passive effects,
 so they do not require additional hotbar slots.
 
 The installed version is the one selected by `pack.lock.json`. A development
@@ -12,17 +14,25 @@ After the release is activated, close Minecraft and Prism, open Test Studio
 
 ## Start playing
 
-Use `/huntersans menu` to open the Sans control panel. Its Loadout, Blasters,
-Automation, Colossus, Appearance and Progression pages show server-observed
+After awakening as a Sans owner, use `/huntersans menu` to open the Sans control
+panel. Its Loadout, Blasters, Automation, Colossus, Appearance and Progression
+pages show server-observed
 state and use the existing native controls. Loadout shows the actual next-cast
 mana quote, cooldown, equipped slots and lock reason. The optional **Open Sans
 Control Panel** keybinding starts unassigned in Minecraft Controls.
 
-1. Complete the native SLR Hunter Rank Evaluator assessment. Confirm that your
-   character owns Sans with `/hunterpowers status`.
+1. Complete the native SLR Hunter Rank Evaluator assessment. The world assigns
+   your extra family according to its availability and awakening rules; the
+   assessment does not guarantee Sans. Confirm your family with
+   `/hunterpowers status`.
 2. Open **Controls → Solo Leveling Keybinds**. Bind **Toggle Combat Mode**, your
    skill buttons, and **Skill Page 1 / 2**. Epic Fight battle mode is separate.
-3. Equip learned abilities in the 16 native slots. For example:
+3. Eligible abilities are learned automatically within 20 player ticks
+   (normally one second), including after meeting a new unlock requirement.
+   A newly learned ability fills the first empty native slot when one is
+   available, without replacing an existing choice. In **Loadout**, select an
+   ability, choose a slot and press **Equip**. Slots 1–8 are page 1; slots 9–16
+   are page 2. The equivalent commands are:
 
    ```text
    /hunterpowers equip 1 bone_barrage
@@ -39,8 +49,34 @@ Control Panel** keybinding starts unassigned in Minecraft Controls.
 
 The starter Bone Barrage, Hunter Shortcut and Gaster Blaster remain awakening
 abilities. Existing learned abilities and their original gates are preserved.
-World-owner test assignment is separate from ordinary progression and does not
-grant levels, mastery, certificates or a native job.
+Native skill slots do not require the separate System-window unlock. There is
+no additional Learn button or skill-purchase command for these addon abilities.
+For intentional world-owner testing, `/hunterpowers assign @s sans` changes
+the family after awakening, subject to the world's availability and ownership
+rules. It does not grant levels, mastery, certificates or a native job.
+
+## Learning and ordinary mastery
+
+Native level and Sans mastery are separate requirements. The panel shows your
+current level and mastery; `/hunterjudgment status` also reports ordinary
+mastery and the later branch certificates. Ordinary stages advance in order
+through these [authored combat milestones](../addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json):
+
+| Stage earned | Required useful actions | Minimum distinct targets / encounters |
+|---|---|---|
+| Intermediate | 3 Bone Barrage hits | 2 / 1 |
+| Advanced | 4 Hunter Shortcuts of at least two blocks while an eligible hostile is nearby | 3 / 2 |
+| Expert | 6 Gaster Blaster hits while eligible hostiles threaten the encounter | 3 / 3 |
+| Master | 8 Gaster Blaster hits, each following a useful outcome from a different owned Sans technique within four seconds | 4 / 4 |
+| Ordinary Transcendent | 12 Blaster Wall hits from its coordinated formation | 5 / 5 |
+
+Only confirmed useful outcomes count. Each milestone credits a given target
+once per encounter, with minimum intervals of 4, 5, 7, 9 and 12 seconds
+respectively between credited outcomes. The encounter record starts a new
+encounter after more than 30 seconds without a useful family outcome. Misses,
+temporary summons and repeated hits on the same target in one encounter do not
+replace the distinct-target and encounter requirements. The later new
+Transcendent qualification adds certificates and a trial to ordinary mastery.
 
 ## What is available at each stage
 
@@ -49,20 +85,24 @@ Spatial Pursuit, Spatial Exchange, Phantom Step, Orange Bones, Soul Drain,
 Soul Levitation, Soul Marionette, Bone Fortress, Soul Overdrive, Spatial Prison,
 Dimensional Shortcut and Battle Trance. Each has its own learned-skill,
 mastery and native-level requirements. Dimensional Shortcut additionally needs
-the native travel permission and a discovered native anchor.
+an existing native **Shadow Monarch** job, its Shadow Exchange permission and
+an already-discovered native anchor. Soul Warden does not grant this permission.
 
 The new Transcendent qualification adds Causality Lock, Gaster Constellation
-and the Legion profile. It requires ordinary Transcendent mastery, six branch
-certificates and the separate Judgment Hall Transcendence trial. Selecting the
-Soul Warden job is not required to keep ordinary Sans skills or earn this
-qualification.
+and the Legion profile. It requires the effective level-100 threshold,
+ordinary Transcendent mastery, six branch certificates and the separate
+Judgment Hall Transcendence trial. Selecting the Soul Warden job is not required
+to keep ordinary Sans skills or earn this qualification.
 
 The pinned SLR runtime does not expose the verified native Authority/God
 qualification hooks required by the new design. **Absolute Dominion, Final
-Judgment, Infinite Corridor, Gaster Armageddon, the Judgment blaster variant,
-Condemn and the new Authority profile therefore remain explicitly locked.**
-The existing legacy `sans_authority` cast retains its original native gate;
-owning it does not grant these separate qualifications.
+Judgment, Infinite Corridor and Gaster Armageddon are the four locked roots
+within the 69-entry catalogue.** The Judgment blaster variant, Condemn command
+and new Authority profile are also locked; they are not extra roots. Level,
+ordinary mastery, a saved preference or completing the available trials cannot
+unlock the missing native qualification. The existing legacy `sans_authority`
+cast retains its original native System and level-100 gate; owning it does not
+grant these separate qualifications.
 
 Low world level caps can make preserved certificate prerequisites unreachable.
 The trial status and world settings report the actual unmet prerequisite.
@@ -104,6 +144,9 @@ damage onto each skull.
 Select a profile, then cast its original learned ability from your normal slot.
 Profile selection itself does not create a source or pay its native entry cost.
 The original finite version remains the default.
+These profile toggles and the **Release refinements** button are on the panel's
+**Colossus** page; the **Colossus management** button opens the separate native
+Colossus controls.
 
 | Profile command | Original skill | Sustained behavior |
 |---|---|---|
@@ -144,6 +187,19 @@ qualification, source, resource or cooldown. The shared reserve accepts 0–90
 percent and defaults to 20 percent. Automatic Colossus spending respects both
 this reserve and its separate local reserve, using the higher requirement.
 
+## Osteoforge controls
+
+Once `sans_osteoforge` is learned, cast it from Loadout or a native skill slot.
+Under **Controls → Hunters & Gates: Osteoforge**, bind **Cycle Bone Arsenal
+form** and **Dismiss Bone Arsenal**; both start unassigned. Cycle moves through
+the actual native Agony, WoM Staff and Moonless forms when the current native
+action allows a safe switch. The current Staff provider is WoM Staff;
+JinGuBang is unavailable. Use the weapon's ordinary native combat controls.
+
+Dismiss safely to return your displaced equipment. If recovery is still owed
+after the source has ended, make an inventory slot empty and use
+`/hunterosteoforge recover`. The recovery command does not summon a weapon.
+
 ## Soul, movement and stance controls
 
 | Action | Control |
@@ -180,5 +236,7 @@ For paid channels, release an incompatible active stance or wait until the
 native action finishes. A failed admission does not create a free effect.
 
 The design identity record is [Sans ability mapping](SANS_ABILITY_MAPPING.md).
-The detailed weapon and trial guides are [Osteoforge](SANS_OSTEOFORGE.md) and
-[Judgment Hall](SANS_JUDGMENT_HALL_RUNTIME.md).
+Current detailed guides cover [progression, Judgment Hall and native travel](SANS_PROGRESSION_RUNTIME.md)
+and [sustained profiles](SANS_SUSTAINED_REFINEMENTS.md). The older Osteoforge and
+Judgment foundation documents are historical implementation checkpoints, not
+the current player entry flow.

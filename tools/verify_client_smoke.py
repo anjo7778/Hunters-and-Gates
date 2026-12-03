@@ -13,6 +13,7 @@ from compatibility import scrub
 from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_menu
 from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
 from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
+from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
 from family_evidence import NATIVE_ADMISSION_DENIALS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,8 @@ REQUIRED |= COLOSSUS_MENU_PAGES.keys()
 REQUIRED |= set(SANS_EYE_CAPTURES)
 if "sans_osteoforge" in GALLERY:
     REQUIRED |= set(OSTEOFORGE_CAPTURES)
+if "sans_gaster_constellation" in GALLERY:
+    REQUIRED |= set(SANS_REMOTE_CAPTURES)
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -310,10 +313,14 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         raise ValueError("Shader toggle requires an active pinned shader mode.")
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
+    if result.get("verification_scope", "full") != "full":
+        raise ValueError("Focused gallery evidence cannot establish complete rendered client acceptance.")
     if result.get("schema") != 1 or result.get("status") != "passed" or result.get("source_commit") != expected:
         raise ValueError("Rendered client did not pass for the current source commit.")
     if result.get("catalog_sha256")!=CATALOG_SHA:
         raise ValueError("Rendered client tested different kit definitions.")
+    if "sans_gaster_constellation" in GALLERY:
+        verify_sans_remote_cues(result)
     verify_family_probes(CATALOG,result)
     denied=verify_native_qualification_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)

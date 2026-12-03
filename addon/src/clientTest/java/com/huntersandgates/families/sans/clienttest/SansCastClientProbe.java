@@ -22,6 +22,9 @@ public final class SansCastClientProbe implements FamilyClientProbe {
     public static void planEyeAcceptance(Host host){SansEyeClientProbe.plan(host);}
     public String familyId(){return "sans";}
     public boolean supports(PowerCatalog.Ability ability){return SKILLS.contains(ability.id())||ColossusSkillRules.ID.equals(ability.id())||OsteoforgeSkillRules.ID.equals(ability.id())||techniques.supports(ability)||refinements.supports(ability);}
+    @Override public boolean runAfterOriginalGameplay(PowerCatalog.Ability ability){
+        return refinements.supports(ability)&&refinements.runAfterOriginalGameplay(ability);
+    }
     @Override public void beforeCast(Host host,PowerCatalog.Ability ability){
         if(refinements.supports(ability)){refinements.beforeCast(host,ability);return;}
         if(techniques.supports(ability)){techniques.beforeCast(host,ability);return;}

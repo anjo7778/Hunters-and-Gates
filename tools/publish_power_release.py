@@ -26,6 +26,27 @@ SLS_MIXIN_DEFINITION = {"required": False, "minVersion": "0.8",
                         "compatibilityLevel": "JAVA_21",
                         "client": ["client.SlsSkillIconsMixin"],
                         "injectors": {"defaultRequire": 0}}
+LOST_CITIES_MIXIN_CONFIG = "huntersgates.lostcities.mixins.json"
+LOST_CITIES_MIXIN_DEFINITION = {
+    "required": True, "minVersion": "0.8",
+    "package": "com.huntersandgates.worldgen.lostcities.mixin",
+    "plugin": "com.huntersandgates.worldgen.lostcities.mixin.LostCitiesMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": ["CityFactorMixin", "StructureAvoidanceMixin", "DisabledPlannedBridgeMixin",
+               "ChunkMapCityGenerationMixin", "ServerChunkCacheCityGenerationMixin",
+               "GenerationChunkHolderCityGenerationMixin", "CityConstructionVolumeMixin",
+               "CityPlacedFeatureMixin", "CityFeatureWriteProtectionMixin", "LostCitiesConfigAccessor",
+               "LostCitiesServerStoppingMixin", "MinecraftServerCityCleanupMixin"],
+    "injectors": {"defaultRequire": 1},
+}
+REVIEWED_MIXIN_DECLARATIONS = {
+    "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
+    "huntersgates.society.mixins.json": {
+        "config": "huntersgates.society.mixins.json", "requiredMods": ["hunter_society"]},
+    "huntersgates.client.mixins.json": {"config": "huntersgates.client.mixins.json"},
+    LOST_CITIES_MIXIN_CONFIG: {"config": LOST_CITIES_MIXIN_CONFIG},
+    SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
+}
 RECEIPT = "release.json"
 MAX_JAR = 20 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
@@ -65,6 +86,20 @@ def publish_context(version: str, source_sha: str, environment: dict[str, str]) 
     release_ref(version, environment.get("GITHUB_REF", ""))
 
 
+def mixin_configuration(jar: zipfile.ZipFile, name: str) -> dict:
+    info = jar.getinfo(name)
+    if not 0 < info.file_size <= 4096:
+        raise ReleaseError("Unexpected addon mixin configuration size.")
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ReleaseError("Duplicate addon mixin configuration key.")
+            result[key] = value
+        return result
+    return json.loads(jar.read(info).decode("utf-8"), object_pairs_hook=unique_object)
+
+
 def inspect_jar(data: bytes, version: str) -> None:
     """Allow only our production classes, metadata and namespaced resources."""
     if not 0 < len(data) <= MAX_JAR:
@@ -98,12 +133,13 @@ def inspect_jar(data: bytes, version: str) -> None:
             if "com/huntersandgates/huntersgates.class" not in seen:
                 raise ReleaseError("Production addon entrypoint is missing.")
             metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))
-            # Preserve the platform's reviewed phase, society and settings
-            # mixins alongside the strictly pinned optional SLS icon adapter.
+            # Match the platform's exact reviewed declarations, including the
+            # optional Society dependency gate and the Lost Cities adapter.
+            # Unknown fields or conditional dependencies are not interchangeable.
             mixins = metadata.get("mixins", [])
-            owned={"huntersgates.mixins.json","huntersgates.society.mixins.json","huntersgates.client.mixins.json"}
             if (not isinstance(mixins,list) or any(not isinstance(entry,dict)
-                    or set(entry)!={"config"} or entry["config"] not in owned|{SLS_MIXIN_CONFIG}
+                    or not isinstance(entry.get("config"),str)
+                    or entry != REVIEWED_MIXIN_DECLARATIONS.get(entry["config"])
                     for entry in mixins) or len({entry["config"] for entry in mixins})!=len(mixins)):
                 raise ReleaseError("Unexpected or duplicate addon mixin declaration.")
             sls_mixins=[entry for entry in mixins if entry["config"]==SLS_MIXIN_CONFIG]
@@ -113,20 +149,26 @@ def inspect_jar(data: bytes, version: str) -> None:
                 if (not config_present or not class_present
                         or sls_mixins != [{"config": SLS_MIXIN_CONFIG}]):
                     raise ReleaseError("Addon mixin configuration, class and metadata must agree.")
-                info = jar.getinfo(SLS_MIXIN_CONFIG)
-                if not 0 < info.file_size <= 4096:
-                    raise ReleaseError("Unexpected client mixin configuration size.")
-                def unique_object(pairs):
-                    result = {}
-                    for key, value in pairs:
-                        if key in result:
-                            raise ReleaseError("Duplicate client mixin configuration key.")
-                        result[key] = value
-                    return result
-                config = json.loads(jar.read(info).decode("utf-8"), object_pairs_hook=unique_object)
+                config = mixin_configuration(jar, SLS_MIXIN_CONFIG)
                 if (config != SLS_MIXIN_DEFINITION or config.get("required") is not False
                         or type(config["injectors"]["defaultRequire"]) is not int):
                     raise ReleaseError("Unexpected client mixin configuration.")
+            lost_mixins = [entry for entry in mixins if entry["config"] == LOST_CITIES_MIXIN_CONFIG]
+            lost_classes = [LOST_CITIES_MIXIN_DEFINITION["plugin"]] + [
+                LOST_CITIES_MIXIN_DEFINITION["package"] + "." + name
+                for name in LOST_CITIES_MIXIN_DEFINITION["mixins"]]
+            lost_paths = [name.replace(".", "/") + ".class" for name in lost_classes]
+            archive_paths = set(jar.namelist())
+            if (lost_mixins or LOST_CITIES_MIXIN_CONFIG.lower() in seen
+                    or any(name.lower() in seen for name in lost_paths)):
+                if (lost_mixins != [{"config": LOST_CITIES_MIXIN_CONFIG}]
+                        or LOST_CITIES_MIXIN_CONFIG.lower() not in seen
+                        or any(name not in archive_paths for name in lost_paths)):
+                    raise ReleaseError("Lost Cities mixin configuration, owned classes and metadata must agree.")
+                config = mixin_configuration(jar, LOST_CITIES_MIXIN_CONFIG)
+                if (config != LOST_CITIES_MIXIN_DEFINITION or config.get("required") is not True
+                        or type(config["injectors"]["defaultRequire"]) is not int):
+                    raise ReleaseError("Unexpected Lost Cities mixin configuration.")
     except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])

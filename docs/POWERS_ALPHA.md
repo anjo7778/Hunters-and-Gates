@@ -103,6 +103,34 @@ gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
 disposable `addon/build/client-test-world/`; no launcher profile or personal world
 is used. Production excludes both test mods and all third-party mod classes.
 
+For a local regression diagnosis, `-PclientSmokeGallery` accepts exact,
+comma-separated gallery ability IDs. Empty, unknown, duplicate and legacy
+standalone selectors are rejected. For example, from `addon/`, this selects all
+six Sans refinement roots plus Constellation's remote-view and management-menu
+probes:
+
+```sh
+./gradlew --no-daemon -PfullPackRuntime=true \
+  -PclientSmokeGallery=sans_bone_armor,sans_blaster_shield,sans_orbital_blasters,sans_autonomous_bone_manipulation,sans_absolute_judgment,sans_authority,sans_gaster_constellation \
+  runClientSmoke
+```
+
+The selected scenarios retain their ordinary native creation/settings setup,
+awakening, survival payment, qualification, real input, gameplay and framebuffer
+assertions. Shield completes its original hostile-arrow interception and firing
+frame before its separate Guardian profile is tested. Constellation includes
+the real eight-chunk view setting, remote warning/firing frames at 110 and 180
+blocks, and the 69-entry menu. This local mode skips unrelated gallery, movement,
+performance, resource-pack and reconnect stages. It uses the baseline renderer
+and the separate disposable `addon/build/client-gallery-test-world/` directory;
+its `client-evidence/result.json` and PNGs are local diagnostic evidence.
+
+A successful selection reports `status: focused_passed`,
+`verification_scope: focused_gallery` and the exact `gallery_selection`.
+`verify_client_smoke.py` rejects these receipts as full acceptance, including if
+their status is changed to `passed`. Complete CI and release verification still
+use the unfiltered `runClientSmoke` command and full verifier.
+
 The native family matrix exercises every player skill, every NPC starter and
 each NPC Authority denial. Safety checks cover actual damage, recovery, control,
 save/AI cleanup, projectile reflection, phase expiry, summon rewards and native

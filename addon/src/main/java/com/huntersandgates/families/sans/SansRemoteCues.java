@@ -29,6 +29,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * Callers retain their original lease, payment, target and native damage checks. */
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class SansRemoteCues {
+    private static final boolean AUDIT=Boolean.getBoolean("huntersgates.clientSmoke");
     public static final int MAX_NODES=64,MAX_SOURCES=64,MAX_VIEWER_NODES=1024,REFRESH=4,EXPIRES=8;
     public static final double AUDIENCE_RANGE=64;
     public record Ray(Vec3 start,Vec3 end) {
@@ -91,6 +92,7 @@ public final class SansRemoteCues {
     private record Reservation(long last,int nodes) {}
     private static final class Source {
         long published=Long.MIN_VALUE/2;Snapshot frame;
+        int auditedControllerAge=-1;
         final Map<UUID,Map<Key,Seen>> audience=new HashMap<>();
         final Deque<Snapshot> history=new ArrayDeque<>();
         final Map<UUID,Deque<Long>> deliveries=new HashMap<>();
@@ -127,6 +129,7 @@ public final class SansRemoteCues {
         if(now-state.published<REFRESH)return;
         var frame=new Snapshot(source.getId(),source.getUUID(),owner,level.dimension().location(),now,ability,palette.encode(),nodes);
         state.published=now;state.frame=frame;
+        if(AUDIT)state.auditedControllerAge=source instanceof LeasedFamilyController controller?controller.controllerAge():-1;
         state.history.addLast(frame);state.history.removeIf(old->now-old.tick>=EXPIRES);
         for(var player:level.players()){
             if(player.connection==null||!player.connection.hasChannel(Snapshot.TYPE.id())||!near(player.getEyePosition(),nodes))continue;
@@ -155,6 +158,14 @@ public final class SansRemoteCues {
             for(var ray:node.continuations)if(distanceSquared(eye,ray.start,ray.end)<=AUDIENCE_RANGE*AUDIENCE_RANGE)return true;
         }
         return false;
+    }
+    /** Read-only disposable-client evidence for the exact frame already
+     * published by this server source; never creates a packet or admission. */
+    public record AuditFrame(Snapshot snapshot,int controllerAge) {}
+    public static Optional<AuditFrame> auditFrame(Entity source){
+        if(!AUDIT||source==null||!(source.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return Optional.empty();
+        var state=SOURCES.get(source);
+        return state==null||state.frame==null||state.auditedControllerAge<0?Optional.empty():Optional.of(new AuditFrame(state.frame,state.auditedControllerAge));
     }
     private static double distanceSquared(Vec3 p,Vec3 start,Vec3 end){
         Vec3 delta=end.subtract(start);double length=delta.lengthSqr();

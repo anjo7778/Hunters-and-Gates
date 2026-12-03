@@ -191,6 +191,64 @@ class ReleaseTests(unittest.TestCase):
         name = "huntersgates.society.mixins.json"
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
         release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
+
+    def test_current_native_mixin_metadata_passes_strict_archive_gate(self):
+        resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        metadata = (resources / "META-INF/neoforge.mods.toml").read_text().replace("${version}", VERSION)
+        files = {path.name: path.read_bytes() for path in resources.glob("*.mixins.json")}
+        files[release.SLS_MIXIN_CLASS] = CLASS
+        config = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
+        for name in [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]:
+            files[name.replace(".", "/") + ".class"] = CLASS
+        release.inspect_jar(make_jar(files, metadata), VERSION)
+
+    def test_native_mixin_metadata_rejects_unreviewed_conditions_fields_and_duplicates(self):
+        declarations = (
+            'config="unexpected.mixins.json"',
+            'config="huntersgates.society.mixins.json"',
+            'config="huntersgates.society.mixins.json"\nrequiredMods=["unexpected"]',
+            'config="huntersgates.society.mixins.json"\nrequiredMods=["hunter_society","unexpected"]',
+            'config="huntersgates.society.mixins.json"\nrequiredMods="hunter_society"',
+            'config="huntersgates.lostcities.mixins.json"\nrequiredMods=["lostcities"]',
+            'config="huntersgates.mixins.json"\npriority=1000',
+            'config="huntersgates.lostcities.mixins.json"\n[[mixins]]\nconfig="huntersgates.lostcities.mixins.json"',
+        )
+        for declaration in declarations:
+            with self.subTest(declaration=declaration), self.assertRaisesRegex(
+                    release.ReleaseError, "Unexpected or duplicate addon mixin declaration"):
+                release.inspect_jar(make_jar(metadata=METADATA+'\n[[mixins]]\n'+declaration+'\n'), VERSION)
+
+    def test_lost_cities_config_requires_exact_owned_plugin_classes_and_json(self):
+        resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        name = release.LOST_CITIES_MIXIN_CONFIG
+        config = json.loads((resources / name).read_text())
+        metadata = METADATA+'\n[[mixins]]\nconfig="'+name+'"\n'
+        classes = [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]
+        files = {item.replace(".", "/") + ".class": CLASS for item in classes}
+        files[name] = json.dumps(config)
+        release.inspect_jar(make_jar(files, metadata), VERSION)
+        for bad in (dict(config, plugin="unexpected.Plugin"),
+                    dict(config, mixins=config["mixins"]+["UnreviewedMixin"]),
+                    dict(config, client=["UnreviewedClientMixin"]),
+                    dict(config, required=False), dict(config, required=1),
+                    dict(config, injectors={"defaultRequire": True})):
+            with self.subTest(config=bad), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(dict(files, **{name: json.dumps(bad)}), metadata), VERSION)
+        for missing in (name, *[item.replace(".", "/") + ".class" for item in classes]):
+            incomplete = {key: value for key, value in files.items() if key != missing}
+            with self.subTest(missing=missing), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(incomplete, metadata), VERSION)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(files, METADATA), VERSION)
+        plugin_path = config["plugin"].replace(".", "/") + ".class"
+        wrong_case = dict(files)
+        wrong_case[plugin_path.lower()] = wrong_case.pop(plugin_path)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(wrong_case, metadata), VERSION)
+        duplicate = json.dumps(config).replace('"required": true', '"required": false, "required": true')
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(dict(files, **{name: duplicate}), metadata), VERSION)
+
     def test_archive_accepts_only_the_reviewed_animal_notice(self):
         name="META-INF/licenses/Quaternius-Animated-Animals-CC0.txt"
         notice=Path(__file__).resolve().parents[1]/"asset-library/licenses/Quaternius-Animated-Animals-CC0.txt"

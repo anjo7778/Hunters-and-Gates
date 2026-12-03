@@ -32,6 +32,7 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
  * No current-room witness, branch certificate, native job or finished trial is seeded. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class JudgmentRoomReachabilityGameTests {
+    private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
     @GameTest(template="formation_arena",batch="judgment_reach_bones",setupTicks=4,timeoutTicks=1800)
     public static void firstTrialBonesCompletesOnlyAfterThreePaidRootsAndEightRealDefeats(GameTestHelper h){new Room(h,0).start();}
     @GameTest(template="formation_arena",batch="judgment_reach_arsenal",setupTicks=4,timeoutTicks=1000)
@@ -66,6 +67,8 @@ public final class JudgmentRoomReachabilityGameTests {
         long started,castAt=-1000,attackAt=-1000;boolean closed,observed;double mana;
         int boneCast,bossRoot;boolean colossusCommanded;long woundedAt=-1000;
         String lastReport="before admission";
+        String lastDamage="none";boolean damageWatching,readinessReported;
+        final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> damageObserver=this::observeDamage;
         final Set<Integer> phases=new HashSet<>();
         Room(GameTestHelper h,int checkpoint){this(h,checkpoint,false);}
         Room(GameTestHelper h,int checkpoint,boolean advanced){this.h=h;this.checkpoint=checkpoint;this.advanced=advanced;
@@ -74,6 +77,7 @@ public final class JudgmentRoomReachabilityGameTests {
         int room(){return advanced?new int[]{0,6,4,3,7,8,5}[checkpoint]:checkpoint;}
         void start(){guard(()->{
             var p=f.player;var state=f.state();state.Player=!advanced;state.Level=state.prevLevel=advanced?100:40;
+            if(room()==8){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre.class,damageObserver);damageWatching=true;}
             if(!advanced){state.jobtimer=JobChangeQuestManager.STATE_SELECTION;state.jobadvpoint=JobChangeQuestManager.requiredPoints(p);}
             state.Strength=100;state.Intelligence=100;
             var ground=h.absolutePos(new BlockPos(8,1,8));h.getLevel().setBlockAndUpdate(ground,Blocks.STONE.defaultBlockState());
@@ -103,10 +107,18 @@ public final class JudgmentRoomReachabilityGameTests {
             if(room()==1||advanced&&(room()==3||room()==7)){patch.toEpicFightMode(false);patch.getSkill(SkillSlots.GUARD).setSkill(EpicFightSkills.GUARD.get());patch.setStamina(patch.getMaxStamina());}
             String entered=JudgmentHallTestAccess.enter(p,trial);
             h.assertTrue(p.level().dimension().equals(JudgmentHall.DIMENSION),"Actual qualified room admission: "+entered);
+            // This objective fixture already controls opponent movement below.
+            // Stage the unarmored Vitality room immediately: one guardian chunk
+            // can start native AI while another is still awaiting its first tick.
+            // Waiting for every chunk must not introduce an uncontrolled duel
+            // before the deliberately measured real hostile wounds and heals.
+            if(room()==8)stageOpponents(session().enemies().values());
             f.acknowledgeNativeTeleports();
             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
             started=p.level().getGameTime();
+            if(room()==8)LOGGER.info("JUDGMENT_VITALITY_NATIVE admission: health={}, maxHealth={}, position={}, fallDistance={}, velocity={}, readiness={}",
+                    p.getHealth(),p.getMaxHealth(),p.position(),p.fallDistance,p.getDeltaMovement(),readiness());
             h.onEachTick(()->{if(!closed)guard(this::tick);});
             int deadline=(advanced?new int[]{1800,1600,1400,1200,2400,2600,4000}:new int[]{1800,1000,3000,700,1000,1800})[checkpoint];
             h.runAfterDelay(deadline-10,()->{if(!closed){String report=JudgmentHallTestAccess.status(p);close();h.fail("Native room did not complete within its bounded fixture: "+report);}});
@@ -139,6 +151,8 @@ public final class JudgmentRoomReachabilityGameTests {
             }
             var s=session();h.assertTrue(s!=null&&p.level().dimension().equals(JudgmentHall.DIMENSION),"Room remained active: "+JudgmentHallTestAccess.status(p));
             var mobs=s.enemies().values().stream().filter(Mob::isAlive).toList();
+            if(room()==8)stageOpponents(mobs);
+            if(room()==8&&!readinessReported){readinessReported=true;LOGGER.info("JUDGMENT_VITALITY_NATIVE first callback: health={}, position={}, fallDistance={}, readiness={}",p.getHealth(),p.position(),p.fallDistance,readiness());}
             if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())||mobs.stream().anyMatch(m->m.tickCount==0))return;
             observed=true;p.doTick();p.setOnGround(true);
             for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}
@@ -191,6 +205,20 @@ public final class JudgmentRoomReachabilityGameTests {
             }
         }
         boolean stateSystem(){return NativeHunterAccess.isSystemPlayer(f.player);}
+        void stageOpponents(Collection<? extends Mob> mobs){for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}}
+        String readiness(){
+            var s=session();if(s==null)return "no session";
+            return "owner="+f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())+"; guardians="+
+                    s.enemies().values().stream().map(m->m.getId()+":ticks="+m.tickCount+",ticking="+f.player.serverLevel().isPositionEntityTicking(m.blockPosition())+",noAi="+m.isNoAi()+",pos="+m.position()).toList();
+        }
+        void observeDamage(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre event){
+            if(event.getEntity()!=f.player)return;
+            var p=f.player;var aggressor=event.getSource().getEntity();
+            lastDamage="source="+event.getSource().getMsgId()+", aggressor="+(aggressor==null?"none":aggressor.getName().getString())
+                    +", damage="+event.getNewDamage()+", before="+p.getHealth()+"/"+p.getMaxHealth()+", position="+p.position()
+                    +", fallDistance="+p.fallDistance+", observed="+observed+", readiness="+readiness();
+            LOGGER.info("JUDGMENT_VITALITY_NATIVE actual incoming damage: {}",lastDamage);
+        }
         int count(String prefix,int denominator){
             var matcher=java.util.regex.Pattern.compile(java.util.regex.Pattern.quote(prefix)+"(\\d+)/"+denominator).matcher(JudgmentHallTestAccess.status(f.player));
             return matcher.find()?Integer.parseInt(matcher.group(1)):0;
@@ -267,7 +295,11 @@ public final class JudgmentRoomReachabilityGameTests {
                 case 8 -> {
                     if(s.heals()<2&&now-woundedAt>=610&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","sans_soul_restoration")){
                         var aggressor=mobs.getFirst();p.invulnerableTime=0;float before=p.getHealth();
-                        p.hurt(p.damageSources().mobAttack(aggressor),Math.max(4,p.getMaxHealth()*.10f));
+                        float wound=Math.max(4,p.getMaxHealth()*.10f);
+                        LOGGER.info("JUDGMENT_VITALITY_NATIVE before hostile wound: health={}, maxHealth={}, nativeBaseHealth={}, level={}, wound={}, aggressor={}",
+                                before,p.getMaxHealth(),p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).getBaseValue(),f.state().Level,wound,aggressor.getName().getString());
+                        p.hurt(p.damageSources().mobAttack(aggressor),wound);
+                        LOGGER.info("JUDGMENT_VITALITY_NATIVE actual hostile wound: health={} -> {}, maxHealth={}, alive={}",before,p.getHealth(),p.getMaxHealth(),p.isAlive());
                         h.assertTrue(before-p.getHealth()>=p.getMaxHealth()*.05,"Only an actual hostile wound can fund the trial heal");
                         cast("sans_soul_restoration",null,false);woundedAt=now;
                     }
@@ -328,9 +360,9 @@ public final class JudgmentRoomReachabilityGameTests {
         }
         void guard(Runnable action){try{action.run();}catch(RuntimeException|Error failure){
             String status=JudgmentHallTestAccess.status(f.player),details="; last observed="+lastReport+"; health="+f.player.getHealth()
-                    +"; mana="+HunterMana.current(f.player)+"; native transfer pending="+f.player.isChangingDimension();
+                    +"; mana="+HunterMana.current(f.player)+"; native transfer pending="+f.player.isChangingDimension()+"; last damage="+lastDamage;
             close();h.fail(failure.getMessage()+"; last room="+status+details);
         }}
-        @Override public void close(){if(closed)return;closed=true;if(f.player.level().dimension().equals(JudgmentHall.DIMENSION))JudgmentHallTestAccess.leave(f.player,true);f.close();}
+        @Override public void close(){if(closed)return;closed=true;if(damageWatching){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(damageObserver);damageWatching=false;}if(f.player.level().dimension().equals(JudgmentHall.DIMENSION))JudgmentHallTestAccess.leave(f.player,true);f.close();}
     }
 }

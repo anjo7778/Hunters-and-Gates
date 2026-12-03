@@ -32,7 +32,18 @@ public final class SansRemoteCuesClient {
         Active(SansRemoteCues.Snapshot packet,long received){update(packet,received);}
         void update(SansRemoteCues.Snapshot value,long tick){packet=value;received=tick;appearance=SansAppearance.decode(value.appearance()).orElse(SansAppearance.CLASSIC);}
     }
-    public record Draw(long tick,int heads,int warningSegments,int beamQuads,boolean nativeSourcePresent,boolean nativeDistanceCulled,int chargingNodes,int firingNodes,float longestBeam) {}
+    public record NodeDraw(int slot,long born,int age,int charge,float length,int firstRayQuads,int warningSegments,boolean headDrawn) {}
+    public record Draw(long tick,int heads,int warningSegments,int beamQuads,boolean nativeSourcePresent,boolean nativeDistanceCulled,int chargingNodes,int firingNodes,float longestBeam,
+                       long frame,long packetTick,List<NodeDraw> nodes) {
+        public Draw {nodes=List.copyOf(nodes);}
+    }
+    // Scoped to one synchronous native proxy render call. Reset before that
+    // call and clear in finally, including early renderer returns.
+    private static PowerConstructEntity auditProxy;
+    private static boolean auditHead;
+    private static int auditFirstRayQuads;
+    public static void observeSubmittedHead(PowerConstructEntity entity){if(AUDIT&&entity==auditProxy)auditHead=true;}
+    public static void observeSubmittedFirstRay(PowerConstructEntity entity,int quads){if(AUDIT&&entity==auditProxy)auditFirstRayQuads+=Math.max(0,quads);}
     private static final Map<UUID,Active> ACTIVE=new LinkedHashMap<>();
     private static final Map<UUID,Draw> DRAWN=new LinkedHashMap<>();
     private static ClientLevel world;
@@ -72,9 +83,11 @@ public final class SansRemoteCuesClient {
             // culling before suppressing the presentation-only fallback.
             boolean ordinary=distanceVisible&&mc.getEntityRenderDispatcher().shouldRender(source,event.getFrustum(),camera.x,camera.y,camera.z);
             int heads=0,warnings=0,beams=0,charging=0,firing=0;float longest=0;
+            var nodeDraws=AUDIT?new ArrayList<NodeDraw>():null;
             while(active.proxies.size()<packet.nodes().size())active.proxies.add(new PowerConstructEntity(PowerEntities.CONSTRUCT.get(),world));
             for(int i=0;i<packet.nodes().size();i++){
                 var node=packet.nodes().get(i);var offset=node.origin().subtract(camera);
+                int warningBefore=warnings,firstRayQuads=0;boolean headDrawn=false;
                 long elapsed=Math.max(0,world.getGameTime()-active.received);
                 int visualAge=(int)Math.min(120000,node.age()+elapsed);
                 if(node.age()<node.charge())visualAge=Math.min(node.charge()-1,visualAge);
@@ -85,7 +98,10 @@ public final class SansRemoteCuesClient {
                     else proxy.presentFormationNode("sans",packet.ability(),node.origin(),node.direction(),node.length(),visualAge,node.charge(),active.appearance,Optional.of(packet.owner()));
                     proxy.presentBlasterProfile(node.profile(),node.width());
                     pose.pushPose();if(node.kind()==PowerConstructEntity.BONE&&node.age()<node.charge())pose.scale(.6f,.25f,.6f);
-                    mc.getEntityRenderDispatcher().getRenderer(proxy).render(proxy,proxy.getYRot(),partial,pose,buffers,LightTexture.FULL_BRIGHT);pose.popPose();
+                    if(AUDIT){auditProxy=proxy;auditHead=false;auditFirstRayQuads=0;}
+                    try{mc.getEntityRenderDispatcher().getRenderer(proxy).render(proxy,proxy.getYRot(),partial,pose,buffers,LightTexture.FULL_BRIGHT);}
+                    finally{if(AUDIT){headDrawn=auditHead;firstRayQuads=auditFirstRayQuads;auditProxy=null;auditHead=false;auditFirstRayQuads=0;}}
+                    pose.popPose();
                     heads++;
                     if(node.age()>0&&node.age()<node.charge())charging++;
                     if(node.length()>0){firing++;longest=Math.max(longest,node.length());}
@@ -101,11 +117,13 @@ public final class SansRemoteCuesClient {
                     for(var ray:node.continuations())warnings+=warning(pose,buffers,ray.start().subtract(node.origin()),ray.end().subtract(node.origin()),observer,node.width(),active.appearance);
                 }
                 pose.popPose();
+                if(AUDIT)nodeDraws.add(new NodeDraw(node.slot(),packet.tick()-node.age(),node.age(),node.charge(),node.length(),firstRayQuads,warnings-warningBefore,headDrawn));
             }
             if(heads>0)FamilyRenderAudit.drawn(packet.ability(),"sans","remote_cue_heads");
             if(warnings>0)FamilyRenderAudit.drawn(packet.ability(),"sans","remote_cue_warning");
             if(AUDIT){if(DRAWN.size()>=128&&!DRAWN.containsKey(packet.source()))DRAWN.remove(DRAWN.keySet().iterator().next());
-                DRAWN.put(packet.source(),new Draw(world.getGameTime(),heads,warnings,beams,present,present&&!distanceVisible,charging,firing,longest));}
+                DRAWN.put(packet.source(),new Draw(world.getGameTime(),heads,warnings,beams,present,present&&!distanceVisible,charging,firing,longest,
+                        FamilyRenderAudit.frame(),packet.tick(),nodeDraws));}
         }
     }
     private static int warning(com.mojang.blaze3d.vertex.PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,

@@ -69,9 +69,14 @@ Studio checks its size, SHA-256 and sole NeoForge mod identity/version before
 caching or installation. It performs those identity checks again on cache hits.
 Release assets remain available independently of Actions artifact retention.
 
-The production archive validator permits the explicitly reviewed optional
-client-only SLS icon Mixin configuration, with matching class and metadata.
-It does not permit arbitrary Mixin files, external plugins or donor classes.
+The publication JAR inspector accepts the exact reviewed NeoForge Mixin
+declarations for the common and client adapters, conditional Society adapter
+(`requiredMods = ["hunter_society"]`), Lost Cities adapter and optional client-only
+SLS icons. The Lost Cities and SLS configurations must match their approved
+definitions, owned classes and metadata. Unknown configurations, extra metadata
+fields, duplicate declarations, changed dependency conditions and donor classes
+remain rejected. Studio's separate archive validation checks the
+sole mod identity and version; these declarations do not change its validator.
 The installed pack continues to use the existing schema-2 JAR delivery.
 
 The addon and its dependencies share one ownership record and update transaction.

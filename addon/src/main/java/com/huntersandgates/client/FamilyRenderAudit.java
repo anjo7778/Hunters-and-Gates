@@ -9,6 +9,7 @@ public final class FamilyRenderAudit {
     private static final Set<String> FRAME=new HashSet<>();
     private static final Map<String,Set<String>> FRAME_PARTS=new HashMap<>();
     private static final Map<String,Set<String>> FRAME_STAGES=new HashMap<>();
+    private static long frame;
     private FamilyRenderAudit() {}
     public static void drawn(String source,String family,String component){
         if(!ENABLED||source.isBlank()||DRAWN.size()>=2048)return;
@@ -16,7 +17,8 @@ public final class FamilyRenderAudit {
         FRAME_PARTS.computeIfAbsent(source,k->new HashSet<>()).add(component);
         FRAME_STAGES.computeIfAbsent(source,k->new HashSet<>()).add(family+":"+component);
     }
-    public static void beginFrame(){FRAME.clear();FRAME_PARTS.clear();FRAME_STAGES.clear();}
+    public static void beginFrame(){frame++;FRAME.clear();FRAME_PARTS.clear();FRAME_STAGES.clear();}
+    public static long frame(){return frame;}
     public static boolean inFrame(String ability){return FRAME.contains(ability);}
     public static boolean inFrame(String ability,String component){return FRAME_PARTS.getOrDefault(ability,Set.of()).contains(component);}
     public static boolean inFrame(String ability,String family,String component){return FRAME_STAGES.getOrDefault(ability,Set.of()).contains(family+":"+component);}

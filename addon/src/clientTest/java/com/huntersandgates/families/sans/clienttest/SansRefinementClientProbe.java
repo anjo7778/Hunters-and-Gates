@@ -25,6 +25,11 @@ final class SansRefinementClientProbe implements FamilyClientProbe {
     private final Map<String,Fixture> fixtures=new HashMap<>();
     public String familyId(){return "sans";}
     public boolean supports(PowerCatalog.Ability ability){return SansSustainedProfiles.forRoot(ability.id())!=Mode.NONE;}
+    public boolean runAfterOriginalGameplay(PowerCatalog.Ability ability){
+        // The finite Shield fires only after the gallery's real hostile arrow.
+        // Observe that original source before replacing it with paid Guardian.
+        return SansSustainedProfiles.forRoot(ability.id())==Mode.GUARDIAN;
+    }
     public void beforeCast(Host host,PowerCatalog.Ability ability){
         var f=new Fixture(ability);fixtures.put(ability.id(),f);
         host.serverAction("preserve the original finite gallery profile "+ability.id(),p->{

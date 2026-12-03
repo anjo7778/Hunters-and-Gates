@@ -1,13 +1,25 @@
 from pathlib import Path
 from copy import deepcopy
+import json
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from verify_client_smoke import verify_family_probes,formation_steps,verify_native_qualification_denials,verify_qualification_fixtures
+from verify_client_smoke import verify,verify_family_probes,formation_steps,verify_native_qualification_denials,verify_qualification_fixtures
 
 
 class FamilyClientProbeTests(unittest.TestCase):
+    def test_focused_gallery_cannot_substitute_for_complete_client_acceptance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            evidence=Path(directory)
+            for status in ('focused_passed','passed'):
+                receipt={'schema':1,'status':status,'source_commit':'current',
+                         'verification_scope':'focused_gallery','gallery_selection':['sans_blaster_shield']}
+                (evidence/'result.json').write_text(json.dumps(receipt),encoding='utf-8')
+                with self.subTest(status=status),self.assertRaisesRegex(ValueError,'Focused gallery evidence'):
+                    verify(evidence,expected='current')
+
     def test_new_family_extensions_require_independently_discovered_client_assertions(self):
         catalog={'abilities':[{'id':'water_contract_probe','operators':[{'type':'extension'}]}]}
         verify_family_probes(catalog,{'family_probe_checks':{'water_contract_probe':['actual nine-node production renderer observed']}})

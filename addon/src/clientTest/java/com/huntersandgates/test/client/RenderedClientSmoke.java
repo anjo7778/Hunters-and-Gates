@@ -150,6 +150,7 @@ public final class RenderedClientSmoke {
     private static final double GALLERY_PROJECTILE_DISTANCE = 16;
     private static final int MAX_CAPTURE_DIAGNOSTICS = 1024;
     private static final int MAX_CAPTURE_DIAGNOSTIC_FRAMES = 20_000;
+    private static final Set<String> LEGACY_GALLERY=Set.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release");
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
@@ -160,6 +161,7 @@ public final class RenderedClientSmoke {
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Map<String,Integer> societyFrameEvidence=new LinkedHashMap<>();
     private final Queue<Step> steps = new ArrayDeque<>();
+    private final Set<String> focusedGallery=focusedGallerySelection();
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final List<Consumer<RenderLevelStageEvent>> familyFrameObservers=new ArrayList<>();
@@ -437,6 +439,12 @@ public final class RenderedClientSmoke {
         action("retain client identity", () -> {playerId = mc.player.getUUID();creating=false;mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");});
         waitTicks("settle native startup and tutorial before short-lived casts",160);
         settingsPlan();
+        if(!focusedGallery.isEmpty()){
+            planNativeAwakening();
+            planFamilyGallery();
+            action("clean focused-gallery singleplayer shutdown",this::disconnectTestWorld);
+            return;
+        }
         countryPlan();
         action("audit actual native key mappings", () -> Phase2AppearanceProbe.auditControls(mc));
         controlReviewPlan();
@@ -554,31 +562,7 @@ public final class RenderedClientSmoke {
         renderBudgetPlan();
         serverAction("restore original armor and held equipment",Phase2AppearanceProbe::restore);
         action("restore account skin and initial camera", () -> Phase2AppearanceProbe.reset(mc));
-        serverAction("unawakened command rejects assignment", p -> {
-            check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
-            check(!NativeHunterAccess.isSystemPlayer(p), "Fresh survival fixture must not own the System");
-            try {
-                int result = p.server.getCommands().getDispatcher().execute("hunterpowers assign @s sans", p.createCommandSourceStack().withPermission(2));
-                check(result == 0 && PowerProfiles.family(p).isEmpty(), "Assignment must require native awakening");
-            } catch (Exception error) { throw new IllegalStateException(error); }
-            prepareArena(p);
-            check(HunterClassRegistry.assign(p, HunterClassRegistry.FIGHTER), "Test-only native class setup failed");
-            // This disposable awakened fixture has a coherent evaluated E rank
-            // before later real Association registration packets are exercised.
-            vars(p).HunterRank = 1; vars(p).prevRank = 1; vars(p).rankingnum = 1;
-            vars(p).ranking = net.solocraft.util.HunterEvaluationRules.rankName(1);
-            vars(p).Intelligence = 100;
-            vars(p).Player = false;
-            vars(p).PskillPage = 1;
-            vars(p).combatmode = false;
-            acquireSelectedUniqueStart(p);
-            refill(p);
-            manaBefore = HunterMana.current(p);
-        });
-        waitFor("native skills synchronize before System unlock", () -> clientVars() != null
-                && !clientVars().Player && !clientVars().combatmode
-                && NativeHunterAccess.hasLearned(mc.player, ability("bone_barrage"))
-                && ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player, 1)));
+        planNativeAwakening();
         action("request actual appearance editor through client command",
                 () -> mc.player.connection.sendCommand("hunterappearance edit"));
         waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof PowerAppearanceScreen);
@@ -1399,6 +1383,49 @@ public final class RenderedClientSmoke {
         action("clean singleplayer shutdown", this::disconnectTestWorld);
     }
 
+    private static Set<String> focusedGallerySelection(){
+        String requested=System.getProperty("huntersgates.clientSmokeGallery");
+        if(requested==null)return Set.of();
+        var selected=new java.util.LinkedHashSet<String>();
+        for(String part:requested.split(",",-1)){
+            String id=part.trim();
+            if(id.isEmpty()||!PowerCatalog.get().abilities().containsKey(id)||LEGACY_GALLERY.contains(id))
+                throw new IllegalArgumentException("Focused gallery requires exact nonlegacy ability IDs; invalid selector: "+id);
+            if(!selected.add(id))throw new IllegalArgumentException("Duplicate focused gallery ability: "+id);
+        }
+        return java.util.Collections.unmodifiableSet(selected);
+    }
+
+    /** The same actual awakening, native class and paid survival fixture serves
+     * the complete plan and optional focused gallery diagnosis. */
+    private void planNativeAwakening(){
+        serverAction("unawakened command rejects assignment", p -> {
+            check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
+            check(!NativeHunterAccess.isSystemPlayer(p), "Fresh survival fixture must not own the System");
+            try {
+                int result = p.server.getCommands().getDispatcher().execute("hunterpowers assign @s sans", p.createCommandSourceStack().withPermission(2));
+                check(result == 0 && PowerProfiles.family(p).isEmpty(), "Assignment must require native awakening");
+            } catch (Exception error) { throw new IllegalStateException(error); }
+            prepareArena(p);
+            check(HunterClassRegistry.assign(p, HunterClassRegistry.FIGHTER), "Test-only native class setup failed");
+            // This disposable awakened fixture has a coherent evaluated E rank
+            // before later real Association registration packets are exercised.
+            vars(p).HunterRank = 1; vars(p).prevRank = 1; vars(p).rankingnum = 1;
+            vars(p).ranking = net.solocraft.util.HunterEvaluationRules.rankName(1);
+            vars(p).Intelligence = 100;
+            vars(p).Player = false;
+            vars(p).PskillPage = 1;
+            vars(p).combatmode = false;
+            acquireSelectedUniqueStart(p);
+            refill(p);
+            manaBefore = HunterMana.current(p);
+        });
+        waitFor("native skills synchronize before System unlock", () -> clientVars() != null
+                && !clientVars().Player && !clientVars().combatmode
+                && NativeHunterAccess.hasLearned(mc.player, ability("bone_barrage"))
+                && ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player, 1)));
+    }
+
     private void planFormationPerformance(){
         action("begin warm-cache formation performance",()->mc.options.framerateLimit().set(120));
         for(String id:FormationPerformanceProbe.CASES.keySet()){
@@ -1408,9 +1435,8 @@ public final class RenderedClientSmoke {
         action("restore smoke frame cap after performance",()->mc.options.framerateLimit().set(30));
     }
     private void planFamilyGallery(){
-        Set<String> legacy=Set.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release");
         for(var skill:PowerCatalog.get().abilities().values()){
-            if(legacy.contains(skill.id()))continue;
+            if(LEGACY_GALLERY.contains(skill.id())||!focusedGallery.isEmpty()&&!focusedGallery.contains(skill.id()))continue;
             String id=skill.id();
             boolean projectile=skill.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.PROJECTILE);
             boolean projectionFormation=id.equals("weapon_projection_authority");
@@ -1420,6 +1446,7 @@ public final class RenderedClientSmoke {
                 planNativeQualificationDenied(skill);continue;
             }
             var familyProbe=com.huntersandgates.test.client.extensions.FamilyClientProbes.find(skill);
+            boolean deferredProbe=familyProbe.map(probe->probe.runAfterOriginalGameplay(skill)).orElse(false);
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION)&&familyProbe.isEmpty())
                 throw new IllegalStateException("Family EXTENSION requires a client acceptance probe: "+id);
             action("gallery clear family frame observers "+id,()->familyFrameObservers.clear());
@@ -1533,7 +1560,7 @@ public final class RenderedClientSmoke {
                 galleryCasts.add(id);return true;
             });
             action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});
-            familyProbe.ifPresent(probe->probe.plan(familyProbeHost(skill),skill));
+            if(!deferredProbe)familyProbe.ifPresent(probe->probe.plan(familyProbeHost(skill),skill));
             waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
             if(projectile)serverAwait("gallery real projectile damages target "+id,p->{
                 check(galleryProjectileTarget!=null&&galleryProjectileTarget.getUUID().equals(targetId),"Actual projectile target replaced before damage proof: "+id);
@@ -1544,7 +1571,7 @@ public final class RenderedClientSmoke {
                 evidence.put("target_health_after",health);galleryGameplay.put(id,evidence);
                 if(health>=galleryTargetHealth)return false;evidence.put("target_damaged",true);return true;
             });
-            if(familyProbe.isPresent())action("family probe assertions observed "+id,()->check(
+            if(familyProbe.isPresent()&&!deferredProbe)action("family probe assertions observed "+id,()->check(
                     !familyProbeChecks.getOrDefault(id,Set.of()).isEmpty(),"Family client probe supplied no actual assertions: "+id));
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD)){
                 action("gallery active field arm "+id,()->{beginCapture("active_"+id,-1);captureSource=id;});
@@ -1594,6 +1621,11 @@ public final class RenderedClientSmoke {
                 waitTicks("phase lease expires after native movement",65);
                 serverAction("phase restores native collision and gravity",p->{check(!p.noPhysics&&!p.isNoGravity()&&!PowerOperations.phasing(p)&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Phase leaked collision, gravity or game mode");for(int x=-1;x<=1;x++)for(int y=81;y<=83;y++)p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,2),Blocks.AIR.defaultBlockState());});
                 waitFor("phase client collision restores",()->mc.player!=null&&!mc.player.noPhysics&&!mc.player.isNoGravity());
+            }
+            if(deferredProbe){
+                familyProbe.orElseThrow().plan(familyProbeHost(skill),skill);
+                action("family probe assertions observed "+id,()->check(
+                        !familyProbeChecks.getOrDefault(id,Set.of()).isEmpty(),"Family client probe supplied no actual assertions: "+id));
             }
         }
         serverAction("restore native test progression after Authority gallery",p->{
@@ -3008,8 +3040,9 @@ public final class RenderedClientSmoke {
                 current = steps.poll();
                 if (current == null) {
                     finished = true;
-                    report("passed", null);
-                    LOG.info("HUNTERS_GATES_CLIENT_SMOKE_PASSED: {} checks, {} screenshots", passed.size(), screenshots.size());
+                    report(focusedGallery.isEmpty()?"passed":"focused_passed", null);
+                    if(focusedGallery.isEmpty())LOG.info("HUNTERS_GATES_CLIENT_SMOKE_PASSED: {} checks, {} screenshots", passed.size(), screenshots.size());
+                    else LOG.info("HUNTERS_GATES_CLIENT_GALLERY_PASSED: selected={}, {} checks, {} screenshots; complete client acceptance not run", focusedGallery, passed.size(), screenshots.size());
                     mc.stop();
                     return;
                 }
@@ -4002,11 +4035,15 @@ public final class RenderedClientSmoke {
             Map<String, Object> evidence = new LinkedHashMap<>();
             evidence.put("schema", 1);
             evidence.put("status", status);
+            evidence.put("verification_scope",focusedGallery.isEmpty()?"full":"focused_gallery");
+            evidence.put("gallery_selection",focusedGallery.stream().sorted().toList());
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection");
-            evidence.put("fixture", "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect; the final native window fixture also restores its test-only System flag");
+            evidence.put("fixture", focusedGallery.isEmpty()
+                    ? "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect; the final native window fixture also restores its test-only System flag"
+                    : "isolated flat survival world; exact selected gallery only, with the ordinary test-only native class and earned-state qualification fixtures; no complete client, reconnect or progression-playthrough acceptance claimed");
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("rendered_frames",renderedFrames);
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");

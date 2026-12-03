@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "derived_independent_strict_cli_verification",
+  "exit_code": 0,
+  "source": "f9182fa891d68eddec50366dff4e50169483ae5e",
+  "tool": "tools/verify_modern_ferry.py",
+  "arguments": {
+    "expected-source": "f9182fa891d68eddec50366dff4e50169483ae5e",
+    "expected-seed": 70,
+    "countries": 8,
+    "country-size": 4096,
+    "regionals": 3,
+    "require-clock-pause": true
+  },
+  "output": {
+    "ferry_journeys": 2,
+    "seed": 70,
+    "source": "f9182fa891d68eddec50366dff4e50169483ae5e"
+  },
+  "original_inputs": 10,
+  "original_result_sha256": "700dcf578b2685e37ec3636d9a909bfc4351d2607de52266ac4c1206d142a363",
+  "archive_sha256": "8304bdae03eb2556ac4901141182d3eb4c9dede9c61382015e100b5e9957590f",
+  "clock_and_ticket_inputs": "Embedded unchanged within original result.json; all nine screenshot byte hashes are validated by the CLI."
+}

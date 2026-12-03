@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "derived_failed_run_review",
+  "status": "failed",
+  "source_commit": "f9182fa891d68eddec50366dff4e50169483ae5e",
+  "source_tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+  "equal_tree_pr_head": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "run_id": 47162755180,
+  "job_id": 144454493498,
+  "artifact": {
+    "id": 15754408638,
+    "bytes": 70038034,
+    "sha256": "155324700a6debfa13753604d4bae969cf923073ffce75841aa8b307da58a63c",
+    "original_zip_hash_verified": true,
+    "members": 446
+  },
+  "checks_completed": 3483,
+  "captures": 398,
+  "current_step": "actual inside sanctuary rejoin restores owner checkpoint without simulation",
+  "error": "java.lang.IllegalStateException: Timed out: actual inside sanctuary rejoin restores owner checkpoint without simulation; screen=none",
+  "observations": [
+    "Original inside-disconnect and logout target cleanup receipts are true.",
+    "Native login log identifies new entity1877 at saved inside position1046.5,64,1038.5.",
+    "insideRejoined only returns false before its strict owner checks when the current player is outside Sanctuary; final original frame shows the overworld arena.",
+    "Original data cannot distinguish unauthorized owner/return state, an unavailable or wrong physical signature, and unsafe out-of-plot recovery."
+  ],
+  "hypothesis": "Production signatureMatches conflates an unloaded signature chunk with a loaded wrong marker. Immediate exit at the first periodic poll could eject a valid rejoining owner; actual cause remains unproved pending read-only observation.",
+  "acceptance": false,
+  "originals": [
+    {
+      "path": "result.json",
+      "bytes": 1079722,
+      "blob": "bf6b4263dcb25d6335bd64a50aaec1efcf46834e",
+      "sha256": "0e42e825ad06d998edd744d2d00640eebfb7fc839e10a5789393fcced4772b73"
+    },
+    {
+      "path": "failure-frame.png",
+      "bytes": 130670,
+      "blob": "2a54f436a5a88858a24187baf15a6d46a6df58f0",
+      "sha256": "de64dea41d718410010fac318a11214d9ece78cde5f17196d3dde436da4d47c1"
+    }
+  ]
+}

@@ -298,7 +298,9 @@ def release_body(record: dict) -> str:
             "Their separate artifacts retain native identities, actual save/reopen records and original framebuffer captures. "
             "Physical combat input and visual polish remain separate playtests.\n\n"
             f"[Phase 4 player guide](https://github.com/{REPOSITORY}/blob/{record['source_sha']}/docs/PHASE4_PLAYER_GUIDE.md) "
-            f"and [current acceptance and activation record](https://github.com/{REPOSITORY}/blob/main/docs/PHASE4_ACCEPTANCE.md). "
+            f"and [Phase 6 source acceptance record](https://github.com/{REPOSITORY}/blob/{record['source_sha']}/docs/PHASE6_NATIVE_COMPLETION_STATUS.md). "
+            f"The [current Phase 6 acceptance and activation record](https://github.com/{REPOSITORY}/blob/main/docs/PHASE6_NATIVE_COMPLETION_STATUS.md) "
+            "tracks the separately verified released-pack activation. "
             "Managed installation uses the separately accepted pack manifest and lock on main.\n\n"
             "Licensed visual asset notices are included in META-INF/licenses; the repository asset library records provenance.\n\n"
             "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads.")

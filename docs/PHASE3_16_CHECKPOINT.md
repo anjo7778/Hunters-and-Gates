@@ -2821,6 +2821,31 @@ justify it.
   The new exact source needs native compilation and execution. No
   main merge or Test Studio activation.
 
+## Checkpoint 77: physical squad evacuation muster
+
+- Count actual native assigned helper identities against their current physical
+  roster and reviewed loaded bodies. Missing assignments, unverified bodies,
+  out-of-scope entities and malformed evidence do not count as gathered.
+  Separate native-reported dead rows from verified living observations.
+  Report gathered (within the existing seven-block follow radius), separated,
+  unaccounted, critical and engaged counts in the current owner's raid
+  reconnaissance and verified generated return-trail reports. A gathered
+  squad is not proof of safe terrain, a usable portal, or completed extraction.
+- Local casualty rescue now requires the complete assigned roster, not merely
+  the available physical rows. No new movement loop, native health or fatigue
+  mutation, teleports, participant registration, exit permission or outcomes.
+- Actual Java 21 standalone execution passed 40,173 checks, including 10,000
+  randomized bounded rosters, shuffled input, missing/duplicate/foreign
+  identities and finite health/distance thresholds. The exact tested Java
+  source blob 286ef31b24b637b0b1c5397f29873394db259091 matches the committed
+  blob. Added JUnit regression coverage and controlled native roster/read-only
+  assertions. The new JUnit and native integration assertions have not yet
+  executed against this committed source.
+- Expanded lifecycle audit 47047909610 and checkpoint 75 server validation
+  47044679060 were queued at initial inspection. Autonomous NPC instance
+  creation, portal interaction, remote rescue and authoritative outcomes
+  remain incomplete. No main merge or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

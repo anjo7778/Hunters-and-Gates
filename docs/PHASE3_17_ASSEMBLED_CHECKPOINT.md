@@ -43,3 +43,5 @@ No new full CI run is requested by this checkpoint. It is a review-only integrat
 - Added read-only bounded route-closure ownership and blocking-vehicle registration/incident diagnostics plus a unit regression on this review checkpoint. No change to route admission, incident closure, traffic movement, native vehicle ownership, or acceptance deadlines. Compile and tests on this new source remain pending. No restart of existing CI.
 - Phase 3.16 checkpoint 63 still documents guarded original-world activation. No starting-era guard is removed or assumed ready.
 
+
+- [Native reconstruction 47005621162](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47005621162), exact source `0ad1ea9828bce737e4e134e7ea55de8d7dbd223b`: 1/1 selected required GameTest and both release-history gate regressions passed. Original result artifact 15676990083, ZIP SHA-256 `6ba6b3dee22dd0f290f9a3f571c6ef9b43cf48b78cd439096f2256b248d72765`. All three focused public dispatcher scenarios now have exact-source native passes; this does not accept generated-world repair/evacuation/memorials or the assembled source.

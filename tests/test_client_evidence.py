@@ -36,7 +36,10 @@ class ClientEvidenceTests(unittest.TestCase):
                 "response_scene_isolated": True, "owner_recall_packet": True,
                 "withdrawal_held_for_debrief": True, "withdrawn_hunters": 2,
                 "picker_positive_native_projection": True, "picker_review_dismissed": True,
-                "scheduler_owned_incident": True, "native_debrief_released": True},
+                "scheduler_owned_incident": True, "native_debrief_released": True,
+                "picker_controlled_primary": True, "picker_background_restored": True,
+                "picker_initial_roster": 5, "picker_initial_power": 400, "picker_required_power": 5000,
+                "picker_native_candidate_count": 2},
             "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
                 "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
                 "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
@@ -439,7 +442,10 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_recall_evidence_requires_actual_owner_and_retained_debrief(self):
         good = deepcopy(self.result)
         for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0),
-                           ("scheduler_owned_incident", False), ("native_debrief_released", False)):
+                           ("scheduler_owned_incident", False), ("native_debrief_released", False),
+                           ("picker_controlled_primary", False), ("picker_background_restored", False),
+                           ("picker_initial_roster", 0), ("picker_initial_power", 5000),
+                           ("picker_required_power", 400), ("picker_native_candidate_count", 1)):
             self.result = deepcopy(good); self.result["monster_response"][key] = value; self.save()
             with self.assertRaisesRegex(ValueError, "emergency dispatch"):
                 client.verify(self.evidence, "abc123")

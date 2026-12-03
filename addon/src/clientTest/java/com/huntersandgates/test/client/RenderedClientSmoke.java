@@ -1623,6 +1623,9 @@ public final class RenderedClientSmoke {
             serverAwait("performance real frames and ticks "+id,FormationPerformanceProbe::poll);
         }
         action("restore smoke frame cap after performance",()->mc.options.framerateLimit().set(30));
+        serverAwait("benchmark restores ordinary server gravity and grounding",p->!p.isNoGravity()&&!p.noPhysics&&p.onGround());
+        waitFor("benchmark restores ordinary client gravity and grounding",()->mc.player!=null&&!mc.player.isNoGravity()
+                &&!mc.player.noPhysics&&mc.player.onGround());
     }
     private void planFamilyGallery(){
         for(var skill:PowerCatalog.get().abilities().values()){
@@ -2436,13 +2439,28 @@ public final class RenderedClientSmoke {
         });
     }
 
+    private Map<String,Object> academyPositionDiagnostic=Map.of();
+
     /** Observe position acknowledgement and native cinematics; never cancel the native cinematic owner. */
     private void waitForPersonalAcademyPosition(boolean returning) {
         int[] stable={-1,-1};
         waitFor(returning?"client observes settled return from academy":"client observes settled arrival at registered academy",()->{
             Vec3 destination=returning?NativePlayerAcademyClientProbe.returnPosition():NativePlayerAcademyClientProbe.position();
+            var cinematic=nativeCinematicState();
             boolean arrived=mc.player!=null&&mc.level!=null&&destination!=null&&mc.player.isAlive()&&mc.screen==null
-                    &&mc.player.position().distanceToSqr(destination)<=.25&&mc.player.onGround()&&nativeCinematicState().clear();
+                    &&mc.player.position().distanceToSqr(destination)<=.25&&mc.player.onGround()&&cinematic.clear();
+            var diagnostic=new LinkedHashMap<String,Object>();
+            diagnostic.put("returning",returning);diagnostic.put("arrived",arrived);diagnostic.put("tick",tick);
+            diagnostic.put("cinematic_active",cinematic.active());diagnostic.put("cinematics_queued",cinematic.queued());
+            diagnostic.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
+            if(destination!=null)diagnostic.put("destination",List.of(destination.x,destination.y,destination.z));
+            if(mc.player!=null){
+                diagnostic.put("position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));
+                diagnostic.put("on_ground",mc.player.onGround());diagnostic.put("no_gravity",mc.player.isNoGravity());
+                diagnostic.put("no_physics",mc.player.noPhysics);diagnostic.put("alive",mc.player.isAlive());
+                if(destination!=null)diagnostic.put("distance_squared",mc.player.position().distanceToSqr(destination));
+            }
+            academyPositionDiagnostic=Map.copyOf(diagnostic);
             if(!arrived){stable[0]=stable[1]=-1;return false;}
             if(stable[0]<0){stable[0]=tick;stable[1]=worldFrames;}
             return tick-stable[0]>=10&&worldFrames-stable[1]>=4;
@@ -5192,6 +5210,7 @@ public final class RenderedClientSmoke {
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("player_academy",NativePlayerAcademyClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("academy_position_diagnostic",academyPositionDiagnostic);
             if (ModList.get().isLoaded("hunter_society")) evidence.put("guild_administration",NativeGuildAdministrationClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("tournaments", NativeTournamentClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("tournament_npc_enrollment",NativeTournamentEnrollmentClientProbe.evidence());

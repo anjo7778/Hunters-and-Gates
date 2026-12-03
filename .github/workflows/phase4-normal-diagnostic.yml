@@ -3,7 +3,7 @@ name: Phase 4 original aircraft natural-start diagnosis
 on:
   workflow_dispatch:
   push:
-    branches: ['diagnostic/phase4-natural-air-start-codex']
+    branches: ['diagnostic/phase4-air-sequence-codex']
 
 permissions:
   contents: read

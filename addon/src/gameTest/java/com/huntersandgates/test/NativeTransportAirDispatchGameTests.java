@@ -29,7 +29,7 @@ public final class NativeTransportAirDispatchGameTests {
         int[] ticks={0},maximumActive={0};Map<Long,Progress> progress=new HashMap<>();Map<Long,Integer> completed=new HashMap<>();
         long entryTick=fixture.level.getGameTime();
         long entryMillis=MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis();
-        helper.onEachTick(()->{
+        helper.startSequence().thenExecuteFor(64001,()->{
             if(fixture.closed)return;
             try {
                 ticks[0]++;

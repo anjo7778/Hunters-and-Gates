@@ -569,12 +569,22 @@ public final class NativeSocietyGateRightsGameTests {
                                 &&patient.getHealth()==woundedHealth
                                 &&bodies.subList(0,2).stream().noneMatch(h->h.isPassenger()||!h.getPassengers().isEmpty()),
                         "Native quiet follow permits one actual living casualty to ride the eligible assault carrier, without healing or using the bodyguards");
-                viewer.player.setPos(carrier.getX(),carrier.getY(),carrier.getZ()+1);
+                // Native follow stops inside seven blocks. A six-block arrival must
+                // release rather than leave a casualty mounted waiting for movement
+                // the native controller will not request.
+                viewer.player.setPos(carrier.getX()-6,carrier.getY(),carrier.getZ());
+                helper.assertTrue(carrier.distanceToSqr(viewer.player)>16&&carrier.distanceToSqr(viewer.player)<49,
+                        "The arrival fixture is outside the obsolete four-block dismount radius but inside native follow range");
                 squadTick.invoke(null,viewer.player,rescueTick+15);
                 helper.assertTrue(!patient.isPassenger()&&carrier.getPassengers().isEmpty()
                                 &&!patient.getPersistentData().contains(com.huntersandgates.society.raid.NativeRaidRescue.KEY)
                                 &&patient.getHealth()==woundedHealth,
-                        "A real carrier near the party leader releases the living casualty without changing health");
+                        "A real carrier in native stopping range releases the living casualty without changing health");
+                squadTick.invoke(null,viewer.player,rescueTick+20);
+                helper.assertTrue(!patient.isPassenger()&&carrier.getPassengers().isEmpty()
+                                &&!patient.getPersistentData().contains(com.huntersandgates.society.raid.NativeRaidRescue.KEY)
+                                &&patient.getHealth()==woundedHealth,
+                        "A stationary carrier inside native follow range cannot immediately remount the casualty");
             }finally{
                 for(var hostile:monsters)hostile.discard();
                 if(session.hasUUID("hs_active_gate"))finish(viewer.player,f.guilds);

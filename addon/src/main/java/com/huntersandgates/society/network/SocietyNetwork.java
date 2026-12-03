@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("11");
+        var registrar = event.registrar("12");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -125,6 +125,14 @@ public final class SocietyNetwork {
                 case 12 -> new ServiceContract(ServiceKind.values()[bounded(b.readUnsignedByte(),0,ServiceKind.values().length-1)],
                         ServiceStatus.values()[bounded(b.readUnsignedByte(),0,ServiceStatus.values().length-1)],
                         nonnegative(b.readVarLong()),nonnegative(b.readVarLong()));
+                case 13 -> {
+                    int country=bounded(b.readByte(),-1,63);boolean enrolled=b.readBoolean();
+                    int progress=bounded(b.readUnsignedByte(),0,5);long started=b.readLong();
+                    int count=bounded(b.readUnsignedByte(),0,3);
+                    var certificates=new ArrayList<AcademicCertificate>();
+                    for(int i=0;i<count;i++)certificates.add(new AcademicCertificate(bounded(b.readUnsignedByte(),0,63),nonnegative(b.readVarLong())));
+                    yield new PlayerAcademy(country,enrolled,progress,started,certificates);
+                }
                 default -> throw new DecoderException("Unknown society card");
             };
         } catch(IllegalArgumentException invalid){throw new DecoderException("Invalid society card",invalid);}
@@ -176,6 +184,11 @@ public final class SocietyNetwork {
                 b.writeVarLong(article.day());b.writeBoolean(article.anonymous());b.writeBoolean(article.verified());b.writeUtf(article.body(),256);
             }
             case IncidentOperationsView operations -> {b.writeByte(11);writeOperations(b,operations);}
+            case PlayerAcademy academy -> {
+                b.writeByte(13);b.writeByte(academy.country());b.writeBoolean(academy.enrolled());
+                b.writeByte(academy.progress());b.writeLong(academy.started());b.writeByte(academy.certificates().size());
+                for(var certificate:academy.certificates()){b.writeByte(certificate.country());b.writeVarLong(certificate.awarded());}
+            }
             case ServiceContract contract -> {
                 b.writeByte(12);b.writeByte(contract.kind().ordinal());b.writeByte(contract.status().ordinal());
                 b.writeVarLong(contract.endsCycle());b.writeVarLong(contract.unusedRetainer());

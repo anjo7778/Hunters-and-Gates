@@ -109,6 +109,7 @@ def inspect_jar(data: bytes, version: str) -> None:
                                  "huntersgates.transport.mixins.json",
                                  "huntersgates.aircraft.mixins.json",
                                  "huntersgates.modern.mixins.json",
+                                 "huntersgates.dungeons.mixins.json",
                                  "META-INF/licenses/Smartphone-Original.txt",
                                  "META-INF/licenses/Modern-Original.txt",
                                  "huntersgates.workshop.mixins.json", "META-INF/licenses/Immersion-Original.txt", "META-INF/licenses/Appearance-Original.txt"}:

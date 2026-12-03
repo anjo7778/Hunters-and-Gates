@@ -125,6 +125,7 @@ public final class MonsterGuardRuntime {
         var next=EliteTactics.choose(elite.trait(),campaign,guard.getHealth()/guard.getMaxHealth(),
             colony.stock(),colony.population());
         var personal=state.objectives().current(elite.id()).filter(p->!p.terminal()).orElse(null);
+        guard.personalRecovery(personal!=null&&personal.goal()==EliteObjectives.Goal.RECOVER);
         if(personal!=null)next=personal.goal()==EliteObjectives.Goal.RECOVER?EliteTactics.Posture.RECOVER:
             personal.status()==EliteObjectives.Status.ACTIVE?EliteTactics.Posture.PURSUE:EliteTactics.Posture.WATCH;
         guard.elitePosture(next);

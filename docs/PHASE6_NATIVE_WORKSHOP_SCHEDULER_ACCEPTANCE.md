@@ -95,10 +95,15 @@ batch-shell interpretation of its pipes and parentheses.
 duplicate or unexpected case, a non-Windows provider, missing lock proof, wrong
 Java version, changed tracked source, or incomplete native report. Its focused
 negative Python tests passed locally. The Linux provider, actual host-lock and
-separate-JVM cases now pass. The Windows-only case was skipped on this Linux
-host and still requires the actual Windows runner; adding the workflow is not
-a Windows pass. The abrupt-exit case covers a failed Society file checkpoint,
-not every independent machine/Society write boundary.
+separate-JVM cases now pass. The first actual Windows job at source `05738461`
+passed its native 50-case matrix and eight of nine checkpoint units, including
+the real Windows sharing-lock case. Its child-JVM restart case failed before
+the checkpoint operation because the child could not open the Unicode target.
+The test-only filename transport repair and preserved original failed artifact
+are documented in [PHASE6_WINDOWS_SAVE_RESTART.md](PHASE6_WINDOWS_SAVE_RESTART.md).
+The complete Windows qualification remains pending a new exact-source run.
+The abrupt-exit case covers a failed Society file checkpoint, not every
+independent machine/Society write boundary.
 
 ### Integrity failure exposed by the new tests
 
@@ -121,9 +126,14 @@ compatibility case passed with their assertions intact. The original failing XML
 three focused final XML reports, source and compiled-class SHA-256 identities,
 and build-log identity are retained in
 `evidence/phase6-atomic-save-strict-writer.json` and its referenced files.
-Native execution after this writer change is still required: the earlier
-scheduler XML identifies the preceding compiled save implementation and is not
-evidence for this later source.
+The subsequent fresh-world Linux v8 preflight also passed all 50 required native
+cases with process exit 0, including the autonomous scheduler in 11.446 seconds
+with this exact strict writer source. Its final XML, compiled manifest and log
+are retained with `evidence/phase6-native-preflight-v8.json`. The earlier six-case
+scheduler XML remains evidence for its preceding compiled implementation. The
+v8 receipt does not qualify later individual-objective or Phase 4 edits. The
+subsequent Windows result and remaining restart qualification are described
+above.
 
 ## Save behavior already implemented
 
@@ -138,12 +148,11 @@ evidence for this later source.
 
 ## Qualification that these tests do not establish
 
-- **Windows provider behavior:** the code uses portable Java APIs and denies a
-  failed atomic replacement. The local execution environment is Linux. It cannot
-  establish the actual Windows provider's supported atomic-replace semantics,
-  open-file locking behavior or save latency under the target pack installation.
-  A failed move is handled; universal Windows operation is not established by a
-  Linux success.
+- **Windows provider behavior:** the first actual Windows Server 2025/NTFS job
+  established its tested open-file sharing-lock denial and recovery, but its
+  separate-JVM checkpoint recovery did not execute successfully. The repair
+  still needs a new actual Windows run. One qualified host also does not
+  establish every Windows filesystem or target installation's save latency.
 - **Killed-process recovery:** a controlled older journal and a serialized reload
   exercise recovery logic, but are not a process termination and restart at every
   Society/chunk write boundary. Exact item identities, available versus held

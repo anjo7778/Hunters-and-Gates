@@ -143,7 +143,24 @@ run this separate test and verifier as mandatory steps. The existing controlled
 Curios activation/custody probe still reports `live_discovery=false`; it is
 independent evidence and is not relabeled as this acquisition proof.
 
-The authored test compiled in the combined v7 checkpoint. Genuine runtime
-results and their observed rare outcomes still need to be recorded against
-the candidate that executes this new named run. Authored assertions are not a
-completed native acquisition result.
+## Completed native acquisition checkpoint
+
+The v11 fresh-world run completed with exactly one required successful test
+and process exit 0. Its original boss began at 5,672.80 health. Forty-six
+actual attack attempts included the mandatory ordinary-netherite refusal;
+36 attempts produced positive native post-mitigation damage. The test observed
+one real death event, one real drops event, an original core `ItemEntity`
+joining the level, and actual pickup of that core. Both independent rare
+outcomes were `NONE`; each was persisted once and remained unavailable after
+the disk reload and negative retry controls. The sequence took 940 native
+ticks and explicitly loaded nine original boss-room chunks.
+
+Original XML, observation JSON, compressed inventory, four production
+SavedData files, log, selected source/class manifest and native-launch class
+manifest are retained under `docs/evidence/phase6-native-god-acquisition-v11/`.
+All 2,456 selected source/resource hashes were checked against compiled
+checkpoint `5dee938926b8cdad729f57f4684826698c27ea73`; all 2,273 selected
+compiled-class hashes agree with the independent native-launch snapshot.
+The result explicitly makes no claim that subsequent Phase 4 source edits
+were part of this v11 run. Final combined-source acceptance uses the mandatory
+fresh run and clean-source verifier in the normal workflows.

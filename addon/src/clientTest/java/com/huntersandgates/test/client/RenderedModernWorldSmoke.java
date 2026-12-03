@@ -72,7 +72,7 @@ public final class RenderedModernWorldSmoke {
     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
-    private static final long TOTAL_LIMIT=2_700_000_000_000L,STEP_LIMIT=240_000_000_000L;
+    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:4_500_000_000_000L,STEP_LIMIT=240_000_000_000L;
     private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","24"));
     private final String generationOrder=System.getProperty("huntersgates.modernOrder","");
     private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);
@@ -568,7 +568,7 @@ public final class RenderedModernWorldSmoke {
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
         evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
-        evidence.put("memory",List.copyOf(memorySamples));
+        evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));

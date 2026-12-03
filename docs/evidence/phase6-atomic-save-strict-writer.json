@@ -180,5 +180,15 @@
   "limits": [
     "The child process restarts after a failed Society file checkpoint, not every cross-file workshop transition.",
     "Atomic replacement and file force do not establish universal physical power-loss ordering across native Society and region files."
-  ]
+  ],
+  "followup_native_after_strict_writer": {
+    "file": "docs/evidence/phase6-native-preflight-v8.json",
+    "sha256": "4e23b5ca8ba7e08eea8622e4e9199ff2efa995403d55a0dfe1495a1b7cdddaad",
+    "tests": 50,
+    "failed": 0,
+    "skipped": 0,
+    "process_exit": 0,
+    "scheduler_seconds": 11.446,
+    "scope": "Fresh Linux full city/transport/Society preflight; writer source hash matches this receipt. This is the specific captured v8 compiled snapshot, not later objective/Phase4 edits or Windows acceptance."
+  }
 }

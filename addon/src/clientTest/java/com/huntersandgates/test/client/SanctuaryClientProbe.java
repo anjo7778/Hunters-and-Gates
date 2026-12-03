@@ -143,6 +143,10 @@ final class SanctuaryClientProbe {
         sceneFrames=Math.min(10_000,sceneFrames+1);
     }
     static boolean frameReady(){return sceneFrames>=3&&clientReady();}
+    static boolean vaultCaptureReady(String name){
+        return ("sanctuary_vault_deposit".equals(name)||"sanctuary_vault_rejoined".equals(name))
+            &&name.equals(scene)&&frameReady();
+    }
     static Map<String,Object> captureProof(String name){
         check(name.equals(scene)&&frameReady(),"Sanctuary screenshot lost its exact synchronized scene");
         var proof=new java.util.LinkedHashMap<String,Object>();
@@ -155,7 +159,10 @@ final class SanctuaryClientProbe {
             proof.put("entity_type",BuiltInRegistries.ENTITY_TYPE.getKey(find(targetId).getType()).toString());
         }
         if(name.startsWith("sanctuary_vault_")){
+            check(vaultCaptureReady(name),"Only the current exact native vault scene can admit a container capture");
             var mc=Minecraft.getInstance();var menu=(ChestMenu)mc.player.containerMenu;
+            proof.put("screen_class",mc.screen.getClass().getName());proof.put("menu_class",menu.getClass().getName());
+            proof.put("screen_menu_identity",((ContainerScreen)mc.screen).getMenu()==menu);
             proof.put("menu_type","minecraft:generic_9x6");proof.put("menu_id",menu.containerId);
             proof.put("vault_slots",PrivateSystemVault.EXPANDED_SLOTS);
             proof.put("stack_sha256",stackHash(menu.getSlot(0).getItem(),mc.level.registryAccess()));
@@ -208,7 +215,8 @@ final class SanctuaryClientProbe {
     }
     static boolean vaultMenuReady(boolean stored){
         var mc=Minecraft.getInstance();
-        if(mc.player==null||!(mc.screen instanceof ContainerScreen)||!(mc.player.containerMenu instanceof ChestMenu menu)
+        if(mc.player==null||!(mc.screen instanceof ContainerScreen screen)||!(mc.player.containerMenu instanceof ChestMenu menu)
+            ||screen.getMenu()!=menu||menu.getType()!=net.minecraft.world.inventory.MenuType.GENERIC_9x6
             ||menu.slots.size()!=PrivateSystemVault.EXPANDED_SLOTS+36)return false;
         return stored?ItemStack.matches(menu.getSlot(0).getItem(),vaultOriginal)
             :menu.getSlot(0).getItem().isEmpty()&&ItemStack.matches(mc.player.getInventory().getItem(vaultSourceSlot),vaultOriginal);

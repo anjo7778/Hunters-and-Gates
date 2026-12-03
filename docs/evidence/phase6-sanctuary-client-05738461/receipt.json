@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "scope": "Original failed hosted client sanctuary scene; narrow GUI capture admission repair is pending a new rendered run",
+  "status": "failed",
+  "release_acceptance": false,
+  "source_commit": "280e6a6cf4e02ccf4e4781347c8f43ba9a8efaf6",
+  "pull_request_head": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "run_id": 47067459752,
+  "job_id": 144118015358,
+  "artifact_id": 15700831320,
+  "artifact_sha256": "29b26b35abae58df88864ec056fe4c3c7d9c5726744c5c4e8c7129f63db8a200",
+  "checks": 2666,
+  "captures": 301,
+  "current_step": "sanctuary_vault_deposit native screen captured",
+  "error": "java.lang.IllegalStateException: Timed out: sanctuary_vault_deposit native screen captured; screen=net.minecraft.client.gui.screens.inventory.ContainerScreen",
+  "step_deadline_seconds": 120,
+  "sanctuary": {
+    "origin": [
+      0.5,
+      81.0,
+      0.5
+    ],
+    "vault_deposited_sha256": "2315e74c0ce89e3501c09ccf69bd09e20f56984f0dcda8cd8719ffceb2eb6c99",
+    "vault_deposit_inventory_count": 0,
+    "owner_checkpoint_verified": true,
+    "fixture": "Temporary native System/level eligibility and empty gear in disposable world; no natural unlock claim",
+    "vault_slots": 54,
+    "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+    "native_entry": true,
+    "vault_serial": "6565f457-b714-4bd5-88ec-07beb19a9cf2",
+    "vault_deposit_storage_count": 1,
+    "vault_fixture": "One explicitly provisioned worn, named and serialized native sword; no acquisition or reward claim",
+    "sanctuary_residence_captured": true,
+    "plot_index": 0,
+    "vault_item": "minecraft:iron_sword",
+    "vault_stack_sha256": "2315e74c0ce89e3501c09ccf69bd09e20f56984f0dcda8cd8719ffceb2eb6c99",
+    "vault_damage": 37,
+    "foreign_checkpoint_rejected": true,
+    "unlock_level": 200,
+    "vault_deposited": true
+  },
+  "capture_diagnostics": {
+    "sanctuary_residence": {
+      "construct_kind": -1,
+      "frames_considered": 4,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": true,
+      "first_rejection_counts": {
+        "WORLD_SETTLING": 3
+      },
+      "last_rejection": "WORLD_SETTLING",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    },
+    "sanctuary_vault_deposit": {
+      "construct_kind": -2,
+      "frames_considered": 3587,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": false,
+      "first_rejection_counts": {
+        "GUI_SCREEN": 3587
+      },
+      "last_rejection": "GUI_SCREEN",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    }
+  },
+  "original_capture_review": {
+    "file": "sanctuary_residence.png",
+    "sha256": "357ae08934d1a7df76eff1bbacaee55f8bfd9bcc2d755e63e490efe33cb05d32",
+    "reviewed": true,
+    "observation": "Actual native residence walls, glazed roof, floor, lighting and owner avatar are visible. Native HUD and a new-skill announcement cover part of the left side. No native vault framebuffer was captured because the GUI admission guard rejected every attempted frame."
+  },
+  "repair_executed": false,
+  "files": {
+    "diagnostic-latest.log.txt.gz": {
+      "bytes": 19371,
+      "sha256": "aa1953d6fec0d83c756e4001b94b6983237fef5a0b0957855faff9622438819b"
+    },
+    "result.json.gz": {
+      "bytes": 78045,
+      "sha256": "638237eee61f1697e6e7b7afd68e96eb003f9632a63f09a88ba5332cd5f29de7"
+    },
+    "sanctuary_residence.png": {
+      "bytes": 310725,
+      "sha256": "357ae08934d1a7df76eff1bbacaee55f8bfd9bcc2d755e63e490efe33cb05d32"
+    }
+  }
+}

@@ -30,7 +30,7 @@ public final class EliteObjectives {
         public Plan {
             Objects.requireNonNull(individual);Objects.requireNonNull(home);Objects.requireNonNull(goal);Objects.requireNonNull(status);
             if(sequence<1||started<0||observed<started||updated<observed||acceptedHits<0||acceptedHits>MAX_HITS
-                    ||lastHit < -1||lastHit>updated||(acceptedHits==0)!=(lastHit==-1)
+                    ||lastHit < -1||lastHit>updated||lastHit>=0&&lastHit<started||(acceptedHits==0)!=(lastHit==-1)
                     ||!Float.isFinite(initialHealth)||initialHealth<=0||initialHealth>1
                     ||!Float.isFinite(health)||health<=0||health>1
                     ||!Double.isFinite(initialDistanceSquared)||initialDistanceSquared<0||initialDistanceSquared>32*32
@@ -41,6 +41,8 @@ public final class EliteObjectives {
                 throw new IllegalArgumentException("Invalid observed individual target");
             if(goal==Goal.RECOVER&&(target!=null||lastSeen!=null||acceptedHits!=0||initialDistanceSquared!=0||closestDistanceSquared!=0))
                 throw new IllegalArgumentException("Recovery cannot contain invented combat");
+            if(goal==Goal.RECOVER&&status==Status.COMPLETED&&(health<.85F||health<initialHealth))
+                throw new IllegalArgumentException("Recovery outcome lacks restored native health");
         }
         public boolean terminal(){return status!=Status.ACTIVE&&status!=Status.SUSPENDED;}
     }

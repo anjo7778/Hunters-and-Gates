@@ -907,7 +907,9 @@ def verify_sanctuary(proof, screenshots, checks):
                 or frame.get("physical_layout_verified") is not True
                 or type(frame.get("scene_frames")) is not int or not 3<=frame["scene_frames"]<=10_000):
             raise ValueError("Sanctuary screenshot lacks its current exact owner, dimension and physical layout: "+name)
-        if is_vault and (frame.get("menu_type")!="minecraft:generic_9x6" or frame.get("vault_slots")!=54
+        if is_vault and (frame.get("screen_class")!="net.minecraft.client.gui.screens.inventory.ContainerScreen"
+                or frame.get("menu_class")!="net.minecraft.world.inventory.ChestMenu" or frame.get("screen_menu_identity") is not True
+                or frame.get("menu_type")!="minecraft:generic_9x6" or frame.get("vault_slots")!=54
                 or type(frame.get("menu_id")) is not int or not 1<=frame["menu_id"]<=100
                 or frame.get("stack_sha256")!=hashes[0] or frame.get("stack_serial")!=serial or frame.get("stack_count")!=1):
             raise ValueError("Sanctuary vault screenshot must bind the actual native menu to the conserved original stack.")

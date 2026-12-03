@@ -7,11 +7,13 @@ import java.io.IOException;
 import java.net.URLClassLoader;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -27,6 +29,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Host-provider qualification. No mocked move, file channel, serializer or lock. */
 class AtomicSocietySaveProviderTest {
+    private static final String RESTART_PATH_PREFIX = "HG_WORKSHOP_RESTART_PATH=";
     @TempDir Path directory;
 
     private Path target() throws IOException {
@@ -177,8 +180,15 @@ class AtomicSocietySaveProviderTest {
             classpath.add(Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
         var args = directory.resolve(mode + ".args");
         var log = directory.resolve(mode + ".log");
-        Files.writeString(args, String.join("\n", List.of("-Xmx128m", "-cp", quote(String.join(File.pathSeparator, classpath)),
-                RestartWorker.class.getName(), mode, quote(file.toAbsolutePath().toString()))) + "\n");
+        // The launcher decodes @argfiles before JVM startup using the host
+        // encoding, which need not be Files.writeString's UTF-8 on Windows.
+        // Carry the real Unicode save path as ASCII and decode it inside Java;
+        // the parent and both children still access the original Unicode file.
+        String encodedFile = encodedPath(file.toAbsolutePath());
+        Files.writeString(args, String.join("\n", List.of("-Xmx128m",
+                "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+                "-cp", quote(String.join(File.pathSeparator, classpath)),
+                RestartWorker.class.getName(), mode, encodedFile)) + "\n", StandardCharsets.UTF_8);
         var executable = Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows")
                 ? "java.exe" : "java");
         var builder = new ProcessBuilder(executable.toString(), "@" + args.toAbsolutePath())
@@ -187,9 +197,14 @@ class AtomicSocietySaveProviderTest {
         var process = builder.start();
         try {
             assertTrue(process.waitFor(20, TimeUnit.SECONDS), "Bounded native NBT restart worker timed out");
-            String output = Files.readString(log);
+            String output = Files.readString(log, StandardCharsets.UTF_8);
             assertTrue(output.length() <= 64 * 1024, "Unexpectedly large native NBT restart diagnostic");
             assertEquals(expectedExit, process.exitValue(), output);
+            String exactOriginal = RESTART_PATH_PREFIX + mode + ":" + encodedPath(file.toRealPath());
+            assertEquals(List.of(exactOriginal), output.lines()
+                    .filter(line -> line.startsWith(RESTART_PATH_PREFIX)).toList(),
+                    "Each separate JVM must read the exact original Unicode save path\n" + output);
+            System.out.println(exactOriginal);
         } finally {
             if (process.isAlive()) process.destroyForcibly().waitFor(5, TimeUnit.SECONDS);
         }
@@ -199,11 +214,17 @@ class AtomicSocietySaveProviderTest {
         return "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
     }
 
+    private static String encodedPath(Path file) {
+        return Base64.getEncoder().encodeToString(file.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
     public static final class RestartWorker {
         public static void main(String[] args) throws Exception {
-            if (args.length != 2) throw new IllegalArgumentException("Expected operation and exact native file");
-            var file = Path.of(args[1]);
+            if (args.length != 2) throw new IllegalArgumentException("Expected operation and UTF-8 Base64 native file");
+            var file = Path.of(new String(Base64.getDecoder().decode(args[1]), StandardCharsets.UTF_8));
             if (!snapshot(1).equals(read(file))) throw new IOException("Original checkpoint missing before restart operation");
+            System.out.println(RESTART_PATH_PREFIX + args[0] + ":" + encodedPath(file.toRealPath()));
+            System.out.flush(); // Runtime.halt must not discard the observed canonical path.
             if (args[0].equals("fail_then_halt")) {
                 boolean denied = false;
                 try { AtomicSocietySave.write(file, invalidSerialization()); }

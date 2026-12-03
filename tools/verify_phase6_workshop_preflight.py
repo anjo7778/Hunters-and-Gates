@@ -80,6 +80,9 @@ REQUIRED = {
         "paidExpandedMeleeReinforcementRetainsCapsAndExactCosts",
         "expandedMeleeRejectsUnreviewedEnhancementsAndSpecialFamilies",
     ),
+    "NativeSocietyExceptionalObjectiveGameTests": (
+        "exceptionalIndividualPursuesObservedThreatThroughRealNativeCombatAndReload",
+    ),
     "UniqueAegisGameTests": ("worldUniqueAegisHasOneIdentityAndGuardedPaidTokenTransitions",),
 }
 

@@ -32,6 +32,7 @@ public final class MonsterGuardEntity extends Monster {
     private MonsterPresences.Lease lease;
     private BlockPos homeAnchor;
     private EliteTactics.Posture elitePosture=EliteTactics.Posture.DEFEND;
+    private boolean personalRecovery;
     private boolean terrainSafe = true;
     private long lastAbility = Long.MIN_VALUE / 2;
     public MonsterGuardEntity(EntityType<? extends Monster> type, Level level) { super(type, level); }
@@ -86,6 +87,7 @@ public final class MonsterGuardEntity extends Monster {
             role()==MonsterPresences.Role.SCOUT?28:20);
     }
     public EliteTactics.Posture elitePosture(){return elitePosture;}
+    void personalRecovery(boolean active){personalRecovery=active;}
     void elitePosture(EliteTactics.Posture next){
         if(role()!=MonsterPresences.Role.EXCEPTIONAL||next==null||elitePosture==next)return;
         elitePosture=next;
@@ -111,6 +113,7 @@ public final class MonsterGuardEntity extends Monster {
     }
     public boolean retreating() {
         if (level().isClientSide) return entityData.get(RETREAT);
+        if(role()==MonsterPresences.Role.EXCEPTIONAL&&personalRecovery)return true;
         double threshold = switch (role()) { case SCOUT -> .45; case DEFENDER -> .20; case STRIKER -> .30; case EXCEPTIONAL -> elitePosture.retreatBelow; };
         return getHealth() < getMaxHealth()*threshold;
     }

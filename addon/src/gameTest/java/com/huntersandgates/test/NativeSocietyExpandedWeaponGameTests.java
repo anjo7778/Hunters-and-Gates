@@ -13,9 +13,7 @@ import com.nexshey.huntersociety.equipment.HunterEquipmentManager;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.nio.charset.StandardCharsets;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.core.component.DataComponents;
@@ -49,8 +47,6 @@ import net.solocraft.entity.HunterEntity;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyExpandedWeaponGameTests {
-    private static final Map<HunterEntity, NativeRolls> ROLLS = new IdentityHashMap<>();
-
     @GameTest(template = "empty", batch = "native_axe_fighter_d", timeoutTicks = 800)
     public static void nativeFighterUsesPaidWornBattleaxeWithoutReplacingItsCustody(GameTestHelper helper) {
         run(helper, "argentite_battleaxe", "Fighter");
@@ -117,7 +113,7 @@ public final class NativeSocietyExpandedWeaponGameTests {
             if (closed[0]) return;
             closed[0] = true;
             if (damageListener[0] != null) NeoForge.EVENT_BUS.unregister(damageListener[0]);
-            f.entities.forEach(ROLLS::remove);
+            f.entities.forEach(NativeWeaponRollObservation::untrack);
             try {
                 if (target != null) target.discard();
                 f.close();
@@ -216,8 +212,7 @@ public final class NativeSocietyExpandedWeaponGameTests {
             int[] nativeHits = {0};
             float[] damage = {0};
             double[] attackAttribute = {0};
-            var nativeRolls = new NativeRolls(target);
-            ROLLS.put(hunter, nativeRolls);
+            var nativeRolls = NativeWeaponRollObservation.track(hunter, target);
             damageListener[0] = event -> {
                 if (event.getEntity() != target || event.getSource().getEntity() != hunter || event.getNewDamage() <= 0
                         || !ItemStack.isSameItemSameComponents(original, hunter.getMainHandItem())) return;
@@ -312,29 +307,6 @@ public final class NativeSocietyExpandedWeaponGameTests {
         for (var definition : KatanaContent.all()) if (definition.id().equals(id)) return definition.damage();
         for (var definition : BluntWeaponContent.all()) if (definition.id().equals(id)) return definition.damage();
         throw new IllegalArgumentException("Unreviewed native melee definition: " + id);
-    }
-
-    /** Called only by the test-mod's passive return observer. It returns no
-     * replacement value and cannot alter the native random draw or outcome. */
-    public static void observeNativeRoll(HunterEntity hunter, LivingEntity target,
-                                         HunterSkillLibrary.Skill skill, double accuracy, boolean hit) {
-        var evidence = ROLLS.get(hunter);
-        if (evidence == null || evidence.target != target) return;
-        evidence.attempts++;
-        if (hit) evidence.hits++;
-        evidence.accuracy = accuracy;
-        if (evidence.attempts <= 12) com.mojang.logging.LogUtils.getLogger().info(
-                "HG_NATIVE_AXE_ROLL class={} skill={} nativeHit={} accuracy={} distance={} tick={}",
-                hunter.getPersistentData().getString(HunterPresenceManager.TAG_CLASS), skill.name(), hit,
-                accuracy, hunter.distanceTo(target), hunter.level().getGameTime());
-    }
-
-    private static final class NativeRolls {
-        final LivingEntity target;
-        int attempts;
-        int hits;
-        double accuracy;
-        NativeRolls(LivingEntity target) { this.target = target; }
     }
 
     private NativeSocietyExpandedWeaponGameTests() {}

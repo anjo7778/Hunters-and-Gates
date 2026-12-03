@@ -485,6 +485,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 frame["display_uuids"]=["10000000-0000-4000-8000-00000000000"+str(i) for i in (4,5,6)]
             if name.startswith("sanctuary_vault_"):
                 frame.update({"menu_type":"minecraft:generic_9x6","menu_id":2,"vault_slots":54,
+                    "screen_class":"net.minecraft.client.gui.screens.inventory.ContainerScreen",
+                    "menu_class":"net.minecraft.world.inventory.ChestMenu","screen_menu_identity":True,
                     "stack_sha256":"a"*64,"stack_serial":serial,"stack_count":1})
             self.result["screenshots"][name].update({"construct_kind":-2 if name.startswith("sanctuary_vault_") else -1,"sanctuary":frame})
             diagnostics[name]["construct_kind"]=self.result["screenshots"][name]["construct_kind"]
@@ -534,6 +536,23 @@ class ClientEvidenceTests(unittest.TestCase):
             with self.subTest(field=field):
                 captures=deepcopy(self.result["screenshots"]);captures["sanctuary_vault_rejoined"]["sanctuary"][field]=value
                 with self.assertRaises(ValueError):client.verify_sanctuary(proof,captures,self.result["checks"])
+
+    def test_sanctuary_vault_capture_requires_exact_native_screen_menu_and_gui_classification(self):
+        for name in ("sanctuary_vault_deposit","sanctuary_vault_rejoined"):
+            for field,value in (("screen_class","com.huntersandgates.client.PowerSettingsScreen"),
+                                ("screen_class","net.minecraft.client.gui.screens.inventory.InventoryScreen"),
+                                ("menu_class","net.minecraft.world.inventory.InventoryMenu"),
+                                ("screen_menu_identity",False),("scene_frames",2),
+                                ("owner_uuid","10000000-0000-4000-8000-000000000099"),
+                                ("dimension","minecraft:overworld")):
+                with self.subTest(name=name,field=field):
+                    captures=deepcopy(self.result["screenshots"]);captures[name]["sanctuary"][field]=value
+                    with self.assertRaises(ValueError):
+                        client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
+            with self.subTest(name=name,field="construct_kind"):
+                captures=deepcopy(self.result["screenshots"]);captures[name]["construct_kind"]=-1
+                with self.assertRaises(ValueError):
+                    client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
 
     def test_sanctuary_finisher_requires_real_return_order_and_three_displays(self):
         proof=deepcopy(self.result["phase6_sanctuary"]);proof.update({"target_health_damage":0,"target_finisher_intercepted":True})

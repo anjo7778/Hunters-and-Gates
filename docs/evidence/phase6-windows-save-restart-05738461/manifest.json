@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "scope": "Original failed Windows qualification; Unicode child-JVM transport repair awaiting a new actual Windows run",
+  "status": "failed_original_preserved",
+  "source_commit": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "source_tree": "2c7114b90d50d95f7f1989ba6b6da3aa133cb1d9",
+  "run_id": 47067460109,
+  "job_id": 144118016283,
+  "artifact_id": 15699884053,
+  "unit_tests": 9,
+  "unit_passed": 8,
+  "unit_failed": 1,
+  "native_tests": 50,
+  "native_passed": 50,
+  "native_failed": 0,
+  "native_skipped": 0,
+  "blocking_stage": "Restart child exits 1 from initial native NBT read, before the failed checkpoint operation; expected Runtime.halt(73) was not reached",
+  "repair_kind": "Test-only ASCII Base64 transport of the original Unicode filename, explicit UTF-8 child output, exact canonical filename receipt from both actual child JVMs",
+  "repair_windows_execution": false,
+  "production_save_changed": false,
+  "release_acceptance": false,
+  "files": {
+    "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+      "bytes": 4885,
+      "sha256": "43c19cfda95876cafe730bee63b3ffa9c6b04aa930aa5dcd7da6743a6210ef2c"
+    },
+    "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+      "bytes": 814,
+      "sha256": "77f6d758e3067bbcdcf25849d7dc5ac64668fe7eb039db5ae855f14032cd4996"
+    },
+    "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+      "bytes": 801,
+      "sha256": "9f1b5526aaa9d834054c8270662d23f7d86789c5b4fb6b89ad60541e6103fba7"
+    },
+    "gametest-results.xml": {
+      "bytes": 5899,
+      "sha256": "9cbf50b8cf652450b1becae5db3158740c82982407b2614cc08444b08cd46e0b"
+    },
+    "job.log.gz": {
+      "bytes": 33570,
+      "sha256": "51d5b28d6842906e46e1a7c7211338a36a33f4d92b3bc4496f65808d933ba280"
+    },
+    "original-artifact.zip": {
+      "bytes": 4578,
+      "sha256": "44d07f9447cff1520c5f517e2a13d4bd71487b126e3ac321b7fa19e78a9c1450"
+    },
+    "qualification.json": {
+      "bytes": 370,
+      "sha256": "5aa11b5b53809321a5b1b65c10ad86a2076d77af2be4a223ea48182e1109eb37"
+    },
+    "receipt.json": {
+      "bytes": 1202,
+      "sha256": "021618b66304f66c3dd0942ab4e98114775c6697fefc7b3f3413f51bf564e1d3"
+    }
+  }
+}

@@ -123,3 +123,45 @@ Added verifier regressions reject missing AI damage, mismatched owners or
 opponents, missing inside cleanup/rejoin, copied display identities and any
 changed or duplicated vault original. Authored client checks still require
 execution and inspection of their original images on the final combined source.
+
+## First hosted rendered observation and capture repair
+
+The first hosted full client run for PR #183 reached the sanctuary after
+2,666 recorded checks and 301 original captures. Its result identifies the
+tested PR merge commit `280e6a6cf4e02ccf4e4781347c8f43ba9a8efaf6`, whose PR
+head was `05738461fe233bff07ff08f79282ada89981d8f3`. Actual client entry,
+owner/foreign checkpoint checks, loaded native residence geometry, and the
+native vault deposit completed. The inventory lost the original item exactly
+once and the vault retained one unchanged worn/named/serialized stack with
+the original hash.
+
+The run then **failed**, so it does not qualify the full sanctuary journey.
+The `sanctuary_vault_deposit` capture timed out at the unchanged 120-second
+step deadline. Its diagnostics recorded 3,587 attempted frames, all rejected
+as `GUI_SCREEN`. The shared GUI capture allowlist accepted the existing
+settings/phone/hub screens but omitted Minecraft's native `ContainerScreen`.
+The exact menu and original-stack synchronization checks had already passed;
+the missing capture category prevented any vault framebuffer from being saved.
+
+The repair admits only `sanctuary_vault_deposit` and
+`sanctuary_vault_rejoined`, with the current matching probe scene, owned
+sanctuary, physical layout, at least three observed frames, and the original
+stack in the actual native six-row menu. The screen must reference the same
+`ChestMenu` object as the client player. Other container screens gain no
+general capture admission. Native vault captures retain the greater-than-32
+color framebuffer requirement, original PNG hashes, and all existing
+deadlines. The independent verifier also binds each vault capture to the
+actual native screen class, menu class and shared screen/menu identity.
+All 66 client-evidence verifier cases pass, including added negatives for
+substituted screens/menus, wrong frame classification and unsynchronized
+owner/frame evidence. This is protocol regression coverage; the repaired
+sequence still needs an actual full rendered rerun.
+
+The original SHA-verified hosted artifact is `15700831320` from run
+`47067459752`, job `144118015358`. The complete failed result, bounded native
+diagnostic log, receipt and original `sanctuary_residence.png` are retained
+under [`evidence/phase6-sanctuary-client-05738461/`](evidence/phase6-sanctuary-client-05738461/receipt.json).
+The residence image was visually reviewed: the real glazed roof, walls,
+lighting, floor and owner avatar are visible; native HUD and a new-skill
+announcement cover part of the left side. It proves this observed scene,
+not the uncompleted combat, vault image, return or reconnect sequence.

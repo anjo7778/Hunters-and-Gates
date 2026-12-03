@@ -2630,6 +2630,7 @@ public final class RenderedClientSmoke {
         if(!finished){try{NativeParkourProbe.frame(mc,output);NativeCameraProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);NativeHandLifecycleProbe.frame(mc,output);Phase2RenderBudgetProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
+        boolean nativeVaultCapture=guiCapture&&SanctuaryClientProbe.vaultCaptureReady(captureName);
         var diagnostic=captureDiagnostics.get(captureName);
         if(diagnostic!=null)diagnostic.observe(captureSource,captureMinimumAge,frameConstructAge,
                 frameSourceConstructAge,frameSourceVisualAge,frameVisibleSourceConstructAge,
@@ -2637,7 +2638,8 @@ public final class RenderedClientSmoke {
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof HistoryArchiveScreen || mc.screen instanceof PhoneScreen
-                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || isNativeHubScreen()
+                    || nativeVaultCapture)) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2681,7 +2683,7 @@ public final class RenderedClientSmoke {
                 // A deliberately limited dashboard palette is not a blank frame.
                 // Use spatial contrast for our opaque, flat screens; preserve
                 // the existing >32-color guard for every world and donor capture.
-                boolean flatDashboard=guiCapture&&!isNativeHubScreen();
+                boolean flatDashboard=guiCapture&&!isNativeHubScreen()&&!nativeVaultCapture;
                 Set<Integer> colors = new HashSet<>();
                 int stride=flatDashboard?2:11;
                 int[] minimum=new int[48],maximum=new int[48];

@@ -151,6 +151,20 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.package(self.root, self.output, SOURCE)
 
+    def test_exact_native_landmark_group_survives_package_and_bundle_verification(self):
+        name = "huntersgates.dungeons.mixins.json"
+        payload = (Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name).read_bytes()
+        self.jar = make_jar({name: payload})
+        (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
+        record, jar, _ = self.packaged()
+        self.assertEqual(record["sha256"], release.digest(self.jar))
+        with zipfile.ZipFile(io.BytesIO(jar)) as archive:
+            self.assertEqual(archive.read(name), payload)
+        for unreviewed in ("huntersgates.game_test.landmark.mixins.json",
+                           "huntersgates.dungeons.test.mixins.json", "other.dungeons.mixins.json"):
+            with self.subTest(name=unreviewed), self.assertRaisesRegex(release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unreviewed: payload}), VERSION)
+
     def test_test_failures_missing_checks_and_skips_prevent_packaging(self):
         for section, change in (("unit_tests", {"failed": 1}), ("native_integration", {"status": "not_run"}),
                                 ("native_integration", {"tests": 32}), ("unit_tests", {"skipped": 1})):

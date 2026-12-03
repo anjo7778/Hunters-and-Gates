@@ -397,6 +397,89 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void nativeAssaultSelectionProtectsWoundedPartyWithoutChangingBodyguardQuery(GameTestHelper helper){
+        withReadyFixture(helper,f->{
+            NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
+            var services=SocietyServices.state(f.server);
+            services.autonomousTactics(false);
+            var viewer=f.player(true);var guild=f.guild(viewer);var gate=f.gate();
+            gate.setPos(gate.getX(),250,gate.getZ());f.near(viewer.player,gate);
+            var profiles=new ArrayList<com.nexshey.huntersociety.data.SocietyHunterProfile>();
+            var rows=new ArrayList<net.solocraft.guild.GuildHunter>();
+            for(int i=0;i<4;i++){
+                var p=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),guild.id,"HG assault "+i,"S","Fighter");
+                p.level=65;p.power=10000;p.awakeningPower=10000;p.powerCeiling=20000;p.potential=50;
+                p.status=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE;
+                p.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
+                f.data.putHunterProfile(p);profiles.add(p);
+                var row=new net.solocraft.guild.GuildHunter(p.hunterId,p.name,p.rank,p.hunterClass);
+                row.status="idle";guild.hunters.add(row);rows.add(row);
+            }
+            var session=viewer.player.getPersistentData();
+            var monsters=new ArrayList<net.minecraft.world.entity.monster.Husk>();
+            var bodies=new ArrayList<net.solocraft.entity.HunterEntity>();
+            try{
+                var begin=GateEntryManager.class.getDeclaredMethod("beginRaid",ServerPlayer.class,Entity.class,
+                        GuildData.class,List.class,String.class,GuildSavedData.class,long.class);
+                begin.setAccessible(true);begin.invoke(null,viewer.player,gate,guild,rows,"GUILD_PARTY",f.guilds,0L);
+                helper.assertTrue(session.hasUUID("hs_active_gate")&&!session.getBoolean("hs_active_gate_entered"),
+                        "The actual native party starts pending before confirmation");
+                viewer.player.setPos(gate.getX(),gate.getY()+40,gate.getZ());
+                long now=helper.getLevel().getGameTime();
+                confirm(viewer.player,gate,f.guilds,now);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,now)!=null,
+                        "Controlled native confirmation establishes the exact current raid session");
+                var spawn=GateEntryManager.class.getDeclaredMethod("spawnRaidHelpers",ServerPlayer.class,GuildSavedData.class);
+                spawn.setAccessible(true);spawn.invoke(null,viewer.player,f.guilds);
+                var roster=session.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
+                helper.assertTrue(roster.size()==4,"Four real native helper assignments enter the squad roster");
+                for(int i=0;i<roster.size();i++){
+                    var body=(net.solocraft.entity.HunterEntity)helper.getLevel().getEntity(roster.getCompound(i).getUUID("id"));
+                    helper.assertTrue(body!=null&&body.isAlive(),"Every native helper has a living loaded body");
+                    body.setPos(viewer.player.getX()+i*.5,viewer.player.getY(),viewer.player.getZ()+1);
+                    body.setNoGravity(true);body.setNoAi(false);body.setTarget(null);bodies.add(body);
+                }
+                bodies.sort(java.util.Comparator.comparingInt(h->h.getPersistentData().getInt("hs_raid_slot")));
+                bodies.getFirst().setHealth(bodies.getFirst().getMaxHealth()*.2f);
+                for(int distance:new int[]{4,8}){
+                    var hostile=net.minecraft.world.entity.EntityType.HUSK.create(helper.getLevel());
+                    helper.assertTrue(hostile!=null,"Actual hostile factory is available");
+                    hostile.setPos(viewer.player.getX(),viewer.player.getY(),viewer.player.getZ()+distance);
+                    hostile.setNoAi(true);hostile.setNoGravity(true);
+                    helper.assertTrue(helper.getLevel().addFreshEntity(hostile),"Actual hostile is present in the loaded native query");
+                    monsters.add(hostile);
+                }
+                var nearest=monsters.getFirst();var danger=monsters.getLast();
+                danger.setTarget(bodies.getFirst());
+                var choose=GateEntryManager.class.getDeclaredMethod("findRaidTarget",ServerLevel.class,ServerPlayer.class,double.class);
+                choose.setAccessible(true);
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest,
+                        "Disabled tactics preserve the native nearest target");
+                services.autonomousTactics(true);
+                var before=profiles.stream().map(com.nexshey.huntersociety.data.SocietyHunterProfile::save).toList();
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==danger
+                                &&choose.invoke(null,helper.getLevel(),viewer.player,15.0)==nearest,
+                        "The actual native assault query prefers a visible threat to its wounded bodyguard; the native bodyguard query is unchanged");
+                danger.setTarget(null);
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest,
+                        "Without a current danger or engagement advantage the native target is retained");
+                danger.setTarget(bodies.getFirst());
+                danger.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY,100));
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest,
+                        "Concealed threats cannot obtain a tactical override");
+                helper.assertTrue(before.equals(profiles.stream().map(com.nexshey.huntersociety.data.SocietyHunterProfile::save).toList())
+                                &&bodies.stream().allMatch(h->h.getTarget()==null),
+                        "The native target chooser only returns a preference; it does not move, cast, pay or retarget helpers itself");
+            }finally{
+                for(var hostile:monsters)hostile.discard();
+                if(session.hasUUID("hs_active_gate"))finish(viewer.player,f.guilds);
+                for(var body:bodies)if(!body.isRemoved())body.discard();
+                f.data.allHunterProfiles().removeIf(p->profiles.stream().anyMatch(v->v.hunterId.equals(p.hunterId)));
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void allowedPaidSoloRetainsNativePendingDebitAndAbortRefund(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var owner = f.player(false);

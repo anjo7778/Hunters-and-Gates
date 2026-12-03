@@ -2267,6 +2267,44 @@ justify it.
   shared content descriptor, a boss-phase simulator, or actual rescue.
   No main merge, release or Test Studio activation.
 
+## Sixty-second slice: native group assault targeting
+
+- Rechecked the exact SHA-256-pinned SLHS-1.0.11 class control flow locally.
+  GateEntryManager.tickRaidSquad sorts living native helpers by hs_raid_slot;
+  for at least four helpers, it reserves two close-range bodyguards and
+  uses findRaidTarget(...,28.0) for the remaining shared assault target.
+  The 15.0 bodyguard query and native movement/attack calls remain untouched.
+  Wrap only the existing native getEntitiesOfClass query in findRaidTarget;
+  use its returned already-eligible list, never a new scan or spawn.
+- Opt-in tactics, valid current confirmed reconnaissance session, exact
+  registered helper/profile/party-owner/slot identities and 4–8 fully loaded
+  live helpers are required. With at most 16 original native candidates,
+  compare actual current hostile targeting of the party, urgency for
+  vulnerable members at 35% health or below, current assault focus,
+  observed finishing health band (20% or below), and the reviewed composite
+  native threat rating. Urgency dominates focus; require a material score
+  improvement over the original nearest target. Preserve original list
+  ordering and nearest-target ties if not changing the choice. Unknown,
+  concealed, foreign, invalid, oversized or incomplete evidence defers to
+  the existing native behavior. Require both chosen and nearest enemies
+  to be valid visible hostiles of every assault Hunter (at most twelve
+  loaded-LOS checks). No changes to bodyguard duties, target eligibility,
+  attack effects, fatigue, cooldowns, movement or settlement.
+- Actual Java 21 standalone execution of exact RaidAssaultPriority blob
+  `ad19a81d36f6111bc4ffa0121b1f619dabd00865`: 20,000 randomized
+  native-shaped candidate groups, 88,364 assertions, 6,156 alternative
+  preferences, 5,252 alternatives threatening vulnerable members and
+  9,892 unreviewed-baseline fallbacks. Tested independent ordering,
+  permutation, duplicate rejection and limits. JUnit and an actual
+  native admission/helper/target-query fixture are committed; the
+  gate-rights/recon evidence parser recognizes 15 source methods.
+  This is not evidence of a finished native gameplay test.
+- Exact boss phase mechanics, autonomous interior combat, physical rescue,
+  and authoritative offscreen encounter results still require content
+  and gameplay verification. A health band is not a scripted boss phase.
+  At initial inspection checkpoint 54–61 native runs remained queued.
+  No main merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

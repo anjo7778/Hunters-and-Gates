@@ -1251,7 +1251,20 @@ public final class RenderedClientSmoke {
         action("auction held item through real client packet", () -> clickWidget("Confirm action"));
         societyApplied("auction");
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
+        serverAction("prepare distinct marked comparison item",NativeSocietyServicesClientProbe::prepareComparisonItem);
+        action("open second actual auction form",()->clickWidget("Auction held item"));
+        action("enter second exact auction reserve",()->editWidget("Amount or selection").setValue(
+                Long.toString(NativeSocietyServicesClientProbe.COMPARISON_RESERVE)));
+        action("auction comparison item through real client packet",()->clickWidget("Confirm action"));
+        societyApplied("comparison auction");
+        serverAction("two exact items remain in native escrow",NativeSocietyServicesClientProbe::comparisonEscrowed);
         societySection(com.huntersandgates.society.network.SocietyDirectory.Section.AUCTIONS);
+        action("filter to both actual native comparison lots",()->{
+            editWidget("Search society records").setValue("Society escrow");clickWidget("Filter");
+        });
+        waitFor("both authorized comparison previews received",()->societyReady(SocietyView.Page.MARKET)
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.auctionId().toString()))
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString())));
         action("market renders the exact escrow item type and condition", () -> {
             var row=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativeSocietyServicesClientProbe.auctionId().toString())).findFirst().orElseThrow();
             check(row.card() instanceof SocietyView.ItemPreview preview
@@ -1271,12 +1284,36 @@ public final class RenderedClientSmoke {
         screenCapture("society_market_inspect");
         action("open read-only comparison mode",()->clickWidget("Compare"));
         action("verify comparison mode",()->check(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
-                &&inspect.showingComparison()&&inspect.displays(NativeSocietyServicesClientProbe.auctionId().toString()),
-                "Comparison lost its selected item"));
+                &&inspect.showingComparison()&&inspect.displays(NativeSocietyServicesClientProbe.auctionId().toString())
+                &&inspect.comparisonCount()==1
+                &&inspect.comparisonLotId().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString())
+                &&inspect.comparisonItemType().equals("minecraft:diamond_sword")&&inspect.comparisonDamage()==31
+                &&inspect.comparisonReserve()==NativeSocietyServicesClientProbe.COMPARISON_RESERVE,
+                "Comparison must show the distinct second actual auction with its own condition and reserve"));
         screenCapture("society_market_compare");
+        action("resize exact comparison to desktop scale",()->{
+            var screen=mc.screen;mc.options.guiScale().set(1);mc.resizeDisplay();
+            check(mc.screen==screen&&screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
+                    &&inspect.showingComparison()&&inspect.showingSideBySide()
+                    &&inspect.comparisonLotId().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()),
+                    "Desktop resize lost the exact two-item comparison");
+        });
+        screenCapture("society_market_compare_wide");
+        action("restore ordinary comparison scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
         action("return without bidding or claiming",()->mc.screen.onClose());
         action("verify retained market response",()->check(societyReady(SocietyView.Page.MARKET),"Inspection changed the directory request"));
         serverAction("market inspection preserves escrow and native wallet",NativeSocietyServicesClientProbe::auctionOpened);
+        serverAction("market comparison preserves both exact lots and native wallet",NativeSocietyServicesClientProbe::comparisonReadOnly);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.ALL);
+        action("scroll to distinct comparison auction",()->scrollSocietyRow(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()));
+        waitTicks("render comparison auction cancellation",3);
+        action("cancel comparison auction through real widget",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.comparisonAuctionId().toString(),"Cancel auction"));
+        societyApplied("comparison auction cancellation");
+        action("scroll to exact comparison warehouse lot",()->scrollSocietyRow(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()));
+        waitTicks("render comparison item claim",3);
+        action("collect comparison item through real widget",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.comparisonAuctionId().toString(),"Collect item"));
+        societyApplied("comparison item claim");
+        serverAction("comparison item returns once without disturbing original escrow",NativeSocietyServicesClientProbe::comparisonReturned);
         societyPage(SocietyView.Page.SERVICES);
         societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSURANCE);
         action("insurance directory contains only the native insurance record", () ->
@@ -2880,6 +2917,9 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_market_inspection");
                         capture.put("comparison",inspection.showingComparison());capture.put("comparison_count",inspection.comparisonCount());
                         capture.put("item_type",inspection.itemType());capture.put("damage",inspection.damage());capture.put("reserve",inspection.reserve());
+                        capture.put("selected_lot",inspection.selectedLotId());capture.put("comparison_lot",inspection.comparisonLotId());
+                        capture.put("comparison_type",inspection.comparisonItemType());capture.put("comparison_damage",inspection.comparisonDamage());
+                        capture.put("comparison_reserve",inspection.comparisonReserve());capture.put("side_by_side",inspection.showingSideBySide());
                         capture.put("gui_width",inspection.width);capture.put("gui_height",inspection.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard){
                         capture.put("screen","huntersgates_society_dashboard");

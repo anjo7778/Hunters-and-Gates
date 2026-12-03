@@ -184,6 +184,20 @@ public final class NativeSocietyServicesClientProbe {
         contract = matches.getFirst().id; evidence.put("contract_uuid", contract.toString());
         evidence.put("premium", 350); evidence.put("wallet_after", PlayerGuildFunds.balance(player));
         evidence.put("service_packet", true);
+        evidence.put("contract_ends",matches.getFirst().endsCycle);
+        evidence.put("contract_retainer",matches.getFirst().escrow);
+    }
+    public static void contractReadOnly(ServerPlayer player){
+        var nativeRecord=SocietyServices.state(player.server).commerce().contracts().stream()
+                .filter(c->c.id.equals(contract)).findFirst().orElseThrow();
+        require(nativeRecord.customer.equals(CommerceState.Owner.player(player.getUUID()))
+                &&nativeRecord.kind==CommerceState.ContractKind.INSURANCE
+                &&nativeRecord.status==CommerceState.ContractStatus.ACTIVE
+                &&nativeRecord.endsCycle==((Number)evidence.get("contract_ends")).longValue()
+                &&nativeRecord.escrow==((Number)evidence.get("contract_retainer")).longValue()
+                &&PlayerGuildFunds.balance(player)==wallet-350,
+                "Reading the contract and dismissing its action must conserve native terms and wallet");
+        evidence.put("contract_read_only",true);
     }
     public static void careersChanged(ServerPlayer player) {
         var state = SocietyServices.state(player.server);

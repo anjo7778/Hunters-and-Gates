@@ -1062,3 +1062,39 @@ owner dispatch, physical withdrawal, injury conservation and debrief
 release gates are unchanged. This is a candidate test-fixture correction,
 not new verified gameplay. It stacks on the phone civic polish checkpoint;
 require exact combined native/rendered and city verification before release.
+
+
+## Dedicated service records and transaction review
+
+The Services directory now opens a dedicated paged reader for actual specialist
+providers, work orders, issued quotes, insurance and owner-scoped contracts.
+It selects only a unique row of the current authenticated Services snapshot.
+Details include the already projected quote costs, durations, item previews,
+visible component metadata, actual work counts and recorded contract terms.
+The separate Actions page contains only the native actions already offered
+on that row. Direct actions launched from this reader receive a confirmation
+review; existing directory controls remain unchanged. Stale local snapshot
+selections cannot launch a new review. The native server retains all payment,
+material, ownership, work and revision authority. Closing the reader or
+review performs no mutation. Retainer is labelled recorded escrow, not a
+promise of a refund. No new service, contract or inventory ledger is created.
+The owner contract record is now typed (kind, status, end day, unused retainer)
+from the existing customer-filtered CommerceService projection, with no
+counterparty identity or private profile payload. The wire protocol advances
+to 11; matching client and server addon versions are required. No saved-world
+schema change. Typed codec round-trip coverage and unit tests for exact row
+selection, duplicates, stale snapshots and invalid terms are authored. Client
+acceptance additionally opens the real insurance quote and purchased contract,
+reads both action panels, dismisses a real contract cancellation review, and
+checks exact native terms and wallet conservation. Native compilation and
+actual rendered execution remain pending. No release or pack pin change.
+
+Independent local verification used the SHA256-verified compiled Revision 23
+addon artifact (workflow artifact 15678987394) as the classpath. Exact Git
+blobs 253c07c7dd1f3d50977d84e27f3fdecd44d1e5d5 (SocietyView.java) and
+d5560950542345ea4bf5dcc6d77ae942724f18f5 (ServiceRecordData.java) compiled
+with OpenJDK 21; the standalone selection and typed-contract harness passed
+573 assertions, covering all supported kinds, healthy Services-only scope,
+foreign/duplicate/stale records, actual offered actions, all contract kinds
+and states, and negative/null terms. This is real local model compilation
+against a prior addon, not full native source compilation or GUI execution.

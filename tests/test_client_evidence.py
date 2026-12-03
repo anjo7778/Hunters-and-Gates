@@ -164,7 +164,8 @@ class ClientEvidenceTests(unittest.TestCase):
             "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
             "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222",
             "comparison_auction_uuid": "33333333-3333-4333-8333-333333333333", "comparison_escrow_verified": True,
-            "comparison_read_only": True, "comparison_returned_count": 1}
+            "comparison_read_only": True, "comparison_returned_count": 1,
+            "contract_read_only": True, "contract_ends": 12, "contract_retainer": 0}
         self.result["tournaments"] = {"arena_packet": True, "create_packet": True, "enter_packet": True,
             "withdraw_packet": True, "wallet_before": 10000, "wallet_after": 10000,
             "license_country": 5, "venue_country": 5, "entry_preflight": True, "physical_venue_ready": True,
@@ -224,6 +225,10 @@ class ClientEvidenceTests(unittest.TestCase):
             "both authorized comparison previews received", "verify comparison mode", "resize exact comparison to desktop scale",
             "market comparison preserves both exact lots and native wallet",
             "comparison item returns once without disturbing original escrow"]
+        self.result["checks"] += ["open actual native quote detail record", "verify service quote actions remain local",
+            "native quote reader does not charge wallet", "open actual purchased native contract details",
+            "verify actual contract offers cancellation", "review contract cancellation without submission",
+            "native contract detail and dismissed review conserve wallet and terms"]
         self.result["phone"] = {key: True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
             "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored")}
         self.result["phone"].update({"native_wallet": 10000, "map_sites": 7})
@@ -243,6 +248,14 @@ class ClientEvidenceTests(unittest.TestCase):
                 "damage": 87, "comparison_damage": 31, "reserve": 1_000_000_000, "comparison_reserve": 999_999_999,
                 "side_by_side": comparing, "gui_width": 960 if name.endswith("_wide") else 480,
                 "gui_height": 540 if name.endswith("_wide") else 270})
+        for name, (kind, actions) in client.SERVICE_RECORD_FRAMES.items():
+            quote = kind == "QUOTE"
+            self.result["screenshots"][name].update({"screen": "huntersgates_service_record", "construct_kind": -2,
+                "record_id": "quote-fixture" if quote else self.result["society_services"]["contract_uuid"],
+                "record_kind": kind, "snapshot_day": 5, "actions": actions, "ready": True,
+                "offered_actions": 2 if quote else 1, "quote_gold": 350 if quote else -1, "quote_days": 7 if quote else -1,
+                "contract_status": "" if quote else "ACTIVE", "contract_ends": -1 if quote else 12,
+                "contract_retainer": -1 if quote else 0})
         for name, page in client.PHONE_PAGES.items():
             wide = name == "phone_market_wide"
             self.result["screenshots"][name].update({"screen": "huntersgates_phone", "page": page,
@@ -466,6 +479,24 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
             client.verify(self.evidence, "abc123")
+
+    def test_service_details_require_exact_native_record_and_conservation(self):
+        good = deepcopy(self.result)
+        self.result["society_services"]["contract_read_only"] = False
+        self.save()
+        with self.assertRaisesRegex(ValueError, "service record"):
+            client.verify(self.evidence, "abc123")
+        for name, key, bad in (("society_service_quote_details", "quote_gold", 349),
+                ("society_service_quote_actions", "record_id", "other"),
+                ("society_service_contract_details", "contract_retainer", 1),
+                ("society_service_contract_actions", "actions", False),
+                ("society_service_contract_actions", "offered_actions", 0)):
+            self.result = deepcopy(good)
+            self.result["screenshots"][name][key] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "service record"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
 
     def test_market_comparison_requires_two_real_lots_and_read_only_conservation(self):
         good = deepcopy(self.result)

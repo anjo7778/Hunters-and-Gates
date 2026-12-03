@@ -1331,6 +1331,25 @@ public final class RenderedClientSmoke {
             check(row.card() instanceof SocietyView.QuotePreview quote&&quote.gold()==350&&quote.days()==7&&quote.subject()==null&&quote.offhand()==null,
                     "Insurance must have its exact cost and duration, without unrelated held items");
         });
+        action("scroll to actual service quote details",()->{
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.QuotePreview).findFirst().orElseThrow();
+            scrollSocietyRow(row.id());
+        });
+        waitTicks("render service quote details control",3);
+        action("open actual native quote detail record",()->{
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.QuotePreview).findFirst().orElseThrow();
+            clickSocietyRowAction(row.id(),"Service details");
+            check(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen details
+                    &&details.ready()&&details.recordKind().equals("QUOTE")&&details.quoteGold()==350
+                    &&details.quoteDays()==7&&!details.showingActions(),"Exact received quote details must be read-only");
+        });
+        screenCapture("society_service_quote_details");
+        action("show actual quote actions",()->clickWidget("Actions"));
+        action("verify service quote actions remain local",()->check(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen details
+                &&details.showingActions()&&details.offeredActions()==2,"Quote reader lost its authenticated actions"));
+        screenCapture("society_service_quote_actions");
+        action("return from native quote reader",()->clickWidget("Back"));
+        serverAction("native quote reader does not charge wallet",NativeSocietyServicesClientProbe::quoteReviewed);
         action("open dedicated insurance contract review", () -> {
             var row=societyScreen().snapshot().rows().stream().filter(r->r.actions().stream().anyMatch(a->a.verb().equals("accept_offer"))).findFirst().orElseThrow();
             clickSocietyRowAction(row.id(),"Accept service");
@@ -1358,6 +1377,25 @@ public final class RenderedClientSmoke {
         action("scroll to purchased native service contract", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.contractId().toString()));
         waitTicks("render purchased service row", 3);
         screenCapture("society_services");
+        action("open actual purchased native contract details",()->{
+            clickSocietyRowAction(NativeSocietyServicesClientProbe.contractId().toString(),"Service details");
+            check(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen details
+                    &&details.ready()&&details.recordKind().equals("CONTRACT")
+                    &&details.contractStatus().equals("ACTIVE")&&details.contractEnds()>=details.snapshotDay()
+                    &&details.contractRetainer()>=0,"Owner contract detail lost its actual terms");
+        });
+        screenCapture("society_service_contract_details");
+        action("review native contract actions",()->clickWidget("Actions"));
+        action("verify actual contract offers cancellation",()->check(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen details
+                &&details.showingActions()&&details.offeredActions()==1,"Contract did not preserve its authenticated cancellation action"));
+        screenCapture("society_service_contract_actions");
+        action("review contract cancellation without submission",()->{
+            clickWidget("Cancel contract");
+            check(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen,
+                    "Contract reader must open an explicit confirmation, not send cancellation");
+        });
+        action("dismiss contract cancellation review",()->clickWidget("Cancel"));
+        serverAction("native contract detail and dismissed review conserve wallet and terms",NativeSocietyServicesClientProbe::contractReadOnly);
         societyPage(SocietyView.Page.SETTINGS);
         action("scroll to native career policy", () -> scrollSocietyRow("life"));
         action("owner changes career policy through native widget", () -> clickWidget("Toggle careers"));
@@ -1526,6 +1564,9 @@ public final class RenderedClientSmoke {
         else if(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspection)
             check(inspection.displays(id)&&inspection.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
                     "Inspection changed the selected snapshot or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen service)
+            check(service.displays(id)&&service.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
+                    "Service details changed the selected snapshot or submitted an action");
         else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard)
             check(dashboard.displays(id)&&dashboard.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),"Dashboard changed the selected snapshot or submitted an action");
         else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail)
@@ -2779,6 +2820,7 @@ public final class RenderedClientSmoke {
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen
@@ -2981,6 +3023,13 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_society_review");
                         capture.put("action",review.getTitle().getString());
                         capture.put("gui_width",review.width);capture.put("gui_height",review.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen service){
+                        capture.put("screen","huntersgates_service_record");capture.put("record_id",service.recordId());
+                        capture.put("record_kind",service.recordKind());capture.put("snapshot_day",service.snapshotDay());
+                        capture.put("actions",service.showingActions());capture.put("offered_actions",service.offeredActions());
+                        capture.put("ready",service.ready());capture.put("contract_status",service.contractStatus());
+                        capture.put("contract_ends",service.contractEnds());capture.put("contract_retainer",service.contractRetainer());
+                        capture.put("quote_gold",service.quoteGold());capture.put("quote_days",service.quoteDays());
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspection){
                         capture.put("screen","huntersgates_market_inspection");
                         capture.put("comparison",inspection.showingComparison());capture.put("comparison_count",inspection.comparisonCount());

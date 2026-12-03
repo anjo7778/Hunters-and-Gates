@@ -41,6 +41,8 @@ record SocietyCardStyle(String category,int icon,int accent,String title,String 
         if(row.card() instanceof com.huntersandgates.society.network.SocietyView.Provider provider)
             return provider.profession().replace('_',' ').toUpperCase(java.util.Locale.ROOT);
         if(row.card() instanceof com.huntersandgates.society.network.SocietyView.WorkProgress)return "WORK ORDER";
+        if(row.card() instanceof com.huntersandgates.society.network.SocietyView.ServiceContract contract)
+            return contract.kind().name()+" CONTRACT";
         if(row.id().equals("insurance"))return "INSURANCE";
         if(has(row,"repair","commission"))return "BLACKSMITHING";
         if(has(row,"enchant"))return "ENCHANTING";

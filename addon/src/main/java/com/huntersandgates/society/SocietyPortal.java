@@ -568,7 +568,9 @@ public final class SocietyPortal {
             for (var contract : commerce.contractRows()) result.add(row(contract.id().toString(), "Your " + display(contract.title()) + " contract",
                     List.of(display(contract.status()) + " · through society day " + contract.endsCycle(),
                             contract.unusedRetainer() + " gold in unused retainer"), contract.mayCancel()
-                            ? List.of(action("contract_cancel", "Cancel contract", "End this contract and return its refundable unused retainer.")) : List.of()));
+                            ? List.of(action("contract_cancel", "Cancel contract", "End this contract and return its refundable unused retainer.")) : List.of())
+                    .withCard(new ServiceContract(ServiceKind.valueOf(contract.title()),ServiceStatus.valueOf(contract.status()),
+                            contract.endsCycle(),contract.unusedRetainer())));
             result.section(Section.PROVIDERS);
             for (var specialist : commerce.specialists()) {
                 var publicRegistration = state.civic().registration(specialist.id());

@@ -28,7 +28,7 @@ public final class WorkshopScheduler {
         final LinkedHashSet<UUID> candidates=new LinkedHashSet<>();
         long next;
         int jobCursor,closedCursor;
-        boolean preferExisting=true;
+        boolean preferExisting=true,preferClosed=true;
     }
     public static boolean enabled(){
         return Boolean.getBoolean("huntersgates.experimentalNativeWorkshops")
@@ -50,24 +50,33 @@ public final class WorkshopScheduler {
         long now=level.getGameTime();
         if(now<queue.next)return;
         queue.next=now>Long.MAX_VALUE-INTERVAL?Long.MAX_VALUE:now+INTERVAL;
-        if(queue.preferExisting){
+        boolean existing=!state.workshopJobs.isEmpty()||!state.workshopClosed.isEmpty();
+        boolean canStart=state.workshopJobs.size()+state.workshopClosed.size()<MAX_ACTIVE&&!queue.candidates.isEmpty();
+        // Count attempts, not just successful actions. A false return can
+        // still mean a checkpoint or a physical write was attempted.
+        if(existing&&(queue.preferExisting||!canStart)){
             queue.preferExisting=false;
-            if(advanceExisting(level,data,state,cycle,queue))return;
+            advanceExisting(level,data,state,cycle,queue);
+            return;
         }
         queue.preferExisting=true;
-        if(state.workshopJobs.size()+state.workshopClosed.size()<MAX_ACTIVE&&!queue.candidates.isEmpty()){
+        if(canStart){
             var iterator=queue.candidates.iterator();var id=iterator.next();iterator.remove();
-            if(level.getEntity(id) instanceof HunterEntity actor&&start(level,state,actor))return;
+            if(level.getEntity(id) instanceof HunterEntity actor)start(level,state,actor);
         }
-        advanceExisting(level,data,state,cycle,queue);
     }
     private static boolean advanceExisting(ServerLevel level,HunterSocietySavedData data,CommerceState state,long cycle,Queue queue){
         var closed=List.copyOf(state.workshopClosed.values());
-        if(!closed.isEmpty()){
+        var jobs=List.copyOf(state.workshopJobs.values());
+        // Rotate fairly between cleanup and active jobs; a failed cleanup
+        // must not issue a second disk transaction in this same interval.
+        if(!closed.isEmpty()&&(queue.preferClosed||jobs.isEmpty())){
+            queue.preferClosed=false;
             var receipt=closed.get(Math.floorMod(queue.closedCursor++,closed.size()));
-            if(WorkshopNativeTransfer.reopen(level,receipt.job()))return true;
+            return WorkshopNativeTransfer.reopen(level,receipt.job());
         }
-        var jobs=List.copyOf(state.workshopJobs.values());if(jobs.isEmpty())return false;
+        queue.preferClosed=true;
+        if(jobs.isEmpty())return false;
         var job=jobs.get(Math.floorMod(queue.jobCursor++,jobs.size()));
         var transfer=state.workshopTransfers.get(job.id());
         if(transfer==null){
@@ -84,7 +93,8 @@ public final class WorkshopScheduler {
         return switch(transfer.phase()){
             case LOADED -> WorkshopNativeTransfer.observe(level,job)==WorkshopNativeTransfer.Observation.READY
                 &&WorkshopNativeTransfer.collect(level,job);
-            case COLLECTING -> WorkshopNativeTransfer.recoverCapture(level,job)||WorkshopNativeTransfer.collect(level,job);
+            case COLLECTING -> WorkshopMachineCustody.hasCapture(level,job)
+                ?WorkshopNativeTransfer.recoverCapture(level,job):WorkshopNativeTransfer.collect(level,job);
             case CAPTURED -> WorkshopNativeTransfer.settleCaptured(level,job,cycle);
             case INTENT -> WorkshopNativeTransfer.recoverIntent(level,job);
             case QUARANTINED -> false;

@@ -2764,6 +2764,29 @@ justify it.
   70 server validation was still queued on inspection. No gameplay,
   dependency, release, main or Test Studio changes.
 
+## Checkpoint 75: native physical rescue acceptance and lifecycle CI correction
+
+- Consolidated checkpoint 70 server run 47035813839 passed on exact source
+  commit 292ad66b93f7d59f5343ed1c7f68f1b5751e6e54. Actual server logs
+  confirm 492/492 full-pack and 282/282 optional-absent required GameTests
+  passed; the evidence artifact is 15690165573. This includes the initial
+  physical casualty mounting and dismount regression, not checkpoint
+  71–73 enhancements. Rendered client acceptance is separate.
+- Focused lifecycle audit 47041923014 passed all three parser unit tests
+  in CI but failed before native symbol inspection: the default dependency
+  fetch omitted slrdungeons-0.34.1-beta.jar. Correct the branch-local
+  workflow to use the existing full-pack locked dependency preparation,
+  as the successful consolidated acceptance does. Print the bounded
+  symbol report to job logs as well as retaining the artifact, so the
+  exact actor, participant, and cleanup contracts can be reviewed.
+- Revalidate the checkpoint 71–73 rescue enhancements together with the
+  full server suite on a new isolated verification branch; preserve the
+  already successful checkpoint 70 branch and its evidence. No weaker
+  test criteria, dependency lock changes or release permission.
+- Autonomous NPC dungeon entry, exit, remote rescue and authoritative
+  encounter outcomes are still incomplete. Do not invent native actor
+  or participant mutation contracts. No main merge or pack activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

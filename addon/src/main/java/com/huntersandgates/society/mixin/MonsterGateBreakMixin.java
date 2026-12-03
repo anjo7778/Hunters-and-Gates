@@ -3,6 +3,10 @@ package com.huntersandgates.society.mixin;
 import com.huntersandgates.monster.MonsterSocietyServer;
 import com.huntersandgates.monster.NativeMonsterGateBridge;
 import com.huntersandgates.monster.NativeMonsterIncident;
+import com.huntersandgates.monster.NativeWithdrawalService;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Final;
+import java.util.Map;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -29,6 +33,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.gate.GateBreakResponseManager", remap = false)
 public abstract class MonsterGateBreakMixin {
+    @Shadow @Final private static Map<UUID,?> INCIDENTS;
+    @Inject(method="tick",at=@At("RETURN"))
+    private static void hg$reconcileWithdrawals(MinecraftServer server,CallbackInfo callback){
+        NativeWithdrawalService.reconcileResolved(server,INCIDENTS.keySet());
+    }
     @Inject(method = "tagEscapedMob", at = @At("RETURN"))
     private static void hg$recordActualEscape(Mob mob, UUID incident, int rank, String name, BlockPos origin, CallbackInfo ci) {
         NativeMonsterGateBridge.observed(mob, incident, rank, name, origin);
@@ -71,6 +80,7 @@ public abstract class MonsterGateBreakMixin {
         try {
             NativeMonsterGateBridge.reinforce(server,data,view);
             original.call(server,level,data,incident,threats);
+            NativeMonsterGateBridge.observeDispatch(server,view);
         } finally { NativeMonsterGateBridge.endResponse(); }
     }
     @Inject(method = "ensureOperationRecord", at = @At("HEAD"), cancellable = true)
@@ -94,16 +104,27 @@ public abstract class MonsterGateBreakMixin {
                                         CallbackInfoReturnable<BlockPos> ci) {
         ci.setReturnValue(NativeMonsterGateBridge.responseAnchor(level, origin, index));
     }
-    @Inject(method = "resolveIncident", at = @At("HEAD"), cancellable = true)
-    private static void hg$requireActualClearance(MinecraftServer server, HunterSocietySavedData data,
-                                                @Coerce Object incident, long tick, CallbackInfo ci) {
-        var view = (NativeMonsterIncident)incident;
-        if (NativeMonsterGateBridge.restoreRecordedResolution(server,view,tick)
-                || !MonsterSocietyServer.canResolveIncident(server,view.hg$monsterId())) ci.cancel();
+    @WrapMethod(method="resolveIncident")
+    private static void hg$requireActualClearance(MinecraftServer server,HunterSocietySavedData data,
+                                                   @Coerce Object incident,long tick,Operation<Void> original){
+        var view=(NativeMonsterIncident)incident;
+        if(NativeMonsterGateBridge.restoreRecordedResolution(server,view,tick)
+                ||!MonsterSocietyServer.canResolveIncident(server,view.hg$monsterId()))return;
+        NativeWithdrawalService.restoreHistory(server,data,view);
+        NativeWithdrawalService.beginSettlement(view.hg$monsterId());
+        try {
+            original.call(server,data,incident,tick);
+            NativeMonsterGateBridge.responseObserved(server,view,true);
+        } finally {NativeWithdrawalService.endSettlement();}
     }
-    @Inject(method = "resolveIncident", at = @At("RETURN"))
-    private static void hg$observeNativeClearance(MinecraftServer server, HunterSocietySavedData data,
-                                                @Coerce Object incident, long tick, CallbackInfo ci) {
-        NativeMonsterGateBridge.responseObserved(server, (NativeMonsterIncident) incident, true);
+    @Inject(method="responderHealthRatio",at=@At("HEAD"),cancellable=true)
+    private static void hg$withdrawalHealth(ServerLevel level,SocietyHunterProfile profile,CallbackInfoReturnable<Double> callback){
+        Double health=NativeWithdrawalService.settlementHealth(profile);
+        if(health!=null)callback.setReturnValue(health);
+    }
+    @Inject(method="releaseResponders",at=@At("RETURN"))
+    private static void hg$releaseWithdrawals(MinecraftServer server,HunterSocietySavedData data,
+                                               @Coerce Object incident,CallbackInfo callback){
+        NativeWithdrawalService.afterNativeRelease(server,data,(NativeMonsterIncident)incident);
     }
 }

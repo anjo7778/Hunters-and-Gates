@@ -2,6 +2,7 @@ package com.huntersandgates.society.life;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.life.LifeState.Activity;
 import com.huntersandgates.society.life.LifeState.Career;
 import com.huntersandgates.society.life.LifeState.Person;
@@ -302,11 +303,71 @@ public final class LifeService {
         var services = SocietyServices.state(server); if (services == null) return List.of();
         var data = HunterSocietySavedData.get(server.overworld()); LifeState state = services.life();
         return state.academies().stream().map(a -> new AcademyView(a.country(), a.name(), a.instructors().stream()
-                .filter(id -> { var p = state.person(id); return p != null && p.active() && p.country() == a.country() && p.career() == Career.INSTRUCTOR; })
-                .filter(id -> { var registration = services.civic().registration(id); return registration == null || !registration.concealed(); })
+                .filter(id -> publishedInstructor(server,state,a.country(),id))
                 .map(data::getHunterProfile).filter(java.util.Objects::nonNull).map(p -> boundedName(p.name)).limit(32).toList(),
                 (int) state.people().stream().filter(p -> p.active() && p.country() == a.country() && p.mentor() != null).count(), a.completedLessons())).toList();
     }
+    /** Only existing instructors are listed; registration concealment and current native residence are checked. */
+    private static boolean publishedInstructor(MinecraftServer server,LifeState state,int country,UUID id){
+        var person=state.person(id);var services=SocietyServices.state(server);
+        if(person==null||services==null||!person.active()||person.country()!=country||person.career()!=Career.INSTRUCTOR
+                ||residence(server,id)!=country)return false;
+        var registration=services.civic().registration(id);
+        var profile=HunterSocietySavedData.get(server.overworld()).getHunterProfile(id);
+        return profile!=null&&alive(profile)&&(registration==null||!registration.concealed());
+    }
+    public static boolean hasAvailablePlayerInstructor(MinecraftServer server,int country){
+        requireThread(server);
+        var services=SocietyServices.state(server);if(services==null)return false;
+        var state=services.life();
+        var academy=state.academies().stream().filter(a->a.country()==country).findFirst().orElse(null);
+        if(academy==null)return false;
+        var data=HunterSocietySavedData.get(server.overworld());
+        return academy.instructors().stream().anyMatch(id->{
+            var teacher=data.getHunterProfile(id);
+            var registration=services.civic().registration(id);
+            // Native isAvailable() is combat eligibility: the career hook deliberately excludes instructors.
+            // Teaching uses the same raw idle/fatigue checks as native academy lessons, without admitting raids.
+            return teacher!=null&&publishedInstructor(server,state,country,id)&&rawIdle(teacher)
+                    &&teacher.combatFatigue<=85&&!teacher.hasIndependentWorldActivity()
+                    &&!teacher.hasActivePublicContractReservation(server.overworld().getGameTime())
+                    &&registration!=null&&registration.status()
+                    ==com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE;
+        });
+    }
+    public static SocietyView.AcademyPanel academyPanel(ServerPlayer viewer,int country,String region){
+        var server=viewer.getServer();requireThread(server);
+        var services=SocietyServices.state(server);if(services==null)return null;
+        var data=HunterSocietySavedData.get(server.overworld());var state=services.life();
+        var academy=state.academies().stream().filter(a->a.country()==country).findFirst().orElse(null);
+        if(academy==null)return null;
+        boolean owner=CountryServer.canEdit(viewer);
+        var instructors=academy.instructors().stream().filter(id->publishedInstructor(server,state,country,id))
+                .limit(32).map(id->{
+                    var profile=data.getHunterProfile(id);
+                    String name=boundedName(profile.name).replaceAll("[\\p{Cntrl}§]"," ").strip();
+                    return new SocietyView.AcademyInstructor(name.isBlank()?"Unnamed Hunter":name,
+                            state.person(id).specialty().name(),owner?id.toString():"");
+                }).toList();
+        int students=(int)state.people().stream().filter(p->p.active()&&p.country()==country&&p.mentor()!=null).count();
+        return new SocietyView.AcademyPanel(country,region,students,academy.completedLessons(),owner,instructors);
+    }
+
+    /** Select an actual NPC mentor through the established service, without granting training or charging tuition. */
+    public static boolean assignAcademyMentor(ServerPlayer viewer,int country,UUID instructor,String pupilName){
+        if(viewer==null||!CountryServer.canEdit(viewer)||!viewer.isAlive()||viewer.isRemoved()||pupilName==null||pupilName.isBlank())return false;
+        var server=viewer.getServer();requireThread(server);
+        var services=SocietyServices.state(server);if(services==null)return false;
+        var state=services.life();var academy=state.academies().stream().filter(a->a.country()==country).findFirst().orElse(null);
+        if(academy==null||!academy.instructors().contains(instructor)||!publishedInstructor(server,state,country,instructor))return false;
+        var data=HunterSocietySavedData.get(server.overworld());
+        var candidates=data.allHunterProfiles().stream().filter(p->p!=null&&p.name!=null&&p.name.equalsIgnoreCase(pupilName.strip())).toList();
+        if(candidates.size()!=1)return false;
+        var pupil=candidates.getFirst();var registration=services.civic().registration(pupil.hunterId);
+        if(pupil.canonical||registration!=null&&registration.concealed()||residence(server,pupil.hunterId)!=country)return false;
+        return requestMentor(server,pupil.hunterId,instructor);
+    }
+
     public static String interact(ServerPlayer player, UUID hunterId) {
         MinecraftServer server = player.getServer(); requireThread(server);
         var services = SocietyServices.state(server); if (services == null) return "Society records are unavailable.";

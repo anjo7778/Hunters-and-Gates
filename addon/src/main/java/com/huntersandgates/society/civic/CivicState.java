@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.Optional;
 
 /** Public civil records around native identities. This ledger never owns strength, money, equipment or XP. */
 public final class CivicState {
@@ -412,6 +413,12 @@ public final class CivicState {
         if (!receipt(event, cycle)) return false; appendNews(item); return true;
     }
     private void appendNews(News item) { news.add(item); while (news.size() > MAX_NEWS) news.removeFirst(); changes++; }
+    /** Same disclosure gate and same fields as the public roster, without its top-N display limit. */
+    public Optional<PublicProfile> publicProfile(UUID id) {
+        var p=people.get(id);
+        if(p==null||p.concealed()||p.status()==LicenseStatus.UNREGISTERED)return Optional.empty();
+        return Optional.of(new PublicProfile(p.id(),p.name(),p.country(),p.rank(),p.status(),title(p),p.raids(),p.rescues(),p.discoveries()));
+    }
     public List<PublicProfile> publicProfiles(int country, int limit) {
         if (limit < 0 || limit > 256) invalid("Invalid roster limit");
         return people.values().stream().filter(p -> country < 0 || p.country() == country).filter(p -> !p.concealed() && p.status() != LicenseStatus.UNREGISTERED)

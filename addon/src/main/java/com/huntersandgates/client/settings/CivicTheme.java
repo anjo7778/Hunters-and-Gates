@@ -102,7 +102,7 @@ final class CivicTheme {
         g.drawString(f,badge,x+9+(22-f.width(badge))/2,y+12,TEXT,false);
         var player=Minecraft.getInstance().player;
         int reserved=player!=null&&w>=650?132:0;
-        heading(g,f,title,x+39,y+6,w-47-reserved,1f,TEXT);
+        heading(g,title.startsWith("HUNTERS & GATES SETTINGS")?CivicTypography.power():f,title,x+39,y+6,w-47-reserved,1f,TEXT);
         line(g,f,subtitle,x+39,y+19,w-47-reserved,MUTED);
         if(reserved>0){
             int px=x+w-reserved,py=y+4;
@@ -128,25 +128,38 @@ final class CivicTheme {
     static Builder button(Component label,Button.OnPress action){return new Builder(label,action);}
     static final class Builder {
         private final Component label;private final Button.OnPress action;
-        private int x,y,w=100,h=20,icon=-1;private boolean selected,app,tab;
+        private int x,y,w=100,h=20,icon=-1,arrow;private boolean selected,app,tab;
         Builder(Component label,Button.OnPress action){this.label=label;this.action=action;}
         Builder bounds(int x,int y,int w,int h){this.x=x;this.y=y;this.w=w;this.h=h;return this;}
         Builder icon(int icon){this.icon=icon;return this;}
         Builder selected(boolean selected){this.selected=selected;return this;}
         Builder app(){this.app=true;return this;}
         Builder tab(){this.tab=true;return this;}
-        CivicButton build(){return new CivicButton(label,action,x,y,w,h,icon,selected,app,tab);}
+        Builder arrow(boolean up){this.arrow=up?1:-1;return this;}
+        CivicButton build(){return new CivicButton(label,action,x,y,w,h,icon,selected,app,tab,arrow);}
     }
     static final class CivicButton extends Button {
-        boolean selected;private final int icon;private final boolean app,tab;
-        CivicButton(Component label,OnPress action,int x,int y,int w,int h,int icon,boolean selected,boolean app,boolean tab){
-            super(x,y,w,h,label,action,DEFAULT_NARRATION);this.icon=icon;this.selected=selected;this.app=app;this.tab=tab;
+        boolean selected;private final int icon,arrow;private final boolean app,tab;
+        CivicButton(Component label,OnPress action,int x,int y,int w,int h,int icon,boolean selected,boolean app,boolean tab,int arrow){
+            super(x,y,w,h,label,action,DEFAULT_NARRATION);this.icon=icon;this.selected=selected;this.app=app;this.tab=tab;this.arrow=arrow;
         }
         @Override public void renderWidget(GuiGraphics g,int mouseX,int mouseY,float delta){
             int x=getX(),y=getY(),w=getWidth(),h=getHeight();
             action(g,x,y,w,h,active,selected,isHoveredOrFocused(),tab);
-            Font f=Minecraft.getInstance().font;
+            Font f=CivicTypography.body();
             int color=active||selected?TEXT:MUTED;
+            if(arrow!=0){
+                // A 16-pixel scroll control needs a fixed glyph, while its full
+                // accessible label remains available to narration and tooltips.
+                int cx=x+w/2,cy=y+h/2;
+                for(int row=0;row<4;row++){
+                    int half=arrow>0?row:3-row;
+                    int yy=arrow>0?cy-4+row:cy+row;
+                    g.fill(cx-half,yy,cx+half+1,yy+1,color);
+                }
+                g.fill(cx,arrow>0?cy:cy-4,cx+1,arrow>0?cy+4:cy,color);
+                return;
+            }
             if(app&&icon>=0){
                 // Keep the original widget bounds and hit target. Choose a
                 // presentation that fits the available logical pixels.

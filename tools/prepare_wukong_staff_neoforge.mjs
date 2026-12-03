@@ -334,7 +334,18 @@ function migrateStance(path,source){
   s=one(s,"event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)","!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive() || player.isSpectator()");
   const start=s.indexOf("        player.getCapability(EpicFightCapabilities.CAPABILITY_SKILL)");
   if(start<0||!s.slice(start).includes("WukongSkills.SPELL_JUXINGSANQI"))throw Error("Unexpected default grant block");
-  return s.slice(0,start)+`        // Only native staff stances are granted. No spell slots are equipped.
+  return s.slice(0,start)+`        initializeStaff(patch);
+    }
+
+    /** Synchronous native initialization; never advance the player or world clock. */
+    public static boolean initializeStaff(ServerPlayerPatch patch) {
+        if (patch==null || !patch.getOriginal().isAlive() || patch.getOriginal().isSpectator()
+                || patch.getOriginal().getServer()==null || !patch.getOriginal().getServer().isSameThread()
+                || !WukongWeaponCategories.isWeaponValid(patch) || !patch.isEpicFightMode()) return false;
+        ServerPlayer player=patch.getOriginal();
+        CapabilityItem itemCapability=EpicFightCapabilities.getItemStackCapability(player.getMainHandItem());
+        if (itemCapability==null || itemCapability.isEmpty()) return false;
+        // Only native staff stances are granted. No spell slots are equipped.
         for (Skill style : new Skill[]{WukongSkills.SMASH_STYLE, WukongSkills.THRUST_STYLE,
                 WukongSkills.PILLAR_STYLE, WukongSkills.GREATSAGE_STYLE}) {
             if (style!=null && !patch.getPlayerSkills().hasLearned(style)) patch.getPlayerSkills().addLearnedSkill(style);
@@ -344,6 +355,16 @@ function migrateStance(path,source){
             UpdateWeaponInnatePacket.syncSlot(patch,stance);
             if (itemCapability!=null) itemCapability.changeWeaponInnateSkill(patch,player.getMainHandItem());
         }
+        if (stance==null || stance.isEmpty()) return false;
+        var innate=patch.getSkill(yesman.epicfight.skill.SkillSlots.WEAPON_INNATE);
+        var passive=patch.getSkill(yesman.epicfight.skill.SkillSlots.WEAPON_PASSIVE);
+        if (innate==null || passive==null) return false;
+        if (innate.getSkill()!=itemCapability.getInnateSkill(patch,player.getMainHandItem())
+                || passive.getSkill()!=itemCapability.getPassiveSkill(patch) || innate.isDisabled() || passive.isDisabled())
+            itemCapability.changeWeaponInnateSkill(patch,player.getMainHandItem());
+        com.p1nero.wukong.epicfight.skill.custom.wukong.StaffPassive.reconcileDodge(patch);
+        return com.p1nero.wukong.epicfight.skill.custom.wukong.StaffPassive.activeStaff(patch)
+                && patch.getSkill(yesman.epicfight.skill.SkillSlots.DODGE).getSkill()==WukongSkills.WUKONG_DODGE;
     }
 }
 `;

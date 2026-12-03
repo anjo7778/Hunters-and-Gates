@@ -217,11 +217,16 @@ def verify_incident_operations(response, screenshots, checks):
     flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated",
              "owner_recall_packet", "withdrawal_held_for_debrief",
              "picker_positive_native_projection", "picker_review_dismissed",
-             "scheduler_owned_incident", "native_debrief_released")
+             "scheduler_owned_incident", "native_debrief_released",
+             "picker_controlled_primary", "picker_background_restored")
     assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
     outcome = response.get("dispatch_outcome")
     withdrawn = response.get("withdrawn_hunters")
+    roster, power, required_power, candidates = (response.get(key) for key in
+        ("picker_initial_roster", "picker_initial_power", "picker_required_power", "picker_native_candidate_count"))
     if (any(response.get(flag) is not True for flag in flags)
+            or any(type(value) is not int for value in (roster, power, required_power, candidates))
+            or not 1 <= roster < 24 or not 0 < power < required_power or not 2 <= candidates <= 12
             or not OPERATIONS_CHECKS.issubset(checks)
             or type(assigned) is not int or not 0 <= assigned <= 24
             or type(physical) is not int or not 1 <= physical <= 32

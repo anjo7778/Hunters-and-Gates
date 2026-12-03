@@ -1,255 +1,527 @@
-# Sans — final player combat design and release handoff
+# Sans — complete combat and progression design
 
-**Design targets, not implementation or verification claims.** 2026-12-02.
-Reviewed lead baseline `a03f40a3e1a3a0bb4d912b81fb3707ddd430ad1b`. The lead owns runtime changes; this document does not change registration, assets, release pins or tests. Finish and release Sans before extending these systems to the other 73 families.
+**Design baseline 1.0 · 2 December 2026 (America/Toronto).** This is the implementation contract for the complete approved Sans design. The mechanics, ownership rules, progression, controls and initial tuning are specified here. New tuning is a first-playable balance baseline, not a claim that it has been measured in Minecraft. Existing working abilities retain their current native values until an explicitly reviewed balance migration.
 
-## 1. Non-negotiable boundaries and compatibility
+This document supersedes the unresolved proposals in the earlier 64-node handoff and incorporates the approved autonomous-combat expansion. It does not activate skills, alter production code, grant progression, merge gameplay branches or publish a build. The companion [ability and entitlement mapping](SANS_ABILITY_MAPPING.md) distinguishes existing registrations, new cast roots, reactions, passives, variants and commands.
 
-MC 1.21.1 NeoForge; use installed SoloCraft/SLR, Epic Fight and Weapons of Miracles. Sans is a durable frontline melee/magic hybrid, not a one-HP character. Player-only release: no NPC Sans bearers or NPC-bearer tests; player summons and hostile trial bosses need AI. Native Hunter class, rank, stats, level, mana, stamina, equipment, quests, job and ownership remain authoritative. No replacement XP/mana/jobs. Mastery, job, Transcendence and true Authority are distinct; all six branches can eventually be mastered. Existing cross-family interfaces and earned data are preserved.
+## 1. Identity and scope
 
-Read [existing Osteoforge research](SANS_OSTEOFORGE.md), [family status](../powers/families/sans/status.md), [ability catalog](../powers/families/sans/abilities.json), [mastery](../powers/families/sans/mastery.json), [power policy](POWER_POLICY.md), [SLR integration](SLR_INTEGRATION.md) and [release procedure](RELEASING.md). The original design baseline included 36 registered legacy entries; the linked family status records subsequent implementation and its current count. The 64 target nodes below supplement/reconcile those entries, not delete anything or imply 64 cast buttons.
+Sans is a durable melee-and-magic hunter. The player fights with native weapons, shapes the battlefield with bones, controls eligible souls and lets already-cast blasters execute their own positioning and firing. Good play comes from choosing targets, managing pressure and resources, and combining distinct tools. The player can master all six branches; there is no mutually exclusive subclass choice inside Sans.
 
-- Map existing matching mechanics to their current IDs after review; keep extra legacy moves (Twin/Quad, Tracking, Shield, Counter, Dome, Tunnel, Wall, Rain, Soul Slam, Chain/Emergency Shortcut, etc.). Never rename an ID or silently replace learned functionality. Candidate aliases to audit: Eruption/Bone Spikes, Crossfire, Orbit/Orbital, Convergence/Concentrated Judgment, autonomous bones, Reflex/Instinctive Dodge. They are not automatic merges.
-- Existing `sans_absolute_judgment` is a coordinated **Transcendent stance**, not the proposed job evolution of the same display name. Keep its ID, existing allocation and earned access. Existing `sans_authority` is separately registered with older mechanics; preserve legitimate learned legacy behavior while requiring the new Authority qualification for new true-Authority benefits. Audit old ownership/entitlements rather than grandfathering new Authority. Never overwrite native Ruler's Authority.
-- Existing Karmic Retribution is an active finite lease, not a passive. Retain that cast; introduce any proposed passive as a bounded nonstacking mastery improvement only after compatibility review. Likewise preserve existing numeric costs and effects until balance/testing establishes safe changes.
-- `family.json` currently says both `npc_use: true` and player-exclusive default. Enforce player-only scope in admission without introducing new NPC content or corrupting existing saves. Do not extend this handoff to other families.
-
-## 2. Progression and mastery
-
-Standard 100, custom caps above 100 and uncapped keep target levels. Optional compressed cap C (integer 1–99): effective level = 1 + floor((original level − 1) × (C − 1) / 99). 100 maps to C; ties follow prerequisite order, never auto-grant. Default native Job Change level 40 maps with the same formula only if the native quest supports it. Explicit native thresholds must remain reachable or configuration must warn/reject full-progression mode. Uncompressed lower caps intentionally prevent upper eligibility; warn. Never reduce stored levels, stats, earned skills/jobs/mastery on cap changes; disable further leveling above the cap. Even C=1 requires all quests and sequential mastery.
-
-B/I/A/E/M = Beginner/Intermediate/Advanced/Expert/Master mastery evidence, T = earned all six Master certifications plus Transcendent trial, AU = Sovereign job evolution plus Authority prerequisites and separate trial. Starters unlock at awakening. Each other node needs its level, prior relevant nodes and earned mastery evidence; mastery objectives must only use mechanics already available at that point. Existing mastery challenges may be reused after auditing circular gates; validated hostile/training outcomes, distinct encounters and cooldown windows, not spam/neutral mobs. No job gate on ordinary/T branch skills. Authority remains separately gated; native fragment/attunement and ownership rules must be honored. No automatic authority at level 100.
-
-## 3. Compact ability targets
-
-Branches Bn bone, G blaster/Colossus, S soul, P spatial, O Osteoforge, V vitality. Types A active, Psv passive, R reaction, Tgl toggle, F form, Au Authority. Cost proposal (percentage of native max mana, rounded/debited by actual native rules): L=2%, M=5%, H=10%, X=18%, U=30%; St=5% native max stamina. CD in seconds; — no extra cast cost. These are proposed balance targets, not changes to existing working costs. Each row's gate includes its listed level. Native commitments and shared cooldowns apply.
-
-| Level | Node | Branch/type | Gate | Effect | Cost / CD | Counter |
-|---:|---|---|---|---|---|---|
-|1|Bone Barrage|Bn/A|Starter|Aimed projectile volley|L/2|Cover|
-|1|Hunter Shortcut|P/A|Starter|Safe 8-block blink|L/5|Predict landing|
-|1|Soul Regeneration|V/Psv|Starter|+10% native health regen|—|Pressure|
-|5|Osteoforge|O/F|B|Manifest native arsenal|M/3|Interrupt|
-|8|Bone Eruption|Bn/A|B|Marked ground spikes|M/6|Move|
-|10|Karmic Retribution|S/Psv*|B|Capped refreshing damage lease; preserve legacy cast|—*|Cleanse|
-|10|Bone Platform|Bn/A|B|Temporary standing platform|L/5|Expiry|
-|12|Bone Wall|Bn/A|B|Breakable barrier|M/12|Flank|
-|15|Mana Circulation|V/Psv|B|+10% native mana regen|—|Expenditure|
-|15|Bone Lance|Bn/A|B|Piercing projectile|M/4|Sidestep|
-|18|Skeletal Counter|O/R|B|Bonus strike after real parry|L/8|Feint|
-|20|Bone Reinforcement|O/Psv|B|10% lower guard stamina cost|—|Guard pressure|
-|21|Gaster Blaster|G/A|I|Charged aimed beam|M/5|Cover|
-|23|Blue Bones|Bn/A|I|Punish voluntary motion|M/8|Stop|
-|25|Reflex Dodge|P/R|I|Timed native evade|St/8|Delay|
-|25|Shortcut Anchor|P/A|I|One anchor, return within 24 blocks|M/15|Control anchor|
-|28|Bone Cage|Bn/A|I|Destructible enclosure|M/12|Break|
-|30|Blue Soul|S/A|I|Increased gravity, limited jumping|M/10|Resist|
-|32|Endless Endurance|V/Psv|I|+10% stamina regen|—|Pressure|
-|35|Soul Impact|S/A|I|Close magical stagger burst|M/7|Spacing|
-|35|Bone Prison|Bn/A|I|Brief breakable restraint|H/20|Break|
-|38|Soul Restoration|V/A|I|Heal 15% max HP|H/30|Interrupt|
-|40|Soul Reinforcement|V/Psv|I|15% shorter control effects|—|Damage|
-|41|Soul Grip|S/A|A|Pull one eligible target|M/8|Resist|
-|43|Bone Storm|Bn/A|A|Localized projectile rain|H/15|Exit|
-|45|Bone Armor|Bn/Tgl|A|15% damage reduction|1%/s|Drain|
-|45|Soul Reversal|S/R|A|Timed partial magical redirect|M/15|Melee|
-|48|Blaster Formation|G/A|A|Parallel beam lanes|H/12|Gaps|
-|50|Spatial Counter|P/R|A|Timed defense relocates beside attacker|M/12|Feint|
-|50|Gaster Colossus|G/Tgl|A|Sustained skeletal dragon|X+upkeep/30|Kill/drain|
-|52|Bone Wave|Bn/A|A|Advancing ground wave|M/8|Jump|
-|55|Bone Vortex|Bn/A|A|Rotating pull field|H/15|Exit|
-|55|Soul Crush|S/A|A|Single target compression burst|H/15|Resist|
-|58|Adaptive Recovery|V/Psv|A|Regen boost below 35% HP|—/20|Pressure|
-|60|Spatial Pursuit|P/A|A|Blink toward marked enemy|M/8|Break sight|
-|60|Spatial Exchange|P/A|A|Safe eligible target swap|H/15|Resist|
-|61|Blaster Guardian|G/Tgl|E|Intercept eligible projectiles|Upkeep+L/intercept|Melee|
-|63|Gravity Reversal|S/A|E|Brief reversed gravity|H/15|Resist|
-|65|Phantom Step|P/A|E|Directional evasive blink|M+St/12|Predict|
-|65|Blaster Crossfire|G/A|E|Intersecting opposing beams|H/15|Leave crossing|
-|68|Orange Bones|Bn/A|E|Punish stationary targets|M/10|Move|
-|70|Soul Drain|S/A|E|Damage channel, refund at most half paid cost|H/18|Interrupt|
-|70|Soul Levitation|S/Tgl|E|Controlled aerial movement|1%/s|Drain|
-|72|Blaster Convergence|G/A|E|Beams converge on lock point|X/20|Evade|
-|75|Bone Fortress|Bn/A|E|Temporary defensive enclosure|X/30|Flank|
-|75|Blaster Orbit|G/Tgl|E|Commanded rotating beams|Upkeep+M/volley|Predict|
-|78|Unbreakable Soul|V/Psv|E|15% stagger resistance|—|Pressure|
-|80|Skeletal Reconstruction|V/A|E|Channel 30% HP heal|X/60|Interrupt|
-|81|Blastermination|G/A|M|Sequential sweeping beams|X/30|Safe lanes|
-|84|Soul Dominion|S/A|M|Area movement/jump suppression|X/30|Exit|
-|85|Soul Overdrive|S/Tgl|M|+20% magic damage|2%/s|Disengage|
-|87|Skeletal Cataclysm|Bn/A|M|Staged eruption|X/40|Markers|
-|90|Last Breath|V/R|M|Eligible lethal survival at 15% HP|H/240|Follow-up|
-|93|Autonomous Bone Barrage|Bn/Tgl|M|Paid automatic volleys|L/volley|Cover|
-|95|Spatial Prison|P/A|M|Suppress eligible teleportation|X/30|Walk out|
-|95|Dimensional Shortcut|P/A|M|Validated discovered travel|X/60|Travel restrictions|
-|98|Battle Trance|O/A|M|15% cheaper native weapon stamina, 15s|H/45|Stall|
-|100|Autonomous Blaster Legion|G/Tgl|T|Coordinated paid automatic attacks|Upkeep+per attack|Cover|
-|100|Absolute Soul Control|S/Psv|T|+20% eligible control effectiveness|—|Resist|
-|100|Transcendent Reflex|P/R|T|Upgraded dodge window|St/shared 8|Delay|
-|100|Absolute Dominion|P/Au|AU|Bounded spatial/soul field|U/90|Exit|
-|100|Immortal Will|V/Psv|T|Last Breath recovers 25%, clears movement debuffs|H/shared 240|Follow-up|
-|100|Sans Authority|S/Au|AU|20s judgment state, +25% magic|X/90|Survive|
-|100|Final Judgment|G/Au|AU|Telegraphed combined finisher|U/120|Safe zones|
-
-Shared rules: native target protection, boss resistance/diminishing returns, bounded control and projectile count; no movement trap where Blue/Orange overlap; forced displacement does not count as voluntary motion. No infinite dodge/heal/CC loop. No stacking Overdrive/Authority/Battle Trance. Dodge/Last Breath upgrades share earlier cooldowns. Toggle upkeep and autonomous shots charged via native resources; no free action from queued or unloaded sources. Validate loaded collision space and encounter restrictions for every teleport. No replacement stats; balance using native combat scaling. Resolve exact timings, damage, durations, radii, unspecified toggle costs and native modifier caps in the lead balance pass; don't present unverified values as locked.
-
-## 4. Eye of Judgment (user-approved addition)
-
-Immediately available **on awakening at level 1**, cosmetic, no skill point, resource charge or additional roadmap node. Default progression: L1 cast pulses on Bone Barrage/Shortcut; L21 blaster pulses; earned Soul Warden combat glow; learned Soul Overdrive (85) stronger animated trail while active; earned Transcendent mastery permits continuous glow; earned Authority adds a bounded aura. User-selectable always-on, combat-only, cast-only or off from awakening; mastery changes available intensity/style, never forces an unwanted mode. Offer classic cyan/yellow flicker and crimson/black using saved palette, intensity, trail, left/right eye and head-local position. Do not alter skin pixels or leak invisible/spectator/hidden player positions; respect opaque headgear, hair and masks.
-
-The original baseline supplied `SansEyePulse`, `SansPlayerEyeLayer`, `appearance/sans.json` and the classic/crimson/void/divine/frost palettes. The current implementation reuses those components and adds saved Progressive, Cast Only, Combat Only, Always On and Off modes, saved left/right eye selection, and bounded server-to-client state. Progressive enables steady glow with earned Transcendent mastery; steady glow remains continuous across cast pulses. The eye anchor has fixed positions for the two sides. Adjustable offsets, Overdrive trails, Authority aura and the proposed job-stage glow still require implementation. Verify real drawn frames on normal/slim, Epic Fight and supported HD/custom heads; left/right position, blink/occlusion, both presets, remote visibility, saved settings and bounded cleanup. See the family status for executed acceptance evidence. No dependency on a mandatory skin replacement.
-
-## 5. Colossus (revised user-approved mana policy)
-
-Level 50 + Advanced mastery. Skeletal dragon body, Gaster skull and swept-back crests; jaw/beam aligned to actual mouth in every yaw/pitch. One owner-bound summon initially. Proposed summon cost 18% max mana, 30s resummon cooldown; continuous 1% max mana each second **per Colossus, including idle**. No fixed short lifetime. Manual dismiss, death, zero mana, insufficient next upkeep, lost ownership/invalid world cleanup end it. Native regeneration may sustain it.
-
-| Attack/action | Extra owner mana | Proposed recovery |
-|---|---:|---:|
-|Claw|0|3s|
-|Bite|0|5s|
-|Tail sweep|0|8s|
-|Physical ground slam|0|15s|
-|Gaster beam|4% max mana|10s|
-|Walk/fly/ride/commands/dismiss|0|Native safe timing|
-
-**Only the beam among these attacks charges extra mana.** Physical attacks are ordinary finite animation-committed melee, not magical ground eruptions disguised as free melee. If a beam is unaffordable, use available physical attacks; if upkeep is unaffordable, dismiss. Reserve upcoming upkeep before atomic beam payment; no shot if payment fails, no double debit on miss/interruption/rejoin. Charge/aim ~1s, line of sight and cover; actual ray and mouth align. Claws/bite use close hurtboxes; tail sweeping arc; slam marked ground area; no terrain destruction, hit spam or friendly fire.
-
-Commands: Follow (safe distance), Guard (owner/location), Attack (valid marked enemy), Hold (no auto attack), Ride (controlled movement, no free attack), Land (safe ground), Dismiss (selected summon). Ground/flight navigation, avoid obstacles and unsafe teleport, safe passenger dismount and ownership/target validation. Collision must not suffocate or block essential exits. Use a global attack recovery plus per-attack cooldowns; prevent overlapping physical hit windows. Owner-mounted and autonomous commands share the same rules.
-
-One at L50, two after earned Transcendent summon challenge, three after a harder multi-summon endurance challenge (hard per-player cap 3 proposed, plus configurable server-wide caps). Independent health, upkeep and beam costs; stagger beams and honor reserve; dismiss newest first if insufficient upkeep. Require per-summon payment and no cost-free extra attacks. Dismiss/resummon cannot heal or reset cooldowns for free; persist appropriate health/recovery or explicit death recovery. Cleanup on logout, death, dimension transition, revocation; no forced chunk loading or orphans. Hostile trial boss uses bounded encounter AI, not owner mana.
-
-## 6. Osteoforge
-
-Follow the existing SANS_OSTEOFORGE document. Bone Spear original WoM Agony; Bone Staff original JinGuBang only with permitted, tested 1.21.1 provider, otherwise original WoM Staff; Bone Eclipse original WoM Moonless. Preserve movement, combos, hitboxes, innates, original cooldowns and focus/charges/Recto/Verso independently. Do not recreate and label animations original. No ordinary melee mana or weapon durability burden; native innate costs remain governed by reviewed integration.
-
-Reuse the existing proposed 22-tick choreography: dominant arm ~90°, ground energy, raise weapon from valid floor, travel into real hand, catch and enable native moveset. Airborne fallback; both hands and normal/slim rigs. Paid initial manifestation, one manifested weapon, free configurable safe form cycle; no switch/dismiss during committed attack/recovery or resetting native state. Respect native decay rules, safe handoff and custody; prevent drop/copy/sale/storage exploits, restore displaced real equipment exactly once on cancel, death, logout and failed handoff. No other Sans abilities disabled by equipping a form; respect native commitment. Existing staff-provider investigation is not implementation proof.
-
-## 7. Job and trial
-
-Awaken Sans; at native Job Change threshold (default 40) complete Trial of Judgment and claim Soul Warden through legitimate native job/quest/Vessel rules. Existing Vessel holders keep their job; no forced conversion or second job. If native support is unavailable, gate job claim explicitly rather than creating parallel job data. Level 100 equivalent + all six Master branches + Transcendent trial qualifies Sovereign of Judgment (same job evolution). Separate native-compatible fragment/attunement/Authority trial and valid evolution yields Absolute Judgment. Only then unlock Absolute Dominion, Sans Authority and Final Judgment as new true Authority benefits. Preserve original earned class/rank/stats/abilities. Verify actual native ownership and evolution support.
-
-Proposed total noncumulative reversible modifiers (HP/mana/stamina/native regeneration/Sans magic): Soul Warden +10/10/10/10/8%; Sovereign +20/20/15/20/15%; Absolute Judgment +30/25/20/25/20%. No refill or cooldown reset on evolution; cap stacked modifiers and verify native hooks. These are tuning proposals.
-
-Original Judgment Hall-inspired dungeon; complete level-40 trial without requiring higher skills:
-1. Bones: defeat eight guardians using three accessible bone techniques; marked spikes, gaps, breakable cover.
-2. Arsenal: 12 native melee hits, three real defenses, defeat duelist; telegraphed combos and guard breaks.
-3. Endurance: survive 90s and defeat three waves, no free refills.
-4. Space: activate four separated seals, evade alternating spatial hazards using safe Shortcut.
-5. Soul: defeat three empowered guardians with level-40-accessible soul mechanics, interruptible channels and resistance.
-6. Hostile Judgment Colossus: 100–70% HP melee/directional beams, 70–35% add waves/cages, below 35% sweeping beams/marked eruptions with recovery. Cover blocks beams, no permanent cheese.
-
-Checkpoint completed chambers, native death consequences, restart unfinished encounter on rejoin with no resource refill; abandonment ends attempt. Persist ownership/objectives, prevent boundary escapes, outside help and unapproved summons; one transactional quest reward; practice replay no repeat job/mastery/unique reward. Native-safe checkpoint/instance behavior must be verified. Transcendent variant requires all six Master branches including weapon transitions and single-summon management; Authority variant harder no-restart chambers and empowered boss. No Authority-only skill needed to earn Authority.
-
-## 8. Handoff acceptance
-
-- Lead audits exact current registration/legacy save migration and native APIs before changes. Document existing ID mapping and reconcile job/Authority naming; report unsupported native behavior.
-- Preserve working original casts and verified facing fix. Smooth HD bones/skulls, correct mouth-aligned beams, native gestures, user palette/glow and semantic movement symbols; no cosmetic combat advantage. Keep licenses and dependencies pinned.
-- Verify every new progression node, mastery prerequisites (including caps 1/25/50/100/above-100/uncapped and already-above-cap saves), native costs/cooldowns, original equipment and job ownership, legacy IDs/learned skills, UI, summon commands/AI/multiplicity/mana, trial rewards and eye rendering. Specifically test each free physical attack with owner mana trace, paid beam with insufficient/sufficient mana, idle upkeep, simultaneous summons and cleanup/rejoin.
-- Do not add NPC Sans bearers or NPC-bearer acceptance work. Validate player and player-owned summons/hostile trial boss. Maintain unrelated existing regressions.
-- Record exact source and actual gameplay evidence, compile/native/client tests, performance, save/rejoin/death and dependency checks. Merge, publish and activate in Minecraft Test Studio via release procedure only when accepted. No other family rollout before Sans release acceptance.
-
-This is a design handoff. Proposed values and unresolved native integration points need real evidence; no new gameplay or Test Studio activation is claimed.
-
-
-## 9. Approved design direction — intelligent Sans combat expansion (2026-12-02)
-
-This addendum records the user's requested expansion of the Sans design. The earlier release requirements, native progression and existing learned IDs remain intact. Numeric values below are design/balance targets, not present runtime behavior. Implement on reviewed successor branches; do not destabilize already-running release or native acceptance work. Existing player-only Sans admission remains the initial release policy. Future configurable NPC growth, stronger NPCs, ranks beyond God and possible NPC family access are explicitly supported by the design, not activated here.
-
-### 9.1 Three additional Gaster Blaster types
-
-Keep the existing Standard skull, model and abilities. Introduce a reusable variant profile (model, jaw animation, muzzle/beam alignment, charge, width, tracking limits, damage, cost, penetration, sound and presentation), not four copies of each registered skill. Use only original or permitted assets; references are inspiration, not licensed game assets. All beams retain real collision, visible charges, native damage/target checks and exposure budgets.
-
-| Variant | Role | Behavior | Progression target |
-|---|---|---|---|
-| Standard | General purpose | Balanced damage, cost, timing and tracking; existing identity | Existing unlock |
-| Phantom | Fast pursuit | Small agile skull, quick charge, low individual damage, blind-spot/pursuit attacks and melee follow-up | Advanced candidate |
-| Titan | Heavy artillery | Large reinforced skull, wider long-range beam, partial armor penetration, slower charge and high cost | Master candidate |
-| Judgment | Soul pressure | Distinct ivory/black skull, cyan/gold energy, soul-based magical damage, Karmic Retribution integration, partial magical penetration | Earned true Authority |
-
-Exact variant gates, damage and penetration are balance decisions; never let an earlier unlock or mixed formation bypass a later variant's entitlement. Choose variant independently of skill slots, with optional per-skill formation presets, automatic selection restricted to owned variants, and manual override. Support mixed formations (e.g. a fully qualified 24-node wall: 16 Standard, 4 Phantom, 3 Titan, 1 Judgment). Preserve old learned IDs, cooldown ownership, payment, exposure and formation behavior when using the legacy Standard profile. Firing profiles: continuous, sweeping, rapid pulse, charged, delayed, converging, pursuit and manual aim where supported; these are behavior profiles rather than mandatory new hotbar skills.
-
-### 9.2 Gaster Combat Intelligence — automatic execution
-
-Default interaction: the player aims/selects a valid target and casts the chosen ability; blasters execute the formation and individual positioning, aim and firing coordination automatically while the player can move, evade, fight with native Osteoforge, or use other permitted skills. Keep native commitment and brief casting gestures; do not immobilize the caster for an entire formation. Manual aim/positioning and variant choice remain optional.
-
-- Position modes: personal (beside/above owner), blind spot (relative to real target orientation/awareness), surround, aerial, ambush, predictive interception, manual aim, adaptive. Choose valid loaded locations with clear muzzle rays, sufficient collision clearance, dimension/encounter permission and no friendly fire. Re-evaluate after cover, movement, or target changes. Avoid appearance inside solid blocks, arbitrary through-wall beams, instant unseen damage and overlapping placements. Blind-spot attack is not permission to see hidden or unobserved targets; telegraphs and fair reaction windows still apply.
-- Shared server-side encounter director: stable target identity and eligibility, last observed position/velocity, current resistance and permitted soul-control state, expected path, beam charge/remaining time, candidate intercept point, shot/formation budget and Condemn priority. Individual skulls may select different targets/angles and fire at different times; no double hit/debit from duplicate events. Reserve finite attack lanes, prevent pointless overkill and avoid infinite resummon or retarget loops.
-- Automatically choose Tracking (follow real target position with angular/speed limits), Predictive (aim at reachable future position using observed velocity or committed soul impulse) and Execution (hold a telegraphed lane for an expected intersection). Recalculate while charging; firing lock, sweep speed and tracking behavior follow the actual profile. If a target escapes, resists or terrain blocks an expected trajectory, replan, miss, or safely expire; never teleport an opponent into a beam or guarantee a hit merely because the player cast.
-- Adaptive decisions: moving targets favor predictive/Phantom shots; protected targets favor eligible penetration profiles; evasive targets get staggered angles; target cover triggers safe reposition or loss of shot; group threats split the paid allocation. Defenses/counters require their own learned, enabled and paid ability, actual threat/interception and valid reserve. A normal cast never grants autonomous offense or unlimited extra skulls.
-- Use a common targeting/event interface for bones, blasters, soul abilities, Colossus and later families. Sans first; no premature cross-family rollout or new external AI dependency. Native server combat remains authoritative; client only presents effects and sends validated commands.
-
-### 9.3 Soul Marionette and Final Judgment
-
-Soul Marionette is an earned soul-branch technique built on existing Soul Grip, Blue Soul, Soul Slam, Gravity Reversal and Soul Crush; preserve those learned casts. Hold or toggle a finite target-bound grip, then issue directional impulses (forward/back/left/right/up/down relative to the caster's selected view) with configurable modifier-layer controls. Proposed W/S/A/D/Space/Shift mapping is only active while explicitly controlling a soul, must not silently consume ordinary movement, dodge, Epic Fight or other existing hotbar inputs. Permit alternate binds, immediate release and normal player movement outside that layer. No hardcoded unreviewed key conflicts.
-
-Publish actual committed impulses and collision-bounded projected trajectory to Gaster Combat Intelligence. Tracking handles a held soul; Predictive estimates interception after a throw; Execution holds a prepared lane for the throw. The player can cast paid bone/blaster abilities while holding an eligible soul, with native commitment, upkeep, strength-versus-resistance, diminishing returns, break-free and encounter rules. Forced motion is not voluntary movement for blue/orange bones. Large or stronger enemies may resist displacement entirely; no clipping through blocks or forced chunk loading. Clean up on release, expiry, death, unload, dimension change, disconnect or invalid target. This is real interactive movement and hit detection, not particles around a frozen mob.
-
-Final Judgment (existing true-Authority target in section 3) becomes the cinematic single-target finisher: soul seizure, sequential six-direction gravity onslaught with bone attacks, coordinated blaster execution, then aerial/converging finishing beam. Initial tuning target 12–15 seconds, 30% native maximum mana, 120-second base cooldown; actual native receipts and eligible damage scaling required. Use resistance-aware alternatives, charge telegraphs, escape/recovery windows and collision-safe impulses. Interrupt/cancel with valid cleanup; no immunity to a stronger opponent, free attacks, repeated permanent stun or unconditional kill.
-
-Earlier brainstorming candidates such as Gravity Ricochet, Karmic Reckoning, Gaster Relay, Bone Labyrinth, Soul Fracture, Soul Singularity, Shortcut Execution, Judgment Pursuit, Bad Time, Gaster Apocalypse, Last Corridor and Soul Cataclysm may be realized as mastery combos/presets or deferred backlog, not additional mandatory standalone registrations. Prefer composing existing systems (especially the chosen six below) over overlapping skills.
-
-### 9.4 Six selected advanced techniques
-
-The user narrowed the proposed divine additions to these six; prioritize their meaningful interactions over adding unrelated time/reality powers.
-
-| Technique | Proposed gate | Behavior and counterplay |
+| Branch | Main contribution | Signature interaction |
 |---|---|---|
-| Soul Shatter | Earned Master soul mastery | Valid soul attacks gradually apply a bounded, expiring resistance debuff. Strong opponents may become more susceptible, never guaranteed vulnerable; recovery, cleansing and opposing strength matter. No permanent stat loss or infinite stacking. |
-| Causality Lock | Transcendent | Mark a hostile's valid location; a later paid/qualified recall returns them if permitted, creating combo timing. Spatial anchor, not world-time rewind. Validate resistance, dimension, safe collision, age and distance; failed anchor cannot bypass protections. |
-| Infinite Corridor | True Authority | Temporary linked spatial apertures route eligible projectiles, paid own beams and permitted movement. Portal-aware blaster aiming uses validated entrance/exit paths, finite hop budget, obstruction/collision checks, native damage ownership and encounter boundaries. No arbitrary wall penetration, permanent loops, duplication or unauthorized travel. |
-| Gaster Constellation | Transcendent | Long-lived autonomous aerial formation; paid acquisition and finite upkeep/volleys, independently tracks and bombards hostile targets in an active radius. Cover, range, resource exhaustion and opposing defenses remain valid. |
-| Gaster Armageddon | Future God-class qualification | Large adaptive mixed legion, coordinated across heights and target groups; integrates souls, bones, spatial routing and Colossus. Native cost, bounded active node budget, reserve, telegraphs, target prioritization, staged deployment and graceful degradation. Not an unconditional map-wide attack. |
-| Condemn | True Authority | Visible target-bound Judgment Mark, prioritizing a valid enemy in active/authorized blasters, bones and Colossus. Configurable priority/retarget; mark expiry, death, loss of permission or detection clears it. Not free summons, an omniscient locator or an unconditional damage multiplier. |
+| Bone | Projectiles, cover, lanes, armor and staged eruptions | Shape a route before a blaster fires |
+| Blaster / Colossus | Charged ranged attacks, formations and sustained companions | Coordinate independent attacks while fighting in melee |
+| Soul | Gravity, displacement, resistance pressure and recovery of a held target | Publish a real throw trajectory for predictive fire |
+| Spatial | Safe movement, anchors, counters and qualified apertures | Reach a useful position without ignoring collision or enemy resistance |
+| Osteoforge | One manifested native arsenal with three forms | Move between Agony, Staff and Moonless without resetting their native state |
+| Vitality | Regeneration, deliberate healing and bounded emergency survival | Sustain a frontline fight through resource decisions |
 
-Example composition: Condemn -> Constellation -> Soul Shatter -> Soul Marionette + Causality Lock -> Armageddon -> Final Judgment. Infinite Corridor can relay eligible paid beams in the same system. Each part must be independently usable and counterable; no forced sequence or requirement to hold all six on the hotbar.
+True Authority is a separate qualification above these branches. God-class development is a later native-compatible extension; it does not make the player invulnerable or define the world's final possible rank.
 
-### 9.5 Autonomy controls and future divine progression
+The initial Sans release is player-only. Player-owned Colossi and hostile trial creatures have AI. Existing legitimate saves and unrelated legacy regressions are preserved. Future stronger NPCs and ranks can use the shared encounter interfaces without automatically receiving Sans family access.
 
-Expose a saved Sans combat settings interface; automatic positioning/aim and soul coordination are defaults for active offensive casts. Independent offense, defensive blasters, automatic bones, dodging, emergency teleport, regeneration and Colossus cooperation each have user-selectable permission and their own existing/proposed learned ability, finite cost, cooldown and real trigger. Modes Defensive / Balanced / Aggressive / Dominion express priority and willingness to initiate; they never unlock abilities, change faction permissions or bypass native costs. Include configurable minimum mana reserve (initial proposal 20%, UI range 0–90%), target/mark rules and dismiss/pause/manual override. Aggressive modes require actual valid hostile targets; no attacks on civilians, neutral entities or allies. Preserve movement and manual weapon control; player decisions remain meaningful.
+### Compatibility decisions
 
-Reuse/extend existing Reflex Dodge, Emergency Shortcut, Autonomous Bone Barrage, Autonomous Blaster Legion, Absolute Soul Control, recovery, Colossus and Authority rather than duplicate passives. Divine Reflex, Gaster Sovereignty, Skeletal Sovereignty, Spatial Instinct, Soul Awareness, Judgment Perception, Soul Preservation, Divine Counter, Colossus Sovereignty and Absolute Resistance are concept names for possible qualified upgrades/behaviors, not independently approved new nodes. Keep the initial Absolute Judgment job evolution and earned Authority intact. A possible future God of Judgment ascension (and any higher ranks) requires a separate native-compatible qualification design, not automatic level or rank renaming. Do not include proposed temporal suspension/rewind, broad reality alteration, other Divine Edicts, Untouchable or Throne of Judgment as mandatory work: the user preferred a narrower six-technique expansion.
+- Preserve every one of the 47 registered entries in the audited consolidated candidate, including the three awakening skills: Bone Barrage, Shortcut and Gaster Blaster. The old level-21 Gaster proposal is removed; level progression never revokes its awakening access.
+- Preserve learned IDs, native cooldown owners, costs, resource rules, quests, class, rank, stats, jobs and legitimate legacy entitlements. New benefits have their own earned qualifications.
+- `sans_absolute_judgment` remains the existing Transcendent coordinated stance. The later job-stage UI says **Absolute Judgment — job evolution**. Its entitlement is different from the stance.
+- `sans_authority` keeps its legitimate legacy behavior. **True Authority qualification** adds the new judgment-state profile and new Authority techniques; owning the old cast alone does not grant them.
+- Karmic Retribution remains a paid active finite lease. Soul Shatter and later mastery refinements supplement it without silently converting it into a free passive.
+- Native SoloCraft/SLR owns resources and progression; Epic Fight and the weapon provider own melee actions. No second mana, XP, stamina or job ledger is introduced.
 
-Do not assume God is the final world rank or that Sans is guaranteed invincible against a lower rank. Use native stats, actual soul strength/resistance, opposing Authority, perception versus speed, penetration versus defense, resource economy and intelligence. Allow future NPCs to grow beyond today's limits via configurable world progression; initial player-only Sans rule remains until explicit NPC access policy is changed. No permanent immunity based solely on display rank. No artificial universal level ceiling; mastery, rank and earned Authority gates stay independent. Stronger enemies can resist, dodge, adapt, disrupt and overwhelm even a God-class character.
+## 2. Player controls and simultaneous actions
 
-### 9.6 Attack distance progression and remote summoning
+### Ability bar and management
 
-Baseline values observed in the Sans ability catalog: Standard beam 24 blocks, most multi-blaster beams 32, most bone fields 16, Soul Grip/Crush 14, Blue Soul/Soul Slam/Gravity Reversal 16, Soul Impact radius 6 and Judgment Domain radius 8. Colossus extension range 48 is not proof of its actual beam range. Preserve the current baseline until approved runtime migration and native tests.
+Use the existing **two ability pages, eight slots each, sixteen total**. Z switches the ability page. The vanilla item hotbar remains separately usable. Rebinding is supported; the settings screen reports overlaps with item selection, Epic Fight and other native inputs before a binding is applied. Do not globally steal number keys or silently replace an existing binding.
 
-Separate distance dimensions: (1) targeting/acquisition distance from owner, (2) summon placement distance from owner, (3) actual beam length from muzzle, (4) sustained formation/activity radius, (5) valid soul link/anchor distance, (6) local area radius. Do not accidentally apply a targeting range to damage radius or multiply these dimensions into uncontrolled global range.
+Passives have no hotbar slot. One Osteoforge entry manifests the arsenal; a separate configurable cycle action selects Spear → Staff → Eclipse → Spear. Staff stance controls and Moonless Recto/Verso retain their native inputs. Colossus orders live in its owner menu and optional bindings. Blaster variants are loadout profiles, not duplicate copies of every spell. Reactions are learned, enabled responses with explicit triggers and cooldowns.
 
-| Progression | Proposed general blaster targeting range (blocks) |
+The Sans panel groups Loadout, Blasters, Automation, Colossus, Appearance and Progression. It shows the actual native cost, current cooldown, learned qualification and precise lock reason. A locked skill names its missing level, certificate, trial, native job stage or unavailable provider. Settings can be changed without equipping them as skills. Profile changes apply to future actions; an already committed action keeps the profile and price it started with.
+
+### Action ownership
+
+| Activity | Player commitment | What may continue alongside it |
+|---|---|---|
+| Native melee / parry / dodge | Original provider's action and recovery windows | Already-paid blasters, bones, Colossi, passive effects |
+| Ordinary spell | Brief cast commitment; native interruption rules | Movement or another action when the original commitment permits it |
+| Autonomous formation | One admission gesture, then independent execution | Player melee, movement and compatible casts |
+| Soul Marionette | Maintained eligible soul link; short impulses | Movement and compatible paid bone/blaster casts |
+| Reconstruction heal | 1.2-second deliberate channel | Existing autonomous constructs continue; incompatible owner actions interrupt healing |
+| Final Judgment | Initial 0.8-second commitment, then a 12-second attack sequence | Player movement after commitment; existing compatible paid sources |
+
+No form switch, teleport counter or automation cancels a committed native attack to erase its recovery. A denied action leaves the current action intact. Presentation can shorten or blend a gesture without shortening the actual charge, hit window, recovery or cooldown.
+
+Soul Marionette has an explicit **Control Soul** modifier layer. While held, configurable directional inputs mean forward/back/left/right/up/down relative to the captured view; outside it, ordinary movement is unchanged. The default bindings remain unassigned wherever they conflict with the user's controls. A visible link indicator, immediate Release action and loss-of-focus cleanup make the mode clear. Optional automatic impulses require their own explicit setting; autonomous blaster aim is enabled by default for an admitted offensive cast.
+
+## 3. Native resource and combat rules
+
+### Prices and payment
+
+Existing LOW, MEDIUM, HIGH, APEX and other native bands keep their actual native prices. They are not redefined as universal percentages. A percentage specified for a new mechanic means a request to the native pricing/debit path using the player's current maximum, with native rounding and overflow checks. Every quote shown to the player comes from that same path.
+
+An action is validated before payment. Once payment and action admission commit, a miss, interruption or voluntary cancellation does not refund it. A new preflight rejection before invoking native casting leaves resources and cooldowns unchanged. Once the native cast is invoked, its actual failure and cooldown semantics remain authoritative; legacy `noEffect` behavior is not silently rewritten. Later volleys and optional upkeep are independent committed native payments. A paid deployment never licenses unlimited future shots. No source may create a private refundable resource balance, charge twice, duplicate a shot or revive a spent receipt.
+
+Baseline automatic-action reserve is **20%** of maximum mana, adjustable **0–90%**. Colossus recovery keeps its existing **25%** default local reserve. For an automatic Colossus action, use the larger of the global and local optional reserve, while reserving the next mandatory upkeep bill. Ordinary manual casts retain their existing native spending rules and may use the optional reserve; they do not acquire a new future-upkeep prohibition. Manual Colossus beams and recovery retain their own next-upkeep requirement. Manual spending can therefore cause a later unaffordable source to dismiss. The UI shows the resulting affordability; no unfunded action is queued.
+
+Resource arbitration runs in this order: already-due mandatory upkeep; admitted manual actions and armed survival reactions; paid defensive reactions; explicitly selected offensive actions; autonomous offense; optional repair. There is one native debit owner. Within the same priority, stable oldest-source order prevents starvation and alternating priority prevents one summon monopolizing optional recovery. All per-source charges remain visible in the mana breakdown.
+
+### Damage, stacking and protection
+
+Native attributes, damage types, armor, resistance and faction/target rules remain authoritative. New relative damage values refer to the existing same-caster native attack calculation before target mitigation, not a parallel stat. Static caps limit active work and bonus percentages; they do not impose a new level or native-stat ceiling.
+
+- Existing formations keep their actual per-source exposure budget. Extra skulls, mixed variants and portal segments divide or reshape that budget; they do not multiply a paid cast into independent full-damage copies.
+- Overdrive, Battle Trance, the legacy Absolute Judgment stance and the new Sans Authority state occupy one exclusive combat-stance channel. Switching waits for safe native exit and does not reset recovery or resources.
+- Permanent job and learned passive modifiers use named native sources. Evolution replaces the previous stage's total modifier. Regen bonuses from Sans are additive against the native baseline and capped at +50%; base native regeneration still applies. Emergency recovery uses the stronger eligible modifier rather than stacking several copies.
+- Soul Drain can return at most half of its own actual paid initial cost, only from real damage to an eligible target, and never beyond native maximum mana. It cannot finance a positive resource loop through summons, neutral entities, reflections or self-damage.
+- New soft movement restrictions use the strongest eligible reduction rather than adding several sources together, with a 75% total slowdown ceiling for new refinements; native/boss restrictions can be stricter. Combining Dominion fields therefore cannot become an unannounced permanent root.
+- Blue Bones evaluates voluntary movement. Orange Bones evaluates voluntary stillness. Forced displacement is not voluntary movement, and a zone cannot demand mutually exclusive movement states. New contradictory markers suppress the newer conflicting rule in the overlap.
+- Cover, safe lanes, charge warnings, protection rules, boss resistance and finite control windows remain meaningful at every progression tier.
+
+### Shared soul-control resistance
+
+All new movement restriction and forced-displacement techniques share one target-side resistance history, regardless of caster, summon or portal. They also observe actual recent legacy control, so an old Grip or Immobilization cannot provide a fresh budget for a new follow-up. Reapplying another name does not reset history. Successive new hard-control applications have duration multipliers **1.0, 0.5, 0.25, 0**; the first is also limited to **2 seconds**. A new effect cannot extend total loss of meaningful movement beyond **3.5 seconds in any rolling 10 seconds**. Four consecutive seconds free of hard control reset the multiplier sequence; the rolling duration ceiling still applies. A denied application grants no new hit and does not postpone that recovery. Existing legacy durations remain unchanged until a reviewed balance migration; stronger native restrictions override every new effect.
+
+Marionette attachment, slow fields and a cinematic's total length are not continuous hard stuns. A normal mobile target gets a minimum 0.75-second response window between forced impulses. An elite can shorten or resist a displacement; a categorically immune boss never loses that immunity through Soul Shatter. Bosses can still receive eligible damage, readable marks and allowed slowdown if their native rules permit it. Other players additionally respect the server's PvP and anti-control policy. No display rank alone grants an unavoidable hit or an unconditional immunity.
+
+## 4. Progression, mastery and jobs
+
+### Preserve the earned mastery ladder
+
+The existing progression remains: **Bone Geometry → Safe Shortcuts → Crossing Rays → Coordinated Judgment → Independent Sentencing**. These are the existing Intermediate, Advanced, Expert, Master and Transcendent challenges. Their legitimate earned unlocks stay available. The old skills' actual gates and all eleven later additions are recorded in the companion mapping; recommended roadmap levels never become retroactive locks.
+
+New post-Master branch certificates supply evidence for the new Transcendent trial and job evolution. They supplement the original mastery ladder. They do not require owning Soul Warden, a new Transcendent technique or true Authority.
+
+| New Master certificate | Required useful evidence |
+|---|---|
+| Bone | 12 eligible bone outcomes, 5 distinct hostile targets, 4 encounters |
+| Blaster / Colossus | 10 formation outcomes across 5 targets / 4 encounters, plus 6 combat outcomes from one legitimately summoned, funded Colossus across 3 targets / 3 encounters, including its mana-free physical attacks |
+| Soul | 10 useful soul outcomes, 5 targets, 4 encounters; resisted no-ops do not count |
+| Spatial | 6 safe useful teleports across 3 threats / 4 encounters, plus 4 real evasions across 3 threats / 3 encounters |
+| Osteoforge | 3 confirmed native melee outcomes in each form, 3 real guard/parry outcomes, 2 safe form transitions in separate pressured encounters, 4 encounters total |
+| Vitality | 5 actual wound-healing outcomes across 5 encounters; self-harm farming and overheal do not count |
+
+Evidence is server-observed, source-owned and rate-limited to meaningful combat windows. Neutral mobs, ally damage, fabricated client events, one target hit repeatedly in one tick, free-cast fixtures and farm-tagged targets provide no progression. Explicitly sanctioned early training remains valid only where the existing mastery definition allows it. Osteoforge certification accepts a verified native WoM Staff fallback; a third-party Wukong port is never a progression dependency.
+
+The **new Transcendent qualification** requires effective level 100, the existing earned Transcendent mastery, all six Master certificates and the Transcendent trial. It unlocks the new Transcendent improvements. An existing Transcendent skill or previously earned Colossus slot is preserved even if its historical earning path was different.
+
+### Native job lineage
+
+| Stage | Qualification | Total stage modifiers: HP / mana / stamina / native regen / Sans magic |
+|---|---|---|
+| Awakened Sans | Legitimate native awakening | Native baseline |
+| Soul Warden | Native Job Change eligibility, default level 40; native Igris/advancement requirements; Judgment trial; legitimate native Vessel selection | +10% / +10% / +10% / +10% / +8% |
+| Sovereign of Judgment | Same native Soul Warden lineage; effective level 100; all six certificates; new Transcendent qualification | +20% / +20% / +15% / +20% / +15% |
+| Absolute Judgment — job evolution | Sovereign; native System/attunement and legitimate fragment requirements; separate Authority trial | +30% / +25% / +20% / +25% / +20% |
+| God of Judgment — future ascension | Absolute Judgment lineage; native God-class or higher qualification and supported ascension hook; Ascension trial | Retain Absolute-stage modifiers; power growth uses native higher-rank stats and earned techniques |
+
+These are total first-playable stage bonuses, not cumulative additions. Evolution never refills health, mana or stamina, resets cooldowns, replaces an existing different job or claims a second job. Native ownership restrictions win. Soul Warden is chosen through the real native contributed-Vessel selection flow after the normal quest eligibility is satisfied. The Judgment trial supplements that flow; it does not substitute for Igris or a native advancement.
+
+A Sans player who already owns another native job can still earn ordinary branch mastery, the new Transcendent combat qualification and its non-job benefits. The UI separately explains why the Soul Warden lineage is unavailable. True Authority and the future God lineage legitimately require their own native progression. If a required native evolution/ascension hook is absent, that stage remains visibly unavailable; no shadow job is written to bypass it.
+
+### Levels and caps
+
+Default levels use a standard 1–100 roadmap. Higher caps and uncapped play preserve those milestones and allow further native growth. Optional compressed caps C from 1–99 use `1 + floor((L - 1) × (C - 1) / 99)` for new roadmap level gates. Ties retain prerequisite order. The native quest threshold is compressed only when the native quest supports it; otherwise the settings screen warns that full job progression is unavailable at that configuration.
+
+Uncompressed low caps intentionally leave higher nodes ineligible. Changing a cap never lowers stored levels or stats, removes learned skills or revokes legitimate mastery/jobs. At C=1, quests, certificates and ordered challenges are still required. There is no automatic true Authority at level 100 and no fixed upper world rank implied by this design.
+
+## 5. Judgment trials and encounters
+
+All trials are bounded owner-linked encounters with loaded safe geometry, readable hazards and native resource rules. One server-owned attempt records witnesses and rewards. Completed chambers checkpoint; an unfinished chamber restarts on rejoin without refilling resources or granting its reward. Abandonment ends the attempt. Practice replay gives no duplicate job, certificate or unique reward. Outside players cannot complete objectives or damage the trial boss for the entrant.
+
+### Trial of Judgment: first job
+
+Every objective is reachable at the native level-40 Job Change point. The arsenal room accepts an ordinary legitimate native weapon and defense; playable Osteoforge is optional. The Soul room accepts repeated useful outcomes from one already-owned appropriate soul technique; it does not require three later spells.
+
+| Chamber | Completion | Encounter and readable counterplay |
+|---|---|---|
+| Bone Hall | Defeat 8 guardians; useful outcomes from 3 accessible owned bone techniques | Marked spikes and alternating lanes; gaps, destructible cover and flank routes |
+| Arsenal Duel | 12 real native melee hits, 3 real defenses and defeat the duelist | Committed combos, delayed heavy, visible guard break and recovery; ordinary native weapons work |
+| Endurance | 90 actual combat seconds and 3 defeated waves | Waves at 0, 30 and 60 seconds; finite targets, no hidden replenishment or free refills |
+| Spatial Seals | 4 separated seals and 4 useful safe evasions | Alternating marked lanes; base Shortcut reaches each legal route; collision remains active |
+| Soul Chamber | Defeat 3 empowered guardians; 3 confirmed useful soul outcomes | Interruptible channels, resistance windows and cover; Soul Impact is sufficient when earned |
+| Judgment Colossus | All 3 phases witnessed and boss defeated | The phase design below; player skill and current native resources decide the result |
+
+The final arena has four broken pillars, a clear outer movement lane and multiple safe paths. Pillars block actual beam traces. A pillar can be broken by an announced encounter attack; it never disappears without a cue. No arena transition or close-range collision suffocates the player.
+
+| Boss health | Moves | Timing and openings |
+|---|---|---|
+| 100–70% | Claw, bite, directional mouth beam | Physical windups at least 0.6s; beam charge 1.2s; beam locks its main lane before firing; 1.5s recovery |
+| 70–35% | Same core plus two finite add waves and breakable bone cages | At most 4 active adds; cages visibly form for 1s and leave a breakable escape; no beam begins inside an unseen cage |
+| Below 35% | Slow sweeping beam and 3 marked eruption rings | Sweep charge 1.5s with 2 clear safe sectors; rings warn for 1s and erupt sequentially; 2s opening after the sequence |
+
+The boss does not require a player-owned Colossus, a level-50 skill, Soul Warden itself or Authority to defeat. Its scripted encounter resources are separate from player summon upkeep; it is an original hostile trial creature, not an NPC Sans bearer.
+
+### Higher trials
+
+**Transcendent trial:** existing earned Transcendent mastery, all six Master certificates, effective level 100, six shortened branch rooms followed by the empowered Colossus. Each branch room has one useful objective matching its certificate. The summon segment requires only one paid Colossus. The finale requires 120 seconds of funded mixed combat and boss defeat. Completed chambers checkpoint. Job ownership is not an admission requirement for the combat qualification.
+
+**Authority trial:** Sovereign lineage plus native attunement, all six certificates and Transcendent qualification. Three linked 60-second encounters test restraint, resistance-aware control and coordinated combat, followed by an empowered three-phase boss. One continuous attempt; failure restarts the trial. No Authority-only technique is required. No repeated hard-control chain can substitute for engaging the mechanics. A successful single native claim grants the new true-Authority qualification.
+
+**Future Ascension trial:** available only after the native God-class qualification is real and supported. Three 60-second phases require useful outcomes from each branch and at least three independently owned advanced techniques, followed by a boss defeat within a 10-minute attempt. Gaster Armageddon is the reward and cannot be a prerequisite. Multiple Colossi, a specific skin or a Wukong provider are never required. God qualification does not end future native progression or stop stronger enemies from existing.
+
+Higher-trial witnesses are fixed as follows. Every count means a distinct useful native outcome under the same anti-farming rules as the certificates; a multi-hit receipt cannot satisfy several counts in one instant.
+
+| Trial segment | Required witnessed completion |
+|---|---|
+| Transcendent Bone room | 6 bone outcomes using 2 distinct owned bone roots, 3 defeated guardians and 3 marked waves safely evaded |
+| Transcendent Blaster room | 3 formation outcomes on 2 targets; one funded Colossus active through 20 combat seconds and 3 of its useful combat outcomes; clear the room |
+| Transcendent Soul room | 3 useful soul outcomes, one on each of 3 guardians; interrupt 1 telegraphed channel with an eligible owned technique; defeat them |
+| Transcendent Spatial room | 4 different seals, 4 safe useful Shortcut-family evasions and 2 actual native dodge/defense outcomes |
+| Transcendent Osteoforge room | 2 confirmed melee outcomes per form, 2 real native defenses and 2 safe transitions; defeat the duelist |
+| Transcendent Vitality room | Survive 60 combat seconds and clear 2 waves; 2 actual paid healing outcomes each restoring at least 5% max HP lost to those hostiles |
+| Transcendent finale | 120 combat seconds; useful outcomes from 4 distinct owned roots across at least 3 branches; all boss phases and defeat |
+| Authority restraint encounter | 60 combat seconds; defeat 4 guardians using at least 2 attack families; cancel or hold fire through 2 clearly announced sanctuary intervals where enemies are native-protected; no attack admission during either interval |
+| Authority resistance encounter | 60 combat seconds; 3 useful non-displacement soul outcomes on resistant guardians and 3 damage outcomes from other branches; clear all 3 guardians |
+| Authority coordination encounter | 60 combat seconds; 6 useful outcomes across 3 branches, 2 real defenses and one funded single Colossus through 20 seconds; clear both waves |
+| Authority finale | Defeat all 3 boss phases in the same uninterrupted attempt; no new Authority-only technique required |
+| Ascension command phase | 60 combat seconds; 3 native weapon outcomes, 3 formation outcomes and 3 outcomes from one funded Colossus; clear 3 finite waves |
+| Ascension resistance phase | 60 combat seconds; 3 useful soul outcomes and 3 safe spatial outcomes, with 2 actual paid wound-heals; defeat 3 resistant guardians |
+| Ascension judgment phase and finale | 60 combat seconds then defeat the 3-phase boss; across the whole attempt use 3 distinct already-owned nonstarter technique roots spanning at least 2 branches; finish within 10 minutes |
+
+The Transcendent boss uses the first trial's native encounter scaling with 25% more HP and 15% more attack damage; its final sweep reverses once after a visible 0.8s pause. The Authority boss uses 50% more HP and 25% more damage, two staggered directional beams with at least 1.5s warning, and at most four adds. The Ascension boss uses native God-qualified encounter scaling, the same finite three-phase structure, two moving safe sectors and at most six adds. All retain physical cover, the stated warning minima and the shared resistance rules. Native target protection during sanctuary intervals is an announced encounter mechanic; it does not create a way to damage protected targets.
+
+## 6. Bone, Spatial and sustained Soul additions
+
+The following table fixes the new ordinary cast defaults. Percentages refer to native maximum mana; `St` refers to native maximum stamina. Cooldowns start on successful admission unless an exit cooldown is explicitly stated. Numbers apply to the new mechanic, not to a similarly named legacy cast. General range growth does not automatically enlarge local areas, blink distances, cage size or healing radius.
+
+| New root | Level / mastery | Initial price / cooldown | Complete initial behavior |
+|---|---|---|---|
+| Osteoforge | 5 / Beginner | 5% / 3s | One paid manifestation; 22-tick handoff; no upkeep or ordinary-melee mana cost; native forms described in section 9 |
+| Bone Platform | 10 / Beginner | 2% / 5s | One 3×3 support surface, placement within 8 blocks, 12s life, 0.5s visible formation; valid collision and head clearance; no terrain replacement |
+| Shortcut Anchor | 25 / Intermediate | 5% / 15s | One owner anchor for 12s; one return within 24 blocks included in the paid source; current safe destination required; failed return does not fabricate a second anchor |
+| Bone Cage | 28 / Intermediate | 5% / 12s | One target-area enclosure, radius 2 / height 3, placement within 12 blocks, 1s formation, 6s life; destructible bars and at least one breakable exit |
+| Spatial Pursuit | 60 / Advanced | 5% / 8s | Safe approach to an observed hostile within 24 blocks; stop 2–4 blocks from it; 0.25s departure tell; no placement behind an obstructing wall |
+| Spatial Exchange | 60 / Advanced | 10% / 15s | Swap with one eligible target within 16 blocks after a 0.6s warning; target resistance and both collision volumes checked; the move is all-or-nothing |
+| Phantom Step | 65 / Expert | 5% + 5% St / 12s | Directional safe blink up to 6 blocks; 0.15s commitment; at most 0.2s native evade window; no extension of an existing dodge window |
+| Orange Bones | 68 / Expert | 5% / 10s | Radius-4 marked field within 16 blocks, 0.75s warning, 8s life; same-caster Blue Bones exposure budget, but damages voluntary stillness; no contradictory overlap trap |
+| Soul Drain | 70 / Expert | 10% / 18s | 3s interruptible channel, 16-block visible link, 0.5s pulses; total damage budget equals one same-caster Soul Impact; proportional refund capped at half the actual initial payment |
+| Soul Levitation | 70 / Expert | 1% for each funded second / 2s exit recovery | Controlled horizontal speed no faster than native walking; vertical speed up to 3 blocks/s, at most 16 blocks above a supported surface; forbidden travel volumes remain forbidden; lost funding ends lift and returns normal fall rules |
+| Bone Fortress | 75 / Expert | 18% / 30s | Up to 8 destructible panels within radius 5, 1.2s build, 12s life; at least one two-block exit, no crush placement or world-block changes |
+| Soul Overdrive | 85 / Master | 2% for each funded second / 10s after exit | +20% eligible Sans magic damage while active; first second paid at entry; occupies exclusive stance channel; no flat resource refill |
+| Spatial Prison | 95 / Master | 18% / 30s | Radius-6 field within 24 blocks, 1s charge, 8s life; suppress only eligible enemy teleport attempts; walking/jumping out is possible; native immunity, admin travel and encounter authority remain respected |
+| Dimensional Shortcut | 95 / Master | 18% / 60s | 3s stationary channel to an already discovered, native-authorized safe waypoint; no hostile pressure in the preceding 10s; cross-dimension travel requires an actual authorized native route; no arbitrary coordinates |
+| Battle Trance | 98 / Master | 10% / 45s | 15s of 15% lower eligible native weapon stamina costs; preserves original melee timing, gauge, skill ownership and recovery; occupies exclusive stance channel |
+| Absolute Dominion | True Authority | 30% / 90s | 1s charge; radius-10 field centered within 24 blocks; 10s duration; 35% eligible movement slow plus eligible teleport suppression, checked each 0.5s; walking out releases its control; no automatic damage |
+| Final Judgment | True Authority | 30% / 120s | One finite 12s attack sequence against a valid target within 64 blocks at Authority / 128 at qualified God; section 8 specifies its attack/control budget |
+
+New Platform, Cage and Fortress health uses native attackable-construct handling, with total starting health equal to 50%, 50% and 200% of the caster's native maximum HP respectively, distributed over their physical pieces. Health is captured at admission and never refills through a profile change. Target protection applies to attacks on constructs. The platform gives a 1s visible expiry warning; it grants no hidden fall immunity. Summoning these structures cannot clip or imprison protected players, block an essential trial exit, or create permanent blocks.
+
+Existing Bone Barrage, Bone Spikes, walls, waves, prison, armor, storm, Soul Slam, Blue Soul, Gravity Reversal, immobilization, teleports and Judgment Domain keep their audited native behavior. The companion mapping records the exact aliases and separates finite existing profiles from the following new sustained profiles.
+
+### New profiles on existing roots
+
+Each profile has an independently earned entitlement and a quoted payment, but shares the root's native cooldown and source ownership. Selecting another profile cannot cast twice, refresh charges or erase the longer outstanding cooldown. Keep the original finite profile selectable.
+
+| Profile | Gate | New-profile policy |
+|---|---|---|
+| Sustained Bone Armor | 45 / Advanced | Pay original Bone Armor admission, then 1%/s; 15% eligible damage reduction; source-local mitigation, no stacking with its finite profile |
+| Blaster Guardian on Shield | 61 / Expert | Pay original Shield admission; 0.5%/s idle upkeep and 2% per actual eligible interception; maximum one interception each 2s; cannot intercept unreflectable attacks or provide free offense |
+| Blaster Orbit on Orbital Blasters | 75 / Expert | Pay original Orbital admission; 0.5%/s upkeep; explicitly commanded four-node volley costs 5%, at least 4s between volleys; motion alone does not damage |
+| Autonomous Bone Barrage on Autonomous Bone Manipulation | 93 / Master | Pay original admission; subsequent finite volleys cost 2%, at least 2s apart; maximum 8 active launched bones from this source; cover and target validity checked every volley |
+| Autonomous Blaster Legion on the legacy Absolute Judgment root | New Transcendent qualification | Pay original root admission; 1%/s upkeep; at most 8 active skulls; a four-node Standard volley costs 5% at least every 4s; occupies that source's exclusive stance/profile; independent offense permission required |
+| True Sans Authority state on `sans_authority` | True Authority | 18% admission, 90s shared root cooldown, 20s state; +25% eligible Sans magic; no automatic attacks or new resources; exclusive stance channel; legacy Authority profile remains distinct |
+
+## 7. Gaster variants and combat intelligence
+
+### Four profiles, one existing ability system
+
+The Standard skull and every existing Standard formation retain their identity. Phantom, Titan and Judgment are profiles chosen independently of the hotbar skill. Mixed formations use the already-owned profiles only. A preset is checked at admission and its complete composition is quoted before payment. Retargeting never buys an unquoted Titan or Judgment skull.
+
+| Variant | Earned gate | Damage budget / price weight relative to the same Standard cast | Charge / width | Role |
+|---|---|---|---|---|
+| Standard | Existing ability ownership | 1.00 / 1.00 | Existing timing and width | Balanced baseline; preserves original behavior |
+| Phantom | 48 / Advanced | 0.65 / 0.70 | 0.65× charge, minimum 0.35s; 0.60× width | Agile pursuit and bounded tracking; no armor penetration |
+| Titan | 81 / Master | 2.20 / 2.75 | 1.75× charge, minimum 1.2s; 1.50× width | Heavy artillery; up to 20% of eligible native armor mitigation bypassed |
+| Judgment | True Authority | 1.25 / 1.60 | 1.20× charge, minimum 0.8s; original width | Soul pressure; up to 20% of eligible magical resistance bypassed; valid Karmic interactions |
+
+Damage multipliers apply to total eligible damage across the original exposure window, not once per rendered frame. The original hit-count/exposure ceilings still apply. Mixed price is the current Standard native quote multiplied by the mean node price weight, rounded once by the native payment path. Damage allocation uses the original formation's shares and the corresponding profile multiplier. Standard-only presets therefore preserve the original calculation. Penetration affects only supported native mitigation; it does not pierce blocks, damage protected entities or remove categorical immunity.
+
+Supported firing profiles are continuous, sweep, rapid pulse, charged, delayed, converging, pursuit and manual aim. They are available only where the selected skill has a valid authored behavior. The user can choose a preferred variant, per-formation mix and manual override. Automatic variant selection stays within the preapproved affordable composition.
+
+### Automatic execution
+
+The player selects an eligible target or area and casts. The server director chooses safe skull locations, aims, coordinates charges and fires that finite paid formation. The player resumes native combat as soon as the cast commitment ends. Automatic execution of that cast does not enable independent later casts; Legion, Constellation or another learned autonomous mode supplies that separate permission.
+
+Positioning modes are Personal, Blind Spot, Surround, Aerial, Ambush, Predictive, Manual and Adaptive. Blind Spot uses the target's real observed orientation; it does not reveal hidden targets or skip warnings. Candidate positions need loaded collision clearance and a valid mouth ray. If none works, the source waits within its existing lifetime, uses a permitted alternate location or expires. It never invents damage behind cover.
+
+The director chooses among:
+
+- **Tracking:** follow an actually observed moving target at the profile's bounded angular rate; a fast dodge can escape.
+- **Predictive:** aim at an intercept using observed velocity and real committed soul impulses; unknown acceleration remains uncertain.
+- **Execution:** prepare a clearly telegraphed lane for an expected intersection; a resisted or changed throw makes the shot replan before lock, miss or expire.
+
+Default maximum charging aim rates are Standard 90°/s, Phantom 180°/s, Titan 35°/s and Judgment 70°/s. Ordinary fixed shots lock aim 0.2s before firing. Explicit sweep/tracking profiles keep their authored firing motion and slower permitted firing tracking; they do not silently become unrestricted homing rays. Cover loss is rechecked on the actual damage trace. No client-supplied prediction becomes a guaranteed hit.
+
+### Automation permissions
+
+| Mode | Permitted intent |
+|---|---|
+| Defensive | Respond to a real valid threat with learned, enabled defenses; no unrelated target acquisition |
+| Balanced | Support the player's current engaged hostile and preserve reserve |
+| Aggressive | Initiate only against currently detected, permitted hostiles using an owned autonomous technique |
+| Dominion | Prioritize a valid Condemn mark and coordinate independently funded owned sources |
+
+Separate toggles govern independent blaster offense, automatic bones, defensive interception, dodge, emergency teleport, recovery and Colossus cooperation. All default **off** until their corresponding ability is earned and the player enables the permission; automatic positioning/aim for a manually admitted cast defaults **on**. Colossus retains its explicit Follow/Guard/Attack/Hold state. Mode changes never grant abilities. Manual pause, release, target selection and individual summon orders override automatic intent.
+
+## 8. Soul Marionette, the selected six and Final Judgment
+
+These are the seven approved additions to the original roadmap. No extra temporal suspension, rewind, broad reality alteration, Untouchable, Divine Edicts or Throne of Judgment is included. Suggested earlier names such as Gravity Ricochet, Gaster Relay, Bad Time or Soul Cataclysm may describe player combinations; they are not new mandatory skills.
+
+| Technique | Qualification | Price / cooldown | Complete behavior |
+|---|---|---|---|
+| Soul Marionette | 70 / Expert; owned Grip, Blue Soul, Slam, Crush and Gravity Reversal | 5% acquisition + 1% per held second / 18s | One 6s target-bound link; at least 0.75s of freedom after the end of an actual forced-control interval before another impulse; at most 3 blocks per impulse before resistance/collision, 12-block total displacement ceiling; real trajectory supplies blaster prediction; immediate release |
+| Soul Shatter | 84 + ordinary earned Master + Soul Master certificate | No additional cast price; requires an actually landed paid soul outcome | Up to 3 independently expiring stacks, 5% eligible resistance reduction each, maximum 15%; 6s life, at most one stack per target each second; strongest eligible instance across owners; cleanse works; immunity is preserved |
+| Causality Lock | New Transcendent qualification | 5% to mark + 5% for one recall / 25s from mark | One visible safe-position anchor, 6s life, 0.6s recall tell; one attempted committed recall; same permitted dimension and current link required; displacement cap 16 / 32 / 64 blocks at Transcendent / Authority / God |
+| Infinite Corridor | True Authority | Per pair: 10% creation + 1%/s / 45s shared activation cooldown | One pair at Authority, up to two at God; 20s maximum life; observed loaded endpoints; eligible projectiles, own paid beams and permitted movement can traverse; at most two distinct transitions per attack; no reused pair in one path |
+| Gaster Constellation | New Transcendent qualification | 10% admission + 0.5%/s + 2% per Standard volley / 30s | One sustained 12-skull aerial formation; at most 3 skulls fire per paid volley, minimum 2s between volleys; variant-weighted volley cost; idle upkeep continues; no short fixed life while funded |
+| Gaster Armageddon | Future native God qualification and Ascension completion | 30% Standard opening package, variant weighted, plus 2%/s during 12s attack / 120s | Up to 48 skulls in 8 staggered waves of 6; each fires once; opening pays finite shots, upkeep maintains coordination; existing bones, soul links, portals and Colossi cooperate under their own costs and ownership |
+| Condemn | True Authority | Free targeting command; 2s reassignment interval | One visible 15s priority mark on an eligible observed hostile; directs already-owned authorized sources; no damage, resistance debuff, free summon or tracking beyond permitted detection; manual orders take priority |
+
+Condemn is independently usable through targeting controls, optional binding or a loadout shortcut. It does not consume an additional registered cast root. Soul Shatter is an earned on-hit modifier. The other five additions have independent cast roots. This classification preserves all seven mechanics without disguising several spells as a single skill.
+
+Infinite Corridor endpoints stay in the same permitted dimension, each within 32 blocks of the owner at Authority / 64 at God; pair separation is at most 64 / 128 blocks respectively. Both endpoints must be currently observed, loaded and safe. The owner, consenting permitted allies, fitting owner-bound Colossi and eligible owned attacks may use a pair. An enemy can traverse only through a separately paid, successful native-permitted displacement with its ordinary resistance and protection checks; the portal grants no new control.
+
+Corridor consumes the attack's remaining permitted path length, including the spatial entrance-to-exit distance. Every segment is traced in loaded geometry. A redirected attack preserves one owner, one payment and one hit/exposure identity. Personal movement also validates the destination, passenger state, encounter rules and native travel permission. Closing a pair releases travelers to their last safe position; it cannot strand or duplicate an entity.
+
+For the new roots, define B as the total eligible damage budget of one same-caster Standard Gaster Blaster cast. One paid three-node Standard Constellation volley has **0.6B total**, split equally, with 1s charge and 1s firing. The entire 48-node Standard Armageddon package has **4B total**, split over all admitted nodes, with 1.2s charge and 1.5s firing per node. Profile damage/price weights apply to those shares; a node is never one free full B. Existing legacy sources keep their own actual budgets.
+
+Armageddon's first wave begins after a 1.5s deployment warning; subsequent waves start 1.25s apart, so the last is admitted at 10.25s, before the 12s coordination phase ends. Quoted variant charge is bounded at 2.1s and firing at 1.5s for this source; all eight waves finish within an 18s absolute lifetime. Already admitted shots finish only while the source remains valid; failed upkeep or ownership loss retires the remaining sequence. One body or portal cannot be counted as two cooperating sources. Armageddon itself creates no Colossus, corridor or soul tether.
+
+### Final Judgment: a finite cinematic attack
+
+Choose a single **12-second** attack timeline. The 30% native opening cost covers this finisher's own finite bone/blaster package. Independently active auxiliary sources retain their own payment. The caster commits for the initial 0.8s, then can move and defend within native action rules. Cinematic camera framing is optional and never forces another player's camera.
+
+| Time | Sequence | Target's counterplay |
+|---|---|---|
+| 0–1s | Visible judgment mark and brief eligible soul seizure | Resist, cleanse, break sight, interrupt initial commitment |
+| 1–7s | Six spaced directional impulse opportunities, each with a visible bone lane | Shared control resistance limits actual displacement; movement/defense gaps; blocked or resisted throws stay blocked |
+| 7–10s | Up to 6 coordinated blaster nodes at the actual current target region | Charge tells, cover, native defenses and real dodging |
+| 10–12s | One aerial/converging finish with 1s clear charge, then recovery | Escape the converging lane, cover or interrupt source; no forced placement into it |
+
+Total first-playable damage budget is **three same-caster Standard Gaster Blaster cast budgets**, split 30% among bone stages, 40% among coordinated blasters and 30% to the finish. Stage shares are finite and are not reissued on a miss. Inside this finisher, eligible variant selection is cosmetic: the authored stage timings and fixed quoted budget override ordinary profile timing/damage multipliers. Native mitigation and protection apply to every hit. There is no health-percentage execution or automatic kill.
+
+The 12s timeline is not a 12s stun. Shared hard-control resistance can deny later impulses completely. A resisted target still faces the remaining visible attack lanes at its real location. Leaving the valid link, dimension, encounter or detection context retires uncommitted stages. Defeating the target ends the source; it does not retarget the remaining finisher to a second victim.
+
+## 9. Osteoforge: one native arsenal
+
+| Form | Native provider | Required identity |
+|---|---|---|
+| Bone Spear | Weapons of Miracles Agony | Original attacks, movement, innates, sounds, guard and native state |
+| Bone Staff | Wukong JinGuBang after the exact permitted 1.21.1 provider passes acceptance; otherwise original WoM Staff | Original staff moveset only; Wukong spells are outside the approved port |
+| Bone Eclipse | Weapons of Miracles Moonless | Original attacks, disappearing behavior, Recto/Verso and independent state |
+
+The staff choice is explicit and fixed for one paid manifestation. Availability shows the actual provider; WoM Staff is never labeled JinGuBang. An unverified provider remains unavailable. All other Sans abilities remain usable while the arsenal is equipped, subject to their native action commitments.
+
+The 22-tick summon is fixed: dominant arm raises during ticks 0–5; floor energy appears 5–8; the bone weapon rises 8–15; it travels toward the real hand 15–19; catch and native capability handoff occur 19–22. Before the handoff, the presentation weapon cannot attack. An airborne/no-floor cast uses a visible condensed-bone emergence beside the lower body and the same handoff timing. Both dominant hands, normal/slim rigs and supported native animation rigs use the real hand transform.
+
+Form morphs take **12 ticks**: 0–3 release into a controlled pose, 3–9 retract/reshape/extend, 9–12 settle into the next form. Capability changes occur once at the native safe handoff boundary. Spear tip retracts to Staff; Staff contracts into Eclipse; Eclipse fragments extend into Spear. A blocked action rejects the cycle before mutation. No cycle occurs during attack, held-charge, hitstun, recovery or an unsafe equipment state. Form changes cost no extra mana and cannot refill or merge any resource.
+
+Each form preserves its own original innate gauge, stacks, timer decay, cooldown, stance and mutable native skill data. Staff additionally preserves original stance, Focus, charged progress and dodge state; Moonless preserves Recto/Verso independently. Time-sensitive state follows actual native decay while dormant. Prior player dodge/equipment state returns correctly when the staff or manifestation ends. First-time form initialization uses legitimate native defaults and grants no earned charges or unowned skills.
+
+There is exactly one owner-bound manifested item. Ordinary melee has no additional mana or durability burden; native stamina and legitimate innate rules remain governed by the original provider and reviewed resource integration. The displaced real item is held by one custody owner and restored exactly once. Drop, sale, storage, trade, copying, foreign-owner use and stale-item replay cannot retain the temporary weapon. Cancellation, failed handoff, death, logout, dimension change and revocation retire the source and recover real equipment. A failed switch restores outgoing equipment/state or safely retires the manifestation.
+
+Bone cosmetics use a slender articulated Spear, long segmented Staff and curved Eclipse blade. They retain original native hand relationships and collider timing. Native movesets are reused; an animation imitation is never presented as the original. The separate Wukong port remains an implementation dependency with its own licensing, compile, server, client and mechanic-parity acceptance.
+
+## 10. Gaster Colossus
+
+The Colossus is an attackable skeletal dragon with a Gaster skull and swept-back crests. Its jaw and beam follow the actual mouth transform. It has native ground/flight navigation, finite physical hurtboxes, safe passenger handling and a persistent owner slot. It remains while its owner retains it and pays upkeep; there is no short arbitrary summon lifetime.
+
+### Costs, actions and recovery
+
+| Action | Extra native mana | Timing / result |
+|---|---:|---|
+| Initial summon of one slot | 18% | Level 50 + earned Advanced; 30s native summon cooldown; 22-tick assembly; no attacks or riding before assembly completes |
+| Mandatory upkeep | 1% per second per active Colossus | Applies while idle or on Hold as well as in combat |
+| Claw | 0 | 3s attack cooldown; committed close strike |
+| Bite | 0 | 5s; committed close bite |
+| Tail sweep | 0 | 8s; actual rear/side arc |
+| Physical ground slam | 0 | 15s; marked local physical impact, no terrain destruction or free magical eruption |
+| Gaster beam | 4% | 1s charge; 10s cooldown; line of sight, current target and next upkeep reserve rechecked at fire |
+| Ordinary repair | 1% | Restore up to 5% of that body's maximum HP; Low / Normal / High intervals 4s / 2s / 1s |
+| Reconstruction after defeat | 18% | 4s rebuild; returns at 25% HP after valid placement and successful body admission |
+| Movement, riding, orders, dismiss | 0 | Native safe timing; no free attack or cooldown reset |
+
+Only the beam among the five combat attacks spends extra owner mana. An unaffordable beam falls back to a valid physical attack when its order permits one; unaffordable upkeep retires the source. Each body has a shared recovery plus per-attack cooldowns. Mounted and autonomous commands use the same scheduler, geometry and price. Beam starts are staggered across bodies by at least 0.25s; simultaneous requests cannot all spend the same reserve.
+
+Initial body-health scaling preserves the current native candidate's `clamp(2 × owner maximum HP, 32, 1024)` baseline. That is a bounded summon-health balance value, not a cap on the player's native HP or future ranks. Physical attacks keep native strength scaling and the existing damage attribution. Higher-rank body scaling is a distinct later tuning migration, never a silent reset of the saved slot's health fraction.
+
+Manual dismissal, death, zero mana, insufficient next upkeep, logout, invalid dimension or lost ownership ends the live source. Dismiss/resummon retains the saved slot health fraction and relevant recovery; it does not heal for free. A defeated slot stays defeated until a legitimate paid reconstruction or paid defeated-slot recast completes. A deliberate recast uses its actual initial 18% payment, not an additional reconstruction charge. No paid reconstruction ticket survives loss of its source, and a failed body admission cannot resurrect the slot twice.
+
+### Earned independent slots
+
+| Slot | How it is earned | Rules after earning |
+|---|---|---|
+| 1 | Level 50 + earned Advanced, learn the summon | One independent paid source and saved health record |
+| 2 | Existing earned Transcendent mastery; sustain slot 1 through 60 actual paid combat seconds, 10 confirmed hits and 3 distinct eligible hostiles | Separate full summon payment, upkeep, health and recovery |
+| 3 | Slot 2 certificate; maintain two live paid Colossi for 120 combat seconds each; 20 total confirmed hits, at least 5 per body, across 5 distinct eligible hostiles | Same independence; hard maximum 3 active owned bodies |
+
+Idle upkeep, free casts, neutral/farm-tagged targets and other summons do not earn certificates. Unfinished relevant encounter progress resets on dismissal/logout/source loss; earned certificates persist. Earning a slot creates no free body. These existing summon challenges stay independent of Soul Warden job ownership and preserve already earned outcomes.
+
+Upkeep is charged through the shared native account. If the combined next bill cannot be paid, dismiss newest sources first until the remaining paid set is affordable. Each slot's owner can inspect health, phase, upkeep and current order; a selection never redirects a stale command to another body.
+
+The existing management screen has **Roster, Orders, Attacks and Recovery** pages. Follow, Guard, Attack, Hold, Ride, Land and Dismiss target the selected owned body. Hold suppresses voluntary attacks. Ride requires explicit rider attack input. Recovery provides repair/reconstruction toggles, reserve, priority and beam policy with Apply/Revert. Changing policy does not heal, summon, alter earned capacity or bypass a current cooldown.
+
+## 11. Vitality, passives and reactions
+
+All learned modifiers below act through native resources and combat hooks. They do not consume active slots. Their UI states the current amount, trigger, cooldown and whether the feature is armed. Automatic reactions require permission; ordinary manual parry/dodge remains usable.
+
+| Node | Gate | Final first-playable rule |
+|---|---|---|
+| Soul Regeneration | Awakening | +10% native health-regeneration rate; no extra instant-heal loop |
+| Mana Circulation | 15 / Beginner | +10% native mana-regeneration rate |
+| Bone Reinforcement | 20 / Beginner | 10% lower eligible native guard stamina cost; combined Sans guard/Trance reduction capped at 25% |
+| Endless Endurance | 32 / Intermediate | +10% native stamina-regeneration rate; preserves native recovery lockouts |
+| Soul Reinforcement | 40 / Intermediate | 15% shorter newly applied eligible control durations; source-local, no blanket cleanse or immunity |
+| Adaptive Recovery | 58 / Advanced | Crossing below 35% HP arms +20% native health regen for 6s; 20s cooldown; no refresh while cooling down and no instant heal |
+| Unbreakable Soul | 78 / Expert | +15% eligible native stagger resistance; no general damage immunity |
+| Karmic Retribution refinement | 80 / Master; original cast owned | +10% eligible damage only inside the actually paid native Karmic lease; no free proc, extra lease, indefinite refresh or change to the original finite profile |
+| Absolute Soul Control | New Transcendent qualification | +20% eligible control duration or impulse strength before shared resistance/collision ceilings; never lifts categorical immunity |
+| Last Breath | 90 / Master | One eligible otherwise-lethal rescue to 15% maximum HP if 10% mana is affordable; 240s persistent cooldown; no resurrection, void rescue or forced-removal bypass |
+| Immortal Will | New Transcendent qualification | Upgrades the same Last Breath to 25% HP and clears eligible movement debuffs; same 10% cost and same 240s cooldown; no second charge |
+
+Soul Restoration retains its level-38 Intermediate native HIGH cast, 30s cooldown and up-to-15% healing. Skeletal Reconstruction retains its level-80 Expert native APEX cast, 60s cooldown, 24-tick channel and up-to-30% healing. Damage, movement beyond 0.5 block, attacking, item use or another useful incompatible Sans cast interrupts Reconstruction. Neither healing skill revives, refunds on interruption or earns progress from overheal/self-damage farming.
+
+| Reaction | Gate | Trigger and resource contract |
+|---|---|---|
+| Skeletal Counter | 18 / Beginner | After a real native parry with a paid Osteoforge form, pay 2% to empower the next committed native melee hit within 2s by 25%; 8s cooldown; no fabricated extra animation or hit |
+| Reflex Dodge profile | 25 / Intermediate | Explicit timed native-evade input; 5% stamina, 8s reaction recovery floor plus a newly started native root cooldown (currently 11s), whichever expires later; at most 0.15s qualifying window; does not grant the legacy Expert automatic stance |
+| Soul Reversal | 45 / Advanced | Explicit 0.3s armed response to one native-reflectable magical projectile; 5% mana, 15s cooldown; redirect at 50% original damage through native ownership/protection rules; unreflectable beams and protected attacks stay unreflectable |
+| Spatial Counter | 50 / Advanced | A real successful native defense may offer one safe relocation beside a valid attacker within 12 blocks; 5% mana, 12s cooldown, maximum 4-block displacement; no occupied destination or through-wall swap |
+| Transcendent Reflex | New Transcendent qualification | Upgrades the same manual Reflex window to at most 0.25s; preserves native limits, stamina cost and shared cooldown |
+
+One incoming event can trigger at most one new movement reaction and one compatible defensive resolution. The player's selected reaction wins; otherwise survival, manual defense, defensive teleport and ordinary automatic evade are considered in that order. New reactions observe an already-resolved native defense and cannot duplicate it. A pending native commitment can deny a reaction. New Reflex, Transcendent Reflex and Spatial Counter profiles share the new movement-recovery rule and honor their native root cooldowns. Every manual Reflex admission starts the existing 11s root clock as well as its 8s floor. Existing legacy Instinctive Dodge and Emergency Shortcut retain their original 11s and 15s native cooldown semantics and are not retroactively given a new cross-root cooldown in this design update. A broader legacy defense balance migration requires explicit review. Last Breath/Immortal Will share one source and cannot chain.
+
+## 12. Distance progression and remote summoning
+
+The six distance dimensions are **owner-to-target acquisition, owner-to-summon placement, muzzle-to-hit ray length, sustained activity radius, soul/anchor link length and local effect radius**. They are evaluated separately. A larger target range does not enlarge a cage, a blast radius, a teleport step or a heal.
+
+Existing Standard local profiles preserve their current 24-block single-beam and common 32-block formation baselines. The new earned extended-targeting profile supplies the following progression; its full native migration and world simulation must be verified before it becomes selectable.
+
+| Qualification | General acquisition R |
 |---|---:|
-| Awakening | 24 |
+| Awakening | 24 blocks |
 | Beginner | 32 |
 | Intermediate | 48 |
 | Advanced | 64 |
 | Expert | 96 |
 | Master | 128 |
-| Transcendent | 192 |
+| New Transcendent qualification | 192 |
 | True Authority | 256 |
-| God class | 512 |
+| Native-qualified God class | 512 |
 
-The early 24/32 progression references range eligibility, not a new Gaster Blaster unlock before its existing prerequisites. Later scaling is based on earned mastery, perception/Authority and native progression rather than level alone. These are milestone targets and not permanent caps; post-God growth is supported through reviewed higher ranks/curves and configurable world policy.
+The milestone is an entitlement ceiling, not a mandatory active scan radius. Standard extended acquisition and maximum muzzle ray use R. Phantom uses R up to a maximum 256 at God. Titan uses 2R from its Master gate, and Judgment uses 1.5R from true Authority. Each profile still needs its own learned variant and underlying ability. Existing native formation timing/cover rules continue to apply.
 
-| Technique | Proposed God-class distance (blocks) | Dimension |
-|---|---:|---|
-| Soul Marionette | 128 | Owner-to-target/control link |
-| Soul Shatter | 128 | Acquisition |
-| Causality Lock | 256 | Acquisition/valid recall link; bound actual displacement independently |
-| Condemn | 512 | Acquisition/mark link |
-| Phantom Blaster | 256 | Variant maximum targeting/beam design target, independently validated |
-| Standard Blaster | 512 | Variant maximum targeting/beam design target, independently validated |
-| Judgment Blaster | 768 | Variant maximum targeting/beam design target, independently validated |
-| Titan Blaster | 1,024 | Variant maximum targeting/beam design target, independently validated |
-| Gaster Constellation | 512 | Formation activity radius |
-| Gaster Armageddon | 512 | Formation activity radius |
+| Feature | Transcendent | True Authority | Qualified God | Distance being limited |
+|---|---:|---:|---:|---|
+| Standard extended | 192 | 256 | 512 | Acquisition and independent muzzle-ray maximum |
+| Phantom extended | 192 | 256 | 256 | Acquisition and independent muzzle-ray maximum |
+| Titan extended | 384 | 512 | 1,024 | Acquisition and independent muzzle-ray maximum |
+| Judgment extended | Locked | 384 | 768 | Acquisition and independent muzzle-ray maximum |
+| Soul Marionette | 64 | 96 | 128 | Owner-to-target live link; Expert/Master start at 24/32 |
+| Soul Shatter | 64 | 96 | 128 | Maximum eligible hit acquisition; starts at 32 at Master; never extends the underlying attack |
+| Causality Lock | 96 | 128 | 256 | Acquisition and recall link; actual displacement remains 16/32/64 |
+| Condemn | Locked | 256 | 512 | Owner-to-mark link and actual detection |
+| Constellation | 192 | 256 | 512 | Formation activity envelope around owner |
+| Armageddon | Locked | Locked | 512 | Formation activity envelope around owner |
 
-Variant-specific distances override the generic progression milestone only when learned and qualified; no unearned access. Exact summon radius, real beam maximum, local damage radius, costs and interpolation between milestones require separate reviewed configuration and evidence. Prefer target-relative placement instead of a 500-block beam when appropriate: e.g. acquire a valid target 500 blocks away and summon an eligible variant 10 blocks behind them in a loaded safe space. A Phantom with a 256-block acquisition limit cannot perform that 500-block example unless later progression explicitly expands that limit or a separately qualified shared targeting technique allows it.
+Remote blasters may occupy a valid location up to **12 blocks around the selected eligible target**, with owner-to-muzzle placement limited to that profile's acquisition limit plus 12. All actual damage recipients must still lie inside the source's eligible owner-distance envelope and its valid muzzle path. The placement allowance therefore cannot extend acquisition or turn a local beam into global damage.
 
-Server performance and fairness: acquire only valid observed or explicitly authorized marked targets in the same allowed dimension/encounter; no automatic attacks into unexplored/unloaded chunks or across protected boundaries. Never bulk force-load a 512-block radius. Respect actual loaded/ticking chunks, visibility rules, world border, collision and ray clipping; gracefully defer or reject remote casts outside active simulation with an explicit result and native payment semantics. Use spatial indexing, bounded candidate and per-tick ray/AI budgets, scheduled updates, deterministic cleanup and client tracking/LOD; do not represent long beams with per-block particles. Technical resource budgets remain finite even when character progression is uncapped; greater progression can scale qualified power and efficiency without unbounded active entities or scan work. Larger-range simulated combat, if later desired, needs a separately reviewed server-side encounter model; no damage or loot claims against unloaded targets here.
+Mixed formations check entitlement per node: effective reach is the minimum of that node's variant range and the source's activity envelope, where one exists. A Titan cannot lend its range to a Phantom. Constellation and Armageddon's activity envelope stays at most 512 at God even when their Titan nodes could individually support longer ordinary casts. Each recipient still needs valid native targeting/protection and an actual unobstructed path.
 
-### 9.7 Enemy reaction and validation
+For example, a qualified God Standard can acquire an actually observed target 500 blocks away and place a muzzle 10 blocks behind it if both positions and the necessary ray are actively simulated. A Phantom capped at 256 cannot perform that acquisition. Titan's 1,024 ceiling and Judgment's 768 ceiling remain distinct from the generic 512 milestone.
 
-Enemy AI must not simply wait to be hit. Use readable attack cues and actual movement/defense capabilities; mindless mobs may charge, armored ones may tank, agile/intelligent mobs can dodge, experienced Hunters can flank/interrupt, bosses can adapt. Reaction time, stamina, perception, resistance and cooldowns determine outcomes; no reading player inputs, perfect dodges or free invulnerability. Use actual beam charge lanes and bone markers for limited hazard avoidance. Higher intelligence may remember bounded recent patterns; predictability and cover still work both ways. A shared AI hazard interface is intended for future families, with Sans validated first. Verify the existing movement allowance versus deliberate beam evasion; do not claim the latter is already present.
+Loaded/ticking chunks, world border, native perception, encounter boundaries, target protection and current collision determine whether the nominal distance is usable. No cast force-loads a giant radius or damages unseen unloaded entities. Rejected remote preflight does not spend the cast. A committed source that loses valid simulation stops safely without inventing damage or loot. Portals consume their actual path budget and cannot extend acquisition. Future ranks can extend qualified curves through native-supported progression; simulation work remains finite.
 
-Additional acceptance for the expansion: (a) every owned variant and mixed formation uses correct models, jaw/muzzle geometry, telegraphs and real native damage; (b) automatic blind-spot/predictive placement and fallback in moving, dodging, occluded and multiple-target encounters; (c) interactive six-direction soul control, manual release, resistance, trajectory interception, loss of target and paid coordinated Final Judgment; (d) all six chosen techniques and their interactions, native qualification and counterplay; (e) settings persistence, permissions, reserve, native payment/cooldowns, no friendly attacks and finite cleanup; (f) distance boundaries at each milestone/variant, target vs muzzle distance, unloaded targets, chunk transitions, portals, range changes, reconnect/death and high-level saves; (g) measured dedicated-server and rendered-client performance across many simultaneous summons and mixed formations; (h) actual enemy evasion, stronger opponent resistance and future-rank compatibility without enabling new NPC Sans bearers. Maintain all pre-existing release evidence and regression requirements. Record exact tested commits; no runtime completion or release claim from this documentation-only change.
+## 13. Eye of Judgment, motion and visual language
+
+Eye of Judgment is available **at awakening**, cosmetic and free, with no skill point or additional active node. Save the user's mode, eye side, palette, intensity, trail choice and bounded head-local offsets. Supported modes are Progressive, Cast Only, Combat Only, Always On and Off. Always On and Off are available immediately; progression changes the available visual style and the Progressive default, never forces a mode.
+
+| Earned stage / action | Progressive presentation |
+|---|---|
+| Awakening | Brief pulses on Bone Barrage, Shortcut and Gaster Blaster |
+| Soul Warden | Combat glow while actually engaged |
+| Soul Overdrive | Stronger short trail while the paid state is active |
+| Transcendent mastery | Continuous steady glow with distinct cast pulses |
+| True Authority | Bounded additional aura while its authorized state is active |
+
+Classic uses ivory bones with cyan/yellow eye energy. Crimson/Black uses dark bone accents and crimson energy. Existing void, divine and frost palettes remain available. Body appearance, smooth bone/skull surfaces and energy color remain customizable. The eye is a head-local effect, not a mandatory skin edit. It respects invisibility, spectator hiding, opaque headgear, hair/masks, normal/slim rigs and supported HD/custom heads. No cosmetic choice changes hitboxes, detection, timing or damage.
+
+Retain the approved Gaster poses and Gravity Slam gesture. Default casting is animation-light: head/arm follows the target first, torso follows next, and feet pivot only for a larger sustained offset. Short gestures blend back into native locomotion; idle breathing and deterministic small gesture variation keep repetition natural. Close threats reduce gesture amplitude without reducing cast duration or telegraph readability. Low mana changes visual intensity only within readable bounds. Signature deployment, Osteoforge handoff, Colossus assembly and Final Judgment receive dedicated sequences; autonomous attacks do not repeatedly seize the player's entire body.
+
+The Standard skull keeps its recognizable shape. Phantom is smaller and swept back, Titan broad and reinforced, Judgment ivory/black with cyan/gold channels. Each has a distinct charge sound/shape and a correctly aligned jaw/muzzle. Bone attacks use physical forms and visible activation markers; blue/orange movement rules also have readable symbols and animation for color accessibility. Long beams use finite geometry and level-of-detail effects, never one particle per block. Any imported assets or motions must have usable permission and retained attribution; no dependency on Cosindra or repeated external-download requests is introduced.
+
+## 14. Enemy response and finite simulation
+
+Enemies respond to real visible cues according to their actual movement, perception, stamina and intelligence. Mindless mobs may continue charging. Armored foes may commit to a tanking defense. Agile enemies can leave a telegraphed lane; trained Hunters can flank or interrupt; bosses can adapt to repeated observed patterns. Reaction does not read the player's hidden inputs or grant perfect dodges. A sufficiently strong enemy can resist control and overwhelm the player at any named rank.
+
+The hazard interface exposes finite beam charge lanes, active rays, bone markers and permitted control effects. AI sees only the cues it could legitimately perceive and uses its own native action/recovery budget. A failed dodge remains a failed dodge. Pattern memory is bounded to the last four relevant observed attacks over 20 seconds, and does not reveal future casts. Native movement capability, not a displayed rank, decides which reaction is physically possible.
+
+### Initial work budgets
+
+These are admission defaults to measure during implementation, not performance claims. Never omit authoritative collision or damage checks to make a frame look fast.
+
+| Budget | Initial extension default |
+|---|---:|
+| New + current visible blaster nodes considered for extension admission | 128 per owner; 64 per individual formation |
+| New sustained/finite extension formation controllers | 4 per owner, also bounded by native construct admission |
+| Server-wide blaster-node extension admission ceiling | 1,024; configurable within measured server limits |
+| Earned Colossi | 3 per owner; additional server body cap |
+| Marionette / Causality / Condemn sources | 1 of each per owner |
+| Infinite Corridor pairs | 1 at Authority, 2 at qualified God |
+| Candidate targets / candidate positions per director update | 16 / 8 |
+| Full director planning interval | Once per 4 ticks per source, staggered |
+| Source-local rendering | Distance-based LOD; never changes server geometry or damage |
+
+The 128-node target allows a 64-node legacy formation, a 12-node Constellation and a 48-node Armageddon to coexist when the underlying native controller admission also permits it. Existing already-admitted sources finish correctly. If verified legacy admission allows more than this initial extension target, preserve that native behavior and reject new extension admissions until capacity is available; do not silently nerf or truncate the legacy cast. Global budgets can reject new sources before invoking native casting/payment. A larger character range does not increase the number of targets scanned per update.
+
+Every attack uses one source identity, finite lifetime/paid upkeep, bounded hit accounting and actual owner attribution. Cleanup on death, disconnect, dimension transition, source revocation, invalid provider or world unload retires its effects exactly once. Saved records retain entitlements, health fractions, cooldown obligations and user settings; they do not serialize live funded entities or reusable payment tokens. No mechanic relies on forced chunk loading, remote placeholder damage or attacks from an unloaded source.
+
+## 15. Complete inventory and implementation handoff
+
+The [mapping](SANS_ABILITY_MAPPING.md) accounts for all **64 original roadmap rows** and **7 later selected nodes**. Those 71 conceptual nodes include existing skills, passive improvements, reactions, forms and commands. They are not 71 hotbar buttons.
+
+The complete planned native cast/stance inventory has **69 roots**: **47 preserved + 17 original-roadmap additions + 5 independent expansion additions**. The five expansion roots are Marionette, Causality Lock, Infinite Corridor, Constellation and Armageddon. Soul Shatter is a modifier; Condemn is a targeting command. Three Osteoforge forms are one cast root, three Colossus slots are one summon root, and the four blaster variants are profiles.
+
+The current parser's 64-per-family storage limit therefore needs a reviewed **Sans-only 96-root allowance** before all planned entries can be registered. That storage allowance does not enlarge active combat budgets, authorize 27 new abilities or change other family limits. Update authored content, generated catalogue, native skill selection, learned-state handling and UI validation together. Current `design.json` still describes only 36 legacy entries and misclassifies active Karmic/Absolute Judgment behavior; reconcile that content during implementation, preserving IDs and old saves.
+
+### Source-specific status
+
+| Area | What this design establishes | Runtime status boundary |
+|---|---|---|
+| Existing 47 entries | Exact stable identities, old gates/costs/CD preserved | Audited on the consolidated candidate; not proof of a final all-Sans release |
+| Osteoforge | Full native handoff, state, custody and visual contract | Integration and Wukong port acceptance remain source-specific work |
+| Colossus | Earned 3-slot behavior, free physical attacks, paid beam/upkeep/recovery | Earlier component/native evidence exists; complete combined release/gameplay acceptance is separate |
+| Jobs and trials | Reachable Job Change, separate ordinary mastery, native lineage, exact encounter objectives | Candidate implementations do not establish completed native selection, evolutions or natural playthrough |
+| New profiles, passives, expansion and ranges | Complete initial gameplay rules and numerical defaults | Requires implementation and measured balance |
+| Eye and presentation | Full modes, progression and motion contract | Existing renderer/settings and later visual work have separate acceptance |
+
+### Required acceptance for the implementation
+
+1. **Ownership and compatibility:** all 47 old IDs, awakening Gaster access, earned old mastery/Authority, saved jobs, native prices and cooldowns survive migration; new gates never grant old unowned skills accidentally.
+2. **Original native weapons:** exercise every form's actual combos, sprint/aerial/charged attacks, movement, guard, innates, sound and native state. Cycle during legal and illegal windows; preserve Focus, timers, dodge, Recto/Verso and real displaced equipment through failure and lifecycle cleanup.
+3. **Resource economy:** native traces show each initial cast, autonomous volley, idle upkeep, repair, beam and reconstruction charged once. Free Colossus physical attacks remain free; manual ordinary casts keep native behavior; insufficient funds never produce future attacks.
+4. **Control and targeting:** resisted Marionette/recall/Final Judgment cannot force later hits. Shared control resistance, cover, Blue/Orange semantics, teleport protection, portal path identity and target loss remain correct across multiple owners.
+5. **Progression:** earn the first job at level 40 using accessible mechanics; earn all six certificates and the new Transcendent trial without needing the job or a reward being unlocked. Verify native Vessel selection, all evolution claims, repeat attempts, existing jobs and caps 1/25/50/100/above-100/uncapped.
+6. **Summons and persistence:** earn slots through real paid combat; verify independent health, stable selection, paid repair/reconstruction, newest-first upkeep loss and actual save/rejoin/death. Settings and certificates persist; live payment sources do not.
+7. **Real frames and input:** both ability pages and vanilla bar, safe remapping, soul-control release, all form handoffs, normal/slim/both-hand rigs, eye modes/occlusion, mouth-aligned beams and moving targets. Screenshots or source code alone do not establish working native input.
+8. **Ranges and performance:** check each actual boundary, especially Phantom 256 / Standard 512 / Judgment 768 / Titan 1,024 at God, owner vs muzzle distance, portal distance, unloaded targets and crowded formations. Measure dedicated server and client load with real collision/damage enabled.
+9. **Delivery:** exact-source build, applicable component/native/rendered regressions, natural-world balance and save migration precede merge, publication, pack activation and Test Studio delivery. This design update claims none of those runtime outcomes.
+
+There are no remaining choices about which approved branches, variants or selected techniques belong in Sans. Implementation can now proceed against explicit rules. Balance changes discovered in actual play should update a versioned numerical baseline while preserving the identities, ownership and accepted gameplay scope.
+
+## 16. Reviewed sources
+
+This document combines inspected source with newly settled design defaults. The dates and exact commits below identify the evidence; they do not assert that separate branch implementations are already merged together.
+
+- [Approved intelligent-combat expansion, 14e36c82](https://github.com/anjo7778/Hunters-and-Gates/blob/14e36c82abc053ea4b6533d11234ef2d35cf8f88/docs/SANS_FINAL_DESIGN.md): four variants, autonomy, Marionette, six selected techniques, scalable ranges and future native ranks.
+- [Audited 47-entry catalogue, 9b388e94](https://github.com/anjo7778/Hunters-and-Gates/blob/9b388e941da5fee1bba0f74e43ecdd77ec2eda63/powers/families/sans/abilities.json): exact existing IDs, native cost bands, cooldowns and behavior.
+- [Current admission and legacy gates, 9b388e94](https://github.com/anjo7778/Hunters-and-Gates/blob/9b388e941da5fee1bba0f74e43ecdd77ec2eda63/addon/src/main/java/com/huntersandgates/platform/PowerEvolution.java).
+- [Existing earned mastery, 029c36d0](https://github.com/anjo7778/Hunters-and-Gates/blob/029c36d04b9c4d1445fcbe537278acbc8a715165/powers/families/sans/mastery.json).
+- [Colossus design and source-specific checkpoints, 029c36d0](https://github.com/anjo7778/Hunters-and-Gates/blob/029c36d04b9c4d1445fcbe537278acbc8a715165/docs/SANS_COLOSSUS_COMBAT_CORE.md).
+- [Osteoforge native provider/custody requirements, 029c36d0](https://github.com/anjo7778/Hunters-and-Gates/blob/029c36d04b9c4d1445fcbe537278acbc8a715165/docs/SANS_OSTEOFORGE.md).
+- [Native job/progression foundation, b729d0a4](https://github.com/anjo7778/Hunters-and-Gates/blob/b729d0a408f2d4ceec85d404bcbd84e546a685ed/docs/SANS_NATIVE_PROGRESSION_FOUNDATION.md).
+- [Soul Warden native selection candidate, b729d0a4](https://github.com/anjo7778/Hunters-and-Gates/blob/b729d0a408f2d4ceec85d404bcbd84e546a685ed/docs/SANS_NATIVE_SOUL_WARDEN.md).
+- [Branch certificates, b729d0a4](https://github.com/anjo7778/Hunters-and-Gates/blob/b729d0a408f2d4ceec85d404bcbd84e546a685ed/docs/SANS_BRANCH_CERTIFICATES.md) and [Judgment Hall candidate](https://github.com/anjo7778/Hunters-and-Gates/blob/b729d0a408f2d4ceec85d404bcbd84e546a685ed/docs/SANS_JUDGMENT_HALL_RUNTIME.md).
+- [Isolated native Wukong restoration checkpoint, 8f0155bd](https://github.com/anjo7778/Hunters-and-Gates/blob/8f0155bd851c03a00a1925668112e1ca887f0234/docs/WUKONG_STAFF_PORT.md): source/component progress is distinct from native port compilation and full gameplay acceptance.

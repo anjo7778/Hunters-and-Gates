@@ -406,6 +406,16 @@ function migrateStaffCombat(path,source){
                 && passive.getSkill() == WukongSkills.STAFF_SPIN;
     }
 
+    /** Read-only custody bridge; no attachment or skill mutation is exposed. */
+    public static String previousDodgeIdentity(ServerPlayerPatch patch) {
+        if (patch==null || !activeStaff(patch) || !patch.isEpicFightMode()) return "";
+        var player=patch.getOriginal();
+        if (player.getServer()==null || !player.getServer().isSameThread() || !player.isAlive()) return "";
+        var slot=patch.getSkill(SkillSlots.DODGE);
+        if (slot==null || slot.getSkill()!=WukongSkills.WUKONG_DODGE) return "";
+        return player.getData(WKCapabilityProvider.WK_PLAYER).map(WKPlayer -> WKPlayer.getLastDodgeSkill()).orElse("");
+    }
+
     /** Only the server may acquire or release this temporary native dodge slot. */
     public static void reconcileDodge(ServerPlayerPatch patch) {
         if (patch == null || WukongSkills.WUKONG_DODGE == null) return;

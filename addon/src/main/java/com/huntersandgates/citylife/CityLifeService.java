@@ -182,7 +182,10 @@ public final class CityLifeService {
         List<Business> shops=new ArrayList<>(state.businesses.values());
         for(int i=0;i<Math.min(work,shops.size())&&(i==0||System.nanoTime()<deadline);i++){
             if(state.businessCursor>=shops.size())state.businessCursor=0;
-            state.restock(shops.get(state.businessCursor++).facility,cycle);
+            var shop=shops.get(state.businessCursor++);
+            var property=state.property(shop.facility);
+            if(property!=null&&(!property.kind.equals("WORKSHOP")||InfrastructureServer.isReady(level,shop.facility)))
+                state.restock(shop.facility,cycle);
         }
         if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
             CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
@@ -203,6 +206,7 @@ public final class CityLifeService {
     private static void processPerson(MinecraftServer server, CityLifeState state, Civilian person, long cycle,
                                       long now, InfrastructurePlan plan) {
         if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
+        if(CityMedicalResponse.reserved(server,state,person))return;
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
                     .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
@@ -246,7 +250,9 @@ public final class CityLifeService {
         if (person.trip != null) updateTrip(server, state, person);
         if (person.trip == null && person.location.equals(person.workplace) && !person.workplace.isEmpty()
                 && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING && person.recoveryUntil < 0) {
-            person.routine = Routine.WORKING; state.payWork(person.id, cycle);
+            person.routine = Routine.WORKING;
+            if(state.payWork(person.id, cycle)&&InfrastructureServer.isReady(server.overworld(),person.workplace))
+                state.tryAcquireBusiness(person.id,person.workplace);
         }
         if(person.trip==null&&person.routine==Routine.SHOPPING){
             state.purchaseNecessities(person.id,person.location,cycle);
@@ -385,6 +391,7 @@ public final class CityLifeService {
         if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
+        if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
         if(person!=null&&CityDisasterService.physicalResponse(level,state,person,villager)){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
@@ -522,6 +529,19 @@ public final class CityLifeService {
         state.changed(); SocietyServices.changed(player.server); giveKeycard(player,p);
         return ok("Rental access lasts until society day " + p.rentalUntil + ". Stored belongings are never deleted when the stay ends.",id);
     }
+    /** Exact property version and explicit membership change from a phone quote. */
+    public static Outcome accessQuoted(ServerPlayer player,String id,long version,UUID guest,boolean allow){
+        CountryServer.requireThread(player.server);
+        var state=state(player.server);var p=state==null?null:state.property(id);
+        var plan=InfrastructureServer.planFor(player.server.overworld()).orElse(null);
+        if(player.server.getPlayerList().getPlayer(player.getUUID())!=player||!player.isAlive()||player.isRemoved()||player.isSpectator()
+                ||p==null||plan==null||!plan.fingerprint().equals(state.infrastructureFingerprint())
+                ||!InfrastructureServer.isReady(player.server.overworld(),id)||plan.facility(id).isEmpty()
+                ||p.version!=version||version==Long.MAX_VALUE||!p.mayManage(player.getUUID())||guest==null||guest.equals(player.getUUID())
+                ||p.guests.contains(guest)==allow||allow&&player.server.getPlayerList().getPlayer(guest)==null)
+            return fail("The property owner, version or named guest permission changed.");
+        return access(player,id,guest,allow);
+    }
     public static Outcome access(ServerPlayer player,String id,UUID guest,boolean allow) {
         CityLifeState state = state(player.server);
         if (state == null || !state.grant(player.getUUID(),id,guest,allow)) return fail("Only the property owner can change a guest's access; at most 32 guests are supported.");
@@ -556,43 +576,137 @@ public final class CityLifeService {
         property.version++; state.changed(); SocietyServices.changed(player.server);
         return ok("Equipment installed in the existing reserved room. Facility containment: " + property.grade + ".",id);
     }
+    /** An offscreen native specialist buys a finite amount from an actual staffed
+     * registered workshop. Cross-ledger gold is explicitly recorded as city inflow. */
+    public static boolean purchaseWorkshopSupply(MinecraftServer server,UUID smithId,Good good,int count){
+        CountryServer.requireThread(server);
+        if(good==null||!good.workshopSupply()||count<1||count>8)return false;
+        var services=SocietyServices.state(server);
+        var plan=InfrastructureServer.planFor(server.overworld()).orElse(null);
+        if(services==null||plan==null)return false;
+        var state=services.cityLife();if(!plan.fingerprint().equals(state.infrastructureFingerprint()))return false;
+        var data=SocietyServices.nativeData(server);var smith=data.getHunterProfile(smithId);var life=services.life().person(smithId);
+        if(smith==null||smith.status!=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE||smith.retirementRequested
+                ||smith.injuryDaysRemaining>0||!smith.isOperationallyIdle()||life==null||!life.active()||life.dead()
+                ||life.career()!=com.huntersandgates.society.life.LifeState.Career.BLACKSMITH||life.country()<0)return false;
+        long price=good.price()*count;
+        if(smith.marketGold<0||smith.marketGold/4<price||state.externalInflow>CityLifeState.MAX_MONEY-price)return false;
+        for(var shop:state.businesses.values()){
+            var property=state.property(shop.facility);
+            if(property==null||!property.kind.equals("WORKSHOP")||property.country!=life.country()
+                    ||property.owner.kind()==OwnerKind.PLAYER||property.locked
+                    ||!InfrastructureServer.isReady(server.overworld(),shop.facility)||plan.facility(shop.facility).isEmpty()
+                    ||shop.stock.getOrDefault(good,0)<count||shop.cash>CityLifeState.MAX_MONEY-price||shop.totalSales>Long.MAX_VALUE-price)continue;
+            boolean staffed=shop.employees.stream().map(state::civilian).anyMatch(c->c!=null&&c.health>0&&c.trip==null
+                    &&c.routine==Routine.WORKING&&shop.facility.equals(c.location)&&shop.facility.equals(c.workplace));
+            if(!staffed)continue;
+            smith.marketGold-=price;shop.cash+=price;shop.totalSales+=price;shop.stock.put(good,shop.stock.get(good)-count);
+            state.externalInflow+=price;state.changed();data.setDirty();return true;
+        }
+        return false;
+    }
     public static List<ShopOffer> shopOffers(MinecraftServer server,String id){
         CityLifeState state=state(server);Business shop=state==null?null:state.business(id);if(shop==null)return List.of();
         return shop.stock.entrySet().stream().map(e->new ShopOffer(e.getKey().name().toLowerCase(Locale.ROOT),e.getKey().label(),e.getKey().item(),e.getKey().price(),e.getValue())).toList();
     }
     public static Outcome buyGoods(ServerPlayer player,String id,String offer,int count){
+        CountryServer.requireThread(player.server);
         CityLifeState state=state(player.server);Business shop=state==null?null:state.business(id);Good good;
+        Property property=state==null?null:state.property(id);
         try{good=Good.valueOf(offer.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return fail("Choose an advertised shop item.");}
-        if(shop==null||!nearService(player,id)||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
-        int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
-        long cost=good.price()*count;if(shop.cash>CityLifeState.MAX_MONEY-cost||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+" native gold.");
+        if(!player.isAlive()||player.isRemoved()||player.isSpectator()||shop==null||property==null
+                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)||!good.admitted(property.kind)
+                ||!property.mayEnter(player.getUUID(),cycle(player.server))||!nearService(player,id)
+                ||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));
+        if(item==Items.AIR||count>new ItemStack(item).getMaxStackSize())return fail("The original shop item is unavailable.");
+        int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
+        long cost=good.price()*count;if(shop.cash>CityLifeState.MAX_MONEY-cost||shop.totalSales>Long.MAX_VALUE-cost
+                ||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+" native gold.");
         player.getInventory().setItem(slot,new ItemStack(item,count));shop.stock.put(good,shop.stock.get(good)-count);shop.cash+=cost;shop.totalSales+=cost;
         state.externalInflow+=cost;state.changed();SocietyServices.changed(player.server);
         return ok("Purchased "+count+" "+good.label()+" for "+cost+" native gold.",id);
     }
     public static Outcome medicalCare(ServerPlayer player,String id){
-        CityLifeState state=state(player.server);Property property=state==null?null:state.property(id);long cycle=cycle(player.server);
+        CountryServer.requireThread(player.server);
+        CityLifeState state=state(player.server);Property property=state==null?null:state.property(id);
         if(property==null||!Set.of("HOSPITAL","CLINIC").contains(property.kind)||!nearService(player,id))return fail("Visit a commissioned hospital or clinic for treatment.");
-        if(player.getHealth()>=player.getMaxHealth()||!player.isAlive()||TrainingService.active(player)||state.recoveryUsedCycle.getOrDefault(player.getUUID(),-1L)>=cycle)
+        return settleMedicalCare(player,state,property,false);
+    }
+    /** Only the authenticated on-scene response owner may enter this package-private
+     * settlement without ordinary clinic proximity. Both paths share the same saved daily limit. */
+    static Outcome settleMedicalCare(ServerPlayer player,CityLifeState state,Property property,boolean field){
+        CountryServer.requireThread(player.server);
+        long cycle=cycle(player.server);
+        if(state!=state(player.server)||state.property(property.id)!=property
+                ||!Set.of("HOSPITAL","CLINIC").contains(property.kind))
+            return fail("Medical account unavailable.");
+        if(player.getHealth()>=player.getMaxHealth()||!player.isAlive()||player.isRemoved()||player.isSpectator()
+                ||TrainingService.active(player)||com.huntersandgates.tournament.TournamentSuppression.limited(player)
+                ||state.recoveryUsedCycle.getOrDefault(player.getUUID(),-1L)>=cycle)
             return fail("Medical recovery treats an actual injury once per society day.");
         state.recoveryUsedCycle.entrySet().removeIf(e->e.getValue()<cycle-30);
-        if(state.recoveryUsedCycle.size()>=4_096||state.publicBalance(property.country)>CityLifeState.MAX_MONEY-40
-                ||state.externalInflow>CityLifeState.MAX_MONEY-40||!PlayerGuildFunds.spend(player,40))return fail("Medical treatment costs 40 native gold.");
-        state.creditPublic(property.country,40);state.recoveryUsedCycle.put(player.getUUID(),cycle);
+        long fee=CityMedicalResponse.FARE;
+        if(state.recoveryUsedCycle.size()>=4_096&&!state.recoveryUsedCycle.containsKey(player.getUUID())
+                ||!state.publicFunds.containsKey(property.country)||state.publicBalance(property.country)>CityLifeState.MAX_MONEY-fee
+                ||state.externalInflow>CityLifeState.MAX_MONEY-fee||!PlayerGuildFunds.spend(player,fee))
+            return fail("Medical treatment costs 40 native gold.");
+        if(!state.creditPublic(property.country,fee))throw new IllegalStateException("Preflighted medical settlement changed on the server thread");
+        state.recoveryUsedCycle.put(player.getUUID(),cycle);
         player.heal(Math.min(8,player.getMaxHealth()-player.getHealth()));state.changed();SocietyServices.changed(player.server);
-        return ok("Medical care restored up to eight health. The treatment is recorded for this society day.",id);
+        return ok((field?"On-scene medical care":"Medical care")+" restored up to eight health. The treatment is recorded for this society day.",property.id);
     }
-    private static boolean nearService(ServerPlayer player,String id){
+    static boolean nearService(ServerPlayer player,String id){
         var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
         return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
                 &&(facility.usableBounds().contains(player.position())||player.distanceToSqr(Vec3.atCenterOf(facility.terminal()))<=16*16);
     }
+    private static ItemStack keycard(ServerPlayer player,Property property){
+        ItemStack card=new ItemStack(Items.PAPER);card.set(DataComponents.CUSTOM_NAME,Component.literal("Keycard · "+property.address));
+        CompoundTag tag=new CompoundTag();tag.putString("facility",property.id);tag.putUUID("holder",player.getUUID());
+        tag.putLong("version",property.version);card.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));return card;
+    }
+    public static boolean explicitKeycardAccess(ServerPlayer player,Property p){
+        return p!=null&&(p.mayManage(player.getUUID())||player.getUUID().equals(p.renter)&&cycle(player.server)<p.rentalUntil
+                ||p.guests.contains(player.getUUID()));
+    }
+    public static boolean carriesCurrentKeycard(ServerPlayer player,Property p){
+        if(!explicitKeycardAccess(player,p))return false;
+        for(int i=0;i<player.getInventory().getContainerSize();i++){
+            var stack=player.getInventory().getItem(i);
+            if(!stack.is(Items.PAPER))continue;
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            if(tag.hasUUID("holder")&&player.getUUID().equals(tag.getUUID("holder"))&&p.id.equals(tag.getString("facility"))
+                    &&tag.contains("version",net.minecraft.nbt.Tag.TAG_LONG)&&tag.getLong("version")==p.version)return true;
+        }
+        return false;
+    }
+    public static Outcome replaceKeycard(ServerPlayer player,String id,long version){
+        CountryServer.requireThread(player.server);
+        var state=state(player.server);var p=state==null?null:state.property(id);
+        var plan=InfrastructureServer.planFor(player.server.overworld()).orElse(null);
+        if(player.server.getPlayerList().getPlayer(player.getUUID())!=player||!player.isAlive()||player.isRemoved()||player.isSpectator()
+                ||p==null||p.version!=version||!explicitKeycardAccess(player,p)||plan==null
+                ||!plan.fingerprint().equals(state.infrastructureFingerprint())||plan.facility(id).isEmpty()
+                ||!InfrastructureServer.isReady(player.server.overworld(),id))return fail("No current named property access.");
+        if(carriesCurrentKeycard(player,p))return fail("You already carry the current native keycard.");
+        // Refresh a matching obsolete card in place instead of repeatedly minting paper.
+        for(int i=0;i<player.getInventory().getContainerSize();i++){
+            var stack=player.getInventory().getItem(i);
+            if(!stack.is(Items.PAPER)||stack.getCount()!=1)continue;
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            if(tag.hasUUID("holder")&&player.getUUID().equals(tag.getUUID("holder"))&&p.id.equals(tag.getString("facility"))
+                    &&tag.contains("version",net.minecraft.nbt.Tag.TAG_LONG)){
+                player.getInventory().setItem(i,keycard(player,p));return ok("Refreshed your existing native keycard; actual access is checked against the deed.",id);
+            }
+        }
+        var card=keycard(player,p);
+        if(!player.getInventory().add(card))return fail("No inventory space; no keycard issued.");
+        return ok("Issued a current native keycard; the deed, guest or rental record remains the actual access authority.",id);
+    }
     private static void giveKeycard(ServerPlayer player,Property property) {
-        ItemStack card = new ItemStack(Items.PAPER); card.set(DataComponents.CUSTOM_NAME,Component.literal("Keycard · " + property.address));
-        CompoundTag tag = new CompoundTag(); tag.putString("facility",property.id); tag.putUUID("holder",player.getUUID());
-        tag.putLong("version",property.version); card.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
-        if (!player.getInventory().add(card)) player.drop(card,false);
+        ItemStack card=keycard(player,property);
+        if(!player.getInventory().add(card))player.drop(card,false);
     }
 
     public static void observedGateBreak(ServerLevel level,UUID incident,BlockPos origin){
@@ -680,7 +794,7 @@ public final class CityLifeService {
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
-    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server); }
+    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }

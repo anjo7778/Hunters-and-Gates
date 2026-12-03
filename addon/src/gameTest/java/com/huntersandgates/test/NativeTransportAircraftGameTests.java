@@ -79,7 +79,17 @@ public final class NativeTransportAircraftGameTests {
         afterEntityChunksReady(helper,fixture,()->beginLifecycle(helper,fixture,model));
     }
     private static TickAction beginLifecycle(GameTestHelper helper, Fixture fixture, String model) throws Exception {
-        UUID id = fixture.purchase(helper, model);
+        long before=PlayerGuildFunds.balance(fixture.owner.player);
+        var purchase=com.huntersandgates.phone.PhoneAirService.aircraft(fixture.owner.player).stream()
+                .filter(o->o.choice()!=null&&o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.BUY_AIRCRAFT
+                        &&o.choice().model().equals(model)).findFirst().orElseThrow();
+        helper.assertTrue(PlayerGuildFunds.balance(fixture.owner.player)==before
+                &&!com.huntersandgates.phone.PhoneAirService.execute(fixture.intruder.player,purchase).ok(),
+                "The read-only aircraft quote is owner-bound and cannot charge a different player");
+        var bought=com.huntersandgates.phone.PhoneAirService.execute(fixture.owner.player,purchase);
+        helper.assertTrue(bought.ok()&&PlayerGuildFunds.balance(fixture.owner.player)==before-purchase.row().fare(),
+                "Phone purchase uses the exact native aircraft registration and shared gold");
+        UUID id=bought.tripId();fixture.vehicles.add(id);
         Vec3 collection = PrivateAircraftService.collectionPosition(fixture.facility);
         BlockPos obstruction = BlockPos.containing(collection).above(); fixture.level.setBlock(obstruction, Blocks.STONE.defaultBlockState(), 2);
         int loaded = fixture.level.getChunkSource().getLoadedChunksCount();
@@ -88,7 +98,12 @@ public final class NativeTransportAircraftGameTests {
                         && fixture.level.getChunkSource().getLoadedChunksCount() == loaded,
                 "Obstructed native collection neither publishes a body nor loads remote chunks");
         fixture.level.setBlock(obstruction, Blocks.AIR.defaultBlockState(), 2);
-        helper.assertTrue(PrivateAircraftService.collect(fixture.owner.player,id).ok(), "The completed generated air facility collects its registered native aircraft");
+        var collect=com.huntersandgates.phone.PhoneAirService.aircraft(fixture.owner.player).stream()
+                .filter(o->o.choice()!=null&&o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.COLLECT_AIRCRAFT
+                        &&id.equals(o.choice().registration())).findFirst().orElseThrow();
+        helper.assertTrue(com.huntersandgates.phone.PhoneAirService.execute(fixture.owner.player,collect).ok()
+                &&!com.huntersandgates.phone.PhoneAirService.execute(fixture.owner.player,collect).ok(),
+                "The phone collects the original native aircraft and refuses repeated collection");
         var plane = fixture.body(id); helper.assertTrue(plane!=null&&SimplePlanesAdapter.matches(plane,model),
                 "Collection uses the exact visible native aircraft entity type: "+fixture.visibility(id));
         ItemStack cargo = new ItemStack(Items.EMERALD,19); cargo.set(DataComponents.CUSTOM_NAME,Component.literal("Native private air cargo"));

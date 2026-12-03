@@ -45,6 +45,55 @@ final class CityLifeStateTest {
         assertFalse(state.purchaseNecessities(person.id(),"f/0/0/hospital/0",11));
         assertEquals(buyer-8,person.gold());assertEquals(business+8,state.business("f/0/0/shop/0").cash());assertEquals(total,state.totalGold());
     }
+    @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
+        var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
+        assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));
+        var business=state.business(workshop);long money=state.totalGold(),cash=business.cash(),treasury=state.publicBalance(0);
+        assertEquals(0,business.stock().get(Good.IRON_INGOT));
+        assertTrue(state.restock(workshop,1));
+        long paid=8*(Good.IRON_INGOT.supplierPrice()+Good.STICK.supplierPrice());
+        assertEquals(cash-paid,business.cash());assertEquals(treasury+paid,state.publicBalance(0));
+        assertEquals(8,business.stock().get(Good.IRON_INGOT));assertEquals(8,business.stock().get(Good.STICK));
+        assertFalse(state.restock(workshop,1));assertFalse(state.restock(workshop,0));
+        for(long cycle=2;cycle<=8;cycle++)state.restock(workshop,cycle);
+        assertEquals(32,business.stock().get(Good.IRON_INGOT));assertEquals(32,business.stock().get(Good.STICK));
+        assertTrue(state.restock(shop,8));assertFalse(state.business(shop).stock().containsKey(Good.STICK));
+        assertFalse(business.stock().containsKey(Good.BREAD));assertEquals(money,state.totalGold());
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(business.stock(),restored.business(workshop).stock());assertFalse(restored.restock(workshop,8));
+        assertEquals(money,restored.totalGold());
+        // A pre-expansion workshop with no stock remains a valid legacy record.
+        business.stock.clear();
+        var legacy=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(legacy.restock(workshop,9));assertEquals(8,legacy.business(workshop).stock().get(Good.IRON_INGOT));
+    }
+    @Test void employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus(){
+        var state=populated();String shop="f/0/0/shop/0";
+        var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        var deed=state.property(shop);var business=state.business(shop);
+        assertTrue(state.employ(person.id(),shop));assertFalse(state.tryAcquireBusiness(person.id(),shop));
+        person.location=shop;person.routine=Routine.WORKING;
+        assertFalse(state.tryAcquireBusiness(person.id(),shop),"Unfunded employee cannot acquire the company");
+        assertTrue(state.creditCivilian(person.id(),10_000));
+        long balance=person.gold(),company=business.cash(),treasury=state.publicBalance(0),total=state.totalGold(),version=deed.version();
+        assertTrue(state.tryAcquireBusiness(person.id(),shop));
+        assertEquals(OwnerKind.CIVILIAN,deed.owner().kind());assertEquals(person.id(),deed.owner().id());
+        assertEquals(version+1,deed.version());assertEquals(balance-1000-company,person.gold());
+        assertEquals(treasury+1000+company,state.publicBalance(0));assertEquals(company,business.cash());
+        assertTrue(deed.mayEnter(UUID.randomUUID(),100));assertFalse(state.tryAcquireBusiness(person.id(),shop));
+        assertEquals(total,state.totalGold());
+        // Prepare real working capital in this isolated test by transferring, not minting, money.
+        state.publicFunds.put(0,state.publicBalance(0)-2000);business.cash+=2000;
+        long before=person.gold();
+        state.restock(shop,5);long dividend=person.gold()-before;
+        assertTrue(dividend>0&&dividend<=100);assertEquals(total,state.totalGold());
+        state.restock(shop,5);assertEquals(before+dividend,person.gold());
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(deed.owner(),restored.property(shop).owner());
+        assertEquals(business.employees(),restored.business(shop).employees());
+        assertEquals(business.cash(),restored.business(shop).cash());assertEquals(total,restored.totalGold());
+        assertFalse(restored.restock(shop,5));
+    }
     @Test void sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers(){
         var state=populated();var id=state.civilians().iterator().next().id();long balance=state.civilian(id).gold();
         assertFalse(state.spendCivilian(id,-1));assertFalse(state.spendCivilian(id,balance+1));assertFalse(state.creditCivilian(id,CityLifeState.MAX_MONEY));

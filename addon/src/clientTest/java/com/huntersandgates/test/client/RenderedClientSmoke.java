@@ -5,6 +5,10 @@ import com.huntersandgates.client.PowerConstructRenderer;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
 import com.huntersandgates.client.settings.PowerSettingsScreen;
+import com.huntersandgates.client.PhoneScreen;
+import com.huntersandgates.phone.PhoneItems;
+import com.huntersandgates.phone.PhoneProfiles;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
 import com.huntersandgates.client.settings.SocietyScreen;
@@ -638,7 +642,7 @@ public final class RenderedClientSmoke {
             serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
             serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
-        if (ModList.get().isLoaded("hunter_society")) societyPlan();
+        if (ModList.get().isLoaded("hunter_society")) {societyPlan();phonePlan();}
         for (var species : com.huntersandgates.monster.MonsterSocietyState.Species.values()) {
             serverAction("prepare monster species gallery " + species.name(),p -> MonsterClientProbe.prepareSpecies(p,species));
             waitFor("monster species synchronized " + species.name(),MonsterClientProbe::clientReady);
@@ -783,6 +787,181 @@ public final class RenderedClientSmoke {
         check(PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server), savedPolicy).status().equals("applied")
                 && PowerPolicyServer.snapshot(player).policy().equals(savedPolicy),
                 "Unique acquisition fixture did not restore the exact saved UI policy");
+    }
+
+    private long phoneWalletBefore;
+    private ItemStack phoneHeldBefore=ItemStack.EMPTY;
+    private boolean phoneScreen(String simple){
+        return mc.screen!=null&&mc.screen.getClass().getName().equals("com.huntersandgates.client."+simple);
+    }
+    private void phonePlan(){
+        serverAction("equip real smartphone in disposable native fixture",p->{
+            phoneWalletBefore=PlayerGuildFunds.balance(p);
+            check(phoneWalletBefore>=100&&!p.hasData(PhoneProfiles.SAVINGS),"Phone fixture requires native funds and no prior savings");
+            phoneHeldBefore=p.getMainHandItem().copy();
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(PhoneItems.SMARTPHONE.get()));
+            p.containerMenu.broadcastChanges();
+        });
+        waitFor("actual smartphone inventory synchronizes",()->mc.player!=null&&mc.player.getMainHandItem().is(PhoneItems.SMARTPHONE.get()));
+        action("open actual smartphone through native held-item packet",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("authenticated smartphone screen opens",()->mc.screen instanceof PhoneScreen);
+        action("select native bank phone application",()->clickWidget("Bank"));
+        waitFor("phone bank page selected",()->mc.screen instanceof PhoneScreen phone&&phone.activePage().equals("BANK"));
+        screenCapture("phone_bank");
+        action("open payments on phone",()->clickWidget("Payments"));
+        waitFor("native payment review choices loaded",()->phoneScreen("PhoneFinanceScreen"));
+        action("review real savings deposit",()->clickWidget("Review"));
+        waitFor("phone deposit confirmation rendered",()->phoneScreen("PhoneTransactionScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Confirm")));
+        screenCapture("phone_payment_confirm");
+        action("confirm real native savings deposit",()->clickWidget("Confirm"));
+        serverAwait("phone deposit debits original native wallet",p->PlayerGuildFunds.balance(p)==phoneWalletBefore-100
+                &&p.hasData(PhoneProfiles.SAVINGS)&&p.getData(PhoneProfiles.SAVINGS).equals("1:"+p.getUUID()+":100"));
+        waitFor("phone deposit reply received",()->phoneScreen("PhoneFinanceScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Back")));
+        screenCapture("phone_payment_result");
+        action("return from payments",()->clickWidget("Back"));
+        action("close phone to refresh native quotes",()->clickWidget("Close"));
+        waitTicks("native phone use cooldown expires",45);
+        action("reopen native phone for withdrawal",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("reopened owned smartphone",()->mc.screen instanceof PhoneScreen);
+        action("open bank again",()->clickWidget("Bank"));
+        action("open refreshed payments",()->clickWidget("Payments"));
+        waitFor("refreshed savings choices",()->phoneScreen("PhoneFinanceScreen"));
+        action("select withdrawal choice",()->clickWidget("Next"));
+        action("review native withdrawal",()->clickWidget("Review"));
+        waitFor("withdrawal confirmation ready",()->phoneScreen("PhoneTransactionScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Confirm")));
+        action("confirm native savings withdrawal",()->clickWidget("Confirm"));
+        serverAwait("phone withdrawal restores exactly the original native wallet",p->PlayerGuildFunds.balance(p)==phoneWalletBefore
+                &&p.getData(PhoneProfiles.SAVINGS).equals("1:"+p.getUUID()+":0"));
+        waitFor("phone withdrawal reply received",()->phoneScreen("PhoneFinanceScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Back")));
+        action("back to the phone after withdrawal",()->clickWidget("Back"));
+        action("inspect the invalidated market quote after banking",()->{
+            clickWidget("Market");clickWidget("Search / filter");
+            editWidget("Item or shop search").setValue("Society escrow verification");
+            clickWidget("Category: All");clickWidget("Apply");
+        });
+        waitFor("banking invalidation disables stale auction action",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&!w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phone_market_expired");
+        action("close phone after invalidated marketplace quote",()->clickWidget("Close"));
+        waitTicks("phone refresh cooldown expires after banking",45);
+        action("refresh marketplace quote through actual held phone",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("fresh owned phone opens after banking",()->mc.screen instanceof PhoneScreen);
+        action("open marketplace on smartphone",()->clickWidget("Market"));
+        screenCapture("phone_market");
+        action("open real market search controls",()->clickWidget("Search / filter"));
+        waitFor("native market search screen opens",()->phoneScreen("PhoneMarketBrowseScreen"));
+        action("enter search and choose fixed-price category",()->{
+            editWidget("Item or shop search").setValue("hg_no_matching_listing_7f29c1");
+            clickWidget("Category: All");
+            clickWidget("Category: Auctions");
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Category: Fixed price")),"Market category control did not advance");
+        });
+        screenCapture("phone_market_search");
+        action("apply market search through actual widget",()->clickWidget("Apply"));
+        waitFor("filtered market contains no purchasable row",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&!w.active&&w.getMessage().getString().equals("No action"))
+                &&widgets(phone.children()).stream().filter(w->w.visible&&w.getMessage().getString().equals("Next")).noneMatch(w->w.active));
+        screenCapture("phone_market_empty");
+        action("reopen market search with retained filter",()->clickWidget("Search / filter"));
+        action("reset market search and category",()->{
+            check(editWidget("Item or shop search").getValue().equals("hg_no_matching_listing_7f29c1"),"Search did not survive returning to the market");
+            clickWidget("Reset");
+            check(editWidget("Item or shop search").getValue().isEmpty(),"Market reset did not clear query");
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Category: All")),"Market reset did not restore category");
+            clickWidget("Apply");
+        });
+        waitFor("market returns after resetting local filter",()->mc.screen instanceof PhoneScreen phone&&phone.activePage().equals("MARKET"));
+        // Find the existing original from the earlier real native Society auction packet.
+        // Do not cancel it here: the existing reconnect fixture still owns that assertion.
+        action("open filter for original native auction",()->clickWidget("Search / filter"));
+        action("search exact previously escrowed auction",()->{
+            editWidget("Item or shop search").setValue("Society escrow verification");
+            clickWidget("Category: All");clickWidget("Apply");
+        });
+        waitFor("positive market search retains own auction action",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phone_market_original");
+        action("verify original native rarity and enchantment preview",()->{
+            var row=((PhoneScreen)mc.screen).selectedMarketRow();
+            check(row!=null&&row.title().equals("Society escrow verification")
+                    &&row.preview().rarity().name().equals(NativeSocietyServicesClientProbe.originalRarity())
+                    &&row.preview().enchantments().equals(List.of(new com.huntersandgates.phone.PhoneMarket.EnchantmentLine("minecraft:sharpness",3,false)))
+                    &&!row.preview().partial(),"Native preview must match the original enchanted auction item");
+        });
+        action("choose original item rarity and search by enchantment",()->{
+            clickWidget("Search / filter");
+            editWidget("Item or shop search").setValue("minecraft:sharpness");
+            var target=com.huntersandgates.phone.PhoneMarket.RarityFilter.valueOf(NativeSocietyServicesClientProbe.originalRarity());
+            var filter=com.huntersandgates.phone.PhoneMarket.RarityFilter.ANY;
+            for(int i=0;i<target.ordinal();i++){
+                clickWidget("Native rarity: "+filter.label());filter=filter.next();
+            }
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Native rarity: "+target.label())),"Native rarity filter did not select actual item rarity");
+            clickWidget("Apply");
+        });
+        waitFor("rarity and enchantment filter retains the original authorized row",()->mc.screen instanceof PhoneScreen phone
+                &&phone.selectedMarketRow()!=null&&phone.selectedMarketRow().title().equals("Society escrow verification")
+                &&phone.selectedMarketRow().preview().rarity().name().equals(NativeSocietyServicesClientProbe.originalRarity())
+                &&widgets(phone.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phone_market_rarity");
+        action("reset successful original auction search",()->{
+            clickWidget("Search / filter");clickWidget("Reset");clickWidget("Apply");
+        });
+        serverAction("market browsing preserves original escrow ownership and balance",p->{
+            var state=com.huntersandgates.society.SocietyServices.state(p.server);
+            var original=state.commerce().lot(NativeSocietyServicesClientProbe.auctionId());
+            check(original!=null&&original.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.AUCTION
+                    &&original.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.player(p.getUUID()))
+                    &&original.bidder==null&&PlayerGuildFunds.balance(p)==phoneWalletBefore,
+                    "Local search or category navigation changed native escrow or wallet");
+        });
+        // Inspect every remaining top-level app through ordinary native widget navigation.
+        // Unavailable/empty service views are legitimate in this ordinary (non-modern) world.
+        String[][] pages={{"News","NEWS","phone_news"},{"Inbox","INBOX","phone_inbox"},
+                {"People","CONTACTS","phone_people"},{"Ranks","RANKINGS","phone_ranks"},
+                {"Alerts","ALERTS","phone_alerts"},{"Map","MAP","phone_map"},
+                {"Homes","ESTATE","phone_homes"},{"ID","IDENTITY","phone_identity"},
+                {"Safety","SAFETY","phone_safety"},{"Travel","TRAVEL","phone_travel"}};
+        for(String[] entry:pages){
+            String label=entry[0],page=entry[1],capture=entry[2];
+            action("navigate phone app "+page,()->clickWidget(label));
+            waitFor("actual phone app "+page+" is non-pausing",()->mc.screen instanceof PhoneScreen phone
+                    &&phone.activePage().equals(page)&&!phone.isPauseScreen());
+            screenCapture(capture);
+        }
+        action("open map directory from real phone",()->{clickWidget("Map");clickWidget("Open map");});
+        waitFor("phone regional map opens",()->phoneScreen("PhoneMapScreen"));
+        screenCapture("phone_map_detail");
+        action("return from regional map",()->clickWidget("Back"));
+        action("open structured contact messages",()->{clickWidget("People");clickWidget("Messages");});
+        waitFor("phone messages screen opens",()->phoneScreen("PhoneChatScreen"));
+        screenCapture("phone_messages");
+        action("return from structured messages",()->clickWidget("Back"));
+        action("open real notification preferences",()->{clickWidget("Alerts");clickWidget("Preferences");});
+        waitFor("phone preference screen opens",()->phoneScreen("PhonePreferencesScreen"));
+        screenCapture("phone_preferences");
+        action("return without changing preferences",()->clickWidget("Back"));
+        action("inspect phone at wide native GUI scale",()->{
+            mc.options.guiScale().set(1);mc.resizeDisplay();clickWidget("Market");
+        });
+        screenCapture("phone_market_wide");
+        action("restore ordinary phone GUI scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
+        action("close the actual phone after verification",()->clickWidget("Close"));
+        serverAction("restore held item and verify no money created",p->{
+            check(PlayerGuildFunds.balance(p)==phoneWalletBefore,"Phone acceptance fixture changed native wealth");
+            p.setItemInHand(InteractionHand.MAIN_HAND,phoneHeldBefore.copy());
+            p.containerMenu.broadcastChanges();
+        });
     }
 
     private void societyPlan() {
@@ -1995,7 +2174,11 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen
+                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen")
+                    || phoneScreen("PhoneMarketBrowseScreen") || phoneScreen("PhoneMapScreen")
+                    || phoneScreen("PhoneChatScreen") || phoneScreen("PhonePreferencesScreen")
+                    || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2190,6 +2373,29 @@ public final class RenderedClientSmoke {
                         capture.put("dashboard_metrics", screen.hasDashboardMetrics());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
+                    } else if(mc.screen instanceof PhoneScreen phone){
+                        capture.put("screen","huntersgates_phone");
+                        capture.put("page",phone.activePage());
+                        capture.put("gui_width",phone.width);capture.put("gui_height",phone.height);
+                        var selected=phone.selectedMarketRow();
+                        if(selected!=null){
+                            capture.put("market_item",selected.item());
+                            capture.put("market_title",selected.title());
+                            capture.put("market_native_rarity",selected.preview().rarity().name());
+                            capture.put("market_preview_partial",selected.preview().partial());
+                            capture.put("market_enchantments",selected.preview().enchantments().stream()
+                                    .map(e->Map.of("id",e.id(),"level",e.level(),"stored",e.stored())).toList());
+                        }
+                    } else if(phoneScreen("PhoneFinanceScreen")||phoneScreen("PhoneTransactionScreen")
+                            ||phoneScreen("PhoneMarketBrowseScreen")||phoneScreen("PhoneMapScreen")
+                            ||phoneScreen("PhoneChatScreen")||phoneScreen("PhonePreferencesScreen")){
+                        capture.put("screen","huntersgates_phone");
+                        capture.put("page",phoneScreen("PhoneFinanceScreen")?"PAYMENTS":
+                                phoneScreen("PhoneTransactionScreen")?"CONFIRM":
+                                phoneScreen("PhoneMarketBrowseScreen")?"MARKET_SEARCH":
+                                phoneScreen("PhoneMapScreen")?"MAP_DETAIL":
+                                phoneScreen("PhoneChatScreen")?"MESSAGES":"PREFERENCES");
+                        capture.put("gui_width",mc.screen.width);capture.put("gui_height",mc.screen.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");

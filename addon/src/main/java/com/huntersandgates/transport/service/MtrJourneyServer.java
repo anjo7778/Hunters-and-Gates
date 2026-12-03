@@ -52,6 +52,7 @@ public final class MtrJourneyServer {
                         &&player.distanceToSqr(Vec3.atCenterOf(destination.boarding()))<64*64
                         &&InfrastructureServer.isReady(level,destination.id())&&MtrTicketGuard.exit(player,vehicle,destination))state.arrivePhysical(trip.id(),record.id(),cycle);
             }else{
+                if(!TravelBorder.permitsNewBoarding(player,state,trip))continue;
                 var origin=plan.stop(route.origin()).orElse(null);Platform platform=origin==null?null:platform(simulator,origin);
                 if(platform==null||!InfrastructureServer.isReady(level,origin.id())||cycle<trip.departureCycle())continue;
                 for(Vehicle vehicle:vehicles.values())if(simulator.isRiding(player.getUUID(),vehicle.getId())

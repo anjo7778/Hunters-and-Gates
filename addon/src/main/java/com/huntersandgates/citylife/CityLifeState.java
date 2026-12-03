@@ -36,11 +36,14 @@ public final class CityLifeState {
     public enum Grade { E, D, C, B, A, S, SS, SSS, X }
     public enum Good {
         BREAD("minecraft:bread","Bread",4), APPLE("minecraft:apple","Apple",3),
-        BAKED_POTATO("minecraft:baked_potato","Baked potato",5), COOKED_BEEF("minecraft:cooked_beef","Cooked beef",9);
+        BAKED_POTATO("minecraft:baked_potato","Baked potato",5), COOKED_BEEF("minecraft:cooked_beef","Cooked beef",9),
+        IRON_INGOT("minecraft:iron_ingot","Workshop iron ingot",8), STICK("minecraft:stick","Workshop stick",2);
         private final String item,label;private final long price;
         Good(String item,String label,long price){this.item=item;this.label=label;this.price=price;}
         public String item(){return item;}public String label(){return label;}public long price(){return price;}
         public long supplierPrice(){return Math.max(1,price/2);}
+        public boolean workshopSupply(){return this==IRON_INGOT||this==STICK;}
+        public boolean admitted(String kind){return workshopSupply()?kind.equals("WORKSHOP"):Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
     }
     public record Owner(OwnerKind kind, UUID id) {
         public Owner { Objects.requireNonNull(kind); Objects.requireNonNull(id); }
@@ -370,7 +373,7 @@ public final class CityLifeState {
             long capital = Math.min(5_000, publicBalance(country));
             publicFunds.put(country, publicBalance(country) - capital);
             Business business=new Business(id,country,job(kind),capital);
-            if(Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind))for(Good good:Good.values())business.stock.put(good,16);
+            for(Good good:Good.values())if(good.admitted(kind))business.stock.put(good,good.workshopSupply()?0:16);
             businesses.put(id,business);
         }
         if(kind.equals("TRAINING_CENTER")||kind.equals("ACADEMY")){
@@ -443,14 +446,43 @@ public final class CityLifeState {
     }
     /** Bounded supplier deliveries create ordinary retail stock once per native day, using the store's existing funds. */
     public boolean restock(String facility,long cycle){
-        Business b=businesses.get(facility);if(b==null||b.stock.isEmpty()||cycle<=b.lastRestockCycle||cycle<0)return false;
+        Business b=businesses.get(facility);Property p=properties.get(facility);
+        if(b==null||p==null||cycle<=b.lastRestockCycle||cycle<0
+                ||(!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)))return false;
         b.lastRestockCycle=cycle;boolean supplied=false;
         for(Good good:Good.values()){
+            if(!good.admitted(p.kind))continue;
             int missing=32-b.stock.getOrDefault(good,0);int units=(int)Math.min(8,Math.min(Math.max(0,missing),b.cash/good.supplierPrice()));
             long price=units*good.supplierPrice();if(units==0||publicBalance(b.country)>MAX_MONEY-price)continue;
             b.cash-=price;publicFunds.put(b.country,publicBalance(b.country)+price);b.stock.put(good,b.stock.getOrDefault(good,0)+units);supplied=true;
         }
+        // The existing saved daily restock checkpoint also bounds profit distributions.
+        // Preserve a working capital reserve; a private owner receives only real cash.
+        if(p.owner.kind()==OwnerKind.CIVILIAN){
+            Civilian owner=civilians.get(p.owner.id());
+            if(owner!=null&&owner.health>0&&b.cash>5000){
+                long dividend=Math.min(100,Math.min((b.cash-5000)/10,MAX_MONEY-owner.gold));
+                if(dividend>0){b.cash-=dividend;owner.gold+=dividend;}
+            }
+        }
         changed();return supplied;
+    }
+
+    /** An existing employee can buy the commercial property and its existing company.
+     * The capital is retained by the company, not paid to a second fictitious owner. */
+    public boolean tryAcquireBusiness(UUID actor,String facility){
+        Civilian c=civilians.get(actor);Business b=businesses.get(facility);Property p=properties.get(facility);
+        if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
+                ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
+                ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
+                ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
+                ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN
+                    &&other.owner.id().equals(actor)&&Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(other.kind)))return false;
+        if(b.cash>MAX_MONEY-1000)return false;
+        long price=1000+b.cash;
+        if(c.gold<price+100||publicBalance(p.country)>MAX_MONEY-price)return false;
+        c.gold-=price;publicFunds.put(p.country,publicBalance(p.country)+price);
+        p.owner=new Owner(OwnerKind.CIVILIAN,actor);p.version++;changed();return true;
     }
     public boolean grant(UUID owner, String id, UUID guest, boolean allow) {
         Property p = properties.get(id);

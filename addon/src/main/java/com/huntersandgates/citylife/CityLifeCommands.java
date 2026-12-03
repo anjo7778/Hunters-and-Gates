@@ -52,6 +52,13 @@ public final class CityLifeCommands {
         root.then(Commands.literal("medical").then(facility().executes(ctx->result(ctx.getSource(),CityLifeService.medicalCare(ctx.getSource().getPlayerOrException(),id(ctx))))));
         var shopCount=Commands.argument("count",IntegerArgumentType.integer(1,16)).executes(ctx->result(ctx.getSource(),CityLifeService.buyGoods(ctx.getSource().getPlayerOrException(),id(ctx),StringArgumentType.getString(ctx,"item"),IntegerArgumentType.getInteger(ctx,"count"))));
         root.then(Commands.literal("shop").then(facility().then(Commands.argument("item",StringArgumentType.word()).suggests((ctx,b)->SharedSuggestionProvider.suggest(java.util.Arrays.stream(Good.values()).map(g->g.name().toLowerCase(Locale.ROOT)),b)).then(shopCount))));
+        root.then(Commands.literal("equipment").then(facility().executes(ctx->equipmentCounter(ctx.getSource().getPlayerOrException(),id(ctx)))));
+        root.then(Commands.literal("equipmentbuy").then(Commands.argument("token",UuidArgument.uuid())
+                .then(Commands.argument("row",IntegerArgumentType.integer(0,CityEquipmentCounter.MAX_ROWS-1)).executes(ctx->{
+                    var result=CityEquipmentCounter.purchase(ctx.getSource().getPlayerOrException(),UuidArgument.getUuid(ctx,"token"),IntegerArgumentType.getInteger(ctx,"row"));
+                    if(result.ok())ctx.getSource().sendSuccess(()->Component.literal(result.message()),false);
+                    else ctx.getSource().sendFailure(Component.literal(result.message()));return result.ok()?1:0;
+                }))));
         var freight=Commands.literal("freight").executes(ctx->parcels(ctx.getSource().getPlayerOrException()));
         freight.then(Commands.literal("claim").then(Commands.argument("parcel",UuidArgument.uuid()).executes(ctx->result(ctx.getSource(),CityFreightService.claim(ctx.getSource().getPlayerOrException(),UuidArgument.getUuid(ctx,"parcel"))))));
         freight.then(Commands.literal("cancel").then(Commands.argument("parcel",UuidArgument.uuid()).executes(ctx->result(ctx.getSource(),CityFreightService.cancel(ctx.getSource().getPlayerOrException(),UuidArgument.getUuid(ctx,"parcel"))))));
@@ -59,7 +66,19 @@ public final class CityLifeCommands {
         freight.then(Commands.literal("send").then(facility().then(Commands.argument("destination",StringArgumentType.string()).then(Commands.argument("recipient",UuidArgument.uuid()).then(fare)))));
         root.then(freight);
         root.then(Commands.literal("density").then(Commands.argument("count",IntegerArgumentType.integer(0,64)).executes(ctx->{var player=ctx.getSource().getPlayerOrException();if(!CountryServer.canEdit(player)){ctx.getSource().sendFailure(Component.literal("Only this world's owner can set civilian density."));return 0;}var state=CityLifeService.state(player.server);if(state==null)return 0;state.density(IntegerArgumentType.getInteger(ctx,"count"));SocietyServices.changed(player.server);ctx.getSource().sendSuccess(()->Component.literal("Civilian physical density: "+state.density()),false);return 1;})));
+        root.then(Commands.literal("passports").executes(ctx->passportPolicy(ctx.getSource(),null))
+                .then(Commands.argument("enabled",BoolArgumentType.bool()).executes(ctx->passportPolicy(ctx.getSource(),BoolArgumentType.getBool(ctx,"enabled")))));
         event.getDispatcher().register(root);
+    }
+    private static int passportPolicy(CommandSourceStack source,Boolean enabled)throws com.mojang.brigadier.exceptions.CommandSyntaxException{
+        var player=source.getPlayerOrException();var state=com.huntersandgates.transport.service.TransportService.state(player.server);
+        if(state==null)return 0;
+        if(enabled!=null){
+            if(!CountryServer.canEdit(player)){source.sendFailure(Component.literal("Only the world owner may change passport policy."));return 0;}
+            state.configurePassportChecks(enabled);SocietyServices.changed(player.server);
+        }
+        source.sendSuccess(()->Component.literal("International public passenger passport checks: "+(state.passportChecks()?"enabled":"disabled")),false);
+        return 1;
     }
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack,String> facility(){return Commands.argument("facility",StringArgumentType.string()).suggests((ctx,b)->{var state=CityLifeService.state(ctx.getSource().getServer());return SharedSuggestionProvider.suggest(state==null?java.util.List.<String>of():state.properties().stream().map(p->quote(p.id())).toList(),b);});}
     private static String id(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx){return StringArgumentType.getString(ctx,"facility");}
@@ -72,12 +91,26 @@ public final class CityLifeCommands {
         if(p.listed())player.sendSystemMessage(button("[Buy furnished · "+p.price()+" gold]","/huntercity buy "+quote(id)+" "+p.version()));
         if(p.nightlyRent()>0&&p.owner().kind()==OwnerKind.PUBLIC)player.sendSystemMessage(button("[Rent one day · "+p.nightlyRent()+" gold]","/huntercity rent "+quote(id)+" 1 "+p.version()));
         if(p.mayManage(player.getUUID()))player.sendSystemMessage(Component.literal("Owner access active. Guest keycards, storage, rentals and equipment use the registered deed."));
+        if(p.kind().equals("WORKSHOP"))player.sendSystemMessage(button("[Local Hunter equipment counter]","/huntercity equipment "+quote(id)));
         if(!p.equipment().isEmpty()){
             player.sendSystemMessage(Component.literal("Containment "+p.grade()+" · installed "+p.equipment()));
             for(Equipment e:p.equipment())player.sendSystemMessage(button("[Start "+e.name().toLowerCase(Locale.ROOT)+"]","/huntercity train start "+quote(id)+" "+e.name().toLowerCase(Locale.ROOT)+" "+p.grade()));
             player.sendSystemMessage(button("[Emergency stop]","/huntercity train stop"));
         }
         return 1;
+    }
+    private static int equipmentCounter(ServerPlayer player,String id){
+        var view=CityEquipmentCounter.open(player,id);
+        player.sendSystemMessage(Component.literal(view.message()));
+        for(int i=0;i<view.rows().size();i++){
+            var row=view.rows().get(i);
+            player.sendSystemMessage(Component.literal(row.title()+" ×"+row.quantity()+" · "+row.item()
+                    +(row.maxDamage()>0?" · durability "+(row.maxDamage()-row.damage())+"/"+row.maxDamage():"")
+                    +" · "+row.totalPrice()+" gold"));
+            if(view.token()!=null)player.sendSystemMessage(button("[Buy entire original stack · "+row.totalPrice()+" gold]",
+                    "/huntercity equipmentbuy "+view.token()+" "+i));
+        }
+        return view.open()?1:0;
     }
     private static int status(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null){player.sendSystemMessage(Component.literal("Civilian services paused: original unreadable society data is preserved."));return 0;}player.sendSystemMessage(Component.literal("City services: "+state.properties().size()+" commissioned facilities, "+state.civilians().size()+" civilians, "+state.households().size()+" households, "+state.businesses().size()+" businesses. Physical density "+state.density()+"."));player.sendSystemMessage(button("[Properties and services]","/huntercity properties"));player.sendSystemMessage(button("[Training reports]","/huntercity train reports"));return 1;}
     private static int list(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.properties().stream().filter(p->p.listed()||p.mayManage(player.getUUID())||p.kind().equals("HOTEL")||!p.equipment().isEmpty()).limit(30).forEach(p->player.sendSystemMessage(button(p.address()+" · "+(p.mayManage(player.getUUID())?"owned":p.price()+" gold"),"/huntercity property "+quote(p.id()))));return 1;}

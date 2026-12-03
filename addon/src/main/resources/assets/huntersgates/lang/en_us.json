@@ -1,0 +1,12 @@
+{
+  "item.huntersgates.smartphone": "Smartphone",
+  "item.huntersgates.hunter_license": "Hunter License",
+  "item.huntersgates.passport": "Passport",
+  "item.huntersgates.bank_card": "Bank Card",
+  "item.huntersgates.vehicle_key": "Vehicle Key",
+  "item.huntersgates.smartwatch": "Smartwatch",
+  "item.huntersgates.hunter_scanner": "Hunter Scanner",
+  "item.huntersgates.gate_detector": "Gate Detector",
+  "subtitles.huntersgates.ambulance_siren": "Ambulance siren",
+  "entity.huntersgates.medical_stretcher": "Medical Stretcher"
+}

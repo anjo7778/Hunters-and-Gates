@@ -29,9 +29,14 @@ public final class PrivateAirService {
         if(state==null||from==null||to==null||from.kind()!=FacilityKind.AIRPORT||to.kind()!=FacilityKind.AIRPORT
                 ||!RailInfrastructureServer.nativeReady(level)||!InfrastructureServer.isReady(level,origin))
             return unavailable("Private departures open at completed airports with operating flights.");
-        var quote=TransportService.quote(player.server,origin,destination,TransportState.MAX_MONEY,Set.of(Mode.FLIGHT));
-        if(!quote.available()||quote.legs().size()!=1)return unavailable("A charter requires a direct operating flight to this airport.");
-        var route=quote.legs().getFirst();
+        // Inspect only real registered public flights. Do not generate taxi
+        // routes or accidentally reuse a prior exclusive reservation as stock.
+        var route=state.routes().stream().filter(TransportState::publicPassengerRoute)
+                .filter(r->r.mode()==Mode.FLIGHT&&r.origin().equals(origin)&&r.destination().equals(destination)&&state.available(r))
+                .sorted(Comparator.comparingLong(Route::fare).thenComparing(Route::id)).findFirst().orElse(null);
+        if(route==null||!InfrastructureServer.isReady(level,destination)
+                ||!state.options().internationalTravel()&&from.countryId()!=to.countryId())
+            return unavailable("A charter requires a direct operating public flight to this airport.");
         if(route.fare()>TransportState.MAX_MONEY/8)return unavailable("This aircraft's charter fare exceeds the account limit.");
         var plan=RailInfrastructureServer.planFor(level).orElseThrow();
         var simulator=MtrNativeAdapter.simulator(level).orElse(null);
@@ -63,6 +68,7 @@ public final class PrivateAirService {
         if(!offer.available())return fail(offer.message());
         if(offer.aircraft()!=aircraftId||offer.fare()>maximumFare)return fail("The available aircraft or fare changed. Refresh the departure list.");
         var state=TransportService.state(player.server);Actor actor=new Actor(ActorKind.PLAYER,player.getUUID());
+        if(!TravelBorder.permits(player,state,state.route(offer.route())))return fail(TravelBorder.denial());
         if(state.routes().size()>=TransportState.MAX_ROUTES)return fail("The bounded departure registry is full.");
         UUID ticket=UUID.randomUUID();var source=state.route(offer.route());
         var route=new Route(PREFIX+aircraftId+"/"+ticket,origin,destination,Mode.FLIGHT,source.country(),source.distance(),
@@ -98,6 +104,44 @@ public final class PrivateAirService {
         if(view==null||!reserved.actor().id().equals(view.renter()))return false;
         if(!reserved.actor().id().equals(passenger)&&!view.keys().contains(passenger))return false;
         return trip.origin().equals(reserved.origin())&&trip.destination().equals(reserved.destination());
+    }
+
+    /** Exact named guest admission for a pending charter. A stale invite or
+     * revoke never toggles a later reservation, and no change ejects an
+     * existing in-flight passenger. */
+    public static boolean guestChangeAllowed(TransportState state,UUID customer,UUID ticketId,UUID vehicleId,UUID guest,boolean invite){
+        if(state==null||customer==null||ticketId==null||vehicleId==null||guest==null||customer.equals(guest))return false;
+        var trip=state.trip(ticketId);var view=state.vehicle(vehicleId);
+        if(trip==null||trip.terminal()||trip.materialized()||trip.actor().kind()!=ActorKind.PLAYER
+                ||!customer.equals(trip.actor().id())||trip.purpose()!=Purpose.PERSONAL
+                ||trip.routes().size()!=1||view==null||!customer.equals(view.renter())||!view.model().startsWith("mtr:")
+                ||!trip.origin().equals(view.garage())||view.owner().kind()!=ActorKind.PUBLIC)return false;
+        long aircraft=charteredAircraft(state.route(trip.currentRoute()));
+        return aircraft!=0&&nativeId(view)==aircraft&&trip.equals(reservation(state,aircraft))
+                &&(invite?!view.keys().contains(guest)&&view.keys().size()<16:view.keys().contains(guest));
+    }
+    public static TransportService.TripResult setGuest(ServerPlayer player,UUID ticketId,UUID vehicleId,UUID guest,boolean invite){
+        com.huntersandgates.country.CountryServer.requireThread(player.server);
+        var state=TransportService.state(player.server);
+        if(player.server.getPlayerList().getPlayer(player.getUUID())!=player
+                ||!player.isAlive()||player.isRemoved()||player.isSpectator()||player.isPassenger()
+                ||player.serverLevel()!=player.server.overworld()
+                ||!guestChangeAllowed(state,player.getUUID(),ticketId,vehicleId,guest,invite))
+            return fail("The exact pending charter or named guest authorization changed.");
+        var trip=state.trip(ticketId);var view=state.vehicle(vehicleId);
+        var from=InfrastructureServer.facility(player.serverLevel(),trip.origin()).orElse(null);
+        long aircraft=charteredAircraft(state.route(trip.currentRoute()));
+        if(!vehicleId.equals(recordId(player.serverLevel(),aircraft))||from==null
+                ||from.kind()!=FacilityKind.AIRPORT||!TransportService.publicPassengerStop(player,from)
+                ||player.distanceToSqr(Vec3.atCenterOf(from.entrance()))>24*24
+                ||player.distanceToSqr(Vec3.atCenterOf(from.terminal()))>24*24
+                ||invite&&player.server.getPlayerList().getPlayer(guest)==null)
+            return fail("Review the named guest at the real departure airport before boarding.");
+        var keys=new HashSet<>(view.keys());if(invite)keys.add(guest);else keys.remove(guest);
+        state.registerVehicle(new TransportState.Vehicle(view.id(),view.owner(),view.model(),view.garage(),view.status(),view.entityId(),view.trip(),
+                view.renter(),view.rentalUntil(),view.purchasePrice(),true,keys,view.odometer(),view.condition(),view.nativeData()));
+        SocietyServices.changed(player.server);
+        return new TransportService.TripResult(true,invite?"Guest invited. They still need a matching flight ticket.":"Guest boarding access revoked.",vehicleId);
     }
 
     public static TransportService.TripResult guest(ServerPlayer player,UUID vehicleId,UUID guest){

@@ -38,6 +38,25 @@ final class RoadVehicleRouteTest {
         assertEquals(128, beyond.distance(), "A closure behind the traveler does not force a return across it");
     }
 
+    @Test void privateMedicalMidspanRoutesRestoreBothDirectionsWithoutWeakeningOrdinaryRestore() throws Exception {
+        var router=new RoadVehicleRoute(rectangle());
+        Point pickup=new Point(896,0);
+        var back=router.routeFromRoad(new Point(896,3),DESTINATION,Set.of()).orElseThrow();
+        var out=back.reversed();
+        assertEquals(List.of(pickup,DESTINATION),back.points());
+        assertEquals(List.of(DESTINATION,pickup),out.points());
+        assertTrue(router.restore(back.references()).isEmpty());
+        assertTrue(router.restore(out.references()).isEmpty());
+        assertEquals(back.fingerprint(),router.restoreMedicalPickup(back.references(),pickup,DESTINATION,pickup).orElseThrow().fingerprint());
+        assertEquals(out.fingerprint(),router.restoreMedicalPickup(out.references(),DESTINATION,pickup,pickup).orElseThrow().fingerprint());
+        assertTrue(router.restoreMedicalPickup(out.references(),DESTINATION,new Point(897,0),new Point(897,0)).isEmpty());
+        assertTrue(router.restoreMedicalPickup(back.references(),pickup,ORIGIN,pickup).isEmpty());
+        var tampered=new ArrayList<>(back.references());tampered.add("cell/99/99");
+        assertTrue(router.restoreMedicalPickup(tampered,pickup,DESTINATION,pickup).isEmpty());
+        var diagonal=List.of("cell/3/0","cell/4/0","point/0/896/3","point/1/1024/0");
+        assertTrue(router.restoreMedicalPickup(diagonal,new Point(896,3),DESTINATION,new Point(896,3)).isEmpty());
+    }
+
     @Test void blockedAndOffRoadStartsCannotInventAConnectionOrLoadTerrain() throws Exception {
         var router = new RoadVehicleRoute(rectangle());
         Set<String> closed = Set.of(RoadVehicleRoute.cell(512, 0), RoadVehicleRoute.cell(0, -256));

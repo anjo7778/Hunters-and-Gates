@@ -343,3 +343,16 @@ resource pool or test deadline changes. The ordinary cleanup APIs remain immedia
 The original failed travel world, crash, logs and negative-control reports remain
 separate from this focused passing proof. Complete combined-source native/client
 gates, publication and installed-pack delivery still require fresh acceptance.
+
+
+The `fd7fe36` hosted full runtime passes 602 native cases. Its separate
+Society-absent profile retains a failed arrival-preview case: only one original
+siding yielded a usable read at hardcoded airport A within the unchanged
+64,000-tick bound. Public service is A–B–A, with separate home connectors; final
+return to A is not another departure. The preview regression now selects each
+original siding's exact native home hub and requires an actual onward public
+stop there. Both original sidings, same-vehicle forecasts, native A320/bogie
+identity, sub-0.25 m position error, exact no-mutation/clock checks, no route
+chunk loading and the original bound remain mandatory. Production code, client
+guidance, native routes/schedules and paid boarding are unchanged. This test-only
+correction still requires compilation and fresh actual native validation.

@@ -21,6 +21,19 @@ class RaidCasualtyTransportTest {
         assertEquals(List.of(new Pair(patient.id(),nearer.id())),select(List.of(carrier,patient,nearer),true));
         assertEquals(1,select(List.of(patient,member(4,20,0,10,true),carrier),true).size());
     }
+    @Test void maximumCoverageBeforeDistanceAndUrgencyBeforeTieBreak(){
+        var critical=member(1,5,80,10,true);var wounded=member(2,15,80,10,true);
+        var closest=member(3,90,20,9.8,true);var alternate=member(4,90,20,8,true);
+        var squad=List.of(critical,wounded,closest,alternate);
+        var expected=List.of(new Pair(critical.id(),alternate.id()),new Pair(wounded.id(),closest.id()));
+        java.util.function.BiPredicate<UUID,UUID> visible=(p,c)->p.equals(critical.id())||c.equals(closest.id());
+        assertEquals(expected,select(squad,true,visible));
+        assertEquals(expected,select(squad.reversed(),true,visible));
+        assertEquals(List.of(new Pair(critical.id(),closest.id())),
+                select(squad,true,(p,c)->c.equals(closest.id())));
+        assertTrue(select(squad,true,(p,c)->false).isEmpty());
+        assertTrue(select(squad,false,(p,c)->{throw new AssertionError("No visibility sampling during danger");}).isEmpty());
+    }
     @Test void releaseOnDangerRecoveryExhaustionOrArrival(){
         assertTrue(continueCarry(20,70,60,64,true));
         assertFalse(continueCarry(20,70,60,64,false));

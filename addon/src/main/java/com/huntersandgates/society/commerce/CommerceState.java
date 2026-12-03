@@ -208,6 +208,7 @@ public final class CommerceState {
             string(tag,"recipe",192),string(tag,"item",192));
     }
     final LinkedHashMap<UUID, WorkshopReservations.Job> workshopJobs = new LinkedHashMap<>();
+    final LinkedHashMap<UUID, WorkshopTransfers.Transfer> workshopTransfers = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Lot> lots = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Payment> payments = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
@@ -267,6 +268,7 @@ public final class CommerceState {
         }
         root.put("regional_production",productionTags);
         if(!workshopJobs.isEmpty())root.put("workshop_jobs",WorkshopReservations.save(this));
+        if(!workshopTransfers.isEmpty())root.put("workshop_transfers",WorkshopTransfers.save(this));
         ListTag lotTags = new ListTag();
         for (Lot lot : lots.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", lot.id); tag.put("owner", ownerTag(lot.owner));
@@ -524,6 +526,7 @@ public final class CommerceState {
             uniquePut(state.contracts, contract.id, contract);
         }
         WorkshopReservations.load(state,root);
+        WorkshopTransfers.load(state,root);
         return state;
     }
 

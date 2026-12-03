@@ -54,7 +54,7 @@ public final class IncidentOperationsService {
             else if(request.revision()!=revision){status="conflict";message="Society policies changed; review current conditions before requesting again.";}
             else if(request.verb().equals("incident_cancel")){
                 if(NativeMonsterGateBridge.cancelReinforcement(server,id)){
-                    status="applied";message="Queued reinforcement request cancelled. Existing native deployments are unchanged.";
+                    status="applied";message="Queued emergency command cancelled. Existing native deployments are unchanged.";
                 }else{
                     status="denied";message="No unconsumed request remains. This action cannot recall Hunters already assigned.";
                 }

@@ -1,0 +1,42 @@
+name: Advanced Raids native lifecycle contract audit
+
+on:
+  push:
+    branches: ['checkpoint/phase316-raid-rescue-fatigue-20261202']
+    paths:
+      - 'tools/audit_raid_lifecycle.py'
+      - 'tools/test_audit_raid_lifecycle.py'
+      - 'tools/audit_raid_content.py'
+      - '.github/workflows/raid-lifecycle-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run focused audit regressions
+        run: python -m unittest discover -s tools -p test_audit_raid_lifecycle.py -v
+      - name: Prepare verified native dependencies
+        run: python tools/fetch_addon_dependencies.py
+      - name: Audit exact pinned actor and exit lifecycle
+        run: python tools/audit_raid_content.py --lifecycle-only --output test-results/raid-lifecycle/symbols.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: raid-lifecycle-contract-symbols
+          path: test-results/raid-lifecycle/symbols.txt
+          if-no-files-found: error
+          retention-days: 7

@@ -613,7 +613,6 @@ public final class RoadTrafficServer {
         result.put("nativeEntityTicking",Boolean.toString(level.isPositionEntityTicking(auto.blockPosition())));
         result.put("nativeDistanceTicking",Boolean.toString(level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(auto.chunkPosition().toLong())));
         result.put("nativeFrozen",Boolean.toString(level.tickRateManager().isEntityFrozen(auto)));
-        result.put("nativeCanUpdate",Boolean.toString(auto.canUpdate()));
         result.put("nativeVelocity",auto.getDeltaMovement().toString());
         result.put("nativeChunk",auto.chunkPosition().toString());
         result.put("playerTracking",auto.getPassengers().stream().filter(ServerPlayer.class::isInstance).map(ServerPlayer.class::cast)

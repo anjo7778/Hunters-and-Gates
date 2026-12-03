@@ -70,7 +70,7 @@ public final class CityPressService {
         if(features.isEmpty())return;
         // A public, funded display is installed only in actual loaded generated wall space.
         if(installDisplay(level,city,shop,reporter,services,features.getFirst(),cycle)){data.setDirty();return;}
-        if(commerce.lots.values().removeIf(l->l.status==LotStatus.CLAIMED))commerce.changed();
+        if(commerce.pruneClaimedLots())commerce.changed();
         if(commerce.lots.size()>=MAX_LOTS||commerce.lots.values().stream().filter(l->shop.id().equals(l.pressShop)).count()>=MAX_SHELF)return;
         long marked=commerce.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED)
                 .filter(l->PrintedCollectible.read(ItemStack.parseOptional(server.registryAccess(),l.stack))!=null).count();

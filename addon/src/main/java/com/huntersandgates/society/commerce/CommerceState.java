@@ -3,6 +3,7 @@ package com.huntersandgates.society.commerce;
 import com.huntersandgates.immersion.PublicityOrder;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -17,6 +18,8 @@ import net.minecraft.nbt.Tag;
  */
 public final class CommerceState {
     public static final int MAX_LOTS = 512;
+    /** Never evict a recovery receipt just because its item was sold. */
+    public static final int MAX_MATERIAL_SOURCES = 65_536;
     public static final int MAX_ORDERS = 256;
     public static final int MAX_PAYMENTS = 1024;
     public static final int MAX_CONTRACTS = 512;
@@ -53,6 +56,10 @@ public final class CommerceState {
         public boolean equipped;
         /** Exact conventional duty item. Never a native magical weapon loadout. */
         public boolean dutyArmament;
+        /** Native drop identity; a material lot keeps its exact source through sale and claim. */
+        public UUID dungeonMaterialSource;
+        /** The sole source lot has been transformed by an admitted native workshop recipe. */
+        public boolean materialProcessed;
         // A fixed-price consignment remains the original NPC-owned exact item lot.
         public String pressShop = "";
         public String precedingWeapon = "";
@@ -130,6 +137,7 @@ public final class CommerceState {
     }
 
     final LinkedHashMap<UUID, Lot> lots = new LinkedHashMap<>();
+    private final LinkedHashSet<UUID> retiredMaterialSources = new LinkedHashSet<>();
     final LinkedHashMap<UUID, Payment> payments = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Contract> contracts = new LinkedHashMap<>();
@@ -144,6 +152,37 @@ public final class CommerceState {
     long changes;
 
     public CommerceState() {}
+    public static UUID materialLotId(UUID dropId) {
+        return UUID.nameUUIDFromBytes(("dungeon-material:"+Objects.requireNonNull(dropId))
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+    public boolean materialRecovered(UUID source) {
+        return source!=null&&(retiredMaterialSources.contains(source)
+                ||lots.containsKey(materialLotId(source)));
+    }
+    int materialSourceCount(){
+        return retiredMaterialSources.size()+(int)lots.values().stream()
+                .filter(lot->lot.dungeonMaterialSource!=null).count();
+    }
+    boolean canRecoverMaterial(UUID source){
+        return source!=null&&!materialRecovered(source)&&materialSourceCount()<MAX_MATERIAL_SOURCES;
+    }
+    /** Compact claimed lots into source-only receipts rather than erase their replay boundary. */
+    boolean pruneClaimedLots(){
+        boolean changed=false;
+        var iterator=lots.values().iterator();
+        while(iterator.hasNext()){
+            Lot lot=iterator.next();
+            if(lot.status!=LotStatus.CLAIMED)continue;
+            if(lot.dungeonMaterialSource!=null){
+                if(retiredMaterialSources.size()>=MAX_MATERIAL_SOURCES
+                        &&!retiredMaterialSources.contains(lot.dungeonMaterialSource))continue;
+                retiredMaterialSources.add(lot.dungeonMaterialSource);
+            }
+            iterator.remove();changed=true;
+        }
+        return changed;
+    }
     public long changes() { return changes; }
     public List<Lot> lots() { return List.copyOf(lots.values()); }
     public List<Order> orders() { return List.copyOf(orders.values()); }
@@ -174,9 +213,18 @@ public final class CommerceState {
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
             if(!lot.pressShop.isEmpty())tag.putString("press_shop",lot.pressShop);
             if(lot.dutyArmament)tag.putBoolean("duty_armament",true);
+            if(lot.dungeonMaterialSource!=null)tag.putUUID("dungeon_material_source",lot.dungeonMaterialSource);
+            if(lot.materialProcessed)tag.putBoolean("material_processed",true);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
+        if(!retiredMaterialSources.isEmpty()){
+            ListTag receipts=new ListTag();
+            for(UUID source:retiredMaterialSources){
+                CompoundTag receipt=new CompoundTag();receipt.putUUID("source",source);receipts.add(receipt);
+            }
+            root.put("retired_material_sources",receipts);
+        }
         ListTag paymentTags = new ListTag();
         for (Payment payment : payments.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", payment.id); tag.put("owner", ownerTag(payment.owner));
@@ -238,7 +286,9 @@ public final class CommerceState {
             Lot lot = new Lot(uuid(tag, "id"), owner(tag, "owner"), compound(tag, "stack"),
                     string(tag, "title", 160), number(tag, "created", 0, Long.MAX_VALUE));
             lot.status = LotStatus.valueOf(string(tag, "status", 24));
-            if(lot.owner.kind()==Kind.GUILD)throw new IllegalArgumentException("Unsupported item owner");
+            lot.dungeonMaterialSource=tag.contains("dungeon_material_source")?uuid(tag,"dungeon_material_source"):null;
+            if(lot.owner.kind()==Kind.GUILD&&lot.dungeonMaterialSource==null)
+                throw new IllegalArgumentException("Unsupported unproven guild item owner");
             lot.openedCycle = number(tag, "opened", 0, Long.MAX_VALUE); lot.endsCycle = number(tag, "ends", 0, Long.MAX_VALUE);
             lot.reserve = number(tag, "reserve", 0, MAX_PRICE); lot.bid = number(tag, "bid", 0, MAX_PRICE);
             lot.bids = integer(tag, "bids", 0, 1_000_000); lot.bidder = tag.contains("bidder") ? owner(tag, "bidder") : null;
@@ -246,6 +296,16 @@ public final class CommerceState {
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
             lot.pressShop=tag.contains("press_shop")?string(tag,"press_shop",96):"";
             lot.dutyArmament=tag.contains("duty_armament")&&flag(tag,"duty_armament");
+            lot.materialProcessed=tag.contains("material_processed")&&flag(tag,"material_processed");
+            if(lot.materialProcessed&&lot.dungeonMaterialSource==null
+                    ||lot.dungeonMaterialSource!=null&&(!lot.id.equals(materialLotId(lot.dungeonMaterialSource))
+                    ||lot.owner.kind()==Kind.CIVILIAN
+                    ||lot.bidder!=null&&lot.bidder.kind()!=Kind.PLAYER
+                        &&(lot.bidder.kind()!=Kind.HUNTER||lot.owner.kind()!=Kind.GUILD||lot.materialProcessed)
+                    ||lot.equipped||lot.dutyArmament||!lot.pressShop.isEmpty()
+                    ||lot.owner.kind()==Kind.GUILD&&(lot.materialProcessed||lot.status==LotStatus.CLAIMED)
+                    ||lot.owner.kind()==Kind.HUNTER&&lot.status==LotStatus.CLAIMED))
+                throw new IllegalArgumentException("Invalid native dungeon material lot");
             if(lot.dutyArmament&&(lot.equipped||!lot.pressShop.isEmpty())
                     ||(lot.owner.kind()==Kind.CIVILIAN||lot.bidder!=null&&lot.bidder.kind()==Kind.CIVILIAN)&&!lot.dutyArmament)
                 throw new IllegalArgumentException("Invalid civilian duty equipment ownership");
@@ -260,6 +320,18 @@ public final class CommerceState {
             if (lot.status != LotStatus.CLAIMED && lot.stack.isEmpty()) throw new IllegalArgumentException("Live lot lost its item");
             uniquePut(state.lots, lot.id, lot);
         }
+        if(root.contains("retired_material_sources")){
+            for(Tag entry:list(root,"retired_material_sources",MAX_MATERIAL_SOURCES)){
+                CompoundTag receipt=(CompoundTag)entry;
+                if(!receipt.getAllKeys().equals(java.util.Set.of("source")))
+                    throw new IllegalArgumentException("Invalid material recovery receipt");
+                UUID source=uuid(receipt,"source");
+                if(state.lots.containsKey(materialLotId(source))||!state.retiredMaterialSources.add(source))
+                    throw new IllegalArgumentException("Duplicate material recovery identity");
+            }
+        }
+        if(state.materialSourceCount()>MAX_MATERIAL_SOURCES)
+            throw new IllegalArgumentException("Material recovery receipt capacity exceeded");
         for (Tag entry : list(root, "payments", MAX_PAYMENTS)) {
             CompoundTag tag = (CompoundTag) entry;
             Payment payment = new Payment(uuid(tag, "id"), owner(tag, "owner"), number(tag, "amount", 1, MAX_PRICE), string(tag, "reason", 96));

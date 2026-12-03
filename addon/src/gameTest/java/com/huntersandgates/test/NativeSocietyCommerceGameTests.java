@@ -461,6 +461,23 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void industrialMaterialUsesOnlyExactRegisteredNativeRecipes(GameTestHelper helper){
+        var server=helper.getLevel().getServer();
+        ItemStack raw=new ItemStack(Items.STRING,8);
+        var output=com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,raw);
+        helper.assertTrue(output.is(Items.WHITE_WOOL)&&output.getCount()==2&&raw.getCount()==8,
+                "Eight actual string items satisfy two registered native wool batches; preview does not consume the original");
+        var slime=com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,new ItemStack(Items.SLIME_BALL,18));
+        helper.assertTrue(slime.is(Items.SLIME_BLOCK)&&slime.getCount()==2,"Actual slime recipe uses all eighteen original inputs");
+        helper.assertTrue(com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,new ItemStack(Items.STRING,7)).isEmpty(),
+                "A partial batch cannot silently destroy leftover stock");
+        raw.set(DataComponents.CUSTOM_NAME,Component.literal("Original marked materials"));
+        helper.assertTrue(com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,raw).isEmpty()&&raw.getCount()==8,
+                "An exact named input cannot silently lose its components");
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

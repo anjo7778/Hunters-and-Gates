@@ -17,11 +17,13 @@ import sys
 import xml.etree.ElementTree as ET
 
 from prepare_currency_test import validate_lock
+from prepare_food_test import validate_lock as validate_food_lock
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_DIR = Path("addon/src/gameTest/java/com/huntersandgates/test")
 LOCK = Path("addon/currency-test.lock.json")
+FOOD_LOCK = Path("addon/food-test.lock.json")
 RUNTIME_TEST = "optionalcurrencyprofileattestsactualbankauthority"
 COMMIT = re.compile(r"[0-9a-f]{40}")
 _JAVA_NON_CODE = re.compile(r'""".*?"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
@@ -128,9 +130,11 @@ def attribution(root: Path, source_sha: str | None) -> dict:
                    "addon/src/main/java/com/huntersandgates/city",
                    "addon/src/main/java/com/huntersandgates/society/life",
                    "addon/src/main/java/com/huntersandgates/society/mixin",
+                   "addon/src/main/java/com/huntersandgates/food/compat",
                    "addon/currency-config"):
         paths.update(path for path in (root / folder).rglob("*") if path.is_file())
-    for relative in (LOCK, Path("addon/build.gradle"), Path("tools/prepare_currency_test.py"), Path("tools/verify_currency_results.py")):
+    for relative in (LOCK, FOOD_LOCK, Path("addon/build.gradle"), Path("addon/dependencies.lock.json"),
+                     Path("tools/prepare_currency_test.py"), Path("tools/prepare_food_test.py"), Path("tools/verify_currency_results.py")):
         if (root / relative).is_file():
             paths.add(root / relative)
     hashes = {path.relative_to(root).as_posix(): digest(path.read_bytes()) for path in sorted(paths)}
@@ -225,6 +229,25 @@ def verify_legacy_runtime(runtime: dict, pin: dict, source: dict) -> dict:
                                             "builtInMirrorAccounts", "authorityPersisted", "configuration", "backend")}
 
 
+def verify_legacy_food_stack(runtime: dict, pins: list[dict]) -> dict:
+    require(runtime.get("food_runtime") is True,
+            "Preserved-wallet acceptance requires the actual full food runtime")
+    expected = {pin["modId"]: pin for pin in pins}
+    reported = runtime.get("food_mods")
+    require(type(reported) is dict and set(reported) == set(expected),
+            "Preserved-wallet acceptance requires exactly all nine pinned native food identities")
+    for mod_id, pin in sorted(expected.items()):
+        observed = reported[mod_id]
+        require(type(observed) is dict and observed.get("status") == "READY"
+                and observed.get("version") == pin["modVersion"]
+                and observed.get("filename") == pin["filename"]
+                and observed.get("sha256") == pin["sha256"]
+                and type(observed.get("size")) is int and observed["size"] == pin["size"],
+                "Actual loaded food artifact does not match its exact pin: " + mod_id)
+    return {mod_id: {key: reported[mod_id][key] for key in ("status", "version", "filename", "sha256", "size")}
+            for mod_id in sorted(expected)}
+
+
 def verify_native(root: Path, xml: Path, runtime_path: Path, source_sha: str | None = None, *, phase4: bool = False, legacy: bool = False) -> dict:
     root = root.resolve()
     require(not (phase4 and legacy), "Choose one explicit currency evidence profile")
@@ -265,15 +288,26 @@ def verify_native(root: Path, xml: Path, runtime_path: Path, source_sha: str | N
         coverage[path] = {"expected": len(methods), "passed": len(methods), "methods": methods}
     runtime, runtime_raw = read_json(runtime_path)
     observed = verify_legacy_runtime(runtime, pin, source) if legacy else verify_runtime(runtime, pin, source, phase4)
+    food_fixture = {}
+    if legacy:
+        food_lock, food_lock_raw = read_json(root / FOOD_LOCK)
+        try:
+            food_pins = validate_food_lock(food_lock)
+        except (ValueError, TypeError, KeyError, AttributeError) as failure:
+            raise CurrencyEvidenceError("Invalid full food fixture lock: " + str(failure)) from failure
+        observed["food_mods"] = verify_legacy_food_stack(runtime, food_pins)
+        observed["food_runtime"] = True
+        food_fixture = {"food_lock_file": FOOD_LOCK.as_posix(), "food_lock_sha256": digest(food_lock_raw),
+                        "food_mod_count": len(food_pins)}
     count = sum(len(methods) for methods in expected.values())
     return {"schema": 1, "status": "passed", "mode": "native-lightmanscurrency-preserved-legacy" if legacy else "native-lightmanscurrency-phase4" if phase4 else "native-lightmanscurrency", "source": source,
-            "phase4_integration": phase4, "legacy_authority_preserved": legacy,
-            "scope": ("Existing native wallet with Lightman installed" if legacy else "Current source-derived currency tests plus Phase 4 service integration" if phase4 else "Current source-derived currency bank tests; Phase 4 integration excluded") + "; rendered client and release approval are separate",
+            "phase4_integration": phase4, "legacy_authority_preserved": legacy, "legacy_full_food_stack": legacy,
+            "scope": ("Existing native wallet with exact Lightman and all nine food mods installed" if legacy else "Current source-derived currency tests plus Phase 4 service integration" if phase4 else "Current source-derived currency bank tests; Phase 4 integration excluded") + "; rendered client and release approval are separate",
             "expected": count, "passed": count, "total_native_cases": len(cases), "coverage": coverage,
             "fixture": {"lock_file": LOCK.as_posix(), "lock_sha256": digest(lock_raw),
                         "minecraft": lock["minecraft"], "neoforge": lock["neoforge"], "java": lock["java"],
                         "mod": {key: pin[key] for key in ("modId", "modVersion", "filename", "sha256", "size")},
-                        "integrationAllowed": False},
+                        "integrationAllowed": False, **food_fixture},
             "observations": observed,
             "reports": {"xml": {"file": xml.name, "sha256": digest(raw)},
                         "runtime": {"file": runtime_path.name, "sha256": digest(runtime_raw)}}}

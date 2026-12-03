@@ -30,6 +30,7 @@ class CurrencyEvidenceTests(unittest.TestCase):
         for path in (ROOT / currency.TEST_DIR).glob("Credits*GameTests.java"):
             shutil.copyfile(path, sources / path.name)
         shutil.copyfile(ROOT / currency.LOCK, self.root / currency.LOCK)
+        shutil.copyfile(ROOT / currency.FOOD_LOCK, self.root / currency.FOOD_LOCK)
         self.expected = currency.currency_methods(self.root)
         self.names = [name for methods in self.expected.values() for name in methods]
         self.xml = self.root / "native/gametest-results.xml"
@@ -46,6 +47,11 @@ class CurrencyEvidenceTests(unittest.TestCase):
                         "systemGoldBefore": 7319.25, "systemGoldAfter": 7319.25, "systemGoldUnchanged": True}
         self.write_xml()
         self.write_runtime()
+
+    def legacy_food_stack(self):
+        pins = json.loads((self.root / currency.FOOD_LOCK).read_text())["mods"]
+        return {pin["modId"]: {"status": "READY", "version": pin["modVersion"], "filename": pin["filename"],
+                              "sha256": pin["sha256"], "size": pin["size"]} for pin in pins}
 
     def write_xml(self, names=None):
         root = ET.Element("testsuite", failures="0", errors="0", skipped="0")
@@ -193,11 +199,15 @@ class CurrencyEvidenceTests(unittest.TestCase):
         holder.write_text('class LegacyCurrencyGameTests { @GameTest(template="empty") public static void unchangedLegacyWallet(GameTestHelper h) {} }')
         self.write_xml(["unchangedlegacywallet"])
         self.runtime.update(backend="legacy", configuration="preserve", authorityPersisted=True,
+                            food_runtime=True, food_mods=self.legacy_food_stack(),
                             nativeGoldBefore=1000.25, nativeGoldAfterDebit=963.25, nativeGoldAfterCredit=974.25,
                             spent=37, credited=11, publicBalance=974, nativeBankBefore=50, nativeBankAfter=50)
         self.write_runtime()
         result = currency.verify_native(self.root, self.xml, self.witness, SOURCE, legacy=True)
         self.assertTrue(result["legacy_authority_preserved"])
+        self.assertTrue(result["legacy_full_food_stack"])
+        self.assertEqual(9, result["fixture"]["food_mod_count"])
+        self.assertEqual(self.legacy_food_stack(), result["observations"]["food_mods"])
         self.assertEqual("native-lightmanscurrency-preserved-legacy", result["mode"])
         for key, wrong in (("nativeGoldAfterCredit", 974), ("nativeBankAfter", 51),
                            ("configuration", "builtin"), ("configuration", []), ("authorityPersisted", False),
@@ -210,6 +220,34 @@ class CurrencyEvidenceTests(unittest.TestCase):
         self.write_xml([])
         with self.assertRaises(currency.CurrencyEvidenceError):
             currency.verify_native(self.root, self.xml, self.witness, SOURCE, legacy=True)
+
+    def test_legacy_acceptance_rejects_missing_food_runtime_or_any_changed_native_food(self):
+        pins = json.loads((self.root / currency.FOOD_LOCK).read_text())["mods"]
+        runtime = {"food_runtime": True, "food_mods": self.legacy_food_stack()}
+        self.assertEqual(self.legacy_food_stack(), currency.verify_legacy_food_stack(runtime, pins))
+        for flag in (None, False, "true"):
+            changed = dict(runtime)
+            if flag is None:
+                del changed["food_runtime"]
+            else:
+                changed["food_runtime"] = flag
+            with self.subTest(flag=flag), self.assertRaises(currency.CurrencyEvidenceError):
+                currency.verify_legacy_food_stack(changed, pins)
+        for mods in (None, [], {}, {**self.legacy_food_stack(), "unreviewed": {}}):
+            changed = {"food_runtime": True, "food_mods": mods}
+            with self.subTest(mods=mods), self.assertRaises(currency.CurrencyEvidenceError):
+                currency.verify_legacy_food_stack(changed, pins)
+        for mod_id in self.legacy_food_stack():
+            missing = self.legacy_food_stack()
+            del missing[mod_id]
+            with self.subTest(missing=mod_id), self.assertRaises(currency.CurrencyEvidenceError):
+                currency.verify_legacy_food_stack({"food_runtime": True, "food_mods": missing}, pins)
+            for key, wrong in (("status", "ABSENT"), ("version", "wrong"), ("filename", "renamed.jar"),
+                               ("sha256", "0" * 64), ("size", True)):
+                changed = self.legacy_food_stack()
+                changed[mod_id][key] = wrong
+                with self.subTest(mod_id=mod_id, key=key), self.assertRaises(currency.CurrencyEvidenceError):
+                    currency.verify_legacy_food_stack({"food_runtime": True, "food_mods": changed}, pins)
 
     def test_cli_writes_reviewable_report_only_after_native_proof(self):
         output = self.root / "results/currency.json"

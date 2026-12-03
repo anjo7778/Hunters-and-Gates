@@ -130,13 +130,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Prepare the actual bank with all original Phase 4 dependencies
+      - name: Prepare the actual bank, all nine food mods and original Phase 4 dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Run unchanged Phase 4 native payments with the bank installed
+      - name: Run unchanged Phase 4 native payments with the bank and all nine food mods installed
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runGameTestServer --max-workers=2
-      - name: Require the original wallet, fractions, and independent bank to survive
-        run: python tools/verify_currency_results.py --legacy --root . --xml addon/build/gametest-legacy-currency-world/gametest-results.xml --runtime addon/build/gametest-legacy-currency-world/legacy-currency-runtime.json --source-sha "$GITHUB_SHA" --output test-results/currency/preserved-legacy.json
+        run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runGameTestServer --max-workers=2
+      - name: Require the original wallet, fractions and independent bank with the exact food stack
+        run: python tools/verify_currency_results.py --legacy --root . --xml addon/build/gametest-food-world/gametest-results.xml --runtime addon/build/gametest-food-world/legacy-currency-runtime.json --source-sha "$GITHUB_SHA" --output test-results/currency/preserved-legacy.json
       - name: Upload original-wallet compatibility evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -144,7 +144,7 @@ jobs:
           name: currency-preserved-legacy-${{ github.sha }}
           path: |
             test-results/currency/preserved-legacy.json
-            addon/build/gametest-legacy-currency-world/gametest-results.xml
-            addon/build/gametest-legacy-currency-world/legacy-currency-runtime.json
+            addon/build/gametest-food-world/gametest-results.xml
+            addon/build/gametest-food-world/legacy-currency-runtime.json
           if-no-files-found: warn
           retention-days: 14

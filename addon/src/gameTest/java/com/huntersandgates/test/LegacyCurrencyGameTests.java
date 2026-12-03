@@ -7,6 +7,7 @@ import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.currency.WorldCreditsSavedData;
 import com.huntersandgates.currency.WorldCurrencyConfig;
 import com.huntersandgates.currency.compat.LightmanCredits;
+import com.huntersandgates.food.compat.NativeFoodCatalog;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.civic.CivicService;
@@ -66,6 +67,8 @@ public final class LegacyCurrencyGameTests {
             report.addProperty("schema", 1);
             report.addProperty("source_commit", System.getProperty("huntersgates.sourceCommit", Optional.ofNullable(System.getenv("GITHUB_SHA")).orElse("local")));
             report.addProperty("currency_runtime", true);
+            report.addProperty("food_runtime", Boolean.getBoolean("huntersgates.foodRuntime"));
+            report.add("food_mods", foodArtifacts());
             report.addProperty("backend", "legacy");
             report.addProperty("configuration", WorldCurrencyConfig.BACKEND.get());
             report.addProperty("modId", LightmanCredits.MOD_ID);
@@ -131,6 +134,28 @@ public final class LegacyCurrencyGameTests {
             data.setDirty();
         }
         helper.succeed();
+    }
+
+    private static JsonObject foodArtifacts() throws Exception {
+        var mods = new JsonObject();
+        for (var entry : NativeFoodCatalog.installed().mods().entrySet()) {
+            var observed = new JsonObject();
+            observed.addProperty("status", entry.getValue().status().name());
+            observed.addProperty("version", entry.getValue().actualVersion());
+            if (ModList.get().isLoaded(entry.getKey())) {
+                var artifact = ModList.get().getModFileById(entry.getKey()).getFile().getFilePath();
+                var digest = MessageDigest.getInstance("SHA-256");
+                try (var stream = Files.newInputStream(artifact)) {
+                    byte[] buffer = new byte[64 * 1024]; int count;
+                    while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count);
+                }
+                observed.addProperty("filename", artifact.getFileName().toString());
+                observed.addProperty("sha256", HexFormat.of().formatHex(digest.digest()));
+                observed.addProperty("size", Files.size(artifact));
+            }
+            mods.add(entry.getKey(), observed);
+        }
+        return mods;
     }
 
     private static final class NativeBank {

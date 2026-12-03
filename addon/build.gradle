@@ -105,7 +105,7 @@ if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
 // Baseline Phase 4 tests retain their original native wallet. Focused tests
 // explicitly create disposable Credits worlds; no existing world is migrated.
 def currencyBackend = providers.gradleProperty('currencyBackend').getOrElse(
-        currencyTestsOnly ? 'lightmanscurrency' : foodTestsOnly || foodRuntime ? 'builtin' : 'preserve')
+        currencyTestsOnly ? 'lightmanscurrency' : foodTestsOnly ? 'builtin' : 'preserve')
 if (!(currencyBackend in ['preserve', 'legacy', 'builtin', 'lightmanscurrency']))
     throw new GradleException('Unknown currencyBackend test selection.')
 if (currencyBackend == 'lightmanscurrency' && !currencyRuntime)
@@ -563,7 +563,7 @@ def generateClientSlrArtPack = tasks.register('generateClientSlrArtPack', Exec) 
     dependsOn verifyPinnedDependencies
     workingDir rootProject.projectDir.parentFile
     inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
-            file('../pack.lock.json'), file('dependencies.lock.json')
+            file('../tools/packlib.py'), file('../pack.lock.json'), file('dependencies.lock.json')
     inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
     outputs.dir layout.buildDirectory.dir('slr-art-fixture')
     commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
@@ -589,7 +589,8 @@ def generateClientCombatArtPacks = tasks.register('generateClientCombatArtPacks'
     dependsOn verifyPinnedDependencies
     workingDir rootProject.projectDir.parentFile
     inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
-            file('../visuals/generate_combat_compat_packs.py'), file('../pack.lock.json'), file('dependencies.lock.json')
+            file('../visuals/generate_combat_compat_packs.py'), file('../tools/packlib.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
     inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
     outputs.dir layout.buildDirectory.dir('combat-art-fixture')
     commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),

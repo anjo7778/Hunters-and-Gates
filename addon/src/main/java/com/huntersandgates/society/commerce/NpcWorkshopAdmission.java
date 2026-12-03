@@ -44,7 +44,8 @@ public final class NpcWorkshopAdmission {
         return lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&lot.stockCountry==country
             &&!lot.uniqueAegis&&!lot.equipped&&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null
             &&lot.accessorySlot.isEmpty()&&lot.bidder==null&&!lot.regionalBid&&lot.freight==null
-            &&lot.workshopFor==null&&lot.refining==null&&lot.refiningFor==null;
+            &&lot.workshopFor==null&&lot.refining==null&&lot.refiningFor==null
+            &&!lot.dutyArmament&&lot.dungeonMaterialSource==null&&lot.pressShop.isEmpty();
     }
     private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
     private static boolean nearby(HunterEntity actor,BlockPos position){

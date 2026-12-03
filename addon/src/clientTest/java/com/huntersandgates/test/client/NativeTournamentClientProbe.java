@@ -218,8 +218,10 @@ public final class NativeTournamentClientProbe {
         player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
     }
 
-    /** A separate packet probe; bout outcomes are exercised by the native server suite. */
-    public static void beginClientLease(ServerPlayer player) {
+    /** A separate packet probe; bout outcomes are exercised by the native server suite.
+     * Equip the final neutral loadout before waiting for weapon passives to expire:
+     * otherwise the previous equipment can continually refresh those effects. */
+    public static void prepareClientLease(ServerPlayer player){
         require(equipment.isEmpty() && !TournamentSuppression.limited(player), "The UI walkthrough must finish before the isolated lease probe");
         uncappedMana = HunterMana.maximum(player);
         uncappedIntelligence = TemporaryStatBonusManager.effectiveIntelligence(player);
@@ -230,6 +232,18 @@ public final class NativeTournamentClientProbe {
         }
         player.setItemSlot(EquipmentSlot.MAINHAND,
                 new ItemStack(com.nexshey.huntersociety.registry.HunterSocietyItems.HUNTER_TABLET.get()));
+        evidence.put("lease_initial_effects",player.getActiveEffects().stream().map(effect->
+                String.valueOf(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()))
+                +":"+effect.getDuration()).toList());
+    }
+    public static boolean leaseEffectsSettled(ServerPlayer player){
+        String issue=TournamentSuppression.equipmentIssue(player,Rank.E);
+        evidence.put("lease_wait_issue",issue);
+        return issue.isEmpty();
+    }
+    public static void beginClientLease(ServerPlayer player) {
+        require(!equipment.isEmpty() && !TournamentSuppression.limited(player), "Neutral loadout must be prepared before issuing the isolated lease");
+        require(TournamentSuppression.equipmentIssue(player,Rank.E).isEmpty(),"Native admission requirements are not settled");
         var movement = player.getAttribute(Attributes.MOVEMENT_SPEED);
         require(movement.getModifier(LEASE_MOVEMENT) == null, "The isolated movement fixture must not replace another modifier");
         movement.addTransientModifier(new AttributeModifier(LEASE_MOVEMENT, .5, AttributeModifier.Operation.ADD_VALUE));

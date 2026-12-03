@@ -12,7 +12,8 @@
     "TournamentTargetMixin",
     "TournamentSkillDispatchMixin",
     "TournamentSkillRegistryMixin",
-    "CityFireObservationMixin"
+    "CityFireObservationMixin",
+    "NativeActionCastMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -251,11 +251,14 @@ public final class CityLifeService {
         if (person.trip == null && person.location.equals(person.workplace) && !person.workplace.isEmpty()
                 && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING && person.recoveryUntil < 0) {
             person.routine = Routine.WORKING;
-            if(state.payWork(person.id, cycle)&&InfrastructureServer.isReady(server.overworld(),person.workplace)){
-                var property=state.property(person.workplace);
-                if(property!=null&&(!"WORKSHOP".equals(property.kind())
-                        ||com.huntersandgates.society.commerce.WorkshopScheduler.mayTransferCityWorkshop(server,person.workplace)))
-                    state.tryAcquireBusiness(person.id,person.workplace);
+            if(state.payWork(person.id, cycle)){
+                com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,person.id,cycle);
+                if(InfrastructureServer.isReady(server.overworld(),person.workplace)){
+                    var property=state.property(person.workplace);
+                    if(property!=null&&(!"WORKSHOP".equals(property.kind())
+                            ||com.huntersandgates.society.commerce.WorkshopScheduler.mayTransferCityWorkshop(server,person.workplace)))
+                        state.tryAcquireBusiness(person.id,person.workplace);
+                }
             }
         }
         if(person.trip==null&&person.routine==Routine.SHOPPING){
@@ -446,13 +449,15 @@ public final class CityLifeService {
         case DOCTOR, NURSE, RESEARCHER -> VillagerProfession.CLERIC;
         case TEACHER, STUDENT, INSTRUCTOR -> VillagerProfession.LIBRARIAN;
         case ENGINEER -> VillagerProfession.TOOLSMITH; case COOK -> VillagerProfession.BUTCHER;
-        case POLICE, FIREFIGHTER -> VillagerProfession.ARMORER; default -> VillagerProfession.NONE;
+        case POLICE, FIREFIGHTER, SOLDIER -> VillagerProfession.ARMORER; case RESOURCE_CLERK -> VillagerProfession.TOOLSMITH; default -> VillagerProfession.NONE;
     }; }
     static void discardView(MinecraftServer server, Civilian person) {
         Entity view = server.overworld().getEntity(person.id);
         if (view != null && view.getPersistentData().getBoolean(CIVILIAN_TAG)) {
             if (view instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) person.health = Math.clamp((int)Math.ceil(living.getHealth()),1,20);
-            person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ()); view.discard();
+            person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ());
+            com.huntersandgates.society.commerce.DutyArmamentService.release(view);
+            view.discard();
         }
         Set<UUID> ids = MATERIALIZED.get(server); if (ids != null&&!knownView(server.overworld(),person.id)) ids.remove(person.id);
     }
@@ -742,9 +747,13 @@ public final class CityLifeService {
                                 :incident.kind==IncidentKind.ROAD_ACCIDENT?Set.of("POLICE"):Set.of("POLICE","FIRE_STATION"),"");
                 if (incident.shelter.isEmpty()||incident.hospital.isEmpty()||incident.responder.isEmpty()) continue;
                 state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>=16
-                        &&Set.of(Job.DOCTOR,Job.NURSE,Job.POLICE,Job.FIREFIGHTER).contains(c.job)&&c.routine!=Routine.RESPONDING)
+                        &&(Set.of(Job.DOCTOR,Job.NURSE,Job.POLICE,Job.FIREFIGHTER).contains(c.job)
+                                ||c.job==Job.SOLDIER&&(incident.kind==IncidentKind.GATE_BREAK||incident.kind==IncidentKind.ESCAPED_MONSTER))
+                        &&c.routine!=Routine.RESPONDING)
                         .sorted(Comparator.comparingInt(c->incident.kind==IncidentKind.FIRE&&c.job==Job.FIREFIGHTER
-                                ||incident.kind==IncidentKind.ROAD_ACCIDENT&&c.job==Job.POLICE?0:1))
+                                ||incident.kind==IncidentKind.ROAD_ACCIDENT&&c.job==Job.POLICE
+                                ||(incident.kind==IncidentKind.GATE_BREAK||incident.kind==IncidentKind.ESCAPED_MONSTER)
+                                  &&(c.job==Job.POLICE||c.job==Job.SOLDIER)?0:1))
                         .limit(8).forEach(c->incident.workers.add(c.id));
                 state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>0&&!incident.workers.contains(c.id))
                         .limit(64).forEach(c->incident.affected.add(c.id));

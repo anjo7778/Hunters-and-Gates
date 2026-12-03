@@ -44,6 +44,22 @@ def currencyHash = providers.gradleProperty('currencyCandidateSha256').getOrElse
 if(currencyCandidate && (withoutSociety || !(currencyHash ==~ /[0-9a-f]{64}/))) {
     throw new GradleException('An isolated currency trial requires Hunter Society and its verified candidate SHA-256.')
 }
+// An explicitly supplied, independently hash-checked optional candidate.
+// This is not a pack dependency pin, download, or automatically enabled mod.
+def taczCandidatePath = providers.gradleProperty('taczRuntimeJar').getOrNull()
+def taczCandidateHash = providers.gradleProperty('taczRuntimeSha256').getOrNull()
+if ((taczCandidatePath == null) != (taczCandidateHash == null)) {
+    throw new GradleException('Supply both taczRuntimeJar and taczRuntimeSha256 for the isolated TaCZ trial.')
+}
+def taczCandidate = taczCandidatePath == null ? null : file(taczCandidatePath)
+if (taczCandidate != null && (taczCandidate.name != 'tacz-neoforge-1.21.1-1.2.0-hotfix.jar' ||
+        !(taczCandidateHash ==~ /[0-9a-fA-F]{64}/))) {
+    throw new GradleException('TaCZ trial requires the selected 1.21.1-1.2.0-hotfix candidate and a SHA-256 digest.')
+}
+if (currencyCandidate && taczCandidate != null) throw new GradleException('Keep the two optional runtime trials isolated.')
+def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
+        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
+        (withoutSociety ? 'gametest-without-society' : 'gametest-world')
 // Test holders are discovered from compiled mod output, not from Gradle's source
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
@@ -51,7 +67,7 @@ if(currencyCandidate && (withoutSociety || !(currencyHash ==~ /[0-9a-f]{64}/))) 
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (currencyCandidate ? '-currency-candidate' : '')
+        (withoutSociety ? '-no-society' : '-society') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -69,7 +85,8 @@ def hunterSociety = allMods.find { it.projectID == 1686831 }
 def slrDungeons = allMods.find { it.projectID == 1679201 }
 def transportMods = allMods.findAll { it.runtimeGroup == 'transport' }
 def lostCities = allMods.find { it.projectID == 269024 }
-if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == null || lostCities == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
+def parCool = allMods.find { it.projectID == 482378 }
+if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == null || lostCities == null || parCool == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
     throw new GradleException('The addon and pack.lock.json must target the same Minecraft, NeoForge and SLR versions.')
 }
 
@@ -155,7 +172,8 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
-            gameDirectory = layout.buildDirectory.dir(currencyCandidate ? 'gametest-currency-candidate' : withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
+            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         }
         clientSmoke {
             client()
@@ -253,10 +271,12 @@ dependencies {
     compileOnly files(".runtime-libs/${hunterSociety.filename}")
     compileOnly files(".runtime-libs/${slrDungeons.filename}")
     compileOnly files(".runtime-libs/${lostCities.filename}")
+    compileOnly files(".runtime-libs/${parCool.filename}")
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     transportMods.each { mod -> compileOnly files(".runtime-libs/${mod.filename}") }
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
     if(currencyCandidate) localRuntime files(currencyFile)
+    if (taczCandidate != null) gameTestRuntimeOnly files(taczCandidate)
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -272,7 +292,7 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
                     ||MessageDigest.getInstance('SHA-1').digest(currencyFile.bytes).encodeHex().toString()!='bb16d428902b6d83c5203e9cf50984ef4b9f769a')
                 throw new GradleException('Isolated LC candidate integrity mismatch.')
         }
-        (runtimeMods + [hunterSociety, slrDungeons, lostCities] + transportMods).unique { it.projectID }.each { mod ->
+        (runtimeMods + [hunterSociety, slrDungeons, lostCities, parCool] + transportMods).unique { it.projectID }.each { mod ->
             def artifact = file(".runtime-libs/${mod.filename}")
             if (!artifact.isFile()) {
                 throw new GradleException("Missing ${mod.filename}. Run python tools/fetch_addon_dependencies.py" +
@@ -291,11 +311,32 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     }
 }
 
+def verifyTaczCandidate = tasks.register('verifyTaczCandidate') {
+    group = 'verification'
+    description = 'Checks the explicitly selected optional TaCZ GameTest-only JAR.'
+    doLast {
+        if (taczCandidate == null) return
+        if (!taczCandidate.isFile()) throw new GradleException('Missing TaCZ trial JAR.')
+        def digest = MessageDigest.getInstance('SHA-256')
+        taczCandidate.withInputStream { stream ->
+            byte[] buffer = new byte[65536]
+            int count
+            while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+        }
+        if (!digest.digest().encodeHex().toString().equalsIgnoreCase(taczCandidateHash)) {
+            throw new GradleException('TaCZ trial JAR does not match the supplied SHA-256.')
+        }
+        // A correct filename/digest alone is not evidence that the candidate
+        // has the expected runtime ABI. The optional native-event fixture checks it.
+    }
+}
+
 def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
+    dependsOn verifyTaczCandidate
     doLast {
-        def directory = layout.buildDirectory.dir(currencyCandidate ? 'gametest-currency-candidate' : withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+        def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()

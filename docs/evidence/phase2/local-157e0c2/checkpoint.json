@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "kind": "verified-local-unit-and-native-checkpoint",
+  "source_commit": "157e0c2c566b0ee88dc69f3dda47adcf1ecad189",
+  "source_tree": "d463dea528490c71141900ca2d1d5970485f6f6e",
+  "development_version": "0.5.0-phase2-dev.2",
+  "active_managed_release": "0.5.0-alpha.5",
+  "runtime": {
+    "java": "21.0.13.1+2",
+    "gradle": "9.2.1",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "fullPackRuntime": true,
+    "active_processors": 2
+  },
+  "build": {
+    "status": "passed",
+    "client_test_compilation": "passed",
+    "java_tests": {
+      "status": "pass",
+      "tests": 344,
+      "failed": 0,
+      "skipped": 0
+    },
+    "log": {
+      "sha256": "3551d05aba62877936f9a47562cb48195d7f972266a112f558a44d8c0f4c36c4",
+      "bytes": 1403,
+      "committed": false
+    }
+  },
+  "python": {
+    "status": "passed",
+    "tests": 285,
+    "failures": 0,
+    "log": {
+      "sha256": "fc344c7865725ae08bdce6ec4b144a903458400bfdb6cad9e0c02a6d6aa7df97",
+      "bytes": 49151,
+      "committed": false
+    },
+    "focused_phase2_tests": 36,
+    "focused_log": {
+      "sha256": "b8757af6955a9e1126648f5ebbee601bd070b37f7917352c26647328bcfebb2c",
+      "bytes": 135,
+      "committed": false
+    }
+  },
+  "native_runs": {
+    "full": {
+      "process_exit_code": 0,
+      "process_exit_code_provenance": "directly observed exec process result",
+      "gradle_outcome": "BUILD SUCCESSFUL",
+      "gradle_duration": "1m 3s",
+      "observed_required_pass_count": 440,
+      "completion_lines": [
+        "[14:07:19] [Server thread/INFO] [minecraft/GameTestServer]: All 440 required tests passed :)",
+        "[14:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+        "[14:07:20] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down",
+        "BUILD SUCCESSFUL in 1m 3s"
+      ],
+      "test_report": {
+        "sha256": "089369978a4bcf9904f32981ebcd5aa68d0e62e0e176f233ec29c9c6ead17159",
+        "bytes": 48944,
+        "tests": 440,
+        "failed": 0,
+        "skipped": 0,
+        "suite_metadata": [
+          {
+            "time": "41.079",
+            "timestamp": "2026-12-02T19:06:37.878352966Z"
+          }
+        ],
+        "file": "full-gametest-results.xml"
+      },
+      "log": {
+        "sha256": "51f6b289f31887b53ed4c86e831dacd1eb3d4d3bc3c7fc726cc565c954557845",
+        "bytes": 287336,
+        "committed": false
+      }
+    },
+    "without_optional_society": {
+      "process_exit_code": null,
+      "process_exit_code_provenance": "Raw process exit metadata was not retained. Complete native XML and successful Gradle completion are independently retained.",
+      "gradle_outcome": "BUILD SUCCESSFUL",
+      "gradle_duration": "42s",
+      "observed_required_pass_count": 288,
+      "completion_lines": [
+        "[14:08:30] [Server thread/INFO] [minecraft/GameTestServer]: All 288 required tests passed :)",
+        "[14:08:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+        "[14:08:31] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down",
+        "BUILD SUCCESSFUL in 42s"
+      ],
+      "test_report": {
+        "sha256": "2c8ea5602b42b068099e2c2ce7df398e868771fb4323144ee702743fe97a6ea6",
+        "bytes": 30717,
+        "tests": 288,
+        "failed": 0,
+        "skipped": 0,
+        "suite_metadata": [
+          {
+            "time": "21.009",
+            "timestamp": "2026-12-02T19:08:09.074638435Z"
+          }
+        ],
+        "file": "without_optional_society-gametest-results.xml"
+      },
+      "log": {
+        "sha256": "aaffeca291c6896a12ff2a9e65f6694b81f9ec965891058ffd6a7bc299953d29",
+        "bytes": 102834,
+        "committed": false
+      }
+    }
+  },
+  "society_coverage": "pass",
+  "family_coverage": "pass",
+  "reports": {
+    "full-gametest-results.xml": {
+      "sha256": "089369978a4bcf9904f32981ebcd5aa68d0e62e0e176f233ec29c9c6ead17159",
+      "bytes": 48944
+    },
+    "without_optional_society-gametest-results.xml": {
+      "sha256": "2c8ea5602b42b068099e2c2ce7df398e868771fb4323144ee702743fe97a6ea6",
+      "bytes": 30717
+    },
+    "collected-result.json": {
+      "sha256": "7f2fa48f9056f4e88e8280a66bbc21054abe5253732031f62ad27eb729766263",
+      "bytes": 12088
+    },
+    "full-family-evidence.json": {
+      "sha256": "2fb04123d75e13e32e3ebb42d4357a222cccc05aeccb62154197f553fcb7fea7",
+      "bytes": 18200
+    },
+    "without_optional_society-family-evidence.json": {
+      "sha256": "6a5bfa6a0660f9e7f6640023c6f1aef5aaa4089e9491d018792c84b6d9db7e99",
+      "bytes": 18292
+    },
+    "population-benchmark.json": {
+      "sha256": "ef9aa8d4d1728f438f4a8e3607d51d8b9f081fb4dd1894af433eb952060529cd",
+      "bytes": 1401
+    }
+  },
+  "new_native_controls_rendered": false,
+  "new_render_budget_rendered": false,
+  "private_profile_rendered": false,
+  "physical_input_acceptance": false,
+  "current_city_rendered": false,
+  "scope": "Actual local unit, Python and headless native server gates only. The compiled controls and rendering probes still require native framebuffer execution. Earlier combined client evidence is retained separately at e144dcb. No merge, release publication or pack activation.",
+  "hosted_dispatch_history": [
+    {
+      "observed_at_utc": "2026-12-02T19:08:26Z",
+      "check_suites": 0,
+      "check_runs": 0,
+      "workflow_runs": 0,
+      "status": "not_created_or_delayed",
+      "official_incident": "https://www.githubstatus.com/incidents/121bhnw0ptrb",
+      "individual_cause_confirmed": false
+    }
+  ],
+  "hosted_current_source": {
+    "observed_at_utc": "2026-12-02T19:12:39Z",
+    "status": "queued",
+    "source_commit": "157e0c2c566b0ee88dc69f3dda47adcf1ecad189",
+    "push_powers_run": 46948313681,
+    "push_client_job": 143702541932,
+    "pr_powers_run": 46948497906,
+    "pr_client_job": 143703181765,
+    "compatibility_run": 46948497077
+  }
+}

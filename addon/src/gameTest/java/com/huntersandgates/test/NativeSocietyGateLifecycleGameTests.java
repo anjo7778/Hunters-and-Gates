@@ -454,6 +454,8 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 .filter(value -> !previousInstances.contains(value.id())).map(DungeonInstanceSavedData.Instance::id)
                                 .toList().equals(List.of(instanceId)),
                         "The real gate entry creates exactly one native instance");
+                helper.assertTrue(com.huntersandgates.immersion.NativeDungeonMaterialWork.guildForInstance(dungeon,instanceId)==null,
+                        "A real player-participating native dungeon cannot grant autonomous guild material collection");
                 for (var encounter : instance.encounters()) {
                     for (var marker : encounter.markers()) force(marker.position());
                     encounter.triggerBounds().ifPresent(bounds -> force(center(bounds)));

@@ -2,7 +2,7 @@ package com.huntersandgates.power;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.entity.PowerConstructEntity;
-import com.huntersandgates.integration.EpicFightGuardBridge;
+import com.huntersandgates.integration.NativeActionCastGate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,8 +49,10 @@ public final class PowerAbilities {
                 noEffect(context, "This ability requires your assigned awakened power family.");
                 return;
             }
-            if (EpicFightGuardBridge.isActionLocked(context.player())) {
-                noEffect(context, "Finish your current combat action before casting.");
+            String actionLock=NativeActionCastGate.reason(context.player());
+            if (actionLock!=null) {
+                // Defensive fallback for callers invoking an executor outside the registry.
+                noEffect(context, actionLock);
                 return;
             }
             if (definition.id().equals("bone_barrage") || definition.id().equals("gaster_blaster") || definition.id().equals("spirit_arsenal")) {

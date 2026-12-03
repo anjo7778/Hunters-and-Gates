@@ -18,7 +18,9 @@ public enum FacilityKind {
     PARKING("Parking",32,32,0), SERVICE_AREA("Roadside service area",32,32,1),
     AUCTION_HOUSE("Auction house",32,32,2), INSURANCE("Insurance office",16,32,2),
     NEWSROOM("Newsroom",16,32,2), ARENA("Tournament arena",64,64,2),
-    CONTAINMENT("Gate response center",32,32,2), FREIGHT_TERMINAL("Freight terminal",48,32,1);
+    CONTAINMENT("Gate response center",32,32,2), FREIGHT_TERMINAL("Freight terminal",48,32,1),
+    // Append kinds; previous serialized enum names and ordering remain stable.
+    MILITARY_BASE("Military base",32,32,2), RESOURCE_DEPOT("Gate resource depot",32,32,1);
 
     private final String label;
     private final int width, depth, floors;
@@ -33,4 +35,5 @@ public enum FacilityKind {
     public boolean training(){return this==TRAINING_CENTER||this==ACADEMY||this==ARENA||this==LABORATORY;}
     public boolean transit(){return this==BUS_STOP||this==BUS_TERMINAL||this==RAIL_STATION||this==RAIL_DEPOT||this==METRO_STATION||this==AIRPORT||this==PORT;}
     public boolean outdoor(){return floors==0;}
+    public boolean immersionAnnex(){return this==MILITARY_BASE||this==RESOURCE_DEPOT;}
 }

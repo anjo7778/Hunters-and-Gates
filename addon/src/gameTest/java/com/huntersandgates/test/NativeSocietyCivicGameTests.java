@@ -76,6 +76,170 @@ public final class NativeSocietyCivicGameTests {
         helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void wardrobeUsesActualPublicCareerWithoutChangingEquipment(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper)){
+            var worker=f.hunter("Wardrobe worker",10,false);
+            var body=f.body(worker,1,1);
+            var none=com.huntersandgates.immersion.WardrobeLook.NONE;
+            helper.assertTrue(com.huntersandgates.immersion.NativeWardrobeProjection.look(body).equals(none),
+                    "An independent ordinary Hunter has no invented uniform");
+            helper.assertTrue(LifeService.changeCareer(f.server,worker.hunterId,LifeState.Career.POLICE_OFFICER),
+                    "Use the existing career owner");
+            body.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
+            var original=body.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).copy();
+            var look=com.huntersandgates.immersion.NativeWardrobeProjection.look(body);
+            helper.assertTrue(look.role()==com.huntersandgates.immersion.WardrobeLook.Role.POLICE,
+                    "Recorded available officer projects a public wardrobe");
+            helper.assertTrue(net.minecraft.world.item.ItemStack.matches(original,
+                    body.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST)),
+                    "Wardrobe projection does not modify actual owned armor");
+            f.state.conceal(worker.hunterId,true);
+            helper.assertTrue(com.huntersandgates.immersion.NativeWardrobeProjection.look(body).equals(none),
+                    "Concealment removes role presentation");
+            f.state.conceal(worker.hunterId,false);
+            worker.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.RAIDING;
+            helper.assertTrue(com.huntersandgates.immersion.NativeWardrobeProjection.look(body).equals(none),
+                    "Committed operations keep native combat appearance");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void resourceCareersProjectOnlyTheirActualService(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var worker = f.hunter("Resource worker",10,false);
+            var services = SocietyServices.state(f.server);
+            var roles = List.of(LifeState.Career.GATE_MINER,LifeState.Career.MATERIAL_COLLECTOR,LifeState.Career.PORTER);
+            var expected = List.of(com.huntersandgates.immersion.ProfessionDutyService.Duty.GATE_RESOURCES,
+                    com.huntersandgates.immersion.ProfessionDutyService.Duty.GATE_RESOURCES,
+                    com.huntersandgates.immersion.ProfessionDutyService.Duty.PORTER);
+            for (int i=0;i<roles.size();i++) {
+                helper.assertTrue(LifeService.changeCareer(f.server,worker.hunterId,roles.get(i)),"Current role updates on original identity");
+                helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,worker.hunterId)==expected.get(i),
+                        "Only the recorded career determines its public service");
+            }
+            f.state.conceal(worker.hunterId,true);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,worker.hunterId)
+                    ==com.huntersandgates.immersion.ProfessionDutyService.Duty.NONE,"Concealed work identity is not public");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void localPatrolEligibilityFollowsTheCurrentNativePublicCareer(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper)){
+            var officer=f.hunter("Patrol fixture",10,false);
+            var services=SocietyServices.state(f.server);
+            helper.assertTrue(!com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                    "An ordinary Hunter has no police duty");
+            for(var career:List.of(LifeState.Career.POLICE_OFFICER,LifeState.Career.SOLDIER)){
+                helper.assertTrue(LifeService.changeCareer(f.server,officer.hunterId,career),"Existing native identity changes career");
+                helper.assertTrue(com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                        "Eligible professional role can request local walking");
+            }
+            helper.assertTrue(LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.ASSOCIATION),
+                    "Association still needs a real duty assignment");
+            helper.assertTrue(!com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                    "Unassigned Association member is not a responder");
+            helper.assertTrue(f.state.assignStaff(0,CivicState.Department.EMERGENCY_RESPONSE,officer.hunterId),
+                    "Existing civic office owns the real assignment");
+            helper.assertTrue(com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                    "Assigned responder has local walking duty");
+            f.state.conceal(officer.hunterId,true);
+            helper.assertTrue(!com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                    "Concealed personnel do not acquire a public patrol");
+            helper.assertTrue(services.life().person(officer.hunterId).workDays()==0,
+                    "Eligibility and role changes do not fabricate completed work");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void securityAdvisoriesRequireTheExistingPublicProfession(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var officer = f.hunter("Local security officer", 10, false);
+            var services = SocietyServices.state(f.server);
+            var no = com.huntersandgates.immersion.ProfessionDutyService.Duty.NONE;
+            var yes = com.huntersandgates.immersion.ProfessionDutyService.Duty.SECURITY_ADVISORY;
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,officer.hunterId)==no,
+                    "An ordinary independent Hunter has no extra security authority");
+            for (var career : List.of(LifeState.Career.POLICE_OFFICER,LifeState.Career.SOLDIER,LifeState.Career.ASSOCIATION)) {
+                helper.assertTrue(LifeService.changeCareer(f.server,officer.hunterId,career),"Existing identity changes job");
+                if (career==LifeState.Career.ASSOCIATION)
+                    helper.assertTrue(f.state.assignStaff(0,CivicState.Department.EMERGENCY_RESPONSE,officer.hunterId),"Actual response office");
+                helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,officer.hunterId)==yes,
+                        "Publicly recorded eligible role can provide safety information");
+            }
+            f.state.removeStaff(officer.hunterId);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,officer.hunterId)==no,
+                    "Unassigned staff do not claim response authority");
+            LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.POLICE_OFFICER);
+            f.state.conceal(officer.hunterId,true);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,officer.hunterId)==no,
+                    "Concealed identity is not exposed as a public security worker");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void professionNewsUsesOnlyVerifiedLocalRecordsAndCurrentPublicIdentity(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var reporter = f.hunter("Local reporter", 10, false);
+            var subject = f.hunter("Public subject", 20, false);
+            var services = SocietyServices.state(f.server);
+            helper.assertTrue(LifeService.changeCareer(f.server, reporter.hunterId, LifeState.Career.REPORTER),
+                    "A real existing profile chooses reporting");
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services, reporter.hunterId)
+                    == com.huntersandgates.immersion.ProfessionDutyService.Duty.PUBLIC_NEWS, "Public reporter is eligible");
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.verifiedLocalHeadline(f.state,0,f.cycle)==null,
+                    "Empty history is not a news event");
+            f.state.publish(UUID.randomUUID(), CivicState.Topic.DISCOVERY, subject.hunterId, 0, f.cycle, "Unverified report", false);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.verifiedLocalHeadline(f.state,0,f.cycle)==null,
+                    "Unverified news is not relayed as fact");
+            f.state.publish(UUID.randomUUID(), CivicState.Topic.RESCUE, subject.hunterId, 0, f.cycle, "Public rescue", true);
+            String report = com.huntersandgates.immersion.ProfessionDutyService.verifiedLocalHeadline(f.state,0,f.cycle);
+            helper.assertTrue(report != null && report.contains("Public subject") && report.contains("rescue")
+                    && !report.contains(subject.hunterId.toString()), "Verified report is limited to public display fields");
+            f.state.conceal(subject.hunterId,true);
+            report = com.huntersandgates.immersion.ProfessionDutyService.verifiedLocalHeadline(f.state,0,f.cycle);
+            helper.assertTrue(report.contains("Anonymous Hunter") && !report.contains("Public subject"),
+                    "Current concealment redacts the identity");
+            f.state.conceal(reporter.hunterId,true);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,reporter.hunterId)
+                    == com.huntersandgates.immersion.ProfessionDutyService.Duty.NONE,
+                    "Concealed personnel do not expose an extra public service");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void physicalLicenseReadsCurrentRegistrationAndNeverGrantsRights(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper); var actor = TestHunters.awakened(helper);
+             var other = TestHunters.awakened(helper)) {
+            var player = actor.player;
+            helper.assertTrue(!com.huntersandgates.immersion.HunterLicenseService.issue(player).ok(),
+                    "An awakened but unregistered character cannot collect a card");
+            actor.state().ranking = net.solocraft.util.HunterEvaluationRules.rankName(1);
+            f.enrollPlayer(actor);
+            CivicService.registerPlayer(player);
+            var id = player.getUUID();
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseService.issue(player).ok(), "Active license issues a physical item");
+            var card = player.getInventory().items.stream()
+                    .filter(stack -> id.equals(com.huntersandgates.immersion.HunterLicenseCard.holder(stack)))
+                    .findFirst().orElseThrow();
+            helper.assertTrue(!com.huntersandgates.immersion.HunterLicenseService.issue(player).ok(), "Duplicate carried card is refused");
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseService.inspect(player, card).contains("Registered E"), "Card reads the current registered rank");
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseService.inspect(other.player, card).equals("This card is not issued to you."), "Another holder cannot use the card to inspect the owner");
+            f.state.observe(id,true,"HG_Test",0,"E",CivicState.LicenseStatus.SUSPENDED,f.cycle);
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseService.inspect(player, card).contains("SUSPENDED")
+                            && !com.huntersandgates.immersion.HunterLicenseService.issue(player).ok(),
+                    "A stored card neither overrides suspension nor grants a replacement");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void unawakenedRegistrationCannotCreateOrUpgradeANativeHunterLicense(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var actor=TestHunters.unawakened(helper)){
             CivicService.registerPlayer(actor.player);

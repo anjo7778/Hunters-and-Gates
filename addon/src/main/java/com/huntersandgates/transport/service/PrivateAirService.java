@@ -31,7 +31,7 @@ public final class PrivateAirService {
             return unavailable("Private departures open at completed airports with operating flights.");
         // Inspect only real registered public flights. Do not generate taxi
         // routes or accidentally reuse a prior exclusive reservation as stock.
-        var route=state.routes().stream().filter(TransportState::publicPassengerRoute)
+        var route=state.routes().stream().filter(TransportState::hasPublicPassengerIdentity)
                 .filter(r->r.mode()==Mode.FLIGHT&&r.origin().equals(origin)&&r.destination().equals(destination)&&state.available(r))
                 .sorted(Comparator.comparingLong(Route::fare).thenComparing(Route::id)).findFirst().orElse(null);
         if(route==null||!InfrastructureServer.isReady(level,destination)

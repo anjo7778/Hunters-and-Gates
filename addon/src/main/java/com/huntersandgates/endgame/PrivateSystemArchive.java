@@ -59,7 +59,9 @@ public final class PrivateSystemArchive {
         if(bosses<1||instance.effectiveLevel()<1)return false;
         var entry=new SystemArchiveLedger.Entry(id,instance.dungeonId().toString(),level.dimension().location().toString(),
             instance.effectiveLevel(),completed,bosses,player.getServer().overworld().getGameTime());
-        return ledger.append(player.getUUID(),entry);
+        boolean added=ledger.append(player.getUUID(),entry);
+        if(added)PrivateSystemObjectives.observeHiddenCompletion(player);
+        return added;
     }
     /** Native completion callback plus low-frequency fallback for a player still in the cleared room. */
     public static void afterNativeDeath(net.minecraft.world.entity.LivingEntity mob){
@@ -71,12 +73,15 @@ public final class PrivateSystemArchive {
                 .limit(64).toList())observe(player);
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
-        if(event.getEntity() instanceof ServerPlayer player&&Math.floorMod((long)player.tickCount+player.getId(),20)==0)
+        if(event.getEntity() instanceof ServerPlayer player&&Math.floorMod((long)player.tickCount+player.getId(),20)==0){
             observe(player);
+            PrivateSystemObjectives.observeHiddenCompletion(player);
+        }
     }
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
         event.getDispatcher().register(Commands.literal("huntersystem")
             .then(Commands.literal("vault").executes(c->PrivateSystemVault.open(c.getSource().getPlayerOrException())?1:0))
+            .then(PrivateSystemObjectives.commands())
             .then(Commands.literal("archive")
                 .executes(c->show(c.getSource().getPlayerOrException(),1))
                 .then(Commands.argument("page",IntegerArgumentType.integer(1,SystemArchiveLedger.MAX_PER_PLAYER/PAGE_SIZE))

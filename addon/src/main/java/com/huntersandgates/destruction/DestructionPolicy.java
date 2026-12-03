@@ -13,7 +13,7 @@ public record DestructionPolicy(Mode mode, boolean players, boolean npcs, boolea
 
     public DestructionPolicy {
         Objects.requireNonNull(mode, "mode");
-        if (perTickMutations < 1 || perTickMutations > MAX_MUTATIONS
+        if (perTickMutations < 2 || perTickMutations > MAX_MUTATIONS
                 || perTickInspections < perTickMutations || perTickInspections > MAX_INSPECTIONS
                 || repairDelayTicks < 0 || repairDelayTicks > MAX_REPAIR_DELAY)
             throw new IllegalArgumentException("Invalid destruction work limits");

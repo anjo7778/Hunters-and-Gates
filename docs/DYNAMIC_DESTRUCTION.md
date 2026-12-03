@@ -209,6 +209,16 @@ money. The saved journal records payment identities once, tracks spending and
 retains unresolved amounts. Sponsorship is not a lump-sum charge for the whole
 incident.
 
+Before a public debit, the checkpoint reserves the exact originating country,
+workshop, quote and incident against the repair job. An unmatched public credit
+cannot replace or discard that origin. After reload, a refund can draw only
+from that same workshop back to that same country fund. A changed quote age or
+property version does not invalidate a legitimate reversal, but missing native
+accounts, insufficient cash or an unsafe block result keep the credit pending.
+There is no fallback workshop or synthetic reimbursement. Schema 2 adds these
+bounded origin records; an older checkpoint with unmatched public credit and
+no recoverable origin is preserved read-only.
+
 These checks cover ordinary in-process settlement and saved-state
 reconciliation. They do not provide a crash-atomic transaction across
 Minecraft's independent player, chunk and saved-data files.

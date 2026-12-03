@@ -155,6 +155,31 @@ public final class DestructionFunding {
         } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) { return denied("city_funding_unavailable"); }
     }
 
+    /**
+     * Return only the saved originating workshop's money to its saved country fund.
+     * Old quote age, property version and workshop readiness govern the original debit,
+     * not reversal of an already recorded transfer. Missing accounts retain the debt.
+     */
+    public static boolean refundPublic(ServerLevel level, PublicQuote origin, long amount) {
+        if(origin==null||amount<1||amount>origin.fee()
+                ||!DestructionCityBridge.loaded(level,BlockPos.of(origin.position()))
+                ||!level.dimension().location().toString().equals(origin.dimension()))return false;
+        var api=DestructionCityBridge.access();if(api==null)return false;
+        try {
+            Object state=api.state.invoke(null,level.getServer());
+            if(state==null)return false;
+            Object business=api.business.invoke(state,origin.workshopId());
+            if(business==null
+                    ||!origin.workshopId().equals(DestructionCityBridge.string(DestructionCityBridge.call(business,"facility")))
+                    ||DestructionCityBridge.number(DestructionCityBridge.call(business,"country")).intValue()!=origin.country())return false;
+            Object rawFunds=api.publicFunds.get(state);
+            if(!(rawFunds instanceof Map<?,?> raw)||!(raw.get(origin.country()) instanceof Long))return false;
+            @SuppressWarnings("unchecked") Map<Integer,Long> funds=(Map<Integer,Long>)raw;
+            api.dirty.invoke(null,level.getServer());
+            return new PublicAccount(api,state,business,funds,origin.country()).transfer(-amount);
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return false;}
+    }
+
     private static String workshop(ServerLevel level, DestructionCityBridge.CityAccess api, Object state,
                                    int country, int city) throws ReflectiveOperationException {
         var cache = WORKSHOPS.get(level.getServer());

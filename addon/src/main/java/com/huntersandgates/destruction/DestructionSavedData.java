@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -17,6 +18,8 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** Damage, incident provenance, exclusions and local collapse cursors share one checkpoint. */
 public final class DestructionSavedData extends SavedData {
     public static final String NAME="huntersgates_destruction";
+    public static final int SCHEMA=2;
+    private static final UUID PUBLIC_FUNDER=new UUID(0,0);
     public static final int MAX_ZONES=128,MAX_SECTIONS=64,MAX_SECTION_BLOCKS=4096;
     public record Zone(UUID id,String dimension,int x,int z,int radius) {
         public Zone {
@@ -70,6 +73,7 @@ public final class DestructionSavedData extends SavedData {
     private final Map<UUID,Zone> zones=new LinkedHashMap<>();
     private final Map<UUID,Section> sections=new LinkedHashMap<>();
     private final Set<UUID> gateIncidents=new LinkedHashSet<>();
+    private final Map<UUID,DestructionFunding.PublicQuote> publicRefundOrigins=new LinkedHashMap<>();
     public DestructionSavedData(long seed){this(seed,new DestructionLedger(DestructionPolicy.defaults()),null);setDirty();}
     private DestructionSavedData(long seed,DestructionLedger ledger,CompoundTag quarantine){this.seed=seed;this.ledger=ledger;this.quarantine=quarantine;}
     public static DestructionSavedData unreadable(){return new DestructionSavedData(0,null,null);}
@@ -84,8 +88,29 @@ public final class DestructionSavedData extends SavedData {
         if(gateIncidents.size()>=DestructionLedger.MAX_ENTRIES)return false;
         gateIncidents.add(incident);setDirty();return true;
     }
+    /** Reserve one actual workshop/country origin before its native debit. */
+    public boolean putPublicRefundOrigin(UUID jobId,DestructionFunding.PublicQuote quote) {
+        if(ledger==null||jobId==null||quote==null)return false;
+        var job=ledger.job(jobId).orElse(null);
+        if(job==null||job.closed()||!PUBLIC_FUNDER.equals(job.funder())
+                ||!job.incident().equals(quote.journalId())||job.available()!=0
+                ||!publicRefundOrigins.containsKey(jobId)&&publicRefundOrigins.size()>=DestructionLedger.MAX_JOBS)return false;
+        if(ledger.activeEntry(new DestructionLedger.Key(quote.dimension(),quote.position()))
+                .filter(entry->entry.status()==DestructionLedger.Status.DAMAGED&&entry.incident().equals(job.incident())).isEmpty())return false;
+        publicRefundOrigins.put(jobId,quote);setDirty();return true;
+    }
+    public Optional<DestructionFunding.PublicQuote> publicRefundOrigin(UUID jobId) {
+        return Optional.ofNullable(publicRefundOrigins.get(jobId));
+    }
+    /** Never discard the origin of native money that has not been spent or returned. */
+    public boolean clearPublicRefundOrigin(UUID jobId) {
+        if(ledger==null||jobId==null||ledger.job(jobId).filter(job->job.available()==0).isEmpty()
+                ||publicRefundOrigins.remove(jobId)==null)return false;
+        setDirty();return true;
+    }
     public boolean acknowledge(UUID incident) {
         if(ledger==null||!ledger.acknowledgeIncident(incident))return false;
+        publicRefundOrigins.entrySet().removeIf(entry->entry.getValue().journalId().equals(incident));
         gateIncidents.remove(incident);setDirty();return true;
     }
     public boolean protect(Zone zone) {
@@ -103,7 +128,7 @@ public final class DestructionSavedData extends SavedData {
     }
     public static DestructionSavedData load(CompoundTag tag,HolderLookup.Provider registries) {
         try {
-            if(!tag.contains("schema",Tag.TAG_INT)||tag.getInt("schema")!=1||!tag.contains("seed",Tag.TAG_LONG)
+            if(!tag.contains("schema",Tag.TAG_INT)||(tag.getInt("schema")!=1&&tag.getInt("schema")!=SCHEMA)||!tag.contains("seed",Tag.TAG_LONG)
                     ||!tag.contains("ledger",Tag.TAG_BYTE_ARRAY)||!tag.contains("zones",Tag.TAG_LIST)
                     ||!tag.contains("sections",Tag.TAG_LIST)||!tag.contains("gate_incidents",Tag.TAG_LIST))
                 throw new IllegalArgumentException("Unknown destruction schema");
@@ -133,6 +158,30 @@ public final class DestructionSavedData extends SavedData {
                 }else if(section.cursor!=0||section.cancelled)throw new IllegalArgumentException("Untriggered collapse state");
                 if(!result.register(section))throw new IllegalArgumentException("Duplicate or overlapping section");
             }
+            if(tag.getInt("schema")==SCHEMA&&!tag.contains("public_refunds",Tag.TAG_LIST))
+                throw new IllegalArgumentException("Missing public refund origins");
+            if(tag.contains("public_refunds"))for(Tag value:compounds(tag,"public_refunds",DestructionLedger.MAX_JOBS)) {
+                CompoundTag t=(CompoundTag)value;
+                if(!t.contains("dimension",Tag.TAG_STRING)||!t.contains("position",Tag.TAG_LONG)
+                        ||!t.contains("facility",Tag.TAG_STRING)||!t.contains("workshop",Tag.TAG_STRING)
+                        ||!t.contains("country",Tag.TAG_INT)||!t.contains("property_version",Tag.TAG_LONG)
+                        ||!t.contains("fee",Tag.TAG_LONG)||!t.contains("quoted_tick",Tag.TAG_LONG))
+                    throw new IllegalArgumentException("Incomplete public refund origin");
+                UUID jobId=t.getUUID("job");
+                var quote=new DestructionFunding.PublicQuote(t.getUUID("incident"),t.getString("dimension"),
+                        t.getLong("position"),t.getString("facility"),t.getString("workshop"),t.getInt("country"),
+                        t.getLong("property_version"),t.getLong("fee"),t.getLong("quoted_tick"));
+                var job=result.ledger.job(jobId).orElseThrow(()->new IllegalArgumentException("Unknown public repair job"));
+                if(!quote.dimension().matches("[a-z0-9_.-]+:[a-z0-9_./-]+")
+                        ||!DestructionGeometry.valid(net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(quote.position())))
+                        ||!PUBLIC_FUNDER.equals(job.funder())||!job.incident().equals(quote.journalId())
+                        ||job.available()>quote.fee()||result.publicRefundOrigins.putIfAbsent(jobId,quote)!=null)
+                    throw new IllegalArgumentException("Invalid or duplicate public refund origin");
+            }
+            // Schema 1 is safe to migrate only when no unresolved public debit needs a missing origin.
+            for(var job:result.ledger.jobs())if(PUBLIC_FUNDER.equals(job.funder())&&job.available()>0
+                    &&!result.publicRefundOrigins.containsKey(job.id()))
+                throw new IllegalArgumentException("Unresolved public repair has no refund origin");
             result.setDirty(false);return result;
         }catch(RuntimeException invalid) {
             LogUtils.getLogger().error("Hunters & Gates preserved invalid destruction data: {}",invalid.getMessage());
@@ -147,7 +196,7 @@ public final class DestructionSavedData extends SavedData {
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries) {
         if(quarantine!=null)return quarantine.copy();
         if(ledger==null)throw new IllegalStateException("Cannot overwrite unreadable destruction data");
-        tag.putInt("schema",1);tag.putLong("seed",seed);tag.putByteArray("ledger",ledger.encode());
+        tag.putInt("schema",SCHEMA);tag.putLong("seed",seed);tag.putByteArray("ledger",ledger.encode());
         var origins=new ListTag();
         for(UUID incident:gateIncidents.stream().sorted().toList()){var t=new CompoundTag();t.putUUID("id",incident);origins.add(t);}
         tag.put("gate_incidents",origins);var zoneTags=new ListTag();
@@ -165,6 +214,16 @@ public final class DestructionSavedData extends SavedData {
             if(section.triggered){t.putUUID("incident",section.incident);t.putUUID("actor",section.actor);t.putString("source",section.source.name());}
             sectionTags.add(t);
         }
-        tag.put("sections",sectionTags);return tag;
+        tag.put("sections",sectionTags);
+        var publicOrigins=new ListTag();
+        for(var entry:publicRefundOrigins.entrySet()) {
+            var quote=entry.getValue();var t=new CompoundTag();t.putUUID("job",entry.getKey());
+            t.putUUID("incident",quote.journalId());t.putString("dimension",quote.dimension());t.putLong("position",quote.position());
+            t.putString("facility",quote.facilityId());t.putString("workshop",quote.workshopId());t.putInt("country",quote.country());
+            t.putLong("property_version",quote.propertyVersion());t.putLong("fee",quote.fee());t.putLong("quoted_tick",quote.quotedTick());
+            publicOrigins.add(t);
+        }
+        tag.put("public_refunds",publicOrigins);
+        return tag;
     }
 }

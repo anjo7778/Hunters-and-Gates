@@ -13,9 +13,12 @@ ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
                   PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png",
                   *(PREFIX + "assets/huntersgates/font/" + name + ".json" for name in ("inter", "rajdhani", "orbitron"))}
+PHONE_SOURCE = "Hunters & Gates original smartphone resources"
+PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
+               PREFIX + "assets/huntersgates/models/item/smartphone.json"}
 FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
               for family in ("Inter", "Rajdhani", "Orbitron")}
-NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt",
+NOTICES = {PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt",
            "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"}
 
 
@@ -34,10 +37,11 @@ def verify(root=ROOT, jar=None):
                 or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl", ".ttf"} or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
-        original = item.get("source") == ORIGINAL_SOURCE
+        original = item.get("source") in {ORIGINAL_SOURCE, PHONE_SOURCE}
+        allowed_original = PHONE_PATHS if item.get("source") == PHONE_SOURCE else ORIGINAL_PATHS
         font_source = item.get("source") in FONT_PATHS
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
-                or (original and (path not in ORIGINAL_PATHS or item.get("license") != "PROJECT-ORIGINAL"))
+                or (original and (path not in allowed_original or item.get("license") != "PROJECT-ORIGINAL"))
                 or (font_source and (item.get("license") != "OFL-1.1" or path != FONT_PATHS[item["source"]]))
                 or (not original and not font_source and item.get("license") not in {"MIT", "CC0-1.0"})
                 or (parts.suffix.lower() == ".ttf" and not font_source)):

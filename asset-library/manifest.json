@@ -726,6 +726,32 @@
       "sha256": "1906b2fb1f4c28222dd82747a0ba410f62b8e7337cd111a17ed935354fec1f92",
       "modifications": [],
       "purpose": "Scoped native TrueType provider with vanilla fallback; not a global font replacement."
+    },
+    {
+      "id": "huntersgates/phone/en_us.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "First-party smartphone foundation, PR #56; exact source tracked in this repository.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
+      "sha256": "486a2515681053af62e8831afd2da24ba48ef97f6803de94d451de7851465001",
+      "modifications": [],
+      "purpose": "English name for the first-party smartphone item."
+    },
+    {
+      "id": "huntersgates/phone/smartphone.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "First-party smartphone foundation, PR #56; exact source tracked in this repository.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/smartphone.json",
+      "sha256": "e53f844abbe186683395a77923673ee33b119b292adcb9fafe7cc25158e9fb74",
+      "modifications": [],
+      "purpose": "Original cuboid item geometry referencing only vanilla Minecraft block textures by resource ID."
     }
   ]
 }

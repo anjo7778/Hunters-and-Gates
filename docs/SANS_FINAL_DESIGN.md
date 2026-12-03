@@ -4,6 +4,10 @@
 
 This document supersedes the unresolved proposals in the earlier 64-node handoff and incorporates the approved autonomous-combat expansion. It does not activate skills, alter production code, grant progression, merge gameplay branches or publish a build. The companion [ability and entitlement mapping](SANS_ABILITY_MAPPING.md) distinguishes existing registrations, new cast roots, reactions, passives, variants and commands.
 
+**Implementation status, 3 December 2026.** The current source has 69 authored Sans cast/stance roots, a Sans-only 96-root parser allowance (64 for other families), and reconciled design metadata for the paid active Karmic Retribution and Absolute Judgment sources. Absolute Dominion, Final Judgment, Infinite Corridor and Gaster Armageddon are the four new Authority/God roots within that count and remain unavailable in the pinned native runtime. The [playable guide](SANS_PLAYABLE_GUIDE.md) describes the current controls and implementation boundaries. The [release receipt](verification/sans-0.6.0-alpha.1.json) records the accepted source, published artifact, native and rendered checks, and managed activation for 0.6.0-alpha.1.
+
+The source-status statements retained from the 2 December design baseline are historical. In particular, the former parser limit and incomplete `design.json` inventory below describe implementation work that the current source has since completed. The mechanics and acceptance requirements remain the design contract. Earlier implementation checkpoint documents retain the status and test counts of their original sources; the current playable guide and release receipt describe the delivered build.
+
 ## 1. Identity and scope
 
 Sans is a durable melee-and-magic hunter. The player fights with native weapons, shapes the battlefield with bones, controls eligible souls and lets already-cast blasters execute their own positioning and firing. Good play comes from choosing targets, managing pressure and resources, and combining distinct tools. The player can master all six branches; there is no mutually exclusive subclass choice inside Sans.
@@ -309,7 +313,7 @@ The 12s timeline is not a 12s stun. Shared hard-control resistance can deny late
 | Form | Native provider | Required identity |
 |---|---|---|
 | Bone Spear | Weapons of Miracles Agony | Original attacks, movement, innates, sounds, guard and native state |
-| Bone Staff | Wukong JinGuBang after the exact permitted 1.21.1 provider passes acceptance; otherwise original WoM Staff | Original staff moveset only; Wukong spells are outside the approved port |
+| Bone Staff | Reviewed Wukong JinGuBang 1.0.0-neoforge-staff-port.1 bundled with 0.6.0-alpha.1; original WoM Staff fallback for a missing or unreviewed provider | Original staff moveset only; Wukong spells are outside the approved port |
 | Bone Eclipse | Weapons of Miracles Moonless | Original attacks, disappearing behavior, Recto/Verso and independent state |
 
 The staff choice is explicit and fixed for one paid manifestation. Availability shows the actual provider; WoM Staff is never labeled JinGuBang. An unverified provider remains unavailable. All other Sans abilities remain usable while the arsenal is equipped, subject to their native action commitments.
@@ -322,7 +326,7 @@ Each form preserves its own original innate gauge, stacks, timer decay, cooldown
 
 There is exactly one owner-bound manifested item. Ordinary melee has no additional mana or durability burden; native stamina and legitimate innate rules remain governed by the original provider and reviewed resource integration. The displaced real item is held by one custody owner and restored exactly once. Drop, sale, storage, trade, copying, foreign-owner use and stale-item replay cannot retain the temporary weapon. Cancellation, failed handoff, death, logout, dimension change and revocation retire the source and recover real equipment. A failed switch restores outgoing equipment/state or safely retires the manifestation.
 
-Bone cosmetics use a slender articulated Spear, long segmented Staff and curved Eclipse blade. They retain original native hand relationships and collider timing. Native movesets are reused; an animation imitation is never presented as the original. The separate Wukong port remains an implementation dependency with its own licensing, compile, server, client and mechanic-parity acceptance.
+Bone cosmetics use a slender articulated Spear, long segmented Staff and curved Eclipse blade. They retain original native hand relationships and collider timing. Native movesets are reused; an animation imitation is never presented as the original. The reviewed native Wukong provider is now built alongside the addon and packaged with its corresponding source archive. Its scope, licensing, custody and verification boundaries are recorded in the [native staff guide](WUKONG_STAFF_PORT.md); the [release receipt](verification/sans-0.6.0-alpha.1.json) must bind the actual accepted runtime and source artifacts before delivery.
 
 ## 10. Gaster Colossus
 
@@ -397,7 +401,7 @@ One incoming event can trigger at most one new movement reaction and one compati
 
 The six distance dimensions are **owner-to-target acquisition, owner-to-summon placement, muzzle-to-hit ray length, sustained activity radius, soul/anchor link length and local effect radius**. They are evaluated separately. A larger target range does not enlarge a cage, a blast radius, a teleport step or a heal.
 
-Existing Standard local profiles preserve their current 24-block single-beam and common 32-block formation baselines. The new earned extended-targeting profile supplies the following progression; its full native migration and world simulation must be verified before it becomes selectable.
+Existing Standard local profiles preserve their current 24-block single-beam and common 32-block formation baselines. The earned extended-targeting profile supplies the following progression. At the 2 December design baseline, its native migration and world simulation were pending. The implemented targeting and actual 110/180-block rendered warning/firing checks are recorded in the [playable guide](SANS_PLAYABLE_GUIDE.md) and [release receipt](verification/sans-0.6.0-alpha.1.json).
 
 | Qualification | General acquisition R |
 |---|---:|
@@ -482,11 +486,13 @@ Every attack uses one source identity, finite lifetime/paid upkeep, bounded hit 
 
 The [mapping](SANS_ABILITY_MAPPING.md) accounts for all **64 original roadmap rows** and **7 later selected nodes**. Those 71 conceptual nodes include existing skills, passive improvements, reactions, forms and commands. They are not 71 hotbar buttons.
 
-The complete planned native cast/stance inventory has **69 roots**: **47 preserved + 17 original-roadmap additions + 5 independent expansion additions**. The five expansion roots are Marionette, Causality Lock, Infinite Corridor, Constellation and Armageddon. Soul Shatter is a modifier; Condemn is a targeting command. Three Osteoforge forms are one cast root, three Colossus slots are one summon root, and the four blaster variants are profiles.
+The current authored native cast/stance inventory has **69 roots**: **47 preserved + 17 original-roadmap additions + 5 independent expansion additions**. The five expansion roots are Marionette, Causality Lock, Infinite Corridor, Constellation and Armageddon. Soul Shatter is a modifier; Condemn is a targeting command. Three Osteoforge forms are one cast root, three Colossus slots are one summon root, and the four blaster variants are profiles.
 
-The current parser's 64-per-family storage limit therefore needs a reviewed **Sans-only 96-root allowance** before all planned entries can be registered. That storage allowance does not enlarge active combat budgets, authorize 27 new abilities or change other family limits. Update authored content, generated catalogue, native skill selection, learned-state handling and UI validation together. Current `design.json` still describes only 36 legacy entries and misclassifies active Karmic/Absolute Judgment behavior; reconcile that content during implementation, preserving IDs and old saves.
+**Historical implementation requirement (2 December):** the then-current 64-per-family parser limit and 36-entry `design.json` inventory needed reconciliation. **Current source:** the parser permits 96 roots for Sans while retaining 64 for every other family; the authored ability catalogue and `design.json.registered_ids` both contain the same 69 existing IDs. Karmic Retribution is documented as a paid active finite lease, and Absolute Judgment as a paid active coordinated stance. Generated catalogue metadata is checked against the authored source. These storage and metadata corrections do not enlarge active combat budgets, create additional abilities, change prices or qualifications, or rename saved IDs.
 
-### Source-specific status
+### Historical source-specific status at the design baseline
+
+This table preserves the original implementation boundary from the 2 December design baseline. Statements about missing implementation are historical; the [playable guide](SANS_PLAYABLE_GUIDE.md), [native staff guide](WUKONG_STAFF_PORT.md) and [exact release receipt](verification/sans-0.6.0-alpha.1.json) record the delivered implementation and acceptance. Unsupported native Authority/God hooks and future measured balance work remain explicit limits.
 
 | Area | What this design establishes | Runtime status boundary |
 |---|---|---|
@@ -509,11 +515,11 @@ The current parser's 64-per-family storage limit therefore needs a reviewed **Sa
 8. **Ranges and performance:** check each actual boundary, especially Phantom 256 / Standard 512 / Judgment 768 / Titan 1,024 at God, owner vs muzzle distance, portal distance, unloaded targets and crowded formations. Measure dedicated server and client load with real collision/damage enabled.
 9. **Delivery:** exact-source build, applicable component/native/rendered regressions, natural-world balance and save migration precede merge, publication, pack activation and Test Studio delivery. This design update claims none of those runtime outcomes.
 
-There are no remaining choices about which approved branches, variants or selected techniques belong in Sans. Implementation can now proceed against explicit rules. Balance changes discovered in actual play should update a versioned numerical baseline while preserving the identities, ownership and accepted gameplay scope.
+The available approved branches, variants and selected techniques are delivered in 0.6.0-alpha.1 under these rules. The four unsupported Authority/God roots and their dependent profiles remain unavailable until the native qualification hooks exist. Balance changes discovered in actual play should update a versioned numerical baseline while preserving the identities, ownership and accepted gameplay scope.
 
 ## 16. Reviewed sources
 
-This document combines inspected source with newly settled design defaults. The dates and exact commits below identify the evidence; they do not assert that separate branch implementations are already merged together.
+This document combines the historical inspected source with the settled design defaults. The dates and exact commits below identify that baseline evidence. Current implementation and completed delivery evidence are maintained in the [playable guide](SANS_PLAYABLE_GUIDE.md) and [release receipt](verification/sans-0.6.0-alpha.1.json); the historical references below are not a substitute for exact-source acceptance.
 
 - [Approved intelligent-combat expansion, 14e36c82](https://github.com/anjo7778/Hunters-and-Gates/blob/14e36c82abc053ea4b6533d11234ef2d35cf8f88/docs/SANS_FINAL_DESIGN.md): four variants, autonomy, Marionette, six selected techniques, scalable ranges and future native ranks.
 - [Audited 47-entry catalogue, 9b388e94](https://github.com/anjo7778/Hunters-and-Gates/blob/9b388e941da5fee1bba0f74e43ecdd77ec2eda63/powers/families/sans/abilities.json): exact existing IDs, native cost bands, cooldowns and behavior.

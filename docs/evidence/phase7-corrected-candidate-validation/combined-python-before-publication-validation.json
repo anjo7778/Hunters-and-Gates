@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T19:45:11.857112+00:00",
+  "scope": "Independent read-only authentication of the retained completed Python run, committed source, exact AIR oracle delta and approved outer budgets. No tests repeated.",
+  "status": "RETAINED_PYTHON_RUN_PASS_SOURCE_AND_LIMITS_VERIFIED",
+  "log": {
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/combined-python-before-publication.log",
+    "bytes": 1048,
+    "sha256": "466928fab49824903d6fb7a0e85df45da30e1f141d90e931e9d5ad112a07e66e",
+    "tests": 552,
+    "elapsed_seconds": 103.086,
+    "unittest_result": "OK",
+    "progress_success_dots": 552,
+    "failure_or_error_summary_present": false,
+    "executor_exit_code_reported_by_root": 0,
+    "executor_exit_code_provenance": "Parent root reported collected executor exit 0; plain log independently authenticates the unittest count and OK result but does not itself encode the process exit code.",
+    "additional_stdout": "Original buffered dependency-transfer retry and fixture.jar verification lines are preserved; no unittest failure/error marker occurs."
+  },
+  "source": {
+    "tested_working_tree_reported_by_root": "Approved 5e8cc6f7 plus exact reviewed AIR patch, subsequently committed unchanged.",
+    "approved_parent": "5e8cc6f790ff75c374fdba2b1b329b8e72457bc5",
+    "committed_head": "71c206a60da3aad9977003b25ad477bd44f8ab1c",
+    "committed_tree": "17b6f18274b1fca1d4ea610c63195d7b175bb4d5",
+    "independent_binding": "The sole four paths changed from the approved parent have exactly the reviewed patch before/after bytes; current tracked files equal the committed tree.",
+    "changed_paths": [
+      "tests/test_air_timetable.py",
+      "tests/test_modern_journeys.py",
+      "tools/verify_air_timetable.py",
+      "tools/verify_modern_journeys.py"
+    ],
+    "tracked_working_tree_changes": false,
+    "test_command": "Not recorded in this plain log; this receipt does not invent an invocation or independently reconstruct the runtime process."
+  },
+  "air_oracle_patch": {
+    "path": "/workspace/scratch/a74b51486894/phase7-air-fleet-oracle-proposal/air-historical-fleet-oracle.patch",
+    "sha256": "19aa45adc0e583de41e0c934c50dc80be516308ceefb4f79d5868295d6569ab5",
+    "affected_paths": [
+      {
+        "path": "tools/verify_air_timetable.py",
+        "before_sha256": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8",
+        "after_sha256": "5439ed06ef718a214db495da12d2bb55e1b500124760b6dc6cb7533e32719599"
+      },
+      {
+        "path": "tools/verify_modern_journeys.py",
+        "before_sha256": "0f2240295aff06b9128869992b163952f730c089e7545351a25f97f2d80b9b7b",
+        "after_sha256": "cb422d441ce6a1bb1ba99b7f45d7ecb2f58bc121d46d6192da34c1fdc5c6e9b3"
+      },
+      {
+        "path": "tests/test_air_timetable.py",
+        "before_sha256": "c264352513e408c004cc412081c75dd27f1e50582f1c9abc8ee3b8c3ca9809a8",
+        "after_sha256": "93cdb3e52d56b1bfbd3ec7ba3e4cf8070a86361e389f670c50812e167348af97"
+      },
+      {
+        "path": "tests/test_modern_journeys.py",
+        "before_sha256": "05ff64039fd0d8a879b1b8c27e551bb2d2fbeaa347f08229d22f1912e50d0f6a",
+        "after_sha256": "49eb54176008fc02f307c7fd7d65dbb8efac88a638e5e618e4f1e85f3fca37ff"
+      }
+    ],
+    "only_relaxation": "Historical completed FLIGHT identity membership in a later saved fleet; original boarding/progress/model-definition/route/alighting checks and all non-FLIGHT membership checks remain.",
+    "actual_save_reopen_fleet_equality_unchanged": true
+  },
+  "approved_budgets": {
+    "full_normal_fixture_minutes": 120,
+    "outer_process_minutes": 123,
+    "ci_job_minutes": 135,
+    "air_and_other_component_native_maximum_minutes": 45,
+    "air_boarding_wall_maximum_minutes": 45,
+    "ordinary_step_and_native_clock_stall_seconds": 240,
+    "authority": "Root reported explicit user approval; exact approved parent contents and current limits independently verified.",
+    "workflow_process_command": "timeout --signal=TERM --kill-after=30s 123m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke"
+  },
+  "unchanged_protected_paths": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "sha256": "ce5477a5bbc9689e1614aa97988e7dd4383aac2ec4bf9bd1852bb3b549da7ddd"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+      "sha256": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha256": "a8eee11575c8a4dccf4c4a680c1c30cad4d3cff3c36caadd2a4fba20732f39ca"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "sha256": "c323daf7befe8c815de121932d6ead1a71358b6fe32f777938e9897100bda84c"
+    },
+    {
+      "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "sha256": "fc0ca551403eac126670969dd8694414500f87fb3c9b3608fc1c61859021efe2"
+    },
+    {
+      "path": "tools/verify_native_timetable.py",
+      "sha256": "406bc4af27d608009215e8b7a1f05da7fb7318dad733389066d97348798eaae7"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d"
+    },
+    {
+      "path": "tests/test_modern_evidence.py",
+      "sha256": "92e20f5f844a4185dd7f66066db2038c45a84e0a5a8f31651bc4cc7bf1909d68"
+    }
+  ],
+  "limitations": [
+    "This is Python validation only; it does not establish a successful native client run, hosted CI, full normal journey or Phase 7 acceptance.",
+    "The observed cf5 startup exit 137 remains a separate preserved outcome; this receipt does not assign its cause."
+  ],
+  "reviewer_actions": {
+    "read_only_repository": true,
+    "tests_repeated": false,
+    "native_run": false,
+    "source_edits": false,
+    "staging": false,
+    "remote_mutation": false
+  }
+}

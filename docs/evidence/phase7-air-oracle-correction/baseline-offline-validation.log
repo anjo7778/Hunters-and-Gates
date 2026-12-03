@@ -1,0 +1,19 @@
+test_completed_native_aircraft_may_retire_before_the_later_saved_fleet (test_modern_journeys.ModernJourneyGateTests.test_completed_native_aircraft_may_retire_before_the_later_saved_fleet) ... ERROR
+
+======================================================================
+ERROR: test_completed_native_aircraft_may_retire_before_the_later_saved_fleet (test_modern_journeys.ModernJourneyGateTests.test_completed_native_aircraft_may_retire_before_the_later_saved_fleet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a74b51486894/phase7-air-fleet-oracle-proposal/validation-base/tests/test_modern_journeys.py", line 166, in test_completed_native_aircraft_may_retire_before_the_later_saved_fleet
+    self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a74b51486894/phase7-air-fleet-oracle-proposal/validation-base/tools/verify_modern_journeys.py", line 347, in validate_journeys
+    require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
+  File "/workspace/scratch/a74b51486894/phase7-air-fleet-oracle-proposal/validation-base/tools/verify_city_smoke.py", line 89, in require
+    raise ValueError(message)
+ValueError: The passenger native vehicle is absent from the original saved fleet.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

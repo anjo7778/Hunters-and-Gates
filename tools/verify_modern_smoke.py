@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -26,7 +27,8 @@ CLIENT = ROOT / "addon/build/modern-test-world"
 EVIDENCE = CLIENT / "modern-evidence"
 KINDS = ("RAIL_STATION", "BUS_TERMINAL", "AIRPORT", "PENTHOUSE",
          "TRAINING_CENTER", "HOSPITAL", "SUPERMARKET", "PARKING")
-IMAGES = ("creation", *(kind.lower() for kind in KINDS), "property_offer",
+AIRPORT_SUPPLEMENT = "airport_exterior_supplement"
+IMAGES = ("creation", *(kind.lower() for kind in KINDS), AIRPORT_SUPPLEMENT, "property_offer",
           "property_owned", "shop_purchase", "hospital_treatment",
           "training_systems", "reopened_property")
 IDENTITIES = {"cities", "roads", "facilities", "construction", "rail"}
@@ -65,7 +67,7 @@ def identities(value, context):
     return {key: digest(item, context + "." + key) for key, item in value.items()}
 
 
-def facility_readiness(capture, scan):
+def facility_readiness(capture, scan, *, airport_exterior=False):
     """Verify each frame's native readiness observation, not pixel visibility.
 
     Four compiled section anchors do not prove the whole building is visible;
@@ -87,6 +89,10 @@ def facility_readiness(capture, scan):
     expected_feet = [(bounds[0] + bounds[3]) / 2,
                      entrance[1] - 1 + max(24, BLUEPRINTS[scan["kind"]]["floors"] * 5 + 12),
                      bounds[2] - 26]
+    if airport_exterior:
+        require(scan["kind"] == "AIRPORT" and observed.get("camera_preset") == "airport_exterior_supplement_v1",
+                "Supplemental airport frame lacks its declared airport preset.")
+        expected_feet = [(bounds[0] + bounds[3]) / 2 - 8, bounds[4] - 4, bounds[2] + 4]
     require(feet == expected_feet, "Facility capture changed the original viewpoint.")
     player = finite_vector(observed.get("player_position"), 3, "Actual facility observer")
     require(sum((a - b) ** 2 for a, b in zip(feet, player)) < 4,
@@ -99,7 +105,15 @@ def facility_readiness(capture, scan):
             and sum((a - b) ** 2 for a, b in zip(eye, actual_eye)) < 4,
             "Facility camera did not reach the original native viewpoint.")
     yaw, pitch, roll = finite_vector([camera.get(key) for key in ("yaw", "pitch", "roll")], 3, "Facility camera angles")
-    require(abs((yaw + 180) % 360 - 180) <= 0.5 and abs(pitch - 28) <= 0.5
+    expected_yaw, expected_pitch = 0, 28
+    if airport_exterior:
+        target = [(bounds[0] + bounds[3]) / 2 - 28, entrance[1] + 5, bounds[2] + 24]
+        require(finite_vector(observed.get("camera_target"), 3, "Airport exterior target") == target,
+                "Supplemental airport target changed.")
+        expected_yaw = 45
+        expected_pitch = math.degrees(math.atan2(eye[1] - target[1], math.hypot(target[0] - eye[0], target[2] - eye[2])))
+        airport_camera_clearance(observed, bounds, player, actual_eye)
+    require(abs((yaw - expected_yaw + 180) % 360 - 180) <= 0.5 and abs(pitch - expected_pitch) <= 0.5
             and abs((roll + 180) % 360 - 180) <= 0.5,
             "Facility camera did not reach the original native orientation.")
     terminal = list(entrance)
@@ -142,6 +156,40 @@ def facility_readiness(capture, scan):
                 "Facility section's latest native rebuild and uploads have not completed successfully.")
 
 
+def airport_camera_clearance(observed, bounds, player, actual_eye):
+    """Require cached camera air and native body collision clearance, without claiming an unobstructed scene."""
+    clearance = mapping(observed.get("camera_clearance"), "Airport camera clearance")
+    require(clearance.get("policy") == "cached_camera_air_and_body_collision_v1",
+            "Supplemental airport frame lacks its cached camera clearance.")
+    body = finite_vector(clearance.get("body_bounds"), 6, "Airport observer body")
+    require(0 < body[3] - body[0] <= 2 and 0 < body[4] - body[1] <= 3 and 0 < body[5] - body[2] <= 2
+            and abs((body[0] + body[3]) / 2 - player[0]) <= 1e-6
+            and abs(body[1] - player[1]) <= 1e-6
+            and abs((body[2] + body[5]) / 2 - player[2]) <= 1e-6
+            and bounds[0] <= body[0] < body[3] <= bounds[3] + 1
+            and bounds[1] <= body[1] < body[4] <= bounds[4] + 1
+            and bounds[2] <= body[2] < body[5] <= bounds[5] + 1,
+            "Supplemental airport observer body is invalid or outside the footprint.")
+    wanted = {(x, z)
+              for x in range((math.floor(body[0]) - 1) // 16, (math.floor(body[3]) + 1) // 16 + 1)
+              for z in range((math.floor(body[2]) - 1) // 16, (math.floor(body[5]) + 1) // 16 + 1)}
+    chunks = clearance.get("cached_chunks")
+    require(type(chunks) is list and len(chunks) == len(wanted) <= 4,
+            "Supplemental airport collision chunks are missing or unbounded.")
+    seen = set()
+    for chunk in chunks:
+        chunk = mapping(chunk, "Airport cached collision chunk")
+        position = tuple(finite_vector(chunk.get("position"), 2, "Airport collision chunk position"))
+        require(all(type(v) is int for v in position) and position in wanted and position not in seen
+                and chunk.get("cached_full") is True, "Supplemental airport collision chunk is not cached.")
+        seen.add(position)
+    require(clearance.get("eye_block") == [math.floor(value) for value in actual_eye]
+            and clearance.get("eye_cached_full") is True and clearance.get("eye_air") is True
+            and clearance.get("eye_state") in {"Block{minecraft:air}", "Block{minecraft:cave_air}", "Block{minecraft:void_air}"}
+            and clearance.get("no_collision") is True,
+            "Supplemental airport camera lacks cached air or native collision clearance.")
+
+
 def validate(result, expected_source, expected_seed, expected_country_size=1024):
     require(type(expected_source) is str and re.fullmatch(r"[0-9a-f]{40}", expected_source),
             "A full expected source commit is required.")
@@ -156,12 +204,12 @@ def validate(result, expected_source, expected_seed, expected_country_size=1024)
     checks = result.get("checks")
     # The complete paid/public/private/reopen fixture contains 1,376 finite
     # action receipts. Keep a separate bounded envelope for that declared
-    # 75-minute fixture; ordinary metadata and coastal checks keep their limits.
+    # 120-minute fixture; ordinary metadata and coastal checks keep their limits.
     complete = result.get("fixture") == "modern_complete"
     if complete:
         require(type(result.get("fixture_total_limit_millis")) is int
-                and result["fixture_total_limit_millis"] == 4_500_000,
-                "Complete modern evidence needs the approved 75-minute fixture budget.")
+                and result["fixture_total_limit_millis"] == 7_200_000,
+                "Complete modern evidence needs the 120-minute fixture budget.")
     check_limit = 1536 if complete else 1000
     require(type(checks) is list and len(checks) <= check_limit
             and all(type(check) is str and len(check) <= 256 for check in checks), "Completed checks must be bounded.")
@@ -290,12 +338,16 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=24, expected_c
     for name in IMAGES:
         capture = _capture(evidence, screenshots.get(name), name)
         require(capture["width"] >= 960 and capture["height"] >= 540, "Modern capture is below the fixture resolution.")
-        if name in {kind.lower() for kind in KINDS}:
+        if name in {kind.lower() for kind in KINDS} or name == AIRPORT_SUPPLEMENT:
             require(capture.get("view") == "unmodified generated facility"
                     and capture.get("facility") in result["facilities"], "Facility image is not bound to its actual scan.")
-            require(result["facilities"][capture["facility"]]["kind"] == name.upper(),
+            require(result["facilities"][capture["facility"]]["kind"] == ("AIRPORT" if name == AIRPORT_SUPPLEMENT else name.upper()),
                     "Facility image label does not match its actual scanned kind.")
-            facility_readiness(capture, result["facilities"][capture["facility"]])
+            if name == AIRPORT_SUPPLEMENT:
+                require(capture.get("facility") == screenshots["airport"].get("facility")
+                        and capture["world_frame"] > screenshots["airport"]["world_frame"],
+                        "Supplemental airport frame must follow the same airport's original capture.")
+            facility_readiness(capture, result["facilities"][capture["facility"]], airport_exterior=name == AIRPORT_SUPPLEMENT)
         elif name != "creation":
             require(capture.get("view") == "CityTerminalScreen", "Service capture does not show the real terminal UI.")
     facts["screenshots"] = len(screenshots)

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 193,
+  "run_id": 47160648485,
+  "job_id": 144446828835,
+  "artifact_id": 15759927575,
+  "actual_tested_merge": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "head_commit": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "initial_hosted_matrix": {
+    "required_jobs": 11,
+    "success": 9,
+    "failure": 2,
+    "failed_jobs": [
+      "client-tests",
+      "modern-smoke / rendered-journeys"
+    ],
+    "scope": "Frozen initial PR193 run; later local corrections do not replace these outcomes."
+  },
+  "full_normal_status": "FAIL",
+  "unchanged_strict_verifier_status": "FAIL",
+  "unchanged_strict_verifier_first_error": "The modern-world run did not finish successfully.",
+  "original_failure": "Disposable city fixture watchdog: total deadline exceeded",
+  "original_step": "wait for a real empty charter aircraft with open doors",
+  "original_total_elapsed_millis": 4500048,
+  "original_total_limit_millis": 4500000,
+  "availability_start_utc": "2026-12-03T18:16:06.8150739Z",
+  "watchdog_recorded_utc": "2026-12-03T18:39:05.601089818Z",
+  "availability_step_wall_seconds_from_original_log": 1378.786016,
+  "watchdog_step_elapsed_millis": 547,
+  "watchdog_step_elapsed_meaning": "Age since accepted native-clock progress; not original charter-step duration.",
+  "charter": {
+    "available_offer_observed_in_retained_evidence": false,
+    "purchase_reached": false,
+    "boarding_reached": false,
+    "retained_native_progress_samples": 272,
+    "last_retained_native_millis": 1796322323582,
+    "native_deadline_millis": 1796323005882,
+    "remaining_native_millis_at_last_retained_poll": 682300,
+    "cause": "Total fixture deadline; individual offer rejection reasons were not recorded. No geometry or production cause inferred."
+  },
+  "completed_paid_journey_receipts": 6,
+  "completed_paid_fares_gold": 28,
+  "unreached": [
+    "charter completion",
+    "three personal aircraft acquisition/collection/storage",
+    "two controlled private flights",
+    "common-world save/reopen"
+  ],
+  "facility_mechanical_readiness": {
+    "passed": 8,
+    "total": 8,
+    "scope": "Original per-frame readiness and PNG predicates only; not unobstructed visible subject or full normal acceptance."
+  },
+  "facility_subject_review": {
+    "identifiable": 7,
+    "total": 8,
+    "airport": "NOT ACCEPTED: foreground stone/dirt/terrain occludes the original exterior view",
+    "full_gallery_visually_accepted": false,
+    "reviewer": "root",
+    "receipt": "facility-visual-review/visual-review.json"
+  },
+  "original_artifact": {
+    "bytes": 18304985,
+    "sha256": "29c1db5c27256a84859a98573cfd2b1e3d9179eae1cc345cdd9524343a3c4c56",
+    "members": 49,
+    "all_crc_and_member_hashes_verified": true,
+    "archive_retention": "The complete original ZIP remains in phase7-ci-193/normal-journeys; this compact repository bundle retains the complete original log/result/watchdog and all eight original facility PNGs."
+  },
+  "lossless_originals": [
+    {
+      "file": "job.log.gz",
+      "bytes": 233993,
+      "sha256": "705b0224aeeac85d0cdf073f65564fd039dfc7155e81943de11ba93f6af5b2c1",
+      "original_file": "job.log",
+      "original_bytes": 3239634,
+      "original_sha256": "e2c366f223ce7659f5a6b33dfaf53d00f9662f29df87cd4e01885a8bfda2f2f5",
+      "lossless_round_trip_verified": true
+    },
+    {
+      "file": "result.json.gz",
+      "bytes": 79587,
+      "sha256": "98522f0b91b3d4b88ba9ce9f2e46a87c6f45c23abccf2ea4d169e327cac0aa2a",
+      "original_file": "original-result.json",
+      "original_bytes": 1300510,
+      "original_sha256": "0266e428708ae828d71f9fdd2bb3d7abc23eadb5b8ef0fdd7a95390dee3ed7d3",
+      "lossless_round_trip_verified": true
+    },
+    {
+      "file": "diagnostic-watchdog-modern-smoke.txt.gz",
+      "bytes": 2670,
+      "sha256": "bb99da0f3dd82530b5f38c1ca421c4a99fe71856e7afee5b19a0202afcc73bad",
+      "original_file": "original-diagnostic-watchdog-modern-smoke.txt",
+      "original_bytes": 15842,
+      "original_sha256": "9a04e5b62fdfbb601881c62dfc5a9417d387d93bbab8869c501a7b16f80fd6b7",
+      "lossless_round_trip_verified": true
+    }
+  ],
+  "original_facility_pngs_total_bytes": 7929695,
+  "time_limits_changed": false,
+  "source_code_changed": false,
+  "source_files_staged_or_committed_by_preparer": false,
+  "acceptance": false
+}

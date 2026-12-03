@@ -1,0 +1,60 @@
+{
+  "base_commit": "5e8cc6f790ff75c374fdba2b1b329b8e72457bc5",
+  "base_tree": "800085228ac7e2e1703a5897ba0f195326a13463",
+  "runs": [
+    {
+      "label": "baseline",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_modern_journeys.ModernJourneyGateTests.test_completed_native_aircraft_may_retire_before_the_later_saved_fleet"
+      ],
+      "working_directory": "/workspace/scratch/a74b51486894/phase7-air-fleet-oracle-proposal/validation-base/tests",
+      "exit_code": 1,
+      "elapsed_seconds": 0.1815925880073337,
+      "log": "baseline-offline-validation.log",
+      "log_sha256": "5a43abd911cd7323e829b3b7d61d39824ba4f455b98e9f6326935865b8784539",
+      "tests_run": 1
+    },
+    {
+      "label": "candidate",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_air_timetable",
+        "test_modern_journeys",
+        "test_modern_evidence"
+      ],
+      "working_directory": "/workspace/scratch/a74b51486894/phase7-air-fleet-oracle-proposal/validation-candidate/tests",
+      "exit_code": 0,
+      "elapsed_seconds": 0.8663857679930516,
+      "log": "candidate-offline-validation.log",
+      "log_sha256": "e0ef42abf303970f16c03ce1fb46e4cd9186f2a588a659790bdbd825f8ca470f",
+      "tests_run": 57
+    }
+  ],
+  "static_assertion_inventory": {
+    "tools/verify_air_timetable.py": {
+      "before_require_calls": 56,
+      "after_require_calls": 55,
+      "removed": [
+        "Call(func=Name(id='require', ctx=Load()), args=[Compare(left=Name(id='vehicle', ctx=Load()), ops=[In()], comparators=[Name(id='fleet', ctx=Load())]), Constant(value='Actual aircraft absent from saved original fleet')], keywords=[])"
+      ],
+      "added": []
+    },
+    "tools/verify_modern_journeys.py": {
+      "before_require_calls": 88,
+      "after_require_calls": 88,
+      "removed": [],
+      "added": []
+    }
+  },
+  "no_native_run": true,
+  "active_checkout_untouched": true
+}

@@ -1,0 +1,18 @@
+{
+  "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "source_checkout": [
+    [
+      "2026-12-03T17:17:27.9174946Z [command]/usr/bin/git log -1 --format=%H",
+      "2026-12-03T17:17:27.9196132Z 7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660"
+    ]
+  ],
+  "original_zip": "artifact-15759927575.zip",
+  "archive_sha256": "29c1db5c27256a84859a98573cfd2b1e3d9179eae1cc345cdd9524343a3c4c56",
+  "job_log_bytes": 3239634,
+  "job_log_sha256": "e2c366f223ce7659f5a6b33dfaf53d00f9662f29df87cd4e01885a8bfda2f2f5",
+  "first_harness_failure": "2026-12-03T18:39:06.5126973Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke total deadline; step=wait for a real empty charter aircraft with open doors; diagnostic=diagnostic-watchdog-modern-smoke.txt",
+  "original_result_sha256": "0266e428708ae828d71f9fdd2bb3d7abc23eadb5b8ef0fdd7a95390dee3ed7d3",
+  "original_watchdog_sha256": "9a04e5b62fdfbb601881c62dfc5a9417d387d93bbab8869c501a7b16f80fd6b7",
+  "originals_secured": true
+}

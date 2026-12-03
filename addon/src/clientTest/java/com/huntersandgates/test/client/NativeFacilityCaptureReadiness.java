@@ -1,6 +1,7 @@
 package com.huntersandgates.test.client;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility;
+import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.mojang.logging.LogUtils;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -54,6 +55,26 @@ final class NativeFacilityCaptureReadiness {
     Map<String,Object> snapshot(){return diagnostic;}
 
     boolean ready(Minecraft mc,Facility facility,Vec3 viewpoint){
+        return ready(mc,facility,viewpoint,false);
+    }
+
+    static Vec3 airportExteriorViewpoint(Facility facility){
+        var b=facility.footprint();
+        return new Vec3((b.minX()+b.maxX())/2.0-8,facility.maximumY()-4,b.minZ()+4);
+    }
+    static Vec3 airportExteriorTarget(Facility facility){
+        var b=facility.footprint();
+        return new Vec3((b.minX()+b.maxX())/2.0-28,facility.groundY()+6,b.minZ()+24);
+    }
+    static float airportExteriorPitch(Facility facility,double eyeHeight){
+        Vec3 eye=airportExteriorViewpoint(facility).add(0,eyeHeight,0),target=airportExteriorTarget(facility);
+        return (float)Math.toDegrees(Math.atan2(eye.y-target.y,Math.hypot(target.x-eye.x,target.z-eye.z)));
+    }
+    boolean readyAirportExterior(Minecraft mc,Facility facility,Vec3 viewpoint){
+        return ready(mc,facility,viewpoint,true);
+    }
+
+    private boolean ready(Minecraft mc,Facility facility,Vec3 viewpoint,boolean airportExterior){
         var out=new LinkedHashMap<String,Object>();
         out.put("policy","native_facility_capture_readiness_v1");
         out.put("facility",facility==null?"unavailable":facility.id());
@@ -61,6 +82,8 @@ final class NativeFacilityCaptureReadiness {
         try{
             if(mc.level==null||mc.player==null||facility==null||viewpoint==null)
                 return finish(out,"client_or_viewpoint_unavailable",false);
+            if(airportExterior&&(facility.kind()!=FacilityKind.AIRPORT||!airportExteriorViewpoint(facility).equals(viewpoint)))
+                return finish(out,"airport_exterior_preset_mismatch",false);
             var bound=expected.get(facility.id());
             if(bound==null||!bound.facility.equals(facility)||!bound.dimension.equals(mc.level.dimension().location().toString()))
                 return finish(out,"server_sample_binding_unavailable",false);
@@ -70,17 +93,24 @@ final class NativeFacilityCaptureReadiness {
             out.put("player_position",xyz(mc.player.position()));
             var camera=mc.gameRenderer.getMainCamera();
             Vec3 eye=viewpoint.add(0,mc.player.getEyeHeight(),0);
+            float yaw=airportExterior?45:0;
+            float pitch=airportExterior?airportExteriorPitch(facility,mc.player.getEyeHeight()):28;
+            if(airportExterior){
+                out.put("camera_preset","airport_exterior_supplement_v1");
+                out.put("camera_target",xyz(airportExteriorTarget(facility)));
+            }
             boolean pose=camera.isInitialized()&&camera.getEntity()==mc.player&&!camera.isDetached()
                     &&mc.options.getCameraType()==CameraType.FIRST_PERSON
                     &&mc.player.position().distanceToSqr(viewpoint)<4&&camera.getPosition().distanceToSqr(eye)<4
-                    &&Float.isFinite(camera.getYRot())&&Math.abs(Mth.wrapDegrees(camera.getYRot()))<=0.5F
-                    &&Float.isFinite(camera.getXRot())&&Math.abs(camera.getXRot()-28)<=0.5F
+                    &&Float.isFinite(camera.getYRot())&&Math.abs(Mth.wrapDegrees(camera.getYRot()-yaw))<=0.5F
+                    &&Float.isFinite(camera.getXRot())&&Math.abs(camera.getXRot()-pitch)<=0.5F
                     &&Float.isFinite(camera.getRoll())&&Math.abs(Mth.wrapDegrees(camera.getRoll()))<=0.5F;
             out.put("camera",Map.of("initialized",camera.isInitialized(),"same_player",camera.getEntity()==mc.player,
                     "detached",camera.isDetached(),"requested_feet",xyz(viewpoint),"requested_eye",xyz(eye),
                     "actual_eye",xyz(camera.getPosition()),"yaw",number(camera.getYRot()),"pitch",number(camera.getXRot()),
                     "roll",number(camera.getRoll()),"matches",pose));
             if(!pose)return finish(out,"camera_pose_pending",false);
+            if(airportExterior&&!clearAirportCamera(mc,out))return finish(out,"airport_camera_clearance_pending",false);
 
             var samples=new ArrayList<Map<String,Object>>();
             out.put("samples",samples);
@@ -144,6 +174,33 @@ final class NativeFacilityCaptureReadiness {
             out.put("observation_error",error.getClass().getName());
             return finish(out,"native_observation_unavailable",false);
         }
+    }
+
+    /** Read-only clearance at the actual camera/body; every collision-neighbor chunk must already be cached. */
+    private boolean clearAirportCamera(Minecraft mc,Map<String,Object> out){
+        var box=mc.player.getBoundingBox();
+        var clearance=new LinkedHashMap<String,Object>();out.put("camera_clearance",clearance);
+        clearance.put("policy","cached_camera_air_and_body_collision_v1");
+        clearance.put("body_bounds",List.of(number(box.minX),number(box.minY),number(box.minZ),number(box.maxX),number(box.maxY),number(box.maxZ)));
+        if(!(box.getXsize()>0&&box.getXsize()<=2&&box.getYsize()>0&&box.getYsize()<=3&&box.getZsize()>0&&box.getZsize()<=2))return false;
+        int minX=Math.floorDiv(Mth.floor(box.minX)-1,16),maxX=Math.floorDiv(Mth.floor(box.maxX)+1,16);
+        int minZ=Math.floorDiv(Mth.floor(box.minZ)-1,16),maxZ=Math.floorDiv(Mth.floor(box.maxZ)+1,16);
+        if((maxX-minX+1)*(maxZ-minZ+1)>4)return false;
+        var chunks=new ArrayList<Map<String,Object>>();clearance.put("cached_chunks",chunks);
+        boolean cached=true;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+            boolean present=mc.level.getChunkSource().getChunk(x,z,ChunkStatus.FULL,false)!=null;
+            chunks.add(Map.of("position",List.of(x,z),"cached_full",present));cached&=present;
+        }
+        BlockPos eye=BlockPos.containing(mc.gameRenderer.getMainCamera().getPosition());
+        var chunk=mc.level.getChunkSource().getChunk(Math.floorDiv(eye.getX(),16),Math.floorDiv(eye.getZ(),16),ChunkStatus.FULL,false);
+        BlockState state=chunk==null?null:chunk.getBlockState(eye);
+        boolean air=state!=null&&state.isAir();
+        clearance.put("eye_block",xyz(eye));clearance.put("eye_cached_full",chunk!=null);
+        clearance.put("eye_state",state==null?"unavailable":state.toString());clearance.put("eye_air",air);
+        boolean collisionFree=cached&&air&&mc.level.noCollision(mc.player,box);
+        clearance.put("no_collision",collisionFree);
+        return collisionFree;
     }
 
     private boolean finish(Map<String,Object> out,String reason,boolean ready){

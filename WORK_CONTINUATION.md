@@ -11,9 +11,9 @@ The user authorized publication of the isolated integration branch and its
 
 [Run 47160648485](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47160648485)
 tests actual PR merge `7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660`, with that
-same tree. At 13:18 Toronto on December 3, nine acceptance jobs passed, the
-ordinary rendered client failed, and the normal transport journey was still
-running. Full modern native passed 771 cases and its Society-absence profile
+same tree. The initial hosted matrix finished at 13:39 Toronto on December 3
+with nine required jobs passed and two failed: ordinary rendered client and
+normal transport. Full modern native passed 771 cases and its Society-absence profile
 passed 485; these include the 673/402 ordinary profile cases. Build, city,
 generation-order and coastal pause/reopen receipts were independently checked.
 Complete modern job-console retrieval remains unavailable; original source-bound
@@ -29,13 +29,37 @@ run: 3,495 checks, 404 recorded captures, all 384 required captures, exit 0,
 and both unchanged strict validators. Independent visual review covered 40
 original PNGs. Preserve the earlier hosted failure and separate local exit-137
 attempt. This local pass needs hosted confirmation on the corrected source.
-Do not cancel the initial normal journey before preserving its outcome.
+The completed normal run and original artifacts are secured. Its 75-minute
+whole-fixture deadline expired during charter availability, after approximately
+22 minutes 59 seconds on that step. The watchdog's 547 ms is time since the
+latest native progress update, not the step's total duration. All preceding
+paid public transport, including the public flight, completed; charter offer,
+purchase, boarding and final reopen did not. Eight facility readiness records
+pass, but the original airport image is heavily occluded and is not visually
+accepted; preserve it and require useful supplemental visual evidence.
 
-Phase 7 remains unaccepted and unreleased. The explicit AIR approval retains
-45-minute AIR limits, a 75-minute whole fixture, 78-minute process and 90-minute
-CI job. No extension is authorized by this record. Upstream Phase 4 commits
+Phase 7 remains unaccepted and unreleased. The user explicitly approved the
+reviewed **120-minute full fixture / 123-minute process / 135-minute CI** limits
+on December 3. The exact approved patch is now applied. See the
+[approval record](docs/PHASE7_FULL_TRANSPORT_BUDGET_APPROVAL.md); do not ask again.
+Individual AIR 45-minute windows, all ordinary/stalled-clock 240-second guards
+and every gameplay/save-reopen requirement remain. The original failed run
+stays failed; the new source still needs a complete hosted run. Upstream Phase 4 commits
 after `101069` have not been silently merged. Do not stage the local
 `addon/build` or `.runtime-libs` symlinks.
+
+The corrected source is now `71c206a60da3aad9977003b25ad477bd44f8ab1c`,
+tree `17b6f18274b1fca1d4ea610c63195d7b175bb4d5`. All **552 Python tests**
+passed and full client-test compilation passed. The additive airport capture
+keeps all original images and adds strict camera-clearance/readiness proof;
+both local partial attempts stopped in startup without a PNG, so hosted image
+review is still required. The reviewed AIR oracle now permits an earlier
+completed aircraft to leave its native pool before final save, while retaining
+authentic boarding/alighting, every non-FLIGHT persistence check, and exact
+actual saved-fleet/reopened-fleet equality. Original current-run observations,
+before/after regression, independent reviews and both startup failures are
+retained under `docs/evidence/`. The next hosted run must use the final combined
+tree; local preparation does not turn the initial 9/11 result into acceptance.
 
 The previous integration handoffs below are retained as historical context.
 

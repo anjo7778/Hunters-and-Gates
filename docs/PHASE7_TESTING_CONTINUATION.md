@@ -5,7 +5,8 @@
 The user authorized publication of the prepared integration branch and its
 [draft PR 193](https://github.com/anjo7778/Hunters-and-Gates/pull/193). The first
 [hosted run 47160648485](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47160648485),
-attempt 1, is still completing. Phase 7 is not accepted, released or activated.
+attempt 1, finished with nine required jobs passing and two failing. Phase 7
+is not accepted, released or activated.
 
 | Source identity | Exact value |
 | --- | --- |
@@ -21,10 +22,51 @@ snapshot has a different commit identity; the original local history remains
 intact. Changes after the locally tested `4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58`
 were documentation/evidence only.
 
-### First hosted matrix, observed at 13:18 Toronto on December 3
+### Corrected candidate prepared after the initial run
 
-Nine required jobs passed, one failed, and the normal journey remains in
-progress. All results below belong to the initial CI merge above.
+Local source `71c206a60da3aad9977003b25ad477bd44f8ab1c`, tree
+`17b6f18274b1fca1d4ea610c63195d7b175bb4d5`, combines the complete locally
+passed client-label correction, original native-log retention, the approved
+120/123/135-minute full-normal envelope, an additive airport view, and a narrow
+AIR validation correction. The full Python suite passed **552 tests in
+103.086 seconds, exit 0**; client-test compilation passed with the full city
+and transport runtime. These are preparation results, not completed hosted
+transport or image acceptance. See [combined validation](evidence/phase7-corrected-candidate-validation/manifest.json).
+
+The original airport image and all eight original poses remain mandatory.
+The new `airport_exterior_supplement.png` must follow the original airport
+capture and prove the exact in-footprint camera, cached clear eye/body, native
+collision-free body, and all original visible/latest-rebuild mesh conditions.
+Twenty focused foundation tests passed, including three new negative controls.
+Two bounded local capture attempts stopped during startup before any image:
+first Gradle 1 / client 137, then standalone wrapper 247. Their original reports
+remain `running` at startup. Neither attempt establishes a visual pass or an
+out-of-memory cause. The second used the exact official ModDev classpath and
+entry point after Gradle exited, with the permitted 3 GiB heap and unchanged
+render settings. Original logs, receipts and evidence archives are retained in
+[the supplemental-capture validation bundle](evidence/phase7-airport-supplement-validation/README.md).
+The actual supplemental PNG still requires direct review from hosted CI.
+
+The initial run also shows the completed public aircraft leaving the managed
+native component pool during later charter availability: present in 29 samples,
+then absent in all 243 remaining samples and the final full pool snapshot.
+The exact removal mechanism is not observed. Requiring that historical aircraft
+to survive until the much later save would reject an otherwise authentic flight.
+The four-file AIR correction authenticates the same boarded aircraft against its
+immutable native boarding fleet, progress, route, original model and alighting
+receipt. Non-FLIGHT historical membership and exact actual save/reopen fleet
+equality remain mandatory. The new regression fails before the correction;
+all 57 focused AIR/journey/foundation tests pass after. The original completed
+public-flight AIR receipt also passes its unchanged timetable checks. The
+[application record](evidence/phase7-air-oracle-correction/APPLIED.md) and original
+before/after evidence preserve this scope. No completed charter or reopen is
+inferred from the initial failed run.
+
+### First hosted matrix, completed at 13:39 Toronto on December 3
+
+Nine required jobs passed and two failed. All results below belong to the
+initial CI merge above; the separate release-publisher job was inapplicable
+and skipped on this draft PR.
 
 | Required job | Observed result |
 | --- | --- |
@@ -36,7 +78,7 @@ progress. All results below belong to the initial CI merge above.
 | City-disabled control | Intended diagnostic passed; city audit acceptance remains false, with 97 differing chunks and 61 differing block IDs |
 | Coastal ferry | Passed: 180 checks, nine captures, both paid legs, actual 24,001 ms pause and same-world reopen |
 | Ordinary rendered client | Failed at the original public-dossier label assertion; complete corrected local result below |
-| Normal physical journeys | Running; full flight/charter/private-aircraft and common-world reopen acceptance remain outstanding |
+| Normal physical journeys | Failed at the 75-minute total limit during charter availability; preceding public flight completed, charter/private-aircraft/reopen remain unaccepted |
 
 The [hosted receipt bundle](evidence/phase7-pr193-hosted-initial/MANIFEST.json)
 retains the original verification, artifact and job receipts.
@@ -96,6 +138,55 @@ retains original hashes, receipts, selected images and these limits.
 The local correction does not change the failed hosted source's result. The
 corrected published revision must pass the complete hosted matrix.
 
+### Normal journey: original failure and facility review
+
+The exact initial merge completed 993 checks and 46 recorded captures, including
+bus, border taxi, both international train journeys, metro transfers and the
+paid public flight. It then failed the original total watchdog at
+**4,500,048 / 4,500,000 ms** on `wait for a real empty charter aircraft with open doors`.
+The unchanged strict verifier correctly rejects this failed run.
+
+The complete log starts that charter-availability step at **18:16:06.815 UTC**,
+about **52m 01.262s** after fixture start. The total watchdog fired at
+**18:39:05.601 UTC**, after **22m 58.786s** on the same step. Its printed
+`step_elapsed_ms=547` is the refreshed native-clock progress/stall age; it is
+not the duration of the availability wait. No private-charter offer, purchase,
+ticket transaction or boarding completed. There is no charter journey or final
+reopen receipt. The last retained native poll still had **682,300 native ms**
+remaining before its immutable deadline; 272 polls record progressing native
+time. Native time is not interchangeable with remaining wall time. The shared
+outer cap curtailed further observation; it does not prove that extra time
+would make a charter available or complete the remaining sequence.
+
+Original artifact **15759927575** is **18,304,985 bytes**, SHA256
+`29c1db5c27256a84859a98573cfd2b1e3d9179eae1cc345cdd9524343a3c4c56`.
+The complete original job log is **3,239,634 bytes**, SHA256
+`e2c366f223ce7659f5a6b33dfaf53d00f9662f29df87cd4e01885a8bfda2f2f5`.
+The [normal-run evidence bundle](evidence/phase7-pr193-normal-initial/manifest.json)
+retains original compressed evidence, source-bound validation, the actual timing
+sequence and all eight unchanged facility PNGs.
+
+All eight per-image readiness records and PNG checks independently pass on an
+immutable copy of the actual original validator/input files. The source was not
+changed to make the failed artifact pass. Direct human review found seven
+identifiable facility subjects, with original foreground or distant-rendering
+limits documented. The original airport view is heavily obscured by rendered
+stone/dirt terrain; only part of the terminal and paved area is visible. That
+image is **not accepted as a clear airport exterior** despite its mechanical
+readiness. The camera is outside the airport footprint; the scan/readiness
+samples do not authenticate every foreground or roof section. No production
+terrain-clearing defect is established by this image alone. Preserve the
+original image, pose and predicates. The corrected candidate adds the in-footprint
+view described above with its own clear-camera and original native readiness proof.
+
+The user subsequently **approved the exact 120/123/135-minute proposal** on
+December 3 after five focused offline controls and independent scope review.
+The [new approval record](PHASE7_FULL_TRANSPORT_BUDGET_APPROVAL.md) supersedes
+only the earlier full-normal 75/78/90-minute envelope. The exact patch is now
+applied. It must retain every AIR/native/wall bound, ordinary/stall guard,
+physics, payment, image and actual save/reopen requirement. No extended run has
+completed or been accepted.
+
 ### Newer upstream work remains separate
 
 Separate Phase 4 [run 47155716742](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47155716742)
@@ -108,11 +199,12 @@ final reopen receipt exists. The hosted strict verifier was skipped after the
 gameplay failure. This is separate upstream evidence, not Phase 7 acceptance
 or an established cause of delayed boarding.
 
-No later upstream gate, shrine, AIR setup or validator change is included
-without separate review. The [explicit AIR approval](PHASE4_NATIVE_AIR_WAIT_APPROVAL.md)
-still fixes 45-minute AIR/component limits, the 240-second clock-stall guard,
-75-minute full fixture, 78-minute process and 90-minute CI job. No deadline has
-been extended.
+Only the separately reviewed AIR historical-membership correction above is
+included from newer upstream work; later gate, shrine and AIR setup changes
+remain separate. The [explicit AIR approval](PHASE4_NATIVE_AIR_WAIT_APPROVAL.md)
+retains the 45-minute AIR/component limits and the 240-second clock-stall
+guard. Its original 75/78/90-minute full-normal envelope is now superseded by
+the separately recorded explicit 120/123/135-minute approval above.
 
 ## Historical canonical acceptance and initial local preparation
 

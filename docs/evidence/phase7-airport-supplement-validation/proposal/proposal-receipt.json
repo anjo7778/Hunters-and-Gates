@@ -1,0 +1,95 @@
+{
+  "base_commit": "f9666f7ea7dd3927037b482ed1b4278cf0e23b43",
+  "base_tree": "8c15545cc89b9d6b5b6c514cc084f48ab13d93ea",
+  "scope": "Isolated unapplied supplemental airport capture proposal; no native execution or acceptance claimed.",
+  "files": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFacilityCaptureReadiness.java": {
+      "base_sha256": "8c76f08eee841525f8da89ae6519c93f1dc2475378cc871f8b40bc2748fa56cc",
+      "candidate_sha256": "6bd7c29b25f5e5adc4269d97098e3ba8947e520b9ebaa74d67b5791433d36487"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+      "base_sha256": "b94d02c6d0aed0c8f8e50b7afaf80d18f7c888f7f7078014bc906d08e3c781f1",
+      "candidate_sha256": "06f99a25876d1c40e9fd87a56da3c899e71e6d02c3d82d4e7c837651974a0d67"
+    },
+    "tools/verify_modern_smoke.py": {
+      "base_sha256": "7baae24332980c379b99dbc35088f6998db21a46d4f63161762073d849e3bb0f",
+      "candidate_sha256": "8a9c8dca325e026fcaeddddda5893a5e53535ca76c8c7d907cdc5f7320524da7"
+    },
+    "tests/test_modern_evidence.py": {
+      "base_sha256": "b09e12cbd4efbc3d425cafc713bd4870b539232a3bb9d95fe3b95f362c8ab869",
+      "candidate_sha256": "2559ce2c0db74edccc660770a1b8f00e1b0f1f8efd133539f9a6254c89c9bac2"
+    }
+  },
+  "patch_sha256": "3dd28462e41108f834acfd3cb4ae937200d540ea2288c1f004349ea50f88a40a",
+  "preset": {
+    "name": "airport_exterior_supplement",
+    "feet_formula": [
+      "(minX+maxX)/2-8",
+      "maximumY-4",
+      "minZ+4"
+    ],
+    "target_formula": [
+      "(minX+maxX)/2-28",
+      "groundY+6",
+      "minZ+24"
+    ],
+    "observed_airport_feet": [
+      567.5,
+      115,
+      180
+    ],
+    "observed_airport_target": [
+      547.5,
+      77,
+      200
+    ],
+    "observed_eye_height": 1.6200000047683716,
+    "yaw": 45,
+    "computed_pitch_degrees": 54.477386490076206,
+    "roll": 0
+  },
+  "runtime_validation": "not_run; pending review and original native partial capture diagnostic, then complete unchanged-budget acceptance",
+  "static_preservation": {
+    "original_java_check_lines_retained": true,
+    "original_java_check_line_count": 49,
+    "original_observe_method_verbatim": true,
+    "original_view_ready_verbatim": true,
+    "require_call_counts": {
+      "base": 63,
+      "candidate": 71
+    },
+    "original_test_functions_retained": true,
+    "test_function_counts": {
+      "base": 17,
+      "candidate": 20
+    }
+  },
+  "python_controls": {
+    "exit_code": 0,
+    "tests": 20,
+    "log_sha256": "4a337c53670f008f0ee052c5adb0751528e689aa70a3b02b73e28518e57aa465",
+    "scope": "Synthetic verifier rejection controls only; no native render or Java compilation claimed.",
+    "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/tests:/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/tools python -m unittest discover -s candidate/tests -p test_modern_evidence.py -v"
+  },
+  "preset_source_review": {
+    "native_sources_archive": "/tmp/phase7-dossier-client-build-c851de14/moddev/artifacts/neoforge-21.1.259-sources.jar",
+    "native_source_member_sha256": {
+      "net/minecraft/client/renderer/GameRenderer.java": "8c5072680745109c5bba66c4ba207ee8df690298be1e28bf6fedf248f8b7b2d0",
+      "net/minecraft/client/renderer/FogRenderer.java": "62225cf1013614fa4b337b31704241c6cbbcf69deb563dbde11df968b611a324"
+    },
+    "ordinary_terrain_fog": {
+      "effective_render_distance_chunks": 5,
+      "distance_blocks": 80,
+      "start_blocks": 72,
+      "end_blocks": 80,
+      "shape": "CYLINDER"
+    },
+    "template": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+    "template_sha256": "743d5dbf9453496666fb7be991f0e9b51bef5d57958c8c629e2aaffaac280688",
+    "scope": "Read-only preset review; actual native projection, visibility, and image readability remain untested."
+  },
+  "apply_check": {
+    "exit_code": 0,
+    "mutation": false
+  }
+}

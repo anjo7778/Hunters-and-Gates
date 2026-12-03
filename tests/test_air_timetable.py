@@ -32,23 +32,23 @@ def example():
     return wait_for_leg(leg),leg
 
 class NativeAirTimetableContractTest(unittest.TestCase):
-    def check(self,wait,leg):return gate.validate(wait,leg,0,{"123","124","125"})
+    def check(self,wait,leg):return gate.validate(wait,leg,0)
     def test_private_offer_wait_spans_purchase_without_a_new_entry_or_deadline(self):
         wait, leg = example()
         purchase = wait["entry_server_tick"] + 1
         original = deepcopy(wait)
         with self.assertRaisesRegex(ValueError, "AIR wait entry tick"):
-            gate.validate(wait, leg, purchase, {"123"})
-        gate.validate(wait, leg, purchase, {"123"}, offer_before_purchase=True)
+            gate.validate(wait, leg, purchase)
+        gate.validate(wait, leg, purchase, offer_before_purchase=True)
         self.assertEqual(wait, original)
 
     def test_private_offer_cannot_reset_its_original_wait_after_purchase(self):
         wait, leg = example()
         with self.assertRaisesRegex(ValueError, "AIR wait entry tick"):
-            gate.validate(wait, leg, wait["entry_server_tick"] - 1, {"123"}, offer_before_purchase=True)
+            gate.validate(wait, leg, wait["entry_server_tick"] - 1, offer_before_purchase=True)
         wait["deadline_native_millis"] += 50
         with self.assertRaises(ValueError):
-            gate.validate(wait, leg, 195, {"123"}, offer_before_purchase=True)
+            gate.validate(wait, leg, 195, offer_before_purchase=True)
 
     def test_valid_synthetic_contract_retains_original_max_two(self):
         wait,leg=example();self.assertEqual(self.check(wait,leg)["budget_millis"],1420100)
@@ -61,7 +61,7 @@ class NativeAirTimetableContractTest(unittest.TestCase):
         body=deepcopy(wait["final_fleet"][0]);body.update(vehicle="124",on_route=False);wait["final_fleet"].append(body)
         self.assertEqual(self.check(wait,leg)["observed_native_identities"],2)
     def test_native_wait_policy_mode_and_fixed_guard_cannot_be_relabeled(self):
-        changes=[lambda w:w.update(policy="finite_native_train_rotation_v1"),lambda w:w.update(native_transport_mode="TRAIN"),lambda w:w.update(stall_wall_limit_millis=240001),lambda w:w.update(fixture_total_limit_millis=4500000),lambda w:w.update(plan_fingerprint="bad")]
+        changes=[lambda w:w.update(policy="finite_native_train_rotation_v1"),lambda w:w.update(native_transport_mode="TRAIN"),lambda w:w.update(stall_wall_limit_millis=240001),lambda w:w.update(fixture_total_limit_millis=4500000),lambda w:w.update(fixture_total_limit_millis=6300000),lambda w:w.update(boarding_wall_limit_millis=6300000),lambda w:w.update(fixture_total_limit_millis=7200000),lambda w:w.update(boarding_wall_limit_millis=7200000),lambda w:w.update(plan_fingerprint="bad")]
         for change in changes:
             with self.subTest(change=change):
                 wait,leg=example();change(wait)

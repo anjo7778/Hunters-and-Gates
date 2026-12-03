@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "purpose": "Durable narrow AIR historical-fleet oracle proposal and original-evidence bundle",
+  "base_commit": "5e8cc6f790ff75c374fdba2b1b329b8e72457bc5",
+  "base_tree": "800085228ac7e2e1703a5897ba0f195326a13463",
+  "patch": "air-historical-fleet-oracle.patch",
+  "patch_sha256": "19aa45adc0e583de41e0c934c50dc80be516308ceefb4f79d5868295d6569ab5",
+  "preparation_status": "Original proposal receipts are preserved without changing their proposed/not-applied-by-preparer status. Parent integration and later acceptance are separate events.",
+  "groups": {
+    "proposal": [
+      "README.md",
+      "review.json",
+      "preparation.json",
+      "air-historical-fleet-oracle.patch",
+      "upstream-original-air-oracle.patch"
+    ],
+    "original_evidence": [
+      "retirement-evidence.json",
+      "original-pr193-result.json.gz",
+      "original-public-flight-replay.json"
+    ],
+    "offline_proof": [
+      "baseline-offline-validation.log",
+      "candidate-offline-validation.log",
+      "offline-validation.json",
+      "validation-inputs.json"
+    ],
+    "exact_file_copies": [
+      "base/",
+      "candidate/"
+    ]
+  },
+  "current_original_membership_review": {
+    "samples": 272,
+    "present_first": 29,
+    "absent_remaining": 243,
+    "first_absent_zero_based_index": 29,
+    "exact_result_sha256": "0266e428708ae828d71f9fdd2bb3d7abc23eadb5b8ef0fdd7a95390dee3ed7d3",
+    "method": "All retained membership rows were derived directly from unchanged original JSON; the complete original input is now retained losslessly in this bundle."
+  },
+  "baseline_result": {
+    "tests": 1,
+    "exit_code": 1,
+    "expected_failure": "The passenger native vehicle is absent from the original saved fleet."
+  },
+  "candidate_result": {
+    "tests": 57,
+    "exit_code": 0
+  },
+  "runtime_acceptance": false,
+  "native_run": false,
+  "source_or_active_checkout_edits_by_preparer": false,
+  "inventory": "checksums.json",
+  "inventory_scope": "All current top-level deliverable files and exact base/candidate copies. Validation-runtime copies and preserved superseded cf5 preparation are deliberately outside this compact bundle."
+}

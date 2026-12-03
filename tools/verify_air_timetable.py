@@ -2,6 +2,9 @@
 
 Original max-two native pools may be lazily populated by MTR. They are never
 represented as one-car sidings and cannot extend the original frozen deadline.
+Native finite pools may retire a completed aircraft before the final save; the
+boarded body must instead match the original active boarding fleet, route, model
+and native alighting record. Final-save fleet equality is checked on reopen.
 Synthetic unit fixtures do not accept an actual rendered/paid flight.
 """
 import math
@@ -82,7 +85,7 @@ def _fleet(value,schedules,active_key,known,*,compact):
         require(all(active[sid]==int(row[active_key]) for sid,row in by_side.items()),"Native AIR schedule and actual occupancy disagree")
     return rows
 
-def validate(value,leg,ticket_start,fleet,*,offer_before_purchase=False):
+def validate(value,leg,ticket_start,*,offer_before_purchase=False):
     wait=mapping(value,"Frozen native AIR wait")
     for key,expected in {"schema":1,"quantum_millis":QUANTUM,"stop_grace_millis":STOP_GRACE,"stall_wall_limit_millis":STALL_LIMIT,"fixture_total_limit_millis":TOTAL_LIMIT}.items():
         require(type(wait.get(key)) is int and wait[key]==expected,"AIR wait changed its "+key+" contract")
@@ -91,7 +94,7 @@ def validate(value,leg,ticket_start,fleet,*,offer_before_purchase=False):
     for key in ("origin_platform","destination_platform","native_route"):
         require(wait.get(key)==identity(leg.get(key),"Paid AIR "+key),"AIR observation differs from actual paid platforms/route")
     origin,destination,route=(wait[k] for k in ("origin_platform","destination_platform","native_route"));require(origin!=destination,"AIR platforms identical")
-    vehicle=identity(leg.get("native_vehicle"),"Actual boarded aircraft");require(vehicle in fleet,"Actual aircraft absent from saved original fleet")
+    vehicle=identity(leg.get("native_vehicle"),"Actual boarded aircraft")
     alighting=mapping(leg.get("alighting"),"Actual native AIR alighting")
     require(alighting.get("destination_platform")==destination and alighting.get("native_vehicle")==vehicle,"AIR wait differs from actual destination/vehicle")
     boarding=integer(leg.get("start_tick"),ticket_start,LONG_MAX,"Actual AIR boarding tick")

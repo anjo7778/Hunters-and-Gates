@@ -1,0 +1,30 @@
+# Main Class
+cpw.mods.bootstraplauncher.BootstrapLauncher
+
+# NeoForge Run-Type Program Arguments
+--launchTarget
+forgeclientdev
+--version
+21.1.259
+--assetIndex
+17
+--assetsDir
+/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/assets
+--gameDir
+.
+--fml.fmlVersion
+4.0.45
+--fml.mcVersion
+1.21.1
+--fml.neoForgeVersion
+21.1.259
+--fml.neoFormVersion
+20240808.144430
+
+# User Supplied Program Arguments
+--username
+HG_Modern_Test
+--width
+1280
+--height
+720

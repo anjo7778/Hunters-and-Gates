@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "PROPOSED_NOT_APPLIED_BY_PREPARER",
+  "base_commit": "5e8cc6f790ff75c374fdba2b1b329b8e72457bc5",
+  "base_tree": "800085228ac7e2e1703a5897ba0f195326a13463",
+  "upstream_source": "b2bfb5bae1562639a441f55db87f03b04c83e544",
+  "patch": "air-historical-fleet-oracle.patch",
+  "patch_sha256": "19aa45adc0e583de41e0c934c50dc80be516308ceefb4f79d5868295d6569ab5",
+  "affected_paths": [
+    {
+      "path": "tools/verify_air_timetable.py",
+      "before_sha256": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8",
+      "after_sha256": "5439ed06ef718a214db495da12d2bb55e1b500124760b6dc6cb7533e32719599"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "before_sha256": "0f2240295aff06b9128869992b163952f730c089e7545351a25f97f2d80b9b7b",
+      "after_sha256": "cb422d441ce6a1bb1ba99b7f45d7ecb2f58bc121d46d6192da34c1fdc5c6e9b3"
+    },
+    {
+      "path": "tests/test_air_timetable.py",
+      "before_sha256": "c264352513e408c004cc412081c75dd27f1e50582f1c9abc8ee3b8c3ca9809a8",
+      "after_sha256": "93cdb3e52d56b1bfbd3ec7ba3e4cf8070a86361e389f670c50812e167348af97"
+    },
+    {
+      "path": "tests/test_modern_journeys.py",
+      "before_sha256": "05ff64039fd0d8a879b1b8c27e551bb2d2fbeaa347f08229d22f1912e50d0f6a",
+      "after_sha256": "49eb54176008fc02f307c7fd7d65dbb8efac88a638e5e618e4f1e85f3fca37ff"
+    }
+  ],
+  "source_evidence": "retirement-evidence.json",
+  "original_result_sha256": "0266e428708ae828d71f9fdd2bb3d7abc23eadb5b8ef0fdd7a95390dee3ed7d3",
+  "removed_historical_requirements": [
+    "AIR boarded identity must belong to the much later saved fleet inside verify_air_timetable.validate",
+    "FLIGHT leg identity must belong to that later saved fleet inside verify_modern_journeys.validate_journeys"
+  ],
+  "preserved_requirements": [
+    "Actual boarded body exists in the immutable complete native boarding fleet and final native progress witness",
+    "Exact body, original model, adjacent platforms, route, sole active siding, max-two pool and immutable native timetable",
+    "Exact native alighting body and destination",
+    "Fare, motion, altitude, country, paid ticket and charter identity requirements",
+    "Historical saved-fleet membership for all non-FLIGHT modes",
+    "Exact final saved-fleet to reopened-fleet equality in unchanged foundation verifier",
+    "Approved 120/123/135 outer limits and existing AIR/component/native 45-minute and 240-second stall caps",
+    "Every preexisting negative control; three focused upstream lifecycle regressions are additive"
+  ],
+  "protected_paths_sha256": {
+    ".github/workflows/modern-world.yml": "ce5477a5bbc9689e1614aa97988e7dd4383aac2ec4bf9bd1852bb3b549da7ddd",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "a8eee11575c8a4dccf4c4a680c1c30cad4d3cff3c36caadd2a4fba20732f39ca",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "c323daf7befe8c815de121932d6ead1a71358b6fe32f777938e9897100bda84c",
+    "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+    "tools/verify_modern_smoke.py": "fc0ca551403eac126670969dd8694414500f87fb3c9b3608fc1c61859021efe2",
+    "tools/verify_native_timetable.py": "406bc4af27d608009215e8b7a1f05da7fb7318dad733389066d97348798eaae7",
+    "tools/verify_modern_ferry.py": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+    "tests/test_modern_evidence.py": "92e20f5f844a4185dd7f66066db2038c45a84e0a5a8f31651bc4cc7bf1909d68"
+  },
+  "offline_validation": "offline-validation.json",
+  "baseline_new_regression": "fails at original historical saved-fleet membership",
+  "candidate_tests_passed": 57,
+  "candidate_original_public_air_wait_replay": {
+    "budget_millis": 2327350,
+    "progress_samples": 22,
+    "sidings": 2,
+    "observed_native_identities": 4
+  },
+  "no_production_changes": true,
+  "no_airport_waiting_pose_change": true,
+  "no_gate_or_shrine_change": true,
+  "active_checkout_edited": false,
+  "staged": false,
+  "committed": false,
+  "native_run": false,
+  "full_normal_acceptance": false
+}

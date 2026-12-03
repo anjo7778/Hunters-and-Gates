@@ -72,7 +72,7 @@ public final class RenderedModernWorldSmoke {
     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
-    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:4_500_000_000_000L,STEP_LIMIT=240_000_000_000L;
+    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:7_200_000_000_000L,STEP_LIMIT=240_000_000_000L;
     private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","24"));
     private final String generationOrder=System.getProperty("huntersgates.modernOrder","");
     private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);
@@ -228,6 +228,12 @@ public final class RenderedModernWorldSmoke {
             serverAwait("verify actual completed "+kind,player->verifyFacility(player,kind));
             serverAction("position observer for "+kind,player->observe(player,kind));
             waitFor(kind+" client scene synchronized",this::viewReady);waitTicks(kind+" rendered scene settles",40);capture(kind.name().toLowerCase(Locale.ROOT),false);
+            if(kind==FacilityKind.AIRPORT){
+                serverAction("position supplemental airport exterior observer",this::observeAirportExterior);
+                waitFor("supplemental airport exterior client scene synchronized",this::airportExteriorReady);
+                waitTicks("supplemental airport exterior rendered scene settles",40);
+                capture("airport_exterior_supplement",false,this::airportExteriorReady,true);
+            }
         }
         openTerminal(FacilityKind.PENTHOUSE);
         action("open native property page",()->click("Property"));
@@ -445,11 +451,19 @@ public final class RenderedModernWorldSmoke {
         viewpoint=new Vec3(cx,observed.groundY()+Math.max(24,observed.kind().floors()*5+12),b.minZ()-26);
         p.setGameMode(GameType.SPECTATOR);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,28);
     }
+    private void observeAirportExterior(ServerPlayer p){
+        observed=selected.get(FacilityKind.AIRPORT);
+        viewpoint=NativeFacilityCaptureReadiness.airportExteriorViewpoint(observed);
+        p.setGameMode(GameType.SPECTATOR);
+        p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,45,
+                NativeFacilityCaptureReadiness.airportExteriorPitch(observed,p.getEyeHeight()));
+    }
     private void openTerminal(FacilityKind kind){
         action("select the physical "+kind+" counter",()->observed=selected.get(kind));
         roadJourneys.openTerminal(()->selected.get(kind),kind.name());
     }
     private boolean viewReady(){return facilityCaptureReadiness.ready(mc,observed,viewpoint)&&joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
+    private boolean airportExteriorReady(){return facilityCaptureReadiness.readyAirportExterior(mc,observed,viewpoint)&&joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
     private boolean section(CityTerminalNetwork.Section wanted){return mc.screen instanceof CityTerminalScreen s&&s.snapshot().section()==wanted;}
     private String terminalMessage(){return mc.screen instanceof CityTerminalScreen s?s.snapshot().message():"";}
     private void clickAction(String verb){

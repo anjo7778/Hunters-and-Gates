@@ -4,7 +4,7 @@ import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"tools"))
 from osteoforge_evidence import CAPTURES, PREFIX, verify_osteoforge
-from osteoforge_fixtures import receipt
+from osteoforge_fixtures import receipt, scale_native_parent
 
 
 class OsteoforgeEvidenceTests(unittest.TestCase):
@@ -132,6 +132,38 @@ class OsteoforgeEvidenceTests(unittest.TestCase):
         bad["screenshots"][PREFIX+"staff_after_charge"]["family_phase"]["held_draw"]["native_animation"] = "wukong:biped/greatsage/xuli4"
         with self.assertRaisesRegex(ValueError, "expired native charged geometry"):
             verify_osteoforge(bad)
+
+    def test_small_native_parent_pose_cannot_complete_held_eclipse_or_returned_spear(self):
+        for name in ("held_eclipse_3", "held_spear_4"):
+            for axis in range(3):
+                bad = deepcopy(self.result)
+                draw = bad["screenshots"][PREFIX+name]["family_phase"]["held_draw"]
+                factors = [1, 1, 1]
+                factors[axis] = .2
+                scale_native_parent(draw, factors)
+                with self.subTest(name=name, axis=axis), self.assertRaisesRegex(ValueError, "small native parent pose"):
+                    verify_osteoforge(bad)
+
+    def test_native_parent_visibility_uses_actual_actor_scale(self):
+        for actor_scale in (.25, 2):
+            result = deepcopy(self.result)
+            for name in ("held_eclipse_3", "held_spear_4"):
+                draw = result["screenshots"][PREFIX+name]["family_phase"]["held_draw"]
+                draw["mesh"]["actor_scale"] = actor_scale
+                scale_native_parent(draw, [actor_scale * .9375] * 3)
+            with self.subTest(actor_scale=actor_scale):
+                verify_osteoforge(result)
+        bad = deepcopy(self.result)
+        bad["screenshots"][PREFIX+"held_eclipse_3"]["family_phase"]["held_draw"]["mesh"]["actor_scale"] = 2
+        with self.assertRaisesRegex(ValueError, "small native parent pose"):
+            verify_osteoforge(bad)
+
+    def test_genuine_morph_shrink_remains_accepted(self):
+        result = deepcopy(self.result)
+        for generation in range(1, 4):
+            draw = result["screenshots"][PREFIX+"morph_"+str(generation)]["family_phase"]["held_draw"]
+            scale_native_parent(draw, [.2] * 3)
+        verify_osteoforge(result)
 
     def test_renderer_audit_includes_separate_eclipse_handle(self):
         for component in ("sans:osteoforge_morph", "sans:osteoforge_eclipse_handle"):

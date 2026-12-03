@@ -165,6 +165,13 @@ def _draw(data, form, phase, previous):
                    + before[8] * (before[1] * before[6] - before[5] * before[2]))
     _require(abs(determinant) > 1e-12, "degenerate observed native hand pose")
     _mesh(data, draw, form, phase)
+    if phase == "held":
+        # Replay the native parent pose before charge/display/model transforms.
+        # The pinned player's .9375 scale is ordinarily visible, while its
+        # composite equip_item grows Tool_R from .001 even at base idle.
+        parent_basis = [math.hypot(*(before[column * 4 + row] for row in range(3))) for column in range(3)]
+        _require(all(value >= .8 * draw["mesh"]["actor_scale"] for value in parent_basis),
+                 "held capture retained a small native parent pose")
     if phase == "charged":
         _require(draw.get("native_animation") == CHARGED_ANIMATION and transform["scale_enabled"]
                  and transform["translation_enabled"] and scale[1] > 1.2

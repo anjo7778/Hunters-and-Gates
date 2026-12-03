@@ -56,3 +56,24 @@ def receipt(provider="JINGUBANG"):
                                      "server_animation": CHARGED_ANIMATION, "request": CHARGE_REQUEST}
         result["screenshots"][name] = {"family_phase": data, "source_ability": "sans_osteoforge", "world_frame": 100+i, "sha256": f"{i:064x}"}
     return result
+
+
+def scale_native_parent(draw, factors):
+    """Coherently scale this synthetic idle parent's observed and final poses."""
+    assert not draw["transform"]["scale_enabled"] and not draw["transform"]["translation_enabled"]
+    for key in ("before", "after", "expected"):
+        for column, factor in enumerate(factors):
+            for row in range(4):
+                draw["transform"][key][column * 4 + row] *= factor
+    mesh = draw["mesh"]
+    for column, factor in enumerate(factors):
+        for row in range(4):
+            mesh["matrix"][column * 4 + row] *= factor
+    mesh["basis"] = [value * factor for value, factor in zip(mesh["basis"], factors)]
+    mesh["longitudinal_span"] *= factors[1]
+    mesh["passes"]["meaningful"] = int(mesh["longitudinal_span"] >= 2 * mesh["actor_scale"])
+    mesh["axis_pixels"] = []
+    for y in mesh["authored_y"]:
+        # Independent quarter-turn camera plus translation from receipt().
+        mesh["axis_pixels"].extend(((1.2-mesh["matrix"][5]*y-mesh["matrix"][13])*640,
+                                     (1.1-mesh["matrix"][4]*y-mesh["matrix"][12])*360))

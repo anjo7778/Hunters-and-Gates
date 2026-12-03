@@ -149,6 +149,7 @@ import org.slf4j.Logger;
 public final class RenderedClientSmoke {
     private static final Logger LOG = LogUtils.getLogger();
     private static final String WORLD = "hunters-gates-client-smoke";
+    private static final String EMERGENCY_QUEST_RULE = "slrEmergencyQuests";
     private static final int KINETIC_EFFECT_CAPTURE = -3;
     private static final int NATIVE_LOOT_CAPTURE = -4;
     private static final double GALLERY_PROJECTILE_DISTANCE = 16;
@@ -287,6 +288,7 @@ public final class RenderedClientSmoke {
     private long settingsConflictRevision;
     private long savedPolicyRevision;
     private final Map<String, Object> settingsEvidence = new LinkedHashMap<>();
+    private volatile Map<String, Object> nativeEmergencyQuestFixture = Map.of();
     private CountryConfig createdCountries;
     private int editedCountry;
     private int originalNationality;
@@ -372,6 +374,7 @@ public final class RenderedClientSmoke {
                     .filter(type -> type.preset() != null && type.preset().is(WorldPresets.FLAT)).findFirst().orElseThrow());
             state.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
             state.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, null);
+            configureNativeEmergencyQuestFixture(state.getGameRules());
         });
         action("open Hunters and Gates creation tab", () -> clickWidget("Hunters & Gates"));
         action("open new world settings editor", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
@@ -448,6 +451,7 @@ public final class RenderedClientSmoke {
         waitFor("singleplayer joined", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
         action("verify actual renderer environment after join",()->shaderEnvironment.sample("joined"));
         action("retain client identity", () -> {playerId = mc.player.getUUID();creating=false;mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");});
+        serverAction("native emergency quest rule is isolated before gameplay", p -> observeNativeEmergencyQuestFixture(p,"joined"));
         waitTicks("settle native startup and tutorial before short-lived casts",160);
         settingsPlan();
         if(!focusedGallery.isEmpty()){
@@ -1142,6 +1146,7 @@ public final class RenderedClientSmoke {
         waitFor("world fully disconnected", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
+        serverAction("native emergency quest rule survives actual rejoin", p -> observeNativeEmergencyQuestFixture(p,"rejoined"));
         waitFor("saved selected appearance reloaded", () -> Phase2AppearanceProbe.rejoined(mc));
         serverAction("equip rejoined unarmored contour fixture",p->Phase2AppearanceProbe.equipContour(p,false));
         waitTicks("allow rejoined equipment to synchronize",20);
@@ -3817,6 +3822,55 @@ public final class RenderedClientSmoke {
         mc.disconnect(new TitleScreen());
     }
 
+    private void configureNativeEmergencyQuestFixture(GameRules rules) {
+        check(mc.level == null && mc.getSingleplayerServer() == null,
+                "Native emergency fixture rule must be configured before the disposable world starts");
+        boolean loaded = ModList.get().isLoaded("slrdungeons");
+        var values = new LinkedHashMap<String,Object>();
+        values.put("mod_loaded", loaded);
+        values.put("rule", EMERGENCY_QUEST_RULE);
+        values.put("scope", "fresh disposable client-test world only; native defaults and production quests are unchanged");
+        if (loaded) {
+            // Dungeon Expansion's timed EVENT spawns do not use doMobSpawning.
+            // Its native rule excludes random quests before they can start;
+            // never cancel an active quest or suppress its native failure cost.
+            var rule = nativeEmergencyQuestRule(rules);
+            values.put("creation_before", rule.get());
+            rule.set(false, null);
+            check(!rule.get(), "Native emergency quest rule did not accept the creation setting");
+            values.put("creation_value", rule.get());
+            values.put("configured_before_world_creation", true);
+        }
+        nativeEmergencyQuestFixture = Map.copyOf(values);
+    }
+    private void observeNativeEmergencyQuestFixture(ServerPlayer player, String phase) {
+        check(player.server.isSameThread(), "Native fixture rule readback requires the server thread");
+        var values = new LinkedHashMap<>(nativeEmergencyQuestFixture);
+        check(Boolean.valueOf(ModList.get().isLoaded("slrdungeons")).equals(values.get("mod_loaded")),
+                "Native emergency quest provider changed during the disposable world lifecycle");
+        if (ModList.get().isLoaded("slrdungeons")) {
+            var level = player.serverLevel();
+            boolean enabled = nativeEmergencyQuestRule(level.getGameRules()).get();
+            check(!enabled, "Native emergency quest rule must remain disabled in the disposable world: " + phase);
+            values.put(phase, Map.of("value", enabled, "game_time", level.getGameTime(),
+                    "dimension", level.dimension().location().toString()));
+        } else values.put(phase, Map.of("mod_loaded", false));
+        nativeEmergencyQuestFixture = Map.copyOf(values);
+    }
+    private static GameRules.BooleanValue nativeEmergencyQuestRule(GameRules rules) {
+        var matches = new ArrayList<GameRules.Key<GameRules.BooleanValue>>();
+        GameRules.visitGameRuleTypes(new GameRules.GameRuleTypeVisitor() {
+            @Override public void visitBoolean(GameRules.Key<GameRules.BooleanValue> key,
+                                               GameRules.Type<GameRules.BooleanValue> type) {
+                if (EMERGENCY_QUEST_RULE.equals(key.getId())) matches.add(key);
+            }
+        });
+        check(matches.size() == 1, "Pinned native Boolean gamerule is absent or has changed: " + EMERGENCY_QUEST_RULE);
+        var value = rules.getRule(matches.getFirst());
+        check(value != null, "Native emergency quest rule is missing from the actual world rules");
+        return value;
+    }
+
     private void prepareArena(ServerPlayer p) {
         var level = p.serverLevel();
         level.setDayTime(6000);
@@ -5223,6 +5277,7 @@ public final class RenderedClientSmoke {
             evidence.put("capture_diagnostics",captureDiagnosticReport);
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("world_settings", settingsEvidence);
+            evidence.put("native_emergency_quest_fixture", nativeEmergencyQuestFixture);
             evidence.put("countries", countryEvidence);
             evidence.put("monster_society",MonsterClientProbe.evidence());
             evidence.put("phone",PhoneClientProbe.evidence());

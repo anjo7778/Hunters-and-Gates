@@ -1,0 +1,175 @@
+name: Phase6 pinned native combat audit
+
+on:
+  push:
+    branches: ['diagnostic/phase6-native-roll-audit-20261203']
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-pinned-native-combat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Inspect exact pinned class bytes without invoking native code
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64
+          import hashlib
+          import io
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import tempfile
+          import urllib.request
+          import zipfile
+          
+          BASE = "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+          WORKFLOW = ".github/workflows/phase6-native-roll-audit.yml"
+          BRANCH = "diagnostic/phase6-native-roll-audit-20261203"
+          PIN = {
+              "filename": "SLHS-1.0.11.jar",
+              "size": 2664252,
+              "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+              "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+          }
+          ROOTS = (
+              "com/nexshey/huntersociety/combat/HunterCombatAIManager",
+              "com/nexshey/huntersociety/combat/HunterSkillLibrary",
+          )
+          MAX_CLASSES = 12
+          MAX_CLASS_BYTES = 196608
+          MAX_DISASSEMBLY_BYTES = 786432
+          MAX_TOTAL_BYTES = 3145728
+          OUT = pathlib.Path("native-roll-audit")
+          OUT.mkdir()
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          def identity(raw):
+              return {
+                  "size": len(raw),
+                  "sha256": hashlib.sha256(raw).hexdigest(),
+                  "git_blob": hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest(),
+              }
+          head = git("rev-parse", "HEAD")
+          assert head == os.environ["GITHUB_SHA"]
+          assert os.environ["GITHUB_REF"] == "refs/heads/" + BRANCH
+          assert git("rev-list", "--parents", "-n", "1", "HEAD").split() == [head, BASE]
+          assert git("diff", "--name-only", BASE, "HEAD").splitlines() == [WORKFLOW]
+          assert git("status", "--porcelain", "--untracked-files=no") == ""
+          lock_bytes = pathlib.Path("pack.lock.json").read_bytes()
+          lock = json.loads(lock_bytes)
+          entries = [entry for entry in lock["mods"] if entry.get("filename") == PIN["filename"]]
+          assert len(entries) == 1
+          assert all(entries[0].get(key) == value for key, value in PIN.items())
+          source = {
+              "schema": 1, "purpose": "Pinned binary inspection only; no native execution or release qualification.",
+              "github_sha": head, "base": BASE, "tree": git("rev-parse", "HEAD^{tree}"),
+              "workflow": WORKFLOW, "branch": BRANCH,
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "pin": PIN, "pack_lock": identity(lock_bytes),
+              "limits": {"classes": MAX_CLASSES, "one_class_bytes": MAX_CLASS_BYTES,
+                         "one_disassembly_bytes": MAX_DISASSEMBLY_BYTES, "retained_payload_bytes": MAX_TOTAL_BYTES},
+          }
+          (OUT / "source.json").write_text(json.dumps(source, indent=2) + "\n", encoding="utf-8")
+          with urllib.request.urlopen(PIN["url"], timeout=60) as response:
+              raw_jar = response.read(PIN["size"] + 1)
+          assert len(raw_jar) == PIN["size"], "Pinned JAR size differs."
+          assert hashlib.sha256(raw_jar).hexdigest() == PIN["sha256"], "Pinned JAR hash differs."
+          archive = zipfile.ZipFile(io.BytesIO(raw_jar))
+          names = set(archive.namelist())
+          inventory = sorted(name for name in names if name.startswith("com/nexshey/huntersociety/combat/") and name.endswith(".class"))
+          (OUT / "combat-class-inventory.json").write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
+          method_ref = re.compile(r"// (?:Interface)?Method ([\w/$]+)\.([^:\s]+):")
+          helper_hint = re.compile(r"accuracy|rollhit|utility|select|choose|skill|cooldown|tank", re.IGNORECASE)
+          queue = list(ROOTS)
+          queued = set(queue)
+          retained = 0
+          records = []
+          references = []
+          with tempfile.TemporaryDirectory(prefix="hg-pinned-combat-") as temporary:
+              jar_path = pathlib.Path(temporary) / PIN["filename"]
+              jar_path.write_bytes(raw_jar)
+              java_version = subprocess.run(["javap", "-version"], check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=15).stdout
+              assert len(java_version) <= 4096
+              (OUT / "javap-version.txt").write_bytes(java_version)
+              while queue:
+                  owner = queue.pop(0)
+                  assert len(records) < MAX_CLASSES, "Referenced helper class cap reached; audit is incomplete."
+                  member = owner + ".class"
+                  assert member in names, "Required class is absent from the pinned JAR: " + member
+                  info = archive.getinfo(member)
+                  assert 0 < info.file_size <= MAX_CLASS_BYTES
+                  class_bytes = archive.read(member)
+                  result = subprocess.run(
+                      ["javap", "-p", "-c", "-s", "-constants", "-classpath", str(jar_path), owner.replace("/", ".")],
+                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=45, check=False,
+                  )
+                  assert result.returncode == 0, "javap failed for " + owner
+                  disassembly = result.stdout
+                  assert 0 < len(disassembly) <= MAX_DISASSEMBLY_BYTES
+                  assert retained + len(class_bytes) + len(disassembly) <= MAX_TOTAL_BYTES
+                  retained += len(class_bytes) + len(disassembly)
+                  stem = owner.replace("/", "__")
+                  class_path = stem + ".class"
+                  text_path = stem + ".javap.txt"
+                  (OUT / class_path).write_bytes(class_bytes)
+                  (OUT / text_path).write_bytes(disassembly)
+                  text = disassembly.decode("utf-8", errors="strict")
+                  if owner == ROOTS[0]:
+                      assert re.search(r"\brollHit\(", text), "Original rollHit method was not found."
+                  refs = sorted(set(method_ref.findall(text)))
+                  for called_owner, method in refs:
+                      if called_owner.startswith("com/nexshey/huntersociety/"):
+                          references.append({"caller": owner, "owner": called_owner, "method": method,
+                                             "present_in_pinned_jar": called_owner + ".class" in names})
+                          if helper_hint.search(called_owner.rsplit("/", 1)[-1] + "." + method):
+                              if called_owner + ".class" in names and called_owner not in queued:
+                                  queued.add(called_owner)
+                                  queue.append(called_owner)
+                  records.append({"owner": owner, "member": member, "class_path": class_path,
+                                  "class": identity(class_bytes), "disassembly_path": text_path,
+                                  "disassembly": identity(disassembly)})
+                  print("HG_PINNED_CLASS_BEGIN " + json.dumps(records[-1], separators=(",", ":")), flush=True)
+                  encoded = base64.b64encode(class_bytes).decode("ascii")
+                  for index, offset in enumerate(range(0, len(encoded), 8000)):
+                      print("HG_PINNED_CLASS_CHUNK " + json.dumps({"owner": owner, "index": index, "base64": encoded[offset:offset + 8000]}, separators=(",", ":")), flush=True)
+                  print("HG_PINNED_CLASS_END " + json.dumps({"owner": owner}), flush=True)
+                  print("HG_PINNED_JAVAP_BEGIN " + json.dumps({"owner": owner, **identity(disassembly)}), flush=True)
+                  print(text, end="" if text.endswith("\n") else "\n", flush=True)
+                  print("HG_PINNED_JAVAP_END " + json.dumps({"owner": owner}), flush=True)
+          report = {
+              **source, "download_verified": True, "classes": records, "retained_payload_bytes": retained,
+              "same_jar_method_references": references,
+              "scope": "Complete javap output for the two named roots and bounded directly referenced same-JAR accuracy/selection/skill helpers. External owners are not executed or interpreted. Success means inspection completed, not a combat test or a determination of the original failure cause.",
+          }
+          report_bytes = (json.dumps(report, indent=2) + "\n").encode("utf-8")
+          assert len(report_bytes) <= 262144
+          (OUT / "audit.json").write_bytes(report_bytes)
+          print("HG_PINNED_AUDIT " + json.dumps(report, separators=(",", ":")), flush=True)
+          
+          PY
+      - name: Retain original class bytes and complete bounded disassembly
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: phase6-pinned-native-combat-${{ github.sha }}
+          path: native-roll-audit/
+          if-no-files-found: error
+          retention-days: 14

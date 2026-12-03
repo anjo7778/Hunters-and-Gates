@@ -22,7 +22,12 @@ final class NpcRefining {
         String id=BuiltInRegistries.ITEM.getKey(raw.getItem()).toString();
         return Arrays.stream(GateDepositPlan.Metal.values()).filter(m->m.rawId().equals(id)).findFirst().orElse(null);
     }
-    static boolean isInput(ItemStack item){return item!=null&&!item.isEmpty()&&(metal(item)!=null||item.is(Items.COAL));}
+    /** The actual reviewed smelting fuel, not an arbitrary foreign market item. */
+    static boolean plainFuel(ItemStack item){
+        return item!=null&&!item.isEmpty()&&item.is(Items.COAL)&&item.getCount()<=item.getMaxStackSize()
+            &&ItemStack.matches(item.copyWithCount(1),new ItemStack(Items.COAL));
+    }
+    static boolean isInput(ItemStack item){return item!=null&&!item.isEmpty()&&(metal(item)!=null||plainFuel(item));}
     private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
     private static CompoundTag encode(MinecraftServer server,ItemStack stack){return stack.isEmpty()?new CompoundTag():(CompoundTag)stack.save(server.registryAccess());}
     static boolean working(CommerceState state,UUID hunter){
@@ -47,7 +52,7 @@ final class NpcRefining {
         for(var lot:state.lots.values()){
             if(!available(lot,owner,region))continue;
             var stack=decode(server,lot);
-            if(raw?qualifiedRaw(server,profile,stack):stack.is(Items.COAL))return lot;
+            if(raw?qualifiedRaw(server,profile,stack):plainFuel(stack))return lot;
         }
         return null;
     }
@@ -60,7 +65,7 @@ final class NpcRefining {
         var fuel=input(server,state,owner,region,profile,false);
         // A valid, qualified native recipe is required before any autonomous bid.
         // An unusable reserve does not justify buying fuel or block usable stock.
-        if(offered.is(Items.COAL))return raw!=null&&fuel==null;
+        if(plainFuel(offered))return raw!=null&&fuel==null;
         return raw==null&&qualifiedRaw(server,profile,offered);
     }
     static boolean retainOrStart(MinecraftServer server,HunterSocietySavedData data,CommerceState state,

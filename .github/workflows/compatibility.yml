@@ -26,6 +26,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Assemble source-only family PR contributions
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        run: python tools/family_content.py generate --write
+      - name: Require current family sources
+        run: python tools/family_content.py generate --check
       - name: Validate definition and transaction regression tests
         run: python -m unittest discover -s tests -v
       - name: Boot, tick, save and stop a disposable NeoForge server

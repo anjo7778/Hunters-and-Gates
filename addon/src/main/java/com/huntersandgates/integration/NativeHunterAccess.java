@@ -197,6 +197,10 @@ public final class NativeHunterAccess {
         if((imageOwner!=null||!summonedBy.isBlank())&&caster.level() instanceof net.minecraft.server.level.ServerLevel level&&caster instanceof net.minecraft.world.entity.LivingEntity living){
             try{var owner=level.getEntity(imageOwner!=null?imageOwner:java.util.UUID.fromString(summonedBy));if(owner instanceof net.minecraft.world.entity.LivingEntity ally&&com.huntersandgates.platform.PowerTargets.ally(living,ally))return false;}catch(IllegalArgumentException ignored){}
         }
+        if(caster instanceof net.solocraft.entity.HunterEntity hunter
+                && com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
+                && (!(target instanceof net.minecraft.world.entity.LivingEntity livingTarget)
+                    || !com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,livingTarget)))return false;
         return caster instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()
                 && !living.isSpectator() && ((caster instanceof ServerPlayer&&isAwakened(caster))
                 ||(caster instanceof net.solocraft.entity.HunterEntity hunter&&com.huntersandgates.platform.NpcPowerProfiles.family(hunter).isPresent()))

@@ -178,6 +178,10 @@ class ReleaseTests(unittest.TestCase):
 
     def test_archive_rejects_vendor_code_test_mod_and_embedded_dependency(self):
         for name in ("net/solocraft/Foreign.class", "com/huntersandgates/test/Fixture.class",
+                     "com/huntersandgates/families/fire/FireFieldGameTests.class",
+                     "com/huntersandgates/families/fire/FireFieldGameTests$Fixture.class",
+                     "com/huntersandgates/families/water/WaterClientProbe.class",
+                     "com/huntersandgates/families/time/TimeTest.class",
                      "META-INF/jarjar/dependency.jar", "assets/huntersgates/dependency.jar",
                      "../escape.class", "com\\huntersandgates\\Other.class", "foreign.mixins.json"):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
@@ -187,6 +191,95 @@ class ReleaseTests(unittest.TestCase):
         name = "huntersgates.society.mixins.json"
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
         release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
+
+    def test_current_native_mixin_metadata_passes_strict_archive_gate(self):
+        resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        metadata = (resources / "META-INF/neoforge.mods.toml").read_text().replace("${version}", VERSION)
+        files = {path.name: path.read_bytes() for path in resources.glob("*.mixins.json")}
+        files[release.SLS_MIXIN_CLASS] = CLASS
+        config = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
+        for name in [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]:
+            files[name.replace(".", "/") + ".class"] = CLASS
+        release.inspect_jar(make_jar(files, metadata), VERSION)
+
+    def test_native_mixin_metadata_rejects_unreviewed_conditions_fields_and_duplicates(self):
+        declarations = (
+            'config="unexpected.mixins.json"',
+            'config="huntersgates.society.mixins.json"',
+            'config="huntersgates.society.mixins.json"\nrequiredMods=["unexpected"]',
+            'config="huntersgates.society.mixins.json"\nrequiredMods=["hunter_society","unexpected"]',
+            'config="huntersgates.society.mixins.json"\nrequiredMods="hunter_society"',
+            'config="huntersgates.lostcities.mixins.json"\nrequiredMods=["lostcities"]',
+            'config="huntersgates.mixins.json"\npriority=1000',
+            'config="huntersgates.lostcities.mixins.json"\n[[mixins]]\nconfig="huntersgates.lostcities.mixins.json"',
+        )
+        for declaration in declarations:
+            with self.subTest(declaration=declaration), self.assertRaisesRegex(
+                    release.ReleaseError, "Unexpected or duplicate addon mixin declaration"):
+                release.inspect_jar(make_jar(metadata=METADATA+'\n[[mixins]]\n'+declaration+'\n'), VERSION)
+
+    def test_lost_cities_config_requires_exact_owned_plugin_classes_and_json(self):
+        resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        name = release.LOST_CITIES_MIXIN_CONFIG
+        config = json.loads((resources / name).read_text())
+        metadata = METADATA+'\n[[mixins]]\nconfig="'+name+'"\n'
+        classes = [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]
+        files = {item.replace(".", "/") + ".class": CLASS for item in classes}
+        files[name] = json.dumps(config)
+        release.inspect_jar(make_jar(files, metadata), VERSION)
+        for bad in (dict(config, plugin="unexpected.Plugin"),
+                    dict(config, mixins=config["mixins"]+["UnreviewedMixin"]),
+                    dict(config, client=["UnreviewedClientMixin"]),
+                    dict(config, required=False), dict(config, required=1),
+                    dict(config, injectors={"defaultRequire": True})):
+            with self.subTest(config=bad), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(dict(files, **{name: json.dumps(bad)}), metadata), VERSION)
+        for missing in (name, *[item.replace(".", "/") + ".class" for item in classes]):
+            incomplete = {key: value for key, value in files.items() if key != missing}
+            with self.subTest(missing=missing), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(incomplete, metadata), VERSION)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(files, METADATA), VERSION)
+        plugin_path = config["plugin"].replace(".", "/") + ".class"
+        wrong_case = dict(files)
+        wrong_case[plugin_path.lower()] = wrong_case.pop(plugin_path)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(wrong_case, metadata), VERSION)
+        duplicate = json.dumps(config).replace('"required": true', '"required": false, "required": true')
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(dict(files, **{name: duplicate}), metadata), VERSION)
+
+    def test_archive_accepts_only_the_reviewed_animal_notice(self):
+        name="META-INF/licenses/Quaternius-Animated-Animals-CC0.txt"
+        notice=Path(__file__).resolve().parents[1]/"asset-library/licenses/Quaternius-Animated-Animals-CC0.txt"
+        release.inspect_jar(make_jar({name:notice.read_bytes()}),VERSION)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar({"META-INF/licenses/Unverified-Assets.txt":"unknown permission"}),VERSION)
+    def test_only_reviewed_optional_client_mixin_configuration_is_permitted(self):
+        metadata=METADATA+'\n[[mixins]]\nconfig="'+release.SLS_MIXIN_CONFIG+'"\n'
+        config=deepcopy(release.SLS_MIXIN_DEFINITION)
+        files={release.SLS_MIXIN_CONFIG:json.dumps(config),release.SLS_MIXIN_CLASS:CLASS}
+        release.inspect_jar(make_jar(files,metadata),VERSION)
+        for bad in (dict(config,required=True),
+                    dict(config,mixins=["server.OtherMixin"]),
+                    dict(config,client=["client.OtherMixin"]),
+                    dict(config,plugin="unexpected.Plugin"),
+                    dict(config,injectors={"defaultRequire":True}),
+                    dict(config,injectors={"defaultRequire":0.0})):
+            with self.subTest(config=bad),self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:json.dumps(bad)}),metadata),VERSION)
+        for incomplete,descriptor in (
+                ({release.SLS_MIXIN_CONFIG:files[release.SLS_MIXIN_CONFIG]},metadata),
+                ({release.SLS_MIXIN_CLASS:CLASS},metadata),
+                (files,METADATA),
+                ({},metadata),
+                (dict(files,**{"unexpected.mixins.json":"{}"}),metadata),
+                (files,metadata+'\n[[mixins]]\nconfig="unexpected.mixins.json"\n')):
+            with self.subTest(files=incomplete,metadata=descriptor),self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(incomplete,descriptor),VERSION)
+        duplicate=json.dumps(config).replace('"required": false','"required": true, "required": false')
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:duplicate}),metadata),VERSION)
 
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)
@@ -245,6 +338,25 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(client.release["draft"])
         self.assertEqual(pin["sha256"], record["sha256"])
         self.assertEqual(pin["url"], f"https://github.com/{release.REPOSITORY}/releases/download/{record['tag']}/{self.filename}")
+        self.assertTrue(client.release["body"].endswith(
+            "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads."))
+        self.assertNotIn("native Wukong staff", client.release["body"])
+
+    def test_release_description_identifies_bundled_runtime_and_unloaded_corresponding_sources(self):
+        record, _, _ = self.packaged()
+        runtime = {"version": "1.0.0-neoforge-staff-port.1",
+                   "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar"}
+        sources = {"path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar"}
+        record["bundled_providers"] = {"wukong": {"runtime": runtime, "sources": sources}}
+        body = release.release_body(record)
+        self.assertIn("separately licensed native Wukong staff runtime", body)
+        for identity in (runtime["version"], runtime["path"], sources["path"]):
+            self.assertIn("`" + identity + "`", body)
+        self.assertIn("complete corresponding-source archive", body)
+        self.assertIn("is not loaded as a mod", body)
+        self.assertIn("license, attribution and asset provenance", body)
+        self.assertTrue(body.endswith("Other required mods remain separate downloads."))
+        self.assertNotIn("contains only the Hunters & Gates addon", body)
 
     def test_source_tree_must_match_reviewed_main_before_any_write(self):
         record, jar, checksums = self.packaged()

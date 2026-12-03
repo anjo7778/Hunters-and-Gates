@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "family": "creation",
+  "definition": {
+    "transcendence": {
+      "name": "Living Blueprint",
+      "mechanics": "Maintain a bounded library of authored functional blueprints and allocate a shared construct budget among cover, repair, scouts and utility. Changing a blueprint retires the prior function; constructs cannot create saleable materials.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Tool Construct",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Fabricated Cover",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Support Drone",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Binding Frame",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Construct Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Pattern Memory",
+        "mastery": "advanced",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Functional Blueprint",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Replacement Shell",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Workshop Field",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Repair Array",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Blueprint",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Preparation, maintenance and total budget limit scope; copied recipes do not bypass acquisition, crafting owners or economy; no arbitrary code/command execution.",
+    "npc_strategy": "Build the missing squad function, repair actual used gear, and recycle an idle scout before constructing urgent cover.",
+    "optional_artifact": "Maker's Compass",
+    "id": "creation",
+    "name": "Creation",
+    "category": "energy",
+    "registered_ids": [
+      "creation_1",
+      "creation_2",
+      "creation_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Creation",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Build, sustain, repurpose and retire authored functional constructs without material duplication.",
+      "complete": "Change a construct blueprint's lawful function with conserved allocation and explicit ownership.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified."
+  }
+}

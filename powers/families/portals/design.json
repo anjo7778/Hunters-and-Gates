@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "portals",
+  "definition": {
+    "transcendence": {
+      "name": "Interlinked Thresholds",
+      "mechanics": "Maintain a bounded graph of paired portals for actors and explicitly supported trajectories. Closing a node invalidates all dependent routes; portal traversal preserves source ownership and cannot duplicate projectiles.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Linked Pair",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Portal Shutter",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Crossfire Gates",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Evacuation Pair",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Portal Chain",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Returned Trajectory",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Gate Network",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Folded Bulwark",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Interlinked Thresholds",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Every endpoint needs loaded clearance and a valid dimension policy; closed pairs, seals and finite graph slots counter travel; no infinite portal recursion.",
+    "npc_strategy": "Use a short useful graph, keep an evacuation pair clear, and shutter a compromised node before allies enter.",
+    "optional_artifact": "Threshold Key",
+    "id": "portals",
+    "name": "Portals",
+    "category": "spatial",
+    "registered_ids": [
+      "portals_1",
+      "portals_2",
+      "portals_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "portals_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "source_commit": "2057f3f8960696a67dc06b04c5b9f4999218023a",
+  "scope": "Reviewed component integration, not full-family completion or release",
+  "contributions": [
+    {
+      "pr": 29,
+      "head": "a8e7c717d3701960a4720f916d187bd2f4c23656",
+      "scope": "Twelve added native mastery reachability classes, all13 elemental status notes; no runtime changes"
+    },
+    {
+      "pr": 21,
+      "head": "3fdd84c12561964363a82d6be66f73f0d5901ac9",
+      "scope": "Gate finite treasury component, source cancellation/upkeep regressions and armed production flight capture"
+    }
+  ],
+  "gates": {
+    "all_four_source_sets": "pass",
+    "jvm": {
+      "tests": 207,
+      "failures": 0
+    },
+    "native_full": {
+      "tests": 475,
+      "failures": 0,
+      "xml_sha256": "63aa5fd2029887b385ced16ab99900dfe50d738932518cd69ef595cdcd364479"
+    },
+    "native_without_society": {
+      "tests": 273,
+      "failures": 0,
+      "xml_sha256": "75510f33ef9763288e19ecc3b6ed06423a627dc55e897eb45db42a628581afb8"
+    },
+    "generator": "passed74families289abilities",
+    "asset_library": "passed67licensedrecords_and_notices",
+    "exact_combined_hosted_and_client": "pending"
+  },
+  "preserved": [
+    "Native SLHS/SLR progression,settings,cost owners",
+    "existing Fire/Arsenal/Ten Shadows and Sans",
+    "main/visual/gameplay branches and installed instances",
+    "immutable09715a8parallelREADY"
+  ],
+  "limitations": [
+    "Elemental journeys explicitly provision fixture resources/cooldowns; they prove useful-outcome reachability, not natural balance or real logout/rejoin.",
+    "Gate funding/replacement/shared defense/preference/final workload and family acceptance remain pending.",
+    "New HD Sans art and Osteoforge/Wukong are separate unaccepted work; not part of this runtime.",
+    "No release or Test Studio pin/instance promotion."
+  ]
+}

@@ -3,10 +3,13 @@ package com.huntersandgates.test;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
@@ -23,17 +26,26 @@ import net.solocraft.network.SololevelingModVariables;
  * mock hardcodes creative mode (which makes native casts free).
  */
 final class TestHunters implements AutoCloseable {
+    private static int opposingNames;
     final ServerPlayer player;
     private final EmbeddedChannel channel;
+    private final Connection transport;
+    private final CommonListenerCookie loginCookie;
+    private final boolean opposingLogin;
+    private boolean observing;
 
-    private TestHunters(GameTestHelper helper) {
+    private TestHunters(GameTestHelper helper) {this(helper,false);}
+    private TestHunters(GameTestHelper helper,boolean opposing) {
+        opposingLogin=opposing;
         var level = helper.getLevel();
-        var profile = new GameProfile(UUID.randomUUID(), "HG_Test");
+        var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
+        loginCookie=cookie;
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
+        transport=connection;
         channel = new EmbeddedChannel(connection);
         // NeoForge's official GameTest transport negotiates every registered pinned
         // payload, including Epic Fight entity tracking when a fixture joins a level.
@@ -53,7 +65,11 @@ final class TestHunters implements AutoCloseable {
     }
 
     static TestHunters awakened(GameTestHelper helper) {
-        var fixture = unawakened(helper);
+        return awaken(helper,unawakened(helper));
+    }
+    /** Unique display name for simultaneous genuine login fixtures; UUID remains the native identity. */
+    static TestHunters opposing(GameTestHelper helper) {return awaken(helper,new TestHunters(helper,true));}
+    private static TestHunters awaken(GameTestHelper helper,TestHunters fixture) {
         helper.assertTrue(HunterClassRegistry.assign(fixture.player, HunterClassRegistry.FIGHTER),
                 "Native class assignment must succeed in fixture setup");
         helper.assertTrue(NativeHunterAccess.isAwakened(fixture.player), "Fixture must be awakened");
@@ -65,8 +81,39 @@ final class TestHunters implements AutoCloseable {
                 .orElseThrow(() -> new AssertionError("Native capability unexpectedly disappeared"));
     }
 
+    /** Public vanilla login lifecycle supplies the observer required by native presence management. */
+    void observeNativePresences(){
+        if(observing)return;
+        player.server.getPlayerList().placeNewPlayer(transport,player,loginCookie);
+        // The native GameTest level defaults to Creative. These real opponents
+        // explicitly enter Survival after login so native casts must pay.
+        if(opposingLogin)player.setGameMode(GameType.SURVIVAL);
+        observing=true;
+    }
+    /** Observe packets actually sent by the native listener through its mock transport. */
+    List<Packet<?>> drainOutboundPackets(){
+        channel.runPendingTasks();
+        channel.checkException();
+        var sent=new ArrayList<Packet<?>>();
+        Object next;
+        while((next=channel.readOutbound())!=null){
+            if(!(next instanceof Packet<?> packet))throw new AssertionError("Unexpected mock transport output: "+next.getClass());
+            sent.add(packet);
+        }
+        return List.copyOf(sent);
+    }
+
+    /** Complete only teleports actually sent by the original server listener.
+     * This models the client's required acknowledgement, including removal of
+     * vanilla dimension-transfer damage protection; it does not set that flag. */
+    void acknowledgeNativeTeleports(){
+        for(var packet:drainOutboundPackets())if(packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)
+            player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+    }
+
     @Override
     public void close() {
+        if(observing){player.server.getPlayerList().remove(player);observing=false;}
         player.discard();
         channel.finishAndReleaseAll();
     }

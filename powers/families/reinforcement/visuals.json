@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "reinforcement",
+  "definition": {
+    "family": "reinforcement",
+    "primary": "#c6b388",
+    "secondary": "#fff1d3",
+    "shape": "metal",
+    "glyph": "magic_01",
+    "form": "none"
+  }
+}

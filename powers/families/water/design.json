@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "family": "water",
+  "definition": {
+    "transcendence": {
+      "name": "Endless Current",
+      "mechanics": "Move a finite shared water volume between wave, shield and restraint roles. Breaking a shield returns only its remaining volume; a prison and a recovery wash compete for that same allocation.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Water Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Pressure Thread",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Current Ride",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Water Prison",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Cooling Wash",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Returning Current",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Pressure Lance",
+        "mastery": "expert",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Great Wave",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Flowing Citadel",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Endless Current",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Limited volume, freezing and evaporative pressure constrain the cycle; prisons break under enough force; no placed water, infinite buckets or resource generation.",
+    "npc_strategy": "Assign volume to protect the most threatened ally, release a prison before raising another expensive shield, and use undertow only on valid native threats.",
+    "optional_artifact": "Tidal Vessel",
+    "id": "water",
+    "name": "Water",
+    "category": "elemental",
+    "registered_ids": [
+      "water_1",
+      "water_2",
+      "water_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "water_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "family": "earth",
+  "definition": {
+    "transcendence": {
+      "name": "Worldbearing Foundation",
+      "mechanics": "Link temporary stone structures into a load-bearing network. A defended sector can transfer a bounded incoming impulse to another prepared sector, where it raises a counter-rampart instead of multiplying damage.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Stone Rampart",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Grounded Stance",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Fault Line",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "locally_verified_native_and_rendered_pending_balance_and_full_family_acceptance",
+        "registered_id": "earth_fault_line"
+      },
+      {
+        "name": "Stone Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Seismic Survey",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rising Bastion",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Stone Fist",
+        "mastery": "expert",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Terraced Battlefield",
+        "mastery": "master",
+        "role": "control",
+        "status": "locally_verified_native_and_rendered_pending_balance_and_full_family_acceptance",
+        "registered_id": "earth_terraced_battlefield"
+      },
+      {
+        "name": "Mountain Keep",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Worldbearing Foundation",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Needs loaded ground and preparation; airborne enemies bypass low faults; breaking a support severs that network section; structures expire without drops or terrain replacement.",
+    "npc_strategy": "Establish cover before advancing, preserve lanes for allies, and use the native navigation intent rather than trapping its own squad in a circular wall.",
+    "optional_artifact": "Foundation Seal",
+    "id": "earth",
+    "name": "Earth",
+    "category": "elemental",
+    "registered_ids": [
+      "earth_1",
+      "earth_2",
+      "earth_authority",
+      "earth_fault_line",
+      "earth_terraced_battlefield"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "earth_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

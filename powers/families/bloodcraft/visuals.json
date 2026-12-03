@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "bloodcraft",
+  "definition": {
+    "family": "bloodcraft",
+    "primary": "#af123b",
+    "secondary": "#ff8fa0",
+    "shape": "blood",
+    "glyph": "twirl_01",
+    "form": "none"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "family": "devil",
+  "abilities": [
+    {
+      "id": "devil_1",
+      "family": "devil",
+      "name": "Hunter Devil Trigger",
+      "summary": "Devil Trigger \u2014 Devil",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "devil",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.4
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "devil_2",
+      "family": "devil",
+      "name": "Hunter Infernal Rend",
+      "summary": "Infernal Rend \u2014 Devil",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 9,
+          "radius": 5,
+          "target_limit": 8,
+          "fire_ticks": 60,
+          "lifesteal": 0.15,
+          "mode": "cone"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "devil_authority",
+      "family": "devil",
+      "name": "Hunter Devil Authority",
+      "summary": "God-class expression of Devil.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "devil",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "weather",
+  "definition": {
+    "family": "weather",
+    "primary": "#809bc7",
+    "secondary": "#edfaff",
+    "shape": "storm",
+    "glyph": "smoke_07",
+    "form": "none"
+  }
+}

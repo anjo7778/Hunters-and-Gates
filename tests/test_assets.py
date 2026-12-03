@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
@@ -39,6 +40,7 @@ class AssetTests(unittest.TestCase):
             root=Path(temp)
             shutil.copytree(ROOT/"asset-library",root/"asset-library")
             shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            shutil.copytree(ROOT/"visuals/resourcepack",root/"visuals/resourcepack")
             manifest=root/"asset-library/manifest.json"
             original=manifest.read_text();data=json.loads(original)
             data["assets"][0]["license_verified"]=False;manifest.write_text(json.dumps(data))
@@ -46,3 +48,72 @@ class AssetTests(unittest.TestCase):
             manifest.write_text(original)
             target=root/json.loads(original)["assets"][0]["path"];target.write_text("tampered")
             with self.assertRaisesRegex(ValueError,"integrity"):assets.verify(root)
+
+    def test_original_asset_provenance_and_hash_are_required(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            shutil.copytree(ROOT/"asset-library",root/"asset-library")
+            shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            shutil.copytree(ROOT/"visuals/resourcepack",root/"visuals/resourcepack")
+            self.assertGreaterEqual(assets.verify(root),32)
+            manifest=root/"asset-library/manifest.json"
+            original=json.loads(manifest.read_text())
+            record=original["first_party_assets"][0]
+            (root/record["source_path"]).write_text("tampered source")
+            with self.assertRaisesRegex(ValueError,"First-party asset integrity"):
+                assets.verify(root)
+            shutil.copyfile(ROOT/record["source_path"],root/record["source_path"])
+            record["source_path"]="asset-library/manifest.json"
+            manifest.write_text(json.dumps(original))
+            with self.assertRaisesRegex(ValueError,"first-party asset path"):
+                assets.verify(root)
+
+    def test_osteoforge_translation_is_text_only_and_exactly_scoped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = ROOT / assets.OSTEOFORGE_LANG
+            target = root / assets.OSTEOFORGE_LANG
+            target.parent.mkdir(parents=True)
+            original = source.read_bytes()
+            target.write_bytes(original)
+            self.assertEqual(assets.verify_osteoforge_language(root), original)
+            for payload in (b'{}', b'[]', b'{"invalid":"key"}',
+                            b'{"duplicate":"a","duplicate":"b"}',
+                            b'\xff', b'x' * 2049):
+                target.write_bytes(payload)
+                with self.assertRaises(ValueError):
+                    assets.verify_osteoforge_language(root)
+            keys = json.loads(original)
+            for value in (123, ["text"], " ", "x" * 129, "line\nbreak"):
+                wrong = dict(keys)
+                wrong[next(iter(wrong))] = value
+                target.write_text(json.dumps(wrong), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    assets.verify_osteoforge_language(root)
+
+    def test_osteoforge_localization_does_not_exempt_other_lang_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copytree(ROOT / "asset-library", root / "asset-library")
+            shutil.copytree(ROOT / "addon/src/main/resources", root / "addon/src/main/resources")
+            shutil.copytree(ROOT / "visuals/resourcepack", root / "visuals/resourcepack")
+            self.assertGreaterEqual(assets.verify(root), 32)
+            target = root / assets.OSTEOFORGE_LANG
+            other = target.with_name("unreviewed.json")
+            other.write_bytes(target.read_bytes())
+            with self.assertRaisesRegex(ValueError, "Unrecorded asset"):
+                assets.verify(root)
+            other.unlink()
+            # Even valid localization must match the packaged bytes.
+            jar = root / "test.jar"
+            resource = root / assets.PREFIX
+            with zipfile.ZipFile(jar, "w") as archive:
+                for file in resource.rglob("*"):
+                    if file.is_file():
+                        archive.writestr(file.relative_to(resource).as_posix(), file.read_bytes())
+            self.assertGreaterEqual(assets.verify(root, jar), 32)
+            changed = json.loads(target.read_text(encoding="utf-8"))
+            changed[next(iter(changed))] = "Different translation"
+            target.write_text(json.dumps(changed), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Asset integrity mismatch|Packaged asset/notice differs"):
+                assets.verify(root, jar)

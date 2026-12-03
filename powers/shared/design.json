@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "design_target_not_completion",
+  "families": [],
+  "fusions": {
+    "shadow_judgment": {
+      "families": [
+        "sans",
+        "ten_shadows"
+      ],
+      "alternative_partner": "darkness",
+      "name": "Umbral Judgment",
+      "identity": "Shadow-linked skull/bone positions and a limited shadow route; separate manual formations from shikigami allocation.",
+      "limit": "Both families must be legitimately acquired. Illumination or severing the route removes the shadow property; no free summon inheritance.",
+      "transcendence": "A bounded judgment network can trade an offensive shadow route for one defensive interposition.",
+      "authority": false
+    },
+    "storm_plasma": {
+      "families": [
+        "fire",
+        "lightning"
+      ],
+      "name": "Storm Plasma",
+      "identity": "Ignite an ionized path with Fire and route Lightning through it to create a contained plasma channel.",
+      "limit": "Conserves heat/conduction allocation, respects walls and friendly lanes, and grants no free standalone Plasma acquisition.",
+      "transcendence": "Reshape one stable channel between cutting beam and protective vent without duplicating its energy.",
+      "authority": false
+    },
+    "singularity": {
+      "families": [
+        "gravity",
+        "dimensional_manipulation"
+      ],
+      "name": "Singularity Weave",
+      "identity": "Bind finite gravitational anchors to authored spatial boundaries for controlled trajectory capture and safe release.",
+      "limit": "Cannot consume world blocks, create inaccessible prisons or bypass dimension/acquisition rules.",
+      "transcendence": "Choose a bounded reference-frame fold that requires maintaining both anchor and exit.",
+      "authority": true
+    },
+    "eternal_stasis": {
+      "families": [
+        "ice",
+        "time"
+      ],
+      "name": "Eternal Stasis",
+      "identity": "Hold a limited frozen cell in a local temporal lease and choose when its stored motion is released.",
+      "limit": "Finite duration/resistance, conserved costs and protected exits; never freezes the server or rewinds rewards.",
+      "transcendence": "A stasis cell can preserve one eligible rescue interval while releasing the rest of the field.",
+      "authority": false
+    },
+    "adaptive_regeneration": {
+      "families": [
+        "regeneration",
+        "adaptation"
+      ],
+      "name": "Adaptive Regeneration",
+      "identity": "Use a bounded learned wound profile to target legitimate recovery rather than equipping all resistances.",
+      "limit": "Recent meaningful wounds, native energy, switching delay and finite adaptation slots remain mandatory.",
+      "transcendence": "Exchange one defensive adaptation for accelerated repair of its matching wound category, then accept its exposure window.",
+      "authority": false
+    }
+  }
+}

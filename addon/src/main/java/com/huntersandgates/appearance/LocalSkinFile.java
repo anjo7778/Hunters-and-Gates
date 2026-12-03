@@ -8,10 +8,13 @@ import java.nio.file.*;
  */
 public final class LocalSkinFile {
     private static final int MAGIC_V1 = 0x48474101;
-    private static final int MAGIC = 0x48474102; // HGA, schema 2
+    private static final int MAGIC_V2 = 0x48474102;
+    private static final int MAGIC_V3 = 0x48474103; // painted face
+    private static final int MAGIC = 0x48474104; // painted face + per-pose iris masks
     private LocalSkinFile() {}
 
-    public record Selection(byte[] png, boolean slim, BodyShape shape) {
+    public record Selection(byte[] png, boolean slim, BodyShape shape, FaceAnimation face) {
+        public Selection(byte[] png,boolean slim,BodyShape shape){this(png,slim,shape,null);}
         public Selection(byte[] png,boolean slim){this(png,slim,BodyShape.DEFAULT);}
     }
 
@@ -28,17 +31,18 @@ public final class LocalSkinFile {
     public static Selection read(Path path) throws IOException {
         try (var in = new DataInputStream(Files.newInputStream(path))) {
             int magic=in.readInt();
-            if (magic != MAGIC && magic != MAGIC_V1) throw new IOException("Unknown appearance format");
+            if (magic != MAGIC && magic != MAGIC_V3 && magic != MAGIC_V2 && magic != MAGIC_V1) throw new IOException("Unknown appearance format");
             int model = in.readUnsignedByte();
             if (model != 0 && model != 1) throw new IOException("Unknown player model");
             int length = in.readInt();
             if (length < 33 || length > SkinPngRules.MAX_BYTES) throw new IOException("Invalid saved skin length");
             byte[] bytes = in.readNBytes(length);
             if (bytes.length != length) throw new IOException("Truncated skin data");
-            SkinPngRules.dimension(bytes);
+            int size=SkinPngRules.dimension(bytes);
             BodyShape shape=magic==MAGIC_V1?BodyShape.DEFAULT:readShape(in);
+            FaceAnimation face=(magic==MAGIC||magic==MAGIC_V3)?FaceAnimation.read(in,size,magic==MAGIC):null;
             if(in.read()!=-1)throw new IOException("Trailing appearance data");
-            return new Selection(bytes, model == 1,shape);
+            return new Selection(bytes, model == 1,shape,face);
         }
     }
 
@@ -47,17 +51,24 @@ public final class LocalSkinFile {
     }
 
     public static void write(Path path, byte[] png, boolean slim, BodyShape shape) throws IOException {
-        SkinPngRules.dimension(png);
+        write(path,png,slim,shape,null);
+    }
+
+    public static void write(Path path, byte[] png, boolean slim, BodyShape shape, FaceAnimation face) throws IOException {
+        int size=SkinPngRules.dimension(png);
+        if(face!=null)face.requireSkinSize(size);
         java.util.Objects.requireNonNull(shape);
         Files.createDirectories(path.getParent());
         Path tmp = Files.createTempFile(path.getParent(), "avatar-", ".tmp");
         try {
             try (var out = new DataOutputStream(Files.newOutputStream(tmp))) {
-                out.writeInt(MAGIC);
+                boolean withGlow=face!=null&&!face.eyeGlowMasks().isEmpty();
+                out.writeInt(face==null?MAGIC_V2:withGlow?MAGIC:MAGIC_V3);
                 out.writeByte(slim ? 1 : 0);
                 out.writeInt(png.length);
                 out.write(png);
                 writeShape(out,shape);
+                if(face!=null)face.write(out,withGlow);
             }
             try {
                 Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);

@@ -38,6 +38,7 @@ public final class PowerCommands {
                 .executes(context -> help(context.getSource()))
                 .then(Commands.literal("help").executes(context -> help(context.getSource())))
                 .then(Commands.literal("status").executes(context -> status(context.getSource())))
+                .then(PowerControlCommands.tree())
                 .then(Commands.literal("cast").then(Commands.argument("ability", StringArgumentType.word())
                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(PowerAbilities.all().stream()
                                 .map(PowerAbilities.Definition::id), builder))
@@ -127,7 +128,8 @@ public final class PowerCommands {
                 success(source, ability.name() + " (" + ability.id() + "): "
                         + (NativeHunterAccess.hasLearned(player, ability.name()) ? "Learned" : "Not learned yet")
                         + " | Slots: " + (slots.isEmpty() ? "Not equipped" : slots)
-                        + " | Mana cost: " + HunterMana.cost(player, ability.cost())
+                        + " | Mana cost: " + com.huntersandgates.power.NativeCastCommits.previewPlayerMana(player,
+                                com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))
                         + " | Cooldown: " + cooldown + " s");
             }
         }
@@ -157,7 +159,9 @@ public final class PowerCommands {
             return fail(source, ability.name() + " is on cooldown for "
                     + AbilityCooldowns.remainingSeconds(player, HuntersGates.ID, ability.id()) + " s.");
         }
-        int cost = HunterMana.cost(player, ability.cost());
+        int cost = com.huntersandgates.power.NativeCastCommits.previewPlayerMana(player,
+                com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()));
+        if (cost < 0) return fail(source, "A native mana quote is unavailable for " + ability.name() + ".");
         if (!HunterMana.canAfford(player, cost)) return fail(source, "Not enough native mana for " + ability.name() + ". Required: " + cost + ".");
         // The native API's boolean only means a registered skill was handled. It can
         // still reject a target/destination, so do not print a false "cast succeeded".

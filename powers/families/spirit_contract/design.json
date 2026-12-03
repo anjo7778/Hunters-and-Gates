@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "spirit_contract",
+  "definition": {
+    "transcendence": {
+      "name": "Concordant Pact",
+      "mechanics": "Choose a small set of authored spirit terms with mutual benefits and restrictions. A guardian can spend its remaining manifestation on intercession, ending that contract's active support until legitimately restored.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Spirit Counsel",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Pact Terms",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Oath Guardian",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Binding Covenant",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Benediction",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Protective Intercession",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Spirit Council",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Concordant Pact",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Pact terms, manifestation slots, native reserves and suppression prevent every boon at once; no forced contracts or unlimited resurrection.",
+    "npc_strategy": "Choose terms matching its role, protect the most threatened ally, and honor a term's drawback when deciding to retreat.",
+    "optional_artifact": "Pact Tablet",
+    "id": "spirit_contract",
+    "name": "Spirit Contract",
+    "category": "weapons_and_summons",
+    "registered_ids": [
+      "spirit_contract_1",
+      "spirit_contract_2",
+      "spirit_contract_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "spirit_contract_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified."
+  }
+}

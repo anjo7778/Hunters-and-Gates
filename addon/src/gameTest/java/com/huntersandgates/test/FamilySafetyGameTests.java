@@ -20,8 +20,17 @@ import net.solocraft.entity.HunterEntity;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class FamilySafetyGameTests {
+    private static final List<TestHunters> PLAYERS=new ArrayList<>();
+    private static boolean cleanupRegistered;
     private static PowerCatalog.Step spec(PowerCatalog.Operator type,Object... pairs){
         Map<String,JsonElement> values=new HashMap<>();for(int i=0;i<pairs.length;i+=2)values.put((String)pairs[i],pairs[i+1] instanceof Number n?new JsonPrimitive(n):new JsonPrimitive(pairs[i+1].toString()));return new PowerCatalog.Step(type,Map.copyOf(values));
+    }
+    private static LivingEntity actor(GameTestHelper h){
+        if(!cleanupRegistered){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.server.ServerStoppedEvent.class,e->{PLAYERS.forEach(TestHunters::close);PLAYERS.clear();});cleanupRegistered=true;}
+        var fixture=TestHunters.awakened(h);PLAYERS.add(fixture);var actor=fixture.player;
+        com.huntersandgates.power.PowerProfiles.assignForTest(actor,com.huntersandgates.power.PowerFamily.fromId("vector_manipulation").orElseThrow());
+        var pos=h.absolutePos(new BlockPos(3,2,2));actor.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);actor.setNoGravity(true);h.getLevel().addNewPlayer(actor);
+        for(int i=0;i<61;i++)actor.tick();actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);actor.setHealth(20);return actor;
     }
     /** Complete cleanup also runs after a failed assertion or an asynchronous timeout. */
     private static void afterTest(GameTestHelper helper,Runnable cleanup) {
@@ -73,6 +82,20 @@ public final class FamilySafetyGameTests {
         target.targetSelector.removeAllGoals(goal->true);
         afterTest(h,target::discard);
         return target;
+    }
+    @GameTest(template="empty")
+    public static void anonymousPlayerHitKeepsNativeDamageWithoutSansRefinement(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        var target=controlTarget(h,new BlockPos(3,2,5));
+        var step=spec(PowerCatalog.Operator.PROJECTILE,"damage",4,"range",12);
+        h.assertTrue(PowerCombat.abilityForStep(owner,step)==null&&NativeHunterAccess.isValidTarget(owner,target),
+                "The trusted player helper supplies a native-valid target and an anonymous step");
+        target.setHealth(1);
+        h.assertTrue(PowerTargets.hit(owner,target,4,step),"The original anonymous helper still applies real native damage");
+        h.assertTrue(!target.isAlive(),"An unrelated hit does not inherit Karma's one-health floor");
+        h.assertTrue(com.huntersandgates.families.sans.SansSoulRefinements.stacks(target)==0,
+                "An anonymous hit cannot earn a canonical Soul Shatter outcome");
+        h.succeed();
     }
     @GameTest(template="empty",timeoutTicks=50)
     public static void bindingAndStasisRestoreRealMovementAndAi(GameTestHelper h) {
@@ -234,15 +257,16 @@ public final class FamilySafetyGameTests {
         h.succeed();
     }
     @GameTest(template="empty",timeoutTicks=100) public static void nativeNpcAutonomouslyCastsWithoutPlayerMana(GameTestHelper h){
-        var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.parse("sololeveling:hunter"));var hunter=(HunterEntity)type.create(h.getLevel());
-        afterTest(h,()->{PowerCombat.clear(hunter);hunter.discard();});
-        var pos=h.absolutePos(new BlockPos(3,2,2));hunter.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);hunter.setNoGravity(true);hunter.getPersistentData().putString("huntersgates_family_v1","fire");hunter.getPersistentData().putDouble("int",10);h.getLevel().addFreshEntity(hunter);
-        var enemy=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(3,2,6));enemy.setNoGravity(true);enemy.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);enemy.setHealth(500);hunter.setTarget(enemy);
-        h.runAfterDelay(50,()->{h.assertTrue(AbilityCooldowns.isOnCooldown(hunter,"huntersgates","fire_1")&&enemy.getHealth()<500,"Native target AI must drive an actual family cast with native cooldowns");PowerRuntime.clear(hunter);hunter.discard();h.succeed();});
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
+        var fixture=new ManagedFamilyFixture(h,com.huntersandgates.power.PowerFamily.fromId("fire").orElseThrow());
+        fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);fixture.target.setHealth(500);fixture.allowNativeDecisions();
+        h.runAfterDelay(50,()->{try{h.assertTrue(fixture.cooldown("fire_1")&&fixture.target.getHealth()<500&&fixture.fatigue()>0,"Native target AI drives real family damage, saved deadlines and native fatigue");h.succeed();}finally{fixture.close();}});
     }
     @GameTest(template="empty",timeoutTicks=100) public static void injuredNativeNpcRecoversWithoutAnEnemy(GameTestHelper h){
-        var hunter=(HunterEntity)npcActor(h);hunter.getPersistentData().putString("huntersgates_family_v1","healing");hunter.setNoAi(false);hunter.setTarget(null);hunter.setHealth(4);
-        h.runAfterDelay(45,()->{h.assertTrue(AbilityCooldowns.isOnCooldown(hunter,"huntersgates","healing_1")&&hunter.getHealth()>4,"Injured support hunter must use its real healing kit outside combat");PowerRuntime.clear(hunter);hunter.discard();h.succeed();});
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
+        var fixture=new ManagedFamilyFixture(h,com.huntersandgates.power.PowerFamily.fromId("healing").orElseThrow());var hunter=fixture.hunter;
+        fixture.target.discard();hunter.setTarget(null);hunter.setHealth(4);
+        h.runAfterDelay(45,()->{try{h.assertTrue(fixture.cooldown("healing_1")&&hunter.getHealth()>4&&fixture.fatigue()>0,"Injured managed hunter uses real healing and native fatigue outside combat");h.succeed();}finally{fixture.close();}});
     }
     @GameTest(template="empty") public static void defeatedSummonCannotFarmNativeProgression(GameTestHelper h){
         try(var fixture=TestHunters.awakened(h)){

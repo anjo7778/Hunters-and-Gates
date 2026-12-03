@@ -377,3 +377,16 @@ You are the Transformations and support implementation lane for anjo7778/Hunters
 You are the Soul and conceptual implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/soul-conceptual from the exact READY commit; do not start from stale main. Own only these 12 family IDs: ability_theft, copy, cursed_energy, illusions, mind_manipulation, shrine, soul_manipulation, telepathy, creation, destruction, divine_energy, nullification. Soul/mind controls with bounded duration, illusions, safe copy/theft, conceptual attacks and creation, suppression/cleansing interactions, no recursive copies or restriction bypasses. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Perform the mandatory per-family asset research before implementation: prefer permission-cleared assets from existing mods unless a compatible online asset looks demonstrably better; document the choice, extract/convert only permitted files, and verify the result in rendered Minecraft. Implement visible player/NPC casting motion under the shared casting-motion contract; animated effects or summons alone do not satisfy it. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
 ```
 
+# Standing continuation instruction (2026-12-01)
+
+The user explicitly instructed all six development chats to continue their full
+assignments until documented acceptance, rather than stopping at a component
+PR, registered moves or a passing build. The lead delivered this instruction
+directly to all six chats. Continue independent permitted work while a shared
+contract is pending, report the exact prerequisite/reproduction, and consume
+the lead's exact tested delivery when published. Do not duplicate shared owners,
+weaken gates, overwrite other lanes or label partial components complete. If
+there is no meaningful independent work, report the real dependency and await
+delivery. Native gameplay, visuals, earned progression, real persistence/rejoin,
+performance and final integration remain applicable acceptance work.
+

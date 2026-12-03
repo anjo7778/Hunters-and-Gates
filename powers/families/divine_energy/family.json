@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "family": "divine_energy",
+  "definition": {
+    "id": "divine_energy",
+    "name": "Divine Energy",
+    "category": "energy",
+    "awakening_weight": 1,
+    "enabled": true,
+    "authority": "divine_energy_authority",
+    "authority_eligible": true,
+    "status": "development_kit",
+    "player_use": true,
+    "npc_use": true,
+    "maximum_strength_determined_by_rarity": false,
+    "automatic_awakening": false,
+    "restricted": false,
+    "default_availability": "shared",
+    "rarity": "rare"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "nature",
+  "definition": {
+    "family": "nature",
+    "primary": "#4bc65b",
+    "secondary": "#c7ff98",
+    "shape": "leaf",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

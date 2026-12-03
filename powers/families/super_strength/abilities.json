@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "family": "super_strength",
+  "abilities": [
+    {
+      "id": "super_strength_1",
+      "family": "super_strength",
+      "name": "Hunter Seismic Blow",
+      "summary": "Seismic Blow \u2014 Super Strength",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 10,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.1,
+          "range": 4,
+          "mode": "cone"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "super_strength_2",
+      "family": "super_strength",
+      "name": "Hunter Overpower",
+      "summary": "Overpower \u2014 Super Strength",
+      "detail": "Uses native hunter mana and cooldowns. buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.5,
+          "knockback_resistance": 0.5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "super_strength_authority",
+      "family": "super_strength",
+      "name": "Hunter Super Strength Authority",
+      "summary": "God-class expression of Super Strength.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 20,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.1,
+          "range": 4,
+          "mode": "cone"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

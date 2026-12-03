@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "vector_manipulation",
+  "definition": {
+    "family": "vector_manipulation",
+    "primary": "#dfeeff",
+    "secondary": "#ff6b70",
+    "shape": "spatial",
+    "glyph": "trace_01",
+    "form": "none"
+  }
+}

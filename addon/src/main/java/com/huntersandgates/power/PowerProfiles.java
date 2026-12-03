@@ -16,13 +16,16 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-/** One saved awakening family. Native rank, class and System state are untouched. */
+/** Selected-family projection and portfolio saved inside the native player attachment lifecycle. */
 public final class PowerProfiles {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, HuntersGates.ID);
     public static final Supplier<AttachmentType<String>> FAMILY = ATTACHMENTS.register(
             "awakening_family", () -> AttachmentType.builder(() -> "")
                     .serialize(Codec.STRING).copyOnDeath().build());
+    public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> PROGRESSION=ATTACHMENTS.register(
+            "family_progression",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
+                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
 
     private PowerProfiles() {}
 
@@ -52,7 +55,11 @@ public final class PowerProfiles {
                     "Awakened power: " + family.displayName() + ". New abilities use your native hunter skill slots."
                     + " Use /hunterpowers status for your abilities and /hunterpowers help for controls."), false));
         }
-        family(player).ifPresent(family -> PowerAbilities.forFamily(family).forEach(ability -> {
+        com.huntersandgates.progression.PowerProgression.ensurePlayer(player,!newlyAssigned);
+        var portfolio=com.huntersandgates.progression.PowerProgression.get(player);
+        var owned=portfolio.map(p->p.families().keySet()).orElseGet(()->family(player).map(f->java.util.Set.of(f.id())).orElse(java.util.Set.of()));
+        owned.forEach(family->PowerPolicyServer.observeExisting(player.server,holder,family));
+        owned.stream().map(PowerFamily::fromId).flatMap(Optional::stream).forEach(family -> PowerAbilities.forFamily(family).forEach(ability -> {
             if(!com.huntersandgates.platform.PowerEvolution.canUse(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id())))return;
             if (NativeHunterAccess.learn(player, ability.name())) {
                 NativeHunterAccess.equipFirstFree(player, ability.name());
@@ -72,12 +79,9 @@ public final class PowerProfiles {
             String saved = player.getData(FAMILY);
             if (saved.startsWith("1:")) PowerPolicyServer.observeExisting(player.server, holder, saved.substring(2));
         }
-        var denial = PowerPolicyServer.tryReplace(player.server, holder, family.id());
-        if (denial.isPresent()) throw new IllegalStateException(denial.get());
+        com.huntersandgates.progression.PowerProgression.acquireAndSelect(player,family.id());
         // A refusal above leaves both the saved family and all native skills/effects intact.
         PowerCombat.clear(player);
-        for (var ability : PowerAbilities.all()) NativeHunterAccess.forget(player, ability.name());
-        player.setData(FAMILY, "1:" + family.id());
         ensureAwakening(player);
     }
 

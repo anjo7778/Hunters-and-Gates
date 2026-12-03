@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "titan",
+  "definition": {
+    "family": "titan",
+    "primary": "#aa8c70",
+    "secondary": "#f6caa5",
+    "shape": "rock",
+    "glyph": "dirt_01",
+    "form": "titan"
+  }
+}

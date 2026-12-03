@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "compiled_api_parser_only",
+  "baseline_commit": "c6858840ec0bb154abf3f632bc46f8b8af9c2020",
+  "tested_source_commit": "24cb3b9b9a827520bbf7c530e4c6b769eec9a522",
+  "branch": "feature/family-mesh-rendering",
+  "source_bytes_unchanged_when_checkpointed": true,
+  "candidate_files_sha256": {
+    "addon/src/main/java/com/huntersandgates/client/PowerMeshRenderer.java": "ce74b7504c524ca5206dd4de51edd28f26398961bf8fa7c9fe676e452ac11891",
+    "addon/src/main/java/com/huntersandgates/mesh/FamilyMeshData.java": "565555097022f210eec85e3a803dca86bf927eff6613dabfd6b28b6b7f5ed8fc",
+    "addon/src/test/java/com/huntersandgates/mesh/FamilyMeshDataTest.java": "ceb1fb5d484cc90784123a97e206685c037a2c21a2548d595f63141a97949197",
+    "docs/FAMILY_MESH_RENDERING.md": "a3b19ce25635410f5f6ac2c4378dcea4d0e4d0a84c51f16dc62da5592aeeeb42"
+  },
+  "compiled_source_corpus_sha256": "3c83b867b57ef3e12e6b4716e4359ff29684d039b9d598ff6015f62f9ed32f4e",
+  "verification": {
+    "all_four_java_source_sets": "compiled",
+    "jvm": {
+      "tests": 217,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reports": 42
+    },
+    "mesh_parser_tests": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "c2a1673811d9b6dea809960a5c1e97288d887e630642115e47ac98f41947195d"
+    },
+    "source_unchanged_during_gate": true,
+    "compile_log_sha256": "ab2b9873b3048b69a71898cd6e382c7bf05edec2731e69377cc9c9d1d23fe6ed",
+    "hd_and_arsenal_performance_finished_before_compile": true
+  },
+  "family_resource_contract": {
+    "namespace": "huntersgates",
+    "path": "families/<canonical-family>/meshes/<safe-name>.json",
+    "family_grammar": "[a-z][a-z0-9_]{0,63}",
+    "safe_name_grammar": "[a-z0-9][a-z0-9_-]{0,63}",
+    "registration": "PowerCatalog family definitions; no awakening, ownership or availability gate",
+    "json_schema": {
+      "schema": 1,
+      "triangles": [
+        {
+          "points": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "color": 16777215
+        }
+      ]
+    },
+    "max_utf8_bytes": 1048576,
+    "max_triangles": 4096,
+    "points_per_triangle": 3,
+    "coordinates_per_point": 3,
+    "finite_local_coordinate_bounds": [
+      -8,
+      8
+    ],
+    "packed_rgb_integer_bounds": [
+      0,
+      16777215
+    ],
+    "max_family_cache_entries_per_reload_including_failures": 256,
+    "cache_owner": "existing PowerMeshRenderer map and unchanged PowerClient clear/reload callback"
+  },
+  "legacy_preservation": {
+    "static_body_checks": {
+      "private static int solidColor(": true,
+      "private static List<Triangle> load(int variant)": true,
+      "public static void render(int variant": true,
+      "public static void renderSolid(int variant": true
+    },
+    "unchanged_files_sha256": {
+      "addon/src/main/java/com/huntersandgates/client/PowerClient.java": "a54cdcfda99fa07e5435c1c17ce10d02dd637f005f48e633157e8d484c860488",
+      "addon/src/main/resources/assets/huntersgates/meshes/spirit_blade_0.json": "731ac80e106864e5b88b0585d17d32d48024b0a30509f32176f2b6ddf028591b",
+      "addon/src/main/resources/assets/huntersgates/meshes/spirit_blade_1.json": "2e0b03553063638f17e0dc24f19a46912869ff5bec9ae22e38218a62e5879715",
+      "addon/src/main/resources/assets/huntersgates/meshes/spirit_blade_2.json": "2adef2247af3b486727b8aa1fc3d9275b03b3721b9b4f09f176c25df97ca242d",
+      "tools/convert_spirit_mesh.py": "104a720a0914ca4362f304aaed72ac75e736ed74691a3f0ea80a63adee4c7ca8"
+    },
+    "asset_tree_unchanged": true
+  },
+  "limits": [
+    "Compiled API/parser proof only; no new family Minecraft, actual render, reload or performance acceptance.",
+    "No new assets, donor art, textures, UVs, rigs, animation import or global JSON/asset registration.",
+    "Existing Spirit int API retains its three resource paths, legacy parser, render types, vertex order, material colors and shading.",
+    "Unknown/invalid/missing family resources draw nothing; failures are cached until the existing reload owner clears them.",
+    "Family renderers still require real source/node geometry, FamilyRenderAudit callbacks and their own rendered/reload/workload proof.",
+    "No main, release, pin, installation, root, effects or HD checkout changes."
+  ]
+}

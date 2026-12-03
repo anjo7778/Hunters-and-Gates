@@ -10,7 +10,7 @@ class SansAimTest {
         for(var ray:rays){
             var rotation=SansAim.rotation(ray[0],ray[1],ray[2]);
             // Apply the renderer's standard Y * X rotation to local (0,0,-1).
-            // This pure check does not replace native rendered acceptance.
+            // The real client additionally observes the production PoseStack.
             double y=Math.toRadians(rotation.yawDegrees()),p=Math.toRadians(rotation.pitchDegrees());
             double x=-Math.sin(y)*Math.cos(p),up=Math.sin(p),z=-Math.cos(y)*Math.cos(p);
             double length=Math.sqrt(ray[0]*ray[0]+ray[1]*ray[1]+ray[2]*ray[2]);

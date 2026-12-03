@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "ice",
+  "definition": {
+    "family": "ice",
+    "primary": "#63d7ff",
+    "secondary": "#e9ffff",
+    "shape": "crystal",
+    "glyph": "star_01",
+    "form": "none"
+  }
+}

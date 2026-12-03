@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "ten_shadows",
+  "definition": {
+    "family": "ten_shadows",
+    "primary": "#29354b",
+    "secondary": "#9aaacf",
+    "shape": "void",
+    "glyph": "smoke_07",
+    "form": "none"
+  }
+}

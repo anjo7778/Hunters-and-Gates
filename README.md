@@ -1,6 +1,34 @@
 # Hunters & Gates
 
-The **0.5.0-alpha.1 release** implements the expanded **Phase 3.1–3.15 Hunter society** around the native Hunter Society population: careers and academies, relationships and families, licensing and investigations, guild succession and regional offices, markets and specialist services, public news and recorded achievements. It retains all **74 requested power families** (149 starters and 74 player-only Authorities). See the [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md), [verification record](docs/PHASE3_VERIFICATION.md), [family table](docs/FAMILY_STATUS.md), and [native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
+The published **0.5.0-alpha.1 society release** implements Phase 3.1–3.15
+around the native Hunter Society population: careers and academies, relationships
+and families, licensing and investigations, guild succession and regional
+offices, markets and specialist services, public news and recorded achievements.
+Its [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md)
+and [verification record](docs/PHASE3_VERIFICATION.md) describe the delivered scope.
+
+The **0.6 development** source integrates that published baseline with the
+complete-family expansion. It preserves all 223 historical skills and native
+saved names while adding the verified power components and current Arsenal
+work, for 277 registered techniques. Independent acquired-family mastery,
+14 shared blaster formations, eight bone techniques, coordinated Sans
+Transcendence, Fire fields and licensed Ten Shadows summons are retained.
+The development catalogue reclassifies 58 historical Authorities as Master
+signatures and initially keeps 16 families eligible for true Authority.
+Full movesets for all 74 families, new fragment/trial Authority and fusions
+remain in progress; registration alone is not completion.
+
+See the [accepted expansion](docs/COMPLETE_FAMILY_EXPANSION.md),
+[shared contracts](docs/POWER_EXPANSION_CONTRACTS.md),
+[family evidence table](docs/FAMILY_STATUS.md),
+[design catalogue](docs/POWER_DESIGN_CATALOGUE.md),
+[expansion status](docs/EXPANSION_STATUS.md) and
+[native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
+The [parallel handoff](docs/POWER_PARALLEL_HANDOFF.md) defines the lead's
+readiness gate; workers must wait for its verified READY commit.
+Natural awakenings temporarily retain the original four, subject to saved
+world availability and odds policies. Source development does not activate a
+different managed release.
 
 The repository's [manifest](manifest.json) and [lock](pack.lock.json) select the published **0.5.0-alpha.5** addon for managed installation, adding physical tournaments while retaining the society systems, redesigned Countries/Hunter Society/Hunter Tablet interfaces and Sans facing fix. [Activation PR #50](https://github.com/anjo7778/Hunters-and-Gates/pull/50) records the pack update and requires its delivery checks before merge. See the historical [alpha.3 civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the accepted definition from `main`.
 
@@ -46,14 +74,16 @@ is merged; the release uses its verified tree at
 
 ## Managed hunter powers alpha
 
-The selected gameplay addon is the verified **0.5.0-alpha.5 release** for
-the exact Minecraft / NeoForge / SLR versions below; development source lives in
-[`addon/`](addon/). It adds 74 saved awakening families and
-223 contributed skills through SLR's existing skill, mana and cooldown APIs.
+The selected gameplay addon remains the verified **0.5.0-alpha.5 release** for
+the exact Minecraft / NeoForge / SLR versions below. Its published 74-family,
+223-skill baseline remains pinned. The integrated **0.6 development** source in
+[`addon/`](addon/) preserves that native foundation and extends Sans and the
+family framework. Contributed skills use SLR's existing skill, mana and cooldown
+APIs and native character owners.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
 
 The [power platform](docs/POWER_PLATFORM.md) moves the existing skills into a
-bounded JSON engine with 26 effect operators, 74 enabled family kits,
+bounded JSON engine with 29 effect operators, 74 enabled family kits,
 and room for 256 families. The [licensed asset library](asset-library/) adds
 standalone animated FxUndertale Sans visuals, Quaternius Spirit Arsenal meshes,
 Kenney effects and licensed Wings art.

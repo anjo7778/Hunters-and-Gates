@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "weather",
+  "definition": {
+    "transcendence": {
+      "name": "Atmospheric Balance",
+      "mechanics": "Move bounded warm/cold and high/low pressure fronts relative to one another. Their interactions produce rain, hail or gust lanes while a deliberately maintained refuge remains safe.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Pressure Reading",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Windbreak",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rain Curtain",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Hail Front",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Storm Draft",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Pressure Rebound",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Four Fronts",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Clear Sky Refuge",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Atmospheric Balance",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Requires setup and visible regional coverage; fronts cannot stack all outcomes in the same cell or alter global weather; interior shelter counters it.",
+    "npc_strategy": "Choose fronts for terrain and allies, keep a refuge, and change only a few useful sectors per decision window.",
+    "optional_artifact": "Barometer Stone",
+    "id": "weather",
+    "name": "Weather",
+    "category": "elemental",
+    "registered_ids": [
+      "weather_1",
+      "weather_2",
+      "weather_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "weather_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

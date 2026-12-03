@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "phoenix",
+  "definition": {
+    "transcendence": {
+      "name": "Undying Covenant",
+      "mechanics": "Reserve finite embers earned through a legitimate active manifestation for recovery or one eligible rebirth covenant. Rebirth consumes the reserve and ends the protective manifestation; it cannot repeatedly cancel every death.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Ember Memory",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Healing Plume",
+        "mastery": "intermediate",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Phoenix Dive",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ash Screen",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Flame Ascent",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rekindled Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Renewal Field",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Undying Covenant",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Suppression, depleted embers, interrupted recovery and native cooldowns counter renewal; no infinite invulnerability, XP from summoned flames or permanent flight.",
+    "npc_strategy": "Protect a wounded ally, keep one emergency ember only when affordable, and retreat after using the rebirth covenant.",
+    "optional_artifact": "Phoenix Ember",
+    "id": "phoenix",
+    "name": "Phoenix",
+    "category": "transformations",
+    "registered_ids": [
+      "phoenix_1",
+      "phoenix_2",
+      "phoenix_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "phoenix_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Retain the licensed Wings textures/rig and native actor skeleton. Assess a high-quality authored/permission-verified species model where a full creature form is intended; existing wing/aura starter evidence does not verify that future model."
+  }
+}

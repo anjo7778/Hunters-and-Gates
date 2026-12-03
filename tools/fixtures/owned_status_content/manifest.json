@@ -1,0 +1,71 @@
+{
+  "base": "9c697ecf96946fcf3a509bb56fd549d3d60f6103",
+  "canonical_lf_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/OwnedStatusReentrancyGameTests.java": "614e6684aa2d16bca2ab03ea53b0fe46dc2e751733d955338acbb68da05d552a",
+    "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java": "6bf30b716d866019a4158e1e5e7af34b1ea3c490733a5ae766016b55f827ea7f",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyExecution.java": "c6f50cbdfba630af9299a526f7708c969ee730ad77002350bc52146840b56876",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModule.java": "60374c9718fbb10b0ddaf7a9ef8b34681a2df8ffd47b0d1c0a56f2a7937e3f14",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModuleRegistry.java": "c5954d408f418962358834406618aca8a4549e51ef025460b9776891c8c8439d",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModules.java": "45fe5e59413f649652bcc33b25265348da3223a3b34de910014cab013b2b52d8",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/StatusRule.java": "97874a987732452491fb93e75450bad91144d2ea3a744436b105224d25dc29f1",
+    "addon/src/test/java/com/huntersandgates/platform/extensions/StatusRuleTest.java": "f5c2293bc6c087595d5ba152819325fc6b669e6811bdffdf5d30ef3477c39fec",
+    "docs/POWER_FAMILY_EXTENSION_API.md": "d6d6deb31fccfae83e69cbd41558daa833dbc10589e6c43e8595ed0cd16840ee"
+  },
+  "documentation_note": "Acceptance prose updated after run; eight Java canonical files are the executed source.",
+  "fixture_files_canonical_lf_sha256": {
+    "README.md": "7d6e2de531ab30373e0658ad252b28accfcea710a888784dc1179aab8e7c8ff1",
+    "ability.json": "e7616546c49540c3cd59df0973e0925fc74f2308a9d905904cb3aff60d19e301",
+    "addon/src/clientTest/java/com/huntersandgates/families/water/clienttest/ReadyWaterClientProbe.java": "6fffeefeb78937be0dfece2f825bad37e094b4b15245c8904ce626c47aab624a",
+    "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/EmbeddedPlayerTicks.java": "b5f593e95dce7d6c5db757a8982a22c83be4edd3f304ab22082eb9358d7924bc",
+    "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/ReadyWaterContractGameTests.java": "d286e9a93539200561f64fc13c7b9684f7f075a8773aa81fc39ffd9617067eb1",
+    "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/ReadyWaterNativeProbe.java": "b3cfb330999509b1657d01a3d8d1dc77936912f7263a0408e04c91104cf4b4ba",
+    "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/ReadyWaterStatusContractGameTests.java": "16981d415d3ffff6a9730a9e1f473f246505e584906726f863c43c9ea3fade85",
+    "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/ReadyWaterStatusProbe.java": "ef0391510baee7d5fd033601340bf9b62d986660897f2ecbd5e09fe9b411ba93",
+    "addon/src/main/java/com/huntersandgates/families/water/ReadyWaterCells.java": "aba2539f85099ea26fbd230af6894b6ea135d8532503c2a6b5ad509bceabbe51",
+    "addon/src/main/java/com/huntersandgates/families/water/ReadyWaterModule.java": "ff30786ec3228f0aa25509ce01b86524fc3c0b7fe528ffbc27ced47effaf4d23",
+    "addon/src/main/java/com/huntersandgates/families/water/ReadyWaterStatus.java": "c87d66d95ee611729cd77766e525d9bdcba42887cfd17e9ebe63be401b0b9e6f",
+    "addon/src/main/java/com/huntersandgates/families/water/client/ReadyWaterClientModule.java": "f4be67dcbe7dc3cfd7381eced7dfe3a146290d1614787afd15e5a8a5962f0f7c",
+    "addon/src/main/java/com/huntersandgates/families/water/client/ReadyWaterRenderer.java": "9491f0ec1f6b57d53ec6c4529d7b1a98b0cde528cfd25872b684445b615c54ea",
+    "install.py": "07babbe63b7d2e2ec939ca22984cf17ecba32ba5cab435f132d3db4587d0808c",
+    "providers.json": "e2c904e1e94f12714002856d92ce52078193a9ef9382d16e20c6c0fc9aafef9d",
+    "status_abilities.json": "541531cd337edb87fc9f10e346af61db00262287fdbfba3c34882be768c535bd"
+  },
+  "fixture_hash_encoding": "UTF-8 text with CRLF normalized to LF",
+  "installed_disposable_catalogue_abilities": 283,
+  "production_catalogue_abilities": 279,
+  "proof_results": {
+    "absent_native": {
+      "log_sha256": "18ad1fb69301d2f7ee507a40abab645b5f1e7cd2d7edc741419f9baa78a8e72a",
+      "tests": 258
+    },
+    "full_native": {
+      "log_sha256": "c8317ff837c0b60973b248940ddf2a8a1da675493278e62e7284f823abc57f07",
+      "tests": 460
+    },
+    "jvm": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 207
+    },
+    "retained_failed_runs": {
+      "absent1": "721c47b2db800cd011e85e647f3856ff1a7efa168fae10f430001b9ddf5ec61b",
+      "full1": "0bb18aac58f35e40016f459eef021f2f33c228fecbadd39034afff050fef8af0"
+    }
+  },
+  "purpose": "Disposable finite owned-status lifecycle native proof; never production Water content",
+  "schema": 1,
+  "scope": [
+    "finite declared status rules",
+    "exact source lifecycle",
+    "native veto and foreign contribution preservation"
+  ],
+  "separate_work": [
+    "paid admission and funding",
+    "recovery",
+    "Authority",
+    "permanent veto across logout/save",
+    "rendered acceptance"
+  ],
+  "source_manifest_sha256": "9786a6463720f39f91850b1c4f91e01dfcb5c4aa2cd05cc7060961802b59e621"
+}

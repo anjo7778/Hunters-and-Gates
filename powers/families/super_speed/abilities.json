@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "family": "super_speed",
+  "abilities": [
+    {
+      "id": "super_speed_1",
+      "family": "super_speed",
+      "name": "Hunter Velocity Burst",
+      "summary": "Velocity Burst \u2014 Super Speed",
+      "detail": "Uses native hunter mana and cooldowns. dash, buff.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "movement_speed": 0.45
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "super_speed_2",
+      "family": "super_speed",
+      "name": "Hunter Afterimage Rush",
+      "summary": "Afterimage Rush \u2014 Super Speed",
+      "detail": "Uses native hunter mana and cooldowns. decoy, dash.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 2,
+          "duration_ticks": 70
+        },
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "super_speed_authority",
+      "family": "super_speed",
+      "name": "Hunter Super Speed Authority",
+      "summary": "God-class expression of Super Speed.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 12
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "movement_speed": 0.45
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

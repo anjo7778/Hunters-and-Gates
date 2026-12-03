@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "crystal",
+  "definition": {
+    "family": "crystal",
+    "primary": "#aa9fff",
+    "secondary": "#f1edff",
+    "shape": "crystal",
+    "glyph": "star_01",
+    "form": "none"
+  }
+}

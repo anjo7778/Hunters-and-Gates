@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "family": "plasma",
+  "abilities": [
+    {
+      "id": "plasma_1",
+      "family": "plasma",
+      "name": "Hunter Plasma Lance",
+      "summary": "Plasma Lance \u2014 Plasma",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 13,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "plasma_2",
+      "family": "plasma",
+      "name": "Hunter Ionized Burst",
+      "summary": "Ionized Burst \u2014 Plasma",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 8,
+          "radius": 5,
+          "target_limit": 8,
+          "fire_ticks": 40,
+          "knockback": 0.5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "plasma_authority",
+      "family": "plasma",
+      "name": "Hunter Plasma Authority",
+      "summary": "God-class expression of Plasma.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 26,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 20
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

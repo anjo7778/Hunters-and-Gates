@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "family": "chakra",
+  "definition": {
+    "transcendence": {
+      "name": "Inner Path Harmony",
+      "mechanics": "Allocate separate control channels to threads, a limited clone and body reinforcement. Precision channels improve coordination and utility while total energy remains native; disrupting a channel frees its targets immediately.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Chakra Control",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Chakra Sense",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Surface Step",
+        "mastery": "intermediate",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Chakra Guard",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Thread Net",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Targeted Chakra Care",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Spiral Palm",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Chakra Clone",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Thread Reversal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Chakra Lattice",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Inner Path Harmony",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Suppression, severed threads and divided concentration matter; clones grant no XP/loot and cannot own fragments or copy powers.",
+    "npc_strategy": "Use threads to support the squad, keep one utility channel free, and dismiss a clone when fatigue becomes dangerous.",
+    "optional_artifact": "Chakra Spindle",
+    "id": "chakra",
+    "name": "Chakra",
+    "category": "energy",
+    "registered_ids": [
+      "chakra_1",
+      "chakra_2",
+      "chakra_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "chakra_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

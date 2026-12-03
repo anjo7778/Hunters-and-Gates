@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "titan",
+  "abilities": [
+    {
+      "id": "titan_1",
+      "family": "titan",
+      "name": "Hunter Titan Form",
+      "summary": "Titan Form \u2014 Titan",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "titan",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.6,
+          "scale": 2,
+          "armor": 6
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "titan_2",
+      "family": "titan",
+      "name": "Hunter Titan Stomp",
+      "summary": "Titan Stomp \u2014 Titan",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 11,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.2
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "titan_authority",
+      "family": "titan",
+      "name": "Hunter Titan Authority",
+      "summary": "God-class expression of Titan.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "titan",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.6,
+          "scale": 2,
+          "armor": 6
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

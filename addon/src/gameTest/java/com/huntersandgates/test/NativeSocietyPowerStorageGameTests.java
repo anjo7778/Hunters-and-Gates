@@ -64,10 +64,10 @@ public final class NativeSocietyPowerStorageGameTests {
             var bound = carrier(reloaded).hg$getPowers();
             helper.assertTrue(bound.familyId().equals("lightning")
                             && bound.readyAt().get("gaster_blaster") == deadline
-                            && bound.earnedMastery() == PowerMastery.MASTER
+                            && bound.earnedMastery() == PowerMastery.BEGINNER
                             && carrier(reloaded).hg$getPendingPowers() == null
                             && carrier(reloaded).hg$getGrowth().growth().potentialCeiling() == A,
-                    "Binding retains the original deadline/potential and observes actual native mastery without a second draw");
+                    "A newly acquired family retains old deadlines/potential but begins its own mastery without copying native levels");
         }
         helper.succeed();
     }
@@ -104,8 +104,9 @@ public final class NativeSocietyPowerStorageGameTests {
                     "Explicit ensure observes native earned level without replacing family or cooldowns");
             var roundtrip = SocietyHunterProfile.load(loaded.save());
             helper.assertTrue(upgraded.equals(carrier(roundtrip).hg$getPowers())
-                            && loaded.save().getCompound(NativePowerCodec.TAG_KEY).getInt("schema") == 2,
-                    "The earned checkpoint is saved in schema two by the real native serializer");
+                            && loaded.save().getCompound(NativePowerCodec.TAG_KEY).getInt("schema") == 3
+                            && loaded.save().getCompound(NativePowerCodec.TAG_KEY).contains("portfolio",10),
+                    "The legacy checkpoint and portfolio field are saved in schema three by the real native serializer");
         }
         helper.succeed();
     }

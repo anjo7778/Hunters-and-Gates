@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "family": "spirit_contract",
+  "abilities": [
+    {
+      "id": "spirit_contract_1",
+      "family": "spirit_contract",
+      "name": "Hunter Bound Guardian",
+      "summary": "Bound Guardian \u2014 Spirit Contract",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:allay",
+          "count": 1,
+          "duration_ticks": 200,
+          "damage": 3,
+          "mode": "healer"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "spirit_contract_2",
+      "family": "spirit_contract",
+      "name": "Hunter Pact Blessing",
+      "summary": "Pact Blessing \u2014 Spirit Contract",
+      "detail": "Uses native hunter mana and cooldowns. aura, buff, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 1
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.15
+        },
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 160
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "spirit_contract_authority",
+      "family": "spirit_contract",
+      "name": "Hunter Spirit Contract Authority",
+      "summary": "God-class expression of Spirit Contract.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:allay",
+          "count": 1,
+          "duration_ticks": 400,
+          "damage": 6,
+          "mode": "healer"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

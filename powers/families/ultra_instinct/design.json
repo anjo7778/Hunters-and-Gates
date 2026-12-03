@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "ultra_instinct",
+  "definition": {
+    "transcendence": {
+      "name": "Effortless Awareness",
+      "mechanics": "Separate limited reflex defense from the actor's chosen offense. Respond to a small number of actual incoming trajectories, spend reserves per useful evasion, and counter only when a safe opening remains.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Threat Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Instinctive Guard",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reflex Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Opening Counter",
+        "mastery": "advanced",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Quiet Mind",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Multi-Angle Evasion",
+        "mastery": "expert",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Independent Reflex",
+        "mastery": "master",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Effortless Awareness",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Exhaustion, overlapping threats, terrain and suppression defeat perfect evasion; it never replaces native Epic Fight/WoM attack animation or grants permanent dodge immunity.",
+    "npc_strategy": "Prioritize lethal threats, keep a reserve, and favor native retreat when no safe side-step exists.",
+    "optional_artifact": "Stillwater Charm",
+    "id": "ultra_instinct",
+    "name": "Ultra Instinct",
+    "category": "physical",
+    "registered_ids": [
+      "ultra_instinct_1",
+      "ultra_instinct_2",
+      "ultra_instinct_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "ultra_instinct_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "family": "ice",
+  "definition": {
+    "transcendence": {
+      "name": "Absolute Winter",
+      "mechanics": "Partition a glacial field into brittle, slick and insulating cells. Reassign a cell's function on a bounded cadence; shattering a marked cell creates a temporary route instead of permanent block debris.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Ice Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Brittle Mark",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ice Prison",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Frost Bridge",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Thermal Reading",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shatter Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Layered Frost",
+        "mastery": "expert",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Glacial Battlefield",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Glacial Spearfall",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Absolute Winter",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Heat breaks layers, stationary braced targets resist sliding, and frozen control has escape windows; the field cannot grief terrain or freeze entire chunks.",
+    "npc_strategy": "Use containment on an isolated threat, keep friendly footing stable, and shatter a safe route when its squad retreats.",
+    "optional_artifact": "Winter Heart",
+    "id": "ice",
+    "name": "Ice",
+    "category": "elemental",
+    "registered_ids": [
+      "ice_1",
+      "ice_2",
+      "ice_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [
+      "eternal_stasis"
+    ],
+    "authority": {
+      "legacy_id": "ice_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

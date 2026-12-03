@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "family": "predator",
+  "definition": {
+    "id": "predator",
+    "name": "Predator",
+    "category": "physical",
+    "awakening_weight": 1,
+    "enabled": true,
+    "authority": "predator_authority",
+    "authority_eligible": false,
+    "status": "development_kit",
+    "player_use": true,
+    "npc_use": true,
+    "maximum_strength_determined_by_rarity": false,
+    "automatic_awakening": false,
+    "restricted": true,
+    "default_availability": "player_exclusive",
+    "rarity": "restricted"
+  }
+}

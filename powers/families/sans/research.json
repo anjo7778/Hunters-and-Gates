@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "family": "sans",
+  "status": "in_progress",
+  "gaps": [
+    "Original FLICK/RAISE/SLAM caster gestures passed source-matched native client proof at8a99f26 (3258checks/404captures). Broader moving/slim combinations remain pending.",
+    "User requested higher-detail classic skull, new beam and faithful Sans bones. Five new source/permission/format records are candidates only; no HD art has been imported or Minecraft accepted.",
+    "Skull/ray alignment passes actual six-direction production-pose observations and full rendered verification at483b50d (3361checks/414captures). Some artificialY85 directional photos are cropped; compatible0.5.0-alpha.3 hotfix/readable grounded frames remain separate pending acceptance.",
+    "Broader Sans sounds, complete mastery, Authority/fusion, balance, crowded workload and release/TestStudio promotion remain pending."
+  ],
+  "candidates": [
+    {
+      "id": "epicfight_native_cast_candidates",
+      "source_type": "native",
+      "source_url": "https://github.com/Antikythera-Studios/epicfight/tree/1.21.1/src/main/resources/assets/epicfight/animmodels/animations/biped",
+      "author": "Epic Fight contributors / Antikythera Studios",
+      "source_version": "Pinned installed Epic Fight 21.17.3.1; exact runtime JAR resource inventory inspected",
+      "source_files": [
+        "assets/epicfight/animmodels/animations/biped/emote/wave_hand.json",
+        "assets/epicfight/animmodels/animations/biped/emote/salute.json",
+        "assets/epicfight/animmodels/animations/biped/skill/everlasting_allegiance_call.json"
+      ],
+      "license": "Runtime reference candidate only; no donor file extraction or redistribution",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Resource existence verified in the pinned installed JAR. A wave/salute/call is not yet selected or visually accepted as a Sans cast. No Epic Fight or Weapons of Miracles art is copied.",
+      "comparison": {
+        "online_vs_mod": "Mod-first inspection found native Epic Fight gestures. Spell Engine also documents spell-stage player animations, but its asset permission remains unresolved under preserved policy; Iron Spells and Weapons of Miracles exclusions remain intact.",
+        "visible_improvement": "No visual superiority claim; native gestures require actual motion inspection and an in-game comparison.",
+        "technical_suitability": "Existing native rig avoids a donor rig conversion, but action ownership, duration, upper-body masking and player/NPC behavior still require review. Never interrupt an active Epic Fight/WoM commitment."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kaykit_adventurers_casting",
+      "source_type": "online_library",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+      "author": "Kay Lousberg (KayKit)",
+      "source_version": "672074b73ba276876a19e8816ecdc5241817ab47",
+      "source_files": [
+        "LICENSE.txt",
+        "addons/kaykit_character_pack_adventures/LICENSE.txt",
+        "addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/672074b73ba276876a19e8816ecdc5241817ab47/LICENSE.txt",
+        "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/LICENSE.txt",
+        "https://kaylousberg.itch.io/kaykit-character-animations"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Permission is verified, but technical/visual admission is pending. Original Mage.glb was downloaded to scratch and structurally inspected: 76 clips, including Spellcast_Shoot (0.933s), Spellcast_Raise (2.100s), Spellcast_Long (2.533s) and Spellcasting (0.667s). Source SHA-256 cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d; both CC0 notices hash ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629. Attribution is optional under the notice; retain Kay Lousberg credit if admitted. No donor mesh, atlas, animation or new dependency is in production source.",
+      "comparison": {
+        "online_vs_mod": "Inspected after the native Epic Fight gesture inventory and the existing unresolved/rejected spell-mod asset permissions. This pack offers explicit spell-cast clips under an asset-specific CC0 notice without requiring a third-party power mod.",
+        "visible_improvement": "Purpose-authored short cast, raised cast and longer cast are promising alternatives to general wave/salute emotes. Actual side-by-side Minecraft quality and timing comparison is still pending.",
+        "technical_suitability": "Original humanoid glTF animation channels are present. Convert only selected hand/arm motion to the native Epic Fight rig, preserve authored effect timing and natural locomotion/weapon commitments, and test normal/slim player and native hunter models. A full-body donor clip is not directly compatible simply because it is humanoid."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "original_simple_caster_gestures",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters & Gates contributors; original hand-authored keyframes",
+      "source_version": "8a99f26be466469a971a1b008c3d837133213330",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/sans/SansCastGesture.java",
+        "addon/src/main/java/com/huntersandgates/families/sans/SansEpicFightAnimations.java",
+        "addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java"
+      ],
+      "license": "First-party project source; no third-party motion data",
+      "license_verified": true,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "User selected original simple Sans-like casting motions. Original FLICK/RAISE/SLAM contain no donor keyframes or copied rig data. Source-matched full rendered gate passed 3258 checks/404 captures; the independent verifier passed. Actual native player matrices, temporal motion, vanilla raise and autonomous native hunter flick were observed. Close screenshots were inspected by the lead assistant; broader family acceptance remains pending.",
+      "comparison": {
+        "online_vs_mod": "Mod-first inspection and CC0 KayKit casting candidates are retained above. The user chose a small original gesture set rather than importing those clips.",
+        "visible_improvement": "Close actual Minecraft frames show the intended brief right-arm flick, raise and downward motion. Native hand transforms change across drawn frames while the standing root/legs remain unchanged. This selects the original requested style; unused donor clips were not rendered for a superiority comparison.",
+        "technical_suitability": "Bind-relative in-memory native Epic Fight clips have finite8/10/8tick lifetimes and an arm-only mask. Existing native humanoid rendering supplies the single-piece vanilla/hunter arm fallback. Cosmetic client-only playback does not change server animations, movement, equipment, native cost/cooldown, AI or progression."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_twin_blasters_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "f385a1ac7b3a46b3023fa1e511e0cf224c45f49ea231f4decb3089122d1c2964"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_bone_spikes_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "723fba11ff4c6a1ad33018c0ebd5bdd150914faebe81fe2c44e54ed776ea6e90"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_soul_slam_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "5e19e698a69bd87eee636c47061537ae797c503eb54aa90efd0cd328f33481fb"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_blue_soul_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "8a4350539b8594852c715129fb7f11056f6b2fc9d607c30fc1db45f3011bd173"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_gaster_blaster_native_hunter_cast.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "5b1f4915d187e9202c25ce5a324df8972d22946488abef8bd732ed6fc6cafa77"
+        }
+      ]
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "hd_gaster_parkurp",
+      "source_type": "online_library",
+      "source_url": "https://sketchfab.com/3d-models/gaster-blaster-5c02d42011c4492f94733bb4159f4372",
+      "author": "Parkurp",
+      "source_version": "Public creator model 5c02d42011c4492f94733bb4159f4372; metadata inspected 2026-12-01",
+      "source_files": [],
+      "license": "CC-BY-4.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://api.sketchfab.com/v3/models/5c02d42011c4492f94733bb4159f4372",
+        "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "The inspected primary preview has the classic long skull, distinct lower jaw and open mouth. It is a faithful silhouette candidate, rather than a claim of high texture resolution. Official API reports 1402 triangles and zero animations. Attribution is required. Official archive download requires authenticated access (HTTP401); no model archive, rig, UVs or texture files were obtained or imported.",
+      "comparison": {
+        "online_vs_mod": "Mod-first inspection retains existing MIT FxUndertale as the runtime baseline. ARR alternatives are excluded; nipabag archive remains uninspected after official403. These are external preview candidates only.",
+        "visible_improvement": "Potentially cleaner skull curvature in the creator preview; no before/after Minecraft comparison yet.",
+        "technical_suitability": "Actual archive acquisition, source/credits inspection, animated lower jaw/eyes, muzzle orientation, materials, bounds and finite formation rendering all remain required. No full donor mod dependency."
+      }
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "hd_gaster_pagodnik",
+      "source_type": "online_library",
+      "source_url": "https://sketchfab.com/3d-models/gaster-blaster-9226d6e975074cafa2a2d28f5b12959a",
+      "author": "Pagodnik",
+      "source_version": "Public creator model 9226d6e975074cafa2a2d28f5b12959a; metadata inspected 2026-12-01",
+      "source_files": [],
+      "license": "CC-BY-4.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://api.sketchfab.com/v3/models/9226d6e975074cafa2a2d28f5b12959a",
+        "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "The inspected primary preview has a smoother skull surface and rounded long face; its higher triangle count could improve close views, but is not itself visual acceptance. Official API reports 10860 triangles and zero animations. Attribution is required. Official archive download requires authenticated access (HTTP401); no model archive, rig, UVs or texture files were obtained or imported.",
+      "comparison": {
+        "online_vs_mod": "Mod-first inspection retains existing MIT FxUndertale as the runtime baseline. ARR alternatives are excluded; nipabag archive remains uninspected after official403. These are external preview candidates only.",
+        "visible_improvement": "Potentially cleaner skull curvature in the creator preview; no before/after Minecraft comparison yet.",
+        "technical_suitability": "Actual archive acquisition, source/credits inspection, animated lower jaw/eyes, muzzle orientation, materials, bounds and finite formation rendering all remain required. No full donor mod dependency."
+      }
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "kaykit_classic_sans_bone_c",
+      "source_type": "online_library",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0/tree/6dc69bf6b2fa766a985754f35ec6a0324090e6c6",
+      "author": "Kay Lousberg / KayKit",
+      "source_version": "6dc69bf6b2fa766a985754f35ec6a0324090e6c6",
+      "source_files": [
+        "LICENSE.txt",
+        "addons/kaykit_halloween_bits/Assets/obj/bone_C.obj",
+        "addons/kaykit_halloween_bits/Assets/obj/bone_C.mtl",
+        "addons/kaykit_halloween_bits/Assets/obj/halloweenbits_texture.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0/blob/6dc69bf6b2fa766a985754f35ec6a0324090e6c6/LICENSE.txt"
+      ],
+      "reason": "Downloaded only relevant original creator files to scratch, verified hashes and parsed/rendered actual geometry:204triangles/104OBJpositions, straight shaft with paired end lobes, no rig/clips. Bone C OBJ SHA256 c86e93064a666b2f3d74edeb37b3d419e91001f4b6f2f531396f451ae355fe08. Attribution is optional; retain KayKit credit if admitted. No production import yet.",
+      "comparison": {
+        "online_vs_mod": "The existing FxUndertale16px bone remains baseline. Mod-first alternatives are preserved in the research receipt. KayKit C supplies an actually inspected permitted cartoon mesh, unlike anatomical bone scans and unrelated skeleton bodies.",
+        "visible_improvement": "Offline actual geometry has the requested straight shaft and double-lobed ends. It is beige/faceted, so white nonmetal material and rounded-cap silhouette adaptation are still required; a1024px palette atlas does not imply bespoke HD surface detail.",
+        "technical_suitability": "Must convert source X-axis/scale to current bone presentation while retaining source-owned animation, palette/emission, projectile/wall silhouette and existing gameplay geometry. No Minecraft or crowded acceptance yet."
+      }
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "pend00_cc0_energy_beam",
+      "source_type": "online_library",
+      "source_url": "https://godotshaders.com/shader/energy-beams/",
+      "author": "pend00",
+      "source_version": "Public original shader source inspected2026-12-01; SHA256 b02fa0eb73f1ed1077ef4194a804f93336c0107fbf6c1742f9eea2a1057c9fd7",
+      "source_files": [
+        "Energy Beams shader source (4599characters, original CC0 header retained in scratch)"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://godotshaders.com/shader/energy-beams/"
+      ],
+      "reason": "Downloaded and inspected the original source with its explicit CC0 notice. Offers animated noise-shaped energy, bright core and colored outline. Source is Godot canvas_item dialect, not a drop-in Minecraft shader. No production import or new runtime dependency.",
+      "comparison": {
+        "online_vs_mod": "Existing licensed/native beam materials and original beam_profile remain baseline; this external source is considered for a visible animated core/edge improvement.",
+        "visible_improvement": "Potential richer animated edge and clean core; no Minecraft comparison or final choice yet.",
+        "technical_suitability": "Requires a bounded Minecraft renderer or permitted baked animation, correct alpha/depth and exact authoritative clipped endpoints, clear Low-quality core, existing palette settings and no mandatory shader pack. Must test charge/firing/impact and multiple blasters."
+      }
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "pipann_gaster_fbx_terms_pending",
+      "source_type": "online_library",
+      "source_url": "https://www.deviantart.com/pipann/art/DL-All-My-Old-SFM-Models-879981865",
+      "author": "Pipann",
+      "source_version": "Workshop2017 model; creator Q&A revised2021-05-19",
+      "source_files": [],
+      "license": "Custom creator terms pending exact review",
+      "license_verified": false,
+      "license_evidence": [],
+      "reason": "Detailed classic skull with articulated jaw and hand-painted material is a visual lead. Creator links a newer FBX release and says old terms were superseded. New release page access failed; current terms/archive were not obtained. No asset import or assumed port/redistribution permission.",
+      "comparison": {
+        "online_vs_mod": "A higher-detail external fan model is considered after the mod-first search.",
+        "visible_improvement": "Creator preview is promising; no actual geometry or Minecraft proof.",
+        "technical_suitability": "Current redistribution/conversion terms, exact source archive and optimized runtime jaw/eyes remain required. Workshop download availability is not permission."
+      }
+    }
+  ],
+  "existing_asset_refs": [
+    "assets:fx_undertale/animations/entity/bone.animation.json",
+    "assets:fx_undertale/animations/entity/gaster_blaster.animation.json",
+    "assets:fx_undertale/geo/entity/flying_bone.geo.json",
+    "assets:fx_undertale/geo/entity/gaster_blaster.geo.json",
+    "assets:fx_undertale/sounds/gaster_charge",
+    "assets:fx_undertale/sounds/gaster_fire",
+    "assets:fx_undertale/textures/entity/bone.png",
+    "assets:fx_undertale/textures/entity/gaster_blaster.png",
+    "assets:fx_undertale/textures/entity/gaster_blaster_eyes.png",
+    "assets:fx_undertale/textures/soul/soul_fill_blue.png",
+    "assets:fx_undertale/textures/soul/soul_monster_white.png",
+    "assets:fx_undertale/textures/soul/soul_outline_blue.png",
+    "assets:kenney/dirt_01",
+    "assets:kenney/flame_01",
+    "assets:kenney/light_01",
+    "assets:kenney/particles/circle_03",
+    "assets:kenney/particles/magic_01",
+    "assets:kenney/particles/magic_02",
+    "assets:kenney/particles/spark_01",
+    "assets:kenney/particles/star_01",
+    "assets:kenney/slash_01",
+    "assets:kenney/smoke_07",
+    "assets:kenney/trace_01",
+    "assets:kenney/twirl_01",
+    "assets:quaternius/claymore.mtl",
+    "assets:quaternius/claymore.obj",
+    "assets:quaternius/spirit_blade_0.json",
+    "assets:quaternius/spirit_blade_1.json",
+    "assets:quaternius/spirit_blade_2.json",
+    "assets:quaternius/sword_2.mtl",
+    "assets:quaternius/sword_2.obj",
+    "assets:quaternius/sword_golden.mtl",
+    "assets:quaternius/sword_golden.obj",
+    "assets:wings/angel_wings.png",
+    "assets:wings/dragon_wings.png",
+    "assets:wings/evil_wings.png",
+    "assets:wings/fire_wings.png",
+    "assets:wings/wing_rig.json",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/appearance/sans.json",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/socket.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/eclipse.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/omega.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/question.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/rim.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/surface.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/warning.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/aura.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/charge.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/soul.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/spark.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/trail.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/kinetic_release.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/shortcut.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/ui/icons.png"
+  ],
+  "preserved_exclusions": [
+    "academycraft",
+    "ars_nouveau",
+    "electroblobs_wizardry",
+    "irons_spells",
+    "psi",
+    "roots_legacy",
+    "spell_engine",
+    "tricksy_foxes",
+    "weapons_of_miracles"
+  ]
+}

@@ -24,8 +24,14 @@ public final class PowerDecoyEntity extends PathfinderMob {
     }
     public static PowerDecoyEntity create(LivingEntity owner,Vec3 position,int lifetime,com.huntersandgates.platform.PowerEngine.StepLease lease){
         var image=new PowerDecoyEntity(PowerEntities.DECOY.get(),owner.level());
+        if(!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||!owner.isAlive()||owner.isRemoved()
+                ||position==null||!Double.isFinite(position.lengthSqr())||lease!=null&&!lease.valid(owner)||!PowerCombat.constructBudget(owner,1)){
+            image.discard();return image;
+        }
         if(owner instanceof net.solocraft.entity.HunterEntity&&(lease==null||!lease.valid(owner)||lease.step().type()!=com.huntersandgates.platform.PowerCatalog.Operator.DECOY)){image.discard();return image;}
         image.lease=lease;image.entityData.set(OWNER,java.util.Optional.of(owner.getUUID()));image.entityData.set(ACTOR,owner.getId());
+        if(!com.huntersandgates.platform.PowerRuntime.markTemporarySummon(owner,image)){image.discard();return image;}
+        image.getPersistentData().putBoolean("huntersgates_mastery_farm",true);
         String abilityId=lease==null?com.huntersandgates.platform.PowerEngine.currentAbility(owner):lease.abilityId();
         image.entityData.set(SOURCE,abilityId==null?"":abilityId);image.session=PowerCombat.castSession(owner);image.setPos(position);image.lifetime=Math.max(1,Math.min(200,lifetime));image.setYRot(owner.getYRot());
         PowerCombat.trackDecoy(owner,image);return image;

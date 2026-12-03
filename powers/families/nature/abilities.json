@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "family": "nature",
+  "abilities": [
+    {
+      "id": "nature_1",
+      "family": "nature",
+      "name": "Hunter Thorn Bind",
+      "summary": "Thorn Bind \u2014 Nature",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 4,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:slowness",
+          "amplifier": 2,
+          "duration_ticks": 80
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "nature_2",
+      "family": "nature",
+      "name": "Hunter Verdant Sanctuary",
+      "summary": "Verdant Sanctuary \u2014 Nature",
+      "detail": "Uses native hunter mana and cooldowns. aura.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2,
+          "cleanse": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "nature_authority",
+      "family": "nature",
+      "name": "Hunter Nature Authority",
+      "summary": "God-class expression of Nature.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 8,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:slowness",
+          "amplifier": 2,
+          "duration_ticks": 160
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

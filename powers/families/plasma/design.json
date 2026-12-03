@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "plasma",
+  "definition": {
+    "transcendence": {
+      "name": "Stable Starfire",
+      "mechanics": "Sustain several contained channels with finite shared heat. Vent one channel to prevent overload or reshape it into a cutting plane; overheated channels temporarily lose precision instead of giving free damage.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Ion Trace",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Containment Shell",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ion Step",
+        "mastery": "intermediate",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Magnetic Channel",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Plasma Cutter",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Overload Vent",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Controlled Tempering",
+        "mastery": "expert",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Stellar Array",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Stable Starfire",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Insulating cover, cooling, broken containment and suppressed concentration impose clear downtime; no world fire or free material conversion.",
+    "npc_strategy": "Maintain safe channels, vent away from allies, and use a cutting plane only against a line of eligible threats.",
+    "optional_artifact": "Starfire Containment Ring",
+    "id": "plasma",
+    "name": "Plasma",
+    "category": "energy",
+    "registered_ids": [
+      "plasma_1",
+      "plasma_2",
+      "plasma_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "plasma_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

@@ -23,3 +23,6 @@ options.txt
 command_history.txt
 cache/
 runtime/
+.wukong-upstream/
+.wukong-port-work/
+wukong-port-compile/build/

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "puppet_master",
+  "definition": {
+    "family": "puppet_master",
+    "primary": "#bd966d",
+    "secondary": "#e7daf6",
+    "shape": "metal",
+    "glyph": "trace_01",
+    "form": "none"
+  }
+}

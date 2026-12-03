@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "family": "portals",
+  "challenges": [
+    {
+      "id": "portals_intermediate",
+      "name": "Paired Gate Step",
+      "objective": "Use Hunter Gate Step for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
+      "unlocks": "intermediate",
+      "kinds": [
+        "teleport"
+      ],
+      "abilities": [
+        "portals_1"
+      ],
+      "outcomes": 3,
+      "targets": 2,
+      "encounters": 1,
+      "minimum_interval": 80,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "portals_advanced",
+      "name": "Rift Alignment",
+      "objective": "Use Hunter Rift Crosscut for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "unlocks": "advanced",
+      "kinds": [
+        "beam"
+      ],
+      "abilities": [
+        "portals_2"
+      ],
+      "outcomes": 4,
+      "targets": 3,
+      "encounters": 2,
+      "minimum_interval": 100,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "portals_expert",
+      "name": "Distant Crosscut",
+      "objective": "Use Hunter Gate Step for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "expert",
+      "kinds": [
+        "teleport"
+      ],
+      "abilities": [
+        "portals_1"
+      ],
+      "outcomes": 6,
+      "targets": 3,
+      "encounters": 3,
+      "minimum_interval": 140,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    },
+    {
+      "id": "portals_master",
+      "name": "Transit and Crossfire",
+      "objective": "Use Hunter Rift Crosscut for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "unlocks": "master",
+      "kinds": [
+        "beam"
+      ],
+      "abilities": [
+        "portals_2"
+      ],
+      "outcomes": 8,
+      "targets": 4,
+      "encounters": 4,
+      "minimum_interval": 180,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "combination"
+      ]
+    },
+    {
+      "id": "portals_transcendent",
+      "name": "Linked Gate Network",
+      "objective": "Use Hunter Gate Step for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "transcendent",
+      "kinds": [
+        "teleport"
+      ],
+      "abilities": [
+        "portals_1"
+      ],
+      "outcomes": 12,
+      "targets": 5,
+      "encounters": 5,
+      "minimum_interval": 240,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    }
+  ]
+}

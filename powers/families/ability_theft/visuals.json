@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "ability_theft",
+  "definition": {
+    "family": "ability_theft",
+    "primary": "#844b92",
+    "secondary": "#e8b3f7",
+    "shape": "void",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

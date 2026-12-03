@@ -3,6 +3,41 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["PlayerPhaseMixin", "TournamentManaMixin", "TournamentNativeStatsMixin", "TournamentTargetMixin", "TournamentSkillDispatchMixin", "TournamentSkillRegistryMixin", "NativeActionCastMixin"],
-  "injectors": {"defaultRequire": 1}
+  "mixins": [
+    "SansSoulCleanseMixin",
+    "SansNativeStaggerMixin",
+    "SansNativeManaMixin",
+    "SansNativeManaRegenMixin",
+    "SansNativeFoodRegenMixin",
+    "SansShadowExchangeAccess",
+    "PlayerPhaseMixin",
+    "ContributedCastCommitMixin",
+    "ChargedDamageCommitMixin",
+    "JudgmentVesselSelectionMixin",
+    "JudgmentVesselAssignmentMixin",
+    "OsteoforgeMenuCustodyMixin",
+    "OsteoforgeEquipmentUpdateAccessor",
+    "OsteoforgeHandPacketMixin",
+    "SansPlayerMovementMixin",
+    "SansExternalMotionMixin",
+    "JudgmentNativeXpMixin",
+    "JudgmentNativeDeathRewardMixin",
+    "JudgmentNativeBossRewardMixin",
+    "JudgmentNativeDailyRewardMixin",
+    "TournamentManaMixin",
+    "TournamentNativeStatsMixin",
+    "TournamentTargetMixin",
+    "TournamentSkillDispatchMixin",
+    "TournamentSkillRegistryMixin",
+    "TournamentProjectileOwnerAccess",
+    "NativeActionCastMixin"
+  ],
+  "client": [
+    "client.HumanoidCastPoseMixin",
+    "client.OsteoforgeHeldItemMixin",
+    "client.OsteoforgeMoonlessHeldMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

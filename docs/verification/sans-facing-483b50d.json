@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "component": "Sans skull follows authoritative synchronized beam direction",
+  "source_commit": "483b50d332c5c783a08820ff9a7fdd62233dc16a",
+  "cause": "Pinned GeckoLib4.9.5 calls the scale-aware four-float rotation hook; the old three-float override was never invoked. Its yaw/pitch convention also differed from Entity.face.",
+  "change": "Active scale-aware hook derives skull yaw/pitch from exact synchronized beam ray. Non-blaster rendering delegates to the existing native implementation.",
+  "verification": {
+    "jvm_tests": 202,
+    "all_four_source_sets": "compiled",
+    "rendered_checks": 3361,
+    "captures": 414,
+    "independent_client_verifier": "passed",
+    "abilities": 279,
+    "actual_production_pose_directions": [
+      {
+        "capture": "gaster_aim_0.png",
+        "sha256": "a78838e0210ff9bcda72ac8d5347a55c107068a4a832e2428ac7fdd6edde422d",
+        "scenario": 0,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "target_present": false,
+        "draw": {
+          "ray": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "muzzle_dot": 1.0,
+          "source": "gaster_blaster",
+          "age": 3
+        }
+      },
+      {
+        "capture": "gaster_aim_1.png",
+        "sha256": "8b64a256ab508e00617b06eb9817d9fddc1f99c7bdb98798abfd81182f528bf0",
+        "scenario": 1,
+        "pitch": 0.0,
+        "yaw": 90.0,
+        "target_present": false,
+        "draw": {
+          "ray": [
+            -1.0,
+            -0.0,
+            0.0
+          ],
+          "muzzle_dot": 1.0,
+          "source": "gaster_blaster",
+          "age": 5
+        }
+      },
+      {
+        "capture": "gaster_aim_2.png",
+        "sha256": "925b301f26e25dc78a9521657195bcdb50313a07c58ffeae619ae3799db16c44",
+        "scenario": 2,
+        "pitch": 0.0,
+        "yaw": 180.0,
+        "target_present": false,
+        "draw": {
+          "ray": [
+            1.2246468525851679e-16,
+            -0.0,
+            -1.0
+          ],
+          "muzzle_dot": 1.0,
+          "source": "gaster_blaster",
+          "age": 3
+        }
+      },
+      {
+        "capture": "gaster_aim_3.png",
+        "sha256": "7b95bbf066279f0db3911f579390a337d587fe20a33a8f51a3eb6303fdf5e7a5",
+        "scenario": 3,
+        "pitch": 0.0,
+        "yaw": -90.0,
+        "target_present": false,
+        "draw": {
+          "ray": [
+            1.0,
+            -0.0,
+            1.2246468525851679e-16
+          ],
+          "muzzle_dot": 1.0,
+          "source": "gaster_blaster",
+          "age": 2
+        }
+      },
+      {
+        "capture": "gaster_aim_4.png",
+        "sha256": "53e5e17ac452958737b31f2eec4c6a053ff8d3452a1c13776a77c04013924bea",
+        "scenario": 4,
+        "pitch": -35.0,
+        "yaw": 45.0,
+        "target_present": false,
+        "draw": {
+          "ray": [
+            -0.5792367898155443,
+            0.573558613088816,
+            0.5792367898155443
+          ],
+          "muzzle_dot": 0.9999999,
+          "source": "gaster_blaster",
+          "age": 3
+        }
+      },
+      {
+        "capture": "gaster_aim_5.png",
+        "sha256": "375bf03df8b07380fdde773d9ba56884d517779071fff4f33387b704ca36f323",
+        "scenario": 5,
+        "pitch": 35.0,
+        "yaw": -135.0,
+        "target_present": false,
+        "draw": {
+          "ray": [
+            0.5792495600282839,
+            -0.5735328189511731,
+            -0.5792495600282839
+          ],
+          "muzzle_dot": 1.0,
+          "source": "gaster_blaster",
+          "age": 2
+        }
+      }
+    ]
+  },
+  "native_baseline": {
+    "source_commit": "d1f310fce75fb7b3fd05280734c427ca1fca303a",
+    "full": 438,
+    "absent_society": 238,
+    "note": "The facing follow-up changes only client presentation, client tests and pure rotation math; native proof remains attributed to its own source."
+  },
+  "limits": [
+    "Direction scenarios pass actual production PoseStack and synchronized native view/ray observations.",
+    "Manual image review found the artificialY85fixture let the actor fall and cropped some skull images. Those are geometry proofs, not final visual-quality frames. The compatible stable hotfix fixture is being corrected to groundY81.",
+    "Existing geometry/beam/bones are retained; HD replacement candidates are research only.",
+    "Compatible0.5.0-alpha.3 hotfix is being independently built/tested on a separate branch; no installed instance or release pin changed."
+  ]
+}

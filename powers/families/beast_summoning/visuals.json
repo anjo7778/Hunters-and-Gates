@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "beast_summoning",
+  "definition": {
+    "family": "beast_summoning",
+    "primary": "#b78c51",
+    "secondary": "#eaffb9",
+    "shape": "leaf",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

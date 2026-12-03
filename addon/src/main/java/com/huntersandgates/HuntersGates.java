@@ -1,5 +1,10 @@
 package com.huntersandgates;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
+import com.huntersandgates.families.fire.PowerFieldEntity;
 
+import com.huntersandgates.appearance.AppearanceCommands;
+import com.huntersandgates.appearance.AppearanceProfiles;
+import com.huntersandgates.appearance.AppearanceNetwork;
 import com.huntersandgates.command.PowerCommands;
 import com.huntersandgates.entity.PowerEntities;
 import com.huntersandgates.integration.EpicFightGuardBridge;
@@ -18,7 +23,9 @@ public final class HuntersGates {
     public static final String ID = "huntersgates";
 
     public HuntersGates(IEventBus modBus) {
+        com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         PowerProfiles.ATTACHMENTS.register(modBus);
+        AppearanceProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
         com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);
         NeoForge.EVENT_BUS.register(com.huntersandgates.phone.PhoneProfiles.class);
@@ -26,23 +33,29 @@ public final class HuntersGates {
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
+        modBus.addListener(AppearanceNetwork::register);
         modBus.addListener(this::commonSetup);
-        com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.SUMMON.get(),com.huntersandgates.entity.PowerSummonEntity.attributes().build()));
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);
+        com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);
         modBus.addListener(com.huntersandgates.tournament.network.TournamentNetwork::register);
-        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.entity.PowerFormationEntity.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.families.fire.PowerFieldEntity.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
+        NeoForge.EVENT_BUS.register(AppearanceCommands.class);
         if (ModList.get().isLoaded("hunter_society")) {
             NeoForge.EVENT_BUS.register(com.huntersandgates.command.GateCommands.class);
         }
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.NpcPowerProfiles.class);
-        NeoForge.EVENT_BUS.register(com.huntersandgates.policy.PowerPolicyServer.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerOperations.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.policy.PowerPolicyServer.class);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "diagnostic_only": true,
+  "full_acceptance": false,
+  "source_commit": "bfb596a61587cf5904994a0085a88179c16c3714",
+  "actual_checkout": "bfb596a61587cf5904994a0085a88179c16c3714",
+  "profile": "charter-catalog",
+  "native_step_outcome": "failure",
+  "dependency_step_outcome": "success",
+  "native_process": {
+    "source_commit": "bfb596a61587cf5904994a0085a88179c16c3714",
+    "profile": "charter-catalog",
+    "started_utc": "2026-12-03T22:05:17.690867+00:00",
+    "finished_utc": "2026-12-03T22:07:35.372204+00:00",
+    "returncode": 1,
+    "diagnostic_only": true,
+    "full_acceptance": false
+  },
+  "expected_cases": [
+    "generatedprovisionednativeflightsreachcharterstockinbothdirections",
+    "savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft"
+  ],
+  "expected_case_count": 2,
+  "excluded_case_names": [],
+  "actual_cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "generatedprovisionednativeflightsreachcharterstockinbothdirections",
+      "time": "3.329",
+      "issues": [
+        {
+          "kind": "failure",
+          "attributes": {
+            "message": "(13717748, -60, -4705286) Both generated PROVISIONED flights must reach actual charter stock inspection: [Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=], Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]]"
+          },
+          "text": null
+        }
+      ]
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft",
+      "time": "0.012",
+      "issues": []
+    }
+  ],
+  "actual_identity_sha256": "bdc1f702fa3229edd83c661d66dba8c9dd177be18ac76d83a1e2432bdb8a2011",
+  "original_city_baseline": null,
+  "exact_selected_case_receipt": true,
+  "all_diagnostic_cases_passed": false,
+  "nonpassing_cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "generatedprovisionednativeflightsreachcharterstockinbothdirections",
+      "time": "3.329",
+      "issues": [
+        {
+          "kind": "failure",
+          "attributes": {
+            "message": "(13717748, -60, -4705286) Both generated PROVISIONED flights must reach actual charter stock inspection: [Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=], Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]]"
+          },
+          "text": null
+        }
+      ]
+    }
+  ],
+  "xml_error": null,
+  "evidence_errors": [],
+  "actual_mods": [
+    {
+      "id": "automobility",
+      "version": "0.5.0.b",
+      "display": "Automobility"
+    },
+    {
+      "id": "curios",
+      "version": "9.5.1+1.21.1",
+      "display": "Curios API"
+    },
+    {
+      "id": "epicfight",
+      "version": "21.17.3.1",
+      "display": "Epic Fight"
+    },
+    {
+      "id": "epicparcool",
+      "version": "21.0.0",
+      "display": "Epic Parcool"
+    },
+    {
+      "id": "geckolib",
+      "version": "4.9.5",
+      "display": "GeckoLib 4"
+    },
+    {
+      "id": "huntersgates",
+      "version": "0.6.0-alpha.1",
+      "display": "Hunters and Gates"
+    },
+    {
+      "id": "huntersgates_test",
+      "version": "0.6.0-alpha.1",
+      "display": "Hunters and Gates Game Tests"
+    },
+    {
+      "id": "lostcities",
+      "version": "1.21-8.4.8",
+      "display": "LostCities"
+    },
+    {
+      "id": "minecraft",
+      "version": "1.21.1",
+      "display": "Minecraft"
+    },
+    {
+      "id": "mtr",
+      "version": "4.1.0-beta.2",
+      "display": "Minecraft Transit Railway"
+    },
+    {
+      "id": "neoforge",
+      "version": "21.1.259",
+      "display": "NeoForge"
+    },
+    {
+      "id": "parcool",
+      "version": "3.4.3.3",
+      "display": "ParCool!"
+    },
+    {
+      "id": "playeranimator",
+      "version": "2.0.4+1.21.1",
+      "display": "Player Animator"
+    },
+    {
+      "id": "simpleplanes",
+      "version": "5.3.9",
+      "display": "Simple Planes"
+    },
+    {
+      "id": "sls",
+      "version": "1.2.0",
+      "display": "Solo Leveling System [ADDON]"
+    },
+    {
+      "id": "hunter_society",
+      "version": "0.17.0.14",
+      "display": "Solo Leveling: Hunter Society"
+    },
+    {
+      "id": "slrdungeons",
+      "version": "0.34.1-beta",
+      "display": "SoloCraft: Dungeon Expansion"
+    },
+    {
+      "id": "slrforge",
+      "version": "1.0.0",
+      "display": "SoloCraft: Forgeworks"
+    },
+    {
+      "id": "sololeveling",
+      "version": "1.3.3",
+      "display": "SoloCraft: Reawakening"
+    },
+    {
+      "id": "wom",
+      "version": "2.0.178",
+      "display": "Weapons of miracle"
+    }
+  ],
+  "native_selection_witnesses": [
+    {
+      "selected": 2,
+      "registered": 773,
+      "expression": "^(?:generatedProvisionedNativeFlightsReachCharterStockInBothDirections|savedExclusiveFlightRejectsForeignPaidPassengersAndWrongAircraft)$"
+    }
+  ],
+  "native_completion_counts": [
+    2
+  ],
+  "scope": "Diagnostic profile and integrity only; cannot replace full acceptance or reinterpret the failed original source."
+}

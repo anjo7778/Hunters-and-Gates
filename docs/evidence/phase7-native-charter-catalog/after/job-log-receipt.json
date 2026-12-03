@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T22:32:33.639224+00:00",
+  "run_id": 47214845260,
+  "job_id": 144641532203,
+  "source": "Exact decoded UTF-8 content returned by GitHub fetch_workflow_job_logs; no line filtering or normalization.",
+  "original_decoded_bytes": 160262,
+  "original_decoded_sha256": "91e17df624f1633b79cec23f7d5fc139d1f8d4212c7399aa44e7964cec3a23d8",
+  "gzip_bytes": 31214,
+  "gzip_sha256": "a8511cf33e792f3254b2aba239a51c917dbba95c982b431a15d9221ccbd9af0b",
+  "gzip_mtime": 0,
+  "complete_log": true,
+  "source_commit": "63ac5f0aec3bae3c3a68d2e2bada22cc23fcecfe"
+}

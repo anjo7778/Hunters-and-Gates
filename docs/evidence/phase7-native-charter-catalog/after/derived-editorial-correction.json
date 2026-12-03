@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T22:36:58.641112+00:00",
+  "scope": "Derived review wording and matching verifier output string only; no original artifact/log/XML/source/observation changes.",
+  "before_receipt_sha256": "456912967b9077cddbe67081a8bdacc290b0ee9433b34b86e3c15d59d07e586a",
+  "after_receipt_sha256": "2f704f107fe966c3f6fba958b71626c89219fa4886a13164c351caafc3ebf665",
+  "before_verifier_sha256": "f697f547b5c933a4fc5c07f8945aa99eb8829b96266a8a60ce2785cfc0b3f718",
+  "after_verifier_sha256": "450edadace2aa5fe08d83d831406a13ce227f7fb90ad3e3a75517562eba8fb8e",
+  "old_sentence": "This proves catalog/stock-stage admission failure, not paid charter boarding, flight or reopen.",
+  "new_sentence": "This proves the catalog/stock-stage admission correction, not paid charter boarding, flight or reopen.",
+  "reason": "The after diagnostic passed the admission correction; calling its conclusion an admission failure was a carried-over description error.",
+  "all_original_payloads_unchanged": true
+}

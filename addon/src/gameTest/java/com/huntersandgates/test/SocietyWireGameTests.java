@@ -165,6 +165,8 @@ public final class SocietyWireGameTests {
                         List.of(new GuildOffice(1,"Region",true,"Recruiting",false))),
                 new GuildPanel("Owner","Owner leadership",true,1000000,List.of(new GuildMember("Officer","B","VICE_MASTER")),
                         List.of(new GuildOffice(1,"Region",true,"Recruiting",true))),
+                new PlayerAcademy(0,true,3,8,List.of(new AcademicCertificate(0,7))),
+                new PlayerAcademy(-1,false,0,-1,List.of()),
                 new AcademyPanel(0,"Region",2,7,false,List.of(new AcademyInstructor("Teacher","FRONTLINE",""))),
                 new AcademyPanel(1,"Region",2,7,true,List.of(new AcademyInstructor("Teacher","MEDIC","00000000-0000-0000-0000-000000000001"))),
                 new NewsArticle(ArticleKind.REPORT,"RESCUE","Region",2,true,false,"As published."),

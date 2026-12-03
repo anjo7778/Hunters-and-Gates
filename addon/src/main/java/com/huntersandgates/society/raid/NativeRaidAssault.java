@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.solocraft.entity.HunterEntity;
 
@@ -25,7 +26,7 @@ public final class NativeRaidAssault {
 
     public static List<LivingEntity> prefer(ServerLevel level,ServerPlayer viewer,double radius,List<LivingEntity> nativeCandidates){
         if(radius!=28.0||level==null||viewer==null||viewer.level()!=level||!level.getServer().isSameThread()
-                ||nativeCandidates==null||nativeCandidates.size()<2||nativeCandidates.size()>RaidAssaultPriority.MAX_CANDIDATES)
+                ||nativeCandidates==null||nativeCandidates.isEmpty()||nativeCandidates.size()>RaidAssaultPriority.MAX_CANDIDATES)
             return nativeCandidates;
         var data=HunterSocietySavedData.get(level.getServer().overworld());
         if(!NativeTacticalReadiness.enabled(level.getServer(),data))return nativeCandidates;
@@ -38,6 +39,7 @@ public final class NativeRaidAssault {
         if(roster.size()<4||roster.size()>MAX_HELPERS)return nativeCandidates;
         var helpers=new TreeMap<Integer,HunterEntity>();
         var identities=new HashSet<UUID>();
+        var conditions=new HashMap<UUID,Integer>();
         for(var raw:roster){
             if(!(raw instanceof net.minecraft.nbt.CompoundTag row)||!row.hasUUID("id")
                     ||!row.hasUUID("profile")||row.getBoolean("dead"))return nativeCandidates;
@@ -54,6 +56,7 @@ public final class NativeRaidAssault {
                     ||data.getPlayerProfile(profile.hunterId)!=null||profile.status!=HunterLifeStatus.ACTIVE
                     ||profile.retirementRequested||helpers.putIfAbsent(tags.getInt("hs_raid_slot"),hunter)!=null)
                 return nativeCandidates;
+            conditions.put(hunter.getUUID(),profile.combatFatigue);
         }
         var assault=helpers.values().stream().skip(2).toList();
         LivingEntity nearest=null;double distance=Double.MAX_VALUE;
@@ -88,6 +91,10 @@ public final class NativeRaidAssault {
                     Math.max(1,health),threat));
         }
         if(nearest==null)return nativeCandidates;
+        // The pinned native findRaidTarget returns null for an empty list.
+        // In tickRaidSquad this uses its existing assault follow branch.
+        // Do not create a path, cancel an action, or modify bodyguard selection.
+        if(deferNewPursuit(viewer,helpers.values(),assault,conditions,samples,byId))return List.of();
         UUID chosen=RaidAssaultPriority.prefer(samples,nearest.getUUID());
         if(chosen==null)return nativeCandidates;
         var preferred=byId.get(chosen);
@@ -96,6 +103,39 @@ public final class NativeRaidAssault {
         for(var hunter:assault)
             if(!visibleHostile(hunter,nearest)||!visibleHostile(hunter,preferred))return nativeCandidates;
         return List.of(preferred);
+    }
+
+    private static boolean deferNewPursuit(ServerPlayer viewer,Collection<HunterEntity> helpers,
+            List<HunterEntity> assault,Map<UUID,Integer> fatigue,List<RaidAssaultPriority.Target> samples,
+            Map<UUID,LivingEntity> byId){
+        if(samples.size()>RaidRegroupPolicy.MAX_ENEMIES)return false;
+        var conditions=new ArrayList<RaidRegroupPolicy.Hunter>();
+        for(var hunter:assault){
+            int hp=healthPercent(hunter),tired=fatigue.getOrDefault(hunter.getUUID(),-1);
+            if(hp<1||tired<0||tired>100)return false;
+            var current=hunter.getTarget();
+            conditions.add(new RaidRegroupPolicy.Hunter(hunter.getUUID(),hp,tired,current!=null&&current.isAlive()));
+        }
+        var enemies=new ArrayList<RaidRegroupPolicy.Enemy>();
+        for(var sample:samples){
+            var target=byId.get(sample.id());
+            // An unreviewed non-Mob or ranged/elevated threat is not known
+            // to be a deferrable distant melee opponent. Any existing party
+            // engagement, target focus or nearby body also preserves combat.
+            boolean immediate=!(target instanceof Mob)||target instanceof RangedAttackMob
+                    ||sample.urgency()>0||sample.focus()>0||target.distanceToSqr(viewer)<=64
+                    ||ObservedRaidThreat.nativeThreatPercent(DungeonExpansionCompatibility.mobThreatMultiplier(target))>100;
+            for(var helper:helpers)
+                immediate|=target.distanceToSqr(helper)<=64||helper.getTarget()==target;
+            enemies.add(new RaidRegroupPolicy.Enemy(sample.id(),sample.reviewed(),immediate));
+        }
+        if(!RaidRegroupPolicy.defer(conditions,enemies))return false;
+        // Only after all non-spatial checks pass, verify both identity and
+        // visibility of every reviewed candidate for each assault member.
+        // At most 4 * 6 checks. No additional native query or chunk loading.
+        for(var hunter:assault)for(var target:byId.values())
+            if(!visibleHostile(hunter,target))return false;
+        return true;
     }
 
     private static boolean visibleHostile(HunterEntity hunter,LivingEntity target){

@@ -495,6 +495,38 @@ public final class NativeSocietyGateRightsGameTests {
                 helper.assertTrue(before.equals(profiles.stream().map(com.nexshey.huntersociety.data.SocietyHunterProfile::save).toList())
                                 &&bodies.stream().allMatch(h->h.getTarget()==null),
                         "The native target chooser only returns a preference; it does not move, cast, pay or retarget helpers itself");
+
+                // Controlled, loaded ordinary-portal combat boundary, not an
+                // actual generated-room navigation or evacuation acceptance.
+                danger.removeEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY);
+                danger.setTarget(null);
+                nearest.setTarget(null);
+                nearest.setPos(viewer.player.getX()-7,viewer.player.getY(),viewer.player.getZ()+6);
+                danger.setPos(viewer.player.getX()-7,viewer.player.getY(),viewer.player.getZ()-7);
+                bodies.getFirst().setHealth(bodies.getFirst().getMaxHealth());
+                bodies.get(2).setHealth(bodies.get(2).getMaxHealth()*.15f);
+                helper.assertTrue(bodies.stream().allMatch(h->h.distanceToSqr(nearest)>64&&h.distanceToSqr(danger)>64),
+                        "Both real hostile bodies are beyond the close-threat boundary");
+                services.autonomousTactics(false);
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest,
+                        "A critical Hunter does not change the original chooser when tactics are disabled");
+                services.autonomousTactics(true);
+                var beforeRegroup=profiles.stream().map(com.nexshey.huntersociety.data.SocietyHunterProfile::save).toList();
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==null
+                                &&choose.invoke(null,helper.getLevel(),viewer.player,15.0)==nearest,
+                        "A critical unengaged assault member defers the next distant pursuit while the original bodyguard query remains native");
+                danger.setTarget(viewer.player);
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)!=null,
+                        "A live hostile threatening the player preserves native combat");
+                danger.setTarget(null);
+                bodies.get(2).setTarget(nearest);
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)!=null,
+                        "An already engaged assault Hunter cannot be forced out of an active fight");
+                bodies.get(2).setTarget(null);
+                bodies.get(2).setHealth(bodies.get(2).getMaxHealth());
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest
+                                &&beforeRegroup.equals(profiles.stream().map(com.nexshey.huntersociety.data.SocietyHunterProfile::save).toList()),
+                        "A recovered assault group resumes native targeting with no fabricated profile or reward changes");
             }finally{
                 for(var hostile:monsters)hostile.discard();
                 if(session.hasUUID("hs_active_gate"))finish(viewer.player,f.guilds);

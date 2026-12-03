@@ -2447,6 +2447,47 @@ justify it.
   physical rescue, evacuation, verified exit routing and outcome
   replacement remain unfinished. No merge, release or activation.
 
+## Sixty-sixth slice: native assault regrouping before another pursuit
+
+- At initial inspection checkpoints 55 and 58–64 remained queued.
+  Do not infer new gameplay acceptance. The duplicate-variable test
+  compilation correction remains inherited from checkpoint 63.
+- Rechecked the actual hash-pinned SLHS GateEntryManager bytecode:
+  findRaidTarget consumes the native eligible query and returns null
+  if it has no selected target. In tickRaidSquad, the 28-block shared
+  assault selection's null/dead target branch clears assault targets
+  and invokes existing native owner-follow navigation beyond seven
+  blocks. The independent 15-block bodyguard query and its own movement
+  are retained. No new movement executor, teleport, path or exit owner.
+- Within the existing opted-in reviewed native assault candidate path,
+  defer a fresh pursuit when any assault Hunter has at most 20% actual
+  health or at least half have at most 35% health or at least 85 native
+  fatigue. Require two to six reviewed assault members and at most four
+  original eligible hostile bodies. Refuse deferral for a live current
+  assault engagement, an unreviewed target, a target within eight blocks
+  of the player or a helper, party focus, a ranged-capable or elevated
+  native threat, or any missing loaded visibility/hostility proof.
+  Verify every candidate against each assault Hunter only after the
+  other checks pass (at most 24 loaded visibility checks). An empty
+  optional candidate list then uses the original native regroup branch;
+  an already empty native list is unchanged. Real threats, bodyguard
+  behavior, native recovery and settlement remain authoritative.
+- Executed Java 21 locally on exact RaidRegroupPolicy blob
+  `3acc71140740ae777a415a3302dfd36fbfc4955c`: 10,000 randomized groups,
+  50,005 assertions, 506 positive deferrals; checked independent
+  eligibility oracle, permutation, duplicate/engagement/immediate
+  threat refusals and limits. Added JUnit and extended the actual native
+  target-query fixture with wounded, immediate-threat, engaged, recovered,
+  disabled-policy and untouched-bodyguard probes. These are controlled
+  native query boundaries awaiting CI, not physical route acceptance.
+- The existing procedural run audit documents return portal versus
+  Cartenon decisions and return requests, but does not establish the
+  exact generated-instance-to-run linkage or present exit usability.
+  No inferred safe exit, automatic player teleport, rescue dispatch,
+  casualty movement, new settlement or autonomous interior generation
+  is introduced. Full native compilation/gameplay remains blocked on
+  the validation queue. No main merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

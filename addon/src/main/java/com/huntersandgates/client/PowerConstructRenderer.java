@@ -1,6 +1,13 @@
 package com.huntersandgates.client;
 
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.PowerEffectStyle;
+import com.huntersandgates.client.appearance.AnimatedPowerEffects;
+import com.huntersandgates.client.appearance.ClientVisualSettings;
+import com.huntersandgates.client.appearance.WorldPowerEffects;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.Vec3;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -18,20 +25,47 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
     }
     @Override public void render(PowerConstructEntity entity, float yaw, float partialTick,
                                  PoseStack pose, MultiBufferSource buffers, int packedLight) {
+        if(!entity.renderAdmitted())return;
         if(entity.kind()==PowerConstructEntity.SPELL||entity.kind()==PowerConstructEntity.SPELL_BEAM){FamilySpellRenderer.construct(entity,partialTick,pose,buffers);return;}
         FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"legacy_construct_"+entity.kind());
         if(entity.kind()!=PowerConstructEntity.SWORD){
             pose.pushPose();
+            Vec3 muzzleOffset=entity.muzzlePosition().subtract(entity.position());
+            pose.translate(muzzleOffset.x,muzzleOffset.y,muzzleOffset.z);
+            pose.pushPose();
             if(entity.kind()==PowerConstructEntity.BLASTER){
                 // Fx's mouth locator is 6.5 model pixels above its origin.
                 // Keep that mouth on the authoritative beam ray, at a readable scale.
-                pose.translate(0,-6.5/16*.6,0);
-                pose.scale(.6f,.6f,.6f);
+                var profile=entity.blasterProfile();
+                float x=profile==com.huntersandgates.families.sans.SansBlasterProfiles.Profile.PHANTOM?.45f:profile==com.huntersandgates.families.sans.SansBlasterProfiles.Profile.TITAN?.9f:.6f;
+                float y=profile==com.huntersandgates.families.sans.SansBlasterProfiles.Profile.PHANTOM?.45f:profile==com.huntersandgates.families.sans.SansBlasterProfiles.Profile.TITAN?.75f:.6f;
+                float z=profile==com.huntersandgates.families.sans.SansBlasterProfiles.Profile.PHANTOM?.72f:profile==com.huntersandgates.families.sans.SansBlasterProfiles.Profile.TITAN?.8f:.6f;
+                pose.translate(0,-6.5/16*y,0);pose.scale(x,y,z);
             }
             sans.render(entity,yaw,partialTick,pose,buffers,15728880);
             pose.popPose();
-            if(entity.kind()==PowerConstructEntity.BLASTER&&entity.beamLength()>0)
-                PowerGeometry.beam(pose,buffers,net.minecraft.world.phys.Vec3.ZERO,entity.visualDirection().scale(entity.beamLength()),.09,0x75eaff,.9f);
+            if(entity.kind()==PowerConstructEntity.BLASTER){
+                // The original alignment and server-clipped ray are unchanged.
+                // No client collision, range, duration, or damage decisions.
+                var palette=entity.visualAppearance();
+                var quality=ClientVisualSettings.quality();
+                Vec3 observer=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                        .subtract(entity.getPosition(partialTick).add(muzzleOffset));
+                if(entity.beamLength()>0){
+                    WorldPowerEffects.sansBeam(pose,buffers,Vec3.ZERO,
+                            entity.visualDirection().scale(entity.beamLength()),observer,.27*entity.blasterWidth(),
+                            palette,quality,packedLight);
+                }else if(entity.visualAge()<entity.visualChargeTicks()){
+                    Vec3 facing=observer.normalize();
+                    Vec3 right=facing.cross(new Vec3(0,1,0)).normalize();
+                    if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
+                    Vec3 up=right.cross(facing).normalize();
+                    double progress=Math.min(1,(entity.visualAge()+partialTick)/(double)entity.visualChargeTicks());
+                    AnimatedPowerEffects.charge(pose,buffers,Vec3.ZERO,right,up,.28*entity.blasterWidth(),progress,
+                            palette.intensity(),PowerEffectStyle.sans(palette),quality);
+                }
+            }
+            pose.popPose();
             return;
         }
         pose.pushPose();

@@ -1,0 +1,1345 @@
+{
+  "schema": 1,
+  "source_commit": "1caa512db286d7907229f634a3b3f99b92d09163",
+  "catalog_sha256": "113292698e721723c1c85b486eaaf3b3da62c9ed40a7e0f7c1e7aebae2365897",
+  "abilities": [
+    {
+      "id": "bone_barrage",
+      "family": "sans",
+      "tier": "awakening",
+      "native_name": "Bone Barrage"
+    },
+    {
+      "id": "shortcut",
+      "family": "sans",
+      "tier": "awakening",
+      "native_name": "Hunter Shortcut"
+    },
+    {
+      "id": "gaster_blaster",
+      "family": "sans",
+      "tier": "awakening",
+      "native_name": "Gaster Blaster"
+    },
+    {
+      "id": "lightning_mantle",
+      "family": "lightning",
+      "tier": "awakening",
+      "native_name": "Lightning Mantle"
+    },
+    {
+      "id": "arc_lightning",
+      "family": "lightning",
+      "tier": "awakening",
+      "native_name": "Hunter Arc Lightning"
+    },
+    {
+      "id": "spirit_arsenal",
+      "family": "spirit_arsenal",
+      "tier": "awakening",
+      "native_name": "Hunter Spirit Arsenal"
+    },
+    {
+      "id": "kinetic_release",
+      "family": "kinetic",
+      "tier": "awakening",
+      "native_name": "Kinetic Release"
+    },
+    {
+      "id": "fire_1",
+      "family": "fire",
+      "tier": "awakening",
+      "native_name": "Hunter Cinder Lance"
+    },
+    {
+      "id": "fire_2",
+      "family": "fire",
+      "tier": "awakening",
+      "native_name": "Hunter Flame Front"
+    },
+    {
+      "id": "water_1",
+      "family": "water",
+      "tier": "awakening",
+      "native_name": "Hunter Undertow"
+    },
+    {
+      "id": "water_2",
+      "family": "water",
+      "tier": "awakening",
+      "native_name": "Hunter Tidal Break"
+    },
+    {
+      "id": "earth_1",
+      "family": "earth",
+      "tier": "awakening",
+      "native_name": "Hunter Stone Spear"
+    },
+    {
+      "id": "earth_2",
+      "family": "earth",
+      "tier": "awakening",
+      "native_name": "Hunter Earth Bastion"
+    },
+    {
+      "id": "wind_1",
+      "family": "wind",
+      "tier": "awakening",
+      "native_name": "Hunter Wind Cutter"
+    },
+    {
+      "id": "wind_2",
+      "family": "wind",
+      "tier": "awakening",
+      "native_name": "Hunter Slipstream"
+    },
+    {
+      "id": "ice_1",
+      "family": "ice",
+      "tier": "awakening",
+      "native_name": "Hunter Frost Lance"
+    },
+    {
+      "id": "ice_2",
+      "family": "ice",
+      "tier": "awakening",
+      "native_name": "Hunter Frozen Ground"
+    },
+    {
+      "id": "lava_1",
+      "family": "lava",
+      "tier": "awakening",
+      "native_name": "Hunter Molten Spear"
+    },
+    {
+      "id": "lava_2",
+      "family": "lava",
+      "tier": "awakening",
+      "native_name": "Hunter Magma Crucible"
+    },
+    {
+      "id": "crystal_1",
+      "family": "crystal",
+      "tier": "awakening",
+      "native_name": "Hunter Prism Lance"
+    },
+    {
+      "id": "crystal_2",
+      "family": "crystal",
+      "tier": "awakening",
+      "native_name": "Hunter Prism Aegis"
+    },
+    {
+      "id": "nature_1",
+      "family": "nature",
+      "tier": "awakening",
+      "native_name": "Hunter Thorn Bind"
+    },
+    {
+      "id": "nature_2",
+      "family": "nature",
+      "tier": "awakening",
+      "native_name": "Hunter Verdant Sanctuary"
+    },
+    {
+      "id": "weather_1",
+      "family": "weather",
+      "tier": "awakening",
+      "native_name": "Hunter Storm Front"
+    },
+    {
+      "id": "weather_2",
+      "family": "weather",
+      "tier": "awakening",
+      "native_name": "Hunter Pressure Squall"
+    },
+    {
+      "id": "super_strength_1",
+      "family": "super_strength",
+      "tier": "awakening",
+      "native_name": "Hunter Seismic Blow"
+    },
+    {
+      "id": "super_strength_2",
+      "family": "super_strength",
+      "tier": "awakening",
+      "native_name": "Hunter Overpower"
+    },
+    {
+      "id": "super_speed_1",
+      "family": "super_speed",
+      "tier": "awakening",
+      "native_name": "Hunter Velocity Burst"
+    },
+    {
+      "id": "super_speed_2",
+      "family": "super_speed",
+      "tier": "awakening",
+      "native_name": "Hunter Afterimage Rush"
+    },
+    {
+      "id": "regeneration_1",
+      "family": "regeneration",
+      "tier": "awakening",
+      "native_name": "Hunter Accelerated Recovery"
+    },
+    {
+      "id": "regeneration_2",
+      "family": "regeneration",
+      "tier": "awakening",
+      "native_name": "Hunter Second Wind"
+    },
+    {
+      "id": "bloodcraft_1",
+      "family": "bloodcraft",
+      "tier": "awakening",
+      "native_name": "Hunter Crimson Lance"
+    },
+    {
+      "id": "bloodcraft_2",
+      "family": "bloodcraft",
+      "tier": "awakening",
+      "native_name": "Hunter Sanguine Tether"
+    },
+    {
+      "id": "poison_1",
+      "family": "poison",
+      "tier": "awakening",
+      "native_name": "Hunter Venom Fang"
+    },
+    {
+      "id": "poison_2",
+      "family": "poison",
+      "tier": "awakening",
+      "native_name": "Hunter Toxic Miasma"
+    },
+    {
+      "id": "adaptation_1",
+      "family": "adaptation",
+      "tier": "awakening",
+      "native_name": "Hunter Adaptive Carapace"
+    },
+    {
+      "id": "adaptation_2",
+      "family": "adaptation",
+      "tier": "awakening",
+      "native_name": "Hunter Adaptive Recovery"
+    },
+    {
+      "id": "ultra_instinct_1",
+      "family": "ultra_instinct",
+      "tier": "awakening",
+      "native_name": "Hunter Autonomous Evasion"
+    },
+    {
+      "id": "ultra_instinct_2",
+      "family": "ultra_instinct",
+      "tier": "awakening",
+      "native_name": "Hunter Reflex Counter"
+    },
+    {
+      "id": "predator_1",
+      "family": "predator",
+      "tier": "awakening",
+      "native_name": "Hunter Prey Mark"
+    },
+    {
+      "id": "predator_2",
+      "family": "predator",
+      "tier": "awakening",
+      "native_name": "Hunter Predatory Rush"
+    },
+    {
+      "id": "vector_manipulation_1",
+      "family": "vector_manipulation",
+      "tier": "awakening",
+      "native_name": "Hunter Vector Reversal"
+    },
+    {
+      "id": "vector_manipulation_2",
+      "family": "vector_manipulation",
+      "tier": "awakening",
+      "native_name": "Hunter Vector Impulse"
+    },
+    {
+      "id": "ki_1",
+      "family": "ki",
+      "tier": "awakening",
+      "native_name": "Hunter Ki Volley"
+    },
+    {
+      "id": "ki_2",
+      "family": "ki",
+      "tier": "awakening",
+      "native_name": "Hunter Focused Wave"
+    },
+    {
+      "id": "chakra_1",
+      "family": "chakra",
+      "tier": "awakening",
+      "native_name": "Hunter Chakra Threads"
+    },
+    {
+      "id": "chakra_2",
+      "family": "chakra",
+      "tier": "awakening",
+      "native_name": "Hunter Chakra Spiral"
+    },
+    {
+      "id": "nen_1",
+      "family": "nen",
+      "tier": "awakening",
+      "native_name": "Hunter Ren"
+    },
+    {
+      "id": "nen_2",
+      "family": "nen",
+      "tier": "awakening",
+      "native_name": "Hunter En"
+    },
+    {
+      "id": "light_1",
+      "family": "light",
+      "tier": "awakening",
+      "native_name": "Hunter Radiant Lance"
+    },
+    {
+      "id": "light_2",
+      "family": "light",
+      "tier": "awakening",
+      "native_name": "Hunter Radiant Flash"
+    },
+    {
+      "id": "darkness_1",
+      "family": "darkness",
+      "tier": "awakening",
+      "native_name": "Hunter Umbral Bind"
+    },
+    {
+      "id": "darkness_2",
+      "family": "darkness",
+      "tier": "awakening",
+      "native_name": "Hunter Nightfall"
+    },
+    {
+      "id": "plasma_1",
+      "family": "plasma",
+      "tier": "awakening",
+      "native_name": "Hunter Plasma Lance"
+    },
+    {
+      "id": "plasma_2",
+      "family": "plasma",
+      "tier": "awakening",
+      "native_name": "Hunter Ionized Burst"
+    },
+    {
+      "id": "absorption_1",
+      "family": "absorption",
+      "tier": "awakening",
+      "native_name": "Hunter Absorption Mantle"
+    },
+    {
+      "id": "absorption_2",
+      "family": "absorption",
+      "tier": "awakening",
+      "native_name": "Hunter Siphon Pulse"
+    },
+    {
+      "id": "destruction_1",
+      "family": "destruction",
+      "tier": "awakening",
+      "native_name": "Hunter Erasure Ray"
+    },
+    {
+      "id": "destruction_2",
+      "family": "destruction",
+      "tier": "awakening",
+      "native_name": "Hunter Annihilation Pulse"
+    },
+    {
+      "id": "creation_1",
+      "family": "creation",
+      "tier": "awakening",
+      "native_name": "Hunter Guardian Fabrication"
+    },
+    {
+      "id": "creation_2",
+      "family": "creation",
+      "tier": "awakening",
+      "native_name": "Hunter Mend Matter"
+    },
+    {
+      "id": "divine_energy_1",
+      "family": "divine_energy",
+      "tier": "awakening",
+      "native_name": "Hunter Sanctified Ray"
+    },
+    {
+      "id": "divine_energy_2",
+      "family": "divine_energy",
+      "tier": "awakening",
+      "native_name": "Hunter Divine Grace"
+    },
+    {
+      "id": "teleportation_1",
+      "family": "teleportation",
+      "tier": "awakening",
+      "native_name": "Hunter Blink Strike"
+    },
+    {
+      "id": "teleportation_2",
+      "family": "teleportation",
+      "tier": "awakening",
+      "native_name": "Hunter Return Anchor"
+    },
+    {
+      "id": "portals_1",
+      "family": "portals",
+      "tier": "awakening",
+      "native_name": "Hunter Gate Step"
+    },
+    {
+      "id": "portals_2",
+      "family": "portals",
+      "tier": "awakening",
+      "native_name": "Hunter Rift Crosscut"
+    },
+    {
+      "id": "gravity_1",
+      "family": "gravity",
+      "tier": "awakening",
+      "native_name": "Hunter Gravitic Well"
+    },
+    {
+      "id": "gravity_2",
+      "family": "gravity",
+      "tier": "awakening",
+      "native_name": "Hunter Repulsion"
+    },
+    {
+      "id": "magnetism_1",
+      "family": "magnetism",
+      "tier": "awakening",
+      "native_name": "Hunter Magnetic Grip"
+    },
+    {
+      "id": "magnetism_2",
+      "family": "magnetism",
+      "tier": "awakening",
+      "native_name": "Hunter Rail Spike"
+    },
+    {
+      "id": "telekinesis_1",
+      "family": "telekinesis",
+      "tier": "awakening",
+      "native_name": "Hunter Psychic Grip"
+    },
+    {
+      "id": "telekinesis_2",
+      "family": "telekinesis",
+      "tier": "awakening",
+      "native_name": "Hunter Psychic Throw"
+    },
+    {
+      "id": "limitless_1",
+      "family": "limitless",
+      "tier": "awakening",
+      "native_name": "Hunter Infinity Veil"
+    },
+    {
+      "id": "limitless_2",
+      "family": "limitless",
+      "tier": "awakening",
+      "native_name": "Hunter Convergence"
+    },
+    {
+      "id": "dimensional_manipulation_1",
+      "family": "dimensional_manipulation",
+      "tier": "awakening",
+      "native_name": "Hunter Rift Lattice"
+    },
+    {
+      "id": "dimensional_manipulation_2",
+      "family": "dimensional_manipulation",
+      "tier": "awakening",
+      "native_name": "Hunter Folded Refuge"
+    },
+    {
+      "id": "time_1",
+      "family": "time",
+      "tier": "awakening",
+      "native_name": "Hunter Temporal Lock"
+    },
+    {
+      "id": "time_2",
+      "family": "time",
+      "tier": "awakening",
+      "native_name": "Hunter Borrowed Moment"
+    },
+    {
+      "id": "probability_1",
+      "family": "probability",
+      "tier": "awakening",
+      "native_name": "Hunter Fortune Ward"
+    },
+    {
+      "id": "probability_2",
+      "family": "probability",
+      "tier": "awakening",
+      "native_name": "Hunter Misfortune Field"
+    },
+    {
+      "id": "reality_1",
+      "family": "reality",
+      "tier": "awakening",
+      "native_name": "Hunter Rule of Stillness"
+    },
+    {
+      "id": "reality_2",
+      "family": "reality",
+      "tier": "awakening",
+      "native_name": "Hunter Restorative Rewrite"
+    },
+    {
+      "id": "necromancy_1",
+      "family": "necromancy",
+      "tier": "awakening",
+      "native_name": "Hunter Skeletal Retainer"
+    },
+    {
+      "id": "necromancy_2",
+      "family": "necromancy",
+      "tier": "awakening",
+      "native_name": "Hunter Grave Grasp"
+    },
+    {
+      "id": "soul_manipulation_1",
+      "family": "soul_manipulation",
+      "tier": "awakening",
+      "native_name": "Hunter Soul Tether"
+    },
+    {
+      "id": "soul_manipulation_2",
+      "family": "soul_manipulation",
+      "tier": "awakening",
+      "native_name": "Hunter Soul Ward"
+    },
+    {
+      "id": "cursed_energy_1",
+      "family": "cursed_energy",
+      "tier": "awakening",
+      "native_name": "Hunter Black Flash"
+    },
+    {
+      "id": "cursed_energy_2",
+      "family": "cursed_energy",
+      "tier": "awakening",
+      "native_name": "Hunter Cursed Reinforcement"
+    },
+    {
+      "id": "shrine_1",
+      "family": "shrine",
+      "tier": "awakening",
+      "native_name": "Hunter Dismantle"
+    },
+    {
+      "id": "shrine_2",
+      "family": "shrine",
+      "tier": "awakening",
+      "native_name": "Hunter Malevolent Shrine"
+    },
+    {
+      "id": "illusions_1",
+      "family": "illusions",
+      "tier": "awakening",
+      "native_name": "Hunter Mirror Images"
+    },
+    {
+      "id": "illusions_2",
+      "family": "illusions",
+      "tier": "awakening",
+      "native_name": "Hunter False Horizon"
+    },
+    {
+      "id": "telepathy_1",
+      "family": "telepathy",
+      "tier": "awakening",
+      "native_name": "Hunter Hunter Sense"
+    },
+    {
+      "id": "telepathy_2",
+      "family": "telepathy",
+      "tier": "awakening",
+      "native_name": "Hunter Mind Lance"
+    },
+    {
+      "id": "mind_manipulation_1",
+      "family": "mind_manipulation",
+      "tier": "awakening",
+      "native_name": "Hunter Discord Command"
+    },
+    {
+      "id": "mind_manipulation_2",
+      "family": "mind_manipulation",
+      "tier": "awakening",
+      "native_name": "Hunter Psychic Interdiction"
+    },
+    {
+      "id": "copy_1",
+      "family": "copy",
+      "tier": "awakening",
+      "native_name": "Hunter Observe Technique"
+    },
+    {
+      "id": "copy_2",
+      "family": "copy",
+      "tier": "awakening",
+      "native_name": "Hunter Replay Technique"
+    },
+    {
+      "id": "ability_theft_1",
+      "family": "ability_theft",
+      "tier": "awakening",
+      "native_name": "Hunter Seize Technique"
+    },
+    {
+      "id": "ability_theft_2",
+      "family": "ability_theft",
+      "tier": "awakening",
+      "native_name": "Hunter Stolen Echo"
+    },
+    {
+      "id": "gate_of_babylon_1",
+      "family": "gate_of_babylon",
+      "tier": "awakening",
+      "native_name": "Hunter Royal Treasury"
+    },
+    {
+      "id": "gate_of_babylon_2",
+      "family": "gate_of_babylon",
+      "tier": "awakening",
+      "native_name": "Hunter Golden Bulwark"
+    },
+    {
+      "id": "weapon_projection_1",
+      "family": "weapon_projection",
+      "tier": "awakening",
+      "native_name": "Hunter Traced Blade"
+    },
+    {
+      "id": "weapon_projection_2",
+      "family": "weapon_projection",
+      "tier": "awakening",
+      "native_name": "Hunter Traced Guard"
+    },
+    {
+      "id": "ten_shadows_1",
+      "family": "ten_shadows",
+      "tier": "awakening",
+      "native_name": "Hunter Divine Dogs"
+    },
+    {
+      "id": "ten_shadows_2",
+      "family": "ten_shadows",
+      "tier": "awakening",
+      "native_name": "Hunter Nue"
+    },
+    {
+      "id": "beast_summoning_1",
+      "family": "beast_summoning",
+      "tier": "awakening",
+      "native_name": "Hunter Hunting Pack"
+    },
+    {
+      "id": "beast_summoning_2",
+      "family": "beast_summoning",
+      "tier": "awakening",
+      "native_name": "Hunter Beast Bond"
+    },
+    {
+      "id": "puppet_master_1",
+      "family": "puppet_master",
+      "tier": "awakening",
+      "native_name": "Hunter Marionette"
+    },
+    {
+      "id": "puppet_master_2",
+      "family": "puppet_master",
+      "tier": "awakening",
+      "native_name": "Hunter Binding Strings"
+    },
+    {
+      "id": "spirit_contract_1",
+      "family": "spirit_contract",
+      "tier": "awakening",
+      "native_name": "Hunter Bound Guardian"
+    },
+    {
+      "id": "spirit_contract_2",
+      "family": "spirit_contract",
+      "tier": "awakening",
+      "native_name": "Hunter Pact Blessing"
+    },
+    {
+      "id": "weapon_morphing_1",
+      "family": "weapon_morphing",
+      "tier": "awakening",
+      "native_name": "Hunter Morphing Edge"
+    },
+    {
+      "id": "weapon_morphing_2",
+      "family": "weapon_morphing",
+      "tier": "awakening",
+      "native_name": "Hunter Elastic Slash"
+    },
+    {
+      "id": "saiyan_1",
+      "family": "saiyan",
+      "tier": "awakening",
+      "native_name": "Hunter Super Saiyan"
+    },
+    {
+      "id": "saiyan_2",
+      "family": "saiyan",
+      "tier": "awakening",
+      "native_name": "Hunter Meteor Rush"
+    },
+    {
+      "id": "phoenix_1",
+      "family": "phoenix",
+      "tier": "awakening",
+      "native_name": "Hunter Phoenix Mantle"
+    },
+    {
+      "id": "phoenix_2",
+      "family": "phoenix",
+      "tier": "awakening",
+      "native_name": "Hunter Rebirth Covenant"
+    },
+    {
+      "id": "dragon_1",
+      "family": "dragon",
+      "tier": "awakening",
+      "native_name": "Hunter Draconic Ascension"
+    },
+    {
+      "id": "dragon_2",
+      "family": "dragon",
+      "tier": "awakening",
+      "native_name": "Hunter Dragon Breath"
+    },
+    {
+      "id": "devil_1",
+      "family": "devil",
+      "tier": "awakening",
+      "native_name": "Hunter Devil Trigger"
+    },
+    {
+      "id": "devil_2",
+      "family": "devil",
+      "tier": "awakening",
+      "native_name": "Hunter Infernal Rend"
+    },
+    {
+      "id": "angel_1",
+      "family": "angel",
+      "tier": "awakening",
+      "native_name": "Hunter Seraphic Mantle"
+    },
+    {
+      "id": "angel_2",
+      "family": "angel",
+      "tier": "awakening",
+      "native_name": "Hunter Judgment Lance"
+    },
+    {
+      "id": "titan_1",
+      "family": "titan",
+      "tier": "awakening",
+      "native_name": "Hunter Titan Form"
+    },
+    {
+      "id": "titan_2",
+      "family": "titan",
+      "tier": "awakening",
+      "native_name": "Hunter Titan Stomp"
+    },
+    {
+      "id": "elemental_body_1",
+      "family": "elemental_body",
+      "tier": "awakening",
+      "native_name": "Hunter Elemental Body"
+    },
+    {
+      "id": "elemental_body_2",
+      "family": "elemental_body",
+      "tier": "awakening",
+      "native_name": "Hunter Elemental Discharge"
+    },
+    {
+      "id": "beast_transformation_1",
+      "family": "beast_transformation",
+      "tier": "awakening",
+      "native_name": "Hunter Primal Form"
+    },
+    {
+      "id": "beast_transformation_2",
+      "family": "beast_transformation",
+      "tier": "awakening",
+      "native_name": "Hunter Rending Pounce"
+    },
+    {
+      "id": "healing_1",
+      "family": "healing",
+      "tier": "awakening",
+      "native_name": "Hunter Restoring Touch"
+    },
+    {
+      "id": "healing_2",
+      "family": "healing",
+      "tier": "awakening",
+      "native_name": "Hunter Sanctuary"
+    },
+    {
+      "id": "barriers_1",
+      "family": "barriers",
+      "tier": "awakening",
+      "native_name": "Hunter Aegis Dome"
+    },
+    {
+      "id": "barriers_2",
+      "family": "barriers",
+      "tier": "awakening",
+      "native_name": "Hunter Bulwark Pulse"
+    },
+    {
+      "id": "reinforcement_1",
+      "family": "reinforcement",
+      "tier": "awakening",
+      "native_name": "Hunter Body Reinforcement"
+    },
+    {
+      "id": "reinforcement_2",
+      "family": "reinforcement",
+      "tier": "awakening",
+      "native_name": "Hunter Impact Fortification"
+    },
+    {
+      "id": "sealing_1",
+      "family": "sealing",
+      "tier": "awakening",
+      "native_name": "Hunter Binding Sigil"
+    },
+    {
+      "id": "sealing_2",
+      "family": "sealing",
+      "tier": "awakening",
+      "native_name": "Hunter Hex Lock"
+    },
+    {
+      "id": "reflection_1",
+      "family": "reflection",
+      "tier": "awakening",
+      "native_name": "Hunter Mirror Ward"
+    },
+    {
+      "id": "reflection_2",
+      "family": "reflection",
+      "tier": "awakening",
+      "native_name": "Hunter Reversal Field"
+    },
+    {
+      "id": "intangibility_1",
+      "family": "intangibility",
+      "tier": "awakening",
+      "native_name": "Hunter Phase Walk"
+    },
+    {
+      "id": "intangibility_2",
+      "family": "intangibility",
+      "tier": "awakening",
+      "native_name": "Hunter Spectral Passage"
+    },
+    {
+      "id": "purification_1",
+      "family": "purification",
+      "tier": "awakening",
+      "native_name": "Hunter Purifying Light"
+    },
+    {
+      "id": "purification_2",
+      "family": "purification",
+      "tier": "awakening",
+      "native_name": "Hunter Consecration"
+    },
+    {
+      "id": "nullification_1",
+      "family": "nullification",
+      "tier": "awakening",
+      "native_name": "Hunter Disrupt"
+    },
+    {
+      "id": "nullification_2",
+      "family": "nullification",
+      "tier": "awakening",
+      "native_name": "Hunter Null Field"
+    },
+    {
+      "id": "kinetic_brace",
+      "family": "kinetic",
+      "tier": "awakening",
+      "native_name": "Impact Brace"
+    },
+    {
+      "id": "arsenal_guard",
+      "family": "spirit_arsenal",
+      "tier": "awakening",
+      "native_name": "Hunter Arsenal Guard"
+    },
+    {
+      "id": "sans_authority",
+      "family": "sans",
+      "tier": "authority",
+      "native_name": "Hunter Sans Authority"
+    },
+    {
+      "id": "lightning_authority",
+      "family": "lightning",
+      "tier": "authority",
+      "native_name": "Hunter Lightning Authority"
+    },
+    {
+      "id": "spirit_arsenal_authority",
+      "family": "spirit_arsenal",
+      "tier": "authority",
+      "native_name": "Hunter Spirit Arsenal Authority"
+    },
+    {
+      "id": "kinetic_authority",
+      "family": "kinetic",
+      "tier": "authority",
+      "native_name": "Hunter Kinetic Authority"
+    },
+    {
+      "id": "crystal_authority",
+      "family": "crystal",
+      "tier": "authority",
+      "native_name": "Hunter Crystal Authority"
+    },
+    {
+      "id": "earth_authority",
+      "family": "earth",
+      "tier": "authority",
+      "native_name": "Hunter Earth Authority"
+    },
+    {
+      "id": "fire_authority",
+      "family": "fire",
+      "tier": "authority",
+      "native_name": "Hunter Fire Authority"
+    },
+    {
+      "id": "ice_authority",
+      "family": "ice",
+      "tier": "authority",
+      "native_name": "Hunter Ice Authority"
+    },
+    {
+      "id": "lava_authority",
+      "family": "lava",
+      "tier": "authority",
+      "native_name": "Hunter Lava Authority"
+    },
+    {
+      "id": "nature_authority",
+      "family": "nature",
+      "tier": "authority",
+      "native_name": "Hunter Nature Authority"
+    },
+    {
+      "id": "water_authority",
+      "family": "water",
+      "tier": "authority",
+      "native_name": "Hunter Water Authority"
+    },
+    {
+      "id": "weather_authority",
+      "family": "weather",
+      "tier": "authority",
+      "native_name": "Hunter Weather Authority"
+    },
+    {
+      "id": "wind_authority",
+      "family": "wind",
+      "tier": "authority",
+      "native_name": "Hunter Wind Authority"
+    },
+    {
+      "id": "adaptation_authority",
+      "family": "adaptation",
+      "tier": "authority",
+      "native_name": "Hunter Adaptation Authority"
+    },
+    {
+      "id": "bloodcraft_authority",
+      "family": "bloodcraft",
+      "tier": "authority",
+      "native_name": "Hunter Bloodcraft Authority"
+    },
+    {
+      "id": "poison_authority",
+      "family": "poison",
+      "tier": "authority",
+      "native_name": "Hunter Poison Authority"
+    },
+    {
+      "id": "predator_authority",
+      "family": "predator",
+      "tier": "authority",
+      "native_name": "Hunter Predator Authority"
+    },
+    {
+      "id": "regeneration_authority",
+      "family": "regeneration",
+      "tier": "authority",
+      "native_name": "Hunter Regeneration Authority"
+    },
+    {
+      "id": "super_speed_authority",
+      "family": "super_speed",
+      "tier": "authority",
+      "native_name": "Hunter Super Speed Authority"
+    },
+    {
+      "id": "super_strength_authority",
+      "family": "super_strength",
+      "tier": "authority",
+      "native_name": "Hunter Super Strength Authority"
+    },
+    {
+      "id": "ultra_instinct_authority",
+      "family": "ultra_instinct",
+      "tier": "authority",
+      "native_name": "Hunter Ultra Instinct Authority"
+    },
+    {
+      "id": "vector_manipulation_authority",
+      "family": "vector_manipulation",
+      "tier": "authority",
+      "native_name": "Hunter Vector Manipulation Authority"
+    },
+    {
+      "id": "absorption_authority",
+      "family": "absorption",
+      "tier": "authority",
+      "native_name": "Hunter Absorption Authority"
+    },
+    {
+      "id": "chakra_authority",
+      "family": "chakra",
+      "tier": "authority",
+      "native_name": "Hunter Chakra Authority"
+    },
+    {
+      "id": "creation_authority",
+      "family": "creation",
+      "tier": "authority",
+      "native_name": "Hunter Creation Authority"
+    },
+    {
+      "id": "darkness_authority",
+      "family": "darkness",
+      "tier": "authority",
+      "native_name": "Hunter Darkness Authority"
+    },
+    {
+      "id": "destruction_authority",
+      "family": "destruction",
+      "tier": "authority",
+      "native_name": "Hunter Destruction Authority"
+    },
+    {
+      "id": "divine_energy_authority",
+      "family": "divine_energy",
+      "tier": "authority",
+      "native_name": "Hunter Divine Energy Authority"
+    },
+    {
+      "id": "ki_authority",
+      "family": "ki",
+      "tier": "authority",
+      "native_name": "Hunter Ki Authority"
+    },
+    {
+      "id": "light_authority",
+      "family": "light",
+      "tier": "authority",
+      "native_name": "Hunter Light Authority"
+    },
+    {
+      "id": "nen_authority",
+      "family": "nen",
+      "tier": "authority",
+      "native_name": "Hunter Nen Authority"
+    },
+    {
+      "id": "plasma_authority",
+      "family": "plasma",
+      "tier": "authority",
+      "native_name": "Hunter Plasma Authority"
+    },
+    {
+      "id": "dimensional_manipulation_authority",
+      "family": "dimensional_manipulation",
+      "tier": "authority",
+      "native_name": "Hunter Dimensional Manipulation Authority"
+    },
+    {
+      "id": "gravity_authority",
+      "family": "gravity",
+      "tier": "authority",
+      "native_name": "Hunter Gravity Authority"
+    },
+    {
+      "id": "limitless_authority",
+      "family": "limitless",
+      "tier": "authority",
+      "native_name": "Hunter Limitless Authority"
+    },
+    {
+      "id": "magnetism_authority",
+      "family": "magnetism",
+      "tier": "authority",
+      "native_name": "Hunter Magnetism Authority"
+    },
+    {
+      "id": "portals_authority",
+      "family": "portals",
+      "tier": "authority",
+      "native_name": "Hunter Portals Authority"
+    },
+    {
+      "id": "probability_authority",
+      "family": "probability",
+      "tier": "authority",
+      "native_name": "Hunter Probability Authority"
+    },
+    {
+      "id": "reality_authority",
+      "family": "reality",
+      "tier": "authority",
+      "native_name": "Hunter Reality Authority"
+    },
+    {
+      "id": "telekinesis_authority",
+      "family": "telekinesis",
+      "tier": "authority",
+      "native_name": "Hunter Telekinesis Authority"
+    },
+    {
+      "id": "teleportation_authority",
+      "family": "teleportation",
+      "tier": "authority",
+      "native_name": "Hunter Teleportation Authority"
+    },
+    {
+      "id": "time_authority",
+      "family": "time",
+      "tier": "authority",
+      "native_name": "Hunter Time Authority"
+    },
+    {
+      "id": "ability_theft_authority",
+      "family": "ability_theft",
+      "tier": "authority",
+      "native_name": "Hunter Ability Theft Authority"
+    },
+    {
+      "id": "copy_authority",
+      "family": "copy",
+      "tier": "authority",
+      "native_name": "Hunter Copy Authority"
+    },
+    {
+      "id": "cursed_energy_authority",
+      "family": "cursed_energy",
+      "tier": "authority",
+      "native_name": "Hunter Cursed Energy Authority"
+    },
+    {
+      "id": "illusions_authority",
+      "family": "illusions",
+      "tier": "authority",
+      "native_name": "Hunter Illusions Authority"
+    },
+    {
+      "id": "mind_manipulation_authority",
+      "family": "mind_manipulation",
+      "tier": "authority",
+      "native_name": "Hunter Mind Manipulation Authority"
+    },
+    {
+      "id": "necromancy_authority",
+      "family": "necromancy",
+      "tier": "authority",
+      "native_name": "Hunter Necromancy Authority"
+    },
+    {
+      "id": "shrine_authority",
+      "family": "shrine",
+      "tier": "authority",
+      "native_name": "Hunter Shrine Authority"
+    },
+    {
+      "id": "soul_manipulation_authority",
+      "family": "soul_manipulation",
+      "tier": "authority",
+      "native_name": "Hunter Soul Manipulation Authority"
+    },
+    {
+      "id": "telepathy_authority",
+      "family": "telepathy",
+      "tier": "authority",
+      "native_name": "Hunter Telepathy Authority"
+    },
+    {
+      "id": "beast_summoning_authority",
+      "family": "beast_summoning",
+      "tier": "authority",
+      "native_name": "Hunter Beast Summoning Authority"
+    },
+    {
+      "id": "gate_of_babylon_authority",
+      "family": "gate_of_babylon",
+      "tier": "authority",
+      "native_name": "Hunter Gate of Babylon Authority"
+    },
+    {
+      "id": "puppet_master_authority",
+      "family": "puppet_master",
+      "tier": "authority",
+      "native_name": "Hunter Puppet Master Authority"
+    },
+    {
+      "id": "spirit_contract_authority",
+      "family": "spirit_contract",
+      "tier": "authority",
+      "native_name": "Hunter Spirit Contract Authority"
+    },
+    {
+      "id": "ten_shadows_authority",
+      "family": "ten_shadows",
+      "tier": "authority",
+      "native_name": "Hunter Ten Shadows Authority"
+    },
+    {
+      "id": "weapon_morphing_authority",
+      "family": "weapon_morphing",
+      "tier": "authority",
+      "native_name": "Hunter Weapon Morphing Authority"
+    },
+    {
+      "id": "weapon_projection_authority",
+      "family": "weapon_projection",
+      "tier": "authority",
+      "native_name": "Hunter Weapon Projection Authority"
+    },
+    {
+      "id": "angel_authority",
+      "family": "angel",
+      "tier": "authority",
+      "native_name": "Hunter Angel Authority"
+    },
+    {
+      "id": "beast_transformation_authority",
+      "family": "beast_transformation",
+      "tier": "authority",
+      "native_name": "Hunter Beast Transformation Authority"
+    },
+    {
+      "id": "devil_authority",
+      "family": "devil",
+      "tier": "authority",
+      "native_name": "Hunter Devil Authority"
+    },
+    {
+      "id": "dragon_authority",
+      "family": "dragon",
+      "tier": "authority",
+      "native_name": "Hunter Dragon Authority"
+    },
+    {
+      "id": "elemental_body_authority",
+      "family": "elemental_body",
+      "tier": "authority",
+      "native_name": "Hunter Elemental Body Authority"
+    },
+    {
+      "id": "phoenix_authority",
+      "family": "phoenix",
+      "tier": "authority",
+      "native_name": "Hunter Phoenix Authority"
+    },
+    {
+      "id": "saiyan_authority",
+      "family": "saiyan",
+      "tier": "authority",
+      "native_name": "Hunter Saiyan Authority"
+    },
+    {
+      "id": "titan_authority",
+      "family": "titan",
+      "tier": "authority",
+      "native_name": "Hunter Titan Authority"
+    },
+    {
+      "id": "barriers_authority",
+      "family": "barriers",
+      "tier": "authority",
+      "native_name": "Hunter Barriers Authority"
+    },
+    {
+      "id": "healing_authority",
+      "family": "healing",
+      "tier": "authority",
+      "native_name": "Hunter Healing Authority"
+    },
+    {
+      "id": "intangibility_authority",
+      "family": "intangibility",
+      "tier": "authority",
+      "native_name": "Hunter Intangibility Authority"
+    },
+    {
+      "id": "nullification_authority",
+      "family": "nullification",
+      "tier": "authority",
+      "native_name": "Hunter Nullification Authority"
+    },
+    {
+      "id": "purification_authority",
+      "family": "purification",
+      "tier": "authority",
+      "native_name": "Hunter Purification Authority"
+    },
+    {
+      "id": "reflection_authority",
+      "family": "reflection",
+      "tier": "authority",
+      "native_name": "Hunter Reflection Authority"
+    },
+    {
+      "id": "reinforcement_authority",
+      "family": "reinforcement",
+      "tier": "authority",
+      "native_name": "Hunter Reinforcement Authority"
+    },
+    {
+      "id": "sealing_authority",
+      "family": "sealing",
+      "tier": "authority",
+      "native_name": "Hunter Sealing Authority"
+    }
+  ]
+}

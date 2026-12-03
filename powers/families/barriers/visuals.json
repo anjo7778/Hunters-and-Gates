@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "barriers",
+  "definition": {
+    "family": "barriers",
+    "primary": "#81bde3",
+    "secondary": "#eafaff",
+    "shape": "crystal",
+    "glyph": "circle_03",
+    "form": "none"
+  }
+}

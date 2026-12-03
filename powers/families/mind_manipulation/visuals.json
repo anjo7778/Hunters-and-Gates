@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "mind_manipulation",
+  "definition": {
+    "family": "mind_manipulation",
+    "primary": "#b865ba",
+    "secondary": "#ffdcf5",
+    "shape": "rune",
+    "glyph": "magic_01",
+    "form": "none"
+  }
+}

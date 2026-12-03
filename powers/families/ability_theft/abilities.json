@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "family": "ability_theft",
+  "abilities": [
+    {
+      "id": "ability_theft_1",
+      "family": "ability_theft",
+      "name": "Hunter Seize Technique",
+      "summary": "Seize Technique \u2014 Ability Theft",
+      "detail": "Uses native hunter mana and cooldowns. copy.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "steal",
+          "range": 14,
+          "duration_ticks": 180
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "ability_theft_2",
+      "family": "ability_theft",
+      "name": "Hunter Stolen Echo",
+      "summary": "Stolen Echo \u2014 Ability Theft",
+      "detail": "Uses native hunter mana and cooldowns. copy.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "replay"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "ability_theft_authority",
+      "family": "ability_theft",
+      "name": "Hunter Ability Theft Authority",
+      "summary": "God-class expression of Ability Theft.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "steal",
+          "range": 14,
+          "duration_ticks": 360
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

@@ -66,7 +66,7 @@ public final class NativeSocietyFamilyGameTests implements FamilyKitGameTests.Ma
             observer = TestHunters.unawakened(helper);
             observer.player.setNoGravity(true);
             observer.player.setPos(origin.getX() + 6.5, origin.getY() + 14, origin.getZ() + 1.5);
-            helper.getLevel().addNewPlayer(observer.player);
+            observer.observeNativePresences();
             profile.presenceAnchored = true;
             profile.presenceAmbient = false;
             profile.presenceGroupId = UUID.randomUUID();
@@ -88,7 +88,7 @@ public final class NativeSocietyFamilyGameTests implements FamilyKitGameTests.Ma
         // Each matrix row is an independent case. These are fixture-only starting resources;
         // no reset occurs between a cast and its cost/outcome assertions.
         NativePowerStorage.setState(hunter(), new NativePowerState(state.hunterId(), state.familyId(),
-                0, Map.of(), state.earnedMastery()));
+                0, Map.of(), state.earnedMastery(),state.portfolio()));
         profile.combatFatigue = 0;
         var tag = hunter().getPersistentData();
         tag.putInt(HunterCombatAIManager.TAG_FATIGUE, 0);

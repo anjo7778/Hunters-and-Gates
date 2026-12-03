@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "healing",
+  "definition": {
+    "transcendence": {
+      "name": "Merciful Restoration",
+      "mechanics": "Maintain a bounded triage queue of real hostile wounds and route finite recovery pulses to the most urgent eligible patient. Stabilize rather than endlessly refill; one intervention can buy a brief rescue window without creating immortality.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Triage Reading",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Wound Provenance",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Restoration",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Stabilizing Ward",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Cleanse Wound",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Triage",
+        "mastery": "expert",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Emergency Intervention",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Grand Recovery Field",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Merciful Restoration",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Native energy, recent meaningful wounds, suppression and line of protection constrain it; no farming friendly damage, overheal-to-mana loops or automatic God rank.",
+    "npc_strategy": "Follow native healer spacing, prioritize threatened allies, and preserve a reserve rather than casting at full-health teammates.",
+    "optional_artifact": "Triage Lantern",
+    "id": "healing",
+    "name": "Healing",
+    "category": "support",
+    "registered_ids": [
+      "healing_1",
+      "healing_2",
+      "healing_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "healing_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

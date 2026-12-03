@@ -178,6 +178,10 @@ class ReleaseTests(unittest.TestCase):
 
     def test_archive_rejects_vendor_code_test_mod_and_embedded_dependency(self):
         for name in ("net/solocraft/Foreign.class", "com/huntersandgates/test/Fixture.class",
+                     "com/huntersandgates/families/fire/FireFieldGameTests.class",
+                     "com/huntersandgates/families/fire/FireFieldGameTests$Fixture.class",
+                     "com/huntersandgates/families/water/WaterClientProbe.class",
+                     "com/huntersandgates/families/time/TimeTest.class",
                      "META-INF/jarjar/dependency.jar", "assets/huntersgates/dependency.jar",
                      "../escape.class", "com\\huntersandgates\\Other.class", "foreign.mixins.json"):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
@@ -187,6 +191,37 @@ class ReleaseTests(unittest.TestCase):
         name = "huntersgates.society.mixins.json"
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
         release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
+    def test_archive_accepts_only_the_reviewed_animal_notice(self):
+        name="META-INF/licenses/Quaternius-Animated-Animals-CC0.txt"
+        notice=Path(__file__).resolve().parents[1]/"asset-library/licenses/Quaternius-Animated-Animals-CC0.txt"
+        release.inspect_jar(make_jar({name:notice.read_bytes()}),VERSION)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar({"META-INF/licenses/Unverified-Assets.txt":"unknown permission"}),VERSION)
+    def test_only_reviewed_optional_client_mixin_configuration_is_permitted(self):
+        metadata=METADATA+'\n[[mixins]]\nconfig="'+release.SLS_MIXIN_CONFIG+'"\n'
+        config=deepcopy(release.SLS_MIXIN_DEFINITION)
+        files={release.SLS_MIXIN_CONFIG:json.dumps(config),release.SLS_MIXIN_CLASS:CLASS}
+        release.inspect_jar(make_jar(files,metadata),VERSION)
+        for bad in (dict(config,required=True),
+                    dict(config,mixins=["server.OtherMixin"]),
+                    dict(config,client=["client.OtherMixin"]),
+                    dict(config,plugin="unexpected.Plugin"),
+                    dict(config,injectors={"defaultRequire":True}),
+                    dict(config,injectors={"defaultRequire":0.0})):
+            with self.subTest(config=bad),self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:json.dumps(bad)}),metadata),VERSION)
+        for incomplete,descriptor in (
+                ({release.SLS_MIXIN_CONFIG:files[release.SLS_MIXIN_CONFIG]},metadata),
+                ({release.SLS_MIXIN_CLASS:CLASS},metadata),
+                (files,METADATA),
+                ({},metadata),
+                (dict(files,**{"unexpected.mixins.json":"{}"}),metadata),
+                (files,metadata+'\n[[mixins]]\nconfig="unexpected.mixins.json"\n')):
+            with self.subTest(files=incomplete,metadata=descriptor),self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(incomplete,descriptor),VERSION)
+        duplicate=json.dumps(config).replace('"required": false','"required": true, "required": false')
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:duplicate}),metadata),VERSION)
 
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)

@@ -1,0 +1,1638 @@
+{
+  "schema": 1,
+  "family": "sans",
+  "abilities": [
+    {
+      "id": "bone_barrage",
+      "family": "sans",
+      "name": "Bone Barrage",
+      "summary": "Launch three magical bones.",
+      "detail": "Launch three magical bones. Uses native SLR mana, cooldowns, skill slots and target protection.",
+      "color": "WHITE",
+      "cost": "LOW",
+      "cooldown_ticks": 60,
+      "operators": [
+        {
+          "type": "projectile",
+          "count": 3,
+          "damage": 3,
+          "speed": 1.1,
+          "spread": 0.055,
+          "visual": "sans_bone",
+          "lifetime": 70
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "shortcut",
+      "family": "sans",
+      "name": "Hunter Shortcut",
+      "summary": "Blink to loaded, supported, clear ground.",
+      "detail": "Blink to loaded, supported, clear ground. Uses native SLR mana, cooldowns, skill slots and target protection.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "operators": [
+        {
+          "type": "teleport",
+          "range": 6,
+          "visual": "shortcut"
+        }
+      ],
+      "npc_mastery": "intermediate"
+    },
+    {
+      "id": "gaster_blaster",
+      "family": "sans",
+      "name": "Gaster Blaster",
+      "summary": "Summon an animated blaster that charges and fires a wall-stopped beam.",
+      "detail": "Summon an animated blaster that charges and fires a wall-stopped beam. Uses native SLR mana, cooldowns, skill slots and target protection.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 240,
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 12,
+          "range": 24,
+          "charge_ticks": 24,
+          "duration_ticks": 7,
+          "visual": "gaster_blaster"
+        }
+      ],
+      "npc_mastery": "advanced"
+    },
+    {
+      "id": "sans_authority",
+      "family": "sans",
+      "name": "Hunter Sans Authority",
+      "summary": "God-class expression of Sans.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "count": 3,
+          "damage": 6,
+          "speed": 1.1,
+          "spread": 0.055,
+          "visual": "sans_bone",
+          "lifetime": 70
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    },
+    {
+      "id": "sans_blaster_wall",
+      "family": "sans",
+      "name": "Blaster Wall",
+      "summary": "Command a wall of twenty-four individually animated Gaster Blasters.",
+      "detail": "Master technique: one shared controller coordinates a four-by-six wall. Converging, server-clipped beams share an exposure damage budget. Ordinary movement remains available; native mana and cooldowns are charged once.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 280,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "beam",
+          "node_count": 24,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "converge",
+          "damage": 16,
+          "range": 32,
+          "charge_ticks": 36,
+          "duration_ticks": 24,
+          "firing_gap": 2,
+          "visual": "gaster_blaster"
+        }
+      ]
+    },
+    {
+      "id": "sans_twin_blasters",
+      "family": "sans",
+      "name": "Hunter Twin Blasters",
+      "summary": "Twin Blasters \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 2,
+          "columns": 2,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "converge",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 8,
+          "charge_ticks": 20,
+          "duration_ticks": 16,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_quad_blasters",
+      "family": "sans",
+      "name": "Hunter Quad Blasters",
+      "summary": "Quad Blasters \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 130,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 4,
+          "columns": 4,
+          "spacing": 1.25,
+          "formation": "crossfire",
+          "mode": "simultaneous",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 10,
+          "charge_ticks": 24,
+          "duration_ticks": 18,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_crossfire",
+      "family": "sans",
+      "name": "Hunter Crossfire",
+      "summary": "Crossfire \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 140,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 4,
+          "columns": 4,
+          "spacing": 1.25,
+          "formation": "crossfire",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 12,
+          "charge_ticks": 24,
+          "duration_ticks": 20,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_barrage",
+      "family": "sans",
+      "name": "Hunter Blaster Barrage",
+      "summary": "Blaster Barrage \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 8,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wedge",
+          "mode": "sequential",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 11,
+          "charge_ticks": 24,
+          "duration_ticks": 16,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_tracking_blasters",
+      "family": "sans",
+      "name": "Hunter Tracking Blasters",
+      "summary": "Tracking Blasters \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 4,
+          "columns": 4,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "tracking",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 12,
+          "charge_ticks": 26,
+          "duration_ticks": 28,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_shield",
+      "family": "sans",
+      "name": "Hunter Blaster Shield",
+      "summary": "Blaster Shield \u2014 Sans",
+      "detail": "Charged skulls intercept hostile trajectories and a finite number of supported real attacks. Every interception spends a node reaction; reserves, terrain, startup and cooldown remain counters.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 4,
+          "columns": 4,
+          "spacing": 1.25,
+          "formation": "dome",
+          "mode": "tracking",
+          "behavior": "shield",
+          "range": 32,
+          "damage": 0,
+          "charge_ticks": 18,
+          "duration_ticks": 90,
+          "firing_gap": 2,
+          "capacity": 10
+        }
+      ]
+    },
+    {
+      "id": "sans_counter_blaster",
+      "family": "sans",
+      "name": "Hunter Counter Blaster",
+      "summary": "Counter Blaster \u2014 Sans",
+      "detail": "A charged finite guard intercepts a supported attack, then directs a counter beam at its actual attacker. No counter damage is emitted before a real eligible interception.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 2,
+          "columns": 2,
+          "spacing": 1.25,
+          "formation": "crossfire",
+          "mode": "tracking",
+          "behavior": "counter",
+          "range": 32,
+          "damage": 16,
+          "charge_ticks": 16,
+          "duration_ticks": 70,
+          "firing_gap": 2,
+          "capacity": 10
+        }
+      ]
+    },
+    {
+      "id": "sans_orbital_blasters",
+      "family": "sans",
+      "name": "Hunter Orbital Blasters",
+      "summary": "Orbital Blasters \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 240,
+      "tier": "signature",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 8,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "orbit",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 14,
+          "charge_ticks": 28,
+          "duration_ticks": 32,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_formation",
+      "family": "sans",
+      "name": "Hunter Blaster Formation",
+      "summary": "Blaster Formation \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 280,
+      "tier": "signature",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 16,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wedge",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 16,
+          "charge_ticks": 32,
+          "duration_ticks": 28,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_concentrated_judgment",
+      "family": "sans",
+      "name": "Hunter Concentrated Judgment",
+      "summary": "Concentrated Judgment \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 260,
+      "tier": "signature",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 8,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "converge",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 32,
+          "charge_ticks": 60,
+          "duration_ticks": 8,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_dome",
+      "family": "sans",
+      "name": "Hunter Blaster Dome",
+      "summary": "Blaster Dome \u2014 Sans",
+      "detail": "Charged skulls intercept hostile trajectories and a finite number of supported real attacks. Every interception spends a node reaction; reserves, terrain, startup and cooldown remain counters.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 320,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 16,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "dome",
+          "mode": "independent",
+          "behavior": "shield",
+          "range": 32,
+          "damage": 0,
+          "charge_ticks": 28,
+          "duration_ticks": 100,
+          "firing_gap": 2,
+          "capacity": 10
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_tunnel",
+      "family": "sans",
+      "name": "Hunter Blaster Tunnel",
+      "summary": "Blaster Tunnel \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 340,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 32,
+          "columns": 8,
+          "spacing": 1.25,
+          "formation": "tunnel",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 18,
+          "charge_ticks": 38,
+          "duration_ticks": 24,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_judgment_rain",
+      "family": "sans",
+      "name": "Hunter Judgment Rain",
+      "summary": "Judgment Rain \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 440,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 64,
+          "columns": 8,
+          "spacing": 1.25,
+          "formation": "rain",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 20,
+          "charge_ticks": 48,
+          "duration_ticks": 24,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_spikes",
+      "family": "sans",
+      "name": "Hunter Bone Spikes",
+      "summary": "Bone Spikes \u2014 Sans",
+      "detail": "Licensed bones rise around an aimed loaded ground position; collision, native hostility and bounded shared exposure determine actual damage.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 110,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 4,
+          "bone_pattern": "spikes",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 12,
+          "duration_ticks": 24,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_wall",
+      "family": "sans",
+      "name": "Hunter Bone Wall",
+      "summary": "Bone Wall \u2014 Sans",
+      "detail": "A temporary bone rampart binds hostile contact and intercepts finite supported attacks/projectiles. Allies are protected and no physical blocks or inventory items are created.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "wall",
+          "mode": "root",
+          "behavior": "shield",
+          "range": 16,
+          "charge_ticks": 12,
+          "duration_ticks": 100,
+          "damage": 0,
+          "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_prison",
+      "family": "sans",
+      "name": "Hunter Bone Prison",
+      "summary": "Bone Prison \u2014 Sans",
+      "detail": "A temporary ring binds valid hostile occupants through a canonical control lease. Boundaries punish contact; interruption, expiry and suppression release the control without permanent world blocks.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "prison",
+          "mode": "root",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 16,
+          "duration_ticks": 80,
+          "damage": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_wave",
+      "family": "sans",
+      "name": "Hunter Bone Wave",
+      "summary": "Bone Wave \u2014 Sans",
+      "detail": "A visible bounded wave advances over loaded terrain with collision-safe origins and a shared per-victim damage budget.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "wave",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 10,
+          "duration_ticks": 50,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_armor",
+      "family": "sans",
+      "name": "Hunter Bone Armor",
+      "summary": "Bone Armor \u2014 Sans",
+      "detail": "A moving mantle of licensed bone models intercepts finite supported hostile attacks/projectiles. It has a charge window, finite reactions and native mana/cooldown costs.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 4,
+          "bone_pattern": "armor",
+          "mode": "none",
+          "behavior": "shield",
+          "range": 16,
+          "charge_ticks": 10,
+          "duration_ticks": 100,
+          "damage": 0,
+          "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "sans_blue_bones",
+      "family": "sans",
+      "name": "Hunter Blue Bones",
+      "summary": "Blue Bones \u2014 Sans",
+      "detail": "Movement-sensitive bones punish actual movement inside a visible finite blue field. Standing still avoids damage. Semantic blue glow remains readable without changing saved appearance.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "blue",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 14,
+          "duration_ticks": 100,
+          "damage": 7
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_storm",
+      "family": "sans",
+      "name": "Hunter Bone Storm",
+      "summary": "Bone Storm \u2014 Sans",
+      "detail": "A finite rotating bone field controls a bounded region. All visible bones share one server controller and one per-character exposure budget.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 300,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 32,
+          "bone_pattern": "storm",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 24,
+          "duration_ticks": 80,
+          "damage": 8
+        }
+      ]
+    },
+    {
+      "id": "sans_autonomous_bone_manipulation",
+      "family": "sans",
+      "name": "Hunter Autonomous Bone Manipulation",
+      "summary": "Autonomous Bone Manipulation \u2014 Sans",
+      "detail": "A manually activated finite field coordinates bones against bounded valid threats. It shares exposure/allocation budgets and uses the existing native decision owner; this is not the complete Absolute Judgment system.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 280,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 16,
+          "bone_pattern": "autonomous",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 18,
+          "duration_ticks": 120,
+          "damage": 5
+        }
+      ]
+    },
+    {
+      "id": "sans_blue_soul",
+      "family": "sans",
+      "name": "Hunter Blue Soul",
+      "summary": "Blue Soul \u2014 Sans",
+      "detail": "A visible licensed blue soul marks a finite downward-gravity lease. Upward motion is constrained while ordinary horizontal movement remains available. Cleanup removes the marker and stops the imposed force.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "blue_soul",
+          "range": 16,
+          "duration_ticks": 100,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_slam",
+      "family": "sans",
+      "name": "Hunter Soul Slam",
+      "summary": "Soul Slam \u2014 Sans",
+      "detail": "Commit a native-valid soul strike and a finite downward impulse. The target keeps native collision and damage protections; this does not replace blocks or teleport a victim through terrain.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "soul_slam",
+          "range": 16,
+          "duration_ticks": 35,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_gravity_reversal",
+      "family": "sans",
+      "name": "Hunter Gravity Reversal",
+      "summary": "Gravity Reversal \u2014 Sans",
+      "detail": "Reverse a bounded target gravity interval, lifting at most three blocks through loaded unobstructed space. No permanent no-gravity flag or flight state is written.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "gravity_reverse",
+          "range": 16,
+          "duration_ticks": 60,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_immobilization",
+      "family": "sans",
+      "name": "Hunter Soul Immobilization",
+      "summary": "Soul Immobilization \u2014 Sans",
+      "detail": "A short visible soul binding suppresses horizontal movement through an owned transient attribute lease. Expiry, suppression, invalid targets and lifecycle cleanup restore native movement.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "soul_lock",
+          "range": 16,
+          "duration_ticks": 40,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_chain_shortcut",
+      "family": "sans",
+      "name": "Hunter Chain Shortcut",
+      "summary": "Chain Shortcut \u2014 Sans",
+      "detail": "Three consecutive short native teleports share one resource payment. Every segment validates loaded footing and collision; an unsafe segment is skipped without crossing walls.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "teleport",
+          "range": 4
+        },
+        {
+          "type": "teleport",
+          "range": 4
+        },
+        {
+          "type": "teleport",
+          "range": 4
+        }
+      ]
+    },
+    {
+      "id": "sans_emergency_shortcut",
+      "family": "sans",
+      "name": "Hunter Emergency Shortcut",
+      "summary": "Emergency Shortcut \u2014 Sans",
+      "detail": "Prepare one finite emergency response to a lethal or critical-health hostile hit. Teleport only to a loaded supported escape position; no safe route means the hit is not prevented.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "emergency_shortcut",
+          "duration_ticks": 180,
+          "range": 6,
+          "capacity": 1024,
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "sans_instinctive_dodge",
+      "family": "sans",
+      "name": "Hunter Instinctive Dodge",
+      "summary": "Instinctive Dodge \u2014 Sans",
+      "detail": "Prepare at most two collision-safe evasions against real hostile damage, with a recovery interval. The native stance has finite duration, mana and cooldown; standing in blocked terrain is not immunity.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "sans_dodge",
+          "duration_ticks": 120,
+          "range": 1.5,
+          "capacity": 12,
+          "count": 2,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "sans_karmic_retribution",
+      "family": "sans",
+      "name": "Hunter Karmic Retribution",
+      "summary": "Karmic Retribution \u2014 Sans",
+      "detail": "Place a visible finite retribution lease on a valid hostile. Bounded attributed pulses use native damage protection and cease when the source, target or policy becomes invalid; no arbitrary health or progression rewrite.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 260,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "karma",
+          "range": 16,
+          "duration_ticks": 120,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_judgment_domain",
+      "family": "sans",
+      "name": "Hunter Judgment Domain",
+      "summary": "Judgment Domain \u2014 Sans",
+      "detail": "A finite visible local judgment field applies bounded hostile damage and renewed blue-soul gravity to eligible occupants. Allies are protected; leaving the radius or ending the lease removes its control.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "judgment",
+          "radius": 8,
+          "duration_ticks": 140,
+          "pulse_ticks": 20,
+          "damage": 3,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "sans_absolute_judgment",
+      "family": "sans",
+      "name": "Hunter Absolute Judgment",
+      "summary": "Absolute Judgment \u2014 Sans Transcendence",
+      "detail": "A finite coordinated stance adapts a small shared skull/bone allocation to actual threats. Native resource upkeep respects saved reserves. Charged guards protect eligible nearby allies, counter real interceptions and support finite safe evasions. Configure or dismiss it through family controls; massive manual walls are never automatically invoked.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 800,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 16,
+          "formation": "orbit",
+          "mode": "independent",
+          "behavior": "absolute_judgment",
+          "range": 32,
+          "damage": 10,
+          "capacity": 8,
+          "charge_ticks": 12,
+          "duration_ticks": 600,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_gaster_colossus",
+      "family": "sans",
+      "name": "Hunter Gaster Colossus",
+      "summary": "Gaster Colossus \u2014 Sans",
+      "detail": "Level 50 and Advanced mastery. Summon a sustained skeletal dragon for 18% of maximum mana, plus 1%/second upkeep. Physical attacks are mana-free; beam costs 4%. Paid repair and reconstruction respect owner controls. /huntercolossus status and commands control the construct.",
+      "color": "AQUA",
+      "cost": "NOMINAL",
+      "cooldown_ticks": 600,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:gaster_colossus",
+          "damage": 18,
+          "range": 48
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_lance",
+      "family": "sans",
+      "name": "Hunter Bone Lance",
+      "summary": "Bone Lance \u2014 Sans",
+      "detail": "Level 15 and beginner mastery. Fire one fast bone that pierces up to three eligible hostiles and stops at cover. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 80,
+      "tier": "mastery",
+      "npc_mastery": "beginner",
+      "operators": [
+        {
+          "type": "projectile",
+          "count": 1,
+          "damage": 7,
+          "speed": 1.5,
+          "spread": 0,
+          "visual": "sans_bone",
+          "pierce": 3,
+          "lifetime": 50
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_impact",
+      "family": "sans",
+      "name": "Hunter Soul Impact",
+      "summary": "Soul Impact \u2014 Sans",
+      "detail": "Level 35 and intermediate mastery. A close-range magical burst knocks back eligible hostile targets. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 140,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "area_attack",
+          "radius": 6,
+          "damage": 7,
+          "knockback": 1.2,
+          "target_limit": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_restoration",
+      "family": "sans",
+      "name": "Hunter Soul Restoration",
+      "summary": "Soul Restoration \u2014 Sans",
+      "detail": "Level 38 and intermediate mastery. After confirmed native mana payment, heal up to 15% of your actual maximum health. No overheal, ally heal or free repeat. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 600,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 1,
+          "radius": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_grip",
+      "family": "sans",
+      "name": "Hunter Soul Grip",
+      "summary": "Soul Grip \u2014 Sans",
+      "detail": "Level 41 and advanced mastery. Pull an aimed eligible hostile for a short interval. Native collision and line-of-sight protections apply. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "pull",
+          "range": 14,
+          "duration_ticks": 50,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_vortex",
+      "family": "sans",
+      "name": "Hunter Bone Vortex",
+      "summary": "Bone Vortex \u2014 Sans",
+      "detail": "Level 55 and advanced mastery. Rotate a finite bone field while a nearby soul vortex draws in valid enemies. Leave the radius or break the source to escape. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 12,
+          "bone_pattern": "storm",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 8,
+          "charge_ticks": 14,
+          "duration_ticks": 80,
+          "damage": 3
+        },
+        {
+          "type": "domain",
+          "mode": "pull",
+          "radius": 6,
+          "duration_ticks": 80,
+          "pulse_ticks": 20,
+          "damage": 2,
+          "target_limit": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_crush",
+      "family": "sans",
+      "name": "Hunter Soul Crush",
+      "summary": "Soul Crush \u2014 Sans",
+      "detail": "Level 55 and advanced mastery. Compress one aimed hostile soul with a damaging burst and a short, expiring movement binding. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "soul_lock",
+          "range": 14,
+          "duration_ticks": 30,
+          "damage": 10
+        }
+      ]
+    },
+    {
+      "id": "sans_skeletal_cataclysm",
+      "family": "sans",
+      "name": "Hunter Skeletal Cataclysm",
+      "summary": "Skeletal Cataclysm \u2014 Sans",
+      "detail": "Level 87 and earned master mastery. Twenty-four fixed marked bone cells erupt in three expanding waves of eight. Move between the marked cells or use terrain for cover. Each wave has a brief damage window and all cells share the native owner damage budget. One native mana payment and cooldown.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 800,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "bone_field",
+          "visual": "sans_bone",
+          "bone_pattern": "cataclysm",
+          "node_count": 24,
+          "behavior": "offense",
+          "mode": "none",
+          "range": 24,
+          "damage": 12,
+          "charge_ticks": 20,
+          "duration_ticks": 40
+        }
+      ]
+    },
+    {
+      "id": "sans_skeletal_reconstruction",
+      "family": "sans",
+      "name": "Hunter Skeletal Reconstruction",
+      "summary": "Skeletal Reconstruction \u2014 Sans",
+      "detail": "Level 80 and expert mastery. A paid 24-tick self-healing channel restores up to 30% of maximum health. Moving, taking damage, using an item, attacking or another Sans cast interrupts it. Native mana and cooldown are not refunded.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 1200,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 1,
+          "radius": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_dominion",
+      "family": "sans",
+      "name": "Hunter Soul Dominion",
+      "summary": "Soul Dominion \u2014 Sans",
+      "detail": "Level 84 and master mastery. A six-second eight-block field slows up to eight eligible enemies and suppresses their upward movement. Native knockback resistance mitigates it; leave its radius or break line of sight. No damage or permanent binding. Native mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "soul_dominion",
+          "radius": 8,
+          "duration_ticks": 120,
+          "pulse_ticks": 10,
+          "damage": 0,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "sans_blastermination",
+      "family": "sans",
+      "name": "Hunter Blastermination",
+      "summary": "Blastermination \u2014 Sans",
+      "detail": "Level 81 and earned master mastery. Twelve telegraphed skulls fire in staggered lanes; each beam sweeps from its fixed initial aim, alternating direction. Loaded terrain clips every ray and shared exposure limits prevent multiplied damage. Native mana band and cooldown.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 12,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "staggered_sweep",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 14,
+          "charge_ticks": 36,
+          "duration_ticks": 56,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_osteoforge",
+      "family": "sans",
+      "name": "Hunter Osteoforge",
+      "summary": "Osteoforge \u2014 Sans",
+      "detail": "Level 5 and beginner mastery. Pay 5% of native maximum mana once to manifest Bone Spear using original Weapons of Miracles Agony. Cycle to native Staff and Moonless or dismiss using dedicated configurable controls. Safe native handoff preserves eligible captured state and original equipment. Native innates retain their own costs; no continuous SLR mana or durability consumption.",
+      "color": "AQUA",
+      "cost": "NOMINAL",
+      "cooldown_ticks": 60,
+      "tier": "mastery",
+      "npc_mastery": "beginner",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:osteoforge"
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_platform",
+      "family": "sans",
+      "name": "Bone Platform",
+      "summary": "Create a destructible 3 by 3 bone support surface.",
+      "detail": "Level 10 and Beginner mastery. Native 2% mana; 0.5-second build, 12-second life, 8-block placement and head clearance. Real support collision, one-second expiry warning, no world block changes.",
+      "color": "WHITE",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "beginner",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:bone_platform",
+          "range": 8,
+          "duration_ticks": 250
+        }
+      ]
+    },
+    {
+      "id": "sans_shortcut_anchor",
+      "family": "sans",
+      "name": "Shortcut Anchor",
+      "summary": "Place one safe return anchor for twelve seconds.",
+      "detail": "Level 25 and Intermediate mastery. Native 5% mana; return once within 24 blocks with /huntersans anchor return. The included return uses the original paid source, rechecks safe ground and never starts another cast.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:shortcut_anchor",
+          "range": 24,
+          "duration_ticks": 240
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_cage",
+      "family": "sans",
+      "name": "Bone Cage",
+      "summary": "Build a destructible bone enclosure around your observed target.",
+      "detail": "Level 28 and Intermediate mastery. Native 5% mana; 1-second build, 6-second life, radius 2 and height 3. Attackable bars share 50% of caster maximum health; breaking any side opens an exit. Formation fails safely around occupied bars.",
+      "color": "WHITE",
+      "cost": "LOW",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:bone_cage",
+          "range": 12,
+          "duration_ticks": 140
+        }
+      ]
+    },
+    {
+      "id": "sans_spatial_pursuit",
+      "family": "sans",
+      "name": "Spatial Pursuit",
+      "summary": "Blink to safe ground two to four blocks from an observed hostile.",
+      "detail": "Level 60 and Advanced mastery. Native 5% mana; 0.25-second departure tell. Rechecks observed hostile, loaded route and safe destination within 24 blocks; never teleports through solid cover.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:spatial_pursuit",
+          "range": 24,
+          "duration_ticks": 20
+        }
+      ]
+    },
+    {
+      "id": "sans_spatial_exchange",
+      "family": "sans",
+      "name": "Spatial Exchange",
+      "summary": "Exchange positions with one resistant eligible hostile.",
+      "detail": "Level 60 and Advanced mastery. Native 10% mana; 0.6-second warning within 16 blocks. The shared control admission checks resistance and both complete collision volumes before an atomic swap.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:spatial_exchange",
+          "range": 16,
+          "duration_ticks": 24
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_fortress",
+      "family": "sans",
+      "name": "Bone Fortress",
+      "summary": "Build eight destructible defensive bone panels around your position.",
+      "detail": "Level 75 and Expert mastery. Native 18% mana; 1.2-second build and 12-second life. Eight panels share 200% of caster maximum health, always retain a two-block exit, never replace terrain and cannot form through occupied volumes.",
+      "color": "WHITE",
+      "cost": "LOW",
+      "cooldown_ticks": 600,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:bone_fortress",
+          "range": 12,
+          "duration_ticks": 264
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_drain",
+      "family": "sans",
+      "name": "Soul Drain",
+      "summary": "Interruptible three-second soul link.",
+      "detail": "Level 70 and Expert mastery. Native 10% mana; six half-second pulses share one Soul Impact damage budget. Confirmed hostile damage proportionally returns at most half this source's actual initial payment. Movement, injury, lost sight, another cast or death ends the channel.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 360,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:soul_drain",
+          "range": 16,
+          "duration_ticks": 60,
+          "damage": 7
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_levitation",
+      "family": "sans",
+      "name": "Soul Levitation",
+      "summary": "Sustain bounded native flight above loaded support.",
+      "detail": "Level 70 and Expert mastery. First native 1% mana funds one second; each subsequent second costs 1% while retaining the 20% reserve. Native flight controls stay below walking speed and 3 blocks per second vertically, within 16 blocks of support. /huntersans release ends flight with two-second recovery; normal fall rules return.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 40,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:soul_levitation",
+          "range": 16,
+          "duration_ticks": 1200,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_marionette",
+      "family": "sans",
+      "name": "Soul Marionette",
+      "summary": "Hold one visible hostile soul link and issue resisted directional impulses.",
+      "detail": "Level 70 and Expert mastery, with five owned Soul prerequisites. Spend 5% native mana to attach a six-second visible link, then 1% per held second. Control Soul captures your view for six directional inputs; Release ends only this link. Each resisted impulse moves at most three blocks, with a twelve-block total and at least 0.75 seconds of freedom after the previous actual control ends. Link range starts at 24 blocks and grows only with earned qualifications.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 360,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:soul_marionette",
+          "range": 24,
+          "duration_ticks": 120,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_overdrive",
+      "family": "sans",
+      "name": "Soul Overdrive",
+      "summary": "Fund each second with native 2% mana while preserving the automatic reserve.",
+      "detail": "Level 85 and Master mastery. Fund each second with native 2% mana while preserving the automatic reserve. Grants 20% eligible Sans magic damage while active. The first second is paid at entry; exit starts 10-second recovery. /huntersans stance off ends the stance at a safe native action boundary.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:soul_overdrive",
+          "duration_ticks": 1200
+        }
+      ]
+    },
+    {
+      "id": "sans_battle_trance",
+      "family": "sans",
+      "name": "Battle Trance",
+      "summary": "Spend native 10% mana for 15 seconds of 15% lower eligible native weapon stamina costs.",
+      "detail": "Level 98 and Master mastery. Spend native 10% mana for 15 seconds of 15% lower eligible native weapon stamina costs. Original attack timing, native gauges, skill ownership and recovery remain authoritative. Uses the same exclusive stance channel as Overdrive and legacy Absolute Judgment.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 900,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:battle_trance",
+          "duration_ticks": 300
+        }
+      ]
+    },
+    {
+      "id": "sans_causality_lock",
+      "family": "sans",
+      "name": "Causality Lock",
+      "summary": "Mark one hostile safe position and purchase one resisted spatial recall.",
+      "detail": "Requires earned Transcendent mastery, all six Master certificates, the Transcendence trial and effective level 100; no job gate. Native 5% mark, six-second life and 25-second root cooldown. /huntersans recall spends another 5% once, then warns for 0.6 seconds before current resistance, safe-volume and link checks. Transcendent acquisition 96 blocks and displacement at most 16; genuinely qualified Authority/God increase these bounds.",
+      "color": "DARK_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 500,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:causality_lock",
+          "range": 96,
+          "duration_ticks": 120
+        }
+      ]
+    },
+    {
+      "id": "sans_orange_bones",
+      "family": "sans",
+      "name": "Orange Bones",
+      "summary": "A visible orange field pressures voluntary stillness.",
+      "detail": "Level 68 and Expert mastery. Native 5% mana; 0.75-second warning then eight-second radius-4 field, placed within 16 blocks. Standing still exposes eligible targets; native voluntary movement avoids damage. Forced controls, knockback, pushes, pistons and teleports are excluded. The older contradictory Blue/Orange rule wins per target, with one shared exposure budget.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:orange_bones",
+          "range": 16,
+          "duration_ticks": 175,
+          "damage": 7
+        }
+      ]
+    },
+    {
+      "id": "sans_phantom_step",
+      "family": "sans",
+      "name": "Phantom Step",
+      "summary": "Commit a short native evade and six-block safe blink.",
+      "detail": "Level 65 and Expert mastery. Spend 5% native mana and 5% native stamina; a three-tick tell precedes a collision-safe six-block blink and at most four ticks of native source-filtered evasion. Committed native attacks and recovery remain authoritative. Twelve-second native cooldown.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:phantom_step",
+          "range": 6,
+          "duration_ticks": 20
+        }
+      ]
+    },
+    {
+      "id": "sans_spatial_prison",
+      "family": "sans",
+      "name": "Spatial Prison",
+      "summary": "Place a visible boundary against eligible hostile ability teleports.",
+      "detail": "Level 95 and Master mastery. Native 18% mana and 30-second cooldown. One-second charge, then an eight-second radius-6 spherical field centered within 24 blocks. Eligible hostile ability teleports are checked at both departure and arrival; walking and jumping remain free. Native immunity, full resistance, allies, admin travel and encounter returns are respected.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 600,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:spatial_prison",
+          "range": 24,
+          "radius": 6,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "sans_absolute_dominion",
+      "family": "sans",
+      "name": "Absolute Dominion",
+      "summary": "An Authority field slows eligible foes and suppresses hostile ability teleports.",
+      "detail": "Requires genuine Sans Authority qualification. Native 30% mana and 90-second cooldown. One-second charge, then a ten-second radius-10 spherical field centered within 24 blocks. Eligible enemies receive 35% movement slow, checked each half second, plus the same protected teleport boundary. New slows use only the strongest reduction and cap at 75%; leaving releases the field contribution. No automatic damage.",
+      "color": "DARK_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 1800,
+      "tier": "authority",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:absolute_dominion",
+          "range": 24,
+          "radius": 10,
+          "duration_ticks": 220
+        }
+      ]
+    },
+    {
+      "id": "sans_gaster_constellation",
+      "family": "sans",
+      "name": "Gaster Constellation",
+      "summary": "Maintain twelve skulls and command separately paid three-skull volleys.",
+      "detail": "Requires earned new Transcendent qualification. Pay 10% native mana to deploy twelve skulls, then 0.5% per idle second. Each three-skull Standard volley costs 2% and shares 0.6 of one same-caster Gaster damage budget, with one second of charge and one second of fire. Captured variant weights modify the volley price, timing and shares. At least two seconds separate volleys. Independent offense starts off; /huntersans blasters volley commands a shot, and offense on enables paid automatic volleys.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:gaster_constellation",
+          "damage": 12,
+          "range": 512,
+          "node_count": 12,
+          "duration_ticks": 1200
+        }
+      ]
+    },
+    {
+      "id": "sans_final_judgment",
+      "family": "sans",
+      "name": "Final Judgment",
+      "summary": "Requires true native Authority qualification.",
+      "detail": "Requires true native Authority. Pay 30% native mana for one twelve-second sequence against an observed target within 64 blocks, or 128 at qualified God. The initial 0.8-second native commitment precedes brief resisted seizure, six warned bone lanes, six charged blasters and a converging finish. Three Standard Gaster damage budgets are divided 30/40/30 across stages. Profiles are cosmetic for this fixed package. Target death, invalid detection or ownership loss ends the sequence.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 2400,
+      "tier": "authority",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:final_judgment",
+          "damage": 12,
+          "range": 512,
+          "node_count": 12,
+          "duration_ticks": 240
+        }
+      ]
+    },
+    {
+      "id": "sans_gaster_armageddon",
+      "family": "sans",
+      "name": "Gaster Armageddon",
+      "summary": "Requires actual native God qualification and completed Ascension.",
+      "detail": "Requires actual native God qualification and completed Ascension. A 30% Standard opening, weighted by the captured composition, funds 48 finite skulls across eight waves of six. Each fires once; 2% upkeep per second through the twelve-second coordination phase keeps the source active. The entire Standard package shares four Gaster damage budgets. Every admitted shot ends within eighteen seconds. Other owned summons and spells retain their own costs and sources.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 2400,
+      "tier": "authority",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:gaster_armageddon",
+          "damage": 12,
+          "range": 512,
+          "node_count": 48,
+          "duration_ticks": 360
+        }
+      ]
+    },
+    {
+      "id": "sans_dimensional_shortcut",
+      "family": "sans",
+      "name": "Dimensional Shortcut",
+      "summary": "Channel a safe journey through your discovered native route.",
+      "detail": "Level 95 and Master mastery. Spend 18% native mana, then remain stationary for three seconds after ten seconds without hostile pressure. Select a discovered native anchor with /huntersans waypoint list and /huntersans waypoint select <1-7>. The pinned native route requires existing Shadow Monarch and Shadow Exchange permission; Soul Warden grants no substitute. Native restrictions, loaded safe landing and one-use anchor consumption remain authoritative. Sixty-second native cooldown.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 1200,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:dimensional_shortcut",
+          "duration_ticks": 61
+        }
+      ]
+    },
+    {
+      "id": "sans_infinite_corridor",
+      "family": "sans",
+      "name": "Infinite Corridor",
+      "summary": "Connect observed safe apertures through one paid, finite source.",
+      "detail": "Requires true Authority. Select a loaded safe entrance and exit within 32 blocks with /huntersans corridor entrance and exit, then cast to pay 10% native mana per pair. Each pair costs 1% upkeep per second and lasts at most 20 seconds. Native God qualification permits two pairs and 64-block endpoint range. Owners, consenting allies, fitting owned Colossi and eligible owned attacks preserve their native permissions. Attack paths spend their original range across at most two distinct portal transitions. Forty-five-second shared native cooldown.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 900,
+      "tier": "authority",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:infinite_corridor",
+          "range": 128,
+          "duration_ticks": 400
+        }
+      ]
+    }
+  ]
+}

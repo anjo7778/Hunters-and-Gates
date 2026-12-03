@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "phoenix",
+  "definition": {
+    "family": "phoenix",
+    "primary": "#ff772b",
+    "secondary": "#ffe89d",
+    "shape": "flame",
+    "glyph": "flame_01",
+    "form": "phoenix"
+  }
+}

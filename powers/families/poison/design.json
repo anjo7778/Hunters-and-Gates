@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "poison",
+  "definition": {
+    "transcendence": {
+      "name": "Adaptive Venom Library",
+      "mechanics": "Keep a small learned toxin profile set and select effects for observed resistance. An antidote profile reserves a safe allied corridor; switching profiles replaces the prior poison lease instead of stacking every debuff.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Venom Profile",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Antidote",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Adhesive Venom",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Corrosive Spit",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Repellent Screen",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reactive Toxin",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Miasma",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Adaptive Venom Library",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Cleansing, immunity and distance counter exposure; no permanent attribute loss, instant universal poison or farmable potion duplication.",
+    "npc_strategy": "Identify resistant threats, protect allies with antidote routing, and avoid refreshing a useless toxin every decision.",
+    "optional_artifact": "Venom Codex",
+    "id": "poison",
+    "name": "Poison",
+    "category": "physical",
+    "registered_ids": [
+      "poison_1",
+      "poison_2",
+      "poison_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "poison_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

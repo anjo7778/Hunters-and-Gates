@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "cursed_energy",
+  "definition": {
+    "transcendence": {
+      "name": "Refined Cursed Expression",
+      "mechanics": "Choose an authored cursed expression and coordinate timed melee, reinforcement and limited reverse recovery. A domain changes that expression's interactions within a visible boundary instead of granting every cursed technique.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Cursed Flow",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Residual Sense",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Divergent Strike",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Reinforcement",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Binding Residue",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Precision Black Flash",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reverse Recovery",
+        "mastery": "expert",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Personal Domain",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Refined Cursed Expression",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Timing, finite reserves, broken domains and suppression matter; no automatic Black Flash, universal healing or copying native progression systems.",
+    "npc_strategy": "Use native attack timing, reinforce before exposure, and spend reverse recovery on a real wound rather than idle health manipulation.",
+    "optional_artifact": "Cursed Focus",
+    "id": "cursed_energy",
+    "name": "Cursed Energy",
+    "category": "supernatural",
+    "registered_ids": [
+      "cursed_energy_1",
+      "cursed_energy_2",
+      "cursed_energy_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "cursed_energy_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

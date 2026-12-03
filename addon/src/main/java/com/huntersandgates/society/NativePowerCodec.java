@@ -10,7 +10,7 @@ import net.minecraft.nbt.Tag;
 /** Private native-character storage, with strict types and a bounded cooldown table. */
 public final class NativePowerCodec {
     public static final String TAG_KEY = "huntersgates_powers";
-    public static final int SCHEMA = 2;
+    public static final int SCHEMA = 3;
     private static final String LEGACY_MIGRATION = "legacy_entity_v1";
     private static final String UNASSIGNED_MIGRATION = "legacy_entity_unassigned_v1";
 
@@ -26,6 +26,7 @@ public final class NativePowerCodec {
         var cooldowns = new CompoundTag();
         state.readyAt().forEach(cooldowns::putLong);
         tag.put("ready_at", cooldowns);
+        tag.put("portfolio",com.huntersandgates.progression.PowerPortfolioNbt.write(state.portfolio()));
         return tag;
     }
 
@@ -40,7 +41,9 @@ public final class NativePowerCodec {
             require(tag, "earned_mastery", Tag.TAG_STRING);
             mastery = PowerMastery.valueOf(tag.getString("earned_mastery"));
         }
-        return new NativePowerState(id, tag.getString("family"), tag.getLong("global_ready_at"), deadlines(tag), mastery);
+        var portfolio=com.huntersandgates.progression.PowerPortfolio.EMPTY;
+        if(schema>=3){require(tag,"portfolio",Tag.TAG_COMPOUND);portfolio=com.huntersandgates.progression.PowerPortfolioNbt.read(tag.getCompound("portfolio"));}
+        return new NativePowerState(id, tag.getString("family"), tag.getLong("global_ready_at"), deadlines(tag), mastery,portfolio);
     }
 
     /** A distinct temporary form at the same private save key; no second permanent ceiling. */
@@ -69,7 +72,7 @@ public final class NativePowerCodec {
         if (!assigned && !unassigned) {
             throw new IllegalArgumentException("Unknown native power migration");
         }
-        if (tag.contains("family") || tag.contains("global_ready_at") || tag.contains("earned_mastery")
+        if (tag.contains("family") || tag.contains("global_ready_at") || tag.contains("earned_mastery")||tag.contains("portfolio")
                 || (assigned && (tag.contains("hunter_id") || tag.contains("ready_at")))
                 || (unassigned && tag.contains("powers"))) {
             throw new IllegalArgumentException("Mixed pending and bound native power fields");

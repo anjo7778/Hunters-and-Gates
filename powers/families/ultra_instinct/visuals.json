@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "ultra_instinct",
+  "definition": {
+    "family": "ultra_instinct",
+    "primary": "#c8dcff",
+    "secondary": "#ffffff",
+    "shape": "wind",
+    "glyph": "trace_01",
+    "form": "none"
+  }
+}

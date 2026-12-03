@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "family": "time",
+  "abilities": [
+    {
+      "id": "time_1",
+      "family": "time",
+      "name": "Hunter Temporal Lock",
+      "summary": "Temporal Lock \u2014 Time",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "stasis",
+          "radius": 5,
+          "damage": 0,
+          "duration_ticks": 80,
+          "pulse_ticks": 20,
+          "target_limit": 6
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "time_2",
+      "family": "time",
+      "name": "Hunter Borrowed Moment",
+      "summary": "Borrowed Moment \u2014 Time",
+      "detail": "Uses native hunter mana and cooldowns. buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "movement_speed": 0.4,
+          "attack_speed": 0.5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "time_authority",
+      "family": "time",
+      "name": "Hunter Time Authority",
+      "summary": "God-class expression of Time.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "stasis",
+          "radius": 5,
+          "damage": 0,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "target_limit": 6
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

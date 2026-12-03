@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "elemental_body",
+  "definition": {
+    "family": "elemental_body",
+    "primary": "#62d3e6",
+    "secondary": "#fff8b0",
+    "shape": "storm",
+    "glyph": "spark_01",
+    "form": "elemental"
+  }
+}

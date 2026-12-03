@@ -81,8 +81,14 @@ public final class GuardIntegrationGameTests {
             PowerProfiles.assignForTest(player, PowerFamily.SANS);
             var foreignFamily = income(patch, AttackResult.ResultType.BLOCKED, true, 12);
             EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(foreignFamily, patch.getEventListener());
-            helper.assertTrue(PowerCombat.kineticEnergy(player) == 0,
-                    "A real guard event cannot give kinetic energy to another assigned family");
+            helper.assertTrue(PowerCombat.kineticEnergy(player)>0,
+                    "A real guard still feeds acquired Kinetic while another owned family is selected");
+        }
+        try(var foreign=TestHunters.awakened(helper)){
+            PowerProfiles.assignForTest(foreign.player,PowerFamily.SANS);
+            var patch=actualPatch(helper,foreign);var hit=income(patch,AttackResult.ResultType.BLOCKED,true,12);
+            EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(hit,patch.getEventListener());
+            helper.assertTrue(PowerCombat.kineticEnergy(foreign.player)==0,"A hunter who never acquired Kinetic cannot gain its guard energy");
         }
         helper.succeed();
     }

@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "family": "spirit_arsenal",
+  "definition": {
+    "transcendence": {
+      "name": "Infinite Blade Dominion",
+      "mechanics": "Reassign a finite formation of licensed projected weapons between interception, pinning and coordinated attack. A recalled blade vacates its old role; a shared exposure budget and conserved allocation prevent every visible weapon multiplying damage.",
+      "status": "implemented_player_earned_native_journey_verified_remaining_family_acceptance_pending"
+    },
+    "additional_techniques": [
+      {
+        "name": "Blade Guard",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_blade_guard"
+      },
+      {
+        "name": "Arsenal Recall",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_recall"
+      },
+      {
+        "name": "Guided Volley",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_guided_volley"
+      },
+      {
+        "name": "Pinning Lances",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_pinning_lances"
+      },
+      {
+        "name": "Blade Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_blade_step"
+      },
+      {
+        "name": "Parrying Constellation",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_parrying_constellation"
+      },
+      {
+        "name": "Escort Blades",
+        "mastery": "expert",
+        "role": "support",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_escort_blades"
+      },
+      {
+        "name": "Thousandfold Phalanx",
+        "mastery": "master",
+        "role": "offense",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_thousandfold_phalanx"
+      },
+      {
+        "name": "Arsenal Citadel",
+        "mastery": "master",
+        "role": "defense",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_citadel"
+      },
+      {
+        "name": "Infinite Blade Dominion",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "implemented_pending_remaining_full_family_acceptance",
+        "registered_id": "arsenal_infinite_blade_dominion"
+      }
+    ],
+    "weaknesses_and_limits": "Cover, interception, disarm pressure and native energy remain counters; projections cannot become permanent inventory items, mine blocks or inherit arbitrary weapon passives.",
+    "npc_strategy": "Keep a defensive reserve, concentrate a small volley on a real threat, and protect an ally with a few blades before committing a large manual formation.",
+    "optional_artifact": "Arsenal Heart",
+    "id": "spirit_arsenal",
+    "name": "Spirit Arsenal",
+    "category": "weapons_and_summons",
+    "registered_ids": [
+      "spirit_arsenal",
+      "arsenal_guard",
+      "spirit_arsenal_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "spirit_arsenal_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the existing licensed CC0 Quaternius weapon meshes with source-specific portal, trail and impact effects. Native Epic Fight/WoM remains responsible for equipped weapon animation; large projections use shared controllers."
+  }
+}

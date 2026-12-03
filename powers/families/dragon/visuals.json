@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "dragon",
+  "definition": {
+    "family": "dragon",
+    "primary": "#47b8a5",
+    "secondary": "#e3ffd1",
+    "shape": "crystal",
+    "glyph": "magic_02",
+    "form": "dragon"
+  }
+}

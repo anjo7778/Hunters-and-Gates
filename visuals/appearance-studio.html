@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H&G | Power Appearance Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0c12;--panel:#141722;--line:#2d3344;--text:#f0f3fb;--muted:#9fa9bd;--accent:#ff465c}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 25% 0,#242133 0,transparent 48%),var(--bg);font:15px/1.45 system-ui,sans-serif;color:var(--text)}
+main{max-width:1260px;margin:0 auto;padding:26px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+small,.muted{color:var(--muted)}h1{margin:3px 0;font-size:clamp(23px,4vw,34px);letter-spacing:-.045em}h2{font-size:15px;margin:0 0 12px}p{margin:8px 0}
+.kicker{font-size:11px;font-weight:700;letter-spacing:3px;color:#ff8290}.pill{border:1px solid var(--line);border-radius:100px;padding:7px 12px;font-size:12px;white-space:nowrap;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.viewport{overflow:hidden;border:1px solid #252b3b;border-radius:10px;background:#0a0b11}.viewport svg{display:block;width:100%;height:auto}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+button,.file-label{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:#1c2130;color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover,.file-label:hover{border-color:#8b98b5}button[aria-pressed=true]{border-color:var(--accent);background:#2a1b29}
+button:focus-visible,input:focus-visible,.file-label:focus-within{outline:2px solid #ff8290;outline-offset:2px}.presets button{display:flex;align-items:center;gap:7px}
+.swatch{width:12px;height:12px;border-radius:50%;border:1px solid #b7a5af}
+.controls{display:grid;grid-template-columns:1fr;gap:7px}.control{display:grid;grid-template-columns:1fr 38px 84px;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #242936}
+input[type=color]{background:none;border:1px solid #586175;border-radius:6px;width:38px;height:30px;padding:2px;cursor:pointer}
+input[type=text]{width:84px;background:#0f121b;border:1px solid var(--line);border-radius:6px;padding:6px;color:var(--text);font:12px ui-monospace,monospace}
+input[type=text][aria-invalid=true]{border-color:#ff5265}input[type=range]{width:100%;accent-color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.actions .primary{background:#a82036;border-color:#ff5265}.file-label input{position:absolute;width:1px;height:1px;opacity:0}
+#status{min-height:24px;color:#b8c9e5;font-size:13px}.note{font-size:12px;color:var(--muted);line-height:1.55}.legend{display:flex;gap:8px;align-items:center;margin-top:14px}
+@media(max-width:830px){.layout{grid-template-columns:1fr}main{padding:15px}header{align-items:flex-start}.pill{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div><div class="kicker">HUNTERS &amp; GATES / VISUAL DEVELOPMENT</div><h1>Power Appearance Studio</h1><small>Sans · cosmetic profile editor</small></div><span class="pill">OFFLINE PROTOTYPE · V1</span></header>
+<div class="layout">
+<section class="panel"><h2>Effect preview</h2><div class="row" id="modes" aria-label="Preview stage">
+<button data-mode="idle" aria-pressed="false">Idle</button><button data-mode="charge" aria-pressed="false">Charge</button><button data-mode="fire" aria-pressed="true">Fire</button></div>
+<div class="viewport"><svg id="scene" viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual Gaster Blaster, beam, eye, bone and soul effect colors">
+<defs>
+<radialGradient id="background"><stop stop-color="#222632"/><stop offset="1" stop-color="#090a10"/></radialGradient>
+<linearGradient id="skullGradient" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#aeb1bb"/><stop offset=".2" stop-color="var(--skull)"/><stop offset="1" stop-color="#0d0e14"/></linearGradient>
+<radialGradient id="auraGradient"><stop stop-color="var(--aura)" stop-opacity=".9"/><stop offset="1" stop-color="var(--aura)" stop-opacity="0"/></radialGradient>
+<radialGradient id="beamHalo"><stop stop-color="var(--beam_glow)" stop-opacity=".45"/><stop offset="1" stop-color="var(--beam_glow)" stop-opacity="0"/></radialGradient>
+<linearGradient id="beamGradient"><stop stop-color="var(--beam_core)"/><stop offset=".22" stop-color="var(--beam_core)"/><stop offset="1" stop-color="var(--beam_glow)"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="12"/></filter><filter id="smallblur"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect width="760" height="460" fill="url(#background)"/>
+<path d="M0 320H760 M0 350H760 M0 390H760 M60 460L300 320 M200 460L380 320 M380 460L460 320 M560 460L540 320 M720 460L620 320" stroke="#28303d" stroke-width="1" opacity=".6"/>
+<ellipse cx="297" cy="205" rx="255" ry="185" fill="url(#auraGradient)"/>
+<g id="beamEffect"><ellipse cx="560" cy="206" rx="280" ry="100" fill="url(#beamHalo)"/><path d="M327 180L760 109V302L327 230Z" fill="var(--aura)" opacity=".8"/><path d="M334 193L760 140V273L334 224Z" fill="var(--beam_glow)" filter="url(#blur)" opacity=".85"/><path d="M334 196L760 167V249L334 221Z" fill="url(#beamGradient)"/><path d="M335 204L760 193V221L335 216Z" fill="var(--beam_core)"/><path d="M350 209L760 205" stroke="#fff" stroke-width="3" opacity=".65"/></g>
+<g transform="translate(72 34)"><path d="M39 113L15 19L107 61L196 48L261 9L254 90L296 119L286 161L253 155L233 188L216 164L193 185L171 163L153 184L130 161L111 175L91 150L52 156Z" fill="url(#skullGradient)" stroke="#9ba0b1" stroke-opacity=".65" stroke-width="2"/><path d="M52 116L121 128L107 149L71 137Z M166 126L235 109L222 147L181 145Z" fill="#090a0f"/><g id="eyes"><ellipse cx="91" cy="132" rx="25" ry="15" fill="var(--eye)" filter="url(#smallblur)" opacity=".85"/><ellipse cx="200" cy="130" rx="25" ry="15" fill="var(--eye)" filter="url(#smallblur)" opacity=".85"/><path d="M77 132Q92 124 105 134Q91 143 77 132ZM184 130Q200 121 216 130Q202 140 184 130Z" fill="var(--eye)"/><path d="M137 148L151 137L158 155L144 159Z" fill="#11121a"/></g>
+<g id="jaw"><path d="M55 165L85 220L141 249L205 238L260 202L277 171L268 223L209 268L151 288L85 255L44 186Z" fill="url(#skullGradient)" stroke="#aeb3c0" stroke-opacity=".55" stroke-width="2"/><path d="M85 220L101 243L114 233L128 253L142 243L155 265L170 250L184 253L205 238L216 247L236 228L260 202" fill="none" stroke="#b0b4bd" stroke-width="3" opacity=".6"/></g></g>
+<g id="chargeEffect"><circle cx="337" cy="207" r="40" fill="var(--charge)" opacity=".4" filter="url(#blur)"/><circle cx="337" cy="207" r="22" fill="var(--charge)" opacity=".65" filter="url(#smallblur)"/><circle cx="337" cy="207" r="13" fill="var(--charge)"/><circle cx="337" cy="207" r="5" fill="#fff"/></g>
+<g transform="translate(35 369)"><rect width="220" height="62" rx="8" fill="#0b101b" stroke="#2c3545"/><path d="M36 20Q23 5 15 20Q7 30 22 37L72 37Q86 51 94 35Q103 19 87 16Q81 5 72 20Z" transform="translate(4 2)" fill="var(--bone)" stroke="var(--bone_glow)" stroke-width="2.5"/><text x="116" y="36" fill="#b6bfd0" font-size="12">Bone material</text></g>
+<g transform="translate(270 369)"><rect width="220" height="62" rx="8" fill="#0b101b" stroke="#2c3545"/><path d="M36 45L14 25Q8 7 24 9Q36 9 36 18Q36 9 48 9Q64 7 58 25Z" fill="var(--soul)" filter="url(#smallblur)"/><path d="M36 45L14 25Q8 7 24 9Q36 9 36 18Q36 9 48 9Q64 7 58 25Z" fill="var(--soul)"/><text x="80" y="36" fill="#b6bfd0" font-size="12">Soul aura</text></g>
+<g transform="translate(505 369)"><rect width="220" height="62" rx="8" fill="#0b101b" stroke="#2c3545"/><path d="M12 39L85 20M21 44L75 27M30 25L78 13" stroke="var(--shortcut)" stroke-width="4" opacity=".55" filter="url(#smallblur)"/><path d="M12 39L85 20M21 44L75 27M30 25L78 13" stroke="var(--shortcut)" stroke-width="2"/><text x="104" y="36" fill="#b6bfd0" font-size="12">Shortcut trail</text></g>
+<text x="23" y="25" fill="#9ba7bb" font-size="11" letter-spacing="2">CONCEPT / GASTER BLASTER</text></svg></div>
+<div class="row presets" id="presets" aria-label="Preset selection"></div>
+<div class="legend"><span class="swatch" style="background:#32ADFF"></span><small>Blue-bone and Blue Soul warning markers stay blue.</small></div>
+<p class="note">This is a schematic color/effect preview, not the in-game 3D model. It does not change damage, rank or cooldowns. Shader glow will depend on the renderer.</p>
+</section>
+<section class="panel"><h2>Customize appearance</h2><div class="controls" id="controls"></div>
+<div class="row"><label for="intensity">Glow intensity</label><output id="amount" for="intensity" style="margin-left:auto"></output></div>
+<input id="intensity" type="range" min="10" max="100" step="1" value="90">
+<div class="actions"><button class="primary" id="save">Save locally</button><button id="export">Export JSON</button><label class="file-label">Import JSON<input type="file" id="import" accept=".json,application/json"></label><button id="reset">Reset classic</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="note">Local browser saves and exported JSON are independent of Minecraft. In-game persistence and the appearance adapter are the next integration step.</p>
+</section></div></main>
+<script id="sans-profile" type="application/json">{"schema":1,"power":"huntersgates:sans","default_preset":"classic","fields":{"skull":"Blaster material","eye":"Eye glow","charge":"Mouth charge","beam_core":"Beam core","beam_glow":"Beam outer glow","aura":"Outer aura","bone":"Bone material","bone_glow":"Bone glow","soul":"Soul aura","shortcut":"Shortcut trail"},"semantic_colors":{"blue_bone":"#32ADFF","blue_soul_marker":"#32ADFF"},"textures":{"charge":"huntersgates:textures/appearance/sans/charge.png","eye_flare":"huntersgates:textures/appearance/sans/eye_flare.png","beam_profile":"huntersgates:textures/appearance/sans/beam_profile.png","aura":"huntersgates:textures/appearance/sans/aura.png","trail":"huntersgates:textures/appearance/sans/trail.png","soul":"huntersgates:textures/appearance/sans/soul.png","spark":"huntersgates:textures/appearance/sans/spark.png","impact_ring":"huntersgates:textures/appearance/sans/impact_ring.png"},"presets":{"classic":{"label":"Classic","intensity":0.85,"palette":{"skull":"#E4E6EF","eye":"#55E4FF","charge":"#ACF6FF","beam_core":"#FFFFFF","beam_glow":"#5DDFFF","aura":"#253A59","bone":"#E8EBF4","bone_glow":"#E7F5FF","soul":"#5FC4FF","shortcut":"#A9E9FF"}},"crimson":{"label":"Crimson / Black","intensity":0.9,"palette":{"skull":"#27212B","eye":"#FF303D","charge":"#FF4555","beam_core":"#FFE3E5","beam_glow":"#FF152E","aura":"#10070C","bone":"#35252D","bone_glow":"#FF354A","soul":"#FD284D","shortcut":"#BC1636"}},"void":{"label":"Void","intensity":0.85,"palette":{"skull":"#292032","eye":"#B988FF","charge":"#D6B8FF","beam_core":"#F3DCFF","beam_glow":"#9F4FFF","aura":"#100919","bone":"#36284B","bone_glow":"#BA7AFF","soul":"#AF69FF","shortcut":"#8147CC"}},"divine":{"label":"Divine","intensity":0.8,"palette":{"skull":"#F6EAD5","eye":"#FFD76C","charge":"#FFE9A4","beam_core":"#FFFCED","beam_glow":"#FFCB4A","aura":"#594324","bone":"#FFF0D5","bone_glow":"#FFD875","soul":"#FFD75B","shortcut":"#FFE6A0"}},"frost":{"label":"Frost","intensity":0.8,"palette":{"skull":"#B4D7E8","eye":"#A5F2FF","charge":"#D6F8FF","beam_core":"#F8FEFF","beam_glow":"#75BFFF","aura":"#1A3553","bone":"#D5E9F5","bone_glow":"#ACEAFF","soul":"#8ACBFF","shortcut":"#C6F5FF"}}}}</script>
+<script>
+"use strict";
+const def=JSON.parse(document.getElementById("sans-profile").textContent);
+const names=Object.keys(def.fields);
+const $=id=>document.getElementById(id), storageKey="hg.appearance.sans.v1";
+const clone=o=>JSON.parse(JSON.stringify(o));
+const makePreset=id=>({schema:1,power:def.power,preset:id,intensity:def.presets[id].intensity,palette:clone(def.presets[id].palette)});
+const validHex=v=>typeof v==="string" && /^#[0-9a-f]{6}$/i.test(v);
+function validated(obj){
+ if(!obj || obj.schema!==1 || obj.power!==def.power || !obj.palette || Object.keys(obj.palette).length!==names.length || !names.every(k=>validHex(obj.palette[k])) || typeof obj.intensity!=="number" || !Number.isFinite(obj.intensity) || obj.intensity<.1 || obj.intensity>1)throw Error("Invalid Sans appearance profile");
+ const palette=Object.fromEntries(names.map(k=>[k,obj.palette[k].toUpperCase()]));
+ const match=Object.entries(def.presets).find(([id,p])=>p.intensity===obj.intensity && names.every(k=>palette[k]===p.palette[k]));
+ return {schema:1,power:def.power,preset:match?match[0]:"custom",palette,intensity:obj.intensity};
+}
+let current=makePreset("crimson"), mode="fire";
+try{const saved=localStorage.getItem(storageKey);if(saved)current=validated(JSON.parse(saved));}catch(e){/* browser storage disabled or invalid previous file */}
+const inputs={}, presetButtons={};
+function render(){
+ for(const k of names){const color=current.palette[k];$("scene").style.setProperty("--"+k,color);inputs[k].picker.value=color;inputs[k].hex.value=color;inputs[k].hex.removeAttribute("aria-invalid");}
+ for(const k of Object.keys(presetButtons))presetButtons[k].setAttribute("aria-pressed",String(current.preset===k));
+ $("amount").textContent=Math.round(current.intensity*100)+"%";$("intensity").value=Math.round(current.intensity*100);
+ $("beamEffect").style.display=mode==="fire"?"":"none";$("beamEffect").style.opacity=current.intensity;
+ $("chargeEffect").style.display=mode==="idle"?"none":"";$("chargeEffect").style.opacity=mode==="charge"?current.intensity:current.intensity*.8;
+ $("eyes").style.opacity=Math.max(.25,current.intensity);
+ $("jaw").setAttribute("transform",mode==="idle"?"translate(0 -44)":"");
+ for(const button of $("modes").querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
+}
+function message(s){$("status").textContent=s;}
+function edit(k,v){if(!validHex(v))return;current.palette[k]=v.toUpperCase();current=validated(current);render();}
+for(const k of names){
+ const row=document.createElement("div");row.className="control";
+ const label=document.createElement("label");label.htmlFor="color-"+k;label.textContent=def.fields[k];
+ const picker=document.createElement("input");picker.id="color-"+k;picker.type="color";picker.setAttribute("aria-label",def.fields[k]);
+ const hex=document.createElement("input");hex.type="text";hex.maxLength=7;hex.spellcheck=false;hex.setAttribute("aria-label",def.fields[k]+" hex");
+ picker.addEventListener("input",()=>edit(k,picker.value));
+ hex.addEventListener("input",()=>{if(validHex(hex.value))edit(k,hex.value);else hex.setAttribute("aria-invalid","true");});
+ hex.addEventListener("blur",()=>{if(!validHex(hex.value)){hex.value=current.palette[k];hex.removeAttribute("aria-invalid");}});
+ row.append(label,picker,hex);$("controls").append(row);inputs[k]={picker,hex};
+}
+for(const [id,p] of Object.entries(def.presets)){
+ const btn=document.createElement("button");btn.setAttribute("aria-pressed","false");const swatch=document.createElement("span");swatch.className="swatch";swatch.style.background=p.palette.eye;btn.append(swatch,document.createTextNode(p.label));btn.addEventListener("click",()=>{current=makePreset(id);render();message(p.label+" selected.");});$("presets").append(btn);presetButtons[id]=btn;
+}
+$("modes").addEventListener("click",e=>{const button=e.target.closest("button[data-mode]");if(button){mode=button.dataset.mode;render();}});
+$("intensity").addEventListener("input",e=>{current.intensity=Number(e.target.value)/100;current=validated(current);render();});
+$("reset").addEventListener("click",()=>{current=makePreset(def.default_preset);render();message("Classic profile restored.");});
+$("save").addEventListener("click",()=>{try{localStorage.setItem(storageKey,JSON.stringify(current));message("Saved in this browser.");}catch(e){message("Browser storage unavailable. Export JSON instead.");}});
+$("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(current,null,2)+"\n"],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="hg-sans-appearance.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),500);message("Appearance exported.");});
+$("import").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>32768)throw Error("Profile exceeds 32 KB");current=validated(JSON.parse(await file.text()));render();message("Imported appearance.");}catch(err){message("Import rejected: "+err.message);}finally{e.target.value="";}});
+render();
+</script></body></html>

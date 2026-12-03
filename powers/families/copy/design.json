@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "family": "copy",
+  "definition": {
+    "transcendence": {
+      "name": "Faithful Replication",
+      "mechanics": "Keep a bounded repertoire of validated observations with explicit source policy and mastery provenance. Replay a permitted technique with its original weaknesses; copying a pattern never copies ownership, rank, System, fragments or trials.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Technique Analysis",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Pattern Retention",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Counterstudy",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Refined Replay",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Authored Combination",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Observation",
+        "mastery": "master",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Faithful Replication",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Worldwide uniqueness, player exclusivity, disabled powers, source caps and replay limits apply continuously; recursive copying and Authority theft are denied.",
+    "npc_strategy": "Observe a useful eligible technique, choose a role-fitting replay, and discard an invalid source rather than inventing a substitute power.",
+    "optional_artifact": "Replication Codex",
+    "id": "copy",
+    "name": "Copy",
+    "category": "supernatural",
+    "registered_ids": [
+      "copy_1",
+      "copy_2",
+      "copy_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Replication",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Reproduce eligible techniques faithfully while preserving weaknesses, costs and source restrictions.",
+      "complete": "Replicate an authored interaction rule within a bounded repertoire; cannot copy Authority, System, rank or ownership records.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

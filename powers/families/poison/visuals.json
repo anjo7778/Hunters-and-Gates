@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "poison",
+  "definition": {
+    "family": "poison",
+    "primary": "#76c529",
+    "secondary": "#d2ff6d",
+    "shape": "venom",
+    "glyph": "smoke_07",
+    "form": "none"
+  }
+}

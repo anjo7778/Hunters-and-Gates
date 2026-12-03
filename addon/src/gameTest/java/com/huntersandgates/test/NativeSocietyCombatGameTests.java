@@ -159,7 +159,8 @@ public final class NativeSocietyCombatGameTests {
             // A previous, now-ready barrage has been used; the beam has not.
             NativePowerStorage.setState(hunter, new NativePowerState(
                     fixture.profile().hunterId, "sans", 0, Map.of("bone_barrage", now),
-                    NativePowerStorage.state(hunter).orElseThrow().earnedMastery()));
+                    NativePowerStorage.state(hunter).orElseThrow().earnedMastery(),
+                    NativePowerStorage.state(hunter).orElseThrow().portfolio()));
             hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL, "native_skill");
             helper.assertTrue(NativeSocietyPowerBridge.tickCombat(hunter), "An available ranged family action is selected");
             helper.assertTrue(constructs(hunter).size() == 1
@@ -211,6 +212,10 @@ public final class NativeSocietyCombatGameTests {
         hunter.setPos(origin.getX() + 2.5, origin.getY() + 2, origin.getZ() + 1.5);
         hunter.setNoGravity(true);
         hunter.setNoAi(false);
+        profile.presenceAnchored=true;
+        profile.presenceEntityId=hunter.getUUID();
+        profile.presenceX=hunter.getX();profile.presenceY=hunter.getY();profile.presenceZ=hunter.getZ();
+        profile.presenceLastSeenTick=helper.getLevel().getGameTime();
         HunterPresenceManager.syncIdentity(profile, hunter, helper.getLevel().getGameTime());
         hunter.getPersistentData().putString("huntersgates_family_v1", family.id());
         helper.assertTrue(helper.getLevel().addFreshEntity(hunter), "Native hunter enters the real test level");
@@ -220,12 +225,21 @@ public final class NativeSocietyCombatGameTests {
         helper.assertTrue(helper.getLevel().addFreshEntity(target), "Hostile target enters the real test level");
         hunter.setTarget(target);
         NativePowerStorage.ensure(hunter);
-        return new Fixture(data, profile, hunter, target);
+        com.huntersandgates.society.SocietyPowerAccess.portfolio(hunter);
+        // Native presence maintenance requires a real nearby logged-in observer.
+        // Without one, a scheduled presence sweep can remove this hunter during
+        // a delayed assertion; its phase differs between fresh CI and local worlds.
+        var observer=TestHunters.awakened(helper);
+        observer.observeNativePresences();
+        observer.player.connection.teleport(hunter.getX(),hunter.getY(),hunter.getZ()-3,0,0);
+        observer.player.setNoGravity(true);
+        return new Fixture(data, profile, hunter, target, observer);
     }
 
     record Fixture(HunterSocietySavedData data, SocietyHunterProfile profile,
-                   HunterEntity hunter, Husk target) implements AutoCloseable {
+                   HunterEntity hunter, Husk target, TestHunters observer) implements AutoCloseable {
         @Override public void close() {
+            observer.close();
             PowerCombat.clear(hunter);
             PowerRuntime.clear(hunter);
             hunter.discard();

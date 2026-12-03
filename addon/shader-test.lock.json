@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "scope": "disposable client test only; not managed delivery",
+  "audit_run": 46585428562,
+  "audit_source": "4ebc00d5a7d3670dc021f59f07140b0966e18164",
+  "launch_status": "experimental upstream metadata conflict; unmodified startup required",
+  "artifacts": [
+    {
+      "role": "iris",
+      "project_id": "YL57xq9U",
+      "version_id": "t3ruzodq",
+      "version": "1.8.12+1.21.1-neoforge",
+      "declared_version": "1.8.12-snapshot+mc1.21.1-local",
+      "filename": "iris-neoforge-1.8.12+mc1.21.1.jar",
+      "size": 2438548,
+      "sha256": "3e3f94d2d5cdcb8145c4385d521974aa2d8669b2cc212351f70cf06488182e83",
+      "sha1": "a3e6355915c7d3b2bc392724795113e51d289378",
+      "sha512": "57b8026a3c3c433cf6123d63dc6ce7e11f6d480a72926370db1fc7f2b06059bc16a753ecd7e7af659c19e90b592103196b0e89585ce4f0744a4ca433f59bcf1a",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/t3ruzodq/iris-neoforge-1.8.12%2Bmc1.21.1.jar",
+      "minecraft_range": "[1.21,1.21.1)"
+    },
+    {
+      "role": "sodium",
+      "project_id": "AANobbMI",
+      "version_id": "Pb3OXVqC",
+      "version": "mc1.21.1-0.6.13-neoforge",
+      "declared_version": "0.6.13+mc1.21.1",
+      "filename": "sodium-neoforge-0.6.13+mc1.21.1.jar",
+      "size": 1162994,
+      "sha256": "7acd7af2ef75ec883a6872c17494ead65e38025151eb08a1d60e36d34377f403",
+      "sha1": "38af70fa4dc4b2aaac636e92fdba3bedd5a025e1",
+      "sha512": "ce58f34d05d96c0a109a5cea23c741f6bdb2e6be31fc087c5989274cefca5f10ba0c08c62083cf554a51f2c7667bf46e4164383f675c844e77633aef2659996b",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Pb3OXVqC/sodium-neoforge-0.6.13%2Bmc1.21.1.jar",
+      "minecraft_range": "1.21.1"
+    },
+    {
+      "role": "complementary",
+      "project_id": "R6NEzAwj",
+      "version_id": "LXrX6oqm",
+      "version": "r5.6.1",
+      "filename": "ComplementaryUnbound_r5.6.1.zip",
+      "size": 500699,
+      "sha256": "1c25b2b917ff6d0a511cf2edd8992e0bc66c950c401020f1b0362646bb3e2952",
+      "sha1": "db9d5d3fab53bb896e1d727661540ecf570059a9",
+      "sha512": "3c46b335faf0dde03666571d23bdc3aa04cdd30fa9ea3fd01214203a7a80bbf52ffa648b44d9c06c62308c234138da48a69ac381196de0683c57ec452ff68f41",
+      "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/LXrX6oqm/ComplementaryUnbound_r5.6.1.zip"
+    },
+    {
+      "role": "photon",
+      "project_id": "lLqFfGNs",
+      "version_id": "rz2vlXVm",
+      "version": "v1.2a",
+      "filename": "photon_v1.2a.zip",
+      "size": 3737845,
+      "sha256": "a7134a10138f6e5fe523dafa23bd266ba2e53621ac65a5e23294fe9a125b9d73",
+      "sha1": "6ad7e57f22ceb5530b168d077414abc8387c9b04",
+      "sha512": "6dd3e8078c5a7958638259a3472ce1192e549e0683c5c668df25bfcff5d282af5fe791e423490561c4a2e68f3933f4ff2ef2ef689f13a4774bfdef86d7994db4",
+      "url": "https://cdn.modrinth.com/data/lLqFfGNs/versions/rz2vlXVm/photon_v1.2a.zip"
+    }
+  ]
+}

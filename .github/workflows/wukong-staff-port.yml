@@ -1,0 +1,69 @@
+name: Wukong staff isolated port compile
+on:
+  push:
+    branches: [feature/wukong-staff-neoforge-port]
+    paths:
+      - 'tools/prepare_wukong_staff*.mjs'
+      - 'wukong-port-compile/**'
+      - 'addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukong*.java'
+      - '.github/workflows/wukong-staff-port.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile-native-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Wukong custody codec and dormant timer projection
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/wukong-state-test"
+          javac -d "$RUNNER_TEMP/wukong-state-test" addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongState.java addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongProjection.java wukong-port-compile/tests/OsteoforgeWukongStateTest.java wukong-port-compile/tests/OsteoforgeWukongProjectionTest.java addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongRestoreTransaction.java wukong-port-compile/tests/OsteoforgeWukongRestoreTransactionTest.java
+          java -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongStateTest
+          java -Xmx256m -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongProjectionTest
+          java -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongRestoreTransactionTest
+      - name: Prepare exact upstream source (not published)
+        shell: bash
+        run: |
+          git init "$RUNNER_TEMP/wukong"
+          git -C "$RUNNER_TEMP/wukong" remote add origin https://github.com/genkiproject/WukongCompact.git
+          git -C "$RUNNER_TEMP/wukong" fetch --depth 1 origin 8fabccd3e2753907cbb102a8c0d6e84aa150f65c
+          git -C "$RUNNER_TEMP/wukong" checkout --detach FETCH_HEAD
+          node tools/prepare_wukong_staff_neoforge.mjs "$RUNNER_TEMP/wukong" .wukong-port-work
+      - name: Fetch existing hash-pinned dependencies
+        run: python tools/fetch_addon_dependencies.py
+      - name: Compile against actual pinned NeoForge and Epic Fight
+        shell: bash
+        run: |
+          chmod +x addon/gradlew
+          set -o pipefail
+          addon/gradlew -p wukong-port-compile --no-daemon --console=plain compileJava 2>&1 | tee "$RUNNER_TEMP/wukong-compile.log"
+      - name: Archive bounded build diagnostics only
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/wukong-diagnostics"
+          if test -f "$RUNNER_TEMP/wukong-compile.log"; then
+            tail -c 524288 "$RUNNER_TEMP/wukong-compile.log" > "$RUNNER_TEMP/wukong-diagnostics/compile.log"
+          fi
+          if test -f .wukong-port-work/MIGRATION_STAGE.json; then
+            cp .wukong-port-work/MIGRATION_STAGE.json "$RUNNER_TEMP/wukong-diagnostics/"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wukong-port-compile-diagnostics
+          path: ${{ runner.temp }}/wukong-diagnostics
+          retention-days: 7

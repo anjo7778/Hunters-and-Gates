@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "divine_energy",
+  "definition": {
+    "family": "divine_energy",
+    "primary": "#f5d17e",
+    "secondary": "#fffff5",
+    "shape": "soul",
+    "glyph": "magic_01",
+    "form": "none"
+  }
+}

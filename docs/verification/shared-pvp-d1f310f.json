@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "source_commit": "d1f310fce75fb7b3fd05280734c427ca1fca303a",
+  "contract": "Test-only opposingPlayers metadata, serialized native PvP batches and once-only fixture cleanup",
+  "verification": {
+    "full_native": {
+      "tests": 438,
+      "failures": 0,
+      "errors": 0,
+      "xml_sha256": "95dc36309e77aaeebe58b3c1a83bf052aacc5a6a194bc42c6cab50ed46ad4338"
+    },
+    "absent_society_native": {
+      "tests": 238,
+      "failures": 0,
+      "errors": 0,
+      "xml_sha256": "d8123852aeb78c69ee05d32ad0ea7afd9a32a715c5c91b49ad8596664ce2d4eb"
+    },
+    "jvm_tests": 200,
+    "all_four_source_sets": "compiled"
+  },
+  "cases": [
+    "Enabled real logged-in awakened Survival opponents wait65 real ticks, then actual Soul Tether damages the opponent, pays only caster mana once and commits native cooldown",
+    "Disabled native PvP denies the same affordable real cast with no damage, mana debit or cooldown",
+    "Nested incompatible batch refuses to change the owned policy; duplicate fixture closure runs once",
+    "Batch policy snapshots and verifies exact native restoration; existing player/NPC matrices remain in ordinary batches unless a family opts in"
+  ],
+  "boundaries": [
+    "Disposable unpublished GameTestServer and test-only mod profile only; no production/server-properties/installed-instance policy mutation",
+    "Pinned single native GameTest runner serializes batches; arbitrary external concurrent runners/policy edits remain unsupported",
+    "Generic positive proof uses Soul Tether. Forms must consume the exact source and prove its real Sealing Reading/Counter scenario.",
+    "First enabled-PvP fixture failed because initial native MP settled to zero during login. The passing test initializes reserves after real startup, before any cast, without bypassing native payment/target policy."
+  ]
+}

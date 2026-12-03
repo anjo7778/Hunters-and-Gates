@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "tested_source_commit": "8d5e6b35cad7bea6fa7df20a78fcc8a35caf7965",
+  "component": {
+    "pr": 35,
+    "head": "f04b7920c4a09afe6012e228bf4fa477c69a8bf2",
+    "scope": "Reviewed bounded family mesh render/renderSolid overloads in the existing reload/cache owner"
+  },
+  "gates": {
+    "all_four_source_sets": "passed",
+    "jvm": {
+      "tests": 222,
+      "failures": 0,
+      "errors": 0
+    },
+    "new_native_or_rendered_client": "not_run_for_this_rendering_API"
+  },
+  "canonical_lf_source_sha256": {
+    "addon/src/main/java/com/huntersandgates/client/PowerMeshRenderer.java": "ce74b7504c524ca5206dd4de51edd28f26398961bf8fa7c9fe676e452ac11891",
+    "addon/src/main/java/com/huntersandgates/mesh/FamilyMeshData.java": "565555097022f210eec85e3a803dca86bf927eff6613dabfd6b28b6b7f5ed8fc",
+    "addon/src/test/java/com/huntersandgates/mesh/FamilyMeshDataTest.java": "ceb1fb5d484cc90784123a97e206685c037a2c21a2548d595f63141a97949197"
+  },
+  "compile_log_sha256": "3725d8db5f4c5a02ab221cf8e515a7059cf0bb9271656827387e45bf2025436e",
+  "preserved": [
+    "Original Spirit resource bytes, integer API, material/render behavior and reload owner",
+    "Tested funded/status server APIs from47f2afb; no server/gameTest source changes in this rendering layer",
+    "All catalogue/provider/provenance aggregates and acquisition policies"
+  ],
+  "limits": [
+    "No art imported and no family render callback bound to the new overload in this change.",
+    "New family actual rendering, resource reload, visual quality and performance remain pending family acceptance.",
+    "The prior478full/276absent native gates belong to3880899 and are not represented as new tests of this rendering source.",
+    "No READY/main/pin/install/release promotion."
+  ]
+}

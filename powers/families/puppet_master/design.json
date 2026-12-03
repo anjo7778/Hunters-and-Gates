@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "puppet_master",
+  "definition": {
+    "transcendence": {
+      "name": "Distributed Puppetry",
+      "mechanics": "Share a finite control budget between a few functional puppets and cosmetic formation members. Transfer a control channel deliberately; cutting a thread pauses that puppet and releases its restraints.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Thread Capacity",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Scout Marionette",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Interposing Puppet",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Armed Marionette",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "String Field",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Puppet Exchange",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Control Transfer",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Marionette Theatre",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Distributed Puppetry",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Line breaks, thread cuts, finite channels and suppression counter it; no commandeering player bodies, native inventories or permanently owned NPCs.",
+    "npc_strategy": "Keep its own body protected, use the right puppet role, and recall a severed puppet rather than leaving unowned AI behind.",
+    "optional_artifact": "Master's Spindle",
+    "id": "puppet_master",
+    "name": "Puppet Master",
+    "category": "weapons_and_summons",
+    "registered_ids": [
+      "puppet_master_1",
+      "puppet_master_2",
+      "puppet_master_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "puppet_master_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified."
+  }
+}

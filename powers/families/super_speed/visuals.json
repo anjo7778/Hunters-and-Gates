@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "super_speed",
+  "definition": {
+    "family": "super_speed",
+    "primary": "#6beaff",
+    "secondary": "#f3ffff",
+    "shape": "wind",
+    "glyph": "trace_01",
+    "form": "none"
+  }
+}

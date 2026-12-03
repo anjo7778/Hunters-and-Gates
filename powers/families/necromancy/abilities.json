@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "family": "necromancy",
+  "abilities": [
+    {
+      "id": "necromancy_1",
+      "family": "necromancy",
+      "name": "Hunter Skeletal Retainer",
+      "summary": "Skeletal Retainer \u2014 Necromancy",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:skeleton",
+          "count": 2,
+          "duration_ticks": 200,
+          "damage": 3,
+          "mode": "ranged"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "necromancy_2",
+      "family": "necromancy",
+      "name": "Hunter Grave Grasp",
+      "summary": "Grave Grasp \u2014 Necromancy",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "necromancy_authority",
+      "family": "necromancy",
+      "name": "Hunter Necromancy Authority",
+      "summary": "God-class expression of Necromancy.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:skeleton",
+          "count": 2,
+          "duration_ticks": 400,
+          "damage": 6,
+          "mode": "ranged"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

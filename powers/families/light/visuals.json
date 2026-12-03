@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "light",
+  "definition": {
+    "family": "light",
+    "primary": "#ffeb84",
+    "secondary": "#ffffff",
+    "shape": "energy",
+    "glyph": "light_01",
+    "form": "none"
+  }
+}

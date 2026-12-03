@@ -6,6 +6,9 @@ on:
   pull_request:
     paths:
       - 'addon/**'
+      - 'powers/**'
+      - 'tools/family_content.py'
+      - 'tools/family_research.py'
       - 'tools/fetch_addon_dependencies.py'
       - 'tools/verify_city_smoke.py'
       - 'tools/verify_city_terrain_audit.py'
@@ -26,6 +29,13 @@ on:
       - 'tools/verify_asset_library.py'
       - 'tools/convert_spirit_mesh.py'
       - 'asset-library/**'
+      - 'visuals/generate_city_packs.py'
+      - 'visuals/generate_dungeon_pack.py'
+      - 'visuals/generate_slr_compat_pack.py'
+      - 'visuals/generate_forgeworks_pack.py'
+      - 'visuals/generate_combat_compat_packs.py'
+      - 'visuals/generate_hunter_society_pack.py'
+      - 'tools/inspect_sls_icons.py'
   workflow_dispatch:
 
 permissions:
@@ -53,6 +63,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -63,6 +74,24 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Enforce family contribution ownership
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        shell: python
+        run: |
+          import json, os, re, subprocess, sys
+          event = json.load(open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8'))
+          pull = event['pull_request']
+          lane = pull['head']['ref'].removeprefix('power/')
+          base, head = pull['base']['sha'], pull['head']['sha']
+          if not all(isinstance(sha, str) and re.fullmatch(r'[0-9a-f]{40}', sha) for sha in (base, head)):
+              raise ValueError('Pull request ownership requires exact event base/head commit SHAs')
+          subprocess.run([sys.executable, 'tools/family_content.py', 'owners',
+                          '--lane', lane, '--base', base, '--head', head], check=True)
+      - name: Assemble family PR outputs without requiring workers to commit aggregates
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        run: python tools/family_content.py generate --write
+      - name: Require deterministic family source and generated catalogues
+        run: python tools/family_content.py generate --check
       - name: Validate pack definition
         run: python -m unittest discover -s tests -v
       - name: Prepare verified native dependencies

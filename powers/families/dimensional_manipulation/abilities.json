@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "dimensional_manipulation",
+  "abilities": [
+    {
+      "id": "dimensional_manipulation_1",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Rift Lattice",
+      "summary": "Rift Lattice \u2014 Dimensional Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 9,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "mode": "crosscut"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "dimensional_manipulation_2",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Folded Refuge",
+      "summary": "Folded Refuge \u2014 Dimensional Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. barrier, teleport.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 7,
+          "duration_ticks": 160
+        },
+        {
+          "type": "teleport",
+          "range": 10
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "dimensional_manipulation_authority",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Dimensional Manipulation Authority",
+      "summary": "God-class expression of Dimensional Manipulation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 18,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 20,
+          "mode": "crosscut"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "water_ready_contract_cells",
+  "family": "water",
+  "name": "Hunter Water Contract Cells",
+  "summary": "Disposable family contribution acceptance fixture.",
+  "detail": "Nine synthetic cells prove family-local extension registration, native costs, shared source credit and rendered test discovery. This is not a completed Water power.",
+  "color": "AQUA",
+  "cost": "LOW",
+  "cooldown_ticks": 80,
+  "tier": "awakening",
+  "operators": [
+    {
+      "type": "extension",
+      "handler": "water:ready_cells",
+      "mode": "nine_cells",
+      "node_count": 9,
+      "range": 12,
+      "duration_ticks": 100,
+      "damage": 4
+    }
+  ],
+  "npc_mastery": "beginner"
+}

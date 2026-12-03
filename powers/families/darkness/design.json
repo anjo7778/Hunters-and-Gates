@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "family": "darkness",
+  "definition": {
+    "transcendence": {
+      "name": "Living Umbra",
+      "mechanics": "Join nearby owned shadows into a bounded network for scouting, binding and short travel. Illuminate or sever a connection to break its route; a shared shadow construct cannot act outside that network.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Shadow Affinity",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Umbral Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shadow Step",
+        "mastery": "intermediate",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Dark Scout",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shadow Tendrils",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Umbral Lance",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shadow Double",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Night Kingdom",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Umbra",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Strong illumination, separated cover, suppression and finite shadow nodes disrupt control; no universal invisibility or travel through unloaded terrain.",
+    "npc_strategy": "Scout before advancing, protect withdrawal routes, and use only shadows the native threat/visibility rules permit.",
+    "optional_artifact": "Umbral Lantern",
+    "id": "darkness",
+    "name": "Darkness",
+    "category": "energy",
+    "registered_ids": [
+      "darkness_1",
+      "darkness_2",
+      "darkness_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [
+      "shadow_judgment"
+    ],
+    "authority": {
+      "legacy_id": "darkness_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "family": "creation",
+  "abilities": [
+    {
+      "id": "creation_1",
+      "family": "creation",
+      "name": "Hunter Guardian Fabrication",
+      "summary": "Guardian Fabrication \u2014 Creation",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:iron_golem",
+          "count": 1,
+          "duration_ticks": 200,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "creation_2",
+      "family": "creation",
+      "name": "Hunter Mend Matter",
+      "summary": "Mend Matter \u2014 Creation",
+      "detail": "Uses native hunter mana and cooldowns. repair, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "repair",
+          "amount": 80
+        },
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 160
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "creation_authority",
+      "family": "creation",
+      "name": "Hunter Creation Authority",
+      "summary": "God-class expression of Creation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:iron_golem",
+          "count": 1,
+          "duration_ticks": 400,
+          "damage": 10
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

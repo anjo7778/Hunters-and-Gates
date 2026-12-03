@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "reality",
+  "definition": {
+    "family": "reality",
+    "primary": "#de7dcf",
+    "secondary": "#e9ffff",
+    "shape": "rune",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

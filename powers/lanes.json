@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "handoff_source": "9ab3f7dbba1090a400a56d0d80407572e4952a74",
+  "lanes": {
+    "lead": {
+      "branch": "feature/complete-power-families",
+      "families": [
+        "sans"
+      ]
+    },
+    "elemental": {
+      "branch": "power/elemental",
+      "families": [
+        "lightning",
+        "crystal",
+        "earth",
+        "fire",
+        "ice",
+        "lava",
+        "nature",
+        "water",
+        "weather",
+        "wind",
+        "darkness",
+        "light",
+        "plasma"
+      ]
+    },
+    "physical-energy": {
+      "branch": "power/physical-energy",
+      "families": [
+        "kinetic",
+        "adaptation",
+        "bloodcraft",
+        "poison",
+        "predator",
+        "super_speed",
+        "super_strength",
+        "ultra_instinct",
+        "absorption",
+        "chakra",
+        "ki",
+        "nen"
+      ]
+    },
+    "spatial-field": {
+      "branch": "power/spatial-field",
+      "families": [
+        "dimensional_manipulation",
+        "gravity",
+        "limitless",
+        "magnetism",
+        "portals",
+        "probability",
+        "reality",
+        "telekinesis",
+        "teleportation",
+        "time",
+        "vector_manipulation",
+        "intangibility"
+      ]
+    },
+    "summons-weapons": {
+      "branch": "power/summons-weapons",
+      "families": [
+        "spirit_arsenal",
+        "beast_summoning",
+        "gate_of_babylon",
+        "puppet_master",
+        "spirit_contract",
+        "ten_shadows",
+        "weapon_morphing",
+        "weapon_projection",
+        "necromancy"
+      ]
+    },
+    "forms-support": {
+      "branch": "power/forms-support",
+      "families": [
+        "angel",
+        "beast_transformation",
+        "devil",
+        "dragon",
+        "elemental_body",
+        "phoenix",
+        "saiyan",
+        "titan",
+        "barriers",
+        "healing",
+        "purification",
+        "reflection",
+        "reinforcement",
+        "sealing",
+        "regeneration"
+      ]
+    },
+    "soul-conceptual": {
+      "branch": "power/soul-conceptual",
+      "families": [
+        "ability_theft",
+        "copy",
+        "cursed_energy",
+        "illusions",
+        "mind_manipulation",
+        "shrine",
+        "soul_manipulation",
+        "telepathy",
+        "creation",
+        "destruction",
+        "divine_energy",
+        "nullification"
+      ]
+    }
+  }
+}

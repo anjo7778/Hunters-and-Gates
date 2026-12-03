@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "nullification",
+  "definition": {
+    "transcendence": {
+      "name": "Selective Silence",
+      "mechanics": "Choose one supported hostile expression category to suppress within a visible finite field. Exempt eligible allies explicitly; suppressing a different category ends the old choice and cannot delete permanent learned abilities.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Expression Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Exception",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Silence",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Null Screen",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ally Exemption",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Counter-Expression",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Null Domain",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Silence",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Preparation, category choice, resistance, boundary breaks and native reserves prevent universal shutdown; inventory, native progression and System ownership remain untouched.",
+    "npc_strategy": "Interrupt the most dangerous expression, keep friendly support working, and fall back when the target changes tactics.",
+    "optional_artifact": "Silence Seal",
+    "id": "nullification",
+    "name": "Nullification",
+    "category": "support",
+    "registered_ids": [
+      "nullification_1",
+      "nullification_2",
+      "nullification_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "nullification_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

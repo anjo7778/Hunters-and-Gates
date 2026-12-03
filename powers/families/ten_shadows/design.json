@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "family": "ten_shadows",
+  "definition": {
+    "transcendence": {
+      "name": "Shadow Dominion",
+      "mechanics": "Assign different shikigami roles and coordinate authored combinations through one bounded shadow command system. A defeated summon leaves a documented inheritance choice; a major adaptation summon requires its own trial and cannot supply universal immunity.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Shadow Channel",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rabbit Escape",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Toad Bind",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Great Serpent",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Round Deer",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "registered_pending_full_family_acceptance",
+        "registered_id": "ten_shadows_round_deer"
+      },
+      {
+        "name": "Shadow Storage Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Max Elephant",
+        "mastery": "expert",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Piercing Ox",
+        "mastery": "expert",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Summon Combination",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Chimera Shadow Garden",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Adaptation Trial",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shadow Dominion",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Summon slots, control range, suppression and lost shadow channels matter; temporary creatures give no XP/loot, do not own powers/fragments, and do not replace SLR's native shadow army.",
+    "npc_strategy": "Use dogs to pressure, Nue for ranged cover, deer for real recovery and rabbit escape for retreat; choose a combination for the situation rather than summon every creature.",
+    "optional_artifact": "Shadow Menagerie Seal",
+    "id": "ten_shadows",
+    "name": "Ten Shadows",
+    "category": "weapons_and_summons",
+    "registered_ids": [
+      "ten_shadows_1",
+      "ten_shadows_2",
+      "ten_shadows_authority",
+      "ten_shadows_round_deer"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [
+      "shadow_judgment"
+    ],
+    "authority": {
+      "legacy_id": "ten_shadows_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified."
+  }
+}

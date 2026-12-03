@@ -98,9 +98,48 @@ public final class NativeActionCastGameTests {
         }
         helper.succeed();
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void newSansManualMovementKeepsNativeTraversalOwnership(GameTestHelper helper){
+        try(var fixture=FormationGameTests.prepare(helper,com.huntersandgates.policy.PowerMastery.MASTER)){
+            var p=fixture.player;fixture.state().Level=100;fixture.state().prevLevel=100;PowerProfiles.ensureAwakening(p);
+            var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+            helper.assertTrue(patch!=null,"Native combat patch required");
+            patch.toMode(PlayerPatch.PlayerMode.EPICFIGHT,false);patch.setStamina(patch.getMaxStamina());
+            helper.assertTrue(com.huntersandgates.families.sans.SansReactionPreferences.set(p,"reversal",true),
+                    "The qualified owner explicitly enables the manual reaction");
+            helper.assertTrue(com.huntersandgates.families.sans.SansCombatStates.safeExit(p),
+                    "The real actor has an otherwise available native movement boundary");
+            if(ModList.get().isLoaded("parcool"))Loaded.checkNewMovement(helper,p);
+            helper.assertTrue(com.huntersandgates.families.sans.SansNativeEvade.requestReflex(p),
+                    "The same manual native action becomes available after traversal recovery");
+            PowerCombat.clear(p);
+        }
+        helper.succeed();
+    }
+
     /** Native action state setup is isolated to a GameTest; actual crawl input
      * is independently tested in the integrated client course. */
     private static final class Loaded{
+        private static void checkNewMovement(GameTestHelper helper,ServerPlayer p){
+            var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+            var parkour=com.alrex.parcool.common.attachment.common.Parkourability.get(p);
+            var crawl=parkour.get(com.alrex.parcool.common.action.impl.Crawl.class);
+            crawl.start(p,parkour,ByteBuffer.allocate(0));
+            try{
+                double mana=HunterMana.current(p);float stamina=patch.getStamina();var position=p.position();
+                helper.assertTrue(crawl.isDoing()&&ParCoolTraversalBridge.isActionLocked(p),
+                        "Actual native traversal owns the actor's full body");
+                helper.assertTrue(!com.huntersandgates.families.sans.SansCombatStates.safeExit(p)
+                        &&!com.huntersandgates.families.sans.SansNativeEvade.requestReflex(p)
+                        &&!com.huntersandgates.families.sans.SansSpatialReversal.requestReversal(p),
+                        "New manual movement and common safe-exit checks preserve native traversal ownership");
+                helper.assertTrue(crawl.isDoing()&&HunterMana.current(p)==mana&&patch.getStamina()==stamina
+                        &&p.position().equals(position)
+                        &&!AbilityCooldowns.isOnCooldown(p,"huntersgates",com.huntersandgates.families.sans.SansNativeEvade.ROOT)
+                        &&!AbilityCooldowns.isOnCooldown(p,"huntersgates",com.huntersandgates.families.sans.SansSpatialReversal.REVERSAL),
+                        "Rejected direct inputs neither cancel traversal nor spend resources, teleport or start recovery");
+            }finally{crawl.finish(p);}
+        }
         private static void checkCrawl(GameTestHelper helper,ServerPlayer p){
             var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             helper.assertTrue(patch!=null,"Native combat patch required");

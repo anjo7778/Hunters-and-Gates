@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "family": "teleportation",
+  "challenges": [
+    {
+      "id": "teleportation_intermediate",
+      "name": "Safe Blink Strike",
+      "objective": "Use Hunter Blink Strike for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
+      "unlocks": "intermediate",
+      "kinds": [
+        "control"
+      ],
+      "abilities": [
+        "teleportation_1"
+      ],
+      "outcomes": 3,
+      "targets": 2,
+      "encounters": 1,
+      "minimum_interval": 80,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "teleportation_advanced",
+      "name": "Useful Return Anchor",
+      "objective": "Use Hunter Return Anchor for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "unlocks": "advanced",
+      "kinds": [
+        "teleport"
+      ],
+      "abilities": [
+        "teleportation_2"
+      ],
+      "outcomes": 4,
+      "targets": 3,
+      "encounters": 2,
+      "minimum_interval": 100,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "teleportation_expert",
+      "name": "Escape Under Threat",
+      "objective": "Use Hunter Blink Strike for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "expert",
+      "kinds": [
+        "control"
+      ],
+      "abilities": [
+        "teleportation_1"
+      ],
+      "outcomes": 6,
+      "targets": 3,
+      "encounters": 3,
+      "minimum_interval": 140,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    },
+    {
+      "id": "teleportation_master",
+      "name": "Strike and Return",
+      "objective": "Use Hunter Return Anchor for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "unlocks": "master",
+      "kinds": [
+        "teleport"
+      ],
+      "abilities": [
+        "teleportation_2"
+      ],
+      "outcomes": 8,
+      "targets": 4,
+      "encounters": 4,
+      "minimum_interval": 180,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "combination"
+      ]
+    },
+    {
+      "id": "teleportation_transcendent",
+      "name": "Instant Step Discipline",
+      "objective": "Use Hunter Blink Strike for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "transcendent",
+      "kinds": [
+        "control"
+      ],
+      "abilities": [
+        "teleportation_1"
+      ],
+      "outcomes": 12,
+      "targets": 5,
+      "encounters": 5,
+      "minimum_interval": 240,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    }
+  ]
+}

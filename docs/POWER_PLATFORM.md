@@ -1,4 +1,4 @@
-# Data-driven power platform — combined 0.4 development
+# Data-driven power platform â€” 0.4.0-alpha.1
 
 All 74 requested families now have authored starter kits and player-only Authority
 definitions: 223 native skills (149 starters, 74 Authorities). The installed pack
@@ -126,7 +126,7 @@ gravity, forbids attacking while phased and returns from solid/unsupported space
 Reflection recursion, repeated hit credit and over-budget movement are guarded.
 
 JUnit and native GameTests are separate from the rendered client. The family
-matrix requires all 223 player skills, all 149 NPC starters and all 74 Authority
+matrix exercises all 223 player skills, all 149 NPC starters and all 74 Authority
 denials. Additional safety tests cover real projectile reflection, binding/AI
 recovery, wall-phase expiry, single-use resurrection, shared limits and autonomous
 NPC casting. The rendered suite uses native SLR hotbar input, production renderer
@@ -135,6 +135,78 @@ Release packaging requires exact current-source matrix coverage; publishing also
 requires the rendered job. Frame intervals and bounded allocation benchmarks are
 diagnostic evidence, not a claim of 200 simultaneous families at steady-state FPS.
 
+Managed Hunter Society NPCs now bind family and cooldowns to the stable native
+character profile. Native growth supplies their one hidden ceiling, independently
+of family rarity, and owns training, capacity unlocks and public evaluation.
+First binding adopts valid legacy entity family/cooldown tags and can preserve an
+initial legacy ceiling with native starting rank as its floor. Later presence
+replacement cannot reroll these values. Invalid saved extensions are quarantined.
+Unmanaged hunters retain the earlier entity-tag policy and fail closed if their
+native player-mana capability is absent.
+
+The optional combat hook offers custom abilities before native
+`HunterSkillLibrary.skillsFor`, after canonical-vessel priority. Sans, Lightning
+Spirit Arsenal and Kinetic use native fatigue, action pacing and current targets. Shared
+effects respect native hostility, detection, raid/support protections, loaded
+line of sight, the hunter's own stats and eligibility/family cleanup. Kinetic
+uses confirmed SLR block reactions, bounded transient charge and a target-directed
+release. Only the suppressed native defensive countdown is restored; native AI
+continues to choose the block and release timing.
+No NPC mana pool or donor item is introduced.
+
+E through X are legal human ceilings; NPC God ceilings are rejected. Native rank
+fields retain E..S while growth projects higher earned strength numerically.
+`HumanPotential.permits` allows only players to exceed their human ceiling.
+The legacy starter milestone includes 74 stable Authority skill IDs; the complete expansion reclassifies these under selective eligibility.
+See [NPC_GROWTH_FOUNDATION.md](NPC_GROWTH_FOUNDATION.md) and
+[NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md) for migration, provisional
+costs and the remaining verification/Phase 3 boundaries.
+
+## Verification and promotion
+
+Run the root Python tests, `tools/verify_asset_library.py`, then Java 21:
+
+```text
+python tools/fetch_addon_dependencies.py --full-pack
+cd addon
+./gradlew --no-daemon -PfullPackRuntime=true build runGameTestServer runClientSmoke
+cd ..
+python tools/verify_client_smoke.py
+python tools/verify_asset_library.py --jar addon/build/libs/huntersgates-0.4.0-alpha.1.jar
+```
+
+The development full-pack profile includes hash-pinned WoM 2.0.178 as an extra
+compatibility dependency alongside Epic Fight 21.17.3.1. This does not silently
+add WoM to an existing installed pack. Third-party JARs remain ignored downloads.
+Free standard public GitHub runners execute the same build/GameTests and an
+Xvfb-rendered client. A new published addon must pass both jobs before Test Studio
+can consume a new immutable release pin. Pack activation is a separate tested
+change; the source version may be newer than the active runtime pin.
+
+The stress GameTest measures 1,000 rejected casts with 12 live constructs and a
+five-second safety bound. It tests allocation-budget behavior, not full-combat TPS.
+Client evidence includes capped frame interval samples, mean, p95, p99 and max
+across setup/reconnect; this is diagnostic data, not a steady-state FPS claim.
+Large battles, 100â€“200 simultaneous families, low-end GPUs and human physical-input
+combat remain performance/playtest milestones. No new family is complete merely
+because its catalog entry or generic operator compiles.
+
+## Parallel-work integration
+
+The combined candidate in [NPC growth PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5)
+includes the published platform baseline and the native growth/combat adapter.
+Managed potential now has one native growth owner, with initial entity-tag
+migration. This source integration is separate from active-pack promotion.
+[Appearance/effect PR #6](https://github.com/anjo7778/Hunters-and-Gates/pull/6)
+remains separate, unmerged work; its files and plans are preserved and are not
+claimed as part of this candidate.
+
+For appearance integration, preserve Fx's licensed UVs/animation and the server's
+synchronized aim/charge/beam endpoint. Take a single immutable appearance snapshot
+per cast and synchronize it before enabling tinting. The future shared renderer
+may consume these endpoints, but must not recalculate damage/range. Register any
+new original art and its provenance in the asset gate. Merge the client fixtures
+and their verifier requirements together; neither set of regressions may be lost.
 ## Verification and parallel work
 
 Run the unit suite, full native suite, a separate run without Hunter Society,
@@ -150,6 +222,6 @@ NPC integration and lifecycle contracts. Power-family work owns individual kits,
 models and entity animation; resource-pack work owns reviewed art, glow, particle,
 beam and colour presets. The authored 74 starters/Authorities are preserved.
 Broader fictional move sets, family-specific Transcendent mechanics and fusion
-remain distinct accepted work, as do the later planned Phase 3.1–3.15 careers,
+remain distinct accepted work, as do the later planned Phase 3.1â€“3.15 careers,
 relationships, organizations and services. The original society baseline has its
 own acceptance scope; it does not mark the expanded roadmap complete.

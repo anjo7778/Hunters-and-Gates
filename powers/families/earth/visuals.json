@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "earth",
+  "definition": {
+    "family": "earth",
+    "primary": "#b8874e",
+    "secondary": "#f1d39b",
+    "shape": "rock",
+    "glyph": "dirt_01",
+    "form": "none"
+  }
+}

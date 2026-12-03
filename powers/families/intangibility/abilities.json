@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "family": "intangibility",
+  "abilities": [
+    {
+      "id": "intangibility_1",
+      "family": "intangibility",
+      "name": "Hunter Phase Walk",
+      "summary": "Phase Walk \u2014 Intangibility",
+      "detail": "Uses native hunter mana and cooldowns. phase.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "phase",
+          "duration_ticks": 60
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "intangibility_2",
+      "family": "intangibility",
+      "name": "Hunter Spectral Passage",
+      "summary": "Spectral Passage \u2014 Intangibility",
+      "detail": "Uses native hunter mana and cooldowns. teleport, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "teleport",
+          "range": 10
+        },
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "intangibility_authority",
+      "family": "intangibility",
+      "name": "Hunter Intangibility Authority",
+      "summary": "God-class expression of Intangibility.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "phase",
+          "duration_ticks": 120
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

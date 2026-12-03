@@ -33,7 +33,7 @@ A published addon tag does not itself change the installed pack pin.
 - The approved shared appearance work is the standalone 8K skin/custom-body
   renderer. Its extraction and Epic Fight validation are still pending here.
 
-## 1. First playable power slice — shipped 0.2.0-alpha.2 baseline
+## 1. First playable power slice â€” shipped 0.2.0-alpha.2 baseline
 
 - Native skill registration, mana/cooldown ownership and saved player family.
 - Sans: bones, manual short teleport and one charged blaster.
@@ -58,8 +58,11 @@ playtesting and acceptance of camera/combat feel.
 
 ## All-family platform — retained 0.4 starter-kit baseline
 
-All 74 requested families now have authored development kits: 149 starters and
-74 player-only Authorities, registered through native SLR skills. All 74 kits
+The released 0.4 starter baseline, retained by the published 0.5 society release,
+contains 149 starters and 74 historically named player Authorities for all 74
+families, registered through native SLR skills. The 0.6 development source
+preserves those IDs/names and currently registers 277 techniques; it reclassifies
+58 legacy capstones as Master signatures and retains 16 true Authority candidates. All 74 kits
 are registered and available for explicit selection subject to the implemented
 world availability/ownership policy. Default random weights retain the original
 four-family pool with its restrictions; newly added families with
@@ -69,15 +72,15 @@ pack still follows its lock pin; source definitions are not deployment.
 
 The [complete 74-row implementation table](FAMILY_STATUS.md) records each kit and
 its actual local gameplay/render evidence. The [engine contract](POWER_PLATFORM.md)
-covers all 26 operators, native ownership, progression, safety limits and cleanup.
-The [asset library](../asset-library/) contains 35 licensed records from FxUndertale,
+covers the bounded effect operators, native ownership, progression, safety limits and cleanup.
+The [asset library](../asset-library/) contains 67 licensed records from FxUndertale,
 Kenney, Quaternius and Wings, with source hashes, authors and packaged notices.
 
 | Milestone | Current implementation | Required verification / continuing work |
 |---|---|---|
 | Universal engine | Data-driven kits, reusable movement/control/defense/summon/form operators, source-specific production renderers | Complete native matrix, rendered gallery, safety/performance gates |
 | All family starters | Two or more starters per family; existing Sans/Lightning/Arsenal/Kinetic identities retained | Every player and NPC kit must pass actual native gameplay tests |
-| All Authorities | One real upgraded composition per family; native System + level 100 gate | Every player Authority tested; every NPC Authority denied; further unique moves/balance remain development |
+| Historical capstones and selective Authority | All 74 legacy IDs/names retained; 58 Master signatures and 16 true Authority candidates in development | Preserve earned progression and native legacy gates; new fragment/attunement/trial runtime remains pending |
 | Forms and visual library | Standalone Sans model/animation/audio, 3D blades, licensed textured wing rigs, distinct procedural family effects and native summons | Review actual captures, clipping/readability, sound and crowded-fight polish |
 | Native NPC integration | Stable profile growth/family/mastery, native fatigue/global pacing and utility priorities, protected targets, four-family sustained Society probes | All-family starter/Authority-denial matrix and lifecycle tests must pass again on the merged source |
 | World settings | World-creation/ESC availability, ownership, eligible odds and NPC mastery controls | Exact-source authority, stale-edit, acquisition and save/rejoin evidence |
@@ -90,12 +93,24 @@ work for every family. No family is called visually complete from a catalog row,
 cooldown change or server boot alone. The original 0.3 verification remains in
 [its historical report](VERIFICATION_0_3_0.md).
 
+The suite includes JVM rule tests, native GameTests with and without optional
+Hunter Society, and rendered player/NPC fixtures with save/rejoin. Record the
+actual completed run and source before calling any release verified. Performance
+evidence is a bounded cast-spam check and capped-client frame intervals, not a
+claim that 200 simultaneous families run smoothly.
+
 Power-specific Transcendent mastery is distinct from player-only progression
 beyond the NPC X Hunter-rank ceiling. The six-stage NPC policy is implemented in
 the 0.5 release; further family-specific Transcendent mechanics and fusion
 remain Phase 2.5 work. The historical family-kit report and original society
 baseline report retain their source identities; [Phase 3 verification](PHASE3_VERIFICATION.md)
 records the combined release gates.
+
+The immutable 0.4 starter release and its activation through PR #10 remain
+historical evidence in [VERIFICATION_0_4_0.md](VERIFICATION_0_4_0.md). The current
+manifest/lock pin selects the published 0.5.0-alpha.5 society/tournament release; the 0.6
+development source is not activated by this merge. The 74 historical capstone
+IDs remain preserved legacy abilities, not the eligibility policy below.
 
 ## 2. Combat, appearance and movement baseline — verified development baseline; final acceptance pending
 
@@ -112,7 +127,28 @@ attacks and innates, live defense and interruption, camera/obstacle coverage,
 control/visual review with the private profile, published dependency pins and
 Windows delivery. The active managed release remains 0.5.0-alpha.5.
 
-## 2.5. Power catalogue, mastery and awakening policy — partially implemented
+## 2.5. Complete families, individual mastery and awakening policy — in progress
+
+The [complete-family specification](COMPLETE_FAMILY_EXPANSION.md) and
+[integration contracts](POWER_EXPANSION_CONTRACTS.md) govern this phase. They
+supersede universal Authority eligibility and player-exclusive fragment possession.
+All 74 families receive individual mastery and unique Transcendence; true
+Authority is selective. Preserve all legacy Authority skill IDs and earned
+abilities by reclassifying noneligible skills as signatures. Authority,
+Transcendence, awakening rarity and Hunter rank remain independent.
+
+NPC fragment ownership/discovery/trading and extremely rare Partial Authority
+default enabled; Complete NPC Authority defaults disabled. An explicit Complete
+exception grants neither the unique player System nor an automatic beyond-X rank.
+Fragment compatibility never creates eligibility or bypasses world acquisition,
+mastery, native resources, reservations or uniqueness.
+
+Integrate existing native society/policy and appearance work while preserving
+their tests. Prove persistent family mastery and shared controllers with Sans,
+Fire, Spirit Arsenal, Gravity, Limitless, Ten Shadows, Regeneration, Saiyan and
+Time, then expand the remaining families in waves. Start with 24 independently
+animated blasters under one server controller. No family is complete before its
+full moveset, mechanical Transcendence and actual Minecraft visuals are tested.
 
 This phase extends the existing data-driven [power platform](POWER_PLATFORM.md);
 it does not introduce a second System, mana/cooldown owner, XP economy or custom
@@ -137,6 +173,32 @@ boundaries and the older-world unique-ownership safeguard.
 | 2.5.7 | Bounded autonomous summons, attacks, defense, targeting and player overrides where appropriate |
 | 2.5.8 | Licensed/reused animations and resource-pack effects, family-specific visuals and configurable colors |
 | 2.5.9 | World-creation and in-game settings, persistence, balance and compatibility tests |
+| 2.5.10 | Selective Authority, stable legacy-skill reclassification, family trials and distinct Partial/Complete states |
+| 2.5.11 | Persistent Authority Fragments, anti-duplication, NPC ownership/trading and existing economy hooks |
+| 2.5.12 | Shared large formations, family-specific autonomy and progressive 1â€“64-node native/render/performance tests |
+
+The pre-merge power checkpoint has a complete authored design catalogue,
+independent acquired-family mastery, selective 16-family Authority metadata,
+58 preserved legacy capstones reclassified as Master signatures, 36 registered
+Sans techniques and 13 Fire techniques. It passes 336 native GameTests and a
+2,734-check rendered client run with 370 screenshots, including 64 firing
+skulls, coordinated Absolute Judgment, real defensive interceptions, bone/soul
+mechanics, licensed wolf/stag summons, Fire columns/storms and immediate lease
+cleanup. Progressive formation performance is measured through 64; crowded
+acceptance remains pending. These are verified components; 74-family unique
+Transcendence, fragments, trials, fusions and remaining full movesets are
+incomplete. No family is marked fully expanded. See
+[EXPANSION_STATUS.md](EXPANSION_STATUS.md) and [POWER_DESIGN_CATALOGUE.md](POWER_DESIGN_CATALOGUE.md).
+
+The subsequent Arsenal component checkpoint preserves 277 registered techniques
+and passes 148 JVM tests, 343 native GameTests and 112 repository checks (one
+existing platform skip). Its interrupted client receipt does not verify Arsenal
+rendering or weapon performance; those gates remain pending. The 0.6 integration
+must rerun the combined society/power/visual source. The immediate priority is
+the [parallel handoff readiness gate](POWER_PARALLEL_HANDOFF.md): establish
+family-scoped sources, reviewed shared extension contracts and independently
+discoverable tests, then publish a verified READY checkpoint before the six
+family lanes begin. Preserve the published 0.5 release pin throughout.
 
 ### Power availability and awakening probabilities
 
@@ -1329,8 +1391,8 @@ impossible rail routes.
   traffic, pedestrians, trams and signals; verify rather than duplicate
   the selected engine's functionality.
 - Illustrative service speeds (not tested vehicle guarantees): metro
-  60–100 km/h, regional 100–160, intercity express 160–200, international
-  high-speed 250–300, freight 60–100. Tune to actual track geometry, selected
+  60â€“100 km/h, regional 100â€“160, intercity express 160â€“200, international
+  high-speed 250â€“300, freight 60â€“100. Tune to actual track geometry, selected
   vehicle capabilities, world distances, stopping safety and performance.
 
 ### Other public transportation and passenger services
@@ -1385,7 +1447,7 @@ solo clearance is based on demonstrated capability, not party size alone.
 Preserve native SLR dungeon and access contracts where possible; test the
 integration rather than introduce competing gate owners.
 
-### Civilian life, property and private training facilities — planned
+### Civilian life, property and private training facilities â€” planned
 
 Civilian society must exist independently of Hunter society. Provide apartments,
 houses, hotels, employment, shops, restaurants, supermarkets, schools,
@@ -1558,7 +1620,7 @@ city generation does not automatically place these venues. The owner can
 configure competition frequency. Simulated outcomes and repeatable training
 cannot mint rare items or bypass normal progression.
 
-## 6. Advanced gates, equipment, endgame and System services — planned
+## 6. Advanced gates, equipment, endgame and System services â€” planned
 
 This phase covers world-facing endgame content and the general item economy.
 Individual power-family expansion and related evolution policy remain owned by
@@ -1653,7 +1715,7 @@ or source of unbounded resources. Validate dimension creation, containment,
 terrain templates, ownership, travel, exit on death/disconnect, save/reload
 and cleanup. Preserve existing world saves and normal solo gameplay.
 
-## 7. Smartphones, communications and modern services — planned
+## 7. Smartphones, communications and modern services â€” planned
 
 Add a functional modern smartphone as a public-world interface distinct
 from the private SLR System. Provide contact lists, messages, guild and
@@ -1681,7 +1743,7 @@ not hidden potential or omniscient private data. Vehicle location or recall
 is limited to supported safe behavior, never arbitrary teleportation of
 other owners' vehicles.
 
-## 8. Large-scale simulation, optimization and integration — planned
+## 8. Large-scale simulation, optimization and integration â€” planned
 
 Performance and lifecycle correctness are cross-cutting acceptance
 requirements from the first implementation, not deferred until Phase 8.
@@ -1722,7 +1784,7 @@ existing development lanes and coordinate shared interfaces before changes.
 
 Expand the authored starter kits in the [family table](FAMILY_STATUS.md) while
 retaining native progression and the shared engine. Future families up to the
-100–200 long-term target need distinct kits, verified art and actual Minecraft
+100â€“200 long-term target need distinct kits, verified art and actual Minecraft
 evidence. Existing family rarity must not become a maximum-strength ceiling.
 
 ## Evidence standards
@@ -1731,3 +1793,44 @@ Compilation, rule tests, native GameTests, pack startup and client playtesting a
 different checks. Report each honestly. Never replace missing visual/gameplay
 evidence with a successful server boot. Keep test worlds and third-party binaries
 out of source control, and preserve existing player progress in Studio updates.
+
+## V. Resource packs and visual identity â€” parallel development track
+
+This track runs alongside gameplay and power development, not after the entire
+world is complete. The visuals branch is `development/visuals`. See
+[Visuals workspace and integration contract](../visuals/README.md).
+
+| Stage | Scope | Initial status |
+| --- | --- | --- |
+| V1 | Shared emissive/tintable material and effect profile contract | Data, cast snapshot API and shared renderer; native Sans integration verified |
+| V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + native editor/save protocol verified in rendered client |
+| V3 | Power-specific beams, particles, trails and impact effects | Static/animated galleries and actual Sans beam/charge hookup verified |
+| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; soul echo and native player-eye rendering checks passed (V13) |
+| V5 | Gate visuals by rank and type, readable threat telegraphs | Base/Omega/stabilization galleries and read-only inspection verified; native gate hook pending |
+| V6 | Equipment materials, rarity effects and accessories | Catalog, UV material/emission, weapon sweep and preview automated tests passed; equipped hooks pending |
+| V7 | Modern-world roads, architecture, shops and interiors | Expanded city/interior pack native checks passed; managed delivery and city-provider integration pending |
+| V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), combined native resource and fixture checks passed; actual gate-world mapping pending |
+| V9 | Visual polish and icons for the native SLR/SLS UI | Original atlas, exact-JAR native resolver, packaging and actual equipped-window rendering tests passed; full skill-list navigation/human acceptance pending |
+| V10 | Verified third-party resource overrides | All eight optional packs passed native reload/restoration; Hunter Society mounting/protected resource checks verified; Dungeon Expansion entity atlases deliberately excluded |
+| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Complementary full active regression passed (46656027681); Photon reaches Omega fixture, Iris-off gallery regression and current retest pending; Veil-only surface light verified separately (46655717276); combined shaders + Veil and physical tests pending |
+| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence; indexed optional pack bundle | Local quality preference and indexed nine-pack artifact generation verified; hardware performance and managed delivery pending |
+| V13 | Finish Sans cosmetic channels and owner-specific presentation | Soul/eye build, unit and GameTests passed; Epic Fight Head-joint adapter and rendered retest passed (46590024505); custom HD alignment and front-facing human acceptance pending |
+
+Sans is the reference implementation: classic, crimson/black, void, divine,
+frost and free custom colors. Independent skull material, eye, charge, beam
+core, beam glow, aura, bone material/glow, soul aura and shortcut trail colors.
+Changing colors is cosmetic only: native mana, cooldown, rank, skills, damage,
+awakening, and mechanical warning colors are unchanged. Dark materials use
+contrasting emissive accents, not an assumption that black emits light. No
+grinding or rank prerequisite for cosmetic colors. Preserve the existing
+SLR/SLS status and skill interfaces, and reuse the approved HD skin renderer.
+
+Core visual assets needed by abilities belong in the addon at integration time.
+Optional environment/compatibility packs remain separately installable.
+No third-party models, textures, sounds or binaries may be copied without an
+asset-level license/attribution check. Codex owns combat and animated assets;
+this track owns visual profile data, original effect textures, appearance UI,
+and client presentation. The main gameplay track owns simulation and progression.
+Use pull requests and a shared appearance adapter contract rather than
+concurrent edits to combat files. Compilation or a successful server boot does
+not prove effect rendering, shader compatibility or physical-input playability.

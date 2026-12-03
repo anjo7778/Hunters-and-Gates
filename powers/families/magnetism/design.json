@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "magnetism",
+  "definition": {
+    "transcendence": {
+      "name": "Magnetic Dominion",
+      "mechanics": "Assign a bounded set of eligible equipment/construct polarities and alter their relations. Disarming uses explicit permitted equipment interactions and returns ownership; inert or nonmetal targets ignore magnetic restraint.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Metal Sense",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Polar Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Polarity Mark",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Magnetic Traverse",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rail Burst",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Polarity Reversal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Disarm Eligible Metal",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Polar Lattice",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Magnetic Dominion",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Material eligibility, insulating wards, broken lines and finite polarity slots matter; no arbitrary inventory theft or permanent gear deletion.",
+    "npc_strategy": "Identify actual metal, pin an armed threat, protect allies from incoming metal and avoid wasting casts on ineligible targets.",
+    "optional_artifact": "Polarity Gyre",
+    "id": "magnetism",
+    "name": "Magnetism",
+    "category": "spatial",
+    "registered_ids": [
+      "magnetism_1",
+      "magnetism_2",
+      "magnetism_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "magnetism_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

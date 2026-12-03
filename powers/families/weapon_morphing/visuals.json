@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "weapon_morphing",
+  "definition": {
+    "family": "weapon_morphing",
+    "primary": "#9eb7c9",
+    "secondary": "#f0f4ff",
+    "shape": "metal",
+    "glyph": "slash_01",
+    "form": "none"
+  }
+}

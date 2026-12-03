@@ -11,10 +11,13 @@ import java.util.Set;
 /** World-wide ownership index. All callers mutate on the owning server thread. */
 public final class PowerOwnership {
     public static final int MAX_HOLDERS = 100_000;
-    public static final int MAX_FAMILIES_PER_HOLDER = 16;
+    public static final int MAX_FAMILIES_PER_HOLDER = 256;
+    // Keep the original maximum world-wide claim count while allowing a multi-power archive.
+    public static final int MAX_CLAIMS=MAX_HOLDERS*16;
     private final int capacity;
     private final Map<PowerHolder, Set<String>> holdings = new HashMap<>();
     private final Map<String, Set<PowerHolder>> owners = new HashMap<>();
+    private int claimCount;
 
     public PowerOwnership() { this(MAX_HOLDERS); }
     public PowerOwnership(int capacity) {
@@ -29,11 +32,12 @@ public final class PowerOwnership {
         var existing = holdings.get(holder);
         if (existing != null && existing.contains(family)) return false;
         if ((existing == null && holdings.size() >= capacity)
-                || (existing != null && existing.size() >= MAX_FAMILIES_PER_HOLDER)) {
+                || (existing != null && existing.size() >= MAX_FAMILIES_PER_HOLDER)||claimCount>=MAX_CLAIMS) {
             throw new IllegalStateException("Power ownership capacity reached");
         }
         holdings.computeIfAbsent(holder, ignored -> new HashSet<>()).add(family);
         owners.computeIfAbsent(family, ignored -> new HashSet<>()).add(holder);
+        claimCount++;
         return true;
     }
 
@@ -87,6 +91,7 @@ public final class PowerOwnership {
     private void remove(PowerHolder holder) {
         var old = holdings.remove(holder);
         if (old == null) return;
+        claimCount-=old.size();
         for (String family : old) {
             var values = owners.get(family);
             values.remove(holder);

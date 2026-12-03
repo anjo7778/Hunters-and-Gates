@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "creation",
+  "definition": {
+    "family": "creation",
+    "primary": "#55ddcd",
+    "secondary": "#f8ffbc",
+    "shape": "rune",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

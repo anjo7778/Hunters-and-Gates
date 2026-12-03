@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "darkness",
+  "definition": {
+    "family": "darkness",
+    "primary": "#51286f",
+    "secondary": "#b48bf0",
+    "shape": "void",
+    "glyph": "smoke_07",
+    "form": "none"
+  }
+}

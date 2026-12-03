@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "ki",
+  "definition": {
+    "family": "ki",
+    "primary": "#ffcf38",
+    "secondary": "#fffae3",
+    "shape": "energy",
+    "glyph": "light_01",
+    "form": "none"
+  }
+}

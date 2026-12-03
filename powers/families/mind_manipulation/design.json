@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "mind_manipulation",
+  "definition": {
+    "transcendence": {
+      "name": "Bounded Cognition",
+      "mechanics": "Assign short, explicitly authored distraction/interrupt states to eligible hostiles and a voluntary calming signal to allies. Maintain a bounded attention budget and restore the previous native AI state on expiry.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Mental Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Psychic Boundary",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Conflicting Command",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Memory Echo",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Calming Signal",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Command Reversal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Mental Theatre",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Bounded Cognition",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Resistance, contact, wards and suppression counter control; no permanent personality rewrite, forced player agency or guild/identity ownership changes.",
+    "npc_strategy": "Interrupt a dangerous foe, calm a threatened ally only where permitted, and prefer native hostility rules over arbitrary mind-control targets.",
+    "optional_artifact": "Cognition Knot",
+    "id": "mind_manipulation",
+    "name": "Mind Manipulation",
+    "category": "supernatural",
+    "registered_ids": [
+      "mind_manipulation_1",
+      "mind_manipulation_2",
+      "mind_manipulation_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "mind_manipulation_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

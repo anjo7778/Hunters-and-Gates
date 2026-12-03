@@ -69,6 +69,11 @@ Studio checks its size, SHA-256 and sole NeoForge mod identity/version before
 caching or installation. It performs those identity checks again on cache hits.
 Release assets remain available independently of Actions artifact retention.
 
+The production archive validator permits the explicitly reviewed optional
+client-only SLS icon Mixin configuration, with matching class and metadata.
+It does not permit arbitrary Mixin files, external plugins or donor classes.
+The installed pack continues to use the existing schema-2 JAR delivery.
+
 The addon and its dependencies share one ownership record and update transaction.
 Downloads and validation finish before managed files change. Backups cover every
 managed file changed or removed by the transaction. Rollback is journaled so an

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "family": "beast_summoning",
+  "abilities": [
+    {
+      "id": "beast_summoning_1",
+      "family": "beast_summoning",
+      "name": "Hunter Hunting Pack",
+      "summary": "Hunting Pack \u2014 Beast Summoning",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:wolf",
+          "count": 3,
+          "duration_ticks": 200,
+          "damage": 3
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "beast_summoning_2",
+      "family": "beast_summoning",
+      "name": "Hunter Beast Bond",
+      "summary": "Beast Bond \u2014 Beast Summoning",
+      "detail": "Uses native hunter mana and cooldowns. aura, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.2
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "beast_summoning_authority",
+      "family": "beast_summoning",
+      "name": "Hunter Beast Summoning Authority",
+      "summary": "God-class expression of Beast Summoning.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:wolf",
+          "count": 3,
+          "duration_ticks": 400,
+          "damage": 6
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

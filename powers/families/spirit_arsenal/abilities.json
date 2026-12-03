@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "family": "spirit_arsenal",
+  "abilities": [
+    {
+      "id": "spirit_arsenal",
+      "family": "spirit_arsenal",
+      "name": "Hunter Spirit Arsenal",
+      "summary": "Summon three blades that launch in a coordinated sequence.",
+      "detail": "Summon three blades that launch in a coordinated sequence. Uses native SLR mana, cooldowns, skill slots and target protection.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "operators": [
+        {
+          "type": "formation",
+          "count": 3,
+          "damage": 6,
+          "speed": 1.25,
+          "charge_ticks": 16,
+          "interval_ticks": 7,
+          "visual": "spirit_blade",
+          "lifetime": 70
+        }
+      ],
+      "npc_mastery": "intermediate"
+    },
+    {
+      "id": "arsenal_guard",
+      "family": "spirit_arsenal",
+      "name": "Hunter Arsenal Guard",
+      "summary": "A defensive spirit-weapon formation.",
+      "detail": "A temporary ward reflects a bounded portion of a real incoming hit.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 240,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 160,
+          "reflection": 0.25,
+          "mode": "weapon_form"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "spirit_arsenal_authority",
+      "family": "spirit_arsenal",
+      "name": "Hunter Spirit Arsenal Authority",
+      "summary": "God-class expression of Spirit Arsenal.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 10,
+          "duration_ticks": 320,
+          "reflection": 0.25,
+          "mode": "weapon_form"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "arsenal_blade_guard",
+      "family": "spirit_arsenal",
+      "name": "Hunter Blade Guard",
+      "summary": "Blade Guard \u2014 Spirit Arsenal",
+      "detail": "Four conserved projected blades orbit as finite guards. A real hostile trajectory or supported melee blow consumes one blade; projections never become inventory items.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "guard",
+          "node_count": 4,
+          "formation": "orbit",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 0,
+          "charge_ticks": 10,
+          "duration_ticks": 100,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 6
+        }
+      ]
+    },
+    {
+      "id": "arsenal_recall",
+      "family": "spirit_arsenal",
+      "name": "Hunter Arsenal Recall",
+      "summary": "Arsenal Recall \u2014 Spirit Arsenal",
+      "detail": "Recall the remaining in-flight, pinned or ready blades from existing owned formations. A recalled blade leaves its previous role, releases its own binding and returns to guard duty. Nothing is conjured or refunded; no eligible allocation means no payment.",
+      "color": "AQUA",
+      "cost": "NOMINAL",
+      "cooldown_ticks": 80,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "arsenal_recall"
+        }
+      ]
+    },
+    {
+      "id": "arsenal_guided_volley",
+      "family": "spirit_arsenal",
+      "name": "Hunter Guided Volley",
+      "summary": "Guided Volley \u2014 Spirit Arsenal",
+      "detail": "Eight distinct blades travel along server-clipped trajectories toward eligible visible threats. Cover and a shared per-victim exposure budget prevent overlapping projections multiplying damage.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "volley",
+          "node_count": 8,
+          "formation": "wedge",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 6,
+          "charge_ticks": 14,
+          "duration_ticks": 100,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "arsenal_pinning_lances",
+      "family": "spirit_arsenal",
+      "name": "Hunter Pinning Lances",
+      "summary": "Pinning Lances \u2014 Spirit Arsenal",
+      "detail": "Four finite lances must actually hit before creating brief native binding leases. Pins occupy their blades; recall, expiry, suppression and owner cleanup release the binding.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "pinning",
+          "node_count": 4,
+          "formation": "crossfire",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 4,
+          "charge_ticks": 14,
+          "duration_ticks": 140,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "arsenal_blade_step",
+      "family": "spirit_arsenal",
+      "name": "Hunter Blade Step",
+      "summary": "Blade Step \u2014 Spirit Arsenal",
+      "detail": "Advance through a short collision-safe dash and release a close blade impact only at its actual endpoint. The impact shares the original native payment and disappears if the dash is canceled.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "duration_ticks": 7,
+          "speed": 1.1
+        },
+        {
+          "type": "area_attack",
+          "radius": 2.5,
+          "damage": 4,
+          "knockback": 0.4,
+          "target_limit": 4
+        }
+      ]
+    },
+    {
+      "id": "arsenal_parrying_constellation",
+      "family": "spirit_arsenal",
+      "name": "Hunter Parrying Constellation",
+      "summary": "Parrying Constellation \u2014 Spirit Arsenal",
+      "detail": "Eight defensive blades prepare a finite constellation. A successful real interception consumes a guard and assigns a different remaining blade to counter its actual attacker. There is no counter without a threat.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 260,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "parry",
+          "node_count": 8,
+          "formation": "orbit",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 6,
+          "charge_ticks": 10,
+          "duration_ticks": 120,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 7
+        }
+      ]
+    },
+    {
+      "id": "arsenal_escort_blades",
+      "family": "spirit_arsenal",
+      "name": "Hunter Escort Blades",
+      "summary": "Escort Blades \u2014 Spirit Arsenal",
+      "detail": "Assign a finite projected guard to the most wounded visible native ally within six blocks. Losing range or native friendship returns protection to the caster; ordinary class support retains its native decision priority.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 260,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "escort",
+          "node_count": 8,
+          "formation": "dome",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 0,
+          "charge_ticks": 12,
+          "duration_ticks": 160,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 7
+        }
+      ]
+    },
+    {
+      "id": "arsenal_thousandfold_phalanx",
+      "family": "spirit_arsenal",
+      "name": "Hunter Thousandfold Phalanx",
+      "summary": "Thousandfold Phalanx \u2014 Spirit Arsenal",
+      "detail": "Thirty-two separately positioned licensed weapons launch as a manually activated phalanx. One server entity handles their trajectories, clips, damage budget and cleanup; the name does not imply a thousand ticking entities.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "volley",
+          "node_count": 32,
+          "formation": "wall",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 9,
+          "charge_ticks": 24,
+          "duration_ticks": 160,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "arsenal_citadel",
+      "family": "spirit_arsenal",
+      "name": "Hunter Arsenal Citadel",
+      "summary": "Arsenal Citadel \u2014 Spirit Arsenal",
+      "detail": "A visible dome of thirty-two finite guards intercepts supported incoming trajectories and attacks. Overwhelming pressure depletes the allocation, and walls still block projected interception.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 420,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "citadel",
+          "node_count": 32,
+          "formation": "dome",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 0,
+          "charge_ticks": 20,
+          "duration_ticks": 180,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 10
+        }
+      ]
+    },
+    {
+      "id": "arsenal_infinite_blade_dominion",
+      "family": "spirit_arsenal",
+      "name": "Hunter Infinite Blade Dominion",
+      "summary": "Infinite Blade Dominion \u2014 Spirit Arsenal",
+      "detail": "Conserve a configurable finite allocation between defensive reserves, coordinated flights and returning weapons. Useful new volleys and interceptions spend existing native energy and respect reserves. Recall is a manual ceasefire; spent guards are never regenerated for free.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "dominion",
+          "node_count": 16,
+          "formation": "orbit",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 7,
+          "charge_ticks": 16,
+          "duration_ticks": 400,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 7
+        }
+      ]
+    },
+    {
+      "id": "arsenal_skyfall",
+      "family": "spirit_arsenal",
+      "name": "Hunter Skyfall Arsenal",
+      "summary": "Skyfall Arsenal \u2014 Spirit Arsenal",
+      "detail": "Manually arrange sixty-four projected weapons overhead and release a coordinated rain of real clipped trajectories. It shares exposure, geometry and lifecycle budgets, remains separate from the smaller persistent dominion, and cannot become loot or mine terrain.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 700,
+      "tier": "signature",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "formation",
+          "behavior": "armament",
+          "mode": "volley",
+          "node_count": 64,
+          "formation": "rain",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 9,
+          "charge_ticks": 30,
+          "duration_ticks": 160,
+          "range": 24,
+          "speed": 1.2,
+          "capacity": 8
+        }
+      ]
+    }
+  ]
+}

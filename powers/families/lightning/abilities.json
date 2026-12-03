@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "family": "lightning",
+  "abilities": [
+    {
+      "id": "lightning_mantle",
+      "family": "lightning",
+      "name": "Lightning Mantle",
+      "summary": "Reinforce movement and weapon damage for eight seconds.",
+      "detail": "Reinforce movement and weapon damage for eight seconds. Uses native SLR mana, cooldowns, skill slots and target protection.",
+      "color": "YELLOW",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 320,
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "movement_speed": 0.15,
+          "attack_damage": 0.2,
+          "visual": "lightning_aura"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "arc_lightning",
+      "family": "lightning",
+      "name": "Hunter Arc Lightning",
+      "summary": "Strike an aimed enemy and chain to two nearby targets.",
+      "detail": "Strike an aimed enemy and chain to two nearby targets. Uses native SLR mana, cooldowns, skill slots and target protection.",
+      "color": "YELLOW",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "operators": [
+        {
+          "type": "chain",
+          "range": 18,
+          "jumps": 3,
+          "jump_range": 4,
+          "falloff": 0.2,
+          "damage": 5,
+          "visual": "lightning_arc"
+        }
+      ],
+      "npc_mastery": "intermediate"
+    },
+    {
+      "id": "lightning_authority",
+      "family": "lightning",
+      "name": "Hunter Lightning Authority",
+      "summary": "God-class expression of Lightning.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "movement_speed": 0.15,
+          "attack_damage": 0.2,
+          "visual": "lightning_aura"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

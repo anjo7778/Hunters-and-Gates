@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "time",
+  "definition": {
+    "family": "time",
+    "primary": "#48c8b8",
+    "secondary": "#e5ffde",
+    "shape": "rune",
+    "glyph": "circle_03",
+    "form": "none"
+  }
+}

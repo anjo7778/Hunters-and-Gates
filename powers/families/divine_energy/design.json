@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "family": "divine_energy",
+  "definition": {
+    "transcendence": {
+      "name": "Providence Covenant",
+      "mechanics": "Choose a finite covenant protecting eligible allies against one observed threat category. A boon on one ally consumes covenant allocation and opens a different weakness; righteous damage is selective rather than a universal multiplier.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Sanctified Presence",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Divine Ward",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Benediction",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Consecrated Ground",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Grace Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Judicious Reprisal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sanctuary of Dawn",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Providence Covenant",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Broken line of protection, incompatible covenants, suppression and native reserves limit support; no automatic resurrection or free rank advancement.",
+    "npc_strategy": "Guard a threatened teammate, focus an undead/hostile threat when useful, and preserve an emergency support allocation.",
+    "optional_artifact": "Providence Seal",
+    "id": "divine_energy",
+    "name": "Divine Energy",
+    "category": "energy",
+    "registered_ids": [
+      "divine_energy_1",
+      "divine_energy_2",
+      "divine_energy_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Divine",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Honor a covenant's protection and restriction across a meaningful raid or rescue trial.",
+      "complete": "Enforce one authored covenant on eligible participants without granting System ownership or automatic rank.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

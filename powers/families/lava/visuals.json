@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "lava",
+  "definition": {
+    "family": "lava",
+    "primary": "#e33e12",
+    "secondary": "#ffa62f",
+    "shape": "flame",
+    "glyph": "flame_01",
+    "form": "none"
+  }
+}

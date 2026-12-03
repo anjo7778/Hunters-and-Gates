@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "titan",
+  "definition": {
+    "transcendence": {
+      "name": "Worldbearing Titan",
+      "mechanics": "Brace a bounded giant frame to distribute a real impact across a protected sector. Moving releases the brace; a focused heavy action creates a recovery window instead of scaling every stat without limit.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Stable Giant Frame",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Titan Brace",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sweeping Blow",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Heavy Lift",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ground Shock",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Anchored Reprisal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Worldbearing Guard",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Worldbearing Titan",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Size has an explicit ceiling, cramped terrain matters, movement/brace compete, and suppression ends the form safely without terrain destruction.",
+    "npc_strategy": "Take a frontline position with room to turn, shield a useful sector, and leave narrow roads clear for its squad.",
+    "optional_artifact": "Titan's Brace",
+    "id": "titan",
+    "name": "Titan",
+    "category": "transformations",
+    "registered_ids": [
+      "titan_1",
+      "titan_2",
+      "titan_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "titan_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

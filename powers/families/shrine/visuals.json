@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "shrine",
+  "definition": {
+    "family": "shrine",
+    "primary": "#b8272c",
+    "secondary": "#ffe0b4",
+    "shape": "slash",
+    "glyph": "slash_01",
+    "form": "none"
+  }
+}

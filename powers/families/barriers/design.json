@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "barriers",
+  "definition": {
+    "transcendence": {
+      "name": "Living Aegis",
+      "mechanics": "Distribute a finite protection budget across independently damaged panels. Reconfigure a cracked panel into a safe passage or interposition; moving protection exposes another sector rather than duplicating its full capacity.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Stress Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Passage",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Directional Panel",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ally Interposition",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Segmented Wall",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Stress Release",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Layered Citadel",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Evacuation Dome",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Aegis",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Visible stress, panel gaps, native energy, suppression and sustained multi-angle attacks counter defense; no permanent invulnerability or world-block grief.",
+    "npc_strategy": "Cover the real incoming lane, leave ally escape paths, and retire unnecessary panels before extending the dome.",
+    "optional_artifact": "Aegis Keystone",
+    "id": "barriers",
+    "name": "Barriers",
+    "category": "support",
+    "registered_ids": [
+      "barriers_1",
+      "barriers_2",
+      "barriers_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "barriers_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

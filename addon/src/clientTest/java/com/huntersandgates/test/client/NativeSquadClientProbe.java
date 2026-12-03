@@ -54,6 +54,7 @@ public final class NativeSquadClientProbe {
     private static boolean healObserved, castObserved, defeatObserved;
     private record NativeAction(String skill,int profileFatigue,int entityFatigue,long uses,long decided,long ready){}
     private static NativeAction healAction,customAction;
+    private static int customFatigueBefore=-1;
     private static volatile Map<String, Object> evidence = Map.of();
 
     private NativeSquadClientProbe() {}
@@ -65,7 +66,27 @@ public final class NativeSquadClientProbe {
         var action=new NativeAction(skill,healerProfile.combatFatigue,tag.getInt(HunterCombatAIManager.TAG_FATIGUE),
                 healerProfile.combatSkillsUsed,tag.getLong(HunterCombatAIManager.TAG_LAST_DECISION),tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY));
         if(healAction==null&&skill.equals("Heal Beam")&&action.uses()==initialSkills+1)healAction=action;
-        if(customAction==null&&skill.equals("huntersgates:gaster_blaster")&&action.uses()==initialSkills+2)customAction=action;
+    }
+
+    /** Observe the exact custom commit. A later native return can follow fatigue regeneration,
+     * whose entity pool is intentionally checkpointed to the profile only every 100 ticks. */
+    public static void customCastEntered(HunterEntity hunter,PowerCatalog.Ability ability){
+        if(hunter==healer&&ability.id().equals("gaster_blaster")&&customAction==null)
+            customFatigueBefore=hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
+    }
+    public static void customCastReturned(HunterEntity hunter,PowerCatalog.Ability ability,boolean success){
+        if(hunter!=healer||!success||!ability.id().equals("gaster_blaster")||customAction!=null)return;
+        var data=HunterSocietySavedData.get(hunter.getServer().overworld());
+        var registered=HunterPresenceManager.profileFor(data,hunter);
+        require(registered==healerProfile,"Custom action committed to a different native character record");
+        var tag=hunter.getPersistentData();
+        customAction=new NativeAction(tag.getString(HunterCombatAIManager.TAG_LAST_SKILL),registered.combatFatigue,
+                tag.getInt(HunterCombatAIManager.TAG_FATIGUE),registered.combatSkillsUsed,
+                tag.getLong(HunterCombatAIManager.TAG_LAST_DECISION),tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY));
+        require(customAction.skill().equals("huntersgates:gaster_blaster")&&customAction.uses()==initialSkills+2
+                        &&customFatigueBefore>=0&&customAction.entityFatigue()>customFatigueBefore
+                        &&customAction.profileFatigue()==customAction.entityFatigue(),
+                "Custom action did not atomically spend the existing native resource: before="+customFatigueBefore+", after="+customAction);
     }
 
     /** Every skill hold and fixture constraint is installed before combat begins. */
@@ -198,13 +219,15 @@ public final class NativeSquadClientProbe {
         require(customAction.profileFatigue() > initialFatigue
                         && customAction.profileFatigue() == customAction.entityFatigue()
                         && state.globalReadyAt() > castAt,
-                "The custom turn did not pay through the existing native fatigue and pacing state");
+                "The custom turn did not pay through the existing native fatigue and pacing state: "+customAction+", cast="+castAt+", ready="+state.globalReadyAt());
         beamId = constructs.getFirst().getUUID();
         castObserved = true;
         var record = new LinkedHashMap<>(evidence);
         record.put("construct_uuid", beamId.toString());
         record.put("cast_game_tick", castAt);
         record.put("native_fatigue_after_custom", customAction.profileFatigue());
+        record.put("native_fatigue_before_custom_commit",customFatigueBefore);
+        record.put("custom_resource_commit_observed",true);
         record.put("native_skill_uses_after_custom", healerProfile.combatSkillsUsed - initialSkills);
         record.put("ability_ready_at", readyAt);
         record.put("custom_global_ready_at", state.globalReadyAt());

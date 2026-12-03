@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "devil",
+  "definition": {
+    "transcendence": {
+      "name": "Sovereign Devil",
+      "mechanics": "Select an authored infernal stance with a real risk/recovery rule. Build a temporary reserve through legitimate combat commitments and spend it on a controlled burst; stance changes end incompatible benefits.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Infernal Focus",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Devil Guard",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Infernal Lance",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Devil Rush",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Dread Ring",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reprisal Trigger",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sin Burst",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sovereign Devil",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Recovery exposure, suppression, finite reserves and native resource costs remain counters; no farming self-damage for permanent power.",
+    "npc_strategy": "Use a sustainable stance, counter a committed hostile attack, and stop escalating when the squad needs defense.",
+    "optional_artifact": "Infernal Sigil",
+    "id": "devil",
+    "name": "Devil",
+    "category": "transformations",
+    "registered_ids": [
+      "devil_1",
+      "devil_2",
+      "devil_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "devil_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Retain the licensed Wings textures/rig and native actor skeleton. Assess a high-quality authored/permission-verified species model where a full creature form is intended; existing wing/aura starter evidence does not verify that future model."
+  }
+}

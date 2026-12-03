@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "family": "healing",
+  "abilities": [
+    {
+      "id": "healing_1",
+      "family": "healing",
+      "name": "Hunter Restoring Touch",
+      "summary": "Restoring Touch \u2014 Healing",
+      "detail": "Uses native hunter mana and cooldowns. heal.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "healing_2",
+      "family": "healing",
+      "name": "Hunter Sanctuary",
+      "summary": "Sanctuary \u2014 Healing",
+      "detail": "Uses native hunter mana and cooldowns. aura.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2,
+          "cleanse": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "healing_authority",
+      "family": "healing",
+      "name": "Hunter Healing Authority",
+      "summary": "God-class expression of Healing.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

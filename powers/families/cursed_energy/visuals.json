@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "cursed_energy",
+  "definition": {
+    "family": "cursed_energy",
+    "primary": "#d552a2",
+    "secondary": "#65c9dd",
+    "shape": "storm",
+    "glyph": "spark_01",
+    "form": "none"
+  }
+}

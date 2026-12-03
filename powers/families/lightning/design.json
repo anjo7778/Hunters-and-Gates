@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "family": "lightning",
+  "definition": {
+    "transcendence": {
+      "name": "Living Lightning",
+      "mechanics": "Traverse only a bounded owned conductor network and re-route the next arc through eligible marks. Grounding sacrifices a network branch to intercept a projectile; losing a branch removes its travel route.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Conductive Mark",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Flash Step",
+        "mastery": "intermediate",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Grounding Rod",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Thunder Spear",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Arc Network",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Return Stroke",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Storm Sense",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Coordinated Thunderstorm",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Faraday Shelter",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Lightning",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Insulating cover, unloaded gaps and grounded wards break routes; no actual weather strike or terrain fire is required; traversal keeps native collision checks.",
+    "npc_strategy": "Chain through exposed threats, ground a lane to protect allies, and reserve charge routes for an actual escape rather than blinking into melee as a backliner.",
+    "optional_artifact": "Thunderheart",
+    "id": "lightning",
+    "name": "Lightning",
+    "category": "elemental",
+    "registered_ids": [
+      "lightning_mantle",
+      "arc_lightning",
+      "lightning_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [
+      "storm_plasma"
+    ],
+    "authority": {
+      "legacy_id": "lightning_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

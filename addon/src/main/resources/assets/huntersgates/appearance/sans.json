@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "power": "huntersgates:sans",
+  "default_preset": "classic",
+  "fields": {
+    "skull": "Blaster material",
+    "eye": "Eye glow",
+    "charge": "Mouth charge",
+    "beam_core": "Beam core",
+    "beam_glow": "Beam outer glow",
+    "aura": "Outer aura",
+    "bone": "Bone material",
+    "bone_glow": "Bone glow",
+    "soul": "Soul aura",
+    "shortcut": "Shortcut trail"
+  },
+  "semantic_colors": {
+    "blue_bone": "#32ADFF",
+    "blue_soul_marker": "#32ADFF"
+  },
+  "textures": {
+    "charge": "huntersgates:textures/appearance/sans/charge.png",
+    "eye_flare": "huntersgates:textures/appearance/sans/eye_flare.png",
+    "beam_profile": "huntersgates:textures/appearance/sans/beam_profile.png",
+    "aura": "huntersgates:textures/appearance/sans/aura.png",
+    "trail": "huntersgates:textures/appearance/sans/trail.png",
+    "soul": "huntersgates:textures/appearance/sans/soul.png",
+    "spark": "huntersgates:textures/appearance/sans/spark.png",
+    "impact_ring": "huntersgates:textures/appearance/sans/impact_ring.png"
+  },
+  "presets": {
+    "classic": {
+      "label": "Classic",
+      "intensity": 0.85,
+      "palette": {
+        "skull": "#E4E6EF",
+        "eye": "#55E4FF",
+        "charge": "#ACF6FF",
+        "beam_core": "#FFFFFF",
+        "beam_glow": "#5DDFFF",
+        "aura": "#253A59",
+        "bone": "#E8EBF4",
+        "bone_glow": "#E7F5FF",
+        "soul": "#5FC4FF",
+        "shortcut": "#A9E9FF"
+      }
+    },
+    "crimson": {
+      "label": "Crimson / Black",
+      "intensity": 0.9,
+      "palette": {
+        "skull": "#27212B",
+        "eye": "#FF303D",
+        "charge": "#FF4555",
+        "beam_core": "#FFE3E5",
+        "beam_glow": "#FF152E",
+        "aura": "#10070C",
+        "bone": "#35252D",
+        "bone_glow": "#FF354A",
+        "soul": "#FD284D",
+        "shortcut": "#BC1636"
+      }
+    },
+    "void": {
+      "label": "Void",
+      "intensity": 0.85,
+      "palette": {
+        "skull": "#292032",
+        "eye": "#B988FF",
+        "charge": "#D6B8FF",
+        "beam_core": "#F3DCFF",
+        "beam_glow": "#9F4FFF",
+        "aura": "#100919",
+        "bone": "#36284B",
+        "bone_glow": "#BA7AFF",
+        "soul": "#AF69FF",
+        "shortcut": "#8147CC"
+      }
+    },
+    "divine": {
+      "label": "Divine",
+      "intensity": 0.8,
+      "palette": {
+        "skull": "#F6EAD5",
+        "eye": "#FFD76C",
+        "charge": "#FFE9A4",
+        "beam_core": "#FFFCED",
+        "beam_glow": "#FFCB4A",
+        "aura": "#594324",
+        "bone": "#FFF0D5",
+        "bone_glow": "#FFD875",
+        "soul": "#FFD75B",
+        "shortcut": "#FFE6A0"
+      }
+    },
+    "frost": {
+      "label": "Frost",
+      "intensity": 0.8,
+      "palette": {
+        "skull": "#B4D7E8",
+        "eye": "#A5F2FF",
+        "charge": "#D6F8FF",
+        "beam_core": "#F8FEFF",
+        "beam_glow": "#75BFFF",
+        "aura": "#1A3553",
+        "bone": "#D5E9F5",
+        "bone_glow": "#ACEAFF",
+        "soul": "#8ACBFF",
+        "shortcut": "#C6F5FF"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "regeneration",
+  "definition": {
+    "family": "regeneration",
+    "primary": "#e97d93",
+    "secondary": "#ffe7de",
+    "shape": "leaf",
+    "glyph": "light_01",
+    "form": "none"
+  }
+}

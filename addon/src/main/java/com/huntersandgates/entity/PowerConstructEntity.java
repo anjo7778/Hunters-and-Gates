@@ -1,8 +1,13 @@
 package com.huntersandgates.entity;
 
+import com.huntersandgates.appearance.AppearanceProfiles;
+import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.families.sans.SansBlasterProfiles;
+import com.huntersandgates.families.sans.SansBlasterPlacement;
+import com.huntersandgates.power.NativeCastCommits;
 import java.util.Comparator;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -25,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Short-lived server-authoritative magical constructs with standalone visual assets.
  */
-public final class PowerConstructEntity extends Entity implements software.bernie.geckolib.animatable.GeoEntity {
+public final class PowerConstructEntity extends Entity implements software.bernie.geckolib.animatable.GeoEntity,com.huntersandgates.platform.extensions.BoundedFamilyConstruct {
     public static final int BONE = 0;
     public static final int SWORD = 1;
     public static final int BLASTER = 2;
@@ -38,7 +43,17 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> BEAM_LENGTH = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> CHARGE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> PROFILE=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> PROFILE_ADMITTED=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> AIM_X=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Y=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Z=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> MUZZLE_X=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),MUZZLE_Y=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),MUZZLE_Z=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT);
+    // Immutable appearance snapshot, sent as ordinary tracked entity data once.
+    private static final EntityDataAccessor<String> SANS_VISUAL = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.STRING);
+    // Client-only presentation association. Never used for damage or ownership checks.
+    private static final EntityDataAccessor<java.util.Optional<UUID>> VISUAL_OWNER = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Integer> EYE_LIFE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
+    private String cachedVisualEncoding = "";
+    private SansAppearance cachedVisual = SansAppearance.CLASSIC;
     private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache animations=software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private UUID ownerId;
     private UUID castSession;
@@ -53,6 +68,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private double beamRange=24,projectileSpeed=1.25;
     private com.huntersandgates.platform.PowerCatalog.Step specification;
     private com.huntersandgates.platform.PowerEngine.StepLease lease;
+    private SansBlasterProfiles.Quote blasters;private UUID blasterTarget;private boolean profiled;
+    private SansBlasterPlacement.Director placementDirector;private SansBlasterPlacement.Placement placedBlaster;
+    private double presentationWidth=-1;
     private int formationCount=3,pierce=1;
     private String formationMode="";
     private final java.util.Set<UUID> struck=new java.util.HashSet<>();
@@ -89,6 +107,13 @@ public final class PowerConstructEntity extends Entity implements software.berni
         entity.castSession = PowerCombat.castSession(owner);
         PowerCombat.trackConstruct(owner,entity);
         entity.entityData.set(KIND, kind);
+        if(PowerFamily.SANS.equals(family)&&kind!=SWORD) {
+            entity.entityData.set(SANS_VISUAL,AppearanceProfiles.snapshotForCast(owner).encode());
+            if(owner instanceof ServerPlayer){
+                entity.entityData.set(VISUAL_OWNER,java.util.Optional.of(owner.getUUID()));
+                entity.refreshEyeLifetime();
+            }
+        }
         entity.damage = damage;
         entity.slot = slot;
         entity.aim = aim.normalize();
@@ -117,8 +142,41 @@ public final class PowerConstructEntity extends Entity implements software.berni
         lifetime=spec.integer("lifetime",70);chargeTicks=spec.integer("charge_ticks",kind()==SWORD?16:24);
         durationTicks=spec.integer("duration_ticks",7);intervalTicks=spec.integer("interval_ticks",7);
         beamRange=spec.number("range",24);projectileSpeed=spec.number("speed",kind()==BONE?1.1:1.25);
+        if(kind()==BLASTER&&familyId.equals("sans")&&lease!=null&&owner instanceof LivingEntity actor){
+            blasters=lease.blasters();profiled=blasters.modified();
+            if(profiled){
+                if(slot>=blasters.size()||!blasters.eligible(actor)){discard();return this;}
+                chargeTicks=blasters.chargeTicks(slot,chargeTicks);beamRange=blasters.range(actor,slot);
+                lifetime=Math.max(lifetime,chargeTicks+durationTicks+1);damage*=blasters.damageMultiplier(slot);
+                entityData.set(PROFILE,blasters.profile(slot).ordinal());entityData.set(PROFILE_ADMITTED,false);
+                var target=SansBlasterProfiles.aimed(actor,beamRange);if(target!=null)blasterTarget=target.getUUID();
+                if(blasters.placement().mode()!=SansBlasterPlacement.Mode.PERSONAL){
+                    if(lease.nativeCastIdentity()==null){discard();return this;}
+                    placementDirector=SansBlasterPlacement.forQuote(blasters,lease.nativeCastIdentity());
+                    placedBlaster=placementDirector.place(actor,target,slot,blasters.size(),position(),beamRange,beamRange,blasters.width(slot),chargeTicks);
+                    if(placedBlaster==null){discard();return this;}
+                    // Keep the admitted entity beside its owner for tracking and
+                    // allocation. Its synchronized muzzle is the actual ray origin.
+                    Vec3 offset=placedBlaster.origin().subtract(position());
+                    entityData.set(MUZZLE_X,(float)offset.x);entityData.set(MUZZLE_Y,(float)offset.y);entityData.set(MUZZLE_Z,(float)offset.z);
+                    placedBlaster=new SansBlasterPlacement.Placement(muzzlePosition(),placedBlaster.aimPoint(),placedBlaster.mode());
+                    aim=placedBlaster.aimPoint().subtract(muzzlePosition()).normalize();
+                    entityData.set(AIM_X,(float)aim.x);entityData.set(AIM_Y,(float)aim.y);entityData.set(AIM_Z,(float)aim.z);face(aim);
+                }
+                double radius=.35*Math.max(1,blasters.width(slot));
+                if(!PowerCombat.isLoadedAndUnobstructed((ServerLevel)level(),actor,new AABB(muzzlePosition().subtract(radius,radius,radius),muzzlePosition().add(radius,radius,radius)))
+                        ||!NativeCastCommits.stageProfile(actor,lease,this,()->entityData.set(PROFILE_ADMITTED,true))){discard();return this;}
+            }
+        }
         entityData.set(CHARGE,chargeTicks);
+        refreshEyeLifetime();
         if(kind()==BONE||kind()==SPELL)setDeltaMovement(aim.scale(projectileSpeed));return this;
+    }
+
+    private void refreshEyeLifetime(){
+        if(visualOwner().isEmpty())return;
+        long active=kind()==BLASTER?Math.min((long)lifetime+1,(long)chargeTicks+durationTicks):Math.min((long)lifetime+1,12L);
+        entityData.set(EYE_LIFE,(int)Math.max(0,Math.min(200L,active)));
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -126,7 +184,12 @@ public final class PowerConstructEntity extends Entity implements software.berni
         builder.define(FLYING, false);
         builder.define(AGE,0);builder.define(BEAM_LENGTH,0f);
         builder.define(CHARGE,24);
+        builder.define(PROFILE,0);builder.define(PROFILE_ADMITTED,true);
+        builder.define(SANS_VISUAL,SansAppearance.CLASSIC.encode());
+        builder.define(VISUAL_OWNER,java.util.Optional.empty());
+        builder.define(EYE_LIFE,0);
         builder.define(AIM_X,0f);builder.define(AIM_Y,0f);builder.define(AIM_Z,1f);
+        builder.define(MUZZLE_X,0f);builder.define(MUZZLE_Y,0f);builder.define(MUZZLE_Z,0f);
         builder.define(FAMILY,"sans");
         builder.define(SOURCE,"");
         builder.define(MODE,"");
@@ -139,27 +202,71 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public String mode(){return entityData.get(MODE);}
     public boolean beam(){return kind()==BLASTER||kind()==SPELL_BEAM;}
     public int chargeTicks(){return entityData.get(CHARGE);}
+    public boolean renderAdmitted(){return entityData.get(PROFILE_ADMITTED)&&!isRemoved();}
+    public SansBlasterProfiles.Profile blasterProfile(){return SansBlasterProfiles.Profile.values()[Math.max(0,Math.min(3,entityData.get(PROFILE)))];}
+    public double blasterWidth(){return presentationWidth>0?presentationWidth:blasterProfile().width;}
+    public void presentBlasterProfile(int ordinal){if(!level().isClientSide)throw new IllegalStateException("Presentation-only profile");entityData.set(PROFILE,Math.max(0,Math.min(3,ordinal)));presentationWidth=-1;}
+    public void presentBlasterProfile(int ordinal,double actualWidth){
+        presentBlasterProfile(ordinal);
+        if(!Double.isFinite(actualWidth)||actualWidth<=0||actualWidth>1.5)throw new IllegalArgumentException("Unbounded presentation width");
+        presentationWidth=actualWidth;
+    }
     public boolean ownedBy(LivingEntity player) { return player.getUUID().equals(ownerId); }
     public String abilityId() { return abilityId; }
     public int visualAge(){return entityData.get(AGE);}
+    /** Client-only presentation instance; it is never spawned, ticked, saved or used for collision. */
+    public void presentFormationNode(String family,String source,Vec3 origin,Vec3 direction,float length,int localAge,int charge,
+                                     SansAppearance appearance,java.util.Optional<UUID> owner){
+        if(!level().isClientSide)throw new IllegalStateException("Formation presentation cannot alter a server construct");
+        entityData.set(KIND,BLASTER);entityData.set(FAMILY,family);entityData.set(SOURCE,source);
+        entityData.set(AGE,localAge);entityData.set(CHARGE,charge);entityData.set(BEAM_LENGTH,length);
+        entityData.set(AIM_X,(float)direction.x);entityData.set(AIM_Y,(float)direction.y);entityData.set(AIM_Z,(float)direction.z);
+        entityData.set(SANS_VISUAL,appearance.encode());entityData.set(VISUAL_OWNER,owner);entityData.set(EYE_LIFE,Math.min(200,charge+30));
+        tickCount=localAge;setPos(origin);xo=origin.x;yo=origin.y;zo=origin.z;
+        face(direction);yRotO=getYRot();xRotO=getXRot();
+    }
+    public void presentBoneFieldNode(String family,String source,Vec3 origin,int age,int charge,SansAppearance appearance){
+        presentFormationNode(family,source,origin,new Vec3(0,0,1),0,age,charge,appearance,java.util.Optional.empty());
+        entityData.set(KIND,BONE);entityData.set(EYE_LIFE,0);
+    }
+    public void presentAutonomous(boolean autonomous){
+        if(!level().isClientSide)throw new IllegalStateException("Presentation is client-only");
+        entityData.set(MODE,autonomous?"absolute_judgment":"");
+    }
+    /** Only present on an actual player-owned Sans construct. */
+    public java.util.Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
+    public int visualEyeLifetime(){return entityData.get(EYE_LIFE);}
     public float beamLength(){return entityData.get(BEAM_LENGTH);}
+    public int visualChargeTicks(){return Math.max(1,entityData.get(CHARGE));}
+    public SansAppearance visualAppearance(){
+        String raw=entityData.get(SANS_VISUAL);
+        if(!raw.equals(cachedVisualEncoding)){
+            cachedVisualEncoding=raw;
+            cachedVisual=SansAppearance.decode(raw).orElse(SansAppearance.CLASSIC);
+        }
+        return cachedVisual;
+    }
     public Vec3 visualDirection(){if(beam())return new Vec3(entityData.get(AIM_X),entityData.get(AIM_Y),entityData.get(AIM_Z)).normalize();double y=Math.toRadians(getYRot()),p=Math.toRadians(getXRot());return new Vec3(Math.sin(y)*Math.cos(p),-Math.sin(p),Math.cos(y)*Math.cos(p));}
+    public Vec3 muzzlePosition(){return position().add(entityData.get(MUZZLE_X),entityData.get(MUZZLE_Y),entityData.get(MUZZLE_Z));}
     @Override public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache(){return animations;}
     @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers){
         controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this,"cast",0,state->{
             state.getController().setAnimationSpeed(20.0/Math.max(1,entityData.get(CHARGE)));
             if(kind()!=BLASTER)return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenPlayAndHold("fadeIn"));
+            if(mode().equals("absolute_judgment"))return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin()
+                    .thenPlayAndHold(beamLength()>0?"fire":"charge"));
             return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenPlay("charge").thenPlayAndHold("fire"));
         }));
     }
     @Override public AABB getBoundingBoxForCulling(){
-        return beam()?getBoundingBox().inflate(2).minmax(new AABB(position(),position().add(visualDirection().scale(beamLength()))).inflate(.3)):super.getBoundingBoxForCulling().inflate(.6);
+        return beam()?getBoundingBox().inflate(2).minmax(new AABB(muzzlePosition(),muzzlePosition().add(visualDirection().scale(beamLength()))).inflate(2)):super.getBoundingBoxForCulling().inflate(.6);
     }
-    @Override public boolean shouldRenderAtSqrDistance(double distance){return distance<96*96;}
+    @Override public boolean shouldRenderAtSqrDistance(double distance){double reach=96+beamLength();return distance<reach*reach;}
 
     @Override public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel level)) return;
+        if(profiled&&level.getEntity(ownerId) instanceof LivingEntity pendingOwner&&lease.profilePending(pendingOwner))return;
         age++;
         entityData.set(AGE,age);
         Entity owner = ownerId == null ? null : level.getEntity(ownerId);
@@ -242,22 +349,39 @@ public final class PowerConstructEntity extends Entity implements software.berni
     }
 
     private void tickBlaster(ServerLevel level, LivingEntity player) {
-        if(age==1)level.playSound(null,blockPosition(),kind()==BLASTER?PowerSounds.CHARGE.get():SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.55f,1f);
+        Vec3 muzzle=muzzlePosition();
+        if(placedBlaster!=null){
+            LivingEntity selected=blasterTarget!=null&&level.getEntity(blasterTarget) instanceof LivingEntity living?living:null;
+            if(blasterTarget!=null&&selected==null||!SansBlasterPlacement.valid(player,selected,placedBlaster,beamRange,beamRange,blasters.width(slot))){
+                entityData.set(BEAM_LENGTH,0f);return;
+            }
+        }
+        if(profiled&&age<chargeTicks-4&&blasterTarget!=null&&level.getEntity(blasterTarget) instanceof LivingEntity target
+                &&SansBlasterProfiles.observed(player,target,beamRange)){
+            Vec3 point=placedBlaster==null?target.getEyePosition():placementDirector.aimPoint(player,target,placedBlaster.mode(),chargeTicks-age);
+            if(point!=null)aim=SansBlasterProfiles.turn(aim,point.subtract(muzzle),blasters.aimRadiansPerTick(slot,false));
+            entityData.set(AIM_X,(float)aim.x);entityData.set(AIM_Y,(float)aim.y);entityData.set(AIM_Z,(float)aim.z);face(aim);
+        }
+        if(age==1)level.playSound(null,net.minecraft.core.BlockPos.containing(muzzle),kind()==BLASTER?PowerSounds.CHARGE.get():SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.55f,1f);
         if (age < chargeTicks) {
-            level.sendParticles(kind()==BLASTER?ParticleTypes.SOUL_FIRE_FLAME:com.huntersandgates.platform.FamilyParticles.ambient(family()), getX(), getY(), getZ(), 2, .18, .18, .18, .01);
+            level.sendParticles(kind()==BLASTER?ParticleTypes.SOUL_FIRE_FLAME:com.huntersandgates.platform.FamilyParticles.ambient(family()), muzzle.x,muzzle.y,muzzle.z, 2, .18, .18, .18, .01);
         }
         if (age >= chargeTicks && age < chargeTicks+durationTicks) {
-            Vec3 end = PowerCombat.blockedEnd(level, this, position(), position().add(aim.scale(beamRange)));
-            entityData.set(BEAM_LENGTH,(float)position().distanceTo(end));
-            PowerCombat.particles(level,kind()==BLASTER?ParticleTypes.END_ROD:com.huntersandgates.platform.FamilyParticles.tint(family()),position(),end,30);
+            Vec3 end = PowerCombat.blockedEnd(level, this, muzzle, muzzle.add(aim.scale(beamRange)));
+            entityData.set(BEAM_LENGTH,(float)muzzle.distanceTo(end));
+            PowerCombat.particles(level,kind()==BLASTER?ParticleTypes.END_ROD:com.huntersandgates.platform.FamilyParticles.tint(family()),muzzle,end,30);
             if (age == chargeTicks) {
-                level.playSound(null, blockPosition(), kind()==BLASTER?PowerSounds.FIRE.get():SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .6f, 1f);
-                level.getEntitiesOfClass(LivingEntity.class, new AABB(position(), end).inflate(.7),
+                level.playSound(null, net.minecraft.core.BlockPos.containing(muzzle), kind()==BLASTER?PowerSounds.FIRE.get():SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .6f, 1f);
+                double width=profiled?blasters.width(slot):1;
+                level.getEntitiesOfClass(LivingEntity.class, new AABB(muzzle, end).inflate(.7*width),
                                 target -> NativeHunterAccess.isValidTarget(player, target)
-                                        && target.getBoundingBox().inflate(.45).clip(position(), end).isPresent()
-                                        && clearLineTo(level, position(), target))
-                        .stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(5)
-                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease);});
+                                        && (!profiled||SansBlasterProfiles.observed(player,target,beamRange))
+                                        && target.getBoundingBox().inflate(.45*width).clip(muzzle, end).isPresent()
+                                        && clearLineTo(level, muzzle, target))
+                        .stream().sorted(Comparator.comparingDouble(target->target.position().distanceToSqr(muzzle))).limit(5)
+                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);
+                            else if(profiled)SansBlasterProfiles.aroundHit(player,target,lease,slot,()->com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease));
+                            else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease);});
             }
         }
         if (age >= chargeTicks+durationTicks) discard();

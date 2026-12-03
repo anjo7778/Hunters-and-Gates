@@ -70,6 +70,7 @@ public final class RenderedModernWorldSmoke {
     private static final Logger LOG=LogUtils.getLogger();
     private static final String WORLD="hunters-gates-modern-smoke";
     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
+    private static final boolean HISTORY_REPAIR_ONLY=Boolean.getBoolean("huntersgates.generatedHistoryRepairSmoke");
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
     private static final long TOTAL_LIMIT=2_700_000_000_000L,STEP_LIMIT=240_000_000_000L;
@@ -114,6 +115,10 @@ public final class RenderedModernWorldSmoke {
     private Set<Long> savedFleet=Set.of();
     private int breadBefore;
     private String purchased;
+    private BlockPos historyRepairPoint;
+    private net.minecraft.world.level.block.state.BlockState historyRepairOriginal;
+    private UUID historyRepairJob,historyRepairStarted,historyRepairFinal;
+    private long historyRepairCycle;
     private RenderedModernRoadJourneys roadJourneys;
     private RenderedModernTransitJourneys transitJourneys;
     private RenderedPrivateAircraftJourneys privateAircraftJourneys;
@@ -219,6 +224,7 @@ public final class RenderedModernWorldSmoke {
 
         if(orderProbe!=null){planOrder();return;}
         if(FERRY_ONLY){planFerry();return;}
+        if(HISTORY_REPAIR_ONLY){planGeneratedHistoryRepair();return;}
 
         for(FacilityKind kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.AIRPORT,
                 FacilityKind.PENTHOUSE,FacilityKind.TRAINING_CENTER,FacilityKind.HOSPITAL,FacilityKind.SUPERMARKET,FacilityKind.PARKING)){
@@ -322,6 +328,121 @@ public final class RenderedModernWorldSmoke {
         openTerminal(FacilityKind.PENTHOUSE);capture("reopened_property",true);action("close reopened terminal",()->click("Close"));
         action("finish with normal world shutdown",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
+    }
+
+    /** Actual generated workshop, real explosion event, normal city scheduler and same-world reopen.
+     * The only destructive stimulus is the explicit disposable Minecraft explosion. No job or
+     * chronicle event is inserted, no repair helper is invoked, and the native clock is not changed. */
+    private void planGeneratedHistoryRepair(){
+        serverAwait("native society initialization ready for owner history opt-in",p->
+                com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(p.server)
+                        &&SocietyServices.nativeData(p.server).isWorldAgeInitialized());
+        serverAction("enable history through the actual owner command",p->{
+            NativeHistoryClientProbe.absent(p);NativeHistoryClientProbe.enable(p);
+        });
+        serverAction("select the naturally generated workshop",p->select(p,FacilityKind.WORKSHOP));
+        serverAwait("explore only the reserved workshop chunks",this::explore);
+        serverAwait("verify actual completed workshop",p->verifyFacility(p,FacilityKind.WORKSHOP));
+        serverAwait("wait for native public property and repair provider registration",p->{
+            var state=CityLifeService.state(p.server);
+            if(state==null)return false;
+            var facility=selected.get(FacilityKind.WORKSHOP);
+            var property=state.property(facility.id());
+            return property!=null&&property.owner().kind()==com.huntersandgates.citylife.CityLifeState.OwnerKind.PUBLIC
+                    &&property.renter()==null&&state.business(facility.id())!=null&&state.publicBalance(facility.countryId())>128;
+        });
+        serverAction("identify untouched original workshop wall and place observer",p->{
+            var f=selected.get(FacilityKind.WORKSHOP);var b=f.footprint();var level=p.serverLevel();
+            historyRepairPoint=new BlockPos(b.minX()+2,f.groundY()+2,b.minZ()+8);
+            historyRepairOriginal=level.getBlockState(historyRepairPoint);
+            check(level.hasChunkAt(historyRepairPoint)&&historyRepairOriginal.is(Blocks.LIGHT_BLUE_STAINED_GLASS)
+                    &&historyRepairOriginal.equals(ModernFacilityTemplates.block(f,historyRepairPoint.getX(),historyRepairPoint.getY(),historyRepairPoint.getZ())),
+                    "The original generated workshop glass is not present");
+            observe(p,FacilityKind.WORKSHOP);
+        });
+        waitFor("original workshop scene synchronized",this::viewReady);
+        capture("history_repair_before",false,this::viewReady);
+        serverAction("native explosion records real destroyed original block",p->{
+            var level=p.serverLevel();var state=CityLifeService.state(p.server);
+            var facility=selected.get(FacilityKind.WORKSHOP);
+            var prior=state.repairs().stream().map(j->j.id()).collect(java.util.stream.Collectors.toSet());
+            historyRepairCycle=CityLifeService.cycle(p.server);
+            level.explode(null,historyRepairPoint.getX()+.5,historyRepairPoint.getY()+.5,historyRepairPoint.getZ()+.5,
+                    4,net.minecraft.world.level.Level.ExplosionInteraction.BLOCK);
+            check(level.getBlockState(historyRepairPoint).isAir(),"Native explosion did not actually remove the selected original block");
+            var position=new com.huntersandgates.citylife.CityLifeState.Position(historyRepairPoint.getX(),historyRepairPoint.getY(),historyRepairPoint.getZ());
+            var job=state.repairs().stream().filter(j->!prior.contains(j.id())&&j.facility().equals(facility.id())
+                    &&j.blocks().stream().anyMatch(b->b.position().equals(position)&&b.block().equals("minecraft:light_blue_stained_glass")))
+                    .findFirst().orElseThrow(()->new IllegalStateException("The native explosion did not retain the exact damaged block"));
+            check(job.observedCycle()==historyRepairCycle&&job.restored()==0,"Unexpected native repair creation cycle or progress");
+            historyRepairJob=job.id();
+            historyRepairStarted=com.huntersandgates.history.CityChronicleSource.identity(job.id(),com.huntersandgates.history.WorldChronicle.Kind.CITY_REPAIR_STARTED);
+            var history=com.huntersandgates.history.NativeChronicleRuntime.configured(p.server).orElseThrow();
+            check(history.archivedEvent(historyRepairStarted).isEmpty(),"A threatened or destroyed block alone cannot be historical repair");
+            serviceEvidence=Map.of("repair_job",job.id().toString(),"facility",facility.id(),"country",facility.countryId(),
+                    "position",List.of(position.x(),position.y(),position.z()),"original",historyRepairOriginal.toString(),
+                    "damaged","minecraft:air","observed_cycle",historyRepairCycle,"original_blocks",job.blocks().size());
+        });
+        capture("history_repair_damaged",false,this::viewReady);
+        serverAwait("observe autonomous city reconstruction and causal archive",p->{
+            var state=CityLifeService.state(p.server);
+            var job=state.repairs().stream().filter(j->j.id().equals(historyRepairJob)).findFirst().orElse(null);
+            check(job!=null,"Native repair job expired without verified completion");
+            if(!job.complete()||!p.serverLevel().getBlockState(historyRepairPoint).equals(historyRepairOriginal))return false;
+            check(job.restored()>0&&job.restored()<=job.blocks().size(),"No paid original-block restoration was observed");
+            var history=com.huntersandgates.history.NativeChronicleRuntime.configured(p.server).orElseThrow();
+            var kind=job.restored()==job.blocks().size()?com.huntersandgates.history.WorldChronicle.Kind.CITY_REPAIR_COMPLETED:
+                    com.huntersandgates.history.WorldChronicle.Kind.CITY_REPAIR_PARTIAL;
+            historyRepairFinal=com.huntersandgates.history.CityChronicleSource.identity(job.id(),kind);
+            var start=history.archivedEvent(historyRepairStarted).orElse(null);
+            var end=history.archivedEvent(historyRepairFinal).orElse(null);
+            if(start==null||end==null)return false;
+            var region=com.huntersandgates.history.CivicChronicleSource.countryRegion(history.seed(),selected.get(FacilityKind.WORKSHOP).countryId());
+            check(start.cycle()>historyRepairCycle&&end.cycle()>=start.cycle()&&start.region().equals(region)&&end.region().equals(region)
+                    &&start.kind()==com.huntersandgates.history.WorldChronicle.Kind.CITY_REPAIR_STARTED&&end.kind()==kind
+                    &&start.origin()==com.huntersandgates.history.WorldChronicle.Origin.COMMITTED
+                    &&end.origin()==com.huntersandgates.history.WorldChronicle.Origin.COMMITTED
+                    &&start.visibility()==com.huntersandgates.history.WorldChronicle.Visibility.PUBLIC
+                    &&end.visibility()==com.huntersandgates.history.WorldChronicle.Visibility.PUBLIC
+                    &&start.subjects().isEmpty()&&end.subjects().isEmpty()&&start.causes().isEmpty()
+                    &&end.causes().equals(List.of(start.id())), "Invalid archived native repair provenance");
+            var details=new LinkedHashMap<>(serviceEvidence);details.put("restored",job.restored());details.put("cursor",job.cursor());
+            details.put("restored_block",p.serverLevel().getBlockState(historyRepairPoint).toString());
+            details.put("region",region.toString());details.put("started_id",start.id().toString());details.put("started_cycle",start.cycle());
+            details.put("final_id",end.id().toString());details.put("final_cycle",end.cycle());details.put("final_kind",end.kind().name());
+            details.put("final_cause",start.id().toString());serviceEvidence=Map.copyOf(details);return true;
+        });
+        capture("history_repair_restored",false,this::viewReady);
+        serverAction("save generated workshop and original archived receipts",p->p.server.saveEverything(false,true,true));
+        action("close generated history world normally",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("generated history integrated server stopped",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
+        waitTicks("generated history closed-world interval",80);
+        action("reopen same generated history world",()->{reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Generated history reopen failed");});});
+        waitFor("generated history world rejoined",this::joined);
+        action("retain rejoined history customer",()->{check(playerId.equals(mc.player.getUUID()),"Original world customer changed");reloading=false;});
+        serverAction("reselect saved workshop with unchanged world identity",p->{
+            check(currentIdentities(p).equals(identities),"Saved physical world plans changed");
+            infrastructure=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();select(p,FacilityKind.WORKSHOP);
+        });
+        serverAwait("explore saved workshop through normal chunk requests",this::explore);
+        serverAwait("verify actual repaired block and causal receipts after reopen",p->{
+            if(!InfrastructureServer.isReady(p.serverLevel(),selected.get(FacilityKind.WORKSHOP).id()))return false;
+            var history=com.huntersandgates.history.NativeChronicleRuntime.configured(p.server).orElse(null);
+            if(history==null)return false;
+            var start=history.archivedEvent(historyRepairStarted).orElseThrow();var end=history.archivedEvent(historyRepairFinal).orElseThrow();
+            check(p.serverLevel().getBlockState(historyRepairPoint).equals(historyRepairOriginal)
+                    &&start.cycle()==((Number)serviceEvidence.get("started_cycle")).longValue()
+                    &&end.cycle()==((Number)serviceEvidence.get("final_cycle")).longValue()
+                    &&end.kind().name().equals(serviceEvidence.get("final_kind"))&&end.causes().equals(List.of(start.id())),
+                    "Reopened native world lost the original repair or causal record");
+            reloadEvidence=Map.of("identities",currentIdentities(p),"repair_job",historyRepairJob.toString(),
+                    "started_id",start.id().toString(),"final_id",end.id().toString(),"restored_block",historyRepairOriginal.toString(),
+                    "player",p.getUUID().toString());observe(p,FacilityKind.WORKSHOP);return true;
+        });
+        waitFor("reopened workshop scene synchronized",this::viewReady);
+        capture("history_repair_reopened",false,this::viewReady);
+        action("finish generated history world with normal shutdown",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("generated history final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
     }
 
     /** Separate natural-coast gate: genuine paid outbound/return rides and the same saved native fleet. */
@@ -567,7 +688,7 @@ public final class RenderedModernWorldSmoke {
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
-        evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
+        evidence.put("fixture",FERRY_ONLY?"coastal_ferry":HISTORY_REPAIR_ONLY?"generated_history_repair":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());

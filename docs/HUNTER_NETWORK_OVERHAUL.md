@@ -844,3 +844,24 @@ still unresolved; the client must receive the matching native
 withdrawal receipt. Extend the strict evidence verifier and synthetic
 rejection tests with both new captures and owner/debrief proof.
 These added tests are not claimed to have executed in Minecraft yet.
+
+
+## Revision 19 — actual-client individual Hunter picker evidence
+
+Stacked on exact Revision 18 source 6d77ab32f2bd96cf8dfce91f8514d617dad7b16a.
+The rendered acceptance now opens the existing Hunter picker using the
+actual mouse widget, verifies its bounded current candidate count and
+initial exact selection (or genuine empty state), verifies the actual
+targeted request control reflects selection availability, captures the
+frame, returns to the same incident, and observes the untouched native
+request queue before the existing generic dispatch and withdrawal tests.
+The strict verifier requires the extra actual screen identity, candidate
+count and selection/control consistency, plus the server observation;
+negative synthetic tests reject altered evidence. No candidate identity
+is exported to screenshot metadata. A naturally empty roster is allowed;
+this read-only rendered check is not a substitute for the existing
+positive native targeted-assignment GameTest or a positive populated
+picker visual review. Existing dispatch, withdrawal, city, compatibility,
+reconnect and evidence gates are retained. No production deployment logic,
+release version, pack pins or active candidates are changed. Actual CI
+execution and visual review are required.

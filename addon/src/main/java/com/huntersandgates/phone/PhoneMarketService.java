@@ -72,6 +72,31 @@ public final class PhoneMarketService {
         return new Offer(null,"","",null,row,q);
     }
 
+    /** Project only bounded server-owned item facts, not arbitrary NBT, client
+     * tooltips, ownership IDs, or unrecognized equipment rank metadata. */
+    private static PhoneMarket.Preview preview(ItemStack stack){
+        try{
+            var rarity=PhoneMarket.NativeRarity.valueOf(stack.getRarity().name());
+            var lines=new ArrayList<PhoneMarket.EnchantmentLine>();
+            boolean partial=false;
+            for(boolean stored:new boolean[]{false,true}){
+                var component=stack.getOrDefault(stored?net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS:
+                        net.minecraft.core.component.DataComponents.ENCHANTMENTS,
+                        net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+                var keys=component.keySet().stream().sorted(Comparator.comparing(h->h.unwrapKey()
+                        .map(k->k.location().toString()).orElse(""))).toList();
+                for(var key:keys){
+                    String id=key.unwrapKey().map(k->k.location().toString()).orElse("");
+                    int level=component.getLevel(key);
+                    if(lines.size()>=PhoneMarket.MAX_ENCHANTMENTS||id.isEmpty()||id.length()>PhoneMarket.MAX_ENCHANTMENT_ID
+                            ||level<1||level>255){partial=true;continue;}
+                    lines.add(new PhoneMarket.EnchantmentLine(id,level,stored));
+                }
+            }
+            return new PhoneMarket.Preview(rarity,lines,partial);
+        }catch(RuntimeException unavailable){return PhoneMarket.Preview.unknown();}
+    }
+
     /** The native sell API consumes the exact main-hand stack, so a listing is available only with an owned offhand phone. */
     private static Offer projectSale(ServerPlayer viewer,PhoneMarket.Action action) {
         if(action!=PhoneMarket.Action.OPEN_AUCTION&&action!=PhoneMarket.Action.OPEN_FIXED_PRICE)return null;
@@ -84,7 +109,7 @@ public final class PhoneMarketService {
                 PhoneInbox.clean(BuiltInRegistries.ITEM.getKey(held.getItem()).toString(),PhoneMarket.MAX_ITEM),
                 held.getCount(),held.getDamageValue(),held.getMaxDamage(),
                 action==PhoneMarket.Action.OPEN_FIXED_PRICE?"NEW FIXED-PRICE LISTING":"NEW AUCTION",
-                0,0,0,0,0,true,false,action,null,com.huntersandgates.equipment.EquipmentMarketPreview.details(held));
+                0,0,0,0,0,true,false,action,null,com.huntersandgates.equipment.EquipmentMarketPreview.details(held),preview(held));
         return new Offer(null,CommerceState.Owner.player(viewer.getUUID()).toString(),"",exact,row);
     }
 
@@ -120,7 +145,7 @@ public final class PhoneMarketService {
                 lot.status==CommerceState.LotStatus.FIXED_PRICE&&cycle>=lot.endsCycle?"FIXED_PRICE EXPIRED":
                 lot.status == CommerceState.LotStatus.AUCTION && cycle >= lot.endsCycle ? "AWAITING SETTLEMENT" : lot.status.name(),
                 lot.reserve, lot.bid, next, debit, lot.endsCycle, own, leading, action,null,
-                com.huntersandgates.equipment.EquipmentMarketPreview.details(stack));
+                com.huntersandgates.equipment.EquipmentMarketPreview.details(stack),preview(stack));
         return new Offer(lot.id, lot.owner.toString(), Objects.toString(lot.bidder, ""), lot.stack.copy(), row);
     }
 

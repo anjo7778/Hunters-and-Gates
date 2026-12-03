@@ -91,7 +91,8 @@ PHONE_PAGES = {"phone_news": "NEWS", "phone_bank": "BANK", "phone_market": "MARK
                "phone_inbox": "INBOX", "phone_contacts": "CONTACTS", "phone_rankings": "RANKINGS",
                "phone_alerts": "ALERTS", "phone_market_wide": "MARKET",
                "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
-FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map"} | SERVICE_RECORD_FRAMES.keys()
+PLAYER_ACADEMY_FRAMES = {"society_player_course": False, "society_player_certificates": True}
+FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map"} | SERVICE_RECORD_FRAMES.keys() | PLAYER_ACADEMY_FRAMES.keys()
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
@@ -736,6 +737,18 @@ def verify_service_records(services, screenshots, checks):
 def verify_society_services(services, screenshots, checks):
     verify_market_comparison(services, screenshots, checks)
     verify_service_records(services, screenshots, checks)
+    required_course_checks = {"open actual personal academy qualification", "verify no unearned certificates",
+                              "personal course reader leaves enrollment and certificates unchanged"}
+    if not required_course_checks.issubset(checks):
+        raise ValueError("Missing personal academy read-only acceptance.")
+    for name, certificates in PLAYER_ACADEMY_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("screen") != "huntersgates_player_academy" or frame.get("construct_kind") != -2
+                or frame.get("ready") is not True or frame.get("certificates") is not certificates
+                or frame.get("enrolled") is not False or frame.get("can_exam") is not False
+                or frame.get("certificate_count") != 0 or frame.get("progress") != 0 or frame.get("required") != 1
+                or type(frame.get("snapshot_day")) is not int or frame["snapshot_day"] < 0):
+            raise ValueError("Invalid personal academy initial course evidence: " + name)
     flags = ("registration_packet", "auction_packet", "quote_before_payment", "service_packet",
              "owner_packet", "stale_rejected", "save_rejoin_verified", "claim_after_rejoin")
     required = {"Association packet registers actual native player", "auction packet preserves original item in escrow",

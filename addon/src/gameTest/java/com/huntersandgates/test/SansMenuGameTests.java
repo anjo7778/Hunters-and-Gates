@@ -1,0 +1,85 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.families.sans.*;
+import com.huntersandgates.families.sans.gametest.SansQualificationFixture;
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.power.*;
+import io.netty.buffer.Unpooled;
+import java.util.*;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.gametest.*;
+import net.solocraft.api.*;
+import net.solocraft.api.skill.HunterAbilityRegistry;
+
+/** The production menu is a readout, never a second permission or payment owner. */
+@GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
+public final class SansMenuGameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    public static void sansMenuReadoutPreservesNativeStateAndMatchesActualProfilePayments(GameTestHelper h){
+        try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
+            f.state().Level=100;f.state().prevLevel=100;PowerProfiles.ensureAwakening(f.player);
+            f.state().Mana=HunterMana.maximum(f.player);f.state().MP=f.state().Mana;
+            net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
+            h.assertTrue(SansBlasterProfiles.preferred(f.player,SansBlasterProfiles.Profile.TITAN)
+                    &&SansSustainedProfiles.select(f.player,SansSustainedProfiles.Mode.ARMOR,true),"Explicit eligible preferences prepare the displayed native quotes");
+            AbilityCooldowns.set(f.player,"huntersgates","gaster_blaster",137);
+            var progression=f.player.getData(PowerProfiles.PROGRESSION).copy();var trial=JudgmentTrialStore.read(f.player);
+            var session=PowerCombat.castSession(f.player);var learned=learned(f.player);var clocks=clocks(f.player);
+            var nativeJob=net.solocraft.api.vessel.VesselRegistry.of(f.player);String rank=NativeHunterAccess.rank(f.player);
+            double balance=HunterMana.current(f.player),maximum=HunterMana.maximum(f.player),level=f.state().Level;
+            int branches=SansQualification.branchMask(f.player),sources=PowerCombat.activeConstructs(f.player);
+            h.assertTrue(!SansQualification.newTranscendent(f.player),"Old Transcendent mastery alone has not supplied the independent new entitlement");
+            var snapshot=SansMenuNetwork.snapshot(f.player,true);
+            for(var ability:PowerCatalog.get().abilities().values())if(ability.family().equals("sans"))
+                h.assertTrue(NativeCastCommits.previewPlayerMana(f.player,ability)==row(snapshot,ability.id()).mana(),"Every displayed cost uses the same native next-cast quote");
+            var bytes=new RegistryFriendlyByteBuf(Unpooled.buffer(),h.getLevel().registryAccess());
+            try{
+                SansMenuNetwork.State.CODEC.encode(bytes,snapshot);
+                h.assertTrue(SansMenuNetwork.State.CODEC.decode(bytes).equals(snapshot)&&!bytes.isReadable(),"The actual bounded native menu codec preserves the full owner-scoped snapshot");
+            }finally{bytes.release();}
+            h.assertTrue(HunterMana.current(f.player)==balance&&HunterMana.maximum(f.player)==maximum&&f.state().Level==level
+                    &&PowerCombat.castSession(f.player).equals(session)&&PowerCombat.activeConstructs(f.player)==sources
+                    &&f.player.getData(PowerProfiles.PROGRESSION).equals(progression)&&JudgmentTrialStore.read(f.player).equals(trial)
+                    &&learned(f.player).equals(learned)&&clocks(f.player).equals(clocks)&&SansQualification.branchMask(f.player)==branches
+                    &&net.solocraft.api.vessel.VesselRegistry.of(f.player).equals(nativeJob)&&NativeHunterAccess.rank(f.player).equals(rank)
+                    &&!SansQualification.newTranscendent(f.player),"Repeated preview, snapshot, and codec work changes no native resources, cooldowns, session, skills, job, rank, or qualification");
+            h.assertTrue(snapshot.owner().equals(f.player.getUUID())&&snapshot.world().equals(h.getLevel().dimension().location())
+                    &&snapshot.abilities().size()==69,"The actual readout identifies its owner and all canonical Sans roots");
+            int titan=SansBlasterProfiles.weightedPrice(HunterMana.cost(f.player,PowerAbilities.byId("gaster_blaster").cost()),2.75);
+            h.assertTrue(row(snapshot,"gaster_blaster").mana()==titan&&row(snapshot,"gaster_blaster").cooldown()>0,
+                    "The Titan price and existing native recovery are displayed without restarting the clock");
+            h.assertTrue(row(snapshot,"sans_gaster_constellation").mana()==Math.ceil(maximum*.10),"Constellation deployment remains fixed native ten-percent despite the selected Titan profile");
+            h.assertTrue(row(snapshot,"sans_bone_armor").mana()==HunterMana.cost(f.player,PowerAbilities.byId("sans_bone_armor").cost()),
+                    "Selecting sustained Armor preserves its original native admission quote");
+            h.assertTrue(row(snapshot,"sans_absolute_dominion").lock().contains("Authority")
+                    &&row(snapshot,"sans_absolute_dominion").lock().contains("Unavailable")
+                    &&(snapshot.availableProfiles()&(1<<SansSustainedProfiles.Mode.AUTHORITY.ordinal()))==0
+                    &&!SansQualification.trueAuthority(f.player),"Unavailable genuine native Authority has an explicit reason and no selectable new profile");
+
+            AbilityCooldowns.clear(f.player,"huntersgates","gaster_blaster");
+            paid(h,f,"gaster_blaster",titan);PowerCombat.clear(f.player);
+            f.state().MP=maximum;paid(h,f,"sans_bone_armor",row(snapshot,"sans_bone_armor").mana());PowerCombat.clear(f.player);
+            SansQualificationFixture.newTranscendent(f.player);PowerProfiles.ensureAwakening(f.player);f.state().MP=maximum;
+            var qualified=SansMenuNetwork.snapshot(f.player,false);
+            h.assertTrue(row(qualified,"sans_gaster_constellation").lock().isBlank(),"Only the explicit independent qualification fixture unlocks the new source");
+            paid(h,f,"sans_gaster_constellation",row(qualified,"sans_gaster_constellation").mana());PowerCombat.clear(f.player);
+        }h.succeed();
+    }
+    private static SansMenuNetwork.Ability row(SansMenuNetwork.State state,String id){return state.abilities().stream().filter(row->row.id().equals(id)).findFirst().orElseThrow();}
+    private static Map<String,Boolean> learned(ServerPlayer p){
+        var values=new TreeMap<String,Boolean>();for(var a:PowerCatalog.get().abilities().values())if(a.family().equals("sans"))values.put(a.id(),NativeHunterAccess.hasLearned(p,a.name()));return Map.copyOf(values);
+    }
+    private static Map<String,Integer> clocks(ServerPlayer p){
+        var values=new TreeMap<String,Integer>();for(var a:PowerCatalog.get().abilities().values())if(a.family().equals("sans"))values.put(a.id(),AbilityCooldowns.remainingTicks(p,"huntersgates",a.id()));return Map.copyOf(values);
+    }
+    private static void paid(GameTestHelper h,TestHunters f,String id,int quoted){
+        var receipts=new ArrayList<NativeCastCommits.Receipt>();double before=HunterMana.current(f.player);
+        try(var watch=NativeCastCommits.observe(f.player,20,receipts::add).orElseThrow()){HunterAbilityRegistry.cast(f.player,PowerCatalog.get().abilities().get(id).name());}
+        h.assertTrue(receipts.size()==1&&receipts.getFirst().paidAmount()==quoted&&before-HunterMana.current(f.player)==quoted
+                &&AbilityCooldowns.isOnCooldown(f.player,"huntersgates",id),"Actual native "+id+" admission commits exactly the displayed price and its own cooldown");
+    }
+}

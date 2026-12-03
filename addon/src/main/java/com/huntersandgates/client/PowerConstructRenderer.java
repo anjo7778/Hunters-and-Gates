@@ -55,6 +55,8 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
                     WorldPowerEffects.sansBeam(pose,buffers,Vec3.ZERO,
                             entity.visualDirection().scale(entity.beamLength()),observer,.27*entity.blasterWidth(),
                             palette,quality,packedLight);
+                    for(var ray:entity.visualCorridorRays())WorldPowerEffects.sansBeam(pose,buffers,ray.start().subtract(entity.muzzlePosition()),
+                            ray.end().subtract(entity.muzzlePosition()),observer,.27*entity.blasterWidth(),palette,quality,packedLight);
                 }else if(entity.visualAge()<entity.visualChargeTicks()){
                     Vec3 facing=observer.normalize();
                     Vec3 right=facing.cross(new Vec3(0,1,0)).normalize();

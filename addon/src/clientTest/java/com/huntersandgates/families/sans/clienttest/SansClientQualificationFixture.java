@@ -16,6 +16,13 @@ public final class SansClientQualificationFixture {
     public static boolean supports(String id) { return ROOTS.contains(id); }
     public static Map<String,Object> prepare(ServerPlayer player,String id) {
         if(!supports(id))throw new IllegalArgumentException("No synthetic qualification setup for "+id);
+        return prepareNewTranscendence(player);
+    }
+    /** Separate from the gallery root list: legacy Absolute Judgment still uses its original gate. */
+    public static Map<String,Object> prepareLegionRefinement(ServerPlayer player) {
+        return prepareNewTranscendence(player);
+    }
+    private static Map<String,Object> prepareNewTranscendence(ServerPlayer player) {
         var nativeBefore=JudgmentNativeAccess.view(player).orElseThrow();
         var portfolio=PowerProgression.get(player).orElseThrow();
         var old=portfolio.families().get("sans");

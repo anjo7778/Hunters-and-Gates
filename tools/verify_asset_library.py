@@ -24,6 +24,7 @@ OSTEOFORGE_KEYS = {
     'key.huntersgates.osteoforge_cycle',
     'key.huntersgates.osteoforge_dismiss',
     'key.huntersgates.sans_reflex',
+    'key.huntersgates.sans_menu',
     'key.huntersgates.sans_reversal',
     'key.huntersgates.soul_back',
     'key.huntersgates.soul_control',

@@ -144,10 +144,7 @@ public final class NativeCastCommits {
             refinement=payment==PaymentKind.PLAYER_MANA?SansSustainedProfiles.snapshot(actor,ability):SansSustainedProfiles.local(actor);
             blasters=payment==PaymentKind.PLAYER_MANA?SansBlasterProfiles.snapshot(actor,ability,refinement):SansBlasterProfiles.local(actor,ability);
             profiled=payment==PaymentKind.PLAYER_MANA&&!funded&&(blasters.modified()||refinement.active());
-            fixedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:refinement.active()?refinement.admissionPercent()>0
-                    ?NativePercentRules.quote(HunterMana.maximum(actor),refinement.admissionPercent()):HunterMana.cost(actor,AbilityCost.valueOf(ability.cost()))
-                    :percentPriced(ability)?exactPrice(ability,actor,blasters):profiled
-                    ?SansBlasterProfiles.weightedPrice(HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())),blasters.entryPriceMultiplier()):-1;
+            fixedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:quotedPlayerMana(actor,ability,blasters,refinement,profiled);
             audience=WATCHES.getOrDefault(level.getServer(),List.of()).stream()
                     .filter(w->w.live()&&w.source==actor&&w.session.equals(session)&&w.qualifies()).toList();
         }
@@ -248,6 +245,22 @@ public final class NativeCastCommits {
     private static int exactPrice(PowerCatalog.Ability ability,LivingEntity actor,SansBlasterProfiles.Quote quote){
         int nativePrice=NativePercentRules.quote(HunterMana.maximum(actor),FamilyModules.nativeManaPercent(ability));
         return nativePrice>0?SansBlasterProfiles.weightedPrice(nativePrice,quote.entryPriceMultiplier()):nativePrice;
+    }
+    private static int quotedPlayerMana(LivingEntity actor,PowerCatalog.Ability ability,SansBlasterProfiles.Quote blasters,
+                                       SansSustainedProfiles.Quote refinement,boolean profiled){
+        return refinement.active()?refinement.admissionPercent()>0
+                ?NativePercentRules.quote(HunterMana.maximum(actor),refinement.admissionPercent()):HunterMana.cost(actor,AbilityCost.valueOf(ability.cost()))
+                :percentPriced(ability)?exactPrice(ability,actor,blasters):profiled
+                ?SansBlasterProfiles.weightedPrice(HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())),blasters.entryPriceMultiplier()):-1;
+    }
+    /** Read-only native quote for the next cast. It creates no frame, reservation, payment or entitlement. */
+    public static int previewPlayerMana(ServerPlayer actor,PowerCatalog.Ability ability){
+        if(actor==null||ability==null||!actor.server.isSameThread()||PowerCatalog.get().abilities().get(ability.id())!=ability)return -1;
+        var refinement=SansSustainedProfiles.snapshot(actor,ability);
+        var blasters=SansBlasterProfiles.snapshot(actor,ability,refinement);
+        boolean profiled=!FamilyModules.requiresFunding(ability)&&(blasters.modified()||refinement.active());
+        int quoted=quotedPlayerMana(actor,ability,blasters,refinement,profiled);
+        return quoted<0&&!percentPriced(ability)&&!profiled?HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())):quoted;
     }
     public static int playerManaCost(Entity actor,int original){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cost boundary required");

@@ -14,6 +14,48 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansCorridorGameTests {
+    @GameTest(template="formation_arena",batch="sans_corridor_geometry",timeoutTicks=40)
+    public static void corridorProjectileAdvancesOnlyCrossedPairsAndSpendsGapFromOriginalRange(GameTestHelper h){
+        var a=new SansCorridorGeometry.Pair(UUID.randomUUID(),new SansCorridorGeometry.Endpoint(new Vec3(0,0,3),new Vec3(0,0,-1)),new SansCorridorGeometry.Endpoint(new Vec3(6,0,3),new Vec3(1,0,0)));
+        var b=new SansCorridorGeometry.Pair(UUID.randomUUID(),new SansCorridorGeometry.Endpoint(new Vec3(10,0,3),new Vec3(-1,0,0)),new SansCorridorGeometry.Endpoint(new Vec3(10,0,10),new Vec3(0,0,1)));
+        Vec3 origin=new Vec3(0,2,0),direction=new Vec3(0,0,1);
+        var route=SansCorridorGeometry.trace(origin,direction,30,.4,List.of(a,b),Set.of(),(from,to)->to,point->true);
+        var before=SansCorridorProjectile.advance(route,direction,1.1,30);
+        h.assertTrue(before.crossed().isEmpty()&&before.end().distanceToSqr(origin.add(0,0,1.1))<.000001&&Math.abs(before.consumed()-1.1)<.000001,
+                "A planned future portal never consumes a hop before the native projectile reaches it");
+        var crossing=SansCorridorProjectile.advance(route,direction,3,30);
+        h.assertTrue(crossing.crossed().equals(List.of(a.identity()))&&!crossing.ended()&&crossing.end().distanceToSqr(new Vec3(6.04,2,3))<.000001
+                &&Math.abs(crossing.consumed()-9.04)<.000001,"Exact entrance contact crosses only that pair and pays its6.04-block gap from remaining original path");
+        var after=SansCorridorProjectile.advance(route,direction,4.5,30);
+        h.assertTrue(after.crossed().equals(List.of(a.identity()))&&after.end().distanceToSqr(new Vec3(7.54,2,3))<.000001
+                &&Math.abs(after.segments().stream().mapToDouble(SansCorridorGeometry.Segment::length).sum()-4.5)<.000001,
+                "Native visible movement remains4.5blocks while the gap is additional finite path expenditure");
+        var complete=SansCorridorProjectile.advance(route,direction,50,30);
+        h.assertTrue(complete.ended()&&complete.crossed().equals(List.of(a.identity(),b.identity()))&&Math.abs(complete.consumed()-30)<.000001
+                &&complete.end().distanceToSqr(route.end())<.000001,"At most two ordered actual crossings consume the full original budget without a copied projectile");
+        var exact=SansCorridorGeometry.trace(origin,direction,9.04,.4,List.of(a),Set.of(),(from,to)->to,point->true);
+        var spent=SansCorridorProjectile.advance(exact,direction,3,9.04);
+        h.assertTrue(spent.ended()&&spent.crossed().size()==1&&spent.end().equals(exact.end()),"Budget exhaustion at the exit needs no fabricated zero-length ray leg");
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",batch="sans_corridor_geometry",setupTicks=4,timeoutTicks=60)
+    public static void corridorUnqualifiedOriginalBoneStillPaysMovesAndHitsItsNativeTarget(GameTestHelper h){
+        try(var f=FormationGameTests.prepare(h,PowerMastery.MASTER)){
+            var target=FormationGameTests.enemy(h);f.state().Level=81;f.state().prevLevel=81;PowerProfiles.ensureAwakening(f.player);
+            f.state().Mana=HunterMana.maximum(f.player);f.state().MP=f.state().Mana;net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
+            var ability=PowerCatalog.get().abilities().get("bone_barrage");double before=HunterMana.current(f.player);float health=target.getHealth();
+            HunterAbilityRegistry.cast(f.player,ability.name());
+            var bones=h.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerConstructEntity.class,f.player.getBoundingBox().inflate(8),
+                    bone->bone.ownedBy(f.player)&&bone.kind()==com.huntersandgates.entity.PowerConstructEntity.BONE);
+            h.assertTrue(bones.size()==3&&before-HunterMana.current(f.player)==HunterMana.cost(f.player,AbilityCost.LOW),"Original three projectiles retain one actual native entry price");
+            var first=bones.getFirst();var point=first.position();first.tick();
+            h.assertTrue(Math.abs(first.position().distanceTo(point)-1.1)<.00001&&!SansQualification.trueAuthority(f.player),"Ordinary paid bone retains native1.1block speed with no manufactured corridor qualification");
+            for(int i=0;i<16;i++)for(var bone:bones)if(!bone.isRemoved())bone.tick();
+            h.assertTrue(target.getHealth()<health&&HunterMana.current(f.player)==before-HunterMana.cost(f.player,AbilityCost.LOW),"Original source actually damages its target without portal routing or another mana debit");
+            target.discard();PowerCombat.clear(f.player);
+        }
+        h.succeed();
+    }
     @GameTest(template="formation_arena",timeoutTicks=40)
     public static void corridorGeometryConsumesSpatialDistanceAndNeverReusesAPair(GameTestHelper h){
         var a=new SansCorridorGeometry.Pair(UUID.randomUUID(),

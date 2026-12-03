@@ -742,7 +742,7 @@
       "license_verified": true,
       "attribution": "Project-original localization text; no donor assets.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "433f51cb7dad6fda6c0295c4f101c42b37df0c3fe355dcc395234c449b570736",
+      "sha256": "eac9f65f8c066f73786b986a3053ae54e26cbac96534bce2bfe4641d71a6b200",
       "modifications": [],
       "purpose": "Native appearance, Osteoforge and Sans reaction/input labels; existing translations are preserved."
     }

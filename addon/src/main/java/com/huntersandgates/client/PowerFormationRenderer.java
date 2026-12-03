@@ -38,6 +38,10 @@ public final class PowerFormationRenderer extends EntityRenderer<PowerFormationE
             drawn++;if(node.kind()==PowerConstructEntity.BLASTER&&node.length()>0)firing++;
         }
         if(drawn>0)FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"formation_nodes_"+drawn);
+        var observer=net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(entity.position());
+        for(var ray:entity.visualCorridorBeams())com.huntersandgates.client.appearance.WorldPowerEffects.sansBeam(pose,buffers,
+                ray.start().subtract(entity.position()),ray.end().subtract(entity.position()),observer,.27*ray.width(),appearance,
+                com.huntersandgates.client.appearance.ClientVisualSettings.quality(),light);
         if(firing>0)FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"formation_firing_"+firing);
     }
     @Override public ResourceLocation getTextureLocation(PowerFormationEntity entity){return TextureAtlas.LOCATION_BLOCKS;}

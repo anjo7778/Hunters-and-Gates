@@ -78,6 +78,7 @@ public final class SansRemoteCueClientProbe {
         ServerPlayer owner;EmbeddedChannel transport;SansGasterController source;Husk target;
         PlayerTeam team,priorTeam;Vec3 returned;float yaw,pitch;boolean gravity;CameraType camera;
         final Set<Long> forced=new HashSet<>();final Set<Integer> warningCaptured=new HashSet<>(),firingCaptured=new HashSet<>();
+        final Map<BlockPos,net.minecraft.world.level.block.state.BlockState> terrain=new HashMap<>();
         volatile int sourceId=-1,lastVolley=-100;volatile UUID sourceUuid;volatile Vec3 observerPoint=Vec3.ZERO,origin=Vec3.ZERO;
         volatile double deploymentPaid,volleyPaid;volatile Map<String,Object> qualification=Map.of();volatile boolean nearCaptured;
         void prepare(ServerPlayer viewer){
@@ -88,6 +89,9 @@ public final class SansRemoteCueClientProbe {
             // code never generates or force-loads any chunk.
             for(int x=(base.getX()>>4)-1;x<=(base.getX()>>4)+1;x++)for(int z=(base.getZ()>>4)-1;z<=((base.getZ()+560)>>4)+1;z++){
                 long key=ChunkPos.asLong(x,z);if(!level.getForcedChunks().contains(key)){level.setChunkForced(x,z,true);forced.add(key);}level.getChunk(x,z);
+            }
+            for(int x=-6;x<=6;x++)for(int y=0;y<=7;y++)for(int z=-10;z<=560;z++){
+                var pos=base.offset(x,y,z);var old=level.getBlockState(pos);if(!old.isAir()){terrain.put(pos,old);level.setBlock(pos,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),2);}
             }
             var profile=new GameProfile(UUID.randomUUID(),"HG_RemoteCaster");var initial=CommonListenerCookie.createInitial(profile,false);
             var cookie=new CommonListenerCookie(profile,0,initial.clientInformation(),false,ConnectionType.NEOFORGE);
@@ -141,6 +145,7 @@ public final class SansRemoteCueClientProbe {
         void close(ServerPlayer viewer){
             if(owner!=null){PowerCombat.clear(owner);owner.discard();}if(target!=null)target.discard();
             if(team!=null){var board=viewer.serverLevel().getScoreboard();board.removePlayerFromTeam(viewer.getScoreboardName(),team);if(priorTeam!=null)board.addPlayerToTeam(viewer.getScoreboardName(),priorTeam);board.removePlayerTeam(team);}
+            terrain.forEach((pos,state)->viewer.serverLevel().setBlock(pos,state,2));terrain.clear();
             for(long key:forced)viewer.serverLevel().setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);
             forced.clear();if(transport!=null)transport.finishAndReleaseAll();viewer.setNoGravity(gravity);
             viewer.connection.teleport(returned.x,returned.y,returned.z,yaw,pitch);

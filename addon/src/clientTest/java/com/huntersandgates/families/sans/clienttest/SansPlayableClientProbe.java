@@ -26,6 +26,10 @@ public final class SansPlayableClientProbe implements FamilyClientProbe {
     public void plan(Host host,PowerCatalog.Ability ability){
         host.await("actual paid Sans source drawn "+ability.id(),()->captured.contains(ability.id()));
         host.action("assert production technique presentation "+ability.id(),()->host.check(FamilyRenderAudit.saw(ability.id()),"Source-attributed native renderer drew "+ability.id()));
-        if(ability.id().equals("sans_gaster_constellation"))SansRemoteCueClientProbe.plan(host);
+        if(ability.id().equals("sans_gaster_constellation")){
+            host.awaitCapture("family_"+ability.id());
+            SansRemoteCueClientProbe.plan(host);
+            SansMenuClientProbe.plan(host);
+        }
     }
 }

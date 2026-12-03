@@ -19,6 +19,14 @@ public final class SansRefinementCommands {
     }
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
         var refinements=Commands.literal("refinement");
+        refinements.then(Commands.literal("release").executes(context->{
+            var owner=context.getSource().getPlayerOrException();int released=0;
+            for(var source:owner.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,owner.getBoundingBox().inflate(8),
+                    value->value.ownedBy(owner)&&value.refinementMode()!=SansSustainedProfiles.Mode.NONE))
+                if(source.releaseRefinement(owner))released++;
+            int count=released;context.getSource().sendSuccess(()->Component.literal("Release requested for "+count+" owned refinement source(s). Committed stances finish their native safe exit."),false);
+            return released;
+        }));
         for(var mode:SansSustainedProfiles.Mode.values())if(mode!=SansSustainedProfiles.Mode.NONE){
             var branch=Commands.literal(mode.id());
             for(boolean enabled:new boolean[]{true,false})branch.then(Commands.literal(enabled?"on":"off").executes(context->{

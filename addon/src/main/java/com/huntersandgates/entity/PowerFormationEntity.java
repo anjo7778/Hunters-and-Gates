@@ -43,6 +43,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 public final class PowerFormationEntity extends Entity implements com.huntersandgates.platform.extensions.BoundedFamilyConstruct, SansCombatStates.Source {
     public static final int MAX_NODES=64,REGION_NODE_BUDGET=384,STRIDE=9;
     private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<CompoundTag> CORRIDOR_BEAMS=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<String> SOURCE=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> FAMILY=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> APPEARANCE=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.STRING);
@@ -51,6 +52,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private static final EntityDataAccessor<Boolean> PROFILE_ADMITTED=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Optional<UUID>> VISUAL_OWNER=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.OPTIONAL_UUID);
     public record Node(Vec3 position,Vec3 direction,float length,int age,int kind) {public boolean enabled(){return age>=0;}}
+    public record CorridorBeam(Vec3 start,Vec3 end,float width) {}
     private UUID ownerId,session;
     private PowerCatalog.Step spec;
     private PowerEngine.StepLease lease;
@@ -78,6 +80,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private double spacing,range;
     private List<LivingEntity> targets=List.of();
     private final Map<UUID,Integer> damagedAt=new HashMap<>();
+    private final Map<Integer,List<com.huntersandgates.families.sans.SansCorridorGeometry.Segment>> beamPaths=new HashMap<>();
     private CompoundTag cachedFrame;
     private List<Node> cachedNodes=List.of();
     private boolean firedSound;
@@ -247,6 +250,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         return true;
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){
+        b.define(CORRIDOR_BEAMS,new CompoundTag());
         b.define(FRAME,new CompoundTag());b.define(SOURCE,"");b.define(FAMILY,"sans");b.define(CHARGE,30);b.define(KIND,PowerConstructEntity.BLASTER);
         b.define(APPEARANCE,SansAppearance.CLASSIC.encode());b.define(VISUAL_OWNER,Optional.empty());
         b.define(PROFILE_ADMITTED,true);
@@ -256,6 +260,25 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     public String family(){return entityData.get(FAMILY);}
     public int chargeTicks(){return entityData.get(CHARGE);}
     public boolean renderAdmitted(){return entityData.get(PROFILE_ADMITTED)&&!isRemoved();}
+    /** Shared native presentation for ordinary and refined beam continuations.
+     * At most two extra legs per logical node; callers keep one original hit budget. */
+    public void syncCorridorBeams(java.util.List<CorridorBeam> rays){
+        if(level().isClientSide||rays.size()>MAX_NODES*2)throw new IllegalArgumentException("Unbounded server beam frame");
+        int[] values=new int[rays.size()*7];
+        for(int i=0;i<rays.size();i++){
+            var ray=rays.get(i);var start=ray.start().subtract(position());var end=ray.end().subtract(position());
+            if(!Double.isFinite(start.lengthSqr())||!Double.isFinite(end.lengthSqr())||start.lengthSqr()>4096*4096||end.lengthSqr()>4096*4096
+                    ||ray.start().distanceToSqr(ray.end())>1024*1024+.01||!Float.isFinite(ray.width())||ray.width()<=0||ray.width()>1.5)throw new IllegalArgumentException("Invalid continuation geometry");
+            double[] coords={start.x,start.y,start.z,end.x,end.y,end.z};for(int j=0;j<6;j++)values[i*7+j]=(int)Math.round(coords[j]*4096);values[i*7+6]=(int)Math.round(ray.width()*1000);
+        }
+        var frame=new CompoundTag();frame.putIntArray("rays",values);entityData.set(CORRIDOR_BEAMS,frame);
+    }
+    public java.util.List<CorridorBeam> visualCorridorBeams(){
+        int[] values=entityData.get(CORRIDOR_BEAMS).getIntArray("rays");if(values.length%7!=0||values.length>MAX_NODES*2*7)return java.util.List.of();
+        var result=new java.util.ArrayList<CorridorBeam>();for(int i=0;i<values.length;i+=7)result.add(new CorridorBeam(
+                position().add(values[i]/4096.0,values[i+1]/4096.0,values[i+2]/4096.0),position().add(values[i+3]/4096.0,values[i+4]/4096.0,values[i+5]/4096.0),values[i+6]/1000f));
+        return java.util.List.copyOf(result);
+    }
     public int visualProfile(int index){var profiles=entityData.get(FRAME).getIntArray("profiles");return index<profiles.length?Math.max(0,Math.min(3,profiles[index])):0;}
     public int visualCharge(int index){var charges=entityData.get(FRAME).getIntArray("charges");return index<charges.length?charges[index]:chargeTicks();}
     public int visualKind(){return entityData.get(KIND);}
@@ -299,6 +322,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         }
         if(age%2==0&&ready(actor)&&!behavior.equals("offense"))interceptProjectiles(level,actor);
         if(age%2==0||age==1){if(isAutonomous())simulateAutonomy(level,actor,true);else if(bonePattern!=null)simulateBones(level,actor,true);else if(profiled)simulateProfiled(level,actor,true);else simulate(level,actor,true);}
+        if(!isAutonomous()&&bonePattern==null&&(profiled||com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(actor,lease)))publishOrdinaryCues(actor);
     }
     private void tickRefinement(ServerLevel level){
         if(ownerId==null||!(level.getEntity(ownerId) instanceof ServerPlayer owner)){discard();return;}
@@ -381,6 +405,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         refinementShots.removeIf(shot->age>=shot.started+shot.charge+shot.duration);
         int[] packed=new int[count*STRIDE],profiles=new int[count],charges=new int[count];
         Map<LivingEntity,List<RefinedShot>> hits=new LinkedHashMap<>();
+        var cues=new ArrayList<com.huntersandgates.families.sans.SansRemoteCues.Node>();
         for(int i=0;i<count;i++){
             final int index=i;var shot=refinementShots.stream().filter(value->value.node==index).findFirst().orElse(null);
             boolean skull=bonePattern==null;Vec3 origin=shot==null?refinedOrigin(owner,i):shot.placement.origin();
@@ -401,6 +426,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                         if(valid){
                             level.playSound(null,BlockPos.containing(origin),PowerSounds.FIRE.get(),SoundSource.PLAYERS,.5f,1);
                             for(var target:targets)if(SansBlasterProfiles.observed(owner,target,Math.min(range,nodeRange))
+                                    &&com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,target,i)
                                     &&target.getBoundingBox().inflate(.3*width).clip(origin,end).isPresent()
                                     &&PowerCombat.blockedEnd(level,this,origin,target.getEyePosition()).distanceToSqr(target.getEyePosition())<.001)
                                 hits.computeIfAbsent(target,ignored->new ArrayList<>()).add(shot);
@@ -408,6 +434,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                     }
                 }
             }
+            if(effects&&shot!=null&&clear)cues.add(com.huntersandgates.families.sans.SansRemoteCues.blaster(
+                    this,i,origin,direction,(float)origin.distanceTo(end),blasters.range(owner,i),local,delay,blasters.profile(i).ordinal(),width));
             profiles[i]=skull?blasters.profile(i).ordinal():0;charges[i]=delay;int offset=i*STRIDE;Vec3 relative=origin.subtract(position());
             packed[offset]=(int)Math.round(relative.x*4096);packed[offset+1]=(int)Math.round(relative.y*4096);packed[offset+2]=(int)Math.round(relative.z*4096);
             packed[offset+3]=(int)Math.round(direction.x*32767);packed[offset+4]=(int)Math.round(direction.y*32767);packed[offset+5]=(int)Math.round(direction.z*32767);
@@ -420,6 +448,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             if(blasters.aroundHits(owner,target,lease,indices,shares,()->PowerTargets.hit(owner,target,amount,spec,lease)))FormationCombatBudget.hit(owner,target.getUUID());
         }
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);entityData.set(FRAME,frame);
+        if(effects&&bonePattern==null)com.huntersandgates.families.sans.SansRemoteCues.publish(this,owner.getUUID(),sourceAbility(),appearance(),cues);
     }
     private boolean refinedGuardianReady(ServerPlayer owner){
         if(refinementMode()!=SansSustainedProfiles.Mode.GUARDIAN||!fundedActive()||!lease.valid(owner))return false;
@@ -552,6 +581,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);entityData.set(FRAME,frame);
     }
     private void simulateProfiled(ServerLevel level,LivingEntity actor,boolean damageEnabled){
+        boolean routing=family().equals("sans")&&com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(actor,lease);
+        beamPaths.clear();var continuations=new ArrayList<CorridorBeam>();
         int[] packed=new int[count*STRIDE],profiles=new int[count],charges=new int[count];
         Vec3 root=shape==Shape.ORBIT||shape==Shape.DOME?actor.getEyePosition().add(0,.4,0):anchor;
         var forward=point(initialAim);Map<LivingEntity,Map<Integer,Integer>> exposed=new LinkedHashMap<>();boolean firing=false;
@@ -598,14 +629,15 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             Vec3 direction=profiledAim[i],end=origin;
             boolean active=clear&&local>=nodeCharge&&local<nodeCharge+duration&&(behavior.equals("offense")||age<counterUntil);
             if(active){
-                end=PowerCombat.blockedEnd(level,this,origin,origin.add(direction.scale(nodeRange)));firing=true;
+                var paths=ordinaryPaths(level,actor,origin,direction,nodeRange,.3*width,routing);beamPaths.put(i,paths);
+                end=paths.getFirst().end();firing=true;for(var ray:paths.stream().skip(1).toList())continuations.add(new CorridorBeam(ray.start(),ray.end(),(float)width));
                 if(damageEnabled&&!behavior.equals("shield"))for(var victim:targets){
                     if(!SansBlasterProfiles.observed(actor,victim,nodeRange)
                             ||!com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,victim,i))continue;
                     int phase=i*windows+(local-nodeCharge)/10;var paid=profileExposures.get(victim.getUUID());
                     if(!blasters.standardOnly()&&paid!=null&&paid.get(phase))continue;
-                    if(victim.getBoundingBox().inflate(.3*width).clip(origin,end).isPresent()
-                            &&PowerCombat.blockedEnd(level,this,origin,victim.getEyePosition()).distanceToSqr(victim.getEyePosition())<.001)
+                    if(paths.stream().anyMatch(path->victim.getBoundingBox().inflate(.3*width).clip(path.start(),path.end()).isPresent()
+                            &&PowerCombat.blockedEnd(level,this,path.start(),victim.getEyePosition()).distanceToSqr(victim.getEyePosition())<.001))
                         exposed.computeIfAbsent(victim,k->new LinkedHashMap<>()).put(i,phase);
                 }
             }
@@ -627,14 +659,11 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             }
         }
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);entityData.set(FRAME,frame);
-        if(damageEnabled){
-            var cues=new ArrayList<com.huntersandgates.families.sans.SansRemoteCues.Node>();var nodes=visualNodes();
-            for(int i=0;i<nodes.size();i++){var node=nodes.get(i);if(node.enabled())cues.add(com.huntersandgates.families.sans.SansRemoteCues.blaster(
-                    this,i,node.position(),node.direction(),node.length(),blasters.range(actor,i),node.age(),visualCharge(i),visualProfile(i),blasters.width(i)));}
-            com.huntersandgates.families.sans.SansRemoteCues.publish(this,actor.getUUID(),sourceAbility(),appearance(),cues);
-        }
+        syncCorridorBeams(continuations);
     }
     private void simulate(ServerLevel level,LivingEntity actor,boolean damageEnabled){
+        boolean routing=family().equals("sans")&&com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(actor,lease);
+        beamPaths.clear();var continuations=new ArrayList<CorridorBeam>();
         int[] packed=new int[count*STRIDE];
         Vec3 root=shape==Shape.ORBIT||shape==Shape.DOME?actor.getEyePosition().add(0,.4,0):anchor;
         var forward=point(initialAim);
@@ -653,11 +682,13 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             Vec3 direction=vector(FormationLayout.direction(mode,point(origin),forward,point(target),i,count,Math.max(0,local-charge)));
             Vec3 end=origin;boolean active=clear&&local>=charge&&local<charge+duration&&(behavior.equals("offense")||age<counterUntil);
             if(active){
-                end=PowerCombat.blockedEnd(level,this,origin,origin.add(direction.scale(range)));firing=true;
+                var paths=ordinaryPaths(level,actor,origin,direction,range,.3,routing);beamPaths.put(i,paths);
+                end=paths.getFirst().end();firing=true;for(var ray:paths.stream().skip(1).toList())continuations.add(new CorridorBeam(ray.start(),ray.end(),1));
                 if(damageEnabled&&!behavior.equals("shield")&&(behavior.equals("offense")||age<counterUntil))for(var victim:targets){
                     if(exposed.contains(victim.getUUID())||!NativeHunterAccess.isValidTarget(actor,victim))continue;
-                    if(victim.getBoundingBox().inflate(.3).clip(origin,end).isPresent()
-                            &&PowerCombat.blockedEnd(level,this,origin,victim.getEyePosition()).distanceToSqr(victim.getEyePosition())<.001)exposed.add(victim.getUUID());
+                    if(routing&&!com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,victim,i))continue;
+                    if(paths.stream().anyMatch(path->victim.getBoundingBox().inflate(.3).clip(path.start(),path.end()).isPresent()
+                            &&PowerCombat.blockedEnd(level,this,path.start(),victim.getEyePosition()).distanceToSqr(victim.getEyePosition())<.001))exposed.add(victim.getUUID());
                 }
             }
             int o=i*STRIDE;Vec3 relative=origin.subtract(position());
@@ -675,6 +706,27 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         }
         damagedAt.entrySet().removeIf(e->age-e.getValue()>100);
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);entityData.set(FRAME,frame);
+        syncCorridorBeams(continuations);
+    }
+    private List<com.huntersandgates.families.sans.SansCorridorGeometry.Segment> ordinaryPaths(ServerLevel level,LivingEntity actor,Vec3 origin,Vec3 direction,double distance,double radius,boolean routing){
+        return routing?com.huntersandgates.families.sans.SansCorridorController.trace(actor,lease,origin,direction,distance,radius,Set.of()).segments()
+                :List.of(new com.huntersandgates.families.sans.SansCorridorGeometry.Segment(origin,PowerCombat.blockedEnd(level,this,origin,origin.add(direction.scale(distance)))));
+    }
+    private void publishOrdinaryCues(LivingEntity actor){
+        if(!com.huntersandgates.families.sans.SansRemoteCues.due(this))return;
+        var level=(ServerLevel)level();boolean routing=family().equals("sans")&&com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(actor,lease);
+        var cues=new ArrayList<com.huntersandgates.families.sans.SansRemoteCues.Node>();var nodes=visualNodes();
+        for(int i=0;i<nodes.size();i++){
+            var node=nodes.get(i);int local=age-FormationLayout.offsetTicks(mode,i,gap),nodeCharge=visualCharge(i);
+            if(!node.enabled()||local<0||local>=nodeCharge+duration)continue;
+            double reach=profiled?blasters.range(actor,i):range,width=profiled?blasters.width(i):1;
+            var paths=local<nodeCharge?ordinaryPaths(level,actor,node.position(),node.direction(),reach,.3*width,routing):beamPaths.getOrDefault(i,List.of());
+            float preview=paths.isEmpty()?0:(float)paths.getFirst().length();
+            var extras=paths.stream().skip(1).map(ray->new com.huntersandgates.families.sans.SansRemoteCues.Ray(ray.start(),ray.end())).toList();
+            cues.add(new com.huntersandgates.families.sans.SansRemoteCues.Node(i,node.position(),node.direction(),node.length(),preview,local,nodeCharge,
+                    visualProfile(i),(float)width,PowerConstructEntity.BLASTER,extras));
+        }
+        com.huntersandgates.families.sans.SansRemoteCues.publish(this,actor.getUUID(),sourceAbility(),appearance(),cues);
     }
     private int readyProfileNode(){
         for(int i=0;i<count;i++){
@@ -804,6 +856,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     @Override public AABB getBoundingBoxForCulling(){
         AABB bounds=getBoundingBox().inflate(80);
         for(var node:visualNodes())if(node.enabled())bounds=bounds.minmax(new AABB(node.position(),node.position().add(node.direction().scale(node.length()))).inflate(2));
+        for(var ray:visualCorridorBeams())bounds=bounds.minmax(new AABB(ray.start(),ray.end()).inflate(2));
         return bounds;
     }
     @Override public boolean shouldRenderAtSqrDistance(double distance){

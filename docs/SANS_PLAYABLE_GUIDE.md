@@ -12,6 +12,12 @@ After the release is activated, close Minecraft and Prism, open Test Studio
 
 ## Start playing
 
+Use `/huntersans menu` to open the Sans control panel. Its Loadout, Blasters,
+Automation, Colossus, Appearance and Progression pages show server-observed
+state and use the existing native controls. Loadout shows the actual next-cast
+mana quote, cooldown, equipped slots and lock reason. The optional **Open Sans
+Control Panel** keybinding starts unassigned in Minecraft Controls.
+
 1. Complete the native SLR Hunter Rank Evaluator assessment. Confirm that your
    character owns Sans with `/hunterpowers status`.
 2. Open **Controls → Solo Leveling Keybinds**. Bind **Toggle Combat Mode**, your
@@ -109,6 +115,8 @@ The original finite version remains the default.
 
 Replace `on` with `off` to select the original finite version for future casts.
 Use `/huntersans refinement <profile> release` to end that active source.
+The panel's **Release refinements** button, or `/huntersans refinement release`,
+ends your active sustained profiles together while respecting safe stance exits.
 Orbit, Bone Barrage and Legion accept
 `/huntersans refinement <profile> volley` while their paid source is active.
 

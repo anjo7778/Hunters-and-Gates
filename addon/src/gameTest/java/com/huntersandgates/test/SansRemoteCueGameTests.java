@@ -20,14 +20,25 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
  * observation is separately required by SansRemoteCueClientProbe. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansRemoteCueGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=90)
     public static void remoteCuesCarryActualPaidGeometryToNativeAudienceAndExpire(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var viewer=TestHunters.opposing(h);var target=FormationGameTests.enemy(h);
-        Runnable close=()->{PowerCombat.clear(f.player);target.discard();viewer.close();f.close();};
+        var forced=new HashSet<Long>();
+        var terrain=new HashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        Runnable close=()->{PowerCombat.clear(f.player);target.discard();viewer.close();f.close();terrain.forEach((pos,state)->h.getLevel().setBlock(pos,state,2));terrain.clear();for(long key:forced)h.getLevel().setChunkForced(net.minecraft.world.level.ChunkPos.getX(key),net.minecraft.world.level.ChunkPos.getZ(key),false);};
         try {
             f.state().Level=81;f.state().prevLevel=81;PowerProfiles.ensureAwakening(f.player);
             f.state().Mana=HunterMana.maximum(f.player);f.state().MP=f.state().Mana;
             net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
+            var base=f.player.blockPosition();
+            for(int x=(base.getX()>>4)-1;x<=(base.getX()>>4)+1;x++)for(int z=(base.getZ()>>4)-1;z<=((base.getZ()+270)>>4)+1;z++){
+                long key=net.minecraft.world.level.ChunkPos.asLong(x,z);if(!h.getLevel().getForcedChunks().contains(key)){h.getLevel().setChunkForced(x,z,true);forced.add(key);}h.getLevel().getChunk(x,z);
+            }
+            // formation_arena carves its air into the native flat terrain;
+            // extend only this finite five-block-wide observation lane.
+            for(int x=-2;x<=2;x++)for(int y=0;y<=6;y++)for(int z=0;z<=270;z++){
+                var pos=base.offset(x,y,z);var old=h.getLevel().getBlockState(pos);if(!old.isAir()){terrain.put(pos,old);h.getLevel().setBlock(pos,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),2);}
+            }
             h.getLevel().addNewPlayer(viewer.player);viewer.player.setNoGravity(true);viewer.player.setPos(f.player.position().add(0,0,110));
             target.discard(); // Keep this transport fixture's authentic cast ray approximately horizontal.
             viewer.drainOutboundPackets();
@@ -40,7 +51,8 @@ public final class SansRemoteCueGameTests {
             h.assertTrue(HunterMana.current(f.player)<before&&source.renderAdmitted(),"The exact source is actually paid before any cue is emitted");
             h.runAfterDelay(2,()->{try{
                 var packets=receive(h,viewer,source.getUUID());
-                h.assertTrue(!packets.isEmpty(),"A remote native listener receives real server-authored warning packets");
+                h.assertTrue(!packets.isEmpty(),"A remote native listener receives real server-authored warning packets; source="+source.renderAdmitted()+"/"+source.visualAge()
+                        +", nativeAudience="+h.getLevel().players().contains(viewer.player)+", clippedPreview="+SansRemoteCues.blaster(source,source.muzzlePosition(),source.visualDirection(),0,256,source.visualAge(),source.chargeTicks(),2,1.5).previewLength());
                 var frame=packets.getLast();var node=frame.nodes().getFirst();
                 h.assertTrue(frame.world().equals(h.getLevel().dimension().location())&&frame.owner().equals(f.player.getUUID())
                         &&node.origin().distanceToSqr(source.muzzlePosition())<.0001&&node.length()==0&&node.previewLength()>110
@@ -59,7 +71,7 @@ public final class SansRemoteCueGameTests {
             }catch(RuntimeException|Error error){close.run();throw error;}});
         }catch(RuntimeException|Error error){close.run();throw error;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=60)
     public static void remoteCuesRespectActualGasterNinetySixBlockRendererBoundary(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             f.state().Level=100;f.state().prevLevel=100;SansQualificationFixture.newTranscendent(f.player);PowerProfiles.ensureAwakening(f.player);

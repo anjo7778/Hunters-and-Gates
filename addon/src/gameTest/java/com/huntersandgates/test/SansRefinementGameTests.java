@@ -10,6 +10,7 @@ import com.huntersandgates.power.*;
 import java.util.*;
 import java.util.function.Consumer;
 import net.minecraft.gametest.framework.*;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Arrow;
@@ -236,5 +237,47 @@ public final class SansRefinementGameTests {
                     "The same rejected skill can then admit exactly once through the freed capacity");
             PowerCombat.clear(f.player);h.assertTrue(PowerCombat.activeConstructs(f.player)==0,"All active and pending reservations follow source cleanup");
         }h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    public static void refinementWarningsBelongOnlyToPaidShotsAndKeepTheirNativeGeneration(GameTestHelper h){
+        var f=prepare(h,PowerMastery.MASTER);var viewer=TestHunters.opposing(h);var target=FormationGameTests.enemy(h);
+        Runnable cleanup=()->{PowerCombat.clear(f.player);viewer.close();close(f,target);};
+        try{
+            h.getLevel().addNewPlayer(viewer.player);viewer.player.setNoGravity(true);viewer.player.setPos(f.player.position().add(8,0,0));
+            viewer.drainOutboundPackets();var source=cast(h,f,Mode.ORBIT);var generations=new HashMap<Integer,Long>();
+            h.runAfterDelay(30,()->{
+                try{
+                    h.assertTrue(refinementFrames(viewer,source).stream().allMatch(frame->frame.nodes().isEmpty()),"Unfired idle skulls do not advertise fake charging or damaging rays");
+                    double balance=HunterMana.current(f.player);h.assertTrue(source.refinementVolley(f.player)
+                            &&HunterMana.current(f.player)==balance-Math.ceil(HunterMana.maximum(f.player)*.05),"A real native follow-up debit funds the four visible shot warnings");
+                }catch(RuntimeException|Error error){cleanup.run();throw error;}
+            });
+            h.runAfterDelay(35,()->{
+                try{
+                    var frames=refinementFrames(viewer,source).stream().filter(frame->!frame.nodes().isEmpty()).toList();
+                    h.assertTrue(!frames.isEmpty(),"An actual native audience receives the paid source's charging geometry");
+                    var frame=frames.getLast();h.assertTrue(frame.nodes().size()==4&&frame.owner().equals(f.player.getUUID()),"Only the four paid slots are included in the owner-attributed warning");
+                    for(var node:frame.nodes()){
+                        h.assertTrue(node.age()<node.charge()&&node.length()==0&&node.previewLength()>0,"The native packet records actual charging, clipped future ray geometry");
+                        generations.put(node.slot(),frame.tick()-node.age());
+                    }
+                }catch(RuntimeException|Error error){cleanup.run();throw error;}
+            });
+            h.runAfterDelay(43,()->{
+                try{
+                    var frame=refinementFrames(viewer,source).stream().filter(value->!value.nodes().isEmpty()).reduce((a,b)->b).orElseThrow();
+                    h.assertTrue(frame.nodes().stream().allMatch(node->Objects.equals(generations.get(node.slot()),frame.tick()-node.age())),
+                            "Refreshes preserve the actual birth tick of each paid shot rather than resetting remote warning history");
+                    h.assertTrue(source.releaseRefinement(f.player),"Owned refinement release succeeds");
+                    h.assertTrue(refinementFrames(viewer,source).stream().anyMatch(value->value.nodes().isEmpty()),"Source removal sends the actual audience its bounded empty cleanup frame");
+                    cleanup.run();h.succeed();
+                }catch(RuntimeException|Error error){cleanup.run();throw error;}
+            });
+        }catch(RuntimeException|Error error){cleanup.run();throw error;}
+    }
+    private static List<SansRemoteCues.Snapshot> refinementFrames(TestHunters viewer,PowerFormationEntity source){
+        return viewer.drainOutboundPackets().stream().filter(packet->packet instanceof ClientboundCustomPayloadPacket payload
+                &&payload.payload() instanceof SansRemoteCues.Snapshot frame&&frame.source().equals(source.getUUID()))
+                .map(packet->(SansRemoteCues.Snapshot)((ClientboundCustomPayloadPacket)packet).payload()).toList();
     }
 }

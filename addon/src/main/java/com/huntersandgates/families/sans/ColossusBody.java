@@ -32,7 +32,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
     private ColossusLeaseAnchor source;
     private ServerPlayer owner;
     private ColossusCombatController.Command command=ColossusCombatController.Command.FOLLOW;
-    private UUID markedTarget;
+    private UUID markedTarget,attackTarget;
     private Vec3 guardPosition,landPosition,facing=new Vec3(0,0,1);
     private ColossusCombatController.Ticket attack;
     private ColossusBeamGeometry.Beam ray;
@@ -147,7 +147,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
         if(next==ColossusCombatController.Command.GUARD&&(location==null||!Double.isFinite(location.lengthSqr())
                 ||location.distanceToSqr(owner.position())>24*24))return false;
         if(next!=ColossusCombatController.Command.RIDE&&next!=ColossusCombatController.Command.LAND&&!prepareDismiss())return false;
-        if(command!=next){attack=null;ray=null;publish("idle",-1,null);}
+        if(command!=next){attack=null;attackTarget=null;ray=null;publish("idle",-1,null);}
         command=next;markedTarget=next==ColossusCombatController.Command.ATTACK?target.getUUID():null;
         guardPosition=next==ColossusCombatController.Command.GUARD?location:null;landPosition=null;return true;
     }
@@ -235,9 +235,9 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
         if(now<assemblyUntil)return;
         if(attack!=null){
             if(now<attack.strikeTick)return;
-            var ticket=attack;attack=null;
+            var ticket=attack;attack=null;var admittedTarget=attackTarget;attackTarget=null;
             var fixedRay=ray;ray=null;
-            if(now==ticket.strikeTick)strike(e,runtime,ticket,fixedRay);
+            if(now==ticket.strikeTick)strike(e,runtime,ticket,fixedRay,admittedTarget);
             else publish("idle",-1,null);
             return;
         }
@@ -272,7 +272,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
                 if(!physicalReach(target,candidate))continue;
                 inReach=true;
                 var ticket=runtime.begin(sourceId,candidate,false);
-                if(ticket.isPresent()){attack=ticket.get();publish(candidate.name().toLowerCase(Locale.ROOT),attack.strikeTick,null);return;}
+                if(ticket.isPresent()){attack=ticket.get();attackTarget=target.getUUID();publish(candidate.name().toLowerCase(Locale.ROOT),attack.strikeTick,null);return;}
             }
             if(inReach){publish("idle",-1,null);return;}
         }
@@ -280,7 +280,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
             var plan=ColossusBeamGeometry.aim(vec(mouth()),vec(target.getBoundingBox().getCenter()),32).map(this::clipped).orElse(null);
             if(plan!=null&&plan.length()>1){
                 var ticket=runtime.begin(sourceId,ColossusCombatController.Attack.GASTER_BEAM,false);
-                if(ticket.isPresent()){attack=ticket.get();ray=plan;publish("beam_charge",attack.strikeTick,ray);return;}
+                if(ticket.isPresent()){attack=ticket.get();attackTarget=target.getUUID();ray=plan;publish("beam_charge",attack.strikeTick,ray);return;}
             }
         }
         // Insufficient beam mana never stops ordinary pursuit/melee.
@@ -300,7 +300,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
         }else if(!physicalReach(target,kind)||kind==ColossusCombatController.Attack.GROUND_SLAM&&!PowerTargets.standable(this,position()))return false;
         var ticket=runtime.begin(sourceId,kind,true);
         if(ticket.isEmpty())return false;
-        attack=ticket.get();ray=plan;
+        attack=ticket.get();attackTarget=target.getUUID();ray=plan;
         publish(kind==ColossusCombatController.Attack.GASTER_BEAM?"beam_charge":kind.name().toLowerCase(Locale.ROOT),attack.strikeTick,ray);
         return true;
     }
@@ -311,12 +311,17 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
         if(delta.lengthSqr()>radius*radius)return false;
         return switch(kind){case CLAW,BITE->delta.normalize().dot(facing)>.2;case TAIL_SWEEP->Math.abs(delta.y)<2.5;case GROUND_SLAM->Math.abs(delta.y)<1.8;default->false;};
     }
-    private void strike(FamilyExecution e,ColossusNativeRuntime runtime,ColossusCombatController.Ticket ticket,ColossusBeamGeometry.Beam fixedRay){
+    private void strike(FamilyExecution e,ColossusNativeRuntime runtime,ColossusCombatController.Ticket ticket,ColossusBeamGeometry.Beam fixedRay,UUID admittedTarget){
         if(!live()||!e.valid()){publish("idle",-1,null);return;}
         var kind=ticket.attack;
         if(kind==ColossusCombatController.Attack.GASTER_BEAM){
             var shot=fixedRay==null?null:clipped(fixedRay);
-            if(shot==null||shot.length()<.1||!runtime.resolve(ticket,true)){publish("idle",-1,null);return;}
+            var observed=admittedTarget==null?null:e.level().getEntity(admittedTarget);
+            boolean current=observed instanceof LivingEntity target&&hostile(target)&&distanceToSqr(target)<=28*28
+                    &&e.loaded(target.getBoundingBox())&&PowerCombat.hasLoadedLineOfSight(this,target);
+            // The original target must still authorize this queued shot before its
+            // debit. The admitted ray stays fixed: a real dodge may miss a paid beam.
+            if(!runtime.resolve(ticket,current&&shot!=null&&shot.length()>=.1)){publish("idle",-1,null);return;}
             showUntil=e.level().getGameTime()+6;publish("beam_fire",showUntil,shot);
             for(var target:e.level().getEntitiesOfClass(LivingEntity.class,new AABB(vec(shot.mouth()),vec(shot.end())).inflate(.1),this::hostile).stream().limit(16).toList()){
                 if(!live()||!e.valid())break;AABB b=target.getBoundingBox();

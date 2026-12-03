@@ -52,6 +52,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     // Client-only presentation association. Never used for damage or ownership checks.
     private static final EntityDataAccessor<java.util.Optional<UUID>> VISUAL_OWNER = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Integer> EYE_LIFE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<CompoundTag> CORRIDOR_RAYS=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.COMPOUND_TAG);
     private String cachedVisualEncoding = "";
     private SansAppearance cachedVisual = SansAppearance.CLASSIC;
     private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache animations=software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
@@ -66,6 +67,8 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private boolean npcOwner;
     private int lifetime=70,chargeTicks=24,durationTicks=7,intervalTicks=7;
     private double beamRange=24,projectileSpeed=1.25;
+    private double projectilePathLeft=1024;
+    private final java.util.Set<UUID> projectileCorridors=new java.util.HashSet<>();
     private com.huntersandgates.platform.PowerCatalog.Step specification;
     private com.huntersandgates.platform.PowerEngine.StepLease lease;
     private SansBlasterProfiles.Quote blasters;private UUID blasterTarget;private boolean profiled;
@@ -171,7 +174,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
         }
         entityData.set(CHARGE,chargeTicks);
         refreshEyeLifetime();
-        if(kind()==BONE||kind()==SPELL)setDeltaMovement(aim.scale(projectileSpeed));return this;
+        if(kind()==BONE||kind()==SPELL){setDeltaMovement(aim.scale(projectileSpeed));projectilePathLeft=Math.min(1024,lifetime*projectileSpeed);}return this;
     }
     /** A paid eight-bone refinement keeps the exact original source and its revocable native permission. */
     public boolean inheritPaidSource(LivingEntity owner,com.huntersandgates.platform.PowerEngine.StepLease source){
@@ -197,6 +200,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
         builder.define(SANS_VISUAL,SansAppearance.CLASSIC.encode());
         builder.define(VISUAL_OWNER,java.util.Optional.empty());
         builder.define(EYE_LIFE,0);
+        builder.define(CORRIDOR_RAYS,new CompoundTag());
         builder.define(AIM_X,0f);builder.define(AIM_Y,0f);builder.define(AIM_Z,1f);
         builder.define(MUZZLE_X,0f);builder.define(MUZZLE_Y,0f);builder.define(MUZZLE_Z,0f);
         builder.define(FAMILY,"sans");
@@ -257,6 +261,19 @@ public final class PowerConstructEntity extends Entity implements software.berni
     }
     public Vec3 visualDirection(){if(beam())return new Vec3(entityData.get(AIM_X),entityData.get(AIM_Y),entityData.get(AIM_Z)).normalize();double y=Math.toRadians(getYRot()),p=Math.toRadians(getXRot());return new Vec3(Math.sin(y)*Math.cos(p),-Math.sin(p),Math.cos(y)*Math.cos(p));}
     public Vec3 muzzlePosition(){return position().add(entityData.get(MUZZLE_X),entityData.get(MUZZLE_Y),entityData.get(MUZZLE_Z));}
+    public java.util.List<com.huntersandgates.families.sans.SansRemoteCues.Ray> visualCorridorRays(){
+        int[] values=entityData.get(CORRIDOR_RAYS).getIntArray("rays");if(values.length%6!=0||values.length>12)return java.util.List.of();
+        var result=new java.util.ArrayList<com.huntersandgates.families.sans.SansRemoteCues.Ray>();
+        for(int i=0;i<values.length;i+=6)result.add(new com.huntersandgates.families.sans.SansRemoteCues.Ray(
+                position().add(values[i]/4096.0,values[i+1]/4096.0,values[i+2]/4096.0),position().add(values[i+3]/4096.0,values[i+4]/4096.0,values[i+5]/4096.0)));
+        return java.util.List.copyOf(result);
+    }
+    private void syncCorridorRays(java.util.List<com.huntersandgates.families.sans.SansCorridorGeometry.Segment> rays){
+        if(rays.size()>2)throw new IllegalArgumentException("At most two continuation rays");int[] values=new int[rays.size()*6];
+        for(int i=0;i<rays.size();i++){var start=rays.get(i).start().subtract(position());var end=rays.get(i).end().subtract(position());
+            double[] points={start.x,start.y,start.z,end.x,end.y,end.z};for(int j=0;j<6;j++)values[i*6+j]=(int)Math.round(points[j]*4096);}
+        var frame=new CompoundTag();frame.putIntArray("rays",values);entityData.set(CORRIDOR_RAYS,frame);
+    }
     @Override public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache(){return animations;}
     @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers){
         controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this,"cast",0,state->{
@@ -268,7 +285,8 @@ public final class PowerConstructEntity extends Entity implements software.berni
         }));
     }
     @Override public AABB getBoundingBoxForCulling(){
-        return beam()?getBoundingBox().inflate(2).minmax(new AABB(muzzlePosition(),muzzlePosition().add(visualDirection().scale(beamLength()))).inflate(2)):super.getBoundingBoxForCulling().inflate(.6);
+        AABB bounds=beam()?getBoundingBox().inflate(2).minmax(new AABB(muzzlePosition(),muzzlePosition().add(visualDirection().scale(beamLength()))).inflate(2)):super.getBoundingBoxForCulling().inflate(.6);
+        for(var ray:visualCorridorRays())bounds=bounds.minmax(new AABB(ray.start(),ray.end()).inflate(2));return bounds;
     }
     @Override public boolean shouldRenderAtSqrDistance(double distance){double reach=96+beamLength();return distance<reach*reach;}
 
@@ -334,6 +352,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
     }
 
     private void tickProjectile(ServerLevel level, LivingEntity player) {
+        if(kind()==BONE&&familyId.equals("sans")&&lease!=null&&(com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(player,lease)||!projectileCorridors.isEmpty())){
+            tickCorridorProjectile(level,player);return;
+        }
         Vec3 start = position();
         Vec3 fullEnd = start.add(getDeltaMovement());
         Vec3 end = PowerCombat.blockedEnd(level, this, start, fullEnd);
@@ -351,10 +372,32 @@ public final class PowerConstructEntity extends Entity implements software.berni
             if(--pierce<=0){discard();return;}
         }
         setPos(end);
+        projectilePathLeft=Math.max(0,projectilePathLeft-start.distanceTo(end));
         face(getDeltaMovement());
         if (end.distanceToSqr(fullEnd) > .0001) { discard(); return; }
         if (age % 2 == 0) level.sendParticles(kind()==SPELL?com.huntersandgates.platform.FamilyParticles.ambient(family()):kind() == SWORD ? ParticleTypes.ENCHANT : ParticleTypes.END_ROD,
                 getX(), getY(), getZ(), kind()==SPELL?3:1, .04, .04, .04, .01);
+    }
+
+    private void tickCorridorProjectile(ServerLevel level,LivingEntity player){
+        double speed=getDeltaMovement().length();if(speed<.000001||projectilePathLeft<.000001){discard();return;}
+        var route=com.huntersandgates.families.sans.SansCorridorController.trace(player,lease,position(),getDeltaMovement().normalize(),projectilePathLeft,.4,projectileCorridors);
+        var advance=com.huntersandgates.families.sans.SansCorridorProjectile.advance(route,getDeltaMovement().normalize(),speed,projectilePathLeft);
+        for(var segment:advance.segments()){
+            Vec3 start=segment.start(),end=segment.end();
+            var hits=level.getEntitiesOfClass(LivingEntity.class,new AABB(start,end).inflate(.4),target->NativeHunterAccess.isValidTarget(player,target)
+                    &&!struck.contains(target.getUUID())&&target.getBoundingBox().inflate(.18).clip(start,end).isPresent()&&clearLineTo(level,start,target))
+                    .stream().sorted(Comparator.comparingDouble(target->target.getBoundingBox().inflate(.18).clip(start,end).orElse(end).distanceToSqr(start))).limit(pierce).toList();
+            for(var hit:hits){
+                struck.add(hit.getUUID());if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification,lease);
+                level.sendParticles(ParticleTypes.CRIT,hit.getX(),hit.getY()+.8,hit.getZ(),6,.2,.3,.2,.03);
+                if(--pierce<=0){discard();return;}
+            }
+        }
+        projectileCorridors.addAll(advance.crossed());projectilePathLeft=Math.max(0,projectilePathLeft-advance.consumed());
+        setPos(advance.end());setDeltaMovement(advance.direction().scale(speed));face(advance.direction());
+        if(advance.ended()){discard();return;}
+        if(age%2==0)level.sendParticles(ParticleTypes.END_ROD,getX(),getY(),getZ(),1,.04,.04,.04,.01);
     }
 
     private void tickBlaster(ServerLevel level, LivingEntity player) {
@@ -372,27 +415,39 @@ public final class PowerConstructEntity extends Entity implements software.berni
             entityData.set(AIM_X,(float)aim.x);entityData.set(AIM_Y,(float)aim.y);entityData.set(AIM_Z,(float)aim.z);face(aim);
         }
         boolean firing=age>=chargeTicks&&age<chargeTicks+durationTicks;
-        Vec3 end=firing?PowerCombat.blockedEnd(level,this,muzzle,muzzle.add(aim.scale(beamRange))):muzzle;
+        double width=profiled?blasters.width(slot):1;
+        boolean remoteDue=com.huntersandgates.families.sans.SansRemoteCues.due(this);
+        var routed=(firing||remoteDue)&&kind()==BLASTER&&familyId.equals("sans")&&com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(player,lease)
+                ?com.huntersandgates.families.sans.SansCorridorController.trace(player,lease,muzzle,aim,beamRange,.7*width,java.util.Set.of()):null;
+        var paths=routed==null?java.util.List.of(new com.huntersandgates.families.sans.SansCorridorGeometry.Segment(muzzle,
+                firing?PowerCombat.blockedEnd(level,this,muzzle,muzzle.add(aim.scale(beamRange))):muzzle)):routed.segments();
+        Vec3 end=firing?paths.getFirst().end():muzzle;
         entityData.set(BEAM_LENGTH,(float)muzzle.distanceTo(end));
-        if(profiled)com.huntersandgates.families.sans.SansRemoteCues.publish(this,ownerId,sourceAbility(),visualAppearance(),
-                java.util.List.of(com.huntersandgates.families.sans.SansRemoteCues.blaster(this,muzzle,aim,beamLength(),beamRange,age,chargeTicks,blasterProfile().ordinal(),blasterWidth())));
+        syncCorridorRays(firing?paths.stream().skip(1).toList():java.util.List.of());
+        if(remoteDue&&(profiled||routed!=null)){
+            var cue=com.huntersandgates.families.sans.SansRemoteCues.blaster(this,muzzle,aim,beamLength(),beamRange,age,chargeTicks,blasterProfile().ordinal(),width);
+            if(routed!=null)cue=new com.huntersandgates.families.sans.SansRemoteCues.Node(0,muzzle,aim,beamLength(),(float)paths.getFirst().length(),
+                    age,chargeTicks,blasterProfile().ordinal(),(float)width,BLASTER,paths.stream().skip(1).map(ray->new com.huntersandgates.families.sans.SansRemoteCues.Ray(ray.start(),ray.end())).toList());
+            com.huntersandgates.families.sans.SansRemoteCues.publish(this,ownerId,sourceAbility(),visualAppearance(),java.util.List.of(cue));
+        }
         if(age==1)level.playSound(null,net.minecraft.core.BlockPos.containing(muzzle),kind()==BLASTER?PowerSounds.CHARGE.get():SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.55f,1f);
         if (age < chargeTicks) {
             level.sendParticles(kind()==BLASTER?ParticleTypes.SOUL_FIRE_FLAME:com.huntersandgates.platform.FamilyParticles.ambient(family()), muzzle.x,muzzle.y,muzzle.z, 2, .18, .18, .18, .01);
         }
         if (firing) {
-            PowerCombat.particles(level,kind()==BLASTER?ParticleTypes.END_ROD:com.huntersandgates.platform.FamilyParticles.tint(family()),muzzle,end,30);
+            for(var path:paths)PowerCombat.particles(level,kind()==BLASTER?ParticleTypes.END_ROD:com.huntersandgates.platform.FamilyParticles.tint(family()),path.start(),path.end(),30);
             if (age == chargeTicks) {
                 level.playSound(null, net.minecraft.core.BlockPos.containing(muzzle), kind()==BLASTER?PowerSounds.FIRE.get():SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .6f, 1f);
-                double width=profiled?blasters.width(slot):1;
-                level.getEntitiesOfClass(LivingEntity.class, new AABB(muzzle, end).inflate(.7*width),
+                var victims=new java.util.LinkedHashMap<UUID,LivingEntity>();
+                for(var path:paths)level.getEntitiesOfClass(LivingEntity.class, new AABB(path.start(),path.end()).inflate(.7*width),
                                 target -> NativeHunterAccess.isValidTarget(player, target)
                                         && (!profiled||SansBlasterProfiles.observed(player,target,beamRange))
-                                        && (!profiled||com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,target,0))
-                                        && target.getBoundingBox().inflate(.45*width).clip(muzzle, end).isPresent()
-                                        && clearLineTo(level, muzzle, target))
-                        .stream().sorted(Comparator.comparingDouble(target->target.position().distanceToSqr(muzzle))).limit(5)
-                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);
+                                        && (!(profiled||routed!=null)||com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,target,0))
+                                        && target.getBoundingBox().inflate(.45*width).clip(path.start(),path.end()).isPresent()
+                                        && clearLineTo(level,path.start(),target))
+                        .stream().sorted(Comparator.comparingDouble(target->target.position().distanceToSqr(path.start()))).limit(5)
+                        .forEach(target->{if(victims.size()<5)victims.putIfAbsent(target.getUUID(),target);});
+                victims.values().forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);
                             else if(profiled)SansBlasterProfiles.aroundHit(player,target,lease,slot,()->com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease));
                             else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease);});
             }

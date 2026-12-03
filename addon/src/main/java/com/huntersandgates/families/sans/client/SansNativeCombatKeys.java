@@ -15,6 +15,7 @@ import org.lwjgl.glfw.GLFW;
 final class SansNativeCombatKeys {
     private static final KeyMapping REFLEX=new KeyMapping("key.huntersgates.sans_reflex",GLFW.GLFW_KEY_UNKNOWN,"key.categories.huntersgates.sans");
     private static final KeyMapping REVERSAL=new KeyMapping("key.huntersgates.sans_reversal",GLFW.GLFW_KEY_UNKNOWN,"key.categories.huntersgates.sans");
+    private static final KeyMapping MENU=new KeyMapping("key.huntersgates.sans_menu",GLFW.GLFW_KEY_UNKNOWN,"key.categories.huntersgates.sans");
     private static final KeyMapping CONTROL=key("control");
     private static final KeyMapping RELEASE=key("release");
     private static final String[] DIRECTIONS={"push","pull","left","right","up","down"};
@@ -26,7 +27,7 @@ final class SansNativeCombatKeys {
     private SansNativeCombatKeys() {}
     private static KeyMapping key(String action){return new KeyMapping("key.huntersgates.soul_"+action,GLFW.GLFW_KEY_UNKNOWN,"key.categories.huntersgates.soul");}
     static void register(RegisterKeyMappingsEvent event){
-        event.register(REFLEX);event.register(REVERSAL);event.register(CONTROL);event.register(RELEASE);
+        event.register(REFLEX);event.register(REVERSAL);event.register(MENU);event.register(CONTROL);event.register(RELEASE);
         for(var key:DIRECTION_KEYS)event.register(key);
     }
     private static boolean clicked(KeyMapping key){boolean clicked=false;while(key.consumeClick())clicked=true;return clicked;}
@@ -48,13 +49,14 @@ final class SansNativeCombatKeys {
     }
     static void tick(ClientTickEvent.Post event){
         tick++;
-        boolean reflex=clicked(REFLEX),reversal=clicked(REVERSAL),released=clicked(RELEASE);
+        boolean reflex=clicked(REFLEX),reversal=clicked(REVERSAL),released=clicked(RELEASE),menu=clicked(MENU);
         clicked(CONTROL);for(var key:DIRECTION_KEYS)clicked(key);
         var mc=Minecraft.getInstance();
         if(!playable()){
             release();if(mc.player==null){connection=null;level=null;}return;
         }
         if(connection!=mc.player.connection||level!=mc.level){release();connection=mc.player.connection;level=mc.level;}
+        if(menu){connection.sendCommand("huntersans menu");return;}
         if(released){
             // Explicit Release also works when the link was opened by a command,
             // hotbar or controller before the modifier was pressed.

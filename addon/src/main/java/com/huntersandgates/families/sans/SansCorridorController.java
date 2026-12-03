@@ -193,6 +193,13 @@ public final class SansCorridorController extends LeasedFamilyController {
     public static SansCorridorGeometry.Trace trace(FamilyExecution source,Vec3 origin,Vec3 direction,double range,double width){
         return trace(source.actor(),source.lease(),origin,direction,range,width,Set.of(),source.paidSource());
     }
+    /** Read-only fast path for existing finite projectiles; no route state or payment permission is issued. */
+    public static boolean hasActiveRoute(LivingEntity owner,PowerEngine.StepLease lease){
+        if(!(owner instanceof ServerPlayer player)||lease==null||!lease.valid(owner)
+                ||!(NativeCastCommits.paidPlayerLease(player,lease)||lease.livePaidProfileSource(owner)))return false;
+        var ability=PowerCatalog.get().abilities().get(lease.abilityId());
+        return ability!=null&&ability.family().equals("sans")&&!ownedPairs(owner).isEmpty();
+    }
     /** Original finite attacks retain their owner, lease, pierce set and native payment; no new hit is made here. */
     public static SansCorridorGeometry.Trace trace(LivingEntity owner,PowerEngine.StepLease lease,Vec3 origin,Vec3 direction,
                                                     double range,double width,Set<UUID> used){

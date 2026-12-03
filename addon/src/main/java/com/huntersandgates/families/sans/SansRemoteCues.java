@@ -117,6 +117,10 @@ public final class SansRemoteCues {
     }
     /** At most one frame per four ticks, and at most 64 sources/1024 retained
      * nodes per actual viewer. The same caps are enforced by the client cache. */
+    public static boolean due(Entity source){
+        if(!(source.level() instanceof ServerLevel level)||source.isRemoved())return false;
+        var state=SOURCES.get(source);return state==null||level.getGameTime()-state.published>=REFRESH;
+    }
     public static void publish(Entity source,UUID owner,String ability,SansAppearance palette,List<Node> nodes){
         if(!(source.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||source.isRemoved()||owner==null||palette==null)return;
         var state=SOURCES.computeIfAbsent(source,k->new Source());long now=level.getGameTime();

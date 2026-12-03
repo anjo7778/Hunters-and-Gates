@@ -203,4 +203,44 @@ public final class ColossusNativeGameTests {
         }catch(RuntimeException|Error failure){PowerCombat.clear(p);f.close();throw failure;}
     }
 
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    public static void queuedColossusBeamLosesItsTargetBeforeDebitWithoutFreeRetry(GameTestHelper h){queuedBeam(h,false);}
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    public static void queuedColossusBeamKeepsItsOriginalRayAndPaysEvenWhenDodged(GameTestHelper h){queuedBeam(h,true);}
+    private static void queuedBeam(GameTestHelper h,boolean dodged){
+        var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED);var p=f.player;
+        try{
+            f.state().Level=50;f.state().prevLevel=50;PowerProfiles.ensureAwakening(p);
+            net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
+            h.assertTrue(command(p,"huntercolossus repair false")==1&&command(p,"huntercolossus beam manual")==1
+                    &&command(p,"huntercolossus reserve 0")==1&&SansAutomaticControls.configure(p,90,null),
+                    "Manual beam retains its reviewed local reserve even with a higher automatic reserve");
+            f.state().Mana=HunterMana.maximum(p);f.state().MP=f.state().Mana;
+            var ability=PowerCatalog.get().abilities().get(ColossusSkillRules.ID);
+            HunterAbilityRegistry.cast(p,ability.name());
+            var body=new ColossusBody[1];var anchor=new ColossusLeaseAnchor[1];
+            var target=new net.minecraft.world.entity.LivingEntity[1];var before=new double[1];
+            int upkeep=ColossusCombatController.cost(HunterMana.maximum(p),1),beam=ColossusCombatController.cost(HunterMana.maximum(p),4);
+            h.runAfterDelay(30,()->{
+                body[0]=h.getLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(40),
+                        e->e.isAlive()&&e.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString())).getFirst();
+                anchor[0]=h.getLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,p.getBoundingBox().inflate(40),e->e.ownedBy(p)).getFirst();
+                target[0]=FormationGameTests.enemy(h);target[0].setPos(body[0].position().add(0,0,10));
+                f.state().MP=HunterMana.maximum(p)*.5;before[0]=HunterMana.current(p);
+                h.assertTrue(anchor[0].strike(p,ColossusCombatController.Attack.GASTER_BEAM,target[0]),
+                        "An actual assembled owned body admits the native-priced manual beam at a valid observed target");
+            });
+            h.runAfterDelay(40,()->{if(dodged)target[0].setPos(target[0].position().add(8,0,0));else target[0].discard();});
+            h.runAfterDelay(55,()->{try(f){
+                double expected=before[0]-upkeep-(dodged?beam:0);
+                h.assertTrue(HunterMana.current(p)==expected,"Only the actual native upkeep and genuinely fired beam may debit: expected "+expected+", got "+HunterMana.current(p));
+                if(dodged)h.assertTrue(target[0].getHealth()==1000,"The paid shot keeps its original ray and cannot retarget or refund a genuine miss");
+                var replacement=FormationGameTests.enemy(h);replacement.setPos(body[0].position().add(0,0,10));
+                h.assertTrue(!anchor[0].strike(p,ColossusCombatController.Attack.GASTER_BEAM,replacement)
+                        &&HunterMana.current(p)==expected,"Canceled or missed queued beam retains its original recovery; no free retry");
+                replacement.discard();if(!target[0].isRemoved())target[0].discard();PowerCombat.clear(p);h.succeed();
+            }});
+        }catch(RuntimeException|Error failure){PowerCombat.clear(p);f.close();throw failure;}
+    }
+
 }

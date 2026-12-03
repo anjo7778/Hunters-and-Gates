@@ -30,6 +30,11 @@ manual. Automatic actions and upkeep respect the shared reserve setting; a manua
 volley may spend below that reserve. Existing legacy autonomous reserve behavior
 is unchanged.
 
+`/huntersans refinement release` requests release of all owned refinement sources,
+using those same source-specific rules. A currently committed exclusive stance
+waits for its legal native exit. This does not clear unrelated powers or change a
+future profile preference.
+
 ## Native ownership and accounting
 
 The native cast frame captures both the selected refinement and the selected
@@ -63,7 +68,7 @@ rules. Bone and Authority sources consume a source group but no blaster nodes.
 
 ## Native validation
 
-The full pinned 11-mod runtime passed all eight `SansRefinementGameTests` cases:
+The full pinned 11-mod runtime passed all nine `SansRefinementGameTests` cases:
 
 - Original gate preservation and canceled world allocation without payment.
 - Actual 15% Armor mitigation, native teleport following, six upkeep debits beyond
@@ -80,6 +85,8 @@ The full pinned 11-mod runtime passed all eight `SansRefinementGameTests` cases:
   cooldown, or an attack.
 - Four real sources occupying the shared cap, a fifth modified original skill
   rejected before debit/cooldown, and a successful paid retry after actual release.
+- Actual native warning packets for only the four paid volley slots, stable shot
+  birth ticks across refresh, no false idle ray warnings, and source-owned cleanup.
 
 The client acceptance probe separately captures the production geometry. Native
 tests establish the accounting and lifecycle behavior; qualification fixture data

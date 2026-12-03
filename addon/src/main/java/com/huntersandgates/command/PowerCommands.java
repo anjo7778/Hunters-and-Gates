@@ -128,7 +128,8 @@ public final class PowerCommands {
                 success(source, ability.name() + " (" + ability.id() + "): "
                         + (NativeHunterAccess.hasLearned(player, ability.name()) ? "Learned" : "Not learned yet")
                         + " | Slots: " + (slots.isEmpty() ? "Not equipped" : slots)
-                        + " | Mana cost: " + HunterMana.cost(player, ability.cost())
+                        + " | Mana cost: " + com.huntersandgates.power.NativeCastCommits.previewPlayerMana(player,
+                                com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))
                         + " | Cooldown: " + cooldown + " s");
             }
         }

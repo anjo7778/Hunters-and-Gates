@@ -18,8 +18,8 @@ public final class SansCorridorGeometry {
     }
     public record Pair(UUID identity,Endpoint first,Endpoint second) {}
     public record Segment(Vec3 start,Vec3 end) {public double length(){return start.distanceTo(end);}}
-    public record Trace(List<Segment> segments,Vec3 end,Vec3 direction,double consumed,Set<UUID> pairs) {
-        public Trace {segments=List.copyOf(segments);pairs=Set.copyOf(pairs);}
+    public record Trace(List<Segment> segments,Vec3 end,Vec3 direction,double consumed,Set<UUID> pairs,List<UUID> transitions) {
+        public Trace {segments=List.copyOf(segments);pairs=Set.copyOf(pairs);transitions=List.copyOf(transitions);}
     }
     private record Crossing(Pair pair,Endpoint entry,Endpoint exit,double along,Vec3 point) {}
     private SansCorridorGeometry() {}
@@ -48,7 +48,7 @@ public final class SansCorridorGeometry {
                 ||pairs==null||pairs.size()>2||used==null||used.size()>2||clip==null||clearExit==null)
             throw new IllegalArgumentException("Unbounded corridor path");
         Vec3 start=origin,aim=direction.normalize();double remaining=range,spent=0;
-        var visited=new HashSet<>(used);var segments=new ArrayList<Segment>();
+        var visited=new HashSet<>(used);var segments=new ArrayList<Segment>();var transitions=new ArrayList<UUID>();
         for(int leg=0;leg<3;leg++){
             Vec3 blocked=clip.apply(start,start.add(aim.scale(remaining)));
             double clearLength=start.distanceTo(blocked);Crossing first=null;
@@ -57,16 +57,16 @@ public final class SansCorridorGeometry {
                 double along=crossing(entry,start,aim,clearLength,radius);
                 if(along>=0&&(first==null||along<first.along()))first=new Crossing(pair,entry,exit,along,start.add(aim.scale(along)));
             }
-            if(first==null){segments.add(new Segment(start,blocked));spent+=clearLength;return new Trace(segments,blocked,aim,spent,visited);}
+            if(first==null){segments.add(new Segment(start,blocked));spent+=clearLength;return new Trace(segments,blocked,aim,spent,visited,transitions);}
             Vec3 exit=exitPoint(first.point(),first.entry(),first.exit());double gap=first.point().distanceTo(exit);
             if(first.along()+gap>remaining||!clearExit.test(exit)){
                 // An unavailable transition does not create a remote ray or erase the original straight path.
-                segments.add(new Segment(start,blocked));spent+=clearLength;return new Trace(segments,blocked,aim,spent,visited);
+                segments.add(new Segment(start,blocked));spent+=clearLength;return new Trace(segments,blocked,aim,spent,visited,transitions);
             }
             segments.add(new Segment(start,first.point()));spent+=first.along()+gap;remaining-=first.along()+gap;
-            visited.add(first.pair().identity());aim=rotate(aim,first.entry(),first.exit());start=exit;
-            if(remaining<=.00001)return new Trace(segments,start,aim,spent,visited);
+            visited.add(first.pair().identity());transitions.add(first.pair().identity());aim=rotate(aim,first.entry(),first.exit());start=exit;
+            if(remaining<=.00001)return new Trace(segments,start,aim,spent,visited,transitions);
         }
-        return new Trace(segments,start,aim,spent,visited);
+        return new Trace(segments,start,aim,spent,visited,transitions);
     }
 }

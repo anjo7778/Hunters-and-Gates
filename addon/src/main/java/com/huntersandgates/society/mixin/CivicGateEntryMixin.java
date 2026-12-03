@@ -2,6 +2,9 @@ package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.gate.GateAccessService;
 import com.huntersandgates.society.raid.NativeRaidRecon;
+import com.huntersandgates.society.raid.NativeRaidAssault;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.huntersandgates.society.civic.GateRightsState.Mode;
@@ -13,6 +16,10 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import java.util.function.Predicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.LevelAccessor;
 import net.solocraft.guild.GuildGateHelper;
@@ -37,6 +44,17 @@ public abstract class CivicGateEntryMixin {
                 &&!player.getPersistentData().getBoolean("hs_active_gate_entered");
         original.call(player,gate,guilds,now);
         if(pending)NativeRaidRecon.confirmed(player,gate,now);
+    }
+
+    // Pinned SLHS findRaidTarget already queries only its native raid-hostile list.
+    // Keep the 15-block bodyguard query and all movement/attack execution native.
+    @WrapOperation(method="findRaidTarget(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;D)Lnet/minecraft/world/entity/LivingEntity;",
+            at=@At(value="INVOKE",target="Lnet/minecraft/server/level/ServerLevel;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"),require=1)
+    private static List<LivingEntity> hg$prioritizeVisibleAssaultTarget(ServerLevel level,Class<LivingEntity> type,
+            AABB box,Predicate<LivingEntity> predicate,Operation<List<LivingEntity>> original,
+            @Local(argsOnly=true) ServerPlayer viewer,@Local(argsOnly=true) double radius){
+        var nativeCandidates=original.call(level,type,box,predicate);
+        return NativeRaidAssault.prefer(level,viewer,radius,nativeCandidates);
     }
 
     @Inject(method="tickRaidSquad(Lnet/minecraft/server/level/ServerPlayer;J)V",at=@At("RETURN"),require=1)

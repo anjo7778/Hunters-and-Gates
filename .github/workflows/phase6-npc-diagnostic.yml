@@ -51,6 +51,37 @@ jobs:
       - name: Require exactly one actual player acquisition and original receipts
         if: always() && steps.compile.outcome == 'success'
         run: python tools/verify_god_acquisition.py --source "${{ github.sha }}" --output test-results/npc-diagnostic/player
+      - name: Run ordinary unique first-issuance refusal controls in the default component world
+        if: always() && steps.compile.outcome == 'success'
+        working-directory: addon
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx1024m' -PfullPackRuntime=true -PcityRuntime=false -PtransportRuntime=false '-PgameTestFilter=(?:^|[.:])worlduniqueaegishasoneidentityandguardedpaidtokentransitions$' runGameTestServer 2>&1 | tee ../test-results/npc-diagnostic/logs/unique-refusals.log
+      - name: Require exactly one passing ordinary unique refusal case
+        if: always() && steps.compile.outcome == 'success'
+        env:
+          EXPECTED_SOURCE: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, shutil, xml.etree.ElementTree as ET
+          from tools.verify_god_acquisition import assert_clean_source, bounded_bytes
+          root=pathlib.Path.cwd()
+          commit=assert_clean_source(root,os.environ['EXPECTED_SOURCE'])
+          source=root/'addon/build/gametest-world/gametest-results.xml'
+          raw=bounded_bytes(source)
+          assert b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper()
+          document=ET.fromstring(raw); cases=list(document.iter('testcase'))
+          assert len(cases)==1 and cases[0].get('name')=='worlduniqueaegishasoneidentityandguardedpaidtokentransitions'
+          assert cases[0].get('classname')=='huntersgates:empty' and cases[0].get('status','run') in {'run','pass','passed'}
+          assert not any(list(document.iter(tag)) for tag in ('failure','error','skipped'))
+          assert all(suite.get(key,'0')=='0' for suite in document.iter('testsuite') for key in ('errors','failures','skipped','disabled'))
+          output=root/'test-results/npc-diagnostic/unique-refusals'; output.mkdir(parents=True,exist_ok=True)
+          shutil.copyfile(source,output/'native.xml')
+          result={'schema':1,'source_commit':commit,'committed_source_clean':True,'status':'pass','expected':1,'passed':1,
+                  'test':cases[0].get('name'),'world_directory':'gametest-world','native_xml_sha256':hashlib.sha256(raw).hexdigest()}
+          (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          PY
       - name: Run NPC first discovery and original use and resale in its own fresh world
         if: always() && steps.compile.outcome == 'success'
         working-directory: addon
@@ -71,6 +102,7 @@ jobs:
             test-results/npc-diagnostic/
             addon/build/reports/tests/
             addon/build/test-results/
+            addon/build/gametest-world/gametest-results.xml
             addon/build/gametest-god-acquisition/gametest-results.xml
             addon/build/gametest-god-acquisition/logs/
             addon/build/gametest-god-acquisition/*acquisition*.json
@@ -85,4 +117,7 @@ jobs:
             addon/build/gametest-npc-aegis-acquisition/*acquisition*.json
             addon/build/gametest-npc-aegis-acquisition/fresh-world.marker
             addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquired-inventory.nbt
+            addon/build/gametest-npc-aegis-acquisition/npc-aegis-funded-escrow.nbt
+            addon/build/gametest-npc-aegis-acquisition/npc-aegis-restored-escrow.nbt
+            addon/build/gametest-npc-aegis-acquisition/npc-aegis-restored-ledger.dat
             addon/build/gametest-npc-aegis-acquisition/world/data/huntersgates_unique_aegis.dat

@@ -24,6 +24,7 @@
     "LifeFamilyRegistrationMixin",
     "CivicGateEntryMixin",
     "GateAssessmentMixin",
+    "AegisNativePartyWitnessMixin",
     "HiddenDungeonSeedMixin",
     "HiddenDungeonEncounterMixin",
     "NativeCampLayoutMixin",

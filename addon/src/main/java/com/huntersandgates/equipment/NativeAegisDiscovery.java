@@ -3,6 +3,8 @@ package com.huntersandgates.equipment;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import java.util.Set;
+import java.lang.ref.WeakReference;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -16,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -25,6 +28,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.solocraft.dungeon.DatapackDungeonGateHandler;
 import net.solocraft.dungeon.data.DungeonDataManager;
@@ -44,6 +49,22 @@ public final class NativeAegisDiscovery {
     public record NpcParty(UUID finder,UUID player,UUID gate,UUID party,UUID instance,UUID body){}
     private record Pending(UUID instance,long seed,String encounter,String marker,UUID finder,UUID actor,NpcParty npc,long tick){}
     private static final Map<LivingEntity,Pending> PENDING=new WeakHashMap<>();
+    private static final class Admission {
+        final WeakReference<HunterEntity> body;
+        final ServerPlayer player;
+        final NpcParty party;
+        final String type;
+        final Set<UUID> members;
+        DatapackGateEntity gate;
+        Admission(HunterEntity body,ServerPlayer player,NpcParty party,DatapackGateEntity gate){
+            this.body=new WeakReference<>(body);this.player=player;this.party=party;this.gate=gate;
+            this.type=GateEntryManager.occupiedPartyType(gate);this.members=members(gate);
+        }
+    }
+    // Session-only authority, captured at the donor's actual helper-spawn
+    // completion. No item/entity tag can create or copy this witness, and a
+    // replacement body cannot inherit it after native transition or restart.
+    private static final Map<HunterEntity,Admission> ADMISSIONS=new WeakHashMap<>();
     private static Pending authorize(LivingEntity mob,LivingEntity killer){
         if(!(mob.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
             ||killer==null||killer.level()!=level
@@ -95,6 +116,71 @@ public final class NativeAegisDiscovery {
      * their real authorization is the participant's committed native roster.
      */
     public static NpcParty npcParty(HunterEntity hunter,UUID instanceId){
+        var witness=ADMISSIONS.get(hunter);
+        if(witness==null)return null;
+        var active=witness.player.getPersistentData();
+        if(witness.player.isRemoved()||!active.getBoolean("hs_active_gate_entered")
+                ||!active.hasUUID("hs_active_gate")||!witness.party.gate().equals(active.getUUID("hs_active_gate"))
+                ||!active.hasUUID("hs_active_gate_party_id")||!witness.party.party().equals(active.getUUID("hs_active_gate_party_id"))
+                ||!witness.party.instance().toString().equals(active.getString("slr_dungeon_instance"))){
+            ADMISSIONS.remove(hunter);return null;
+        }
+        var party=sessionParty(hunter,instanceId);if(party==null)return null;
+        var server=hunter.getServer();
+        if(witness.body.get()!=hunter||witness.player!=server.getPlayerList().getPlayer(party.player())
+                ||!witness.party.equals(party)){
+            ADMISSIONS.remove(hunter);return null;
+        }
+        var loaded=server.overworld().getEntity(party.gate());
+        if(loaded!=null){
+            if(!(loaded instanceof DatapackGateEntity gate)||!gateMatches(gate,party,witness)){
+                ADMISSIONS.remove(hunter);return null;
+            }
+            witness.gate=(DatapackGateEntity)loaded;
+        }else if(witness.gate.isRemoved()&&witness.gate.getRemovalReason()!=Entity.RemovalReason.UNLOADED_TO_CHUNK){
+            ADMISSIONS.remove(hunter);return null;
+        }
+        return party;
+    }
+    /** Called only after native spawnRaidHelpers has committed its actual body rows. */
+    public static void nativeHelpersSpawned(ServerPlayer player){
+        if(!ModList.get().isLoaded("hunter_society")||!UniqueAegisService.survival(player)
+                ||!player.getServer().isSameThread())return;
+        UUID instance;
+        try{instance=UUID.fromString(player.getPersistentData().getString("slr_dungeon_instance"));}
+        catch(IllegalArgumentException invalid){return;}
+        var rows=player.getPersistentData().getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
+        if(rows.isEmpty()||rows.size()>64)return;
+        for(int i=0;i<rows.size();i++){
+            var row=rows.getCompound(i);
+            if(!row.hasUUID("id")||!(player.serverLevel().getEntity(row.getUUID("id")) instanceof HunterEntity body))continue;
+            var party=sessionParty(body,instance);
+            if(party==null||!party.player().equals(player.getUUID()))continue;
+            if(player.getServer().overworld().getEntity(party.gate()) instanceof DatapackGateEntity gate
+                    &&gateMatches(gate,party,null))ADMISSIONS.put(body,new Admission(body,player,party,gate));
+        }
+    }
+    private static Set<UUID> members(DatapackGateEntity gate){
+        var rows=gate.getPersistentData().getList("hs_raid_party_members",Tag.TAG_COMPOUND);
+        if(rows.isEmpty()||rows.size()>64)return Set.of();
+        var ids=new java.util.HashSet<UUID>();
+        for(int i=0;i<rows.size();i++){
+            var row=rows.getCompound(i);if(!row.hasUUID("id")||!ids.add(row.getUUID("id")))return Set.of();
+        }
+        return Set.copyOf(ids);
+    }
+    private static boolean gateMatches(DatapackGateEntity gate,NpcParty party,Admission expected){
+        if(gate.isRemoved()||!gate.getUUID().equals(party.gate())||!DatapackDungeonGateHandler.isGenerated(gate)
+                ||!GateEntryManager.isOccupied(gate)||DatapackDungeonGateHandler.binding(gate).filter(DUNGEON::equals).isEmpty())return false;
+        var tag=gate.getPersistentData();String type=GateEntryManager.occupiedPartyType(gate);
+        var roster=members(gate);
+        return tag.hasUUID("hs_raid_party_id")&&party.party().equals(tag.getUUID("hs_raid_party_id"))
+            &&party.instance().toString().equals(tag.getString("slr_datapack_gate_instance"))
+            &&Set.of("PUBLIC_PARTY","GUILD_PARTY","PLAYER_PARTY","NPC_GUILD","INDEPENDENT_RAID","GUILD_DEPLOYMENT").contains(type)
+            &&roster.contains(party.finder())&&roster.contains(party.player())
+            &&(expected==null||expected.type.equals(type)&&expected.members.equals(roster));
+    }
+    private static NpcParty sessionParty(HunterEntity hunter,UUID instanceId){
         if(hunter==null||instanceId==null||!ModList.get().isLoaded("hunter_society")
                 ||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||!hunter.isAlive()||hunter.isRemoved()||hunter.isNoAi()||level.getEntity(hunter.getUUID())!=hunter
@@ -118,22 +204,12 @@ public final class NativeAegisDiscovery {
                 ||!active.hasUUID("hs_active_gate_party_id")
                 ||!instanceId.toString().equals(active.getString("slr_dungeon_instance")))return null;
         UUID gateId=active.getUUID("hs_active_gate"),partyId=active.getUUID("hs_active_gate_party_id");
-        if(!(server.overworld().getEntity(gateId) instanceof DatapackGateEntity gate)||gate.isRemoved()
-                ||!DatapackDungeonGateHandler.isGenerated(gate)||!GateEntryManager.isOccupied(gate)
-                ||DatapackDungeonGateHandler.binding(gate).filter(DUNGEON::equals).isEmpty())return null;
-        var gateData=gate.getPersistentData();
-        if(!gateData.hasUUID("hs_raid_party_id")||!partyId.equals(gateData.getUUID("hs_raid_party_id"))
-                ||!instanceId.toString().equals(gateData.getString("slr_datapack_gate_instance"))
-                ||!java.util.Set.of("PUBLIC_PARTY","GUILD_PARTY","PLAYER_PARTY","NPC_GUILD","INDEPENDENT_RAID","GUILD_DEPLOYMENT")
-                    .contains(GateEntryManager.occupiedPartyType(gate)))return null;
         var instance=DungeonInstanceSavedData.get(server).getInstance(instanceId).orElse(null);
         if(instance==null||!DUNGEON.equals(instance.dungeonId())||!instance.dimension().equals(level.dimension())
                 ||!instance.participants().contains(player.getUUID())
                 ||instance.rooms().stream().noneMatch(room->room.bounds().contains(hunter.blockPosition()))
                 ||instance.rooms().stream().noneMatch(room->room.bounds().contains(player.blockPosition())))return null;
-        if(!one(active.getList("hs_active_gate_helpers",Tag.TAG_COMPOUND),"id",profile.hunterId)
-                ||!one(gateData.getList("hs_raid_party_members",Tag.TAG_COMPOUND),"id",profile.hunterId)
-                ||!one(gateData.getList("hs_raid_party_members",Tag.TAG_COMPOUND),"id",player.getUUID()))return null;
+        if(!one(active.getList("hs_active_gate_helpers",Tag.TAG_COMPOUND),"id",profile.hunterId))return null;
         var bodies=active.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
         if(!one(bodies,"id",hunter.getUUID())||!one(bodies,"profile",profile.hunterId))return null;
         boolean exact=false;
@@ -149,6 +225,19 @@ public final class NativeAegisDiscovery {
         int matches=0;
         for(int i=0;i<rows.size();i++)if(rows.getCompound(i).hasUUID(key)&&id.equals(rows.getCompound(i).getUUID(key)))matches++;
         return matches==1;
+    }
+    @SubscribeEvent public static void nativePartyEntityLeft(EntityLeaveLevelEvent event){
+        if(!(event.getLevel() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        var entity=event.getEntity();
+        if(entity instanceof HunterEntity body&&body.isRemoved())ADMISSIONS.remove(body);
+        if(entity instanceof ServerPlayer player)ADMISSIONS.values().removeIf(a->a.player==player);
+        if(entity instanceof DatapackGateEntity gate&&gate.isRemoved()
+                &&gate.getRemovalReason()!=Entity.RemovalReason.UNLOADED_TO_CHUNK)
+            ADMISSIONS.values().removeIf(a->a.party.gate().equals(gate.getUUID()));
+    }
+    @SubscribeEvent public static void nativePartyLogout(PlayerEvent.PlayerLoggedOutEvent event){
+        if(event.getEntity() instanceof ServerPlayer player&&player.getServer().isSameThread())
+            ADMISSIONS.values().removeIf(a->a.player==player);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void beforeDeath(LivingDeathEvent event){

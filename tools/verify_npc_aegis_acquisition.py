@@ -24,6 +24,11 @@ FLAGS = (
     "native_seven_day_resale", "stale_bearer_denied", "cooldown_preserved", "production_ledger_reloaded_from_disk",
     "inventory_reloaded_from_disk", "original_event_replay_denied", "sole_final_original", "controlled_native_simulation_cycles",
     "original_helper_preserved_during_navigation",
+    "native_spawn_admission_witness", "original_gate_chunk_unloaded", "gate_unloaded_through_original_pickup",
+    "loaded_gate_contradiction_denied", "missing_private_body_witness_denied", "copied_native_body_tags_denied",
+    "discarded_body_uuid_replacement_denied", "dead_native_body_row_denied", "duplicate_native_body_row_denied",
+    "missing_native_player_participant_denied", "stale_native_session_witness_denied", "retired_original_body_denied",
+    "funded_npc_escrow_reloaded", "restored_npc_escrow_reloaded", "npc_ledger_reloaded_before_use",
 )
 
 
@@ -45,6 +50,8 @@ def verify_evidence(row: dict) -> dict:
     shared.integer(row, "controlled_navigation_steps", 1, 16_000)
     require(shared.positive(row, "maximum_player_navigation_step") <= 4,
             "Controlled navigation must preserve the original native party through bounded per-tick movement")
+    unloaded = shared.integer(row, "gate_unload_elapsed_ticks", 1, 16_000)
+    shared.integer(row, "core_pickup_elapsed_ticks", unloaded + 1, 16_000)
     before = shared.integer(row, "native_cycle_before", 0, 2**63 - 1)
     after = shared.integer(row, "native_cycle_after", before + 7, 2**63 - 1)
     require(row.get("npc_rank") == "S", "The controlled native helper must retain its human S licence")
@@ -60,7 +67,7 @@ def verify_evidence(row: dict) -> dict:
     require(shared.positive(row, "boss_initial_health") > 20, "The original boss must begin at genuine native health")
     shared.positive(row, "native_npc_damage")
     identities = ("fresh_world_run", "native_player_participant", "npc_profile", "npc_raid_body", "native_returning_presence",
-                  "instance", "boss", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
+                  "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
     values = [shared.exact_uuid(row.get(key), key) for key in identities]
     require(len(set(values)) == len(values), "Distinct native actors, originals and world identity were conflated")
     require(row.get("discovery_finder") == row["npc_profile"]
@@ -69,7 +76,7 @@ def verify_evidence(row: dict) -> dict:
     for key in ("encounter", "marker"):
         require(type(row.get(key)) is str and re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,160}", row[key]) is not None,
                 "Missing exact native encounter provenance: " + key)
-    for key in ("inventory_sha256", "unique_ledger_sha256"):
+    for key in ("inventory_sha256", "unique_ledger_sha256", "funded_escrow_sha256", "restored_escrow_sha256", "npc_ledger_checkpoint_sha256"):
         require(type(row.get(key)) is str and re.fullmatch(r"[0-9a-f]{64}", row[key]) is not None,
                 "Missing actual native original file hash: " + key)
     return row
@@ -102,12 +109,16 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
     required_sources = {
         prefix + "equipment/UniqueAegisService.java", prefix + "society/commerce/NpcAegisEscrow.java",
         prefix + "society/commerce/CommerceService.java",
+        prefix + "equipment/NativeAegisDiscovery.java", prefix + "society/mixin/AegisNativePartyWitnessMixin.java",
+        "addon/src/main/resources/huntersgates.society.mixins.json",
         "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
     }
     require(required_sources.issubset(manifest["source_files"]), "NPC production/acceptance source hashes are absent")
     test_class = ("addon/build/classes/java/gameTest-" + source["runtime_profile"]
                   + "/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class")
-    require(test_class in manifest["compiled_files"], "Actual compiled NPC acceptance class is absent")
+    require({test_class,
+             "addon/build/classes/java/main/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.class"}
+            .issubset(manifest["compiled_files"]), "Actual compiled NPC acceptance/admission classes are absent")
     files = {
         "native.xml": directory / "gametest-results.xml",
         "evidence.json": directory / "npc-aegis-acquisition-evidence.json",
@@ -115,11 +126,18 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
         "source-manifest.json": manifest_path,
         "native-data/npc-aegis-acquired-inventory.nbt": directory / "npc-aegis-acquired-inventory.nbt",
         "native-data/huntersgates_unique_aegis.dat": directory / "world/data/huntersgates_unique_aegis.dat",
+        "native-data/npc-aegis-funded-escrow.nbt": directory / "npc-aegis-funded-escrow.nbt",
+        "native-data/npc-aegis-restored-escrow.nbt": directory / "npc-aegis-restored-escrow.nbt",
+        "native-data/npc-aegis-restored-ledger.dat": directory / "npc-aegis-restored-ledger.dat",
     }
     hashes = {name: hashlib.sha256(shared.bounded_bytes(path)).hexdigest() for name, path in files.items()}
     require(hashes["native-data/npc-aegis-acquired-inventory.nbt"] == row["inventory_sha256"]
             and hashes["native-data/huntersgates_unique_aegis.dat"] == row["unique_ledger_sha256"],
             "Retained original native inventory/ledger bytes changed after the actual observation")
+    for name, key in (("npc-aegis-funded-escrow.nbt", "funded_escrow_sha256"),
+                      ("npc-aegis-restored-escrow.nbt", "restored_escrow_sha256"),
+                      ("npc-aegis-restored-ledger.dat", "npc_ledger_checkpoint_sha256")):
+        require(hashes["native-data/" + name] == row[key], "Retained original NPC checkpoint bytes changed: " + name)
     return {"schema": 1, "scope": "native_npc_first_aegis_acquisition", "status": "pass", "test": TEST,
             "expected": 1, "passed": 1, "fresh_world_run": marker, "npc_first_owner": True,
             "original_use_and_resale": True, "artifact_sha256": hashes, **source}, files

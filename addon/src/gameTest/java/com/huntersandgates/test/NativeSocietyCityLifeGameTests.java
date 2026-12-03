@@ -668,6 +668,91 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** Test-scoped day checkpoints on the native clock and saved commerce queue.
+     * No direct production-method calls, no global clock changes outside this synchronous fixture,
+     * and no claim that six real elapsed society days or ordinary commuting were rendered. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void fundedWorkshopProductionUsesOneCommittedDecisionPerDayAcrossReload(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var server=fixture.level.getServer();var data=fixture.data;
+            var clock=HunterSocietySavedData.class.getDeclaredField("simulationCycle");clock.setAccessible(true);
+            long originalCycle=clock.getLong(data);
+            var smith=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,"Daily workshop smith","E","Fighter");
+            smith.level=1;smith.potential=50;smith.awakeningPower=100;smith.powerCeiling=500;smith.marketGold=1000;smith.markIndependent();
+            com.nexshey.huntersociety.hunter.HunterProgressionRules.recalculatePower(smith);data.putHunterProfile(smith);
+            var owner=com.huntersandgates.society.commerce.CommerceState.Owner.hunter(smith.hunterId);
+            var ledgerClass=com.huntersandgates.society.commerce.CommerceState.class;
+            var queueField=ledgerClass.getDeclaredField("pendingHunters");queueField.setAccessible(true);
+            var dayField=ledgerClass.getDeclaredField("pendingCycle");dayField.setAccessible(true);
+            var cursorField=ledgerClass.getDeclaredField("hunterCursor");cursorField.setAccessible(true);
+            try{
+                var initial=SocietyServices.state(server);
+                long start=Math.max(1,originalCycle);
+                clock.setLong(data,start);
+                initial.life().enroll(smith.hunterId,com.huntersandgates.society.life.LifeState.Career.BLACKSMITH,
+                        com.huntersandgates.society.life.LifeState.Specialty.FRONTLINE,"Daily native work",false,25,false,start,0,0);
+                initial.life().observe(smith.hunterId,start,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.WORKING);
+                String workshop=fixture.workshop.id();
+                var worker=fixture.state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT
+                        &&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                helper.assertTrue(fixture.state.employ(worker.id(),workshop),"Use an existing eligible workshop employee");
+                var location=CityLifeState.Civilian.class.getDeclaredField("location");location.setAccessible(true);location.set(worker,workshop);
+                var routine=CityLifeState.Civilian.class.getDeclaredField("routine");routine.setAccessible(true);routine.set(worker,CityLifeState.Routine.WORKING);
+                helper.assertTrue(fixture.state.restock(workshop,start),"Initial paid shipment supplies finite workshop stock");
+                long conserved=fixture.state.totalGold()+smith.marketGold;
+                int reputation=smith.professionalReputation;
+                long[] expectedGold={984,982,982,958,954,954};
+                int[] expectedIron={6,6,6,3,3,3},expectedSticks={8,7,7,7,5,5};
+                int[] expectedProducts={0,0,1,1,1,2};
+                for(int day=0;day<6;day++){
+                    long cycle=start+day;clock.setLong(data,cycle);
+                    var services=SocietyServices.state(server);var ledger=services.commerce();
+                    @SuppressWarnings("unchecked") var queue=(List<UUID>)queueField.get(ledger);
+                    // Scope the existing native queue to this one disposable specialist.
+                    // Do not let unrelated native world profiles trade during the fixture.
+                    queue.clear();queue.add(smith.hunterId);dayField.setLong(ledger,cycle);cursorField.setInt(ledger,0);
+                    com.huntersandgates.society.commerce.CommerceService.advance(server,data,ledger,cycle,1);
+                    var stock=services.cityLife().business(workshop).stock();
+                    long productCount=ledger.lots().stream().filter(l->owner.equals(l.owner)&&!l.stack.isEmpty())
+                            .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack))
+                            .filter(s->s.is(Items.IRON_SWORD)||s.is(Items.IRON_PICKAXE)).count();
+                    helper.assertTrue(ledger.pendingActors()==0&&smith.marketGold==expectedGold[day]
+                            &&stock.get(CityLifeState.Good.IRON_INGOT)==expectedIron[day]
+                            &&stock.get(CityLifeState.Good.STICK)==expectedSticks[day]
+                            &&productCount==expectedProducts[day]&&services.cityLife().totalGold()+smith.marketGold==conserved,
+                            "Day "+day+" commits exactly one funded procurement or production decision");
+                    // Native save/load of the actual extension envelope, including the spent queue cursor.
+                    var saved=load(data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
+                    var restored=((SocietyServicesCarrier)(Object)saved).hg$getServices();
+                    helper.assertTrue(restored!=null&&restored.commerce().pendingActors()==0
+                            &&restored.commerce().toTag().equals(ledger.toTag())
+                            &&CityLifeCodec.encode(restored.cityLife()).equals(CityLifeCodec.encode(services.cityLife()))
+                            &&saved.getHunterProfile(smith.hunterId)!=null
+                            &&saved.getHunterProfile(smith.hunterId).marketGold==smith.marketGold,
+                            "Day "+day+" reload retains exact inputs, products, company and original wallet");
+                    fixture.carrier.hg$setServices(restored);
+                    var before=restored.commerce().toTag();String cityBefore=CityLifeCodec.encode(restored.cityLife());
+                    long beforeGold=smith.marketGold;
+                    com.huntersandgates.society.commerce.CommerceService.advance(server,data,restored.commerce(),cycle,1);
+                    // Lot inspection may advance the ordinary maintenance cursor or expire a listing,
+                    // but it cannot replay a purchase or create another product on this day.
+                    helper.assertTrue(restored.commerce().pendingActors()==0&&smith.marketGold==beforeGold
+                            &&CityLifeCodec.encode(restored.cityLife()).equals(cityBefore)
+                            &&restored.commerce().toTag().getList("lots",Tag.TAG_COMPOUND).size()==before.getList("lots",Tag.TAG_COMPOUND).size(),
+                            "Day "+day+" completed cursor does not permit repeat workshop production after reload");
+                }
+                var finalServices=SocietyServices.state(server);
+                var products=finalServices.commerce().lots().stream().filter(l->owner.equals(l.owner)&&!l.stack.isEmpty())
+                        .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack)).toList();
+                helper.assertTrue(products.size()==2&&products.stream().anyMatch(s->s.is(Items.IRON_SWORD))
+                        &&products.stream().anyMatch(s->s.is(Items.IRON_PICKAXE))
+                        &&smith.professionalReputation==Math.min(100,reputation+2)
+                        &&finalServices.cityLife().totalGold()+smith.marketGold==conserved,
+                        "Six native day checkpoints retain both exact recipe products and two completed work rewards");
+            }finally{clock.setLong(data,originalCycle);data.allHunterProfiles().remove(smith);}
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
     public static void staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var source=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper)){

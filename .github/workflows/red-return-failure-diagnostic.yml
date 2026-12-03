@@ -1,0 +1,274 @@
+name: Native red return failure-only diagnostic
+
+on:
+  pull_request:
+    branches: ['checkpoint/phase7-red-return-failure-base-20261203']
+    paths:
+      - '.github/workflows/red-return-failure-diagnostic.yml'
+      - '.github/diagnostics/phase7-red-return-failure-only.patch'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase7-red-return-failure-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  ordinary-native-failure-diagnostic:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'diagnostic/phase7-red-return-failure-only-20261203' &&
+      github.base_ref == 'checkpoint/phase7-red-return-failure-base-20261203' &&
+      github.event.pull_request.base.sha == '325831dc42f04978855347aed131f55f88fccbf6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HG_DIAGNOSTIC_OUTPUT: ${{ github.workspace }}/test-results/red-return-failure-diagnostic
+      HG_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      HG_DIAGNOSTIC_BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Authenticate every frozen original file and apply only the reviewed observations
+        id: authenticate
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import gzip, hashlib, json, os, stat, subprocess
+
+          frozen = '325831dc42f04978855347aed131f55f88fccbf6'
+          frozen_tree = '76e7cfc3dba3dd9cc89ae181026912eeff55aa6f'
+          original_ci_merge = 'fd144fd78bdcce226f7992bcd5d79e3aba5b5729'
+          workflow = '.github/workflows/red-return-failure-diagnostic.yml'
+          patch = '.github/diagnostics/phase7-red-return-failure-only.patch'
+          target = 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java'
+          expected_patch = '42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6'
+          expected_before = 'f511da32497221c8f1f6dcdac9f779412d4dbf8824c0c3beebd5f45155df1fdb'
+          expected_after = '38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677'
+          output = Path(os.environ['HG_DIAGNOSTIC_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          receipt = {'schema': 1, 'status': 'not_authenticated', 'frozen_source': frozen,
+                     'frozen_tree': frozen_tree, 'original_ci_merge': original_ci_merge,
+                     'diagnostic_commit': os.environ['GITHUB_SHA'],
+                     'diagnostic_head': os.environ['HG_DIAGNOSTIC_HEAD'],
+                     'diagnostic_base': os.environ['HG_DIAGNOSTIC_BASE'],
+                     'target': target, 'expected_target_sha256': expected_after,
+                     'scope': 'Snapshots only after the unchanged original return assertion throws; same failure rethrown; not canonical acceptance',
+                     'fixture_wall_seconds': 120, 'fixture_timeout_ticks': 30000}
+
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+
+          def tree(ref):
+              result = {}
+              for entry in git('ls-tree', '-rz', '--full-tree', ref).split(b'\0'):
+                  if not entry:
+                      continue
+                  metadata, name = entry.split(b'\t', 1)
+                  mode, kind, oid = metadata.decode('ascii').split(' ')
+                  result[name.decode('utf-8')] = {'mode': mode, 'kind': kind, 'git_blob': oid}
+              return result
+
+          def inspect_files(entries):
+              result = {}
+              for name, entry in sorted(entries.items()):
+                  p = Path(name)
+                  actual = p.lstat()
+                  assert entry['kind'] == 'blob', ('Unexpected tracked object type', name, entry)
+                  if entry['mode'] == '120000':
+                      assert stat.S_ISLNK(actual.st_mode), ('Expected symlink', name)
+                      data = os.fsencode(os.readlink(p))
+                  else:
+                      assert entry['mode'] in ('100644', '100755') and stat.S_ISREG(actual.st_mode), ('Expected regular file', name)
+                      assert bool(actual.st_mode & 0o111) == (entry['mode'] == '100755'), ('Executable mode changed', name)
+                      data = p.read_bytes()
+                  oid = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+                  assert oid == entry['git_blob'], ('Tracked worktree bytes changed', name)
+                  result[name] = {**entry, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+              return result
+
+          try:
+              assert git('rev-parse', 'HEAD').decode().strip() == os.environ['GITHUB_SHA'], 'Unexpected checkout'
+              assert os.environ['HG_DIAGNOSTIC_BASE'] == frozen, 'Unexpected PR base'
+              assert git('rev-parse', frozen + '^{tree}').decode().strip() == frozen_tree, 'Frozen tree differs'
+              receipt['diagnostic_tree'] = git('rev-parse', 'HEAD^{tree}').decode().strip()
+              assert git('rev-parse', os.environ['HG_DIAGNOSTIC_HEAD'] + '^{tree}').decode().strip() == receipt['diagnostic_tree'], 'PR merge differs from diagnostic head'
+              baseline, candidate = tree(frozen), tree('HEAD')
+              assert not ({workflow, patch} & baseline.keys()), 'Diagnostic paths must be new'
+              assert candidate.keys() - baseline.keys() == {workflow, patch}, 'Unexpected added paths'
+              assert baseline.keys() <= candidate.keys(), 'Original tracked file removed'
+              assert all(candidate[name] == entry for name, entry in baseline.items()), 'Original file mode/blob differs from frozen source'
+              subprocess.run(['git', 'diff', '--cached', '--quiet', 'HEAD'], check=True)
+              assert not git('ls-files', '--others', '--exclude-standard').strip(), 'Unexpected untracked files before authentication'
+              manifest = inspect_files(candidate)
+              manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode()
+              (output / 'authenticated-files.json.gz').write_bytes(gzip.compress(manifest_bytes, mtime=0))
+              receipt['authenticated_manifest_sha256'] = hashlib.sha256(manifest_bytes).hexdigest()
+              receipt['original_files_authenticated'] = len(baseline)
+              receipt['allowed_new_paths'] = [workflow, patch]
+              receipt['patch_sha256'] = hashlib.sha256(Path(patch).read_bytes()).hexdigest()
+              receipt['target_before_sha256'] = hashlib.sha256(Path(target).read_bytes()).hexdigest()
+              assert receipt['patch_sha256'] == expected_patch, 'Patch differs from reviewed exact diff'
+              assert receipt['target_before_sha256'] == expected_before, 'Original target hash differs'
+              assert git('apply', '--numstat', patch).decode() == '57\t0\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java\n', 'Patch changes unexpected paths or lines'
+              subprocess.run(['git', 'apply', '--check', '--whitespace=error', patch], check=True)
+              subprocess.run(['git', 'apply', '--whitespace=error', patch], check=True)
+              assert git('diff', '--name-only', 'HEAD').decode().splitlines() == [target], 'Patch changed another tracked file'
+              receipt['target_after_sha256'] = hashlib.sha256(Path(target).read_bytes()).hexdigest()
+              assert receipt['target_after_sha256'] == expected_after, 'Patched target is not the reviewed diagnostic source'
+              (output / 'reviewed-observation.patch').write_bytes(Path(patch).read_bytes())
+              (output / 'applied-source.diff').write_bytes(git('diff', '--binary', 'HEAD', '--', target))
+              receipt['applied_diff_sha256'] = hashlib.sha256((output / 'applied-source.diff').read_bytes()).hexdigest()
+              (output / 'source-before-run.java.txt').write_bytes(Path(target).read_bytes())
+              receipt['status'] = 'authenticated_and_patched'
+          except Exception as error:
+              receipt['error'] = repr(error)
+              raise
+          finally:
+              (output / 'source-authentication.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      # Preserve the original ordinary job's prelude and hosted JVM defaults.
+      - name: Validate pack definition
+        id: python_tests
+        run: python -m unittest discover -s tests -v
+      - name: Prepare verified native dependencies
+        id: dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Audit exact native gate and Forgeworks resource contracts
+        id: resource_audit
+        run: python tools/audit_phase6_native_resources.py
+      - name: Verify asset permissions, source hashes and required notices
+        id: asset_audit
+        run: python tools/verify_asset_library.py
+      - name: Build addon and run unit tests
+        id: build
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true build
+      - name: Run the original complete ordinary native command exactly once
+        id: native
+        working-directory: addon
+        run: |
+          set +e
+          ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+          diagnostic_native_status=$?
+          set -e
+          printf '%s\n' "$diagnostic_native_status" > "$HG_DIAGNOSTIC_OUTPUT/native-exit-code.txt"
+          exit "$diagnostic_native_status"
+      - name: Always retain original reports, complete logs, statuses and source hashes
+        if: always()
+        env:
+          HG_AUTHENTICATE_OUTCOME: ${{ steps.authenticate.outcome }}
+          HG_PYTHON_OUTCOME: ${{ steps.python_tests.outcome }}
+          HG_DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          HG_RESOURCE_AUDIT_OUTCOME: ${{ steps.resource_audit.outcome }}
+          HG_ASSET_AUDIT_OUTCOME: ${{ steps.asset_audit.outcome }}
+          HG_BUILD_OUTCOME: ${{ steps.build.outcome }}
+          HG_NATIVE_OUTCOME: ${{ steps.native.outcome }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import gzip, hashlib, json, os, shutil, subprocess
+          import xml.etree.ElementTree as ET
+
+          output = Path(os.environ['HG_DIAGNOSTIC_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          target = Path('addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java')
+          patch = Path('.github/diagnostics/phase7-red-return-failure-only.patch')
+          expected = '38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677'
+          result = {'schema': 1, 'diagnostic_commit': os.environ['GITHUB_SHA'],
+                    'frozen_source': '325831dc42f04978855347aed131f55f88fccbf6',
+                    'scope': 'One hosted diagnostic ordinary invocation; no retry, absence run or canonical acceptance claim',
+                    'command': './gradlew --no-daemon -PfullPackRuntime=true runGameTestServer',
+                    'job_timeout_minutes': 30, 'fixture_wall_seconds': 120, 'fixture_timeout_ticks': 30000,
+                    'game_test_filter': None, 'heap_override': None,
+                    'native_stdout': 'Original direct GitHub job stream; no tee or extra Gradle-output copy',
+                    'full_job_log_retention': 'Fetch completed original job log through GitHub API',
+                    'outcomes': {name.removeprefix('HG_').removesuffix('_OUTCOME').lower(): value
+                                 for name, value in os.environ.items() if name.startswith('HG_') and name.endswith('_OUTCOME')},
+                    'retained_files': {}, 'missing_files': []}
+
+          def hash_file(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+
+          def compress(source, destination):
+              data = source.read_bytes()
+              destination.write_bytes(gzip.compress(data, mtime=0))
+              return {'original_bytes': len(data), 'original_sha256': hashlib.sha256(data).hexdigest(),
+                      'retained_sha256': hash_file(destination), 'compression': 'gzip; complete original bytes'}
+
+          try:
+              for name in ['native-exit-code.txt']:
+                  p = output / name
+                  result[name.removesuffix('.txt').replace('-', '_')] = int(p.read_text().strip()) if p.is_file() else None
+              for relative, destination in [
+                  ('gametest-results.xml', 'native.xml'),
+                  ('gametest-results.partial.xml', 'native.partial.xml'),
+                  ('logs/latest.log', 'native-latest.log.gz'),
+                  ('logs/debug.log', 'native-debug.log.gz')]:
+                  original = Path('addon/build/gametest-world') / relative
+                  if not original.is_file():
+                      result['missing_files'].append(str(original))
+                      continue
+                  if destination.endswith('.gz'):
+                      result['retained_files'][destination] = compress(original, output / destination)
+                  else:
+                      shutil.copyfile(original, output / destination)
+                      result['retained_files'][destination] = {'original_sha256': hash_file(original),
+                                                               'retained_sha256': hash_file(output / destination)}
+              gradle_log = Path('addon/build/gametest-world/logs/latest.log')
+              if gradle_log.is_file():
+                  text = gradle_log.read_text(errors='replace')
+                  result['diagnostic_observation_counts'] = {moment: text.count('HG_NATIVE_RED_RETURN {moment=' + moment + ',')
+                                                            for moment in ['original-return-assertion-failed']}
+              if target.is_file():
+                  shutil.copyfile(target, output / 'executed-test-source.java.txt')
+                  result['target_sha256'] = hash_file(target)
+              if patch.is_file():
+                  shutil.copyfile(patch, output / 'reviewed-observation.patch')
+                  result['patch_sha256'] = hash_file(patch)
+              result['tracked_worktree_diff'] = subprocess.check_output(['git', 'diff', '--name-only', 'HEAD']).decode().splitlines()
+              report = output / 'native.xml'
+              if report.is_file():
+                  cases = ET.parse(report).getroot().findall('.//testcase')
+                  result['native'] = {'tests': len(cases),
+                                      'failed': sum(c.find('failure') is not None for c in cases),
+                                      'errors': sum(c.find('error') is not None for c in cases),
+                                      'skipped': sum(c.find('skipped') is not None for c in cases),
+                                      'red_return_case_count': sum(c.get('name', '').lower() == 'nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath' for c in cases)}
+              if os.environ['HG_AUTHENTICATE_OUTCOME'] == 'success':
+                  assert result.get('target_sha256') == expected, 'Diagnostic target changed during execution'
+                  assert result['tracked_worktree_diff'] == [str(target)], 'Another original tracked file changed during execution'
+              if os.environ['HG_NATIVE_OUTCOME'] == 'success':
+                  assert result['native_exit_code'] == 0, 'Successful step lacks successful original exit status'
+                  assert result.get('native') == {'tests': 656, 'failed': 0, 'errors': 0, 'skipped': 0, 'red_return_case_count': 1}, 'Incomplete original ordinary inventory'
+                  assert result.get('target_sha256') == expected, 'Diagnostic target changed during execution'
+                  assert result['tracked_worktree_diff'] == [str(target)], 'Another original tracked file changed during execution'
+                  assert result.get('diagnostic_observation_counts') == {'original-return-assertion-failed': 0}, 'A successful original assertion must not invoke its failure observer'
+              result['collection_status'] = 'complete'
+          except Exception as error:
+              result['collection_status'] = 'failed'
+              result['collection_error'] = repr(error)
+              raise
+          finally:
+              result['artifact_file_sha256'] = {str(p.relative_to(output)): hash_file(p)
+                                                for p in sorted(output.iterdir()) if p.is_file() and p.name != 'result.json'}
+              (output / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-red-return-failure-diagnostic-${{ github.sha }}
+          path: test-results/red-return-failure-diagnostic/
+          if-no-files-found: warn
+          retention-days: 14

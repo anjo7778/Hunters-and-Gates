@@ -17,6 +17,8 @@ final class WorkshopMachineCustody {
     private static final String MARKER="huntersgates_workshop_transfer";
     private static final String CAPTURE="huntersgates_workshop_capture";
     private static final String STAGED="huntersgates_workshop_staged";
+    private static final String FUEL="huntersgates_workshop_fuel";
+    private static final String FUELED="huntersgates_workshop_fuel_inserted";
     private static final ResourceLocation ANVIL=ResourceLocation.parse("slrforge:mana_anvil");
     private static final ResourceLocation PYLON=ResourceLocation.parse("slrforge:mana_pylon");
     private static boolean loaded(ServerLevel level,BlockPos pos){
@@ -34,7 +36,8 @@ final class WorkshopMachineCustody {
     static BlockEntity pylon(ServerLevel level,BlockPos pos){return controller(level,pos,PYLON);}
     static BlockEntity pylon(ServerLevel level,WorkshopReservations.Job job){return pylon(level,job.pylon());}
     private static boolean hasMarker(BlockEntity entity){
-        return entity!=null&&(entity.getPersistentData().contains(MARKER)||entity.getPersistentData().contains(CAPTURE)||entity.getPersistentData().contains(STAGED));
+        return entity!=null&&(entity.getPersistentData().contains(MARKER)||entity.getPersistentData().contains(CAPTURE)||entity.getPersistentData().contains(STAGED)
+            ||entity.getPersistentData().contains(FUEL)||entity.getPersistentData().contains(FUELED));
     }
     static boolean marked(BlockEntity entity,UUID job){
         return entity!=null&&entity.getPersistentData().hasUUID(MARKER)&&job.equals(entity.getPersistentData().getUUID(MARKER));
@@ -108,6 +111,7 @@ final class WorkshopMachineCustody {
     static boolean matchingOrAbsent(BlockEntity entity,UUID job){
         if(entity==null)return false;
         var data=entity.getPersistentData();
+        if(data.contains(FUEL)||data.contains(FUELED))return false;
         if(data.contains(MARKER)&&!marked(entity,job))return false;
         if(data.contains(STAGED)&&(!data.hasUUID(STAGED)||!job.equals(data.getUUID(STAGED))))return false;
         if(!data.contains(CAPTURE))return true;
@@ -124,6 +128,52 @@ final class WorkshopMachineCustody {
             entity.getPersistentData().remove(STAGED);entity.setChanged();
         }
         return !hasMarker(station)&&!hasMarker(source);
+    }
+    static boolean fuelUnmarked(ServerLevel level,WorkshopFuel.Charge f){
+        var a=anvil(level,f.station());var p=pylon(level,f.pylon());
+        return a!=null&&p!=null&&!hasMarker(a)&&!hasMarker(p);
+    }
+    static boolean fuelMarked(BlockEntity entity,UUID id){
+        return entity!=null&&entity.getPersistentData().hasUUID(FUEL)&&id.equals(entity.getPersistentData().getUUID(FUEL))
+            &&!entity.getPersistentData().contains(MARKER)&&!entity.getPersistentData().contains(STAGED)
+            &&!entity.getPersistentData().contains(CAPTURE);
+    }
+    static boolean fuelMarked(ServerLevel level,WorkshopFuel.Charge f){
+        return fuelMarked(anvil(level,f.station()),f.id())&&fuelMarked(pylon(level,f.pylon()),f.id());
+    }
+    static boolean markFuel(ServerLevel level,CommerceState state,WorkshopFuel.Charge f){
+        if(!WorkshopFuel.current(state,f)||f.phase()!=WorkshopFuel.Phase.INTENT||!fuelUnmarked(level,f))return false;
+        for(var entity:java.util.List.of(anvil(level,f.station()),pylon(level,f.pylon()))){
+            entity.getPersistentData().putUUID(FUEL,f.id());entity.setChanged();
+        }
+        return fuelMarked(level,f);
+    }
+    static boolean fuelWitness(ServerLevel level,WorkshopFuel.Charge f){
+        var source=pylon(level,f.pylon());
+        return fuelMarked(level,f)&&source.getPersistentData().hasUUID(FUELED)
+            &&f.id().equals(source.getPersistentData().getUUID(FUELED));
+    }
+    static boolean recordFuel(ServerLevel level,CommerceState state,WorkshopFuel.Charge f){
+        if(!WorkshopFuel.current(state,f)||f.phase()!=WorkshopFuel.Phase.INTENT||!fuelMarked(level,f))return false;
+        var source=pylon(level,f.pylon());var data=source.getPersistentData();
+        if(data.contains(FUELED))return false;
+        data.putUUID(FUELED,f.id());source.setChanged();return true;
+    }
+    private static boolean fuelMatchingOrAbsent(BlockEntity entity,UUID id){
+        if(entity==null)return false;
+        var data=entity.getPersistentData();
+        return !data.contains(MARKER)&&!data.contains(STAGED)&&!data.contains(CAPTURE)
+            &&(!data.contains(FUEL)||fuelMarked(entity,id))
+            &&(!data.contains(FUELED)||data.hasUUID(FUELED)&&id.equals(data.getUUID(FUELED)));
+    }
+    static boolean clearFuel(ServerLevel level,CommerceState state,WorkshopFuel.Charge f){
+        if(!WorkshopFuel.current(state,f)||f.phase()!=WorkshopFuel.Phase.SETTLED)return false;
+        var a=anvil(level,f.station());var p=pylon(level,f.pylon());
+        if(!fuelMatchingOrAbsent(a,f.id())||!fuelMatchingOrAbsent(p,f.id()))return false;
+        for(var entity:java.util.List.of(a,p)){
+            entity.getPersistentData().remove(FUEL);entity.getPersistentData().remove(FUELED);entity.setChanged();
+        }
+        return fuelUnmarked(level,f);
     }
     /** Includes the Pylon upper half, even when it has no block entity.
      * A malformed marker still protects the controller. */

@@ -27,7 +27,8 @@ public final class WorkshopScheduler {
     private static final class Queue {
         final LinkedHashSet<UUID> candidates=new LinkedHashSet<>();
         long next;
-        int jobCursor,closedCursor;
+        int jobCursor,closedCursor,fuelCursor;
+        boolean preferFuel=true;
         boolean preferExisting=true,preferClosed=true;
     }
     public static boolean enabled(){
@@ -50,8 +51,8 @@ public final class WorkshopScheduler {
         long now=level.getGameTime();
         if(now<queue.next)return;
         queue.next=now>Long.MAX_VALUE-INTERVAL?Long.MAX_VALUE:now+INTERVAL;
-        boolean existing=!state.workshopJobs.isEmpty()||!state.workshopClosed.isEmpty();
-        boolean canStart=state.workshopJobs.size()+state.workshopClosed.size()<MAX_ACTIVE&&!queue.candidates.isEmpty();
+        boolean existing=!state.workshopJobs.isEmpty()||!state.workshopClosed.isEmpty()||!state.workshopFuel.isEmpty();
+        boolean canStart=state.workshopJobs.size()+state.workshopClosed.size()+state.workshopFuel.size()<MAX_ACTIVE&&!queue.candidates.isEmpty();
         // Count attempts, not just successful actions. A false return can
         // still mean a checkpoint or a physical write was attempted.
         if(existing&&(queue.preferExisting||!canStart)){
@@ -68,6 +69,12 @@ public final class WorkshopScheduler {
     private static boolean advanceExisting(ServerLevel level,HunterSocietySavedData data,CommerceState state,long cycle,Queue queue){
         var closed=List.copyOf(state.workshopClosed.values());
         var jobs=List.copyOf(state.workshopJobs.values());
+        var fuel=List.copyOf(state.workshopFuel.values());
+        if(!fuel.isEmpty()&&(queue.preferFuel||closed.isEmpty()&&jobs.isEmpty())){
+            queue.preferFuel=false;
+            return WorkshopFuelTransfer.advance(level,fuel.get(Math.floorMod(queue.fuelCursor++,fuel.size())));
+        }
+        queue.preferFuel=true;
         // Rotate fairly between cleanup and active jobs; a failed cleanup
         // must not issue a second disk transaction in this same interval.
         if(!closed.isEmpty()&&(queue.preferClosed||jobs.isEmpty())){
@@ -117,7 +124,11 @@ public final class WorkshopScheduler {
             }
             return false;
         }
-        if(!WorkshopCityFurnishing.readyOrInstall(level,state,bay))return false;
+        if(!WorkshopCityFurnishing.installed(level,state,bay)){
+            // Installation itself may write a durable intent even when it fails.
+            // Do not start another physical transaction in this pass.
+            return WorkshopCityFurnishing.readyOrInstall(level,state,bay);
+        }
         if(WorkshopAccess.denies(level,site,false)||WorkshopAccess.denies(level,pylon,false))return false;
         var counts=new HashMap<String,Integer>();
         for(var lot:state.lots.values())if(NpcWorkshopAdmission.available(lot,Owner.hunter(identity),bay.workplace().country())){
@@ -147,6 +158,19 @@ public final class WorkshopScheduler {
                 }
                 var job=NpcWorkshopAdmission.reserveBeforeTransfer(actor,site,ResourceLocation.parse(stage.recipe())).orElse(null);
                 if(job!=null)return true;
+            }
+            // Only after all probed currently-powered options fail, attempt
+            // one fully supplied recipe's separate durable fuel transaction.
+            if(NativeWorkshopIsolation.isolated(level,site,pylon,0)){
+                var source=WorkshopMachineCustody.pylon(level,pylon);
+                int available=((Number)source.getClass().getMethod("storedMana").invoke(source)).intValue();
+                var profile=SocietyServices.nativeData(level.getServer()).getHunterProfile(identity);
+                if(profile!=null)for(var stage:stages){
+                    if(stage.mana()<=available||!NpcWorkshopSupply.qualified(profile,stage))continue;
+                    int needed=WorkshopSupplySelection.needs(stage,true).getOrDefault(com.huntersandgates.equipment.WorkshopSupplyCatalog.FUEL,0);
+                    if(counts.getOrDefault(com.huntersandgates.equipment.WorkshopSupplyCatalog.FUEL,0)<needed)continue;
+                    return WorkshopFuelTransfer.start(actor,bay,stage);
+                }
             }
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
         return false;

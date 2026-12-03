@@ -89,6 +89,22 @@ public class WorkshopGuardedInventory implements IItemHandler {
         var actual=delegate.extractItem(slot,expected.getCount(),false);
         return ItemStack.matches(actual,expected)&&delegate.getStackInSlot(slot).isEmpty()?actual:ItemStack.EMPTY;
     }
+    /** Only the persisted, reciprocal fuel intent may insert its one exact
+     * original crystal. No arbitrary Pylon write or energy setter exists. */
+    boolean insertFuel(CommerceState state,WorkshopFuel.Charge charge,ItemStack stack){
+        if(!live()||!(owner.getLevel() instanceof ServerLevel level)||stack.isEmpty()||stack.getCount()!=1
+                ||!owner.getBlockPos().equals(charge.pylon())||!PYLON.equals(BuiltInRegistries.BLOCK.getKey(owner.getBlockState().getBlock()))
+                ||!WorkshopMachineCustody.fuelMarked(level,charge)||WorkshopMachineCustody.fuelWitness(level,charge)
+                ||charge.phase()!=WorkshopFuel.Phase.INTENT||!WorkshopFuel.current(state,charge))return false;
+        var services=SocietyServices.state(level.getServer());
+        if(services==null||services.commerce()!=state||delegate.getSlots()!=1||!delegate.getStackInSlot(0).isEmpty())return false;
+        var original=ItemStack.parseOptional(level.registryAccess(),state.lots.get(charge.lot()).stack);
+        if(!com.huntersandgates.equipment.WorkshopSupplyCatalog.plain(original)
+                ||!ItemStack.matches(original.copyWithCount(1),stack)
+                ||!ItemStack.matches(ItemStack.parseOptional(level.registryAccess(),charge.unit()),stack)
+                ||!delegate.insertItem(0,stack.copy(),true).isEmpty())return false;
+        return delegate.insertItem(0,stack.copy(),false).isEmpty()&&ItemStack.matches(delegate.getStackInSlot(0),stack);
+    }
     @Override public int getSlots(){return delegate.getSlots();}
     @Override public ItemStack getStackInSlot(int slot){
         if(!live())return ItemStack.EMPTY;

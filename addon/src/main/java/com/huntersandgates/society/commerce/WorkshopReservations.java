@@ -69,7 +69,8 @@ final class WorkshopReservations {
     }
     static boolean working(CommerceState state,UUID hunter){
         return state.workshopJobs.values().stream().anyMatch(job->job.hunter().equals(hunter))
-            ||state.workshopClosed.values().stream().anyMatch(receipt->receipt.hunter().equals(hunter));
+            ||state.workshopClosed.values().stream().anyMatch(receipt->receipt.hunter().equals(hunter))
+            ||WorkshopFuel.working(state,hunter);
     }
     /** Site claims are tied to the saved reservation, not a transient actor.
      * The immediate six-sided perimeter is protected against adjacent
@@ -77,7 +78,7 @@ final class WorkshopReservations {
      */
     static boolean protects(CommerceState state,BlockPos position,boolean perimeter){
         if(position==null)return false;
-        if(WorkshopCollection.protects(state,position,perimeter))return true;
+        if(WorkshopCollection.protects(state,position,perimeter)||WorkshopFuel.protects(state,position,perimeter))return true;
         int radius=perimeter?1:0;
         for(var job:state.workshopJobs.values())
             if(within(position,job.station(),radius)||within(position,job.pylon(),radius)
@@ -108,6 +109,8 @@ final class WorkshopReservations {
                 ||state.workshopClosed.containsKey(job.id())||state.workshopClosed.values().stream().anyMatch(receipt->receipt.hunter().equals(job.hunter()))
                 ||WorkshopCollection.protects(state,job.station(),false)
                 ||WorkshopCollection.protects(state,job.pylon(),false)||WorkshopCollection.protects(state,job.pylon().above(),false)
+                ||WorkshopFuel.working(state,job.hunter())||WorkshopFuel.protects(state,job.station(),false)
+                ||WorkshopFuel.protects(state,job.pylon(),false)||WorkshopFuel.protects(state,job.pylon().above(),false)
                 ||otherWork(state,job.hunter())||!state.canReserveProduction(job.production())
                 ||state.workshopJobs.values().stream().anyMatch(old->!compatible(old,job)))return false;
         for(var debit:job.debits())if(!unencumbered(state.lots.get(debit.lot()),job,debit,false))return false;
@@ -188,7 +191,7 @@ final class WorkshopReservations {
                 var job=state.workshopJobs.get(lot.workshopFor);
                 if(job==null||job.debits().stream().noneMatch(d->d.lot().equals(lot.id)))
                     throw new IllegalArgumentException("Orphan workshop stock lock");
-            }else if(lot.status!=LotStatus.WORKSHOP_SETTLED&&lot.workshopFor!=null)
+            }else if(lot.status!=LotStatus.WORKSHOP_SETTLED&&lot.status!=LotStatus.WORKSHOP_FUEL&&lot.workshopFor!=null)
                 throw new IllegalArgumentException("Unlocked lot retains workshop reservation");
         }
     }

@@ -1140,3 +1140,37 @@ actual fresh personal course and certificate pages without manufacturing
 an award. Positive exam rendering is not claimed by this empty-state client
 proof; exact hosted native, rendered and integrated verification is required.
 The original service checkpoint and its pending CI are not changed.
+
+
+## Owner guild administration and native grade review
+
+The new guild Administration panel exposes four dedicated tabs: Finances
+(native treasury, roster salaries and funded office upkeep), Personnel
+(disclosed members and eligible native administrative grades), Logistics
+(actual roster target, teams and available/recovering/committed members),
+and Diplomacy (home, native regional relations, travel and emergency
+cooperation, exact regional office selection). It retains access to the
+original native management screen. Administrative totals, eligible member
+identifiers and grade controls are owner-only; public profiles remain
+disclosed-only. Office confirmation routes through the existing native
+office service and its existing cost, ownership, capacity and travel rules.
+An eligible available ordinary member can be assigned MEMBER, OFFICER or
+VICE_MASTER using exact owner/member/expected-grade validation; this is
+administrative appointment, not a combat rank, ownership, contract,
+salary, procurement or money transfer. Stale, foreign, concealed,
+protected and unavailable targets are denied. No second treasury, guild
+roster, diplomacy ledger or logistics simulation is created.
+
+The wire protocol advances to 13. Native GameTest and bounded wire test
+source now cover owner finances, roster and office aggregates, privacy,
+grade assignment and stale expected grade denial, preserved rank, salary,
+treasury and ownership, and full projection serialization. The academy
+model checks above are the executed local tests; new guild native tests
+and client screenshots still require hosted execution. This checkpoint
+does not replace the native combat HUD or skill renderer. Their pinned
+dependency source/binary is not locally available for safe hook inspection;
+no speculative mixins or independent power system are installed.
+
+The preceding checkpoints remain unchanged. This source checkpoint is
+not a completed release, a passed combined gameplay build, or an activated
+Test Studio installation.

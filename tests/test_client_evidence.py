@@ -12,6 +12,7 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
+from test_sans_remote_evidence import receipt as synthetic_remote_receipt
 
 
 @lru_cache(maxsize=64)
@@ -438,6 +439,14 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name].update(metadata)
         self.result["checks"].extend(eye["checks"])
         self.result["world_frames"] = max(self.result["world_frames"], eye["world_frames"])
+        # Shared synthetic full-receipt fixture: retain the PNG bytes/hashes
+        # written above while adding the two distinct paid warning/firing pairs.
+        # These parser inputs never stand in for actual Minecraft acceptance.
+        if "sans_gaster_constellation" in client.GALLERY:
+            remote = synthetic_remote_receipt()
+            for name, metadata in remote["screenshots"].items():
+                self.result["screenshots"][name].update({key: value for key, value in metadata.items() if key != "sha256"})
+            self.result["world_frames"] = max(self.result["world_frames"], remote["world_frames"])
         # Synthetic verifier fixture only, never a runtime acceptance receipt.
         if "sans_osteoforge" in client.GALLERY:
             forms=("SPEAR","STAFF","ECLIPSE","SPEAR")

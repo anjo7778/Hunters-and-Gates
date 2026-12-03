@@ -6,11 +6,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 /** Dynamic protection of native inventory handles, including cached handles
  * obtained before a saved reservation exists. Simulations do not move stock.
  * No privileged write path is exposed in this pre-transfer checkpoint. */
-public final class WorkshopGuardedInventory implements IItemHandler {
+public class WorkshopGuardedInventory implements IItemHandler {
     private static final ResourceLocation ANVIL=ResourceLocation.parse("slrforge:mana_anvil");
     private static final ResourceLocation PYLON=ResourceLocation.parse("slrforge:mana_pylon");
     private final BlockEntity owner;
@@ -23,7 +24,8 @@ public final class WorkshopGuardedInventory implements IItemHandler {
         var id=BuiltInRegistries.BLOCK.getKey(owner.getBlockState().getBlock());
         if(!ANVIL.equals(id)&&!PYLON.equals(id))return delegate;
         if(owner.getLevel()!=null&&owner.getLevel().isClientSide())return delegate;
-        return new WorkshopGuardedInventory(owner,delegate);
+        return delegate instanceof IItemHandlerModifiable modifiable
+            ?new Modifiable(owner,modifiable):new WorkshopGuardedInventory(owner,delegate);
     }
     private boolean live(){
         if(owner.getLevel()==null||owner.isRemoved())return false;
@@ -36,6 +38,14 @@ public final class WorkshopGuardedInventory implements IItemHandler {
     private boolean protectedNow(){
         return owner.getLevel() instanceof ServerLevel level
             &&WorkshopAccess.denies(level,owner.getBlockPos(),false);
+    }
+    private boolean mayWrite(){return live()&&!protectedNow();}
+    private static final class Modifiable extends WorkshopGuardedInventory implements IItemHandlerModifiable {
+        private final IItemHandlerModifiable original;
+        private Modifiable(BlockEntity owner,IItemHandlerModifiable original){super(owner,original);this.original=original;}
+        @Override public void setStackInSlot(int slot,ItemStack stack){
+            if(((WorkshopGuardedInventory)this).mayWrite())original.setStackInSlot(slot,stack);
+        }
     }
     @Override public int getSlots(){return delegate.getSlots();}
     @Override public ItemStack getStackInSlot(int slot){

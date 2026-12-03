@@ -41,12 +41,16 @@ public final class UniqueAegisGameTests {
             helper.assertTrue(ordinary!=null,"Actual ordinary mob fixture");
             var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
             ordinary.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);ordinary.setNoAi(true);
-            ordinary.getPersistentData().putBoolean(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG,true);
-            ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.INSTANCE_TAG,java.util.UUID.randomUUID().toString());
-            ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.ENCOUNTER_TAG,"fake_boss");
-            ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.MARKER_TAG,"fake_marker");
-            helper.assertTrue(helper.getLevel().addFreshEntity(ordinary),"Spawn actual unauthorized mob");
+            helper.assertTrue(helper.getLevel().addFreshEntity(ordinary),"Spawn actual ordinary mob through native admission");
             try{
+                // The actual native spawn gate can reject a forged dungeon
+                // identity at spawn. Exercise the independent death/payout
+                // boundary by adding the forged-looking markers after a real
+                // ordinary spawn, without creating a native encounter.
+                ordinary.getPersistentData().putBoolean(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG,true);
+                ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.INSTANCE_TAG,java.util.UUID.randomUUID().toString());
+                ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.ENCOUNTER_TAG,"fake_boss");
+                ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.MARKER_TAG,"fake_marker");
                 ordinary.setHealth(.25F);
                 ordinary.hurt(helper.getLevel().damageSources().playerAttack(owner),1000F);
                 helper.assertTrue(!ordinary.isAlive()&&!ledger.discovered()&&crystalLedger.size()==previousCrystalReceipts&&treasureLedger.size()==previousTreasureReceipts

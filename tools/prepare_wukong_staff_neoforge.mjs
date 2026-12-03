@@ -45,6 +45,81 @@ function migrateDataCalls(source,schema){
  for(const e of edits){if(e.to>last)throw Error("Overlapping edits in native data call");out=out.slice(0,e.from)+e.value+out.slice(e.to);last=e.from;}
  return {source:out,count};
 }
+
+// Pinned source mechanical registry/config conversion. No combat rule changes.
+function migrateNativeRegistry(source,spec){
+ const [path,sha,oldRegistry,newRegistry,base,count]=spec;
+ const once=(s,a,b)=>{if(s.split(a).length!==2)throw Error(path+": unexpected anchor "+a);return s.replace(a,b)};
+ const ids=s=>[...s.matchAll(/(?:\.register|registerSoundEvent)\(\s*"([^"]+)"/g)].map(m=>m[1]);
+ const originalIds=ids(source);
+ let s=once(source,"import net.minecraftforge.registries.DeferredRegister;","import net.neoforged.neoforge.registries.DeferredRegister;");
+ s=once(s,"import net.minecraftforge.registries.ForgeRegistries;",source.includes("import net.minecraft.core.registries.Registries;")?"":"import net.minecraft.core.registries.Registries;");
+ s=once(s,"import net.minecraftforge.registries.RegistryObject;","import net.neoforged.neoforge.registries.DeferredHolder;");
+ s=once(s,"ForgeRegistries."+oldRegistry,"Registries."+newRegistry);
+ const prior=[...s.matchAll(/RegistryObject<(EntityType<[^>]+>|[A-Za-z]+)>/g)].map(m=>m[1]);
+ if(prior.length===0||originalIds.length===0)throw Error(path+": missing registry identities");
+ s=s.replace(/RegistryObject<(EntityType<[^>]+>|[A-Za-z]+)>/g,(_,type)=>"DeferredHolder<"+(type==="CreativeModeTab"?"CreativeModeTab":base)+", "+type+">");
+ if(count!==null&&originalIds.length!==count)throw Error(path+": registry identity count mismatch");
+ if(JSON.stringify(originalIds)!==JSON.stringify(ids(s)))throw Error(path+": changed registry identities");
+ if(path==="client/WuKongSounds.java")s=once(s,"new ResourceLocation(WukongMoveset.MOD_ID, name)","ResourceLocation.fromNamespaceAndPath(WukongMoveset.MOD_ID, name)");
+ if(path==="entity/WukongEntities.java")s=once(s,"net.minecraftforge.event.entity.EntityAttributeCreationEvent","net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent");
+ if(path==="client/particle/WuKongParticles.java")s=once(s,"net.minecraftforge.client.event.RegisterParticleProvidersEvent","net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent");
+ if(/ForgeRegistries|RegistryObject|net\.minecraftforge\.registries/.test(s))throw Error(path+": old registry API remains");
+ return {source:s,holders:prior.length,ids:originalIds};
+}
+function migrateNativeConfig(source){
+ const once=(s,a,b)=>{if(s.split(a).length!==2)throw Error("Config: unexpected anchor "+a);return s.replace(a,b)};
+ let s=once(source,"import net.minecraftforge.common.ForgeConfigSpec;","import net.neoforged.neoforge.common.ModConfigSpec;");
+ s=s.replace(/\bForgeConfigSpec\b/g,"ModConfigSpec");
+ s=once(s,"import net.minecraftforge.event.RegisterCommandsEvent;","import net.neoforged.neoforge.event.RegisterCommandsEvent;");
+ s=once(s,"import net.minecraftforge.registries.ForgeRegistries;","import net.minecraft.core.registries.BuiltInRegistries;");
+ s=once(s,"Mod.EventBusSubscriber.Bus.FORGE","Mod.EventBusSubscriber.Bus.GAME");
+ s=once(s,'() -> List.of("minecraft:arrow"), Config::validateEntityName','() -> List.of("minecraft:arrow"), () -> "minecraft:arrow", Config::validateEntityName');
+ s=once(s,"return obj instanceof final String itemName && ForgeRegistries.ENTITY_TYPES.containsKey(new ResourceLocation(itemName));","if (!(obj instanceof String itemName)) return false;\n        ResourceLocation id = ResourceLocation.tryParse(itemName);\n        return id != null && BuiltInRegistries.ENTITY_TYPE.containsKey(id);");
+ return s;
+}
+const nativeRegistrySpecs=[
+  [
+    "item/WukongItems.java",
+    "939ea644997922214958b0210275146e87f1573b",
+    "ITEMS",
+    "ITEM",
+    "Item",
+    9
+  ],
+  [
+    "entity/WukongEntities.java",
+    "03e758bb8c37d96d1be7273652cc83a4e86c97a0",
+    "ENTITY_TYPES",
+    "ENTITY_TYPE",
+    "EntityType<?>",
+    2
+  ],
+  [
+    "client/WuKongSounds.java",
+    "3c541613c173cfe70b99f320482801b48174c219",
+    "SOUND_EVENTS",
+    "SOUND_EVENT",
+    "SoundEvent",
+    null
+  ],
+  [
+    "client/particle/WuKongParticles.java",
+    "65219ad9503dc33105cc2bac828522d468e0d704",
+    "PARTICLE_TYPES",
+    "PARTICLE_TYPE",
+    "ParticleType<?>",
+    2
+  ],
+  [
+    "client/particle/WuKongEffect.java",
+    "db302def2683a78f5bcf071fd0d2fb900eb00cfc",
+    "MOB_EFFECTS",
+    "MOB_EFFECT",
+    "MobEffect",
+    1
+  ]
+];
 const replacements={
   "capability/WKCapabilityProvider.java": "package com.p1nero.wukong.capability;\n\nimport com.mojang.serialization.Codec;\nimport com.p1nero.wukong.WukongMoveset;\nimport java.util.Optional;\nimport net.neoforged.bus.api.IEventBus;\nimport net.neoforged.neoforge.attachment.AttachmentType;\nimport net.neoforged.neoforge.registries.DeferredHolder;\nimport net.neoforged.neoforge.registries.DeferredRegister;\nimport net.neoforged.neoforge.registries.NeoForgeRegistries;\n\n/** Only the original last-dodge identity persists. No transient combat state copies on death. */\npublic final class WKCapabilityProvider {\n    private static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(\n            NeoForgeRegistries.ATTACHMENT_TYPES,WukongMoveset.MOD_ID);\n    private static final Codec<Optional<WKPlayer>> CODEC=Codec.STRING.xmap(value->{\n        WKPlayer player=new WKPlayer();player.setLastDodgeSkill(value);return Optional.of(player);\n    },value->value.map(WKPlayer::getLastDodgeSkill).orElse(\"\"));\n    public static final DeferredHolder<AttachmentType<?>,AttachmentType<Optional<WKPlayer>>> WK_PLAYER=\n            TYPES.register(\"wk_player\",()->AttachmentType.builder(()->Optional.of(new WKPlayer()))\n                    .serialize(CODEC).copyOnDeath().build());\n    private WKCapabilityProvider(){}\n    public static void register(IEventBus bus){TYPES.register(bus);}\n}\n",
   "network/packet/BasePacket.java": "package com.p1nero.wukong.network.packet;\nimport net.minecraft.network.FriendlyByteBuf;\nimport net.minecraft.world.entity.player.Player;\n/** Original message bodies. Invocation is restricted by direction-specific native registration. */\npublic interface BasePacket {\n    void encode(FriendlyByteBuf buffer);\n    void execute(Player player);\n}\n",
@@ -64,6 +139,20 @@ if(hash(keyBytes)!=="0ad1c2ca1b4f752ae4331dc7fc84282e1faaa8e0")throw Error("Unex
 execFileSync(process.execPath,[join(root,"prepare_wukong_staff_registry.mjs"),upstream,output],{stdio:"inherit"});
 const files=(dir)=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):e.name.endsWith(".java")?[join(dir,e.name)]:[]);
 const javaRoot=join(output,sourceRoot);
+const registryAudit=[];
+for(const spec of nativeRegistrySpecs){
+ const [name,expectedHash]=spec;
+ const bytes=execFileSync("git",["-C",upstream,"show",upstreamCommit+":"+sourceRoot+name]);
+ if(hash(bytes)!==expectedHash)throw Error("Unexpected upstream registry blob: "+name);
+ const path=join(javaRoot,name);
+ const result=migrateNativeRegistry(readFileSync(path,"utf8"),spec);
+ writeFileSync(path,result.source);
+ registryAudit.push({path:name,holders:result.holders,ids:result.ids});
+}
+const configPath=join(javaRoot,"Config.java");
+const configBytes=execFileSync("git",["-C",upstream,"show",upstreamCommit+":"+sourceRoot+"Config.java"]);
+if(hash(configBytes)!=="07047336918c90d4f7906ab7f1b5f52ea9901046")throw Error("Unexpected upstream config blob");
+writeFileSync(configPath,migrateNativeConfig(readFileSync(configPath,"utf8")));
 const registry=join(javaRoot,"epicfight/skill/WukongSkillDataKeys.java");
 const keys=migrateDataKeyRegistry(readFileSync(registry,"utf8"));
 writeFileSync(registry,keys.source);
@@ -92,8 +181,8 @@ if(!s.includes("PacketHandler.register();"))throw Error("Unexpected old network 
 s=s.replace("PacketHandler.register();","bus.addListener(PacketHandler::register);\n        com.p1nero.wukong.capability.WKCapabilityProvider.register(bus);");
 writeFileSync(main,s);
 const manifest=JSON.parse(readFileSync(join(output,"MIGRATION_STAGE.json"),"utf8"));
-Object.assign(manifest,{stage:"registry, typed skill data and direction-specific payload migration",playable:false,nativeDataKeys:keys.schema.length,
-    migratedDataCalls:calls,migratedDataCallFiles:callFiles,registryIds:keys.schema.map(x=>x.id),
+Object.assign(manifest,{stage:"registry, configuration, typed skill data and direction-specific payload migration",playable:false,nativeDataKeys:keys.schema.length,
+    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,registryIds:keys.schema.map(x=>x.id),
     remaining:["Exact Epic Fight animation/accessor and event listener port","Native stance and dodge synchronization","Skill argument/callback and capability APIs","Weapon moveset registration and GeckoLib client renderer","Staff-only reachability and native input authorization audit","Compile, dedicated server, real client and combat/state equivalence","Asset permissions before distribution"]});
 writeFileSync(join(output,"MIGRATION_STAGE.json"),JSON.stringify(manifest,null,2)+"\n");
 console.log("Migrated "+keys.schema.length+" original native keys and "+calls+" call sites across "+callFiles+" source files. Compile-stage only.");

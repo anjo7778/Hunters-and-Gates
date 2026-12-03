@@ -7,7 +7,7 @@ from collections import defaultdict
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import sys
 
@@ -103,8 +103,13 @@ def validate_report(value, direction, expected_source):
     require(report.get("native_profile") == "" and report.get("city_disabled_verified") is True
             and report.get("native_city_information_requested") is False, "Control did not keep physical city generation disabled.")
     world_path = report.get("world_path")
-    require(type(world_path) is str and len(world_path) <= 4096 and Path(world_path).is_absolute()
-            and Path(world_path).name == "city-order-control-" + direction, "Control did not use the expected disposable save path.")
+    # This is a recorded path, never a local filesystem lookup. Evidence from
+    # Linux CI must remain verifiable on Windows and conversely. Host Path
+    # treats an absolute POSIX save as drive-relative on Windows.
+    paths = (PurePosixPath(world_path), PureWindowsPath(world_path)) if type(world_path) is str else ()
+    require(type(world_path) is str and len(world_path) <= 4096 and "\0" not in world_path
+            and any(path.is_absolute() and path.name == "city-order-control-" + direction for path in paths),
+            "Control did not use the expected disposable save path.")
     _runtime(report.get("runtime_mods"))
     lifecycle = mapping(report.get("lifecycle"), "Normal server lifecycle")
     for flag in ("fresh_at_level_load", "fresh_path_sentinel_created", "ordinary_server_started", "server_stopped", "level_data_saved"):

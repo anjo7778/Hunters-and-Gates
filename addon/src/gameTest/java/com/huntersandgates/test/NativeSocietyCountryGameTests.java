@@ -108,6 +108,60 @@ public final class NativeSocietyCountryGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void actualEmergencyPrefersRestedLawfulNativeSquad(GameTestHelper helper){
+        try(var f=new Fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var prior=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                f.configureAid(true);
+                f.state.diplomacy(0,1,CountryModel.Relation.COOPERATIVE);
+                f.state.diplomacy(0,2,CountryModel.Relation.COOPERATIVE);
+                services.autonomousTactics(true);
+                // Record a real native failed raid on the strongest guild.
+                // The disposable fixture then clears native injury/fatigue so
+                // the additional tactical rest rule, not a native injury, is
+                // what distinguishes these otherwise available responders.
+                var ids=f.strong.members.stream().map(p->p.hunterId).toList();
+                com.nexshey.huntersociety.hunter.HunterLifeSimulation.recordRaidProfiles(ids,f.society,5,false,new java.util.Random(0){
+                    @Override public double nextDouble(){return 0;}
+                    @Override public int nextInt(int bound){return 0;}
+                },false);
+                for(var hunter:f.strong.members){
+                    hunter.clearInjury();hunter.status=HunterLifeStatus.ACTIVE;
+                    hunter.releaseToIdleIfNotInjured();hunter.combatFatigue=0;
+                    helper.assertTrue(hunter.isAvailable()
+                                    &&com.huntersandgates.society.raid.NativeRaidDebriefs.resting(f.society,hunter),
+                            "Strongest native squad is otherwise available but has an observed recovery preference");
+                }
+                helper.assertTrue(com.huntersandgates.society.raid.NativeTacticalReadiness.emergencyReadiness(f.strong.guild,f.society,5)
+                                ==com.huntersandgates.society.raid.EmergencyResponderPolicy.Readiness.UNAVAILABLE
+                                &&com.huntersandgates.society.raid.NativeTacticalReadiness.emergencyReadiness(f.weaker.guild,f.society,5)
+                                ==com.huntersandgates.society.raid.EmergencyResponderPolicy.Readiness.READY,
+                        "Real native squad snapshots identify the ready lawful alternative");
+                var before=f.strong.members.stream().map(SocietyHunterProfile::save).toList();
+                long received=f.state.aidReceived(0);
+                var incident=f.incident(f.weaker.guild.id);
+                EmergencyOperationsManager.resolveDailyEmergencies(f.server,f.cycle,false);
+                var response=f.response(incident);
+                helper.assertTrue(response.guildId.equals(f.weaker.guild.id)&&"SUCCESS".equals(response.outcome)
+                                &&f.strong.profile.emergencyOperations==0&&f.weaker.profile.emergencyOperations==1
+                                &&f.state.aidReceived(0)==received+1,
+                        "The native emergency chooser dispatches and settles the rested lawful squad");
+                helper.assertTrue(f.strong.members.stream().map(SocietyHunterProfile::save).toList().equals(before),
+                        "A deferred responder receives no second raid outcome or resource charge");
+                var checkpoints=f.weaker.members.stream().map(SocietyHunterProfile::save).toList();
+                EmergencyOperationsManager.resolveDailyEmergencies(f.server,f.cycle,false);
+                helper.assertTrue(f.responses(incident).size()==1&&f.state.aidReceived(0)==received+1
+                                &&checkpoints.equals(f.weaker.members.stream().map(SocietyHunterProfile::save).toList()),
+                        "Native operation and debrief observers retain exact-once rescue settlement");
+            }finally{owner.hg$setServices(prior);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void quarantinedCountriesPreserveAnOpenNativeEmergencyUntilRecovery(GameTestHelper helper) {
         try (var fixture = new Fixture(helper)) {

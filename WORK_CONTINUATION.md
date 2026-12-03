@@ -92,6 +92,33 @@ combat results have separate native evidence.
 
 ## Phase 4 continuation record from immersion parent
 
+# Combined Phase 3.17 / Phase 4 / Phase 2 acceptance candidate
+
+This branch reconciles Phase 3.17 transport/history candidate
+`4cd31a896955fdbbae654b4f020bd8889d482c93` with the accepted Phase 2
+main commit `b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5` without
+changing active pack pins. Source candidate retains the existing Phase 4
+version 0.6.0-alpha.1; no release or activation is implied.
+
+Read [Phase 3.17 consolidated acceptance](docs/PHASE3_17_COMBINED_ACCEPTANCE.md),
+[Phase 2 implementation and verification](docs/PHASE2_COMBAT_MOVEMENT_APPEARANCE.md)
+and [Phase 2 handoff](docs/PHASE2_NEXT_CHAT_HANDOFF.md). Predecessor PR #89
+passed 505 Java, 525 native, 310 absent-Society, and 2,550 rendered-client
+checks (321 original screenshots), including the strict history verifier.
+PR #97 retains the rail/endpoint corrections; its compatibility and rendered
+city jobs passed, with remaining acceptance jobs incomplete at reconciliation.
+Those results apply only to their exact tested trees. Require fresh full
+combined build, native, rendered, asset, dependency and release acceptance,
+including the Phase 2 appearance verifier and Phase 3.17 history verifier.
+The original-world starting-era owner remains guarded and must be accepted
+with Phase 3.16 before claiming all of Phase 3.17 is playable. Preserve
+concurrent main changes and follow docs/RELEASING.md.
+
+The following previous Phase 4 and Phase 5 handoff is historical context,
+not a claim of acceptance or the latest repository/pack state.
+
+---
+
 # Phase 4 — finish acceptance, publication and activation
 
 The user explicitly requested complete Phase 4.1–4.18 delivery, most recently

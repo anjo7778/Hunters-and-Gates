@@ -86,6 +86,22 @@ public final class CountryServer {
         }
         ACTIVE.put(server, data); return data;
     }
+    /**
+     * Read the genuine new-world geography for the already authorized society founding
+     * transaction. Run the normal fresh load if this subscriber is invoked first.
+     * Do not consume the independent city's one-shot geography provenance.
+     */
+    public static java.util.Optional<CountrySavedData> freshFoundingGeography(ServerLevel level) {
+        var server = level.getServer();
+        requireThread(server);
+        if (!Level.OVERWORLD.equals(level.dimension()) || server.isDedicatedServer() ||
+                server.getSingleplayerProfile() == null || server.getSingleplayerProfile().getId() == null ||
+                ((ServerLevelData) level.getLevelData()).isInitialized()) return java.util.Optional.empty();
+        var saved = load(server, true);
+        return saved.healthy() && NEW_GEOGRAPHY.contains(server)
+                ? java.util.Optional.of(saved) : java.util.Optional.empty();
+    }
+
     /** One-shot provenance for the generation startup window; saved revision zero is not proof of freshness. */
     public static boolean consumeNewGeography(MinecraftServer server) {
         requireThread(server);
@@ -151,7 +167,9 @@ public final class CountryServer {
         CountrySavedData saved = data(actor.getServer());
         Result failure = check(actor, expectedRevision, true, saved); if (failure != null) return failure;
         try {
-            if (saved.state().diplomacy(first, second, relation)) saved.setDirty();
+            long cycle = ModList.get().isLoaded("hunter_society")
+                    ? NativeSocietyCountryBridge.committedCycle(actor.getServer()) : -1;
+            if (saved.state().diplomacy(first, second, relation, cycle)) saved.setDirty();
             return new Result("applied", "Diplomatic policy updated.", snapshot(actor));
         } catch (IllegalArgumentException | IllegalStateException invalid) { return new Result("invalid", invalid.getMessage(), snapshot(actor)); }
     }

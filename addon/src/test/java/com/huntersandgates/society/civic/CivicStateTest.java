@@ -158,7 +158,7 @@ final class CivicStateTest {
         assertEquals(retained,state.nextPending());assertNotNull(state.registration(player));
     }
     @Test void allLogicalRecordCapsFitTheCodecIncludingWorstCaseJsonEscaping() {
-        assertEquals(42_121_664L,maximumValidJsonBytes());
+        assertEquals(50_510_528L,maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes()<MAX_BYTES,"All full records and retained tombstones fit together without a huge-world allocation");
         String name="\u2028".repeat(79)+"漢",detail="\u2029".repeat(159)+"漢";long max=Long.MAX_VALUE;
         List<UUID> ids=java.util.stream.IntStream.range(0,16).mapToObj(i->new UUID(82,i)).toList();
@@ -195,7 +195,7 @@ final class CivicStateTest {
             var raw = JsonParser.parseString(json).getAsJsonObject(); raw.add("revision",JsonParser.parseString(number));
             assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(raw.toString()));
         }
-        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",3);
+        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",4);
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(future.toString()));
         var missing = JsonParser.parseString(json).getAsJsonObject(); missing.remove("underground");
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(missing.toString()));
@@ -262,8 +262,78 @@ final class CivicStateTest {
         assertEquals(1,state.investigate(2,Set.of(OFFICER),1));
         assertEquals(CaseStatus.WARRANT,state.investigation(severe).status());assertEquals(CaseStatus.REPORTED,state.investigation(lesser).status());
         assertEquals(policy,state.law(0));assertEquals(1,state.directives().size());
+        var reports=state.news().stream().filter(n->n.topic()==Topic.COUNCIL).toList();
+        assertEquals(1,reports.size());assertTrue(reports.getFirst().verified());
+        assertFalse(reports.getFirst().detail().contains(severe.toString()));
         state=CivicState.fromJson(state.toJson());assertFalse(state.deliberate(0,Set.of(elder,secondElder),Set.of(OFFICER),2));
+        assertEquals(1,state.news().stream().filter(n->n.topic()==Topic.COUNCIL).count());
     }
+    @Test void nationalServiceAwardRequiresDisclosedOutcomesAndAvailableCouncilQuorum() {
+        var state=new CivicState();var countries=new CountryState(316,new CountryConfig(2,4096,1));
+        var city=countries.country(0).cities().getFirst();
+        UUID hunter=new UUID(800,1),first=new UUID(800,2),second=new UUID(800,3);
+        for(UUID id:List.of(hunter,first,second)){
+            state.observe(id,false,"Hunter "+id.getLeastSignificantBits(),0,"S",LicenseStatus.ACTIVE,0);
+            countries.enroll(id,false,"Test",city.x(),city.z(),true,null,0);
+        }
+        state.electCouncil(0,List.of(first,second),1);
+        for(int i=0;i<40;i++)assertTrue(state.achievement(new UUID(801,i),hunter,0,Topic.RAID_SUCCESS,2,true));
+        for(int i=0;i<8;i++)assertTrue(state.achievement(new UUID(802,i),hunter,0,Topic.RESCUE,3,true));
+        assertFalse(state.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first,second),14));
+        assertFalse(state.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first),28));
+        state.conceal(hunter,true);
+        assertFalse(state.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first,second),28));
+        state.conceal(hunter,false);
+        assertTrue(state.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first,second),28));
+        assertEquals("S",state.registration(hunter).rank());
+        assertEquals("National-level recognized Hunter",state.title(state.registration(hunter)));
+        var restored=CivicState.fromJson(state.toJson());
+        assertEquals(state.nationalAward(hunter),restored.nationalAward(hunter));
+        assertFalse(restored.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first,second),42));
+        restored.conceal(hunter,true);
+        assertNotEquals("National-level recognized Hunter",restored.title(restored.registration(hunter)));
+        assertFalse(restored.publicProfiles(0,128).stream().anyMatch(p->p.id().equals(hunter)));
+        var corrupted=JsonParser.parseString(state.toJson()).getAsJsonObject();
+        corrupted.getAsJsonArray("nationalAwards").get(0).getAsJsonObject().addProperty("clears",41);
+        assertThrows(IllegalArgumentException.class,()->CivicState.fromJson(corrupted.toString()));
+    }
+
+    @Test void bilateralRecognitionNeedsReciprocalAidQuorumsAndNeverOverwritesExplicitDecisions() {
+        var state = new CivicState();
+        var countries = new CountryState(316, new CountryConfig(2,4096,1));
+        var delegates = new java.util.LinkedHashSet<UUID>();
+        for (int country = 0; country < 2; country++) {
+            var voters = new ArrayList<UUID>();
+            var capital = countries.country(country).cities().getFirst();
+            for (int i = 0; i < 2; i++) {
+                UUID id = new UUID(316 + country, i + 1);
+                state.observe(id,false,"Council delegate " + country + "-" + i,country,"S",LicenseStatus.ACTIVE,1);
+                countries.enroll(id,false,"Test",capital.x(),capital.z(),true,null,1);
+                voters.add(id); delegates.add(id);
+            }
+            assertTrue(state.electCouncil(country,voters,1));
+        }
+        assertTrue(countries.recordResponse(new UUID(317,1),0,1,2,true));
+        assertTrue(countries.recordResponse(new UUID(317,2),0,1,3,true));
+        assertTrue(countries.recordResponse(new UUID(317,3),0,1,4,true));
+        assertEquals(CountryModel.Relation.COOPERATIVE,countries.relation(0,1));
+        assertFalse(state.holdRecognitionSummit(countries,delegates,14),"One-sided aid is not reciprocal consent");
+        assertTrue(countries.recordResponse(new UUID(317,4),1,0,5,true));
+        assertFalse(state.holdRecognitionSummit(countries,Set.of(delegates.getFirst()),14));
+        assertFalse(state.holdRecognitionSummit(countries,delegates,13));
+        var explicit=CivicState.fromJson(state.toJson());explicit.recognize(explicit.revision(),0,1,false);
+        assertFalse(explicit.holdRecognitionSummit(countries,delegates,14));
+        assertFalse(explicit.licenseRecognized(0,1,countries));
+        assertTrue(state.holdRecognitionSummit(countries,delegates,14));
+        assertEquals(2,state.recognitions().size());assertEquals(1,state.revision());
+        assertEquals(1,state.news().stream().filter(n->n.topic()==Topic.COUNCIL).count());
+        var restored=CivicState.fromJson(state.toJson());
+        assertFalse(restored.holdRecognitionSummit(countries,delegates,14));
+        assertEquals(state.toJson(),restored.toJson());
+        countries.diplomacy(0,1,CountryModel.Relation.CLOSED);
+        assertFalse(restored.licenseRecognized(0,1,countries),"An agreement cannot open a closed border");
+    }
+
     @Test void fundedInvestigationEscrowCannotSettleOrRefundTwiceAfterReload() {
         var state=enabled();UUID event=new UUID(36,1),contract=new UUID(36,2);
         state.report(event,HUNTER,0,Offense.THEFT,WITNESS,Source.REPORT,1);

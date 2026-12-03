@@ -45,7 +45,7 @@ public final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings;
+    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen;
     private int left, top, frameWidth, frameHeight, contentTop, contentBottom;
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); this.preferences=view.preferences(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
@@ -124,6 +124,10 @@ public final class PhoneScreen extends Screen {
                 .bounds(left+frameWidth-128,top+frameHeight-51,120,20).build());
         travelAction=addRenderableWidget(Button.builder(Component.literal("Travel action"),ignored->actTravel())
                 .bounds(left+frameWidth-128,top+frameHeight-51,120,20).build());
+        historyOpen = addRenderableWidget(Button.builder(Component.literal("World History"), ignored -> {
+            if (tab == Tab.NEWS && !busy())
+                HistoryArchiveClient.openFrom(this);
+        }).bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
         update();
     }
     private void actTravel(){
@@ -294,6 +298,8 @@ public final class PhoneScreen extends Screen {
         payments.visible=tab==Tab.BANK;payments.active=payments.visible&&!busy();
         messages.visible=tab==Tab.CONTACTS||tab==Tab.INBOX;messages.active=messages.visible&&!busy();
         settings.visible=tab==Tab.ALERTS&&preferences.available();settings.active=settings.visible&&!busy();
+        historyOpen.visible = tab == Tab.NEWS;
+        historyOpen.active = historyOpen.visible && !busy();
         mapOpen.visible = tab == Tab.MAP;
         mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending;
         marketAction.visible = tab == Tab.MARKET;
@@ -516,7 +522,7 @@ public final class PhoneScreen extends Screen {
             // The two native banking actions occupy this footer.
         } else if (tab == Tab.MARKET) {
             // Both market buttons occupy the footer; matching position is displayed in the content.
-        } else if (tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY || tab == Tab.TRAVEL || tab == Tab.INBOX || tab == Tab.CONTACTS || tab == Tab.ALERTS) {
+        } else if (tab == Tab.NEWS || tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY || tab == Tab.TRAVEL || tab == Tab.INBOX || tab == Tab.CONTACTS || tab == Tab.ALERTS) {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom + 6, 0xffa8bdd5, false);
         } else {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom, 0xffa8bdd5, false);
@@ -524,5 +530,8 @@ public final class PhoneScreen extends Screen {
                     Math.max(1, frameWidth - 16)), left + 8, bottom + 12, 0xffa8bdd5, false);
         }
     }
+    /** Read-only view of the server-supplied records, also used by the client acceptance harness. */
+    public PhoneNetwork.Open initialSnapshot() { return view; }
+    public String activeTab() { return tab.name(); }
     @Override public boolean isPauseScreen() { return false; }
 }

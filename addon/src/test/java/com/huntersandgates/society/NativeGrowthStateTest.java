@@ -193,6 +193,44 @@ final class NativeGrowthStateTest {
         assertTrue(sawRaidAwakening, "At least one eligible raid fixture awakens");
     }
 
+    @Test void disablingExceptionalAwakeningsPreservesTrainingAndConsumesLockedOutcomes() {
+        var initial = state(NpcGrowthProfile.awaken(E, D, X));
+        var trained = initial.observe(20, 0, 0, 0, true, false);
+        assertEquals(D, trained.growth().currentRank());
+        assertEquals(D, trained.growth().unlockedCeiling());
+        assertEquals(X, trained.growth().potentialCeiling());
+        assertEquals(E, trained.growth().registeredRank());
+        assertEquals(D, trained.reassess(17).growth().registeredRank());
+
+        // Find a genuine deterministic event that would unlock another rank
+        // in the old default policy, and show the explicit permission blocks it.
+        boolean found = false;
+        for (long seq = 20; seq < 20_000; seq++) {
+            var fixture = new NativeGrowthState(ID, trained.growth(), trained.curve(), 100,
+                    1_000, 64, seq, 0, 0, 10, seq);
+            var allowed = fixture.observe(seq + 1, 0, 0, 0, true, true);
+            if (allowed.growth().unlockedCeiling() == D) continue;
+            var blocked = fixture.observe(seq + 1, 0, 0, 0, true, false);
+            assertEquals(fixture.growth(), blocked.growth());
+            assertEquals(seq + 1, blocked.sequence());
+            assertEquals(seq + 1, blocked.trainingSessions());
+            assertEquals(blocked, restored(blocked).observe(seq + 1, 0, 0, 0, true, true));
+            assertEquals(C, allowed.growth().unlockedCeiling());
+            assertEquals(D, allowed.growth().currentRank());
+            found = true;
+            break;
+        }
+        assertTrue(found, "An eligible deterministic reawakening event must be exercised");
+    }
+
+    @Test void explicitDisabledGrowthCannotUnlockCapacityEvenWhenAwakeningAllowed() {
+        var initial = state(NpcGrowthProfile.awaken(D, D, X));
+        var disabled = initial.observe(10_000, 100, 70, 9, false, true);
+        assertEquals(initial.growth(), disabled.growth());
+        assertEquals(10_100, disabled.sequence());
+        assertSame(disabled, disabled.observe(10_000, 100, 70, 9, true, true));
+    }
+
     @Test void sequenceAndProjectedPowerSaturateWithoutWrappingOrReplaying() {
         var original = state(NpcGrowthProfile.awaken(E, X, X));
         var nearEnd = new NativeGrowthState(ID, original.growth(), original.curve(), 100,

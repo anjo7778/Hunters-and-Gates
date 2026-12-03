@@ -24,7 +24,7 @@ CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN",
                     "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
                     "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
                     "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
-                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY"}
+                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY", "MONSTER_NOT_READY"}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
 REQUIRED |= {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected", "npc_gaster_blaster"}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
@@ -45,6 +45,9 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
                  "society_tournaments_tablet": "TOURNAMENTS"}
 REQUIRED |= SOCIETY_PAGES.keys()
 FLAT_DASHBOARDS = {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+PHONE_LIFECYCLE_PAGES = {"phone_news": "NEWS", "phone_owned_bank": "BANK", "phone_owned_market": "MARKET",
+                         "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
+FLAT_DASHBOARDS |= PHONE_LIFECYCLE_PAGES.keys()
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
@@ -585,6 +588,19 @@ def verify(evidence=EVIDENCE, expected=None):
     screenshots = result.get("screenshots", {})
     if not REQUIRED.issubset(screenshots):
         raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+    phone = result.get("phone", {})
+    if (any(phone.get(key) is not True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
+            "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored"))
+            or type(phone.get("native_wallet")) is not int or phone["native_wallet"] < 0
+            or type(phone.get("map_sites")) is not int or not 1 <= phone["map_sites"] <= 288):
+        raise ValueError("Missing actual smartphone ownership, native records or reconnect proof.")
+    for name, page in PHONE_LIFECYCLE_PAGES.items():
+        frame = screenshots[name]
+        if (frame.get("screen") != "huntersgates_phone" or frame.get("page") != page
+                or frame.get("construct_kind") != -2 or frame.get("non_pausing") is not True
+                or frame.get("gui_scale") != (0 if name == "phone_map_auto" else 2)
+                or any(type(frame.get(key)) is not int or frame[key] < 1 for key in ("gui_width", "gui_height"))):
+            raise ValueError("Missing actual smartphone tab or scale capture: " + name)
     response = result.get("monster_response", {})
     if response.get("native_escape_observed") is not True or response.get("public_association_card_rendered") is not True:
         raise ValueError("Missing rendered public Association report from a witnessed native escaped mob.")

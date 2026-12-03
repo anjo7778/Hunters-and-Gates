@@ -248,6 +248,7 @@ public final class CommerceService {
         else if(sellerProfile!=null){sellerProfile.marketSales++;sellerProfile.marketEarnings=cappedAdd(sellerProfile.marketEarnings,expected);}
         if(buyer.kind()==Kind.HUNTER){var profile=data.getHunterProfile(buyer.id());if(profile!=null)profile.marketPurchases++;}
         state.changed();data.setDirty();
+        recordCompletedTrade(server,data,seller,buyer);
         return ok("Purchased for "+expected+" native gold. Claim the original item from the warehouse; the seller has funded proceeds.",lot.id);
     }
     public static Result cancelFixedPrice(ServerPlayer seller,HunterSocietySavedData data,CommerceState state,UUID id,long expected){
@@ -845,6 +846,8 @@ public final class CommerceService {
             return fail("This guild business has already funded a recent campaign.");
         var guild=GuildSavedData.get(player.server.overworld()).getGuild(guildId);
         long funding=Math.min(5000,GuildTreasuryManager.balance(guild,data)/100);
+        if(!GuildOrganizationService.permitsDiscretionarySpending(player.server,data,guild,funding))
+            return fail("This guild is preserving its native payroll during financial recovery.");
         Contract contract=new Contract(UUID.randomUUID(),ContractKind.SPONSORSHIP,Owner.player(player.getUUID()),null,cycle,cycle+14,
                 funding,applicant.soloGateClears+applicant.partyGateClears,funding);contract.sponsorGuild=guildId;
         if(!GuildTreasuryManager.spend(guild,funding,data,GuildTreasuryManager.FlowKind.OPERATIONS))return fail("The native organization treasury cannot fund this campaign.");
@@ -855,7 +858,8 @@ public final class CommerceService {
         var guild=GuildSavedData.get(server.overworld()).getGuild(guildId);var profile=data.getProfile(guildId);
         return guild!=null&&profile!=null&&!GuildTreasuryManager.isPlayerOwned(guildId,data)
                 &&(profile.strategy==com.nexshey.huntersociety.data.GuildStrategy.ECONOMIC||profile.strategy==com.nexshey.huntersociety.data.GuildStrategy.COMPETITIVE)
-                &&GuildOrganizationService.leaderId(server,guildId)!=null&&GuildTreasuryManager.balance(guild,data)>=10_000;
+                &&GuildOrganizationService.leaderId(server,guildId)!=null&&GuildTreasuryManager.balance(guild,data)>=10_000
+                &&GuildOrganizationService.permitsDiscretionarySpending(server,data,guild,Math.min(5000,GuildTreasuryManager.balance(guild,data)/100));
     }
 
     /** Only existing premium money can fund one documented claim; insurance never creates gold. */
@@ -965,7 +969,9 @@ public final class CommerceService {
         lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,data.getSimulationCycle());lot.lastActionCycle=-1;
         SocietyHunterProfile buyerProfile=data.getHunterProfile(buyer),sellerProfile=data.getHunterProfile(seller);
         if(buyerProfile!=null)buyerProfile.marketPurchases++;if(sellerProfile!=null)sellerProfile.marketSales++;
-        state.changed();data.setDirty();return ok("The original item and real payment changed owners.",lotId);
+        state.changed();data.setDirty();
+        recordCompletedTrade(server,data,Owner.hunter(seller),Owner.hunter(buyer));
+        return ok("The original item and real payment changed owners.",lotId);
     }
 
     /** Bounded native-cycle decisions; no wall-clock catch-up, chunk loading or second salary/XP owner. */
@@ -1250,6 +1256,8 @@ public final class CommerceService {
     private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot,long cycle) {
         if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         if(lot.uniqueAegis&&!NpcAegisEscrow.authentic(server,data,state,lot))return;
+        Owner settledSeller=lot.bidder==null?null:lot.owner;
+        Owner settledBuyer=lot.bidder;
         if (lot.bidder != null) {
             Owner sellerOwner=lot.owner;long paid=lot.bid;
             if(lot.uniqueAegis&&!NpcAegisEscrow.rotateLot(server,data,state,lot,lot.bidder))return;
@@ -1270,6 +1278,14 @@ public final class CommerceService {
         if(lot.dungeonMaterialSource!=null||PrintedCollectible.read(decode(lot.stack,server))!=null)
             lot.endsCycle=Math.max(lot.endsCycle,cycle);
         state.changed();data.setDirty();
+        if(settledSeller!=null)recordCompletedTrade(server,data,settledSeller,settledBuyer);
+    }
+
+    /** Observe only committed existing settlements; quotation and unpaid offers are never history. */
+    private static void recordCompletedTrade(MinecraftServer server,HunterSocietySavedData data,Owner seller,Owner buyer){
+        com.huntersandgates.history.NativeChronicleRuntime.observeMarketSale(server,data,seller.id(),data.getSimulationCycle());
+        if(seller.kind()==Kind.HUNTER&&buyer.kind()==Kind.HUNTER)
+            com.huntersandgates.history.NativeGuildPolitics.trade(server,data,seller.id(),buyer.id(),data.getSimulationCycle());
     }
 
     static boolean eligibleCollectorBid(MinecraftServer server,HunterSocietySavedData data,CommerceState state,

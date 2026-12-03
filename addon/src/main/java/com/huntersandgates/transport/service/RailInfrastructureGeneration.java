@@ -89,29 +89,34 @@ public final class RailInfrastructureGeneration {
                 writes.add(new Write(new BlockPos(x,y,z),surface));for(int up=1;up<=4;up++)writes.add(new Write(new BlockPos(x,y+up,z),Blocks.AIR.defaultBlockState()));
             }
         }
-        // Passenger platforms and a genuine stair route from the ground entrance; no passenger teleporter.
+        // The original light_rail_3r_rht has doors on one local side. Native
+        // reversing changes which world side that is; both sides therefore
+        // need physical platforms and their own ground-access stairs. Keep
+        // the running corridor open and retain the existing boarding point.
         for(var stop:plan.stops())if(stop.track().getTransportMode()==org.mtr.core.data.TransportMode.TRAIN&&!stop.depot()&&stop.facility().footprint().intersectsChunk(chunk.getPos().x,chunk.getPos().z)){
             var f=stop.facility();Direction inward=f.facing().getOpposite();int sideX=inward.getAxis()==Direction.Axis.Z?1:0,sideZ=inward.getAxis()==Direction.Axis.X?1:0;
             var entry=f.entrance();int railY=(int)stop.entrance().getY();
+            for(int flank:new int[]{-1,1}){
             for(int along=1;along<=27;along++)for(int side=2;side<=5;side++){
-                int x=entry.getX()+inward.getStepX()*along+sideX*side,z=entry.getZ()+inward.getStepZ()*along+sideZ*side;
+                int x=entry.getX()+inward.getStepX()*along+sideX*side*flank,z=entry.getZ()+inward.getStepZ()*along+sideZ*side*flank;
                 if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z||!f.footprint().contains(x,z))continue;
                 writes.add(new Write(new BlockPos(x,railY,z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));
                 for(int y=railY+1;y<=railY+4;y++)writes.add(new Write(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState()));
                 if(side==5)writes.add(new Write(new BlockPos(x,railY+1,z),Blocks.IRON_BARS.defaultBlockState()));
             }
             for(int along=0;along<=12;along++)for(int side=7;side<=8;side++){
-                int x=entry.getX()+inward.getStepX()*along+sideX*side,z=entry.getZ()+inward.getStepZ()*along+sideZ*side,y=f.groundY()+along+1;
+                int x=entry.getX()+inward.getStepX()*along+sideX*side*flank,z=entry.getZ()+inward.getStepZ()*along+sideZ*side*flank,y=f.groundY()+along+1;
                 if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z||!f.footprint().contains(x,z))continue;
                 writes.add(new Write(new BlockPos(x,y-1,z),Blocks.SMOOTH_STONE.defaultBlockState()));
                 writes.add(new Write(new BlockPos(x,y,z),Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,inward)));
                 for(int clear=1;clear<=4;clear++)writes.add(new Write(new BlockPos(x,y+clear,z),Blocks.AIR.defaultBlockState()));
             }
             for(int along=12;along<=14;along++)for(int side=3;side<=8;side++){
-                int x=entry.getX()+inward.getStepX()*along+sideX*side,z=entry.getZ()+inward.getStepZ()*along+sideZ*side;
+                int x=entry.getX()+inward.getStepX()*along+sideX*side*flank,z=entry.getZ()+inward.getStepZ()*along+sideZ*side*flank;
                 if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z||!f.footprint().contains(x,z))continue;
                 writes.add(new Write(new BlockPos(x,railY,z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));
                 for(int clear=1;clear<=4;clear++)writes.add(new Write(new BlockPos(x,railY+clear,z),Blocks.AIR.defaultBlockState()));
+            }
             }
         }
         // The complete transaction is checked before the first write. A conflict quarantines this chunk.

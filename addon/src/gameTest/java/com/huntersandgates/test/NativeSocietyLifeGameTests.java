@@ -144,6 +144,7 @@ public final class NativeSocietyLifeGameTests {
             helper.assertTrue(restored.getHunterProfile(pupil.hunterId).marketGold == 455
                             && restored.getHunterProfile(teacher.hunterId).marketGold == 55
                             && restoredState.person(pupil.hunterId).lessons() == 1
+                            && restoredState.person(pupil.hunterId).credential() == null
                             && !restoredState.canCompleteLesson(pupil.hunterId, teacher.hunterId, f.cycle),
                     "The real native save/load contains both sides of payment, native progression and the replay checkpoint");
             CompoundTag pupilAfter = pupil.save(), teacherAfter = teacher.save();

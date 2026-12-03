@@ -36,6 +36,8 @@ jobs:
         run: python tools/verify_client_smoke.py
       - name: Require current weighted body geometry and appearance evidence
         run: python tools/verify_phase2_appearance.py
+      - name: Require current Phase 3.17 history gameplay and archive evidence
+        run: python tools/verify_history_client.py
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: python tools/verify_client_smoke.py --collect-only

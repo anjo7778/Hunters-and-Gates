@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class NativeTransportRoadDiagnosticsGameTests {
     @GameTest(template="empty",timeoutTicks=200,batch="huntersgates_native_road_diagnostics")
-    public static void actualRoadDiagnosticRetainsLoadedObstacleWithoutLoadingAbsentTargetChunk(GameTestHelper helper) throws Exception {
+    public static void actualRoadDiagnosticRetainsLoadedObstacleWithoutLoadingAbsentTargetChunk(GameTestHelper helper) throws Throwable {
         var level=helper.getLevel();var position=new ChunkPos(93100,93100);
         var absent=new ChunkPos(position.x+1,position.z);int y=200;
         var source=level.getChunk(position.x,position.z);

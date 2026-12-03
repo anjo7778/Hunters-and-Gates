@@ -93,6 +93,12 @@ public final class NativeSocietyMonsterClientProbe {
         return NativeMonsterGateBridge.responseView(player.server,incident);
     }
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+    /** Merely viewing the real native candidate projection must not enqueue an assignment. */
+    public static void pickerUnchanged(ServerPlayer player){
+        var current=response(player);
+        require(current.status()==EmergencyDispatchQueue.Status.READY&&current.canRequest(),
+                "Opening and closing the Hunter picker must leave the native queue ready");
+    }
     /** A dismissed client confirmation must not have queued any native command. */
     public static void reviewDismissed(ServerPlayer player){
         var current=response(player);

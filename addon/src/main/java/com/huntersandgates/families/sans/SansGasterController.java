@@ -154,7 +154,12 @@ public final class SansGasterController extends LeasedFamilyController {
         if(mode==Mode.ARMAGEDDON&&age>260&&shots.isEmpty())discard();
     }
     private void simulate(FamilyExecution e,int age){
-        var observed=SansBlasterProfiles.targets(e.actor(),acquisition(),16);
+        // Final Judgment owns one captured victim for its whole finite package.
+        // A nearby crowd must neither consume that victim's observation slot nor
+        // receive another copy of the package's per-victim exposure budget.
+        var selected=mode==Mode.FINAL?target(e,targetId):null;
+        var observed=mode==Mode.FINAL?(selected==null?List.<LivingEntity>of():List.of(selected))
+                :SansBlasterProfiles.targets(e.actor(),acquisition(),16);
         var groups=new IdentityHashMap<FamilyExecution.Exposure,Map<LivingEntity,List<Shot>>>();
         for(var shot:shots){
             var target=target(e,shot.target);int local=age-shot.start;

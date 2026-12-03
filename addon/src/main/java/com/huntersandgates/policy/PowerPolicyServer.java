@@ -225,7 +225,7 @@ public final class PowerPolicyServer {
         return holder.kind() == PowerHolder.Kind.PLAYER && owner != null && owner.getId() != null && owner.getId().equals(holder.id());
     }
 
-    private static PowerPolicySavedData data(MinecraftServer server) {
+    static PowerPolicySavedData data(MinecraftServer server) {
         requireThread(server);
         var existing = ACTIVE.get(server);
         if (existing != null) return existing;

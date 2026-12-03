@@ -147,6 +147,9 @@ public final class PowerMasteryEvents {
                 &&PowerCombat.eligible(player,com.huntersandgates.power.PowerFamily.SANS)){
             var progress=PowerProgression.get(player).map(portfolio->portfolio.families().get("sans")).orElse(null);
             challenges=com.huntersandgates.families.sans.SansBranchMastery.withCertificates(progress,challenges);
+            // The separately started post-Authority quest consumes this same
+            // native, useful, farm-filtered evidence; historical certificates do not count.
+            com.huntersandgates.families.sans.SansGodQualification.observe(player,evidence);
         }
         PowerProgression.observe(actor,ability.family(),challenges,evidence);
         encounter.lastUseful=now;

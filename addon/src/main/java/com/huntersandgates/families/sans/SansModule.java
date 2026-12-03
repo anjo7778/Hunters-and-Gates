@@ -35,6 +35,7 @@ public final class SansModule implements FamilyModule {
         SansNativeStagger.register(bus);
         SansCastMotions.register(bus);ColossusRegistration.register(bus);ColossusRecoveryStore.register(bus);
         JudgmentTrialStore.register(bus);JudgmentReturnStore.register(bus);JudgmentRegistration.register(bus);JudgmentNativeAccess.register();
+        SansAuthorityProgression.register(bus);JudgmentHall.register(bus);
         OsteoforgeEquipmentEscrow.register(bus);
         SansBoneRegistration.register(bus);
         OsteoforgeNativeEvidence.register(bus);
@@ -45,6 +46,7 @@ public final class SansModule implements FamilyModule {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SansReconstruction.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(JudgmentProgressCommands.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SansGodQualification.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(JudgmentHall.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SansTechniqueCommands.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SansDimensionalRoutes.class);

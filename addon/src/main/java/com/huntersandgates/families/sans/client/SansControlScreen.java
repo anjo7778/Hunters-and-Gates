@@ -94,7 +94,7 @@ public final class SansControlScreen extends Screen {
         int i=0;for(var variant:SansBlasterProfiles.Profile.values()){
             String id=variant.id();var b=control((state.variant().equals(id)?"● ":"")+label(id),i++,0,4,()->send("huntersans blasters variant "+id,false));
             b.active=b.active&&(state.availableVariants()&(1<<variant.ordinal()))!=0;
-            if(variant==SansBlasterProfiles.Profile.JUDGMENT){b.active=false;hint(b,"Unavailable native Authority qualification provider.");}
+            if(variant==SansBlasterProfiles.Profile.JUDGMENT&&!b.active)hint(b,"Requires earned True Authority and the learned Judgment variant. Check Progression for the current prerequisite.");
             else hint(b,"Select the earned variant for future compatible casts. Current paid sources retain their quote.");
         }
         i=0;for(var mode:SansBlasterPlacement.Mode.values()){
@@ -126,7 +126,7 @@ public final class SansControlScreen extends Screen {
         int i=0;for(var mode:SansSustainedProfiles.Mode.values())if(mode!=SansSustainedProfiles.Mode.NONE){
             boolean selected=(state.selectedProfiles()&(1<<mode.ordinal()))!=0,available=(state.availableProfiles()&(1<<mode.ordinal()))!=0;
             var b=control(label(mode.id())+": "+(selected?"ON":"OFF"),i%2,1+i/2,2,()->send("huntersans refinement "+mode.id()+(selected?" off":" on"),false));
-            b.active=b.active&&(selected||available);hint(b,mode==SansSustainedProfiles.Mode.AUTHORITY?"Unavailable native Authority qualification provider.":
+            b.active=b.active&&(selected||available);hint(b,mode==SansSustainedProfiles.Mode.AUTHORITY?"Future Authority casts require claimed True Authority and the learned native root. Use the original skill slot to enter the stance.":
                     "Future "+mode.root+" casts. Requires its learned skill and "+(mode==SansSustainedProfiles.Mode.LEGION?"new Transcendent qualification":"earned "+mode.mastery.displayName()+" / native milestone "+mode.level)+". Use the original skill slot to deploy.");i++;
         }
         control("Orbit volley",0,4,3,()->send("huntersans refinement orbit volley",true));

@@ -14,11 +14,11 @@ The supported native level-cap rule scales thresholds from 1 through 100 to a po
 |---|---:|---:|---:|---:|---:|
 | Soul Warden | +10% | +10% | +10% | +10% | +8% |
 | Sovereign of Judgment | +20% | +20% | +15% | +20% | +15% |
-| Absolute Judgment / future God stage | +30% | +25% | +20% | +25% | +20% |
+| Absolute Judgment / earned God stage | +30% | +25% | +20% | +25% | +20% |
 
 These are stage totals. A later stage replaces the earlier modifier. Updating maxima does not refill current health, mana, or stamina. Ordinary learned regeneration modifiers remain separate. Sovereign requires the actual finished Soul Warden native job plus the new Transcendent qualification.
 
-The pinned SLR API has no verified native Sans Authority-attunement or God-ascension owner. Absolute Judgment, its three new Authority roots, and Gaster Armageddon remain denied without payment or cooldown. A display rank, old learned skill, native System flag, or addon Boolean cannot manufacture those qualifications. Their authored definitions are preserved for a future actual native integration.
+This development branch supplies earned fragment attunement, the continuous Authority trial, a separate user-approved God-qualification quest, and the continuous Ascension trial through the existing world-power owner. SLR 1.3.3 has no built-in God-ascension API, so the addon quest supplies that explicit prerequisite without rewriting native rank or job. A display rank, old learned skill, native System flag, certificate copy or profile preference cannot manufacture a claim. See [earned Authority and God progression](SANS_AUTHORITY_RUNTIME.md) for the commands, gates, persistence and recovery rules.
 
 ## Certificates and Hall
 
@@ -26,7 +26,7 @@ The pinned SLR API has no verified native Sans Authority-attunement or God-ascen
 
 Osteoforge now has actual native evidence: three useful hostile hits in each of Agony, Staff, and Moonless; three successful native defenses; two safely restored transitions in separate encounters; and four eligible encounters overall. The source must match the owner, paid source, native equipment, form, and current generation. A pre-damage opaque witness preserves valid lethal hits without granting arbitrary dead-target credit.
 
-`/hunterjudgment enter job` enters the six-chamber trial. `/hunterjudgment enter transcendent` enters the independent seven-chamber trial. `/hunterjudgment practice job` and `practice transcendent` replay completed trials without a new reward. `/hunterjudgment leave` preserves completed checkpoints; `abandon` also clears the unfinished trial's checkpoints. The return journal records the real origin before transfer and supports recovery after interruption.
+`/hunterjudgment enter job` enters the six-chamber trial. `/hunterjudgment enter transcendent` enters the independent seven-chamber trial. The earned higher gates admit `enter authority` and `enter ascension`. `practice <trial>` replays a completed trial without a new reward. `/hunterjudgment leave` preserves completed Job/Transcendence checkpoints; `abandon` also clears those unfinished checkpoints. Authority and Ascension require a continuous attempt and restart after interruption. The return journal records the real origin before transfer and supports recovery after interruption.
 
 Rooms count useful effects from the exact completed native cast receipt, not a button press or an ability name. Misses can spend their ordinary native cost but cannot satisfy a useful-action objective. Hall enemies and the authored boss are excluded from native reward, daily-kill and shadow-XP farming. A room does not begin its combat clock until the owner and every expected guardian are actually entity-ticking. The dedicated dimension is also present in the native GameTest flat preset, with a test requiring equality to the production dimension definition.
 

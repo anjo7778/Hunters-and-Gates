@@ -154,6 +154,8 @@ public final class SocietyWireGameTests {
         var cards=List.<Card>of(new Plain(),sword,new WorkProgress(2,3),
                 new QuotePreview(350,7,null,null,false),new QuotePreview(120,1,sword,book,false),
                 new QuotePreview(210,3,sword,null,true),new Provider("BLACKSMITH"),
+                new ServiceContract(ServiceKind.INSURANCE,ServiceStatus.ACTIVE,31,0),
+                new ServiceContract(ServiceKind.SECURITY,ServiceStatus.EXPIRED,30,125),
                 new Dossier("B",true,"Country","ACTIVE","Registered Hunter",4,2,1),
                 new Dossier("E",false,"","","",0,0,0),
                 new Crisis(CrisisPhase.DISASTER,4,-1024,256,2,3,4,16,List.of(new WitnessRegion(-4,1),new WitnessRegion(-3,1))),

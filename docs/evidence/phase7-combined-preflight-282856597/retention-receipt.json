@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "prepared_at_utc": "2026-12-03T12:05:08.659953+00:00",
+  "scope": "Docs-only retention of root-owned original combined local preflight, historical landmark evidence and independent source/saved-data reviews; no new game or test.",
+  "local_parent": "131307605c8a5b7a709a6303a66b8278d2f44a14",
+  "historical_landmark_evidence_original_commit": "f4076d4aaa7a276779a6c6fffc441ffe44fd1619",
+  "historical_landmark_evidence_cherry_pick": "131307605c8a5b7a709a6303a66b8278d2f44a14",
+  "final_source": "2828565973e8f02416ca57e89c1b18e744f08c61",
+  "final_tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+  "original_bundle_receipt": {
+    "bytes": 35215,
+    "sha256": "4b73a3455ceb752a1fad2ad2d16b9ffb2968dea648715121b64c839ae735c5b3"
+  },
+  "independent_source_review": {
+    "bytes": 29015,
+    "sha256": "4a895a7442dfddac7f849fc2a7086a93f98aa10b4fca8192bb01ee306eba0656"
+  },
+  "saved_data_read": {
+    "bytes": 1078,
+    "sha256": "41f30e8bcfa6a0427997adb01d4c248b332d31e345b08d0e4a8a8dac25573598"
+  },
+  "build_source": "78ee1c4b3a9116a7de4b1f96cbd220517ab2f89c",
+  "native_source": "2828565973e8f02416ca57e89c1b18e744f08c61",
+  "prior_source_boundary_preserved": true,
+  "native_selected": 1,
+  "native_registered": 474,
+  "native_full_suite_claimed": false,
+  "new_runtime_invocations": 0,
+  "files": {
+    "README.md": {
+      "bytes": 6373,
+      "sha256": "88f8a9243d03f85a46684bff64dc0bafe38fae3029753e620047b214139c8153"
+    },
+    "asset-audit.log.gz": {
+      "bytes": 77,
+      "sha256": "7a4206fdcaac1c85946e5c6e2bfb8ebbe6754cde50d9cb18a83c5d06a38185e1"
+    },
+    "combined-build.log.gz": {
+      "bytes": 1147,
+      "sha256": "3f5b5f1d062fccd7cd28de2b2a3af6848daee41e396bd75a63145ec9d301d30d"
+    },
+    "independent-source-review.json": {
+      "bytes": 29015,
+      "sha256": "4a895a7442dfddac7f849fc2a7086a93f98aa10b4fca8192bb01ee306eba0656"
+    },
+    "junit-original-reports.tar.gz": {
+      "bytes": 26981,
+      "sha256": "82da3f0f4d2268a12d3199b3be7cb0e655b3fcdb6f0ad1e9483abe1e8abf468a"
+    },
+    "preceding-evidence-backup.json": {
+      "bytes": 12836,
+      "sha256": "4af371b8f5232f740525bb9780def92407a79026648475a83fc8417557245b54"
+    },
+    "python-tests.log.gz": {
+      "bytes": 13188,
+      "sha256": "a43e80620bae6b7eb9c60c7ed1cc5197d424f9c734fbb69db6f2217688ec1515"
+    },
+    "receipt.json": {
+      "bytes": 35215,
+      "sha256": "4b73a3455ceb752a1fad2ad2d16b9ffb2968dea648715121b64c839ae735c5b3"
+    },
+    "resource-audit-initial-path-error.log.gz": {
+      "bytes": 517,
+      "sha256": "2c318df20d118177d5353a5744be8baad9532c865e2f830cfe7ce2e8766623b8"
+    },
+    "resource-audit-jdk21.log.gz": {
+      "bytes": 1676,
+      "sha256": "6df4e827f7414a5c6342f2469a07a79193bd79f2817853a954b57531e3ae9892"
+    },
+    "retention-verification.json": {
+      "bytes": 1184,
+      "sha256": "a9e8bbb64621f2fb6901362bf3881caff47a6f373fa824911bbd8a9cdb8dd1e8"
+    },
+    "saved-data-independent-read.json": {
+      "bytes": 1078,
+      "sha256": "41f30e8bcfa6a0427997adb01d4c248b332d31e345b08d0e4a8a8dac25573598"
+    },
+    "saved-original-landmark-data.dat": {
+      "bytes": 92,
+      "sha256": "48889d76c99ae6b6366298602e89ce2c2ffb3fea0c57ded143d2d6b15defb2b3"
+    },
+    "without-society-landmark-native.log.gz": {
+      "bytes": 10547,
+      "sha256": "c2b9ffcf58570b5d6f0eb266e2365cd95b4b814152fe0caad311d77d3de77896"
+    },
+    "without-society-landmark-native.xml": {
+      "bytes": 285,
+      "sha256": "e9e7729418d350db6f03bc66997d5892fea362c371df7a3b1c933f061ec18949"
+    }
+  }
+}

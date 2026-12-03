@@ -1,0 +1,64 @@
+{
+  "source_commit": "5bb1fa09963353b58c36bb7dc7639ca915295c56",
+  "parent": "c97b3e7647b8d54cae40c458d5bcc06931e89396",
+  "tree": "094b67ffcd63affc4f5997be30b0b80ea553889d",
+  "changed_files": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java"
+  ],
+  "files": {
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLandmarkReadinessMixin.java": {
+      "sha256": "950865159068de42f3ae0c33aacb8c10fb20d8b91ea1151c25d50fd826f98c0a"
+    },
+    "addon/src/main/resources/huntersgates.mixins.json": {
+      "sha256": "85512dae58d6f28673f7b7a7f662bcdd3b5a9369db01a667465a5fe99b6f1945"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java": {
+      "sha256": "f441edfe5789ca19cf9fa615e376b67e0a05dcd15d6382aca85cbdf7f4c03071"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkTestControl.java": {
+      "sha256": "7ac5847a59d8631bb25e926f8b437c773381d03d2abd0b73e0ca774cd3f8413b"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeLandmarkTestMixin.java": {
+      "sha256": "a3c37cc39c9c6b9b775e81be96732438d28f3aae3391dd8b516c766502ca0574"
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json": {
+      "sha256": "54c8c7bf86731db6500a111831e524a47c80642ce058fa00171544d4a6e62472"
+    }
+  },
+  "compile": {
+    "exit_code": 0,
+    "elapsed_reported": "13s",
+    "tasks": [
+      "compileGameTestJava"
+    ],
+    "profile": {
+      "fullPackRuntime": true,
+      "cityRuntime": true,
+      "transportRuntime": true,
+      "withoutSociety": true
+    },
+    "command": [
+      "python3",
+      "/workspace/scratch/88cd5a588ced/toolchain/gradle.py",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx768m",
+      "-I",
+      "/tmp/phase7-forestry-heap.gradle",
+      "-PfullPackRuntime=true",
+      "-PcityRuntime=true",
+      "-PtransportRuntime=true",
+      "-PwithoutSociety=true",
+      "compileGameTestJava"
+    ],
+    "environment": {
+      "HG_GRADLE_HOME": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache"
+    },
+    "working_directory": "/workspace/scratch/848ad0b8d481/phase7-landmark-readiness/addon",
+    "original_log_sha256": "fb2237fe11b02ec66967959e7fc3e7e336ef48ab89e3de7bbf836f5e17578f31",
+    "compressed_log_sha256": "b174dec10f60ad11a2cd6e8a3a87e989692022f2e4125a1fcca9dd4bf4543662"
+  },
+  "native_game_run_after_cleanup": false,
+  "production_mixin_unchanged": true
+}

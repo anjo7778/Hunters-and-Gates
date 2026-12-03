@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T11:49:28.821528+00:00",
+  "status": "independent_source_review_pass",
+  "scope": "Read-only production and focused fixture review; no source changes, JVM or game launches. Native execution remains owned by forge.",
+  "worktree": "/workspace/scratch/848ad0b8d481/phase7-landmark-readiness",
+  "source_base": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "reviewed_files": {
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLandmarkReadinessMixin.java": {
+      "sha256": "950865159068de42f3ae0c33aacb8c10fb20d8b91ea1151c25d50fd826f98c0a",
+      "bytes": 3408
+    },
+    "addon/src/main/resources/huntersgates.mixins.json": {
+      "sha256": "85512dae58d6f28673f7b7a7f662bcdd3b5a9369db01a667465a5fe99b6f1945",
+      "bytes": 691
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java": {
+      "sha256": "4de7942cd2f73b1a91411e57fb484749ae4048603168680f66302db0ffc6e0c5",
+      "bytes": 18384
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkTestControl.java": {
+      "sha256": "7ac5847a59d8631bb25e926f8b437c773381d03d2abd0b73e0ca774cd3f8413b",
+      "bytes": 1463
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeLandmarkTestMixin.java": {
+      "sha256": "a3c37cc39c9c6b9b775e81be96732438d28f3aae3391dd8b516c766502ca0574",
+      "bytes": 1629
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json": {
+      "sha256": "54c8c7bf86731db6500a111831e524a47c80642ce058fa00171544d4a6e62472",
+      "bytes": 238
+    }
+  },
+  "pinned_native": {
+    "file": "slrdungeons-0.34.1-beta.jar",
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "bytecode_path": "/tmp/phase7-landmarks-pinned.javap",
+    "bytecode_sha256": "54b8c5d6e7e6132a21213157a9cb222c3f5e90dfa6760247143e60800685654e",
+    "static_audit_path": "/tmp/phase7-landmark-stall-static-audit.json",
+    "static_audit_sha256": "beefbdbbcd85b2cd46486807e742e8b3a87e61d7fca3b4b07543b8acdb985019"
+  },
+  "production_findings": [
+    {
+      "condition": "Original false-readiness interception",
+      "evidence": "Pinned raiseTick bytecode: original getGameTime ordinal0 at offset47 initializes raisingSince. Original chunksReady result is stored at100; ready=true branches at102 directly to122. getGameTime ordinal1 at106 therefore occurs only when ready=false. Injected false return leaves all native pending fields/ticket intact and prevents the600-tick synchronous fallback."
+    },
+    {
+      "condition": "Ready path and ticket lifetime",
+      "evidence": "Only the sole release invocation in raiseTick at168 is redirected. Original finish at176 receives the same level,data,kind,base. Wrapper returns its result and invokes the existing native release in finally, covering normal completion and thrown errors."
+    },
+    {
+      "condition": "Original reset authority",
+      "evidence": "LandmarkHandler.reset remains untouched: when raising/raisingAt exist it invokes original release, clears pending fields and original data. The redirect is scoped only to raiseTick."
+    },
+    {
+      "condition": "Optional Society",
+      "evidence": "Production mixin, test control and fixture import no Hunter Society classes. The native Expansion target is Pseudo; the fixture skips only if Expansion is absent and remains included in withoutSociety profiles."
+    },
+    {
+      "condition": "No added world authority or simulation mutation",
+      "evidence": "No new site selection, builder, ticket creation, SavedData owner, chunk query/load, RNG call, game-time write, geometry rewrite or manual native tick is introduced by production code. It uses the existing readiness branch and original native finish/release owners."
+    }
+  ],
+  "fixture_findings": [
+    {
+      "condition": "Genuine generation dependency",
+      "evidence": "Existing CityGenerationStepTestMixin calls original generateFeatures first and passes its actual future to the observer. Selected chunk completion is held with its genuine result; original errors propagate. No fabricated FULL result, chunk status or world tick is supplied."
+    },
+    {
+      "condition": "Beyond original fallback",
+      "evidence": "The fixture samples original raisingSince and actual level.getGameTime until age>=650, while asserting same claim/base/since/unraised flag/ticket, zero builds and false getChunkNow readiness. The asynchronous safety fuse can only release the held result and causes the fixture to fail if reached."
+    },
+    {
+      "condition": "Original build and physical result",
+      "evidence": "The scoped builder wrapper calls original once, checks readiness and ticket presence before/after that call, and verifies native markRaised plus physical Farwatch foundation, timber, continuous ladder, original floors/top platform and four lights. Twenty subsequent actual ticks reject duplicate building."
+    },
+    {
+      "condition": "Reset and exception cleanup",
+      "evidence": "Original reset is invoked on a genuine pending incomplete claim; ticket/data removal is asserted and subsequent generation completion must not build. A distinct third claim runs its original builder and then throws a per-fixture sentinel before native markRaised. The exact sentinel crosses native finish/production finally and is caught only outside original onLevelTick; unrelated exceptions propagate."
+    },
+    {
+      "condition": "Isolation and asynchronous close",
+      "evidence": "Original native static fields and SavedData cache entry are captured/restored. Observer ownership uses compareAndSet. close releases all held futures and fixture tickets; the future callback checks closed/fuse both before and after insertion to handle cleanup races."
+    }
+  ],
+  "remaining_limits": [
+    "Native fixture and optional-Society-absence runs were not executed by this reviewer; source review is not runtime proof.",
+    "A permanently unready native claim retains its existing bounded ticket until original reset or server shutdown; no additional expiry or repair is introduced.",
+    "The focused fixture seeds disposable native Farwatch claim state. It proves native readiness/build/reset/exception lifecycle boundaries, not automatic site discovery or site selection.",
+    "The test checks original ticket type/presence through the builder; production-source inspection confirms no replacement ticket creation was added.",
+    "The observed PR187 timeout stack proves a native synchronous chunk wait inside Farwatch build. It does not by itself reveal the prior readiness branch or establish this as the sole cause of every slow tick.",
+    "Full unchanged canonical journey and other acceptance gates remain required; no schedule, movement, boarding or45/48/60 budget is changed."
+  ]
+}

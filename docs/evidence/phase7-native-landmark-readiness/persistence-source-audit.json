@@ -1,0 +1,71 @@
+{
+  "original_tested_commit": "c97b3e7647b8d54cae40c458d5bcc06931e89396",
+  "cleanup_commit": "5bb1fa09963353b58c36bb7dc7639ca915295c56",
+  "cleanup_tree": "094b67ffcd63affc4f5997be30b0b80ea553889d",
+  "observed_original_run": {
+    "recorded_at_utc": "2026-12-03T11:56:45.740828+00:00",
+    "world_directory": "/workspace/scratch/848ad0b8d481/phase7-landmark-readiness/addon/build/gametest-world",
+    "matching_files": [],
+    "scope": "Filesystem inspection after the original c97 native test and clean server shutdown. Zero matches means no temporary landmark .dat file was retained by this original run; it does not prove autosave cannot occur during a longer suite."
+  },
+  "source_findings": [
+    {
+      "file": "net/minecraft/gametest/framework/GameTestServer.java",
+      "lines": "166-168",
+      "fact": "GameTestServer.tickServer calls super.tickServer; it does not suppress the original autosave path."
+    },
+    {
+      "file": "net/minecraft/server/MinecraftServer.java",
+      "lines": "219,924-931,962-972",
+      "fact": "The native countdown initially starts at6000 ticks; expiry calls saveEverything. Subsequent intervals derive from the native tick rate. The fixture never changes this countdown or any world clock."
+    },
+    {
+      "file": "net/minecraft/world/level/storage/DimensionDataStorage.java",
+      "lines": "135-139",
+      "fact": "save iterates the current cache entries and invokes each nonnull SavedData save."
+    },
+    {
+      "file": "net/minecraft/world/level/saveddata/SavedData.java",
+      "lines": "17,21-30,33-51",
+      "fact": "Only dirty SavedData creates and queues an NBT snapshot. Merely putting a clean original object back in the cache does not mark it dirty."
+    },
+    {
+      "file": "net/neoforged/neoforge/common/IOUtilities.java",
+      "lines": "195-201",
+      "fact": "withIOWorker appends writes using saveDataTasks.thenRunAsync. A later original-data save follows an earlier temporary-data snapshot without a custom disk rewrite or blocking flush."
+    },
+    {
+      "class": "fr.saruki.slrdungeons.content.LandmarkHandler$Data",
+      "method": "get(ServerLevel)",
+      "bytecode_listing": "phase7-flight-observer-diagnostic/hosted/analysis/landmarks-pinned.javap.gz, original lines2382-2399",
+      "dependency_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "fact": "The public native owner uses DimensionDataStorage.computeIfAbsent with its original factory and key slrdungeons_landmarks, handling both cached and absent state."
+    }
+  ],
+  "risk": "If a normal save occurs while the temporary dirty fixture Data is installed, restoring only a clean original cache object can leave the temporary snapshot on disk. The completed original run did not retain such a file.",
+  "correction": "Capture the original through LandmarkHandler.Data.get before swapping the cache; assert exact cached identity; restore that same Data and call setDirty on close. The next native save writes original contents in native IO order.",
+  "unchanged": "Production code, native landmark geometry/randomness/tickets, game clocks, gameplay bounds and the original completed c97 evidence.",
+  "validation_scope": "The cleanup-only follow-up was compiled without Society. No new game was run by this agent; root owns the subsequent combined native validation.",
+  "source_entry_hashes": {
+    "net/minecraft/gametest/framework/GameTestServer.java": {
+      "source_archive": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_f8e3e34feae91ba20ad0737aaf5cb17ad0c30be2_output.zip",
+      "entry_sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d"
+    },
+    "net/minecraft/server/MinecraftServer.java": {
+      "source_archive": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_f8e3e34feae91ba20ad0737aaf5cb17ad0c30be2_output.zip",
+      "entry_sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"
+    },
+    "net/minecraft/world/level/storage/DimensionDataStorage.java": {
+      "source_archive": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_f8e3e34feae91ba20ad0737aaf5cb17ad0c30be2_output.zip",
+      "entry_sha256": "202ec3a1068a4b22e68e0348e21c5aa08c4a00446364c49b2464a2d90da72daf"
+    },
+    "net/minecraft/world/level/saveddata/SavedData.java": {
+      "source_archive": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_f8e3e34feae91ba20ad0737aaf5cb17ad0c30be2_output.zip",
+      "entry_sha256": "c0bfaa4074e2546c8578701b06932e926e916367823eef91cbfd6729267af5b2"
+    },
+    "net/neoforged/neoforge/common/IOUtilities.java": {
+      "source_archive": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/modules-2/files-2.1/net.neoforged/neoforge/21.1.259/2510c8c74987ee293fd082025894139824bb439a/neoforge-21.1.259-sources.jar",
+      "entry_sha256": "43603bade96a9362f758439a4ca01d64d172c3e48e3af8c64b9743715875c6d1"
+    }
+  }
+}

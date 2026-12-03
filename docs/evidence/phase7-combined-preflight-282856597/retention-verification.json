@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source": "2828565973e8f02416ca57e89c1b18e744f08c61",
+  "tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+  "all_nine_final_source_blobs_and_sha256_verified": true,
+  "build_source": "78ee1c4b3a9116a7de4b1f96cbd220517ab2f89c",
+  "only_later_changed_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java",
+  "junit_original_xml_files": 132,
+  "junit_cases": 648,
+  "junit_failures_errors_skips": 0,
+  "native_selected_cases": 1,
+  "native_registered_cases_claimed_by_original_receipt": 474,
+  "native_failures_errors_skips": 0,
+  "native_xml": {
+    "bytes": 285,
+    "sha256": "e9e7729418d350db6f03bc66997d5892fea362c371df7a3b1c933f061ec18949"
+  },
+  "saved_original_data": {
+    "bytes": 92,
+    "sha256": "48889d76c99ae6b6366298602e89ce2c2ffb3fea0c57ded143d2d6b15defb2b3"
+  },
+  "all_original_bundle_hashes_verified": true,
+  "all_11_forge_docs_byte_identical_to_authorized_evidence_commit": true,
+  "original_forge_evidence_commit": "f4076d4aaa7a276779a6c6fffc441ffe44fd1619",
+  "scope": "Independent read-only file/source verification of retained original results; no build, native run or save operation performed."
+}

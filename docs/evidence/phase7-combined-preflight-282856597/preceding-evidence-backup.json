@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "completed_at_utc": "2026-12-03T12:02:21.632Z",
+  "scope": "Only the authorized docs-only evidence branch was updated; no canonical, implementation, diagnostic or PR branch was changed.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "checkpoint/phase7-canonical-evidence-20261203",
+  "local_commit": "d8ec230b1f6c40608c522c4448ac7ebdb1f6f92a",
+  "local_parent": "b30d64bf242b8050f3b9780055fa00783ace8290",
+  "remote_parent": "7eef82def2d81cea1a3bdb4312decdd44fa6f71f",
+  "parent_tree": "7ae03f98b6243929230a380e96afdb1133461a5a",
+  "remote_commit": "2b5a13238c6d5a00fbaa58c642d4b51aa3e07524",
+  "tree": "7336c3b5058da64dbf19b6359907fdc5817eee0e",
+  "commit_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/2b5a13238c6d5a00fbaa58c642d4b51aa3e07524",
+  "tree_url": "https://github.com/anjo7778/Hunters-and-Gates/tree/2b5a13238c6d5a00fbaa58c642d4b51aa3e07524",
+  "changed_paths": 22,
+  "verified_remote_blobs": [
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/README.md",
+      "sha": "e9128ee7ec0f313dd45c44045fd0f3775c25f5b6"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/compression-receipt.json",
+      "sha": "69b55651b99062fdb9b181e84c411c5b81b82b37"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/github-artifacts.json",
+      "sha": "995a741238d33c99a2e5124a8dabb87e09ebdc3c"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/github-job-final.json",
+      "sha": "27e7a166db573cf9dee51239d47b405276f8693b"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/independent-verification.json",
+      "sha": "ba6cb7b17210b631b5b7a0ecf49bd097bbe0ba8f"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/monitor-polls.json",
+      "sha": "3ec53c8d0bfa6b133ad1bd51a4b0652e88910380"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/original-artifact-15714635983.zip",
+      "sha": "cbf61f7c534657e0a1b150f56845a8d2ccee5aaa"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/original-artifact-manifest.json",
+      "sha": "def68751f3a277f085c44ff8c810b502f4162153"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/original-job.log.gz",
+      "sha": "32f417c14e4f19b7b326bc58d0f55caab8407d0c"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/original-native.xml",
+      "sha": "57895fe7b3001e23b52afce6abdc3110d975c16f"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/original-result.json",
+      "sha": "ce940a93cd9f99896a6393a37c69afd111bf1b51"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/original-verified-receipt.json",
+      "sha": "b41a532430dad6b4cfd9d3f87b3699f479805956"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/preceding-evidence-backup.json",
+      "sha": "8f69cba715d78528c3a0d3acc8920601161041a8"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/preflight/independent-workflow-review.json",
+      "sha": "38d1cd52ce4ee560ca8f687bfcce733dad555d64"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/preflight/observer-source-receipt.json",
+      "sha": "b3531f8f1b43cd48f69757a06bb0542f8000f4b0"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/preflight/ordinary-compilation.log.gz",
+      "sha": "4d754c94f903f0d5aace58c81b87a76949b857e7"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/preflight/reviewed-workflow.yml.gz",
+      "sha": "69292e28eadc73099432c4251684a775a0c7a284"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/receipt.json",
+      "sha": "27094974ad749f62489c69fe13738d9d392cfaf4"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/remote-merge-verification.json",
+      "sha": "13a3c6b0614b2ac58fc8ab307dbff250b5cebf2a"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/repository-environment-audit.json",
+      "sha": "158280a5e48e828c00a5f9d5c6c408d44921026b"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/source-authentication.json",
+      "sha": "07327177c6fe4ea4b8f14db56c2ce1800bc24cd7"
+    },
+    {
+      "path": "docs/evidence/phase7-red-return-failure-hosted/source/frozen-original-test.java.gz",
+      "sha": "a7a04cd049bd52109a788ed9d54425be25975b7c"
+    }
+  ],
+  "all_paths_docs_evidence": true,
+  "all_prior_evidence_unchanged": true,
+  "lease": {
+    "expected_sha": "7eef82def2d81cea1a3bdb4312decdd44fa6f71f",
+    "force": false,
+    "post_update_head": "2b5a13238c6d5a00fbaa58c642d4b51aa3e07524"
+  },
+  "manifest": {
+    "local_commit": "d8ec230b1f6c40608c522c4448ac7ebdb1f6f92a",
+    "local_parent": "b30d64bf242b8050f3b9780055fa00783ace8290",
+    "base_tree": "7ae03f98b6243929230a380e96afdb1133461a5a",
+    "expected_tree": "7336c3b5058da64dbf19b6359907fdc5817eee0e",
+    "remote_expected_parent": "7eef82def2d81cea1a3bdb4312decdd44fa6f71f",
+    "entries": [
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9128ee7ec0f313dd45c44045fd0f3775c25f5b6",
+        "bytes": 7462,
+        "sha256": "33020be8aef6bc078d1d5bc95200c3e14f9c84a2c529334ab7e273ca5db2799e",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/compression-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69b55651b99062fdb9b181e84c411c5b81b82b37",
+        "bytes": 1086,
+        "sha256": "588130ad3923d89500ce9ee17328e75b22b6c462ee66331dcc07d9086317880a",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/github-artifacts.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "995a741238d33c99a2e5124a8dabb87e09ebdc3c",
+        "bytes": 944,
+        "sha256": "57c1b1913cd1e48fe1b5e75d5eb0a06362a7eea55ef0b8fab38188943ba6fd9a",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/github-job-final.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "27e7a166db573cf9dee51239d47b405276f8693b",
+        "bytes": 3421,
+        "sha256": "9b13ddf6ccc3400f3f23a495c22f6b129923aebe6142253b4f5d6b4d914e61ba",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/independent-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba6cb7b17210b631b5b7a0ecf49bd097bbe0ba8f",
+        "bytes": 5605,
+        "sha256": "350e0f41ff4e2eb4ff37ece9427e6fb9eeea8bf63b43ae214d13fa8821955fcf",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/monitor-polls.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3ec53c8d0bfa6b133ad1bd51a4b0652e88910380",
+        "bytes": 19784,
+        "sha256": "6b4602362439429deb368cf82b2a508dde43d63282f1a23ab668ccb96f18deb0",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/original-artifact-15714635983.zip",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbf61f7c534657e0a1b150f56845a8d2ccee5aaa",
+        "bytes": 327862,
+        "sha256": "e3046336cccfaac6bacd9a8af636dfbcb8286fe1bb228a6da03b03f343bad3fb",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/original-artifact-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "def68751f3a277f085c44ff8c810b502f4162153",
+        "bytes": 2117,
+        "sha256": "0fea3cabaade1567edd966436e65b0c7a16e9255ced75a86551373722a00ff19",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/original-job.log.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32f417c14e4f19b7b326bc58d0f55caab8407d0c",
+        "bytes": 70038,
+        "sha256": "1e7ae137c9054045be368c3186b665cd4eb7ca8abf0bcd3d3733d86acaa52088",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/original-native.xml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57895fe7b3001e23b52afce6abdc3110d975c16f",
+        "bytes": 74965,
+        "sha256": "fad7901af38bf6d743e33a30792ceb395d576bf4eb47e103fed33c8fcabc24f3",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/original-result.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ce940a93cd9f99896a6393a37c69afd111bf1b51",
+        "bytes": 3399,
+        "sha256": "c856311e3c0784d77af6aea43554d36b30491d6032e63622bcbf632420975db1",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/original-verified-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b41a532430dad6b4cfd9d3f87b3699f479805956",
+        "bytes": 7832,
+        "sha256": "737a881d63a1e1bca27eba0c9bb3c49125b70a70a468ea0eb216d79d120f865b",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/preceding-evidence-backup.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f69cba715d78528c3a0d3acc8920601161041a8",
+        "bytes": 22785,
+        "sha256": "19f209a77ea5d46e181d59c93ad55892e630a16c2ffb2e042f9b159de91b68e1",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/preflight/independent-workflow-review.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38d1cd52ce4ee560ca8f687bfcce733dad555d64",
+        "bytes": 2120,
+        "sha256": "f2dc4c03079f836cc216869b4f6a841dbac2eab7ac92c9d9c791c98b72f3898b",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/preflight/observer-source-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3531f8f1b43cd48f69757a06bb0542f8000f4b0",
+        "bytes": 3355,
+        "sha256": "8fbd75314e71d64a3a77519fea6e5904148829399779c011e763ef9c984dbfa6",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/preflight/ordinary-compilation.log.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d754c94f903f0d5aace58c81b87a76949b857e7",
+        "bytes": 580,
+        "sha256": "ff28c3c0a90116111e1739461e2d5e9da3cc4b0508135e234b1b0e690a1ac3f3",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/preflight/reviewed-workflow.yml.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69292e28eadc73099432c4251684a775a0c7a284",
+        "bytes": 5059,
+        "sha256": "3d85c78d413aed6afe6581ed905255a6a774b4f10472d7fa001c55f0ffaef2db",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "27094974ad749f62489c69fe13738d9d392cfaf4",
+        "bytes": 7713,
+        "sha256": "99591e3bd7c0f644417a3f8a58fc330a4cbffaecf298655b91e765af34b1b27b",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/remote-merge-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "13a3c6b0614b2ac58fc8ab307dbff250b5cebf2a",
+        "bytes": 3096,
+        "sha256": "11b6f26b9a24668880dc499bce788427887f2590d70560f2c5b543bdf9507284",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/repository-environment-audit.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "158280a5e48e828c00a5f9d5c6c408d44921026b",
+        "bytes": 7735,
+        "sha256": "da183cf8e5f275f8662e4e628bdb93da05786909557f1d35820f0b80cf771046",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/source-authentication.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "07327177c6fe4ea4b8f14db56c2ce1800bc24cd7",
+        "bytes": 1570,
+        "sha256": "8c860b128b5f16655b9b113f323923213b6a38c0caf203e331f169e1f226a9ad",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-red-return-failure-hosted/source/frozen-original-test.java.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7a04cd049bd52109a788ed9d54425be25975b7c",
+        "bytes": 11322,
+        "sha256": "1c6fd42c875e759aaa0be3bca1ae88c0eec2fcab716229c26f4004d83a4ec6a2",
+        "status": "A"
+      }
+    ]
+  }
+}

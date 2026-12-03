@@ -1,0 +1,42 @@
+{
+  "README.md": {
+    "bytes": 2857,
+    "sha256": "8bd600256ef197e8c1dc5d1fea4d6ece9f87fcf99159a6070a04eb3d94b0ea57"
+  },
+  "candidate-source-receipt.json": {
+    "bytes": 1243,
+    "sha256": "9b51ec1a72a4c3d9951017de12f13c08e198189e0c62ffe4dc2b1e14eb7f696e"
+  },
+  "cleanup-compile-original.log.gz": {
+    "bytes": 661,
+    "sha256": "b174dec10f60ad11a2cd6e8a3a87e989692022f2e4125a1fcca9dd4bf4543662"
+  },
+  "cleanup-source-receipt.json": {
+    "bytes": 2501,
+    "sha256": "e334f81f8ef4cf9799dda4a69118a503d7e7e95aad74087e8ffe9862d399acff"
+  },
+  "compile-original.log.gz": {
+    "bytes": 1751,
+    "sha256": "9ba5878174b8a10cc6893235c0b1afa7d4cdb9099a65837989fc925bd6219d75"
+  },
+  "gametest-results-original.xml": {
+    "bytes": 285,
+    "sha256": "635aa688366e8e7a1f18f9a103b0814d616abdca2564366d0bc90f02edfd954b"
+  },
+  "independent-source-review.json": {
+    "bytes": 6834,
+    "sha256": "8cd5c4da20c1e4f8907c924514ac9f78f72dd0d3156d2d486840004dfaee29b0"
+  },
+  "native-original.log.gz": {
+    "bytes": 11630,
+    "sha256": "87220d5643f9b2b2ad458f5ab484fdeb3c104972bb0530351538403a1dac43b8"
+  },
+  "persistence-source-audit.json": {
+    "bytes": 5148,
+    "sha256": "bb3fad4ff8bd224c3e80085860dbfdf5ee44159c8be8d79d30b5fe3601914903"
+  },
+  "receipt.json": {
+    "bytes": 5455,
+    "sha256": "9b5a52dfa7609d7186720360d602ed8d1c3182578294b20b047ea3611de4046e"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "base": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "files": {
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLandmarkReadinessMixin.java": {
+      "sha256": "950865159068de42f3ae0c33aacb8c10fb20d8b91ea1151c25d50fd826f98c0a",
+      "bytes": 3408
+    },
+    "addon/src/main/resources/huntersgates.mixins.json": {
+      "sha256": "85512dae58d6f28673f7b7a7f662bcdd3b5a9369db01a667465a5fe99b6f1945",
+      "bytes": 691
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java": {
+      "sha256": "4de7942cd2f73b1a91411e57fb484749ae4048603168680f66302db0ffc6e0c5",
+      "bytes": 18384
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkTestControl.java": {
+      "sha256": "7ac5847a59d8631bb25e926f8b437c773381d03d2abd0b73e0ca774cd3f8413b",
+      "bytes": 1463
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeLandmarkTestMixin.java": {
+      "sha256": "a3c37cc39c9c6b9b775e81be96732438d28f3aae3391dd8b516c766502ca0574",
+      "bytes": 1629
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json": {
+      "sha256": "54c8c7bf86731db6500a111831e524a47c80642ce058fa00171544d4a6e62472",
+      "bytes": 238
+    }
+  }
+}

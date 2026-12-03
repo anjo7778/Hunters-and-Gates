@@ -1,0 +1,28 @@
+{
+  "source_commit": "2828565973e8f02416ca57e89c1b18e744f08c61",
+  "profile": "fresh full modern without Society focused landmark test",
+  "file": "/workspace/scratch/848ad0b8d481/phase7-root-build/gametest-without-society/world/data/slrdungeons_landmarks.dat",
+  "bytes": 92,
+  "sha256": "48889d76c99ae6b6366298602e89ce2c2ffb3fea0c57ded143d2d6b15defb2b3",
+  "encoding": "Original gzip NBT; parsed read-only without rewriting",
+  "root_name": "",
+  "parsed": {
+    "data": {
+      "unraised": [],
+      "reachedTheYard": [],
+      "landmarks": []
+    },
+    "DataVersion": 3955
+  },
+  "fixture_claim_positions": {
+    "(1408008, 80, 1408008)": 387030297767608400,
+    "(1410056, 80, 1408008)": 387593247721029712,
+    "(1412104, 80, 1408008)": 388156197674451024
+  },
+  "packed_fixture_positions_found": {
+    "(1408008, 80, 1408008)": false,
+    "(1410056, 80, 1408008)": false,
+    "(1412104, 80, 1408008)": false
+  },
+  "scope": "Post-clean-shutdown original saved-data inspection. This does not simulate a crash or prove interruption before the next native save is safe."
+}

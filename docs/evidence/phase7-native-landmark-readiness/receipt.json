@@ -1,0 +1,114 @@
+{
+  "source_commit": "c97b3e7647b8d54cae40c458d5bcc06931e89396",
+  "source_tree": "1cbf5e9b4fab784687dfcc0a50ec81dd041f5804",
+  "parent": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "source_identity": "All six source hashes match the pre-game candidate receipt and committed files; commit metadata was created after execution. No old canonical SHA was stamped onto the changed source.",
+  "validation": {
+    "compile": "compileJava + compileGameTestJava successful in 1m 2s",
+    "native_exit": 0,
+    "selected_tests": 1,
+    "registered_tests": 746,
+    "testcases": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "originallandmarkwaitsbeyondpatiencebuildsonceandreleasesitsticket",
+        "time": "2.951"
+      }
+    ],
+    "suite_seconds": 3.467,
+    "gradle_seconds": 39,
+    "observed_unready_age_game_ticks": 650,
+    "native_claim_retained": true,
+    "native_ticket_retained": true,
+    "builds_while_held": 0,
+    "native_full_readiness_before_build": true,
+    "original_farwatch_builder_once": true,
+    "physical_original_geometry_checked": true,
+    "ticket_retained_during_original_builder": true,
+    "native_mark_raised_after_success": true,
+    "ticket_released_after_success": true,
+    "pending_native_reset_cleanup": true,
+    "injected_build_call_exception_cleanup": true
+  },
+  "scope": [
+    "Focused development-only regression around a seeded native pending Farwatch claim, real native region tickets, original FEATURES/FULL futures and actual native ticks.",
+    "The existing GameTest FEATURES gate runs original generation first, then withholds one completion until650 real game ticks; it never lies about FULL readiness.",
+    "Exception case throws one exact sentinel from the GameTest build-call wrapper after the original builder returns; it crosses native finish and production finally before test-only catch.",
+    "Native SavedData cache entry and prior native handler fields are restored; the test does not change a world clock or manually tick native systems.",
+    "This is not automatic native site-selection coverage, optional-Society-absence execution, a full native suite, rendered-client proof or canonical journey timing acceptance."
+  ],
+  "runtime": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "fresh_game_directory_verified_absent_before_launch": true,
+    "game_heap_mib": 1536,
+    "gradle_heap_mib": 768,
+    "active_processor_count": 2,
+    "workers": 1,
+    "heap_init": "/tmp/phase7-forestry-heap.gradle",
+    "gradle_cache": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache"
+  },
+  "command": [
+    "python3",
+    "/workspace/scratch/88cd5a588ced/toolchain/gradle.py",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx768m",
+    "-I",
+    "/tmp/phase7-forestry-heap.gradle",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PgameTestFilter=originalLandmarkWaitsBeyondPatience",
+    "runGameTestServer"
+  ],
+  "working_directory": "/workspace/scratch/848ad0b8d481/phase7-landmark-readiness/addon",
+  "environment": {
+    "HG_GRADLE_HOME": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache"
+  },
+  "original_runtime_warning_scope": "Original full log is retained, including inherited optional-client assets/recipe warnings and failed public-key fetch; the observed native test and final process exited successfully.",
+  "retained_inputs": {
+    "compile-original.log.gz": {
+      "original_path": "/tmp/phase7-landmark-compile.log",
+      "original_bytes": 14903,
+      "original_sha256": "f11836a13569c6dc67c284fbd9467bf90690cfbbba6cf7b35dd7d62f04ef1046",
+      "retained_bytes": 1751,
+      "retained_sha256": "9ba5878174b8a10cc6893235c0b1afa7d4cdb9099a65837989fc925bd6219d75",
+      "compression": "gzip"
+    },
+    "native-original.log.gz": {
+      "original_path": "/tmp/phase7-landmark-native.log",
+      "original_bytes": 79136,
+      "original_sha256": "3ebec6ac8301e5e018ccfc234f866e24211a14b5b6b05479edd94aa9609bdd7d",
+      "retained_bytes": 11630,
+      "retained_sha256": "87220d5643f9b2b2ad458f5ab484fdeb3c104972bb0530351538403a1dac43b8",
+      "compression": "gzip"
+    },
+    "gametest-results-original.xml": {
+      "original_path": "/workspace/scratch/848ad0b8d481/phase7-landmark-readiness/addon/build/gametest-world/gametest-results.xml",
+      "original_bytes": 285,
+      "original_sha256": "635aa688366e8e7a1f18f9a103b0814d616abdca2564366d0bc90f02edfd954b",
+      "retained_bytes": 285,
+      "retained_sha256": "635aa688366e8e7a1f18f9a103b0814d616abdca2564366d0bc90f02edfd954b",
+      "compression": "none"
+    },
+    "candidate-source-receipt.json": {
+      "original_path": "/tmp/phase7-landmark-candidate-source-receipt.json",
+      "original_bytes": 1243,
+      "original_sha256": "9b51ec1a72a4c3d9951017de12f13c08e198189e0c62ffe4dc2b1e14eb7f696e",
+      "retained_bytes": 1243,
+      "retained_sha256": "9b51ec1a72a4c3d9951017de12f13c08e198189e0c62ffe4dc2b1e14eb7f696e",
+      "compression": "none"
+    },
+    "independent-source-review.json": {
+      "original_path": "/tmp/phase7-landmark-independent-source-review.json",
+      "original_bytes": 6834,
+      "original_sha256": "8cd5c4da20c1e4f8907c924514ac9f78f72dd0d3156d2d486840004dfaee29b0",
+      "retained_bytes": 6834,
+      "retained_sha256": "8cd5c4da20c1e4f8907c924514ac9f78f72dd0d3156d2d486840004dfaee29b0",
+      "compression": "none"
+    }
+  }
+}

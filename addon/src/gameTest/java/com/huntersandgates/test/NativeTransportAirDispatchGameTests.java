@@ -223,17 +223,21 @@ public final class NativeTransportAirDispatchGameTests {
         }).thenIdle(2).thenExecute(()->fixture.assertRetired(helper)).thenSucceed();
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         static final int X=1_225_000,Z=1_225_000,Y=72;
         final ServerLevel level;final RailInfrastructurePlan plan;
         final RailInfrastructurePlan.Stop origin,destination;
-        final String linkId="mtr/native_air_start_regression";final long publicRoute=MtrNativeAdapter.stableId("route/"+linkId);
+        final String linkId;final long publicRoute;
         final Map<ServerLevel,Object> active;final Object previous,installed;
         final Map<ServerLevel,Map<Long,Vehicle>> fleetCache;final Map<Long,Vehicle> previousFleet;
         final Map<String,TransportState.Route> routes;boolean closed;
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper)throws Exception {
+        Fixture(GameTestHelper helper)throws Exception {
+            this(helper,X,Z,"mtr/native_air_start_regression");
+        }
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,int x,int z,String linkId)throws Exception {
             level=helper.getLevel();
-            var a=facility(0,1,91,X,Z);var b=facility(1,0,92,X+1472,Z+320);
+            this.linkId=linkId;publicRoute=MtrNativeAdapter.stableId("route/"+linkId);
+            var a=facility(0,1,91,x,z);var b=facility(1,0,92,x+1472,z+320);
             var first=AirportGeometry.layout(a,-1);var second=AirportGeometry.layout(b,1);
             origin=stop(first,false);destination=stop(second,false);
             var stops=List.of(origin,destination,stop(first,true),stop(second,true));

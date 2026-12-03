@@ -356,3 +356,16 @@ identity, sub-0.25 m position error, exact no-mutation/clock checks, no route
 chunk loading and the original bound remain mandatory. Production code, client
 guidance, native routes/schedules and paid boarding are unchanged. This test-only
 correction still requires compilation and fresh actual native validation.
+
+
+The first home-hub native audition (`17fd78f`) correctly rejects a 29.999 m
+forecast mismatch rather than weakening the sub-0.25 m threshold. Pinned MTR
+`Vehicle.simulateStopped` toggles consist orientation at opposite-rail boundaries
+after intermediate dwells. The read-only preview previously retained the current
+orientation for a later stop. Its candidate now computes reversal parity from
+the original immutable path through the requested stop, excluding that stop's
+own later departure. It calls no simulation, setter or cursor-advancing stop
+method. A new actual-arrival orientation assertion and bounded native stop/progress
+values accompany the unchanged per-bogie error check. This test-guidance-only
+correction still needs native and full rendered proof; production gameplay and
+the currently running `fd7fe36` local world are untouched.

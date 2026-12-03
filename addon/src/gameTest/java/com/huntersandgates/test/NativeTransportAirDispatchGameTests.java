@@ -141,6 +141,8 @@ public final class NativeTransportAirDispatchGameTests {
                 if(prediction!=null&&prediction.vehicle()==vehicle.getId()&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0
                         &&NativePlatformArrival.matches(vehicle,target)&&extra.getNextPlatformId()==onward.getId()
                         &&(extra.getThisRouteId()==fixture.publicRoute||extra.getNextRouteId()==fixture.publicRoute)){
+                    helper.assertTrue(prediction.reversed()==vehicle.getReversed(),
+                            "Preview must retain actual arrival orientation; forecast="+prediction.reversed()+" actual="+vehicle.getReversed());
                     var actual=vehicle.getVehicleCarsAndPositions();helper.assertTrue(actual.size()==prediction.cars().size(),"Original native consist is unchanged");
                     for(int i=0;i<actual.size();i++){
                         var expected=prediction.cars().get(i);var current=actual.get(i);
@@ -151,7 +153,7 @@ public final class NativeTransportAirDispatchGameTests {
                             var bv=a.positionAndTiltAngle2().position();var fv=e.positionAndTiltAngle2().position();
                             double error=Math.max(Math.sqrt((av.x()-ev.x())*(av.x()-ev.x())+(av.y()-ev.y())*(av.y()-ev.y())+(av.z()-ev.z())*(av.z()-ev.z())),
                                     Math.sqrt((bv.x()-fv.x())*(bv.x()-fv.x())+(bv.y()-fv.y())*(bv.y()-fv.y())+(bv.z()-fv.z())*(bv.z()-fv.z())));
-                            helper.assertTrue(error<.25,"Native arrival guidance differs from actual original open stop by "+error+"m");
+                            helper.assertTrue(error<.25,"Native arrival guidance differs from actual original open stop by "+error+"m; forecast_reversed="+prediction.reversed()+" actual_reversed="+vehicle.getReversed()+" native_stop="+extra.getStoppingPoint()+" native_progress="+org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).get("railProgress"));
                         }
                     }
                     helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null

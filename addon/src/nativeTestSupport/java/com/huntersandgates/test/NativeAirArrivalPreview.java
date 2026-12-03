@@ -51,15 +51,28 @@ public final class NativeAirArrivalPreview {
         // first pickup. Never call it for observation. Locate the requested
         // actual platform in the immutable native path instead.
         double stop = Double.POSITIVE_INFINITY;
-        for(var entry:extra.immutablePath){
+        int stopIndex = -1;
+        for(int index=0;index<extra.immutablePath.size();index++){
+            var entry=extra.immutablePath.get(index);
             if(entry.getEndDistance()<=progress+.01||!Double.isFinite(entry.getEndDistance()))continue;
             if(entry.getSavedRailBaseId()!=0&&entry.getSavedRailBaseId()!=target.getId())continue;
-            if(target.containsPos(entry.getOrderedPosition1())&&target.containsPos(entry.getOrderedPosition2()))
-                stop=Math.min(stop,entry.getEndDistance());
+            if(target.containsPos(entry.getOrderedPosition1())&&target.containsPos(entry.getOrderedPosition2())
+                    &&entry.getEndDistance()<stop){
+                stop=entry.getEndDistance();stopIndex=index;
+            }
         }
         double remaining = stop - progress;
         if (!Double.isFinite(stop) || !Double.isFinite(remaining) || remaining <= .01 || remaining > 100_000) return null;
+        int currentIndex=Utilities.getIndexFromConditionalList(extra.immutablePath,progress);
+        if(currentIndex<0||currentIndex>stopIndex)return null;
         boolean reversed = vehicle.getReversed();
+        // Pinned Vehicle.simulateStopped flips the native consist when consecutive
+        // path entries are opposite rails, after that intermediate stop's dwell.
+        // Forecast only reversals before the requested stop; its own departure
+        // reversal has not happened while its doors are open. No native tick,
+        // setter or cursor-advancing getPathStoppingPoint call is needed.
+        for(int index=Math.max(1,currentIndex+1);index<=stopIndex;index++)
+            if(extra.immutablePath.get(index-1).isOppositeRail(extra.immutablePath.get(index)))reversed=!reversed;
         double length = extra.getTotalVehicleLength(), tail = stop - length;
         if (!Double.isFinite(length) || length <= 0 || length > 128) return null;
         double cursor = reversed ? tail : stop;

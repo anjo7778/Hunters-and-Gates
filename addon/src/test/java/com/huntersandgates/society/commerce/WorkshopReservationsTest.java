@@ -150,6 +150,70 @@ class WorkshopReservationsTest {
         assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(missing));
     }
 
+    @Test void capturedOutputSettlesExactStockAndReturnsOriginalPatternOnce(){
+        var state=new CommerceState();var hunter=UUID.randomUUID();
+        var a=stock(state,hunter,"huntersgates:argentite_ingot",5);
+        var b=stock(state,hunter,"huntersgates:argentite_ingot",1);
+        var pattern=stock(state,hunter,"huntersgates:sword_pattern",1);
+        var originalPattern=pattern.stack.copy();
+        var job=job(hunter,"workshop-a",new BlockPos(1,64,1),new BlockPos(2,64,1),
+            debit(a,2,false),debit(b,1,false),debit(pattern,1,true));
+        assertTrue(WorkshopReservations.reserve(state,job));
+        var result=stackTag(job.production().item(),1);
+        var transfer=new WorkshopTransfers.Transfer(job.id(),WorkshopTransfers.Phase.INTENT,56,100,20,40,
+            "SHAPING",2,3,List.of(stackTag("huntersgates:argentite_ingot",3),new CompoundTag()),
+            originalPattern,result);
+        assertTrue(WorkshopTransfers.begin(state,job,transfer));
+        assertFalse(WorkshopCollection.begin(state,job));
+        assertTrue(WorkshopTransfers.loaded(state,job.id()));
+        assertTrue(WorkshopCollection.begin(state,job));
+        assertFalse(WorkshopCollection.begin(state,job));
+        var interrupted=CommerceState.fromTag(state.toTag());
+        assertFalse(WorkshopReservations.release(interrupted,job.id()));
+        assertFalse(WorkshopCollection.begin(interrupted,job));
+        assertFalse(WorkshopCollection.settle(interrupted,job,2));
+        assertTrue(interrupted.productionEvidence(job.production()).isEmpty());
+        assertFalse(WorkshopCollection.capture(state,job,new WorkshopCollection.Capture(job.id(),result,originalPattern,80)));
+        assertFalse(WorkshopCollection.capture(state,job,new WorkshopCollection.Capture(job.id(),
+            stackTag(job.production().item(),2),originalPattern,96)));
+        assertFalse(WorkshopCollection.capture(state,job,new WorkshopCollection.Capture(job.id(),
+            result,new CompoundTag(),96)));
+        var capture=new WorkshopCollection.Capture(job.id(),result,originalPattern,96);
+        assertTrue(WorkshopCollection.capture(state,job,capture));
+        assertFalse(WorkshopCollection.capture(state,job,capture));
+        assertFalse(WorkshopReservations.release(state,job.id()));
+        assertEquals(3,state.lots().size());
+        assertNull(state.lot(job.id()));
+        assertTrue(state.productionEvidence(job.production()).isEmpty());
+        var restored=CommerceState.fromTag(state.toTag());
+        assertEquals(capture,restored.workshopCaptures.get(job.id()));
+        var missing=state.toTag();missing.remove("workshop_captures");
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(missing));
+        assertFalse(WorkshopCollection.settle(restored,job,0));
+        assertTrue(WorkshopCollection.settle(restored,job,2));
+        assertFalse(WorkshopCollection.settle(restored,job,2));
+        assertFalse(WorkshopReservations.release(restored,job.id()));
+        assertEquals(3,restored.lot(a.id).stack.getInt("count"));
+        assertNull(restored.lot(b.id));
+        assertEquals(originalPattern,restored.lot(pattern.id).stack);
+        assertEquals(LotStatus.STORED,restored.lot(pattern.id).status);
+        assertNull(restored.lot(pattern.id).workshopFor);
+        assertEquals(result,restored.lot(job.id()).stack);
+        assertEquals(Owner.hunter(hunter),restored.lot(job.id()).owner);
+        assertEquals(0,restored.lot(job.id()).stockCountry);
+        assertEquals(1,restored.productionEvidence(job.production()).orElseThrow().completedOrders());
+        assertTrue(restored.workshopJobs.isEmpty());
+        assertTrue(restored.workshopTransfers.isEmpty());
+        assertTrue(restored.workshopCaptures.isEmpty());
+        assertTrue(WorkshopReservations.protects(restored,job.station(),false));
+        assertTrue(WorkshopReservations.protects(restored,job.pylon().above(),false));
+        var closed=CommerceState.fromTag(restored.toTag());
+        assertEquals(result,closed.lot(job.id()).stack);
+        assertEquals(restored.workshopClosed.get(job.id()),closed.workshopClosed.get(job.id()));
+        assertFalse(WorkshopReservations.reserve(closed,job(hunter,"new-job",job.station(),job.pylon(),
+            debit(closed.lot(a.id),1,false))));
+    }
+
     @Test void invalidAndOrphanedLocksFailClosed(){
         var state=new CommerceState();var hunter=UUID.randomUUID();
         var a=stock(state,hunter,"huntersgates:argentite_ingot",5);

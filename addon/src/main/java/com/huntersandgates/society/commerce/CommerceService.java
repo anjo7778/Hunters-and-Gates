@@ -59,7 +59,12 @@ import net.solocraft.guild.GuildSavedData;
 public final class CommerceService {
     public record Result(boolean ok, String message, UUID id) {}
     public record AuctionView(UUID id, String title, String status, long currentBid, long reserve,
-                              long endsCycle, boolean ownSeller, boolean mayBid) {}
+                              long endsCycle, boolean ownSeller, boolean mayBid, List<String> details) {
+        public AuctionView { details=List.copyOf(details); }
+        public AuctionView(UUID id,String title,String status,long currentBid,long reserve,long endsCycle,boolean ownSeller,boolean mayBid){
+            this(id,title,status,currentBid,reserve,endsCycle,ownSeller,mayBid,List.of());
+        }
+    }
     public record LotView(UUID id, String title, String status, boolean mayClaim, boolean equipped) {}
     public record OrderView(UUID id, String title, String status, int completedWork, int requiredWork, boolean mayClaim) {}
     public record ContractView(UUID id,String title,String status,long endsCycle,long unusedRetainer,boolean mayCancel) {}
@@ -865,23 +870,33 @@ public final class CommerceService {
         if (state.changes() != before) data.setDirty();
     }
 
+    private static ItemStack listingStack(Lot lot,MinecraftServer server){
+        try{return decode(lot.stack,server);}catch(RuntimeException unavailable){return ItemStack.EMPTY;}
+    }
+    private static List<String> listingDetails(ItemStack original){
+        if(original.isEmpty())return List.of("Original equipment details unavailable");
+        var details=new ArrayList<String>();
+        try{details.add(MarketListingDetails.classification(EquipmentMarketValue.profile(original).orElse(null)));}
+        catch(RuntimeException unavailable){details.add("Original equipment classification unavailable");}
+        if(original.isDamageableItem())details.add(MarketListingDetails.durability(original.getMaxDamage(),original.getDamageValue()));
+        return List.copyOf(details);
+    }
     public static Snapshot snapshot(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {
         Owner viewer = Owner.player(player.getUUID()); long cycle = data.getSimulationCycle();
         List<AuctionView> auctions = new ArrayList<>(); List<LotView> lots = new ArrayList<>(); List<OrderView> orders = new ArrayList<>();
         for (Lot lot : state.lots.values()) {
             if (lot.status == LotStatus.AUCTION) auctions.add(new AuctionView(lot.id, lot.title, "AUCTION", lot.bid, lot.reserve, lot.endsCycle,
-                    lot.owner.equals(viewer), !lot.owner.equals(viewer) && cycle >= lot.openedCycle && cycle < lot.endsCycle));
+                    lot.owner.equals(viewer), !lot.owner.equals(viewer) && cycle >= lot.openedCycle && cycle < lot.endsCycle,
+                    listingDetails(listingStack(lot,player.server))));
             else if(lot.status==LotStatus.FIXED_PRICE){
                 // Expose the existing original escrow lot, not another shop
                 // inventory. Missing registry data is retained but not sold.
-                ItemStack original;
-                try{original=decode(lot.stack,player.server);}
-                catch(RuntimeException unavailable){original=ItemStack.EMPTY;}
+                ItemStack original=listingStack(lot,player.server);
                 boolean eligible=!original.isEmpty()&&listingEligible(original,true)&&marketValue(original,data)>0
                     &&!lot.uniqueAegis&&!lot.equipped&&lot.bidder==null&&lot.bid==0&&lot.bids==0;
                 String title=trim(lot.title,145)+(original.isEmpty()?" (unavailable)":" ×"+original.getCount());
                 auctions.add(new AuctionView(lot.id,title,"FIXED_PRICE",0,lot.reserve,lot.endsCycle,
-                    lot.owner.equals(viewer),eligible&&!lot.owner.equals(viewer)&&cycle>=lot.openedCycle&&cycle<lot.endsCycle));
+                    lot.owner.equals(viewer),eligible&&!lot.owner.equals(viewer)&&cycle>=lot.openedCycle&&cycle<lot.endsCycle,listingDetails(original)));
             }
             if (lot.owner.equals(viewer) && lot.status != LotStatus.CLAIMED) lots.add(new LotView(lot.id, lot.title, lot.status.name(), lot.status == LotStatus.STORED, lot.equipped));
         }

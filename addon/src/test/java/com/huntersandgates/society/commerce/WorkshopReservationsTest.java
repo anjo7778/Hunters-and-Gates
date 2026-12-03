@@ -196,8 +196,10 @@ class WorkshopReservationsTest {
         assertEquals(3,restored.lot(a.id).stack.getInt("count"));
         assertNull(restored.lot(b.id));
         assertEquals(originalPattern,restored.lot(pattern.id).stack);
-        assertEquals(LotStatus.STORED,restored.lot(pattern.id).status);
-        assertNull(restored.lot(pattern.id).workshopFor);
+        assertEquals(LotStatus.WORKSHOP_SETTLED,restored.lot(pattern.id).status);
+        assertEquals(job.id(),restored.lot(pattern.id).workshopFor);
+        assertEquals(LotStatus.WORKSHOP_SETTLED,restored.lot(a.id).status);
+        assertEquals(LotStatus.WORKSHOP_SETTLED,restored.lot(job.id()).status);
         assertEquals(result,restored.lot(job.id()).stack);
         assertEquals(Owner.hunter(hunter),restored.lot(job.id()).owner);
         assertEquals(0,restored.lot(job.id()).stockCountry);
@@ -212,6 +214,36 @@ class WorkshopReservationsTest {
         assertEquals(restored.workshopClosed.get(job.id()),closed.workshopClosed.get(job.id()));
         assertFalse(WorkshopReservations.reserve(closed,job(hunter,"new-job",job.station(),job.pylon(),
             debit(closed.lot(a.id),1,false))));
+        var receipt=closed.workshopClosed.get(job.id());
+        assertTrue(WorkshopCollection.currentHeld(closed,receipt));
+        assertEquals(80,receipt.remainingMana());
+        var orphan=closed.toTag();orphan.remove("workshop_closed");
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(orphan));
+        var wrong=closed.toTag();
+        var settledRows=wrong.getList("lots",net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for(var entry:settledRows){
+            var row=(CompoundTag)entry;
+            if(row.getUUID("id").equals(job.id()))row.putString("status","STORED");
+        }
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(wrong));
+        assertTrue(WorkshopCollection.releaseSettled(closed,receipt));
+        assertFalse(WorkshopCollection.releaseSettled(closed,receipt));
+        assertEquals(LotStatus.STORED,closed.lot(job.id()).status);
+        assertEquals(LotStatus.STORED,closed.lot(pattern.id).status);
+        assertNull(closed.lot(a.id).workshopFor);
+        assertFalse(WorkshopReservations.protects(closed,job.station(),false));
+        assertTrue(WorkshopCollection.restoreHold(closed,receipt));
+        assertTrue(WorkshopCollection.currentHeld(closed,receipt));
+        assertEquals(LotStatus.WORKSHOP_SETTLED,closed.lot(job.id()).status);
+        assertFalse(WorkshopCollection.restoreHold(closed,receipt));
+        var interruptedReopen=CommerceState.fromTag(closed.toTag());
+        assertTrue(WorkshopCollection.currentHeld(interruptedReopen,receipt));
+        assertTrue(WorkshopCollection.releaseSettled(interruptedReopen,receipt));
+        assertEquals(result,interruptedReopen.lot(job.id()).stack);
+        assertEquals(1,interruptedReopen.productionEvidence(job.production()).orElseThrow().completedOrders());
+        assertTrue(WorkshopReservations.reserve(interruptedReopen,job(hunter,"next-job",job.station(),job.pylon(),
+            debit(interruptedReopen.lot(a.id),1,false))));
+
     }
 
     @Test void invalidAndOrphanedLocksFailClosed(){

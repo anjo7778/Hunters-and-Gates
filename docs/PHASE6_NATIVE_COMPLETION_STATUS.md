@@ -12,8 +12,9 @@ merge `f9182fa891d68eddec50366dff4e50169483ae5e` has the identical tree
 The separate correction branch retains the qualified NPC/provider changes,
 bounded native funds observations and runtime isolation. Checkpoint
 `38c96bb8f139f5c4ef0a94b7ea2cda49cc7f8d2b` additionally preserves original
-Sanctuary reconnect and both failed full-journey evidence bundles. It does not
-promote any component result into acceptance of a later combined source.
+Sanctuary reconnect and both failed full-journey evidence bundles. The reviewed five-file Sanctuary code port is recorded at
+`2d872f3461ad443f6bc21b4ea691657ec0e13124`. These checkpoints do not promote
+any component result into acceptance of a later combined source.
 The NPC/provider checkpoint passed 584 Python tests; the subsequent publisher
 status-link update passed its 25 existing tests. Native and rendered gates
 remain separate from those tooling results.
@@ -46,9 +47,10 @@ they provide no alpha.2 release or activation evidence.
 | `ec6a1507` | Genuine NPC-first Aegis acquisition, both complete Society reloads, original custody/use/resale and a genuinely injured return passed. The original injury lasted exactly three controlled native recovery cycles. Zero unavailable approach searches occurred in this pass, so the new bounded wait branch is not claimed as observed. | [Original NPC proof and limits](evidence/phase6-npc-ec6a1507/README.md) |
 | `36cd0064` | All 846 native cases passed with 21 bounded wallet/escrow observations: NPC 980 gold, original 20-gold payable, then actual seller claim to 20. The earlier failure did not reproduce; no economy repair is claimed. | [Failed and successful originals](evidence/phase6-native-weapon-funds-36cd006/README.md) |
 | `5981936` | Actual full → Society-absent → full compilation/linking passed 161 → 102 → 161 holders. The helper and excluded Society holders were explicitly absent from the reduced output. Minecraft was not launched in this isolation check. | [Original compilation sequence](evidence/phase6-native-funds-isolation-5981936/README.md) |
+| Workflow blob `f495fd78` | Nine focused local checks executed the exact embedded funds collector, preserving all 21 original observation lines and enforcing missing-source, line, byte and 128 MiB scan boundaries. This is local tooling proof, separate from native/hosted acceptance and the earlier 18/584 counts. | [Exact collector, harness and derived receipt](evidence/phase6-native-funds-collector-f495fd78/README.md) |
 | `a009c70b` | The original client and all three strict verifiers passed 3,528 checks/400 captures with a read-only reconnect observer. The new valid owner had 0/4 signature chunks at tick 1, 1/4 at ticks 2–3 and 4/4 by tick 4; its first guard poll was tick 5. This proves an unavailable window, not the earlier failed Post branch. | [Original report, observations and frames](evidence/phase6-sanctuary-rejoin-a009c70b/README.md) |
 | `96c10f1` and `8f5c572` | The separate Sanctuary production correction passed two full client replays, each with 3,528 checks/400 captures and all three strict verifiers. Their focused native failures remain preserved. | [First replay](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47178919826), [second replay](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47181320004) |
-| `10b5bd0c` | Both actual native profiles passed exactly 2/2 expected Sanctuary cases with no failures, skips, missing or duplicate cases. Source hashes and strict verifier outputs match their originals. Each reported three real registered gallery bodies in HIDDEN sections and zero query-visible bodies; original ownership/section membership and exact cleanup were asserted independently. The full client replay remains in progress. | [Original focused qualification](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47184678426) |
+| `10b5bd0c` | Both actual native profiles passed exactly 2/2 expected Sanctuary cases with no failures, skips, missing or duplicate cases. Source hashes and strict verifier outputs match their originals. Each reported three real registered gallery bodies in HIDDEN sections and zero query-visible bodies; original ownership/section membership and exact cleanup were asserted independently. The full client also passed 3,528 checks/400 captures and all three direct verifiers on this same source. | [Complete source-specific originals and limits](evidence/phase6-sanctuary-signature-10b5bd0c/README.md) |
 
 The separate Sanctuary candidate distinguishes `MATCH`, `UNAVAILABLE` and
 `MISMATCH` using only already loaded native chunks. Missing chunks preserve an

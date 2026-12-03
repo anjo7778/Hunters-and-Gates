@@ -1,0 +1,7 @@
+{
+  "artifact": "neoforge-21.1.259-sources.jar",
+  "artifact_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+  "member": "net/minecraft/world/entity/Entity.java",
+  "member_sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+  "excerpt_scope": "Pinned native source showing added server entities force their target chunk during setPosRaw; exact source excerpt, not execution trace."
+}

@@ -7,6 +7,7 @@ import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.GuildOrganizationService;
 import com.huntersandgates.society.life.LifeService;
 import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.society.life.PlayerAcademyService;
 import com.huntersandgates.society.network.SocietyNetwork.Request;
 import com.huntersandgates.society.network.SocietyDirectory;
 import com.huntersandgates.society.network.SocietyDirectory.Section;
@@ -117,6 +118,11 @@ public final class SocietyPortal {
             return new Outcome(outcome.ok(), outcome.message());
         }
         switch (verb) {
+            case "academy_enroll", "academy_exam", "academy_withdraw": {
+                if(request.page()!=Page.ACADEMY)return new Outcome(false,"Use your personal academy course record.");
+                var result=PlayerAcademyService.act(viewer,state,verb,target,value);
+                return new Outcome(result.ok(),result.message());
+            }
             case "talk": return new Outcome(true, LifeService.interact(viewer, uuid(target)));
             case "auction_open": return outcome(CommerceService.openAuction(viewer, data, state.commerce(), amount(value), 3));
             case "auction_bid": return outcome(CommerceService.bid(viewer, data, state.commerce(), uuid(target), amount(value)));
@@ -419,11 +425,22 @@ public final class SocietyPortal {
                 for (var academy : LifeService.academyViews(viewer.getServer())) result.add(row(Integer.toString(academy.country()), academy.name(),
                         List.of(countryName(viewer, academy.country()), "Instructors: " + (academy.instructors().isEmpty() ? "No available instructors" : String.join(", ", academy.instructors())),
                                 academy.students() + " students · " + academy.completedLessons() + " completed lessons"), List.of()));
+                var course=PlayerAcademyService.view(viewer,state);
+                var courseActions=new ArrayList<Action>();
+                if(course.canEnroll())courseActions.add(action("academy_enroll","Enroll course","Begin this practical course. Only new disclosed verified native gate clears count; no tuition or XP grant."));
+                if(course.canExam())courseActions.add(action("academy_exam","Take examination","Review the completed practical requirement with an available local instructor. Certificate only; no rank or power is granted."));
+                if(course.canWithdraw())courseActions.add(action("academy_withdraw","Withdraw course","End this enrollment without deleting earned certificates. A new course starts from the current clear count."));
+                var card=course.card();
+                result.section(Section.PLAYER_TRAINING).add(row(course.target(),"Your academy qualifications",
+                        List.of(card.nextCourse(),card.country()<0?"No current academy region":countryName(viewer,card.country()),
+                                "Certificates "+card.certificates().size()+"/3 · "+(card.enrolled()?card.progress()+"/"+card.required()+" new verified clears":"Not currently enrolled"),
+                                course.notice(),"Practical certificates are personal academic records, not native ranks, abilities or XP."),
+                        courseActions).withCard(card));
                 result.section(Section.TRAINING_INFO).add(row("academy", "Academy training guide", List.of(
                         "Experienced Hunters can choose instruction, or the world owner can assign that career.",
                         "Students need a compatible specialty and residence, and funds for tuition.",
                         "Lessons consume time, native fatigue and real payment.",
-                        "World owners may select an NPC mentor in an existing academy. Player enrollment and examinations are not implemented."), List.of()));
+                        "World owners may select NPC mentors. Registered players can enroll in practical field courses from Your courses; certificates require newly recorded native gate clears."), List.of()));
             }
             case MARKET, SERVICES -> commerceRows(viewer, data, state, page, result);
             case ASSOCIATION -> {

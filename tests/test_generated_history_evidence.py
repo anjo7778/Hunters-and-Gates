@@ -44,7 +44,12 @@ def repair_report(restored=4):
         "country": 0, "city": 1, "player": PLAYER, "position": [108, 70, 202],
         "original": ORIGINAL, "damaged": "minecraft:air", "restored_block": ORIGINAL,
         "original_blocks": 4, "restored": restored, "cursor": 4,
-        "observed_cycle": 10, "started_cycle": 11, "final_cycle": 12,
+        "observed_cycle": 10, "started_cycle": 11, "final_cycle": 11,
+        "repair_clock": {"interval": 24000, "initial_cycle": 10, "last_simulation_tick": 2000,
+                         "entry_tick": 2100, "boundary_tick": 26000,
+                         "checkpoints": [2000+x for x in [*range(1200,23400,1200),23400]]},
+        "damage_game_tick": 25410, "repair_finish_tick": 26050,
+        "repair_finish_cycle": 11, "repair_finish_last_simulation_tick": 26000,
         "history_seed": "42", "region": REGION, "started_id": start, "final_id": final,
         "final_kind": kind, "final_cause": start}
     result["reload"].update(repair_job=JOB, started_id=start, final_id=final,
@@ -111,6 +116,16 @@ class GeneratedHistoryContractTests(unittest.TestCase):
             (("facilities", WORKSHOP, "complete"), False), (("reload", "player"), OTHER),
             (("reload", "repair_job"), OTHER), (("reload", "restored_block"), "minecraft:air"),
             (("reload", "final_id"), OTHER), (("reload", "identities"), {}),
+            (("services", "repair_clock", "interval"), 1200),
+            (("services", "repair_clock", "boundary_tick"), 25999),
+            (("services", "repair_clock", "initial_cycle"), 9),
+            (("services", "repair_clock", "checkpoints"), [25400]),
+            (("services", "repair_clock", "checkpoints"), [25400]+[25000]*19),
+            (("services", "damage_game_tick"), 26000),
+            (("services", "damage_game_tick"), 25399),
+            (("services", "repair_finish_last_simulation_tick"), 25999),
+            (("services", "repair_finish_tick"), 25999),
+            (("services", "repair_finish_cycle"), 10),
         ]
         for path, value in changes:
             with self.subTest(path=path, value=value), self.assertRaises(ValueError):

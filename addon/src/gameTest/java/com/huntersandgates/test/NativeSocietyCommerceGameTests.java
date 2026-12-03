@@ -1613,7 +1613,9 @@ public final class NativeSocietyCommerceGameTests {
                 // Auction the real native fuel; no synthetic stock or credit.
                 seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.COAL,2));
                 var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
-                helper.assertTrue(opened.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,smith.hunterId,opened.id(),20).ok(),"Actual paid coal");
+                helper.assertTrue(opened.ok(),"Actual paid coal: original fuel escrow: "+opened.message());
+                var paidFuel=CommerceService.bidHunter(f.server,f.data,f.state,smith.hunterId,opened.id(),20);
+                helper.assertTrue(paidFuel.ok(),"Actual paid coal: funded bid: "+paidFuel.message());
                 var fuel=f.state.lot(opened.id());
                 for(int i=0;i<64&&ore.refining==null;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
                 helper.assertTrue(ore.refining!=null&&fuel.status==CommerceState.LotStatus.REFINING
@@ -1761,7 +1763,9 @@ public final class NativeSocietyCommerceGameTests {
                 var raw=f.sellToNpc(seller,smith,new ItemStack(rawItem,3));
                 seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.COAL,2));
                 var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
-                helper.assertTrue(opened.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,smith.hunterId,opened.id(),20).ok(),"Real raw stock and fuel purchased");
+                helper.assertTrue(opened.ok(),"Real raw stock and fuel purchased: original fuel escrow: "+opened.message());
+                var paidFuel=CommerceService.bidHunter(f.server,f.data,f.state,smith.hunterId,opened.id(),20);
+                helper.assertTrue(paidFuel.ok(),"Real raw stock and fuel purchased: funded bid: "+paidFuel.message());
                 var fuel=f.state.lot(opened.id());
                 for(int i=0;i<64&&raw.refining==null;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
                 helper.assertTrue(raw.refining!=null&&fuel.refiningFor!=null,"Actual multi-unit originals reserved");
@@ -2091,8 +2095,26 @@ public final class NativeSocietyCommerceGameTests {
                         // Reload the real serialized society extension before reopening.
                         var reloaded=CommerceState.fromTag(reservation.toTag());
                         f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
-                        helper.assertTrue((Boolean)reopen.invoke(null,level,jobId),"Verified empty native machines reopen from reloaded held receipt");
-                        helper.assertTrue(!(Boolean)reopen.invoke(null,level,jobId),"Reopen cannot replay");
+                        // Exercise the actual production coordinator on the
+                        // restored receipt, not just its lower reopening method.
+                        String enableKey="huntersgates.experimentalNativeWorkshops";
+                        String oldProperty=System.getProperty(enableKey);
+                        var queueField=com.huntersandgates.society.commerce.WorkshopScheduler.class.getDeclaredField("QUEUES");
+                        queueField.setAccessible(true);
+                        var queues=(java.util.Map<MinecraftServer,Object>)queueField.get(null);
+                        var oldQueue=queues.remove(f.server);
+                        try{
+                            System.setProperty(enableKey,"true");
+                            com.huntersandgates.society.commerce.WorkshopScheduler.tick(f.server,f.data,reloaded,cycle);
+                            helper.assertTrue(reloaded.lot(jobId).status==CommerceState.LotStatus.STORED,
+                                "Production coordinator reopens an actual native machine from the reloaded held receipt");
+                            com.huntersandgates.society.commerce.WorkshopScheduler.tick(f.server,f.data,reloaded,cycle);
+                            helper.assertTrue(!(Boolean)reopen.invoke(null,level,jobId),"Reopen cannot replay");
+                        }finally{
+                            queues.remove(f.server);
+                            if(oldQueue!=null)queues.put(f.server,oldQueue);
+                            if(oldProperty==null)System.clearProperty(enableKey);else System.setProperty(enableKey,oldProperty);
+                        }
                         helper.assertTrue(reloaded.lot(jobId).status==CommerceState.LotStatus.STORED
                             &&reloaded.lot(originals.get(1).id).status==CommerceState.LotStatus.STORED
                             &&ItemStack.matches(ItemStack.parseOptional(level.registryAccess(),reloaded.lot(jobId).stack),

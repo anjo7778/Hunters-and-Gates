@@ -636,6 +636,11 @@ public final class NativeSocietyCityLifeGameTests {
                 var point=fixture.workshop.entrance().relative(Direction.SOUTH,3);
                 fixture.level.setBlock(point.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
                 fixture.level.setBlock(point,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(point.above(),Blocks.AIR.defaultBlockState(),3);
+                var anvil=point.relative(Direction.EAST,1);var farther=point.relative(Direction.SOUTH,2);
+                fixture.level.setBlock(anvil.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(farther.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(anvil,Blocks.ANVIL.defaultBlockState(),3);
+                fixture.level.setBlock(farther,Blocks.CHIPPED_ANVIL.defaultBlockState(),3);
                 smithBody=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(fixture.level);
                 smithBody.setNoAi(true);smithBody.setNoGravity(true);smithBody.setPos(Vec3.atBottomCenterOf(point));
                 com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(smith,smithBody,fixture.level.getGameTime());
@@ -654,8 +659,21 @@ public final class NativeSocietyCityLifeGameTests {
                 var active=com.huntersandgates.citylife.ForgePresentation.class.getDeclaredField("ACTIVE");active.setAccessible(true);
                 var sequences=(Map<?,?>)active.get(null);
                 helper.assertTrue(sequences.containsKey(smithBody),"Completed production schedules visible work for the original loaded blacksmith");
+                var sequence=sequences.get(smithBody);var anvilField=sequence.getClass().getDeclaredField("anvil");anvilField.setAccessible(true);
+                helper.assertTrue(anvil.equals(anvilField.get(sequence)),"Native production selects the nearest real loaded anvil inside its workshop");
+                var beforeHand=smithBody.getMainHandItem().copy();var beforePosition=smithBody.position();
                 com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
-                helper.assertTrue(sequences.containsKey(smithBody),"A native swing and sound/particle presentation leave a bounded continuation");
+                helper.assertTrue(sequences.containsKey(smithBody)&&ItemStack.matches(beforeHand,smithBody.getMainHandItem())
+                        &&smithBody.position().equals(beforePosition)&&fixture.level.getBlockState(anvil).is(Blocks.ANVIL),
+                        "Native workstation swing preserves original equipment, position and anvil");
+                fixture.level.setBlock(anvil,Blocks.AIR.defaultBlockState(),3);
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(!sequences.containsKey(smithBody),"Removing the selected anvil cancels its remaining presentation");
+                // Re-enter the presentation boundary only, without another
+                // production/payment decision; check fallback station selection.
+                com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);
+                helper.assertTrue(sequences.containsKey(smithBody)&&farther.equals(anvilField.get(sequences.get(smithBody))),
+                        "A fresh presentation uses the remaining reachable real anvil");
                 smithBody.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()));
                 com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
                 helper.assertTrue(!sequences.containsKey(smithBody),"Leaving the actual workshop cancels remaining visual swings");

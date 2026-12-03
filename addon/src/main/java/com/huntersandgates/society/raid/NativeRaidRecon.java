@@ -62,6 +62,7 @@ public final class NativeRaidRecon {
                 ||!awayFromOrigin(viewer,viewer.getPersistentData(),1023))return;
         var proof=NativeRaidInstance.open(viewer,gate,s);
         if(proof==null)return;
+        viewer.getPersistentData().remove(NativeRaidRetreatOrder.KEY);
         byte[] bytes=new RaidReconLedger(s).save();
         viewer.getPersistentData().put(NativeRaidInstance.KEY,proof);
         viewer.getPersistentData().putByteArray(KEY,bytes);
@@ -90,6 +91,7 @@ public final class NativeRaidRecon {
         if(thread(viewer)&&!viewer.getPersistentData().hasUUID("hs_active_gate")){
             viewer.getPersistentData().remove(KEY);
             viewer.getPersistentData().remove(NativeRaidInstance.KEY);
+            viewer.getPersistentData().remove(NativeRaidRetreatOrder.KEY);
             NativeRaidTraversal.finished(viewer);
             NativeRaidHelperHandoff.finished(viewer);
         }
@@ -165,6 +167,7 @@ public final class NativeRaidRecon {
             lines.add("Arrival only; not a certified safe path or an unlocked return portal.");
         }else lines.add("Ordinary native raid; generated instance membership not certified.");
         lines.addAll(NativeRaidHelperHandoff.describeMuster(viewer,scoped.access()));
+        lines.add(NativeRaidRetreatOrder.describe(viewer,scoped));
         lines.add("Your squad has recorded "+ledger.sightings().size()+" distinct hostile sightings"
                 +(ledger.capped()?" (report capacity reached).":"."));
         lines.add("First sightings only; not a count of remaining enemies or a verified dungeon layout.");

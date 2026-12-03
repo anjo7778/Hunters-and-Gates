@@ -6,6 +6,8 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.test.NativeTimetableBound;
+import com.huntersandgates.test.NativeAirArrivalPreview;
+import com.huntersandgates.test.BoardingApproachPath;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -112,6 +114,12 @@ public final class RenderedModernTransitJourneys {
         final ArrayDeque<Map<String,Object>> railHistory=new ArrayDeque<>();
         long railRequestedAt;
         int railSamples;
+        CompletableFuture<NativeAirArrivalPreview.Reading> approachPending;
+        NativeAirArrivalPreview.Reading approachReading;
+        long approachRequestedAt, approachPlannedAt;
+        Vec3 approachDoor;
+        List<Vec3> approachPath=List.of();
+        int approachPoint;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
             nativeRoute=MtrNativeAdapter.stableId("route/"+route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElseThrow());
@@ -384,12 +392,107 @@ public final class RenderedModernTransitJourneys {
                     "journey",ride.name,"server_tick",leg.nativeReading.serverTick(),"native_millis",leg.nativeReading.nativeMillis(),
                     "deadline_native_millis",leg.nativeReading.bound().deadlineMillis(),"fleet",leg.nativeReading.fleet())));
         }
-        if(selected==null){stopWalking();return false;}
+        if(selected==null){
+            if(!airMode(ride)||!guideAirApproach(ride,leg,null))stopWalking();
+            return false;
+        }
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
         leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
+        if(airMode(ride)){
+            if(atAirDoorPad(selected.target)){
+                leg.approachPath=List.of();leg.approachPoint=0;
+            }else{
+                if(!guideAirApproach(ride,leg,selected.target))stopWalking();
+                return false;
+            }
+        }
         Vec3 delta=selected.target.subtract(mc.player.position());
         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
+        return false;
+    }
+    private static boolean airMode(Ride ride){return ride.filter.equals("FLIGHT")||ride.filter.equals("CHARTER");}
+    private boolean atAirDoorPad(Vec3 door){
+        if(mc.player==null||mc.level==null||!mc.player.onGround())return false;
+        var below=mc.player.blockPosition().below();
+        return mc.level.getBlockState(below).getBlock() instanceof org.mtr.block.PlatformHelper
+                &&Math.abs(mc.player.getY()-door.y)<.65
+                &&new Vec3(mc.player.getX(),door.y,mc.player.getZ()).distanceToSqr(door)<=1.8*1.8;
+    }
+    /** Approach the appropriate existing stairway before a real aircraft opens
+     * its doors. Forecasts only guide ordinary input; they never grant boarding
+     * or become a native journey receipt. No world/vehicle/clock is changed. */
+    private boolean guideAirApproach(Ride ride,Leg leg,Vec3 actualOpenDoor){
+        if(mc.player==null||mc.level==null||mc.screen!=null)return false;
+        long now=System.nanoTime();
+        if(leg.approachPending!=null&&leg.approachPending.isDone()){
+            leg.approachReading=leg.approachPending.join();leg.approachPending=null;
+        }
+        if(leg.approachPending==null&&(leg.approachRequestedAt==0||now-leg.approachRequestedAt>=1_000_000_000L)){
+            var server=mc.getSingleplayerServer();var identity=mc.player.getUUID();
+            if(server!=null){
+                leg.approachRequestedAt=now;
+                leg.approachPending=server.submit(()->{
+                    var player=server.getPlayerList().getPlayer(identity);require(player!=null,"Air approach lost its original passenger");
+                    var simulator=MtrNativeAdapter.simulator(player.serverLevel()).orElseThrow();
+                    var plan=RailInfrastructureServer.planFor(player.serverLevel()).orElseThrow();
+                    return MtrJourneyServer.fleet(simulator,plan).values().stream()
+                            .filter(v->v.getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE
+                                    &&(!ride.charter||v.getId()==ride.charterAircraft)
+                                    &&NativeAirArrivalPreview.servesNextStop(v,leg.originPlatform,simulator.routeIdMap.get(leg.nativeRoute)))
+                            .map(v->NativeAirArrivalPreview.read(v,simulator.platformIdMap.get(leg.originPlatform))).filter(Objects::nonNull)
+                            .min(Comparator.comparingDouble(NativeAirArrivalPreview.Reading::remaining)
+                                    .thenComparingLong(NativeAirArrivalPreview.Reading::vehicle)).orElse(null);
+                });
+            }
+        }
+        if(actualOpenDoor!=null){
+            if(leg.approachDoor==null||leg.approachDoor.distanceToSqr(actualOpenDoor)>.25){
+                leg.approachPath=List.of();leg.approachPoint=0;leg.approachDoor=actualOpenDoor;leg.approachPlannedAt=0;
+            }
+        }else if(leg.approachReading!=null){
+            var reading=leg.approachReading;var possible=new ArrayList<Vec3>();
+            for(int carIndex=0;carIndex<reading.cars().size();carIndex++){
+                var car=reading.cars().get(carIndex);var positions=new ObjectArrayList<PositionAndRotation>();int sign=reading.reversed()?-1:1;
+                for(var bogie:car.bogies()){
+                    var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
+                    positions.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));
+                }
+                var pose=new PositionAndRotation(positions,car.definition(),true);final int index=carIndex;
+                CustomResourceLoader.getVehicleById(org.mtr.core.data.TransportMode.AIRPLANE,car.definition().getVehicleId(),resource->{
+                    var model=resource.left();if(!model.getId().equals(car.definition().getVehicleId()))return;
+                    var cache=model.getCachedVehicleResource(index,reading.cars().size());if(cache==null)return;
+                    for(var box:cache.doorways)if(RenderVehicleHelper.canOpenDoors(box,pose,ignored->{})){
+                        var local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);
+                        var point=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                        if(point.distanceToSqr(Vec3.atBottomCenterOf(leg.origin.boarding()))<64*64)possible.add(point);
+                    }
+                });
+            }
+            var candidate=possible.stream().min(Comparator.comparingDouble(v->mc.player.position().distanceToSqr(v))).orElse(null);
+            if(candidate!=null&&(leg.approachDoor==null||leg.approachDoor.distanceToSqr(candidate)>.25)){
+                leg.approachDoor=candidate;leg.approachPath=List.of();leg.approachPoint=0;leg.approachPlannedAt=0;
+            }
+        }
+        if(leg.approachDoor==null)return false;
+        if(leg.approachPath.isEmpty()&&(leg.approachPlannedAt==0||now-leg.approachPlannedAt>=1_000_000_000L)){
+            leg.approachPlannedAt=now;
+            leg.approachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),leg.approachDoor,
+                    mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());
+            leg.approachPoint=0;
+            if(!leg.approachPath.isEmpty())LOG.info("Native air supported approach {} vehicle={} waypoints={} from={} door={}",ride.name,
+                    leg.approachReading==null?0:leg.approachReading.vehicle(),leg.approachPath.size(),mc.player.position(),leg.approachDoor);
+        }
+        while(leg.approachPoint<leg.approachPath.size()){
+            var point=leg.approachPath.get(leg.approachPoint);var delta=point.subtract(mc.player.position());
+            if(delta.horizontalDistanceSqr()<.16&&Math.abs(delta.y)<.65){leg.approachPoint++;continue;}
+            if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){
+                leg.approachPath=List.of();leg.approachPoint=0;return false;
+            }
+            mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
+            mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
+            return true;
+        }
         return false;
     }
     /** Diagnostic only: the separate native_wait receipt governs boarding.

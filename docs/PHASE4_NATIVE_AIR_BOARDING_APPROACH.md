@@ -1,0 +1,29 @@
+# Native AIR boarding approach correction
+
+The failed local f787f2c AIR replay bought its original ticket and observed an
+actual aircraft open at the booked origin. The input driver then walked directly
+off the first jetbridge toward the other existing stairway, falling three blocks.
+The native clock and aircraft were progressing; extending the wait was not a fix.
+
+The revised test driver forecasts only the next usable passenger departure from
+the original native immutable path. It samples the pinned native car/bogie
+geometry without advancing or mutating the aircraft. It then follows a bounded,
+loaded-only supported route through the already generated stairs with ordinary
+forward/jump input. Forecasts grant no boarding or journey receipt. Actual open
+doors, native platform/route/ticket/vehicle checks, native riding, paid travel,
+arrival and same-world reopen remain required. Production geometry, service
+capacity, native movement, timetable, dwell and clocks are unchanged.
+
+Native support code belongs only to GameTest and client-test source sets. The
+native model/access case checks both generated runway layouts and both stopping
+directions. The forecast case observes the real original aircraft from each
+source siding, requires less than 0.25 metres of bogie-position error at actual
+arrival, and rejects vehicle/extra-data/clock mutations or remote chunk loads.
+Both cases pass with Hunter Society absent; the individual full-profile cases
+also pass. Earlier terminal-return and incorrect-stop forecast failures are
+retained separately and are not accepted evidence.
+
+The actual corrected client replay is still required. Native geometry proof
+alone does not establish boarding or complete Phase 4. The ordinary 240-second
+boarding limit, 45-minute AIR diagnostic and approved 75-minute complete journey
+are unchanged. No final-source release, publication or activation is claimed.

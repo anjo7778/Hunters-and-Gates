@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "scope": "Pure model Java compilation and actual JUnit Jupiter execution only; no Gradle build or native Minecraft execution.",
+  "source_commit": "1c9afe80eadb152f697bca655dfb426989db2fc9",
+  "source_identity": "All 18 compiled repository Java sources were checked against this commit and matched.",
+  "java_release": "Eclipse Temurin 21.0.13.1+2-LTS",
+  "compiler_options": [
+    "--release",
+    "21"
+  ],
+  "heap_limit_mb": 256,
+  "active_processor_limit": 2,
+  "compiled_source_count": 18,
+  "compiled_class_count": 95,
+  "tests": [
+    {
+      "class": "com.huntersandgates.society.recognition.PublicRecognitionRulesTest",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.huntersandgates.society.life.PublicRecognitionStateTest",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.huntersandgates.society.life.LifeStateTest",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.huntersandgates.society.life.PlayerAcademyProgressTest",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.huntersandgates.society.civic.CivicStateTest",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "total": {
+    "passed": 50,
+    "failed": 0,
+    "skipped": 0
+  },
+  "dependencies": [
+    {
+      "file": "gson-2.10.1.jar",
+      "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+    },
+    {
+      "file": "junit-jupiter-api-5.11.4.jar",
+      "sha256": "ab83ef9e51ac4597d59d26b4b58812129550e2f579a404c8af7d09f5ce5b4293"
+    },
+    {
+      "file": "junit-jupiter-engine-5.11.4.jar",
+      "sha256": "cdf8ac59f3fad774ca738ad03890950eeb91833ef0e8908753177edd26f1581c"
+    },
+    {
+      "file": "junit-platform-commons-1.11.4.jar",
+      "sha256": "9edd969b0d0670c54105bc91ae79bd1c6f503e12115faba82073b84c86bbc334"
+    },
+    {
+      "file": "junit-platform-engine-1.11.4.jar",
+      "sha256": "b1dd998f64f9acadc15966d9cd3d08074662677b3e390f0a38fcbf0bb4c72330"
+    },
+    {
+      "file": "junit-platform-launcher-1.11.4.jar",
+      "sha256": "d7430bd029e7fcced53ee445e4d2d1a8a1e043ea4c4df43b6335a857f79761ae"
+    },
+    {
+      "file": "opentest4j-1.3.0.jar",
+      "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+    },
+    {
+      "file": "apiguardian-api-1.1.2.jar",
+      "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+    }
+  ],
+  "compiled_sources": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/country/CountryConfig.java",
+      "git_blob": "f9db6157ed540505afb6db1c6648b9027cd5c354",
+      "sha256": "66bde5dee5c3177d2b8d84e987366d787c579fd43a9db64f1f87badd729bcfb0"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/country/CountryModel.java",
+      "git_blob": "5a646beb6ca9db8665c0b9ee2773964acefc34f5",
+      "sha256": "d8ef2e7b9a100a6139cfe1bb208326755f90a371466d0fd38c284d4343d8d37a"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/country/CountryState.java",
+      "git_blob": "e8b9e2f003c0b5baca3d7c465b6f65b90ec41677",
+      "sha256": "ceb6f18ace3d83cf06ea17213da9fcef6d2a6e91744af228d4c49a2f71867ef6"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/civic/CivicCodec.java",
+      "git_blob": "d7a4a26a4e5722a81ed316eb539d35f55c3defa8",
+      "sha256": "b00a9b0db5d1571e77a2e1b0373d8c9ae6352f8c712610b7d3681997c971670a"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/civic/CivicCompetitionState.java",
+      "git_blob": "afca229717ff2eee2720afd143c4ddf035da464d",
+      "sha256": "f0fb57d48fa8aa8f627fc3da31ed9afeae1cea1006c708b793ea5ba1cef69132"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/civic/CivicContractsState.java",
+      "git_blob": "e1302336134cae00c6b6cb31c1950c3a9eeaa0ee",
+      "sha256": "608717fa2da3a5c5ff5ebbb3f1ef023298775dc8778380705d8f3c3bd11997c6"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/civic/CivicCrimeState.java",
+      "git_blob": "61e5aeb2abccf04e0ecf7a3af96606e28c31cfb8",
+      "sha256": "9c7dd74752f894f803bc0a08e327983872dd6472b9480e67b8355fc811944940"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/civic/CivicState.java",
+      "git_blob": "1a7a5ab95dd7592d6df67390977badd656d5e689",
+      "sha256": "3c57d7929e10fc76fd1aa30971fb9dc7bc3c8f6696c2b3b8cb7985f2c129d1e8"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/society/civic/CivicStateTest.java",
+      "git_blob": "0659b848c8853178ef4f7bd91125e6b04de62792",
+      "sha256": "980cb123e399d5bc572b27b892305b9344438a738563d10e99e9305ebc8bc6d9"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/civic/GateRightsState.java",
+      "git_blob": "5674a52db465cb87023d5ae17c2c1b005833f60a",
+      "sha256": "2052f62351597075b0bc1d28fbff1b64d04d337382d5608e366ea3723a934fb5"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/life/FamilyState.java",
+      "git_blob": "fcdd7b249a24c5872086dbe86be57b457b2b6aea",
+      "sha256": "20e6c0f6675c537c6769ce368f4667dc9d3f55929bb3929aed6eabd9dcb0c8fd"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/life/LifeState.java",
+      "git_blob": "ab135d3c465f028ceacdf8e0aa715753691dabd0",
+      "sha256": "dd5a663b8d8bbc3cfc0ab1735733873028d92c6ac9505b685954dc4a4cc50558"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/society/life/LifeStateTest.java",
+      "git_blob": "21f30f054f635c20b0da685951214a6ec4d0b45c",
+      "sha256": "35fa8aedec201f025d615a17ce2af9e20d9d953f9ca6bf8bce1261bcf5e3d395"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/life/PlayerAcademyProgress.java",
+      "git_blob": "b8b47379c57094c0b41852837d159f350f3e9ed2",
+      "sha256": "3d581c71447f5ed340b63dabb9f6ef16d0550a0f573fdf64dbcbfb6f9b72b687"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/society/life/PlayerAcademyProgressTest.java",
+      "git_blob": "e0dc704b91367e8f3dd5df43e910cc42e41eaa58",
+      "sha256": "fac7e91e47dcca87a22fb83fccd915e23134abec89d6ce6c395804bc08618164"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/society/life/PublicRecognitionStateTest.java",
+      "git_blob": "594e6cd4b07103502adc45ef981f3f4c1e26307c",
+      "sha256": "2e48ecdf587ac963bf9c7cc03929401d42a7011069adc1095b13b9dc7c5dda62"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/recognition/PublicRecognitionRules.java",
+      "git_blob": "8579dc21596b61a845eff2a666309bcc3c67ba43",
+      "sha256": "93276cbfc177e3a0c9524a3f1339723dcf5a2fe9f14cb34f2d5031c2023b44d4"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/society/recognition/PublicRecognitionRulesTest.java",
+      "git_blob": "0b2ccebd731d51dcc6fba0e5cdec0822156f7479",
+      "sha256": "ce507032f6bfe55fb57856ff3a930ef2b6ede556e30d8ac227d99e94e0c027d0"
+    }
+  ],
+  "runtime_acceptance": "Pending full Gradle build, transformed native GameTests and optional-Society-absent boot in dedicated CI."
+}

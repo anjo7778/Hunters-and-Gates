@@ -54,6 +54,56 @@ public final class NativeSocietyRecognitionGameTests {
     private static final String BATCH = "huntersgates_society_recognition";
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    public static void automaticScanFindsLoggedInPublicHunterOnce(GameTestHelper helper) {
+        long now = helper.getLevel().getServer().overworld().getGameTime();
+        long delay = PublicRecognitionService.SCAN_INTERVAL_TICKS
+                - Math.floorMod(now, PublicRecognitionService.SCAN_INTERVAL_TICKS);
+        // Only schedule the callback here. Shared state is acquired and restored within one server tick.
+        helper.runAfterDelay(delay, () -> {
+            try (Fixture f = new Fixture(helper); var player = TestHunters.opposing(helper);
+                 var scan = new ScanCursorIsolation(f.server)) {
+                f.players.add(player.player.getUUID());
+                player.observeNativePresences();
+                BlockPos position = helper.absolutePos(new BlockPos(1, 1, 1));
+                player.player.connection.teleport(position.getX() + 0.5, position.getY(), position.getZ() + 0.5, 0, 0);
+                player.acknowledgeNativeTeleports();
+                helper.assertTrue(f.server.getPlayerList().getPlayers().size() == 1
+                                && f.server.getPlayerList().getPlayer(player.player.getUUID()) == player.player,
+                        "The automatic scan sees the fixture through the real singleplayer-style login list");
+                helper.assertTrue(f.server.overworld().getGameTime() % PublicRecognitionService.SCAN_INTERVAL_TICKS == 0,
+                        "The fixture runs on the natural automatic scan boundary without changing the world clock");
+                var observer = f.hunter("Nearby public witness");
+                f.body(observer, 4, 1, true);
+                f.register(player);
+                f.nativeClears(player, 25);
+                f.life().setPublicRecognitionEnabled(true);
+                player.drainOutboundPackets();
+
+                PublicRecognitionService.advance(f.server, f.data, f.carrier.hg$getServices());
+                var greetings = player.drainOutboundPackets().stream()
+                        .filter(NativeSocietyRecognitionGameTests::isRecognitionPacket)
+                        .map(ClientboundSystemChatPacket.class::cast).toList();
+                helper.assertTrue(greetings.size() == 1
+                                && ((TranslatableContents) greetings.getFirst().content().getContents())
+                                .getKey().equals("message.huntersgates.recognition.raids")
+                                && f.life().person(observer.hunterId).memories().stream()
+                                .anyMatch(memory -> memory.kind().equals("PUBLIC_RECOGNITION")
+                                        && player.player.getUUID().equals(memory.other())),
+                        "The automatic player scan and real entity query deliver the nearby Hunter's veteran greeting");
+                long checkpoint = f.life().lastPublicRecognitionTick();
+                int memories = f.life().person(observer.hunterId).memories().size();
+                PublicRecognitionService.advance(f.server, f.data, f.carrier.hg$getServices());
+                helper.assertTrue(player.drainOutboundPackets().stream()
+                                .noneMatch(NativeSocietyRecognitionGameTests::isRecognitionPacket)
+                                && f.life().lastPublicRecognitionTick() == checkpoint
+                                && f.life().person(observer.hunterId).memories().size() == memories,
+                        "Repeating the automatic pass in the same tick delivers and records no duplicate");
+            }
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
     public static void nativePublicClearsProduceOneGreetingWithoutRewards(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper); var player = TestHunters.awakened(helper)) {
             var observer = f.hunter("Public witness");
@@ -331,6 +381,33 @@ public final class NativeSocietyRecognitionGameTests {
         var method = HunterSocietySavedData.class.getDeclaredMethod("load", CompoundTag.class, HolderLookup.Provider.class);
         method.setAccessible(true);
         return (HunterSocietySavedData) method.invoke(null, tag, registries);
+    }
+
+    /** Preserve the world's cursor while this test exercises the actual automatic dispatcher. */
+    private static final class ScanCursorIsolation implements AutoCloseable {
+        final MinecraftServer server;
+        final Map<MinecraftServer, Object> cursors;
+        final boolean priorPresent;
+        final Object prior;
+
+        @SuppressWarnings("unchecked")
+        ScanCursorIsolation(MinecraftServer server) {
+            this.server = server;
+            try {
+                var field = PublicRecognitionService.class.getDeclaredField("CURSORS");
+                field.setAccessible(true);
+                cursors = (Map<MinecraftServer, Object>) field.get(null);
+            } catch (ReflectiveOperationException failure) {
+                throw new AssertionError("Recognition cursor isolation seam changed", failure);
+            }
+            priorPresent = cursors.containsKey(server);
+            prior = cursors.remove(server);
+        }
+
+        @Override public void close() {
+            cursors.remove(server);
+            if (priorPresent) cursors.put(server, prior);
+        }
     }
 
     private static final class Fixture implements AutoCloseable {

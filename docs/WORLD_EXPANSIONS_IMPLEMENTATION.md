@@ -56,20 +56,41 @@ data remains under the existing quarantine/preservation behavior.
 
 ## Verification
 
-The source contains focused JVM rule/persistence tests and native GameTests for
-real public clear callbacks, translated greeting packets, secrecy, physical
-presence, availability, save/load cooldowns, quarantine, and owner controls.
+The source contains focused JVM rule/persistence tests and eight native
+GameTests for the automatic player scan and entity query, real public clear
+callbacks, translated greeting packets, secrecy, physical presence,
+availability, save/load cooldowns, quarantine, and owner controls.
 
-The dedicated `World expansion recognition` workflow runs the relevant JVM
-classes, selected native recognition/life/civic/services tests, and a separate
-native Society-absent smoke. It derives exact native method filters from source
+The dedicated `Public Hunter recognition` workflow runs the five relevant JVM
+classes, 32 selected native recognition/life/civic/services tests, and eight
+native Society-absent tests. It derives exact native method filters from source
 and verifies actual result coverage. It does not replace the normal full
 release or integration gates.
 
-At the initial implementation checkpoint, **compilation and native execution
-are pending CI**. The local execution environment disconnected during setup;
-authored changes were reconstructed from their patches and preserved through
-GitHub. No local build pass or visual gameplay acceptance is claimed.
+Local verification on 2026-12-03:
+
+| Check | Observed result |
+|---|---|
+| Java 21 compilation and JUnit execution of the five selected model classes | 50 passed, zero failed or skipped |
+| Limited direct compilation against pinned native APIs and cached addon classes | Recognition service, commands, service wiring, model changes and all eight new native tests compile |
+| Deterministic family output and licensed asset verification | Passed; exact new localization keys, hashes and original notices recorded |
+| Existing asset verification regression tests | 7 passed |
+| Full Gradle build, transformed native execution and Society-absent boot | Pending the dedicated GitHub Actions runner |
+| Rendered client acceptance | Pending |
+
+The [local model evidence](evidence/world-expansions/public-recognition/local-model-check.json)
+records the exact 18 source blobs, dependency hashes and test counts. These
+Java sources match commit `1c9afe80eadb152f697bca655dfb426989db2fc9` and are
+unchanged by the following localization and automatic-scan test corrections.
+The [original JUnit output](evidence/world-expansions/public-recognition/model-results.txt)
+is retained alongside that receipt.
+
+The initial local environment disconnected during Gradle setup. After recovery,
+lightweight checks used isolated outputs and existing dependencies read-only.
+They establish the results above, but do not substitute for the full Gradle
+build, Minecraft transformations or actual native GameTest execution. Native
+save/load tests exercise serialization and restored services; they do not
+claim a whole-process restart.
 
 ## Remaining scope and limitations
 

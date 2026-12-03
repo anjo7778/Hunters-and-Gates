@@ -35,6 +35,14 @@ OSTEOFORGE_KEYS = {
     'key.huntersgates.soul_right',
     'key.huntersgates.soul_up',
     'message.huntersgates.soul_control_inputs',
+    'message.huntersgates.recognition.rescue',
+    'message.huntersgates.recognition.competition',
+    'message.huntersgates.recognition.exploration',
+    'message.huntersgates.recognition.raids',
+    'message.huntersgates.recognition.enabled',
+    'message.huntersgates.recognition.disabled',
+    'message.huntersgates.recognition.unavailable',
+    'message.huntersgates.recognition.owner_only',
     'item.huntersgates.smartphone',
 }
 

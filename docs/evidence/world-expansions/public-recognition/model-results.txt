@@ -1,0 +1,7 @@
+[0.001s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/6 because it is locked by another process (errno = 11)
+com.huntersandgates.society.recognition.PublicRecognitionRulesTest: found=4 succeeded=4 failed=0 skipped=0
+com.huntersandgates.society.life.PublicRecognitionStateTest: found=8 succeeded=8 failed=0 skipped=0
+com.huntersandgates.society.life.LifeStateTest: found=12 succeeded=12 failed=0 skipped=0
+com.huntersandgates.society.life.PlayerAcademyProgressTest: found=3 succeeded=3 failed=0 skipped=0
+com.huntersandgates.society.civic.CivicStateTest: found=23 succeeded=23 failed=0 skipped=0
+TOTAL found=50 succeeded=50 totalFailures=0

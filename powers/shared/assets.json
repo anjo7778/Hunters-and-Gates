@@ -488,17 +488,18 @@
     {
       "id": "huntersgates/lang/en_us.json",
       "source": "Hunters & Gates original appearance localization",
-      "source_path": "Original English key and category labels authored for the Phase 2 native appearance control, Sans abilities and input, plus the first-party smartphone item name from PR #56.",
+      "source_path": "Original English key and category labels authored for the Phase 2 native appearance control, Sans abilities and input, plus the first-party smartphone item name from PR #56. Original public Hunter recognition greetings and policy feedback are authored for the world expansion branch.",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "Project-original localization text; no donor assets.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "186b648182e2551fa4a798bdaf5eb5b45a62f30506dd75709f3abea42ebc67f0",
+      "sha256": "5adeaa915df8d812595f97d248d509978f5df089aad089d4021284c9a6652bd4",
       "modifications": [
-        "Combined project-original appearance, Sans and smartphone localization keys; both original notices retained."
+        "Combined project-original appearance, Sans and smartphone localization keys; both original notices retained.",
+        "Added eight original public Hunter recognition greeting and policy feedback keys; existing keys and notices retained."
       ],
-      "purpose": "Native appearance, Osteoforge and Sans reaction/input labels, and the original smartphone item name; existing translations are preserved."
+      "purpose": "Native appearance, Osteoforge and Sans reaction/input labels, and the original smartphone item name; existing translations are preserved. Includes public Hunter recognition greetings and policy feedback."
     },
     {
       "id": "typography/inter/font",

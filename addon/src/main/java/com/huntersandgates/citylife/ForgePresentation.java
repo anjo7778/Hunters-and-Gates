@@ -2,6 +2,7 @@ package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.entity.ForgeHammerEntity;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.life.LifeState;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
@@ -180,16 +181,28 @@ public final class ForgePresentation {
         }
         if(now<sequence.next())return;
         Vec3 spark=body.position().add(0,1,0);BlockPos sound=body.blockPosition();
+        boolean animatedImpact=false;
         if(sequence.anvil()!=null){
             // Native look controller only; no forced movement, held hammer
             // replacement or combat animation is introduced.
             Vec3 target=Vec3.atCenterOf(sequence.anvil());
             body.getLookControl().setLookAt(target.x,target.y,target.z,30f,30f);
             spark=target.add(0,.55,0);sound=sequence.anvil();
+            UUID owner=sequence.owner();String workshop=sequence.facility();BlockPos anvil=sequence.anvil();
+            animatedImpact=ForgeHammerEntity.begin(body,anvil,()->{
+                var currentData=SocietyServices.nativeData(level.getServer());
+                var currentSmith=currentData.getHunterProfile(owner);
+                var current=currentSmith==null||HunterPresenceManager.profileFor(currentData,body)!=currentSmith
+                        ?null:workplace(body,currentSmith);
+                return current!=null&&workshop.equals(current.id())&&body.getNavigation().isDone()
+                        &&reachableAnvil(level,body,current,anvil);
+            })!=null;
         }
         body.swing(InteractionHand.MAIN_HAND,true);
-        level.sendParticles(ParticleTypes.CRIT,spark.x,spark.y,spark.z,5,.2,.15,.2,.08);
-        level.playSound(null,sound,SoundEvents.ANVIL_USE,SoundSource.BLOCKS,.35f,1.1f);
+        if(!animatedImpact){
+            level.sendParticles(ParticleTypes.CRIT,spark.x,spark.y,spark.z,5,.2,.15,.2,.08);
+            level.playSound(null,sound,SoundEvents.ANVIL_USE,SoundSource.BLOCKS,.35f,1.1f);
+        }
         if(sequence.remaining()<=1||now>Long.MAX_VALUE-12)ACTIVE.remove(body);
         else ACTIVE.put(body,new Sequence(sequence.owner(),sequence.facility(),sequence.anvil(),now+12,sequence.remaining()-1,null,now));
     }

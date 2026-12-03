@@ -666,9 +666,22 @@ public final class NativeSocietyCityLifeGameTests {
                 helper.assertTrue(sequences.containsKey(smithBody)&&ItemStack.matches(beforeHand,smithBody.getMainHandItem())
                         &&smithBody.position().equals(beforePosition)&&fixture.level.getBlockState(anvil).is(Blocks.ANVIL),
                         "Native workstation swing preserves original equipment, position and anvil");
+                var hammers=fixture.level.getEntitiesOfClass(com.huntersandgates.entity.ForgeHammerEntity.class,smithBody.getBoundingBox().inflate(5));
+                helper.assertTrue(hammers.size()==1&&hammers.getFirst().ownedBy(smithBody)
+                        &&hammers.getFirst().anvil().equals(anvil)&&!hammers.getFirst().isPickable()
+                        &&!hammers.getFirst().isPushable(),
+                        "An authorized native swing creates exactly one non-item hammer visual at its real anvil");
+                var hammer=hammers.getFirst();
+                for(int tick=1;tick<=com.huntersandgates.entity.ForgeHammerEntity.IMPACT_TICK;tick++)hammer.tick();
+                helper.assertTrue(!hammer.isRemoved()&&hammer.age()==com.huntersandgates.entity.ForgeHammerEntity.IMPACT_TICK
+                        &&ItemStack.matches(beforeHand,smithBody.getMainHandItem())&&smithBody.position().equals(beforePosition)
+                        &&fixture.level.getBlockState(anvil).is(Blocks.ANVIL),
+                        "The exact timed cosmetic impact leaves held items, body position and real anvil unchanged");
                 fixture.level.setBlock(anvil,Blocks.AIR.defaultBlockState(),3);
+                hammer.tick();
                 com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
-                helper.assertTrue(!sequences.containsKey(smithBody),"Removing the selected anvil cancels its remaining presentation");
+                helper.assertTrue(hammer.isRemoved()&&!sequences.containsKey(smithBody),
+                        "Removing the selected anvil cancels both its hammer visual and remaining presentation");
                 // Re-enter the presentation boundary only, without another
                 // production/payment decision; check fallback station selection.
                 com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);

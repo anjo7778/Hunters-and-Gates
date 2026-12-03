@@ -62,6 +62,7 @@ public final class NativeTransportLandmarkGameTests {
         Boolean priorActive;
         boolean priorChecked, started, closed, completed, allReadyAtBuild, ticketAtBuild;
         int builds, ticks;
+        NativeLandmarkPendingObservation pendingObservation;
         @SuppressWarnings("unchecked") Scope(GameTestHelper h) throws ReflectiveOperationException {
             this.h = h; level = h.getLevel(); data = LandmarkHandler.Data.get(level);
             active = (Map<ServerLevel, Boolean>)field(ModernWorldServer.class, "ACTIVE").get(null);
@@ -80,6 +81,7 @@ public final class NativeTransportLandmarkGameTests {
             h.assertTrue(get(raising) == kind && at.equals(get(raisingAt)) && builds == 0,
                     "Original native admission retains its pending job without synchronous construction");
             h.assertTrue(ticketText().contains("slrdungeons_landmark"), "The native owner actually holds its original chunk ticket");
+            pendingObservation = new NativeLandmarkPendingObservation(h, data, at, kind);
         }
         @Override public void building(ServerLevel observed, BlockPos pos, Landmarks.Kind observedKind) {
             if (observed != level || !at.equals(pos) || observedKind != kind) return;
@@ -91,9 +93,12 @@ public final class NativeTransportLandmarkGameTests {
             ticks++;
             // Normal LevelTickEvent advances the original pending job; no manual world clock or repeated native driver.
             if (builds == 0) {
+                pendingObservation.waiting(ticks, builds);
+                if (ticks >= 2300) pendingObservation.finish(ticks, "before_original_bound_assertion", builds);
                 h.assertTrue(ticks < 2300, "Native landmark must eventually finish, rather than being deferred forever");
                 return;
             }
+            pendingObservation.finish(ticks, "before_original_completion_assertions", builds);
             h.assertTrue(builds == 1 && allReadyAtBuild && ticketAtBuild,
                     "Original native Farwatch builder runs exactly once with the whole held region FULL and its own ticket still present");
             h.assertTrue(get(raising) == null && get(raisingAt) == null && call(first, data) == null,
@@ -113,6 +118,7 @@ public final class NativeTransportLandmarkGameTests {
         void close() {
             if (closed) return; closed = true;
             if (!started) return;
+            if (pendingObservation != null) pendingObservation.finish(ticks, "before_original_cleanup", builds);
             NativeLandmarkBuildObservation.clear(this);
             if (get(raising) == kind && at.equals(get(raisingAt))) { set(raising, null); set(raisingAt, null); }
             call(release, null, level, at);

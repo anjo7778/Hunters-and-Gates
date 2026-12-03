@@ -113,7 +113,7 @@ final class WorkshopReservations {
     }
     /** Only a pre-transfer reservation may use this exact, no-refund release. */
     static boolean release(CommerceState state,UUID id){
-        var job=state.workshopJobs.get(id);if(job==null)return false;
+        var job=state.workshopJobs.get(id);if(job==null||state.workshopTransfers.containsKey(id))return false;
         for(var debit:job.debits())if(!unencumbered(state.lots.get(debit.lot()),job,debit,true))return false;
         for(var debit:job.debits()){
             var lot=state.lots.get(debit.lot());lot.status=LotStatus.STORED;lot.workshopFor=null;

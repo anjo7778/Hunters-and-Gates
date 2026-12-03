@@ -1,0 +1,68 @@
+{
+  "base_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "base_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "modified_paths": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java"
+  ],
+  "original_sha256": "486ec7fc3525068a9dcd7118fcc90a75bb18b1f55297ee01248857b206b75e38",
+  "diagnostic_sha256": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+  "patch_sha256": "518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b",
+  "patch_numstat": "128\t0\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+  "all_original_lines_preserved_verbatim_in_order": true,
+  "original_assertion_count": 49,
+  "diagnostic_assertion_count": 49,
+  "original_bounds": [
+    "    @GameTest(template=\"empty\",batch=\"huntersgates_native_timber\",timeoutTicks=1000)",
+    "                    if(++ticks[0]>=950)helper.fail(\"Native timber did not complete; elapsed=\"+elapsed[0]+\" original=\"+(actor[0]==null?\"uncreated\":actor[0].position())",
+    "                    if(replayTicks[0]<100)return;"
+  ],
+  "new_game_runs": 0,
+  "limits": "Failure-only observer. No eligibility/lease/arena/owner/world identity reevaluation; raw cache/field snapshot may leave those guards unresolved. No production modifications.",
+  "initial_compile": {
+    "exit_code": 1,
+    "cause": "Diagnostic-only PowerCatalog.Step package qualification typo; corrected from power to platform without changing any original source line",
+    "log": "/tmp/phase7-timber-post-control-compile-initial.log",
+    "sha256": "ac3c142295e9feae7935615e8e884d766713a82616ccacb206c85be28ff5ba78"
+  },
+  "final_compile": {
+    "exit_code": 0,
+    "duration_reported_seconds": 17,
+    "command": "env JAVA_HOME=/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2 GRADLE_USER_HOME=/workspace/scratch/848ad0b8d481/phase7-gradle-cache ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs='-Xmx512m -XX:ActiveProcessorCount=2' -I /tmp/phase7-validation-heap.gradle -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true compileGameTestJava",
+    "log": "/tmp/phase7-timber-post-control-compile.log",
+    "sha256": "80c90ba7de160ad2a0bc22382e3613b680bbc8493b563c6bb16dfa6e03e9e80c"
+  },
+  "getter_audits": {
+    "/tmp/phase7-timber-post-control-native-getters.javap": {
+      "sha256": "f1954b400e6978b070d796fd020f28ffd4531a94e5007385b77c3451df180a30",
+      "bytes": 407010
+    },
+    "/tmp/phase7-timber-post-control-minecraft-getters.javap": {
+      "sha256": "ec2b8ff0c6b42085ca79a9cdab28321a425935259e2968c4aa8e4748842beaf2",
+      "bytes": 609077
+    },
+    "/tmp/phase7-timber-post-control-entity-getters.javap": {
+      "sha256": "7ee69bd2500ebaf4e1f2d7c6851cb4150db1fdb2a32c5801a8e3b4f1fd0cc9b8",
+      "bytes": 970775
+    },
+    "/tmp/phase7-timber-post-control-saved-fields.javap": {
+      "sha256": "e7c424288bee43a24b419c0195fe15d90df9a960e74a9ed370e62fb28bd76677",
+      "bytes": 10300
+    },
+    "/tmp/phase7-timber-post-control-cached-fields.javap": {
+      "sha256": "ddab6091d78cf15147b30b8df99f87562cd5b89b580d10123a1536a92eb19ada",
+      "bytes": 7424
+    }
+  },
+  "failure_preservation": "Each original helper.assertTrue line is inside a catch of GameTestAssertException; observer errors are swallowed inside that catch, then the same captured exception is thrown before the original outer cleanup.",
+  "observational_limits": [
+    "No eligibility predicate rerun; individual raw guard fields only.",
+    "No native current-world UUID index or owner lookup; body/profile identities and existing profile map are recorded.",
+    "Raw power candidates are not interpreted as active suppression/phasing without lease evaluation.",
+    "Tournament cached bout/spectator/recovery flags are recorded; active arena and summoner-owner resolution remain unevaluated.",
+    "Goal scan32; contract scan64; power state scan4; tournament bout scan64; counts retained for truncation.",
+    "Services are read directly from existing fixture SavedData carrier. No initializing SocietyServices accessor."
+  ],
+  "frozen_commit": "ccaea2ab7bdb33264cefdb16c2471a7d3120c697",
+  "frozen_tree": "312deffa3d1f41b7531845b27c20d925f16434ee",
+  "before_run_receipt": "/tmp/phase7-timber-post-control-before-run.json"
+}

@@ -1,0 +1,44 @@
+{
+  "source_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "command": [
+    "python",
+    "-B",
+    "/workspace/scratch/848ad0b8d481/phase7/tools/compare_city_order_control.py",
+    "--forward",
+    "/tmp/phase7-canonical-47106925587-wood/city-disabled-order-control/artifact/city-order-control-forward/city-order-control-evidence/result.json",
+    "--reverse",
+    "/tmp/phase7-canonical-47106925587-wood/city-disabled-order-control/artifact/city-order-control-reverse/city-order-control-evidence/result.json",
+    "--expected-source",
+    "0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "--output",
+    "/tmp/phase7-canonical-47106925587-wood/city-disabled-order-control/independent-verifier.json"
+  ],
+  "exit_code": 0,
+  "script_sha256": "33ed65c506b9a7d2aeb6d238a89b79a4c39612f9c08ad538364c2d49c966ac40",
+  "matches_original_hosted_comparison": true,
+  "all_original_member_hashes_unchanged": true,
+  "comparison_scalar_fields": {
+    "all_block_counts_equal": false,
+    "all_block_hashes_equal": false,
+    "base_height_and_feature_inputs_equal": true,
+    "base_height_samples_equal": true,
+    "captures_validated": true,
+    "city_audit_acceptance": false,
+    "explicit_full_requests": 196,
+    "feature_pipeline_equal": true,
+    "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+    "matched_manifest_chunks": 98,
+    "normal_worlds_distinct": true,
+    "request_order_reversed": true,
+    "same_runtime": true,
+    "schema": 1,
+    "scope": "City-disabled normal-world control only; does not pass or replace the strict city-world audit.",
+    "seed": 3,
+    "source_identity": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "status": "diagnostic_completed"
+  },
+  "evidence_sources": {
+    "forward": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "reverse": "0af83d5b4d257212cba9ea43060d36f7b6908955"
+  }
+}

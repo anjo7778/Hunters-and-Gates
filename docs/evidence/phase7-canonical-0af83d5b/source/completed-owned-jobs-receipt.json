@@ -1,0 +1,104 @@
+{
+  "source_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "source_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "run_id": 47106925587,
+  "scope": "All seven delegated ordinary/native/order/control jobs completed. Six job successes and one native-modern failure; full run still awaits independently owned normal journeys at this receipt. Control success is diagnostic-only, not city acceptance.",
+  "ordinary": {
+    "python": 466,
+    "unit": 648,
+    "native": 657,
+    "absence": 399,
+    "failures": 0,
+    "errors": 0,
+    "skipped_testcases": 0
+  },
+  "modern_native": {
+    "cases": 746,
+    "passed": 745,
+    "failures": 1,
+    "errors": 0,
+    "skipped_testcases": 0,
+    "failed_case": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+    "absence": "not_run",
+    "isolation_profile": "not_run"
+  },
+  "completed_originals": [
+    {
+      "directory": "ordinary",
+      "job_id": 144255095781,
+      "job_conclusion": "success",
+      "artifact_id": 15721222544,
+      "original_zip_sha256": "c8f41defbd2ec0dfb9c91dbfcd8345ca3447a029f8b6f0aeed1b5caf7c9bf7ef",
+      "original_log_sha256": "10130012ca07a2f73eca8675f648890d942cad402b5e987072f18c2b610afa81",
+      "verification_receipt": "verified-xml-receipt.json",
+      "verification_receipt_sha256": "32f6bd3906948d28857b376d5fcf0228b936b58ea8064c8b6db2625c53dcb748",
+      "verification_status": "passed"
+    },
+    {
+      "directory": "native-modern",
+      "job_id": 144255096711,
+      "job_conclusion": "failure",
+      "artifact_id": 15720938159,
+      "original_zip_sha256": "cdfa5752076409b07503712d05f5b6fc0a56ccebba09318f71f13776800fd66f",
+      "original_log_sha256": "b0fe5283b6f5a715b83c097f241a2633b53f10903dae5538767434f3d3c5529c",
+      "verification_receipt": "verified-xml-receipt.json",
+      "verification_receipt_sha256": "b88712a2b52c15d7238f436ea93a51803786ece6a21526be70d234183a02ea1f",
+      "verification_status": "failed"
+    },
+    {
+      "directory": "city-order-3",
+      "job_id": 144255096839,
+      "job_conclusion": "success",
+      "artifact_id": 15720178255,
+      "original_zip_sha256": "77be301877d9ec783313bdece1295ff580c6fe4481e8ddd0028280bc3aa223fb",
+      "original_log_sha256": "23ddcb028150293630e9e00d1181915be5e70f7861afa3cb10c3b828aeef54d4",
+      "verification_receipt": "independent-verifier-receipt.json",
+      "verification_receipt_sha256": "6cb192c52376e7277597ab481208443ef21d5043d6d1056cd238ac1d72c95e3e",
+      "verification_status": "passed"
+    },
+    {
+      "directory": "city-order-23",
+      "job_id": 144255096826,
+      "job_conclusion": "success",
+      "artifact_id": 15720353007,
+      "original_zip_sha256": "ed275f02f377d1cda8a56f2610fb7497efc7333f98a51d26d54eac8c0520b6d8",
+      "original_log_sha256": "25bd23739625c0fc4b8eb1a5d16e80e2c4ea268ff39c8e2fed86282172781cab",
+      "verification_receipt": "independent-verifier-receipt.json",
+      "verification_receipt_sha256": "1688c090db79ed9a254643a1084598eb5c39cfa5c7e8307c1211b067514ad207",
+      "verification_status": "passed"
+    },
+    {
+      "directory": "city-disabled-order-control",
+      "job_id": 144255096293,
+      "job_conclusion": "success",
+      "artifact_id": 15720881977,
+      "original_zip_sha256": "934f825b71f0ad2f109eaac77ca1b0bdec1b371cb808104f1932a19782ec7efb",
+      "original_log_sha256": "17b89a544c43ac9a3ed554ca28b16490b24e1041133145a3cb23138b5973254b",
+      "verification_receipt": "independent-verifier-receipt.json",
+      "verification_receipt_sha256": "98abe1a0e45f2af2eba1c0571db17176c7eda3184dc40b77a7c8663e2a5c9592",
+      "verification_status": null
+    },
+    {
+      "directory": "modern-order-24",
+      "job_id": 144255096853,
+      "job_conclusion": "success",
+      "artifact_id": 15721715459,
+      "original_zip_sha256": "7d74e6ea38f93438d0d6e0af0e96239ec129398dbbcfea9eadb4783090a71591",
+      "original_log_sha256": "007c000bc4b156692bc54d4fd739e52eedb25664d9f8747d0a78707f7d70bcfe",
+      "verification_receipt": "independent-verifier-receipt.json",
+      "verification_receipt_sha256": "3e821580fd537b33165d1a36ff057533e1f54ce953ac73e1bd7e8acc879e3a8c",
+      "verification_status": "passed"
+    },
+    {
+      "directory": "modern-order-29",
+      "job_id": 144255097037,
+      "job_conclusion": "success",
+      "artifact_id": 15722188199,
+      "original_zip_sha256": "7303bb91efe35825a8e93cab91cad95199806d6d0a90653fb8b6dbd036608b3a",
+      "original_log_sha256": "2f2178e0dfb0eef4664cae0cb50166addb46096c4e42f4f7fec602dfc010b5ef",
+      "verification_receipt": "independent-verifier-receipt.json",
+      "verification_receipt_sha256": "909b17b5211882d78d03015f71a899024cb87ad9da3c1afaa26ba61e9b0c579f",
+      "verification_status": "passed"
+    }
+  ]
+}

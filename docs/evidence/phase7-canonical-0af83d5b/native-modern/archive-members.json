@@ -1,0 +1,22 @@
+[
+  {
+    "path": "full-coarse-survey-cost.json",
+    "bytes": 1069,
+    "sha256": "fcee51998d0a20651c1ebfd46f38c071e4d3ae425621ba509589578ff7ee7808"
+  },
+  {
+    "path": "full-native.xml",
+    "bytes": 86657,
+    "sha256": "0a4afc3d8a0efd132442503cf2f950add09c2ff834d3c452efb36812ea5d8cc8"
+  },
+  {
+    "path": "full-terrain-cost.json",
+    "bytes": 301,
+    "sha256": "943c4a50d31fb9e4af8dc51e2a7e2e2c5f037c17dff3692f185a66864b690a1e"
+  },
+  {
+    "path": "source.json",
+    "bytes": 167,
+    "sha256": "db574cbebcc6088b5d92dbe16585cf2cf09d24897fb17d9012c4397f291c8037"
+  }
+]

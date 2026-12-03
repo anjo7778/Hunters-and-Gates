@@ -1,0 +1,148 @@
+{
+  "recorded_at_utc": "2026-12-03T12:36:39.362692+00:00",
+  "local_commit": "0f3360a3d54d49fa1e5ccf0ad533d3b6c9c9bf0e",
+  "review_head": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "actual_ci_merge": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "isolated_base": "d710d60aee357b17151ca4156675044e19e5b91a",
+  "prior_review_head": "ebfe3a72c3ae1c6ea1d69ee0f4fc52e6b3f4e51d",
+  "prior_ci_merge": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "prior_run": "47101146169",
+  "prior_run_completed_before_source_move": true,
+  "prior_result": "9 of11 required validation jobs passed; normal startup and modern native fixture failed",
+  "current_powers_run": "47106925587",
+  "current_compatibility_run": "47106925571",
+  "current_result": "running; no acceptance claimed",
+  "tested_local_code_commit": "2caf12a744ab891aab7a2576066dbac01281c2d9",
+  "tested_local_code_tree": "341282e043c5b89c8b7d851ba66d012cd2a64a37",
+  "local_proof_native_cases": 746,
+  "local_proof_failure_error_skip": 0,
+  "local_proof_xml_sha256": "4913849559a04712d5d6f8b5633691fdcb6b4ca63e3adc16e44702c88ec5af58",
+  "only_differences_from_tested_tree": [
+    "docs/PHASE7_COMPLETION.md",
+    "docs/PHASE7_SMARTPHONE.md",
+    "docs/ROADMAP.md"
+  ],
+  "total_original_entries": 3182,
+  "total_final_entries": 3186,
+  "unchanged_original_entries": 3172,
+  "changed_or_added_paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadConstructionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a6c87ea33479af69413b81895e6becf0e9d4cbf",
+      "sha256": "db40a3c4f25f69c57655ff9a044eb4caf68d1e326bd959365294bcf38e497be8",
+      "bytes": 32832
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRoadHookTestControl.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44b3855ce72edc8649c8e3b1f425826a20790619",
+      "sha256": "eba73261caabf703813a9baa76d489cff54b9a1eb438df873ca0f82601630106",
+      "bytes": 2712
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "417f89a6e85294fb70707d659cfd0ecc2a8663ba",
+      "sha256": "a8ae8803217ece8b87b2494fb659a7495e9cbde8fa0bad54001dc00ea214b4e2",
+      "bytes": 116975
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyInstitutionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bacc9ed05e3b1f9ae85a6b818c595a9989ff0a6f",
+      "sha256": "d4e3086a98c9927f33d7eba3c7ff5e8075f2fae2f30e497a69b8b97fba5fb453",
+      "bytes": 8049
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNavigationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e23179169876d7380dfb417070bdf72c19f38c91",
+      "sha256": "fc192c6bbc924f67ca8639e79a18fb577ea2a66139d014f4f5ad9d2b379a7ae3",
+      "bytes": 16834
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "829106f59c0b30415352b987dd3d3d0a4e1b5971",
+      "sha256": "4000818d049515f5855567ea995a1e45c0171389917c9f461cc48b71bf045793",
+      "bytes": 23481
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportOwnershipGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d83c0feb5ce5c9c7aa8e6be69a28d761e6ff530",
+      "sha256": "ad6d3581e41205029f8132614a9326ea24222f93c125480ff1661bf553ec640d",
+      "bytes": 21329
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookCityTestMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f16bff41aaaff6d89f6bb2fe14939d9c148e5fe",
+      "sha256": "1332b3ead688f08b183de5bdd509de03ae77efa1ad8783de6346be9ad2f47e13",
+      "bytes": 1458
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookModernTestMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95e4af533783b94394842da567d5aed675178bdb",
+      "sha256": "9ff239bd93e272262af9616a68106ab502c1af14197233fb53cb73af73b11d4b",
+      "bytes": 1032
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookRoadTestMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d36ee58b7287e587537eb49786f60fcb5ef39f4",
+      "sha256": "c4d60bb0aae7b8a951a86e6122522df326fe517e3c7167fbc16b00202e515fbf",
+      "bytes": 1484
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a09b2c130e4a41095a209d333e4a627b91e39f2d",
+      "sha256": "bfe42c430927dc76a4dd85de5d5a3db70001fc788e82d79d55ff1c8f6c8a1ce2",
+      "bytes": 333
+    },
+    {
+      "path": "docs/PHASE7_COMPLETION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a89e86218c0df4a4b19b372d58542237362bde0e",
+      "sha256": "7cd2fa27aa1bb36e69bbe4b2a9005f4ef9ea788893e7e014cc58d8317f0f309c",
+      "bytes": 16754
+    },
+    {
+      "path": "docs/PHASE7_SMARTPHONE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c15f7831a91cce923c3325db52973b61f6c0c8d6",
+      "sha256": "582e6d96e38aebb4276c90dfe0eb21c45c4c6b66a809b17eede803a0ab53b23d",
+      "bytes": 116237
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6775bdf7e115e816bda1c02b5c84ad838b2dcad5",
+      "sha256": "60483a8111df594ec33a07d17c826d2403de4820985e9659df00e08cfe4ef982",
+      "bytes": 118350
+    }
+  ],
+  "deleted_paths": [],
+  "production_client_workflow_dependency_verifier_changes_since_prior": false,
+  "original_road_assertions_preserved": 29,
+  "original_migrated_fixture_assertions_preserved": 279,
+  "source_frozen_during_current_canonical_run": true
+}

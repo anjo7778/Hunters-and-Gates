@@ -1,0 +1,47 @@
+[
+  {
+    "path": "forward_creation.png",
+    "bytes": 27438,
+    "sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4"
+  },
+  {
+    "path": "forward_regional_1.png",
+    "bytes": 578827,
+    "sha256": "427509f031ac3d4012748578a28bafb152c5c82effe6225a954822c2d359e32e"
+  },
+  {
+    "path": "diagnostic-latest.log.txt",
+    "bytes": 262054,
+    "sha256": "c35a0444ec6530ce9ffb1b10680f47664ccf393fe6e230e887e8a400a4888173"
+  },
+  {
+    "path": "forward_regional_2.png",
+    "bytes": 596779,
+    "sha256": "3d82b8ba32a1f36915c97c74269ecae8bc7f50349d0e764342e9bcf892841cc6"
+  },
+  {
+    "path": "generation-diagnostics.json",
+    "bytes": 34712,
+    "sha256": "00a98b6980ddf7499b2617eeafcf871826612d6975d0993cc1c0f2e6506c5e3e"
+  },
+  {
+    "path": "result.json",
+    "bytes": 9941718,
+    "sha256": "1ef7eab6b13f3901641fc4a40c5a1272f4838826547cc74e8c8f596466d31394"
+  },
+  {
+    "path": "reverse_creation.png",
+    "bytes": 27458,
+    "sha256": "f5a431efae10ecc531b817336db1dd0a1a519326a7dea95183e46a153272b8a6"
+  },
+  {
+    "path": "reverse_regional_1.png",
+    "bytes": 572387,
+    "sha256": "e04bf3981ca60dfe89d1f144bd1ebddcb9ec20f742d02f2728ecf20bfeb96fd9"
+  },
+  {
+    "path": "reverse_regional_2.png",
+    "bytes": 597731,
+    "sha256": "f991b44d49f32a5944cde5cb8da7f0d89fc3bfb4c1d7d8ed9d0cb1c8bf67e8c3"
+  }
+]

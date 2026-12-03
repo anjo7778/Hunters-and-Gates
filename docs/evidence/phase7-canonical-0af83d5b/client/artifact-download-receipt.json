@@ -1,0 +1,1558 @@
+{
+  "artifact": {
+    "id": 15721421786,
+    "name": "huntersgates-rendered-client-0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "size_in_bytes": 62423420,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15721421786",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15721421786/zip",
+    "expired": false,
+    "created_at": "2026-12-03T12:44:24Z",
+    "expires_at": "2026-12-10T12:44:21Z",
+    "updated_at": "2026-12-03T12:44:24Z",
+    "digest": "sha256:51c6e6deaf72218ae3446867d1b28b989bab3ae946b27c2650eab471add7dcdf",
+    "workflow_run": {
+      "id": 47106925587,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "checkpoint/phase7-completion-20261203",
+      "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443"
+    }
+  },
+  "archive_sha256": "51c6e6deaf72218ae3446867d1b28b989bab3ae946b27c2650eab471add7dcdf",
+  "archive_bytes": 62423420,
+  "crc_valid": true,
+  "members": {
+    "arc_lightning.png": {
+      "bytes": 111992,
+      "sha256": "076e8b578a27a295465b07353f19d162539f153b4173d111072eece2ca9d2870"
+    },
+    "bone_barrage.png": {
+      "bytes": 174533,
+      "sha256": "aa06dc8ec11a2808009e66c138a857ded0bdecb39321973c5cafce7b63631bce"
+    },
+    "countries_cities.png": {
+      "bytes": 28748,
+      "sha256": "b4f5f5fcf266d1a3a843129bc62d41b7cf3e5b0d1b2bffa32e6d2fffbd1aa00f"
+    },
+    "countries_conflict.png": {
+      "bytes": 27796,
+      "sha256": "dde3c95272d0ba58e2a0f281e8c680f2f313f6f5208e36a1a45c2803b0275aca"
+    },
+    "countries_creation.png": {
+      "bytes": 26324,
+      "sha256": "86d966b3a60a6a8e37dc1e46dd92906cc711fd604833e74118f14e4806d5cdcd"
+    },
+    "countries_overview.png": {
+      "bytes": 28029,
+      "sha256": "7e878d041a2276ab915fc672550c3dc6827a4df718970ea1f6e716c775c84e2d"
+    },
+    "countries_overview_wide.png": {
+      "bytes": 40719,
+      "sha256": "82936948c755e556137fc27cd71b6517d9d47de5684ed6c91576b260bdefddc8"
+    },
+    "countries_policy.png": {
+      "bytes": 27436,
+      "sha256": "f83dfc31b58d590c11b3fdd9333a867c7c35b305f680fe6496d3abd0026cc082"
+    },
+    "countries_rankings.png": {
+      "bytes": 27112,
+      "sha256": "ad76edcb402ca6483e2ff81d28497f3251dbd1344577db2024f0f31e52868803"
+    },
+    "countries_registered_rankings.png": {
+      "bytes": 26277,
+      "sha256": "a1f34914d82f37e94c690ce7ebfc2764ec41a631fb4a36232a2bad155279ce01"
+    },
+    "countries_relations.png": {
+      "bytes": 27535,
+      "sha256": "34373f4f3c9ec50a9b8d133b44ec9bbf0de3c6c06c767d13acbf9aa5a4ae2bce"
+    },
+    "diagnostic-latest.log.txt": {
+      "bytes": 261214,
+      "sha256": "ed2394862e679d40a005df59f07b2faebd155615c8ba6a18f40a0b1c5db287cb"
+    },
+    "family_ability_theft_1.png": {
+      "bytes": 182402,
+      "sha256": "4705774c4219d78e24348f7c798a058377c47cdcba6dfb261e660e7cb1c34b5f"
+    },
+    "family_ability_theft_2.png": {
+      "bytes": 182639,
+      "sha256": "1e8c0aa668f14127447a2549393f9bba06c8042d3abdf791f2899102ebd06e14"
+    },
+    "family_ability_theft_authority.png": {
+      "bytes": 262068,
+      "sha256": "55968087ac66f9989b556e70951742e8cc0cde143babf80552b7c430ee34d83c"
+    },
+    "family_absorption_1.png": {
+      "bytes": 199703,
+      "sha256": "6b254f750720d832b07b9a903fb60d21175b8bbc9b16b56b62277c6d024f5b7e"
+    },
+    "family_absorption_authority.png": {
+      "bytes": 268723,
+      "sha256": "7408f3c1cb5956851ea49885116078ec1ed22fb19d8f50a7a3a853a113f19ce0"
+    },
+    "family_absorption_2.png": {
+      "bytes": 183987,
+      "sha256": "435def9e8d45a93e797081ef39e2a31d0d5259baab3f788f2546a49589e1834a"
+    },
+    "family_adaptation_1.png": {
+      "bytes": 198039,
+      "sha256": "b864a56c7711a8ac629d794c938574e00415cc0f6bd13e4d56183506764f60fd"
+    },
+    "family_adaptation_2.png": {
+      "bytes": 193808,
+      "sha256": "7704d6e3f15eca6346abc2cd2731bd8f5ab21bddcc675040a74876346fd64aac"
+    },
+    "family_adaptation_authority.png": {
+      "bytes": 271814,
+      "sha256": "a4d917e5715a6bef97fe56dc6d348a743151a33555338892801ed388220a3182"
+    },
+    "family_angel_1.png": {
+      "bytes": 186101,
+      "sha256": "71b06caf9ba90346f3f0ab47d6c5d90607931eab09a6bd787067bfaa4e05452b"
+    },
+    "family_angel_2.png": {
+      "bytes": 188489,
+      "sha256": "4938005309c7d60b5ac33f1caef3b9af56efe22f35b5f13f3b736780b28e442c"
+    },
+    "family_angel_authority.png": {
+      "bytes": 271242,
+      "sha256": "00d8e9dc2a0d04fb62fa138da5416086fd6213b38f23b49271ff823e97bf79ed"
+    },
+    "family_arsenal_guard.png": {
+      "bytes": 227542,
+      "sha256": "2221904baba34adaf41ec80f58d02fea8f0244de50fdcc354711c42bbd30cb8e"
+    },
+    "family_barriers_1.png": {
+      "bytes": 197036,
+      "sha256": "d68406fa03790d5374b1628fb9b360d9651badd2404d98b625e40df4d515a997"
+    },
+    "family_barriers_2.png": {
+      "bytes": 215461,
+      "sha256": "e80d9f6dd417047fc01b9ded3175d0b75b9500776d0b4ce333a14bda7728551c"
+    },
+    "family_barriers_authority.png": {
+      "bytes": 255965,
+      "sha256": "80e32cbac8c7fde872f8c9b6b25ffc029a8a9911546a2b15224ac9ab0d1c5a37"
+    },
+    "family_beast_summoning_1.png": {
+      "bytes": 205391,
+      "sha256": "68b0271e1be6969b145dba627b6fb2ae4912a27c5f738ef90d8081b3e5c8336d"
+    },
+    "family_beast_summoning_2.png": {
+      "bytes": 200833,
+      "sha256": "a6cf2dcddce453599bf1212c97f908f2831d0d773d7ee16220599f18454448d5"
+    },
+    "family_beast_summoning_authority.png": {
+      "bytes": 287280,
+      "sha256": "21e8861afa5a3452b00e7b9e0260a700c1fda7e2f701475e85730e56871093a9"
+    },
+    "family_beast_transformation_1.png": {
+      "bytes": 184350,
+      "sha256": "925462a134fa096e324a898344e3c4078d73745a009033e52ef71eb090b8dbe0"
+    },
+    "family_beast_transformation_2.png": {
+      "bytes": 188154,
+      "sha256": "25ab486aa3ff237e584dca72046fe84449b78997a190d34531ab17a4ac2bdff5"
+    },
+    "family_beast_transformation_authority.png": {
+      "bytes": 275322,
+      "sha256": "b74c2cbc778c52f36f0b17721b2434f1e4f7b3f8972d73e4d78c730545a66aab"
+    },
+    "family_bloodcraft_1.png": {
+      "bytes": 144809,
+      "sha256": "395a1aa41eb0a3010c2bcfd7c6765da83d91d28eb3df1c791fc323979ee79eaf"
+    },
+    "family_bloodcraft_2.png": {
+      "bytes": 186171,
+      "sha256": "58d253922132cffc6efd3e6113496d546eee4ba3a976ac1492bf170bb9b32347"
+    },
+    "family_bloodcraft_authority.png": {
+      "bytes": 239823,
+      "sha256": "3a81e24812224077931116f5a2d40776d7861fb8a4d7f22ef6bb0f89dc54896e"
+    },
+    "family_chakra_1.png": {
+      "bytes": 187733,
+      "sha256": "0cd2ea2fbfa81198512824aeed165d098b7ca80cd4a63da6624feffa60132426"
+    },
+    "family_chakra_2.png": {
+      "bytes": 143763,
+      "sha256": "52c40a805b474a0ae05cc86c23528485bd5ac5d77759c1b87bd491c1d7696a31"
+    },
+    "family_chakra_authority.png": {
+      "bytes": 270112,
+      "sha256": "d790ee9915372d4a739f6c0fb5735be594ac96884bd1c35818aead5dd5f8da18"
+    },
+    "family_copy_1.png": {
+      "bytes": 181676,
+      "sha256": "a57a1d12e39f9789c57a4cdc8e7a2addc6e61d1007330a47d7a10f92cf40e442"
+    },
+    "family_copy_2.png": {
+      "bytes": 182703,
+      "sha256": "8cc42bedfc89cc9b1d927643b12d16e168ec2bf6300c16571be1da9da638bc89"
+    },
+    "family_copy_authority.png": {
+      "bytes": 270300,
+      "sha256": "b8aadfe94db5b4dd8a80a04405e63289da6378173527f82512bfef5e6f8644da"
+    },
+    "family_creation_1.png": {
+      "bytes": 211604,
+      "sha256": "ff33543a40a7b6f71c5bee51b20f8ec62efc28cb893873fb3f136e0dd75a95f1"
+    },
+    "family_creation_2.png": {
+      "bytes": 213784,
+      "sha256": "3071e988ce6f9cea31d8c95a7f0b28b7f0a8d216022b3a5d7bcc8b79776835f6"
+    },
+    "family_creation_authority.png": {
+      "bytes": 280517,
+      "sha256": "ea1d6bce51c692f33e44a2d5f26bf160d0fa7c23e39f94d8e0b021824f7db974"
+    },
+    "family_crystal_1.png": {
+      "bytes": 140619,
+      "sha256": "c32ee0f38e397092e131277f3348f6ffc3685d14c1ef04a548ea94bc700186cb"
+    },
+    "family_crystal_2.png": {
+      "bytes": 199357,
+      "sha256": "5364609b32c91d470988b3b324abe944985dc65b83677fa8e4883dd8d1aeba4d"
+    },
+    "family_crystal_authority.png": {
+      "bytes": 235476,
+      "sha256": "b7f169e4de6ca0c2995d85ff6a0448910c2d2b2a42c969269a9516323e6b0542"
+    },
+    "family_cursed_energy_1.png": {
+      "bytes": 192566,
+      "sha256": "7d157c46f65922e5c6fe05d93c6da5e7b0b777b385a7f450ffe2d90515499c1f"
+    },
+    "family_cursed_energy_2.png": {
+      "bytes": 211779,
+      "sha256": "e72337d560e33d8883fdbdcd8b60e06cf2950523b392759efd96da0ddecaa942"
+    },
+    "family_cursed_energy_authority.png": {
+      "bytes": 292538,
+      "sha256": "154899838b6e0984907a810e073d9adb65ee039df4943dac26551c066d9b1dd9"
+    },
+    "family_darkness_1.png": {
+      "bytes": 183615,
+      "sha256": "b728073b68282d38206f2db88580670432a972d3fdef60ce43501df4eac5f5c1"
+    },
+    "family_darkness_2.png": {
+      "bytes": 234653,
+      "sha256": "1d6022f4031b2ea637da6f56f79826b869730a129956c8aeba02cefc59a493bf"
+    },
+    "family_darkness_authority.png": {
+      "bytes": 263172,
+      "sha256": "53efd5cde07b6508f9164705d84fb6ef44a125eca4f25ea3c471ee9b4c79c913"
+    },
+    "family_destruction_1.png": {
+      "bytes": 187234,
+      "sha256": "716b1e5f67ddf05c4827faf58e647324409e70bd5e6e8db640d2a9aee923996c"
+    },
+    "family_destruction_2.png": {
+      "bytes": 201910,
+      "sha256": "fc9bc8ba8c412f25849873501addf4790a1fc94ddb426626870a77e3087eaa1d"
+    },
+    "family_destruction_authority.png": {
+      "bytes": 269784,
+      "sha256": "c7d0a1719fe912c4b8015d08ab910f4f5ad0bf7df4f4cd434ca058b0dad279e7"
+    },
+    "family_devil_1.png": {
+      "bytes": 192312,
+      "sha256": "2dee0de9f657df248d9c55d920b9d3f1b6c986e97263cef4a592641661ea212d"
+    },
+    "family_devil_2.png": {
+      "bytes": 187902,
+      "sha256": "1d158e4b9aab180a6d2ec13d16a07f58a89c14efeb081a74726d4a191db916eb"
+    },
+    "family_devil_authority.png": {
+      "bytes": 270303,
+      "sha256": "9471ec9bb4d091f17a45fcf5983e13fe464785aa99d7a2ec156e65cca66b8379"
+    },
+    "family_dimensional_manipulation_1.png": {
+      "bytes": 191524,
+      "sha256": "8d04972a26fd973571362c915fd6fb15a0bc4e033f8aab01cedf40c89c97ab8a"
+    },
+    "family_dimensional_manipulation_2.png": {
+      "bytes": 188091,
+      "sha256": "53f03c70cfbf5ddf3f0407a1dca06656a83e4786c26a989bd4a00502193fc630"
+    },
+    "family_dimensional_manipulation_authority.png": {
+      "bytes": 277831,
+      "sha256": "ce071822d96cb28b29636ad5226fe11660c8e5ab47ef87b50b5e8d923f8ff8ca"
+    },
+    "family_divine_energy_1.png": {
+      "bytes": 187299,
+      "sha256": "4b09430a0428a072e9b4a50a2d723dbfee7488d24b2c7277ebdc277c8680b118"
+    },
+    "family_divine_energy_2.png": {
+      "bytes": 212638,
+      "sha256": "1537a045026ad94d64a340be515cbfc087dc648e6dc221cb5f633155bf3f46f2"
+    },
+    "family_divine_energy_authority.png": {
+      "bytes": 277792,
+      "sha256": "87d9d7a097c019d307a04b3974d17215947ccba4571213a3bcc9cebbf3c65f3b"
+    },
+    "family_dragon_1.png": {
+      "bytes": 188004,
+      "sha256": "0f06190b64da34350a5fd56211043151f29fac7b2dec0e3e620ca351c44a96cf"
+    },
+    "family_dragon_2.png": {
+      "bytes": 186227,
+      "sha256": "2e029121e422c9d18086f5f6b6a2efc5fdff01a5b06e892e8cef37e33beeb8d7"
+    },
+    "family_dragon_authority.png": {
+      "bytes": 277048,
+      "sha256": "61c7921a1b2cfb5ce0b22507840ea88c9a25c24469406a97ec50925ec5933970"
+    },
+    "family_earth_1.png": {
+      "bytes": 141208,
+      "sha256": "82907b71072a536c64757f64443ec54a607fc79965614cadcc6ec41f22df2378"
+    },
+    "family_earth_2.png": {
+      "bytes": 199829,
+      "sha256": "8895f7b19dbdea85d52121d82dba7e603968c55ea0e53a8cab4543f1beb29a9d"
+    },
+    "family_earth_authority.png": {
+      "bytes": 232689,
+      "sha256": "929026aaf065dbec25e68740247debd2d8bf168cb8938854e76f54f0a82506c1"
+    },
+    "family_elemental_body_1.png": {
+      "bytes": 203151,
+      "sha256": "119d76fd7f773a4161c1b2eea7cd4ac63e7974f4bced608e9268394b96f5de09"
+    },
+    "family_elemental_body_2.png": {
+      "bytes": 185919,
+      "sha256": "c3163394d12db4cb6309fdf85fa2d74c932a76eb58801fbe0d91077bdd4bb03c"
+    },
+    "family_elemental_body_authority.png": {
+      "bytes": 300557,
+      "sha256": "4c3dd5b42c2233d4d162efcdb5ffd13bcac9baa7e40a185624bf5506e95528d0"
+    },
+    "family_fire_1.png": {
+      "bytes": 146130,
+      "sha256": "9a279571a4379415d1f2aa8dcd764cd8612f6aa1eb8d46036d0e07ab89861fb0"
+    },
+    "family_fire_2.png": {
+      "bytes": 219543,
+      "sha256": "06ea2993d4f3c912cbf2faa60e79dfb40323c4f723c3c9c80b103d97f089a7de"
+    },
+    "family_fire_authority.png": {
+      "bytes": 232915,
+      "sha256": "6333660b414a76e66eb62df2a4008eeb1bbb291de9972276e939355655c715ff"
+    },
+    "family_gate_of_babylon_1.png": {
+      "bytes": 191609,
+      "sha256": "7acdaa86ee878714d266ec9169235c08f6296f6901d1b7a5cbc513c973313db4"
+    },
+    "family_gate_of_babylon_2.png": {
+      "bytes": 197816,
+      "sha256": "3f22817a0cf12f785d8be549d517e080495c92d9bfc0e1cb74fa5da9b29915c9"
+    },
+    "family_gate_of_babylon_authority.png": {
+      "bytes": 288088,
+      "sha256": "d32be10611a12125b1166f1bd27de962f803f581702ed70b6eeb9844801cb881"
+    },
+    "family_gravity_1.png": {
+      "bytes": 226220,
+      "sha256": "51859f33b54ae07de301a0b17fb8b2bf59f51a50fcfeecaf0bd811d87da86fb7"
+    },
+    "family_gravity_2.png": {
+      "bytes": 190366,
+      "sha256": "a88c884d5786c962c730215980543fd700fbb9471d357cc9b2464a948340e037"
+    },
+    "family_gravity_authority.png": {
+      "bytes": 298721,
+      "sha256": "81ce268adb7a2fb3ac788462aa6a02bad268359c70c1ab5b88b1d9b61c5f94c2"
+    },
+    "family_healing_1.png": {
+      "bytes": 188604,
+      "sha256": "584883623c5a39f39452a7e9972d41db6a788f5324bd7f7a0f20960cc42cd9b2"
+    },
+    "family_healing_2.png": {
+      "bytes": 211638,
+      "sha256": "8affc6fdf75b7a8ca9b2e94ad651f778f82922001690be4100fddeb294a56950"
+    },
+    "family_healing_authority.png": {
+      "bytes": 271650,
+      "sha256": "1abf2493ff1dad2134dfd5a131deddd1252d33ee4a180f72b38764e35ecb43a7"
+    },
+    "family_ice_1.png": {
+      "bytes": 140377,
+      "sha256": "60ecafa29e9c7d4813b2eb4d5c5a77a9b5a7358757fae5f03f6fc0b606059c0e"
+    },
+    "family_ice_2.png": {
+      "bytes": 204434,
+      "sha256": "faf2ee6f158c43ab9e00bb271beeabb2f651ed890d2485693593d4e5bf7209c8"
+    },
+    "family_ice_authority.png": {
+      "bytes": 234444,
+      "sha256": "d9a0798fc897f20b6d6d9e7fc52428bd2b0da1ec30703945486bb00b09168ddd"
+    },
+    "family_illusions_1.png": {
+      "bytes": 190903,
+      "sha256": "05fc90080c9d8e4944a2cbb2e1349a64c8add00442f2166a25a392824b17262d"
+    },
+    "family_illusions_2.png": {
+      "bytes": 183389,
+      "sha256": "809d793fcc3a7bf011bdd9f117273e9643e3ecb171f87308d03990413e2e658d"
+    },
+    "family_illusions_authority.png": {
+      "bytes": 264390,
+      "sha256": "b1cc611bd7808d45f4f828224c8cd51f55274587bea2f063f7eb192eddb4991f"
+    },
+    "family_intangibility_1.png": {
+      "bytes": 204853,
+      "sha256": "1d1e7d4693582a8c685028dcf702eba3e9a26dd929833c86d14905e5e7da1bb7"
+    },
+    "family_intangibility_authority.png": {
+      "bytes": 283834,
+      "sha256": "c445d769b6b43c470ee4b3d23521c672e61bdf815ab8c6e4abf432d2bc24876c"
+    },
+    "family_intangibility_2.png": {
+      "bytes": 248657,
+      "sha256": "cdd4a73350fdbe28189786517b5caadaa690f047f156783b7da468d8c86f4849"
+    },
+    "family_ki_1.png": {
+      "bytes": 147329,
+      "sha256": "0983819c3b166396e903ab9fece4f3ff783d11e10d034f974f532e4cfea16ac8"
+    },
+    "family_ki_2.png": {
+      "bytes": 189071,
+      "sha256": "6f3f444d0a23e935fafde5526d4e912918d68ea05ded305453fda5bbe12e2064"
+    },
+    "family_ki_authority.png": {
+      "bytes": 237724,
+      "sha256": "4bd5c91234b483c6225526ad772fa585ec5ccd92c1c766817fa5b98e08e62827"
+    },
+    "family_kinetic_brace.png": {
+      "bytes": 229099,
+      "sha256": "2499fa5127e24626c0f12150690d3f55da44bc5ca5e4c5b06895f2b522a91aeb"
+    },
+    "family_kinetic_authority.png": {
+      "bytes": 253988,
+      "sha256": "b3a48e76a700a1484750e219cec3b2d3b6dfa90ad3c30f77260948271d316835"
+    },
+    "family_lava_1.png": {
+      "bytes": 144533,
+      "sha256": "ba755b543fdc00524db951a35522ba418a90874dc6df65f0cf0f13f9598da919"
+    },
+    "family_lava_2.png": {
+      "bytes": 230332,
+      "sha256": "f15e936063c80890ecbcee405ca7da90bd412a503d64ad1001528e7a4a0a688c"
+    },
+    "family_lava_authority.png": {
+      "bytes": 238694,
+      "sha256": "b154e630aad8f36eb14f44581b498c55e46a742ca820020cae24bdd7ac914fc5"
+    },
+    "family_light_1.png": {
+      "bytes": 142094,
+      "sha256": "fa61ebd70d7cbdc59d4bbc8808b2331cc2f11c16b1ce0448d73b1afb1f1229b9"
+    },
+    "family_light_2.png": {
+      "bytes": 189532,
+      "sha256": "f6fd0b2f186c45ddad598b94d925938f6ae761c95a627fe66240d76ca7a82390"
+    },
+    "family_light_authority.png": {
+      "bytes": 231455,
+      "sha256": "65f970042dc9b193b704b9ff66acbb8969bd80b1f6afd95d27f36f96f903c6fe"
+    },
+    "family_lightning_authority.png": {
+      "bytes": 270607,
+      "sha256": "036a74231414987af811c42f2de44af78ba25ed02529d0d31837c7794ee9ffe4"
+    },
+    "family_limitless_1.png": {
+      "bytes": 189887,
+      "sha256": "13cae537e7a3dc5fab5098cd42f3a7d618789d75a9beb5719ebea347c9ae78fc"
+    },
+    "family_limitless_2.png": {
+      "bytes": 227643,
+      "sha256": "9386af67e8a0887840958105fbd63312f65bafb8a3c1519e57b9b547a87cac7d"
+    },
+    "family_limitless_authority.png": {
+      "bytes": 273952,
+      "sha256": "462fb4e520a7b3fbe23c894bb2e842511931fad3131be36c96cc6ddd053f61d4"
+    },
+    "family_magnetism_1.png": {
+      "bytes": 183682,
+      "sha256": "f001c408fe2731c8671514a6f9277eb1a1df05b261b4f1de7c2793b06f1bbab9"
+    },
+    "family_magnetism_2.png": {
+      "bytes": 141699,
+      "sha256": "0dd0e59364ca62c7fb78431155ff6658bea7300222f02a52de38128cfe33ce86"
+    },
+    "family_magnetism_authority.png": {
+      "bytes": 264822,
+      "sha256": "1caddac6a0681c07d59780ebfebb031925a767a20e68ebe245deb80b2c4a3d06"
+    },
+    "family_mind_manipulation_1.png": {
+      "bytes": 181891,
+      "sha256": "dc9760396e548b566235c6f7b20c5ca075ac1595fd455e190fc7b0fb0a432d49"
+    },
+    "family_mind_manipulation_2.png": {
+      "bytes": 183213,
+      "sha256": "c73e4b4b3f4bd72591b253027a39a45ab0a45b52d0566cdb6495dc771397631a"
+    },
+    "family_mind_manipulation_authority.png": {
+      "bytes": 284549,
+      "sha256": "7cf0f1ab86e6cff48248a5ed80c358e8b94ffb2bac7d44f9dee6e2b222554627"
+    },
+    "family_nature_1.png": {
+      "bytes": 141818,
+      "sha256": "26b03547ca2cd2c2970841102f6a9bb357078f29f748160892d307bfdccfaa45"
+    },
+    "family_nature_2.png": {
+      "bytes": 198747,
+      "sha256": "1c27fbf2448c058017135426d475fbe55b71149e77eb42b0a24fc3074cd9b692"
+    },
+    "family_nature_authority.png": {
+      "bytes": 244823,
+      "sha256": "914afc7bdc070cb8233c69c22e25661729a14aec599cf000440e9c2d1659f8e4"
+    },
+    "family_necromancy_1.png": {
+      "bytes": 212106,
+      "sha256": "1da1e3d485d48b3161372de6e5748abff25f840add9a7cadcd218bbdff8492b1"
+    },
+    "family_necromancy_2.png": {
+      "bytes": 184196,
+      "sha256": "2b7282323980cb98e9c196c85f9e12c593faa98ca629cc631f46f8d37dd293fb"
+    },
+    "family_necromancy_authority.png": {
+      "bytes": 278675,
+      "sha256": "4c3e07b22efd582230043d3151fb1de1f5bdc8965a9d20b6675cadc187d9a5de"
+    },
+    "family_nen_1.png": {
+      "bytes": 193235,
+      "sha256": "55b1fc3f51b94b4231bc3deb8dd757e07fb71b38d486911d913cafec6a578742"
+    },
+    "family_nen_2.png": {
+      "bytes": 187967,
+      "sha256": "ffb43b2556cf0a335b48626fa11a7877b43d0b39ad774b3f4375e3961c3c65a4"
+    },
+    "family_nen_authority.png": {
+      "bytes": 238928,
+      "sha256": "55ea4e6ad087e9791b056a05adca96ba63aef4c92d894b571ae9288fd6e5ce93"
+    },
+    "family_nullification_1.png": {
+      "bytes": 218136,
+      "sha256": "f1c07b5f7d364cf573507db3620085ec1b0db2a8417a7693e000bcc2a112886e"
+    },
+    "family_nullification_2.png": {
+      "bytes": 240102,
+      "sha256": "df1ecea71e768ac5ae33f2de911c091abc53703c470f0fbc1bf41e970f66bd9d"
+    },
+    "family_nullification_authority.png": {
+      "bytes": 259922,
+      "sha256": "3cd2430db7911da1eaa7d98f71463f440279a55586cddc1da41135ca9a66f04f"
+    },
+    "family_phoenix_1.png": {
+      "bytes": 191482,
+      "sha256": "7206b437e739af5881dfd6241a3d424b6faf82178aaac833d9d8d7e11b226350"
+    },
+    "family_phoenix_2.png": {
+      "bytes": 191796,
+      "sha256": "d7c7bd0a0290a039eab9a940738c745094448ed8318a4976fbb65752dc922d2f"
+    },
+    "family_phoenix_authority.png": {
+      "bytes": 275346,
+      "sha256": "3c0737a04d241320eb5348df119be9c3524b2982051db7499bf16ddc2feecb22"
+    },
+    "family_plasma_1.png": {
+      "bytes": 187621,
+      "sha256": "7089f484b54d44773e6ab57cb9af39dd853bab7a8c3819e23f31c2c7ad54901a"
+    },
+    "family_plasma_2.png": {
+      "bytes": 192683,
+      "sha256": "bdd1ae915344c8f424f8010c93f013ace20e5b39ac10ccccd9d55300371ebe2a"
+    },
+    "family_plasma_authority.png": {
+      "bytes": 268122,
+      "sha256": "102e61ac1461d016632cd55b888c8f9f807f956f74eab06dc4a7f40d13f45ed8"
+    },
+    "family_poison_1.png": {
+      "bytes": 144539,
+      "sha256": "5e6e60d86ffaa721098055be6ea29bfd159ef8f202aec5d91daf6b8c550f7508"
+    },
+    "family_poison_2.png": {
+      "bytes": 235957,
+      "sha256": "b8f3de19e0dfd11239f3625c9d9ed70296de95e59b021c13e617b20857b366de"
+    },
+    "family_poison_authority.png": {
+      "bytes": 233639,
+      "sha256": "d3dccba698bce01fa8eba8acb2af519882661cfd04e0714c25b9f2bf28e23e92"
+    },
+    "family_portals_1.png": {
+      "bytes": 185050,
+      "sha256": "1bba46e99b40594358b23234ef9daaad69169ced77205a092b80272ab715950d"
+    },
+    "family_portals_2.png": {
+      "bytes": 187315,
+      "sha256": "601f52a2811997bffc4f34c3bd9a52c8c7f013824b00968f86900ae616eee2be"
+    },
+    "family_portals_authority.png": {
+      "bytes": 266289,
+      "sha256": "7238b5bdb0f52602ba8e2f54f8859bfd25698c4f19b0df810e59c8eadf20938e"
+    },
+    "family_predator_1.png": {
+      "bytes": 183035,
+      "sha256": "32a4ba4e5ee19dfa1ff65f07111fadf83718a20d802fbd4e9870a801aea75651"
+    },
+    "family_predator_2.png": {
+      "bytes": 188123,
+      "sha256": "54c9957ddf8a9f843f36195f3d12185d45263fdb7085d42ef86165e566d2daad"
+    },
+    "family_predator_authority.png": {
+      "bytes": 271622,
+      "sha256": "dbf3c4f3390b57601a2100e3f185d5f6aef7b5fa6cbc1d6077fe17177adb91d9"
+    },
+    "family_probability_1.png": {
+      "bytes": 189256,
+      "sha256": "f20c5eb069fd873edce39d6d1ca08e4ee6f355fc349d51703362dbc49ab869e9"
+    },
+    "family_probability_2.png": {
+      "bytes": 204054,
+      "sha256": "58bd57fa6e3eb7ee61335ab9177355bebd80f7d229ee00b3f94516b1ae378608"
+    },
+    "family_probability_authority.png": {
+      "bytes": 271760,
+      "sha256": "315b29bd3bd5741f051cb48af3bebd51d0766554ac8b4559b54d36e432f15a49"
+    },
+    "family_puppet_master_1.png": {
+      "bytes": 199975,
+      "sha256": "9f70108a27b128c71f525cb660b4953db765ea77d791def570ee0d6fa295fa64"
+    },
+    "family_puppet_master_2.png": {
+      "bytes": 184106,
+      "sha256": "c1f7e5b70b332d5fdd30341158cec1b0974cd38d856f238217f75e551d50107d"
+    },
+    "family_puppet_master_authority.png": {
+      "bytes": 278134,
+      "sha256": "17ac629e8273d5789d2703d23863dd9697af304d70c3ef2fe5986522273c8621"
+    },
+    "family_purification_1.png": {
+      "bytes": 224407,
+      "sha256": "d49aff6a094c4788a064ffde57d2d11a0f5be89fb3d54cc97a05ba472304bf8f"
+    },
+    "family_purification_2.png": {
+      "bytes": 286507,
+      "sha256": "1652f7fb51208623a059d35fe7771e3f1fb2c9ba310450e3626073a2cbfe06ff"
+    },
+    "family_purification_authority.png": {
+      "bytes": 265305,
+      "sha256": "d8e6d1db5bf5dc319889a0556314c9f5331e2f702888deacc36b4763f354fef4"
+    },
+    "family_reality_1.png": {
+      "bytes": 209345,
+      "sha256": "e6bd108268641d562118e5e91638bfe8afe8a16d586a23392f5a51a60a4a596a"
+    },
+    "family_reality_2.png": {
+      "bytes": 196937,
+      "sha256": "b3fa18730200ba6f06b27a8e19253d44fd8e2f9df268d7f15080209962237195"
+    },
+    "family_reality_authority.png": {
+      "bytes": 296435,
+      "sha256": "773f10ab47fd5d0c8ed6db307492b8d52be4c037b40098815fd2359b0f255f89"
+    },
+    "family_reflection_1.png": {
+      "bytes": 196489,
+      "sha256": "67a7601853d6f68a3cd0fd1908b1347a017e39c9643e4aeea25ca91920e84523"
+    },
+    "family_reflection_2.png": {
+      "bytes": 186997,
+      "sha256": "866d0a05c4f939adafd77c70b4b20b95615c0430f83efdd599e8ffd3ca2cb8e5"
+    },
+    "family_reflection_authority.png": {
+      "bytes": 251320,
+      "sha256": "8d76b9e848fcb4477551c4adb60cf6231a7c52de2f09726fd13f4564016ed150"
+    },
+    "family_regeneration_1.png": {
+      "bytes": 213147,
+      "sha256": "3907fa70ccefcf2fcc020a64663cda7e51bbcd2f468f79b525f5ae65d928917d"
+    },
+    "family_regeneration_2.png": {
+      "bytes": 187880,
+      "sha256": "82000dba38f9297db42b43c7144556168de0da4550fe171584c0dc10157bb5e9"
+    },
+    "family_regeneration_authority.png": {
+      "bytes": 297634,
+      "sha256": "eb03de76af4336a5dfd90b32a1a4acabc70779c530c2c01a190581a104549d72"
+    },
+    "family_reinforcement_1.png": {
+      "bytes": 192391,
+      "sha256": "c50cc55e702053e212cab38aaf97439a8c30179739497ff4cffc94bd5f8702dd"
+    },
+    "family_reinforcement_2.png": {
+      "bytes": 200216,
+      "sha256": "de5084f80b4140bb9392ababa067c5eadfa0f813f7ac5cad854d7dacee755e70"
+    },
+    "family_reinforcement_authority.png": {
+      "bytes": 288885,
+      "sha256": "d877dd81efc681a15efb6668d3c5d5bd3190af14ae934f41fe289a64da29489a"
+    },
+    "family_saiyan_1.png": {
+      "bytes": 212266,
+      "sha256": "eab853390e3f5917d9897578b539f5a049f678e80c92d64e5104e180eaedbf6e"
+    },
+    "family_saiyan_2.png": {
+      "bytes": 196760,
+      "sha256": "f8931284e68c4a3b4ad8d4a661149ab9e168ac10960462bda65ff5288c3f1087"
+    },
+    "family_sans_authority.png": {
+      "bytes": 278763,
+      "sha256": "d0195d26b203671ed15f71cb66409a216bec4821cdbcf203ad03834e95760df0"
+    },
+    "family_sealing_1.png": {
+      "bytes": 181960,
+      "sha256": "add48806e9ea5387d19326d72f93d0c8bc2dfb03ee6677006f746d07e4f6b053"
+    },
+    "family_saiyan_authority.png": {
+      "bytes": 288097,
+      "sha256": "244bf3bbb50ca2419a62e60749c13fabc66d2aea8e6dd7f2cc71887c454c5db9"
+    },
+    "family_sealing_2.png": {
+      "bytes": 181813,
+      "sha256": "d101d866524f43a40493fb6a11cfd85eb724e58a39cdb0793b76f249f42502d9"
+    },
+    "family_sealing_authority.png": {
+      "bytes": 261881,
+      "sha256": "81442f6f9027a2506c70a851f4b3540d58afc6d4c2a78e7c471ac2fecd6dd437"
+    },
+    "family_shrine_1.png": {
+      "bytes": 186732,
+      "sha256": "d7cc62dec31d46b4720549487a052ba9e2ae1de9e5c361671726c720713ba85f"
+    },
+    "family_shrine_2.png": {
+      "bytes": 201608,
+      "sha256": "677d597e1f0133d04a3d6d157a566d2be474e9857e1900b18a05276797e1a35c"
+    },
+    "family_shrine_authority.png": {
+      "bytes": 268379,
+      "sha256": "ccd08438a3ea0aa5048019280eea22755d2e8a3713639e794ee2c31c0adc2afd"
+    },
+    "family_soul_manipulation_1.png": {
+      "bytes": 184995,
+      "sha256": "ccac0cefd827047ce04f66adb41bd47ce3c38437da77e938743212d7a4cd0a78"
+    },
+    "family_soul_manipulation_2.png": {
+      "bytes": 199720,
+      "sha256": "e82eba5b5af8df4999c07ae9824ff854039733049021534c81ac42e0b6f400be"
+    },
+    "family_soul_manipulation_authority.png": {
+      "bytes": 278991,
+      "sha256": "49df593b16ea5b188cb1bd8e026e4d7849bf87ad3cec2e8152d4ac7ab7b97466"
+    },
+    "family_spirit_arsenal_authority.png": {
+      "bytes": 261297,
+      "sha256": "e8d46faeda1d2191cd1cde30f0009ac7d7b897887dfaba2912702eb9344d61a9"
+    },
+    "family_spirit_contract_1.png": {
+      "bytes": 192928,
+      "sha256": "d7b18ba6f7471b90cfce3257787aefb8d74f1c522e18e69dc953af770d668389"
+    },
+    "family_spirit_contract_2.png": {
+      "bytes": 199039,
+      "sha256": "48f84b3dac96a7cfe24d3884deb08804919ce22c23fe4a4dbfcd94d84ef1ff02"
+    },
+    "family_spirit_contract_authority.png": {
+      "bytes": 280959,
+      "sha256": "0a40554df3806daff11c54f9a86cc82588fffb95523a3f09d704c7f559e2b9af"
+    },
+    "family_super_speed_1.png": {
+      "bytes": 194244,
+      "sha256": "1205a5c8ae5c3a9382565a7504741aa09e2cabe420085e272d8d4d7e0496046e"
+    },
+    "family_super_speed_2.png": {
+      "bytes": 195476,
+      "sha256": "82ef387cb11156f99f6e022d5d7b632efabb65da1bede44331077910de356752"
+    },
+    "family_super_speed_authority.png": {
+      "bytes": 288972,
+      "sha256": "a492c243089d551c3eec12a29285c6238485c657142fd8a1dff80db2651c6865"
+    },
+    "family_super_strength_1.png": {
+      "bytes": 187062,
+      "sha256": "1d4f287cce997963912e34469d9eabc610ec3738856e367de2afe0854983db3a"
+    },
+    "family_super_strength_2.png": {
+      "bytes": 203014,
+      "sha256": "96c892b219c57ec57d72542c136af3d4e46e388f3392e55952348fe21fadbd67"
+    },
+    "family_super_strength_authority.png": {
+      "bytes": 278182,
+      "sha256": "1b1eae63ed15c71b4155b64d45c23f547fb804cfdaff7ed276e0f51644b2c6ae"
+    },
+    "family_telekinesis_1.png": {
+      "bytes": 183070,
+      "sha256": "b692d3c2fd97103c4b6fd5811b9b6894b479a651c763b98f3030776a4a8ae9b2"
+    },
+    "family_telekinesis_2.png": {
+      "bytes": 184684,
+      "sha256": "e6c3304301460ebe432b58f62dc192b45906fe84459ea0e197c6be5b9aa34296"
+    },
+    "family_telekinesis_authority.png": {
+      "bytes": 262618,
+      "sha256": "2b9858bfb992c7a41cc8ea39310b66e5c9f1b83a5a3f6fb27c7c56382489fef1"
+    },
+    "family_telepathy_1.png": {
+      "bytes": 196470,
+      "sha256": "53ade82e60ac434d249f33a8af7919f3796ee2c6c384b93c501e77a1eb25577f"
+    },
+    "family_telepathy_authority.png": {
+      "bytes": 271470,
+      "sha256": "07674b960ba34563eb5d5640d898dc7d5415035ba2db0765f489e48d022b39e0"
+    },
+    "family_telepathy_2.png": {
+      "bytes": 181493,
+      "sha256": "334d82297cdfc7215465684bf6db6f626adbded72abc78e3062e1cf20253fe13"
+    },
+    "family_teleportation_1.png": {
+      "bytes": 218589,
+      "sha256": "a87536fabc80a9b0b2d91b605283e9df1ca02d70a6a80716a381e599063dead7"
+    },
+    "family_teleportation_2.png": {
+      "bytes": 192505,
+      "sha256": "9e44d4235430162dc4984d5ff3a36f8bcb1f49b9cfa44e144ce166812394b670"
+    },
+    "family_teleportation_authority.png": {
+      "bytes": 296983,
+      "sha256": "9176162e4e80695a08751f6f654cd14a24b4ffa630588eaade833e2d45af9b90"
+    },
+    "family_ten_shadows_1.png": {
+      "bytes": 207592,
+      "sha256": "bb78b561002bbe8baa273d2e04f78959e7c2d40130afa292ed1a796dea996927"
+    },
+    "family_ten_shadows_2.png": {
+      "bytes": 209944,
+      "sha256": "32fb44a8ed1f175d02311b9a8e53eec28c283adc47b9119727fe2310573bc787"
+    },
+    "family_time_1.png": {
+      "bytes": 255288,
+      "sha256": "a1d442c97a50896525f2ac4ac5f2eeb0ce105b84d6b1b2567c1f4bd7047accc8"
+    },
+    "family_time_2.png": {
+      "bytes": 209262,
+      "sha256": "35743a8bed4efb812929336b61e69d30af2828fee987cfbccc687e99a944ff9b"
+    },
+    "family_ten_shadows_authority.png": {
+      "bytes": 293387,
+      "sha256": "db7cdb45bd630d5595850abdb9344a4d619b62685629901743959ac085802582"
+    },
+    "family_time_authority.png": {
+      "bytes": 328685,
+      "sha256": "99961267afbf102f66e1c0799feab28ee4930b8a53b31661293bdd21919e66bf"
+    },
+    "family_titan_1.png": {
+      "bytes": 214182,
+      "sha256": "a7fa9995583d09ecaf1e159db0d1b66bcca2937ab66b2144bf76d5718f2a0726"
+    },
+    "family_titan_2.png": {
+      "bytes": 188042,
+      "sha256": "17ca14b26bc071815f44d2288710eed834867d8dafb439e3c82f452dc5b56f06"
+    },
+    "family_titan_authority.png": {
+      "bytes": 282121,
+      "sha256": "593c2c1bff4c1e37450b1c5b42a301470348ecd44fe104d03b3bce4eeb1e3c2a"
+    },
+    "family_ultra_instinct_1.png": {
+      "bytes": 186106,
+      "sha256": "097ef7e4fd9ea1c8c7400cf042b2a5fcbb82c19d1c9d09cd897ee8e837c6797a"
+    },
+    "family_ultra_instinct_2.png": {
+      "bytes": 204650,
+      "sha256": "cce1d71d8a08b1e80db049e7d037b52d388f81650f07996a647befb0536e8e4a"
+    },
+    "family_ultra_instinct_authority.png": {
+      "bytes": 280805,
+      "sha256": "35883c9c1a04e4c8e497ac3b3b086bd99f47b43e0b17e22ccc18c75632c1504d"
+    },
+    "family_vector_manipulation_1.png": {
+      "bytes": 185838,
+      "sha256": "78e9c33beb47ad8d797965853d56c7e883e7b1e1fd12eebdea2279cd0ec760ef"
+    },
+    "family_vector_manipulation_2.png": {
+      "bytes": 185204,
+      "sha256": "7e3bcc94afd69b93c1947aadda37dd305d6aad9f8d58f6d41a2c98b493b0b6c0"
+    },
+    "family_vector_manipulation_authority.png": {
+      "bytes": 277573,
+      "sha256": "9ed5dd1730d41af166dc3558a4642eb4bd230d097171952cb37e42eea37acd18"
+    },
+    "family_water_1.png": {
+      "bytes": 183588,
+      "sha256": "0ed82a28be08c5b702d2eeb9aa6662b29b35038eddad49b2716e742f748acd73"
+    },
+    "family_water_2.png": {
+      "bytes": 188641,
+      "sha256": "b2daab8816f5938d2074914702a28b2fc87da7c48c58b1b381fd1d53268e847d"
+    },
+    "family_water_authority.png": {
+      "bytes": 274412,
+      "sha256": "5cadeac45f77492e95f7bae4ef0ebd9dbaf390dfd3a26b8e0074669d23d3b59d"
+    },
+    "family_weapon_morphing_1.png": {
+      "bytes": 191553,
+      "sha256": "928202c88e8ba2c0a4a18386f0b2ad5462385e7f2dd9401c3114ff7c0790f5ae"
+    },
+    "family_weapon_morphing_2.png": {
+      "bytes": 185285,
+      "sha256": "ba29cb88cedf7859980ccdb010f3b5fe516b708f4c3f8af9cab5b05d203a886b"
+    },
+    "family_weapon_morphing_authority.png": {
+      "bytes": 278001,
+      "sha256": "429b20970507b5e538917dc07199db7b48ca0ddf6148f3fc3a340bd731b14806"
+    },
+    "family_weapon_projection_1.png": {
+      "bytes": 181887,
+      "sha256": "7313109a0836e404fa1bc88b099efbd3e50db11477bb9fb3d871d2d954687f2b"
+    },
+    "family_weapon_projection_2.png": {
+      "bytes": 196304,
+      "sha256": "4617b513c57cf77f1a83c23e3b3d36a0202aab2f080c64975002c7f929e8b055"
+    },
+    "family_weapon_projection_authority.png": {
+      "bytes": 271469,
+      "sha256": "fc8f801a23eab5404346c5ff72c752b774ab0eac5f0d8cde3bbfca2980c7a5f5"
+    },
+    "family_weather_1.png": {
+      "bytes": 232387,
+      "sha256": "7de556e77c2e9f36a23a48f3c11aac6aa1e045fe8013c043364f2b520cebc74f"
+    },
+    "family_weather_2.png": {
+      "bytes": 190139,
+      "sha256": "d395f4154691e8dd64e2cbf0b2b57acadfdcae2a47d09572f557a690e60d059d"
+    },
+    "family_weather_authority.png": {
+      "bytes": 310651,
+      "sha256": "db3cb184b896744f232579c7642245149daaa38caa43ad5a42c49d7f99de1aab"
+    },
+    "family_wind_1.png": {
+      "bytes": 141353,
+      "sha256": "1e63211a78edd5a87f3d54c546bd49e3ef06b21551e3f98738f309221d7e8d5d"
+    },
+    "family_wind_2.png": {
+      "bytes": 196271,
+      "sha256": "fb9500a3d3893c3006df2e455b0acf4e955632984919755a5604504aab8abda7"
+    },
+    "family_wind_authority.png": {
+      "bytes": 230737,
+      "sha256": "641ed1a23e67fff6138a010e44bca4241abba77fb63fd8246c46f020d2523873"
+    },
+    "firing_angel_2.png": {
+      "bytes": 194014,
+      "sha256": "f99d7d085f3c1c2d4748e4ad3c1e89df93e9e03baca8df8bd993fe5c2281c86f"
+    },
+    "firing_destruction_1.png": {
+      "bytes": 187643,
+      "sha256": "f7fb34c4b477a7ade932368fc868c003457d610a650373fcf1209ec5e50a1122"
+    },
+    "firing_dimensional_manipulation_1.png": {
+      "bytes": 195834,
+      "sha256": "0ba49618a39f3553fbcb8ee4d3fbceb162edb30c05d6c862772fcfdda62f784f"
+    },
+    "firing_destruction_authority.png": {
+      "bytes": 270500,
+      "sha256": "e2a6d6125dda3e62b7a72e3f230cea7669646035d38718e62aceccab4c0a4049"
+    },
+    "firing_dimensional_manipulation_authority.png": {
+      "bytes": 280935,
+      "sha256": "2aeb5279b948b72d846f4a7dabe31635f1be8fcdec26cab56d12d5dbc76a5fc7"
+    },
+    "firing_divine_energy_1.png": {
+      "bytes": 188179,
+      "sha256": "8f90002f685e1c2f75da4a0f1c22f2d67f6e60e959dd01c2c9323782c10a1b63"
+    },
+    "firing_dragon_2.png": {
+      "bytes": 191815,
+      "sha256": "6170001a448fae7c77bff3996d5b674044b338ba437f88e6d64c0299cac28b39"
+    },
+    "firing_divine_energy_authority.png": {
+      "bytes": 275838,
+      "sha256": "281b31a3788c0558f008758e6aa3bd4e2283744843002af341a246f75a740ec0"
+    },
+    "firing_ki_2.png": {
+      "bytes": 195788,
+      "sha256": "d7ab2735dc446d2b15c8a4876de8ca0917c15158199be8fee04ce947f6ead37f"
+    },
+    "firing_limitless_2.png": {
+      "bytes": 267200,
+      "sha256": "548c3d14fcc2b88ade480335c7089a25ea6faab147b47ce0e48e1cd44a913178"
+    },
+    "firing_plasma_1.png": {
+      "bytes": 191176,
+      "sha256": "ad74746c8196d46407f205cd7ea1667e0c5dacb410d7b6a978a502ebe079a32f"
+    },
+    "firing_plasma_authority.png": {
+      "bytes": 270017,
+      "sha256": "144546e6c4504bd8adf8115caab1e2aa88deb658ee5e87d83df08a345e143d18"
+    },
+    "firing_portals_2.png": {
+      "bytes": 197314,
+      "sha256": "bb160a97c5af73c092e1f3efe6d57335f4800b49f60e0218c8a8d2f77bcfec07"
+    },
+    "firing_shrine_1.png": {
+      "bytes": 193743,
+      "sha256": "9b207b3a53e5b0ba48f55aa67f89ba1c4ed49127a9e92280ed69dec483466ed7"
+    },
+    "firing_shrine_authority.png": {
+      "bytes": 272319,
+      "sha256": "3f64162c6a2e58502853b347f922a3bf0d1463053f8c008072dcb904b3601034"
+    },
+    "firing_weapon_morphing_2.png": {
+      "bytes": 189955,
+      "sha256": "c70e83c3f56f0285863583d8820014eeb25e0eec612fea67620e90e775c17cb0"
+    },
+    "gaster_aim_0.png": {
+      "bytes": 187483,
+      "sha256": "4d44d76942d78f69f5eecdf7a1ac01eedf0e18e12677550065eb0c100d253ac3"
+    },
+    "gaster_aim_1.png": {
+      "bytes": 192351,
+      "sha256": "add6e3389e1c957af70e8f5b0b9e1f571f7c4983a338baef4b18f3b525a3a5e3"
+    },
+    "gaster_aim_3.png": {
+      "bytes": 182879,
+      "sha256": "5ca9eb6408d1a00e2a81d50aa83c184fd00388e4450af359ebcbfbcb79bed205"
+    },
+    "gaster_aim_2.png": {
+      "bytes": 179686,
+      "sha256": "156c7231bdbc3ae0df9d7175010f501c1e5dd594db4b2097cfd55961848df290"
+    },
+    "gaster_aim_4.png": {
+      "bytes": 77008,
+      "sha256": "b7d94ec965993d4d60890cc38bc13960722c82577d3d4647e28bab633a958147"
+    },
+    "gaster_aim_5.png": {
+      "bytes": 232463,
+      "sha256": "f3cac3d0d183a8a4f5cefd3b7a6087d4716e2a2424535ffc88dccf7030f8a423"
+    },
+    "gaster_beam.png": {
+      "bytes": 181557,
+      "sha256": "d0a6db44a151cd34f43ee0112be649a16b350f76910f88495169068fb94934f4"
+    },
+    "gaster_blaster.png": {
+      "bytes": 182510,
+      "sha256": "efe6fa48b3bb125beae6bc2384273b02867fb87f688b8ef636b83999c861da60"
+    },
+    "gate_access_status.png": {
+      "bytes": 171971,
+      "sha256": "0a2f484a1cbff2428d538c169a1001743e1734fdb30ccc7f3aca0578e05eb626"
+    },
+    "hunter_tablet_home.png": {
+      "bytes": 25395,
+      "sha256": "bf794e626216c7380b996229eccd33fc9fa5cfab509523411ac67e8f83e5e376"
+    },
+    "hunter_tablet_home_wide.png": {
+      "bytes": 52666,
+      "sha256": "8dd696a1f318a037ab707bc532ab12b39c4df3e2b921de7e1f671c24dd2e4a86"
+    },
+    "kinetic_release.png": {
+      "bytes": 113760,
+      "sha256": "ce37044681f1bd205f72873a5ed26f7da96295b0b1694569b9661a2b259a8231"
+    },
+    "lightning_mantle.png": {
+      "bytes": 96420,
+      "sha256": "fcfb482539eadd9c2abb9bce47854e999d4940dc6bcbba9114dd812b3ecb291c"
+    },
+    "monster_beast.png": {
+      "bytes": 127669,
+      "sha256": "0e38182cafa9d1e10b014f3af7f140062a5ea13d604971b931feff791faba2ce"
+    },
+    "monster_demon.png": {
+      "bytes": 123969,
+      "sha256": "ca946dc532f4a59ff3bc56b5c6f1da5e4c88ecc1f8e8e4734388580efee6cbf1"
+    },
+    "monster_dragon.png": {
+      "bytes": 123290,
+      "sha256": "2167d661defc5932f745cfa2e517665b3720cff2e93c5f0e37662222a8db1496"
+    },
+    "monster_exceptional.png": {
+      "bytes": 126917,
+      "sha256": "d3f618a3e876a3e61da3da21ed1d2b45bbca038205e69e2c022b2540b5cdf6c0"
+    },
+    "monster_fungal.png": {
+      "bytes": 127009,
+      "sha256": "9ac51b7281d212aeccdf45b9ad7fee8d548abc07e354be0e5d0877f060992766"
+    },
+    "monster_goblin.png": {
+      "bytes": 128135,
+      "sha256": "3fc893f684aba45e7e46e0a1bc64c56979ab90ca860235c15ef5fcb88d1d3fca"
+    },
+    "monster_insectoid.png": {
+      "bytes": 126246,
+      "sha256": "5c5a878a4b0f64588b28a9941fe12ae0696c68709c1463d19104ff9818a313f9"
+    },
+    "monster_orc.png": {
+      "bytes": 120474,
+      "sha256": "2672ffebc4b52cb9dcac3308b7993f8a0a12d39d10177936a841665602410ab2"
+    },
+    "monster_undead.png": {
+      "bytes": 128042,
+      "sha256": "4ed92d5cf8fe4285567b921621c3b88e53324654171e6a90154bc6c8753637cf"
+    },
+    "native_registered_nameplates.png": {
+      "bytes": 105053,
+      "sha256": "e13b809c8e64d61fca093bb3541a67c1a54c6f3322da8e41d93dd8d067f50966"
+    },
+    "native_registered_roster.png": {
+      "bytes": 33901,
+      "sha256": "39c7a9b59d2de89b26b35cf60b39c92112bcc06a688bc60a8805df61244ca46b"
+    },
+    "native_registered_roster_full_size.png": {
+      "bytes": 54835,
+      "sha256": "c721f6f7245b8deb3775f945c781a483d8da2aab59c017093fabe4712037040d"
+    },
+    "native_registered_roster_original_default.png": {
+      "bytes": 55209,
+      "sha256": "667d3dee88a181e0481b98da9de479b8482d6c3302d8ef6557ce3ec09de99585"
+    },
+    "native_registered_roster_wide.png": {
+      "bytes": 32554,
+      "sha256": "ff601eedeff156c89ac41aa96d9985c87b7647e88931073a33dfd52a772a73f4"
+    },
+    "native_tab_emergency.png": {
+      "bytes": 37544,
+      "sha256": "b963324b297243a124f8b9cdb9537ce00ee1421a39a8d4b8080b50c54f5cbacd"
+    },
+    "native_tab_home.png": {
+      "bytes": 33134,
+      "sha256": "867ddd496844fe2ff0ba00b2a3d580e5c7632de1dcab525181089ed16f7abc79"
+    },
+    "native_tab_market.png": {
+      "bytes": 37263,
+      "sha256": "3c18ec869015b39e52541ebc74c8d372bb1b29328857610c40eefbcad01ad90e"
+    },
+    "native_tab_operations.png": {
+      "bytes": 32687,
+      "sha256": "562e26996d6bbcccb3bffe428f8b1a1346b6cfc8ddfc4cb81046bc619043a8a1"
+    },
+    "native_tab_rankings.png": {
+      "bytes": 38402,
+      "sha256": "e3299444e6eb0c4c2a4d0ffe629e5ba998c104d6743f8a8c86230ed94afd1916"
+    },
+    "npc_gaster_blaster.png": {
+      "bytes": 201326,
+      "sha256": "e20f0099e86e1f1932231f18163335e48aaa84de783ca6c5f123f41f11ea6cbf"
+    },
+    "npc_squad_beam.png": {
+      "bytes": 205280,
+      "sha256": "29346b30c7f70b42b3726df7d96e79df003ad6686385b55e249a657bc16ffed3"
+    },
+    "npc_kinetic_release.png": {
+      "bytes": 193300,
+      "sha256": "bf7e93b64e840224cebc098cf9b217e1154270b2f946d1c84b851edd12d70ec5"
+    },
+    "npc_squad_defeat.png": {
+      "bytes": 111467,
+      "sha256": "01c22c7f89ae57574e67136164d6e6d845f1005048d6d91146964bd33745207c"
+    },
+    "npc_squad_heal.png": {
+      "bytes": 114692,
+      "sha256": "9f0bb2047ff84e425067d53c999a94aa711f693c9b7a6a0447e28f7d8a060a1b"
+    },
+    "npc_squad_loot.png": {
+      "bytes": 109715,
+      "sha256": "53e71ba8faf1ee9cf6005f8010ce2d7097e3d3f98b31375402b6697e297d4034"
+    },
+    "phase2_1024_slim_third.png": {
+      "bytes": 167132,
+      "sha256": "b24bdc4a0b6497c8f759637efed4b2de9d753ba32962c6f3f911c2e3a8d71ac5"
+    },
+    "phase2_1024_slim_first.png": {
+      "bytes": 134924,
+      "sha256": "bbfbc810988671d9a1c182a02e2e0ceb6c42882718a8d6aace40ac77a3dac95e"
+    },
+    "phase2_64_classic.png": {
+      "bytes": 165928,
+      "sha256": "be5b9a97fa256984b7f563cc8f239e21678659ca4e51b9a3839679f8763971e7"
+    },
+    "phase2_8192_slim_third.png": {
+      "bytes": 158801,
+      "sha256": "85ab473b1278bf2c45cb711f1576b2e1147ac4cb3d71f7bcc912808f55f4bc8a"
+    },
+    "phase2_agony.png": {
+      "bytes": 116390,
+      "sha256": "6089905c6a3a515b10b7e3ef3d8a83c07611db2ee382bb58370346c5085c29eb"
+    },
+    "phase2_agony_innate.png": {
+      "bytes": 115591,
+      "sha256": "404a965c59799675360871d8987114ba765d9e294939a91dbf1dea11f252512f"
+    },
+    "phase2_agony_chain.png": {
+      "bytes": 119493,
+      "sha256": "782b55df01cc1da772845689d3fde13d16447b092af3a09239a35080ab921902"
+    },
+    "phase2_appearance_panel.png": {
+      "bytes": 222695,
+      "sha256": "49f9cfc55ed9e28c48610619a11781d74b2b3e7f357b87a5e88aa1b24675da31"
+    },
+    "phase2_camera_first.png": {
+      "bytes": 121311,
+      "sha256": "69f68b39868d2a91c24f7410e1f47be835d0b8f78322ba236b2165959c7a313b"
+    },
+    "phase2_camera_wall.png": {
+      "bytes": 106543,
+      "sha256": "89f5cf61c252bcad21276d09a807280a4288b8628e0f3987bb355a8d9858c16c"
+    },
+    "phase2_camera_open.png": {
+      "bytes": 117331,
+      "sha256": "8f31ce8f7d16d9809b297247ba0424154478b2a8dfe4b056e30be3c9449a8438"
+    },
+    "phase2_controls_compact.png": {
+      "bytes": 214977,
+      "sha256": "dbff91d2190147670eb84f6d3a6c55074df664f2a9727df0e0f1890deffbf5bc"
+    },
+    "phase2_controls_compact_page2.png": {
+      "bytes": 214433,
+      "sha256": "27bfa0145f82ac26376dea9e5779aa8852ab725f41bda952fe9b86d21c40c896"
+    },
+    "phase2_controls_wide.png": {
+      "bytes": 236135,
+      "sha256": "e91c164d5c736c78c2b6264399413db53f78b8bfaa55b0778d3686641e0d5fcb"
+    },
+    "phase2_fixture_1024.png": {
+      "bytes": 41926,
+      "sha256": "744db6195a8cfc2af1f9e8b78a3de72f498ecc7ee618834cc692b525a725f03b"
+    },
+    "phase2_fixture_64.png": {
+      "bytes": 325,
+      "sha256": "a4152a297490e3d589e82bb6c3d3083e45a8eb07841cedb5d99ed840c81adf6e"
+    },
+    "phase2_fixture_8192.png": {
+      "bytes": 2619578,
+      "sha256": "28d98511c59637e81d13d2726e739b01170872d9986bc61f26ed90e4a96ba1f3"
+    },
+    "phase2_hands_interrupt.png": {
+      "bytes": 107948,
+      "sha256": "39faf41eaf41504dec2fb65ca973e6b61a1c37d1e2edd9174d4ea92ff688b5c7"
+    },
+    "phase2_flat_front.png": {
+      "bytes": 103441,
+      "sha256": "4e787dc79710a97dc2c3cc25e419a1149d6c92f2f6dc0415666831e1315bc771"
+    },
+    "phase2_hands_offhand.png": {
+      "bytes": 92776,
+      "sha256": "60a341cb18e4b72723a1219e72946d5c790ab77bff3879599d7b61bbce58a025"
+    },
+    "phase2_hands_recovery.png": {
+      "bytes": 103376,
+      "sha256": "e09178ce6f6318dce1b82a3a0c461bc101507bab492047935a23e900e9dc0b54"
+    },
+    "phase2_invalid_fixture.png": {
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"
+    },
+    "phase2_live_guard.png": {
+      "bytes": 112921,
+      "sha256": "e6aa548e33ced7bb79011aee8d03aabefb0ba4d1ea377bc36d39615152c7d119"
+    },
+    "phase2_live_dodge.png": {
+      "bytes": 114144,
+      "sha256": "4424b63fef8e70407fba81377d33a442dc4e4d5a11c5c49fc886766b0c563088"
+    },
+    "phase2_live_parry.png": {
+      "bytes": 99254,
+      "sha256": "bd27b464b69abcc45097a1b0e09c91e62439972f214bad48b28c7659b56ab84a"
+    },
+    "phase2_live_rear.png": {
+      "bytes": 124057,
+      "sha256": "0f0798a4251969f265cb18e2128f6c9c01c45eeaa09a2c0bc43efc8661d8828c"
+    },
+    "phase2_moonless.png": {
+      "bytes": 111762,
+      "sha256": "e12b5415902a2b085474cd0f76daff5b5ef97d46ebbbcf1842038915a9d29a92"
+    },
+    "phase2_moonless_chain.png": {
+      "bytes": 118986,
+      "sha256": "d21ec7268fb27db48da657571b5347badc3d804e0068da04cfe5ff64e761e2d8"
+    },
+    "phase2_moonless_innate.png": {
+      "bytes": 114730,
+      "sha256": "2df9098f3e06b8d9890747983f91184fb4df3e90702c1152d790e9ab324602e7"
+    },
+    "phase2_parkour_fast_run.png": {
+      "bytes": 115073,
+      "sha256": "fdfaffd5c26e9192cd631ea0e366eabbf24444f6750a3c4b2cac85965f825f1a"
+    },
+    "phase2_parkour_crawl_under_roof.png": {
+      "bytes": 81553,
+      "sha256": "68e83bfe3b7c82acf4de2e786eda56d650f4103bdac7f9711216d18e78faba9e"
+    },
+    "phase2_parkour_slide.png": {
+      "bytes": 116263,
+      "sha256": "6492f7a7bf9ef9f9878b305b176d618005166f3fcf616ab43dc92e1944c7fdab"
+    },
+    "phase2_parkour_stairs.png": {
+      "bytes": 141724,
+      "sha256": "1849f82c09858291a305e6cbac01716a083d81a04ace2eef51602c0c6e37fa9d"
+    },
+    "phase2_parkour_vault.png": {
+      "bytes": 137939,
+      "sha256": "9e49856046434753dbb8b0f1db1371b23fa547e400e08a081625f012456f1a15"
+    },
+    "phase2_rejoined.png": {
+      "bytes": 158514,
+      "sha256": "744bb9f44a102fbfe26f70196899c9132eb5c2952274bd43e2aa79fac90c8042"
+    },
+    "phase2_render_budget_cached.png": {
+      "bytes": 109070,
+      "sha256": "aca18d502320fa687d692f0411d28f74d8960a47caae5a756186160abd2a14bc"
+    },
+    "phase2_render_budget_fallback.png": {
+      "bytes": 109006,
+      "sha256": "2b3cef2e904606cc7af6297cc1f23a168bc60df07a004abe156096ebfdf1522b"
+    },
+    "phase2_render_budget_hidden_layers.png": {
+      "bytes": 103613,
+      "sha256": "f6ce67855078d51bdd6092eaa72e48dff326a11bc95989a5f91c6be2abf5d9b3"
+    },
+    "phase2_render_budget_recovered.png": {
+      "bytes": 95023,
+      "sha256": "e2ae11b49cc55da896fe5f7700698d813ecef4a3f8588a970e725b923e19c13f"
+    },
+    "phase2_shaped_armor.png": {
+      "bytes": 97608,
+      "sha256": "768c51789512434ce2d9ce40e1980282c02c7a3bf6945814a0d7dfb8c21968c3"
+    },
+    "phase2_shaped_first.png": {
+      "bytes": 88795,
+      "sha256": "a2cbaa40c3bfd0c8be536fbce2a797743a9823cda0f1f2498b8c739dd640850c"
+    },
+    "phase2_shaped_front.png": {
+      "bytes": 111184,
+      "sha256": "252ba055ed20bb6a7b0a7043ac8871afbd950083b746a4fcf824707259207ec6"
+    },
+    "phase2_shaped_third.png": {
+      "bytes": 109112,
+      "sha256": "4599a6c5bcb3087d2cf6f971699cf7f56f736828dec56f535526752c38b6c8dd"
+    },
+    "phase2_shell_fixture_1024.png": {
+      "bytes": 42262,
+      "sha256": "1fcc7603b8e472d0204317ae06d5bc541ab3b211b6e034fe53a4370d06585d3f"
+    },
+    "phase2_synthetic.appearance.json": {
+      "bytes": 56725,
+      "sha256": "79174ba21c47fd6e1b9ef5f61675b6f57cdf3c81ccf2b316ad26ede7a7af95e3"
+    },
+    "phase6_green_slime_original_mesh.png": {
+      "bytes": 94684,
+      "sha256": "5f46bd34b6da42a9bc0646fb95ba906922625abb2a984c3dbcd48ca9b3892f87"
+    },
+    "phase7_forge_impact.png": {
+      "bytes": 97404,
+      "sha256": "122f82fe5f363623459e31bfd8db814eb47a18a7027126c83f6e9abf93ed3b69"
+    },
+    "phase7_forge_raised.png": {
+      "bytes": 98820,
+      "sha256": "1c9cec17f7c5e94a81a7043689354c20cf22a3c56c7f73d02f0804015928a8de"
+    },
+    "phase7_forge_recovery.png": {
+      "bytes": 98778,
+      "sha256": "eaf45c5ee461c301221af915c424422a9efe785561b389efc1fb72471a4a83fd"
+    },
+    "phase_wall_passage.png": {
+      "bytes": 81005,
+      "sha256": "362c801901bf7deeab8fb4a6ce7d5f3b92f22a1707e3f61d9f44e737fb3defdd"
+    },
+    "phone_alerts.png": {
+      "bytes": 70073,
+      "sha256": "a5c867ffc936907a549d508e7687d763c1f23018ede10d6e9207cade7d8349a1"
+    },
+    "phone_bank.png": {
+      "bytes": 75144,
+      "sha256": "c8c55853dd7b47e68552de306bab912c0a405a4006c74ba5dc40afebf8a97bd1"
+    },
+    "phone_homes.png": {
+      "bytes": 71056,
+      "sha256": "3293ecee174d8a189e0a12fbea50ecb099f9b6588565b9008282dd3636f70c61"
+    },
+    "phone_identity.png": {
+      "bytes": 71293,
+      "sha256": "e1a8dcdc7c6c9677006ce2a3df59857fd80a489dd6d0ccf7f030303ad6e194a8"
+    },
+    "phone_inbox.png": {
+      "bytes": 70076,
+      "sha256": "7af9ab0add808447c6c6767ea837254d4225bc2592bcd7f33a1758fbe6cab792"
+    },
+    "phone_map.png": {
+      "bytes": 71360,
+      "sha256": "8dd148e32a408d40a03ffc460188d679c48c2313ac14298ede3551c7d5f3bd2a"
+    },
+    "phone_map_detail.png": {
+      "bytes": 45332,
+      "sha256": "6ec3351b2a61756d4a4cc551aec2f59851058f210f5ca9b829ef7602965a6302"
+    },
+    "phone_market.png": {
+      "bytes": 76120,
+      "sha256": "5f298227e262e88837eb28d16680cc751c06383eab0f755394514b994a5d705c"
+    },
+    "phone_market_empty.png": {
+      "bytes": 75839,
+      "sha256": "777a4b04a113acdf4827fcbfe82343c8bf5d083cd7b0c1a31aa9b45aa9e9d953"
+    },
+    "phone_market_expired.png": {
+      "bytes": 76953,
+      "sha256": "ef19944f8710bc6f28574ce014a91051b0f2bc7b6e24eb14c4da992763fec988"
+    },
+    "phone_market_original.png": {
+      "bytes": 74886,
+      "sha256": "7ffa471cc51d596f71b65db79e0a430a4d453ef0466370f3d4a822053906e779"
+    },
+    "phone_market_rarity.png": {
+      "bytes": 74746,
+      "sha256": "8a1378d3f48afb65d8d19a2027fb33ec37e131551dacbb149a6eab4cc2985d19"
+    },
+    "phone_market_search.png": {
+      "bytes": 80958,
+      "sha256": "48d12dfd220ac44ebf9d11cda761f3a8d61031db0b415a6d6c8ff06b87e1137d"
+    },
+    "phone_market_wide.png": {
+      "bytes": 95451,
+      "sha256": "b5109fa984599a20254c901bf39c01ff1a079d7e56596159dcfaa7f198bd594b"
+    },
+    "phone_messages.png": {
+      "bytes": 69689,
+      "sha256": "06889906094c4b982399400498b8252d8d9bed0fd64624f7deaf747e2c62b79d"
+    },
+    "phone_news.png": {
+      "bytes": 68134,
+      "sha256": "be77a111f983d0cf70fa70388948ed5e106895cc114cf8c57a1d30bbb4087c3e"
+    },
+    "phone_payment_confirm.png": {
+      "bytes": 61749,
+      "sha256": "31cb9d3672db989b0c37b4dbb0037544b1b1cc1984a708dafe320012154fb4fb"
+    },
+    "phone_payment_result.png": {
+      "bytes": 67345,
+      "sha256": "cc7b9f52230bdaa440c439fc998ddac47d37b278116ddcc8f9a6ac81a6dee5af"
+    },
+    "phone_people.png": {
+      "bytes": 70006,
+      "sha256": "4794d12d6fc2505a320e3fee5dee99a731df821a97c2862b1f4b6712fdf54717"
+    },
+    "phone_preferences.png": {
+      "bytes": 92024,
+      "sha256": "dff188db09e7a4460a6cfbbcd4ce5a8fc8570bfb586bb0bad9a8f48c48408698"
+    },
+    "phone_ranks.png": {
+      "bytes": 68327,
+      "sha256": "a61deb01e48416689bef1a9bd70e8467ad9d64731054a77fc77e6fc260ceeefb"
+    },
+    "phone_safety.png": {
+      "bytes": 70128,
+      "sha256": "f84e25728b1bd86883b7b08dcf865d0f2977f6100d4e459afc5266c51ba05b09"
+    },
+    "reconnect_gaster_fixture.png": {
+      "bytes": 211871,
+      "sha256": "5165cbf80c46ddc6100ca01cc3e3b173a8905041149914de6214d37e09df8b05"
+    },
+    "phone_travel.png": {
+      "bytes": 69841,
+      "sha256": "9d4abc4a48b67d11611421ec3b61821c0cf1fd00c5ce00cc4b4d94abb246fd35"
+    },
+    "reconnected.png": {
+      "bytes": 141910,
+      "sha256": "235a172a5c5c735905a73320c78e7d0216f85478909ba9624aaa14f38877161c"
+    },
+    "result.json": {
+      "bytes": 951961,
+      "sha256": "f3437e85547bdef8497c83123d5169cba479e66601a94aaa7e8de685136ad27a"
+    },
+    "settings_availability.png": {
+      "bytes": 28277,
+      "sha256": "d6d256152965b007311a7bfd596c4b7311f20e6a7d5736c610afb6ce3ea1b0ec"
+    },
+    "settings_awakening.png": {
+      "bytes": 27387,
+      "sha256": "9f778b2384587b748bddaa6582a0971d321e2314f8308d41f1b87a7ae03e40f4"
+    },
+    "settings_creation.png": {
+      "bytes": 27028,
+      "sha256": "f20a3802a3a2c5f1ae7a5c3e4b3fbc6450bf99c69399a645d34df8dffda2eec5"
+    },
+    "settings_conflict.png": {
+      "bytes": 27883,
+      "sha256": "1d282d98187fe6c3a764cc7d9820fabdc1365069cbc29a87929154934b30938d"
+    },
+    "settings_mastery.png": {
+      "bytes": 27149,
+      "sha256": "1b00bb739baf785e7fb37244cd47505453df9953bb71b3f120dffe31162d0ed3"
+    },
+    "settings_mastery_wide.png": {
+      "bytes": 41840,
+      "sha256": "a19434f56c622f2b77d37b0f6e961551d0a5f31f2d4e92090eb7fab6ff1c8211"
+    },
+    "shortcut.png": {
+      "bytes": 96312,
+      "sha256": "82959c52758bb86346aa1259b4352d7964d2ba0f831c82ff17898ed9c8b0bb4b"
+    },
+    "society_academy.png": {
+      "bytes": 31292,
+      "sha256": "51a12999a0696ecd79b51ff02a3509f8d5f517b4f40c5961b9ae50d89abfd7ef"
+    },
+    "society_association.png": {
+      "bytes": 33509,
+      "sha256": "818b0b681a346b645f12a04563ef5f42c2c2640ad0e05d07943aa264b3a49afd"
+    },
+    "society_conflict.png": {
+      "bytes": 32567,
+      "sha256": "984e3d6f323a1c49269a48bf1fb33c8c2a0c34881eccc4305105f8f5675a0829"
+    },
+    "society_hunters.png": {
+      "bytes": 30198,
+      "sha256": "6dc3625c5d5fdf69bff579208b285ec16653266d0f4aafd8f2438ed03666a7b1"
+    },
+    "society_monster_response.png": {
+      "bytes": 31584,
+      "sha256": "f2e7033a2df7df8609f74fed7ac098d0fd81b0e184f7d9dddbdc16e73e898a90"
+    },
+    "society_market.png": {
+      "bytes": 31881,
+      "sha256": "598657c9bc9e669cbc45784376461756de2ca4195a8aa88255e4779638edac80"
+    },
+    "society_news.png": {
+      "bytes": 30769,
+      "sha256": "d11c37faa129ab2af85d8986b07f2e1e3b873de9fc5d05cbdc7556288edc32ad"
+    },
+    "society_overview.png": {
+      "bytes": 31533,
+      "sha256": "6f0bee1d44fec773f176deef6a1ceebd27729870efd1ea67a3eab1cbe6c2579e"
+    },
+    "society_overview_wide.png": {
+      "bytes": 43430,
+      "sha256": "7d958f1aff2e8f17254214dc447a06144a49ca268f0516e7953b6a77e9b5745c"
+    },
+    "society_quote.png": {
+      "bytes": 32799,
+      "sha256": "47a627d7715f40d769241b04a4ad1d24ee10a7c0123efe9184348c009555db79"
+    },
+    "society_rejoined_claim.png": {
+      "bytes": 31738,
+      "sha256": "91d605f6e7e747512dfd6a36e2538be1373bcc769ae528e17bf61fb91ed8fc35"
+    },
+    "society_services.png": {
+      "bytes": 30294,
+      "sha256": "a919d3665b034abe6787cf3c9ec66b3fef8f58e9c82523b3dc4be46271bf1049"
+    },
+    "society_settings.png": {
+      "bytes": 32471,
+      "sha256": "0113865b7263979a97bbf99cde1d22e88e6938e52c6928c723e244cd6a4e33d8"
+    },
+    "society_tournaments.png": {
+      "bytes": 33445,
+      "sha256": "9685246e17e5f7ab50a90a05d56af96d6cef3c41fba08a67756b79047da9242b"
+    },
+    "society_tournaments_tablet.png": {
+      "bytes": 32044,
+      "sha256": "b624cee665488a925b54df1aaffdd21d9c7fd7dff47b3818b0403dd00ded42ba"
+    },
+    "society_tournaments_wide.png": {
+      "bytes": 48252,
+      "sha256": "fdb0e36cc13923f13e8bd9319e18fdd9f63c3be3a1cb7c3127494cc590b35b7a"
+    },
+    "spirit_arsenal.png": {
+      "bytes": 184790,
+      "sha256": "9747172400847f7443c5b14e7215bf5ae46aa125a34af526b90445b1e17934ea"
+    },
+    "tournament_arena.png": {
+      "bytes": 324692,
+      "sha256": "85d70e2b79bc7b2c0c674fa74824882fe8ed677a0f6b624472b8e3160c6fc314"
+    }
+  }
+}

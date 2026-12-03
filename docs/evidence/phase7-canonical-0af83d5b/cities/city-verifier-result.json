@@ -1,0 +1,19 @@
+{
+  "verifier": "tools/verify_city_smoke.py:verify",
+  "status": "pass",
+  "exit_code": 0,
+  "source": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "elapsed_seconds": 2.278,
+  "scope": "Unchanged original verifier with supported explicit evidence/source parameters; no collector/game.",
+  "complete_verifier_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "native_xml": {
+    "cases": 698,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "sha256": "2d3a9de9c69e3c94d5c4f7dc9b10eb2c4ed66c63044fe69bf229871023391ab7"
+  },
+  "checks": 58,
+  "declared_screenshots": 5,
+  "explicit_chunk_requests": 15
+}

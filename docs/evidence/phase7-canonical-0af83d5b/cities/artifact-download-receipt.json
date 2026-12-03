@@ -1,0 +1,62 @@
+{
+  "artifact": {
+    "id": 15722065069,
+    "name": "huntersgates-rendered-cities-0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "size_in_bytes": 2147882,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15722065069",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15722065069/zip",
+    "expired": false,
+    "created_at": "2026-12-03T12:49:18Z",
+    "expires_at": "2026-12-10T12:49:16Z",
+    "updated_at": "2026-12-03T12:49:18Z",
+    "digest": "sha256:abdf39d2ffcdd520f56af877854effae4002bd0645d2a188ccbc56097a666079",
+    "workflow_run": {
+      "id": 47106925587,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "checkpoint/phase7-completion-20261203",
+      "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443"
+    }
+  },
+  "archive_sha256": "abdf39d2ffcdd520f56af877854effae4002bd0645d2a188ccbc56097a666079",
+  "archive_bytes": 2147882,
+  "crc_valid": true,
+  "members": {
+    "capital_skyline.png": {
+      "bytes": 535355,
+      "sha256": "71c9efc71b6ad335572758c2d640905acefdb069d29c9b784f93067b25ea1a60"
+    },
+    "cities_creation.png": {
+      "bytes": 27438,
+      "sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4"
+    },
+    "city_rejoined.png": {
+      "bytes": 565648,
+      "sha256": "9023087c70b8421b59c9b26e389e40dc9a926768afe7b1c74f940172d366d23a"
+    },
+    "diagnostic-latest.log.txt": {
+      "bytes": 262054,
+      "sha256": "e36e563009c87236c2eff7339fed3f9eaed1ac2bc4309031af50f423ada4897d"
+    },
+    "native-city-tests.xml": {
+      "bytes": 80232,
+      "sha256": "2d3a9de9c69e3c94d5c4f7dc9b10eb2c4ed66c63044fe69bf229871023391ab7"
+    },
+    "result.json": {
+      "bytes": 5680989,
+      "sha256": "9849766e610dfecb694970f3eea9c20764b98f84bc4d61fe7fb91b9b4ed25a69"
+    },
+    "regional_skyline.png": {
+      "bytes": 432499,
+      "sha256": "0c4ee2678e6a93dfdda180a94332c7502126c4cd44af26783658429d143675f3"
+    },
+    "roads_status.png": {
+      "bytes": 522801,
+      "sha256": "b7e39d1672dd31786d3e19e9443713d30920fc7077d6d0977639727ed5a2e13a"
+    },
+    "terrain-calibration.json": {
+      "bytes": 133149,
+      "sha256": "2a9a1489267af12161db936b35690b933eb4f19789268546eee2b940694d20b6"
+    }
+  }
+}

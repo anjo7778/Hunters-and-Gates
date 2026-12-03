@@ -1,0 +1,244 @@
+{
+  "source_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "scope": "Original completed native XML matched against registered cases in affected fixture holders. Failure context contains earlier output observations for the same original collector and the exact exception stack. That same collector is reused for a new post-destruction commission; the original log has no branch-specific services/eligibility/navigation snapshot at the failed commission.",
+  "selected_holder_cases": {
+    "LostCitiesRoadConstructionGameTests.java": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "measuresonethousandrawroadterrainpairswithoutrequestingchunks",
+        "time": "5.224",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "boundedcoarsesurveycalibratesdefaultandmaximumphysicalplansonactualnoise",
+        "time": "271.965",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "harboradmissionfreezesonlyreachablewaterfrontsandpreservesallexclusionsonreload",
+        "time": "30.003",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "densemixedcitytiersfitbeforesavingwithoutchangingfeasibletiersorsteepeningroads",
+        "time": "3.029",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "sealevelportsreceiverealramplengthfromlowandhighnativecitygrades",
+        "time": "0.586",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "everygeneratedfacilityandnativestreetjoinsonesafephysicalroadgraph",
+        "time": "0.355",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "newworldhooksreserveroadsbeforenativebuildingsandkeepoldcitypolicyuntouched",
+        "time": "0.004",
+        "outcome": "passed"
+      }
+    ],
+    "NativeSocietyWorldEventGameTests.java": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "publicmistakenassessmentpersistswhilenativerankfeesandentryremainauthoritative",
+        "time": "0.051",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+        "time": "0.686",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativetwobossdungeonrevealsordinaryhiddenroomwithoutearlyclearorduplicateinstance",
+        "time": "0.476",
+        "outcome": "passed"
+      }
+    ],
+    "NativeSocietyCityLifeGameTests.java": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "actualnativesavekeepscivilianwalletsandmigratesexactlegacyenvelope",
+        "time": "0.158",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "malformedcitymodulequarantineswholenativeextensionwithouterasingoriginal",
+        "time": "0.743",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "finisheddeedpurchaseusesnativegoldandpreventsstaleorunreadytransactions",
+        "time": "0.466",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "realplayerentryenforcesdeedandrevokedguestscanexitsafely",
+        "time": "0.698",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "ownedislandkeepsitsferrycounterandpierpublicwhileitshomeremainsprivate",
+        "time": "0.542",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "physicalpracticecontainstargetssuppressesdropsandcleansgravityatexit",
+        "time": "0.639",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "realexplosionreconstructionneveroverwritesprivateinventoryorreplacementblocks",
+        "time": "0.452",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "discoveredbossreplaycontainsnativeeffectsprojectilesandpaysnorealloot",
+        "time": "0.616",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "laboratoryusesnativelearnedabilitiesmanaandsharedeffectcleanup",
+        "time": "0.48",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "medicaldispatchcodecpreservescrewprivatepickupandvehiclethroughbothlegs",
+        "time": "0.006",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "ambulanceadmissionrejectshealthyandunverifiedrequestswithoutcharging",
+        "time": "0.27",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "phonefixedpricecheckoutsharesnativestockandrejectsstalequotes",
+        "time": "0.428",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "playergroceriesusenativeinventorystockandoncedailypaidmedicalcare",
+        "time": "0.408",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "physicalpresscountersellsexactexistingconsignmentonce",
+        "time": "0.448",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativefreightescrowmovesexactitemonlyaftermatchingtriparrivalandsurvivesreload",
+        "time": "0.955",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "civilianviewskeeponeindependentidentityacrossproximityandnativereload",
+        "time": "1.554",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+        "time": "0.72",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "localsupplierfundsseveralnativerecipesandactualforgepresentation",
+        "time": "0.459",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "fundedworkshopproductionusesonecommitteddecisionperdayacrossreload",
+        "time": "0.547",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "paidoriginaloaksuppliesnativeplankssticksandblacksmithsword",
+        "time": "0.578",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "staffedequipmentcounterusesonereallocalconsignmentandnativesettlement",
+        "time": "0.911",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "emergencyworkersandevacueestakerealtripsandresolutionclearsonlyitsownclosure",
+        "time": "0.616",
+        "outcome": "passed"
+      }
+    ],
+    "NativeSocietyInstitutionGameTests.java": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "physicalinsurancecounterbindsquoteandchargesoriginalwalletexactlyonce",
+        "time": "0.358",
+        "outcome": "passed"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "physicalauctionusesoriginalescrowandrejectsotherfacilitypages",
+        "time": "0.306",
+        "outcome": "passed"
+      }
+    ],
+    "NativeSocietyNavigationGameTests.java": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler",
+        "time": "0.464",
+        "outcome": "passed"
+      }
+    ],
+    "NativeTransportOwnershipGameTests.java": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "usedcartransfersoriginalpartsandfinitegoldtonativeguildwithoutcargoduplication",
+        "time": "1.084",
+        "outcome": "passed"
+      }
+    ],
+    "NativeLandmarkReadinessGameTests.java": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "originallandmarkwaitsbeyondpatiencebuildsonceandreleasesitsticket",
+        "time": "1.642",
+        "outcome": "passed"
+      }
+    ]
+  },
+  "failure_context_sha256": "0da46ae17257eb81001a5f3d8e27c86e0eace8d30a340fc95c4e31a95df09109",
+  "failed_commission_branch_specific_eligibility_snapshot_present": false
+}

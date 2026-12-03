@@ -1,0 +1,175 @@
+{
+  "recorded_at_utc": "2026-12-03T12:42:37.614150+00:00",
+  "run_id": 47106925571,
+  "job_id": 144255094918,
+  "job_conclusion": "success",
+  "source_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "source_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "original_result": {
+    "schema": 1,
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "status": "pass",
+    "stages": {
+      "manifest": "pass",
+      "mod_downloads": "pass",
+      "loader_install": "pass",
+      "startup": "pass",
+      "tick_save_shutdown": "pass"
+    },
+    "client_gameplay": "not_tested",
+    "note": "Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.",
+    "commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "mods": [
+      {
+        "name": "GeckoLib",
+        "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+        "mod_ids": [
+          "geckolib"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Solo Leveling: Reawakening [SLR]",
+        "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+        "mod_ids": [
+          "sololeveling"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR | Solo Leveling: System",
+        "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+        "mod_ids": [
+          "sls"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR: Forgeworks",
+        "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+        "mod_ids": [
+          "slrforge"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "[SLR] Dungeon Expansion",
+        "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+        "mod_ids": [
+          "slrdungeons"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR | Solo Leveling: Hunter Society",
+        "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "mod_ids": [
+          "hunter_society"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Epic Fight",
+        "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+        "mod_ids": [
+          "epicfight"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Curios API",
+        "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+        "mod_ids": [
+          "curios"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Hunters & Gates powers",
+        "sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+        "mod_ids": [
+          "huntersgates"
+        ],
+        "side": "both"
+      }
+    ],
+    "elapsed_seconds": 64.7
+  },
+  "archive": {
+    "artifact": {
+      "id": 15721122210,
+      "name": "neoforge-1.21.1-results-47106925571",
+      "size_in_bytes": 106851,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15721122210",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15721122210/zip",
+      "expired": false,
+      "created_at": "2026-12-03T12:37:21Z",
+      "expires_at": "2026-12-10T12:37:21Z",
+      "updated_at": "2026-12-03T12:37:21Z",
+      "digest": "sha256:1ce805c8f0a5347193a5e6c9a732f05143c9f342b5b982235309050c9d6fca49",
+      "workflow_run": {
+        "id": 47106925571,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443"
+      }
+    },
+    "archive_sha256": "1ce805c8f0a5347193a5e6c9a732f05143c9f342b5b982235309050c9d6fca49",
+    "archive_bytes": 106851,
+    "crc_valid": true,
+    "members": {
+      "installer.log": {
+        "bytes": 481252,
+        "sha256": "570d12248db37e1ae0a853f50d5a82b0e67c208ad3208570c59f091bd07bd045"
+      },
+      "junit.xml": {
+        "bytes": 137,
+        "sha256": "3989be0ac094824b7ba40db817433c817096358320ef6429564f0fd6975131fd"
+      },
+      "logs/debug.log": {
+        "bytes": 523839,
+        "sha256": "58eb561c4fac91cba6df437bc411011a5c9a2e866f4e6f9961b0d4703e94d398"
+      },
+      "logs/latest.log": {
+        "bytes": 51818,
+        "sha256": "c94d98a9b149580e74e3be1a2c35e5098ccc5ea2e69f0eb5f63a6d2c2f5ddd94"
+      },
+      "result.json": {
+        "bytes": 2357,
+        "sha256": "7fb9176162b92bf5eaeb81c7ea6d587ea321b28ee0fbd9fa8077bf85aeb04e14"
+      },
+      "server-console.log": {
+        "bytes": 45318,
+        "sha256": "dabb5836aca523650e1a97828f9b4a8ec85e4895f6d706244c0592bc6c78ba28"
+      }
+    }
+  },
+  "xml": {
+    "cases": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "bytes": 137,
+    "sha256": "3989be0ac094824b7ba40db817433c817096358320ef6429564f0fd6975131fd"
+  },
+  "full_job_log": {
+    "run_id": 47106925571,
+    "job_id": 144255094918,
+    "characters": 124761,
+    "bytes": 124763,
+    "sha256": "d4cb73f3189bd88b8497471d50dde9b6e14dd72d57163339fb80f337b8373374",
+    "compressed_bytes": 24708,
+    "compressed_sha256": "698ae5239f7a150a8709cc1977f4922c0eb191a99cc3667892427af3341a6fd7",
+    "scope": "Complete decoded original GitHub job log; no lines dropped"
+  },
+  "runtime_addon": "huntersgates-0.5.0-alpha.5.jar",
+  "scope": "Pinned pack-definition server startup,15seconds after ready,save and clean shutdown. Does not rebuild or execute the newly compiled Phase7 implementation. Client gameplay/reopening not tested.",
+  "console_times_utc": {
+    "ready": "12:37:03",
+    "save_start": "12:37:18",
+    "saved_and_stopping": "12:37:19"
+  },
+  "every_original_member_rechecked_equal_to_zip": true
+}

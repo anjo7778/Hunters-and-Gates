@@ -1,0 +1,56 @@
+{
+  "reviewed_at_utc": "2026-12-03T13:08:34.570536+00:00",
+  "reviewer": "wood_supply",
+  "base_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "base_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "changed_paths": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java"
+  ],
+  "numstat": "128\t0\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+  "patch_sha256": "518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b",
+  "target_sha256": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+  "original_assertions_preserved_exactly_in_order": 49,
+  "original_gametest_annotations_unchanged": true,
+  "static_checks": {
+    "sole_insertion_diff": true,
+    "original_grant_calls_and_assertions_unchanged": true,
+    "two_observer_calls_only_inside_catches_after_original_assertion_failure": true,
+    "same_original_exception_rethrown": true,
+    "observer_failures_cannot_replace_original_assertion": true,
+    "original_finally_reached_after_observation": true,
+    "no_added_predecision_call_or_tick_wait": true,
+    "no_production_workflow_verifier_or_runtime_change": true,
+    "no_java_or_game_launched_by_reviewer": true
+  },
+  "purity_review": [
+    "Native PathNavigation.getPath/isDone, Path fields/getters, GoalSelector.getAvailableGoals and WrappedGoal getters are direct field/collection reads in supplied pinned bytecode. No goal execution or navigation setters.",
+    "LivingEntity.getLastDamageSource lazily writes null after40ticks; observer correctly reads private lastDamageSource/lastDamageStamp and computes only a local would-be result.",
+    "Entity persistentData is read by reflection, avoiding lazy native CompoundTag initialization. CompoundTag selected scalar reads do not modify saved data.",
+    "Pinned Society profile isOperationallyIdle, hasIndependentWorldActivity, hasActivePublicContractReservation are pure field comparisons.",
+    "Carrier service access, LifeState.person, CityLifeState.hunterJourney/terminal and CountrySavedData/state/citizen/countryAt are direct fields/maps or existing bounded geometry comparisons; no loader/initializer.",
+    "PowerOperations uses only existing CONTROLS/STATES entries and raw fields; no StepLease.valid, NativeHunterAccess target validation or phasing world scan.",
+    "Tournament observation uses existing BOUTS/SPECTATORS/RECOVERY/DATA caches and raw identities; no damageOwner, entity lookup, service creation or arena reevaluation."
+  ],
+  "bounds": {
+    "available_goals_scanned": 32,
+    "contracts_scanned": 64,
+    "power_states_copied": 4,
+    "bouts_scanned": 64,
+    "existing_fixture_timeout_ticks": 1000,
+    "existing_fixture_progress_bound_ticks": 950,
+    "existing_replay_ticks": 100
+  },
+  "limitations": [
+    "Snapshot follows the original failed assertion and commission call; it does not instrument the earlier exact short-circuit branch.",
+    "Power lease, tournament arena/owner, native data world registration and world entity identity guards are explicitly not reevaluated.",
+    "A reflection/getter/logging error can leave a partial diagnostic; observerError records failures reached inside the helper, and original assertion still rethrows.",
+    "Bounded scans disclose counts/limits; absent matches in truncated scans do not prove global absence.",
+    "Original hosted failure remains preserved; this patch provides observation only and is not a repair or a test pass."
+  ],
+  "static_bytecode_receipts": {
+    "/tmp/phase7-timber-post-control-native-getters.javap": "f1954b400e6978b070d796fd020f28ffd4531a94e5007385b77c3451df180a30",
+    "/tmp/phase7-timber-post-control-minecraft-getters.javap": "ec2b8ff0c6b42085ca79a9cdab28321a425935259e2968c4aa8e4748842beaf2",
+    "/tmp/phase7-timber-post-control-entity-getters.javap": "7ee69bd2500ebaf4e1f2d7c6851cb4150db1fdb2a32c5801a8e3b4f1fd0cc9b8"
+  },
+  "decision": "approved for the parent-authorized isolated full-modern diagnostic; no source/limit/predicate repair claimed"
+}

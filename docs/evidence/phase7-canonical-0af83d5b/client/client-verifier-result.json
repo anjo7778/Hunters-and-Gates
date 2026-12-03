@@ -1,0 +1,12 @@
+{
+  "verifier": "tools/verify_client_smoke.py:verify",
+  "status": "pass",
+  "exit_code": 0,
+  "expected_source": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "elapsed_seconds": 0.072,
+  "verifier_sha256": "17930dad8c9e70cc8628d2b07b3b2246ab6d542f36b4781aaa8d514764ea2361",
+  "scope": "Unchanged original verifier with supported explicit evidence/source arguments; default profile; no collector or game invocation.",
+  "complete_verifier_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks": 2922,
+  "declared_screenshots": 336
+}

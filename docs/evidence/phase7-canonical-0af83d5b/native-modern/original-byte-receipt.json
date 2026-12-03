@@ -1,0 +1,30 @@
+{
+  "artifact_id": 15720938159,
+  "zip_sha256": "cdfa5752076409b07503712d05f5b6fc0a56ccebba09318f71f13776800fd66f",
+  "zip_bytes": 19082,
+  "members": [
+    {
+      "path": "full-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "fcee51998d0a20651c1ebfd46f38c071e4d3ae425621ba509589578ff7ee7808"
+    },
+    {
+      "path": "full-native.xml",
+      "bytes": 86657,
+      "sha256": "0a4afc3d8a0efd132442503cf2f950add09c2ff834d3c452efb36812ea5d8cc8"
+    },
+    {
+      "path": "full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "943c4a50d31fb9e4af8dc51e2a7e2e2c5f037c17dff3692f185a66864b690a1e"
+    },
+    {
+      "path": "source.json",
+      "bytes": 167,
+      "sha256": "db574cbebcc6088b5d92dbe16585cf2cf09d24897fb17d9012c4397f291c8037"
+    }
+  ],
+  "job_log_sha256": "b0fe5283b6f5a715b83c097f241a2633b53f10903dae5538767434f3d3c5529c",
+  "job_log_bytes": 3187635,
+  "compressed_log_sha256": "863422b636fc755fb26dbac7a0d9a7e7d3ec80adc40c3be8c63b32bfb540a2e7"
+}

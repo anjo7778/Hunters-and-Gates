@@ -1,0 +1,150 @@
+{
+  "recorded_utc": "2026-12-03T13:18:11.998708+00:00",
+  "status": "non_reproduction",
+  "source_commit": "ccaea2ab7bdb33264cefdb16c2471a7d3120c697",
+  "source_tree": "312deffa3d1f41b7531845b27c20d925f16434ee",
+  "base_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "command": "env JAVA_HOME=/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2 GRADLE_USER_HOME=/workspace/scratch/848ad0b8d481/phase7-gradle-cache GITHUB_SHA=ccaea2ab7bdb33264cefdb16c2471a7d3120c697 ./gradlew --no-daemon --max-workers=1 -Dorg.gradle.jvmargs='-Xmx512m -XX:ActiveProcessorCount=2' -I /tmp/phase7-validation-heap.gradle -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true runGameTestServer",
+  "exit_code": 0,
+  "build_reported_elapsed": "7m 7s",
+  "run_count": 1,
+  "fresh_world_confirmed_before_run": true,
+  "filter": "none",
+  "testcases": 746,
+  "failures_errors_skips": 0,
+  "timber_case": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+      "time": "1.469"
+    }
+  ],
+  "failure_observation_count": 0,
+  "observer_runtime_branch_exercised": false,
+  "output_observations": [
+    "[08:11:15] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=211 worldTick=12758 bodyTicks=211 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771",
+    "[08:11:15] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=360 worldTick=12907 bodyTicks=360 outputs=2 previousOutputs=1 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771",
+    "[08:11:16] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=500 worldTick=13047 bodyTicks=500 outputs=3 previousOutputs=2 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+  ],
+  "source_hash_before": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+  "source_hash_after": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+  "tracked_source_changes_after": [],
+  "game_heap_mib": 1536,
+  "active_processors": 2,
+  "gradle_workers": 1,
+  "limits": [
+    "This is a local full-modern diagnostic with the previously approved local1536m/two-processor settings, not a hosted-environment reproduction.",
+    "The original0af canonical failure remains unresolved; no failed constituent was observed.",
+    "No production change, readiness/eligibility change, timer change, retry, filter, manual tick, or state repair was introduced.",
+    "Every original assertion and1000/950/100 bounds remain unchanged.",
+    "Zero observer lines means the failure-only snapshot code did not execute; compilation/purity review does not establish a captured runtime snapshot.",
+    "Do not transfer this746/746 diagnostic pass to canonical0af, which retains its original745/746 result."
+  ],
+  "files": [
+    {
+      "path": "native-game-tests.xml",
+      "bytes": 86390,
+      "sha256": "2a3eef3bf7379a1fbfdce6d22c6b1a77e70697dacfbab9b3e5a960d7678740b8",
+      "original_path": "/tmp/phase7-timber-post-control-build/gametest-world/gametest-results.xml"
+    },
+    {
+      "path": "native-run.log.gz",
+      "bytes": 61729,
+      "sha256": "6f2610604db3373efc1cde9667735e374d53bd16d5c37c88c2383cc4d516e4f5",
+      "uncompressed_bytes": 2914905,
+      "uncompressed_sha256": "be2d3464e93e931c15c23d61960af2df878fb9d6605c5b72d50fb8f70f5ce361",
+      "original_path": "/tmp/phase7-timber-post-control-full-modern-native.log"
+    },
+    {
+      "path": "source-receipt.json",
+      "bytes": 4294,
+      "sha256": "200c566fe685f5424ab513a968d78d8e4b99d368265dad7e2e9ad0c4dc599b00",
+      "original_path": "/tmp/phase7-timber-post-control-source-receipt.json"
+    },
+    {
+      "path": "before-run.json",
+      "bytes": 949,
+      "sha256": "ecf88ce651618f0bd7db82770678e3a777ea88e828cafd431a77d8449c0ec83d",
+      "original_path": "/tmp/phase7-timber-post-control-before-run.json"
+    },
+    {
+      "path": "independent-review.json",
+      "bytes": 4051,
+      "sha256": "7e60c14607263cbfbf7647b852192a64d3d39266c7dc79a2b61e6cc87b92177a",
+      "original_path": "/tmp/phase7-timber-post-control-independent-review.json"
+    },
+    {
+      "path": "compile-initial.log.gz",
+      "bytes": 1374,
+      "sha256": "dde8a6dd87bc2a3c344c1af1298a681d4b1f4193b86e1fe66836f16f7dfe4b53",
+      "uncompressed_bytes": 4511,
+      "uncompressed_sha256": "ac3c142295e9feae7935615e8e884d766713a82616ccacb206c85be28ff5ba78",
+      "original_path": "/tmp/phase7-timber-post-control-compile-initial.log"
+    },
+    {
+      "path": "compile.log.gz",
+      "bytes": 621,
+      "sha256": "05c2dd1653aef69ade1e0febbf5dee240a6104148283cac17e3b83652d07954e",
+      "uncompressed_bytes": 1168,
+      "uncompressed_sha256": "80c90ba7de160ad2a0bc22382e3613b680bbc8493b563c6bb16dfa6e03e9e80c",
+      "original_path": "/tmp/phase7-timber-post-control-compile.log"
+    },
+    {
+      "path": "diagnostic.patch.gz",
+      "bytes": 4197,
+      "sha256": "2cda42114b12bbb766aa40b0864660b311a4a78f73b36d8438ca78bd3640613a",
+      "uncompressed_bytes": 14051,
+      "uncompressed_sha256": "518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b",
+      "original_path": "/tmp/phase7-timber-post-control-diagnostic.patch"
+    },
+    {
+      "path": "diagnostic-source.java.gz",
+      "bytes": 11768,
+      "sha256": "b7c73fe5c967b6402109b2ce37d17da90789e7dde3f9686920ee328d5cce770b",
+      "uncompressed_bytes": 47932,
+      "uncompressed_sha256": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+      "original_path": "/tmp/phase7-timber-post-control-diagnostic/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java"
+    },
+    {
+      "path": "getter-audit-native-getters.javap.gz",
+      "bytes": 51454,
+      "sha256": "02d6fc0cda048077edd93c6e78d1dbf4dfc426573959159dd7efaecebf1547f2",
+      "uncompressed_bytes": 407010,
+      "uncompressed_sha256": "f1954b400e6978b070d796fd020f28ffd4531a94e5007385b77c3451df180a30",
+      "original_path": "/tmp/phase7-timber-post-control-native-getters.javap"
+    },
+    {
+      "path": "getter-audit-minecraft-getters.javap.gz",
+      "bytes": 83207,
+      "sha256": "52b6848d6854defe5ac5024f8098de0dbbd3e5887707b8d02a835060c6156757",
+      "uncompressed_bytes": 609077,
+      "uncompressed_sha256": "ec2b8ff0c6b42085ca79a9cdab28321a425935259e2968c4aa8e4748842beaf2",
+      "original_path": "/tmp/phase7-timber-post-control-minecraft-getters.javap"
+    },
+    {
+      "path": "getter-audit-entity-getters.javap.gz",
+      "bytes": 131687,
+      "sha256": "41a546c6f8cbb991570b372eda6df736177e6f5effff3e53cc843723c9ad9d8a",
+      "uncompressed_bytes": 970775,
+      "uncompressed_sha256": "7ee69bd2500ebaf4e1f2d7c6851cb4150db1fdb2a32c5801a8e3b4f1fd0cc9b8",
+      "original_path": "/tmp/phase7-timber-post-control-entity-getters.javap"
+    },
+    {
+      "path": "getter-audit-saved-fields.javap.gz",
+      "bytes": 1534,
+      "sha256": "ee4027062fe9534fcf6f2763e27f6cbe1b40e601579abdfb09b9d1e55545edf0",
+      "uncompressed_bytes": 10300,
+      "uncompressed_sha256": "e7c424288bee43a24b419c0195fe15d90df9a960e74a9ed370e62fb28bd76677",
+      "original_path": "/tmp/phase7-timber-post-control-saved-fields.javap"
+    },
+    {
+      "path": "getter-audit-cached-fields.javap.gz",
+      "bytes": 1545,
+      "sha256": "86b3991bbccd2f655ff377e8e38469bda2db5280a57a45f6a6c6efdcd5ca47ea",
+      "uncompressed_bytes": 7424,
+      "uncompressed_sha256": "ddab6091d78cf15147b30b8df99f87562cd5b89b580d10123a1536a92eb19ada",
+      "original_path": "/tmp/phase7-timber-post-control-cached-fields.javap"
+    }
+  ],
+  "pre_run_source_receipt_note": "The source/compile receipt was frozen before this one game run; its new_game_runs=0 field describes that preparation stage. This final execution receipt records the one completed run."
+}

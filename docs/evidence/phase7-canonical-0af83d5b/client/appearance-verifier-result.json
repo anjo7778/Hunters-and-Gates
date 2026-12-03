@@ -1,0 +1,10 @@
+{
+  "verifier": "tools/verify_phase2_appearance.py:verify",
+  "status": "pass",
+  "exit_code": 0,
+  "expected_source": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "elapsed_seconds": 3.243,
+  "verifier_sha256": "48f945dba7f147436b3308e0777cf50b2732597607fd2ca07fbc51678e9ab4b6",
+  "scope": "Unchanged original verifier with supported explicit evidence/source arguments; default profile; no collector or game invocation.",
+  "complete_verifier_log_sha256": "543f2a89b66a32ca37017a671687e7cf3974794bdebd8caf71dbe90593489f4c"
+}

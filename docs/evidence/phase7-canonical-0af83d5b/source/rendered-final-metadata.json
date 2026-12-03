@@ -1,0 +1,291 @@
+{
+  "observed_at_utc": "2026-12-03T12:52:12.799Z",
+  "source": {
+    "sha": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "node_id": "C_kwDOWB8r6NoAKDBhZjgzZDViNGQyNTcyMTJjYmE5ZWE0MzA2MGQzNmY3YjY5MDg5NTU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-03T12:34:15Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-03T12:34:15Z"
+    },
+    "tree": {
+      "sha": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782"
+    },
+    "message": "Merge c06c855fe504dd147797d0734e96931e8edc6443 into d710d60aee357b17151ca4156675044e19e5b91a",
+    "parents": [
+      {
+        "sha": "d710d60aee357b17151ca4156675044e19e5b91a",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/d710d60aee357b17151ca4156675044e19e5b91a",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/d710d60aee357b17151ca4156675044e19e5b91a"
+      },
+      {
+        "sha": "c06c855fe504dd147797d0734e96931e8edc6443",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c06c855fe504dd147797d0734e96931e8edc6443",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c06c855fe504dd147797d0734e96931e8edc6443"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEWHHCRC1aQ7uu5UhlAAA00oQAF/OsEi93s8pMFMTAAYFd6oJ\nXo5bIkOxnCY41iBpJipSgoaSY+BbTtHqmJ5JbHhbBXfq11wLssHH6h7lVNMSwLGt\nV98edDesxec4ZQL8tffyict840wINfZ4Mvr/510CrGbtnrOEzt+/6tv5sFT7m2V1\nRhNRACHJlXjZvmP4JF8wGWKs3U/3nsQeG3B3NWb7RyFGkjFVBKpQIFExrie0elPY\np3tj7dY8OkWGSOzxDDE+fo/3eQiDeBL6+QkHjnJy/+SmrGHXXL9HDmSaDwv3XPOq\nIjvCPRWq5y6TIF5e9xjUQ4YYAaS/YJij9qxqATqkfAH6VgOIXRQKPRO5JyiJrdjF\nkwwji/FA3Ss++81EVXCEEYZDNrtn0pdlSUaA0Q+SPSuFDnTa/yJurtj+IdtZzqLR\nOgM9I01HRfvd1/58GlVmW5GHjK+PWGdv6gMvCPspcYwq34YSHZin5nYWhItlczWf\nyZkkVlFVPdghHWVzueNYHi41l4R6bM2wBmr+tmbsmEpHG1kJqFBdc1qru6oGOdif\n420VEBMOzptAqvY1uoSET2UmfQXSkuNPycVA/xPYOuatGVV2k/O2Bq7f1Tss0yeo\nxi2VM4JYYNUYHkbJcVwjJHlxkJhdgA/vHPT4XQuIafgowpAyQv7Lh0zq36E5nfjq\nCNNk8FN/usYUrUbmhvxO\n=SNFx\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782\nparent d710d60aee357b17151ca4156675044e19e5b91a\nparent c06c855fe504dd147797d0734e96931e8edc6443\nauthor Jonatan <58578469+anjo7778@users.noreply.github.com> 1796301255 +0000\ncommitter GitHub <noreply@github.com> 1796301255 +0000\n\nMerge c06c855fe504dd147797d0734e96931e8edc6443 into d710d60aee357b17151ca4156675044e19e5b91a\n",
+      "verified_at": "2026-12-03T12:34:16Z"
+    }
+  },
+  "jobs": [
+    {
+      "id": 144255096587,
+      "name": "client-smoke / rendered-client",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47106925587,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare verified complete client pack",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Exercise rendered client and real native skill connection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Require current successful client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Require current weighted body geometry and appearance evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Upload bounded client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 144255096794,
+      "name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47106925587,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare verified optional city fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify optional city runtime and existing-world isolation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Generate physical country cities and verify real save/rejoin",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Require current successful client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Retain native city regression XML",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Upload bounded client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15721421786,
+      "name": "huntersgates-rendered-client-0af83d5b4d257212cba9ea43060d36f7b6908955",
+      "size_in_bytes": 62423420,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15721421786",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15721421786/zip",
+      "expired": false,
+      "created_at": "2026-12-03T12:44:24Z",
+      "expires_at": "2026-12-10T12:44:21Z",
+      "updated_at": "2026-12-03T12:44:24Z",
+      "digest": "sha256:51c6e6deaf72218ae3446867d1b28b989bab3ae946b27c2650eab471add7dcdf",
+      "workflow_run": {
+        "id": 47106925587,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443"
+      }
+    },
+    {
+      "id": 15722065069,
+      "name": "huntersgates-rendered-cities-0af83d5b4d257212cba9ea43060d36f7b6908955",
+      "size_in_bytes": 2147882,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15722065069",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15722065069/zip",
+      "expired": false,
+      "created_at": "2026-12-03T12:49:18Z",
+      "expires_at": "2026-12-10T12:49:16Z",
+      "updated_at": "2026-12-03T12:49:18Z",
+      "digest": "sha256:abdf39d2ffcdd520f56af877854effae4002bd0645d2a188ccbc56097a666079",
+      "workflow_run": {
+        "id": 47106925587,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443"
+      }
+    }
+  ]
+}

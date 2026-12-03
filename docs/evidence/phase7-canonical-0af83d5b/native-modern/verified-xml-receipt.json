@@ -1,0 +1,80 @@
+{
+  "observed_at_utc": "2026-12-03T12:49:19.865717+00:00",
+  "source_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "expected_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "status": "failed",
+  "native": {
+    "path": "full-native.xml",
+    "sha256": "0a4afc3d8a0efd132442503cf2f950add09c2ff834d3c452efb36812ea5d8cc8",
+    "bytes": 86657,
+    "cases": 746,
+    "outcomes": {
+      "failure": 1,
+      "error": 0,
+      "skipped": 0
+    },
+    "suite_attributes": [
+      {},
+      {
+        "time": "546.885",
+        "timestamp": "2026-12-03T12:37:50.986781286Z"
+      }
+    ],
+    "notable_cases": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+        "time": "2.152",
+        "outcomes": [
+          {
+            "kind": "failure",
+            "message": "(-12312987, -60, -13340065) net.minecraft.gametest.framework.GameTestAssertException: Post-destroy hand replacement has its own explicit native owner grant: Use an available native material collector beside the loaded tree.",
+            "text": null
+          }
+        ]
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+        "time": "1.297",
+        "outcomes": []
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "originallandmarkwaitsbeyondpatiencebuildsonceandreleasesitsticket",
+        "time": "1.642",
+        "outcomes": []
+      }
+    ]
+  },
+  "native_cases": 746,
+  "native_passed": 745,
+  "native_failed": 1,
+  "absence_status": "not_run",
+  "profile_isolation_status": "not_run",
+  "failed_cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+      "time": "2.152",
+      "outcomes": [
+        {
+          "kind": "failure",
+          "message": "(-12312987, -60, -13340065) net.minecraft.gametest.framework.GameTestAssertException: Post-destroy hand replacement has its own explicit native owner grant: Use an available native material collector beside the loaded tree.",
+          "text": null
+        }
+      ]
+    }
+  ],
+  "original_return_assertion_failed_markers": 0,
+  "native_log_evidence": [
+    "2026-12-03T12:39:09.9796578Z java.lang.RuntimeException: net.minecraft.gametest.framework.GameTestAssertException: Post-destroy hand replacement has its own explicit native owner grant: Use an available native material collector beside the loaded tree.",
+    "2026-12-03T12:39:09.9849740Z Caused by: net.minecraft.gametest.framework.GameTestAssertException: Post-destroy hand replacement has its own explicit native owner grant: Use an available native material collector beside the loaded tree.",
+    "2026-12-03T12:46:56.5813410Z [12:46:56] [Server thread/INFO] [co.hu.te.NativeLandmarkReadinessGameTests$Fixture/]: HG_NATIVE_LANDMARK_UNREADY age=703 base=BlockPos{x=1408008, y=80, z=1408008} ticket=true builds=0",
+    "2026-12-03T12:46:57.8896378Z [12:46:57] [Server thread/INFO] [co.hu.te.NativeLandmarkReadinessGameTests$Fixture/]: HG_NATIVE_LANDMARK_READY originalBuilderOnce=true realFullReady=true ticketThroughBuild=true markRaised=true resetCleanup=true exceptionCleanup=true",
+    "2026-12-03T12:46:57.9868639Z [12:46:57] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :("
+  ],
+  "original_member_count": 4,
+  "all_original_member_hashes_unchanged": true,
+  "scope": "Original completed full-modern inventory with one timber commissioning fixture failure; later Society-absence and profile-isolation commands skipped. No inferred cause or retry."
+}

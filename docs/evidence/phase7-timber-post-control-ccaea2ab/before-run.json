@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-03T13:09:39.721276+00:00",
+  "source_commit": "ccaea2ab7bdb33264cefdb16c2471a7d3120c697",
+  "source_tree": "312deffa3d1f41b7531845b27c20d925f16434ee",
+  "parent": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "source_sha256": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+  "world_path": "/tmp/phase7-timber-post-control-diagnostic/addon/build/gametest-world/world",
+  "resolved_world_path": "/tmp/phase7-timber-post-control-build/gametest-world/world",
+  "world_exists_before_run": false,
+  "run_count_authorized": 1,
+  "filter": "none",
+  "profile": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "withoutSociety": false
+  },
+  "game_heap_mib": 1536,
+  "active_processors": 2,
+  "gradle_workers": 1,
+  "GITHUB_SHA": "ccaea2ab7bdb33264cefdb16c2471a7d3120c697",
+  "init_script_sha256": "69406f137789194aca24269bcf7e05f3cf3433afc9657724b5ead6b71bcbd1bc"
+}

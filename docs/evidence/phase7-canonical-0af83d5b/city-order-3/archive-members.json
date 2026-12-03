@@ -1,0 +1,47 @@
+[
+  {
+    "path": "diagnostic-latest.log.txt",
+    "bytes": 262054,
+    "sha256": "68370ef3cc3772bd12d317f53039f905e1b72d89c5e236e3156f186b93bdc3f1"
+  },
+  {
+    "path": "forward_creation.png",
+    "bytes": 27438,
+    "sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4"
+  },
+  {
+    "path": "forward_regional_1.png",
+    "bytes": 551289,
+    "sha256": "64e5b13c1c0c5ea00e50c8da00f5ee0deb7c66a3f280d76b52dcd8a28193d072"
+  },
+  {
+    "path": "forward_regional_2.png",
+    "bytes": 533660,
+    "sha256": "0fa57b27447724909d61ffe682da0ea4ca9096bbfdf1a7dd226a5147d6272468"
+  },
+  {
+    "path": "generation-diagnostics.json",
+    "bytes": 9639,
+    "sha256": "fc9c84915a1dd11b863f5bce28bd4d735d44087c8875678496baced1cd14ab8b"
+  },
+  {
+    "path": "result.json",
+    "bytes": 10360309,
+    "sha256": "c1d7281d4cacbf4346575c65ecc9522b5e6f5f3aaf09d5c27810babfd86631d2"
+  },
+  {
+    "path": "reverse_creation.png",
+    "bytes": 27458,
+    "sha256": "f5a431efae10ecc531b817336db1dd0a1a519326a7dea95183e46a153272b8a6"
+  },
+  {
+    "path": "reverse_regional_1.png",
+    "bytes": 551630,
+    "sha256": "d0c9302161d51dc6e553db1ab3e22e58d9898773f87bbe1d9295efa08cee1de5"
+  },
+  {
+    "path": "reverse_regional_2.png",
+    "bytes": 590983,
+    "sha256": "2a94652be1a77a2e373ab4a01bbe1cc844672a3f5db85e0a8ec57cbf7fd3ea8e"
+  }
+]

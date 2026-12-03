@@ -1,0 +1,1160 @@
+{
+  "recorded_at_utc": "2026-12-03T12:54:56.285928+00:00",
+  "source_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "source_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "run_id": 47106925587,
+  "job_id": 144255096794,
+  "job_conclusion": "success",
+  "archive": {
+    "artifact": {
+      "id": 15722065069,
+      "name": "huntersgates-rendered-cities-0af83d5b4d257212cba9ea43060d36f7b6908955",
+      "size_in_bytes": 2147882,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15722065069",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15722065069/zip",
+      "expired": false,
+      "created_at": "2026-12-03T12:49:18Z",
+      "expires_at": "2026-12-10T12:49:16Z",
+      "updated_at": "2026-12-03T12:49:18Z",
+      "digest": "sha256:abdf39d2ffcdd520f56af877854effae4002bd0645d2a188ccbc56097a666079",
+      "workflow_run": {
+        "id": 47106925587,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443"
+      }
+    },
+    "archive_sha256": "abdf39d2ffcdd520f56af877854effae4002bd0645d2a188ccbc56097a666079",
+    "archive_bytes": 2147882,
+    "crc_valid": true,
+    "members": {
+      "capital_skyline.png": {
+        "bytes": 535355,
+        "sha256": "71c9efc71b6ad335572758c2d640905acefdb069d29c9b784f93067b25ea1a60"
+      },
+      "cities_creation.png": {
+        "bytes": 27438,
+        "sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4"
+      },
+      "city_rejoined.png": {
+        "bytes": 565648,
+        "sha256": "9023087c70b8421b59c9b26e389e40dc9a926768afe7b1c74f940172d366d23a"
+      },
+      "diagnostic-latest.log.txt": {
+        "bytes": 262054,
+        "sha256": "e36e563009c87236c2eff7339fed3f9eaed1ac2bc4309031af50f423ada4897d"
+      },
+      "native-city-tests.xml": {
+        "bytes": 80232,
+        "sha256": "2d3a9de9c69e3c94d5c4f7dc9b10eb2c4ed66c63044fe69bf229871023391ab7"
+      },
+      "result.json": {
+        "bytes": 5680989,
+        "sha256": "9849766e610dfecb694970f3eea9c20764b98f84bc4d61fe7fb91b9b4ed25a69"
+      },
+      "regional_skyline.png": {
+        "bytes": 432499,
+        "sha256": "0c4ee2678e6a93dfdda180a94332c7502126c4cd44af26783658429d143675f3"
+      },
+      "roads_status.png": {
+        "bytes": 522801,
+        "sha256": "b7e39d1672dd31786d3e19e9443713d30920fc7077d6d0977639727ed5a2e13a"
+      },
+      "terrain-calibration.json": {
+        "bytes": 133149,
+        "sha256": "2a9a1489267af12161db936b35690b933eb4f19789268546eee2b940694d20b6"
+      }
+    }
+  },
+  "complete_job_log": {
+    "run_id": 47106925587,
+    "job_id": 144255096794,
+    "characters": 1558315,
+    "bytes": 1558373,
+    "sha256": "d03a8d8787ece14b59059f9b6071771aba57d5cdf59d06917299997c8abffd77",
+    "compressed_bytes": 112251,
+    "compressed_sha256": "2cb4ff89b34c201a69035d384d3688fa9dc99ba29a75907be13401696ecbfaea",
+    "scope": "Complete decoded original GitHub job log; no lines dropped"
+  },
+  "strict_verifier": {
+    "verifier": "tools/verify_city_smoke.py:verify",
+    "status": "pass",
+    "exit_code": 0,
+    "source": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "elapsed_seconds": 2.278,
+    "scope": "Unchanged original verifier with supported explicit evidence/source parameters; no collector/game.",
+    "complete_verifier_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_xml": {
+      "cases": 698,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "sha256": "2d3a9de9c69e3c94d5c4f7dc9b10eb2c4ed66c63044fe69bf229871023391ab7"
+    },
+    "checks": 58,
+    "declared_screenshots": 5,
+    "explicit_chunk_requests": 15
+  },
+  "all_original_members_rechecked_after_verifier": true,
+  "original_result_sha256": "9849766e610dfecb694970f3eea9c20764b98f84bc4d61fe7fb91b9b4ed25a69",
+  "checks": 58,
+  "captures": 5,
+  "explicit_chunk_requests": 15,
+  "explicit_chunk_request_limit": 104,
+  "human_visual_acceptance": "not_claimed",
+  "rejoin": {
+    "geometry_unchanged": true,
+    "profile_unchanged": true,
+    "hashes": {
+      "capital_building": "82eb2f0193fa3998cd343d00110b8da4b635343a4da529d43dd991943c64ce64",
+      "regional_building": "020e52a0e384736608306f9cd4335d02602397d0c41c726c37103dec2fac89e0",
+      "regional_street": "2b832b50b3c9bb2a7ffd40475832346e3d11173b98e4339eeb0a1a4822862b04",
+      "capital_street": "9db402ef1c80dba4fce8c298878d72ac2da90122465d16528e6b46f985653c77",
+      "outside": "e23f79fec2be7282b438392fff81fd9c143e3bf260d20a1ed0192711754f33a0"
+    },
+    "terrain_resampled": false,
+    "hashes_unchanged": true,
+    "plan_fingerprint": "4c0b3523ae6a5aafe7f40e99a6b1535a9f965b7b4523e00ef56e521822de1db3",
+    "terrain_fingerprint": "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556",
+    "profile": "huntersgates_modern_v1",
+    "world_folder": "hunters-gates-city-smoke",
+    "terrain_unchanged": true
+  },
+  "physical_summary": {
+    "status": "passed",
+    "all_selected_writer_batches_complete": true,
+    "support_columns_checked": 43411,
+    "support_blocks_checked": 119535,
+    "failed_support_columns": 0,
+    "error_count": 0,
+    "reopened_chunks": {
+      "-6,5": {
+        "passed": true,
+        "support_columns_checked": 256,
+        "failure_examples": [],
+        "failed_support_columns": 0,
+        "support_blocks_checked": 977,
+        "in_scope": true
+      },
+      "-7,4": {
+        "passed": true,
+        "support_columns_checked": 255,
+        "failure_examples": [],
+        "failed_support_columns": 0,
+        "support_blocks_checked": 910,
+        "in_scope": true
+      },
+      "-23,-21": {
+        "passed": true,
+        "support_columns_checked": 256,
+        "failure_examples": [],
+        "failed_support_columns": 0,
+        "support_blocks_checked": 256,
+        "in_scope": true
+      },
+      "-24,-20": {
+        "passed": true,
+        "support_columns_checked": 255,
+        "failure_examples": [],
+        "failed_support_columns": 0,
+        "support_blocks_checked": 255,
+        "in_scope": true
+      }
+    }
+  },
+  "road_topology": {
+    "reopen_publication": {
+      "anchor_samples": 0,
+      "created_during_load": false,
+      "new_city_world": true,
+      "before_spawn": true
+    },
+    "command_results": [
+      1,
+      1
+    ],
+    "reopened": {
+      "native_street_fingerprint": "405bfcb8c3193477392ca832f01d42d65d30d7d3ec08f4298237c8249a1e3e82",
+      "graph": {
+        "policy": 1,
+        "seed": 9,
+        "geometryFingerprint": "4c0b3523ae6a5aafe7f40e99a6b1535a9f965b7b4523e00ef56e521822de1db3",
+        "terrainFingerprint": "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556",
+        "anchors": [
+          {
+            "site": {
+              "countryId": 0,
+              "cityId": 0
+            },
+            "anchors": {
+              "junction": {
+                "point": {
+                  "x": -88,
+                  "z": 88
+                },
+                "nativeStreetCandidate": true
+              },
+              "north": {
+                "point": {
+                  "x": -120,
+                  "z": 0
+                },
+                "nativeStreetCandidate": true
+              },
+              "east": {
+                "point": {
+                  "x": -1,
+                  "z": 88
+                },
+                "nativeStreetCandidate": true
+              },
+              "south": {
+                "point": {
+                  "x": -88,
+                  "z": 175
+                },
+                "nativeStreetCandidate": false
+              },
+              "west": {
+                "point": {
+                  "x": -176,
+                  "z": 88
+                },
+                "nativeStreetCandidate": true
+              }
+            }
+          },
+          {
+            "site": {
+              "countryId": 0,
+              "cityId": 1
+            },
+            "anchors": {
+              "junction": {
+                "point": {
+                  "x": -360,
+                  "z": -328
+                },
+                "nativeStreetCandidate": true
+              },
+              "north": {
+                "point": {
+                  "x": -360,
+                  "z": -384
+                },
+                "nativeStreetCandidate": true
+              },
+              "east": {
+                "point": {
+                  "x": -305,
+                  "z": -296
+                },
+                "nativeStreetCandidate": true
+              },
+              "south": {
+                "point": {
+                  "x": -360,
+                  "z": -273
+                },
+                "nativeStreetCandidate": true
+              },
+              "west": {
+                "point": {
+                  "x": -416,
+                  "z": -328
+                },
+                "nativeStreetCandidate": true
+              }
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "id": "city/0/0/east",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -1,
+              "z": 88
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/0/junction",
+            "kind": "CITY_JUNCTION",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -88,
+              "z": 88
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/0/north",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -120,
+              "z": 0
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/0/south",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -88,
+              "z": 175
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": false
+          },
+          {
+            "id": "city/0/0/west",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -176,
+              "z": 88
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/east",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -305,
+              "z": -296
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/junction",
+            "kind": "CITY_JUNCTION",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -360,
+              "z": -328
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/north",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -360,
+              "z": -384
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/south",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -360,
+              "z": -273
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/west",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -416,
+              "z": -328
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "junction/0/-120/88",
+            "kind": "ROAD_JUNCTION",
+            "countryId": 0,
+            "cityId": -1,
+            "point": {
+              "x": -120,
+              "z": 88
+            },
+            "admission": "NOT_APPLICABLE",
+            "nativeStreetCandidate": false
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge/06687f798eff71c08ce4c3d9498d60abde099d2358912191231da12443c6770e/0",
+            "kind": "LOCAL",
+            "from": "city/0/0/junction",
+            "to": "junction/0/-120/88",
+            "waypoints": [
+              {
+                "x": -88,
+                "z": 88
+              },
+              {
+                "x": -120,
+                "z": 88
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/06687f798eff71c08ce4c3d9498d60abde099d2358912191231da12443c6770e/1",
+            "kind": "LOCAL",
+            "from": "junction/0/-120/88",
+            "to": "city/0/0/west",
+            "waypoints": [
+              {
+                "x": -120,
+                "z": 88
+              },
+              {
+                "x": -176,
+                "z": 88
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/36c69253872d5805715e812517bd88ce23db6c02bdde815f973adca88fffa744/0",
+            "kind": "LOCAL",
+            "from": "city/0/0/east",
+            "to": "city/0/0/junction",
+            "waypoints": [
+              {
+                "x": -1,
+                "z": 88
+              },
+              {
+                "x": -88,
+                "z": 88
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/3b7399df1fbd51b8d76272991c45901edafca737f9f06a20303e66ae5fe08f31/0",
+            "kind": "LOCAL",
+            "from": "city/0/1/junction",
+            "to": "city/0/1/south",
+            "waypoints": [
+              {
+                "x": -360,
+                "z": -328
+              },
+              {
+                "x": -360,
+                "z": -273
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/3ce0fa37a4b0af2db5597789c0b1d02b8367c791c5d593e012f345471f977ec2/0",
+            "kind": "LOCAL",
+            "from": "city/0/1/junction",
+            "to": "city/0/1/north",
+            "waypoints": [
+              {
+                "x": -360,
+                "z": -328
+              },
+              {
+                "x": -360,
+                "z": -384
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/5983b211e144070665d1cf2a2d33952539e7bb2df2e13b880675b3243ab21a42/0",
+            "kind": "NATIONAL",
+            "from": "city/0/0/north",
+            "to": "city/0/1/south",
+            "waypoints": [
+              {
+                "x": -120,
+                "z": 0
+              },
+              {
+                "x": -360,
+                "z": 0
+              },
+              {
+                "x": -360,
+                "z": -273
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/7e017517775175a57b9ef88195edaca301fbd20e2d6316ab9bb6e1cda46a4985/0",
+            "kind": "LOCAL",
+            "from": "city/0/1/east",
+            "to": "city/0/1/junction",
+            "waypoints": [
+              {
+                "x": -305,
+                "z": -296
+              },
+              {
+                "x": -305,
+                "z": -328
+              },
+              {
+                "x": -360,
+                "z": -328
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/e43bf3a3114ee324725ab084ffd62504a79791152e94500e4d0550e0ad8acc49/0",
+            "kind": "LOCAL",
+            "from": "city/0/0/junction",
+            "to": "city/0/0/south",
+            "waypoints": [
+              {
+                "x": -88,
+                "z": 88
+              },
+              {
+                "x": -88,
+                "z": 175
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/ecbe4c0751df8c455d5b1aadff3a1208db7878b2ee44edad7e725cfaeaf0808e/0",
+            "kind": "LOCAL",
+            "from": "city/0/1/junction",
+            "to": "city/0/1/west",
+            "waypoints": [
+              {
+                "x": -360,
+                "z": -328
+              },
+              {
+                "x": -416,
+                "z": -328
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/f51fd2087334e8e9ffb63fca9d3b1c17eeb1d2962ec120cb28e579416f56269d/0",
+            "kind": "LOCAL",
+            "from": "city/0/0/junction",
+            "to": "junction/0/-120/88",
+            "waypoints": [
+              {
+                "x": -88,
+                "z": 88
+              },
+              {
+                "x": -120,
+                "z": 88
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/f51fd2087334e8e9ffb63fca9d3b1c17eeb1d2962ec120cb28e579416f56269d/1",
+            "kind": "LOCAL",
+            "from": "junction/0/-120/88",
+            "to": "city/0/0/north",
+            "waypoints": [
+              {
+                "x": -120,
+                "z": 88
+              },
+              {
+                "x": -120,
+                "z": 0
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          }
+        ],
+        "fingerprint": "6357be6979e2438a409bf30011c2dc15ee7b87411ef8d8ccc4b60e6b5c99d7c4"
+      },
+      "origin": "NEW_CITY_WORLD",
+      "schema": 1
+    },
+    "new_runtime_objects": true,
+    "initial": {
+      "native_street_fingerprint": "405bfcb8c3193477392ca832f01d42d65d30d7d3ec08f4298237c8249a1e3e82",
+      "graph": {
+        "policy": 1,
+        "seed": 9,
+        "geometryFingerprint": "4c0b3523ae6a5aafe7f40e99a6b1535a9f965b7b4523e00ef56e521822de1db3",
+        "terrainFingerprint": "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556",
+        "anchors": [
+          {
+            "site": {
+              "countryId": 0,
+              "cityId": 0
+            },
+            "anchors": {
+              "junction": {
+                "point": {
+                  "x": -88,
+                  "z": 88
+                },
+                "nativeStreetCandidate": true
+              },
+              "north": {
+                "point": {
+                  "x": -120,
+                  "z": 0
+                },
+                "nativeStreetCandidate": true
+              },
+              "east": {
+                "point": {
+                  "x": -1,
+                  "z": 88
+                },
+                "nativeStreetCandidate": true
+              },
+              "south": {
+                "point": {
+                  "x": -88,
+                  "z": 175
+                },
+                "nativeStreetCandidate": false
+              },
+              "west": {
+                "point": {
+                  "x": -176,
+                  "z": 88
+                },
+                "nativeStreetCandidate": true
+              }
+            }
+          },
+          {
+            "site": {
+              "countryId": 0,
+              "cityId": 1
+            },
+            "anchors": {
+              "junction": {
+                "point": {
+                  "x": -360,
+                  "z": -328
+                },
+                "nativeStreetCandidate": true
+              },
+              "north": {
+                "point": {
+                  "x": -360,
+                  "z": -384
+                },
+                "nativeStreetCandidate": true
+              },
+              "east": {
+                "point": {
+                  "x": -305,
+                  "z": -296
+                },
+                "nativeStreetCandidate": true
+              },
+              "south": {
+                "point": {
+                  "x": -360,
+                  "z": -273
+                },
+                "nativeStreetCandidate": true
+              },
+              "west": {
+                "point": {
+                  "x": -416,
+                  "z": -328
+                },
+                "nativeStreetCandidate": true
+              }
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "id": "city/0/0/east",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -1,
+              "z": 88
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/0/junction",
+            "kind": "CITY_JUNCTION",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -88,
+              "z": 88
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/0/north",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -120,
+              "z": 0
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/0/south",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -88,
+              "z": 175
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": false
+          },
+          {
+            "id": "city/0/0/west",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 0,
+            "point": {
+              "x": -176,
+              "z": 88
+            },
+            "admission": "RELOCATED",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/east",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -305,
+              "z": -296
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/junction",
+            "kind": "CITY_JUNCTION",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -360,
+              "z": -328
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/north",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -360,
+              "z": -384
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/south",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -360,
+              "z": -273
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "city/0/1/west",
+            "kind": "CITY_ENTRANCE",
+            "countryId": 0,
+            "cityId": 1,
+            "point": {
+              "x": -416,
+              "z": -328
+            },
+            "admission": "READY",
+            "nativeStreetCandidate": true
+          },
+          {
+            "id": "junction/0/-120/88",
+            "kind": "ROAD_JUNCTION",
+            "countryId": 0,
+            "cityId": -1,
+            "point": {
+              "x": -120,
+              "z": 88
+            },
+            "admission": "NOT_APPLICABLE",
+            "nativeStreetCandidate": false
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge/06687f798eff71c08ce4c3d9498d60abde099d2358912191231da12443c6770e/0",
+            "kind": "LOCAL",
+            "from": "city/0/0/junction",
+            "to": "junction/0/-120/88",
+            "waypoints": [
+              {
+                "x": -88,
+                "z": 88
+              },
+              {
+                "x": -120,
+                "z": 88
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/06687f798eff71c08ce4c3d9498d60abde099d2358912191231da12443c6770e/1",
+            "kind": "LOCAL",
+            "from": "junction/0/-120/88",
+            "to": "city/0/0/west",
+            "waypoints": [
+              {
+                "x": -120,
+                "z": 88
+              },
+              {
+                "x": -176,
+                "z": 88
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/36c69253872d5805715e812517bd88ce23db6c02bdde815f973adca88fffa744/0",
+            "kind": "LOCAL",
+            "from": "city/0/0/east",
+            "to": "city/0/0/junction",
+            "waypoints": [
+              {
+                "x": -1,
+                "z": 88
+              },
+              {
+                "x": -88,
+                "z": 88
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/3b7399df1fbd51b8d76272991c45901edafca737f9f06a20303e66ae5fe08f31/0",
+            "kind": "LOCAL",
+            "from": "city/0/1/junction",
+            "to": "city/0/1/south",
+            "waypoints": [
+              {
+                "x": -360,
+                "z": -328
+              },
+              {
+                "x": -360,
+                "z": -273
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/3ce0fa37a4b0af2db5597789c0b1d02b8367c791c5d593e012f345471f977ec2/0",
+            "kind": "LOCAL",
+            "from": "city/0/1/junction",
+            "to": "city/0/1/north",
+            "waypoints": [
+              {
+                "x": -360,
+                "z": -328
+              },
+              {
+                "x": -360,
+                "z": -384
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/5983b211e144070665d1cf2a2d33952539e7bb2df2e13b880675b3243ab21a42/0",
+            "kind": "NATIONAL",
+            "from": "city/0/0/north",
+            "to": "city/0/1/south",
+            "waypoints": [
+              {
+                "x": -120,
+                "z": 0
+              },
+              {
+                "x": -360,
+                "z": 0
+              },
+              {
+                "x": -360,
+                "z": -273
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/7e017517775175a57b9ef88195edaca301fbd20e2d6316ab9bb6e1cda46a4985/0",
+            "kind": "LOCAL",
+            "from": "city/0/1/east",
+            "to": "city/0/1/junction",
+            "waypoints": [
+              {
+                "x": -305,
+                "z": -296
+              },
+              {
+                "x": -305,
+                "z": -328
+              },
+              {
+                "x": -360,
+                "z": -328
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/e43bf3a3114ee324725ab084ffd62504a79791152e94500e4d0550e0ad8acc49/0",
+            "kind": "LOCAL",
+            "from": "city/0/0/junction",
+            "to": "city/0/0/south",
+            "waypoints": [
+              {
+                "x": -88,
+                "z": 88
+              },
+              {
+                "x": -88,
+                "z": 175
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/ecbe4c0751df8c455d5b1aadff3a1208db7878b2ee44edad7e725cfaeaf0808e/0",
+            "kind": "LOCAL",
+            "from": "city/0/1/junction",
+            "to": "city/0/1/west",
+            "waypoints": [
+              {
+                "x": -360,
+                "z": -328
+              },
+              {
+                "x": -416,
+                "z": -328
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/f51fd2087334e8e9ffb63fca9d3b1c17eeb1d2962ec120cb28e579416f56269d/0",
+            "kind": "LOCAL",
+            "from": "city/0/0/junction",
+            "to": "junction/0/-120/88",
+            "waypoints": [
+              {
+                "x": -88,
+                "z": 88
+              },
+              {
+                "x": -120,
+                "z": 88
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          },
+          {
+            "id": "edge/f51fd2087334e8e9ffb63fca9d3b1c17eeb1d2962ec120cb28e579416f56269d/1",
+            "kind": "LOCAL",
+            "from": "junction/0/-120/88",
+            "to": "city/0/0/north",
+            "waypoints": [
+              {
+                "x": -120,
+                "z": 88
+              },
+              {
+                "x": -120,
+                "z": 0
+              }
+            ],
+            "alternative": false,
+            "state": "UNSURVEYED"
+          }
+        ],
+        "fingerprint": "6357be6979e2438a409bf30011c2dc15ee7b87411ef8d8ccc4b60e6b5c99d7c4"
+      },
+      "origin": "NEW_CITY_WORLD",
+      "schema": 1
+    },
+    "load_events": 2,
+    "schema": 1,
+    "commands": [
+      "hunterroads status",
+      "hunterroads route 0 0 0 1"
+    ],
+    "received_feedback": [
+      "Terrain surveys, road construction and vehicle travel are pending.",
+      "Planned route 0:0 -> 0:1: 688 blocks, 4 sections.",
+      "Connections are planned. Road construction and vehicle travel are pending.",
+      "Road plan 6357be6979e2: 2 city sites; 2 approved for buildings."
+    ],
+    "command_permission_level": 0,
+    "initial_publication": {
+      "anchor_samples": 90,
+      "created_during_load": true,
+      "new_city_world": true,
+      "before_spawn": true
+    },
+    "scope": "planned_graph_only",
+    "reopened_route": {
+      "nodeIds": [
+        "city/0/0/junction",
+        "junction/0/-120/88",
+        "city/0/0/north",
+        "city/0/1/south",
+        "city/0/1/junction"
+      ],
+      "edgeIds": [
+        "edge/06687f798eff71c08ce4c3d9498d60abde099d2358912191231da12443c6770e/0",
+        "edge/f51fd2087334e8e9ffb63fca9d3b1c17eeb1d2962ec120cb28e579416f56269d/1",
+        "edge/5983b211e144070665d1cf2a2d33952539e7bb2df2e13b880675b3243ab21a42/0",
+        "edge/3b7399df1fbd51b8d76272991c45901edafca737f9f06a20303e66ae5fe08f31/0"
+      ],
+      "distanceBlocks": 688
+    },
+    "pending_construction_feedback_received": true,
+    "checkpoint_unchanged": true,
+    "route_feedback_received": true,
+    "initial_route": {
+      "nodeIds": [
+        "city/0/0/junction",
+        "junction/0/-120/88",
+        "city/0/0/north",
+        "city/0/1/south",
+        "city/0/1/junction"
+      ],
+      "edgeIds": [
+        "edge/06687f798eff71c08ce4c3d9498d60abde099d2358912191231da12443c6770e/0",
+        "edge/f51fd2087334e8e9ffb63fca9d3b1c17eeb1d2962ec120cb28e579416f56269d/1",
+        "edge/5983b211e144070665d1cf2a2d33952539e7bb2df2e13b880675b3243ab21a42/0",
+        "edge/3b7399df1fbd51b8d76272991c45901edafca737f9f06a20303e66ae5fe08f31/0"
+      ],
+      "distanceBlocks": 688
+    },
+    "save_rejoin_verified": true,
+    "operational_route_available": false,
+    "read_only_commands": true,
+    "status_feedback_received": true,
+    "to": {
+      "countryId": 0,
+      "cityId": 1
+    },
+    "command_count": 2,
+    "from": {
+      "countryId": 0,
+      "cityId": 0
+    },
+    "physical_connectivity": "not_tested",
+    "vehicle_driveability": "not_tested"
+  },
+  "selected_original_frames_inspected": [
+    {
+      "absolute_path": "/tmp/phase7-canonical-0af83d5b-rendered/cities/artifact/regional_skyline.png",
+      "bytes": 432499,
+      "sha256": "0c4ee2678e6a93dfdda180a94332c7502126c4cd44af26783658429d143675f3",
+      "observation": "Visible regional foreground buildings/streets/trees; peripheral geometry is not fully visually accepted."
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-0af83d5b-rendered/cities/artifact/roads_status.png",
+      "bytes": 522801,
+      "sha256": "b7e39d1672dd31786d3e19e9443713d30920fc7077d6d0977639727ed5a2e13a",
+      "observation": "Readable production planned-road status/route feedback over regional scene; distant structures differ from earlier skyline capture, with no causal geometry/culling conclusion."
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-0af83d5b-rendered/cities/artifact/city_rejoined.png",
+      "bytes": 565648,
+      "sha256": "9023087c70b8421b59c9b26e389e40dc9a926768afe7b1c74f940172d366d23a",
+      "observation": "Visible rejoined capital skyline with foreground multistory buildings and street/grass layout; saved equality comes from block hashes."
+    }
+  ],
+  "limits": [
+    "Only these3original city frames manually inspected; all5capture hashes strictly verified.",
+    "One fixed-seed world plus actual same-world save/full close/rejoin, no independent generation-order proof from this job.",
+    "15explicit fixture FULL requests exclude ordinary spawn/client render-distance loading.",
+    "Planned road graph does not prove operational connectivity or vehicle driveability.",
+    "Prior159 peripheral visual observation is not transferred as a new factual defect or claimed repaired here."
+  ]
+}

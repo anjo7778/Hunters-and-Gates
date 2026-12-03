@@ -1,0 +1,26 @@
+{
+  "source_head": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "actual_ci_merge": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "run_id": 47106925587,
+  "reviewer": "root",
+  "basis": "Root reported direct inspection of these two exact original current-source frames; no unviewed frame is included.",
+  "frames": [
+    {
+      "member": "phase7_forge_impact.png",
+      "original_path": "/tmp/phase7-canonical-0af83d5b-rendered/client/artifact/phase7_forge_impact.png",
+      "bytes": 97404,
+      "sha256": "122f82fe5f363623459e31bfd8db814eb47a18a7027126c83f6e9abf93ed3b69",
+      "observation": "Visible native hand and impact/contact particles."
+    },
+    {
+      "member": "phone_market.png",
+      "original_path": "/tmp/phase7-canonical-0af83d5b-rendered/client/artifact/phone_market.png",
+      "bytes": 76120,
+      "sha256": "5f298227e262e88837eb28d16680cc751c06383eab0f755394514b994a5d705c",
+      "observation": "Visible readable market UI without observed clipping."
+    }
+  ],
+  "human_visual_acceptance": "not_claimed",
+  "scope": "Visible native-hand forge impact/contact and readable phone market UI in these two frames. Does not establish general geometry, all-frame appearance, gameplay, or save/rejoin acceptance."
+}

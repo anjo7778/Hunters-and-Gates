@@ -1,0 +1,1095 @@
+{
+  "schema": 1,
+  "source": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "run_id": 47106925587,
+  "job_id": 144255096854,
+  "job_log_sha256": "57da260eec052f84a336bcb7e522309eb96abafc306a2334047940f309744a75",
+  "clock_scope": "Hosted original job-log UTC stamps; elapsed interval until the next logged step is not CPU time. Step names mark entry, not necessarily completion.",
+  "original_step_count": 179,
+  "result_check_count": 179,
+  "result_check_log_coverage": {
+    "all_checks_accounted_for": true,
+    "direct_matching_names": 178,
+    "known_native_beta_warning_name_mapping": {
+      "logged": "displaying native MTR beta warning",
+      "checked": "acknowledged the visible native MTR beta warning through Escape",
+      "source": "RenderedModernWorldSmoke.java native Escape acknowledgement path"
+    },
+    "notes": "Checkpoint labels are generic sequential fixture labels. Travelled distances are read from native journey receipts, not inferred from checkpoint label numbers."
+  },
+  "steps": [
+    {
+      "log_line": 1360,
+      "utc": "2026-12-03T12:37:45.4783125Z",
+      "step": "displaying native MTR beta warning",
+      "seconds_until_next_logged_step": 20.998916
+    },
+    {
+      "log_line": 1361,
+      "utc": "2026-12-03T12:38:06.4772283Z",
+      "step": "title screen ready",
+      "seconds_until_next_logged_step": 9.7e-05
+    },
+    {
+      "log_line": 1362,
+      "utc": "2026-12-03T12:38:06.4773251Z",
+      "step": "open ordinary new-world screen with exact native runtimes",
+      "seconds_until_next_logged_step": 3.900876
+    },
+    {
+      "log_line": 1560,
+      "utc": "2026-12-03T12:38:10.3782018Z",
+      "step": "native world settings ready",
+      "seconds_until_next_logged_step": 0.199118
+    },
+    {
+      "log_line": 1561,
+      "utc": "2026-12-03T12:38:10.5773195Z",
+      "step": "choose reproducible normal terrain and disposable observation rules",
+      "seconds_until_next_logged_step": 0.199963
+    },
+    {
+      "log_line": 1562,
+      "utc": "2026-12-03T12:38:10.7772829Z",
+      "step": "open Hunters and Gates creation tab",
+      "seconds_until_next_logged_step": 0.20085
+    },
+    {
+      "log_line": 1563,
+      "utc": "2026-12-03T12:38:10.9781324Z",
+      "step": "open creation settings",
+      "seconds_until_next_logged_step": 0.202009
+    },
+    {
+      "log_line": 1564,
+      "utc": "2026-12-03T12:38:11.1801415Z",
+      "step": "creation settings ready",
+      "seconds_until_next_logged_step": 0.001908
+    },
+    {
+      "log_line": 1565,
+      "utc": "2026-12-03T12:38:11.1820496Z",
+      "step": "open country editor",
+      "seconds_until_next_logged_step": 0.095241
+    },
+    {
+      "log_line": 1566,
+      "utc": "2026-12-03T12:38:11.2772900Z",
+      "step": "country editor ready",
+      "seconds_until_next_logged_step": 0.000264
+    },
+    {
+      "log_line": 1567,
+      "utc": "2026-12-03T12:38:11.2775547Z",
+      "step": "choose the declared countries with capitals and regional cities",
+      "seconds_until_next_logged_step": 0.101172
+    },
+    {
+      "log_line": 1568,
+      "utc": "2026-12-03T12:38:11.3787265Z",
+      "step": "enable the actual physical city creation option",
+      "seconds_until_next_logged_step": 0.000176
+    },
+    {
+      "log_line": 1569,
+      "utc": "2026-12-03T12:38:11.3789025Z",
+      "step": "apply the native creation draft",
+      "seconds_until_next_logged_step": 0.100198
+    },
+    {
+      "log_line": 1570,
+      "utc": "2026-12-03T12:38:11.4791006Z",
+      "step": "request creation screenshot",
+      "seconds_until_next_logged_step": 0.000463
+    },
+    {
+      "log_line": 1571,
+      "utc": "2026-12-03T12:38:11.4795638Z",
+      "step": "creation screenshot captured",
+      "seconds_until_next_logged_step": 0.203541
+    },
+    {
+      "log_line": 1573,
+      "utc": "2026-12-03T12:38:11.6831045Z",
+      "step": "return from country editor",
+      "seconds_until_next_logged_step": 0.094182
+    },
+    {
+      "log_line": 1574,
+      "utc": "2026-12-03T12:38:11.7772867Z",
+      "step": "return to native world creation",
+      "seconds_until_next_logged_step": 0.10184
+    },
+    {
+      "log_line": 1575,
+      "utc": "2026-12-03T12:38:11.8791263Z",
+      "step": "create the real modern world",
+      "seconds_until_next_logged_step": 0.198166
+    },
+    {
+      "log_line": 1576,
+      "utc": "2026-12-03T12:38:12.0772927Z",
+      "step": "fresh world joined",
+      "seconds_until_next_logged_step": 189.000841
+    },
+    {
+      "log_line": 2364,
+      "utc": "2026-12-03T12:41:21.0781331Z",
+      "step": "retain the actual customer identity",
+      "seconds_until_next_logged_step": 0.004042
+    },
+    {
+      "log_line": 2365,
+      "utc": "2026-12-03T12:41:21.0821751Z",
+      "step": "verify the automatic full-world activation",
+      "seconds_until_next_logged_step": 0.096982
+    },
+    {
+      "log_line": 2366,
+      "utc": "2026-12-03T12:41:21.1791576Z",
+      "step": "require naturally admitted connected ferry ports",
+      "seconds_until_next_logged_step": 0.002932
+    },
+    {
+      "log_line": 2367,
+      "utc": "2026-12-03T12:41:21.1820896Z",
+      "step": "automatic native ferry registration and depot paths ready",
+      "seconds_until_next_logged_step": 0.097188
+    },
+    {
+      "log_line": 2368,
+      "utc": "2026-12-03T12:41:21.2792777Z",
+      "step": "begin observed ferry journey cost window",
+      "seconds_until_next_logged_step": 0.005812
+    },
+    {
+      "log_line": 2369,
+      "utc": "2026-12-03T12:41:21.2850891Z",
+      "step": "protect the disposable noncombat ferry observer from mob attacks",
+      "seconds_until_next_logged_step": 0.39404
+    },
+    {
+      "log_line": 2370,
+      "utc": "2026-12-03T12:41:21.6791293Z",
+      "step": "select normally generated coastal_ferry stops",
+      "seconds_until_next_logged_step": 0.100005
+    },
+    {
+      "log_line": 2371,
+      "utc": "2026-12-03T12:41:21.7791347Z",
+      "step": "explore only coastal_ferry endpoint footprints",
+      "seconds_until_next_logged_step": 236.398363
+    },
+    {
+      "log_line": 2376,
+      "utc": "2026-12-03T12:45:18.1774976Z",
+      "step": "verify completed coastal_ferry endpoints",
+      "seconds_until_next_logged_step": 0.100647
+    },
+    {
+      "log_line": 2377,
+      "utc": "2026-12-03T12:45:18.2781448Z",
+      "step": "close the previous native menu before coastal_ferry tickets",
+      "seconds_until_next_logged_step": 0.003938
+    },
+    {
+      "log_line": 2378,
+      "utc": "2026-12-03T12:45:18.2820829Z",
+      "step": "approach the real coastal_ferry tickets lectern",
+      "seconds_until_next_logged_step": 0.197503
+    },
+    {
+      "log_line": 2380,
+      "utc": "2026-12-03T12:45:18.4795850Z",
+      "step": "coastal_ferry tickets physical lectern synchronized",
+      "seconds_until_next_logged_step": 71.100902
+    },
+    {
+      "log_line": 2392,
+      "utc": "2026-12-03T12:46:29.5804872Z",
+      "step": "coastal_ferry tickets native counter approach settled",
+      "seconds_until_next_logged_step": 0.897678
+    },
+    {
+      "log_line": 2395,
+      "utc": "2026-12-03T12:46:30.4781658Z",
+      "step": "coastal_ferry tickets actual client ray reaches its lectern",
+      "seconds_until_next_logged_step": 0.001889
+    },
+    {
+      "log_line": 2396,
+      "utc": "2026-12-03T12:46:30.4800548Z",
+      "step": "use the actual coastal_ferry tickets lectern",
+      "seconds_until_next_logged_step": 0.008999
+    },
+    {
+      "log_line": 2398,
+      "utc": "2026-12-03T12:46:30.4890530Z",
+      "step": "coastal_ferry tickets authenticated menu opened",
+      "seconds_until_next_logged_step": 0.594102
+    },
+    {
+      "log_line": 2399,
+      "utc": "2026-12-03T12:46:31.0831555Z",
+      "step": "open the native TRAVEL section for coastal_ferry tickets",
+      "seconds_until_next_logged_step": 0.697006
+    },
+    {
+      "log_line": 2400,
+      "utc": "2026-12-03T12:46:31.7801615Z",
+      "step": "coastal_ferry tickets requested section ready",
+      "seconds_until_next_logged_step": 0.599197
+    },
+    {
+      "log_line": 2401,
+      "utc": "2026-12-03T12:46:32.3793585Z",
+      "step": "filter actual coastal_ferry departures",
+      "seconds_until_next_logged_step": 1.097905
+    },
+    {
+      "log_line": 2403,
+      "utc": "2026-12-03T12:46:33.4772633Z",
+      "step": "record coastal_ferry native wallet and existing tickets",
+      "seconds_until_next_logged_step": 0.402933
+    },
+    {
+      "log_line": 2404,
+      "utc": "2026-12-03T12:46:33.8801966Z",
+      "step": "buy actual coastal_ferry ticket",
+      "seconds_until_next_logged_step": 1.805921
+    },
+    {
+      "log_line": 2407,
+      "utc": "2026-12-03T12:46:35.6861179Z",
+      "step": "verify one paid coastal_ferry ticket",
+      "seconds_until_next_logged_step": 0.60701
+    },
+    {
+      "log_line": 2410,
+      "utc": "2026-12-03T12:46:36.2931270Z",
+      "step": "request coastal_ferry_ticket screenshot",
+      "seconds_until_next_logged_step": 0.386141
+    },
+    {
+      "log_line": 2411,
+      "utc": "2026-12-03T12:46:36.6792682Z",
+      "step": "coastal_ferry_ticket screenshot captured",
+      "seconds_until_next_logged_step": 2.00183
+    },
+    {
+      "log_line": 2413,
+      "utc": "2026-12-03T12:46:38.6810988Z",
+      "step": "close coastal_ferry ticket menu",
+      "seconds_until_next_logged_step": 0.497069
+    },
+    {
+      "log_line": 2414,
+      "utc": "2026-12-03T12:46:39.1781679Z",
+      "step": "approach the generated coastal_ferry origin platform",
+      "seconds_until_next_logged_step": 0.100474
+    },
+    {
+      "log_line": 2415,
+      "utc": "2026-12-03T12:46:39.2786413Z",
+      "step": "coastal_ferry actual platform synchronized",
+      "seconds_until_next_logged_step": 0.298608
+    },
+    {
+      "log_line": 2416,
+      "utc": "2026-12-03T12:46:39.5772498Z",
+      "step": "wait for the paid coastal_ferry leg 1 departure",
+      "seconds_until_next_logged_step": 0.000181
+    },
+    {
+      "log_line": 2417,
+      "utc": "2026-12-03T12:46:39.5774301Z",
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "seconds_until_next_logged_step": 204.302887
+    },
+    {
+      "log_line": 2620,
+      "utc": "2026-12-03T12:50:03.8803170Z",
+      "step": "verify authenticated native boarding for coastal_ferry leg 1",
+      "seconds_until_next_logged_step": 0.007855
+    },
+    {
+      "log_line": 2621,
+      "utc": "2026-12-03T12:50:03.8881721Z",
+      "step": "show actual native passenger view for coastal_ferry leg 1",
+      "seconds_until_next_logged_step": 0.005952
+    },
+    {
+      "log_line": 2622,
+      "utc": "2026-12-03T12:50:03.8941243Z",
+      "step": "request coastal_ferry_leg1_boarded screenshot",
+      "seconds_until_next_logged_step": 0.384016
+    },
+    {
+      "log_line": 2623,
+      "utc": "2026-12-03T12:50:04.2781407Z",
+      "step": "coastal_ferry_leg1_boarded screenshot captured",
+      "seconds_until_next_logged_step": 3.099315
+    },
+    {
+      "log_line": 2626,
+      "utc": "2026-12-03T12:50:07.3774554Z",
+      "step": "observe continuous native movement for coastal_ferry leg 1",
+      "seconds_until_next_logged_step": 2.299823
+    },
+    {
+      "log_line": 2791,
+      "utc": "2026-12-03T12:50:09.6772782Z",
+      "step": "request coastal_ferry_leg1_moving screenshot",
+      "seconds_until_next_logged_step": 0.002809
+    },
+    {
+      "log_line": 2792,
+      "utc": "2026-12-03T12:50:09.6800871Z",
+      "step": "coastal_ferry_leg1_moving screenshot captured",
+      "seconds_until_next_logged_step": 1.49724
+    },
+    {
+      "log_line": 2794,
+      "utc": "2026-12-03T12:50:11.1773272Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 256m",
+      "seconds_until_next_logged_step": 16.102623
+    },
+    {
+      "log_line": 2797,
+      "utc": "2026-12-03T12:50:27.2799509Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 512m",
+      "seconds_until_next_logged_step": 0.09732
+    },
+    {
+      "log_line": 2798,
+      "utc": "2026-12-03T12:50:27.3772708Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 768m",
+      "seconds_until_next_logged_step": 0.000205
+    },
+    {
+      "log_line": 2799,
+      "utc": "2026-12-03T12:50:27.3774753Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 1024m",
+      "seconds_until_next_logged_step": 0.000201
+    },
+    {
+      "log_line": 2800,
+      "utc": "2026-12-03T12:50:27.3776764Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 1280m",
+      "seconds_until_next_logged_step": 0.201591
+    },
+    {
+      "log_line": 2801,
+      "utc": "2026-12-03T12:50:27.5792670Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 1536m",
+      "seconds_until_next_logged_step": 0.002851
+    },
+    {
+      "log_line": 2802,
+      "utc": "2026-12-03T12:50:27.5821184Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 1792m",
+      "seconds_until_next_logged_step": 0.195191
+    },
+    {
+      "log_line": 2803,
+      "utc": "2026-12-03T12:50:27.7773093Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 2048m",
+      "seconds_until_next_logged_step": 0.099918
+    },
+    {
+      "log_line": 2804,
+      "utc": "2026-12-03T12:50:27.8772277Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 2304m",
+      "seconds_until_next_logged_step": 0.10064
+    },
+    {
+      "log_line": 2805,
+      "utc": "2026-12-03T12:50:27.9778675Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 2560m",
+      "seconds_until_next_logged_step": 0.004242
+    },
+    {
+      "log_line": 2806,
+      "utc": "2026-12-03T12:50:27.9821099Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 2816m",
+      "seconds_until_next_logged_step": 0.096048
+    },
+    {
+      "log_line": 2807,
+      "utc": "2026-12-03T12:50:28.0781571Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 3072m",
+      "seconds_until_next_logged_step": 0.100023
+    },
+    {
+      "log_line": 2808,
+      "utc": "2026-12-03T12:50:28.1781804Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 3328m",
+      "seconds_until_next_logged_step": 0.200842
+    },
+    {
+      "log_line": 2809,
+      "utc": "2026-12-03T12:50:28.3790227Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 3584m",
+      "seconds_until_next_logged_step": 0.09825
+    },
+    {
+      "log_line": 2810,
+      "utc": "2026-12-03T12:50:28.4772725Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 3840m",
+      "seconds_until_next_logged_step": 0.10205
+    },
+    {
+      "log_line": 2811,
+      "utc": "2026-12-03T12:50:28.5793229Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 4096m",
+      "seconds_until_next_logged_step": 0.002778
+    },
+    {
+      "log_line": 2812,
+      "utc": "2026-12-03T12:50:28.5821001Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 4352m",
+      "seconds_until_next_logged_step": 0.195186
+    },
+    {
+      "log_line": 2813,
+      "utc": "2026-12-03T12:50:28.7772863Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 4608m",
+      "seconds_until_next_logged_step": 0.00022
+    },
+    {
+      "log_line": 2814,
+      "utc": "2026-12-03T12:50:28.7775069Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 4864m",
+      "seconds_until_next_logged_step": 0.101762
+    },
+    {
+      "log_line": 2815,
+      "utc": "2026-12-03T12:50:28.8792682Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 5120m",
+      "seconds_until_next_logged_step": 0.198007
+    },
+    {
+      "log_line": 2816,
+      "utc": "2026-12-03T12:50:29.0772757Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 5376m",
+      "seconds_until_next_logged_step": 0.1039
+    },
+    {
+      "log_line": 2817,
+      "utc": "2026-12-03T12:50:29.1811756Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 5632m",
+      "seconds_until_next_logged_step": 0.00047
+    },
+    {
+      "log_line": 2818,
+      "utc": "2026-12-03T12:50:29.1816457Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 5888m",
+      "seconds_until_next_logged_step": 0.095628
+    },
+    {
+      "log_line": 2819,
+      "utc": "2026-12-03T12:50:29.2772734Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 6144m",
+      "seconds_until_next_logged_step": 0.200036
+    },
+    {
+      "log_line": 2820,
+      "utc": "2026-12-03T12:50:29.4773095Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 6400m",
+      "seconds_until_next_logged_step": 0.101845
+    },
+    {
+      "log_line": 2821,
+      "utc": "2026-12-03T12:50:29.5791545Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 6656m",
+      "seconds_until_next_logged_step": 0.002932
+    },
+    {
+      "log_line": 2822,
+      "utc": "2026-12-03T12:50:29.5820863Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 6912m",
+      "seconds_until_next_logged_step": 0.199796
+    },
+    {
+      "log_line": 2823,
+      "utc": "2026-12-03T12:50:29.7818821Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 7168m",
+      "seconds_until_next_logged_step": 0.000154
+    },
+    {
+      "log_line": 2824,
+      "utc": "2026-12-03T12:50:29.7820363Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 7424m",
+      "seconds_until_next_logged_step": 0.096112
+    },
+    {
+      "log_line": 2825,
+      "utc": "2026-12-03T12:50:29.8781487Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 7680m",
+      "seconds_until_next_logged_step": 0.200003
+    },
+    {
+      "log_line": 2826,
+      "utc": "2026-12-03T12:50:30.0781515Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 7936m",
+      "seconds_until_next_logged_step": 0.001909
+    },
+    {
+      "log_line": 2827,
+      "utc": "2026-12-03T12:50:30.0800601Z",
+      "step": "coastal_ferry leg 1 native movement checkpoint 8192m",
+      "seconds_until_next_logged_step": 0.099083
+    },
+    {
+      "log_line": 2828,
+      "utc": "2026-12-03T12:50:30.1791431Z",
+      "step": "native doors and destination alighting for coastal_ferry leg 1",
+      "seconds_until_next_logged_step": 0.201047
+    },
+    {
+      "log_line": 2829,
+      "utc": "2026-12-03T12:50:30.3801903Z",
+      "step": "coastal_ferry leg 1 native client disembarked",
+      "seconds_until_next_logged_step": 0.000181
+    },
+    {
+      "log_line": 2830,
+      "utc": "2026-12-03T12:50:30.3803718Z",
+      "step": "verify actual transfer platform for coastal_ferry leg 1",
+      "seconds_until_next_logged_step": 0.096939
+    },
+    {
+      "log_line": 2832,
+      "utc": "2026-12-03T12:50:30.4773104Z",
+      "step": "request coastal_ferry_leg1_arrival screenshot",
+      "seconds_until_next_logged_step": 0.101054
+    },
+    {
+      "log_line": 2833,
+      "utc": "2026-12-03T12:50:30.5783640Z",
+      "step": "coastal_ferry_leg1_arrival screenshot captured",
+      "seconds_until_next_logged_step": 2.000755
+    },
+    {
+      "log_line": 2835,
+      "utc": "2026-12-03T12:50:32.5791190Z",
+      "step": "verify completed coastal_ferry itinerary",
+      "seconds_until_next_logged_step": 0.098159
+    },
+    {
+      "log_line": 2836,
+      "utc": "2026-12-03T12:50:32.6772788Z",
+      "step": "restore normal camera after coastal_ferry",
+      "seconds_until_next_logged_step": 0.000286
+    },
+    {
+      "log_line": 2837,
+      "utc": "2026-12-03T12:50:32.6775647Z",
+      "step": "select normally generated return_ferry stops",
+      "seconds_until_next_logged_step": 0.105609
+    },
+    {
+      "log_line": 2838,
+      "utc": "2026-12-03T12:50:32.7831732Z",
+      "step": "explore only return_ferry endpoint footprints",
+      "seconds_until_next_logged_step": 82.200517
+    },
+    {
+      "log_line": 2840,
+      "utc": "2026-12-03T12:51:54.9836905Z",
+      "step": "verify completed return_ferry endpoints",
+      "seconds_until_next_logged_step": 0.195437
+    },
+    {
+      "log_line": 2841,
+      "utc": "2026-12-03T12:51:55.1791274Z",
+      "step": "close the previous native menu before return_ferry tickets",
+      "seconds_until_next_logged_step": 0.098983
+    },
+    {
+      "log_line": 2842,
+      "utc": "2026-12-03T12:51:55.2781108Z",
+      "step": "approach the real return_ferry tickets lectern",
+      "seconds_until_next_logged_step": 0.200921
+    },
+    {
+      "log_line": 2844,
+      "utc": "2026-12-03T12:51:55.4790311Z",
+      "step": "return_ferry tickets physical lectern synchronized",
+      "seconds_until_next_logged_step": 0.009179
+    },
+    {
+      "log_line": 2845,
+      "utc": "2026-12-03T12:51:55.4882108Z",
+      "step": "return_ferry tickets native counter approach settled",
+      "seconds_until_next_logged_step": 0.00945
+    },
+    {
+      "log_line": 2847,
+      "utc": "2026-12-03T12:51:55.4976608Z",
+      "step": "return_ferry tickets actual client ray reaches its lectern",
+      "seconds_until_next_logged_step": 0.086447
+    },
+    {
+      "log_line": 2848,
+      "utc": "2026-12-03T12:51:55.5841074Z",
+      "step": "use the actual return_ferry tickets lectern",
+      "seconds_until_next_logged_step": 0.016153
+    },
+    {
+      "log_line": 2850,
+      "utc": "2026-12-03T12:51:55.6002601Z",
+      "step": "return_ferry tickets authenticated menu opened",
+      "seconds_until_next_logged_step": 0.085885
+    },
+    {
+      "log_line": 2851,
+      "utc": "2026-12-03T12:51:55.6861455Z",
+      "step": "open the native TRAVEL section for return_ferry tickets",
+      "seconds_until_next_logged_step": 0.294004
+    },
+    {
+      "log_line": 2852,
+      "utc": "2026-12-03T12:51:55.9801493Z",
+      "step": "return_ferry tickets requested section ready",
+      "seconds_until_next_logged_step": 0.397073
+    },
+    {
+      "log_line": 2853,
+      "utc": "2026-12-03T12:51:56.3772220Z",
+      "step": "filter actual return_ferry departures",
+      "seconds_until_next_logged_step": 0.802953
+    },
+    {
+      "log_line": 2855,
+      "utc": "2026-12-03T12:51:57.1801752Z",
+      "step": "record return_ferry native wallet and existing tickets",
+      "seconds_until_next_logged_step": 0.49894
+    },
+    {
+      "log_line": 2856,
+      "utc": "2026-12-03T12:51:57.6791156Z",
+      "step": "buy actual return_ferry ticket",
+      "seconds_until_next_logged_step": 1.503975
+    },
+    {
+      "log_line": 2858,
+      "utc": "2026-12-03T12:51:59.1830901Z",
+      "step": "verify one paid return_ferry ticket",
+      "seconds_until_next_logged_step": 0.398985
+    },
+    {
+      "log_line": 2860,
+      "utc": "2026-12-03T12:51:59.5820753Z",
+      "step": "request return_ferry_ticket screenshot",
+      "seconds_until_next_logged_step": 0.398073
+    },
+    {
+      "log_line": 2861,
+      "utc": "2026-12-03T12:51:59.9801480Z",
+      "step": "return_ferry_ticket screenshot captured",
+      "seconds_until_next_logged_step": 1.500944
+    },
+    {
+      "log_line": 2863,
+      "utc": "2026-12-03T12:52:01.4810927Z",
+      "step": "close return_ferry ticket menu",
+      "seconds_until_next_logged_step": 0.396141
+    },
+    {
+      "log_line": 2864,
+      "utc": "2026-12-03T12:52:01.8772335Z",
+      "step": "approach the generated return_ferry origin platform",
+      "seconds_until_next_logged_step": 0.104509
+    },
+    {
+      "log_line": 2865,
+      "utc": "2026-12-03T12:52:01.9817424Z",
+      "step": "return_ferry actual platform synchronized",
+      "seconds_until_next_logged_step": 0.095457
+    },
+    {
+      "log_line": 2866,
+      "utc": "2026-12-03T12:52:02.0771996Z",
+      "step": "wait for the paid return_ferry leg 1 departure",
+      "seconds_until_next_logged_step": 0.10393
+    },
+    {
+      "log_line": 2867,
+      "utc": "2026-12-03T12:52:02.1811294Z",
+      "step": "walk through the actual native open doors for return_ferry leg 1",
+      "seconds_until_next_logged_step": 110.200017
+    },
+    {
+      "log_line": 2977,
+      "utc": "2026-12-03T12:53:52.3811461Z",
+      "step": "verify authenticated native boarding for return_ferry leg 1",
+      "seconds_until_next_logged_step": 0.00593
+    },
+    {
+      "log_line": 2978,
+      "utc": "2026-12-03T12:53:52.3870766Z",
+      "step": "show actual native passenger view for return_ferry leg 1",
+      "seconds_until_next_logged_step": 0.093066
+    },
+    {
+      "log_line": 2979,
+      "utc": "2026-12-03T12:53:52.4801421Z",
+      "step": "request return_ferry_leg1_boarded screenshot",
+      "seconds_until_next_logged_step": 0.097975
+    },
+    {
+      "log_line": 2980,
+      "utc": "2026-12-03T12:53:52.5781173Z",
+      "step": "return_ferry_leg1_boarded screenshot captured",
+      "seconds_until_next_logged_step": 2.202243
+    },
+    {
+      "log_line": 2982,
+      "utc": "2026-12-03T12:53:54.7803607Z",
+      "step": "observe continuous native movement for return_ferry leg 1",
+      "seconds_until_next_logged_step": 3.997479
+    },
+    {
+      "log_line": 3147,
+      "utc": "2026-12-03T12:53:58.7778390Z",
+      "step": "request return_ferry_leg1_moving screenshot",
+      "seconds_until_next_logged_step": 0.005696
+    },
+    {
+      "log_line": 3148,
+      "utc": "2026-12-03T12:53:58.7835359Z",
+      "step": "return_ferry_leg1_moving screenshot captured",
+      "seconds_until_next_logged_step": 2.797541
+    },
+    {
+      "log_line": 3150,
+      "utc": "2026-12-03T12:54:01.5810769Z",
+      "step": "start the optional native ferry server pause",
+      "seconds_until_next_logged_step": 0.097108
+    },
+    {
+      "log_line": 3151,
+      "utc": "2026-12-03T12:54:01.6781842Z",
+      "step": "native ferry prediction stays with the paused original vehicle",
+      "seconds_until_next_logged_step": 24.013021
+    },
+    {
+      "log_line": 3156,
+      "utc": "2026-12-03T12:54:25.6912050Z",
+      "step": "return_ferry leg 1 native movement checkpoint 256m",
+      "seconds_until_next_logged_step": 14.594902
+    },
+    {
+      "log_line": 3162,
+      "utc": "2026-12-03T12:54:40.2861070Z",
+      "step": "return_ferry leg 1 native movement checkpoint 512m",
+      "seconds_until_next_logged_step": 0.092178
+    },
+    {
+      "log_line": 3163,
+      "utc": "2026-12-03T12:54:40.3782857Z",
+      "step": "return_ferry leg 1 native movement checkpoint 768m",
+      "seconds_until_next_logged_step": 0.09898
+    },
+    {
+      "log_line": 3164,
+      "utc": "2026-12-03T12:54:40.4772657Z",
+      "step": "return_ferry leg 1 native movement checkpoint 1024m",
+      "seconds_until_next_logged_step": 0.099991
+    },
+    {
+      "log_line": 3165,
+      "utc": "2026-12-03T12:54:40.5772567Z",
+      "step": "return_ferry leg 1 native movement checkpoint 1280m",
+      "seconds_until_next_logged_step": 0.100179
+    },
+    {
+      "log_line": 3166,
+      "utc": "2026-12-03T12:54:40.6774357Z",
+      "step": "return_ferry leg 1 native movement checkpoint 1536m",
+      "seconds_until_next_logged_step": 0.105711
+    },
+    {
+      "log_line": 3167,
+      "utc": "2026-12-03T12:54:40.7831463Z",
+      "step": "return_ferry leg 1 native movement checkpoint 1792m",
+      "seconds_until_next_logged_step": 0.097979
+    },
+    {
+      "log_line": 3168,
+      "utc": "2026-12-03T12:54:40.8811254Z",
+      "step": "return_ferry leg 1 native movement checkpoint 2048m",
+      "seconds_until_next_logged_step": 0.096061
+    },
+    {
+      "log_line": 3169,
+      "utc": "2026-12-03T12:54:40.9771869Z",
+      "step": "return_ferry leg 1 native movement checkpoint 2304m",
+      "seconds_until_next_logged_step": 0.10339
+    },
+    {
+      "log_line": 3170,
+      "utc": "2026-12-03T12:54:41.0805767Z",
+      "step": "return_ferry leg 1 native movement checkpoint 2560m",
+      "seconds_until_next_logged_step": 0.10263
+    },
+    {
+      "log_line": 3171,
+      "utc": "2026-12-03T12:54:41.1832064Z",
+      "step": "return_ferry leg 1 native movement checkpoint 2816m",
+      "seconds_until_next_logged_step": 0.094006
+    },
+    {
+      "log_line": 3172,
+      "utc": "2026-12-03T12:54:41.2772124Z",
+      "step": "return_ferry leg 1 native movement checkpoint 3072m",
+      "seconds_until_next_logged_step": 0.200006
+    },
+    {
+      "log_line": 3173,
+      "utc": "2026-12-03T12:54:41.4772188Z",
+      "step": "return_ferry leg 1 native movement checkpoint 3328m",
+      "seconds_until_next_logged_step": 0.000117
+    },
+    {
+      "log_line": 3174,
+      "utc": "2026-12-03T12:54:41.4773355Z",
+      "step": "return_ferry leg 1 native movement checkpoint 3584m",
+      "seconds_until_next_logged_step": 0.101788
+    },
+    {
+      "log_line": 3175,
+      "utc": "2026-12-03T12:54:41.5791232Z",
+      "step": "return_ferry leg 1 native movement checkpoint 3840m",
+      "seconds_until_next_logged_step": 0.10008
+    },
+    {
+      "log_line": 3176,
+      "utc": "2026-12-03T12:54:41.6792033Z",
+      "step": "return_ferry leg 1 native movement checkpoint 4096m",
+      "seconds_until_next_logged_step": 0.098058
+    },
+    {
+      "log_line": 3177,
+      "utc": "2026-12-03T12:54:41.7772619Z",
+      "step": "return_ferry leg 1 native movement checkpoint 4352m",
+      "seconds_until_next_logged_step": 0.101881
+    },
+    {
+      "log_line": 3178,
+      "utc": "2026-12-03T12:54:41.8791424Z",
+      "step": "return_ferry leg 1 native movement checkpoint 4608m",
+      "seconds_until_next_logged_step": 0.101055
+    },
+    {
+      "log_line": 3179,
+      "utc": "2026-12-03T12:54:41.9801970Z",
+      "step": "return_ferry leg 1 native movement checkpoint 4864m",
+      "seconds_until_next_logged_step": 0.09703
+    },
+    {
+      "log_line": 3180,
+      "utc": "2026-12-03T12:54:42.0772279Z",
+      "step": "return_ferry leg 1 native movement checkpoint 5120m",
+      "seconds_until_next_logged_step": 0.101783
+    },
+    {
+      "log_line": 3181,
+      "utc": "2026-12-03T12:54:42.1790102Z",
+      "step": "return_ferry leg 1 native movement checkpoint 5376m",
+      "seconds_until_next_logged_step": 0.101124
+    },
+    {
+      "log_line": 3182,
+      "utc": "2026-12-03T12:54:42.2801349Z",
+      "step": "return_ferry leg 1 native movement checkpoint 5632m",
+      "seconds_until_next_logged_step": 0.097035
+    },
+    {
+      "log_line": 3183,
+      "utc": "2026-12-03T12:54:42.3771699Z",
+      "step": "return_ferry leg 1 native movement checkpoint 5888m",
+      "seconds_until_next_logged_step": 0.100057
+    },
+    {
+      "log_line": 3184,
+      "utc": "2026-12-03T12:54:42.4772263Z",
+      "step": "return_ferry leg 1 native movement checkpoint 6144m",
+      "seconds_until_next_logged_step": 0.105907
+    },
+    {
+      "log_line": 3185,
+      "utc": "2026-12-03T12:54:42.5831332Z",
+      "step": "return_ferry leg 1 native movement checkpoint 6400m",
+      "seconds_until_next_logged_step": 0.094096
+    },
+    {
+      "log_line": 3186,
+      "utc": "2026-12-03T12:54:42.6772291Z",
+      "step": "return_ferry leg 1 native movement checkpoint 6656m",
+      "seconds_until_next_logged_step": 0.101053
+    },
+    {
+      "log_line": 3187,
+      "utc": "2026-12-03T12:54:42.7782828Z",
+      "step": "return_ferry leg 1 native movement checkpoint 6912m",
+      "seconds_until_next_logged_step": 0.098885
+    },
+    {
+      "log_line": 3188,
+      "utc": "2026-12-03T12:54:42.8771670Z",
+      "step": "return_ferry leg 1 native movement checkpoint 7168m",
+      "seconds_until_next_logged_step": 0.10009
+    },
+    {
+      "log_line": 3189,
+      "utc": "2026-12-03T12:54:42.9772571Z",
+      "step": "return_ferry leg 1 native movement checkpoint 7424m",
+      "seconds_until_next_logged_step": 0.099991
+    },
+    {
+      "log_line": 3190,
+      "utc": "2026-12-03T12:54:43.0772486Z",
+      "step": "return_ferry leg 1 native movement checkpoint 7680m",
+      "seconds_until_next_logged_step": 0.10001
+    },
+    {
+      "log_line": 3191,
+      "utc": "2026-12-03T12:54:43.1772586Z",
+      "step": "return_ferry leg 1 native movement checkpoint 7936m",
+      "seconds_until_next_logged_step": 0.099956
+    },
+    {
+      "log_line": 3192,
+      "utc": "2026-12-03T12:54:43.2772146Z",
+      "step": "return_ferry leg 1 native movement checkpoint 8192m",
+      "seconds_until_next_logged_step": 0.102149
+    },
+    {
+      "log_line": 3193,
+      "utc": "2026-12-03T12:54:43.3793636Z",
+      "step": "native doors and destination alighting for return_ferry leg 1",
+      "seconds_until_next_logged_step": 0.097927
+    },
+    {
+      "log_line": 3194,
+      "utc": "2026-12-03T12:54:43.4772905Z",
+      "step": "return_ferry leg 1 native client disembarked",
+      "seconds_until_next_logged_step": 0.000178
+    },
+    {
+      "log_line": 3195,
+      "utc": "2026-12-03T12:54:43.4774684Z",
+      "step": "verify actual transfer platform for return_ferry leg 1",
+      "seconds_until_next_logged_step": 0.199818
+    },
+    {
+      "log_line": 3197,
+      "utc": "2026-12-03T12:54:43.6772868Z",
+      "step": "request return_ferry_leg1_arrival screenshot",
+      "seconds_until_next_logged_step": 0.000168
+    },
+    {
+      "log_line": 3198,
+      "utc": "2026-12-03T12:54:43.6774548Z",
+      "step": "return_ferry_leg1_arrival screenshot captured",
+      "seconds_until_next_logged_step": 1.300177
+    },
+    {
+      "log_line": 3200,
+      "utc": "2026-12-03T12:54:44.9776317Z",
+      "step": "verify completed return_ferry itinerary",
+      "seconds_until_next_logged_step": 0.000172
+    },
+    {
+      "log_line": 3201,
+      "utc": "2026-12-03T12:54:44.9778039Z",
+      "step": "restore normal camera after return_ferry",
+      "seconds_until_next_logged_step": 0.099744
+    },
+    {
+      "log_line": 3202,
+      "utc": "2026-12-03T12:54:45.0775473Z",
+      "step": "remove the disposable ferry observer guard before the real checkpoint",
+      "seconds_until_next_logged_step": 0.106609
+    },
+    {
+      "log_line": 3203,
+      "utc": "2026-12-03T12:54:45.1841565Z",
+      "step": "checkpoint the original ferry wallet and native fleet",
+      "seconds_until_next_logged_step": 0.894548
+    },
+    {
+      "log_line": 3239,
+      "utc": "2026-12-03T12:54:46.0787043Z",
+      "step": "save and close the real integrated ferry world",
+      "seconds_until_next_logged_step": 3.814324
+    },
+    {
+      "log_line": 3349,
+      "utc": "2026-12-03T12:54:49.8930280Z",
+      "step": "integrated ferry server shut down normally",
+      "seconds_until_next_logged_step": 0.000139
+    },
+    {
+      "log_line": 3350,
+      "utc": "2026-12-03T12:54:49.8931672Z",
+      "step": "closed ferry world interval",
+      "seconds_until_next_logged_step": 4.08695
+    },
+    {
+      "log_line": 3351,
+      "utc": "2026-12-03T12:54:53.9801172Z",
+      "step": "reopen the same saved ferry world",
+      "seconds_until_next_logged_step": 18.498206
+    },
+    {
+      "log_line": 3569,
+      "utc": "2026-12-03T12:55:12.4783230Z",
+      "step": "saved ferry world rejoined",
+      "seconds_until_next_logged_step": 3.29988
+    },
+    {
+      "log_line": 4274,
+      "utc": "2026-12-03T12:55:15.7782036Z",
+      "step": "retain rejoined ferry customer",
+      "seconds_until_next_logged_step": 0.099044
+    },
+    {
+      "log_line": 4275,
+      "utc": "2026-12-03T12:55:15.8772471Z",
+      "step": "saved ferry operations restored without fleet regeneration",
+      "seconds_until_next_logged_step": 0.000833
+    },
+    {
+      "log_line": 4276,
+      "utc": "2026-12-03T12:55:15.8780807Z",
+      "step": "verify original ferry customer state without observer protection after reopen",
+      "seconds_until_next_logged_step": 0.00019
+    },
+    {
+      "log_line": 4277,
+      "utc": "2026-12-03T12:55:15.8782702Z",
+      "step": "verify frozen ferry plans wallet and fleet after actual reload",
+      "seconds_until_next_logged_step": 0.000177
+    },
+    {
+      "log_line": 4278,
+      "utc": "2026-12-03T12:55:15.8784472Z",
+      "step": "verify native passenger tickets after the real world reopen",
+      "seconds_until_next_logged_step": 0.10169
+    },
+    {
+      "log_line": 4279,
+      "utc": "2026-12-03T12:55:15.9801373Z",
+      "step": "finish ferry proof with normal world shutdown",
+      "seconds_until_next_logged_step": 2.104314
+    },
+    {
+      "log_line": 4389,
+      "utc": "2026-12-03T12:55:18.0844519Z",
+      "step": "final native ferry shutdown completed"
+    }
+  ]
+}

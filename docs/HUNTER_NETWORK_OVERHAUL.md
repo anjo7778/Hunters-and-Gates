@@ -886,3 +886,28 @@ The pure IncidentCommandFeedback model compiled with actual OpenJDK 21;
 rendered acknowledgement metadata checks are included; synthetic
 negative cases reject fabricated/contradictory acknowledgement states.
 The native client execution and visual geometry remain unverified.
+
+
+## Revision 21 — direct, paginated individual Hunter roster
+
+The individual reinforcement picker now shows native eligible identities as
+numbered, directly clickable roster rows with rank/name, selection highlight
+and complete tooltip. A compact 190-logical-pixel panel fits two rows;
+larger panels show up to eight of the existing twelve candidates at once.
+Page navigation never changes the selected UUID. Refreshes retain its exact
+identity or show that the selection is no longer eligible; confirmation
+returns to the page containing the exact selected Hunter. Stale or pending
+observations disable direct selection and submission. There is no new
+server authorization, candidate generation or protocol. Correct the generic
+queued-cancellation acknowledgement so it applies to both command types.
+
+Actual standalone OpenJDK 21 compilation and exhaustive geometry harness
+passed 1,661,424 assertions over every height 190–1080, count 0–12,
+requested page, row bounds, exact coverage, and invalid row requests.
+The exact tested layout Git blob is 4f5260d52a01df8a9edf4a6801ce66e65f34329e.
+JUnit coverage and rendered direct-row mouse interaction are authored;
+strict framebuffer metadata includes bounded page/row/index consistency.
+An actually empty native candidate list remains valid: no populated visual
+or native Minecraft acceptance is claimed before the hosted run passes.
+All prior candidates and test requirements remain intact. No release or
+managed pack change.

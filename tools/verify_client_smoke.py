@@ -239,6 +239,16 @@ def verify_incident_operations(response, screenshots, checks):
                 or not picker and (count != 0 or selected or available)
                 or selected and count == 0 or available and not selected):
             raise ValueError("Emergency Hunter picker evidence contradicts its native candidate selection: " + name)
+        visible, first, selected_index, page, pages = (frame.get(key) for key in
+            ("picker_visible_rows", "picker_first_index", "picker_selected_index", "picker_page", "picker_pages"))
+        if (any(type(value) is not int for value in (visible, first, selected_index, page, pages))
+                or picker and not (1 <= pages <= 12 and 0 <= page < pages and 0 <= visible <= 8
+                    and 0 <= first <= count and first + visible <= count
+                    and (visible > 0) == (count > 0)
+                    and (selected_index == -1 or 0 <= selected_index < count)
+                    and selected == (selected_index >= 0))
+                or not picker and (visible, first, selected_index, page, pages) != (0, 0, -1, 0, 0)):
+            raise ValueError("Emergency Hunter roster pagination evidence is invalid: " + name)
         ticks.append(tick)
     receipt = screenshots["society_command_dispatch_receipt"]
     if (screenshots["society_command_dispatch_review"].get("dispatch_status") != "READY"

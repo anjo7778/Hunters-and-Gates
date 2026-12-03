@@ -10,6 +10,7 @@ import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -100,7 +101,8 @@ public final class NativeRaidHelperHandoff {
         var tags=viewer.getPersistentData();var server=viewer.getServer();
         if(session(viewer,server,tags)==null||server.overworld()==null)return List.of();
         var rows=roster(tags);
-        if(rows.size()<4||rows.size()>8||rows.size()!=tags.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND).size())return List.of();
+        if(rows.size()<4||rows.size()>8||rows.size()!=tags.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND).size()
+                ||rows.size()!=tags.getList("hs_active_gate_helpers",Tag.TAG_COMPOUND).size())return List.of();
         var data=HunterSocietySavedData.get(server.overworld());
         var helpers=new TreeMap<Integer,LivingHelper>();
         for(var row:rows){
@@ -123,6 +125,63 @@ public final class NativeRaidHelperHandoff {
             if(slot<0||helpers.putIfAbsent(slot,new LivingHelper(body,slot,fatigue))!=null)return List.of();
         }
         return List.copyOf(helpers.values());
+    }
+
+    /** Read exact assigned identities and actual loaded bodies; a missing row is never a cleared Hunter. */
+    static RaidEvacuationMuster.Report muster(ServerPlayer viewer,NativeRaidInstance.Access access){
+        if(viewer==null||access==null)return null;
+        var tags=viewer.getPersistentData();var server=viewer.getServer();
+        if(session(viewer,server,tags)==null||server.overworld()==null)return null;
+        if(!(tags.get("hs_active_gate_helpers") instanceof ListTag assigned)
+                ||assigned.size()>RaidEvacuationMuster.MAX_MEMBERS)return null;
+        Tag rawPhysical=tags.get("hs_active_gate_npcs");
+        if(rawPhysical!=null&&!(rawPhysical instanceof ListTag))return null;
+        var physical=rawPhysical==null?new ListTag():(ListTag)rawPhysical;
+        if(physical.size()>RaidEvacuationMuster.MAX_MEMBERS)return null;
+        var identities=new ArrayList<UUID>();var allowed=new HashSet<UUID>();
+        for(var item:assigned){
+            if(!(item instanceof CompoundTag row)||!row.hasUUID("id")||!allowed.add(row.getUUID("id")))return null;
+            identities.add(row.getUUID("id"));
+        }
+        var data=HunterSocietySavedData.get(server.overworld());
+        var observations=new ArrayList<RaidEvacuationMuster.Observation>();
+        var profiles=new HashSet<UUID>();var bodies=new HashSet<UUID>();
+        for(var item:physical){
+            if(!(item instanceof CompoundTag row)||!row.hasUUID("profile")
+                    ||!allowed.contains(row.getUUID("profile"))||!profiles.add(row.getUUID("profile"))
+                    ||row.contains("id")&&!row.hasUUID("id")
+                    ||row.contains("dead")&&(!row.contains("dead",Tag.TAG_BYTE)
+                    ||row.getByte("dead")!=0&&row.getByte("dead")!=1))return null;
+            UUID profile=row.getUUID("profile"),id=row.hasUUID("id")?row.getUUID("id"):null;
+            if(id!=null&&!bodies.add(id))return null;
+            var status=RaidEvacuationMuster.Status.UNACCOUNTED;
+            if(row.getBoolean("dead")){
+                if(id==null||!anyLoaded(server,id))status=RaidEvacuationMuster.Status.NATIVE_REPORTED_DEAD;
+            }else if(id!=null){
+                var body=loaded(server,id);
+                if(reviewed(viewer,data,new Row(profile,id),body)!=null&&body.level()==viewer.level()
+                        &&!body.isNoAi()&&body.distanceToSqr(viewer)<=1156&&access.includes(body,false)){
+                    var target=body.getTarget();
+                    observations.add(RaidEvacuationMuster.living(profile,id,body.getHealth(),body.getMaxHealth(),
+                            body.distanceToSqr(viewer),target!=null&&target.isAlive()&&!target.isRemoved()));
+                    continue;
+                }
+            }
+            observations.add(new RaidEvacuationMuster.Observation(profile,id,status,false,false));
+        }
+        return RaidEvacuationMuster.review(identities,observations);
+    }
+
+    static List<String> describeMuster(ServerPlayer viewer,NativeRaidInstance.Access access){
+        var report=muster(viewer,access);
+        if(report==null)return List.of("Squad evacuation roster unavailable or inconsistent.");
+        if(report.assigned()==0)return List.of("No native NPC helpers assigned.");
+        return List.of("Squad muster: "+report.assigned()+" assigned; "+report.gathered()+" gathered; "
+                        +report.separated()+" separated; "+report.unaccounted()+" unaccounted; "
+                        +report.nativeReportedDead()+" native-reported dead.",
+                "Reviewed living helpers: "+report.critical()+" critical; "+report.engaged()+" engaged.",
+                report.allGathered()?"All assigned NPCs are gathered within native follow range; exit safety is not verified."
+                        :"The full assigned squad is not gathered; do not assume evacuation is complete.");
     }
 
     private static RaidHelperHealthHandoff existing(CompoundTag tags,Session session){

@@ -1521,23 +1521,52 @@ public final class NativeSocietyCommerceGameTests {
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore),"A dark but peaceful actor cannot spend the finite charge");
                     foe.setTarget(hunter);foe.setInvisible(true);
+                    helper.assertTrue(foe.getTarget()==hunter&&foe.isInvisible(),"Actual native invisible target fixture");
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore)&&hunter.getTarget()==null,
                         "Native invisibility never becomes an accessory target");
                     foe.setInvisible(false);
                     helper.setBlock(new BlockPos(3,2,2),blocks);helper.setBlock(new BlockPos(3,3,2),blocks);
+                    hunter.getSensing().tick();
+                    helper.assertTrue(!com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(hunter,foe),
+                        "Actual collider ray is blocked by the opaque wall");
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore)&&hunter.getTarget()==null,
                         "Opaque wall still denies native threat awareness");
                     helper.setBlock(new BlockPos(3,2,2),net.minecraft.world.level.block.Blocks.AIR);
                     helper.setBlock(new BlockPos(3,3,2),net.minecraft.world.level.block.Blocks.AIR);
+                    // Do not assume the donor/vanilla cached perception is
+                    // invalidated synchronously by a same-tick wall/invisibility
+                    // edit. Keep the fixture idle until the real native ticks
+                    // have advanced, then run its next ordinary sensing check.
+                    hunter.setNoAi(true);
+                }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
+            }).thenIdle(25).thenExecute(()->{
+                try{
+                    hunter.setNoAi(false);hunter.setTarget(null);foe.setTarget(hunter);
+                    hunter.getSensing().tick();
+                    helper.assertTrue(!foe.isInvisible()&&foe.getTarget()==hunter
+                            &&level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))<=7
+                            &&level.getMaxLocalRawBrightness(BlockPos.containing(foe.getEyePosition()))<=7
+                            &&com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(hunter,foe)
+                            &&high.stack.equals(highBefore)&&low.stack.equals(lowBefore)&&!hunter.hasEffect(night),
+                        "Actual next native sensing checkpoint sees a still-dark visible approach and untouched original charges");
+                    boolean attack=hunter.canAttack(foe);
+                    boolean hostile=com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(hunter,foe);
+                    boolean detects=com.nexshey.huntersociety.combat.HunterVisibilityManager.canDetect(hunter,foe);
+                    boolean nativeTarget=net.solocraft.util.MageCombatHelper.isValidTarget(hunter,foe);
                     long now=f.server.overworld().getGameTime();
-                    helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
-                        &&hunter.getTarget()==foe&&hunter.hasEffect(night)
+                    boolean activated=com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter);
+                    int remaining=major.remaining(ItemStack.parseOptional(f.server.registryAccess(),high.stack));
+                    String actual="attack="+attack+", hostile="+hostile+", detectable="+detects+", nativeTarget="+nativeTarget
+                        +", activated="+activated+", target="+(hunter.getTarget()==foe)+", status="
+                        +(hunter.hasEffect(night)?hunter.getEffect(night).getDuration():-1)+", remaining="+remaining
+                        +", highStatus="+high.status+", lowStatus="+low.status+", lowUnchanged="+low.stack.equals(lowBefore)
+                        +", walletUnchanged="+(buyer.marketGold==wallet);
+                    helper.assertTrue(activated&&hunter.getTarget()==foe&&hunter.hasEffect(night)
                         &&hunter.getEffect(night).getDuration()==major.effect().ticks()
-                        &&major.remaining(ItemStack.parseOptional(f.server.registryAccess(),high.stack))==major.charges()-1
-                        &&low.stack.equals(lowBefore)&&buyer.marketGold==wallet,
-                        "Actual dark approaching hostile is noticed with one paid stronger native night-vision charge");
+                        &&remaining==major.charges()-1&&low.stack.equals(lowBefore)&&buyer.marketGold==wallet,
+                        "Actual dark approaching hostile is noticed with one paid stronger native night-vision charge: "+actual);
                     var paid=high.stack.copy();
                     hunter.setTarget(null);
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)

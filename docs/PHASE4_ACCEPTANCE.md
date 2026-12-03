@@ -432,3 +432,53 @@ owners, force-loads, generation substitutions, changed routes or expanded limits
 This is an unaccepted fixture scheduling candidate until compilation and actual
 coastal/full native-rendered checks pass. The unrelated immutable-palette cache
 prototype remains outside this change and unmerged.
+
+
+The fresh local `deca510` full run fails at 296 checks: the taxi's 512 m
+checkpoint expires while real Hunters move around the junction. The original
+failed world, report and native per-phase pedestrian positions are retained.
+The signal currently reserves every road pedestrian in a 25 by 25 m square,
+including unrelated arms outside the vehicle's path and marked crossing.
+
+The scoped candidate keeps the original conservative API for unknown body
+geometry. Actual road traffic supplies its original native hitboxes: every marked
+crosswalk across all lanes still holds green, and any pedestrian intersecting the
+projected native body path also holds it. Ordinary red/physical-head/clearance/
+collision checks, native actors/AI, schedules and all test budgets remain intact.
+Two actual bus regressions add an unrelated live bystander, preserve center-body
+protection, and require an off-lane person on real generated crosswalk stripes to
+hold green. The same-world legacy query must demonstrate the false hold; the
+native bus must then pass without harming the bystander. This candidate is not
+accepted until compilation, native proof and fresh complete gates pass.
+
+
+The focused three-case signal candidate passes. The original complete signal
+implementation with signature-only adapters makes exactly the two new cases
+fail; its original center-pedestrian case still passes. The fixed source was
+restored byte-for-byte and all three cases plus 512 fresh JVM cases pass again.
+
+An additional independent native test finds a real protection gap in the
+unchanged driver without signal assistance: the moving native bus reduces the
+living subject from 10 HP to 4.4677978 HP at speed 0.5532202. The original report,
+actual native body coordinates and unchanged-driver source hashes are retained.
+The existing swept-body driver now also brakes for actual living bodies, excluding
+spectators and passengers, through its original braking input and sweep function.
+It adds no replacement physics, movement, damage suppression or actor mutation.
+The native regression requires real approach, a sustained stop before body contact,
+unchanged subject health, and ordinary progress after clearance. Full current-source
+native/rendered/delivery acceptance remains required.
+
+The first living-body guard prevents the injury/contact but fails its sustained
+stop-and-clearance observation; the failed four-case native receipt remains
+preserved. The revised living-body sweep retains the existing normal maximum
+commanded braking horizon while decelerating, rather than shrinking and clearing
+the hold as speed drops. Vehicle speed targets, native braking physics and the
+existing vehicle-to-vehicle sweep remain unchanged. Fresh actual proof is pending.
+
+The revised candidate passes all four actual native bus cases after normal server
+shutdown: original red/center-body hold; safe progress with an unrelated road-arm
+bystander; full marked-crosswalk protection outside the vehicle lane; and real
+approach, sustained pre-contact braking, unchanged HP and progress after clearance
+without traffic-signal assistance. All four source sets/JAR and 512 fresh JVM
+cases pass. Full combined-source native profiles, rendered journeys and release/
+activation remain pending; the previous failed receipts are not relabeled.

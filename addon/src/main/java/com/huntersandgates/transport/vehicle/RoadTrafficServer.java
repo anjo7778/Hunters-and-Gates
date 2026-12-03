@@ -122,7 +122,7 @@ public final class RoadTrafficServer {
                 continue;
             }
             // Stoplights at junctions alternate north/south and east/west, with an all-red clearance phase.
-            if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level, auto.position(), new Vec3(target.x(),target.y(),target.z()), auto.getLookAngle())) { AutomobilityAdapter.halt(auto); continue; }
+            if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level, auto.position(), new Vec3(target.x(),target.y(),target.z()), auto.getLookAngle(), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
             AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
             if (stuck >= 1000 && !player) retire(level, state, auto, trip, cycle);
         }
@@ -620,7 +620,7 @@ public final class RoadTrafficServer {
         result.putAll(blockDiagnostics(level,clearance));
         result.put("clearanceEntities",level.getEntities((Entity)null,clearance).stream().limit(12).map(e->e.getClass().getSimpleName()+"/"+e.getUUID()+"@"+e.position()+(e instanceof HitboxEntity hitbox&&hitbox.automobile()!=null?" owner="+hitbox.automobile().getUUID():"")).toList().toString());
         result.put("clearanceEntityShapes",Integer.toString(level.getEntityCollisions(null,clearance).size()));
-        result.putAll(com.huntersandgates.transport.roads.RoadFurnitureServer.diagnostics(level,auto.position(),targetPos,auto.getLookAngle()));
+        result.putAll(com.huntersandgates.transport.roads.RoadFurnitureServer.diagnostics(level,auto.position(),targetPos,auto.getLookAngle(),auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList()));
         result.put("state","active");return Map.copyOf(result);
     }
     private static Map<String,String> blockDiagnostics(ServerLevel level,net.minecraft.world.phys.AABB clearance){

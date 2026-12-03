@@ -56,6 +56,8 @@ public final class CommerceState {
         public boolean equipped;
         /** Exact conventional duty item. Never a native magical weapon loadout. */
         public boolean dutyArmament;
+        /** Finite paid native inventory stock, never a main-hand equipment lot. */
+        public boolean dutySupply;
         /** Native drop identity; a material lot keeps its exact source through sale and claim. */
         public UUID dungeonMaterialSource;
         /** The sole source lot has been transformed by an admitted native workshop recipe. */
@@ -213,6 +215,7 @@ public final class CommerceState {
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
             if(!lot.pressShop.isEmpty())tag.putString("press_shop",lot.pressShop);
             if(lot.dutyArmament)tag.putBoolean("duty_armament",true);
+            if(lot.dutySupply)tag.putBoolean("duty_supply",true);
             if(lot.dungeonMaterialSource!=null)tag.putUUID("dungeon_material_source",lot.dungeonMaterialSource);
             if(lot.materialProcessed)tag.putBoolean("material_processed",true);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
@@ -296,6 +299,8 @@ public final class CommerceState {
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
             lot.pressShop=tag.contains("press_shop")?string(tag,"press_shop",96):"";
             lot.dutyArmament=tag.contains("duty_armament")&&flag(tag,"duty_armament");
+            lot.dutySupply=tag.contains("duty_supply")&&flag(tag,"duty_supply");
+            if(lot.dutySupply&&!lot.dutyArmament)throw new IllegalArgumentException("Duty supply requires duty ownership");
             lot.materialProcessed=tag.contains("material_processed")&&flag(tag,"material_processed");
             if(lot.materialProcessed&&lot.dungeonMaterialSource==null
                     ||lot.dungeonMaterialSource!=null&&(!lot.id.equals(materialLotId(lot.dungeonMaterialSource))

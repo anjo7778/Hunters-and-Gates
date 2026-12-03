@@ -43,8 +43,16 @@ public final class DutyArmamentService {
     static boolean eligibleBid(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                Lot lot,Owner buyer,long amount,long cycle){
         if(!NativeTaczDuty.ready()||cycle<0||cycle!=data.getSimulationCycle()||!lot.dutyArmament
-                ||lot.status!=LotStatus.AUCTION||buyer.equals(lot.owner)||buyer.equals(lot.bidder)
-                ||!accepted(ItemStack.parseOptional(server.registryAccess(),lot.stack)))return false;
+                ||lot.status!=LotStatus.AUCTION||buyer.equals(lot.owner)||buyer.equals(lot.bidder))return false;
+        ItemStack offered=ItemStack.parseOptional(server.registryAccess(),lot.stack);
+        if(lot.dutySupply?!NativeTaczDuty.supplyAccepted(offered):!accepted(offered))return false;
+        if(DutyItemProjection.marked(offered))return false;
+        if(lot.dutySupply){
+            boolean compatible=state.lots.values().stream().anyMatch(own->own.dutyArmament&&!own.dutySupply
+                    &&own.status==LotStatus.STORED&&buyer.equals(own.owner)
+                    &&NativeTaczDuty.compatibleSupply(ItemStack.parseOptional(server.registryAccess(),own.stack),offered));
+            if(!compatible)return false;
+        }
         var services=SocietyServices.state(server);
         if(services==null||services.commerce()!=state)return false;
         boolean role=false,available=false;long wallet=0;
@@ -65,8 +73,8 @@ public final class DutyArmamentService {
                         &&!CommerceService.securityReserved(buyer.id());
             }
         }
-        boolean already=state.lots.values().stream().anyMatch(l->l.dutyArmament&&l.status!=LotStatus.CLAIMED
-                &&(buyer.equals(l.owner)||buyer.equals(l.bidder)));
+        boolean already=state.lots.values().stream().anyMatch(l->l.dutyArmament&&l.dutySupply==lot.dutySupply
+                &&l.status!=LotStatus.CLAIMED&&(buyer.equals(l.owner)||buyer.equals(l.bidder)));
         return DutyArmamentPolicy.eligible(role,available,already,wallet,amount);
     }
 
@@ -120,20 +128,22 @@ public final class DutyArmamentService {
     public static void tick(Entity entity){
         if(!(entity instanceof Mob body)||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
         boolean has=body.getPersistentData().hasUUID(VIEW);
+        if(!has&&DutySupplyService.projected(body))DutySupplyService.release(body);
         if(!has&&Math.floorMod(body.tickCount+body.getId(),20)!=0)return;
         if(!has&&(!(body instanceof HunterEntity)&&!(body instanceof Villager)||!NativeTaczDuty.ready()))return;
         var services=SocietyServices.state(level.getServer());if(services==null)return;
         var owner=owner(body,level);var state=services.commerce();
         if(has){
-            if(!capture(body,level,owner,state))return;
+            if(!capture(body,level,owner,state)){DutySupplyService.release(body);return;}
             if(!onDuty(body,level,owner)||!NativeTaczDuty.ready()){release(body);return;}
+            DutySupplyService.tick(body,level,owner,state);
             if(Math.floorMod(body.tickCount+body.getId(),20)==0)NativeTaczDuty.defend(body);
-            capture(body,level,owner,state);
+            if(!capture(body,level,owner,state))DutySupplyService.release(body);
             return;
         }
         if(!onDuty(body,level,owner)||!body.getMainHandItem().isEmpty())return;
         for(var lot:state.lots.values()){
-            if(!lot.dutyArmament||lot.status!=LotStatus.STORED||!lot.owner.equals(owner))continue;
+            if(!lot.dutyArmament||lot.dutySupply||lot.status!=LotStatus.STORED||!lot.owner.equals(owner))continue;
             var original=ItemStack.parseOptional(level.registryAccess(),lot.stack);
             if(!accepted(original))continue;
             ItemStack view=DutyItemProjection.attach(original,lot.id);
@@ -148,8 +158,8 @@ public final class DutyArmamentService {
     private static boolean capture(Mob body,ServerLevel level,Owner owner,CommerceState state){
         if(!body.getPersistentData().hasUUID(VIEW))return false;
         var lot=state.lots.get(body.getPersistentData().getUUID(VIEW));
-        if(lot==null||!lot.dutyArmament||lot.status!=LotStatus.STORED||owner==null||!lot.owner.equals(owner)){
-            discardStaleView(body);return false;
+        if(lot==null||!lot.dutyArmament||lot.dutySupply||lot.status!=LotStatus.STORED||owner==null||!lot.owner.equals(owner)){
+            DutySupplyService.release(body);discardStaleView(body);return false;
         }
         // If the optional registry is unavailable, preserve its raw saved item.
         if(!NativeTaczDuty.ready())return false;
@@ -179,14 +189,16 @@ public final class DutyArmamentService {
         return true;
     }
     public static void release(Entity entity){
-        if(!(entity instanceof Mob body)||!(body.level() instanceof ServerLevel level)
-                ||!body.getPersistentData().hasUUID(VIEW))return;
+        if(!(entity instanceof Mob body)||!(body.level() instanceof ServerLevel level))return;
+        DutySupplyService.release(body);
+        if(!body.getPersistentData().hasUUID(VIEW))return;
         var services=SocietyServices.state(level.getServer());
         if(services!=null)capture(body,level,owner(body,level),services.commerce());
         discardStaleView(body);
     }
     /** Native body NBT may retain a view after rejoin. The warehouse is authoritative. */
     public static void discardStaleView(Entity entity){
+        DutySupplyService.discardStaleView(entity);
         if(entity instanceof Mob body&&body.getPersistentData().hasUUID(VIEW)){
             UUID id=body.getPersistentData().getUUID(VIEW);
             ItemStack held=body.getMainHandItem();

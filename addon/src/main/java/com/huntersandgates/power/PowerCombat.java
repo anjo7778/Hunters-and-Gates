@@ -508,7 +508,14 @@ public final class PowerCombat {
     @SubscribeEvent public static void npcLeaves(EntityLeaveLevelEvent event) {
         if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter){
             if(hunter.isAlwaysTicking())clear(hunter);
-            else EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->clear(hunter));
+            else {
+                State departing=STATES.get(hunter);
+                EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->{
+                    // An independent clear may already have retired this departure.
+                    // Its replacement session is not owned by the queued callback.
+                    if(STATES.get(hunter)==departing)clear(hunter);
+                });
+            }
         }
     }
 

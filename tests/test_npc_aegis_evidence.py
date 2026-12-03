@@ -7,7 +7,7 @@ import tempfile
 import unittest
 import uuid
 
-from tools.verify_npc_aegis_acquisition import FLAGS, TEST, WORLD, verify_evidence, verify_run, shared
+from tools.verify_npc_aegis_acquisition import CHECKPOINTS, CHECKPOINT_FILE_LIMIT, CHECKPOINT_NBT_BUDGET, FLAGS, TEST, WORLD, verify_evidence, verify_run, shared
 
 
 def original_evidence():
@@ -15,6 +15,12 @@ def original_evidence():
     row.update(schema=1, test=TEST, world_directory=WORLD, scope="native_npc_first_aegis_acquisition", status="pass",
                npc_system_or_god_access_granted=False, npc_rank="S", seven_elapsed_gameplay_days=False,
                native_resale_cycle_threshold=7, native_cycle_before=1, native_cycle_after=19, fixture_loaded_chunks=12,
+               native_return_injured=False, native_return_injury_days=0, native_return_recovery_cycles=0,
+               native_return_recovery_owner="IndependentHunterPopulation.advanceDay",
+               native_recovery_cycle_before=1, native_recovery_cycle_after=1, native_frame_listing_cycle=1,
+               native_checkpoint_file_limit=CHECKPOINT_FILE_LIMIT, native_checkpoint_nbt_budget=CHECKPOINT_NBT_BUDGET,
+               native_checkpoint_reads={name: {"compressed_bytes":1_000_000, "nbt_accounted_bytes":37_000_000,
+                                              "native_hunter_profiles":2819} for name in CHECKPOINTS},
                peak_fixture_loaded_chunks=15, original_helper_entry_chunks=2, navigation_tickets_released=8,
                controlled_navigation_steps=70, maximum_player_navigation_step=4.0,
                helper_survival_control="exact_native_body_incoming_damage_cancellation",
@@ -50,6 +56,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             path=directory/name;path.parent.mkdir(parents=True,exist_ok=True)
             raw=('original verifier-test receipt bytes '+name).encode();path.write_bytes(raw)
             row[key]=hashlib.sha256(raw).hexdigest()
+            if path.name in CHECKPOINTS:row['native_checkpoint_reads'][path.name]['compressed_bytes']=len(raw)
         profile='pack-no-cities-no-transport-society-no-tacz'
         prefix='addon/src/main/java/com/huntersandgates/'
         sources=set(shared.MANIFEST_SOURCES)|{
@@ -133,6 +140,43 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                     with self.assertRaises(ValueError):verify_run(directory)
                     path.write_bytes(original)
             self.assertEqual(verify_run(directory)[0]['passed'],1)
+
+    def test_controlled_recovery_requires_actual_injury_and_native_finite_duration(self):
+        for injury_days in (0,1,7):
+            row=original_evidence()
+            row.update(native_return_injured=True,native_return_injury_days=injury_days,
+                       native_return_recovery_cycles=max(1,injury_days),native_recovery_cycle_after=1+max(1,injury_days),
+                       native_frame_listing_cycle=1+max(1,injury_days))
+            self.assertEqual(verify_evidence(row),row)
+        for changed in ({"native_return_injured":1},{"native_return_injury_days":1},
+                        {"native_return_recovery_cycles":1},{"native_return_recovery_owner":"direct injury reset"},
+                        {"native_return_injured":True,"native_return_injury_days":8,"native_return_recovery_cycles":8},
+                        {"native_recovery_cycle_after":2},{"native_frame_listing_cycle":0},
+                        {"native_recovery_cycle_before":0}):
+            with self.subTest(changed=changed):
+                row=original_evidence();row.update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+
+    def test_full_native_checkpoint_read_limits_and_original_size_are_mandatory(self):
+        for changed in ({"native_checkpoint_file_limit":CHECKPOINT_FILE_LIMIT+1},
+                        {"native_checkpoint_nbt_budget":2**63-1},{"native_checkpoint_reads":{}}):
+            with self.subTest(changed=changed):
+                row=original_evidence();row.update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        for name in CHECKPOINTS:
+            for key,value in (("compressed_bytes",0),("compressed_bytes",CHECKPOINT_FILE_LIMIT+1),
+                              ("nbt_accounted_bytes",CHECKPOINT_NBT_BUDGET+1),("native_hunter_profiles",7)):
+                with self.subTest(name=name,key=key,value=value):
+                    row=original_evidence();row['native_checkpoint_reads'][name][key]=value
+                    with self.assertRaises(ValueError):verify_evidence(row)
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary)/WORLD;self.complete_receipt(directory)
+            path=directory/'npc-aegis-acquisition-evidence.json';original=json.loads(path.read_text())
+            for name in CHECKPOINTS:
+                row=copy.deepcopy(original);row['native_checkpoint_reads'][name]['compressed_bytes']+=1
+                path.write_text(json.dumps(row))
+                with self.assertRaises(ValueError):verify_run(directory)
+            path.write_text(json.dumps(original));self.assertEqual(verify_run(directory)[0]['passed'],1)
 
     def test_native_admission_source_config_and_compiled_witness_cannot_be_omitted(self):
         with tempfile.TemporaryDirectory() as temporary:

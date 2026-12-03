@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "scope": "Exact-source coastal ferry component: actual paid outbound/return travel, native pause, original frames and world save/rejoin. Parallel rail failure remains separate.",
+  "status": "passed",
+  "source_commit": "1691583ea46067f26e7b07bed8dfb25925b7da05",
+  "release_acceptance": false,
+  "final_combined_source_acceptance": false,
+  "reconstruction": {
+    "regenerated_after_environment_reset": true,
+    "reconstructed_on": "2026-12-03",
+    "kind": "New derived receipt regenerated from restored originals and authenticated source/artifact metadata",
+    "original_derived_receipt_bytes_recovered": false,
+    "prior_missing_derived_receipt": {
+      "git_blob": "93302a2eb5c391dad0abfe0caeff3a35654352e5",
+      "bytes": 11458,
+      "sha256": "54f95b9ac6edda135335b9f31e0360fcf8616b1524f84b7cc644ea619438514b"
+    },
+    "restored_evidence_commit": "61f9a8aa850899b1bca3b346394b35ce9f839cc2",
+    "restored_evidence_tree": "8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855",
+    "recovery_manifest": "https://github.com/anjo7778/Hunters-and-Gates/blob/55d183a/tools/phase6_evidence_recovery_manifest.json",
+    "restored_originals_verified_against_manifest": true,
+    "original_reports_modified": false,
+    "validation_scope": "Recounted retained XML, inspected original JSON and checked original file sizes/SHA-256. No Minecraft process or full native-disk verifier was rerun for this documentation reconstruction."
+  },
+  "artifacts": [
+    {
+      "id": 15744422504,
+      "name": "huntersgates-modern-coastal-ferry-1691583ea46067f26e7b07bed8dfb25925b7da05",
+      "bytes": 3261319,
+      "sha256": "56f56e0a1addcc411fa4f0d910f83978fe5f5cfb6846ce5ea8cca69461f52a25",
+      "run_id": 47137993665,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47137993665",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    }
+  ],
+  "retained_original_files": [
+    {
+      "path": "coastal_ferry_leg1_arrival.png",
+      "bytes": 581524,
+      "sha256": "4c1e8b77c41c681bd815ef569b9e61a5286e0764f749eb08b9b73f84df37611e",
+      "restored_git_blob": "172d407802154b8d254232ead21276e62bee7d6a"
+    },
+    {
+      "path": "coastal_ferry_leg1_boarded.png",
+      "bytes": 372270,
+      "sha256": "2a267a3bbe94d723c75a81783c1502dd17369fe2df7a2d24fda5427280e392c4",
+      "restored_git_blob": "3438c14b5bcda74c5b28e28c6a53ba8d1ca5d80c"
+    },
+    {
+      "path": "coastal_ferry_leg1_moving.png",
+      "bytes": 494950,
+      "sha256": "e7a84e9bc977c71f412cb900a07e8a084e533c5216c77440198d57b961fb99ab",
+      "restored_git_blob": "143ccd02c23400a7656ff877e25bf130f44e5590"
+    },
+    {
+      "path": "coastal_ferry_ticket.png",
+      "bytes": 107139,
+      "sha256": "77056e2b012c3aafd2c9c6f17fd92c102a20c77c02745a5d05580f62a6e0aad6",
+      "restored_git_blob": "fc27d66ca717c58bc1f5b9deef01d25c63ea8022"
+    },
+    {
+      "path": "creation.png",
+      "bytes": 97180,
+      "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+      "restored_git_blob": "e16876d2ff07197a4cb33babb586cac791516d5f"
+    },
+    {
+      "path": "result.json",
+      "bytes": 217787,
+      "sha256": "58c5ffd932dc9bfc531040d71e928edb6fd2a778123babb2396cd85d6d9b9ddd",
+      "restored_git_blob": "8df217f0c97d7b5d82560d9968646b203d570850"
+    },
+    {
+      "path": "return_ferry_leg1_arrival.png",
+      "bytes": 489322,
+      "sha256": "0d4242cf8a2bceceda682c59634cbe5ea39b9d0bc2968c19e577fc0eae4a208f",
+      "restored_git_blob": "e8ada11f38803b711e27a0b19565c394954338d6"
+    },
+    {
+      "path": "return_ferry_leg1_boarded.png",
+      "bytes": 430448,
+      "sha256": "56719615c7f376893561cfdcad0c76ca47e626512916d182b9c4c01878e4d719",
+      "restored_git_blob": "e77f0502487b10291aded8c03bde7bf6ad2b7ed7"
+    },
+    {
+      "path": "return_ferry_leg1_moving.png",
+      "bytes": 707175,
+      "sha256": "dd48461ee54f78a53c86c1dfef43b4bd2fbfd44dc0db8cf704cc984ce1727fc8",
+      "restored_git_blob": "14834c81d52a76d1e7058794e81448ec1e367a98"
+    },
+    {
+      "path": "return_ferry_ticket.png",
+      "bytes": 88619,
+      "sha256": "5d9262d6308019df94c6043d5a5c55168f9664ee410328b282a78997d9676d09",
+      "restored_git_blob": "d869dc3f8e99207aec6b914d04617b678d993bfb"
+    }
+  ],
+  "run_id": 47137993665,
+  "job_id": 144365301148,
+  "hosted_strict_ferry_job": "success",
+  "parallel_rail_job": {
+    "id": 144365300602,
+    "conclusion": "failure"
+  },
+  "checks": 179,
+  "captures": 9,
+  "journey_receipt_keys": [
+    "coastal_ferry_journey",
+    "native_passenger_reload",
+    "return_ferry_journey"
+  ],
+  "ticket_transactions": {
+    "coastal_ferry": {
+      "client_gold": 999998,
+      "server_message": "Ticket reserved for 2 gold; boarding eligibility in 0 game seconds.",
+      "destination": "f/5/1/port/0",
+      "gold_after": 999998,
+      "origin": "f/5/1/island_estate/0",
+      "other_actor_tickets": [],
+      "mode": "FERRY",
+      "other_actor_ticket_count": 0,
+      "new_player_tickets": [
+        "93f07604-8b4c-4f97-88e7-9738fb4aa919"
+      ],
+      "gold_before": 1000000,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    },
+    "return_ferry": {
+      "client_gold": 999996,
+      "server_message": "Ticket reserved for 2 gold; boarding eligibility in 0 game seconds.",
+      "destination": "f/5/1/island_estate/0",
+      "gold_after": 999996,
+      "origin": "f/5/1/port/0",
+      "other_actor_tickets": [],
+      "mode": "FERRY",
+      "other_actor_ticket_count": 0,
+      "new_player_tickets": [
+        "49fdb774-6d76-4182-ab86-e030661f0c18"
+      ],
+      "gold_before": 999998,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  "native_reload": {
+    "native_millis_delta": 3400,
+    "game_tick_delta": 68,
+    "native_fleet": [
+      "-1194679739150815245",
+      "3386117353274742043",
+      "3751957325707440295",
+      "8266672117455923968"
+    ],
+    "city_terrain_resampled": false,
+    "wallet": 999996,
+    "identities": {
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7",
+      "rail": "57166cc51102433fcdd17c4464448530a53b2480dc35f545ca92f0d864bd39f3",
+      "construction": "a12d9164c403d98439b4c827999180ea73ca33a1824bab0e90dae36958d3bca7",
+      "facilities": "dbeb68a1fc0118464ded9518e6ffbf603c7021fc26fad3fd8e50f6e07b775c56",
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf"
+    }
+  },
+  "fixture_total_limit_millis": 2700000,
+  "heap_limit_bytes": 8589934592,
+  "cold_endpoint_observation": {
+    "elapsed_millis": 236398,
+    "unchanged_step_limit_millis": 240000,
+    "remaining_margin_millis": 3602,
+    "provenance": "Original job-log interval from the recorded endpoint timing review; this is a reconstructed source-specific summary.",
+    "scope_limit": "Narrow successful cold-load margin on this runner, not a general latency or memory guarantee."
+  },
+  "additional_derived_reviews": [
+    "endpoint-loads.json",
+    "ticket-listing-review.json"
+  ],
+  "scope_limit": "No full rail/air/charter/private-aircraft or final combined-source acceptance. No human visual acceptance is claimed."
+}

@@ -1,0 +1,76 @@
+{
+  "source_commit": "4719a744b66afc3e6dc47ad70250dc8eb86ab0a5",
+  "source_tree": "c80a5c44c3e5e7075a68c3deffe9b4c807ebf949",
+  "files": {
+    "addon/build.gradle": {
+      "git_blob": "94bf295ad531fde52bd01d6c01594d2cdeb188a6",
+      "sha256": "285c888ce88a51eb5ce8ca665271ba80618c609e0192ac8f6f7c70d5a0255587",
+      "bytes": 55847
+    },
+    "addon/gradle.properties": {
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+      "bytes": 252
+    },
+    "addon/dependencies.lock.json": {
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "bytes": 5113
+    },
+    "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java": {
+      "git_blob": "5417125541833abf18c2217062576a75a232580b",
+      "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+      "bytes": 22626
+    },
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisService.java": {
+      "git_blob": "bdb719e3863f136f8d6c98200c6b21b9983a40d6",
+      "sha256": "58a4ed9bea9f818f12e6b9a7e3d0dfac5dcfa791b4aa90fef237908ff4cdad0a",
+      "bytes": 16017
+    },
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisLedger.java": {
+      "git_blob": "d48a7ba4b2916a7e6e3f739e5b4b3ca30ea98fe6",
+      "sha256": "04073ce269aad4190302b25f8fea39f0f2451a11da664ea25c005a6f19704a86",
+      "bytes": 8917
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java": {
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "bytes": 19653
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": {
+      "git_blob": "f0ad1caf3ef15ccce6bcde4b4f8336661ad0208f",
+      "sha256": "1c863f92af7c3db44c7844d957927a7a4ff7118562c218ab45a307462e6ad27b",
+      "bytes": 174281
+    },
+    "addon/src/main/java/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.java": {
+      "git_blob": "6c36d07fc437ce84ebb92010dba5915f3c794603",
+      "sha256": "9e0dcfb4518de315bbe1a7fc4702ae42f65bdc3911a1d6bb8e39e0ee5ea2baae",
+      "bytes": 928
+    },
+    "addon/src/main/resources/huntersgates.society.mixins.json": {
+      "git_blob": "cc1db6484d56261d12986aec0a2aea3ec8618dbd",
+      "sha256": "78b58bbc04e594c399ed3de18dacfd5ab628d2e57dfccbead5f9517b5405b948",
+      "bytes": 2426
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "git_blob": "2ba350717afc2e39e5efdf879c01f763d6d5da53",
+      "sha256": "7bb09b6cb2cb276655571ee945da6b62785d824b120d56845af234b50516135a",
+      "bytes": 69348
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "git_blob": "3dca49491454d409bcc5b5dd5992ac4e38af3210",
+      "sha256": "6e5cd4a4e13ecd1472813b8b9dee54f2417813b7428f2f7aae1abbde5386111d",
+      "bytes": 56639
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java": {
+      "git_blob": "5b9ee552b3c172286b60c064f788e1eca2ceae4a",
+      "sha256": "3a876d86b81b3ffe5777236cc8edc5927e24c02a57f652d37152a81de4c782fa",
+      "bytes": 19026
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/equipment/AegisGameTestDiscoveryFixture.java": {
+      "git_blob": "5ff0010a80062adb4d9c98749164d90a5dd00ad9",
+      "sha256": "726ab70e9cb1ec9542f9d51bb770a026e77aadc74a2716935458796c668382cd",
+      "bytes": 3565
+    }
+  }
+}

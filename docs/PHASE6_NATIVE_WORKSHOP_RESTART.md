@@ -1,6 +1,55 @@
 # Phase 6 native workshop process restart qualification
 
-## Boundary and current status
+## Recorded qualification as of 2026-12-03
+
+This current section was reconstructed after the execution environment reset
+from original reports restored at `61f9a8aa850899b1bca3b346394b35ce9f839cc2`.
+The accompanying missing derived receipts are explicitly marked as regenerated;
+the original host, fault, resume, provider and XML reports remain unchanged.
+
+| Source | Linux/ext4 | Windows/NTFS | Production activation at tested source |
+| --- | --- | --- | --- |
+| `779595a5a79f75ae678156d90376e2dbcc5beed4` | 6/6 actual process cuts passed | 6/6 actual process cuts passed | Explicit opt-in |
+| `149a7e4c0e14068a0c9b9c27b3adb122b9822122` | 6/6 actual process cuts passed | 6/6 actual process cuts passed | Default on with both native runtimes; explicit opt-out retained |
+
+Retained receipts: [initial two-provider qualification](evidence/phase6-workshop-restart-779595/receipt.json)
+and [default-on two-provider qualification](evidence/phase6-workshop-default-149a7e4c/receipt.json).
+The latter source also passed 55 required native preflight cases on each
+provider and all nine Windows save/provider units.
+
+Each row covers all six distinct saved-world process interruptions:
+`furnishing_intent`, `fuel_witness`, `staged_witness`, `collecting_intent`,
+`capture_witness` and `released_markers`. Furnishing retains protected original
+custody for 400 real ticks; each productive recovery retains one original
+completion and at least 300 subsequent real ticks without replay. The
+`released_markers` proof waits through ordinary native clock catch-up before
+its replay window. The 5,500-tick deadline was not extended and game time was
+not reassigned.
+
+The qualified candidate's property is
+`huntersgates.experimentalNativeWorkshops`: clearing it exercises the default;
+`false` opts out. Either missing native runtime keeps the coordinator disabled.
+Costs, stock identity, controller ownership, loading permissions and uncertain
+custody handling are unchanged.
+
+These are exact-source component qualifications. Candidate `0.6.0-alpha.2`
+is not released; the active pack remains `0.5.0-alpha.7`. PR #190 remains at
+`779595` pending integration and final-source gates. The later NPC and rail
+diagnostics do not turn these workshop records into a combined acceptance.
+See [current status](PHASE6_NATIVE_COMPLETION_STATUS.md). Abrupt JVM exit on
+these providers does not establish hardware power-loss atomicity, arbitrary
+network-filesystem behavior or recovery from foreign/corrupt checkpoints.
+
+## Historical records preserved from the restored checkpoint
+
+The sections below retain the earlier implementation and acceptance history.
+Their present-tense status, older version numbers, default-off policy and
+remaining-gate descriptions apply to those recorded sources; the current
+status above supersedes them without changing their original evidence.
+
+### Phase 6 native workshop process restart qualification
+
+#### Boundary and current status
 
 The production coordinator remains explicitly opt-in. The ordinary native
 scheduler, paid original custody, strict compressed-NBT save and actual Windows
@@ -14,7 +63,7 @@ until original process reports are retained**. Enabling the production default
 requires actual successful Linux and Windows results and a subsequent explicit
 source change with the opt-out and optional-runtime behavior verified.
 
-## Existing owners and controlled setup
+#### Existing owners and controlled setup
 
 The first process reuses the existing scheduler fixture: one actual native
 Blacksmith body/profile, one original public workshop deed and physical city
@@ -48,7 +97,7 @@ the player. The native presence manager requires a nearby player to keep a
 worker materialized; reconnecting this original observer preserves that normal
 rule while retaining the original worker entity identity.
 
-## Six actual interruption points
+#### Six actual interruption points
 
 | Cut | Successful existing save barrier | Required recovery |
 | --- | --- | --- |
@@ -72,7 +121,7 @@ must wait for ordinary native ticks to catch up with saved transaction times.
 The server's tick rate is 100 ticks per second to bound wall time; every actual
 server/entity/block tick still executes and game time is never reassigned.
 
-## Custody and evidence acceptance
+#### Custody and evidence acceptance
 
 Each successful productive recovery must retain the same worker, owner,
 reservation (where one existed at interruption), original lot identities,
@@ -110,7 +159,7 @@ qualification requires a clean checkout of the exact PR head, all six cuts and
 the requested actual Linux or Windows provider. A source review, partial matrix,
 timed-out JVM or killed host process cannot produce a complete acceptance.
 
-## Invocation
+#### Invocation
 
 From `addon/`, using the pinned Java 21 toolchain:
 

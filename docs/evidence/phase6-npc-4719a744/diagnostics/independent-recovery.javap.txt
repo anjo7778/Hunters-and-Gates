@@ -1,0 +1,188 @@
+  public static com.nexshey.huntersociety.hunter.IndependentHunterPopulation$DailyReport advanceDay(com.nexshey.huntersociety.data.HunterSocietySavedData, long, long, long);
+    Code:
+       0: aload_0
+       1: ifnonnull     15
+       4: new           #160                // class com/nexshey/huntersociety/hunter/IndependentHunterPopulation$DailyReport
+       7: dup
+       8: iconst_0
+       9: iconst_0
+      10: iconst_0
+      11: invokespecial #162                // Method com/nexshey/huntersociety/hunter/IndependentHunterPopulation$DailyReport."<init>":(III)V
+      14: areturn
+      15: iconst_0
+      16: istore        7
+      18: iconst_0
+      19: istore        8
+      21: iconst_0
+      22: istore        9
+      24: aload_0
+      25: invokevirtual #163                // Method com/nexshey/huntersociety/data/HunterSocietySavedData.allHunterProfiles:()Ljava/util/Collection;
+      28: invokeinterface #167,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      33: astore        10
+      35: aload         10
+      37: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      42: ifeq          395
+      45: aload         10
+      47: invokeinterface #179,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      52: checkcast     #146                // class com/nexshey/huntersociety/data/SocietyHunterProfile
+      55: astore        11
+      57: aload         11
+      59: ifnull        35
+      62: aload         11
+      64: getfield      #183                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.affiliationStatus:Lcom/nexshey/huntersociety/data/HunterAffiliationStatus;
+      67: getstatic     #187                // Field com/nexshey/huntersociety/data/HunterAffiliationStatus.INDEPENDENT:Lcom/nexshey/huntersociety/data/HunterAffiliationStatus;
+      70: if_acmpeq     76
+      73: goto          35
+      76: aload         11
+      78: getfield      #192                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.status:Lcom/nexshey/huntersociety/data/HunterLifeStatus;
+      81: getstatic     #196                // Field com/nexshey/huntersociety/data/HunterLifeStatus.DEAD:Lcom/nexshey/huntersociety/data/HunterLifeStatus;
+      84: if_acmpeq     98
+      87: aload         11
+      89: getfield      #192                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.status:Lcom/nexshey/huntersociety/data/HunterLifeStatus;
+      92: getstatic     #201                // Field com/nexshey/huntersociety/data/HunterLifeStatus.RETIRED:Lcom/nexshey/huntersociety/data/HunterLifeStatus;
+      95: if_acmpne     125
+      98: aload         11
+     100: getfield      #204                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.publicContractOwnerId:Ljava/util/UUID;
+     103: ifnonnull     114
+     106: aload         11
+     108: getfield      #207                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.publicContractGateId:Ljava/util/UUID;
+     111: ifnull        35
+     114: aload         11
+     116: invokevirtual #210                // Method com/nexshey/huntersociety/data/SocietyHunterProfile.clearPublicContractReservation:()V
+     119: iinc          9, 1
+     122: goto          35
+     125: aload         11
+     127: getfield      #204                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.publicContractOwnerId:Ljava/util/UUID;
+     130: ifnull        151
+     133: aload         11
+     135: lload         5
+     137: invokevirtual #213                // Method com/nexshey/huntersociety/data/SocietyHunterProfile.hasActivePublicContractReservation:(J)Z
+     140: ifne          151
+     143: aload         11
+     145: invokevirtual #210                // Method com/nexshey/huntersociety/data/SocietyHunterProfile.clearPublicContractReservation:()V
+     148: iinc          9, 1
+     151: aload         11
+     153: dup
+     154: getfield      #217                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.daysSinceRaid:I
+     157: iconst_1
+     158: iadd
+     159: putfield      #217                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.daysSinceRaid:I
+     162: aload         11
+     164: getfield      #221                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+     167: ifle          224
+     170: aload         11
+     172: dup
+     173: getfield      #221                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+     176: iconst_1
+     177: isub
+     178: putfield      #221                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+     181: aload         11
+     183: getfield      #221                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+     186: ifle          204
+     189: aload         11
+     191: invokestatic  #224                // Method com/nexshey/huntersociety/hunter/HunterStateManager.normalize:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+     194: pop
+     195: aload         11
+     197: invokestatic  #230                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.recalculatePower:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)J
+     200: pop2
+     201: goto          35
+     204: aload         11
+     206: lload_3
+     207: ldc           #236                // String independent_recovered
+     209: lload_3
+     210: invokedynamic #238,  0            // InvokeDynamic #0:makeConcatWithConstants:(J)Ljava/lang/String;
+     215: invokestatic  #242                // Method com/nexshey/huntersociety/hunter/HunterStateManager.recoverPreservingReturn:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;JLjava/lang/String;Ljava/lang/String;)V
+     218: iinc          7, 1
+     221: goto          35
+     224: aload         11
+     226: getfield      #192                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.status:Lcom/nexshey/huntersociety/data/HunterLifeStatus;
+     229: getstatic     #246                // Field com/nexshey/huntersociety/data/HunterLifeStatus.INJURED:Lcom/nexshey/huntersociety/data/HunterLifeStatus;
+     232: if_acmpne     252
+     235: aload         11
+     237: lload_3
+     238: ldc           #236                // String independent_recovered
+     240: lload_3
+     241: invokedynamic #249,  0            // InvokeDynamic #1:makeConcatWithConstants:(J)Ljava/lang/String;
+     246: invokestatic  #242                // Method com/nexshey/huntersociety/hunter/HunterStateManager.recoverPreservingReturn:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;JLjava/lang/String;Ljava/lang/String;)V
+     249: iinc          7, 1
+     252: aload         11
+     254: invokevirtual #250                // Method com/nexshey/huntersociety/data/SocietyHunterProfile.isAvailable:()Z
+     257: ifeq          35
+     260: aload         11
+     262: lload         5
+     264: invokevirtual #213                // Method com/nexshey/huntersociety/data/SocietyHunterProfile.hasActivePublicContractReservation:(J)Z
+     267: ifeq          273
+     270: goto          35
+     273: lload_1
+     274: aload         11
+     276: getfield      #253                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterId:Ljava/util/UUID;
+     279: invokevirtual #256                // Method java/util/UUID.getMostSignificantBits:()J
+     282: lxor
+     283: aload         11
+     285: getfield      #253                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterId:Ljava/util/UUID;
+     288: invokevirtual #261                // Method java/util/UUID.getLeastSignificantBits:()J
+     291: bipush        11
+     293: invokestatic  #68                 // Method java/lang/Long.rotateLeft:(JI)J
+     296: lxor
+     297: lload_3
+     298: ldc2_w        #264                // long -3335678366873096957l
+     301: lmul
+     302: lxor
+     303: lstore        12
+     305: new           #74                 // class java/util/Random
+     308: dup
+     309: lload         12
+     311: invokespecial #76                 // Method java/util/Random."<init>":(J)V
+     314: astore        14
+     316: aload         14
+     318: invokevirtual #266                // Method java/util/Random.nextDouble:()D
+     321: ldc2_w        #270                // double 0.1d
+     324: dcmpg
+     325: ifge          392
+     328: aload         11
+     330: getstatic     #272                // Field com/nexshey/huntersociety/data/HunterOperationalState.TRAINING:Lcom/nexshey/huntersociety/data/HunterOperationalState;
+     333: putfield      #278                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.operationalState:Lcom/nexshey/huntersociety/data/HunterOperationalState;
+     336: aload         11
+     338: dup
+     339: getfield      #281                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.trainingSessions:J
+     342: lconst_1
+     343: ladd
+     344: putfield      #281                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.trainingSessions:J
+     347: aload         11
+     349: ldc_w         #285                // String independent_training
+     352: putfield      #287                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.lastOutcome:Ljava/lang/String;
+     355: iconst_1
+     356: aload         11
+     358: getfield      #149                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+     361: invokestatic  #290                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+     364: iconst_1
+     365: iadd
+     366: invokestatic  #25                 // Method java/lang/Math.max:(II)I
+     369: istore        15
+     371: aload         11
+     373: iload         15
+     375: aload         14
+     377: invokestatic  #293                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.trainingXp:(ILjava/util/Random;)J
+     380: invokestatic  #297                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.awardXp:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;J)I
+     383: pop
+     384: aload         11
+     386: invokevirtual #301                // Method com/nexshey/huntersociety/data/SocietyHunterProfile.releaseToIdleIfNotInjured:()V
+     389: iinc          8, 1
+     392: goto          35
+     395: iload         7
+     397: ifgt          410
+     400: iload         8
+     402: ifgt          410
+     405: iload         9
+     407: ifle          414
+     410: aload_0
+     411: invokevirtual #157                // Method com/nexshey/huntersociety/data/HunterSocietySavedData.setDirty:()V
+     414: new           #160                // class com/nexshey/huntersociety/hunter/IndependentHunterPopulation$DailyReport
+     417: dup
+     418: iload         7
+     420: iload         8
+     422: iload         9
+     424: invokespecial #162                // Method com/nexshey/huntersociety/hunter/IndependentHunterPopulation$DailyReport."<init>":(III)V
+     427: areturn
+
+  public static int count(com.nexshey.huntersociety.data.HunterSocietySavedData);

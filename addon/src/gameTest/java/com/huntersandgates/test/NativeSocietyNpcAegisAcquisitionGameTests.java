@@ -13,10 +13,12 @@ import com.huntersandgates.society.commerce.CommerceState;
 import com.huntersandgates.society.commerce.NpcAegisEscrow;
 import com.huntersandgates.society.commerce.NpcArtifactUse;
 import com.mojang.logging.LogUtils;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.hunter.IndependentHunterPopulation;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import fr.saruki.slrdungeons.config.SlrGameRules;
 import fr.saruki.slrdungeons.dungeon.DivineAltars;
@@ -128,7 +130,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
     }
 
     static final class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
+        static final int CHECKPOINT_FILE_LIMIT=8*1024*1024;
+        static final long CHECKPOINT_NBT_BUDGET=64L*1024*1024;
+        static final int MAX_NATIVE_RETURN_RECOVERY_DAYS=7;
         final List<SocietyHunterProfile> profiles=new ArrayList<>();
+        final java.util.Map<String,java.util.Map<String,Long>> checkpointReads=new LinkedHashMap<>();
+        java.util.Map<String,Object> firstMeleeGuardFailure=java.util.Map.of();
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
@@ -152,7 +159,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         boolean fundedEscrowReloaded,restoredEscrowReloaded,npcLedgerReloaded,retiredOriginalDenied;
         HunterEntity revokedHelper;
         long gateUnloadTick,corePickupTick;
-        ItemStack usedBearer;
+        long recoveryCycleBefore,recoveryCycleAfter,frameListedCycle;
+        int returnInjuryDays,recoveryCycles;
+        boolean returnInjured,returnRecoveryChecked,originalFrameHeldUntilRecovery;
+        ItemStack usedBearer,prerequisiteFrame;
 
         Fixture(GameTestHelper helper){super(helper);}
         @Override String runProperty(){return PROPERTY;}
@@ -178,10 +188,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             // Ordinary prerequisite stock only, explicitly provisioned before
             // any encounter. Actual escrow/payment transfers these originals.
-            hunter.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ArtifactContent.AEGIS_FRAME.get()));
-            var listed=CommerceService.openAuction(hunter.player,civic.data,commerce,20,7);
-            helper.assertTrue(listed.ok()&&hunter.player.getMainHandItem().isEmpty(),"The original prerequisite frame enters the real auction");
-            frame=commerce.lot(listed.id());
+            prerequisiteFrame=new ItemStack(ArtifactContent.AEGIS_FRAME.get());
+            hunter.player.setItemInHand(InteractionHand.OFF_HAND,prerequisiteFrame);
             hunter.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()));
             helperObserver=event->{
                 if(event.getLevel()==dungeon&&event.getEntity() instanceof HunterEntity body
@@ -395,14 +403,74 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             return candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(hunter.player.position())))
                 .orElseThrow(()->new IllegalStateException("No clear bounded approach to original native altar "+altar.getUUID()+" at "+altar.position()+": "+status()));
         }
+        record MeleeApproach(Vec3 npc,Vec3 player){}
+        MeleeApproach npcMeleeApproach(){
+            var candidates=new ArrayList<MeleeApproach>();
+            for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
+                    new Vec3(2.2,0,0),new Vec3(-2.2,0,0),new Vec3(0,0,2.2),new Vec3(0,0,-2.2),
+                    new Vec3(1.55,0,1.55),new Vec3(-1.55,0,1.55),new Vec3(1.55,0,-1.55),new Vec3(-1.55,0,-1.55))){
+                Vec3 npc=boss.position().add(offset).add(0,height,0);
+                if(!lair.bounds().contains(BlockPos.containing(npc))||npc.distanceToSqr(boss.position())>=9
+                        ||!dungeon.noCollision(raidBody,raidBody.getBoundingBox().move(npc.subtract(raidBody.position()))))continue;
+                var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(npc.add(0,raidBody.getEyeHeight(),0),boss.getEyePosition(),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,raidBody));
+                if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)continue;
+                for(var playerOffset:List.of(new Vec3(1,0,0),new Vec3(-1,0,0),new Vec3(0,0,1),new Vec3(0,0,-1),
+                        new Vec3(.71,0,.71),new Vec3(-.71,0,.71),new Vec3(.71,0,-.71),new Vec3(-.71,0,-.71))){
+                    var player=npc.add(playerOffset);
+                    if(lair.bounds().contains(BlockPos.containing(player))
+                            &&dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(player.subtract(hunter.player.position()))))
+                        candidates.add(new MeleeApproach(npc,player));
+                }
+            }
+            return candidates.stream().min(java.util.Comparator.comparingDouble(candidate->candidate.player().distanceToSqr(hunter.player.position())))
+                .orElseThrow(()->new IllegalStateException("No clear bounded original NPC melee approach to "+boss.position()+": "+status()));
+        }
+        boolean approachForNpcMelee(boolean expectProtected)throws Exception{
+            var god=(DungeonMobEntity)boss;
+            boolean protectedBefore=GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody));
+            boolean openBefore=DivineAltars.isOpen(god);
+            Vec3 priorPlayer=hunter.player.position(),priorNpc=raidBody.position();
+            var approach=npcMeleeApproach();
+            if(!moveWithinOriginalParty(approach.player()))return false;
+            raidBody.teleportTo(approach.npc().x,approach.npc().y,approach.npc().z);raidBody.setDeltaMovement(Vec3.ZERO);
+            String positions="npc="+raidBody.position()+" player="+hunter.player.position()+" boss="+boss.position()+" "+status();
+            boolean inside=lair.bounds().contains(raidBody.blockPosition())&&lair.bounds().contains(hunter.player.blockPosition());
+            boolean visible=raidBody.hasLineOfSight(boss),withinReach=raidBody.distanceToSqr(boss)<9;
+            var actualParty=NativeAegisDiscovery.npcParty(raidBody,instance.id());
+            boolean admitted=admittedParty.equals(actualParty);
+            boolean protectedNow=GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody));
+            if(firstMeleeGuardFailure.isEmpty()&&(!inside||!visible||!withinReach||!admitted||protectedNow!=expectProtected)){
+                var facts=new LinkedHashMap<String,Object>();
+                facts.put("inside_original_room",inside);facts.put("actual_helper_line_of_sight",visible);
+                facts.put("actual_distance_squared",raidBody.distanceToSqr(boss));facts.put("actual_native_admission",admitted);
+                facts.put("expected_protected",expectProtected);facts.put("native_protected",protectedNow);
+                facts.put("altar_open",DivineAltars.isOpen(god));facts.put("prior_native_protected",protectedBefore);facts.put("prior_altar_open",openBefore);
+                facts.put("prior_player",priorPlayer.toString());facts.put("prior_npc",priorNpc.toString());
+                facts.put("npc_position",raidBody.position().toString());facts.put("player_position",hunter.player.position().toString());
+                facts.put("boss_position",boss.position().toString());facts.put("fixture_status",status());
+                facts.put("actual_party",String.valueOf(actualParty));facts.put("native_profile_status",finderProfile.status.name());
+                facts.put("native_operational_state",finderProfile.operationalState.name());facts.put("helper_no_ai",raidBody.isNoAi());
+                firstMeleeGuardFailure=java.util.Map.copyOf(facts);
+                LogUtils.getLogger().info("HG_NPC_FIRST_MELEE_GUARD_FAILURE {}",new GsonBuilder().setPrettyPrinting().create().toJson(firstMeleeGuardFailure));
+            }
+            helper.assertTrue(inside,
+                "Both real original party bodies remain inside the actual boss room: "+positions);
+            helper.assertTrue(visible,"The actual original NPC has unchanged native melee line of sight: "+positions);
+            helper.assertTrue(withinReach,"The actual original NPC remains within unchanged three-block melee reach: "+positions);
+            helper.assertTrue(admitted,
+                "Actual original native helper admission remains valid immediately before melee: "+positions);
+            return true;
+        }
         @Override void fight(long now)throws Exception{
             helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
             helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
             var god=(DungeonMobEntity)boss;
             if(!ordinaryMeleeRefused){
                 if(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)))return;
-                raidBody.teleportTo(boss.getX()+2.2,boss.getY(),boss.getZ());raidBody.setDeltaMovement(Vec3.ZERO);
-                helper.assertTrue(raidBody.hasLineOfSight(boss)&&raidBody.distanceToSqr(boss)<9,"The refused NPC attack has ordinary reach");
+                if(!approachForNpcMelee(true))return;
+                helper.assertTrue(GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
+                    "The actual native God protection is still closed at the original refused NPC attack");
                 raidBody.doHurtTarget(boss);npcRefusals++;
                 helper.assertTrue(boss.getHealth()==initialBossHealth&&nativeHits==0
                     &&dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
@@ -421,12 +489,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 return;
             }
             if(lastAttack!=Long.MIN_VALUE&&now-lastAttack<20)return;
-            var approach=attackPosition();if(!moveWithinOriginalParty(approach.add(0,0,1)))return;
-            raidBody.teleportTo(approach.x,approach.y,approach.z);raidBody.setDeltaMovement(Vec3.ZERO);
-            helper.assertTrue(lair.bounds().contains(raidBody.blockPosition())&&raidBody.hasLineOfSight(boss)
-                    &&raidBody.distanceToSqr(boss)<9&&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id()))
-                    &&!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
-                "Real NPC melee is permitted only by the untouched native altar window and original admitted helper body");
+            if(!approachForNpcMelee(false))return;
+            helper.assertTrue(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
+                "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
         @Override boolean afterDrops(long now)throws Exception{
@@ -472,6 +537,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(hunter.player.serverLevel()!=home||hunter.player.getPersistentData().hasUUID("hs_active_gate"))return false;
                 if(hunter.player.isChangingDimension())SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player);
                 nativeReturn=true;
+                recoverNativeReturn();
                 if(homeBody==null){
                     HunterPresenceManager.materializeNearPlayer(hunter.player,finderProfile);
                     if(finderProfile.presenceEntityId!=null&&home.getEntity(finderProfile.presenceEntityId) instanceof HunterEntity body)homeBody=body;
@@ -480,7 +546,24 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         "The native return retires the raid body and the donor materializes the same profile's canonical presence");
                     retiredOriginalDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null;
                     helper.assertTrue(retiredOriginalDenied,"The exact retired raid body loses admission rather than lending it to the returning presence");
-                    homeBody.setInvulnerable(true);npcGoldBeforeBid=finderProfile.marketGold;
+                    homeBody.setInvulnerable(true);
+                    originalFrameHeldUntilRecovery=hunter.player.getOffhandItem()==prerequisiteFrame
+                        &&prerequisiteFrame.is(ArtifactContent.AEGIS_FRAME.get())&&prerequisiteFrame.getCount()==1;
+                    var originalNecklace=hunter.player.getMainHandItem();
+                    helper.assertTrue(originalFrameHeldUntilRecovery&&originalNecklace.is(ArtifactContent.GUARDIAN_PENDANT.get()),
+                        "The same pre-encounter frame and alternative remain in actual player custody through native return and any recovery");
+                    var expectedFrame=prerequisiteFrame.copy();
+                    hunter.player.setItemInHand(InteractionHand.MAIN_HAND,prerequisiteFrame);
+                    hunter.player.setItemInHand(InteractionHand.OFF_HAND,originalNecklace);
+                    frameListedCycle=civic.data.getSimulationCycle();
+                    var listed=CommerceService.openAuction(hunter.player,civic.data,commerce,20,7);
+                    helper.assertTrue(listed.ok()&&hunter.player.getMainHandItem().isEmpty(),
+                        "The held original frame enters the real auction only after native recovery, preserving the normal seven-cycle offer");
+                    frame=commerce.lot(listed.id());
+                    helper.assertTrue(frame!=null&&ItemStack.matches(expectedFrame,read(frame)),"Native escrow holds the same original frame stack");
+                    hunter.player.setItemInHand(InteractionHand.MAIN_HAND,originalNecklace);
+                    hunter.player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+                    npcGoldBeforeBid=finderProfile.marketGold;
                     civic.data.nextSimulationCycle();
                 }
                 if(!Owner.hunter(finder()).equals(frame.bidder))return false;
@@ -575,6 +658,33 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             throw new IllegalStateException("Unexpected NPC custody phase "+afterPhase);
         }
+        void recoverNativeReturn(){
+            if(returnRecoveryChecked)return;
+            helper.assertTrue(finderProfile.wins==1&&finderProfile.losses==0,
+                "The actual native return records this helper's one successful raid before any controlled recovery");
+            returnInjuryDays=finderProfile.injuryDaysRemaining;
+            returnInjured=finderProfile.status==HunterLifeStatus.INJURED;
+            helper.assertTrue(returnInjuryDays>=0&&returnInjuryDays<=MAX_NATIVE_RETURN_RECOVERY_DAYS
+                    &&(returnInjuryDays==0||returnInjured),
+                "The actual successful native raid injury stays within the pinned maximum seven-day severe injury");
+            recoveryCycleBefore=civic.data.getSimulationCycle();
+            while(finderProfile.status==HunterLifeStatus.INJURED||finderProfile.injuryDaysRemaining>0){
+                helper.assertTrue(returnInjured&&recoveryCycles<MAX_NATIVE_RETURN_RECOVERY_DAYS,
+                    "Only an actually injured native return receives finitely bounded independent recovery cycles");
+                int previousDays=finderProfile.injuryDaysRemaining;
+                civic.data.nextSimulationCycle();
+                IndependentHunterPopulation.advanceDay(civic.data,home.getSeed(),civic.data.getSimulationCycle(),home.getGameTime());
+                recoveryCycles++;
+                helper.assertTrue(finderProfile.injuryDaysRemaining==Math.max(0,previousDays-1),
+                    "Only the pinned native independent recovery owner decrements the original injury clock");
+            }
+            recoveryCycleAfter=civic.data.getSimulationCycle();
+            helper.assertTrue(finderProfile.status==HunterLifeStatus.ACTIVE&&finderProfile.injuryDaysRemaining==0
+                    &&recoveryCycleAfter-recoveryCycleBefore==recoveryCycles
+                    &&recoveryCycles==(returnInjured?Math.max(1,returnInjuryDays):0),
+                "The same native profile completes only its actual conditional injury recovery without resetting injury fields");
+            returnRecoveryChecked=true;
+        }
         void drain(){for(int i=0;i<64;i++)CommerceService.advance(server,civic.data,commerce,civic.data.getSimulationCycle(),32);}
         ItemStack read(Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
         long soleUnique(){return commerce.lots().stream().filter(l->l.uniqueAegis&&l.status!=LotStatus.CLAIMED).count();}
@@ -584,8 +694,15 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             var nativeRoot=civic.data.save(new CompoundTag(),server.registryAccess());
             helper.assertTrue(nativeRoot.contains(SocietyServicesStorage.TAG_KEY,Tag.TAG_COMPOUND),
                 "The donor's real save callback writes the complete services envelope");
+            var originalProfiles=civic.data.allHunterProfiles().stream().map(profile->profile.hunterId)
+                .collect(java.util.stream.Collectors.toSet());
             NbtIo.writeCompressed(nativeRoot,file);
-            var fromDisk=NbtIo.readCompressed(file,NbtAccounter.create(16*1024*1024));
+            long inputBytes=Files.size(file);
+            helper.assertTrue(inputBytes>0&&inputBytes<=CHECKPOINT_FILE_LIMIT,
+                "The complete compressed native checkpoint stays within the unchanged eight-MiB receipt limit");
+            var accounter=NbtAccounter.create(CHECKPOINT_NBT_BUDGET);
+            var fromDisk=NbtIo.readCompressed(file,accounter);
+            helper.assertTrue(nativeRoot.equals(fromDisk),"Every original native tag round-trips from the bounded compressed checkpoint");
             var method=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);
             method.setAccessible(true);
             var loaded=(HunterSocietySavedData)method.invoke(null,fromDisk,server.registryAccess());
@@ -593,11 +710,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             var restored=loadedCarrier.hg$getServices();
             helper.assertTrue(restored!=null&&loadedCarrier.hg$getQuarantinedServices()==null
                     &&original.equals(restored.commerce().toTag())
+                    &&originalProfiles.equals(loaded.allHunterProfiles().stream().map(profile->profile.hunterId)
+                        .collect(java.util.stream.Collectors.toSet()))
                     &&loaded.getHunterProfile(finder()).marketGold==finderProfile.marketGold,
                 "The actual donor loader validates and decodes complete native commerce and its exact NPC wallet from original compressed bytes");
             var reencoded=new CompoundTag();SocietyServicesStorage.write(loadedCarrier,reencoded);
             helper.assertTrue(nativeRoot.getCompound(SocietyServicesStorage.TAG_KEY).equals(reencoded.getCompound(SocietyServicesStorage.TAG_KEY)),
                 "Every services domain round-trips with the NPC escrow, preserving the full original envelope");
+            checkpointReads.put(file.getFileName().toString(),java.util.Map.of("compressed_bytes",inputBytes,
+                "nbt_accounted_bytes",accounter.getUsage(),"native_hunter_profiles",(long)originalProfiles.size()));
+            LogUtils.getLogger().info("HG_NPC_NATIVE_CHECKPOINT file={} bytes={} accounted={} budget={} native_profiles={}",
+                file,inputBytes,accounter.getUsage(),CHECKPOINT_NBT_BUDGET,originalProfiles.size());
             civic.carrier.hg$setServices(restored);civic.data.setDirty();
             commerce=SocietyServices.state(server).commerce();
             frame=commerce.lot(frameId);core=commerce.lot(coreId);alternative=alternativeId==null?null:commerce.lot(alternativeId);
@@ -670,11 +793,18 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("native_resale_cycle_threshold",7);row.put("native_cycle_before",openingCycle);
             row.put("native_cycle_after",civic.data.getSimulationCycle());
             row.put("cycle_control","HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance");
+            row.put("conditional_native_return_recovery",returnRecoveryChecked);row.put("native_return_injured",returnInjured);
+            row.put("native_return_injury_days",returnInjuryDays);row.put("native_return_recovery_cycles",recoveryCycles);
+            row.put("native_recovery_cycle_before",recoveryCycleBefore);row.put("native_recovery_cycle_after",recoveryCycleAfter);
+            row.put("native_return_recovery_owner","IndependentHunterPopulation.advanceDay");
+            row.put("original_frame_held_until_recovery",originalFrameHeldUntilRecovery);row.put("native_frame_listing_cycle",frameListedCycle);
             row.put("stale_bearer_denied",staleBearerDenied);row.put("cooldown_preserved",claim.readyAt()==readyAt);row.put("final_owner",claim.owner().toString());
             row.put("unique_identity",claim.identity().toString());row.put("discovery_finder",discovery.finder().toString());row.put("final_revision",claim.revision());
             row.put("production_ledger_reloaded_from_disk",true);row.put("inventory_reloaded_from_disk",true);row.put("original_event_replay_denied",true);
             row.put("funded_npc_escrow_reloaded",fundedEscrowReloaded);row.put("restored_npc_escrow_reloaded",restoredEscrowReloaded);
             row.put("npc_ledger_reloaded_before_use",npcLedgerReloaded);
+            row.put("native_checkpoint_file_limit",CHECKPOINT_FILE_LIMIT);row.put("native_checkpoint_nbt_budget",CHECKPOINT_NBT_BUDGET);
+            row.put("native_checkpoint_reads",checkpointReads);
             row.put("sole_final_original",true);row.put("native_elapsed_ticks",home.getGameTime()-startedTick);
             row.put("inventory_sha256",sha256(Path.of("npc-aegis-acquired-inventory.nbt")));
             row.put("funded_escrow_sha256",sha256(Path.of("npc-aegis-funded-escrow.nbt")));

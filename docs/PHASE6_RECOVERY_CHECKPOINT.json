@@ -3,7 +3,182 @@
   "status": "unqualified_work_checkpoint",
   "parent": "779595a5a79f75ae678156d90376e2dbcc5beed4",
   "reason": "Local execution environment was reset. Production and fixture changes are reconstructed from existing exact diagnostic blobs; original evidence is recovered byte-for-byte through hash-checked original Actions archives. No release or activation is implied.",
-  "code_sources": [
+  "canonical_ci_source": "8c88f00d04f9e88ea9cd5d9e1e32fcb79eb96120",
+  "evidence_recovery": {
+    "source": "55d183a478081ac939d5a3020270f7fb4aec3472",
+    "run": 47153316263,
+    "original_candidate_files_preserved": 149,
+    "new_rail_originals": 3,
+    "initially_missing_derived_json": [
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/endpoint-loads.json",
+        "mode": "100644",
+        "blob": "60217ab9fe9eb864458501451fb3e87e08a031a9",
+        "bytes": 7655,
+        "sha256": "09111397e63159dcffcf78e73f33db3e9180d539015ce78e36292ca07ac61116",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/receipt.json",
+        "mode": "100644",
+        "blob": "93302a2eb5c391dad0abfe0caeff3a35654352e5",
+        "bytes": 11458,
+        "sha256": "54f95b9ac6edda135335b9f31e0360fcf8616b1524f84b7cc644ea619438514b",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/ticket-listing-review.json",
+        "mode": "100644",
+        "blob": "a42d5f8863ae4755b53ff76b22df6a738a010a6b",
+        "bytes": 4466,
+        "sha256": "b09f5b2b08c692f5f4e711de256c92c1e33604c26bc694e8d13fb4740c93f3ca",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-integration-trial-779595/receipt.json",
+        "mode": "100644",
+        "blob": "a8d8959f93aebd5966440415cc15a91760fb5419",
+        "bytes": 4328,
+        "sha256": "06c6d26152138cd0d238e484c2310264ace826c7081c3049a7c253a9ab01af27",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-road-native-101069/receipt.json",
+        "mode": "100644",
+        "blob": "8bc838578ad2941a8f1d37187662c09acc94eadd",
+        "bytes": 3618,
+        "sha256": "ff9eec9bc5bb014998a51e23c20a40e039d863f0301a3ae478b730b10a0295aa",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-shrine-native-407ecd30/receipt.json",
+        "mode": "100644",
+        "blob": "9a288618c9dcea67c7328c80753f88f56beeb292",
+        "bytes": 3167,
+        "sha256": "6f06137c4a3513ec832418b217e58c9aff0737c4cad34d5216305288ba68bdbb",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-vault-capture-149a7e4c/receipt.json",
+        "mode": "100644",
+        "blob": "15d9e8dc0fc1088e749b022ef6ddc07c02499592",
+        "bytes": 884,
+        "sha256": "ef12e311a2df4c3169ab4c053adc852a64ec871b2c11cd0a6344b7a5c2c01bb3",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-workshop-default-149a7e4c/receipt.json",
+        "mode": "100644",
+        "blob": "9db83c498005e4c9142b0d0ea2b9f6ccb4ef5c93",
+        "bytes": 8926,
+        "sha256": "d4dcc6ab1d8daa43e5861424e24896003bcdd79c5e04b84958bebf54184b9010",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-workshop-restart-779595/receipt.json",
+        "mode": "100644",
+        "blob": "68d31cf75e442fcc6feaf19ad2c881f35825549a",
+        "bytes": 6493,
+        "sha256": "e7dde1bb53d958f1557cfb57b34a43a3fbb90805b6c82d12de2c0298e1a71779",
+        "status": "A"
+      }
+    ],
+    "recovered_or_reconstructed_derived_json": [
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/endpoint-loads.json",
+        "bytes": 7655,
+        "sha256": "09111397e63159dcffcf78e73f33db3e9180d539015ce78e36292ca07ac61116",
+        "blob": "60217ab9fe9eb864458501451fb3e87e08a031a9",
+        "restoration": "exact_original_bytes"
+      },
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/receipt.json",
+        "bytes": 7207,
+        "sha256": "313ad97ac424f7eb77d449b6f047cd59ff7da48e4cf4ed9094d0a3146423712b",
+        "blob": "7c25f6da8246fc9e83cbd8673f8d3dae864de498",
+        "restoration": "explicit_new_reconstruction_after_reset"
+      },
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/ticket-listing-review.json",
+        "bytes": 3497,
+        "sha256": "e964d7468169970633414b4bbf62bfcf0545cdc97c6ee5352f07c04c00169d3b",
+        "blob": "4bce45cea63e5f9651a43d1c1716e6320aafae18",
+        "restoration": "explicit_new_reconstruction_after_reset"
+      },
+      {
+        "path": "docs/evidence/phase6-integration-trial-779595/receipt.json",
+        "bytes": 10801,
+        "sha256": "9a1fc90031e0943d108235fa82da5299151a5ef2ec6f053158a1d221337d148e",
+        "blob": "42b2ec278a5bff5e496d308b45359c3f974147c2",
+        "restoration": "explicit_new_reconstruction_after_reset"
+      },
+      {
+        "path": "docs/evidence/phase6-road-native-101069/receipt.json",
+        "bytes": 5287,
+        "sha256": "2bf79ab8a6834d1160da09635df5e018a448cd8fa3c37657925e39bb586776ce",
+        "blob": "aca60ed5c167509bd0dfacb248266eb343102355",
+        "restoration": "explicit_new_reconstruction_after_reset"
+      },
+      {
+        "path": "docs/evidence/phase6-shrine-native-407ecd30/receipt.json",
+        "bytes": 5238,
+        "sha256": "3af3e28cd87cb4263c6ad402b201c96455f6ed34342d842cbe5ef551145c12df",
+        "blob": "12bc21a489abab0423ecbbed96351e1a15a3578a",
+        "restoration": "explicit_new_reconstruction_after_reset"
+      },
+      {
+        "path": "docs/evidence/phase6-vault-capture-149a7e4c/receipt.json",
+        "bytes": 3335,
+        "sha256": "3cf949b46ca6ea79e42160a14c04afd50aa5522aa297f73fc736610b26617ca3",
+        "blob": "dabe5076eac7fbbf22521103f701257012cd4035",
+        "restoration": "explicit_new_reconstruction_after_reset"
+      },
+      {
+        "path": "docs/evidence/phase6-workshop-default-149a7e4c/receipt.json",
+        "bytes": 24238,
+        "sha256": "bcdcd4070f3df9d6f959f8c7520e1275d6a85b27ee6c03af44076d840ddffa7e",
+        "blob": "0763f6a098aa18ed6593c5a9f0c27af982ac2420",
+        "restoration": "explicit_new_reconstruction_after_reset"
+      },
+      {
+        "path": "docs/evidence/phase6-workshop-restart-779595/receipt.json",
+        "bytes": 18645,
+        "sha256": "51ab65cdefceb8ef7662b0a0ebc9dae1bc7f680a6aee7b6e2da55cc6e45ef90f",
+        "blob": "2e8151d262859e7f4b68dbcdba0d9c440543426f",
+        "restoration": "explicit_new_reconstruction_after_reset"
+      }
+    ]
+  },
+  "remaining": [
+    "NPC dedicated source4719a744 passes the complete native journey. The combined source adds bounded multiline failure logging and must pass every genuine acquisition gate again. Healthy return used zero recovery cycles; no injured-branch result is claimed.",
+    "Transport1691583 observer drifted/fell from its actual platform before valid doors arrived. The physics cause remains unproven. The normal-crouch fixture correction is under the original strict journey replay.",
+    "Every final combined-source native, rendered, both-provider, publication and released-pack delivery gate remains required."
+  ],
+  "continuation_checkpoint": "Integration after restored original evidence and independently reviewed NPC/rail fixture corrections; final combined runtime gates remain open.",
+  "initial_recovery_commit": "61f9a8aa850899b1bca3b346394b35ce9f839cc2",
+  "initial_recovery_tree": "8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855",
+  "integrated_fixture_sources": [
+    {
+      "source": "4719a744b66afc3e6dc47ad70250dc8eb86ab0a5",
+      "scope": "NPC body-specific bounded melee approach, complete native checkpoints and conditional native recovery",
+      "acceptance": "Dedicated run47159501919 passed complete native path at source4719a744; combined source remains pending.",
+      "additional_delta": "Failure logging only: split bounded fields and pretty-printed snapshot; blob ce3bb960a1e3e0fadcf2bbed83b50b6a19a17c4e.",
+      "injury_recovery_coverage": "Successful return was healthy; zero recovery cycles. Conditional injured branch not exercised."
+    },
+    {
+      "source": "0b7851a70f13073e8fed61ac6ab783e05d418ed2",
+      "scope": "ordinary crouch while awaiting native rail doors and bounded first-failure observations",
+      "acceptance": "pending",
+      "additional_delta": "Only the redundant final blank LF is removed; active diagnostic remains byte-specific and pending."
+    }
+  ],
+  "local_tooling_validation": {
+    "command": "python -m unittest discover -s tests -v",
+    "tests": 582,
+    "result": "passed",
+    "scope": "Restored source with run8 strict NPC verifier; subsequent run9 verifier/tests change only an EOF blank line. Native execution is separately required."
+  },
+  "initial_recovery_code_sources": [
     {
       "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopScheduler.java",
       "mode": "100644",
@@ -249,91 +424,5 @@
       "sha": "0a2317da5e15c2d693b4fac28f48c5622cda42fc",
       "source": "shrine407"
     }
-  ],
-  "canonical_ci_source": "8c88f00d04f9e88ea9cd5d9e1e32fcb79eb96120",
-  "evidence_recovery": {
-    "source": "55d183a478081ac939d5a3020270f7fb4aec3472",
-    "run": 47153316263,
-    "original_candidate_files_preserved": 149,
-    "new_rail_originals": 3,
-    "missing_derived_json": [
-      {
-        "path": "docs/evidence/phase6-ferry-1691583/endpoint-loads.json",
-        "mode": "100644",
-        "blob": "60217ab9fe9eb864458501451fb3e87e08a031a9",
-        "bytes": 7655,
-        "sha256": "09111397e63159dcffcf78e73f33db3e9180d539015ce78e36292ca07ac61116",
-        "status": "A"
-      },
-      {
-        "path": "docs/evidence/phase6-ferry-1691583/receipt.json",
-        "mode": "100644",
-        "blob": "93302a2eb5c391dad0abfe0caeff3a35654352e5",
-        "bytes": 11458,
-        "sha256": "54f95b9ac6edda135335b9f31e0360fcf8616b1524f84b7cc644ea619438514b",
-        "status": "A"
-      },
-      {
-        "path": "docs/evidence/phase6-ferry-1691583/ticket-listing-review.json",
-        "mode": "100644",
-        "blob": "a42d5f8863ae4755b53ff76b22df6a738a010a6b",
-        "bytes": 4466,
-        "sha256": "b09f5b2b08c692f5f4e711de256c92c1e33604c26bc694e8d13fb4740c93f3ca",
-        "status": "A"
-      },
-      {
-        "path": "docs/evidence/phase6-integration-trial-779595/receipt.json",
-        "mode": "100644",
-        "blob": "a8d8959f93aebd5966440415cc15a91760fb5419",
-        "bytes": 4328,
-        "sha256": "06c6d26152138cd0d238e484c2310264ace826c7081c3049a7c253a9ab01af27",
-        "status": "A"
-      },
-      {
-        "path": "docs/evidence/phase6-road-native-101069/receipt.json",
-        "mode": "100644",
-        "blob": "8bc838578ad2941a8f1d37187662c09acc94eadd",
-        "bytes": 3618,
-        "sha256": "ff9eec9bc5bb014998a51e23c20a40e039d863f0301a3ae478b730b10a0295aa",
-        "status": "A"
-      },
-      {
-        "path": "docs/evidence/phase6-shrine-native-407ecd30/receipt.json",
-        "mode": "100644",
-        "blob": "9a288618c9dcea67c7328c80753f88f56beeb292",
-        "bytes": 3167,
-        "sha256": "6f06137c4a3513ec832418b217e58c9aff0737c4cad34d5216305288ba68bdbb",
-        "status": "A"
-      },
-      {
-        "path": "docs/evidence/phase6-vault-capture-149a7e4c/receipt.json",
-        "mode": "100644",
-        "blob": "15d9e8dc0fc1088e749b022ef6ddc07c02499592",
-        "bytes": 884,
-        "sha256": "ef12e311a2df4c3169ab4c053adc852a64ec871b2c11cd0a6344b7a5c2c01bb3",
-        "status": "A"
-      },
-      {
-        "path": "docs/evidence/phase6-workshop-default-149a7e4c/receipt.json",
-        "mode": "100644",
-        "blob": "9db83c498005e4c9142b0d0ea2b9f6ccb4ef5c93",
-        "bytes": 8926,
-        "sha256": "d4dcc6ab1d8daa43e5861424e24896003bcdd79c5e04b84958bebf54184b9010",
-        "status": "A"
-      },
-      {
-        "path": "docs/evidence/phase6-workshop-restart-779595/receipt.json",
-        "mode": "100644",
-        "blob": "68d31cf75e442fcc6feaf19ad2c881f35825549a",
-        "bytes": 6493,
-        "sha256": "e7dde1bb53d958f1557cfb57b34a43a3fbb90805b6c82d12de2c0298e1a71779",
-        "status": "A"
-      }
-    ]
-  },
-  "remaining": [
-    "Latest NPC diagnostic48c723c genuinely kills the original God boss and collects its original core, but stops at bounded full-population test read; complete NPC restoration/use/resale/reload acceptance is pending.",
-    "Transport1691583 reaches actual paid train waiting but its stationary observer drifts off the platform before valid doors arrive. Actual physics cause remains unproven; original failed report/watchdog/ticket are preserved.",
-    "Final combined source still requires every native, rendered, both-provider, publication and released-pack delivery gate."
   ]
 }

@@ -53,6 +53,11 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) java.exclude '**/NativeSociety*GameTests.java'
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
+        // The mandatory combined workshop-city fixture directly imports the
+        // genuine Phase 4 city types. Gear-only drafts do not own those
+        // sources yet; combined trees must compile and execute the fixture.
+        if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())
+            java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }

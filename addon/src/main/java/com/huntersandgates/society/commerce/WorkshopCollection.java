@@ -186,7 +186,8 @@ final class WorkshopCollection {
                 BlockPos.of(row.getLong("station")),BlockPos.of(row.getLong("pylon")),row.getLong("cycle"),
                 row.getInt("country"),row.getInt("remaining_mana"),held);
             if(state.workshopJobs.containsKey(receipt.job())||state.workshopClosed.containsKey(receipt.job())
-                    ||state.workshopJobs.values().stream().anyMatch(job->overlaps(receipt,job))
+                    ||state.workshopJobs.values().stream().anyMatch(job->job.hunter().equals(receipt.hunter())||overlaps(receipt,job))
+                    ||state.workshopClosed.values().stream().anyMatch(old->old.hunter().equals(receipt.hunter()))
                     ||protects(state,receipt.station(),false)||protects(state,receipt.pylon(),false)
                     ||protects(state,receipt.pylon().above(),false))
                 throw new IllegalArgumentException("Conflicting closed workshop receipt");

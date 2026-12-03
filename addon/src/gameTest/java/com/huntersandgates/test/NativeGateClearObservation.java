@@ -5,9 +5,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.LevelAccessor;
 import net.solocraft.network.SololevelingModVariables;
 
-/** Test-scoped witnesses of the original native publication, consumption and
- * settlement calls. The focused fixture alone may invoke the original consumer
- * at a real publication; this support never writes a token or awards credit. */
+/** Test-scoped read-only witnesses of the original native publication,
+ * consumption and settlement calls. This support forwards observed values;
+ * it never invokes a lifecycle owner, writes a token or awards credit. */
 public final class NativeGateClearObservation {
     public interface Listener {
         void published(LevelAccessor world, String gate, String queued);

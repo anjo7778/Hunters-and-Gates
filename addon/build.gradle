@@ -103,6 +103,7 @@ sourceSets {
             java.exclude '**/NativeForgeWorkstationJourneyGameTests.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
             java.exclude '**/NativeTransportNpcMtrGameTests.java'
+            java.exclude '**/NativeTransportCharterCatalogGameTests.java'
             java.exclude '**/NativeTransportDispatchGameTests.java'
             java.exclude '**/NativeTransportWorldEventGameTests.java'
             java.exclude '**/NativeTransportHunterCityTravelGameTests.java'

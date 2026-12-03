@@ -1,4 +1,4 @@
-name: Phase 7 native transition diagnostic
+name: Phase 7 native charter catalog diagnostic
 
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: phase7-native-transition-${{ github.ref }}
+  group: phase7-native-charter-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -19,9 +19,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
-        profile: [modern-cadence]
+        profile: [charter-catalog]
     env:
       DIAGNOSTIC_PROFILE: ${{ matrix.profile }}
     steps:
@@ -45,26 +45,20 @@ jobs:
           import json
           import os
           import subprocess
-          destination = Path('addon/build/phase7-native-transition-evidence')
+          destination = Path('addon/build/phase7-native-charter-evidence')
           destination.mkdir(parents=True, exist_ok=True)
           head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           assert head == os.environ['GITHUB_SHA'], 'Checkout is not the pushed source'
           subprocess.run(['git', 'diff', '--exit-code', 'HEAD'], check=True)
           profile = os.environ['DIAGNOSTIC_PROFILE']
-          assert profile in ('modern-cadence', 'full-city'), 'Unknown diagnostic profile'
-          modern = profile == 'modern-cadence'
+          assert profile == 'charter-catalog', 'Unknown diagnostic profile'
           cases = [
-              {'name': 'nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath', 'batch': 'huntersgates_native_red_gate_journey', 'timeout_ticks': 30000},
-              {'name': 'nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption', 'batch': 'huntersgates_native_gate_consumption_cadence_diagnostic', 'timeout_ticks': 30000},
-          ] if modern else []
-          excluded = [] if modern else [
-              'nativeCompletedReturnExposesCleanupBeforeMatureSocietySettlement',
-              'nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption',
+              {'name': 'generatedProvisionedNativeFlightsReachCharterStockInBothDirections', 'batch': 'huntersgates_native_charter_catalog', 'timeout_ticks': 2000},
+              {'name': 'savedExclusiveFlightRejectsForeignPaidPassengersAndWrongAircraft', 'batch': 'defaultBatch', 'timeout_ticks': 100},
           ]
-          expression = ('^(?:' + '|'.join(case['name'] for case in cases) + ')$') if modern else (
-              '^(?!(?:' + '|'.join(excluded) + ')$).+$')
-          # Original city run47190209551/job144553304320: exact17 native IDs and
-          # versions, not filenames. The three transport mods belong only to modern.
+          excluded = []
+          expression = '^(?:' + '|'.join(case['name'] for case in cases) + ')$'
+          # Exact pinned twenty-mod full city/transport profile; actual runtime IDs and versions.
           expected_mods = {
               'curios': '9.5.1+1.21.1', 'epicfight': '21.17.3.1', 'epicparcool': '21.0.0',
               'geckolib': '4.9.5', 'hunter_society': '0.17.0.14',
@@ -74,39 +68,38 @@ jobs:
               'slrdungeons': '0.34.1-beta', 'slrforge': '1.0.0', 'sls': '1.2.0',
               'sololeveling': '1.3.3', 'wom': '2.0.178',
           }
-          if modern:
-              expected_mods.update({'automobility': '0.5.0.b', 'mtr': '4.1.0-beta.2', 'simpleplanes': '5.3.9'})
-          city_baseline = None if modern else {
-              'run_id': 47190209551, 'job_id': 144553304320,
-              'source_commit': '56d2b098cba0545f1a461c052e045c56b00a6b3e',
-              'native_xml_sha256': '181e08071c2f060ee89ae5f50eae18de9f0df272bbd1a6dabd1dc55766e5bdc5',
-              'identity_sha256': '23ba3f67eade33712d26cc9caa76ba91eb33d40172e5f007d356355701ad9096',
-              'identity_encoding': 'Sorted (classname,name) pairs; JSON separators comma/colon, ensure_ascii=True, UTF-8',
-              'runtime_log_sha256': '4f5dd31da724e412f6694b91f6f00a1e5caf92d0201cab7021a0a232de5b5982',
-          }
+          expected_mods.update({'automobility': '0.5.0.b', 'mtr': '4.1.0-beta.2', 'simpleplanes': '5.3.9'})
+          city_baseline = None
           (destination / 'selection.json').write_text(json.dumps({
               'diagnostic_only': True, 'full_acceptance': False, 'profile': profile,
               'filter': expression, 'cases': cases, 'excluded_case_names': excluded,
-              'expected_case_count': 2 if modern else 714,
-              'expected_registered_count': 773 if modern else 716,
+              'expected_case_count': 2,
+              'expected_registered_count': 773,
               'expected_runtime_id_versions': expected_mods, 'original_city_baseline': city_baseline,
-              'case_contract': 'Original natural red plus real-cadence diagnostic' if modern else 'All original714 city identities; exclude only two added gate diagnostics',
+              'case_contract': 'Actual production-registered PROVISIONED flight catalog in both directions, plus original charter passenger/aircraft isolation control',
               'batch_policy': 'Original native batch scheduling; no specified execution order.',
-              'original_per_test_bounds': 'Unchanged; no clock, retry or timeout adjustment.',
+              'original_per_test_bounds': 'Original exclusion control unchanged; new catalog regression2000 native ticks. No existing clock, retry or timeout adjustment.',
           }, indent=2) + '\n')
           source_paths = [
-              '.github/workflows/phase7-native-transition-diagnostic.yml', 'addon/build.gradle',
-              'addon/gradle.properties', 'pack.lock.json', 'addon/dependencies.lock.json',
-              'addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java',
-              'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java',
+              '.github/workflows/phase7-native-charter-diagnostic.yml',
+              'addon/build.gradle',
+              'addon/gradle.properties',
+              'pack.lock.json',
+              'addon/dependencies.lock.json',
+              'addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java',
+              'addon/src/main/java/com/huntersandgates/transport/service/TransportState.java',
+              'addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java',
+              'addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java',
+              'addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterCatalogGameTests.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAirDispatchGameTests.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java',
               'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java',
-              'addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java',
-              'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java',
-              'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java',
-              'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java',
               'addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java',
               'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json',
-              '.github/workflows/city-client.yml', 'tools/fetch_addon_dependencies.py',
+              'tools/fetch_addon_dependencies.py',
           ]
           (destination / 'source.json').write_text(json.dumps({
               'schema': 1, 'diagnostic_only': True, 'full_acceptance': False,
@@ -118,12 +111,11 @@ jobs:
                          'sha256': hashlib.sha256(Path(name).read_bytes()).hexdigest()} for name in source_paths],
               'scope': 'Native diagnostic profile only; not original PR193 or full acceptance.',
           }, indent=2) + '\n')
-          init = Path(os.environ['RUNNER_TEMP']) / 'phase7-native-transition.gradle'
+          init = Path(os.environ['RUNNER_TEMP']) / 'phase7-native-charter.gradle'
           init.write_text('''import groovy.json.JsonOutput
           allprojects {
               tasks.withType(JavaExec).configureEach {
                   if (name == 'runGameTestServer') {
-                      systemProperty 'huntersgates.timberDiagnostic', 'true'
                       doFirst {
                           def record = [executable: javaLauncher.get().executablePath.asFile.toString(),
                               workingDirectory: gameDirectory.get().asFile.toString(), allJvmArgs: allJvmArgs,
@@ -131,7 +123,7 @@ jobs:
                               classpath: (classpath.files + classpathProvider.files).collect { it.toString() },
                               args: args, argumentProviders: argumentProviders.collect { it.asArguments().toList() },
                               selectedEnvironment: environmentProperty.get()]
-                          def output = new File(project.projectDir, 'build/phase7-native-transition-evidence/native-java-launch.json')
+                          def output = new File(project.projectDir, 'build/phase7-native-charter-evidence/native-java-launch.json')
                           output.parentFile.mkdirs()
                           output.text = JsonOutput.prettyPrint(JsonOutput.toJson(record)) + '\\n'
                       }
@@ -141,22 +133,21 @@ jobs:
           ''')
           (destination / 'diagnostic-init.gradle').write_bytes(init.read_bytes())
           # Keep the original hosted native defaults: no heap, worker, processor
-          # or parallelism override. The init file only opts in and records inputs.
+          # or parallelism override. The init file only records actual launch inputs.
           command = ['./gradlew', '--no-daemon', '-I', str(init),
                      '-PfullPackRuntime=true', '-PcityRuntime=true']
-          if modern:
-              command.append('-PtransportRuntime=true')
+          command.append('-PtransportRuntime=true')
           command.extend(['-PgameTestFilter=' + expression, 'runGameTestServer'])
           (destination / 'command.json').write_text(json.dumps({
               'source_commit': head, 'profile': profile, 'working_directory': 'addon', 'argv': command,
-              'timber_property': {'huntersgates.timberDiagnostic': 'true'},
+              'observer_scope': 'Exact native launch inputs; no production instrumentation property enabled',
               'runtime_defaults': 'Original build.gradle and gradle.properties; no resource tuning.',
           }, indent=2) + '\n')
           PY
       - name: Verify pinned complete native city and transport dependencies
         id: dependencies
         shell: bash
-        run: python tools/fetch_addon_dependencies.py --full-pack 2>&1 | tee "$RUNNER_TEMP/phase7-native-transition-dependencies.log"
+        run: python tools/fetch_addon_dependencies.py --full-pack 2>&1 | tee "$RUNNER_TEMP/phase7-native-charter-dependencies.log"
       - name: Run native diagnostic profile
         id: native
         run: |
@@ -166,7 +157,7 @@ jobs:
           import json
           import subprocess
           import sys
-          destination = Path('addon/build/phase7-native-transition-evidence')
+          destination = Path('addon/build/phase7-native-charter-evidence')
           command = json.loads((destination / 'command.json').read_text())
           started = datetime.datetime.now(datetime.timezone.utc).isoformat()
           with (destination / 'native-stdout.log').open('wb') as log:
@@ -202,7 +193,7 @@ jobs:
           import shutil
           import subprocess
           import xml.etree.ElementTree as ET
-          destination = Path('addon/build/phase7-native-transition-evidence')
+          destination = Path('addon/build/phase7-native-charter-evidence')
           destination.mkdir(parents=True, exist_ok=True)
           errors, logs, copies = [], [], []
           selection = {}
@@ -233,7 +224,7 @@ jobs:
           for source, name in [
               (destination / 'native-stdout.log', 'native-stdout.log.gz'),
               (Path('addon/build/gametest-world/logs/latest.log'), 'native-latest.log.gz'),
-              (Path(os.environ['RUNNER_TEMP']) / 'phase7-native-transition-dependencies.log', 'dependencies-stdout.log.gz'),
+              (Path(os.environ['RUNNER_TEMP']) / 'phase7-native-charter-dependencies.log', 'dependencies-stdout.log.gz'),
           ]:
               if not source.is_file():
                   continue  # Never manufacture a missing native/server log.
@@ -272,8 +263,6 @@ jobs:
                   if any(not r['name'] for r in rows): errors.append('Missing native testcase name')
                   if all(isinstance(value, str) and value for identity in identities for value in identity):
                       identity_digest = hashlib.sha256(json.dumps(sorted(identities), separators=(',', ':'), ensure_ascii=True).encode('utf-8')).hexdigest()
-                  if profile == 'full-city' and (not city_baseline or identity_digest != city_baseline.get('identity_sha256')):
-                      errors.append('Actual city identities differ from the original714-case XML')
                   for suite in root.iter():
                       if suite.tag in ('testsuite', 'testsuites'):
                           if 'tests' in suite.attrib and int(suite.get('tests')) != len(list(suite.iter('testcase'))): errors.append('XML declared testcase count differs')
@@ -346,12 +335,12 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
-          name: phase7-native-transition-${{ matrix.profile }}-${{ github.sha }}
+          name: phase7-native-charter-${{ matrix.profile }}-${{ github.sha }}
           path: |
-            addon/build/phase7-native-transition-evidence/*.json
-            addon/build/phase7-native-transition-evidence/*.gz
-            addon/build/phase7-native-transition-evidence/*.xml
-            addon/build/phase7-native-transition-evidence/*.txt
-            addon/build/phase7-native-transition-evidence/*.gradle
+            addon/build/phase7-native-charter-evidence/*.json
+            addon/build/phase7-native-charter-evidence/*.gz
+            addon/build/phase7-native-charter-evidence/*.xml
+            addon/build/phase7-native-charter-evidence/*.txt
+            addon/build/phase7-native-charter-evidence/*.gradle
           if-no-files-found: error
           retention-days: 14

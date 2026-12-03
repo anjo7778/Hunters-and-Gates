@@ -107,8 +107,7 @@ public final class RailInfrastructureServer {
             if(active.deployed&&depotVehicles==0)all=false;
             // Instant deployment simulates without native position reservations.
             // Generated surface fleets and aircraft use native departures.
-            if(!NativeTrainDispatch.controlled(stop.track().getTransportMode())
-                    &&stop.track().getTransportMode()!=TransportMode.AIRPLANE){deploy.addDepotId(depot.getId());instantDeploy=true;}
+            if(!NativeTrainDispatch.controlled(stop.track().getTransportMode())){deploy.addDepotId(depot.getId());instantDeploy=true;}
         }
         if(expectedRoutes==0||expectedDepots==0){active.failure="The planned railway has no connected passenger route and fleet depot.";return;}
         if(all&&!active.deployed){active.deployed=true;if(instantDeploy)MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);return;}
@@ -148,7 +147,7 @@ public final class RailInfrastructureServer {
                 // Another train in the same siding cannot increase throughput
                 // on its single track; it would also replace a returning native
                 // identity when MTR removes duplicate depot occupants.
-                siding.setMaxVehicles(NativeTrainDispatch.controlled(stop.track().getTransportMode())?1:2);
+                siding.setMaxVehicles(NativeTrainDispatch.surface(stop.track().getTransportMode())?1:2);
                 request.addSiding(siding);sidings.put(stop.id(),siding);
             }else{
                 Platform existing=simulator.platforms.stream().filter(p->p.containsPos(a)&&p.containsPos(b)).findFirst().orElse(null);

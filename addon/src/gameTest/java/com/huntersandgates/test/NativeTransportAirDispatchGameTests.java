@@ -17,8 +17,8 @@ import org.mtr.core.operation.DeleteDataRequest;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportAirDispatchGameTests {
-    @GameTest(template="empty",batch="huntersgates_native_air_start",timeoutTicks=14000)
-    public static void twoGeneratedAirportsCompleteOriginalAircraftRoundtrip(GameTestHelper helper)throws Exception {
+    @GameTest(template="empty",batch="huntersgates_native_air_start",timeoutTicks=65000)
+    public static void bothOriginalAirSidingsSustainNativeRoundtripsWithoutOpposingDeadlock(GameTestHelper helper)throws Exception {
         var fixture=new Fixture(helper);
         helper.testInfo.addListener(new GameTestListener() {
             public void testStructureLoaded(GameTestInfo test) {}
@@ -26,7 +26,7 @@ public final class NativeTransportAirDispatchGameTests {
             public void testFailed(GameTestInfo test,GameTestRunner runner){fixture.close();}
             public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner){fixture.close();}
         });
-        int[] ticks={0};Map<Long,Progress> progress=new HashMap<>();
+        int[] ticks={0},maximumActive={0};Map<Long,Progress> progress=new HashMap<>();Map<Long,Integer> completed=new HashMap<>();
         long entryTick=fixture.level.getGameTime();
         long entryMillis=MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis();
         helper.onEachTick(()->{
@@ -38,6 +38,7 @@ public final class NativeTransportAirDispatchGameTests {
                                 -(fixture.level.getGameTime()-entryTick)*50)<=50,
                         "Original aircraft advance only through completed native Minecraft quanta");
                 var fleet=MtrJourneyServer.fleet(simulator,fixture.plan);
+                maximumActive[0]=Math.max(maximumActive[0],(int)fleet.values().stream().filter(Vehicle::getIsOnRoute).count());
                 helper.assertTrue(fleet.size()<=4,"Two original max-two-aircraft sidings retain the authored fleet bound");
                 if(RailInfrastructureServer.nativeReady(fixture.level)) {
                     var origin=simulator.platforms.stream().filter(x->x.containsPos(fixture.origin.inside())&&x.containsPos(fixture.origin.entrance())).findFirst().orElseThrow();
@@ -67,14 +68,20 @@ public final class NativeTransportAirDispatchGameTests {
                             helper.assertTrue(track.maxY>380&&track.maxX-track.minX>1000,"One original native aircraft physically flies the full A-B-A route");
                             helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null,
                                     "Unobserved native aircraft do not load remote world chunks");
-                            fixture.log(ticks[0],progress);fixture.close();helper.succeed();return;
+                            completed.merge(extra.getSidingId(),1,Integer::sum);track.stage=0;
+                            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_ROUNDTRIP tick={} vehicle={} siding={} completed={}",
+                                    ticks[0],vehicle.getId(),extra.getSidingId(),completed);
+                            if(completed.size()==2&&completed.values().stream().allMatch(count->count>=2)){
+                                helper.assertTrue(maximumActive[0]<=1,"Native departures reserve the shared service while both original max-two fleets remain available");
+                                fixture.log(ticks[0],progress);fixture.close();helper.succeed();return;
+                            }
                         }
                     }
                 }
                 if(ticks[0]%1000==0)fixture.log(ticks[0],progress);
-                if(ticks[0]>=13800) {
+                if(ticks[0]>=64000) {
                     fixture.log(ticks[0],progress);
-                    helper.fail("Original paired native aircraft did not complete the A-B-A roundtrip");
+                    helper.fail("Original paired native aircraft did not sustain A-B-A service from both unchanged max-two sidings");
                 }
             } catch(RuntimeException|Error failure) {fixture.close();throw failure;}
         });
@@ -90,7 +97,7 @@ public final class NativeTransportAirDispatchGameTests {
         final Map<String,TransportState.Route> routes;boolean closed;
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper)throws Exception {
             level=helper.getLevel();
-            var a=facility(0,1,91,X,Z);var b=facility(1,0,92,X+1440,Z+320);
+            var a=facility(0,1,91,X,Z);var b=facility(1,0,92,X+1472,Z+320);
             var first=AirportGeometry.layout(a,-1);var second=AirportGeometry.layout(b,1);
             origin=stop(first,false);destination=stop(second,false);
             var stops=List.of(origin,destination,stop(first,true),stop(second,true));
@@ -103,7 +110,7 @@ public final class NativeTransportAirDispatchGameTests {
                 put.invoke(null,tracks,rail);
             var constructor=RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class);constructor.setAccessible(true);
             plan=(RailInfrastructurePlan)constructor.newInstance("e".repeat(64),stops,
-                    List.of(new RailInfrastructurePlan.Link(linkId,origin.id(),destination.id(),Math.round(Math.hypot(1440,320)),List.of())),List.of(),tracks);
+                    List.of(new RailInfrastructurePlan.Link(linkId,origin.id(),destination.id(),Math.round(Math.hypot(1472,320)),List.of())),List.of(),tracks);
             var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
             for(var stop:stops)if(stop.depot()) {
                 if(simulator.depotIdMap.containsKey(MtrNativeAdapter.stableId("depot/"+stop.id())))throw new IllegalStateException("Native aircraft fixture identity already exists");

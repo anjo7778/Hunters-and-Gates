@@ -40,6 +40,8 @@ public final class PhoneScreen extends Screen {
     private PhoneTravel.View travel;
     private boolean travelPending;
     private boolean safetyPending;
+    private PhoneTravel.Action pendingTravelAction=PhoneTravel.Action.NONE;
+    private PhoneSafety.Action pendingSafetyAction=PhoneSafety.Action.NONE;
     private boolean credentialPending;
     private boolean estatePending;
     private boolean marketPending;
@@ -146,12 +148,20 @@ public final class PhoneScreen extends Screen {
     }
     private void sendTravel(PhoneTravel.Action action){
         if(busy()||travel.token()==null||tab!=Tab.TRAVEL||count()==0||travel.rows().get(page).action()!=action)return;
-        travelPending=true;update();
+        travelPending=true;pendingTravelAction=action;update();
         PacketDistributor.sendToServer(new PhoneNetwork.TravelRequest(travel.token(),page,action));
     }
     void receiveTravel(PhoneNetwork.TravelReply reply){
         if(!travelPending||travel.token()==null||!travel.token().equals(reply.token()))return;
-        travelPending=false;travel=reply.travel();bank=reply.bank();scroll=0;update();
+        travelPending=false;travel=reply.travel();bank=reply.bank();
+        // The authenticated reply identifies our pending native action. Its
+        // server-side sibling leases may have been consumed even if the
+        // underlying vehicle operation reported no change. Keep read-only rows.
+        if(travel.available()&&pendingTravelAction.invalidatesAccessQuotes()){
+            safety=safety.expired("Vehicle or aircraft transaction: reopen the phone to refresh safety actions.");
+            credentials=credentials.expired("Vehicle or aircraft transaction: reopen the phone to refresh credentials.");
+        }
+        pendingTravelAction=PhoneTravel.Action.NONE;scroll=0;update();
     }
     private void actSafety(){
         if(travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting||safety.token()==null
@@ -168,12 +178,21 @@ public final class PhoneScreen extends Screen {
     }
     private void sendSafety(PhoneSafety.Action action){
         if(busy()||safety.token()==null||tab!=Tab.SAFETY||count()==0||safety.rows().get(page).action()!=action)return;
-        safetyPending=true;update();
+        safetyPending=true;pendingSafetyAction=action;update();
         PacketDistributor.sendToServer(new PhoneNetwork.SafetyRequest(safety.token(),page,action));
     }
     void receiveSafety(PhoneNetwork.SafetyReply reply){
         if(!safetyPending||safety.token()==null||!safety.token().equals(reply.token()))return;
-        safetyPending=false;safety=reply.safety();if(reply.bank().available())bank=reply.bank();scroll=0;update();
+        safetyPending=false;safety=reply.safety();if(reply.bank().available())bank=reply.bank();
+        if(safety.available()){
+            if(pendingSafetyAction.invalidatesTravelQuote())
+                travel=travel.expired("Medical response changed: reopen the phone to refresh travel actions.");
+            if(pendingSafetyAction.propertyGuest()){
+                credentials=credentials.expired("Property access changed: reopen the phone to refresh credentials.");
+                estate=estate.expired("Property access changed: reopen the phone to refresh property actions.");
+            }
+        }
+        pendingSafetyAction=PhoneSafety.Action.NONE;scroll=0;update();
     }
     private void issueCredential(){
         if(travelPending||safetyPending||credentialPending||estatePending||collecting||marketPending||credentials.token()==null||tab!=Tab.IDENTITY

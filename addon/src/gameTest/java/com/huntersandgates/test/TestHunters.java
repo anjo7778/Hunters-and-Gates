@@ -103,6 +103,14 @@ final class TestHunters implements AutoCloseable {
         return List.copyOf(sent);
     }
 
+    /** Complete only teleports actually sent by the original server listener.
+     * This models the client's required acknowledgement, including removal of
+     * vanilla dimension-transfer damage protection; it does not set that flag. */
+    void acknowledgeNativeTeleports(){
+        for(var packet:drainOutboundPackets())if(packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)
+            player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+    }
+
     @Override
     public void close() {
         if(observing){player.server.getPlayerList().remove(player);observing=false;}

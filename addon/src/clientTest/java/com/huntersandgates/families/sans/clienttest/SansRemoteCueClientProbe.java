@@ -36,25 +36,28 @@ import net.solocraft.network.SololevelingModVariables;
  * client packets or a test renderer. Prior progression is synthetic and disclosed. */
 public final class SansRemoteCueClientProbe {
     private static final String ID="sans_gaster_constellation";
+    private static final int VIEW_CHUNKS=8;
     private SansRemoteCueClientProbe() {}
     public static void plan(FamilyClientProbe.Host host){
         var f=new Fixture();
-        host.action("retain camera before remote Sans acceptance",()->{f.camera=Minecraft.getInstance().options.getCameraType();Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON);});
+        host.action("apply native eight-chunk view for the remote tracking boundary",f::prepareView);
+        host.serverAwait("actual client information and integrated server view distance are synchronized",player->f.viewSynchronized(player,VIEW_CHUNKS));
         host.serverAction("prepare a second actual survival Sans caster and bounded loaded ray corridor",f::prepare);
         host.await("owner-near native source appears on the actual client",()->{
             var mc=Minecraft.getInstance();return mc.level!=null&&mc.level.getEntity(f.sourceId) instanceof SansGasterController source
                     &&source.getUUID().equals(f.sourceUuid)&&FamilyRenderAudit.inFrame(ID,"paid_gaster_nodes_12");
         });
-        host.armFrameCapture("probe_sans_remote_owner_near",ID,()->{
+        host.armFrameCapture("probe_sans_gaster_constellation_remote_owner_near",ID,()->{
             var mc=Minecraft.getInstance();return mc.level!=null&&mc.level.getEntity(f.sourceId) instanceof SansGasterController source
                     &&source.getUUID().equals(f.sourceUuid)&&source.distanceToSqr(mc.player)<96*96&&FamilyRenderAudit.inFrame(ID,"paid_gaster_nodes_12");
-        },()->{f.nearCaptured=true;return f.details("ordinary_native_source",false);});
+        },()->{f.nearCaptured=true;return f.details("ordinary_native_source",true);});
         host.await("ordinary owner-near production frame saved",()->f.nearCaptured);
         stage(host,f,110,true);
         stage(host,f,180,false);
         host.serverAction("retire the paid remote source and restore the disposable observer fixture",f::close);
         host.await("source-owned remote cues expire after actual native removal",()->!SansRemoteCuesClient.active(f.sourceUuid));
-        host.action("restore camera after remote Sans acceptance",()->Minecraft.getInstance().options.setCameraType(f.camera));
+        host.action("restore camera and native view distance after remote Sans acceptance",f::restoreView);
+        host.serverAwait("original native client and server view distance are restored",player->f.viewSynchronized(player,f.previousRenderDistance));
     }
     private static void stage(FamilyClientProbe.Host host,Fixture f,int distance,boolean tracked){
         host.serverAction("move the real observer to "+distance+" blocks without moving the paid caster",player->f.observe(player,distance));
@@ -62,10 +65,10 @@ public final class SansRemoteCueClientProbe {
             var mc=Minecraft.getInstance();if(mc.player==null||mc.level==null||Math.abs(mc.player.getZ()-f.observerPoint.z)>1)return false;
             var source=mc.level.getEntity(f.sourceId);return tracked?source!=null&&source.getUUID().equals(f.sourceUuid):source==null;
         });
-        host.armFrameCapture("probe_sans_remote_"+distance+"_warning",ID,()->f.ready(tracked,false),()->{
+        host.armFrameCapture("probe_sans_gaster_constellation_remote_"+distance+"_warning",ID,()->f.ready(tracked,false),()->{
             f.warningCaptured.add(distance);return f.details("remote_charge_warning_"+distance,tracked);
         });
-        host.armFrameCapture("probe_sans_remote_"+distance+"_firing",ID,()->f.ready(tracked,true),()->{
+        host.armFrameCapture("probe_sans_gaster_constellation_remote_"+distance+"_firing",ID,()->f.ready(tracked,true),()->{
             f.firingCaptured.add(distance);return f.details("remote_paid_firing_"+distance,tracked);
         });
         host.serverAwait("real native volley cadence and action state are ready at "+distance,player->f.source!=null&&!f.source.isRemoved()
@@ -76,12 +79,23 @@ public final class SansRemoteCueClientProbe {
     }
     private static final class Fixture {
         ServerPlayer owner;EmbeddedChannel transport;SansGasterController source;Husk target;
-        PlayerTeam team,priorTeam;Vec3 returned;float yaw,pitch;boolean gravity;CameraType camera;
+        PlayerTeam team,priorTeam;Vec3 returned;float yaw,pitch;boolean gravity;CameraType camera;int previousRenderDistance;
         final Set<Long> forced=new HashSet<>();final Set<Integer> warningCaptured=new HashSet<>(),firingCaptured=new HashSet<>();
         final Map<BlockPos,net.minecraft.world.level.block.state.BlockState> terrain=new HashMap<>();
         volatile int sourceId=-1,lastVolley=-100;volatile UUID sourceUuid;volatile Vec3 observerPoint=Vec3.ZERO,origin=Vec3.ZERO;
-        volatile double deploymentPaid,volleyPaid;volatile Map<String,Object> qualification=Map.of();volatile boolean nearCaptured;
+        volatile double deploymentPaid,volleyPaid;volatile Map<String,Object> qualification=Map.of(),nativeView=Map.of();volatile boolean nearCaptured;
+        void prepareView(){
+            var options=Minecraft.getInstance().options;camera=options.getCameraType();previousRenderDistance=options.renderDistance().get();
+            options.setCameraType(CameraType.FIRST_PERSON);options.renderDistance().set(VIEW_CHUNKS);options.broadcastOptions();
+        }
+        void restoreView(){
+            var options=Minecraft.getInstance().options;options.setCameraType(camera);options.renderDistance().set(previousRenderDistance);options.broadcastOptions();
+        }
+        boolean viewSynchronized(ServerPlayer viewer,int distance){
+            return viewer.requestedViewDistance()==distance&&viewer.server.getPlayerList().getViewDistance()==distance;
+        }
         void prepare(ServerPlayer viewer){
+            require(viewSynchronized(viewer,VIEW_CHUNKS),"Remote fixture uses actual synchronized native view settings");
             returned=viewer.position();yaw=viewer.getYRot();pitch=viewer.getXRot();gravity=viewer.isNoGravity();priorTeam=viewer.getTeam();
             PowerCombat.clear(viewer);origin=viewer.position().add(0,0,8);viewer.setNoGravity(true);
             var level=viewer.serverLevel();var base=BlockPos.containing(origin);
@@ -114,6 +128,12 @@ public final class SansRemoteCueClientProbe {
             double before=HunterMana.current(owner);HunterAbilityRegistry.cast(owner,PowerCatalog.get().abilities().get(ID).name());
             var sources=level.getEntitiesOfClass(SansGasterController.class,owner.getBoundingBox().inflate(8),e->e.ownedBy(owner));
             require(sources.size()==1,"The native registry admitted exactly one real paid controller");source=sources.getFirst();sourceId=source.getId();sourceUuid=source.getUUID();
+            int nativeRange=viewer.server.getScaledTrackingDistance(source.getType().clientTrackingRange()*16);
+            int trackingRange=Math.min(nativeRange,Math.min(viewer.requestedViewDistance(),viewer.server.getPlayerList().getViewDistance())*16);
+            require(trackingRange==128,"Native eight-chunk tracking includes110 blocks and excludes180 without injected tracking");
+            nativeView=Map.of("previous_render_chunks",previousRenderDistance,"render_chunks",VIEW_CHUNKS,
+                    "server_requested_chunks",viewer.requestedViewDistance(),"server_limit_chunks",viewer.server.getPlayerList().getViewDistance(),
+                    "entity_native_range_blocks",nativeRange,"effective_tracking_blocks",trackingRange);
             deploymentPaid=before-HunterMana.current(owner);require(deploymentPaid==Math.ceil(HunterMana.maximum(owner)*.1),"Original exact10% native deployment payment");
             move(viewer,origin.add(0,0,-8),origin.add(0,3.5,0));
         }
@@ -130,16 +150,20 @@ public final class SansRemoteCueClientProbe {
             var mc=Minecraft.getInstance();if(mc.level==null||sourceUuid==null)return false;
             var draw=SansRemoteCuesClient.lastDraw(sourceUuid).orElse(null);
             return draw!=null&&draw.tick()==mc.level.getGameTime()&&draw.heads()>0&&draw.nativeSourcePresent()==tracked
-                    &&(!tracked||draw.nativeDistanceCulled())&&(firing?draw.firingNodes()>0:draw.chargingNodes()>0&&draw.warningSegments()>0);
+                    &&(!tracked||draw.nativeDistanceCulled())&&(firing?draw.firingNodes()>0&&draw.longestBeam()>256&&FamilyRenderAudit.inFrame(ID,"long_beam_geometry")
+                    :draw.chargingNodes()>0&&draw.warningSegments()>0);
         }
         Map<String,Object> details(String phase,boolean tracked){
             var result=new LinkedHashMap<String,Object>();result.put("phase",phase);result.put("source",ID);result.put("source_uuid",sourceUuid.toString());
             result.put("native_paid_deployment",deploymentPaid);result.put("native_paid_volley",volleyPaid);result.put("qualification_fixture",qualification);
             result.put("real_client_observer",true);result.put("second_survival_server_player",true);result.put("allied_observer_hostile_husk_target",true);
             result.put("native_source_expected_present",tracked);result.put("source_owner_stationary",true);result.put("production_draws",FamilyRenderAudit.snapshot().getOrDefault(ID,Set.of()));
-            SansRemoteCuesClient.lastDraw(sourceUuid).ifPresent(draw->{result.put("remote_heads",draw.heads());result.put("warning_segments",draw.warningSegments());
-                result.put("charging_nodes",draw.chargingNodes());result.put("firing_nodes",draw.firingNodes());result.put("longest_first_ray",draw.longestBeam());
-                result.put("native_source_present",draw.nativeSourcePresent());result.put("native_source_distance_culled",draw.nativeDistanceCulled());});
+            result.put("native_view",nativeView);
+            SansRemoteCuesClient.lastDraw(sourceUuid).ifPresent(draw->result.put("remote_draw",Map.of(
+                    "remote_heads",draw.heads(),"warning_segments",draw.warningSegments(),
+                    "charging_nodes",draw.chargingNodes(),"firing_nodes",draw.firingNodes(),"longest_first_ray",draw.longestBeam(),
+                    "long_ray_geometry_submitted",FamilyRenderAudit.inFrame(ID,"long_beam_geometry"),
+                    "native_source_present",draw.nativeSourcePresent(),"native_source_distance_culled",draw.nativeDistanceCulled())));
             return result;
         }
         void close(ServerPlayer viewer){

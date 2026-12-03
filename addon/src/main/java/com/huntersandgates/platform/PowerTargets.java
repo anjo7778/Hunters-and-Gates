@@ -95,7 +95,7 @@ public final class PowerTargets {
         if(target.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD))bonus+=spec.number("undead_bonus",0);
         float before=target.getHealth()+target.getAbsorptionAmount();
         float nativeDamage=com.huntersandgates.families.sans.SansNativePassives.magicDamage(actor,(float)(damage*(1+bonus)),lease);
-        if(lease.abilityId().equals("sans_karmic_retribution"))nativeDamage=Math.min(nativeDamage,Math.max(0,target.getHealth()-1));
+        if("sans_karmic_retribution".equals(lease.abilityId()))nativeDamage=Math.min(nativeDamage,Math.max(0,target.getHealth()-1));
         if(nativeDamage<=0)return false;
         if(!NativeHunterAccess.hurt(actor,target,(float)Math.min(1024,nativeDamage)))return false;
         if(!lease.valid(actor))return true;

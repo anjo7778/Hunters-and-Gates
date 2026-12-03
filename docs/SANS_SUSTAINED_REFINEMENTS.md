@@ -56,6 +56,11 @@ Orbit and Legion divide one original root damage exposure among the four fired
 nodes. Profile multipliers weight each share; missed nodes do not transfer their
 shares. Bone Barrage divides one original root exposure among eight actual
 projectiles. The existing native combat target and hit-throttle rules still apply.
+Eligible active owned Corridors can route the same paid Orbit or Legion shot
+through the shared finite path trace. A victim intersecting several legs receives
+that node's share only once. Charging continuation legs are warnings; only active
+firing continuations enter the native beam renderer. A route cannot expand the
+original path budget or grant unavailable Authority.
 Selected blaster volleys use the native integer Standard percentage quote first,
 then the selected mean profile price, and round the final price once.
 

@@ -52,9 +52,10 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
                 Vec3 observer=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
                         .subtract(entity.getPosition(partialTick).add(muzzleOffset));
                 if(entity.beamLength()>0){
-                    WorldPowerEffects.sansBeam(pose,buffers,Vec3.ZERO,
+                    var geometry=WorldPowerEffects.sansBeam(pose,buffers,Vec3.ZERO,
                             entity.visualDirection().scale(entity.beamLength()),observer,.27*entity.blasterWidth(),
                             palette,quality,packedLight);
+                    if(entity.beamLength()>256&&geometry.total()>0)FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"long_beam_geometry");
                     for(var ray:entity.visualCorridorRays())WorldPowerEffects.sansBeam(pose,buffers,ray.start().subtract(entity.muzzlePosition()),
                             ray.end().subtract(entity.muzzlePosition()),observer,.27*entity.blasterWidth(),palette,quality,packedLight);
                 }else if(entity.visualAge()<entity.visualChargeTicks()){

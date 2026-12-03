@@ -7,16 +7,23 @@ import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.progression.PowerProgression;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.ChunkPos;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.api.HunterMana;
@@ -35,26 +42,33 @@ public final class OsteoforgeCombatGameTests {
     }
     @GameTest(template="formation_arena",batch="osteoforge_combat",setupTicks=4,timeoutTicks=520)
     public static void skeletalCounterRequiresRealNativeParryAndEmpowersOnlyOneCommittedHit(GameTestHelper h){new Trial(h,true).start();}
+    @GameTest(template="formation_arena",batch="osteoforge_shortcut",setupTicks=4,timeoutTicks=480)
+    public static void paidOsteoforgeFollowsActualShortcutWithoutChangingNativeIdentity(GameTestHelper h){new Trial(h,false,true).start();}
     private static final class Trial implements AutoCloseable {
         final GameTestHelper h;
         final TestHunters fixture;
+        final NativeCombatArena arena;
         final List<LivingEntity> targets=new ArrayList<>();
         OsteoforgeManifestation source;
         double paidMana;
-        final boolean counterProof;
+        final boolean counterProof,shortcutProof;
         boolean counterAttacked;
         CounterProbe counterProbe;
         LivingEntity guardAttacker;
         float spearResource;
         int spearStack;
         boolean closed;
+        String requestedCombat="";
         Trial(GameTestHelper h){this(h,false);}
-        Trial(GameTestHelper h,boolean counterProof){this.h=h;this.counterProof=counterProof;fixture=FormationGameTests.prepare(h,PowerMastery.MASTER);}
+        Trial(GameTestHelper h,boolean counterProof){this(h,counterProof,false);}
+        Trial(GameTestHelper h,boolean counterProof,boolean shortcutProof){this.h=h;this.counterProof=counterProof;this.shortcutProof=shortcutProof;
+            fixture=FormationGameTests.prepare(h,PowerMastery.MASTER);arena=new NativeCombatArena(h,counterProof?1:shortcutProof?2:0);}
         void start(){
             try{
                 var p=fixture.player;
                 fixture.state().Level=counterProof?18:5;fixture.state().prevLevel=fixture.state().Level;
                 PowerProfiles.ensureAwakening(p);
+                if(shortcutProof)com.huntersandgates.integration.NativeHunterAccess.learn(p,PowerCatalog.get().abilities().get("shortcut").name());
                 net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
                 var patch=EpicFightCapabilities.getServerPlayerPatch(p);
                 h.assertTrue(patch!=null,"Actual native combat patch required");patch.toEpicFightMode(false);
@@ -62,37 +76,66 @@ public final class OsteoforgeCombatGameTests {
                 // native Guard skill; production never grants that skill.
                 patch.getSkill(SkillSlots.GUARD).setSkill(counterProof?EpicFightSkills.PARRYING.get():EpicFightSkills.GUARD.get());
                 patch.setStamina(patch.getMaxStamina());
-                for(int x=5;x<=12;x++)for(int z=5;z<=14;z++)h.setBlock(new BlockPos(x,1,z),Blocks.STONE);
+                arena.prepare();var origin=arena.at(8,2,8);
+                p.setPos(origin.getX()+.5,origin.getY(),origin.getZ()+.5);p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
                 p.setNoGravity(false);p.setOnGround(true);p.doTick();
                 // The in-memory transport has no real network connection tick.
                 // Drive the original player update once per actual server tick.
-                h.onEachTick(()->{if(!closed&&!p.isRemoved())p.doTick();});
-                // Keep both original native fields coherent. HunterMana.maximum
-                // derives its value from Intelligence, while the original tick
-                // regeneration/clamp procedure reads the stored Mana field.
-                fixture.state().Mana=HunterMana.maximum(p);fixture.state().MP=fixture.state().Mana;
-                paidMana=HunterMana.current(p)-OsteoforgeSkillRules.price(HunterMana.maximum(p));
-                HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get(OsteoforgeSkillRules.ID).name());
-                h.assertTrue(OsteoforgeManifestation.current(p).isPresent()&&HunterMana.current(p)==paidMana,
-                        "The level-5 learned native skill pays and creates an actual pending manifestation");
-                source=OsteoforgeManifestation.current(p).orElseThrow();
-                later(26,()->attack(0));
+                h.onEachTick(()->{
+                    try{if(!closed&&!p.isRemoved())p.doTick();}
+                    catch(RuntimeException|Error failure){close();throw failure;}
+                });
+                h.runAfterDelay((counterProof?520:shortcutProof?480:420)-5,()->{
+                    if(!closed){close();h.fail("Original native weapon scenario did not finish within its fixture budget");}
+                });
+                later(1,()->admitWhenTicking(0));
             }catch(RuntimeException|Error failure){close();throw failure;}
+        }
+        void admitWhenTicking(int elapsed){
+            var p=fixture.player;
+            if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())){
+                h.assertTrue(elapsed<80,"The finite native combat arena must become genuinely entity-ticking before payment");
+                later(1,()->admitWhenTicking(elapsed+1));return;
+            }
+            // Keep both original native fields coherent. HunterMana.maximum
+            // derives its value from Intelligence, while the original tick
+            // regeneration/clamp procedure reads the stored Mana field.
+            fixture.state().Mana=HunterMana.maximum(p);fixture.state().MP=fixture.state().Mana;
+            paidMana=HunterMana.current(p)-OsteoforgeSkillRules.price(HunterMana.maximum(p));
+            HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get(OsteoforgeSkillRules.ID).name());
+            h.assertTrue(OsteoforgeManifestation.current(p).isPresent()&&HunterMana.current(p)==paidMana,
+                    "The level-5 learned native skill pays and creates an actual pending manifestation");
+            source=OsteoforgeManifestation.current(p).orElseThrow();
+            later(26,()->attack(0));
         }
         void attack(int index){
             var p=fixture.player;var form=OsteoforgeNativeForms.Form.values()[index];
             h.assertTrue(source.manifested()&&source.form().orElse(null)==form&&source.generation()==index+1,
                     "A paid current native "+form+" must be equipped before the real attack");
-            var target=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,10));targets.add(target);
-            target.setNoGravity(true);target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);target.setHealth(1000);
-            target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
-            var origin=h.absolutePos(new BlockPos(8,2,8));p.setPos(origin.getX()+.5,origin.getY(),origin.getZ()+.5);
+            var target=enemy(1000);
+            var origin=arena.at(8,2,8);p.setPos(origin.getX()+.5,origin.getY(),origin.getZ()+.5);
+            // Each independently staged strike begins at rest. A fixture teleport
+            // does not itself clear the previous native Staff action's momentum.
+            p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);p.fallDistance=0;
             p.setYRot(0);p.setXRot(0);p.setOnGround(true);
             target.setPos(p.getX(),p.getY(),p.getZ()+1.7);
             var patch=EpicFightCapabilities.getServerPlayerPatch(p);patch.setModelYRot(0,true);patch.setAttackTarget(target);
+            // Native MultiCollider samples the patch's previous position. Let
+            // real native ticks settle this independently staged fixture before
+            // requesting its original combo; never retry an already missed hit.
+            later(2,()->beginAttack(index,target));
+        }
+        void beginAttack(int index,LivingEntity target){
+            var p=fixture.player;var form=OsteoforgeNativeForms.Form.values()[index];
+            var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+            var previous=new net.minecraft.world.phys.Vec3(patch.getXOld(),patch.getYOld(),patch.getZOld());
+            h.assertTrue(previous.distanceToSqr(p.position())<.000001,
+                    "Native collider history must settle before an independently staged strike: previous="+previous+", current="+p.position());
             var combo=patch.getSkill(SkillSlots.COMBO_ATTACKS);
             h.assertTrue(combo!=null&&combo.hasSkill()&&combo.requestCasting(patch,new CompoundTag()),
                     "Original native combo request must be accepted for "+form);
+            requestedCombat="animation="+patch.getServerAnimator().animationPlayer.getRealAnimation()+", owner="+p.position()
+                    +", native previous="+previous+", target="+target.position()+", velocity="+p.getDeltaMovement()+", grounded="+p.onGround();
             h.assertTrue(!source.cycle(p,source.getUUID(),source.generation()),
                     "An active native attack cannot be canceled by a form switch");
             observe(index,target,0);
@@ -100,7 +143,9 @@ public final class OsteoforgeCombatGameTests {
         void observe(int index,LivingEntity target,int elapsed){
             var p=fixture.player;
             if(target.getHealth()==1000||!OsteoforgeNativeSwitchWindow.ready(p)){
-                h.assertTrue(elapsed<85,"Native "+source.form()+" combo must actually hit and finish; health="+target.getHealth());
+                h.assertTrue(elapsed<85,"Native "+source.form()+" combo must actually hit and finish; health="+target.getHealth()
+                        +"; request "+requestedCombat+"; now owner="+p.position()+", target="+target.position()+", velocity="+p.getDeltaMovement()
+                        +", grounded="+p.onGround()+", animation="+EpicFightCapabilities.getServerPlayerPatch(p).getServerAnimator().animationPlayer.getRealAnimation());
                 later(2,()->observe(index,target,elapsed+2));return;
             }
             var form=OsteoforgeNativeForms.Form.values()[index];
@@ -116,9 +161,48 @@ public final class OsteoforgeCombatGameTests {
                 var innate=EpicFightCapabilities.getServerPlayerPatch(p).getSkill(SkillSlots.WEAPON_INNATE);
                 spearResource=innate.getResource();spearStack=innate.getStack();
                 h.assertTrue(spearResource>0||spearStack>0,"The real Agony hit must earn native innate charge");
+                if(shortcutProof){shortcut(target);return;}
             }
+            cycleAfterAttack(index,target);
+        }
+        void shortcut(LivingEntity target){
+            var p=fixture.player;var origin=p.position();var identity=OsteoforgeManifestation.request(p.getMainHandItem()).orElseThrow();
+            var sourceId=source.getUUID();long generation=source.generation();var form=source.form().orElseThrow();
+            p.setYRot(0);p.setXRot(0);p.setYHeadRot(0);p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            int price=HunterMana.cost(p,com.huntersandgates.power.PowerAbilities.byId("shortcut").cost());
+            h.assertTrue(HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get("shortcut").name())
+                            &&price>0&&HunterMana.current(p)==paidMana-price
+                            &&net.solocraft.api.AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")
+                            &&p.position().distanceToSqr(origin)>16,
+                    "The actual paid native Shortcut crosses the manifestation's original four-block source range");
+            paidMana-=price;
+            // Observe after real entity ticks; no pure source check is weakened
+            // to accept a stale, distant controller between native updates.
+            later(3,()->{
+                fixture.acknowledgeNativeTeleports();
+                var innate=EpicFightCapabilities.getServerPlayerPatch(p).getSkill(SkillSlots.WEAPON_INNATE);
+                h.assertTrue(OsteoforgeManifestation.current(p).orElse(null)==source&&source.manifested()
+                                &&source.fundedActive()&&source.leaseValid()&&source.getUUID().equals(sourceId)
+                                &&source.generation()==generation&&source.form().orElse(null)==form
+                                &&OsteoforgeManifestation.request(p.getMainHandItem()).orElseThrow().equals(identity),
+                        "Ordinary same-dimension paid travel retains the original funded source, native form, generation and equipped custody");
+                h.assertTrue(Float.compare(innate.getResource(),spearResource)==0&&innate.getStack()==spearStack
+                                &&HunterMana.current(p)==paidMana&&p.getMainHandItem().getDamageValue()==0,
+                        "The real native hit's earned charge survives paid travel without re-manifesting, refill or extra mana/durability use");
+                finishGuard(0);
+            });
+        }
+        void cycleAfterAttack(int index,LivingEntity target){
+            var p=fixture.player;var form=OsteoforgeNativeForms.Form.values()[index];
             h.assertTrue(source.cycle(p,source.getUUID(),source.generation()),"Finished native attack permits the ordinary safe switch");
             later(18,()->{
+                var evidence=PowerProgression.get(p).orElseThrow().families().get("sans").evidence();
+                var transition=evidence.get("sans_cert_osteoforge_transition");
+                var encounter=evidence.get("sans_cert_osteoforge_encounters");
+                h.assertTrue(transition!=null&&transition.outcomes()>=1&&transition.targets().contains(target.getUUID())
+                                &&encounter!=null&&encounter.outcomes()>=1&&!encounter.encounters().isEmpty(),
+                        "A real restored-generation switch under pressure reaches transition and encounter certificate evidence: form="+form
+                                +", transition="+transition+", encounter="+encounter+", expected target="+target.getUUID());
                 target.discard();
                 if(index<2){attack(index+1);return;}
                 h.assertTrue(source.manifested()&&source.form().orElse(null)==OsteoforgeNativeForms.Form.SPEAR&&source.generation()==4,
@@ -137,11 +221,9 @@ public final class OsteoforgeCombatGameTests {
         }
         void guard(){
             var p=fixture.player;var patch=EpicFightCapabilities.getServerPlayerPatch(p);
-            var attacker=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,10));targets.add(attacker);
+            var attacker=enemy(10000);
             guardAttacker=attacker;
-            attacker.getAttribute(Attributes.MAX_HEALTH).setBaseValue(10000);attacker.setHealth(10000);
-            attacker.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
-            attacker.setNoGravity(true);attacker.setPos(p.getX(),p.getY(),p.getZ()+1.7);
+            attacker.setPos(p.getX(),p.getY(),p.getZ()+1.7);
             p.setYRot(0);p.setXRot(0);p.setOnGround(true);patch.setModelYRot(0,true);
             var guard=patch.getSkill(SkillSlots.GUARD);
             if(counterProof)h.assertTrue(SansReactionPreferences.set(p,"counter",true),"Player explicitly enables the earned counter reaction");
@@ -172,11 +254,14 @@ public final class OsteoforgeCombatGameTests {
         }
         void finishGuard(int elapsed){
             if(!OsteoforgeNativeSwitchWindow.ready(fixture.player)){
-                h.assertTrue(elapsed<40,"Native block recovery must end before ordinary dismissal");
+                h.assertTrue(elapsed<40,"Native action recovery must end before ordinary dismissal");
                 later(2,()->finishGuard(elapsed+2));return;
             }
             if(counterProof&&!counterAttacked){counterAttacked=true;counterAttack(0);return;}
             h.assertTrue(source.dismiss(fixture.player,source.getUUID(),source.generation()),"Native idle dismissal succeeds after actual combat");
+            if(shortcutProof)h.assertTrue(source.isRemoved()&&OsteoforgeManifestation.current(fixture.player).isEmpty()
+                            &&!OsteoforgeEquipmentEscrow.marked(fixture.player.getMainHandItem()),
+                    "The same followed source still performs ordinary native equipment cleanup on dismissal");
             close();h.succeed();
         }
         void counterAttack(int index){
@@ -201,11 +286,57 @@ public final class OsteoforgeCombatGameTests {
             if(index==0)counterAttack(1);else finishGuard(0);
         }
         void later(int ticks,Runnable action){h.runAfterDelay(ticks,()->{try{action.run();}catch(RuntimeException|Error failure){close();throw failure;}});}
+        LivingEntity enemy(float health){
+            var target=EntityType.HUSK.create(h.getLevel());h.assertTrue(target!=null,"Original native hostile type is available");
+            targets.add(target);
+            var at=arena.at(8,2,10);target.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);
+            h.assertTrue(h.getLevel().addFreshEntity(target),"Actual native hostile is admitted in the loaded combat arena");
+            target.setNoAi(true);target.setNoGravity(true);
+            target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);target.setHealth(health);
+            target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);return target;
+        }
         @Override public void close(){
             if(closed)return;closed=true;
-            if(counterProbe!=null)counterProbe.close();
-            PowerCombat.clear(fixture.player);OsteoforgeEquipmentEscrow.recover(fixture.player);
-            targets.forEach(LivingEntity::discard);fixture.close();
+            try{
+                if(counterProbe!=null)counterProbe.close();
+                PowerCombat.clear(fixture.player);OsteoforgeEquipmentEscrow.recover(fixture.player);
+                targets.forEach(LivingEntity::discard);fixture.close();
+            }finally{arena.close();}
+        }
+    }
+    /** Vanilla randomizes GameTest grids across +/-15 million blocks. Pinned
+     * Epic Fight casts world translation to float in MultiCollider, losing up
+     * to a block there. Native weapon integration therefore uses isolated,
+     * deterministic coordinates, with the original colliders and hit distance.
+     * Only this fixture's changed blocks and newly forced chunks are released. */
+    private static final class NativeCombatArena implements AutoCloseable {
+        private record Changed(BlockState before,BlockState placed){}
+        final GameTestHelper h;final ServerLevel level;final BlockPos origin;
+        final Map<BlockPos,Changed> changed=new LinkedHashMap<>();final Set<Long> forced=new LinkedHashSet<>();
+        NativeCombatArena(GameTestHelper h,int slot){this.h=h;level=h.getLevel();origin=new BlockPos(256+slot*64,-60,256);}
+        BlockPos at(int x,int y,int z){return origin.offset(x,y,z);}
+        void prepare(){
+            var center=new ChunkPos(at(8,2,8));
+            for(int x=center.x-1;x<=center.x+1;x++)for(int z=center.z-1;z<=center.z+1;z++){
+                long key=ChunkPos.asLong(x,z);
+                if(!level.getForcedChunks().contains(key)){level.setChunkForced(x,z,true);forced.add(key);}
+                level.getChunk(x,z);
+            }
+            for(int x=5;x<=12;x++)for(int z=5;z<=14;z++)for(int y=1;y<=5;y++){
+                var pos=at(x,y,z);var before=level.getBlockState(pos);var placed=(y==1?Blocks.STONE:Blocks.AIR).defaultBlockState();
+                if(!before.equals(placed)){
+                    h.assertTrue(level.getBlockEntity(pos)==null,"A native combat fixture must not overwrite an existing block entity");
+                    changed.put(pos,new Changed(before,placed));level.setBlock(pos,placed,2);
+                }
+            }
+            h.assertTrue(Math.ulp((float)origin.getX())<.001&&Math.ulp((float)origin.getZ())<.001,
+                    "Native float matrices retain submillimeter precision throughout this deterministic arena");
+            System.getLogger(OsteoforgeCombatGameTests.class.getName()).log(System.Logger.Level.INFO,
+                    "Original native weapon collision arena "+origin.toShortString()+"; randomized test grid "+h.absolutePos(BlockPos.ZERO).toShortString());
+        }
+        @Override public void close(){
+            changed.forEach((pos,value)->{if(level.getBlockState(pos).equals(value.placed()))level.setBlock(pos,value.before(),2);});changed.clear();
+            for(long key:forced)level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);forced.clear();
         }
     }
     /** Read-only observers around the real native damage callback, never an injected test hit. */

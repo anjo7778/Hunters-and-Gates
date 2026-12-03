@@ -406,10 +406,14 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         int[] packed=new int[count*STRIDE],profiles=new int[count],charges=new int[count];
         Map<LivingEntity,List<RefinedShot>> hits=new LinkedHashMap<>();
         var cues=new ArrayList<com.huntersandgates.families.sans.SansRemoteCues.Node>();
+        var continuations=new ArrayList<CorridorBeam>();
+        boolean routing=bonePattern==null&&com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(owner,lease);
+        boolean cueDue=effects&&bonePattern==null&&com.huntersandgates.families.sans.SansRemoteCues.due(this);
         for(int i=0;i<count;i++){
             final int index=i;var shot=refinementShots.stream().filter(value->value.node==index).findFirst().orElse(null);
             boolean skull=bonePattern==null;Vec3 origin=shot==null?refinedOrigin(owner,i):shot.placement.origin();
             Vec3 direction=shot==null?initialAim:shot.direction,end=origin;
+            List<com.huntersandgates.families.sans.SansCorridorGeometry.Segment> paths=List.of();
             int delay=shot==null?skull?blasters.chargeTicks(i,charge):charge:shot.charge;
             int local=shot==null?Math.min(age,skull?Math.max(0,delay-1):charge+1):age-shot.started;double width=skull?blasters.width(i):1;
             boolean clear=PowerCombat.isLoadedAndUnobstructed(level,owner,refinedBody(origin,skull?PowerConstructEntity.BLASTER:PowerConstructEntity.BONE,width))
@@ -420,22 +424,29 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                 if(observed&&local<delay-4){shot.direction=SansBlasterProfiles.turn(shot.direction,((LivingEntity)tracked).getEyePosition().subtract(origin),blasters.aimRadiansPerTick(i,false));direction=shot.direction;}
                 boolean valid=clear&&observed&&SansBlasterPlacement.valid(owner,(LivingEntity)tracked,shot.placement,nodeRange,range,width);
                 if(local>=delay){
-                    if(valid)end=PowerCombat.blockedEnd(level,this,origin,origin.add(direction.scale(nodeRange)));
+                    if(valid){
+                        paths=ordinaryPaths(level,owner,origin,direction,nodeRange,.3*width,routing);end=paths.getFirst().end();
+                        for(var ray:paths.stream().skip(1).toList())continuations.add(new CorridorBeam(ray.start(),ray.end(),(float)width));
+                    }
                     if(effects&&!shot.fired){
                         shot.fired=true;
                         if(valid){
                             level.playSound(null,BlockPos.containing(origin),PowerSounds.FIRE.get(),SoundSource.PLAYERS,.5f,1);
                             for(var target:targets)if(SansBlasterProfiles.observed(owner,target,Math.min(range,nodeRange))
                                     &&com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,target,i)
-                                    &&target.getBoundingBox().inflate(.3*width).clip(origin,end).isPresent()
-                                    &&PowerCombat.blockedEnd(level,this,origin,target.getEyePosition()).distanceToSqr(target.getEyePosition())<.001)
+                                    &&paths.stream().anyMatch(path->target.getBoundingBox().inflate(.3*width).clip(path.start(),path.end()).isPresent()
+                                        &&PowerCombat.blockedEnd(level,this,path.start(),target.getEyePosition()).distanceToSqr(target.getEyePosition())<.001))
                                 hits.computeIfAbsent(target,ignored->new ArrayList<>()).add(shot);
                         }
                     }
-                }
+                }else if(cueDue&&valid)paths=ordinaryPaths(level,owner,origin,direction,nodeRange,.3*width,routing);
             }
-            if(effects&&shot!=null&&clear)cues.add(com.huntersandgates.families.sans.SansRemoteCues.blaster(
-                    this,i,origin,direction,(float)origin.distanceTo(end),blasters.range(owner,i),local,delay,blasters.profile(i).ordinal(),width));
+            if(cueDue&&shot!=null&&clear){
+                float preview=paths.isEmpty()?0:(float)paths.getFirst().length();
+                var extra=paths.stream().skip(1).map(path->new com.huntersandgates.families.sans.SansRemoteCues.Ray(path.start(),path.end())).toList();
+                cues.add(new com.huntersandgates.families.sans.SansRemoteCues.Node(i,origin,direction,(float)origin.distanceTo(end),preview,
+                        local,delay,blasters.profile(i).ordinal(),(float)width,PowerConstructEntity.BLASTER,extra));
+            }
             profiles[i]=skull?blasters.profile(i).ordinal():0;charges[i]=delay;int offset=i*STRIDE;Vec3 relative=origin.subtract(position());
             packed[offset]=(int)Math.round(relative.x*4096);packed[offset+1]=(int)Math.round(relative.y*4096);packed[offset+2]=(int)Math.round(relative.z*4096);
             packed[offset+3]=(int)Math.round(direction.x*32767);packed[offset+4]=(int)Math.round(direction.y*32767);packed[offset+5]=(int)Math.round(direction.z*32767);
@@ -448,7 +459,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             if(blasters.aroundHits(owner,target,lease,indices,shares,()->PowerTargets.hit(owner,target,amount,spec,lease)))FormationCombatBudget.hit(owner,target.getUUID());
         }
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);entityData.set(FRAME,frame);
-        if(effects&&bonePattern==null)com.huntersandgates.families.sans.SansRemoteCues.publish(this,owner.getUUID(),sourceAbility(),appearance(),cues);
+        syncCorridorBeams(continuations);
+        if(cueDue)com.huntersandgates.families.sans.SansRemoteCues.publish(this,owner.getUUID(),sourceAbility(),appearance(),cues);
     }
     private boolean refinedGuardianReady(ServerPlayer owner){
         if(refinementMode()!=SansSustainedProfiles.Mode.GUARDIAN||!fundedActive()||!lease.valid(owner))return false;

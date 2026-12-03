@@ -202,7 +202,7 @@ public final class JudgmentHall {
             case BLASTERS -> "Blasters: "+formationOutcomes+"/3 formation outcomes; single Colossus "+proof.colossusSeconds()+"/20 combat seconds and "+proof.count(Kind.COLOSSUS_OUTCOME)+"/3 hits; clear room.";
             case OSTEOFORGE -> "Osteoforge: spear "+proof.formHits("spear")+"/2, staff "+proof.formHits("staff")+"/2, eclipse "+proof.formHits("eclipse")+"/2; "+guards+"/2 defenses; "+weaponSwitches+"/2 safe transitions.";
             case VITALITY -> "Vitality: "+proof.combatTicks()/20+"/60 combat seconds; "+clearedWaves+"/2 waves; "+heals+"/2 paid hostile-wound heals (5% max HP each).";
-            case COLOSSUS -> "Judgment Colossus: phase "+phase+"/3"+(advanced()?"; "+proof.combatTicks()/20+"/120 combat seconds; 4 paid roots across 3 branches required.":".");
+            case COLOSSUS -> "Judgment Colossus: phase "+phase+"/3"+(advanced()?"; "+proof.combatTicks()/20+"/120 combat seconds; useful paid roots "+proof.rootCount()+"/4; branches "+proof.branchCount()+"/3.":".");
             default -> "Native qualification for this trial is unavailable.";
         };}
         boolean start(){

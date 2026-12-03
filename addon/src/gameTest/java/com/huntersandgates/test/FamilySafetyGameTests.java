@@ -83,6 +83,20 @@ public final class FamilySafetyGameTests {
         afterTest(h,target::discard);
         return target;
     }
+    @GameTest(template="empty")
+    public static void anonymousPlayerHitKeepsNativeDamageWithoutSansRefinement(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        var target=controlTarget(h,new BlockPos(3,2,5));
+        var step=spec(PowerCatalog.Operator.PROJECTILE,"damage",4,"range",12);
+        h.assertTrue(PowerCombat.abilityForStep(owner,step)==null&&NativeHunterAccess.isValidTarget(owner,target),
+                "The trusted player helper supplies a native-valid target and an anonymous step");
+        target.setHealth(1);
+        h.assertTrue(PowerTargets.hit(owner,target,4,step),"The original anonymous helper still applies real native damage");
+        h.assertTrue(!target.isAlive(),"An unrelated hit does not inherit Karma's one-health floor");
+        h.assertTrue(com.huntersandgates.families.sans.SansSoulRefinements.stacks(target)==0,
+                "An anonymous hit cannot earn a canonical Soul Shatter outcome");
+        h.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=50)
     public static void bindingAndStasisRestoreRealMovementAndAi(GameTestHelper h) {
         var fixture=helperActor(h);var owner=fixture.player;

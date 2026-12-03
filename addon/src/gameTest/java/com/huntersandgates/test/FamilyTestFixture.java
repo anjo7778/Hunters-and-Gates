@@ -24,5 +24,6 @@ public final class FamilyTestFixture implements AutoCloseable {
     public static LivingEntity enemy(GameTestHelper helper){return FormationGameTests.enemy(helper);}
     public SololevelingModVariables.PlayerVariables state(){return fixture.state();}
     public void observeNativePresences(){fixture.observeNativePresences();}
+    public void acknowledgeNativeTeleports(){fixture.acknowledgeNativeTeleports();}
     @Override public void close(){fixture.close();}
 }

@@ -46,6 +46,9 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
 
     public OsteoforgeManifestation(EntityType<? extends LeasedFamilyController> type,Level level){super(type,level);}
     @Override protected boolean sustainedLifetime(){return true;}
+    // The equipped weapon belongs to its owner. Apply the existing same-level
+    // follow hook before range validation, including after an ordinary Shortcut.
+    @Override protected boolean followsOwner(){return true;}
     @Override protected void defineFamilyData(SynchedEntityData.Builder builder){
         builder.define(VISUAL,new CompoundTag());
         builder.define(HELD_VISUAL,new CompoundTag());

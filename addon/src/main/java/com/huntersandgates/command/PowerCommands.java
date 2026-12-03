@@ -159,7 +159,9 @@ public final class PowerCommands {
             return fail(source, ability.name() + " is on cooldown for "
                     + AbilityCooldowns.remainingSeconds(player, HuntersGates.ID, ability.id()) + " s.");
         }
-        int cost = HunterMana.cost(player, ability.cost());
+        int cost = com.huntersandgates.power.NativeCastCommits.previewPlayerMana(player,
+                com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()));
+        if (cost < 0) return fail(source, "A native mana quote is unavailable for " + ability.name() + ".");
         if (!HunterMana.canAfford(player, cost)) return fail(source, "Not enough native mana for " + ability.name() + ". Required: " + cost + ".");
         // The native API's boolean only means a registered skill was handled. It can
         // still reject a target/destination, so do not print a false "cast succeeded".

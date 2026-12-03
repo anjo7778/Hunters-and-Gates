@@ -150,7 +150,15 @@ public final class FamilyKitGameTests {
                         h.setBlock(new BlockPos(x,1,1),Blocks.STONE);
                         for(int y=2;y<=5;y++)h.setBlock(new BlockPos(x,y,1),Blocks.AIR);
                     }
+                    // Large kits normally start at (8.5,8.5). Their movement
+                    // fixture uses the supported z=1 lane, so both participants
+                    // must share that lane: leaving the caster at the large-kit
+                    // origin turns an intended 14-block pursuit into an 11.4-block
+                    // flank decision, which the native advance gate must reject.
+                    place(actor,3.5,1.5);actor.setDeltaMovement(Vec3.ZERO);
                     place(target,3.5+distance,1.5);
+                    h.assertTrue(Math.abs(actor.distanceTo(target)-distance)<.01,
+                            "The native movement fixture preserves its authored approach distance");
                     if(preparedTeleport!=index){preparedTeleport=index;h.runAfterDelay(2,()->run(index));return;}
                 }
                 if(ability.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))actor.addEffect(new MobEffectInstance(MobEffects.POISON,200),actor);

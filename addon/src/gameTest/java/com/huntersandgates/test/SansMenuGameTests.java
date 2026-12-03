@@ -1,5 +1,6 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.families.sans.*;
 import com.huntersandgates.families.sans.gametest.SansQualificationFixture;
 import com.huntersandgates.integration.NativeHunterAccess;
@@ -18,6 +19,63 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** The production menu is a readout, never a second permission or payment owner. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansMenuGameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    public static void sansMenuCastCommandPaysAffordablePhantomQuoteAndRefusesUnaffordableRetry(GameTestHelper h)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        try(var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
+            var player=f.player;String id="gaster_blaster";
+            f.state().Level=48;f.state().prevLevel=48;PowerProfiles.ensureAwakening(player);
+            f.state().Mana=HunterMana.maximum(player);
+            net.solocraft.util.CooldownManager.set(player,"mana_refresh",12000);
+            h.assertTrue(SansBlasterProfiles.preferred(player,SansBlasterProfiles.Profile.PHANTOM),
+                    "The actual level 48 Advanced owner has earned the Phantom preference");
+            AbilityCooldowns.clear(player,"huntersgates",id);
+            var ability=PowerCatalog.get().abilities().get(id);
+            int standard=HunterMana.cost(player,PowerAbilities.byId(id).cost());
+            int quoted=NativeCastCommits.previewPlayerMana(player,ability);
+            int balance=quoted+(standard-quoted)/2;
+            h.assertTrue(quoted==SansBlasterProfiles.weightedPrice(standard,.70)&&balance>quoted&&balance<standard,
+                    "The fixture has enough for the displayed Phantom quote but strictly less than the original Standard cost");
+            f.state().MP=balance;
+            var displayed=row(SansMenuNetwork.snapshot(player,false),id);
+            h.assertTrue(displayed.mana()==quoted&&displayed.lock().isBlank()&&displayed.learned()
+                    &&HunterMana.current(player)==balance&&!HunterMana.isFree(player),
+                    "The real menu enables the learned affordable Phantom cast for a paying survival owner");
+            var command=player.createCommandSourceStack().withPermission(0).withSuppressedOutput();
+            h.assertTrue(!command.hasPermission(1),"The panel command fixture has no operator permission");
+            var dispatcher=player.server.getCommands().getDispatcher();
+            var receipts=new ArrayList<NativeCastCommits.Receipt>();
+            try{
+                try(var watch=NativeCastCommits.observe(player,20,receipts::add).orElseThrow()){
+                    h.assertTrue(dispatcher.execute("hunterpowers cast "+id,command)==1,
+                            "The exact panel command at permission level 0 reaches the native registry at the displayed affordable price");
+                }
+                var sources=player.serverLevel().getEntitiesOfClass(PowerConstructEntity.class,player.getBoundingBox().inflate(12),
+                        source->source.ownedBy(player)&&source.sourceAbility().equals(id)&&source.kind()==PowerConstructEntity.BLASTER);
+                int cooldown=AbilityCooldowns.remainingTicks(player,"huntersgates",id);
+                h.assertTrue(receipts.size()==1&&receipts.getFirst().paidAmount()==quoted
+                        &&HunterMana.current(player)==balance-quoted&&cooldown>0
+                        &&sources.size()==1&&PowerCombat.activeConstructs(player)==1&&sources.getFirst().renderAdmitted()
+                        &&sources.getFirst().blasterProfile()==SansBlasterProfiles.Profile.PHANTOM,
+                        "The command pays exactly one native Phantom quote, admits one owned source, and starts only its real cooldown");
+                h.assertTrue(dispatcher.execute("hunterpowers cast "+id,command)==0
+                        &&HunterMana.current(player)==balance-quoted&&PowerCombat.activeConstructs(player)==1
+                        &&AbilityCooldowns.remainingTicks(player,"huntersgates",id)==cooldown,
+                        "A same-tick cooldown refusal cannot spend again, duplicate its source, or restart recovery");
+
+                PowerCombat.clear(player);AbilityCooldowns.clear(player,"huntersgates",id);f.state().MP=quoted-1;
+                var refused=new ArrayList<NativeCastCommits.Receipt>();
+                try(var watch=NativeCastCommits.observe(player,20,refused::add).orElseThrow()){
+                    h.assertTrue(dispatcher.execute("hunterpowers cast "+id,command)==0,
+                            "The same command at permission level 0 still refuses an unaffordable Phantom cast");
+                }
+                h.assertTrue(refused.isEmpty()&&HunterMana.current(player)==quoted-1
+                        &&PowerCombat.activeConstructs(player)==0&&!AbilityCooldowns.isOnCooldown(player,"huntersgates",id),
+                        "Unaffordable refusal produces no payment receipt, resource change, source, or free cooldown");
+            }finally{PowerCombat.clear(player);}
+        }h.succeed();
+    }
+
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
     public static void sansMenuReadoutPreservesNativeStateAndMatchesActualProfilePayments(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){

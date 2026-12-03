@@ -49,7 +49,7 @@ public final class SansNativeCombatGameTests {
             return patch.getEntityState().attackResult(f.player.damageSources().mobAttack(attacker));
         }
         void check(boolean valid,String text){h.assertTrue(valid,text);}
-        @Override public void close(){if(closed)return;closed=true;PowerCombat.clear(f.player);attacker.discard();f.close();}
+        @Override public void close(){if(closed)return;closed=true;ReflectionProbe.closeFor(attacker);PowerCombat.clear(f.player);attacker.discard();f.close();}
     }
     @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=50)
     public static void manualReflexPaysNativeStaminaAndClosesItsExactThreeTickWindow(GameTestHelper h){
@@ -163,7 +163,7 @@ public final class SansNativeCombatGameTests {
             t.attacker.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);t.attacker.setHealth(1000);
             t.attacker.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
             t.attacker.setPos(p.getX(),p.getY(),p.getZ()+6);
-            var observation=ReflectionProbe.watch(t.attacker,p);
+            var observation=ReflectionProbe.watch(t.attacker,p,projectile);
             t.check(SansSpatialReversal.requestReversal(p)&&HunterMana.current(p)==mana-price
                     &&AbilityCooldowns.remainingTicks(p,"huntersgates",SansSpatialReversal.REVERSAL)==300,
                     "Explicit six-tick response pays one5%native mana debit and its300tick recovery");
@@ -176,6 +176,8 @@ public final class SansNativeCombatGameTests {
                     try{
                         t.check(t.attacker.getHealth()<1000&&observation.seen&&Math.abs(observation.amount-3)<.001,
                                 "Reflected native six-damage fireball actually hits its hostile target at three damage before original armor; observed="+observation.amount);
+                        t.check(observation.explosions==1&&observation.canceledExplosions==0&&observation.detonations==1,
+                                "The live paid reflection retains its original native explosion");
                         t.check(HunterMana.current(p)==mana-price&&!SansSpatialReversal.requestReversal(p),
                                 "The one-use armed response neither repeats payment nor bypasses native recovery");
                         projectile.discard();t.close();h.succeed();
@@ -193,7 +195,7 @@ public final class SansNativeCombatGameTests {
             t.attacker.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);t.attacker.setHealth(1000);
             t.attacker.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
             t.attacker.setPos(p.getX(),p.getY(),p.getZ()+6);
-            var observation=ReflectionProbe.watch(t.attacker,p);
+            var observation=ReflectionProbe.watch(t.attacker,p,projectile);
             t.check(SansSpatialReversal.requestReversal(p),"Actual paid native response arms before the stale-source test");
             projectile.setOwner(t.attacker);projectile.setPos(p.getX(),p.getEyeY(),p.getZ()+2);
             projectile.setDeltaMovement(0,0,-1.2);h.getLevel().addFreshEntity(projectile);
@@ -206,12 +208,45 @@ public final class SansNativeCombatGameTests {
                 t.later(15,()->{
                     try{
                         t.check(observation.seen&&observation.amount==0&&t.attacker.getHealth()==1000,
-                                "The same native fireball reaches its target but old-session impact and explosion damage remain denied");
+                                "The same native fireball reaches its target but old-session impact and explosion damage remain denied"
+                                        +"; seen="+observation.seen+", amount="+observation.amount+", health="+t.attacker.getHealth()
+                                        +", projectile="+projectile.position()+", motion="+projectile.getDeltaMovement()+", age="+projectile.tickCount
+                                        +", removed="+projectile.isRemoved()+", target="+t.attacker.position()+", bounds="+t.attacker.getBoundingBox()
+                                        +", owner="+p.position()+", look="+p.getLookAngle()+", burning="+t.attacker.isOnFire()
+                                        +", feet="+h.getLevel().getBlockState(t.attacker.blockPosition())+", damage="+observation.history);
+                        t.check(observation.explosions==1&&observation.canceledExplosions==1&&observation.detonations==0
+                                        &&projectile.isRemoved()&&!t.attacker.isOnFire()
+                                        &&!h.getLevel().getBlockState(t.attacker.blockPosition()).is(net.minecraft.tags.BlockTags.FIRE),
+                                "The same retired projectile's actual native explosion is canceled before detonation or ignition"
+                                        +"; starts="+observation.explosions+", canceled="+observation.canceledExplosions+", detonations="+observation.detonations);
                         projectile.discard();t.close();h.succeed();
                     }finally{observation.close();}
                 });
             });
         }catch(RuntimeException|Error e){projectile.discard();t.close();throw e;}
+    }
+    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=80)
+    public static void unmarkedNativeFireballKeepsItsOriginalImpactAndExplosion(GameTestHelper h){
+        var t=new Fixture(h,45,PowerMastery.ADVANCED);
+        LargeFireball projectile=EntityType.FIREBALL.create(h.getLevel());
+        var observation=ReflectionProbe.watch(t.attacker,t.f.player,projectile);
+        try{
+            var p=t.f.player;t.attacker.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);t.attacker.setHealth(1000);
+            t.attacker.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+            t.attacker.setPos(p.getX(),p.getY(),p.getZ()+6);
+            PowerCombat.clear(p);
+            projectile.setOwner(p);projectile.setPos(p.getX(),p.getEyeY(),p.getZ()+2);
+            projectile.setDeltaMovement(0,0,1.2);h.getLevel().addFreshEntity(projectile);
+            t.later(15,()->{
+                try{
+                    t.check(observation.seen&&Math.abs(observation.amount-6)<.001&&t.attacker.getHealth()<1000,
+                            "An ordinary unmarked fireball retains its actual native six-damage impact without a paid Sans session");
+                    t.check(observation.explosions==1&&observation.canceledExplosions==0&&observation.detonations==1&&projectile.isRemoved(),
+                            "The marked-source retirement hook leaves an ordinary native explosion intact");
+                    t.close();h.succeed();
+                }finally{observation.close();projectile.discard();}
+            });
+        }catch(RuntimeException|Error e){observation.close();projectile.discard();t.close();throw e;}
     }
     @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=180)
     public static void unbreakableSoulShortensActualNativeStaggerButPreservesKnockdown(GameTestHelper h){
@@ -248,19 +283,39 @@ public final class SansNativeCombatGameTests {
     public static final class ReflectionProbe implements AutoCloseable {
         private static final java.util.Map<java.util.UUID,ReflectionProbe> WATCHES=new java.util.HashMap<>();
         private static boolean registered;
-        private final java.util.UUID target,owner;boolean seen;float amount;
-        private ReflectionProbe(java.util.UUID target,java.util.UUID owner){this.target=target;this.owner=owner;}
-        static ReflectionProbe watch(LivingEntity target,LivingEntity owner){
+        private final java.util.UUID target,owner;private final LargeFireball projectile;boolean seen;float amount;
+        int explosions,canceledExplosions,detonations;
+        private final java.util.List<String> history=new java.util.ArrayList<>();
+        private ReflectionProbe(java.util.UUID target,java.util.UUID owner,LargeFireball projectile){this.target=target;this.owner=owner;this.projectile=projectile;}
+        static ReflectionProbe watch(LivingEntity target,LivingEntity owner,LargeFireball projectile){
             if(!registered){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ReflectionProbe.class);registered=true;}
-            var probe=new ReflectionProbe(target.getUUID(),owner.getUUID());WATCHES.put(target.getUUID(),probe);return probe;
+            var probe=new ReflectionProbe(target.getUUID(),owner.getUUID(),projectile);WATCHES.put(target.getUUID(),probe);return probe;
         }
+        static void closeFor(LivingEntity target){var probe=WATCHES.get(target.getUUID());if(probe!=null)probe.close();}
         @net.neoforged.bus.api.SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST)
         public static void incoming(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
             var probe=WATCHES.get(event.getEntity().getUUID());var source=event.getSource();
-            if(probe!=null&&!probe.seen&&source.is(DamageTypes.FIREBALL)&&source.getDirectEntity() instanceof LargeFireball
+            if(probe!=null&&!probe.seen&&source.is(DamageTypes.FIREBALL)&&source.getDirectEntity()==probe.projectile
                     &&source.getEntity()!=null&&source.getEntity().getUUID().equals(probe.owner)){
                 probe.amount=event.getAmount();probe.seen=true;
             }
+        }
+        @net.neoforged.bus.api.SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST,receiveCanceled=true)
+        public static void trace(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
+            var probe=WATCHES.get(event.getEntity().getUUID());if(probe==null||probe.history.size()>=24)return;
+            var source=event.getSource();var direct=source.getDirectEntity();
+            probe.history.add(source.getMsgId()+":"+event.getAmount()+":"+event.isCanceled()+":"
+                    +(direct==null?"none":direct.getClass().getSimpleName())+":health="+event.getEntity().getHealth());
+        }
+        @net.neoforged.bus.api.SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST,receiveCanceled=true)
+        public static void explosion(net.neoforged.neoforge.event.level.ExplosionEvent.Start event){
+            for(var probe:WATCHES.values())if(event.getExplosion().getDirectSourceEntity()==probe.projectile){
+                probe.explosions++;if(event.isCanceled())probe.canceledExplosions++;
+            }
+        }
+        @net.neoforged.bus.api.SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST)
+        public static void detonated(net.neoforged.neoforge.event.level.ExplosionEvent.Detonate event){
+            for(var probe:WATCHES.values())if(event.getExplosion().getDirectSourceEntity()==probe.projectile)probe.detonations++;
         }
         @Override public void close(){WATCHES.remove(target,this);}
     }

@@ -329,6 +329,7 @@ public final class PowerOperations {
             String mode=state.spec.text("mode","chance");
             if(Set.of("sans_dodge","emergency_shortcut").contains(mode)){
                 if(!(event.getSource().getEntity() instanceof LivingEntity attacker)||!NativeHunterAccess.isValidTarget(actor,attacker)
+                        ||actor instanceof ServerPlayer player&&com.huntersandgates.integration.ParCoolTraversalBridge.isActionLocked(player)
                         ||event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)||actor.isPassenger()
                         ||actor.level().getGameTime()-state.lastTrigger<20||state.hits>=state.spec.integer("count",1))continue;
                 if(mode.equals("emergency_shortcut")&&event.getAmount()<actor.getHealth()+actor.getAbsorptionAmount()

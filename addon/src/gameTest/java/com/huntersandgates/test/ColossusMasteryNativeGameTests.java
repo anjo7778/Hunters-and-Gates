@@ -76,6 +76,10 @@ public final class ColossusMasteryNativeGameTests {
             scenario.later(1390,()->h.assertTrue(ColossusSessions.earnedLimit(f.player)==1,
                     "Fewer than sixty actual paid combat seconds cannot unlock another source"));
             scenario.later(1530,()->{
+                var branch=com.huntersandgates.progression.PowerProgression.get(f.player).orElseThrow()
+                        .families().get("sans").evidence().get("sans_cert_blaster_colossus");
+                h.assertTrue(branch!=null&&branch.outcomes()>=1&&branch.targets().size()>=3&&!branch.encounters().isEmpty(),
+                        "Actual paid native Colossus hits also reach the independent SUMMON_ASSIST branch certificate");
                 h.assertTrue(ColossusSessions.earnedLimit(f.player)==2,
                         "Real hits against separate hostiles plus sixty paid combat seconds must earn slot two: "+scenario.status());
                 double spent=scenario.maximum-HunterMana.current(f.player);

@@ -21,6 +21,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.solocraft.api.AbilityCooldowns;
@@ -89,14 +90,27 @@ public final class SansSpatialReversal {
     public static void reflectedDamage(LivingIncomingDamageEvent event) {
         if(!(event.getSource().getDirectEntity() instanceof LargeFireball projectile)
                 ||!projectile.getPersistentData().hasUUID(REFLECTED))return;
+        var owner=reflectedOwner(projectile);
+        if(owner==null||!NativeHunterAccess.isValidTarget(owner,event.getEntity())){
+            event.setAmount(0);return;
+        }
+        if(Float.isFinite(event.getAmount())&&event.getAmount()>0)event.setAmount(event.getAmount()*.5f);
+    }
+    /** Native direct impact still runs. A retired paid source cannot then create
+     * explosion knockback, terrain changes or unattributed environmental fire. */
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void reflectedExplosion(ExplosionEvent.Start event) {
+        if(event.getLevel().isClientSide)return;
+        if(event.getExplosion().getDirectSourceEntity() instanceof LargeFireball projectile
+                &&projectile.getPersistentData().hasUUID(REFLECTED)&&reflectedOwner(projectile)==null)event.setCanceled(true);
+    }
+    private static ServerPlayer reflectedOwner(LargeFireball projectile) {
         var owner=projectile.getOwner();
         if(!(owner instanceof ServerPlayer p)||!p.getUUID().equals(projectile.getPersistentData().getUUID(REFLECTED))
                 ||!projectile.getPersistentData().hasUUID(REFLECTED_SESSION)
                 ||!PowerCombat.isCurrentSession(p,projectile.getPersistentData().getUUID(REFLECTED_SESSION))
-                ||!permitted(p)||!SansPassiveRules.awakened(p)||!NativeHunterAccess.isValidTarget(p,event.getEntity())){
-            event.setAmount(0);return;
-        }
-        if(Float.isFinite(event.getAmount())&&event.getAmount()>0)event.setAmount(event.getAmount()*.5f);
+                ||p.level()!=projectile.level()||!permitted(p)||!SansPassiveRules.awakened(p))return null;
+        return p;
     }
     private static void offered(ServerPlayer p) {
         var offer=OFFERS.get(p);if(offer==null)return;

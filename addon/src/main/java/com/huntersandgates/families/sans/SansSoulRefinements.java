@@ -33,7 +33,8 @@ public final class SansSoulRefinements {
     private static boolean qualified(ServerPlayer owner){return SansPassiveRules.qualified(owner,84,PowerMastery.MASTER)
             &&SansQualification.branchCertified(owner,SansBranchMastery.Branch.SOUL);}
     public static void outcome(LivingEntity actor,LivingEntity target,PowerEngine.StepLease lease){
-        if(!(actor instanceof ServerPlayer p)||target==null||lease==null||!SOUL.contains(lease.abilityId())||!lease.valid(p)
+        // Anonymous legacy controls have no canonical Soul ability and cannot earn this refinement.
+        if(!(actor instanceof ServerPlayer p)||target==null||lease==null||lease.abilityId()==null||!SOUL.contains(lease.abilityId())||!lease.valid(p)
                 ||!qualified(p)||!target.isAlive()||!NativeHunterAccess.isValidTarget(p,target))return;
         if(NativeCastCommits.paidPlayerLease(p,lease))stack(p,target,lease);
         else NativeCastCommits.afterCommit(p,lease,receipt->{

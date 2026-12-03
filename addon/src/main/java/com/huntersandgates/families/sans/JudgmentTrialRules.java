@@ -58,6 +58,7 @@ public final class JudgmentTrialRules {
         boolean complete(){return chamber==chamberCount(trial);} Chamber chamber(){return complete()?null:rooms(trial).get(chamber);}
         int count(Kind kind){return witnesses.getOrDefault(kind,Set.of()).size();}
         int combatTicks(){return activeTicks;} int colossusSeconds(){return colossusSeconds;}
+        int rootCount(){return roots.size();} int branchCount(){return branches.size();}
         int techniqueCount(){return techniques.size();} int formHits(String form){return forms.getOrDefault(form,0);}
         boolean accept(Witness w){
             if(w==null||complete()||!owner.equals(w.owner())||!id.equals(w.attempt())||w.chamber()!=chamber()

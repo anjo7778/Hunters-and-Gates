@@ -130,18 +130,44 @@ public final class SansBlasterProfileGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=200)
     public static void profileExtendedTitanUsesItsOwnLoadedOwnerEnvelope(GameTestHelper h){
         var f=prepare(h);
-        // Only fixture preparation loads this high empty corridor and requests a real ticking destination chunk.
-        Vec3 origin=f.player.position().add(0,100,0);f.player.setPos(origin);f.player.setYRot(0);f.player.setXRot(0);
-        int x=BlockPos.containing(origin).getX()>>4,startZ=BlockPos.containing(origin).getZ()>>4;
         var added=new ArrayList<net.minecraft.world.level.ChunkPos>();
-        for(int z=startZ-1;z<=startZ+17;z++)if(h.getLevel().setChunkForced(x,z,true))added.add(new net.minecraft.world.level.ChunkPos(x,z));
-        var target=EntityType.HUSK.create(h.getLevel());target.setPos(origin.add(0,0,200));target.setNoAi(true);target.setNoGravity(true);target.setPersistenceRequired();
-        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);target.setHealth(1000);h.getLevel().addFreshEntity(target);
-        h.startSequence().thenWaitUntil(()->h.assertTrue(added.stream().allMatch(chunk->h.getLevel().areEntitiesLoaded(chunk.toLong())
-                        &&h.getLevel().isPositionEntityTicking(new BlockPos(chunk.getMinBlockX()+8,BlockPos.containing(origin).getY(),chunk.getMinBlockZ()+8))),
-                "The finite native fixture corridor is fully loaded and actually entity-ticking before any cast"))
-                .thenExecute(()->{
-            try{
+        var target=EntityType.HUSK.create(h.getLevel());
+        Runnable cleanup=new Runnable(){
+            private boolean closed;
+            @Override public void run(){
+                if(closed)return;closed=true;
+                try{for(var chunk:added)h.getLevel().setChunkForced(chunk.x,chunk.z,false);}
+                finally{close(f,target);}
+            }
+        };
+        h.testInfo.addListener(new GameTestListener(){
+            @Override public void testStructureLoaded(GameTestInfo test){}
+            @Override public void testPassed(GameTestInfo test,GameTestRunner runner){cleanup.run();}
+            @Override public void testFailed(GameTestInfo test,GameTestRunner runner){cleanup.run();}
+            @Override public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner){cleanup.run();}
+        });
+        try{
+            // Only fixture preparation loads this high empty corridor. Native entity ticking
+            // requires FULL chunks within radius2, not merely each forced centre chunk.
+            Vec3 origin=f.player.position().add(0,100,0);f.player.setPos(origin);f.player.setYRot(0);f.player.setXRot(0);
+            int x=BlockPos.containing(origin).getX()>>4,startZ=BlockPos.containing(origin).getZ()>>4;
+            var corridor=new ArrayList<net.minecraft.world.level.ChunkPos>();
+            for(int z=startZ-1;z<=startZ+17;z++){
+                var chunk=new net.minecraft.world.level.ChunkPos(x,z);corridor.add(chunk);
+                if(h.getLevel().setChunkForced(x,z,true))added.add(chunk);
+            }
+            // Complete exactly the native dependency rectangle synchronously; then let
+            // actual server ticks admit entities. Production acquisition still loads none.
+            for(int supportX=x-2;supportX<=x+2;supportX++)
+                for(int supportZ=startZ-3;supportZ<=startZ+19;supportZ++)h.getLevel().getChunk(supportX,supportZ);
+            target.setPos(origin.add(0,0,200));target.setNoAi(true);target.setNoGravity(true);target.setPersistenceRequired();
+            target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);target.setHealth(1000);h.getLevel().addFreshEntity(target);
+            h.startSequence().thenWaitUntil(()->{
+                long ready=corridor.stream().filter(chunk->h.getLevel().areEntitiesLoaded(chunk.toLong())
+                        &&h.getLevel().isPositionEntityTicking(new BlockPos(chunk.getMinBlockX()+8,BlockPos.containing(origin).getY(),chunk.getMinBlockZ()+8))).count();
+                h.assertTrue(ready==corridor.size(),"The finite native fixture corridor is fully loaded and actually entity-ticking before any cast; ready="+ready+"/"+corridor.size());
+            }).thenExecute(()->{
+                try{
                 h.assertTrue(SansBlasterProfiles.extended(f.player,true),"Owned Sans opts into the earned extended profile");
                 String id="gaster_blaster";HunterAbilityRegistry.cast(f.player,PowerAbilities.byId(id).name());var standard=single(h,f);
                 for(int i=0;i<24;i++)standard.tick();h.assertTrue(target.getHealth()==1000&&standard.beamLength()<=128.01,"Master Standard cannot borrow Titan's200-block acquisition");
@@ -152,8 +178,9 @@ public final class SansBlasterProfileGameTests {
                         "Loaded ticking observed distant target is hit only by its admitted Titan range; hp="+target.getHealth()+", length="+titan.beamLength()+", age="+titan.visualAge()+", distance="+f.player.distanceTo(target)+", observed="+SansBlasterProfiles.observed(f.player,target,256)+", player="+f.player.position()+", target="+target.position()+", removed="+titan.isRemoved());
                 h.assertTrue(h.getLevel().getChunkSource().getLoadedChunksCount()==loaded,"Actual production acquisition and ray clipping acquire no additional chunks");
                 h.succeed();
-            }finally{for(var chunk:added)h.getLevel().setChunkForced(chunk.x,chunk.z,false);close(f,target);}
-        });
+                }finally{cleanup.run();}
+            });
+        }catch(RuntimeException|Error error){cleanup.run();throw error;}
     }
 
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)

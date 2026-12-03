@@ -2006,12 +2006,43 @@ public final class RenderedClientSmoke {
             clickWidget("Power availability");
             check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Changing categories or pages mutated the settings draft");
         });
-        action("implemented power settings are editable", () -> {
+        PowerPolicy[] implementedDraft = {null};
+        String[] implementedAvailability = {null};
+        action("focus implemented Fire availability controls", () -> {
             editWidget("Find family or category").setValue("Fire");
-            check(settingsScreen().selectedFamily().equals("fire")
-                    &&widgets(mc.screen.children()).stream().filter(Button.class::isInstance)
-                    .anyMatch(button->button.active&&button.getMessage().getString().startsWith("Access:")),
-                    "Implemented Fire must expose its editable native inspector control");
+            var screen = settingsScreen();
+            check(screen.selectedFamily().equals("fire") && screen.visibleFamilyCount() == 1,
+                    "The implemented Fire fixture did not select its exact native family row");
+            implementedDraft[0] = screen.draft();
+            implementedAvailability[0] = switch (screen.draft().family("fire").availability()) {
+                case SHARED -> "Shared";
+                case UNIQUE -> "Worldwide unique";
+                case PLAYER_EXCLUSIVE -> "Player exclusive";
+                case DISABLED -> "Disabled";
+            };
+        });
+        action("implemented power settings are editable", () -> {
+            var screen = settingsScreen();
+            // Compact layouts expose the same native choice menu in the row.
+            // Desktop layouts additionally own the inspector. Let the prior
+            // action render the filtered row before routing a real mouse click.
+            String label = (screen.hasDesktopInspector() ? "Access: " : "") + implementedAvailability[0];
+            check(widgets(screen.children()).stream().filter(Button.class::isInstance)
+                            .anyMatch(button -> button.active && button.visible && button.getMessage().getString().equals(label)),
+                    "Implemented Fire must expose its editable native availability control for the current layout");
+            clickWidget(label);
+            check(mc.screen != screen && mc.screen.getTitle().getString().equals("Fire • Availability"),
+                    "The implemented Fire control did not open its native availability choices");
+            var choices = widgets(mc.screen.children()).stream().filter(Button.class::isInstance)
+                    .filter(button -> button.active && button.visible).map(button -> button.getMessage().getString()).toList();
+            check(choices.containsAll(List.of("Shared", "Worldwide unique", "Player exclusive", "Disabled")),
+                    "Implemented Fire must retain all editable native availability choices");
+            settingsEvidence.put("implemented_control", screen.hasDesktopInspector() ? "desktop_inspector" : "family_row");
+        });
+        action("implemented Fire native choices preserve the local draft", () -> {
+            clickWidget(implementedAvailability[0]);
+            check(settingsScreen().selectedFamily().equals("fire") && settingsScreen().draft().equals(implementedDraft[0]),
+                    "Selecting the current Fire availability altered the local settings draft");
             settingsEvidence.put("implemented_editable",true);
         });
         action("planned power settings remain locked", () -> {

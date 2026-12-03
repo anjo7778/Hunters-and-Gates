@@ -4,7 +4,8 @@
   "package": "com.huntersandgates.city.infrastructure.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "NativeLandmarkChunkMixin"
+    "NativeLandmarkChunkMixin",
+    "NativeShrineSiteMixin"
   ],
   "injectors": {
     "defaultRequire": 1

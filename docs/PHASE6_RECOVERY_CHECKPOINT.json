@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "status": "unqualified_work_checkpoint",
+  "parent": "779595a5a79f75ae678156d90376e2dbcc5beed4",
+  "reason": "Local execution environment was reset. Production and fixture changes are reconstructed from existing exact diagnostic blobs; original evidence is recovered byte-for-byte through hash-checked original Actions archives. No release or activation is implied.",
+  "code_sources": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopScheduler.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21f055ba72f18c28643901476d50e39ef0e8e18d",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cd55715b578025001812cf6becd6f935ffe7ba1",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopRestartGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09b6c6a72bf91bbacc6526cfdcd8793076b7c559",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SocietyWireGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ca6d33961e2bcf853e29e2e50e936796711209e",
+      "source": "default149"
+    },
+    {
+      "path": "tools/run_workshop_restart.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc474a042a2b372bd096b0c0894e69a3674989ff",
+      "source": "default149"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_preflight.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativePresentationClientProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df5cd36cc39f43f9469636ba5404c4e96f2c4583",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f95a778024cbcefec6d36f8e083bcfe0a20e6e8",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/roads/RoadFurnitureServer.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2960cda40569380a7ba5aebd71a8c6dba5513b9d",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02d48cb1ffa58d8170b60eaff80339f80128d43b",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33be2c873a69e71acb3f0742ea6096b9e16545f8",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportSignalGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7f63149d00233baf62a31a4dfb0e71b60dd592f",
+      "source": "default149"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "530b0110700832caad7d62d318904cc9a1b4a3a9",
+      "source": "client80"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7215ab0aba174d1493711fcfb05a22447dc2b96",
+      "source": "client80"
+    },
+    {
+      "path": "tests/test_client_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7b06f58eacf50d51d2838615c57b22ee5dd1899",
+      "source": "client80"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8757c73adc071dada10af3f29867954dff8cb2ea",
+      "source": "transit169"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94bf295ad531fde52bd01d6c01594d2cdeb188a6",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dca49491454d409bcc5b5dd5992ac4e38af3210",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5eda976d916bbfc866326e4f754908e27f77736",
+      "source": "48c723caf2dbaccd3af77fc995b8313d9a86e33f"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5417125541833abf18c2217062576a75a232580b",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdb719e3863f136f8d6c98200c6b21b9983a40d6",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0ad1caf3ef15ccce6bcde4b4f8336661ad0208f",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "source": "npc724"
+    },
+    {
+      "path": "tools/verify_god_acquisition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "source": "npc724"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43fc366fcda20931f3ff9782f990bb9052386ef4",
+      "source": "npc724"
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "362c7bb4d982c2d49e4e47e493c0ed4718fe7f4e",
+      "source": "npc724"
+    },
+    {
+      "path": "docs/PHASE6_NPC_UNIQUE_ACQUISITION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "197ef3e85152f42df45e608ea59add7654c9ed08",
+      "source": "48c723caf2dbaccd3af77fc995b8313d9a86e33f"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c36d07fc437ce84ebb92010dba5915f3c794603",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/main/resources/huntersgates.society.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc1db6484d56261d12986aec0a2aea3ec8618dbd",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b9ee552b3c172286b60c064f788e1eca2ceae4a",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/equipment/AegisGameTestDiscoveryFixture.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ff0010a80062adb4d9c98749164d90a5dd00ad9",
+      "source": "npc724"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeShrineSites.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f5123a961b85f82e77594d5a843741573ae7709",
+      "source": "shrine407"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/NativeShrineSiteMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "796317515b6911cd69afeedaf732c17a90ac6481",
+      "source": "shrine407"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportShrineGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2daafab0b9caa00a6a42a5783986f6cf55437c4a",
+      "source": "shrine407"
+    },
+    {
+      "path": "addon/src/main/resources/huntersgates.dungeons.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a2317da5e15c2d693b4fac28f48c5622cda42fc",
+      "source": "shrine407"
+    }
+  ],
+  "canonical_ci_source": "8c88f00d04f9e88ea9cd5d9e1e32fcb79eb96120",
+  "evidence_recovery": {
+    "source": "55d183a478081ac939d5a3020270f7fb4aec3472",
+    "run": 47153316263,
+    "original_candidate_files_preserved": 149,
+    "new_rail_originals": 3,
+    "missing_derived_json": [
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/endpoint-loads.json",
+        "mode": "100644",
+        "blob": "60217ab9fe9eb864458501451fb3e87e08a031a9",
+        "bytes": 7655,
+        "sha256": "09111397e63159dcffcf78e73f33db3e9180d539015ce78e36292ca07ac61116",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/receipt.json",
+        "mode": "100644",
+        "blob": "93302a2eb5c391dad0abfe0caeff3a35654352e5",
+        "bytes": 11458,
+        "sha256": "54f95b9ac6edda135335b9f31e0360fcf8616b1524f84b7cc644ea619438514b",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-ferry-1691583/ticket-listing-review.json",
+        "mode": "100644",
+        "blob": "a42d5f8863ae4755b53ff76b22df6a738a010a6b",
+        "bytes": 4466,
+        "sha256": "b09f5b2b08c692f5f4e711de256c92c1e33604c26bc694e8d13fb4740c93f3ca",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-integration-trial-779595/receipt.json",
+        "mode": "100644",
+        "blob": "a8d8959f93aebd5966440415cc15a91760fb5419",
+        "bytes": 4328,
+        "sha256": "06c6d26152138cd0d238e484c2310264ace826c7081c3049a7c253a9ab01af27",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-road-native-101069/receipt.json",
+        "mode": "100644",
+        "blob": "8bc838578ad2941a8f1d37187662c09acc94eadd",
+        "bytes": 3618,
+        "sha256": "ff9eec9bc5bb014998a51e23c20a40e039d863f0301a3ae478b730b10a0295aa",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-shrine-native-407ecd30/receipt.json",
+        "mode": "100644",
+        "blob": "9a288618c9dcea67c7328c80753f88f56beeb292",
+        "bytes": 3167,
+        "sha256": "6f06137c4a3513ec832418b217e58c9aff0737c4cad34d5216305288ba68bdbb",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-vault-capture-149a7e4c/receipt.json",
+        "mode": "100644",
+        "blob": "15d9e8dc0fc1088e749b022ef6ddc07c02499592",
+        "bytes": 884,
+        "sha256": "ef12e311a2df4c3169ab4c053adc852a64ec871b2c11cd0a6344b7a5c2c01bb3",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-workshop-default-149a7e4c/receipt.json",
+        "mode": "100644",
+        "blob": "9db83c498005e4c9142b0d0ea2b9f6ccb4ef5c93",
+        "bytes": 8926,
+        "sha256": "d4dcc6ab1d8daa43e5861424e24896003bcdd79c5e04b84958bebf54184b9010",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase6-workshop-restart-779595/receipt.json",
+        "mode": "100644",
+        "blob": "68d31cf75e442fcc6feaf19ad2c881f35825549a",
+        "bytes": 6493,
+        "sha256": "e7dde1bb53d958f1557cfb57b34a43a3fbb90805b6c82d12de2c0298e1a71779",
+        "status": "A"
+      }
+    ]
+  },
+  "remaining": [
+    "Latest NPC diagnostic48c723c genuinely kills the original God boss and collects its original core, but stops at bounded full-population test read; complete NPC restoration/use/resale/reload acceptance is pending.",
+    "Transport1691583 reaches actual paid train waiting but its stationary observer drifts off the platform before valid doors arrive. Actual physics cause remains unproven; original failed report/watchdog/ticket are preserved.",
+    "Final combined source still requires every native, rendered, both-provider, publication and released-pack delivery gate."
+  ]
+}

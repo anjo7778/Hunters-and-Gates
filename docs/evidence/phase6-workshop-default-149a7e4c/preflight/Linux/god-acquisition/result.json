@@ -1,0 +1,21 @@
+{
+  "test": "huntersgates:god_native_acquisition",
+  "expected": 1,
+  "passed": 1,
+  "xml_sha256": "24046daf63a234e094d91b78f82a1e4e3586311a4ce2890de03cdeb0a4e43891",
+  "source_manifest_sha256": "394fa8809fec6a739d41796ddc7baf96090f6c9bd586574eb46e5ab78db3ce9d",
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "source_files": 2549,
+  "compiled_files": 2447,
+  "workspace_bytes_verified": true,
+  "schema": 1,
+  "scope": "native_god_acquisition",
+  "status": "pass",
+  "live_discovery": true,
+  "fresh_world_run": "fb2b52bb-05a6-4be1-a734-b3de131471a6",
+  "crystal_outcome": "NONE",
+  "treasure_outcome": "huntersgates:celestial_guard_boots",
+  "evidence_sha256": "b3d44b227ca2ffcc1703ad1a0dbf413e94cb3c50c7f3f3e4c6fd8d9e7d455db4",
+  "source_commit": "149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+  "committed_source_clean": true
+}

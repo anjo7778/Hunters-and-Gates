@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.AtomicSocietySaveTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:40:01.741Z" hostname="runnervmadfh8" time="0.093">
+  <properties/>
+  <testcase name="validStrictCheckpointMatchesNativeCompressedBytesAndReader()" classname="com.huntersandgates.society.AtomicSocietySaveTest" time="0.025"/>
+  <testcase name="completeNativeNbtIsAtomicallyReplacedWithoutSidecarLedger()" classname="com.huntersandgates.society.AtomicSocietySaveTest" time="0.039"/>
+  <testcase name="failedAtomicReplacementDoesNotDeleteExistingDestination()" classname="com.huntersandgates.society.AtomicSocietySaveTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

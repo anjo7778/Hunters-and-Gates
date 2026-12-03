@@ -165,7 +165,8 @@ def assert_clean_source(root: Path, expected: str) -> str:
     return actual
 
 
-def verify_source_manifest(path: Path, run: str, source_root: Path | None = None) -> dict:
+def verify_source_manifest(path: Path, run: str, source_root: Path | None = None, *,
+                           additional_sources: tuple[str, ...] = ()) -> dict:
     raw = bounded_bytes(path, 8 * 1024 * 1024)
     manifest = json.loads(raw)
     require(type(manifest) is dict and type(manifest.get("schema")) is int and manifest["schema"] == 1
@@ -186,7 +187,7 @@ def verify_source_manifest(path: Path, run: str, source_root: Path | None = None
                         or relative.startswith("addon/build/classes/java/gameTest-" + profile + "/")),
                         "Compiled manifest mixes native runtime profiles")
             else:
-                require(relative.startswith("addon/src/") or relative in MANIFEST_SOURCES[:3],
+                require(relative.startswith("addon/src/") or relative in (*MANIFEST_SOURCES[:3], *additional_sources),
                         "Unexpected native source/resource manifest path")
             if source_root is not None:
                 current = source_root / relative
@@ -195,7 +196,7 @@ def verify_source_manifest(path: Path, run: str, source_root: Path | None = None
                 with current.open("rb") as stream:
                     actual = hashlib.file_digest(stream, "sha256").hexdigest()
                 require(actual == digest, "Native " + name + " bytes changed after compilation: " + relative)
-    require(set(MANIFEST_SOURCES).issubset(source_files), "Required production and GameTest source hashes are absent")
+    require(set(MANIFEST_SOURCES).union(additional_sources).issubset(source_files), "Required production and GameTest source hashes are absent")
     compiled_prefix = "addon/build/classes/java/gameTest-" + profile + "/com/huntersandgates/test/"
     require({"addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisDiscovery.class",
              compiled_prefix + "NativeSocietyGodAcquisitionGameTests.class",

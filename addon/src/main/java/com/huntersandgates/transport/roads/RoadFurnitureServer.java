@@ -80,23 +80,37 @@ public final class RoadFurnitureServer {
      * center clears it. Both the actual head and phase must authorize motion. */
     public static boolean shouldStop(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction) {
         CountryServer.requireThread(level.getServer());
-        return decision(level, from, target, direction, null);
+        return decision(level, from, target, direction, null, null);
+    }
+
+    /** Actual native collision boxes distinguish this vehicle's path from
+     * unrelated people on another arm of the junction. Missing boxes retain
+     * the conservative legacy decision; no actor or signal is moved. */
+    public static boolean shouldStop(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction, List<AABB> nativeBodies) {
+        CountryServer.requireThread(level.getServer());
+        return decision(level, from, target, direction, validBodies(nativeBodies, from), null);
     }
 
     /** Bounded, read-only explanation of the same signal decision. This neither
      * changes a head nor loads a chunk, moves an actor or grants a green phase. */
     public static Map<String, String> diagnostics(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction) {
         CountryServer.requireThread(level.getServer());
+        return diagnostics(level, from, target, direction, null);
+    }
+
+    public static Map<String, String> diagnostics(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction, List<AABB> nativeBodies) {
+        CountryServer.requireThread(level.getServer());
         Map<String, String> result = new java.util.LinkedHashMap<>();
         result.put("signalGameTick", Long.toString(level.getGameTime()));
         result.put("signalPhase", Long.toString(Math.floorMod(level.getGameTime(), CYCLE_TICKS)));
         result.put("signalDirection", direction.toString());
-        result.put("signalStop", Boolean.toString(decision(level, from, target, direction, result)));
+        result.put("signalStop", Boolean.toString(decision(level, from, target, direction, validBodies(nativeBodies, from), result)));
         return Map.copyOf(result);
     }
 
-    private static boolean decision(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction, Map<String, String> details) {
+    private static boolean decision(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction, List<AABB> nativeBodies, Map<String, String> details) {
         var active = ACTIVE.get(level); if (active == null) return decided(details, "unmanaged", false);
+        if (details != null) details.put("signalBodyGeometry", nativeBodies == null ? "conservative_unknown" : "original_native_hitboxes");
         boolean eastWest = Math.abs(direction.x) > Math.abs(direction.z);
         double forward = Math.signum(eastWest ? direction.x : direction.z); if (forward == 0) return decided(details, "no_heading", false);
         Direction approach = eastWest ? (forward > 0 ? Direction.WEST : Direction.EAST) : (forward > 0 ? Direction.NORTH : Direction.SOUTH);
@@ -128,7 +142,8 @@ public final class RoadFurnitureServer {
             var crossing = new AABB(signal.junction().x() - 12, signal.groundY() + .5, signal.junction().z() - 12,
                     signal.junction().x() + 13, signal.groundY() + 5, signal.junction().z() + 13);
             var pedestrians = level.getEntitiesOfClass(LivingEntity.class, crossing, pedestrian -> !pedestrian.isPassenger() && !pedestrian.isSpectator()
-                    && active.road.surface(pedestrian.getBlockX(), pedestrian.getBlockZ()).filter(c -> !c.shoulder()).isPresent());
+                    && active.road.surface(pedestrian.getBlockX(), pedestrian.getBlockZ()).filter(c -> !c.shoulder()).isPresent()
+                    && (nativeBodies == null || conflicts(signal, crossing, pedestrian.getBoundingBox(), nativeBodies, eastWest)));
             if (details != null) {
                 details.put("signalPedestrianCount", Integer.toString(pedestrians.size()));
                 details.put("signalPedestrians", pedestrians.stream().limit(8).map(pedestrian -> pedestrian.getClass().getSimpleName()
@@ -138,6 +153,40 @@ public final class RoadFurnitureServer {
             if (!pedestrians.isEmpty()) return decided(details, "pedestrian_in_crossing", true);
         }
         return decided(details, "clear", false);
+    }
+
+    private static List<AABB> validBodies(List<AABB> supplied, Vec3 from) {
+        if (supplied == null || supplied.isEmpty() || supplied.size() > 8) return null;
+        for (AABB box : supplied) {
+            if (box == null || !Double.isFinite(box.minX) || !Double.isFinite(box.minY) || !Double.isFinite(box.minZ)
+                    || !Double.isFinite(box.maxX) || !Double.isFinite(box.maxY) || !Double.isFinite(box.maxZ)
+                    || box.getXsize() <= 0 || box.getYsize() <= 0 || box.getZsize() <= 0
+                    || box.getCenter().distanceToSqr(from) > 32 * 32) return null;
+        }
+        return supplied;
+    }
+
+    private static boolean conflicts(RoadFurniturePlan.Signal signal, AABB junction, AABB person, List<AABB> nativeBodies, boolean eastWest) {
+        // Protect the entire marked crosswalk, including gaps between its
+        // stripes and the other traffic lane. These are the original native
+        // block rectangles painted by RoadFurnitureGeneration.
+        for (var head : signal.heads()) {
+            var a = RoadFurniturePlan.offset(signal.junction(), head.approach(), 9, -6);
+            var b = RoadFurniturePlan.offset(signal.junction(), head.approach(), 11, 6);
+            var crossing = new AABB(Math.min(a.x(), b.x()), junction.minY, Math.min(a.z(), b.z()),
+                    Math.max(a.x(), b.x()) + 1, junction.maxY, Math.max(a.z(), b.z()) + 1);
+            if (person.intersects(crossing)) return true;
+        }
+        // A person in this vehicle's projected native body path also holds
+        // the light, even between marked crossings. Existing native steering,
+        // swept-body clearance and collision checks remain authoritative.
+        for (AABB body : nativeBodies) {
+            var path = eastWest
+                    ? new AABB(junction.minX, junction.minY, body.minZ - .25, junction.maxX, junction.maxY, body.maxZ + .25)
+                    : new AABB(body.minX - .25, junction.minY, junction.minZ, body.maxX + .25, junction.maxY, junction.maxZ);
+            if (person.intersects(path)) return true;
+        }
+        return false;
     }
 
     private static boolean decided(Map<String, String> details, String reason, boolean stop) {

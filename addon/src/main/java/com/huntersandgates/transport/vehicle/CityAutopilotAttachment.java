@@ -8,11 +8,13 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Bounded first-party driver inputs; all movement, suspension, collision and rendering are Automobility's. */
 public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
+    private static final double MAX_TARGET_SPEED = .55;
     private Vec3 target;
     private boolean stop = true;
     private long commandUntil;
@@ -49,12 +51,25 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
                     blocked = true; blockingVehicle = other.getUUID(); stopReason = "vehicle:" + blockingVehicle; break traffic;
                 }
             }
+            // Keep human/animal protection in this same native-body sweep,
+            // including turns and road space outside a marked crossing.
+            // Retain the ordinary commanded braking horizon while slowing
+            // down; shrinking it with speed would clear/reapply the same hold
+            // and make the driver creep toward a stationary pedestrian.
+            Vec3 livingMovement = forward.scale(3 + Math.max(MAX_TARGET_SPEED, Math.max(0, vehicle.getHSpeed())) * 9);
+            var livingSweep = padded.expandTowards(livingMovement);
+            for (var person : world().getEntitiesOfClass(LivingEntity.class, livingSweep,
+                    living -> living.isAlive() && !living.isSpectator() && !living.isPassenger() && living != passenger)) {
+                if (intersectsSweep(padded, livingMovement, person.getBoundingBox())) {
+                    blocked = true; stopReason = "pedestrian:" + person.getUUID(); break traffic;
+                }
+            }
         }
         if (blocked) { input.braking = vehicle.getHSpeed() > .02; return; }
         float desired = (float)Math.toDegrees(Math.atan2(-delta.x,delta.z));
         float error = Mth.wrapDegrees(desired-vehicle.getYRot());
         input.steering = Mth.clamp(error/38f,-1,1);
-        double targetSpeed = Math.abs(error)>35 ? .20 : Math.abs(error)>15 ? .32 : .55;
+        double targetSpeed = Math.abs(error)>35 ? .20 : Math.abs(error)>15 ? .32 : MAX_TARGET_SPEED;
         input.accelerating = vehicle.getHSpeed() < targetSpeed;
         input.braking = vehicle.getHSpeed() > targetSpeed + .12;
         // Never request acceleration and braking together: native treats that as a stationary burnout.

@@ -182,7 +182,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
         });
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final MinecraftServer server;
         final ServerLevel home;
@@ -214,16 +214,16 @@ public final class NativeSocietyGodAcquisitionGameTests {
         int stage, nativeHits, attacks, realDeaths, realDrops, attackEvents, canceledAttacks, incomingEvents, canceledIncoming;
         double damage, initialBossHealth, initialBossMaxHealth, lastAttackAttribute;
         long startedTick, stageTick, soloPower, soloRequirement, lastAttack = Long.MIN_VALUE;
-        boolean closed, nativeDropJoined, ordinaryMeleeRefused;
+        boolean closed, nativeDropJoined, ordinaryMeleeRefused, entryAcknowledged;
 
         Fixture(GameTestHelper helper) {
             this.helper = helper; home = helper.getLevel(); server = home.getServer();
         }
 
         void prepare() throws Exception {
-            helper.assertTrue(Boolean.getBoolean(PROPERTY)
-                            && Path.of("").toAbsolutePath().getFileName().toString().equals("gametest-god-acquisition")
-                            && !Files.exists(EVIDENCE),
+            helper.assertTrue(Boolean.getBoolean(runProperty())
+                            && Path.of("").toAbsolutePath().getFileName().toString().equals(runDirectory())
+                            && !Files.exists(evidenceFile()),
                     "The genuine acquisition requires its explicit fresh disposable run, with no old evidence");
             runId = UUID.fromString(Files.readString(Path.of("fresh-world.marker")).strip());
             var unique = UniqueAegisLedger.get(server);
@@ -284,7 +284,22 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     "The original native gate resolves to the actual God upper-deposit pilot");
             civic.near(hunter.player, gate);
             startedTick = stageTick = home.getGameTime();
+            beforeEntry();
             observe();
+        }
+
+        String runProperty(){return PROPERTY;}
+        String runDirectory(){return "gametest-god-acquisition";}
+        Path evidenceFile(){return EVIDENCE;}
+        void beforeEntry() throws Exception {}
+        void confirmEntry(){GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"solo");}
+        boolean readyForBoss(){return true;}
+        boolean moveToEncounter(Vec3 position)throws Exception {move(position);return true;}
+        LivingEntity damageActor(){return hunter.player;}
+        UUID finder(){return hunter.player.getUUID();}
+        net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> attackType(){return DamageTypes.PLAYER_ATTACK;}
+        boolean nativeAttackFrame(StackWalker.StackFrame frame){
+            return frame.getClassName().equals(Player.class.getName())&&frame.getMethodName().equals("attack");
         }
 
         void observe() {
@@ -304,24 +319,23 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 }
             };
             incomingListener = event -> {
-                if (event.getEntity() == boss && event.getSource().getEntity() == hunter.player) {
+                if (event.getEntity() == boss && event.getSource().getEntity() == damageActor()) {
                     incomingEvents++; if (event.isCanceled()) canceledIncoming++;
                 }
             };
             damageListener = event -> {
-                if (event.getEntity() != boss || event.getSource().getEntity() != hunter.player
-                        || event.getSource().getDirectEntity() != hunter.player || !event.getSource().is(DamageTypes.PLAYER_ATTACK)
+                if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
+                        || event.getSource().getDirectEntity() != damageActor() || !event.getSource().is(attackType())
                         || event.getNewDamage() <= 0) return;
-                boolean nativeAttack = StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
-                        frame.getClassName().equals(Player.class.getName()) && frame.getMethodName().equals("attack")));
+                boolean nativeAttack = StackWalker.getInstance().walk(frames -> frames.anyMatch(this::nativeAttackFrame));
                 if (nativeAttack) {
                     nativeHits++; damage += event.getNewDamage();
-                    lastAttackAttribute = hunter.player.getAttributeValue(Attributes.ATTACK_DAMAGE);
+                    lastAttackAttribute = damageActor().getAttributeValue(Attributes.ATTACK_DAMAGE);
                 }
             };
             deathListener = event -> {
-                if (event.getEntity() != boss || event.getSource().getEntity() != hunter.player
-                        || !event.getSource().is(DamageTypes.PLAYER_ATTACK)) return;
+                if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
+                        || !event.getSource().is(attackType())) return;
                 realDeaths++; observedDeath = event;
                 helper.assertTrue(encounter.activated() && !encounter.completed() && encounter.trackedMobs().contains(boss.getUUID())
                                 && lair.bounds().contains(boss.blockPosition()) && lair.bounds().contains(marker.position())
@@ -329,8 +343,8 @@ public final class NativeSocietyGodAcquisitionGameTests {
                         "The original tracked boss dies inside its actual active lair encounter before native completion");
             };
             dropsListener = event -> {
-                if (event.getEntity() != boss || event.getSource().getEntity() != hunter.player
-                        || !event.getSource().is(DamageTypes.PLAYER_ATTACK)) return;
+                if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
+                        || !event.getSource().is(attackType())) return;
                 realDrops++; observedDrops = event; originalDrops.addAll(event.getDrops());
             };
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, damageListener);
@@ -365,18 +379,18 @@ public final class NativeSocietyGodAcquisitionGameTests {
             }
             if (stage == 1) {
                 if (now - stageTick < 5) return false;
-                GateEntryManager.handleAction(hunter.player, gate.getStringUUID(), "solo");
+                confirmEntry();
                 helper.assertTrue(hunter.player.getPersistentData().hasUUID("hs_active_gate")
                                 && hunter.player.getPersistentData().getUUID("hs_active_gate").equals(gate.getUUID())
                                 && hunter.player.getPersistentData().getInt("hs_active_gate_rank") == 9,
-                        "The actual native Solo confirmation commits this original God gate");
+                        "The actual native confirmation commits this original God gate");
                 stage = 2; stageTick = now; return false;
             }
             if (stage == 2) {
                 helper.assertTrue(now - stageTick < 1800, "Actual God generation/entry must finish: " + status());
                 if (hunter.player.serverLevel() != dungeon || !DatapackDungeonGateHandler.isGenerated(gate)
                         || !hunter.player.getPersistentData().getBoolean("hs_active_gate_entered")) return false;
-                SanctuaryRecoveryControls.acknowledgeTravel(helper, hunter.player);
+                if(!entryAcknowledged){SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player);entryAcknowledged=true;}
                 var id = UUID.fromString(hunter.player.getPersistentData().getString("slr_dungeon_instance"));
                 instance = DungeonInstanceSavedData.get(server).getInstance(id).orElseThrow();
                 helper.assertTrue(instance.dungeonId().equals(DUNGEON) && instance.dimension().equals(DESTINATION)
@@ -390,6 +404,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                                         && value.dimension().equals(DESTINATION.location().toString())).isPresent()
                                 && deposits.confirmedPlacements(id).filter(values -> values.size() == GateDepositPlan.count(9)).isPresent(),
                         "Native generation itself produces one complete genuine God ore-allocation witness");
+                if(!readyForBoss())return false;
                 var definition = DungeonDataManager.snapshot().room(LAIR).orElseThrow();
                 var rooms = instance.rooms().stream().filter(room -> room.roomId().equals(LAIR.toString())
                         && room.structureId().equals(definition.structure())).toList();
@@ -411,7 +426,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     for (int z = lair.bounds().min().getZ() >> 4; z <= lair.bounds().max().getZ() >> 4; z++) force(x, z);
                 var target = encounter.triggerBounds().map(NativeSocietyGodAcquisitionGameTests::center)
                         .orElseGet(() -> center(lair.bounds()));
-                move(Vec3.atBottomCenterOf(target));
+                if(!moveToEncounter(Vec3.atBottomCenterOf(target)))return false;
                 stage = 3; stageTick = now; return false;
             }
             if (stage == 3) {
@@ -442,68 +457,74 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 if (!boss.isAlive()) {
                     verifyDeathAndDrops(); stage = 5; stageTick = now; return false;
                 }
-                helper.assertTrue(now - stageTick < 8000 && attacks < 400,
-                        "Real native attacks must defeat the untouched finite boss: " + status());
-                helper.assertTrue(lair.bounds().contains(boss.blockPosition()) && encounter.trackedMobs().contains(boss.getUUID()),
-                        "The original boss remains inside its generated lair and native encounter");
-                if (!ordinaryMeleeRefused) {
-                    // Observe the real native protection decision. A naturally
-                    // opened Divine Altar window is allowed to expire on its
-                    // own; neither its timer nor the boss state is modified.
-                    var protection = GodDominion.refusalKey((DungeonMobEntity) boss,
-                            hunter.player.damageSources().playerAttack(hunter.player), SlrWorlds.inADungeon(boss),
-                            MonarchIdentity.complete(hunter.player), DivineAltars.isOpen(boss));
-                    if (protection != GodDominion.DivineKey.REFUSED) return false;
-                }
-                if (lastAttack != Long.MIN_VALUE && now - lastAttack < 20) return false;
-                var approach = attackPosition();
-                move(approach);
-                helper.assertTrue(hunter.player.canInteractWithEntity(boss, 0) && hunter.player.hasLineOfSight(boss)
-                                && lair.bounds().contains(hunter.player.blockPosition()),
-                        "Every actual player attack has ordinary native reach and line of sight inside the original room");
-                lastAttack = now; attacks++;
-                hunter.player.attack(boss);
-                if (!ordinaryMeleeRefused) {
-                    helper.assertTrue(hunter.player.getMainHandItem().is(Items.NETHERITE_SWORD)
-                                    && dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE) && GodDominion.isDivine(boss)
-                                    && attackEvents == 1 && canceledAttacks == 0 && incomingEvents == 0
-                                    && nativeHits == 0 && damage == 0 && boss.getHealth() == initialBossHealth
-                                    && !UniqueAegisLedger.get(server).discovered(),
-                            "The original native God dominion refuses ordinary netherite melee before incoming damage, with protection unchanged");
-                    ordinaryMeleeRefused = true;
-                    // Legitimate native prerequisite, explicitly provisioned
-                    // for this acquisition fixture. This is neither loot from
-                    // the test nor a change to the boss's divine protection.
-                    hunter.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.DIVINE_BLADE.get()));
-                    helper.assertTrue(GodDominion.wieldsDivineBlade(hunter.player.damageSources().playerAttack(hunter.player))
-                                    && dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
-                            "The exact original native Divine Blade satisfies the donor's existing combat prerequisite");
-                }
+                fight(now);
                 return false;
             }
-            if (stage == 5) {
-                for (var drop : originalDrops) if (drop.getItem().is(ArtifactContent.AEGIS_CORE.get())
-                        && dungeon.getEntity(drop.getUUID()) == drop) nativeDropJoined = true;
-                if (now - stageTick < 12) return false; // Honor the native pickup delay.
-                var coreDrop = originalDrops.stream().filter(value -> value.getItem().is(ArtifactContent.AEGIS_CORE.get()))
-                        .findFirst().orElseThrow();
-                if (!coreDrop.isRemoved()) {
-                    move(coreDrop.position());
-                    coreDrop.playerTouch(hunter.player); // Actual inventory pickup, no stack grant.
-                }
-                helper.assertTrue(nativeDropJoined && coreDrop.isRemoved()
-                                && hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get()) == 1,
-                        "The original native core ItemEntity joined the actual level and was picked up exactly once after its delay");
-                var carried = carriedCore();
-                helper.assertTrue(ItemStack.matches(carried, originalCore)
-                                && NativeAegisDiscovery.authentic(UniqueAegisLedger.get(server).discovery().orElseThrow(),
-                                        hunter.player.getUUID(), carried),
-                        "Actual pickup retains the authentic world identity, original finder and original core token");
-                reloadAndRejectReplay();
-                writeEvidence();
-                return true;
-            }
+            if (stage == 5) return afterDrops(now);
             throw new IllegalStateException("Unexpected genuine acquisition stage " + stage);
+        }
+
+        void fight(long now) throws Exception {
+            helper.assertTrue(now - stageTick < 8000 && attacks < 400,
+                    "Real native attacks must defeat the untouched finite boss: " + status());
+            helper.assertTrue(lair.bounds().contains(boss.blockPosition()) && encounter.trackedMobs().contains(boss.getUUID()),
+                    "The original boss remains inside its generated lair and native encounter");
+            if (!ordinaryMeleeRefused) {
+                // Observe the real native protection decision. A naturally
+                // opened Divine Altar window is allowed to expire on its
+                // own; neither its timer nor the boss state is modified.
+                var protection = GodDominion.refusalKey((DungeonMobEntity) boss,
+                        hunter.player.damageSources().playerAttack(hunter.player), SlrWorlds.inADungeon(boss),
+                        MonarchIdentity.complete(hunter.player), DivineAltars.isOpen(boss));
+                if (protection != GodDominion.DivineKey.REFUSED) return;
+            }
+            if (lastAttack != Long.MIN_VALUE && now - lastAttack < 20) return;
+            var approach = attackPosition();
+            move(approach);
+            helper.assertTrue(hunter.player.canInteractWithEntity(boss, 0) && hunter.player.hasLineOfSight(boss)
+                            && lair.bounds().contains(hunter.player.blockPosition()),
+                    "Every actual player attack has ordinary native reach and line of sight inside the original room");
+            lastAttack = now; attacks++;
+            hunter.player.attack(boss);
+            if (!ordinaryMeleeRefused) {
+                helper.assertTrue(hunter.player.getMainHandItem().is(Items.NETHERITE_SWORD)
+                                && dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE) && GodDominion.isDivine(boss)
+                                && attackEvents == 1 && canceledAttacks == 0 && incomingEvents == 0
+                                && nativeHits == 0 && damage == 0 && boss.getHealth() == initialBossHealth
+                                && !UniqueAegisLedger.get(server).discovered(),
+                        "The original native God dominion refuses ordinary netherite melee before incoming damage, with protection unchanged");
+                ordinaryMeleeRefused = true;
+                // Legitimate native prerequisite, explicitly provisioned
+                // for this acquisition fixture. This is neither loot from
+                // the test nor a change to the boss's divine protection.
+                hunter.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.DIVINE_BLADE.get()));
+                helper.assertTrue(GodDominion.wieldsDivineBlade(hunter.player.damageSources().playerAttack(hunter.player))
+                                && dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
+                        "The exact original native Divine Blade satisfies the donor's existing combat prerequisite");
+            }
+        }
+
+        boolean afterDrops(long now) throws Exception {
+            for (var drop : originalDrops) if (drop.getItem().is(ArtifactContent.AEGIS_CORE.get())
+                    && dungeon.getEntity(drop.getUUID()) == drop) nativeDropJoined = true;
+            if (now - stageTick < 12) return false; // Honor the native pickup delay.
+            var coreDrop = originalDrops.stream().filter(value -> value.getItem().is(ArtifactContent.AEGIS_CORE.get()))
+                    .findFirst().orElseThrow();
+            if (!coreDrop.isRemoved()) {
+                move(coreDrop.position());
+                coreDrop.playerTouch(hunter.player); // Actual inventory pickup, no stack grant.
+            }
+            helper.assertTrue(nativeDropJoined && coreDrop.isRemoved()
+                            && hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get()) == 1,
+                    "The original native core ItemEntity joined the actual level and was picked up exactly once after its delay");
+            var carried = carriedCore();
+            helper.assertTrue(ItemStack.matches(carried, originalCore)
+                            && NativeAegisDiscovery.authentic(UniqueAegisLedger.get(server).discovery().orElseThrow(),
+                                    hunter.player.getUUID(), carried),
+                    "Actual pickup retains the authentic world identity, original finder and original core token");
+            reloadAndRejectReplay();
+            writeEvidence();
+            return true;
         }
 
         void verifyDeathAndDrops() {
@@ -511,15 +532,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
                             && observedDeath != null && observedDrops != null && !observedDeath.isCanceled()
                             && !observedDrops.isCanceled() && boss.isDeadOrDying() && ordinaryMeleeRefused
                             && incomingEvents > 0 && dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
-                    "Real Player.attack damage kills the original native boss and produces exactly one real death/drop event: " + status());
+                    "Real native attributed attack damage kills the original native boss and produces exactly one real death/drop event: " + status());
             var discovery = UniqueAegisLedger.get(server).discovery().orElseThrow();
-            helper.assertTrue(discovery.finder().equals(hunter.player.getUUID()) && discovery.instance().equals(instance.id())
+            helper.assertTrue(discovery.finder().equals(finder()) && discovery.instance().equals(instance.id())
                             && discovery.encounter().equals(encounter.key()) && discovery.marker().equals(marker.id())
                             && !UniqueAegisLedger.get(server).issued(),
                     "The actual boss death discovers the one-world core with exact native provenance, without issuing a restored artifact");
             var cores = originalDrops.stream().filter(value -> value.getItem().is(ArtifactContent.AEGIS_CORE.get())).toList();
             helper.assertTrue(cores.size() == 1 && cores.getFirst().getItem().getCount() == 1
-                            && NativeAegisDiscovery.authentic(discovery, hunter.player.getUUID(), cores.getFirst().getItem()),
+                            && NativeAegisDiscovery.authentic(discovery, finder(), cores.getFirst().getItem()),
                     "The native drops pipeline contains exactly one authentic core");
             originalCore = cores.getFirst().getItem().copy();
             var crystals = ExceptionalCrystalLedger.get(server);

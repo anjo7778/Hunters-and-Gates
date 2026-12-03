@@ -3875,6 +3875,10 @@ public final class RenderedClientSmoke {
                         capture.put("public_report_count", tablet.publicReportCount());
                         capture.put("gui_width", tablet.width);
                         capture.put("gui_height", tablet.height);
+                    } else if(nativeVaultCapture){
+                        check(SanctuaryClientProbe.vaultCaptureReady(name),"Native vault capture lost its exact synchronized screen and original");
+                        capture.put("screen","huntersgates_sanctuary_vault");
+                        capture.put("gui_width",mc.screen.width);capture.put("gui_height",mc.screen.height);
                     } else if(mc.screen instanceof EquippedAbilitiesScreen){
                         check(name.startsWith("native_equipped_slots_page"),"Unexpected native equipped menu capture");
                         int page=name.endsWith("1")?1:2;

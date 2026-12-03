@@ -1,0 +1,704 @@
+package com.huntersandgates.test;
+
+import com.google.gson.GsonBuilder;
+import com.huntersandgates.equipment.ArtifactContent;
+import com.huntersandgates.equipment.NativeAegisDiscovery;
+import com.huntersandgates.equipment.UniqueAegisLedger;
+import com.huntersandgates.equipment.UniqueAegisService;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesStorage;
+import com.huntersandgates.society.commerce.CommerceService;
+import com.huntersandgates.society.commerce.CommerceState;
+import com.huntersandgates.society.commerce.NpcAegisEscrow;
+import com.huntersandgates.society.commerce.NpcArtifactUse;
+import com.mojang.logging.LogUtils;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.gate.GateEntryManager;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import fr.saruki.slrdungeons.config.SlrGameRules;
+import fr.saruki.slrdungeons.dungeon.DivineAltars;
+import fr.saruki.slrdungeons.entity.mob.DungeonMobEntity;
+import fr.saruki.slrdungeons.progress.GodDominion;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
+import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.BeforeBatch;
+import net.minecraft.gametest.framework.GameTestGenerator;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
+import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.IOUtilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.entity.Portal12Entity;
+import static com.huntersandgates.society.commerce.CommerceState.*;
+
+/**
+ * Separate fresh-world first discovery. A genuinely admitted native party
+ * creates the NPC body; actual player altar strikes open the original divine
+ * window; real NPC melee kills the untouched boss. Positive admission and
+ * rewards use only native originals. Synchronous negative controls corrupt and
+ * restore exact native records to prove they cannot manufacture authority.
+ */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyNpcAegisAcquisitionGameTests {
+    public static final String PROPERTY="huntersgates.npcAegisAcquisition";
+    public static final String TEST="huntersgates:npc_aegis_native_acquisition";
+    private static final String BATCH="huntersgates_npc_aegis_native_acquisition";
+    private static final Path EVIDENCE=Path.of("npc-aegis-acquisition-evidence.json");
+
+    @GameTestGenerator public static Collection<TestFunction> actualNpcAcquisition(){
+        return Boolean.getBoolean(PROPERTY)?List.of(new TestFunction(BATCH,TEST,"huntersgates:empty",16_000,0,true,
+            NativeSocietyNpcAegisAcquisitionGameTests::run)):List.of();
+    }
+    @BeforeBatch(batch=BATCH) public static void prepareCapital(ServerLevel level){
+        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);
+    }
+    @AfterBatch(batch=BATCH) public static void restoreCapital(ServerLevel level){
+        NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);
+    }
+    private static void run(GameTestHelper helper){
+        Fixture[] current={null};boolean[] closed={false};long started=System.nanoTime();
+        Runnable close=()->{if(!closed[0]){closed[0]=true;if(current[0]!=null)current[0].close();}};
+        helper.testInfo.addListener(new GameTestListener(){
+            public void testStructureLoaded(GameTestInfo info){}
+            public void testPassed(GameTestInfo info,GameTestRunner runner){close.run();}
+            public void testFailed(GameTestInfo info,GameTestRunner runner){close.run();}
+            public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){close.run();}
+        });
+        helper.onEachTick(()->{
+            if(closed[0])return;
+            try{
+                helper.assertTrue(System.nanoTime()-started<TimeUnit.SECONDS.toNanos(240),
+                    "Real NPC acquisition stays within its finite wall-clock bound: "+(current[0]==null?"capital":current[0].status()));
+                if(current[0]==null){
+                    if(!NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel()))return;
+                    current[0]=new Fixture(helper);current[0].prepare();
+                }else if(current[0].tick()){close.run();helper.succeed();}
+            }catch(Throwable failure){
+                try{close.run();}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
+                if(failure instanceof RuntimeException runtime)throw runtime;
+                throw new IllegalStateException("Native NPC first discovery failed",failure);
+            }
+        });
+    }
+
+    static final class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
+        final List<SocietyHunterProfile> profiles=new ArrayList<>();
+        final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        final Set<Long> originalEntryChunks=new java.util.HashSet<>();
+        Consumer<EntityJoinLevelEvent> helperObserver;
+        Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
+        Consumer<LivingIncomingDamageEvent> helperSurvivalControl;
+        final Set<String> protectedDamageTypes=new java.util.TreeSet<>();
+        SocietyHunterProfile finderProfile;
+        HunterEntity raidBody,homeBody;
+        NativeAegisDiscovery.NpcParty admittedParty;
+        Mob threat;
+        CommerceState commerce;
+        Lot frame,core,alternative;
+        UUID originalDrop;
+        long openingCycle,framePaid,npcGoldBeforeBid,usedAt,readyAt,uniqueRevision;
+        int afterPhase,altarStrikes,npcRefusals,navigationSteps,protectedIncomingHits,peakFixtureTickets,navigationTicketsReleased;
+        long lastNavigationTick=Long.MIN_VALUE;
+        double largestNavigationStep;
+        boolean copiedDropDenied,missingRosterDenied,nativeReturn,wardObserved,staleBearerDenied,tradeObserved;
+        boolean entryTicketsReleased,originalGateUnloaded,loadedGateContradictionDenied,missingWitnessDenied;
+        boolean copiedBodyDenied,discardedBodyWitnessDenied,deadRosterDenied,duplicateRosterDenied,missingParticipantDenied,staleSessionDenied;
+        boolean fundedEscrowReloaded,restoredEscrowReloaded,npcLedgerReloaded,retiredOriginalDenied;
+        HunterEntity revokedHelper;
+        long gateUnloadTick,corePickupTick;
+        ItemStack usedBearer;
+
+        Fixture(GameTestHelper helper){super(helper);}
+        @Override String runProperty(){return PROPERTY;}
+        @Override String runDirectory(){return "gametest-npc-aegis-acquisition";}
+        @Override Path evidenceFile(){return EVIDENCE;}
+        @Override LivingEntity damageActor(){return raidBody;}
+        @Override UUID finder(){return finderProfile.hunterId;}
+        @Override ResourceKey<DamageType> attackType(){return DamageTypes.MOB_ATTACK;}
+        @Override boolean nativeAttackFrame(StackWalker.StackFrame frame){
+            return frame.getClassName().equals(Mob.class.getName())&&frame.getMethodName().equals("doHurtTarget");
+        }
+        @Override void beforeEntry(){
+            commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
+            for(int i=0;i<8;i++){
+                var p=new SocietyHunterProfile(UUID.randomUUID(),null,"Native Aegis party "+i,"S","Fighter");
+                p.markIndependent();p.level=HunterProgressionRules.naturalMaxLevel(p.rank);p.potential=100;
+                HunterProgressionRules.ensureAwakeningPowerModel(p);HunterProgressionRules.recalculatePower(p);
+                p.marketGold=100_000;p.greed=20;p.aggression=0;
+                civic.data.putHunterProfile(p);profiles.add(p);
+                civic.countries.enroll(p.hunterId,false,"",hunter.player.getX(),hunter.player.getZ(),true,null,openingCycle);
+                helper.assertTrue(p.isAvailableForPublicContract(home.getGameTime())&&HunterProgressionRules.rankScore(p.rank)==6,
+                    "Each controlled helper stays within the real human S licence and native public-contract policy");
+            }
+            // Ordinary prerequisite stock only, explicitly provisioned before
+            // any encounter. Actual escrow/payment transfers these originals.
+            hunter.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ArtifactContent.AEGIS_FRAME.get()));
+            var listed=CommerceService.openAuction(hunter.player,civic.data,commerce,20,7);
+            helper.assertTrue(listed.ok()&&hunter.player.getMainHandItem().isEmpty(),"The original prerequisite frame enters the real auction");
+            frame=commerce.lot(listed.id());
+            hunter.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()));
+            helperObserver=event->{
+                if(event.getLevel()==dungeon&&event.getEntity() instanceof HunterEntity body
+                    &&StackWalker.getInstance().walk(frames->frames.anyMatch(f->f.getClassName().equals(GateEntryManager.class.getName())
+                        &&f.getMethodName().equals("spawnRaidHelpers"))))nativeHelpers.add(body);
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityJoinLevelEvent.class,helperObserver);
+            // Native identity synchronization deliberately clears a helper's
+            // Invulnerable flag. Keep the already-disclosed survival fixture
+            // at the actual incoming-damage boundary for these exact bodies;
+            // never modify damage received by the boss or recreate a helper.
+            helperSurvivalControl=event->{
+                if(event.getEntity()==homeBody||event.getEntity() instanceof HunterEntity body&&nativeHelpers.contains(body)){
+                    protectedIncomingHits++;protectedDamageTypes.add(event.getSource().getMsgId());event.setCanceled(true);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,LivingIncomingDamageEvent.class,helperSurvivalControl);
+            helperRemovalObserver=event->{
+                if(event.getEntity()==raidBody)LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
+                    StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,helperRemovalObserver);
+        }
+        @Override void confirmEntry(){
+            GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"public_team");
+            var pending=hunter.player.getPersistentData().getList("hs_gate_pending_helpers",Tag.TAG_COMPOUND);
+            helper.assertTrue(pending.size()>=8,"The actual God public-party assessment selects its required native helpers");
+            GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"confirm_public_team");
+            helper.assertTrue(hunter.player.getPersistentData().getString("hs_active_gate_party_type").equals("PUBLIC_PARTY"),
+                "The admitted native party is a real public roster, never a fabricated NPC God entrant");
+        }
+        @Override boolean readyForBoss(){
+            var rows=hunter.player.getPersistentData().getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
+            if(rows.size()<8)return false;
+            if(raidBody!=null)return true;
+            for(int i=0;i<rows.size();i++){
+                var row=rows.getCompound(i);
+                if(!row.hasUUID("id")||!row.hasUUID("profile")||!(dungeon.getEntity(row.getUUID("id")) instanceof HunterEntity body))return false;
+                helper.assertTrue(nativeHelpers.contains(body),"Only the donor's observed actual helper spawn supplies raid bodies");
+                var p=civic.data.getHunterProfile(row.getUUID("profile"));
+                if(raidBody==null&&profiles.contains(p)){raidBody=body;finderProfile=p;}
+                // The fixture moves directly to the original boss room. Keep
+                // these same native bodies loaded until their own combat move;
+                // never recreate a helper after chunk unload or native removal.
+                force(body.chunkPosition().x,body.chunkPosition().z);
+                originalEntryChunks.add(body.chunkPosition().toLong());
+                body.setInvulnerable(true); // Controlled helper survival, never boss state or damage.
+            }
+            helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking");
+            helper.assertTrue(originalEntryChunks.size()<=4,"The native radius-bounded helper entry occupies at most four pinned chunks");
+            for(var body:nativeHelpers)if(body!=raidBody)body.setNoAi(true);
+            admittedParty=NativeAegisDiscovery.npcParty(raidBody,instance.id());
+            helper.assertTrue(admittedParty!=null
+                    &&!instance.participants().contains(finderProfile.hunterId),
+                "The exact helper is authorized through the actual player participant and native roster, without adding an NPC participant");
+            revokedHelper=nativeHelpers.stream().filter(body->body!=raidBody).findFirst().orElseThrow();
+            revokedHelper.setNoAi(false);
+            helper.assertTrue(NativeAegisDiscovery.npcParty(revokedHelper,instance.id())!=null,
+                "A second actual native body begins with its own witnessed admission");
+            var originalParty=gate.getPersistentData().getUUID("hs_raid_party_id");
+            try{
+                gate.getPersistentData().putUUID("hs_raid_party_id",UUID.randomUUID());
+                loadedGateContradictionDenied=NativeAegisDiscovery.npcParty(revokedHelper,instance.id())==null;
+            }finally{gate.getPersistentData().putUUID("hs_raid_party_id",originalParty);}
+            helper.assertTrue(loadedGateContradictionDenied&&NativeAegisDiscovery.npcParty(revokedHelper,instance.id())==null
+                    &&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id())),
+                "Contradictory loaded gate authority revokes only the probed body, never falling back to its old witness");
+            revokedHelper.setNoAi(true);
+            return true;
+        }
+        @Override boolean moveToEncounter(Vec3 position)throws Exception{
+            if(!moveWithinOriginalParty(position))return false;
+            if(!entryTicketsReleased){
+                helper.assertTrue(home.getEntity(gate.getUUID())==gate
+                        &&gate.chunkPosition().getChessboardDistance(new ChunkPos(home.getSharedSpawnPos()))>16,
+                    "The original civic entry is a genuinely remote loaded gate before fixture ticket release");
+                NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(home);
+                entryTicketsReleased=true;
+            }
+            if(!gateAbsent())return false;
+            if(!originalGateUnloaded){
+                helper.assertTrue(gate.isRemoved()&&gate.getRemovalReason()==Entity.RemovalReason.UNLOADED_TO_CHUNK,
+                    "The original gate actually unloads to its native chunk save, without discard or replacement");
+                originalGateUnloaded=true;gateUnloadTick=home.getGameTime();
+                unloadedAuthorityControls();
+            }
+            return true;
+        }
+        boolean gateAbsent(){
+            var chunk=gate.chunkPosition();
+            return home.getEntity(gate.getUUID())==null&&!home.areEntitiesLoaded(chunk.toLong())
+                &&!home.getChunkSource().hasChunk(chunk.x,chunk.z)&&!home.getForcedChunks().contains(chunk.toLong());
+        }
+        void unloadedAuthorityControls(){
+            helper.assertTrue(gateAbsent()&&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id())),
+                "The original body keeps its live witnessed native admission after actual source gate and chunk unload");
+            revokedHelper.setNoAi(false);
+            missingWitnessDenied=NativeAegisDiscovery.npcParty(revokedHelper,instance.id())==null;
+            revokedHelper.setNoAi(true);
+            var active=hunter.player.getPersistentData();
+            var exactRows=active.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND).copy();
+            try{
+                var dead=exactRows.copy();
+                for(int i=0;i<dead.size();i++)if(dead.getCompound(i).getUUID("id").equals(raidBody.getUUID()))dead.getCompound(i).putBoolean("dead",true);
+                active.put("hs_active_gate_npcs",dead);
+                deadRosterDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null;
+                var duplicate=exactRows.copy();
+                for(int i=0;i<exactRows.size();i++)if(exactRows.getCompound(i).getUUID("id").equals(raidBody.getUUID()))duplicate.add(exactRows.getCompound(i).copy());
+                active.put("hs_active_gate_npcs",duplicate);
+                duplicateRosterDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null;
+            }finally{active.put("hs_active_gate_npcs",exactRows.copy());}
+            helper.assertTrue(instance.removeParticipant(hunter.player.getUUID()),"The negative control removes the actual player participant once");
+            try{missingParticipantDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null;}
+            finally{helper.assertTrue(instance.addParticipant(hunter.player.getUUID()),"The exact original participant is restored after synchronous refusal");}
+            var forged=(HunterEntity)raidBody.getType().create(dungeon);
+            helper.assertTrue(forged!=null,"The forged-body negative control has a distinct physical body");
+            forged.setPos(raidBody.position());forged.getPersistentData().merge(raidBody.getPersistentData().copy());
+            helper.assertTrue(dungeon.addFreshEntity(forged),"The copied-tag body enters the actual native entity lookup");
+            try{
+                var forgedRows=exactRows.copy();
+                for(int i=0;i<forgedRows.size();i++)if(forgedRows.getCompound(i).getUUID("id").equals(raidBody.getUUID()))
+                    forgedRows.getCompound(i).putUUID("id",forged.getUUID());
+                active.put("hs_active_gate_npcs",forgedRows);
+                copiedBodyDenied=NativeAegisDiscovery.npcParty(forged,instance.id())==null;
+            }finally{active.put("hs_active_gate_npcs",exactRows.copy());forged.discard();}
+            var otherBodies=nativeHelpers.stream().filter(body->body!=raidBody&&body!=revokedHelper).limit(2).toList();
+            helper.assertTrue(otherBodies.size()==2,"Native active-session refusals use two other original helpers");
+            staleSessionDenied=true;
+            var keys=List.of("hs_active_gate_party_id","slr_dungeon_instance");
+            for(int i=0;i<keys.size();i++){
+                var other=otherBodies.get(i);other.setNoAi(false);
+                helper.assertTrue(NativeAegisDiscovery.npcParty(other,instance.id())!=null,"Each active-session control begins with its own original witness");
+                String key=keys.get(i);Tag exact=active.get(key).copy();
+                try{active.remove(key);staleSessionDenied&=NativeAegisDiscovery.npcParty(other,instance.id())==null;}
+                finally{active.put(key,exact);}
+                staleSessionDenied&=NativeAegisDiscovery.npcParty(other,instance.id())==null;
+                other.setNoAi(true);
+            }
+            var retired=nativeHelpers.stream().filter(body->body!=raidBody&&body!=revokedHelper&&!otherBodies.contains(body))
+                .findFirst().orElseThrow();
+            retired.setNoAi(false);
+            helper.assertTrue(NativeAegisDiscovery.npcParty(retired,instance.id())!=null,
+                "The lifetime negative control begins with another real native admitted body");
+            var copiedTags=retired.getPersistentData().copy();UUID retiredId=retired.getUUID();retired.discard();
+            var replacement=(HunterEntity)retired.getType().create(dungeon);
+            helper.assertTrue(replacement!=null&&retired.getRemovalReason()==Entity.RemovalReason.DISCARDED,
+                "The actual native entity discard ends the original body's lifetime");
+            replacement.setUUID(retiredId);replacement.setPos(hunter.player.position());replacement.getPersistentData().merge(copiedTags);
+            helper.assertTrue(dungeon.addFreshEntity(replacement),"A distinct negative-control object can carry the retired UUID and copied native tags");
+            try{discardedBodyWitnessDenied=NativeAegisDiscovery.npcParty(replacement,instance.id())==null;}
+            finally{replacement.discard();}
+            helper.assertTrue(missingWitnessDenied&&deadRosterDenied&&duplicateRosterDenied&&missingParticipantDenied
+                    &&copiedBodyDenied&&discardedBodyWitnessDenied&&staleSessionDenied&&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id()))
+                    &&gateAbsent(),
+                "Unloaded gate access needs the original private body/session witness and every current native roster/participant fact; tags or stale authority cannot restore it");
+            LogUtils.getLogger().info("HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate={} body={} instance={} loaded=false forced=false removal={} negative_controls=passed",
+                gate.getUUID(),raidBody.getUUID(),instance.id(),gate.getRemovalReason());
+        }
+        boolean moveWithinOriginalParty(Vec3 position)throws Exception{
+            // Native entry transition tracking intentionally retires helpers
+            // after a large player teleport. Exercise controlled navigation in
+            // small per-tick steps, without rewriting that native tracking or
+            // selecting a replacement body after a transition.
+            helper.assertTrue(raidBody!=null&&raidBody.isAlive()&&!raidBody.isRemoved()
+                    &&dungeon.getEntity(raidBody.getUUID())==raidBody&&admittedParty.body().equals(raidBody.getUUID())
+                    &&hunter.player.getPersistentData().hasUUID("hs_active_gate_party_id")
+                    &&admittedParty.party().equals(hunter.player.getPersistentData().getUUID("hs_active_gate_party_id")),
+                "Controlled navigation retains the exact original live native helper and admitted party: "+status());
+            var delta=position.subtract(hunter.player.position());double distance=delta.length();
+            if(distance<.001)return true;
+            long now=home.getGameTime();if(lastNavigationTick==now)return false;
+            double step=Math.min(4,distance);
+            Vec3 next=hunter.player.position().add(delta.scale(step/distance));
+            var chunk=new ChunkPos(BlockPos.containing(next));releaseOldNavigationTickets(chunk.toLong());force(chunk.x,chunk.z);
+            if(!dungeon.areEntitiesLoaded(chunk.toLong())||!dungeon.isPositionEntityTicking(BlockPos.containing(next)))return false;
+            super.move(next);
+            // Keep this exact original body in the prepared footprint, so its
+            // ordinary FollowOwnerGoal never jumps into an untracked section.
+            // This is navigation only: no body recreation, AI privilege or
+            // native transition-state override is used.
+            raidBody.getNavigation().stop();raidBody.teleportTo(next.x,next.y,next.z);raidBody.setDeltaMovement(Vec3.ZERO);
+            lastNavigationTick=now;navigationSteps++;largestNavigationStep=Math.max(largestNavigationStep,step);
+            return distance<=4;
+        }
+        @Override void force(int x,int z){
+            super.force(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());
+        }
+        void releaseOldNavigationTickets(long destination){
+            var retained=new java.util.HashSet<Long>(originalEntryChunks);
+            retained.add(destination);retained.add(hunter.player.chunkPosition().toLong());retained.add(raidBody.chunkPosition().toLong());
+            if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
+                for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
+            helper.assertTrue(retained.size()<=16,"The complete original entry, boss and next-move footprints fit the unchanged sixteen-ticket bound");
+            for(long key:List.copyOf(tickets.keySet()))if(!retained.contains(key)&&!tickets.get(key)){
+                var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
+            }
+        }
+        Vec3 altarApproach(Entity altar){
+            var candidates=new ArrayList<Vec3>();
+            for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
+                    Vec3.ZERO,new Vec3(1.2,0,0),new Vec3(-1.2,0,0),new Vec3(0,0,1.2),new Vec3(0,0,-1.2),
+                    new Vec3(1.2,0,1.2),new Vec3(-1.2,0,1.2),new Vec3(1.2,0,-1.2),new Vec3(-1.2,0,-1.2))){
+                var position=altar.position().add(offset).add(0,height,0);
+                var eyes=position.add(0,hunter.player.getEyeHeight(),0);
+                if(!lair.bounds().contains(BlockPos.containing(position))||eyes.distanceToSqr(altar.getEyePosition())>9
+                        ||!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(position.subtract(hunter.player.position()))))continue;
+                var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(eyes,altar.getEyePosition(),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,hunter.player));
+                if(sight.getType()==net.minecraft.world.phys.HitResult.Type.MISS)candidates.add(position);
+            }
+            return candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(hunter.player.position())))
+                .orElseThrow(()->new IllegalStateException("No clear bounded approach to original native altar "+altar.getUUID()+" at "+altar.position()+": "+status()));
+        }
+        @Override void fight(long now)throws Exception{
+            helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
+            helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
+            var god=(DungeonMobEntity)boss;
+            if(!ordinaryMeleeRefused){
+                if(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)))return;
+                raidBody.teleportTo(boss.getX()+2.2,boss.getY(),boss.getZ());raidBody.setDeltaMovement(Vec3.ZERO);
+                helper.assertTrue(raidBody.hasLineOfSight(boss)&&raidBody.distanceToSqr(boss)<9,"The refused NPC attack has ordinary reach");
+                raidBody.doHurtTarget(boss);npcRefusals++;
+                helper.assertTrue(boss.getHealth()==initialBossHealth&&nativeHits==0
+                    &&dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
+                    "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
+                ordinaryMeleeRefused=true;return;
+            }
+            if(!DivineAltars.isOpen(god)){
+                if(now%2!=0)return;
+                for(int i=0;i<DivineAltars.altarCount(god);i++){
+                    var altar=DivineAltars.interaction(god,i);if(altar==null||altar.isRemoved())continue;
+                    if(!moveWithinOriginalParty(altarApproach(altar)))return;
+                    helper.assertTrue(hunter.player.canInteractWithEntity(altar,0)&&hunter.player.hasLineOfSight(altar),
+                        "Every native altar strike comes from a real player in reach of the original interaction body");
+                    hunter.player.attack(altar);altarStrikes++;return;
+                }
+                return;
+            }
+            if(lastAttack!=Long.MIN_VALUE&&now-lastAttack<20)return;
+            var approach=attackPosition();if(!moveWithinOriginalParty(approach.add(0,0,1)))return;
+            raidBody.teleportTo(approach.x,approach.y,approach.z);raidBody.setDeltaMovement(Vec3.ZERO);
+            helper.assertTrue(lair.bounds().contains(raidBody.blockPosition())&&raidBody.hasLineOfSight(boss)
+                    &&raidBody.distanceToSqr(boss)<9&&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id()))
+                    &&!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
+                "Real NPC melee is permitted only by the untouched native altar window and original admitted helper body");
+            lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
+        }
+        @Override boolean afterDrops(long now)throws Exception{
+            helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
+            if(afterPhase==0){
+                helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
+                var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)
+                    ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();
+                if(originalDrop==null){
+                    originalDrop=drop.getUUID();
+                    helper.assertTrue(dungeon.getEntity(originalDrop)==drop,"The witnessed original core joined the native level");
+                    nativeDropJoined=true;
+                    var copied=new ItemEntity(dungeon,drop.getX(),drop.getY(),drop.getZ(),drop.getItem().copy());
+                    copied.getPersistentData().merge(drop.getPersistentData().copy());copied.setNoPickUpDelay();
+                    helper.assertTrue(dungeon.addFreshEntity(copied),"Negative duplicate has its own physical entity identity");
+                    copiedDropDenied=NativeAegisDiscovery.npcCoreOwner(raidBody,copied)==null&&!NpcAegisEscrow.collectCore(raidBody,copied);
+                    copied.discard();
+                    var active=hunter.player.getPersistentData();var exact=active.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND).copy();
+                    active.remove("hs_active_gate_npcs");
+                    missingRosterDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null
+                        &&!NpcAegisEscrow.collectCore(raidBody,drop);
+                    active.put("hs_active_gate_npcs",exact);
+                    helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
+                        "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
+                }
+                raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
+                core=commerce.lot(originalDrop);
+                if(core==null)return false; // The production native entity tick performs collection.
+                helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))
+                    &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
+                    &&!UniqueAegisLedger.get(server).issued(),
+                    "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
+                if(corePickupTick==0)corePickupTick=home.getGameTime();
+                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,hunter.player.getBoundingBox().inflate(192),
+                    value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
+                if(portals.isEmpty())return false;
+                helper.assertTrue(portals.size()==1,"Native boss completion creates one original scoped return portal");
+                if(!moveWithinOriginalParty(portals.getFirst().position()))return false;
+                portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);
+                afterPhase=1;return false;
+            }
+            if(afterPhase==1){
+                if(hunter.player.serverLevel()!=home||hunter.player.getPersistentData().hasUUID("hs_active_gate"))return false;
+                if(hunter.player.isChangingDimension())SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player);
+                nativeReturn=true;
+                if(homeBody==null){
+                    HunterPresenceManager.materializeNearPlayer(hunter.player,finderProfile);
+                    if(finderProfile.presenceEntityId!=null&&home.getEntity(finderProfile.presenceEntityId) instanceof HunterEntity body)homeBody=body;
+                    if(homeBody==null)return false;
+                    helper.assertTrue(homeBody!=raidBody&&raidBody.isRemoved()&&HunterPresenceManager.profileFor(civic.data,homeBody)==finderProfile,
+                        "The native return retires the raid body and the donor materializes the same profile's canonical presence");
+                    retiredOriginalDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null;
+                    helper.assertTrue(retiredOriginalDenied,"The exact retired raid body loses admission rather than lending it to the returning presence");
+                    homeBody.setInvulnerable(true);npcGoldBeforeBid=finderProfile.marketGold;
+                    civic.data.nextSimulationCycle();
+                }
+                if(!Owner.hunter(finder()).equals(frame.bidder))return false;
+                framePaid=frame.bid;
+                helper.assertTrue(framePaid>=20&&finderProfile.marketGold==npcGoldBeforeBid-framePaid
+                    &&frame.owner.equals(Owner.player(hunter.player.getUUID()))&&!UniqueAegisLedger.get(server).issued(),
+                    "The production NPC decision debits its native funds for the original frame, without granting an unpaid item");
+                var fundedCore=read(core).copy();
+                var purchase=fundedCore.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag()
+                    .getCompound("huntersgates:aegis_frame_purchase");
+                helper.assertTrue(purchase.hasUUID("lot")&&purchase.getUUID("lot").equals(frame.id)
+                        &&purchase.getLong("funded")==framePaid&&purchase.getLong("cycle")<=civic.data.getSimulationCycle(),
+                    "The original NPC core records its exact funded frame lot and actual native wallet debit before save");
+                restoreNativeServices(Path.of("npc-aegis-funded-escrow.nbt"));
+                long fundedWallet=finderProfile.marketGold;NpcAegisEscrow.tick(homeBody);
+                fundedEscrowReloaded=ItemStack.matches(fundedCore,read(core))
+                    &&NativeAegisDiscovery.authentic(UniqueAegisLedger.get(server).discovery().orElseThrow(),finder(),read(core))
+                    &&frame.status==LotStatus.AUCTION&&frame.bid==framePaid&&frame.bidder.equals(Owner.hunter(finder()))
+                    &&finderProfile.marketGold==fundedWallet&&!UniqueAegisLedger.get(server).issued()
+                    &&commerce.lots().stream().filter(l->NativeAegisDiscovery.authentic(
+                        UniqueAegisLedger.get(server).discovery().orElseThrow(),finder(),read(l))).count()==1;
+                helper.assertTrue(fundedEscrowReloaded,"Ordinary native services reload keeps the sole NPC core and paid-frame provenance without a duplicate bid or debit");
+                // Also acquire an actual replacement reserve for the later
+                // existing seven-day resale preference; no replacement is minted.
+                helper.assertTrue(hunter.player.getMainHandItem().is(ArtifactContent.GUARDIAN_PENDANT.get()),
+                    "The original pre-encounter replacement prerequisite is still held by its real seller");
+                var necklace=CommerceService.openAuction(hunter.player,civic.data,commerce,10,1);
+                helper.assertTrue(necklace.ok()&&hunter.player.getMainHandItem().isEmpty(),"The replacement original enters native escrow once");
+                alternative=commerce.lot(necklace.id());
+                helper.assertTrue(CommerceService.bidHunter(server,civic.data,commerce,finder(),alternative.id,10).ok(),
+                    "The same native wallet funds the existing original alternative necklace");
+                while(civic.data.getSimulationCycle()<frame.endsCycle)civic.data.nextSimulationCycle();
+                drain();afterPhase=2;return false;
+            }
+            if(afterPhase==2){
+                if(!UniqueAegisLedger.get(server).issued())return false;
+                var claim=UniqueAegisLedger.get(server).current().orElseThrow();
+                helper.assertTrue(claim.owner().equals(finder())&&claim.revision()==0&&claim.identity().equals(UniqueAegisLedger.get(server).discovery().orElseThrow().identity())
+                    &&frame.uniqueAegis&&frame.owner.equals(Owner.hunter(finder()))&&frame.reserve==framePaid
+                    &&core.status==LotStatus.CLAIMED&&core.stack.isEmpty()&&alternative.owner.equals(Owner.hunter(finder()))
+                    &&UniqueAegisService.authorized(claim,finder(),read(frame))&&soleUnique()==1,
+                    "One original core plus the funded original frame becomes the same globally unique NPC-owned relic; the actual input cost is retained");
+                restoreNativeServices(Path.of("npc-aegis-restored-escrow.nbt"));
+                var storage=home.getDataStorage();storage.save();IOUtilities.waitUntilIOWorkerComplete();
+                Path ledgerFile=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                    .resolve("data").resolve(UniqueAegisLedger.NAME+".dat");
+                Files.copy(ledgerFile,Path.of("npc-aegis-restored-ledger.dat"));
+                int version=SharedConstants.getCurrentVersion().getDataVersion().getVersion();
+                var ledger=UniqueAegisLedger.load(storage.readTagFromDisk(UniqueAegisLedger.NAME,null,version).getCompound("data"),server.registryAccess());
+                npcLedgerReloaded=ledger.healthy()&&ledger.current().filter(claim::equals).isPresent()
+                    &&ledger.discovery().filter(UniqueAegisLedger.get(server).discovery().orElseThrow()::equals).isPresent();
+                helper.assertTrue(npcLedgerReloaded,"The production unique ledger disk load still records this original NPC as first owner before any use or player handoff");
+                storage.set(UniqueAegisLedger.NAME,ledger);NpcAegisEscrow.tick(homeBody);
+                restoredEscrowReloaded=ledger.current().filter(claim::equals).isPresent()
+                    &&frame.uniqueAegis&&frame.owner.equals(Owner.hunter(finder()))&&frame.reserve==framePaid
+                    &&core.status==LotStatus.CLAIMED&&core.stack.isEmpty()&&soleUnique()==1
+                    &&UniqueAegisService.authorized(claim,finder(),read(frame));
+                helper.assertTrue(restoredEscrowReloaded,"Native commerce and unique ledger reload preserve the consumed core tombstone, funded input price and sole NPC bearer without minting again");
+                threat=EntityType.ZOMBIE.create(home);helper.assertTrue(threat!=null,"Native hostile fixture exists");
+                threat.setPos(homeBody.getX()+2,homeBody.getY(),homeBody.getZ());threat.setNoAi(true);
+                helper.assertTrue(home.addFreshEntity(threat),"Real hostile body joins the same level");
+                homeBody.setHealth(homeBody.getMaxHealth()*.4F);homeBody.setTarget(threat);
+                helper.assertTrue(NpcArtifactUse.tick(homeBody),"The real NPC decision uses its own original first-discovered relic");
+                var used=UniqueAegisLedger.get(server).current().orElseThrow();usedBearer=read(frame).copy();
+                usedAt=home.getGameTime();readyAt=used.readyAt();uniqueRevision=used.revision();
+                wardObserved=homeBody.hasEffect(MobEffects.ABSORPTION)&&homeBody.getAbsorptionAmount()>0;
+                helper.assertTrue(wardObserved&&used.revision()==1&&readyAt==usedAt+UniqueAegisService.COOLDOWN
+                    &&frame.accessorySlot.equals("necklace")&&UniqueAegisService.authorized(used,finder(),usedBearer),
+                    "Actual NPC ward application rotates the sole bearer token and establishes the full world cooldown");
+                threat.discard();homeBody.setTarget(null);homeBody.setHealth(homeBody.getMaxHealth());
+                afterPhase=3;return false;
+            }
+            if(afterPhase==3){
+                if(home.getGameTime()-usedAt<=220||homeBody.hasEffect(MobEffects.ABSORPTION))return false;
+                helper.assertTrue(homeBody.getAbsorptionAmount()==0&&homeBody.getTarget()==null,"The original finite ward expires normally before idle resale");
+                while(civic.data.getSimulationCycle()<Math.max(frame.ownedSinceCycle,frame.endsCycle)+7)civic.data.nextSimulationCycle();
+                drain();
+                if(frame.status!=LotStatus.AUCTION)return false;
+                var listed=UniqueAegisLedger.get(server).current().orElseThrow();
+                helper.assertTrue(frame.accessorySlot.isEmpty()&&alternative.status==LotStatus.STORED
+                    &&frame.reserve==framePaid&&listed.readyAt()==readyAt&&listed.revision()==uniqueRevision+1,
+                    "The existing seven-day native decision lists the exact used relic only with an actual replacement and preserves cooldown/input price floor");
+                staleBearerDenied=!UniqueAegisService.authorized(listed,finder(),usedBearer);
+                helper.assertTrue(staleBearerDenied&&CommerceService.bid(hunter.player,civic.data,commerce,frame.id,frame.reserve).ok(),
+                    "An actual funded buyer can bid on the NPC's first-discovered original while the stale held token is rejected");
+                while(civic.data.getSimulationCycle()<frame.endsCycle)civic.data.nextSimulationCycle();
+                drain();
+                helper.assertTrue(frame.owner.equals(Owner.player(hunter.player.getUUID()))
+                    &&CommerceService.claimLot(hunter.player,civic.data,commerce,frame.id).ok(),
+                    "Normal native settlement and inventory claim transfers the same original to the player after NPC discovery, use and sale");
+                tradeObserved=true;reloadAndVerify();writeNpcEvidence();return true;
+            }
+            throw new IllegalStateException("Unexpected NPC custody phase "+afterPhase);
+        }
+        void drain(){for(int i=0;i<64;i++)CommerceService.advance(server,civic.data,commerce,civic.data.getSimulationCycle(),32);}
+        ItemStack read(Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
+        long soleUnique(){return commerce.lots().stream().filter(l->l.uniqueAegis&&l.status!=LotStatus.CLAIMED).count();}
+        void restoreNativeServices(Path file)throws Exception{
+            UUID frameId=frame.id,coreId=core.id,alternativeId=alternative==null?null:alternative.id;
+            var original=commerce.toTag();
+            var nativeRoot=civic.data.save(new CompoundTag(),server.registryAccess());
+            helper.assertTrue(nativeRoot.contains(SocietyServicesStorage.TAG_KEY,Tag.TAG_COMPOUND),
+                "The donor's real save callback writes the complete services envelope");
+            NbtIo.writeCompressed(nativeRoot,file);
+            var fromDisk=NbtIo.readCompressed(file,NbtAccounter.create(16*1024*1024));
+            var method=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);
+            method.setAccessible(true);
+            var loaded=(HunterSocietySavedData)method.invoke(null,fromDisk,server.registryAccess());
+            var loadedCarrier=(SocietyServicesCarrier)(Object)loaded;
+            var restored=loadedCarrier.hg$getServices();
+            helper.assertTrue(restored!=null&&loadedCarrier.hg$getQuarantinedServices()==null
+                    &&original.equals(restored.commerce().toTag())
+                    &&loaded.getHunterProfile(finder()).marketGold==finderProfile.marketGold,
+                "The actual donor loader validates and decodes complete native commerce and its exact NPC wallet from original compressed bytes");
+            var reencoded=new CompoundTag();SocietyServicesStorage.write(loadedCarrier,reencoded);
+            helper.assertTrue(nativeRoot.getCompound(SocietyServicesStorage.TAG_KEY).equals(reencoded.getCompound(SocietyServicesStorage.TAG_KEY)),
+                "Every services domain round-trips with the NPC escrow, preserving the full original envelope");
+            civic.carrier.hg$setServices(restored);civic.data.setDirty();
+            commerce=SocietyServices.state(server).commerce();
+            frame=commerce.lot(frameId);core=commerce.lot(coreId);alternative=alternativeId==null?null:commerce.lot(alternativeId);
+            helper.assertTrue(frame!=null&&core!=null&&(alternativeId==null||alternative!=null)
+                    &&commerce==restored.commerce()&&HunterPresenceManager.profileFor(civic.data,homeBody)==finderProfile,
+                "Production work resumes with the decoded lot objects while retaining the actual live native profile/body");
+        }
+        void reloadAndVerify()throws Exception{
+            var before=UniqueAegisLedger.get(server);var claim=before.current().orElseThrow();var discovery=before.discovery().orElseThrow();
+            var original=hunter.player.getInventory().items.stream().filter(s->s.is(ArtifactContent.ETERNAL_AEGIS.get())).findFirst().orElseThrow().copy();
+            helper.assertTrue(claim.owner().equals(hunter.player.getUUID())&&claim.identity().equals(discovery.identity())
+                &&claim.readyAt()==readyAt&&UniqueAegisService.authorized(claim,hunter.player.getUUID(),original)
+                &&!UniqueAegisService.authorized(claim,finder(),usedBearer)&&soleUnique()==0,
+                "Final owner has the only valid original; NPC-held and auction tokens are stale and the world cooldown never shortened");
+            var inventory=new CompoundTag();inventory.put("inventory",hunter.player.getInventory().save(new net.minecraft.nbt.ListTag()));
+            Path inventoryFile=Path.of("npc-aegis-acquired-inventory.nbt");NbtIo.writeCompressed(inventory,inventoryFile);
+            hunter.player.getInventory().load(NbtIo.readCompressed(inventoryFile,NbtAccounter.create(1_048_576)).getList("inventory",Tag.TAG_COMPOUND));
+            var storage=home.getDataStorage();storage.save();IOUtilities.waitUntilIOWorkerComplete();
+            int version=SharedConstants.getCurrentVersion().getDataVersion().getVersion();
+            var loaded=UniqueAegisLedger.load(storage.readTagFromDisk(UniqueAegisLedger.NAME,null,version).getCompound("data"),server.registryAccess());
+            helper.assertTrue(loaded.healthy()&&loaded.current().filter(claim::equals).isPresent()
+                &&loaded.discovery().filter(discovery::equals).isPresent(),"Production disk reload retains the exact NPC discovery and final bearer/cooldown");
+            storage.set(UniqueAegisLedger.NAME,loaded);
+            int count=observedDrops.getDrops().size();
+            NativeAegisDiscovery.beforeDeath(observedDeath);NativeAegisDiscovery.drops(observedDrops);NativeAegisDiscovery.drops(observedDrops);
+            NpcAegisEscrow.tick(homeBody);
+            helper.assertTrue(realDeaths==1&&realDrops==1&&observedDrops.getDrops().size()==count
+                &&loaded.current().filter(claim::equals).isPresent()&&loaded.discovery().filter(discovery::equals).isPresent()
+                &&hunter.player.getInventory().countItem(ArtifactContent.ETERNAL_AEGIS.get())==1
+                &&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0&&core.stack.isEmpty()
+                &&UniqueAegisService.authorized(claim,hunter.player.getUUID(),hunter.player.getInventory().items.stream()
+                    .filter(s->s.is(ArtifactContent.ETERNAL_AEGIS.get())).findFirst().orElseThrow()),
+                "Original-event redelivery after native disk reload cannot rediscover, restore, copy or reclaim the transferred lineage");
+        }
+        void writeNpcEvidence()throws Exception{
+            var claim=UniqueAegisLedger.get(server).current().orElseThrow();var discovery=UniqueAegisLedger.get(server).discovery().orElseThrow();
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("test",TEST);row.put("scope","native_npc_first_aegis_acquisition");row.put("status","pass");
+            row.put("fresh_world_run",runId.toString());row.put("world_directory",runDirectory());
+            row.put("native_public_party_admission",true);row.put("native_helper_spawn_observed",nativeHelpers.contains(raidBody));
+            row.put("native_player_participant",hunter.player.getStringUUID());row.put("npc_profile",finder().toString());row.put("npc_raid_body",raidBody.getStringUUID());
+            row.put("npc_rank",finderProfile.rank);row.put("npc_power",finderProfile.power);row.put("npc_system_or_god_access_granted",false);
+            row.put("controlled_entrant_and_helpers",true);row.put("nonwinning_helpers_ai_paused",true);
+            row.put("helper_survival_control","exact_native_body_incoming_damage_cancellation");
+            row.put("helper_survival_interventions",protectedIncomingHits);row.put("helper_survival_damage_types",List.copyOf(protectedDamageTypes));
+            row.put("fixture_loaded_chunks",tickets.size());
+            row.put("peak_fixture_loaded_chunks",peakFixtureTickets);row.put("original_helper_entry_chunks",originalEntryChunks.size());
+            row.put("navigation_tickets_released",navigationTicketsReleased);
+            row.put("original_helper_preserved_during_navigation",admittedParty.body().equals(raidBody.getUUID()));
+            row.put("controlled_navigation_steps",navigationSteps);row.put("maximum_player_navigation_step",largestNavigationStep);
+            row.put("native_spawn_admission_witness",admittedParty!=null);row.put("original_source_gate",gate.getStringUUID());
+            row.put("original_gate_chunk_unloaded",originalGateUnloaded);row.put("gate_unloaded_through_original_pickup",corePickupTick>gateUnloadTick);
+            row.put("gate_unload_elapsed_ticks",gateUnloadTick-startedTick);row.put("core_pickup_elapsed_ticks",corePickupTick-startedTick);
+            row.put("loaded_gate_contradiction_denied",loadedGateContradictionDenied);row.put("missing_private_body_witness_denied",missingWitnessDenied);
+            row.put("copied_native_body_tags_denied",copiedBodyDenied);row.put("discarded_body_uuid_replacement_denied",discardedBodyWitnessDenied);
+            row.put("dead_native_body_row_denied",deadRosterDenied);row.put("duplicate_native_body_row_denied",duplicateRosterDenied);
+            row.put("missing_native_player_participant_denied",missingParticipantDenied);row.put("stale_native_session_witness_denied",staleSessionDenied);
+            row.put("retired_original_body_denied",retiredOriginalDenied);
+            row.put("boss_health_unmodified",true);row.put("boss_ai_unmodified",true);row.put("boss_initial_health",initialBossHealth);
+            row.put("native_god_protection_unchanged",dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE));
+            row.put("native_npc_refusals",npcRefusals);row.put("actual_player_altar_strikes",altarStrikes);row.put("native_npc_attacks",attacks);
+            row.put("native_npc_damage_hits",nativeHits);row.put("native_npc_damage",damage);row.put("actual_death_events",realDeaths);row.put("actual_drop_events",realDrops);
+            row.put("instance",instance.id().toString());row.put("boss",boss.getStringUUID());row.put("encounter",encounter.key());row.put("marker",marker.id());
+            row.put("original_core_drop",originalDrop.toString());row.put("core_collected_before_player",true);row.put("copied_drop_denied",copiedDropDenied);
+            row.put("missing_native_body_membership_denied",missingRosterDenied);row.put("native_return",nativeReturn);row.put("native_returning_presence",homeBody.getStringUUID());
+            row.put("prerequisite_stock_preprovisioned",true);row.put("actual_funded_frame_price",framePaid);row.put("original_frame_lot",frame.id.toString());
+            row.put("original_core_and_frame_consumed",true);row.put("npc_first_owner",true);row.put("actual_npc_ward",wardObserved);
+            row.put("actual_replacement_original",alternative.id.toString());row.put("native_seven_day_resale",tradeObserved);
+            row.put("controlled_native_simulation_cycles",true);row.put("seven_elapsed_gameplay_days",false);
+            row.put("native_resale_cycle_threshold",7);row.put("native_cycle_before",openingCycle);
+            row.put("native_cycle_after",civic.data.getSimulationCycle());
+            row.put("cycle_control","HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance");
+            row.put("stale_bearer_denied",staleBearerDenied);row.put("cooldown_preserved",claim.readyAt()==readyAt);row.put("final_owner",claim.owner().toString());
+            row.put("unique_identity",claim.identity().toString());row.put("discovery_finder",discovery.finder().toString());row.put("final_revision",claim.revision());
+            row.put("production_ledger_reloaded_from_disk",true);row.put("inventory_reloaded_from_disk",true);row.put("original_event_replay_denied",true);
+            row.put("funded_npc_escrow_reloaded",fundedEscrowReloaded);row.put("restored_npc_escrow_reloaded",restoredEscrowReloaded);
+            row.put("npc_ledger_reloaded_before_use",npcLedgerReloaded);
+            row.put("sole_final_original",true);row.put("native_elapsed_ticks",home.getGameTime()-startedTick);
+            row.put("inventory_sha256",sha256(Path.of("npc-aegis-acquired-inventory.nbt")));
+            row.put("funded_escrow_sha256",sha256(Path.of("npc-aegis-funded-escrow.nbt")));
+            row.put("restored_escrow_sha256",sha256(Path.of("npc-aegis-restored-escrow.nbt")));
+            row.put("npc_ledger_checkpoint_sha256",sha256(Path.of("npc-aegis-restored-ledger.dat")));
+            row.put("unique_ledger_sha256",sha256(server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                .resolve("data").resolve(UniqueAegisLedger.NAME+".dat")));
+            Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n");
+            LogUtils.getLogger().info("HG_NPC_AEGIS_ACQUISITION_PASS {}",row);
+        }
+        @Override String status(){return super.status()+" npcPhase="+afterPhase+" altarStrikes="+altarStrikes+" helpers="+nativeHelpers.size()
+            +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
+            +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
+        @Override public void close(){
+            if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
+            if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
+            if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);
+            if(threat!=null&&!threat.isRemoved())threat.discard();
+            for(var p:profiles){HunterPresenceManager.clearProfile(server,p);civic.data.allHunterProfiles().remove(p);}
+            super.close();
+        }
+        private static String sha256(Path file)throws Exception{
+            return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+        }
+    }
+    private NativeSocietyNpcAegisAcquisitionGameTests(){}
+}

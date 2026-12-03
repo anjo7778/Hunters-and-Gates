@@ -55,7 +55,7 @@ final class WorkshopCollection {
                 ||within(pos,closed.pylon().above(),radius))return true;
         return false;
     }
-    private static boolean matches(WorkshopTransfers.Transfer transfer,Capture capture){
+    static boolean matches(WorkshopTransfers.Transfer transfer,Capture capture){
         return transfer!=null&&capture!=null&&capture.job().equals(transfer.job())
             &&capture.collectedAt()>=transfer.started()&&capture.collectedAt()-transfer.started()>=transfer.duration()-1L
             &&capture.output().equals(transfer.expectedOutput())&&capture.pattern().equals(transfer.pattern());

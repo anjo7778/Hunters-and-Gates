@@ -24,7 +24,8 @@ public final class IncidentOperationsScreen extends Screen {
     private long revision,requestId=-1,requestedAt,lastReceived,lastPoll,confirmStarted;
     private boolean dispatching,confirming,details,ready,stale,selecting,confirmRecall;
     private java.util.UUID selectedHunter;
-    private int focus,page,x,y,w,h;
+    private int focus,page,pickerPage,x,y,w,h;
+    private IncidentPickerLayout pickerLayout;
     private String message="Waiting for the first server observation.";
     private IncidentCommandFeedback feedback=IncidentCommandFeedback.none();
     private ReadingLayout reading;
@@ -51,11 +52,11 @@ public final class IncidentOperationsScreen extends Screen {
     private int candidateIndex(){return selectedCandidate()==null?-1:view.candidates().indexOf(selectedCandidate());}
     private boolean canSubmit(){return dispatchAvailable()&&(!selecting||selectedCandidate()!=null);}
     private void chooseCandidate(int index){
-        if(view==null||pending()||confirming||index<0||index>=view.candidates().size())return;
+        if(!dispatchAvailable()||pending()||confirming||index<0||index>=view.candidates().size())return;
         selectedHunter=view.candidates().get(index).id();rebuildWidgets();
     }
     private void pickHunter(){
-        selecting=true;details=false;confirming=false;selectedHunter=null;
+        selecting=true;details=false;confirming=false;selectedHunter=null;pickerPage=0;
         if(view!=null&&!view.candidates().isEmpty())selectedHunter=view.candidates().getFirst().id();
         rebuildWidgets();
     }
@@ -71,6 +72,11 @@ public final class IncidentOperationsScreen extends Screen {
     public int pickerCandidateCount(){return selecting&&view!=null?view.candidates().size():0;}
     public boolean pickerHasSelection(){return selecting&&selectedCandidate()!=null;}
     public boolean pickerCanRequest(){return selecting&&!pending()&&canSubmit();}
+    public int pickerFirstIndex(){return selecting&&pickerLayout!=null?pickerLayout.first:0;}
+    public int pickerVisibleRows(){return selecting&&pickerLayout!=null?pickerLayout.end-pickerLayout.first:0;}
+    public int pickerSelectedIndex(){return selecting?candidateIndex():-1;}
+    public int pickerPageIndex(){return selecting&&pickerLayout!=null?pickerLayout.page:0;}
+    public int pickerPageCount(){return selecting&&pickerLayout!=null?pickerLayout.pages:0;}
     public boolean pending(){return requestId>=0;}
     public boolean confirmingDispatch(){return confirming;}
     public boolean dispatchAvailable(){return fresh()&&view.mayRequest();}
@@ -140,6 +146,7 @@ public final class IncidentOperationsScreen extends Screen {
     private void reviewDispatch(){
         if(pending()||!canSubmit())return;
         if(confirming&&!confirmRecall){request("incident_dispatch");return;}
+        if(selecting&&pickerLayout!=null&&candidateIndex()>=0)pickerPage=pickerLayout.pageFor(candidateIndex());
         confirmRecall=false;confirming=true;confirmStarted=System.nanoTime();rebuildWidgets();
     }
     private void reviewRecall(){
@@ -150,16 +157,28 @@ public final class IncidentOperationsScreen extends Screen {
     @Override protected void init(){
         font=CivicTypography.body();
         w=Math.min(720,Math.max(0,width-16));h=Math.max(0,height-16);x=(width-w)/2;y=(height-h)/2;
-        ready=w>=200&&h>=190;reading=null;
+        ready=w>=200&&h>=190;reading=null;pickerLayout=null;
         if(!ready){
             if(w>=32&&h>=28)button("Back","Back",x+8,y+h-26,w-16,this::onClose,true,false);
             return;
         }
         int third=(w-24)/3,half=(w-24)/2;
         if(selecting){
-            int index=candidateIndex();
-            button("Previous Hunter","Prev",x+8,y+36,third,()->chooseCandidate(index-1),!pending()&&!confirming&&index>0,false);
-            button("Next Hunter","Next",x+12+third,y+36,third,()->chooseCandidate(index+1),!pending()&&!confirming&&view!=null&&index+1<view.candidates().size(),false);
+            pickerLayout=new IncidentPickerLayout(h,view==null?0:view.candidates().size(),pickerPage);
+            pickerPage=pickerLayout.page;
+            button("Previous page","Prev",x+8,y+36,third,()->{pickerPage--;rebuildWidgets();},
+                    !pending()&&!confirming&&pickerPage>0,false);
+            button("Next page","Next",x+12+third,y+36,third,()->{pickerPage++;rebuildWidgets();},
+                    !pending()&&!confirming&&pickerPage+1<pickerLayout.pages,false);
+            if(view!=null)for(int i=pickerLayout.first;i<pickerLayout.end;i++){
+                final int index=i;
+                var candidate=view.candidates().get(index);
+                String label="#"+(index+1)+"  ["+candidate.rank()+"] "+candidate.name();
+                String shortLabel=CivicTheme.clip(font,label,w-28);
+                var row=button(label,shortLabel,x+8,y+pickerLayout.y(index),w-16,()->chooseCandidate(index),
+                        !pending()&&!confirming&&dispatchAvailable(),candidate.id().equals(selectedHunter));
+                row.setTooltip(Tooltip.create(Component.literal(label)));
+            }
         }else{
             button("Previous area","Prev area",x+8,y+36,third,()->focus(focus-1),!pending()&&!confirming&&view!=null&&focus>0,false);
             button("Next area","Next area",x+12+third,y+36,third,()->focus(focus+1),!pending()&&!confirming&&view!=null&&focus+1<view.focusCount(),false);
@@ -178,7 +197,9 @@ public final class IncidentOperationsScreen extends Screen {
                 String label=confirming?"Confirm request":selecting?"Request selected Hunter":"Request reinforcement";
                 var dispatch=button(label,confirming?"Confirm":selecting?"Request Hunter":"Reinforce",x+8,y+h-47,half,this::reviewDispatch,
                         !pending()&&canSubmit(),confirming);
-                dispatch.setTooltip(Tooltip.create(Component.literal("Request eligible additional native Hunters. No Hunter is created, no border policy is bypassed, and no assignment is guaranteed.")));
+                dispatch.setTooltip(Tooltip.create(Component.literal(selecting?
+                        "Request this exact Hunter. Native eligibility is rechecked; no other Hunter will substitute.":
+                        "Request eligible additional native Hunters. No Hunter is created, no border policy is bypassed, and no assignment is guaranteed.")));
             }
             if(confirming)button("Cancel request","Cancel",x+16+half,y+h-47,half,()->{confirming=false;confirmRecall=false;rebuildWidgets();},true,false);
             else if(!selecting){
@@ -273,12 +294,13 @@ public final class IncidentOperationsScreen extends Screen {
         if(!ready){CivicTheme.line(g,font,"Increase window size or lower GUI scale.",x+8,y+48,w-16,CivicTheme.MUTED);return;}
         if(selecting){
             var candidate=selectedCandidate();int n=view==null?0:view.candidates().size();
-            String title=candidate==null?"No current selection":candidate.name()+" · Rank "+candidate.rank();
-            CivicTheme.line(g,font,"Eligible reinforcement candidates · "+n,x+10,y+61,w-20,CivicTheme.BLUE);
-            CivicTheme.heading(g,font,title,x+10,y+80,w-20,1f,CivicTheme.TEXT);
-            String note=!fresh()?"Last observation is stale. Refresh to confirm current eligibility. No command can be submitted.":candidate==null?"No current eligible selection. Refresh or use Next Hunter to choose from the available roster.":
-                    "Candidate "+(candidateIndex()+1)+" of "+n+". Requests are rechecked by the native response. No other Hunter will substitute for this selection.";
-            CivicTheme.wrap(g,font,note,x+10,y+100,w-20,Math.max(1,(h-155)/11),CivicTheme.MUTED);
+            String roster=(fresh()?"":"STALE · ")+"Eligible: "+n+" · Page "+(pickerLayout.page+1)+"/"+pickerLayout.pages;
+            CivicTheme.line(g,font,roster,x+10,y+57,w-20,fresh()?CivicTheme.BLUE:CivicTheme.MUTED);
+            String selection=candidate==null?(selectedHunter==null?"Select an eligible Hunter":"Selection no longer eligible — choose a Hunter"):
+                    "Selected #"+(candidateIndex()+1)+": ["+candidate.rank()+"] "+candidate.name();
+            CivicTheme.line(g,font,selection,x+10,y+69,w-20,candidate!=null&&fresh()?CivicTheme.TEXT:CivicTheme.MUTED);
+            if(n==0)CivicTheme.wrap(g,font,fresh()?"No eligible candidates are currently reported.":"Refresh to get a current candidate list.",
+                    x+10,y+IncidentPickerLayout.TOP,w-20,Math.max(1,(h-IncidentPickerLayout.FOOTER_RESERVE-IncidentPickerLayout.TOP)/(font.lineHeight+1)),CivicTheme.MUTED);
         }else if(details){
             for(int i=reading.first;i<reading.end;i++)g.drawString(font,text.get(i),x+10,y+reading.y(i),CivicTheme.TEXT,false);
         }else if(view==null){

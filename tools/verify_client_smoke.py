@@ -226,6 +226,10 @@ def verify_incident_operations(response, screenshots, checks):
                 or type(on_map) is not int or not 0 <= on_map <= tracked
                 or type(tick) is not int or tick < 0):
             raise ValueError("Missing actual emergency operations framebuffer evidence: " + name)
+        expected_feedback = ("NONE" if name in {"society_command_live_terrain",
+            "society_command_hunter_picker", "society_command_dispatch_review"} else "ACCEPTED")
+        if frame.get("command_feedback") != expected_feedback:
+            raise ValueError("Emergency command acknowledgement evidence is missing or contradictory: " + name)
         picker = name == "society_command_hunter_picker"
         count = frame.get("picker_candidates")
         selected, available = frame.get("picker_selected"), frame.get("picker_request_available")

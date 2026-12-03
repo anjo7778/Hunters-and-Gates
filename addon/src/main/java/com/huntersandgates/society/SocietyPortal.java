@@ -132,6 +132,19 @@ public final class SocietyPortal {
             case "order_cancel": return outcome(CommerceService.cancelOrder(viewer, data, state.commerce(), uuid(target)));
             case "contract_cancel": return outcome(CommerceService.cancelContract(viewer, data, state.commerce(), uuid(target)));
             case "branch_open": return outcome(GuildOrganizationService.openBranch(viewer, data, state.commerce(), uuid(target), chosenCountry(viewer, value)));
+            case "branch_open_region": {
+                if(request.page()!=Page.OVERVIEW||!value.isEmpty())return new Outcome(false,"Use the exact regional office review.");
+                String[] parts=target.split("/",-1);
+                if(parts.length!=2)throw new IllegalArgumentException("Select a native guild and region.");
+                return outcome(GuildOrganizationService.openBranch(viewer,data,state.commerce(),uuid(parts[0]),country(viewer,parts[1])));
+            }
+            case "guild_grade_member", "guild_grade_officer", "guild_grade_vice_master": {
+                if(request.page()!=Page.OVERVIEW)return new Outcome(false,"Use native guild administration.");
+                String[] parts=target.split("/",-1);
+                if(parts.length!=2)throw new IllegalArgumentException("Select an exact native guild member.");
+                var grade=com.nexshey.huntersociety.data.GuildMemberGrade.valueOf(verb.substring("guild_grade_".length()).toUpperCase(Locale.ROOT));
+                return outcome(GuildOrganizationService.assignMemberGrade(viewer,data,state.civic(),uuid(parts[0]),uuid(parts[1]),value,grade));
+            }
             case "guild_sponsor": return outcome(CommerceService.requestGuildSponsorship(viewer, data, state.commerce(), uuid(target)));
             case "standings_country": {
                 STANDINGS.put(viewer, chosenCountry(viewer, value));

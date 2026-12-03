@@ -11,6 +11,8 @@ final class IndustrialMaterialPolicyTest {
         assertEquals(0,IndustrialMaterialWork.batches(64,4,5,64));
         assertEquals(0,IndustrialMaterialWork.batches(65,1,1,64));
         assertEquals(0,IndustrialMaterialWork.batches(4,0,1,64));
+        assertEquals(21,IndustrialMaterialWork.batches(21,1,3,64));
+        assertEquals(0,IndustrialMaterialWork.batches(22,1,3,64));
     }
     @Test void nativeWalletKeepsReserve(){
         assertEquals(0,IndustrialMaterialWork.budget(100));

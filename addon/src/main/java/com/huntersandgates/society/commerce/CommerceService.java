@@ -538,8 +538,9 @@ public final class CommerceService {
     public static Result purchasePrivateLot(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              UUID buyer,UUID seller,UUID lotId,long amount) {
         thread(server);Lot lot=state.lots.get(lotId);
-        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||lot.dutyArmament||!lot.pressShop.isEmpty()||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
-            return fail("This private lot is not available from that seller.");
+        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||lot.dutyArmament||lot.dungeonMaterialSource!=null
+                ||!lot.pressShop.isEmpty()||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
+            return fail("This private lot is not available from that seller. Source-bound materials use their existing industrial auction.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
         if(amount<Math.max(1,nativeValue(item,data)/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
             return fail("The private sale does not meet its reserve or payment capacity.");

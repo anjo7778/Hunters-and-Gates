@@ -37,9 +37,13 @@ public final class IndustrialMaterialWork {
     public static ItemStack plan(MinecraftServer server,ItemStack raw){
         if(server==null||!server.isSameThread()||raw==null||raw.isEmpty()
                 ||!ItemStack.matches(raw,new ItemStack(raw.getItem(),raw.getCount())))return ItemStack.EMPTY;
-        String recipeId;Item expected;int side;
+        String recipeId;Item expected;int side;int expectedCount=1;
         if(raw.is(Items.STRING)){recipeId="white_wool";expected=Items.WHITE_WOOL;side=2;}
         else if(raw.is(Items.SLIME_BALL)){recipeId="slime_block";expected=Items.SLIME_BLOCK;side=3;}
+        else if(raw.is(Items.BONE)){recipeId="bone_meal";expected=Items.BONE_MEAL;side=1;expectedCount=3;}
+        else if(raw.is(Items.RABBIT_HIDE)){recipeId="leather";expected=Items.LEATHER;side=2;}
+        else if(raw.is(Items.PRISMARINE_SHARD)){recipeId="prismarine";expected=Items.PRISMARINE;side=2;}
+        else if(raw.is(Items.MAGMA_CREAM)){recipeId="magma_block";expected=Items.MAGMA_BLOCK;side=2;}
         else return ItemStack.EMPTY;
         int size=side*side;
         var holder=server.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("minecraft",recipeId));
@@ -49,7 +53,7 @@ public final class IndustrialMaterialWork {
         CraftingInput input=CraftingInput.of(side,side,grid);
         if(!recipe.matches(input,server.overworld()))return ItemStack.EMPTY;
         ItemStack result=recipe.assemble(input,server.registryAccess());
-        if(result.isEmpty()||!ItemStack.matches(result,new ItemStack(expected))
+        if(result.isEmpty()||!ItemStack.matches(result,new ItemStack(expected,expectedCount))
                 ||recipe.getRemainingItems(input).stream().anyMatch(item->!item.isEmpty()))return ItemStack.EMPTY;
         int count=batches(raw.getCount(),size,result.getCount(),result.getMaxStackSize());
         return count==0?ItemStack.EMPTY:result.copyWithCount(count*result.getCount());

@@ -22,6 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -45,6 +46,8 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
  * MasteryEvidence, encounter identity, clock or quest state is seeded, and no
  * ability cooldown is cleared. Initial setup suppresses background mana refresh
  * so every later mana increase must come from a consumed original native item.
+ * An empty initial main hand receives one neutral stone as fixture equipment;
+ * native inventory deliveries continue and ordinary cleanup must return that hand.
  * This is not a natural-world journey through Awakening or either higher Hall.
  * Native SavedData round trips below establish serialization, not a server restart.
  */
@@ -61,6 +64,7 @@ public final class SansGodQuestGameTests {
     }
 
     private static final class Journey implements AutoCloseable {
+        private record HandSnapshot(int slot,String stack){}
         final GameTestHelper h;
         final TestHunters f;
         final Arena arena;
@@ -76,6 +80,7 @@ public final class SansGodQuestGameTests {
         long preparationTick=Long.MIN_VALUE;
         int stablePreparationTicks;
         Vec3 preparationPosition;
+        HandSnapshot originalHand;
         String lastInitialWeaponSnapshot="none";
         String phase="preparation";
 
@@ -109,6 +114,10 @@ public final class SansGodQuestGameTests {
                 maximum=HunterMana.maximum(f.player);f.state().Mana=maximum;f.state().MP=maximum;
                 f.player.setHealth(f.player.getMaxHealth());
                 net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
+                // Initial neutral equipment keeps ordinary native inventory
+                // deliveries in free slots instead of changing the empty hand
+                // captured by Osteoforge. Preserve any already delivered item.
+                if(f.player.getMainHandItem().isEmpty())f.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.STONE));
                 f.player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(SololevelingModItems.LARGE_MANA_POTION.get(),4));
                 h.onEachTick(()->{if(!closed)guard(()->{
                     f.player.doTick();f.acknowledgeNativeTeleports();
@@ -116,9 +125,12 @@ public final class SansGodQuestGameTests {
                 });});
                 later(TIMEOUT-5,()->h.fail("God quest native journey exceeded its bounded fixture budget: "+diagnostics()));
                 waitFor("settled native combat arena",()->stablePreparationTicks>=2&&nativePreparationReady(),100,()->{
+                    originalHand=handSnapshot();
                     paidCast(OsteoforgeSkillRules.ID);
                     weapon=OsteoforgeManifestation.current(f.player).orElseThrow();
                     waitFor("paid native weapon handoff",this::initialWeaponReady,80,()->{
+                        LOGGER.info("SANS_GOD_QUEST_NATIVE paid handoff at tick {}, original hand {}, inventory {}",
+                                clock(),originalHand,inventorySnapshot());
                         String started=SansGodQualification.start(f.player);
                         h.assertTrue(quest().started()&&quest().evidence().isEmpty(),"Real God quest starts with no historical certificate credit: "+started);
                         assertUnclaimed("A just-started quest");
@@ -280,6 +292,12 @@ public final class SansGodQuestGameTests {
             h.assertTrue(receipts.size()==16&&receipts.stream().map(NativeCastCommits.Receipt::eventId).distinct().count()==16,
                     "One manifestation and fifteen actual family casts retain distinct original native payments");
             h.assertTrue(potionCount()==4-potions,"Native mana replenishment consumes its actual finite supplied inventory");
+            phase="native equipment cleanup";
+            PowerCombat.clear(f.player);
+            h.assertTrue(weapon.isRemoved()&&OsteoforgeManifestation.current(f.player).isEmpty()
+                            &&!f.player.hasData(OsteoforgeEquipmentEscrow.STATE)&&handSnapshot().equals(originalHand),
+                    "Ordinary production cleanup restores the exact pre-cast hand and selected slot before fixture recovery: expected "
+                            +originalHand+", actual "+handSnapshot());
             close();h.succeed();
         }
 
@@ -341,9 +359,18 @@ public final class SansGodQuestGameTests {
         int outcomes(String name){return quest().evidence().getOrDefault(PREFIX+name,ChallengeProgress.EMPTY).outcomes();}
         long clock(){return f.player.server.overworld().getGameTime();}
         int potionCount(){var stack=f.player.getOffhandItem();return stack.is(SololevelingModItems.LARGE_MANA_POTION.get())?stack.getCount():0;}
+        HandSnapshot handSnapshot(){return new HandSnapshot(f.player.getInventory().selected,
+                f.player.getMainHandItem().saveOptional(f.player.registryAccess()).toString());}
+        String inventorySnapshot(){
+            var inventory=f.player.getInventory();var entries=new ArrayList<String>();
+            for(int slot=0;slot<inventory.getContainerSize()&&entries.size()<8;slot++){
+                var stack=inventory.getItem(slot);if(!stack.isEmpty())entries.add(slot+"="+stack);
+            }
+            return entries.toString();
+        }
         String diagnostics(){return "phase="+phase+", round="+round+", gameTime="+clock()+", mana="+HunterMana.current(f.player)
                 +", action="+NativeActionCastGate.reason(f.player)+", player="+f.player.position()+", target="+(target==null?"none":target.position()+" hp="+target.getHealth())
-                +", weapon="+weaponStatus()+", evidence="+quest().evidence();}
+                +", originalHand="+originalHand+", weapon="+weaponStatus()+", evidence="+quest().evidence();}
         String weaponStatus(){return weapon==null?"none":"form="+weapon.form()+", generation="+weapon.generation()
                 +", manifested="+weapon.manifested()+", funded="+weapon.fundedActive()+", lease="+weapon.leaseValid()
                 +", removed="+weapon.isRemoved()+", age="+weapon.controllerAge()+", sourcePos="+weapon.position()+", visual="+weapon.visualFrame();}
@@ -370,14 +397,14 @@ public final class SansGodQuestGameTests {
             // production visual/funding state, so a later timeout loses useful
             // evidence; it must not trigger a replacement cast or extra ticks.
             h.assertTrue(!weapon.isRemoved(),"Initial paid native source retired: "+weaponStatus()
-                    +"; last live observation: "+lastInitialWeaponSnapshot);
+                    +"; original hand: "+originalHand+"; last live observation: "+lastInitialWeaponSnapshot);
             var p=f.player;var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             boolean switchReady=OsteoforgeNativeSwitchWindow.ready(p);
             lastInitialWeaponSnapshot="tick="+clock()+", playerTick="+p.tickCount+", player="+p.position()
                     +", previousNative="+(patch==null?"none":new Vec3(patch.getXOld(),patch.getYOld(),patch.getZOld()))
                     +", action="+NativeActionCastGate.reason(p)+", switchReady="+switchReady
                     +", bodyReady="+PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox())
-                    +", slot="+p.getInventory().selected+", held="+p.getMainHandItem()+", source="+weaponStatus();
+                    +", slot="+p.getInventory().selected+", held="+p.getMainHandItem()+", inventory="+inventorySnapshot()+", source="+weaponStatus();
             return weapon.manifested()&&switchReady;
         }
         void ready(Runnable action){waitFor("native action recovery",()->NativeActionCastGate.reason(f.player)==null

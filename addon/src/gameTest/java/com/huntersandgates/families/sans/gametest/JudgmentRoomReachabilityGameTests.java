@@ -207,7 +207,7 @@ public final class JudgmentRoomReachabilityGameTests {
                 }
                 case 2 -> attack(mobs,now);
                 case 3 -> {
-                    if(s.hazard()!=null&&p.position().distanceToSqr(s.hazard())<2.56&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")){
+                    if(s.hazard()!=null&&p.position().distanceToSqr(s.hazard())<2.56&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")&&nativeCastReady()){
                         p.setYRot(p.getX()>JudgmentArenaLayout.center(3)?90:-90);p.setXRot(0);p.setYHeadRot(p.getYRot());cast("shortcut",null,false);
                     }else if(s.hazard()==null&&s.visitedSeals().size()<4){
                         int next=java.util.stream.IntStream.range(0,4).filter(i->!s.visitedSeals().contains(i)).findFirst().orElseThrow();
@@ -312,7 +312,7 @@ public final class JudgmentRoomReachabilityGameTests {
                     var patch=EpicFightCapabilities.getServerPlayerPatch(p);
                     if(s.guards()<2){line(mobs.getFirst(),1.8);nativeGuard(mobs.getFirst(),now);return;}
                     patch.resetHolding();
-                    if(s.hazard()!=null&&p.position().distanceToSqr(s.hazard())<2.56&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")){
+                    if(s.hazard()!=null&&p.position().distanceToSqr(s.hazard())<2.56&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")&&nativeCastReady()){
                         p.setYRot(p.getX()>JudgmentArenaLayout.center(3)?90:-90);p.setXRot(0);p.setYHeadRot(p.getYRot());cast("shortcut",null,false);
                     }else if(s.hazard()==null&&s.visitedSeals().size()<4){
                         int next=java.util.stream.IntStream.range(0,4).filter(i->!s.visitedSeals().contains(i)).findFirst().orElseThrow();

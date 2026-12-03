@@ -801,6 +801,29 @@ public final class RenderedClientSmoke {
             screenCapture("society_command_live_terrain");
             waitFor("owner can request reinforcement on the observed native incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.dispatchAvailable()&&!operations.pending());
+            action("open exact native Hunter picker without a request",()->{
+                clickWidget("Select Hunter");
+                check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen,
+                        "Hunter picker replaced the incident screen");
+                var operations=(com.huntersandgates.client.settings.IncidentOperationsScreen)mc.screen;
+                check(operations.showingHunterPicker()&&!operations.confirmingDispatch()&&!operations.pending(),
+                        "Opening the Hunter picker must be a read-only local action");
+                check(operations.pickerCandidateCount()>=0&&operations.pickerCandidateCount()<=12
+                        &&operations.pickerHasSelection()==(operations.pickerCandidateCount()>0),
+                        "Picker did not retain the initial exact candidate or the empty state");
+                var requestButton=widgets(mc.screen.children()).stream().filter(widget->widget.visible
+                        &&java.util.Set.of("Request selected Hunter","Request Hunter").contains(widget.getMessage().getString()))
+                        .findFirst().orElseThrow(()->new IllegalStateException("Missing targeted Hunter request control"));
+                check(requestButton.active==operations.pickerCanRequest(),
+                        "Targeted request control contradicts the live candidate selection");
+            });
+            screenCapture("society_command_hunter_picker");
+            waitFor("picker can return to the same incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.showingHunterPicker()&&!operations.pending());
+            action("return from Hunter picker to live map",()->clickWidget("Map"));
+            serverAction("Hunter picker leaves the native dispatch queue untouched",NativeSocietyMonsterClientProbe::pickerUnchanged);
+            waitFor("native dispatch remains available after picker",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&!operations.showingHunterPicker()&&operations.dispatchAvailable()&&!operations.pending());
             action("open emergency dispatch confirmation",()->clickWidget("Request reinforcement"));
             action("verify the request is only a local confirmation",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.confirmingDispatch()&&!operations.pending(),"Opening a dispatch confirmation must not submit a request"));
@@ -2841,6 +2864,10 @@ public final class RenderedClientSmoke {
                         capture.put("dispatch_status",operations.dispatchStatus());
                         capture.put("assigned_hunters",operations.assignedCount());capture.put("sampled_tick",operations.sampledTick());
                         capture.put("confirming_dispatch",operations.confirmingDispatch());capture.put("confirming_recall",operations.confirmingRecall());
+                        capture.put("hunter_picker",operations.showingHunterPicker());
+                        capture.put("picker_candidates",operations.pickerCandidateCount());
+                        capture.put("picker_selected",operations.pickerHasSelection());
+                        capture.put("picker_request_available",operations.pickerCanRequest());
                         capture.put("withdrawn_hunters",operations.withdrawnCount());
                         capture.put("gui_width",operations.width);capture.put("gui_height",operations.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command){

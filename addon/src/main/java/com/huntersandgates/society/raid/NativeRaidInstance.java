@@ -15,8 +15,8 @@ import static com.huntersandgates.society.raid.RaidInstanceScope.*;
 final class NativeRaidInstance {
     static final String KEY="huntersgates_raid_recon_instance_v1";
     private static final String INSTANCE_TAG="slr_dungeon_instance";
-    private record NativeView(Binding binding,Collection<UUID> participants,List<Volume> volumes) {}
-    record Access(Binding binding,List<Volume> volumes) {
+    private record NativeView(Binding binding,Collection<UUID> participants,List<Volume> volumes,RaidExitEvidence.NativeExit exit) {}
+    record Access(Binding binding,List<Volume> volumes,RaidExitEvidence.NativeExit exit) {
         boolean includes(Entity entity,boolean explicitBindingRequired){
             if(entity==null||entity.isRemoved())return false;
             UUID id=binding==null?null:binding.instance();
@@ -61,7 +61,7 @@ final class NativeRaidInstance {
             boxes.add(new Volume(point(box.min()),point(box.max())));
         }
         var binding=new Binding(id,instance.createdGameTime(),instance.dimension().location().toString(),point(start));
-        return new NativeView(binding,List.copyOf(participants),List.copyOf(boxes));
+        return new NativeView(binding,List.copyOf(participants),List.copyOf(boxes),NativeRaidExitStatus.read(instance));
     }
 
     /** At native confirmation only. A datapack gate without verified expansion arrival is unsupported. */
@@ -96,7 +96,7 @@ final class NativeRaidInstance {
             var proof=tags.getCompound(KEY);
             if(!proof.contains("instance")){
                 return proof.equals(identity(session,null))&&entityMatches(null,marker(viewer),false)
-                        ?new Access(null,List.of()):null;
+                        ?new Access(null,List.of(),null):null;
             }
             if(!proof.hasUUID("instance"))return null;
             var id=proof.getUUID("instance");
@@ -106,7 +106,7 @@ final class NativeRaidInstance {
                     ||!proof.equals(identity(session,current.binding()))
                     ||!RaidInstanceScope.matches(current.binding(),current.binding(),viewer.getUUID(),
                             current.participants(),current.volumes(),point(viewer.blockPosition())))return null;
-            return new Access(current.binding(),current.volumes());
+            return new Access(current.binding(),current.volumes(),current.exit());
         }catch(RuntimeException|LinkageError unsupported){return null;}
     }
 }

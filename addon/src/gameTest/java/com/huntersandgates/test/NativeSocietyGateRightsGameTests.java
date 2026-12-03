@@ -235,9 +235,12 @@ public final class NativeSocietyGateRightsGameTests {
         withReadyFixture(helper,f->{
             var owner=f.player(true);var visitor=f.player(true);
             var guild=f.guild(owner);f.guild(visitor);
-            Entity gate=f.gate();f.claim(owner,guild,gate);
-            // Same fully tracked capital column, above ordinary terrain.
-            gate.setPos(gate.getX(),310,gate.getZ());f.near(owner.player,gate);f.near(visitor.player,gate);
+            Entity gate=f.gate();
+            // Set the final fixture position BEFORE native claim. The pinned
+            // persistentOperation ownership lookup synchronizes operation x/y/z
+            // to the actual gate, so moving after claim invalidated the snapshot.
+            gate.setPos(gate.getX(),310,gate.getZ());f.claim(owner,guild,gate);
+            f.near(owner.player,gate);f.near(visitor.player,gate);
             var member=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),guild.id,
                     "HG planning NPC","S","Fighter");
             member.power=250000;member.combatFatigue=0;
@@ -260,9 +263,12 @@ public final class NativeSocietyGateRightsGameTests {
                 catch(IllegalArgumentException expected){denied=true;}
                 helper.assertTrue(denied,"A foreign guild master without party entry permission cannot request this planning report");
                 f.assertNoEntry(owner.player,gate,wallet,"Planning never creates native entry or charges gold");
-                helper.assertTrue(before.equals(member.save())&&ownership.equals(f.operation(gate).save())
-                                &&guild.deployments.isEmpty(),
-                        "Exterior assessment preserves the actual Hunter profile, native ownership and deployments");
+                helper.assertTrue(before.equals(member.save()),
+                        "Exterior assessment preserves the actual Hunter profile");
+                helper.assertTrue(ownership.equals(f.operation(gate).save()),
+                        "Exterior assessment preserves the fully synchronized native mining operation");
+                helper.assertTrue(guild.deployments.isEmpty(),
+                        "Exterior assessment never creates native deployments");
                 owner.player.setPos(gate.getX()+17,gate.getY(),gate.getZ());
                 denied=false;
                 try{com.huntersandgates.society.raid.NativeTacticalRaidAdviser.describeNearby(owner.player,gate);}

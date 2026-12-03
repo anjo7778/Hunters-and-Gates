@@ -12,7 +12,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.solocraft.entity.HunterEntity;
 import static com.huntersandgates.society.commerce.CommerceState.*;
 
@@ -123,7 +122,7 @@ public final class WorkshopScheduler {
             if(!(raw instanceof WorkshopGuardedInventory handler))return false;
             for(int slot=0;slot<handler.getSlots();slot++)if(!handler.getStackInSlot(slot).isEmpty())return false;
             String mode=((Enum<?>)station.getClass().getMethod("mode").invoke(station)).name();
-            var stages=affordableStages(counts,mode);
+            var stages=WorkshopRecipeSelection.affordableStages(counts,mode);
             int probes=0;
             for(var stage:stages){
                 if(probes++>=MAX_RECIPE_PROBES)break;
@@ -141,21 +140,6 @@ public final class WorkshopScheduler {
             }
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
         return false;
-    }
-    static List<NativeStationWorkPlan.Stage> affordableStages(Map<String,Integer> counts,String mode){
-        var result=new ArrayList<NativeStationWorkPlan.Stage>();
-        for(var stage:NativeStationWorkPlan.stages()){
-            var needs=new HashMap<String,Integer>();
-            for(var input:stage.inputs())needs.merge(input,1,Integer::sum);
-            if(stage.pattern()!=null)needs.merge(stage.pattern(),1,Integer::sum);
-            if(needs.entrySet().stream().allMatch(e->counts.getOrDefault(e.getKey(),0)>=e.getValue()))result.add(stage);
-        }
-        // Prefer a currently configured station, then finished products
-        // over new precursor work, using the stable reviewed recipe ID.
-        result.sort(Comparator.comparing((NativeStationWorkPlan.Stage s)->!s.mode().equals(mode))
-            .thenComparing(s->s.recipe().contains("/shaping/")||s.recipe().contains("/preparation/"))
-            .thenComparing(NativeStationWorkPlan.Stage::recipe));
-        return List.copyOf(result);
     }
     private WorkshopScheduler(){}
 }

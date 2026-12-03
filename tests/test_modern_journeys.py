@@ -105,7 +105,7 @@ def synthetic():
                 platforms=("12","11") if name=="private_charter" else ("11","12")
                 legs[-1].update(origin_platform=platforms[0],destination_platform=platforms[1],native_route="71",
                     alighting={"native_vehicle":"123","destination_platform":platforms[1]})
-                legs[-1]["native_wait"]=wait_for_leg(legs[-1])
+                legs[-1]["native_wait"]=wait_for_leg(legs[-1], 5000 if name == "private_charter" else 500)
         journeys[name + "_journey"] = {"ticket": ticket, "origin": origin, "destination": destination,
             "paid": 100, "gold_before": 800000, "gold_after": 799900, "start_tick": 100, "arrival_tick": 1000,
             "route_preload_requests": 0, "endpoint_chunk_requests": 10, "legs": legs,
@@ -189,6 +189,24 @@ class ModernJourneyGateTests(unittest.TestCase):
         self.assertIn("metro_transfer_leg2_arrival", result["expected_images"])
         # Actual verify() additionally requires the full foundation report,
         # original source identity and decoded screenshot files.
+
+    def test_neutral_airspace_preserves_both_actual_endpoint_countries(self):
+        result = synthetic()
+        result["journeys"]["passenger_flight_journey"]["legs"][0]["countries"] = [0, -1, 1]
+        result["journeys"]["private_charter_journey"]["legs"][0]["countries"] = [1, -1, 0]
+        self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
+
+    def test_neutral_country_cannot_hide_invalid_or_missing_endpoint_observations(self):
+        invalid = ([0, -1, 2, 1], [0, -2, 1], [0, False, 1], [0, True, -1],
+                   [0, "-1", 1], [0, [-1], 1], [0, -1, -1, 1], [-1], [0, -1],
+                   [-1, 1], [], None, "0,-1,1")
+        for name in ("passenger_flight", "private_charter"):
+            for countries in invalid:
+                with self.subTest(journey=name, countries=countries):
+                    result = synthetic()
+                    result["journeys"][name + "_journey"]["legs"][0]["countries"] = countries
+                    with self.assertRaises(ValueError):
+                        gate.validate_journeys(result)
 
     def test_missing_cancelled_or_early_navigation_cannot_pass(self):
         changes = [lambda j: j.pop("road_navigation"),

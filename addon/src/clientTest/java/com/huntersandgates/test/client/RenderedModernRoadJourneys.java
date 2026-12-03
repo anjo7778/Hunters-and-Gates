@@ -438,7 +438,10 @@ public final class RenderedModernRoadJourneys {
     }
     private boolean exploreNext(ServerPlayer p){
         require(riding==null,"A journey cannot explicitly preload its route");ChunkPos chunk=exploration.poll();if(chunk==null)return true;
-        require(++explicitRequests<=MAX_REQUESTS,"Endpoint exploration exceeded its declared chunk budget");requestedChunks.add(chunk.toLong());
+        // Counter/garage scenes can share an endpoint. Do not issue another
+        // explicit request for a footprint already explored by this fixture.
+        if(!requestedChunks.add(chunk.toLong()))return exploration.isEmpty();
+        require(++explicitRequests<=MAX_REQUESTS,"Endpoint exploration exceeded its declared chunk budget");
         p.serverLevel().getChunk(chunk.x,chunk.z);return exploration.isEmpty();
     }
     private static boolean ready(ServerPlayer p,InfrastructurePlan.Facility f){return f!=null&&InfrastructureServer.isReady(p.serverLevel(),f.id());}

@@ -1,6 +1,8 @@
 package com.huntersandgates.client;
 
 import com.huntersandgates.phone.PhoneNetwork;
+import com.huntersandgates.client.settings.CivicTypography;
+import com.huntersandgates.client.settings.PhoneCivicTheme;
 import com.huntersandgates.phone.PhoneBank;
 import com.huntersandgates.phone.PhoneMarket;
 import com.huntersandgates.phone.PhoneEstate;
@@ -46,89 +48,78 @@ public final class PhoneScreen extends Screen {
     private Tab tab = Tab.INBOX;
     private int page, scroll;
     private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen;
-    private int left, top, frameWidth, frameHeight, contentTop, contentBottom;
+    private int left, top, frameWidth, frameHeight;
+    private PhoneCivicLayout layout;
+    private final Button[] navigation=new Button[PhoneCivicLayout.TABS];
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); this.preferences=view.preferences(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
     public String activePage(){return tab.name();}
     @Override protected void init() {
         up=null;down=null;
-        frameWidth = Math.max(1, Math.min(310, width - 12));
-        frameHeight = Math.max(1, Math.min(260, height - 12));
-        left = (width - frameWidth) / 2; top = (height - frameHeight) / 2;
-        int columns=frameWidth>=238?6:4;
-        int tabHeight=frameHeight<190?16:20,tabStep=tabHeight+2;
-        int tw=Math.max(1,(frameWidth-16-3*(columns-1))/columns);
-        int rows=(Tab.values().length+columns-1)/columns;
-        contentTop=top+26+rows*tabStep+3;
-        contentBottom=top+frameHeight-54;
-        // An extremely small GUI cannot safely display prices and controls. Never expose overlapping actions.
-        if(contentBottom-contentTop<10){
-            addRenderableWidget(Button.builder(Component.literal("Close"),b->onClose())
-                    .bounds(left+8,top+frameHeight-24,Math.max(1,frameWidth-16),20).build());
+        font=CivicTypography.body();
+        layout=new PhoneCivicLayout(width,height,font.lineHeight);
+        frameWidth=layout.width;frameHeight=layout.height;left=layout.left;top=layout.top;
+        java.util.Arrays.fill(navigation,null);
+        if(!layout.ready){
+            if(frameWidth>=40&&frameHeight>=32)control("Close",ignored->onClose(),8,frameHeight-25,frameWidth-16,18,false);
             return;
         }
-        for (var value : Tab.values()) {
-            addRenderableWidget(Button.builder(Component.literal(switch (value) {
-                case NEWS -> "News"; case INBOX -> "Inbox"; case CONTACTS -> "People";
-                case RANKINGS -> "Ranks"; case ALERTS -> "Alerts"; case BANK -> "Bank"; case MARKET -> "Market"; case MAP -> "Map"; case ESTATE -> "Homes"; case IDENTITY -> "ID"; case SAFETY -> "Safety"; case TRAVEL -> "Travel";
-            }), ignored -> { tab = value; page = 0; scroll = 0; update(); })
-                    .bounds(left + 8 + (value.ordinal() % columns) * (tw + 3), top + 26 + (value.ordinal() / columns) * tabStep, tw, tabHeight).build());
+        for(var value:Tab.values()){
+            int index=value.ordinal();
+            navigation[index]=control(switch(value){
+                case NEWS->"News";case INBOX->"Inbox";case CONTACTS->"People";case RANKINGS->"Ranks";
+                case ALERTS->"Alerts";case BANK->"Bank";case MARKET->"Market";case MAP->"Map";
+                case ESTATE->"Homes";case IDENTITY->"ID";case SAFETY->"Safety";case TRAVEL->"Travel";
+            },ignored->{tab=value;page=0;scroll=0;update();},layout.navX(index),layout.navY(index),
+                    layout.navWidth(),PhoneCivicLayout.BUTTON_HEIGHT,true);
         }
-        int w = Math.max(1, (frameWidth - 24) / 3), y = top + frameHeight - 27;
-        previous = addRenderableWidget(Button.builder(Component.literal("Previous"), ignored -> { page--; scroll=0; update(); })
-                .bounds(left + 8, y, w, 20).build());
-        next = addRenderableWidget(Button.builder(Component.literal("Next"), ignored -> { page++; scroll=0; update(); })
-                .bounds(left + 12 + w, y, w, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Close"), ignored -> onClose())
-                .bounds(left + 16 + 2 * w, y, w, 20).build());
-        up = addRenderableWidget(Button.builder(Component.literal("^"), ignored -> move(-1))
-                .bounds(left + frameWidth - 23, contentTop, 16, Math.max(8,Math.min(16,(contentBottom-contentTop)/2))).build());
-        down = addRenderableWidget(Button.builder(Component.literal("v"), ignored -> move(1))
-                .bounds(left + frameWidth - 23, contentTop+Math.max(8,Math.min(16,(contentBottom-contentTop)/2)), 16, Math.max(8,Math.min(16,(contentBottom-contentTop)/2))).build());
-        int bankW=Math.max(1,(frameWidth-24)/2);
-        collect = addRenderableWidget(Button.builder(Component.literal("Collect proceeds"), ignored -> collect())
-                .bounds(left+8,top+frameHeight-51,bankW,20).build());
-        payments=addRenderableWidget(Button.builder(Component.literal("Payments"),ignored->{
+        previous=control("Previous",ignored->{page--;scroll=0;update();},layout.footerX(0),layout.footerY(),layout.footerWidth(),18,false);
+        next=control("Next",ignored->{page++;scroll=0;update();},layout.footerX(1),layout.footerY(),layout.footerWidth(),18,false);
+        control("Close",ignored->onClose(),layout.footerX(2),layout.footerY(),layout.footerWidth(),18,false);
+        up=addRenderableWidget(PhoneCivicTheme.scrollButton(true,ignored->move(-1),left+layout.scrollX,top+layout.bodyTop+3));
+        down=addRenderableWidget(PhoneCivicTheme.scrollButton(false,ignored->move(1),left+layout.scrollX,top+layout.bodyTop+21));
+        up.setTooltip(net.minecraft.client.gui.components.Tooltip.create(up.getMessage()));
+        down.setTooltip(net.minecraft.client.gui.components.Tooltip.create(down.getMessage()));
+        collect=control("Collect proceeds",ignored->collect(),layout.pairedActionX(0),layout.actionY(),layout.pairedActionWidth(),18,false);
+        payments=control("Payments",ignored->{
             if(!busy()){
                 var current=finance;
                 if(bank.available()&&current.available()&&bank.wallet()!=current.wallet())current=current.expired();
                 minecraft.setScreen(new PhoneFinanceScreen(this,current));
             }
-        }).bounds(left+12+bankW,top+frameHeight-51,bankW,20).build());
-        messages=addRenderableWidget(Button.builder(Component.literal("Messages"),ignored->{
+        },layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
+        messages=control("Messages",ignored->{
             if(!busy())minecraft.setScreen(new PhoneChatScreen(this,chat));
-        }).bounds(left+frameWidth-107,top+frameHeight-51,99,20).build());
-        settings=addRenderableWidget(Button.builder(Component.literal("Preferences"),ignored->{
+        },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        settings=control("Preferences",ignored->{
             if(!busy())minecraft.setScreen(new PhonePreferencesScreen(this,preferences));
-        }).bounds(left+frameWidth-112,top+frameHeight-51,104,20).build());
-        marketBrowse=addRenderableWidget(Button.builder(Component.literal("Search / filter"),ignored->{
+        },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        marketBrowse=control("Search / filter",ignored->{
             if(!busy()&&tab==Tab.MARKET)
                 minecraft.setScreen(new PhoneMarketBrowseScreen(this,marketCategory,marketQuery));
-        }).bounds(left+8,top+frameHeight-51,bankW,20).build());
-        marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
-                .bounds(left+12+bankW,top+frameHeight-51,bankW,20).build());
-        mapOpen = addRenderableWidget(Button.builder(Component.literal("Open map"), ignored -> {
-            if (!travelPending && !safetyPending && !credentialPending && !estatePending && !marketPending && !collecting && !view.map().sites().isEmpty())
-                minecraft.setScreen(new PhoneMapScreen(this, view.map(), page));
-        }).bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
-        int aw=Math.max(1,(frameWidth-24)/2);
-        buyProperty=addRenderableWidget(Button.builder(Component.literal("Buy"),ignored->{
+        },layout.pairedActionX(0),layout.actionY(),layout.pairedActionWidth(),18,false);
+        marketAction=control("Auction action",ignored->actMarket(),layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
+        mapOpen=control("Open map",ignored->{
+            if(!busy()&&!view.map().sites().isEmpty())
+                minecraft.setScreen(new PhoneMapScreen(this,view.map(),page));
+        },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        buyProperty=control("Buy",ignored->{
             if(count()>0)actEstate(estate.rows().get(page).owned()?PhoneEstate.Action.SELL:PhoneEstate.Action.BUY);
-        })
-                .bounds(left+8,top+frameHeight-51,aw,20).build());
-        rentProperty=addRenderableWidget(Button.builder(Component.literal("Rent"),ignored->actEstate(PhoneEstate.Action.RENT_CUSTOM))
-                .bounds(left+12+aw,top+frameHeight-51,aw,20).build());
-        issueCredential=addRenderableWidget(Button.builder(Component.literal("Issue copy"),ignored->issueCredential())
-                .bounds(left+frameWidth-107,top+frameHeight-51,99,20).build());
-        safetyAction=addRenderableWidget(Button.builder(Component.literal("Safety action"),ignored->actSafety())
-                .bounds(left+frameWidth-128,top+frameHeight-51,120,20).build());
-        travelAction=addRenderableWidget(Button.builder(Component.literal("Travel action"),ignored->actTravel())
-                .bounds(left+frameWidth-128,top+frameHeight-51,120,20).build());
-        historyOpen = addRenderableWidget(Button.builder(Component.literal("World History"), ignored -> {
-            if (tab == Tab.NEWS && !busy())
-                HistoryArchiveClient.openFrom(this);
-        }).bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
+        },layout.pairedActionX(0),layout.actionY(),layout.pairedActionWidth(),18,false);
+        rentProperty=control("Rent",ignored->actEstate(PhoneEstate.Action.RENT_CUSTOM),
+                layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
+        issueCredential=control("Issue copy",ignored->issueCredential(),layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        safetyAction=control("Safety action",ignored->actSafety(),layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        travelAction=control("Travel action",ignored->actTravel(),layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        historyOpen=control("World History",ignored->{
+            if(tab==Tab.NEWS&&!busy())HistoryArchiveClient.openFrom(this);
+        },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
         update();
+    }
+    private Button control(String label,Button.OnPress press,int x,int y,int w,int h,boolean tabControl){
+        var button=addRenderableWidget(PhoneCivicTheme.button(label,press,left+x,top+y,w,h,tabControl));
+        button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(label)));
+        return button;
     }
     private void actTravel(){
         if(travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting||travel.token()==null
@@ -284,8 +275,9 @@ public final class PhoneScreen extends Screen {
             case TRAVEL -> travel.rows().size();
         };
     }
-    private int capacity() { return Math.max(1,(contentBottom-contentTop)/10); }
+    private int capacity(){return layout==null?0:layout.capacity;}
     private void move(int amount) {
+        if(layout==null||!layout.ready)return;
         scroll = Math.max(0, Math.min(scroll + amount, Math.max(0, lines.size() - capacity())));
         up.active = scroll > 0; down.active = scroll + capacity() < lines.size();
     }
@@ -293,6 +285,8 @@ public final class PhoneScreen extends Screen {
         if(up==null)return;
         marketMatches=PhoneMarket.matchingRows(market,marketCategory,marketQuery);
         page = Math.max(0, Math.min(page, count() - 1));
+        if(layout==null||!layout.ready)return;
+        for(int i=0;i<navigation.length;i++)PhoneCivicTheme.selected(navigation[i],i==tab.ordinal());
         previous.active = page > 0; next.active = page + 1 < count();
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
         payments.visible=tab==Tab.BANK;payments.active=payments.visible&&!busy();
@@ -311,6 +305,7 @@ public final class PhoneScreen extends Screen {
             case OPEN_FIXED_PRICE -> "List fixed price";case BUY_FIXED_PRICE -> "Review purchase";case CANCEL_FIXED_PRICE -> "Cancel listing";
             case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case BUY_SHOP -> "Review purchase"; case NONE -> "No action";
         }));
+        marketAction.setTooltip(net.minecraft.client.gui.components.Tooltip.create(marketAction.getMessage()));
         marketAction.active = marketAction.visible && !marketPending && !collecting && !estatePending && !credentialPending && !safetyPending && !travelPending && market.token() != null && offered != PhoneMarket.Action.NONE;
         buyProperty.visible=rentProperty.visible=tab==Tab.ESTATE;
         var property=tab==Tab.ESTATE&&count()>0?estate.rows().get(page):null;
@@ -343,6 +338,8 @@ public final class PhoneScreen extends Screen {
         }));
         travelAction.active=travelAction.visible&&travelOffer!=PhoneTravel.Action.NONE&&travel.token()!=null
                 &&!travelPending&&!safetyPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;
+        for(var action:new Button[]{marketAction,buyProperty,rentProperty,safetyAction,travelAction})
+            action.setTooltip(net.minecraft.client.gui.components.Tooltip.create(action.getMessage()));
         var content = new ArrayList<Line>();
         add(content, switch (tab) {
             case NEWS -> "PUBLIC NEWS"; case INBOX -> "MESSAGE INBOX"; case CONTACTS -> "KNOWN CONTACTS";
@@ -493,42 +490,45 @@ public final class PhoneScreen extends Screen {
         lines = List.copyOf(content); move(0);
     }
     private void add(List<Line> out, String text, int color) {
-        for (var line : font.split(Component.literal(text), Math.max(1, frameWidth - 40))) out.add(new Line(line, color));
+        for(var line:font.split(Component.literal(text),layout.textWidth))out.add(new Line(line,color));
     }
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (mouseX >= left && mouseX < left + frameWidth && up!=null&&mouseY >= contentTop && mouseY < contentBottom && scrollY != 0) {
+        if(layout!=null&&layout.ready&&mouseX>=left+layout.bodyX&&mouseX<left+frameWidth-8
+                &&mouseY>=top+layout.bodyTop&&mouseY<top+layout.bodyBottom&&scrollY!=0){
             move(scrollY > 0 ? -1 : 1); return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
-    @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        g.fill(0, 0, width, height, 0x88050910);
-        g.fill(left, top, left + frameWidth, top + frameHeight, 0xff0b1524);
-        g.fill(left + 2, top + 2, left + frameWidth - 2, top + 23, 0xff18364d);
-        g.drawString(font, "H&G  /  SMARTPHONE", left + 8, top + 8, 0xffdceeff, false);
-        if(up==null){
-            g.drawString(font,font.plainSubstrByWidth("GUI too small. Lower GUI scale.",Math.max(1,frameWidth-16)),left+8,top+27,0xffffca85,false);
+    @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float delta){
+        PhoneCivicTheme.background(g,width,height);
+        PhoneCivicTheme.panel(g,left,top,frameWidth,frameHeight);
+        PhoneCivicTheme.section(g,font,"H&G / SMARTPHONE",left,top,frameWidth);
+        if(layout==null||!layout.ready){
+            if(frameHeight>=54)PhoneCivicTheme.text(g,font,"Increase window size or lower GUI scale.",left+8,top+25,frameWidth-16,0xffb0c0d0);
             return;
         }
-        int y=contentTop;
-        for (int i = scroll; i < Math.min(lines.size(), scroll + capacity()); i++) {
-            var line = lines.get(i);
-            g.drawString(font, line.value(), left + 8, y, line.color(), false); y += 10;
+        PhoneCivicTheme.reading(g,left+layout.bodyX,top+layout.bodyTop,layout.bodyWidth,layout.bodyBottom-layout.bodyTop);
+        int y=top+layout.bodyTop+4;
+        for(int i=scroll;i<Math.min(lines.size(),scroll+capacity());i++){
+            var line=lines.get(i);g.drawString(font,line.value(),left+layout.textX,y,line.color(),false);y+=layout.pitch;
         }
-        int bottom = top + frameHeight - 54;
-        if(tab==Tab.ESTATE){
-            // Both action buttons occupy this footer; pagination is in the content controls.
-        } else if (tab == Tab.BANK) {
-            // The two native banking actions occupy this footer.
-        } else if (tab == Tab.MARKET) {
-            // Both market buttons occupy the footer; matching position is displayed in the content.
-        } else if (tab == Tab.NEWS || tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY || tab == Tab.TRAVEL || tab == Tab.INBOX || tab == Tab.CONTACTS || tab == Tab.ALERTS) {
-            if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom + 6, 0xffa8bdd5, false);
-        } else {
-            if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom, 0xffa8bdd5, false);
-            g.drawString(font, font.plainSubstrByWidth("Service alerts " + (preferences.available()&&preferences.settings().master() ? "ON" : "OFF") + " · Sneak + use",
-                    Math.max(1, frameWidth - 16)), left + 8, bottom + 12, 0xffa8bdd5, false);
+        // Paired actions occupy the full action row; their record position is in the reading panel.
+        if(tab!=Tab.BANK&&tab!=Tab.MARKET&&tab!=Tab.ESTATE){
+            boolean hasAction=tab==Tab.NEWS||tab==Tab.INBOX||tab==Tab.CONTACTS||tab==Tab.ALERTS
+                    ||tab==Tab.MAP||tab==Tab.IDENTITY||tab==Tab.SAFETY||tab==Tab.TRAVEL;
+            int statusWidth=hasAction?layout.actionX()-layout.bodyX-6:layout.bodyWidth;
+            String status=count()>0?(page+1)+" / "+count():"No records";
+            if(!hasAction)status+=" · Service alerts "+(preferences.available()&&preferences.settings().master()?"ON":"OFF")+" · Sneak + use";
+            PhoneCivicTheme.text(g,font,status,left+layout.bodyX,top+layout.actionY()+5,statusWidth,0xffb0c0d0);
         }
+    }
+    public boolean civicLayoutReady(){return layout!=null&&layout.ready;}
+    public boolean civicDesktopLayout(){return civicLayoutReady()&&layout.wide;}
+    public int visibleLineCapacity(){return capacity();}
+    public boolean selectedTabHighlighted(){
+        if(!civicLayoutReady())return false;
+        for(int i=0;i<navigation.length;i++)if(PhoneCivicTheme.selected(navigation[i])!=(i==tab.ordinal()))return false;
+        return true;
     }
     /** Read-only view of the server-supplied records, also used by the client acceptance harness. */
     public PhoneNetwork.Open initialSnapshot() { return view; }

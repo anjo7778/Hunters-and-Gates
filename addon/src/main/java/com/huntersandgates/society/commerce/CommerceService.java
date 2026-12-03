@@ -1091,6 +1091,28 @@ public final class CommerceService {
     private static List<String> listingDetails(ItemStack original){
         return com.huntersandgates.equipment.EquipmentMarketPreview.details(original);
     }
+    /** An icon/condition projection only; never transmit exact components, inventory contents or a private lot. */
+    public static com.huntersandgates.society.network.SocietyView.ItemPreview previewItem(ItemStack stack){
+        if(stack==null||stack.isEmpty())return null;
+        try {
+            return new com.huntersandgates.society.network.SocietyView.ItemPreview(
+                    BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),stack.getCount(),
+                    stack.getDamageValue(),stack.getMaxDamage());
+        }catch(IllegalArgumentException invalid){return null;}
+    }
+    /** Extend the basic projection with native, bounded, visible equipment tooltip information. */
+    public static com.huntersandgates.society.network.SocietyView.ItemPreview previewItem(ItemStack stack,net.minecraft.core.HolderLookup.Provider registries){
+        var basic=previewItem(stack);
+        return basic==null?null:new com.huntersandgates.society.network.SocietyView.ItemPreview(
+                basic.itemId(),basic.count(),basic.damage(),basic.maxDamage(),PublicItemMetadata.from(stack,registries));
+    }
+    /** Only invoked for an already authorized, paginated record; recheck visibility against the live lot. */
+    public static com.huntersandgates.society.network.SocietyView.ItemPreview previewLot(ServerPlayer viewer,CommerceState state,UUID id){
+        Lot lot=state.lots.get(id);
+        if(lot==null||!(lot.status==LotStatus.AUCTION||lot.status==LotStatus.FIXED_PRICE||lot.status==LotStatus.STORED&&lot.owner.equals(Owner.player(viewer.getUUID()))))return null;
+        try {return previewItem(decode(lot.stack,viewer.server),viewer.registryAccess());}
+        catch(RuntimeException invalid){return null;}
+    }
     public static Snapshot snapshot(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {
         Owner viewer = Owner.player(player.getUUID()); long cycle = data.getSimulationCycle();
         List<AuctionView> auctions = new ArrayList<>(); List<LotView> lots = new ArrayList<>(); List<OrderView> orders = new ArrayList<>();

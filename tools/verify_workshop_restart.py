@@ -108,7 +108,7 @@ def verify_pair(fault: dict, resume: dict, host: dict, required_os: str | None =
     require(integer(resume, "finished_tick", 0, 2**63 - 1) >= cut_time,
             "Native world ticks did not recover the original custody clock")
     for field in ("same_native_world", "exact_native_owners_loaded", "exact_controller_checkpoint_loaded",
-                  "supplier_playerdata_loaded", "original_body_loaded"):
+                  "supplier_playerdata_loaded", "supplier_observer_loaded", "original_body_loaded"):
         require(resume.get(field) is True, "Missing actual reload proof: " + field)
     for field in ("original_hunter", "original_body", "original_supplier"):
         require(exact_uuid(fault.get(field)) == exact_uuid(resume.get(field)), "Native identity changed during restart: " + field)
@@ -122,9 +122,22 @@ def verify_pair(fault: dict, resume: dict, host: dict, required_os: str | None =
             and "data/huntersgates_countries.dat" in original and "data/huntersgates_infrastructure.dat" in original
             and any(key.startswith("region/") for key in original) and any(key.startswith("entities/") for key in original),
             "Missing native world, player, country or infrastructure owner")
-    require(original == hashes(host.get("before_resume_owner_sha256"), 5)
-            == hashes(resume.get("resume_owner_sha256"), 5),
-            "Original native files were changed or replaced between fault and actual reload")
+    require(original == hashes(host.get("before_resume_owner_sha256"), 7),
+            "Original native files were changed or replaced before the second JVM opened them")
+    loaded = hashes(resume.get("resume_owner_sha256"), 7)
+    require(original.keys() == loaded.keys()
+            and all(checksum == loaded[name] for name, checksum in original.items() if name != "level.dat"),
+            "Original native owner, player or region files changed during actual reload")
+    # Normal dedicated startup rewrites Data.LastPlayed in level.dat. The native
+    # probe compares both complete decoded tags with only that timestamp removed;
+    # clock, seed, rules and every other field must remain exactly equal.
+    startup = resume.get("level_dat_startup")
+    require(type(startup) is dict and startup.get("native_data_unchanged") is True
+            and startup.get("original_sha256") == original["level.dat"]
+            and startup.get("loaded_sha256") == loaded["level.dat"],
+            "Missing exact native level.dat comparison across dedicated startup")
+    last_played = integer(startup, "original_last_played", 1, 2**63 - 1)
+    integer(startup, "loaded_last_played", last_played, 2**63 - 1)
     hashes(resume.get("verified_pre_shutdown_owner_sha256"), 7)
     hashes(host.get("after_resume_owner_sha256"), 5)
     require(SHA.fullmatch(str(fault.get("fault_nbt_sha256", ""))) is not None
@@ -222,6 +235,8 @@ def verify_run(path: Path, expected_source: str | None = None, required_os: str 
         results.append(verify_pair(fault, resume, row, required_os))
         require(digest(directory / "fault.nbt") == fault["fault_nbt_sha256"]
                 and digest(directory / "result.nbt") == resume["result_nbt_sha256"], "Original custody NBT was replaced")
+        require(digest(directory / "startup-level.nbt") == resume["level_dat_startup"]["loaded_sha256"],
+                "Original post-startup level.dat bytes were not retained")
         for relative, checksum in fault["fault_owner_sha256"].items():
             original = directory / "interrupted-native-files" / relative
             require(original.resolve().is_relative_to(directory.resolve()) and digest(original) == checksum,

@@ -320,6 +320,7 @@ public final class SystemSanctuaryGameTests {
                     &&SanctuaryCombatPractice.report(player).orElseThrow().reason().equals("Time limit reached"),
                     "The exact native world-clock deadline expires the lease without requiring a target to tick");
             }finally{server.getWorldData().overworldData().setGameTime(time);}
+            trackingRecovery(helper,fixture,level,plot,area);
             helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.TARGET),"Disconnect fixture starts");
             var interrupted=practiceTarget(level,area);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
@@ -327,6 +328,64 @@ public final class SystemSanctuaryGameTests {
             helper.assertTrue(interrupted.isRemoved()&&!SanctuaryCombatPractice.active(player)
                 &&SanctuaryCombatPractice.report(player).isEmpty(),"Actual logout event retires the target and private transient report");
         }finally{com.huntersandgates.endgame.SanctuaryFacilities.close(player);}
+    }
+    private static void trackingRecovery(GameTestHelper helper,TestHunters fixture,
+            net.minecraft.server.level.ServerLevel level,SanctuaryLedger.Plot plot,
+            net.minecraft.world.phys.AABB area){
+        var player=fixture.player;
+        double xp=fixture.state().Xp,gold=fixture.state().golds,nativeLevel=fixture.state().Level;
+        int vanillaXp=player.totalExperience;
+        int kills=player.getStats().getValue(net.minecraft.stats.Stats.ENTITY_KILLED,net.minecraft.world.entity.EntityType.HUSK);
+        int items=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,area).size();
+        int orbs=level.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class,area).size();
+        player.setPos(plot.x()+4.5,64,plot.z()-1.5);player.setOnGround(true);
+        helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.SPAR),
+                "Tracking-loss control starts an actual owner-scoped native sparring lease");
+        var original=practiceTarget(level,area);
+        var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections();
+        var chunk=new net.minecraft.world.level.ChunkPos(original.blockPosition());
+        helper.assertTrue(net.minecraft.core.SectionPos.of(original.blockPosition()).equals(net.minecraft.core.SectionPos.of(player.blockPosition()))
+                &&level.getEntity(original.getUUID())==original&&level.getEntity(player.getUUID())==player,
+                "The exact owner and original practice body share the genuinely tracked native section");
+        RuntimeException primary=null;
+        try{
+            sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.HIDDEN);
+            helper.assertTrue(!SanctuaryCombatPractice.active(player)&&!original.isRemoved()
+                    &&original.isNoAi()&&original.getTarget()==null
+                    &&!SanctuaryCombatPractice.allowsMelee(player,level.damageSources().mobAttack(original))
+                    &&!SanctuaryCombatPractice.allowsMelee(original,level.damageSources().playerAttack(player)),
+                    "Native tracking loss revokes both melee directions immediately without removing a body inside section iteration");
+        }catch(RuntimeException failure){primary=failure;throw failure;}
+        finally{
+            try{sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.TICKING);}
+            catch(RuntimeException restoration){if(primary!=null)primary.addSuppressed(restoration);else throw restoration;}
+        }
+        helper.assertTrue(level.getEntity(original.getUUID())==original&&!SanctuaryCombatPractice.active(player)
+                &&!SanctuaryCombatPractice.allowsMelee(player,level.damageSources().mobAttack(original)),
+                "Actual native re-tracking does not reactivate the retired practice lease");
+        // Move only the inert original within the same training area so the next
+        // real lease can pass its ordinary physical collision check.
+        original.setPos(plot.x()+5.5,64,plot.z()-1.5);player.setOnGround(true);
+        helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.TARGET),
+                "A newly requested practice creates its own independent native body and lease");
+        var newer=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,area,
+                entity->entity!=original&&entity.getPersistentData().getBoolean(SanctuaryCombatPractice.TARGET_TAG));
+        helper.assertTrue(newer.size()==1,"The replacement is a distinct actual body, not restored metadata");
+        // Exercise the production post-tick handler after the real native section
+        // callbacks return; this synchronous recovery control does not invent elapsed ticks.
+        SanctuaryCombatPractice.tick(new net.neoforged.neoforge.event.tick.ServerTickEvent.Post(()->true,level.getServer()));
+        helper.assertTrue(original.isRemoved()&&!newer.getFirst().isRemoved()&&!player.isRemoved()
+                &&SanctuaryCombatPractice.active(player)
+                &&SanctuaryCombatPractice.allowsMelee(newer.getFirst(),level.damageSources().playerAttack(player)),
+                "Deferred cleanup retires only the exact old body and preserves the newer owner lease");
+        helper.assertTrue(SanctuaryCombatPractice.stop(player)&&newer.getFirst().isRemoved(),
+                "The independent lease retains ordinary immediate explicit-stop cleanup");
+        helper.assertTrue(fixture.state().Xp==xp&&fixture.state().golds==gold&&fixture.state().Level==nativeLevel
+                &&player.totalExperience==vanillaXp
+                &&player.getStats().getValue(net.minecraft.stats.Stats.ENTITY_KILLED,net.minecraft.world.entity.EntityType.HUSK)==kills
+                &&level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,area).size()==items
+                &&level.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class,area).size()==orbs,
+                "Tracking cleanup and replacement create no native progression, currency, kill credit, items or experience");
     }
     private static net.minecraft.world.entity.Mob practiceTarget(net.minecraft.server.level.ServerLevel level,
             net.minecraft.world.phys.AABB area){

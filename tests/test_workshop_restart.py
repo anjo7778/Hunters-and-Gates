@@ -28,7 +28,11 @@ def pair(cut="staged_witness"):
     resume = {**deepcopy(common), "stage": "resume", "status": "passed", "pid": 101,
               "process_started": "2026-12-03T12:00:10Z", "boot_time": 4, "finished_tick": 2004,
               "same_native_world": True, "exact_native_owners_loaded": True, "exact_controller_checkpoint_loaded": True,
-              "supplier_playerdata_loaded": True, "original_body_loaded": True, "resume_owner_sha256": deepcopy(owners),
+              "supplier_playerdata_loaded": True, "supplier_observer_loaded": True,
+              "original_body_loaded": True, "resume_owner_sha256": deepcopy(owners),
+              "level_dat_startup": {"original_sha256": owners["level.dat"], "loaded_sha256": owners["level.dat"],
+                                    "original_last_played": 1796291509729, "loaded_last_played": 1796291530675,
+                                    "native_data_unchanged": True},
               "verified_pre_shutdown_owner_sha256": deepcopy(owners), "result_nbt_sha256": "c" * 64,
               "hunter_gold": 997, "supplier_gold": 503, "combat_xp": 0, "no_replay_ticks": 400,
               "observed_resume_ticks": 2000, "peak_mana": 1000, "recipe_mana": 150, "remaining_mana": 850,
@@ -76,6 +80,20 @@ class WorkshopRestartEvidenceTest(unittest.TestCase):
                 else: resume[field] = "00000000-0000-4000-8000-000000000099"
                 with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
 
+    def test_native_startup_timestamp_requires_exact_level_data_comparison(self):
+        fault, resume, host = pair()
+        resume["resume_owner_sha256"]["level.dat"] = "d" * 64
+        resume["level_dat_startup"]["loaded_sha256"] = "d" * 64
+        self.assertEqual(gate.verify_pair(fault, resume, host)["cut"], "staged_witness")
+        for field in ("native_data_unchanged", "original_sha256", "loaded_sha256", "loaded_last_played", "preboot_bytes"):
+            with self.subTest(field=field):
+                changed = deepcopy(resume); changed_host = deepcopy(host)
+                if field == "native_data_unchanged": changed["level_dat_startup"][field] = False
+                elif field == "loaded_last_played": changed["level_dat_startup"][field] = 0
+                elif field == "preboot_bytes": changed_host["before_resume_owner_sha256"]["level.dat"] = "d" * 64
+                else: changed["level_dat_startup"][field] = "e" * 64
+                with self.assertRaises(ValueError): gate.verify_pair(fault, changed, changed_host)
+
     def test_double_credit_energy_refund_or_changed_native_payment_is_rejected(self):
         for field, value in (("production_count", 2), ("remaining_mana", 1000), ("hunter_gold", 1000),
                              ("supplier_gold", 500), ("combat_xp", 1)):
@@ -92,7 +110,8 @@ class WorkshopRestartEvidenceTest(unittest.TestCase):
         with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
 
     def test_timeout_partial_status_and_missing_native_reload_proof_fail(self):
-        for field in ("timeout", "partial", "original_body_loaded", "exact_controller_checkpoint_loaded", "no_replay_ticks"):
+        for field in ("timeout", "partial", "original_body_loaded", "supplier_observer_loaded",
+                      "exact_controller_checkpoint_loaded", "no_replay_ticks", "level_dat_startup"):
             with self.subTest(field=field):
                 fault, resume, host = pair()
                 if field == "timeout": host["resume_timed_out"] = True

@@ -8,9 +8,13 @@ import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.society.NativeSocietyPowerBridge;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.SocietyPortal;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.civic.CivicService;
+import com.huntersandgates.society.network.SocietyNetwork;
+import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.tournament.TournamentArena;
+import com.huntersandgates.tournament.TournamentCodec;
 import com.huntersandgates.tournament.TournamentSavedData;
 import com.huntersandgates.tournament.TournamentService;
 import com.huntersandgates.tournament.TournamentState;
@@ -67,6 +71,127 @@ public final class NativeSocietyTournamentGameTests {
     private static final int PREPARATION_TIMEOUT_TICKS = 9_000;
 
     private NativeSocietyTournamentGameTests() {}
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_ui_entry", timeoutTicks = 12_000)
+    public static void ownerNpcSelectionRechecksNativeIdentityDisclosureAndEligibilityWithoutPreviewMutation(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 2);
+        fixture.afterPrepared(() -> {
+            var owner = fixture.player.player;
+            var priorOwner = fixture.server.getSingleplayerProfile();
+            // GameTestServer is non-dedicated. Use its actual owner-profile setter
+            // only for this synchronous fixture, restoring it before the next tick.
+            fixture.server.setSingleplayerProfile(owner.getGameProfile());
+            try {
+                helper.assertTrue(CountryServer.canEdit(owner), "The real owner guard recognizes this temporary test owner");
+                fixture.eventId = UUID.randomUUID();
+                helper.assertTrue(fixture.state.create(fixture.eventId, "Reviewed native NPC entry", new Rules(Kind.TRAINING,
+                                Division.OPEN_SUPPRESSED, Format.INDIVIDUAL, Rank.E, 0, 2, 2400, 200), fixture.arena,
+                                Math.max(0, fixture.nativeData.getSimulationCycle()), 93, 0) != null,
+                        "An actual open event is available without pre-enrolling either native Hunter");
+                var selected = fixture.profile(0); var concealed = fixture.profile(1); var body = fixture.hunter(0);
+                fixture.services.civic().observe(selected.hunterId, false, selected.name, 0, "B", CivicState.LicenseStatus.ACTIVE,
+                        Math.max(0, fixture.nativeData.getSimulationCycle()));
+                fixture.services.civic().conceal(concealed.hunterId, true);
+                String target = fixture.eventId + "/" + selected.hunterId;
+                String hiddenTarget = fixture.eventId + "/" + concealed.hunterId;
+                long gold = selected.marketGold, xp = selected.xp, wallet = PlayerGuildFunds.balance(owner);
+                String nativeRank = selected.rank; int nativeLevel = selected.level;
+                var nativeGrade = selected.guildGrade; var nativeGuild = selected.slrGuildId;
+                UUID actualBody = body.getUUID(); float health = body.getHealth();
+                var view = fixture.uiRead();
+                var row = view.rows().stream().filter(r -> r.id().equals(target)).findFirst().orElseThrow();
+                helper.assertTrue(view.healthy() && view.canEdit() && row.actions().size() == 1
+                                && row.actions().getFirst().verb().equals("tournament_enroll_selected")
+                                && row.actions().getFirst().label().equals("Review NPC entry")
+                                && row.lines().contains("Registered rank: B · Event ceiling: E")
+                                && view.rows().stream().noneMatch(r -> r.id().equals(hiddenTarget))
+                                && view.rows().stream().map(SocietyView.Row::id).distinct().count() == view.rows().size(),
+                        "Only the exact disclosed candidate is offered, with its public registered rank and unique event/Hunter target");
+                String before = TournamentCodec.write(fixture.state), civicBefore = fixture.services.civic().toJson();
+                fixture.uiRead(); fixture.uiRead();
+                helper.assertTrue(before.equals(TournamentCodec.write(fixture.state)) && civicBefore.equals(fixture.services.civic().toJson())
+                                && fixture.state.event(fixture.eventId).entrants().isEmpty() && selected.isAvailable()
+                                && selected.marketGold == gold && selected.xp == xp && PlayerGuildFunds.balance(owner) == wallet,
+                        "Repeated native candidate reads neither enroll nor reserve, charge, award or change public records");
+                try (var visitor = TestHunters.awakened(helper)) {
+                    var publicView = SocietyPortal.handle(visitor.player, new SocietyNetwork.Request(1, 0,
+                            SocietyView.Page.TOURNAMENTS, 0, "browse", "organizer", ""));
+                    var denied = SocietyPortal.handle(visitor.player, new SocietyNetwork.Request(2, publicView.revision(),
+                            SocietyView.Page.TOURNAMENTS, 0, "tournament_enroll_selected", target, ""));
+                    helper.assertTrue(!publicView.canEdit() && publicView.rows().stream().noneMatch(r -> r.id().equals(target))
+                                    && denied.status().equals("denied") && before.equals(TournamentCodec.write(fixture.state)),
+                            "An ordinary authenticated connection receives no owner candidate controls and cannot forge enrollment");
+                }
+                fixture.assertUiDenied(concealed.hunterId, "Concealed identities are never offered or accepted by the UI route");
+                fixture.services.civic().conceal(selected.hunterId, true);
+                fixture.assertUiDenied(selected.hunterId, "A previously visible review cannot enroll a newly concealed identity");
+                fixture.services.civic().conceal(selected.hunterId, false);
+                int ambition = selected.ambition; selected.ambition = 49;
+                fixture.assertUiDenied(selected.hunterId, "A Hunter's current native willingness is rechecked"); selected.ambition = ambition;
+                int discipline = selected.discipline; selected.discipline = 39;
+                fixture.assertUiDenied(selected.hunterId, "Current native discipline is required"); selected.discipline = discipline;
+                selected.injuryDaysRemaining = 1;
+                fixture.assertUiDenied(selected.hunterId, "A newly injured Hunter cannot enter from a previous review"); selected.injuryDaysRemaining = 0;
+                selected.retirementRequested = true;
+                fixture.assertUiDenied(selected.hunterId, "A pending native retirement is respected"); selected.retirementRequested = false;
+                UUID presence = selected.presenceEntityId; selected.presenceEntityId = concealed.presenceEntityId;
+                fixture.assertUiDenied(selected.hunterId, "Another native actor cannot substitute for the selected identity"); selected.presenceEntityId = presence;
+                body.setInvisible(true);
+                fixture.assertUiDenied(selected.hunterId, "An invisible selected actor is not exposed by the entry picker"); body.setInvisible(false);
+                var position = body.position(); body.setPos(fixture.arena.x() + 80.5, fixture.arena.y(), fixture.arena.z() + .5);
+                fixture.assertUiDenied(selected.hunterId, "The exact Hunter must still be physically local to the venue"); body.setPos(position.x, position.y, position.z);
+                body.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_SWORD));
+                helper.assertTrue(!TournamentSuppression.equipmentIssue(body, Rank.E).isEmpty(), "The changed equipment actually exceeds this event's rules");
+                fixture.assertUiDenied(selected.hunterId, "Equipment is rechecked at confirmation"); body.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                fixture.services.civic().observe(selected.hunterId, false, selected.name, 0, "B", CivicState.LicenseStatus.SUSPENDED,
+                        Math.max(0, fixture.nativeData.getSimulationCycle()));
+                fixture.assertUiDenied(selected.hunterId, "An active Association license is required at confirmation");
+                fixture.services.civic().observe(selected.hunterId, false, selected.name, 0, "B", CivicState.LicenseStatus.ACTIVE,
+                        Math.max(0, fixture.nativeData.getSimulationCycle()));
+                var oldView = fixture.uiRead(); fixture.state.configure(true, 364);
+                before = TournamentCodec.write(fixture.state);
+                var stale = fixture.uiAction(oldView.revision(), "tournament_enroll_selected", target, "");
+                helper.assertTrue(stale.status().equals("conflict") && before.equals(TournamentCodec.write(fixture.state)),
+                        "The ordinary portal revision rejects a changed-event review before admission");
+                fixture.state.configure(false, 364);
+                fixture.assertUiDenied(selected.hunterId, "Paused events offer no enrollment"); fixture.state.configure(true, 364);
+                view = fixture.uiRead(); before = TournamentCodec.write(fixture.state);
+                helper.assertTrue(fixture.uiAction(view.revision(), "tournament_enroll_selected", target, concealed.hunterId.toString()).status().equals("denied")
+                                && fixture.uiAction(view.revision(), "tournament_enroll_selected", fixture.eventId + "/" + selected.hunterId + "/extra", "").status().equals("denied")
+                                && before.equals(TournamentCodec.write(fixture.state)),
+                        "The UI target cannot be replaced through a value field or ambiguous composite identifier");
+                long revision = fixture.state.revision();
+                var accepted = fixture.uiAction(view.revision(), "tournament_enroll_selected", target, "");
+                var event = fixture.state.event(fixture.eventId); var entrant = event.entrant(selected.hunterId);
+                helper.assertTrue(accepted.status().equals("applied") && accepted.message().contains(selected.name)
+                                && entrant != null && !entrant.player() && entrant.registeredRank() == Rank.B
+                                && event.entrants().size() == 1 && event.entrant(concealed.hunterId) == null
+                                && event.status() == Status.ENROLLMENT && event.matches().isEmpty()
+                                && fixture.state.revision() == revision + 1 && fixture.state.standings().isEmpty(),
+                        "A confirmed native portal action enrolls only the exact selected identity once, without drawing or resolving a bout");
+                helper.assertTrue(selected.marketGold == gold && selected.xp == xp && PlayerGuildFunds.balance(owner) == wallet
+                                && selected.rank.equals(nativeRank) && selected.level == nativeLevel && selected.guildGrade == nativeGrade
+                                && java.util.Objects.equals(selected.slrGuildId, nativeGuild)
+                                && selected.presenceEntityId.equals(actualBody) && body.getUUID().equals(actualBody) && body.getHealth() == health,
+                        "Enrollment preserves native economy, progression, membership, physical identity and health");
+                before = TournamentCodec.write(fixture.state);
+                helper.assertTrue(fixture.uiAction(view.revision(), "tournament_enroll_selected", target, "").status().equals("conflict")
+                                && before.equals(TournamentCodec.write(fixture.state)), "An old confirmation cannot replay");
+                fixture.assertUiDenied(selected.hunterId, "A fresh request cannot enroll the same committed identity twice");
+                fixture.services.civic().conceal(concealed.hunterId, false);
+                var command = TournamentService.action(owner, "tournament_enroll", fixture.eventId.toString(), concealed.hunterId.toString());
+                helper.assertTrue(command.ok() && fixture.state.event(fixture.eventId).entrants().size() == 2,
+                        "The existing explicit-identity organizer command remains compatible: " + command.message());
+                helper.assertTrue(fixture.uiRead().rows().stream().anyMatch(r -> r.id().equals("enroll_" + fixture.eventId)
+                                && r.lines().contains("NPC enrollment is full for this event.")), "A full event presents an honest closed entry state");
+                var restored = TournamentCodec.read(TournamentCodec.write(fixture.state));
+                helper.assertTrue(restored.event(fixture.eventId).entrants().equals(fixture.state.event(fixture.eventId).entrants())
+                                && restored.event(fixture.eventId).matches().isEmpty(), "The exact admitted native identities survive the existing tournament serialization");
+                helper.assertTrue(fixture.state.cancel(fixture.eventId, fixture.level.getGameTime()), "The event closes before the final stale review check");
+                fixture.assertUiDenied(selected.hunterId, "A cancelled event cannot accept an old selection");
+            } finally { fixture.server.setSingleplayerProfile(priorOwner); }
+        });
+    }
 
     @GameTest(template = "empty", batch = "huntersgates_tournament_rank", timeoutTicks = 12_000)
     public static void godAssessmentAndOpenEntryPreserveRankWhileUnassessedRequestsLeaveRecordsUntouched(GameTestHelper helper) {
@@ -183,6 +308,27 @@ public final class NativeSocietyTournamentGameTests {
                             && match.winner().equals(fixture.profile(0).hunterId)
                             && fixture.event().status() == Status.FINISHED,
                     "Observed native damage, rather than an injected result, resolves the actual bracket");
+            var publicRow=TournamentService.rows(spectator).stream().filter(row->row.id().equals(fixture.eventId.toString())).findFirst().orElseThrow();
+            helper.assertTrue(publicRow.card() instanceof com.huntersandgates.society.network.SocietyView.Bracket view
+                    &&view.status()==com.huntersandgates.society.network.SocietyView.BracketStatus.FINISHED
+                    &&view.bouts().size()==1&&view.bouts().getFirst().winner()==(match.winner().equals(match.first())?1:2)
+                    &&view.bouts().getFirst().contested()&&view.champion().equals(view.bouts().getFirst().winnerName()),
+                    "The public bracket shows the actual physically resolved winning side and result");
+            // Both native combat fixtures deliberately have the same display name.
+            // Redaction is per identity/slot, not removal of every matching string.
+            var originalView=(com.huntersandgates.society.network.SocietyView.Bracket)publicRow.card();
+            int winningSide=match.winner().equals(match.first())?1:2;
+            helper.assertTrue(fixture.services.civic().conceal(fixture.profile(0).hunterId,true),"Champion disclosure actually changes");
+            var concealed=TournamentService.rows(spectator).stream().filter(row->row.id().equals(fixture.eventId.toString())).findFirst().orElseThrow();
+            helper.assertTrue(concealed.card() instanceof com.huntersandgates.society.network.SocietyView.Bracket view
+                    &&view.champion().equals("Anonymous Hunter")&&view.bouts().getFirst().winner()==winningSide
+                    &&view.bouts().getFirst().winnerName().equals("Anonymous Hunter")
+                    &&(winningSide==1?view.bouts().getFirst().second().equals(originalView.bouts().getFirst().second())
+                            :view.bouts().getFirst().first().equals(originalView.bouts().getFirst().first()))
+                    &&view.entrants().stream().filter("Anonymous Hunter"::equals).count()==1
+                    &&!view.toString().contains(fixture.profile(0).hunterId.toString()),
+                    "Concealment redacts the winning identity while preserving the disclosed opponent and actual result");
+            fixture.services.civic().conceal(fixture.profile(0).hunterId,false);
             helper.assertTrue(second.isAlive() && second.getHealth() >= 1 && !second.isRemoved()
                             && fixture.profile(1).status == HunterLifeStatus.ACTIVE
                             && fixture.profile(1).injuryDaysRemaining == 0
@@ -531,6 +677,24 @@ public final class NativeSocietyTournamentGameTests {
         void register(UUID id, boolean isPlayer, String name) {
             services.civic().observe(id, isPlayer, name, 0, "E", CivicState.LicenseStatus.ACTIVE,
                     Math.max(0, nativeData.getSimulationCycle()));
+        }
+
+        SocietyView.Snapshot uiRead() {
+            return SocietyPortal.handle(player.player, new SocietyNetwork.Request(1, 0,
+                    SocietyView.Page.TOURNAMENTS, 0, "browse", "organizer", ""));
+        }
+        SocietyView.Snapshot uiAction(long revision, String action, String target, String value) {
+            return SocietyPortal.handle(player.player, new SocietyNetwork.Request(2, revision,
+                    SocietyView.Page.TOURNAMENTS, 0, action, target, value));
+        }
+        void assertUiDenied(UUID hunter, String description) {
+            String target = eventId + "/" + hunter;
+            String before = TournamentCodec.write(state);
+            var view = uiRead();
+            helper.assertTrue(view.rows().stream().noneMatch(row -> row.id().equals(target)), description + " (candidate projection)");
+            var denied = uiAction(view.revision(), "tournament_enroll_selected", target, "");
+            helper.assertTrue(denied.status().equals("denied") && before.equals(TournamentCodec.write(state)),
+                    description + " (fresh confirmation leaves the event untouched)");
         }
 
         void open(Kind kind, boolean playerBout) {

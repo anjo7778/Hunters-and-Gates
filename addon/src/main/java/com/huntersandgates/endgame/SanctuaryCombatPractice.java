@@ -66,6 +66,8 @@ public final class SanctuaryCombatPractice {
     }
     private static final Map<ServerPlayer,Session> ACTIVE=new IdentityHashMap<>();
     private static final Map<Entity,Session> TARGETS=new IdentityHashMap<>();
+    /** Exact owned bodies whose native section-tracking callback has not returned yet. */
+    private static final Map<Mob,Session> RETIRING=new IdentityHashMap<>();
     private static final Map<ServerPlayer,Report> REPORTS=new IdentityHashMap<>();
     private static final ThreadLocal<Entity> ADMITTING=new ThreadLocal<>();
     private SanctuaryCombatPractice(){}
@@ -117,7 +119,7 @@ public final class SanctuaryCombatPractice {
             &&contains(bounds(session.plot),session.target.getBoundingBox());
     }
     public static boolean start(ServerPlayer player,Mode mode){
-        if(player==null||mode==null||ACTIVE.size()>=MAX_SESSIONS||active(player)
+        if(player==null||mode==null||ACTIVE.size()+RETIRING.size()>=MAX_SESSIONS||active(player)
                 ||SanctuaryFacilities.movementActive(player)||ADMITTING.get()!=null)return false;
         var plot=PrivateSanctuary.facilitiesPlot(player).orElse(null);
         if(plot==null||!ownerReady(player,plot)||player.serverLevel().getGameTime()<0
@@ -168,13 +170,21 @@ public final class SanctuaryCombatPractice {
         return target==session.owner&&session.mode==Mode.SPAR&&attacker==session.target&&source.is(DamageTypes.MOB_ATTACK);
     }
     private static void finish(Session session,String reason,boolean report){
+        finish(session,reason,report,false);
+    }
+    private static void finish(Session session,String reason,boolean report,boolean deferBody){
         if(!ACTIVE.remove(session.owner,session))return;
         TARGETS.remove(session.target,session);
-        session.target.setNoAi(true);session.target.setTarget(null);session.target.discard();
+        session.target.setNoAi(true);session.target.setTarget(null);
+        if(deferBody)RETIRING.put(session.target,session);else session.target.discard();
         long ticks=Math.max(0,Math.min(MAX_TICKS,session.level.getGameTime()-session.started));
         var result=new Report(session.mode,session.hits,session.damage,session.received,ticks,reason);
         if(REPORTS.size()<MAX_SESSIONS||REPORTS.containsKey(session.owner))REPORTS.put(session.owner,result);
         if(report&&!session.owner.isRemoved())show(session.owner,result);
+    }
+    private static void retireBodies(java.util.function.Predicate<ServerLevel> level){
+        for(var session:new ArrayList<>(RETIRING.values()))
+            if(level.test(session.level)&&RETIRING.remove(session.target,session))session.target.discard();
     }
     public static boolean stop(ServerPlayer player){
         var session=ACTIVE.get(player);if(session==null)return false;
@@ -278,6 +288,7 @@ public final class SanctuaryCombatPractice {
     }
     private static boolean contain(Entity entity){
         if(!marked(entity)||entity.level().isClientSide)return true;
+        if(RETIRING.containsKey(entity))return false;
         var session=TARGETS.get(entity);
         if(session!=null&&valid(session))return true;
         if(session!=null)finish(session,"Practice ended or boundary lost",true);else entity.discard();
@@ -289,21 +300,26 @@ public final class SanctuaryCombatPractice {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void afterTick(EntityTickEvent.Post event){contain(event.getEntity());}
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
+        retireBodies(level->level.getServer()==event.getServer());
         for(var session:new ArrayList<>(ACTIVE.values()))if(session.level.getServer()==event.getServer()&&!valid(session))
             finish(session,session.level.getGameTime()-session.started>=MAX_TICKS?"Time limit reached":"Practice interrupted",true);
     }
     @SubscribeEvent public static void leave(EntityLeaveLevelEvent event){
-        var session=session(event.getEntity());if(session!=null)finish(session,"Participant left",false);
+        // onTrackingEnd executes inside native section iteration. Revoke the lease
+        // and melee permission now, but remove only its exact body after iteration.
+        var session=session(event.getEntity());if(session!=null)finish(session,"Participant left",false,true);
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
         if(event.getEntity() instanceof ServerPlayer player)close(player);
     }
     @SubscribeEvent public static void unload(LevelEvent.Unload event){
         for(var session:new ArrayList<>(ACTIVE.values()))if(session.level==event.getLevel())finish(session,"World unloaded",false);
+        retireBodies(level->level==event.getLevel());
         REPORTS.keySet().removeIf(player->player.level()==event.getLevel());
     }
     @SubscribeEvent public static void stopping(ServerStoppingEvent event){
         for(var session:new ArrayList<>(ACTIVE.values()))if(session.level.getServer()==event.getServer())finish(session,"World stopped",false);
+        retireBodies(level->level.getServer()==event.getServer());
         REPORTS.keySet().removeIf(player->player.getServer()==event.getServer());
     }
 }

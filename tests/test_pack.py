@@ -39,8 +39,18 @@ class PackTests(unittest.TestCase):
     def sync(self,commit='a'*40):return p.sync(self.root,self.source,commit,lambda _:self.data)
     def test_real_definition_is_complete_and_does_not_bundle_mod_jars(self):
         source=Path(__file__).resolve().parents[1];m,lock=p.validate(source)
-        self.assertEqual(len(lock['mods']),{1:7,2:8,3:10}[lock['schema']])
-        self.assertIn(309927, {m['projectID'] for m in lock['mods']})
+        expected_projects={388172,1003429,1666256,1673957,1679201,1686831,405076,
+                           918614,482378,1259252}
+        self.assertEqual({mod['projectID'] for mod in lock['mods']},expected_projects)
+        self.assertEqual(len(lock['mods']),len(expected_projects))
+        runtime=json.loads((source/'addon/dependencies.lock.json').read_text(encoding='utf-8'))
+        for project in (918614,482378,1259252):
+            with self.subTest(project=project):
+                self.assertEqual([mod for mod in lock['mods'] if mod['projectID']==project],
+                                 [mod for mod in runtime['mods'] if mod['projectID']==project])
+        # Curios is prepared and qualified with the Phase 6 source. Its pack pin
+        # is activated with the published addon, preserving the live alpha.7 pack.
+        self.assertEqual(len([mod for mod in runtime['mods'] if mod['projectID']==309927]),1)
         if lock['schema']>=2:
             self.assertEqual(len(lock['first_party']),1)
             self.assertEqual(lock['first_party'][0]['modId'],'huntersgates')

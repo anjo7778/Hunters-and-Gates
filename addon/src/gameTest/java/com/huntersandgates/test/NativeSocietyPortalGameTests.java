@@ -47,6 +47,12 @@ public final class NativeSocietyPortalGameTests {
                     helper.assertTrue(packet.equals(SocietyNetwork.Reply.CODEC.decode(wire)), "Actual portal page encodes with all action tooltips");
                 } finally { wire.release(); }
             }
+            for(Page page:Page.values())for(var section:com.huntersandgates.society.network.SocietyDirectory.Section.forPage(page)){
+                var browsed=SocietyPortal.handle(actor.player,new SocietyNetwork.Request(2,0,page,0,"browse",section.key(),""));
+                helper.assertTrue(browsed.healthy()&&!browsed.canEdit()&&!browsed.toString().contains(hunter.name)
+                        &&!browsed.toString().contains(id.toString())&&!browsed.toString().contains("987654")
+                        &&!browsed.toString().contains("8675309"),"Section selection cannot reveal concealed data or grant owner access");
+            }
             var denied = SocietyPortal.handle(actor.player, request(0, Page.SETTINGS, "careers_toggle", "life"));
             helper.assertTrue(denied.status().equals("denied") && services.life().autonomousCareers()
                     && services.policyRevision() == 0, "Forged owner action leaves all settings untouched");
@@ -56,6 +62,43 @@ public final class NativeSocietyPortalGameTests {
                     "Stale choices are rejected before an action can mutate the current world");
         } finally {
             data.allHunterProfiles().remove(hunter); carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(quarantine); data.setDirty();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
+    public static void disclosedHunterDossierUsesOnlyPublicRegistration(GameTestHelper helper) {
+        var data=SocietyServices.nativeData(helper.getLevel().getServer());
+        var carrier=(SocietyServicesCarrier)(Object)data;
+        var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        var services=new SocietyServicesState();UUID id=UUID.randomUUID();
+        var hunter=new SocietyHunterProfile(id,null,"Dossier verification identity","B","Fighter");
+        hunter.marketGold=8675309;hunter.potential=987654;
+        try(var actor=TestHunters.unawakened(helper)){
+            carrier.hg$setServices(services);carrier.hg$setQuarantinedServices(null);data.putHunterProfile(hunter);
+            services.civic().observe(id,false,hunter.name,0,"B",CivicState.LicenseStatus.ACTIVE,0);
+            var query=new SocietyNetwork.Request(1,0,Page.HUNTERS,0,"browse","all",hunter.name);
+            var reply=SocietyPortal.handle(actor.player,query);
+            var row=reply.rows().stream().filter(r->r.id().equals(id.toString())).findFirst().orElseThrow();
+            var published=services.civic().publicProfile(id).orElseThrow();
+            helper.assertTrue(row.card() instanceof Dossier d&&d.registered()&&d.license().equals(published.license().name())
+                    &&d.raids()==published.raids()&&d.rescues()==published.rescues()&&d.discoveries()==published.discoveries(),
+                    "Dossier uses actual disclosed Association records");
+            helper.assertTrue(!reply.toString().contains("987654")&&!reply.toString().contains("8675309"),
+                    "Public dossier never includes native potential or wallet");
+            helper.assertTrue(((Dossier)row.card()).presenceEntityId()==null,
+                    "An offline native profile does not invent a portrait entity");
+            hunter.presenceEntityId=UUID.randomUUID();
+            var absent=SocietyPortal.handle(actor.player,query).rows().stream().filter(r->r.id().equals(id.toString())).findFirst().orElseThrow();
+            helper.assertTrue(((Dossier)absent.card()).presenceEntityId()==null,
+                    "A saved presence UUID without an actual tracked native entity is not projected");
+            services.civic().conceal(id,true);
+            helper.assertTrue(services.civic().publicProfile(id).isEmpty()
+                    &&SocietyPortal.handle(actor.player,query).rows().stream().noneMatch(r->r.id().equals(id.toString())),
+                    "Concealment removes the dossier from the public directory");
+        }finally{
+            data.allHunterProfiles().remove(hunter);carrier.hg$setServices(previous);
+            carrier.hg$setQuarantinedServices(quarantine);data.setDirty();
         }
         helper.succeed();
     }
@@ -84,6 +127,38 @@ public final class NativeSocietyPortalGameTests {
     }
 
     @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
+    public static void itemMetadataRespectsNativeTooltipVisibility(GameTestHelper helper){
+        var registries=helper.getLevel().registryAccess();
+        var sharpness=registries.registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS);
+        var sword=new ItemStack(Items.DIAMOND_SWORD);sword.enchant(sharpness,2);
+        var modifiers=net.minecraft.world.item.component.ItemAttributeModifiers.builder().add(
+                net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+                new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates_test","preview_attack"),3.25,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND).build();
+        sword.set(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,modifiers);
+        var metadata=com.huntersandgates.society.commerce.CommerceService.previewItem(sword,registries).metadata();
+        helper.assertTrue(metadata.available()&&metadata.rarity().name().equals(sword.getRarity().name())
+                &&metadata.enchantments().contains(net.minecraft.world.item.enchantment.Enchantment.getFullname(sharpness,2).getString())
+                &&metadata.modifiers().size()==1&&metadata.modifiers().getFirst().amount()==3.25
+                &&metadata.modifiers().getFirst().slot().equals("MAINHAND"),
+                "Projection records actual visible enchantment, native rarity and exact component modifier");
+        sword.set(net.minecraft.core.component.DataComponents.ENCHANTMENTS,
+                sword.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS,
+                        net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY).withTooltip(false));
+        sword.set(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,modifiers.withTooltip(false));
+        var hidden=com.huntersandgates.society.commerce.CommerceService.previewItem(sword,registries).metadata();
+        helper.assertTrue(hidden.available()&&hidden.enchantments().isEmpty()&&hidden.modifiers().isEmpty(),
+                "Hidden native component tooltips are not disclosed");
+        sword.set(net.minecraft.core.component.DataComponents.HIDE_TOOLTIP,net.minecraft.util.Unit.INSTANCE);
+        helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.previewItem(sword,registries).metadata().available(),
+                "An entirely hidden tooltip does not disclose extended metadata");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
     public static void deadConnectionsCannotConsumeSavedItemEntitlements(GameTestHelper helper) {
         var data = SocietyServices.nativeData(helper.getLevel().getServer());
         var carrier = (SocietyServicesCarrier) (Object) data;
@@ -95,9 +170,21 @@ public final class NativeSocietyPortalGameTests {
             var opened = SocietyPortal.handle(buyer.player, new SocietyNetwork.Request(1, 0, Page.MARKET, 0, "auction_open", "", "1000"));
             helper.assertTrue(opened.status().equals("applied"), "The original item enters native escrow");
             var lot = state.commerce().lots().getFirst();
+            var market=opened.rows().stream().filter(row->row.id().equals(lot.id.toString())).findFirst().orElseThrow();
+            helper.assertTrue(market.card() instanceof ItemPreview preview&&preview.itemId().equals("minecraft:diamond_sword")
+                    &&preview.damage()==71&&preview.count()==1&&preview.maxDamage()==original.getMaxDamage()
+                    &&preview.metadata().available()&&preview.metadata().rarity().name().equals(original.getRarity().name()),
+                    "Public auction preview reflects the exact escrowed type, count, wear and native rarity");
             var cancelled = SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "auction_cancel", lot.id.toString()));
             helper.assertTrue(cancelled.status().equals("applied") && lot.status == CommerceState.LotStatus.STORED,
                     "Cancelled auction retains one collectable item");
+            try(var stranger=TestHunters.unawakened(helper)){
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.previewLot(stranger.player,state.commerce(),lot.id)==null,
+                        "Private stored lot is not an item preview entitlement");
+                var privateMarket=SocietyPortal.handle(stranger.player,request(0,Page.MARKET,"read",""));
+                helper.assertTrue(privateMarket.rows().stream().noneMatch(row->row.id().equals(lot.id.toString())),
+                        "Private warehouse items are absent from other customers' public records");
+            }
             buyer.player.setHealth(0);
             var denied = SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "lot_claim", lot.id.toString()));
             helper.assertTrue(denied.status().equals("denied") && lot.status == CommerceState.LotStatus.STORED
@@ -123,10 +210,23 @@ public final class NativeSocietyPortalGameTests {
         try (var buyer = TestHunters.awakened(helper); var stranger = TestHunters.awakened(helper)) {
             carrier.hg$setServices(new SocietyServicesState()); carrier.hg$setQuarantinedServices(null);
             buyer.state().golds = 1000; stranger.state().golds = 1000;
+            var insurance = SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(2,0,Page.SERVICES,0,"browse","insurance",""));
+            helper.assertTrue(insurance.total()==1&&insurance.rows().getFirst().id().equals("insurance"),"Insurance section contains the actual policy offer only");
+            var invalidSection=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(3,0,Page.SERVICES,0,"browse","auctions",""));
+            helper.assertTrue(invalidSection.status().equals("invalid")&&invalidSection.total()==1&&invalidSection.rows().getFirst().id().equals("insurance"),
+                    "A section from another page is rejected without changing the current selection");
             var quoted = SocietyPortal.handle(buyer.player, request(0, Page.SERVICES, "insurance", "insurance"));
             var offer = quoted.rows().stream().filter(row -> row.actions().stream().anyMatch(a -> a.verb().equals("accept_offer"))).findFirst().orElseThrow();
+            helper.assertTrue(offer.card() instanceof QuotePreview preview&&preview.gold()==350&&preview.days()==7
+                            &&preview.subject()==null&&preview.offhand()==null,
+                    "Quote projection exposes only real insurance terms, not the customer's inventory");
             helper.assertTrue(quoted.status().equals("applied") && offer.title().contains("350 gold") && buyer.state().golds == 1000,
                     "Reviewing a real service exposes the exact price without spending gold");
+            var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(4,0,Page.SERVICES,0,"browse","orders","no matching records"));
+            helper.assertTrue(filtered.total()==1&&filtered.rows().getFirst().id().equals(offer.id())&&buyer.state().golds==1000,
+                    "Pending authenticated quote survives section and text filtering without charging");
+            var privateView=SocietyPortal.handle(stranger.player,new SocietyNetwork.Request(4,0,Page.SERVICES,0,"browse","orders",""));
+            helper.assertTrue(privateView.rows().stream().noneMatch(row->row.id().equals(offer.id())),"Quote cannot leak to another customer");
             var impersonation = SocietyPortal.handle(stranger.player, request(0, Page.SERVICES, "accept_offer", offer.id()));
             helper.assertTrue(impersonation.status().equals("denied") && stranger.state().golds == 1000,
                     "Another connection cannot accept a customer's quote");
@@ -135,6 +235,13 @@ public final class NativeSocietyPortalGameTests {
             helper.assertTrue(accepted.status().equals("applied") && repeated.status().equals("denied")
                             && buyer.state().golds == 650 && carrier.hg$getServices().commerce().contracts().size() == 1,
                     "One acceptance pays one quoted premium; replay never creates another charge or contract");
+            var contracts=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(5,0,Page.SERVICES,0,"browse","contracts",""));
+            helper.assertTrue(contracts.total()==1&&contracts.rows().getFirst().title().toLowerCase(java.util.Locale.ROOT).contains("insurance"),
+                    "Paid policy appears in the customer's contract section");
+            var strangerContracts=SocietyPortal.handle(stranger.player,new SocietyNetwork.Request(5,0,Page.SERVICES,0,"browse","contracts",""));
+            helper.assertTrue(strangerContracts.total()==0,"Another customer's private contract is excluded");
+            var market=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(6,0,Page.MARKET,0,"browse","payments",""));
+            helper.assertTrue(market.total()==1&&market.rows().getFirst().id().equals("proceeds"),"Market payments have their own section");
         } finally { carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(quarantine); data.setDirty(); }
         helper.succeed();
     }
@@ -170,6 +277,14 @@ public final class NativeSocietyPortalGameTests {
             helper.assertTrue(row.lines().contains("Grade: UNGRADED · Rarity: UNCLASSIFIED · Type: UNCLASSIFIED")
                 &&row.lines().contains("Durability: "+(original.getMaxDamage()-71)+"/"+original.getMaxDamage())
                 &&row.lines().size()<=5,"Actual damaged original preview does not invent a grade");
+            helper.assertTrue(row.card() instanceof ItemPreview preview&&preview.itemId().equals("minecraft:diamond_sword")
+                &&preview.count()==1&&preview.damage()==71&&preview.maxDamage()==original.getMaxDamage(),
+                "Fixed-price listings retain the same native item card and original condition as auctions");
+            var section=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(10,offer.revision(),Page.MARKET,0,
+                "browse","auctions","grade:ungraded"));
+            helper.assertTrue(section.rows().stream().anyMatch(r->r.id().equals(id)&&r.card() instanceof ItemPreview)
+                &&section.rows().stream().noneMatch(r->r.id().equals("proceeds")),
+                "Structured equipment filters compose with the new authoritative market sections and native previews");
             var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(11,offer.revision(),Page.MARKET,0,"filter","","grade:S"));
             helper.assertTrue(filtered.rows().stream().noneMatch(r->r.id().equals(id))
                 &&filtered.rows().stream().anyMatch(r->r.id().equals("proceeds")),"Grade filter retains payment access but excludes ungraded gear");

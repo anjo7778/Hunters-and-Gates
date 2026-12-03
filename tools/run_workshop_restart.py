@@ -21,7 +21,7 @@ import uuid
 from verify_workshop_restart import (CUTS, ROOT, bounded, digest, require, verify_manifest,
                                      verify_pair, verify_run, verify_xml)
 
-SOURCE_PATHS = ("addon/src", "addon/build.gradle", "addon/dependencies.lock.json", "tools", "tests",
+SOURCE_PATHS = ("addon/src", "addon/build.gradle", "addon/gradle.properties", "addon/dependencies.lock.json", "tools", "tests",
                 ".github/workflows", "pack.lock.json", "manifest.json", "overrides")
 
 

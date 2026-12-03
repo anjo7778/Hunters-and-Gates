@@ -92,7 +92,7 @@ public final class NativeTabletShell {
         drewFrame=true;
     }
     private static void drawChrome(GuiGraphics g,NativeHubViewport v,int mouseX,int mouseY){
-        var font=Minecraft.getInstance().font;
+        var font=CivicTypography.body();
         int w=v.width(),h=v.height();
         CivicTheme.panel(g,9,5,w-18,17,false);
         CivicTheme.icon(g,0,14,7,12);
@@ -106,7 +106,7 @@ public final class NativeTabletShell {
     }
     private static void drawControl(GuiGraphics g,int x,int y,int w,int h,String text,boolean hover){
         CivicTheme.panel(g,x,y,w,h,hover);
-        var f=Minecraft.getInstance().font;
+        var f=CivicTypography.body();
         String clipped=CivicTheme.clip(f,text,w-8);
         g.drawString(f,clipped,x+(w-f.width(clipped))/2,y+(h-f.lineHeight)/2+1,CivicTheme.TEXT,false);
     }

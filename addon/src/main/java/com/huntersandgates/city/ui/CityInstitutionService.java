@@ -129,7 +129,7 @@ public final class CityInstitutionService {
 
         @Override public boolean permits(Page page, String verb, String target) {
             if (!pages.contains(page)) return false;
-            if (verb.equals("read") || verb.equals("filter")) return true;
+            if (verb.equals("read") || verb.equals("filter") || verb.equals("browse")) return true;
             return switch (page) {
                 case MARKET -> Set.of("auction_open", "auction_bid", "auction_cancel", "fixed_price_open", "fixed_price_buy", "fixed_price_cancel", "lot_claim", "proceeds_claim").contains(verb)
                         ||pressCounter()&&Set.of("commission_magazine","commission_card").contains(verb);
@@ -198,7 +198,7 @@ public final class CityInstitutionService {
                 };
                 if (!include) continue;
                 result.add(new Row(row.id(), row.title(), row.lines(), row.actions().stream()
-                        .filter(a -> permits(page, a.verb(), row.id())).toList()));
+                        .filter(a -> permits(page, a.verb(), row.id())).toList(), row.card()));
             }
             return List.copyOf(result);
         }

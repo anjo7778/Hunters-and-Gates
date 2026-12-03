@@ -33,6 +33,23 @@ def example():
 
 class NativeAirTimetableContractTest(unittest.TestCase):
     def check(self,wait,leg):return gate.validate(wait,leg,0,{"123","124","125"})
+    def test_private_offer_wait_spans_purchase_without_a_new_entry_or_deadline(self):
+        wait, leg = example()
+        purchase = wait["entry_server_tick"] + 1
+        original = deepcopy(wait)
+        with self.assertRaisesRegex(ValueError, "AIR wait entry tick"):
+            gate.validate(wait, leg, purchase, {"123"})
+        gate.validate(wait, leg, purchase, {"123"}, offer_before_purchase=True)
+        self.assertEqual(wait, original)
+
+    def test_private_offer_cannot_reset_its_original_wait_after_purchase(self):
+        wait, leg = example()
+        with self.assertRaisesRegex(ValueError, "AIR wait entry tick"):
+            gate.validate(wait, leg, wait["entry_server_tick"] - 1, {"123"}, offer_before_purchase=True)
+        wait["deadline_native_millis"] += 50
+        with self.assertRaises(ValueError):
+            gate.validate(wait, leg, 195, {"123"}, offer_before_purchase=True)
+
     def test_valid_synthetic_contract_retains_original_max_two(self):
         wait,leg=example();self.assertEqual(self.check(wait,leg)["budget_millis"],1420100)
     def test_realistic_wait_can_exceed_four_minutes_without_accelerating_time(self):

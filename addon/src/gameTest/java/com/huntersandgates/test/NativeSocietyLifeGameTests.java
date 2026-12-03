@@ -88,6 +88,46 @@ public final class NativeSocietyLifeGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void academyPanelUsesNativeResidenceAndRejectsForeignAssignment(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var viewer=TestHunters.unawakened(helper)){
+            var teacher=f.hunter("Public instructor",40,10);var pupil=f.hunter("Compatible student",1,500);
+            LifeService.changeCareer(f.server,teacher.hunterId,LifeState.Career.INSTRUCTOR);
+            f.life.registerInstructor(teacher.hunterId);
+            var civic=SocietyServices.state(f.server).civic();
+            civic.observe(teacher.hunterId,false,teacher.name,0,"E",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,f.cycle);
+            var panel=LifeService.academyPanel(viewer.player,0,"Region");
+            helper.assertTrue(panel!=null&&!panel.canAssign()&&panel.students()==0&&panel.completedLessons()==0
+                    &&panel.instructors().size()==1&&panel.instructors().getFirst().name().equals(teacher.name)
+                    &&panel.instructors().getFirst().specialty().equals("FRONTLINE")
+                    &&panel.instructors().getFirst().assignmentTarget().isEmpty(),"Public academy uses actual instructor and specialty without owner action IDs");
+            var initial=com.huntersandgates.society.SocietyPortal.handle(viewer.player,new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
+                    com.huntersandgates.society.network.SocietyView.Page.ACADEMY,0,"browse","institutions",""));
+            var forged=new com.huntersandgates.society.network.SocietyNetwork.Request(2,initial.revision(),
+                    com.huntersandgates.society.network.SocietyView.Page.ACADEMY,0,"academy_assign","0/"+teacher.hunterId,pupil.name);
+            var denied=com.huntersandgates.society.SocietyPortal.handle(viewer.player,forged);
+            helper.assertTrue(denied.status().equals("denied")
+                    &&!LifeService.assignAcademyMentor(viewer.player,0,teacher.hunterId,pupil.name)
+                    &&f.life.person(pupil.hunterId).mentor()==null&&pupil.marketGold==500,
+                    "A forged native assignment cannot enroll a student or spend tuition");
+            civic.conceal(teacher.hunterId,true);
+            helper.assertTrue(LifeService.academyPanel(viewer.player,0,"Region").instructors().isEmpty(),"Current concealment removes the teacher");
+            civic.conceal(teacher.hunterId,false);
+            var countries=CountryServer.data(f.server).state();
+            countries.migrate(teacher.hunterId,1,0,f.cycle);
+            helper.assertTrue(LifeService.academyPanel(viewer.player,0,"Region").instructors().isEmpty()
+                    &&LifeService.academyViews(f.server).stream().noneMatch(a->a.instructors().contains(teacher.name)),
+                    "Both academy surfaces omit an instructor whose actual residence has changed");
+            countries.migrate(teacher.hunterId,0,0,f.cycle);
+            helper.assertTrue(LifeService.requestMentor(f.server,pupil.hunterId,teacher.hunterId)
+                    &&LifeService.trainAtAcademy(f.server,pupil.hunterId),"Native mentorship and paid training remain authoritative");
+            panel=LifeService.academyPanel(viewer.player,0,"Region");
+            helper.assertTrue(panel.students()==1&&panel.completedLessons()==1&&pupil.marketGold==500-(5L+Math.clamp(teacher.level,1,100)),
+                    "Only actual paid training updates the displayed completed lessons");
+        }helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void noncombatCareerGatesRealNativeContractsAndPreservesIdentity(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper)) {
             var hunter = f.hunter("Career hunter", 20, 500);

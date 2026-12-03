@@ -82,7 +82,7 @@ def _fleet(value,schedules,active_key,known,*,compact):
         require(all(active[sid]==int(row[active_key]) for sid,row in by_side.items()),"Native AIR schedule and actual occupancy disagree")
     return rows
 
-def validate(value,leg,ticket_start,fleet):
+def validate(value,leg,ticket_start,fleet,*,offer_before_purchase=False):
     wait=mapping(value,"Frozen native AIR wait")
     for key,expected in {"schema":1,"quantum_millis":QUANTUM,"stop_grace_millis":STOP_GRACE,"stall_wall_limit_millis":STALL_LIMIT,"fixture_total_limit_millis":TOTAL_LIMIT}.items():
         require(type(wait.get(key)) is int and wait[key]==expected,"AIR wait changed its "+key+" contract")
@@ -95,7 +95,11 @@ def validate(value,leg,ticket_start,fleet):
     alighting=mapping(leg.get("alighting"),"Actual native AIR alighting")
     require(alighting.get("destination_platform")==destination and alighting.get("native_vehicle")==vehicle,"AIR wait differs from actual destination/vehicle")
     boarding=integer(leg.get("start_tick"),ticket_start,LONG_MAX,"Actual AIR boarding tick")
-    entry_tick=integer(wait.get("entry_server_tick"),ticket_start,boarding,"AIR wait entry tick")
+    # Private charter observes the empty/open offer before the actual purchase.
+    # One original entry/deadline/history must span that purchase and boarding.
+    # Ordinary public flights still begin their observation after purchase.
+    entry_tick=integer(wait.get("entry_server_tick"),0 if offer_before_purchase else ticket_start,
+                       ticket_start if offer_before_purchase else boarding,"AIR wait entry tick")
     entry=integer(wait.get("entry_native_millis"),0,LONG_MAX,"AIR entry clock")
     integer(wait.get("component_section_count"),1,131072,"Original complete AIR component")
     frozen,active,rotation=_schedules(wait.get("schedules"),"active_at_entry",origin,destination,route)

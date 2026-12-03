@@ -29,7 +29,7 @@ public final class NativeTransportAirDispatchGameTests {
             public void testFailed(GameTestInfo test,GameTestRunner runner){fixture.close();}
             public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner){fixture.close();}
         });
-        int[] ticks={0},maximumActive={0};Map<Long,Progress> progress=new HashMap<>();Map<Long,Integer> completed=new HashMap<>();
+        int[] ticks={0},maximumActive={0},rejectedFinalApproaches={0};Map<Long,Progress> progress=new HashMap<>();Map<Long,Integer> completed=new HashMap<>();
         long entryTick=fixture.level.getGameTime();
         long entryMillis=MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis();
         helper.startSequence().thenExecuteFor(64001,()->{
@@ -59,6 +59,12 @@ public final class NativeTransportAirDispatchGameTests {
                         var head=vehicle.getHeadPositionAndTiltAngle().position();
                         track.minX=Math.min(track.minX,head.x());track.maxX=Math.max(track.maxX,head.x());track.maxY=Math.max(track.maxY,head.y());
                         var extra=vehicle.vehicleExtraData;
+                        if(track.stage==2&&vehicle.isMoving()&&extra.getNextPlatformId()==origin.getId()){
+                            helper.assertTrue(!NativeAirArrivalPreview.servesNextStop(vehicle,origin.getId(),
+                                            simulator.routeIdMap.get(fixture.publicRoute),simulator.depotIdMap.get(extra.getDepotId())),
+                                    "A proven A-B final return cannot become another outbound pickup; previous="+extra.getPreviousRouteId()+" this="+extra.getThisRouteId()+" next="+extra.getNextRouteId());
+                            rejectedFinalApproaches[0]++;
+                        }
                         boolean atOrigin=NativePlatformArrival.matches(vehicle,origin);
                         boolean atDestination=NativePlatformArrival.matches(vehicle,destination);
                         if(atOrigin||atDestination) {
@@ -77,6 +83,8 @@ public final class NativeTransportAirDispatchGameTests {
                                     ticks[0],vehicle.getId(),extra.getSidingId(),completed);
                             if(completed.size()==2&&completed.values().stream().allMatch(count->count>=2)){
                                 helper.assertTrue(maximumActive[0]<=1,"Native departures reserve the shared service while both original max-two fleets remain available");
+                                helper.assertTrue(rejectedFinalApproaches[0]>0,
+                                        "The actual ending approach must exercise the no-onward-service guidance counter");
                                 fixture.log(ticks[0],progress);fixture.succeedAfterCleanup(helper);return;
                             }
                         }
@@ -93,7 +101,8 @@ public final class NativeTransportAirDispatchGameTests {
     @GameTest(template="empty",batch="huntersgates_native_air_arrival_preview",timeoutTicks=65000)
     public static void nativeAirArrivalPreviewMatchesActualBogieArrivalWithoutAdvancingOrMutatingTheVehicle(GameTestHelper helper)throws Exception{
         var fixture=new Fixture(helper);int[] ticks={0};boolean[] done={false};
-        Map<Long,NativeAirArrivalPreview.Reading> predictions=new HashMap<>();Map<Long,Integer> predictedAt=new HashMap<>();Set<Long> validated=new HashSet<>();
+        Map<PreviewKey,NativeAirArrivalPreview.Reading> predictions=new HashMap<>();Map<PreviewKey,Integer> predictedAt=new HashMap<>();
+        Set<PreviewKey> validated=new HashSet<>();Set<Long> validatedSidings=new HashSet<>(),validatedPlatforms=new HashSet<>();
         int[] readySamples={0},eligibleSamples={0},readSamples={0};
         helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
             public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info){}
@@ -113,51 +122,72 @@ public final class NativeTransportAirDispatchGameTests {
             var destination=simulator.platforms.stream().filter(platform->platform.containsPos(fixture.destination.inside())&&platform.containsPos(fixture.destination.entrance())).findFirst().orElse(null);
             if(origin==null||destination==null)return;
             for(var vehicle:fleet.values()){
-                var extra=vehicle.vehicleExtraData;long siding=extra.getSidingId();if(validated.contains(siding))continue;
-                if(!predictions.containsKey(siding)&&vehicle.isMoving()){
-                    String before=org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).toString();
-                    String extraBefore=org.mtr.core.tool.Utilities.getJsonObjectFromData(extra).toString();
-                    long clock=simulator.getCurrentMillis();
-                    boolean serves=NativeAirArrivalPreview.servesNextStop(vehicle,origin.getId(),
-                            simulator.routeIdMap.get(fixture.publicRoute),simulator.depotIdMap.get(extra.getDepotId()));
-                    if(serves)eligibleSamples[0]++;
-                    var read=serves?NativeAirArrivalPreview.read(vehicle,origin):null;
-                    helper.assertTrue(clock==simulator.getCurrentMillis()
-                                    &&before.equals(org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).toString())
-                                    &&extraBefore.equals(org.mtr.core.tool.Utilities.getJsonObjectFromData(extra).toString()),
-                            "Arrival guidance cannot advance native time or mutate original movement/path/door state");
-                    if(read!=null)readSamples[0]++;
-                    if(read!=null&&read.remaining()>1){
-                        predictions.put(siding,read);predictedAt.put(siding,ticks[0]);
-                        System.out.println("HG_NATIVE_AIR_PREVIEW_PLAN vehicle="+vehicle.getId()+" siding="+siding+" tick="+ticks[0]+" remaining="+read.remaining()+" reversed="+read.reversed());
-                    }
-                }
-                var prediction=predictions.get(siding);
-                if(prediction!=null&&prediction.vehicle()==vehicle.getId()&&NativePlatformArrival.matches(vehicle,origin)
-                        &&extra.getNextPlatformId()==destination.getId()
-                        &&(extra.getThisRouteId()==fixture.publicRoute||extra.getNextRouteId()==fixture.publicRoute)){
-                    var actual=vehicle.getVehicleCarsAndPositions();helper.assertTrue(actual.size()==prediction.cars().size(),"Original native consist is unchanged");
-                    for(int i=0;i<actual.size();i++){
-                        var expected=prediction.cars().get(i);var current=actual.get(i);
-                        helper.assertTrue(current.left().getVehicleId().equals(expected.definition().getVehicleId())&&current.right().size()==expected.bogies().size(),"Preview retains the exact native model/bogies");
-                        for(int b=0;b<current.right().size();b++){
-                            var a=current.right().get(b);var e=expected.bogies().get(b);
-                            var av=a.positionAndTiltAngle1().position();var ev=e.positionAndTiltAngle1().position();
-                            var bv=a.positionAndTiltAngle2().position();var fv=e.positionAndTiltAngle2().position();
-                            double error=Math.max(Math.sqrt((av.x()-ev.x())*(av.x()-ev.x())+(av.y()-ev.y())*(av.y()-ev.y())+(av.z()-ev.z())*(av.z()-ev.z())),
-                                    Math.sqrt((bv.x()-fv.x())*(bv.x()-fv.x())+(bv.y()-fv.y())*(bv.y()-fv.y())+(bv.z()-fv.z())*(bv.z()-fv.z())));
-                            helper.assertTrue(error<.25,"Native arrival guidance differs from actual original open stop by "+error+"m");
+                var extra=vehicle.vehicleExtraData;long siding=extra.getSidingId();
+                // Bind both exact original sidings, but sample whichever actual onward
+                // stop each is approaching. The route-start siding begins at A, so
+                // requiring its moving approach to A mistakes the final return for
+                // another departure. Require both sidings AND both airport stops.
+                var nativeSiding=simulator.sidings.stream().filter(value->value.getId()==siding).findFirst().orElse(null);
+                if(nativeSiding==null)continue;
+                var home=fixture.plan.stops().stream().filter(stop->stop.depot()
+                        &&nativeSiding.containsPos(stop.inside())&&nativeSiding.containsPos(stop.entrance())).findFirst().orElse(null);
+                if(home==null)continue;
+                boolean fromOrigin=home.facility().id().equals(fixture.origin.facility().id());
+                boolean fromDestination=home.facility().id().equals(fixture.destination.facility().id());
+                helper.assertTrue(fromOrigin!=fromDestination,"Each original native siding has exactly one reviewed home airport");
+                for(var target:List.of(origin,destination)){
+                    var onward=target.getId()==origin.getId()?destination:origin;
+                    var key=new PreviewKey(siding,target.getId());if(validated.contains(key))continue;
+                    if(!predictions.containsKey(key)&&vehicle.isMoving()
+                            &&NativeAirArrivalPreview.servesNextStop(vehicle,target.getId(),simulator.routeIdMap.get(fixture.publicRoute),
+                                    simulator.depotIdMap.get(extra.getDepotId()))){
+                        eligibleSamples[0]++;
+                        String before=org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).toString();
+                        String extraBefore=org.mtr.core.tool.Utilities.getJsonObjectFromData(extra).toString();
+                        long clock=simulator.getCurrentMillis();var read=NativeAirArrivalPreview.read(vehicle,target);
+                        helper.assertTrue(clock==simulator.getCurrentMillis()
+                                        &&before.equals(org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).toString())
+                                        &&extraBefore.equals(org.mtr.core.tool.Utilities.getJsonObjectFromData(extra).toString()),
+                                "Arrival guidance cannot advance native time or mutate original movement/path/door state");
+                        if(read!=null)readSamples[0]++;
+                        if(read!=null&&read.remaining()>1){
+                            predictions.put(key,read);predictedAt.put(key,ticks[0]);
+                            System.out.println("HG_NATIVE_AIR_PREVIEW_PLAN vehicle="+vehicle.getId()+" siding="+siding+" target="+target.getId()+" tick="+ticks[0]+" remaining="+read.remaining()+" reversed="+read.reversed());
                         }
                     }
-                    helper.assertTrue(fixture.level.getChunkSource().getChunkNow(fixture.x>>4,fixture.z>>4)==null,"Read-only guidance cannot load native route chunks");
-                    validated.add(siding);
-                    System.out.println("HG_NATIVE_AIR_PREVIEW vehicle="+vehicle.getId()+" siding="+siding+" forecastTick="+predictedAt.get(siding)+" actualOpenStopTick="+ticks[0]+" originalRemaining="+prediction.remaining());
-                    if(validated.size()==2){done[0]=true;fixture.succeedAfterCleanup(helper);return;}
+                    var prediction=predictions.get(key);
+                    if(prediction!=null&&prediction.vehicle()==vehicle.getId()&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0
+                            &&NativePlatformArrival.matches(vehicle,target)&&extra.getNextPlatformId()==onward.getId()
+                            &&(extra.getThisRouteId()==fixture.publicRoute||extra.getNextRouteId()==fixture.publicRoute)){
+                        helper.assertTrue(prediction.reversed()==vehicle.getReversed(),
+                                "Preview must retain actual arrival orientation; forecast="+prediction.reversed()+" actual="+vehicle.getReversed());
+                        var actual=vehicle.getVehicleCarsAndPositions();helper.assertTrue(actual.size()==prediction.cars().size(),"Original native consist is unchanged");
+                        for(int i=0;i<actual.size();i++){
+                            var expected=prediction.cars().get(i);var current=actual.get(i);
+                            helper.assertTrue(current.left().getVehicleId().equals(expected.definition().getVehicleId())&&current.right().size()==expected.bogies().size(),"Preview retains the exact native model/bogies");
+                            for(int b=0;b<current.right().size();b++){
+                                var a=current.right().get(b);var e=expected.bogies().get(b);
+                                var av=a.positionAndTiltAngle1().position();var ev=e.positionAndTiltAngle1().position();
+                                var bv=a.positionAndTiltAngle2().position();var fv=e.positionAndTiltAngle2().position();
+                                double error=Math.max(Math.sqrt((av.x()-ev.x())*(av.x()-ev.x())+(av.y()-ev.y())*(av.y()-ev.y())+(av.z()-ev.z())*(av.z()-ev.z())),
+                                        Math.sqrt((bv.x()-fv.x())*(bv.x()-fv.x())+(bv.y()-fv.y())*(bv.y()-fv.y())+(bv.z()-fv.z())*(bv.z()-fv.z())));
+                                helper.assertTrue(error<.25,"Native arrival guidance differs from actual original open stop by "+error+"m; forecast_reversed="+prediction.reversed()+" actual_reversed="+vehicle.getReversed()+" native_stop="+extra.getStoppingPoint()+" native_progress="+org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).get("railProgress"));
+                            }
+                        }
+                        helper.assertTrue(fixture.level.getChunkSource().getChunkNow(fixture.x>>4,fixture.z>>4)==null
+                                &&fixture.level.getChunkSource().getChunkNow(Math.toIntExact(fixture.origin.inside().getX()>>4),Math.toIntExact(fixture.origin.inside().getZ()>>4))==null
+                                &&fixture.level.getChunkSource().getChunkNow(Math.toIntExact(fixture.destination.inside().getX()>>4),Math.toIntExact(fixture.destination.inside().getZ()>>4))==null,
+                                "Read-only guidance cannot load either native airport's route chunks");
+                        validated.add(key);validatedSidings.add(siding);validatedPlatforms.add(target.getId());
+                        System.out.println("HG_NATIVE_AIR_PREVIEW vehicle="+vehicle.getId()+" siding="+siding+" target="+target.getId()+" forecastTick="+predictedAt.get(key)+" actualOpenStopTick="+ticks[0]+" originalRemaining="+prediction.remaining());
+                        if(validatedSidings.size()==2&&validatedPlatforms.size()==2){done[0]=true;fixture.succeedAfterCleanup(helper);return;}
+                    }
                 }
             }
-            if(ticks[0]>=64000){fixture.log(ticks[0],Map.of());helper.fail("Native usable arrival not validated; ready="+readySamples[0]+" eligible="+eligibleSamples[0]+" read="+readSamples[0]+" validatedSidings="+validated.size());}
+            if(ticks[0]>=64000){fixture.log(ticks[0],Map.of());helper.fail("Native usable arrival not validated; ready="+readySamples[0]+" eligible="+eligibleSamples[0]+" read="+readSamples[0]+" validatedSidings="+validatedSidings.size()+" validatedPlatforms="+validatedPlatforms.size()+" validatedReads="+validated.size());}
         });
     }
+    private record PreviewKey(long siding,long platform) {}
     private static final class Progress {int stage;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,maxY=Double.NEGATIVE_INFINITY;}
     @GameTest(template="empty",batch="huntersgates_native_air_rider_denial",timeoutTicks=100)
     @SuppressWarnings("unchecked")

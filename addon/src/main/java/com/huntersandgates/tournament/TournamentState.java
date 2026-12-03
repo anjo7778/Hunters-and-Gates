@@ -172,12 +172,19 @@ public final class TournamentState {
         if (evicted != null) { events.remove(evicted.id()); eventFloor = Math.max(eventFloor, evicted.createdCycle()); }
         events.put(id, value); issued.add(id); revision = next; return value;
     }
+    /** Read-only admission query; browsing never reserves an entrant or changes a bracket. */
+    public boolean canEnroll(UUID eventId, Entrant entrant) {
+        Event event = events.get(eventId);
+        return entrant != null && revision < Long.MAX_VALUE && event != null && enabled
+                && event.status() == Status.ENROLLMENT && event.entrants().size() < event.rules().capacity()
+                && activeEvent(entrant.id()) == null && eligible(event.rules(), entrant, standings.get(entrant.id()))
+                && trackingCapacity(event.rules(), entrant)
+                && (event.rules().format() != Format.GUILD || event.entrants().stream().noneMatch(e -> e.guild().equals(entrant.guild())));
+    }
     public boolean enroll(UUID eventId, Entrant entrant) {
-        Objects.requireNonNull(entrant); Event event = events.get(eventId);
-        if (event == null || !enabled || event.status() != Status.ENROLLMENT || event.entrants().size() >= event.rules().capacity()
-                || activeEvent(entrant.id()) != null || !eligible(event.rules(), entrant, standings.get(entrant.id()))
-                || !trackingCapacity(event.rules(), entrant)
-                || event.rules().format() == Format.GUILD && event.entrants().stream().anyMatch(e -> e.guild().equals(entrant.guild()))) return false;
+        Objects.requireNonNull(entrant);
+        if (!canEnroll(eventId, entrant)) return false;
+        Event event = events.get(eventId);
         var entries = new ArrayList<>(event.entrants()); entries.add(entrant);
         long next = Math.addExact(revision, 1); events.put(eventId, copy(event, Status.ENROLLMENT, entries, event.matches(), null, -1, -1,
                 event.prizePool(), event.sponsor(), false, false)); revision = next; return true;

@@ -41,6 +41,13 @@ preparation, create a plan, restore stock from the observation manifest or
 spawn a replacement worker. A missing owner, original worker or original paid
 lot fails the test.
 
+Resume reconnects the original supplier from its saved playerdata through the
+same in-memory NeoForge test transport used during setup. It adds that loaded
+player to the level at the saved position without assigning a wallet or moving
+the player. The native presence manager requires a nearby player to keep a
+worker materialized; reconnecting this original observer preserves that normal
+rule while retaining the original worker entity identity.
+
 ## Six actual interruption points
 
 | Cut | Successful existing save barrier | Required recovery |
@@ -82,6 +89,15 @@ pairs, expected process exits, exact non-skipped native XML and recorded Java,
 OS, filesystem provider and file-store type. They retain original interrupted
 level.dat, Society/country/infrastructure/player files and worker/controller
 region bytes, plus source/compiled/runtime hashes and full console logs.
+
+Before the second JVM starts, every retained owner must match the exact
+interrupted bytes. Ordinary dedicated startup updates `Data.LastPlayed` in
+`level.dat`; the native probe compares both entire decoded tags with only that
+timestamp removed and requires the timestamp to advance or remain unchanged.
+Every other level field, including the world clock, seed and rules, must match.
+The actual post-startup bytes are retained as `startup-level.nbt` and tied to
+the loaded file hash. Society, countries, infrastructure, playerdata and entity
+and controller regions remain byte-identical at reload.
 
 `verified_pre_shutdown_owner_sha256` describes the native snapshot read back
 when recovery passes. `after_resume_owner_sha256` describes files after native

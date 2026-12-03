@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.Optional;
 
 /** Public civil records around native identities. This ledger never owns strength, money, equipment or XP. */
 public final class CivicState {
@@ -490,6 +491,12 @@ public final class CivicState {
                 com.mojang.logging.LogUtils.getLogger().error("World history publication observer failed; civic report retained", failure);
             }
         }
+    }
+    /** Same disclosure gate and same fields as the public roster, without its top-N display limit. */
+    public Optional<PublicProfile> publicProfile(UUID id) {
+        var p=people.get(id);
+        if(p==null||p.concealed()||p.status()==LicenseStatus.UNREGISTERED)return Optional.empty();
+        return Optional.of(new PublicProfile(p.id(),p.name(),p.country(),p.rank(),p.status(),title(p),p.raids(),p.rescues(),p.discoveries()));
     }
     public List<PublicProfile> publicProfiles(int country, int limit) {
         if (limit < 0 || limit > 256) invalid("Invalid roster limit");

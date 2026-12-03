@@ -16,6 +16,7 @@ import com.huntersandgates.society.commerce.WorkshopScheduler;
 import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
 import com.mojang.authlib.GameProfile;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import io.netty.channel.embedded.EmbeddedChannel;
 import java.nio.channels.FileChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -45,11 +46,14 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
@@ -60,6 +64,8 @@ import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.PlayerDataStorage;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.IOUtilities;
+import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.solocraft.entity.HunterEntity;
 
 /**
@@ -120,6 +126,7 @@ public final class NativeSocietyWorkshopRestartGameTests {
         NativeSocietyWorkshopSchedulerGameTests.Fixture preparation;
         GameTestHelper helper;
         ServerPlayer recoveredSeller;
+        EmbeddedChannel recoveredChannel;
         BlockPos station, pylon;
         NativeStationWorkPlan.Stage stage;
         IndustrialKnowledge.Key production;
@@ -261,13 +268,47 @@ public final class NativeSocietyWorkshopRestartGameTests {
             compareReloadedController(station, fault.getCompound("disk_anvil"));
             compareReloadedController(pylon, fault.getCompound("disk_pylon"));
             var profile = new GameProfile(seller, "HG_Test");
-            recoveredSeller = new ServerPlayer(server, level, profile, CommonListenerCookie.createInitial(profile, false).clientInformation());
+            var initial = CommonListenerCookie.createInitial(profile, false);
+            var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false, ConnectionType.NEOFORGE);
+            recoveredSeller = new ServerPlayer(server, level, profile, cookie.clientInformation());
+            var connection = new Connection(PacketFlow.SERVERBOUND);
+            recoveredChannel = new EmbeddedChannel(connection);
+            NetworkRegistry.configureMockConnection(connection);
+            recoveredSeller.connection = new ServerGamePacketListenerImpl(server, connection, recoveredSeller, cookie);
             check(server.getPlayerList().load(recoveredSeller).isPresent(), "Original supplier playerdata must load; no fixture balance is assigned");
             check(PlayerGuildFunds.balance(recoveredSeller) == fixture.getLong("supplier_gold"), "Original native supplier gold survived process restart");
+            check(!recoveredSeller.isSpectator() && recoveredSeller.distanceToSqr(station.getCenter()) < 160 * 160,
+                    "The original saved supplier position provides the same native presence observer");
+            // Reconnect the original saved supplier just as the first JVM added
+            // that player. Native presence deliberately dematerializes workers
+            // without a nearby observer; resume must not replace their bodies.
+            level.addNewPlayer(recoveredSeller);
             report.put("same_native_world", true); report.put("exact_native_owners_loaded", true);
             report.put("exact_controller_checkpoint_loaded", true); report.put("supplier_playerdata_loaded", true);
+            report.put("supplier_observer_loaded", level.players().contains(recoveredSeller));
             report.put("baseline_time", fixture.getLong("baseline_time")); report.put("interruption_time", fault.getLong("cut_time"));
             report.put("resume_owner_sha256", ownerHashes());
+            verifyStartupLevelData();
+        }
+
+        void verifyStartupLevelData() throws Exception {
+            var originalPath = directory.resolve("interrupted-native-files").resolve("level.dat");
+            var loadedPath = world.resolve("level.dat");
+            var original = read(originalPath); var loaded = read(loadedPath);
+            var originalData = original.getCompound("Data"); var loadedData = loaded.getCompound("Data");
+            check(originalData.contains("LastPlayed", Tag.TAG_LONG) && loadedData.contains("LastPlayed", Tag.TAG_LONG),
+                    "Both original level.dat files retain their native last-played timestamp");
+            long originalLastPlayed = originalData.getLong("LastPlayed"), loadedLastPlayed = loadedData.getLong("LastPlayed");
+            check(originalLastPlayed > 0 && loadedLastPlayed >= originalLastPlayed,
+                    "Dedicated startup may only advance its native last-played timestamp");
+            originalData.remove("LastPlayed"); loadedData.remove("LastPlayed");
+            check(original.equals(loaded), "Dedicated startup preserves every level.dat field except Data.LastPlayed");
+            var retainedPath = directory.resolve("startup-level.nbt");
+            Files.copy(loadedPath, retainedPath); force(retainedPath);
+            check(sha(retainedPath).equals(sha(loadedPath)), "Retain the exact native post-startup level.dat bytes for review");
+            report.put("level_dat_startup", Map.of("original_sha256", sha(originalPath), "loaded_sha256", sha(loadedPath),
+                    "original_last_played", originalLastPlayed, "loaded_last_played", loadedLastPlayed,
+                    "native_data_unchanged", true));
         }
 
         void compareReloadedController(BlockPos pos, CompoundTag expected) {
@@ -281,8 +322,13 @@ public final class NativeSocietyWorkshopRestartGameTests {
             if (finished) return;
             check(SocietyServices.state(server).commerce() == commerce, "The original canonical commerce owner is never replaced");
             var data = SocietyServices.nativeData(server); var smith = data.getHunterProfile(hunter);
-            check(smith != null && body.equals(smith.presenceEntityId) && smith.marketGold == fixture.getLong("hunter_gold") && smith.xp == 0,
-                    "The same original specialist identity, wallet and XP survive ordinary ticks");
+            check(smith != null, "The original specialist profile survives ordinary ticks");
+            check(body.equals(smith.presenceEntityId), "The original specialist presence survives ordinary ticks: expected "
+                    + body + ", actual " + smith.presenceEntityId);
+            check(smith.marketGold == fixture.getLong("hunter_gold") && smith.xp == 0,
+                    "The original specialist wallet and XP survive ordinary ticks: gold=" + smith.marketGold + ", xp=" + smith.xp);
+            if (mode.equals("resume")) check(level.players().contains(recoveredSeller),
+                    "The same reconnected supplier remains the ordinary native presence observer");
             var originalBody = level.getEntity(body);
             if (!(originalBody instanceof HunterEntity actor) || !actor.isAlive() || actor.isRemoved()) {
                 check(!enabled && level.getGameTime() - began < 200, "Resume requires the original persisted native entity; it never spawns a replacement");

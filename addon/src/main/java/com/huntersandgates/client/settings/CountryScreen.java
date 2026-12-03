@@ -117,6 +117,7 @@ public final class CountryScreen extends Screen {
     public int selectedCountryId() { return selected; }
 
     @Override protected void init() {
+        font=CivicTypography.body();
         layout = new CivicLayout(width, height, !isCreationDraft(), 61);
         int content = layout.width, left = layout.left;
         int top;

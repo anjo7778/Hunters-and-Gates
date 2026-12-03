@@ -10,6 +10,8 @@ import struct
 from uuid import UUID
 
 from compatibility import scrub
+from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
+from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
@@ -20,7 +22,7 @@ CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/p
 GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
 PROJECTILES={key for key,a in GALLERY.items() if any(s["type"]=="projectile" for s in a["operators"])}
-CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN", "WORLD_SETTLING",
+CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN", "WORLD_SETTLING", "NATIVE_ANNOUNCEMENT",
                     "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
                     "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
                     "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
@@ -44,12 +46,63 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
                  "society_tournaments": "TOURNAMENTS", "society_tournaments_wide": "TOURNAMENTS",
                  "society_tournaments_tablet": "TOURNAMENTS"}
 REQUIRED |= SOCIETY_PAGES.keys()
-FLAT_DASHBOARDS = {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+MARKET_INSPECTION_FRAMES = {"society_market_inspect": False, "society_market_compare": True,
+                            "society_market_compare_wide": True}
+REQUIRED |= MARKET_INSPECTION_FRAMES.keys()
+SERVICE_RECORD_FRAMES = {"society_service_quote_details": ("QUOTE", False),
+                         "society_service_quote_actions": ("QUOTE", True),
+                         "society_service_contract_details": ("CONTRACT", False),
+                         "society_service_contract_actions": ("CONTRACT", True)}
+OPERATIONS_PAGES = {
+    "society_command_live_terrain": (False, False),
+    "society_command_hunter_picker": (False, False),
+    "society_command_hunter_picker_review": (False, True),
+    "society_command_dispatch_review": (False, True),
+    "society_command_dispatch_receipt": (False, False),
+    "society_command_live_details": (True, False),
+    "society_command_recall_review": (False, True),
+    "society_command_recall_receipt": (False, False),
+}
+OPERATIONS_CHECKS = {
+    "actual loaded incident terrain received",
+    "real native scheduler owns the reported breach",
+    "prepare positive native Hunter candidate projection",
+    "real eligible candidates reach the live client",
+    "open exact native Hunter picker without a request",
+    "review the exact selected native Hunter without submission",
+    "dismiss exact Hunter review without submission",
+    "Hunter picker leaves the native dispatch queue untouched",
+    "native dispatch remains available after picker",
+    "verify the request is only a local confirmation",
+    "dismissed confirmation leaves the native queue untouched",
+    "submit owner-confirmed native reinforcement request",
+    "owner request receives actual native status",
+    "native callback consumes authenticated owner request",
+    "live client receives native dispatch receipt",
+    "native responder positions visible on the live terrain map",
+    "actual native response settles before ending fixture protection",
+    "resolved response actors leave the independent survivor test area",
+    "recall review remains local until confirmed",
+    "submit owner-confirmed native withdrawal request",
+    "client receives authenticated withdrawal command status",
+    "native callback consumes owner recall and holds actual identities",
+    "client receives actual native withdrawal receipt",
+}
+FLAT_DASHBOARDS = set(OPERATIONS_PAGES) | {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
 PHONE_LIFECYCLE_PAGES = {"phone_news": "NEWS", "phone_owned_bank": "BANK", "phone_owned_market": "MARKET",
-                         "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
-FLAT_DASHBOARDS |= PHONE_LIFECYCLE_PAGES.keys()
+               "phone_inbox": "INBOX", "phone_contacts": "CONTACTS", "phone_rankings": "RANKINGS",
+               "phone_alerts": "ALERTS", "phone_estate": "ESTATE", "phone_identity": "IDENTITY",
+               "phone_safety": "SAFETY", "phone_travel": "TRAVEL", "phone_market_wide": "MARKET",
+               "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
+PLAYER_ACADEMY_FRAMES = {"society_player_course": False, "society_player_certificates": True}
+FLAT_DASHBOARDS |= set(PHONE_LIFECYCLE_PAGES) | {"phone_regional_map", "society_hunter_dossier"} | SERVICE_RECORD_FRAMES.keys() | PLAYER_ACADEMY_FRAMES.keys() | INTERFACE_FRAMES
+FLAT_DASHBOARDS |= NPC_ENROLLMENT_FRAMES
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
+NATIVE_COMBAT_FRAMES = {"native_combat_hud_page1": 1, "native_combat_hud_page2": 2}
+NATIVE_EQUIPPED_FRAMES = {"native_equipped_slots_page1": 1, "native_equipped_slots_page2": 2}
+FLAT_DASHBOARDS |= NATIVE_EQUIPPED_FRAMES.keys()
+REQUIRED |= NATIVE_COMBAT_FRAMES.keys()
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
 SANCTUARY_CAPTURES={"sanctuary_residence","sanctuary_gallery","sanctuary_target","sanctuary_sparring","sanctuary_rejoined",
@@ -572,6 +625,118 @@ def verify_curios_artifacts(result):
         raise ValueError("Curios artifact missing mandatory integrated execution step.")
 
 
+def verify_incident_operations(response, screenshots, checks):
+    """Require actual owner packet, native consumption and matching live-screen evidence."""
+    flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated",
+             "owner_recall_packet", "withdrawal_held_for_debrief",
+             "picker_positive_native_projection", "picker_review_dismissed",
+             "scheduler_owned_incident", "native_debrief_released",
+             "picker_controlled_primary", "picker_background_restored")
+    assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
+    outcome = response.get("dispatch_outcome")
+    withdrawn = response.get("withdrawn_hunters")
+    roster, power, required_power, candidates = (response.get(key) for key in
+        ("picker_initial_roster", "picker_initial_power", "picker_required_power", "picker_native_candidate_count"))
+    if (any(response.get(flag) is not True for flag in flags)
+            or any(type(value) is not int for value in (roster, power, required_power, candidates))
+            or not 1 <= roster < 24 or not 0 < power < required_power or not 2 <= candidates <= 12
+            or not OPERATIONS_CHECKS.issubset(checks)
+            or type(assigned) is not int or not 0 <= assigned <= 24
+            or type(physical) is not int or not 1 <= physical <= 32
+            or type(withdrawn) is not int or not 1 <= withdrawn <= 32
+            or outcome not in ("DISPATCHED", "NO_ADDITIONAL_TEAM")
+            or (assigned > 0) != (outcome == "DISPATCHED")):
+        raise ValueError("Missing authenticated emergency dispatch and actual native response evidence.")
+    ticks = []
+    for name, (details, confirming) in OPERATIONS_PAGES.items():
+        frame = screenshots.get(name, {})
+        samples, tracked, on_map, tick = (frame.get(key) for key in ("terrain_samples", "physical_responders", "on_map_responders", "sampled_tick"))
+        if (frame.get("screen") != "huntersgates_incident_live_operations"
+                or frame.get("construct_kind") != -2 or frame.get("details") is not details
+                or frame.get("confirming_dispatch") is not confirming
+                or frame.get("confirming_recall") is not (name == "society_command_recall_review")
+                or type(samples) is not int or not 1 <= samples <= 121
+                or type(tracked) is not int or not 0 <= tracked <= 32
+                or type(on_map) is not int or not 0 <= on_map <= tracked
+                or type(tick) is not int or tick < 0):
+            raise ValueError("Missing actual emergency operations framebuffer evidence: " + name)
+        expected_feedback = ("NONE" if name in {"society_command_live_terrain",
+            "society_command_hunter_picker", "society_command_hunter_picker_review",
+            "society_command_dispatch_review"} else "ACCEPTED")
+        if frame.get("command_feedback") != expected_feedback:
+            raise ValueError("Emergency command acknowledgement evidence is missing or contradictory: " + name)
+        picker = name in {"society_command_hunter_picker", "society_command_hunter_picker_review"}
+        count = frame.get("picker_candidates")
+        selected, available = frame.get("picker_selected"), frame.get("picker_request_available")
+        if (frame.get("hunter_picker") is not picker
+                or type(count) is not int or not 0 <= count <= 12
+                or type(selected) is not bool or type(available) is not bool
+                or not picker and (count != 0 or selected or available)
+                or selected and count == 0 or available and not selected
+                or picker and (count < 2 or not selected or frame.get("dispatch_status") != "READY")):
+            raise ValueError("Emergency Hunter picker evidence contradicts its native candidate selection: " + name)
+        visible, first, selected_index, page, pages = (frame.get(key) for key in
+            ("picker_visible_rows", "picker_first_index", "picker_selected_index", "picker_page", "picker_pages"))
+        if (any(type(value) is not int for value in (visible, first, selected_index, page, pages))
+                or picker and not (1 <= pages <= 12 and 0 <= page < pages and 0 <= visible <= 8
+                    and 0 <= first <= count and first + visible <= count
+                    and visible >= 2 and first <= selected_index < first + visible
+                    and selected == (selected_index >= 0))
+                or not picker and (visible, first, selected_index, page, pages) != (0, 0, -1, 0, 0)):
+            raise ValueError("Emergency Hunter roster pagination evidence is invalid: " + name)
+        ticks.append(tick)
+    receipt = screenshots["society_command_dispatch_receipt"]
+    if (screenshots["society_command_dispatch_review"].get("dispatch_status") != "READY"
+            or receipt.get("dispatch_status") != outcome
+            or receipt.get("on_map_responders", 0) < 1
+            or type(receipt.get("assigned_hunters")) is not int or receipt["assigned_hunters"] != assigned
+            or ticks != sorted(ticks)):
+        raise ValueError("Emergency dispatch receipt contradicts the native command or sample chronology.")
+    recall = screenshots["society_command_recall_receipt"]
+    if (recall.get("dispatch_status") != "WITHDRAWN"
+            or type(recall.get("withdrawn_hunters")) is not int or recall["withdrawn_hunters"] != withdrawn):
+        raise ValueError("Emergency recall receipt contradicts the actual native withdrawal.")
+
+
+def verify_native_combat_interface(screenshots, checks):
+    required = {"native modern vitals and first skill page actually render",
+                "native modern vitals and second skill page actually render",
+                "actual native equipped abilities menu and scoped font",
+                "switch actual native equipped menu to second page",
+                "native equipped menu retains second page and font",
+                "opening native skill pages preserves actual equipment and combat mode",
+                "restore original native custom HUD preference",
+                "restore original native legacy HUD preference"}
+    if not required.issubset(checks):
+        raise ValueError("Missing native combat interface interaction evidence.")
+    for name, page in NATIVE_COMBAT_FRAMES.items():
+        frame = screenshots.get(name, {})
+        values = frame.get("native_hud_values", {})
+        badges = frame.get("native_skill_badges", {})
+        expected_slot, expected_skill = ("1", "huntersgates:bone_barrage") if page == 1 else ("16", "huntersgates:gaster_blaster")
+        if (not isinstance(badges, dict) or not 1 <= len(badges) <= 8
+                or badges.get(expected_slot) != expected_skill
+                or any(key not in {str(i) for i in range((page-1)*8+1,page*8+1)}
+                       or not isinstance(skill,str) or not skill.startswith("huntersgates:") for key, skill in badges.items())):
+            raise ValueError("Invalid actual native combat interface skill badges: " + name)
+        if (frame.get("construct_kind") != -1 or frame.get("native_scoped_font") is not True
+                or frame.get("native_state_matches") is not True
+                or type(frame.get("native_skill_page")) is not int or frame["native_skill_page"] != page
+                or type(frame.get("native_skill_strips")) is not int or frame["native_skill_strips"] != 1
+                or type(frame.get("native_vital_bars")) is not int or frame["native_vital_bars"] != 2
+                or not isinstance(values, dict)
+                or any(type(values.get(key)) not in (int, float) or not math.isfinite(values[key])
+                       or values[key] < 0 for key in ("hp", "max_hp", "mp", "max_mp"))
+                or values["max_hp"] <= 0 or values["max_mp"] <= 0):
+            raise ValueError("Invalid actual native combat interface HUD evidence: " + name)
+    for name, page in NATIVE_EQUIPPED_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("construct_kind") != -2 or frame.get("screen") != "sololeveling_equipped_abilities"
+                or frame.get("native_scoped_font") is not True or frame.get("native_menu_instance") is not True
+                or type(frame.get("native_skill_page")) is not int or frame["native_skill_page"] != page):
+            raise ValueError("Invalid native combat interface equipped menu evidence: " + name)
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -591,6 +756,8 @@ def verify(evidence=EVIDENCE, expected=None):
     screenshots = result.get("screenshots", {})
     if not REQUIRED.issubset(screenshots):
         raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+    verify_native_combat_interface(screenshots, result.get("checks", []))
+    verify_interface_journeys(result, screenshots, result.get("checks", []))
     phone = result.get("phone", {})
     if (any(phone.get(key) is not True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
             "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored"))
@@ -601,12 +768,26 @@ def verify(evidence=EVIDENCE, expected=None):
         frame = screenshots[name]
         if (frame.get("screen") != "huntersgates_phone" or frame.get("page") != page
                 or frame.get("construct_kind") != -2 or frame.get("non_pausing") is not True
-                or frame.get("gui_scale") != (0 if name == "phone_map_auto" else 2)
-                or any(type(frame.get(key)) is not int or frame[key] < 1 for key in ("gui_width", "gui_height"))):
+                or frame.get("gui_scale") != (0 if name == "phone_map_auto" else 1 if name == "phone_market_wide" else 2)
+                or frame.get("civic_ready") is not True or frame.get("civic_font_loaded") is not True
+                or frame.get("selected_tab_highlight") is not True
+                or frame.get("desktop_phone") is not (name == "phone_market_wide")
+                or type(frame.get("visible_line_capacity")) is not int or not 1 <= frame["visible_line_capacity"] <= 32
+                or any(type(frame.get(key)) is not int or frame[key] < 1 for key in ("gui_width", "gui_height"))
+                or name == "phone_market_wide" and (frame["gui_width"] < 640 or frame["gui_height"] < 340)):
             raise ValueError("Missing actual smartphone tab or scale capture: " + name)
+    regional = screenshots["phone_regional_map"]
+    if (regional.get("screen") != "huntersgates_phone_regional_map" or regional.get("construct_kind") != -2
+            or regional.get("non_pausing") is not True or regional.get("civic_ready") is not True
+            or regional.get("civic_font_loaded") is not True or regional.get("gui_scale") != 2
+            or type(regional.get("site_count")) is not int or regional["site_count"] != phone["map_sites"]
+            or type(regional.get("selected_site")) is not int or regional["selected_site"] != 0
+            or any(type(regional.get(key)) is not int or regional[key] < 1 for key in ("gui_width", "gui_height"))):
+        raise ValueError("Missing actual smartphone regional map and saved sites.")
     response = result.get("monster_response", {})
     if response.get("native_escape_observed") is not True or response.get("public_association_card_rendered") is not True:
         raise ValueError("Missing rendered public Association report from a witnessed native escaped mob.")
+    verify_incident_operations(response, screenshots, result.get("checks", []))
     monsters = result.get("monster_society", {})
     if (set(monsters.get("rendered_species", [])) != MONSTER_SPECIES
             or any(monsters.get(key) is not True for key in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command",
@@ -836,6 +1017,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
     verify_tournaments(result.get("tournaments", {}), screenshots, result.get("checks", []))
+    verify_tournament_enrollment(result, screenshots, result.get("checks", []))
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
     verify_phone(screenshots,result.get("checks",[]))
     verify_sanctuary(result.get("phase6_sanctuary",{}),screenshots,result.get("checks",[]))
@@ -960,10 +1142,14 @@ def verify_tournaments(tournaments, screenshots, checks):
         raise ValueError("Tournament UI evidence must show authenticated construction, entry and withdrawal without new money.")
     frame = screenshots.get("tournament_arena", {})
     announcements = frame.get("native_announcement_state", {})
+    venue_dot = frame.get("venue_center_dot")
     if (frame.get("arena_uuid") != arena or frame.get("world_geometry_verified") is not True
             or frame.get("camera_type") != "FIRST_PERSON" or frame.get("construct_kind") != -1
             or frame.get("announcements_clear") is not True or announcements.get("active") is not False
-            or type(announcements.get("queued")) is not int or announcements["queued"] != 0):
+            or type(announcements.get("queued")) is not int or announcements["queued"] != 0
+            or type(announcements.get("clear_ticks")) is not int or announcements["clear_ticks"] < 10
+            or type(announcements.get("clear_world_frames")) is not int or announcements["clear_world_frames"] < 4
+            or type(venue_dot) not in (int, float) or not math.isfinite(venue_dot) or not .995 < venue_dot <= 1.000001):
         raise ValueError("Tournament arena evidence must show the synchronized packet-built physical venue from its unobstructed camera.")
     for stage in ("prepared_ranks", "entered_ranks"):
         ranks = tournaments.get(stage, {})
@@ -1053,7 +1239,81 @@ def verify_gate_access(access, screenshots, checks):
         raise ValueError("Gate access needs the saved gate's actual connected-client status frame.")
 
 
+def verify_market_comparison(services, screenshots, checks):
+    required = {"auction comparison item through real client packet", "two exact items remain in native escrow",
+                "both authorized comparison previews received", "verify comparison mode",
+                "resize exact comparison to desktop scale", "market comparison preserves both exact lots and native wallet",
+                "comparison item returns once without disturbing original escrow"}
+    try:
+        first, second = [str(UUID(services.get(key, ""))) for key in ("auction_uuid", "comparison_auction_uuid")]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing native market comparison identities.") from error
+    if (first == second or services.get("comparison_escrow_verified") is not True
+            or services.get("comparison_read_only") is not True
+            or type(services.get("comparison_returned_count")) is not int
+            or services["comparison_returned_count"] != 1 or not required.issubset(checks)):
+        raise ValueError("Missing two-item native market comparison and conservation evidence.")
+    for name, comparing in MARKET_INSPECTION_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("screen") != "huntersgates_market_inspection" or frame.get("construct_kind") != -2
+                or frame.get("comparison") is not comparing or type(frame.get("comparison_count")) is not int
+                or frame["comparison_count"] != 1 or frame.get("selected_lot") != first or frame.get("comparison_lot") != second
+                or frame.get("item_type") != "minecraft:diamond_sword" or frame.get("comparison_type") != "minecraft:diamond_sword"
+                or frame.get("damage") != 87 or frame.get("comparison_damage") != 31
+                or frame.get("reserve") != 1_000_000_000 or frame.get("comparison_reserve") != 999_999_999
+                or type(frame.get("side_by_side")) is not bool or not comparing and frame["side_by_side"]
+                or type(frame.get("gui_width")) is not int or type(frame.get("gui_height")) is not int
+                or name.endswith("_wide") and (frame["gui_width"] < 640 or frame["gui_height"] < 340
+                    or not frame["side_by_side"])):
+            raise ValueError("Market comparison frame does not match the two native escrow lots: " + name)
+
+
+def verify_service_records(services, screenshots, checks):
+    required = {"open actual native quote detail record", "verify service quote actions remain local",
+                "native quote reader does not charge wallet", "open actual purchased native contract details",
+                "verify actual contract offers cancellation", "review contract cancellation without submission",
+                "native contract detail and dismissed review conserve wallet and terms"}
+    ends, retainer = services.get("contract_ends"), services.get("contract_retainer")
+    if (services.get("contract_read_only") is not True or not required.issubset(checks)
+            or type(ends) is not int or ends < 0 or type(retainer) is not int or retainer < 0):
+        raise ValueError("Missing native service record and read-only contract evidence.")
+    quote_id = None
+    for name, (kind, actions) in SERVICE_RECORD_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("screen") != "huntersgates_service_record" or frame.get("construct_kind") != -2
+                or frame.get("record_kind") != kind or frame.get("actions") is not actions
+                or frame.get("ready") is not True or type(frame.get("snapshot_day")) is not int
+                or frame["snapshot_day"] < 0 or type(frame.get("offered_actions")) is not int):
+            raise ValueError("Invalid rendered native service record: " + name)
+        if kind == "QUOTE":
+            if (frame.get("quote_gold") != 350 or frame.get("quote_days") != 7
+                    or frame["offered_actions"] != 2 or not frame.get("record_id")):
+                raise ValueError("Native service record quote terms are missing: " + name)
+            if quote_id is None:
+                quote_id = frame["record_id"]
+            elif quote_id != frame["record_id"]:
+                raise ValueError("Native service record lost exact quote selection: " + name)
+        elif (frame.get("record_id") != services.get("contract_uuid") or frame.get("contract_status") != "ACTIVE"
+                or frame.get("contract_ends") != ends or frame.get("contract_retainer") != retainer
+                or frame["snapshot_day"] > ends or frame["offered_actions"] != 1):
+            raise ValueError("Native service record contract terms contradict the actual owner contract: " + name)
+
+
 def verify_society_services(services, screenshots, checks):
+    verify_market_comparison(services, screenshots, checks)
+    verify_service_records(services, screenshots, checks)
+    required_course_checks = {"open actual personal academy qualification", "verify no unearned certificates",
+                              "personal course reader leaves enrollment and certificates unchanged"}
+    if not required_course_checks.issubset(checks):
+        raise ValueError("Missing personal academy read-only acceptance.")
+    for name, certificates in PLAYER_ACADEMY_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("screen") != "huntersgates_player_academy" or frame.get("construct_kind") != -2
+                or frame.get("ready") is not True or frame.get("certificates") is not certificates
+                or frame.get("enrolled") is not False or frame.get("can_exam") is not False
+                or frame.get("certificate_count") != 0 or frame.get("progress") != 0 or frame.get("required") != 1
+                or type(frame.get("snapshot_day")) is not int or frame["snapshot_day"] < 0):
+            raise ValueError("Invalid personal academy initial course evidence: " + name)
     flags = ("registration_packet", "auction_packet", "quote_before_payment", "service_packet",
              "owner_packet", "stale_rejected", "save_rejoin_verified", "claim_after_rejoin")
     required = {"Association packet registers actual native player", "auction packet preserves original item in escrow",
@@ -1228,6 +1488,17 @@ def verify_presentation(presentation, screenshots):
             or "X" not in national_ranks or any(rank not in ranks for rank in national_ranks)
             or any(key in presentation for key in ("currentRank", "potentialCeiling", "unlockedCeiling", "huntersgates_growth"))):
         raise ValueError("Native presentation must publish registered ranks, retain native skin/rank state and survive save/rejoin.")
+    dossier = screenshots.get("society_hunter_dossier", {})
+    skin = presentation.get("dossier_skin_key")
+    if (presentation.get("dossier_native_portrait") is not True
+            or presentation.get("dossier_profile_uuid") != profiles[-1]
+            or presentation.get("dossier_entity_uuid") != entities[-1]
+            or type(skin) is not str or not 1 <= len(skin) <= 512
+            or dossier.get("screen") != "huntersgates_society_details" or dossier.get("construct_kind") != -2
+            or dossier.get("native_portrait") is not True
+            or dossier.get("portrait_profile") != profiles[-1] or dossier.get("portrait_entity") != entities[-1]
+            or dossier.get("portrait_skin") != skin):
+        raise ValueError("Native presentation dossier must draw the exact tracked profile, entity and synchronized skin.")
     nameplates, roster, national = (screenshots[name] for name in
             ("native_registered_nameplates", "native_registered_roster", "countries_registered_rankings"))
     if (nameplates.get("actor") != "managed_native_npcs" or nameplates.get("construct_kind") != -1

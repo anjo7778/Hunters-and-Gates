@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/prepare_wukong_staff*.mjs'
       - 'wukong-port-compile/**'
+      - 'addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukong*.java'
       - '.github/workflows/wukong-staff-port.yml'
   workflow_dispatch:
 permissions:
@@ -25,6 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify separate Wukong custody codec
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/wukong-state-test"
+          javac -d "$RUNNER_TEMP/wukong-state-test" addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongState.java wukong-port-compile/tests/OsteoforgeWukongStateTest.java
+          java -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongStateTest
       - name: Prepare exact upstream source (not published)
         shell: bash
         run: |

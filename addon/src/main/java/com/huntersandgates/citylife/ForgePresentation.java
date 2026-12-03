@@ -104,7 +104,13 @@ public final class ForgePresentation {
         }
         if(best==null)return null;
         var path=body.getNavigation().createPath(best.stand(),0);
-        if(!localPath(level,facility,path)||!body.getNavigation().moveTo(path,.8))return null;
+        if(!localPath(level,facility,path))return null;
+        if(!body.getNavigation().moveTo(path,.8)){
+            // Native moveTo may install a path before discovering that it
+            // cannot proceed. Clear only that exact attempted path.
+            if(body.getNavigation().getPath()==path)body.getNavigation().stop();
+            return null;
+        }
         var owned=body.getNavigation().getPath();
         if(owned!=path||!localPath(level,facility,owned)){
             if(owned==path)body.getNavigation().stop();
@@ -135,6 +141,8 @@ public final class ForgePresentation {
         var facility=workplace(body,smith);if(facility==null)return;
         var previous=ACTIVE.remove(body);
         if(previous!=null)cancel(body,previous);
+        // Existing movement belongs to native goals, not to this presentation.
+        if(!body.getNavigation().isDone())return;
         long now=server.overworld().getGameTime();
         var anvil=nearestAnvil(server.overworld(),body,facility);
         var walking=anvil==null?approach(server.overworld(),body,facility,smith.hunterId,now):null;
@@ -166,7 +174,8 @@ public final class ForgePresentation {
             sequence=new Sequence(sequence.owner(),sequence.facility(),sequence.anvil(),now,sequence.remaining(),null,now);
             ACTIVE.put(body,sequence);
         }
-        if(sequence.anvil()!=null&&!reachableAnvil(level,body,facility,sequence.anvil())){
+        if(!body.getNavigation().isDone()
+                ||sequence.anvil()!=null&&!reachableAnvil(level,body,facility,sequence.anvil())){
             cancel(body,sequence);return;
         }
         if(now<sequence.next())return;

@@ -708,7 +708,30 @@ public final class NativeSocietyCityLifeGameTests {
                         &&smithBody.position().equals(positionBeforeApproach)
                         &&ItemStack.matches(handBeforeApproach,smithBody.getMainHandItem())&&ledger.toTag().equals(ledgerBeforeApproach),
                         "Removing the distant anvil cancels just its own navigation without moving the actor or replaying production");
-                smithBody.setNoAi(true);
+                fixture.level.setBlock(distant,Blocks.ANVIL.defaultBlockState(),3);
+                var navigation=smithBody.getNavigation();
+                var unrelated=navigation.createPath(point.relative(Direction.EAST,3),0);
+                helper.assertTrue(unrelated!=null&&unrelated.canReach()&&navigation.moveTo(unrelated,.8)
+                        &&navigation.getPath()==unrelated&&!navigation.isDone(),
+                        "An independent native goal has its own reachable path");
+                com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);
+                helper.assertTrue(!sequences.containsKey(smithBody)&&navigation.getPath()==unrelated&&!navigation.isDone(),
+                        "Completed crafting presentation yields to a pre-existing unrelated native goal");
+                navigation.stop();
+                com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);
+                var ownedApproach=sequences.get(smithBody);
+                helper.assertTrue(ownedApproach!=null&&approachField.get(ownedApproach)==navigation.getPath(),
+                        "Idle smith can request the local workstation path again");
+                var replacement=navigation.createPath(point.relative(Direction.EAST,3),0);
+                helper.assertTrue(replacement!=null&&replacement.canReach()&&navigation.moveTo(replacement,.8)
+                        &&replacement!=approachField.get(ownedApproach)&&navigation.getPath()==replacement&&!navigation.isDone(),
+                        "An independent goal replaces the exact workstation path");
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(!sequences.containsKey(smithBody)&&navigation.getPath()==replacement&&!navigation.isDone()
+                        &&smithBody.position().equals(positionBeforeApproach)
+                        &&ItemStack.matches(handBeforeApproach,smithBody.getMainHandItem())&&ledger.toTag().equals(ledgerBeforeApproach),
+                        "Forge interruption preserves the replacement route and exact original economic state");
+                navigation.stop();smithBody.setNoAi(true);
                 var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
                 helper.assertTrue(restored.hg$getServices().cityLife().property(workshop).owner().id().equals(worker.id())
                         &&restored.hg$getServices().cityLife().business(workshop).stock().equals(business.stock())

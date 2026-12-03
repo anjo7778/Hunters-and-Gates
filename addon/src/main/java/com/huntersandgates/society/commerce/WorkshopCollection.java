@@ -81,7 +81,9 @@ final class WorkshopCollection {
     static boolean settle(CommerceState state,WorkshopReservations.Job job,long cycle){
         var transfer=state.workshopTransfers.get(job.id());var capture=state.workshopCaptures.get(job.id());
         if(transfer==null||transfer.phase()!=WorkshopTransfers.Phase.CAPTURED||!matches(transfer,capture)
-                ||!WorkshopReservations.currentOriginals(state,job)||!capacity(state,job)||cycle<0)return false;
+                ||!WorkshopReservations.currentOriginals(state,job)||!capacity(state,job)||cycle<0
+                ||job.debits().stream().anyMatch(d->state.lots.get(d.lot()).lastActionCycle>cycle
+                    ||state.lots.get(d.lot()).ownedSinceCycle>cycle))return false;
         var remaining=new LinkedHashMap<UUID,CompoundTag>();
         for(var debit:job.debits()){
             var original=debit.snapshot();
@@ -154,14 +156,14 @@ final class WorkshopCollection {
             var receipt=new Closed(row.getUUID("job"),row.getUUID("hunter"),row.getUUID("output_lot"),
                 BlockPos.of(row.getLong("station")),BlockPos.of(row.getLong("pylon")),row.getLong("cycle"));
             if(state.workshopJobs.containsKey(receipt.job())||state.workshopClosed.containsKey(receipt.job())
-                    ||state.workshopJobs.values().stream().anyMatch(job->overlaps(state,receipt,job))
+                    ||state.workshopJobs.values().stream().anyMatch(job->overlaps(receipt,job))
                     ||protects(state,receipt.station(),false)||protects(state,receipt.pylon(),false)
                     ||protects(state,receipt.pylon().above(),false))
                 throw new IllegalArgumentException("Conflicting closed workshop receipt");
             state.workshopClosed.put(receipt.job(),receipt);
         }
     }
-    private static boolean overlaps(CommerceState state,Closed closed,WorkshopReservations.Job job){
+    private static boolean overlaps(Closed closed,WorkshopReservations.Job job){
         var a=Set.of(closed.station(),closed.pylon(),closed.pylon().above());
         return a.contains(job.station())||a.contains(job.pylon())||a.contains(job.pylon().above());
     }

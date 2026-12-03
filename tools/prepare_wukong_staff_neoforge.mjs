@@ -641,6 +641,63 @@ const heavyListenerPins={
   "epicfight/skill/custom/wukong/ThrustHeavyAttack.java": "d0030b789d56f0ed8dcf4a75c3e17e24fa8e4494",
   "epicfight/skill/custom/wukong/GreatSageHeavyAttack.java": "89c1ebc1796e570f1a864e7f1970b0d9351e9d60"
 };
+function migrateHeavyExecution(path,source){
+ const kind=path.split("/").pop().replace(".java","");
+ const one=(s,a,b)=>{if(s.split(a).length!==2)throw Error(path+": unexpected anchor "+a);return s.replace(a,()=>b)};
+ let s=source;
+ s=one(s,"import net.minecraft.network.FriendlyByteBuf;","import net.minecraft.nbt.CompoundTag;");
+ // This is after the existing registry/builder migration in the real generator.
+ const oldBuilder="extends SkillBuilder<"+kind+">", intermediate="extends SkillBuilder<Builder>";
+ if(s.includes(oldBuilder)){
+   s=one(s,oldBuilder,intermediate);
+   const declaration="public static class Builder extends SkillBuilder<Builder> {";
+   s=one(s,declaration,declaration+"\n        public Builder() { super("+kind+"::new); }");
+   if(kind!=="GreatSageHeavyAttack")s=one(s,"        public Builder() {\n        }\n","");
+ }
+ if(kind!=="GreatSageHeavyAttack"&&s.includes("        public Builder() {\n        }\n"))s=one(s,"        public Builder() {\n        }\n","");
+ s=one(s,intermediate,"extends WeaponInnateSkill.Builder<Builder>");
+ s=one(s,"public void executeOnServer(SkillContainer container, FriendlyByteBuf args)","public void executeOnServer(SkillContainer container, CompoundTag args)");
+ const anchor="public void executeOnServer(SkillContainer container, CompoundTag args) {";
+ s=one(s,anchor,anchor+`
+        var active = container.getServerExecutor();
+        if (!StaffPassive.activeStaff(active) || !active.isEpicFightMode()
+                || active.getOriginal().isSpectator() || !active.getOriginal().isAlive()
+                || active.getOriginal().isPassenger() || container.isDisabled()
+                || active.getSkill(SkillSlots.WEAPON_INNATE) != container
+                || container.getSkill() != this || container.getStack() < 0 || container.getStack() > 4) return;`);
+ if(kind==="SmashHeavyAttack"){
+    s=one(s,"dataManager.getDataValue(WukongSkillDataKeys.DERIVE_TIMER.get()) > 0  && !container.isFull()","dataManager.getDataValue(WukongSkillDataKeys.DERIVE_TIMER.get()) > 0 && stackConsumed && !container.isFull()");
+ }
+ if(kind==="GreatSageHeavyAttack"){
+   s=one(s,"yesman.epicfight.skill.SkillDataKey<Integer> key, ServerPlayer player)","net.neoforged.neoforge.registries.DeferredHolder<yesman.epicfight.skill.SkillDataKey<?>, yesman.epicfight.skill.SkillDataKey<Integer>> key)");
+   s=one(s,"data.setDataSync(key, value - 1, player);","data.setDataSync(key, value - 1);");
+   for(const key of ["CAN_FIRST_TIMER","CAN_SECOND_TIMER","RED_TIMER"])s=one(s,"decrementTimer(data, WukongSkillDataKeys."+key+".get(), player);","decrementTimer(data, WukongSkillDataKeys."+key+");");
+ }
+ // Keep the original native hold/release boolean, but send it only when the local
+ // physical input changes; never predict server-only Focus, charge flags or timers.
+ const key=kind==="ThrustHeavyAttack"?"Thrust_KEY_PRESSING":"KEY_PRESSING";
+ const holder="WukongSkillDataKeys."+key+".get()";
+ if(kind==="GreatSageHeavyAttack"){
+  const old=`            data.setDataSync(
+                    ${holder},
+                    keyDown,
+                    (LocalPlayer) container.getExecutor().getOriginal()
+            );`;
+  s=one(s,old,`            if (data.hasData(${holder}) && !java.util.Objects.equals(data.getDataValue(${holder}), keyDown))
+                data.setDataSync(${holder}, keyDown, (LocalPlayer) container.getExecutor().getOriginal());`);
+ }else{
+  const old=`            dataManager.setDataSync(${holder}, isKeyDown, ((LocalPlayer) container.getExecutor().getOriginal()));`;
+  s=one(s,old,`            if (dataManager.hasData(${holder}) && !java.util.Objects.equals(dataManager.getDataValue(${holder}), isKeyDown))
+                dataManager.setDataSync(${holder}, isKeyDown, ((LocalPlayer) container.getExecutor().getOriginal()));`);
+ }
+ return s;
+}
+const heavyExecutionPins={
+  "epicfight/skill/custom/wukong/SmashHeavyAttack.java": "ac4083e3d25e09a32fdd09b404c3f72802cfa472",
+  "epicfight/skill/custom/wukong/PillarHeavyAttack.java": "3c7c4ac2fd49005808ebc0d316c04c65920eab53",
+  "epicfight/skill/custom/wukong/ThrustHeavyAttack.java": "d0030b789d56f0ed8dcf4a75c3e17e24fa8e4494",
+  "epicfight/skill/custom/wukong/GreatSageHeavyAttack.java": "89c1ebc1796e570f1a864e7f1970b0d9351e9d60"
+};
 const replacements={
   "capability/WKCapabilityProvider.java": "package com.p1nero.wukong.capability;\n\nimport com.mojang.serialization.Codec;\nimport com.p1nero.wukong.WukongMoveset;\nimport java.util.Optional;\nimport net.neoforged.bus.api.IEventBus;\nimport net.neoforged.neoforge.attachment.AttachmentType;\nimport net.neoforged.neoforge.registries.DeferredHolder;\nimport net.neoforged.neoforge.registries.DeferredRegister;\nimport net.neoforged.neoforge.registries.NeoForgeRegistries;\n\n/** Only the original last-dodge identity persists. No transient combat state copies on death. */\npublic final class WKCapabilityProvider {\n    private static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(\n            NeoForgeRegistries.ATTACHMENT_TYPES,WukongMoveset.MOD_ID);\n    private static final Codec<Optional<WKPlayer>> CODEC=Codec.STRING.xmap(value->{\n        WKPlayer player=new WKPlayer();player.setLastDodgeSkill(value);return Optional.of(player);\n    },value->value.map(WKPlayer::getLastDodgeSkill).orElse(\"\"));\n    public static final DeferredHolder<AttachmentType<?>,AttachmentType<Optional<WKPlayer>>> WK_PLAYER=\n            TYPES.register(\"wk_player\",()->AttachmentType.builder(()->Optional.of(new WKPlayer()))\n                    .serialize(CODEC).copyOnDeath().build());\n    private WKCapabilityProvider(){}\n    public static void register(IEventBus bus){TYPES.register(bus);}\n}\n",
   "network/packet/BasePacket.java": "package com.p1nero.wukong.network.packet;\nimport net.minecraft.network.FriendlyByteBuf;\nimport net.minecraft.world.entity.player.Player;\n/** Original message bodies. Invocation is restricted by direction-specific native registration. */\npublic interface BasePacket {\n    void encode(FriendlyByteBuf buffer);\n    void execute(Player player);\n}\n",
@@ -723,6 +780,15 @@ for(const [name,expectedHash] of Object.entries(heavyListenerPins)){
  writeFileSync(path,result.source);
  heavyListenerAudit.push({path:name,original:result.originalListeners,native:result.nativeListeners,movement:result.movementListeners});
 }
+const heavyExecutionAudit=[];
+for(const [name,expectedHash] of Object.entries(heavyExecutionPins)){
+ const bytes=execFileSync("git",["-C",upstream,"show",upstreamCommit+":"+sourceRoot+name]);
+ if(hash(bytes)!==expectedHash)throw Error("Unexpected heavy execution source blob: "+name);
+ const path=join(javaRoot,name),before=readFileSync(path,"utf8"),after=migrateHeavyExecution(name,before);
+ if([...after.matchAll(/public Builder\(\)/g)].length!==1||after.includes("FriendlyByteBuf"))throw Error("Incomplete heavy execution migration: "+name);
+ writeFileSync(path,after);
+ heavyExecutionAudit.push(name);
+}
 const registry=join(javaRoot,"epicfight/skill/WukongSkillDataKeys.java");
 const keys=migrateDataKeyRegistry(readFileSync(registry,"utf8"));
 writeFileSync(registry,keys.source);
@@ -752,7 +818,7 @@ s=s.replace("PacketHandler.register();","bus.addListener(PacketHandler::register
 writeFileSync(main,s);
 const manifest=JSON.parse(readFileSync(join(output,"MIGRATION_STAGE.json"),"utf8"));
 Object.assign(manifest,{stage:"registry, configuration, typed skill data and direction-specific payload migration",playable:false,nativeDataKeys:keys.schema.length,
-    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,migratedStaffCombat:staffCombatAudit,migratedHeavyListeners:heavyListenerAudit,registryIds:keys.schema.map(x=>x.id),
+    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,migratedStaffCombat:staffCombatAudit,migratedHeavyListeners:heavyListenerAudit,migratedHeavyExecution:heavyExecutionAudit,registryIds:keys.schema.map(x=>x.id),
     remaining:["Exact Epic Fight animation/accessor and event listener port","Native stance and dodge synchronization","Skill argument/callback and capability APIs","Weapon moveset registration and GeckoLib client renderer","Staff-only reachability and native input authorization audit","Compile, dedicated server, real client and combat/state equivalence","Asset permissions before distribution"]});
 writeFileSync(join(output,"MIGRATION_STAGE.json"),JSON.stringify(manifest,null,2)+"\n");
 console.log("Migrated "+keys.schema.length+" original native keys and "+calls+" call sites across "+callFiles+" source files. Compile-stage only.");

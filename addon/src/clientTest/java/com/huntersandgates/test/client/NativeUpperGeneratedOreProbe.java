@@ -122,8 +122,9 @@ final class NativeUpperGeneratedOreProbe {
             var confirmed=ledger.confirmedPlacements(instanceId).orElseThrow();
             check(confirmed.size()==receipt.plannedBlocks()&&confirmed.stream().allMatch(p->ores.get(p.metal()).contains(
                 new BlockPos(p.cell().x(),p.cell().y(),p.cell().z()))),"Each exact upper witness matches a real placed ore");
-            check(NativeGateDepositContext.observedOreCells(target,instanceId).equals(confirmed),
-                "Loaded native survey matches the complete actual upper witness");
+            check(NativeGateDepositContext.observedOreCells(target,instanceId).equals(confirmed)
+                &&NativeGateDepositContext.originalOreCandidates(target,instanceId).equals(confirmed),
+                "Loaded native survey and original candidates match the complete upper witness");
             var expected=new EnumMap<GateDepositPlan.Metal,Integer>(GateDepositPlan.Metal.class);
             for(var q:GateDepositPlan.quotas(pilot.threat()))expected.put(q.metal(),q.count());
             var before=new LinkedHashMap<String,Integer>();var after=new LinkedHashMap<String,Integer>();
@@ -152,6 +153,17 @@ final class NativeUpperGeneratedOreProbe {
                 after.put(q.metal().oreId(),q.count()-1);
             }
             for(var pos:removed)check(target.getBlockState(pos).isAir(),"Previously extracted cell stays empty");
+            var originalRemaining=NativeGateDepositContext.originalOreCandidates(target,instanceId);
+            check(originalRemaining.size()==confirmed.size()-removed.size(),"Native mutation retires removed original ore");
+            for(var pos:removed){
+                var witness=confirmed.stream().filter(p->new BlockPos(p.cell().x(),p.cell().y(),p.cell().z()).equals(pos)).findFirst().orElseThrow();
+                var ore=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(witness.metal().oreId()));
+                check(target.setBlock(pos,ore.defaultBlockState(),Block.UPDATE_CLIENTS),"Replace with identical ore in disposable fixture");
+            }
+            check(NativeGateDepositContext.observedOreCells(target,instanceId).equals(confirmed)
+                &&NativeGateDepositContext.originalOreCandidates(target,instanceId).equals(originalRemaining),
+                "Identical replacement is historical only, never a revived original candidate");
+            for(var pos:removed)target.setBlock(pos,Blocks.AIR.defaultBlockState(),Block.UPDATE_CLIENTS);
             check(ledger.size()==priorReceipts+1&&ledger.receipt(instanceId).filter(receipt::equals).isPresent()
                 &&!DatapackDungeonGateHandler.isGenerated(gate)&&!instance.completed()&&player.serverLevel()==home,
                 "Replay does not duplicate receipt, enter the gate, or complete the dungeon");

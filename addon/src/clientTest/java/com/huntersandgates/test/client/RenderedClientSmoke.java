@@ -225,6 +225,7 @@ public final class RenderedClientSmoke {
             throw new IllegalStateException("The client test mod may only run in its isolated Gradle test profile.");
         }
         output = mc.gameDirectory.toPath().resolve("client-evidence");
+        NativeIntelligenceClientProbe.installRenderAudit();
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null){
             // Normal desktop mouse movement must not steer an unattended fixture.
@@ -233,19 +234,23 @@ public final class RenderedClientSmoke {
             NativeParkourProbe.input(mc);NativeCameraProbe.input(mc);LiveDefenseProbe.input(mc);
         }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
+        NeoForge.EVENT_BUS.addListener(NativeIntelligenceClientProbe::rendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
             Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();Phase2RenderBudgetProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
+            NativeIntelligenceClientProbe.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
+        NeoForge.EVENT_BUS.addListener(NativeIntelligenceClientProbe::performanceView);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event)->{
             // This mod exists only in the disposable test world. Society's normal
             // background population must not attack/interfere with cast fixtures.
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
             NativeParkourProbe.serverTick(player);LiveDefenseProbe.serverTick(player);NativeHandLifecycleProbe.serverTick(player);
+            NativeIntelligenceClientProbe.serverTick(player);
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class, player.getBoundingBox().inflate(96),
                     hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID())
                             && !NativeSocietyMonsterClientProbe.protectsResponder(hunter))
@@ -815,6 +820,24 @@ public final class RenderedClientSmoke {
         screenshot("monster_exceptional",-1);
         action("exceptional monster native model rendered",MonsterClientProbe::observeExceptionalGallery);
         serverAction("remove monster gallery bodies",MonsterClientProbe::cleanupGallery);
+        serverAction("prepare native monster intelligence combat",NativeIntelligenceClientProbe::prepare);
+        serverAwait("native intelligence combat arena and ordinary creature settle",NativeIntelligenceClientProbe::awaitSettled);
+        waitFor("native intelligence creature synchronizes with its ordinary renderer",NativeIntelligenceClientProbe::clientReady);
+        action("arm actual native intelligence firing frame",() -> beginCapture(NativeIntelligenceClientProbe.SCREENSHOT,PowerConstructEntity.BLASTER));
+        serverAction("cast one paid blaster at the ordinary native creature",NativeIntelligenceClientProbe::cast);
+        serverAwait("ordinary native ticks complete delayed movement and actual beam outcome",NativeIntelligenceClientProbe::awaitOutcome);
+        waitFor("native intelligence firing screenshot saved",() -> screenshots.containsKey(NativeIntelligenceClientProbe.SCREENSHOT));
+        serverAction("begin separate native intelligence frame sweep",NativeIntelligenceClientProbe::beginSweep);
+        for (var sophistication : com.huntersandgates.monster.intelligence.model.IntelligenceSettings.Sophistication.values()) {
+            for (var retention : com.huntersandgates.monster.intelligence.model.IntelligenceSettings.Retention.values()) {
+                String preset = sophistication.name()+"/"+retention.name();
+                serverAction("apply native intelligence frame preset "+preset,p -> NativeIntelligenceClientProbe.beginPreset(p,sophistication,retention));
+                waitFor("twenty actual native creature frame intervals "+preset,NativeIntelligenceClientProbe::presetFrameReady);
+                serverAction("verify native creature and budget for timed preset "+preset,NativeIntelligenceClientProbe::completePreset);
+            }
+        }
+        serverAction("restore original intelligence settings after timed frame sweep",NativeIntelligenceClientProbe::endSweep);
+        serverAction("clean up native intelligence combat fixture",NativeIntelligenceClientProbe::cleanup);
         if (ModList.get().isLoaded("hunter_society")) {
             serverAction("native gate escape supplies public Association report",NativeSocietyMonsterClientProbe::prepare);
             serverAwait("real native scheduler owns the reported breach",NativeSocietyMonsterClientProbe::awaitSchedulerResponse);
@@ -2935,6 +2958,12 @@ public final class RenderedClientSmoke {
             captureViewApplied = true;
             return;
         }
+        if (NativeIntelligenceClientProbe.SCREENSHOT.equals(captureName)) {
+            event.setYaw(mc.player.getYRot()-14f);
+            event.setPitch(net.minecraft.util.Mth.clamp(mc.player.getXRot()+8,-70,70));
+            event.setRoll(0); captureViewApplied=true;
+            return;
+        }
         // NeoForge fires this event BEFORE Camera.setup applies its third-person
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
@@ -3134,6 +3163,7 @@ public final class RenderedClientSmoke {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
         MonsterClientProbe.frame(event.getFrustum());
+        NativeIntelligenceClientProbe.frame(event.getFrustum());
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -3268,6 +3298,7 @@ public final class RenderedClientSmoke {
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
         if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+        if (NativeIntelligenceClientProbe.SCREENSHOT.equals(captureName) && !NativeIntelligenceClientProbe.frameReady()) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
         if(directionalCapture(captureName)){
             if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty()){captureRejected(CaptureBlocker.DIRECTIONAL_POSE_NOT_READY);return;}
@@ -3610,6 +3641,8 @@ public final class RenderedClientSmoke {
                         capture.put("gui_height", mc.screen.height);
                     }
                 }
+                if (NativeIntelligenceClientProbe.SCREENSHOT.equals(name))
+                    capture.put("native_intelligence",NativeIntelligenceClientProbe.captureEvidence());
                 screenshots.put(name, Map.copyOf(capture));
             }
             if(diagnostic!=null)diagnostic.captured=true;
@@ -3772,6 +3805,7 @@ public final class RenderedClientSmoke {
             evidence.put("world_settings", settingsEvidence);
             evidence.put("countries", countryEvidence);
             evidence.put("monster_society",MonsterClientProbe.evidence());
+            evidence.put("monster_intelligence",NativeIntelligenceClientProbe.evidence());
             evidence.put("phone",PhoneClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());

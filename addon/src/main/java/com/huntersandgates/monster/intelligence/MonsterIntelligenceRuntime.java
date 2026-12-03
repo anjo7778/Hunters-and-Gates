@@ -41,21 +41,24 @@ public final class MonsterIntelligenceRuntime {
         final ArrayDeque<UUID> queue=new ArrayDeque<>();
         final LinkedHashMap<UUID,Cue> cues=new LinkedHashMap<>();
         long tick=-1;int decisions,lastWork,deferred;long damageSequence;
+        long lastNanos,totalNanos,maxNanos,measuredTicks;
     }
     private static final class Entry {
         final Mob mob;final IntelligentMovementGoal movement;
-        long nextDecision,lastCommand=-100,guardUntil;Decision last;
+        long nextDecision,lastCommand=-100,guardUntil,decidedAt=-1;Decision last;
         UUID previousCommander;int witnessedLosses,cueCursor;boolean witnessedCommanderLoss;
+        UUID seenTargetBody,seenTargetIdentity,admittedIdentity;
         Set<UUID> knownAllies=Set.of();InteractionHand guardHand;
         Warning warning;
         Entry(Mob mob){this.mob=mob;movement=new IntelligentMovementGoal(mob);}
     }
     private record Cue(UUID event,Entity visual,LivingEntity caster,String name,Vec3 direction,
-                       double range,double radius,long created,long fireAt,long expires) {}
+                       double range,double radius,AABB area,Set<UUID> heardBy,Vec3 soundOrigin,long created,long fireAt,long expires) {}
     private record Warning(UUID event,UUID opponent,String name,Vec3 origin,Vec3 direction,
-                           double range,double radius,long noticed,long fireAt,long expires) {}
-    public record Diagnostics(int active,int stored,int queued,int lastDecisions,int deferred,int bytes,int rejectedAdmissions) {}
-    public record VisibleThreat(UUID eventId,UUID opponentId,String cue,Vec3 origin,Vec3 direction,
+                           double range,double radius,AABB area,long noticed,long fireAt,long expires) {}
+    public record Diagnostics(int active,int stored,int queued,int lastDecisions,int deferred,int bytes,int rejectedAdmissions,
+            long measuredTick,long lastNanos,long totalNanos,long maxNanos,long measuredTicks) {}
+    public record VisibleThreat(UUID eventId,UUID opponentId,Vec3 opponentPosition,String cue,Vec3 origin,Vec3 direction,
             double range,double radius,long fireAt,long expires) {}
     private MonsterIntelligenceRuntime() {}
     private static long now(ServerLevel level){return level.getServer().overworld().getGameTime();}
@@ -78,19 +81,43 @@ public final class MonsterIntelligenceRuntime {
     public static IntelligenceSettings settings(ServerLevel level){return data(level).settings();}
     public static boolean supported(Mob mob){return MonsterIntelligenceAdapters.profile(mob).isPresent();}
     public static UUID identity(Mob mob){return mob instanceof MonsterGuardEntity guard?guard.individualId():mob.getUUID();}
+    /** Resolve a body's durable identity only after the caller has actually identified it. */
+    public static UUID observedIdentity(Entity known) {
+        if(known instanceof MonsterGuardEntity guard)return MonsterGuardRuntime.activeIdentity(guard).orElse(guard.getUUID());
+        if(ModList.get().isLoaded("hunter_society"))
+            return com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.observedIdentity(known);
+        return known instanceof Mob mob?identity(mob):known.getUUID();
+    }
     public static Optional<MonsterMind> mind(Mob mob) {
         if(!(mob.level() instanceof ServerLevel level))return Optional.empty();
         var profile=MonsterIntelligenceAdapters.profile(mob);if(profile.isEmpty())return Optional.empty();
+        if(mob instanceof MonsterGuardEntity guard&&MonsterGuardRuntime.activeIdentity(guard).isEmpty())return Optional.empty();
         var saved=data(level);if(!saved.healthy(level.getServer().overworld().getSeed())||!saved.enabled())return Optional.empty();
-        return saved.getOrCreate(identity(mob),profile.get().species(),profile.get().exceptional(),now(level));
+        var result=saved.getOrCreate(identity(mob),profile.get().species(),profile.get().exceptional(),now(level));
+        var state=WORLDS.get(level.getServer());var entry=state==null?null:state.entries.get(mob.getUUID());
+        if(result.isPresent()&&entry!=null)entry.admittedIdentity=result.orElseThrow().id();
+        return result;
     }
     public static Optional<Decision> lastDecision(Mob mob) {
         if(!(mob.level() instanceof ServerLevel level))return Optional.empty();
         var entry=world(level.getServer()).entries.get(mob.getUUID());return entry==null?Optional.empty():Optional.ofNullable(entry.last);
     }
+    public static long lastDecisionTick(Mob mob) {
+        if(!(mob.level() instanceof ServerLevel level))return -1;
+        var state=WORLDS.get(level.getServer());if(state==null)return -1;
+        var entry=state.entries.get(mob.getUUID());return entry==null?-1:entry.decidedAt;
+    }
+    public static String movementDiagnostics(Mob mob) {
+        if(!(mob.level() instanceof ServerLevel level))return "no_server_owner";
+        var state=WORLDS.get(level.getServer());var entry=state==null?null:state.entries.get(mob.getUUID());
+        if(entry==null)return "not_admitted";
+        return "attached="+mob.goalSelector.getAvailableGoals().stream().anyMatch(goal->goal.getGoal()==entry.movement)
+                +", "+entry.movement.diagnostics();
+    }
     public static Diagnostics diagnostics(ServerLevel level) {
         var state=world(level.getServer());var saved=data(level);
-        return new Diagnostics(state.entries.size(),saved.size(),state.queue.size(),state.lastWork,state.deferred,saved.encodedBytes(),saved.rejectedAdmissions());
+        return new Diagnostics(state.entries.size(),saved.size(),state.queue.size(),state.lastWork,state.deferred,saved.encodedBytes(),saved.rejectedAdmissions(),
+                state.tick,state.lastNanos,state.totalNanos,state.maxNanos,state.measuredTicks);
     }
 
     /** Attention and native loaded-only ray checks apply equally to players, Hunters and constructs. */
@@ -127,12 +154,13 @@ public final class MonsterIntelligenceRuntime {
         double range=Math.min(32,sightRange),fov=Math.min(180,fieldOfView);
         String owner=observer.getPersistentData().getString("huntersgates_summoner");
         for(var cue:state.cues.values()) {
-            if(cue.expires()<tick||cue.visual().level()!=level||!cue.visual().isAlive()||cue.visual().isRemoved()
+            if(cue.area()!=null||cue.expires()<tick||cue.visual().level()!=level||!cue.visual().isAlive()||cue.visual().isRemoved()
                     ||cue.caster()==observer||observer.isAlliedTo(cue.caster())||owner.equals(cue.caster().getUUID().toString())
                     ||!visibleGeometry(observer,cue.visual(),range,fov,nightVision))continue;
             boolean known=visibleGeometry(observer,cue.caster(),range,fov,nightVision);
             Vec3 direction=cue.visual() instanceof PowerConstructEntity construct?construct.visualDirection():cue.direction();
-            result.add(new VisibleThreat(cue.event(),known?cue.caster().getUUID():cue.visual().getUUID(),cue.name(),
+            result.add(new VisibleThreat(cue.event(),known?observedIdentity(cue.caster()):cue.visual().getUUID(),
+                    known?cue.caster().position():cue.visual().position(),cue.name(),
                     cue.visual().position(),direction,cue.range(),cue.radius(),cue.fireAt(),cue.expires()));
             if(result.size()>=8)break;
         }
@@ -151,17 +179,50 @@ public final class MonsterIntelligenceRuntime {
     /** Called only after a real source has joined and its native cast/projectile is committed. */
     public static void observeAttack(Entity visualSource,LivingEntity caster,String cue,Vec3 direction,
                                      double range,double radius,int warningTicks) {
+        // The actual construct tick plays a charge sound. A flying projectile or
+        // a merely visible pose is not given an invented audible signal.
+        double sound=visualSource instanceof PowerConstructEntity construct&&construct.beam()?8.8:0;
+        emitAttack(visualSource,caster,cue,direction,range,radius,warningTicks,
+                eventId("attack",visualSource.getUUID(),cue,0),null,sound);
+    }
+    /** An adapter publishes an already committed native melee wind-up and its real footprint. */
+    public static void observeAreaAttack(Mob source,String cue,long nativeSequence,AABB threatenedArea,int remainingWindup) {
+        if(threatenedArea==null||nativeSequence<0||threatenedArea.getSize()>64
+                ||!finite(threatenedArea.getCenter())||threatenedArea.getCenter().distanceToSqr(source.position())>4096)return;
+        emitAttack(source,source,cue,source.getLookAngle(),Math.min(64,Math.max(1,threatenedArea.getSize())),.1,
+                remainingWindup,eventId("melee",source.getUUID(),cue,nativeSequence),threatenedArea,0);
+    }
+    private static void emitAttack(Entity visualSource,LivingEntity caster,String cue,Vec3 direction,
+            double range,double radius,int warningTicks,UUID event,AABB area,double audibleRange) {
         if(!(visualSource.level() instanceof ServerLevel level)||caster==null||caster.level()!=level||!caster.isAlive()
                 ||!visualSource.isAlive()||visualSource.isRemoved()||!level.getServer().isSameThread()
                 ||direction==null||!finite(direction)||direction.lengthSqr()<.0001||!Double.isFinite(range)||range<=0||range>2048
                 ||!Double.isFinite(radius)||radius<=0||radius>64||warningTicks<0||warningTicks>2400)return;
         Observation.validateCue(cue);var state=world(level.getServer());long tick=now(level);
         // An entity emits its current committed attack once; rescanning it cannot mint new learning.
-        UUID event=eventId("attack",visualSource.getUUID(),cue,0);
         if(state.cues.containsKey(event))return;
         if(state.cues.size()>=CUE_LIMIT)return;
-        state.cues.put(event,new Cue(event,visualSource,caster,cue,direction.normalize(),range,radius,tick,
+        var heard=new HashSet<UUID>();
+        if(audibleRange>0) {
+            int checked=0;
+            for(Mob observer:level.getEntitiesOfClass(Mob.class,visualSource.getBoundingBox().inflate(audibleRange),Mob::isAlive)) {
+                if(checked++>=MAX_SCAN)break;
+                if(observer!=caster&&supported(observer)&&canHear(observer,visualSource.position(),audibleRange))heard.add(observer.getUUID());
+            }
+        }
+        state.cues.put(event,new Cue(event,visualSource,caster,cue,direction.normalize(),range,radius,area,Set.copyOf(heard),visualSource.position(),tick,
                 tick+warningTicks,tick+Math.max(20,warningTicks+8)));
+        if(ModList.get().isLoaded("hunter_society"))
+            com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.observeAttack(visualSource,caster,cue,event,tick);
+    }
+    /** A visible native weapon swing conveys a pose, not a guessed future strike time. */
+    @SubscribeEvent public static void swung(net.neoforged.neoforge.event.tick.EntityTickEvent.Post event) {
+        if(!(event.getEntity() instanceof LivingEntity actor)||!(actor.level() instanceof ServerLevel level)
+                ||!actor.isAddedToLevel()||!actor.swinging||actor.swingTime!=1||!actor.isAlive())return;
+        String cue="swing:"+BuiltInRegistries.ITEM.getKey(actor.getMainHandItem().getItem());
+        if(cue.length()>128)return;
+        emitAttack(actor,actor,cue,actor.getLookAngle(),Math.min(6,2+actor.getBbWidth()),.5,0,
+                eventId("swing",actor.getUUID(),cue,now(level)),null,0);
     }
 
     @SubscribeEvent(priority=EventPriority.LOWEST)
@@ -191,33 +252,30 @@ public final class MonsterIntelligenceRuntime {
                     other.witnessedLosses=Math.min(32,other.witnessedLosses+1);
                     if(identity(removed.mob).equals(other.previousCommander))other.witnessedCommanderLoss=true;
                 }
-                var saved=data(level);if(saved.healthy(level.getServer().overworld().getSeed()))saved.retire(identity(removed.mob));
+                var saved=data(level);if(saved.healthy(level.getServer().overworld().getSeed())
+                        &&(!(removed.mob instanceof MonsterGuardEntity)||removed.admittedIdentity!=null))saved.retire(identity(removed.mob));
             }
         }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void damaged(LivingDamageEvent.Post event) {
-        if(!(event.getEntity() instanceof Mob mob)||!(mob.level() instanceof ServerLevel level)||event.getNewDamage()<=0||!supported(mob))return;
-        var brain=mind(mob);if(brain.isEmpty())return;
-        Entity direct=event.getSource().getDirectEntity(),source=event.getSource().getEntity();
-        if(source==null)source=direct;
-        if(source==null||source.level()!=level)return;
-        var state=world(level.getServer());long tick=now(level);
-        String cue=direct instanceof PowerConstructEntity construct?construct.sourceAbility():event.getSource().getMsgId();
-        if(cue==null||cue.isBlank())cue="native_damage";
-        boolean identified=canSee(mob,source);
-        // Feeling a hit proves damage, but does not identify a hidden distant attacker.
-        UUID opponent=identified?source.getUUID():null;
-        Vec3 location=identified?source.position():mob.position();
-        Observation observation=new Observation(eventId("damage",mob.getUUID(),cue,tick*256+(state.damageSequence++&255)),opponent,
-                identity(mob),cue,Observation.Sense.DAMAGE,Observation.Outcome.HIT,tick,point(location),identified?.95:.45);
-        record(mob,observation,tick);
+        NativeAttackOutcomes.onDamage(event);
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){tick(event.getServer());}
     public static void tick(MinecraftServer server) {
         if(!server.isSameThread()||server.overworld()==null)return;
         var state=WORLDS.get(server);if(state==null)return;
         long tick=server.overworld().getGameTime();if(state.tick==tick)return;state.tick=tick;state.lastWork=0;
+        long began=System.nanoTime();
+        try { processTick(server,state,tick); }
+        finally {
+            state.lastNanos=Math.max(0,System.nanoTime()-began);
+            state.totalNanos=state.totalNanos>Long.MAX_VALUE-state.lastNanos?Long.MAX_VALUE:state.totalNanos+state.lastNanos;
+            state.maxNanos=Math.max(state.maxNanos,state.lastNanos);
+            if(state.measuredTicks<Long.MAX_VALUE)state.measuredTicks++;
+        }
+    }
+    private static void processTick(MinecraftServer server,RuntimeState state,long tick) {
         var saved=data(server.overworld());if(!saved.healthy(server.overworld().getSeed())||!saved.enabled()) {
             for(var entry:state.entries.values())entry.movement.cancel();return;
         }
@@ -238,7 +296,7 @@ public final class MonsterIntelligenceRuntime {
         }
         state.deferred=Math.max(0,state.entries.size()-state.lastWork);
         if(tick%100==0) {
-            Set<UUID> loaded=new HashSet<>();for(var entry:state.entries.values())loaded.add(identity(entry.mob));
+            Set<UUID> loaded=new HashSet<>();for(var entry:state.entries.values())if(entry.admittedIdentity!=null)loaded.add(entry.admittedIdentity);
             saved.expire(tick,loaded,32);
         }
     }
@@ -249,9 +307,11 @@ public final class MonsterIntelligenceRuntime {
         var profile=MonsterIntelligenceAdapters.profile(mob).orElseThrow();var config=saved.settings();
         LivingEntity target=mob.getTarget();boolean visible=target!=null&&canSee(mob,target);
         if(visible) {
-            saved.refreshTarget(identity(mob),new MonsterMind.TargetMemory(target.getUUID(),point(target.position()),tick,
+            entry.seenTargetBody=target.getUUID();entry.seenTargetIdentity=observedIdentity(target);
+            saved.refreshTarget(identity(mob),new MonsterMind.TargetMemory(entry.seenTargetIdentity,point(target.position()),tick,
                     Observation.Sense.VISUAL,.95,identity(mob)),tick);
         }
+        UUID knownTargetIdentity=target!=null&&target.getUUID().equals(entry.seenTargetBody)?entry.seenTargetIdentity:null;
         if(entry.warning!=null&&entry.warning.expires()<tick)entry.warning=null;
         var localCues=state.cues.values().stream().filter(cue->cue.visual().level()==level&&cue.caster()!=mob
                 &&mob.distanceToSqr(cue.visual())<=32*32).toList();
@@ -260,18 +320,20 @@ public final class MonsterIntelligenceRuntime {
             Cue cue=localCues.get(Math.floorMod(entry.cueCursor+cueIndex,localCues.size()));
             if(allied(mob,cue.caster()))continue;
             if(canSee(mob,cue.visual())) {
-                boolean identifiesCaster=canSee(mob,cue.caster());UUID opponent=identifiesCaster?cue.caster().getUUID():cue.visual().getUUID();
+                boolean identifiesCaster=canSee(mob,cue.caster());UUID opponent=identifiesCaster?observedIdentity(cue.caster()):cue.visual().getUUID();
                 Vec3 direction=cue.visual() instanceof PowerConstructEntity construct?construct.visualDirection():cue.direction();
                 long noticed=entry.warning!=null&&entry.warning.event().equals(cue.event())?entry.warning.noticed():tick;
-                var warning=new Warning(cue.event(),opponent,cue.name(),cue.visual().position(),direction,cue.range(),cue.radius(),noticed,cue.fireAt(),cue.expires());
+                var warning=new Warning(cue.event(),opponent,cue.name(),cue.visual().position(),direction,cue.range(),cue.radius(),cue.area(),noticed,cue.fireAt(),cue.expires());
                 if(threatens(mob,warning)&&tick<=cue.fireAt())entry.warning=warning;
                 record(mob,new Observation(cue.event(),opponent,identity(mob),cue.name(),Observation.Sense.VISUAL,
                         Observation.Outcome.SEEN,tick,point(identifiesCaster?cue.caster().position():cue.visual().position()),.9),tick);
-            } else if(canHear(mob,cue.visual().position(),8.8)) {
+                if(threatens(mob,warning)&&(cue.visual() instanceof Projectile||cue.visual() instanceof PowerConstructEntity))
+                    NativeAttackOutcomes.noticed(mob,cue.visual(),cue.event(),opponent,cue.name(),cue.expires());
+            } else if(cue.heardBy().contains(mob.getUUID())) {
                 // Only a coarse direction is known from sound; it supplies no beam angle or caster identity.
-                Vec3 sound=cue.visual().position();Vec3 coarse=new Vec3(Math.floor(sound.x/4)*4,mob.getY(),Math.floor(sound.z/4)*4);
-                record(mob,new Observation(cue.event(),null,identity(mob),cue.name(),Observation.Sense.AUDITORY,
-                        Observation.Outcome.SEEN,tick,point(coarse),.35),tick);
+                Vec3 sound=cue.soundOrigin();Vec3 coarse=new Vec3(Math.floor(sound.x/4)*4,mob.getY(),Math.floor(sound.z/4)*4);
+                record(mob,new Observation(eventId("heard",cue.event(),cue.name(),0),null,identity(mob),cue.name(),Observation.Sense.AUDITORY,
+                        Observation.Outcome.SEEN,cue.created(),point(coarse),.35),tick);
             }
         }
         entry.cueCursor=localCues.isEmpty()?0:Math.floorMod(entry.cueCursor+checked,localCues.size());
@@ -280,8 +342,8 @@ public final class MonsterIntelligenceRuntime {
         brain=saved.find(identity(mob)).orElse(null);if(brain==null)return;
         Warning warning=entry.warning;
         var destinations=new EnumMap<Action,Vec3>(Action.class);var actions=EnumSet.of(Action.CONTINUE_NATIVE,Action.OBSERVE);
-        boolean locked=movementLocked(mob);Vec3 knownTarget=visible?target.position():target==null?null:
-                brain.target(target.getUUID(),tick,config).map(memory->vec(memory.position())).orElse(null);
+        boolean locked=movementLocked(mob);Vec3 knownTarget=visible?target.position():knownTargetIdentity==null?null:
+                brain.target(knownTargetIdentity,tick,config).map(memory->vec(memory.position())).orElse(null);
         if(knownTarget==null)knownTarget=brain.lastHeard(tick).map(memory->vec(memory.position())).orElse(null);
         Vec3 away=warning!=null?mob.position().subtract(warning.origin()).multiply(1,0,1):
                 knownTarget==null?Vec3.ZERO:mob.position().subtract(knownTarget).multiply(1,0,1);
@@ -315,6 +377,16 @@ public final class MonsterIntelligenceRuntime {
             if(!locked)addDestination(mob,destinations,actions,Action.PROTECT_ALLY,ally.mob.position().lerp(target.position(),.35));break;
         }
         boolean defend=false;
+        var dungeon=NativeDungeonIntelligence.observeAndPlan(mob,visible?target:null).orElse(null);
+        if(dungeon!=null) {
+            defend=dungeon.threatened();
+            if(!locked) {
+                if(defend)addDestination(mob,destinations,actions,Action.REPOSITION,
+                        withinStep(mob.position(),dungeon.objective(),5));
+                dungeon.fallback().ifPresent(position->addDestination(mob,destinations,actions,Action.RETREAT,
+                        withinStep(mob.position(),position,6)));
+            }
+        }
         if(mob instanceof MonsterGuardEntity guard&&guard.lease()!=null) {
             var society=MonsterSocietyServer.existingData(level.getServer());
             if(society!=null&&society.healthy(level.getServer().overworld().getSeed())) {
@@ -325,7 +397,7 @@ public final class MonsterIntelligenceRuntime {
             }
         }
         if(warning!=null&&profile.humanoid()&&shieldHand(mob)!=null&&!mob.isUsingItem()&&!locked
-                &&warning.name().startsWith("minecraft:arrow"))actions.add(Action.BLOCK);
+                &&(warning.name().startsWith("minecraft:arrow")||warning.area()!=null))actions.add(Action.BLOCK);
         var members=new ArrayList<GroupTactics.Member>();
         members.add(member(entry,brain,profile,warning!=null));
         var knownIds=new HashSet<UUID>();
@@ -337,8 +409,8 @@ public final class MonsterIntelligenceRuntime {
         UUID prior=entry.witnessedCommanderLoss||knownIds.contains(entry.previousCommander)?entry.previousCommander:null;
         var group=GroupTactics.plan(members,prior,entry.witnessedLosses,warning!=null&&threatens(mob,warning),defend);
         if(!allies.isEmpty()&&brain.traits().cooperation()>=40)actions.add(Action.RALLY);
-        UUID targetId=warning!=null?warning.opponent():target==null?null:target.getUUID();
-        boolean visibleContext=visible&&target!=null&&target.getUUID().equals(targetId);
+        UUID targetId=warning!=null?warning.opponent():knownTargetIdentity;
+        boolean visibleContext=visible&&Objects.equals(knownTargetIdentity,targetId);
         var context=TacticalContext.builder(tick).target(targetId,visibleContext,false,visibleContext?mob.distanceTo(target):0)
                 .actions(actions).condition(Math.clamp(mob.getHealth()/mob.getMaxHealth(),0,1),1).reach(2.5)
                 .numbers(allies.size(),visible?1:0).allyInDanger(allyDanger).objectiveThreatened(defend)
@@ -346,6 +418,7 @@ public final class MonsterIntelligenceRuntime {
         if(warning!=null)context.threat(new TacticalContext.Threat(warning.name(),warning.noticed(),
                 (int)Math.clamp(warning.fireAt()-warning.noticed(),0,2400),threatens(mob,warning),actions.contains(Action.BLOCK),false,locked));
         entry.last=brain.decide(context.build(),config);
+        entry.decidedAt=tick;
         var order=group.forMember(identity(mob)).orElse(null);
         if(order!=null&&entry.last.action()==Action.CONTINUE_NATIVE&&warning==null&&!locked
                 &&config.sophistication()!=IntelligenceSettings.Sophistication.BASIC&&brain.traits().cooperation()>=40) {
@@ -357,9 +430,11 @@ public final class MonsterIntelligenceRuntime {
         entry.previousCommander=group.commander().orElse(entry.previousCommander);
         if(entry.last.action()==Action.BLOCK&&shieldHand(mob)!=null) {
             entry.guardHand=shieldHand(mob);mob.startUsingItem(entry.guardHand);entry.guardUntil=tick+12;
+            if(warning!=null&&mob.isUsingItem())NativeAttackOutcomes.attempted(mob,warning.event(),Action.BLOCK);
         } else {
             Vec3 destination=destinations.get(entry.last.action());
             if(destination!=null&&tick-entry.lastCommand>=8&&(!entry.movement.pending(tick)||entry.last.action()==Action.DODGE)) {
+                if(warning!=null)NativeAttackOutcomes.attempted(mob,warning.event(),entry.last.action());
                 entry.movement.order(destination,tick,16);entry.lastCommand=tick;
             }
         }
@@ -389,7 +464,7 @@ public final class MonsterIntelligenceRuntime {
             for(var report:GroupCommunication.reports(source,recipient,contact,tick,saved.settings()))saved.observe(recipient.id(),report,tick);
         }
     }
-    private static boolean record(Mob mob,Observation observation,long tick) {
+    static boolean record(Mob mob,Observation observation,long tick) {
         if(!(mob.level() instanceof ServerLevel level))return false;
         var saved=data(level);if(!saved.observe(identity(mob),observation,tick))return false;
         if(mob instanceof MonsterGuardEntity guard&&guard.lease()!=null&&hasLocalCore(guard)) {
@@ -419,10 +494,15 @@ public final class MonsterIntelligenceRuntime {
                 state.reportPresenceKnowledge(guard.lease().home(),guard.lease().id(),identity(guard),report,tick));
     }
     private static boolean allied(Mob first,Entity other) {
-        if(other==first||first.isAlliedTo(other))return true;
-        if(!(other instanceof Mob second)||first.level()!=second.level())return false;
+        if(other==first)return true;
+        if(!(other instanceof Mob second)||first.level()!=second.level())return first.isAlliedTo(other);
+        if(BuiltInRegistries.ENTITY_TYPE.getKey(first.getType()).getNamespace().equals("slrdungeons")
+                ||BuiltInRegistries.ENTITY_TYPE.getKey(second.getType()).getNamespace().equals("slrdungeons"))
+            return NativeDungeonIntelligence.allied(first,second);
+        if(first.isAlliedTo(other))return true;
         if(first instanceof MonsterGuardEntity a&&second instanceof MonsterGuardEntity b&&a.lease()!=null&&b.lease()!=null
                 &&first.level() instanceof ServerLevel level) {
+            if(MonsterGuardRuntime.activeIdentity(a).isEmpty()||MonsterGuardRuntime.activeIdentity(b).isEmpty())return false;
             var saved=MonsterSocietyServer.existingData(level.getServer());
             if(saved==null||!saved.healthy(level.getServer().overworld().getSeed()))return false;
             var state=saved.state();return state.presence(a.lease().home()).filter(a.lease()::equals).isPresent()
@@ -450,8 +530,7 @@ public final class MonsterIntelligenceRuntime {
         if(!(mob.level() instanceof ServerLevel level)||destination==null||!finite(destination)
                 ||mob.position().distanceToSqr(destination)>64||Math.abs(destination.y-mob.getY())>1.25
                 ||mob.hasRestriction()&&!mob.isWithinRestriction(BlockPos.containing(destination)))return false;
-        int radius=(int)Math.min(64,Math.ceil(mob.getAttributeValue(Attributes.FOLLOW_RANGE))+8);
-        if(!MonsterTerrain.loadedArea(level,mob.blockPosition(),radius))return false;
+        if(!MonsterTerrain.loadedArea(level,mob.blockPosition(),IntelligentMovementGoal.LOADED_RADIUS))return false;
         var floor=BlockPos.containing(destination).below();
         if(!level.hasChunkAt(floor)||!level.getBlockState(floor).isFaceSturdy(level,floor,net.minecraft.core.Direction.UP)
                 ||!level.getFluidState(floor.above()).isEmpty())return false;
@@ -463,6 +542,7 @@ public final class MonsterIntelligenceRuntime {
         if(!safeDestination(mob,candidate))return false;destinations.put(action,candidate);actions.add(action);return true;
     }
     private static boolean threatens(Mob mob,Warning warning) {
+        if(warning.area()!=null)return warning.area().intersects(mob.getBoundingBox());
         Vec3 end=warning.origin().add(warning.direction().scale(warning.range()));
         if(!(mob.level() instanceof ServerLevel level))return false;
         end=PowerCombat.blockedEnd(level,mob,warning.origin(),end);

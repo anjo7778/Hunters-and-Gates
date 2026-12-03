@@ -164,6 +164,18 @@ public final class MonsterSocietyState {
         intelligence.record(own.id,new ColonyIntelligence.Report(event,own.id,rival.id,"encounter:border",
                 ColonyIntelligence.dayTick(day),85,lost>0),own.id,ColonyIntelligence.Origin.BORDER_CONTACT,day,intelligenceSettings);
     }
+    /** The native adapter calls this only while the exact living escapee is being handed to its recorded colony. */
+    public boolean reportEscapeKnowledge(UUID incident,UUID creature,Region home,ColonyIntelligence.Report report,long currentTick){
+        Colony colony=colonies.get(home);
+        if(!intelligenceEnabled||colony==null||colony.extinct()||report==null||currentTick<0
+                ||report.observedTick()>currentTick||!creature.equals(report.sourceId())
+                ||disasters.incidentFor(home).filter(i->i.id().equals(incident)).isEmpty())return false;
+        var member=disasters.incident(incident).stream().flatMap(i->i.members().stream())
+                .filter(m->m.id().equals(creature)&&m.status()==MonsterDisasters.MemberStatus.TRANSFERRED
+                        &&home.equals(m.home())&&m.species()==colony.species()).findFirst();
+        if(member.isEmpty())return false;
+        return intelligence.record(colony.id(),report,creature,ColonyIntelligence.Origin.ESCAPE_DEBRIEF,colony.lastDay(),intelligenceSettings);
+    }
     /** A survivor physically/abstractly returning home delivers its actual mission observation once. */
     void debriefExpedition(Region home,MonsterExpeditions.Mission mission,long day) {
         Colony own=colonies.get(home),rival=colonies.get(mission.target());

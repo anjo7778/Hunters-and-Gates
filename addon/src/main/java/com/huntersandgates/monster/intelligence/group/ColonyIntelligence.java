@@ -10,7 +10,7 @@ import java.util.*;
 /** Bounded communicated knowledge, owned by the existing colony save rather than a second population. */
 public final class ColonyIntelligence {
     public static final int MAX_GROUPS = 1024, MAX_FACTS = 6, MAX_RECEIPTS = 16;
-    public enum Origin { LIVE_WITNESS, SCOUT_DEBRIEF, RAID_DEBRIEF, BORDER_CONTACT, SHARED_CONTACT }
+    public enum Origin { LIVE_WITNESS, SCOUT_DEBRIEF, RAID_DEBRIEF, BORDER_CONTACT, SHARED_CONTACT, ESCAPE_DEBRIEF }
 
     /** The witness and original event stay unchanged when a survivor or messenger reports a fact. */
     public record Report(UUID eventId, UUID sourceId, UUID opponentId, String cue,
@@ -101,7 +101,7 @@ public final class ColonyIntelligence {
     public List<Knowledge> knowledge(UUID colonyId,long now,IntelligenceSettings settings) {
         if (now<0) throw new IllegalArgumentException("Invalid knowledge clock");
         Group group=groups.get(colonyId); if (group==null) return List.of();
-        return group.facts.values().stream().filter(k->k.observedTick()<=now
+        return group.facts.values().stream().filter(k->k.observedTick()<=now&&k.deliveredDay()<=now/24_000L
                 && !settings.retention().expired(k.observedTick(),now)).toList();
     }
 

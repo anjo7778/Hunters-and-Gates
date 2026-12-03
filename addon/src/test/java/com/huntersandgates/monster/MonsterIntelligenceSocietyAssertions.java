@@ -76,6 +76,31 @@ public final class MonsterIntelligenceSocietyAssertions {
             state.intelligence().write(out);return bytes.toByteArray();
         }catch(java.io.IOException impossible){throw new AssertionError(impossible);}
     }
+    public static void escapedFounderDebriefsWithoutGivingAReplacementItsIdentity(){
+        var state=new MonsterSocietyState(87,0);UUID incident=new UUID(80,1),source=new UUID(80,2),opponent=new UUID(80,3);
+        var anchor=new MonsterDisasters.BlockAnchor(8,64,8);
+        check(state.disasters().observeEscape(incident,source,Species.GOBLIN,2,"Observed escape",anchor,0),"Actual source enters existing native provenance ledger");
+        var report=new ColonyIntelligence.Report(new UUID(80,4),source,opponent,"attack:beam",10,90,true);
+        check(!state.reportEscapeKnowledge(incident,source,HOME,report,20),"A still-physical tracked source cannot remotely seed an unowned colony");
+        check(state.disasters().transfer(state,incident,source,HOME,2),"Existing transfer admits exactly one native survivor");
+        check(state.reportEscapeKnowledge(incident,source,HOME,report,48_000),"The exact surviving founder debriefs its own actual pre-founding experience");
+        check(state.groupKnowledge(HOME,20).isEmpty(),"A report is unavailable before its genuine delivery day");
+        check(!state.reportEscapeKnowledge(incident,source,HOME,report,48_000),"Handoff replay cannot duplicate learning");
+        check(!state.reportEscapeKnowledge(new UUID(90,1),source,HOME,
+                new ColonyIntelligence.Report(new UUID(80,5),source,opponent,"attack:beam",11,90,true),48_000),"A foreign operation cannot claim the source witness");
+        check(state.totalRegionPopulation(HOME)==1&&state.groupKnowledge(HOME,48_000).getFirst().sourceId().equals(source)
+                &&state.groupKnowledge(HOME,48_000).getFirst().origin()==ColonyIntelligence.Origin.ESCAPE_DEBRIEF,
+                "Report preserves source provenance while population stays in the one existing census");
+        var restored=MonsterSocietyState.decode(state.encode());check(Arrays.equals(state.encode(),restored.encode()),"Transfer receipt and original report persist in the same owner checkpoint");
+        check(state.reservePresence(HOME).isEmpty(),"The lone transferred founder does not create a free guard");
+        for(int n=0;n<2;n++){
+            UUID added=new UUID(81,n);check(state.disasters().observeEscape(incident,added,Species.GOBLIN,2,"Observed escape",anchor,0)
+                    &&state.disasters().transfer(state,incident,added,HOME,2),"Each additional native resident enters through its own real transfer");
+        }
+        var lease=state.reservePresence(HOME).orElseThrow();
+        check(!state.presenceVitals(HOME).orElseThrow().individualId().equals(source),"A separately conserved sentry does not impersonate the native founder or inherit firsthand history");
+        state.cancelPresence(HOME,lease.id());
+    }
     public static void returningScoutDeliversOnlyAfterArrival(){
         var state=new MonsterSocietyState(9,0);state.found(HOME,Species.GOBLIN,0);
         for(var region:List.of(new Region(1,0),new Region(-1,0),new Region(0,1),new Region(0,-1)))state.found(region,Species.ORC,0);

@@ -22,8 +22,19 @@ SOCIETY_TESTS = {
     "tournament_suppression": "TournamentSuppressionGameTests",
     "monster_intelligence": "NativeMonsterIntelligenceGameTests",
     "monster_intelligence_adapters": "NativeSlrIntelligenceGameTests",
+    "monster_intelligence_summons": "NativeOwnedSummonIntelligenceGameTests",
+    "monster_intelligence_hunters": "NativeSocietyHunterIntelligenceGameTests",
+    "monster_intelligence_dungeons": "NativeDungeonIntelligenceGameTests",
+    "monster_intelligence_continuity": "NativeSocietyContinuityIntelligenceGameTests",
+    "monster_intelligence_budget": "NativeBudgetIntelligenceGameTests",
+    "monster_intelligence_dormant": "NativeDormantIntelligenceGameTests",
 }
-INTELLIGENCE_DOMAINS = ("monster_intelligence", "monster_intelligence_adapters")
+INTELLIGENCE_DOMAINS = ("monster_intelligence", "monster_intelligence_adapters", "monster_intelligence_summons",
+                        "monster_intelligence_dungeons", "monster_intelligence_budget", "monster_intelligence_dormant")
+INTELLIGENCE_BENCHMARK_MARKER = "HG_INTELLIGENCE_BENCH "
+_INTELLIGENCE_PAIRS = {(sophistication, retention)
+                       for sophistication in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME")
+                       for retention in ("ENCOUNTER", "SHORT_TERM", "LONG_TERM", "LIFETIME")}
 _JAVA_COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
 _GAME_METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
 
@@ -74,6 +85,89 @@ def _society_domain(methods: list[str], cases: dict[str, list[bool]], invalid: l
             "missing": missing, "duplicate": duplicate, "nonpassing": nonpassing, "invalid_reports": invalid}
 
 
+def validate_intelligence_benchmark(benchmark: object) -> list[str]:
+    """Validate measured workload identity, complete presets and bounded work, not CPU speed."""
+    errors = []
+    if not isinstance(benchmark, dict):
+        return ["Benchmark must be an object"]
+    expected = {"schema": 1, "fixture": "native_monster_intelligence", "active_bodies": 16,
+                "stored_fixture_identities": 2048, "target_invulnerable": True,
+                "stored_records_join_world": False}
+    for key, value in expected.items():
+        if type(benchmark.get(key)) is not type(value) or benchmark[key] != value:
+            errors.append("Invalid benchmark " + key)
+    samples = benchmark.get("samples")
+    if not isinstance(samples, list) or len(samples) != 16:
+        return errors + ["Exactly 16 measured configuration pairs are required"]
+    pairs = []
+    for index, row in enumerate(samples):
+        prefix = "Sample " + str(index) + ": "
+        if not isinstance(row, dict):
+            errors.append(prefix + "expected an object")
+            continue
+        pair = (row.get("sophistication"), row.get("retention"))
+        if all(isinstance(value, str) for value in pair):
+            pairs.append(pair)
+        else:
+            errors.append(prefix + "invalid configuration pair")
+        bounds = {"sample_ticks": (38, 42), "decision_budget": (4, 4), "max_decisions": (1, 4),
+                  "max_deferred": (1, None), "served_bodies": (16, 16),
+                  "max_first_service_ticks": (0, None), "stored_identities": (2048, 2048),
+                  "encoded_mind_bytes": (1, 32_000_000), "native_nbt_bytes": (1, None),
+                  "serialization_nanos": (1, None), "process_heap_used_bytes": (1, None)}
+        for key, (minimum, maximum) in bounds.items():
+            value = row.get(key)
+            if type(value) is not int or value < minimum or maximum is not None and value > maximum:
+                errors.append(prefix + "invalid " + key)
+        first, ticks = row.get("max_first_service_ticks"), row.get("sample_ticks")
+        if type(first) is int and type(ticks) is int and first > ticks:
+            errors.append(prefix + "a body was not served within its measured window")
+        encoded, native = row.get("encoded_mind_bytes"), row.get("native_nbt_bytes")
+        if type(encoded) is int and type(native) is int and native < encoded:
+            errors.append(prefix + "native NBT cannot omit encoded mind payloads")
+        for name in ("server_tick_nanos", "cognition_tick_nanos"):
+            timing = row.get(name)
+            if (not isinstance(timing, dict) or set(timing) != {"mean", "p95", "max"}
+                    or any(type(value) is not int or value <= 0 for value in timing.values())):
+                errors.append(prefix + "invalid " + name)
+            elif timing["mean"] > timing["max"] or timing["p95"] > timing["max"]:
+                errors.append(prefix + "inconsistent " + name)
+    if len(pairs) != 16 or set(pairs) != _INTELLIGENCE_PAIRS:
+        errors.append("Each sophistication and retention pair must appear exactly once")
+    return errors
+
+
+def _intelligence_benchmark(files: list[Path]) -> dict:
+    measurements = []
+    errors = []
+    for path in sorted({report.parent / "logs/latest.log" for report in files}):
+        try:
+            if path.stat().st_size > 16 * 1024 * 1024:
+                raise ValueError("oversized native log")
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                if INTELLIGENCE_BENCHMARK_MARKER not in line:
+                    continue
+                payload = line.split(INTELLIGENCE_BENCHMARK_MARKER, 1)[1]
+                if len(payload) > 64 * 1024:
+                    raise ValueError("oversized intelligence benchmark")
+                measurements.append(json.loads(payload))
+        except (OSError, ValueError) as error:
+            errors.append("Cannot read native intelligence benchmark: " + type(error).__name__)
+    if len(measurements) != 1:
+        errors.append("Exactly one native intelligence benchmark is required per profile")
+    if len(measurements) == 1:
+        errors.extend(validate_intelligence_benchmark(measurements[0]))
+    return {"status": "fail" if errors else "pass", "errors": errors,
+            "measurement": measurements[0] if len(measurements) == 1 and not errors else None}
+
+
+def intelligence_benchmarks(native: list[Path], without_society: list[Path]) -> dict:
+    profiles = {"full": _intelligence_benchmark(native),
+                "without_optional_society": _intelligence_benchmark(without_society)}
+    return {"schema": 1, "status": "pass" if all(value["status"] == "pass" for value in profiles.values()) else "fail",
+            "profiles": profiles}
+
+
 def society_coverage(root: Path, native: list[Path], without_society: list[Path]) -> dict:
     if not (root / SOCIETY_SOURCE).is_file():
         return {"schema": 1, "status": "not_applicable"}
@@ -88,12 +182,14 @@ def society_coverage(root: Path, native: list[Path], without_society: list[Path]
     suppression = _society_domain(expected["tournament_suppression"], absent, absent_invalid)
     intelligence = _society_domain(
         [method for domain in INTELLIGENCE_DOMAINS for method in expected[domain]], absent, absent_invalid)
-    return {"schema": 1, "status": "pass" if all(d["status"] == "pass" for d in [*domains.values(), common, suppression, intelligence]) else "fail",
+    benchmarks = intelligence_benchmarks(native, without_society)
+    return {"schema": 1, "status": "pass" if all(d["status"] == "pass" for d in [*domains.values(), common, suppression, intelligence, benchmarks]) else "fail",
             "native_expected": sum(len(methods) for methods in expected.values()),
             "native_passed": sum(domain["passed"] for domain in domains.values()),
             "domains": domains, "without_optional_society": common,
             "tournament_suppression_without_optional_society": suppression,
-            "monster_intelligence_without_optional_society": intelligence}
+            "monster_intelligence_without_optional_society": intelligence,
+            "monster_intelligence_benchmarks": benchmarks}
 
 
 def counts(files: list[Path]) -> dict:
@@ -152,6 +248,16 @@ def collect(root: Path) -> dict:
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    # Keep measurements from the two native profiles distinct. Packaging re-reads
+    # their copied logs through society_coverage; counts alone cannot certify them.
+    benchmarks = result["society_coverage"].get("monster_intelligence_benchmarks", {})
+    for profile, report in benchmarks.get("profiles", {}).items():
+        target = output / ("intelligence-benchmark-" + profile + ".json")
+        if report["status"] == "pass":
+            target.write_text(json.dumps({"commit": result["commit"], "profile": profile,
+                                          **report["measurement"]}, indent=2) + "\n", encoding="utf-8")
+        elif target.is_file():
+            target.unlink()  # Do not leave a previous successful measurement for a failed profile.
     # Preserve the actual bounded population measurement as a small standalone
     # artifact as well as in its scrubbed native log. Never infer it from counts.
     native_log = build / "gametest-world" / "logs" / "latest.log"

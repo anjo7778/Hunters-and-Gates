@@ -4,6 +4,7 @@ import com.huntersandgates.client.MonsterGuardRenderer;
 import com.huntersandgates.client.MonsterSettlementRenderer;
 import com.huntersandgates.client.MonsterRenderAudit;
 import com.huntersandgates.monster.*;
+import com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -25,6 +26,9 @@ public final class MonsterClientProbe {
     private static UUID savedIndividual,savedLease;
     private static MonsterSocietyState.Region savedHome;
     private static float savedHealth;
+    private static UUID learnedOpponent;
+    private static String learnedCue;
+    private static long savedExposures;
     private MonsterClientProbe(){}
     public static Map<String,Object> evidence(){return Map.copyOf(EVIDENCE);}
     public static void prepareSpecies(ServerPlayer player,MonsterSocietyState.Species species){
@@ -105,6 +109,7 @@ public final class MonsterClientProbe {
     }
     public static void preparePersistence(ServerPlayer player){
         cleanupGallery(player);player.connection.teleport(.5,81,.5,0,0);
+        var level=player.serverLevel();
         savedHome=MonsterSocietyState.Region.atBlock(0,0);
         int found=command(player,"hgmobs found orc");
         require(found==1,"Actual integrated owner command must found the debug colony");
@@ -114,18 +119,33 @@ public final class MonsterClientProbe {
         var lease=state.presence(savedHome).orElseThrow();savedLease=lease.id();
         var entity=player.serverLevel().getEntity(savedLease);
         require(entity instanceof MonsterGuardEntity,"Owner command must create the registered native guard");
-        var sentry=(MonsterGuardEntity)entity;sentry.setNoAi(true);sentry.hurt(player.damageSources().generic(),7);
+        var sentry=(MonsterGuardEntity)entity;sentry.setNoAi(true);
+        var attacker=net.minecraft.world.entity.EntityType.HUSK.create(level);
+        require(attacker!=null,"Native cognition persistence attacker exists");
+        attacker.setNoAi(true);attacker.setNoGravity(true);attacker.setPos(sentry.position().add(0,0,2));
+        sentry.setYRot(0);sentry.setYHeadRot(0);sentry.setXRot(0);
+        require(level.addFreshEntity(attacker)&&MonsterIntelligenceRuntime.canSee(sentry,attacker),
+                "The survivor actually sees the native attacker before damage");
+        learnedOpponent=attacker.getUUID();var damage=level.damageSources().mobAttack(attacker);learnedCue=damage.getMsgId();
+        try{require(sentry.hurt(damage,7),"Native damage must be accepted for cognition persistence");}
+        finally{attacker.discard();}
         require(sentry.getHealth()>0&&sentry.getHealth()<sentry.getMaxHealth(),"Native damage must injure the production projected guard");
         MonsterGuardRuntime.tick(player.server,saved);
         savedHealth=state.presenceHealth(savedHome);savedIndividual=state.presenceVitals(savedHome).orElseThrow().individualId();
+        require(rememberedHit(player),"Actual native damage must create the survivor's own knowledge before save");
         require(savedHealth<1,"Production lifecycle must persist real injury before saving");saved.setDirty();
         EVIDENCE.put("owner_found_command",true);EVIDENCE.put("owner_projection_command",true);EVIDENCE.put("saved_health_fraction",savedHealth);
+        EVIDENCE.put("intelligence_native_damage",true);
     }
     public static void beforeSave(ServerPlayer player){
         var saved=MonsterSocietyServer.existingData(player.server);require(saved!=null&&savedHome!=null,"Monster persistence fixture is initialized");
         // The generic smoke may reset player coordinates after the projection; a release is allowed, healing is not.
         require(saved.state().presenceVitals(savedHome).orElseThrow().individualId().equals(savedIndividual)
                 &&Math.abs(saved.state().presenceHealth(savedHome)-savedHealth)<.002F,"The fixture healed or replaced its guard before world closure");
+        require(rememberedHit(player),"The original witnessed attack is still known before world closure");
+        var intelligence=MonsterIntelligenceRuntime.data(player.serverLevel());
+        savedExposures=intelligence.find(savedIndividual).orElseThrow().learnedExposures();
+        intelligence.setDirty();EVIDENCE.put("intelligence_saved_exposures",savedExposures);
         saved.setDirty();
     }
     public static void afterReconnect(ServerPlayer player){
@@ -134,13 +154,24 @@ public final class MonsterClientProbe {
         require(player.serverLevel().getEntity(savedLease)==null&&state.presence(savedHome).isEmpty(),"NoSave body disappeared and its lease recovered once");
         require(state.presenceVitals(savedHome).orElseThrow().individualId().equals(savedIndividual)
                 &&Math.abs(state.presenceHealth(savedHome)-savedHealth)<.002F,"The sentry identity and injury survived actual disk save and rejoin");
+        require(rememberedHit(player)&&MonsterIntelligenceRuntime.data(player.serverLevel()).find(savedIndividual)
+                .orElseThrow().learnedExposures()==savedExposures,"Actual world rejoin preserves native cognition and exposure receipts");
         player.connection.teleport(.5,81,.5,0,0);
         require(command(player,"hgmobs project")==1,"Owner can reproject the saved sentry");
         var next=state.presence(savedHome).orElseThrow();var entity=(MonsterGuardEntity)player.serverLevel().getEntity(next.id());
         require(entity!=null&&!next.id().equals(savedLease)&&Math.abs(entity.getHealth()/entity.getMaxHealth()-savedHealth)<.002F,
                 "Actual rejoin reprojects the same wounded survivor through a fresh native lease");
+        require(MonsterIntelligenceRuntime.identity(entity).equals(savedIndividual)
+                &&MonsterIntelligenceRuntime.mind(entity).orElseThrow().learnedExposures()==savedExposures&&rememberedHit(player),
+                "Reprojection uses the saved individual mind rather than cloning learning under the new body lease");
         entity.setNoAi(true);MonsterGuardRuntime.finish(state,entity);entity.discard();saved.setDirty();
         EVIDENCE.put("save_rejoin_verified",true);EVIDENCE.put("same_survivor_identity",true);EVIDENCE.put("injury_retained_after_reprojection",true);
+        EVIDENCE.put("intelligence_same_mind_after_rejoin",true);EVIDENCE.put("intelligence_knowledge_after_reprojection",true);
+    }
+    private static boolean rememberedHit(ServerPlayer player){
+        var data=MonsterIntelligenceRuntime.data(player.serverLevel());long now=player.server.overworld().getGameTime();
+        return data.find(savedIndividual).flatMap(mind->mind.knowledge(learnedOpponent,learnedCue,now,data.settings()))
+                .filter(fact->fact.hits()==1&&fact.sourceId().equals(savedIndividual)).isPresent();
     }
     private static void require(boolean value,String reason){if(!value)throw new IllegalStateException(reason);}
     private static int command(ServerPlayer player,String command){

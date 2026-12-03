@@ -2,10 +2,29 @@ package com.huntersandgates.monster.intelligence;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.util.EnumSet;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.entity.monster.CaveSpider;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Drowned;
+import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Evoker;
+import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.monster.Pillager;
+import net.minecraft.world.entity.monster.Ravager;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.SpellcasterIllager;
+import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.entity.monster.Stray;
+import net.minecraft.world.entity.monster.Vindicator;
+import net.minecraft.world.entity.monster.Witch;
+import net.minecraft.world.entity.monster.WitherSkeleton;
+import net.minecraft.world.entity.monster.Zombie;
 import net.solocraft.entity.DemonEntity;
 import net.solocraft.entity.DemonKnightEntity;
 import net.solocraft.entity.GreenOrcEntity;
@@ -21,6 +40,8 @@ import net.solocraft.entity.StoneGolemEntity;
  * Locomotion adapters audited against SLR 1.3.3 and SLR Dungeons 0.34.1-beta.
  * Registry identity and the concrete implementation must both match. An unreviewed
  * boss, shadow, summon, or third-party subclass keeps its native combat owner.
+ * In particular SilladBossCombatManager independently owns navigation even while
+ * its action enum is IDLE, so Sillad is deliberately outside this movement roster.
  * These profiles describe senses and cognition; they never add attacks or attributes.
  */
 public final class NativeMonsterProfiles {
@@ -30,6 +51,10 @@ public final class NativeMonsterProfiles {
     private static final String DUNGEON_CONTROLLER = "fr.saruki.slrdungeons.combat.ability.AbilityController";
     private static final Set<String> DUNGEON_ROSTER =
             Set.of("grey_fang", "cave_gnawer", "stone_rat", "alpha_grey_fang");
+    private static final Set<Class<? extends Mob>> VANILLA_BODIES = Set.of(Zombie.class, Husk.class, Drowned.class,
+            Skeleton.class, Stray.class, WitherSkeleton.class, Pillager.class, Vindicator.class, Evoker.class,
+            Witch.class, Spider.class, CaveSpider.class, Creeper.class, EnderMan.class, Ravager.class, Blaze.class);
+    private static final String EPIC_NATIVE_CHASE = "yesman.epicfight.world.entity.ai.goal.TargetChasingGoal";
     private static final MonsterIntelligenceAdapters.Profile ORC =
             new MonsterIntelligenceAdapters.Profile("orc", false, false, false, true, 24, 12, 140);
     private static final MonsterIntelligenceAdapters.Profile DEMON =
@@ -123,6 +148,18 @@ public final class NativeMonsterProfiles {
     public static boolean actionLocked(Mob mob) {
         if (mob == null) return true;
         var id = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        if (id.getNamespace().equals("minecraft")) {
+            // These native commitments do not all use LivingEntity.isUsingItem
+            // or swinging. Read their actual current state, never a cooldown or
+            // a prediction of which spell/attack the owner will choose next.
+            return switch (mob) {
+                case Witch witch -> witch.isDrinkingPotion();
+                case SpellcasterIllager caster -> caster.isCastingSpell();
+                case Creeper creeper -> creeper.isIgnited() || creeper.getSwellDir() > 0 || creeper.getSwelling(1) > 0;
+                case Ravager ravager -> ravager.getAttackTick() > 0 || ravager.getStunnedTick() > 0 || ravager.getRoarTick() > 0;
+                default -> false;
+            };
+        }
         if (!id.getNamespace().equals("sololeveling") && !id.getNamespace().equals("slrdungeons"))
             return false;
         if (profile(mob).isEmpty()) return true;
@@ -162,10 +199,25 @@ public final class NativeMonsterProfiles {
         };
     }
 
-    /** SLR melee runs at 1; expansion melee at 2, with native Float at 0. */
+    /**
+     * SLR melee runs at 1; expansion melee at 2, with native Float at 0.
+     * Epic Fight's exact reviewed vanilla chase runs at 1. Its AnimatedAttackGoal
+     * has no MOVE flag and retains its attack owner; current animation locks still
+     * make the temporary cognition movement yield before/during a native strike.
+     */
     public static int movementPriority(Mob mob) {
-        return BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getNamespace().equals("sololeveling")
-                && profile(mob).isPresent() ? 0 : 1;
+        String namespace = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getNamespace();
+        if (namespace.equals("sololeveling") && profile(mob).isPresent()) return 0;
+        if (namespace.equals("minecraft") && VANILLA_BODIES.contains(mob.getClass())) {
+            // Exact goal implementation + concrete supported body + actual flags,
+            // not a package prefix or a generic override of arbitrary mod AI.
+            for (var goal : mob.goalSelector.getAvailableGoals()) {
+                if (goal.getPriority() == 1 && goal.isInterruptable()
+                        && goal.getGoal().getClass().getName().equals(EPIC_NATIVE_CHASE)
+                        && goal.getFlags().equals(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK))) return 0;
+            }
+        }
+        return 1;
     }
 
     private static boolean exact(Mob mob, Class<? extends Mob> type) { return mob.getClass() == type; }

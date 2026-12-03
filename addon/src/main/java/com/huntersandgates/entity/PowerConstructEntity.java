@@ -213,6 +213,8 @@ public final class PowerConstructEntity extends Entity implements software.berni
                 aim=aimPoint.subtract(position()).normalize();
                 setDeltaMovement(aim.scale(projectileSpeed));
                 entityData.set(FLYING, true);
+                com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.observeAttack(this,player,
+                        sourceAbility().isBlank()?"native_projectile":sourceAbility(),aim,Math.min(32,projectileSpeed*20),.4,20);
             }
         } else {
             if(age==1)com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.observeAttack(this,player,
@@ -234,10 +236,13 @@ public final class PowerConstructEntity extends Entity implements software.berni
                         .clip(start, end).orElse(end).distanceToSqr(start))).limit(pierce).toList();
         for(LivingEntity hit:hits){
             struck.add(hit.getUUID());
-            if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification,lease);
+            com.huntersandgates.monster.intelligence.NativeAttackOutcomes.withDamageSource(this,()->{
+                if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification,lease);
+            });
             level.sendParticles(ParticleTypes.CRIT, hit.getX(), hit.getY() + .8, hit.getZ(), 6, .2, .3, .2, .03);
             if(--pierce<=0){discard();return;}
         }
+        com.huntersandgates.monster.intelligence.NativeAttackOutcomes.projectileAdvanced(this,player,start,end,.18);
         setPos(end);
         face(getDeltaMovement());
         if (end.distanceToSqr(fullEnd) > .0001) { discard(); return; }
@@ -261,7 +266,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
                                         && target.getBoundingBox().inflate(.45).clip(position(), end).isPresent()
                                         && clearLineTo(level, position(), target))
                         .stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(5)
-                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease);});
+                        .forEach(target -> com.huntersandgates.monster.intelligence.NativeAttackOutcomes.withDamageSource(this,()->{
+                            if(specification==null)NativeHunterAccess.hurt(player,target,damage);else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease);
+                        }));
+                com.huntersandgates.monster.intelligence.NativeAttackOutcomes.beamResolved(this,player,position(),end,.45);
             }
         }
         if (age >= chargeTicks+durationTicks) discard();

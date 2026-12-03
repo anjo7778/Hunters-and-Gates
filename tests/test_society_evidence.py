@@ -38,6 +38,8 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.absent = self.root / "test-results/powers/gametest-without-society/gametest-results.xml"
         self.report(self.native, self.native_names)
         self.report(self.absent, self.absent_names)
+        self.benchmark(self.native, heap=123456)
+        self.benchmark(self.absent, heap=234567)
         self.result = self.root / "test-results/powers/result.json"
         self.result.write_text(json.dumps({"society_coverage": self.coverage()}), encoding="utf-8")
 
@@ -56,6 +58,29 @@ class SocietyEvidenceTests(unittest.TestCase):
     def coverage(self):
         return evidence.society_coverage(self.root, [self.native], [self.absent])
 
+    @staticmethod
+    def measurement(heap=123456):
+        return {"schema": 1, "fixture": "native_monster_intelligence", "active_bodies": 16,
+                "stored_fixture_identities": 2048, "target_invulnerable": True,
+                "stored_records_join_world": False,
+                "samples": [{"sophistication": sophistication, "retention": retention,
+                             "sample_ticks": 40, "decision_budget": 4, "max_decisions": 4,
+                             "max_deferred": 12, "served_bodies": 16, "max_first_service_ticks": 3,
+                             "server_tick_nanos": {"mean": 10000, "p95": 20000, "max": 30000},
+                             "cognition_tick_nanos": {"mean": 100, "p95": 200, "max": 300},
+                             "stored_identities": 2048, "encoded_mind_bytes": 500000,
+                             "native_nbt_bytes": 510000, "serialization_nanos": 10000,
+                             "process_heap_used_bytes": heap}
+                            for sophistication in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME")
+                            for retention in ("ENCOUNTER", "SHORT_TERM", "LONG_TERM", "LIFETIME")]}
+
+    def benchmark(self, report, *, value=None, heap=123456):
+        log = report.parent / "logs/latest.log"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text("[native] " + evidence.INTELLIGENCE_BENCHMARK_MARKER
+                       + json.dumps(self.measurement(heap) if value is None else value) + "\n", encoding="utf-8")
+        return log
+
     def test_every_current_domain_and_absent_wire_passes_exactly_once(self):
         result = self.coverage()
         self.assertEqual(result["status"], "pass")
@@ -64,7 +89,8 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(set(result["domains"]), set(evidence.SOCIETY_TESTS))
         self.assertEqual(result["without_optional_society"]["passed"], 2)
         self.assertEqual(result["tournament_suppression_without_optional_society"]["passed"], 2)
-        self.assertEqual(result["monster_intelligence_without_optional_society"]["passed"], 4)
+        self.assertEqual(result["monster_intelligence_without_optional_society"]["passed"], 12)
+        self.assertEqual(result["monster_intelligence_benchmarks"]["status"], "pass")
         self.assertEqual(release.verified_society_results(self.root)["civic"], 2)
 
     def test_phase5_scope_includes_each_actual_native_suite(self):
@@ -72,10 +98,18 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(evidence.SOCIETY_TESTS["tournament_sponsorship"], "NativeSocietyTournamentSponsorshipGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["tournament_suppression"], "TournamentSuppressionGameTests")
 
-    def test_intelligence_scope_requires_both_actual_native_holders(self):
+    def test_intelligence_scope_requires_each_actual_native_holder(self):
         self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence"], "NativeMonsterIntelligenceGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_adapters"], "NativeSlrIntelligenceGameTests")
-        self.assertEqual(evidence.INTELLIGENCE_DOMAINS, ("monster_intelligence", "monster_intelligence_adapters"))
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_summons"], "NativeOwnedSummonIntelligenceGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_hunters"], "NativeSocietyHunterIntelligenceGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_dungeons"], "NativeDungeonIntelligenceGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_continuity"], "NativeSocietyContinuityIntelligenceGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_budget"], "NativeBudgetIntelligenceGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_dormant"], "NativeDormantIntelligenceGameTests")
+        self.assertEqual(evidence.INTELLIGENCE_DOMAINS,
+                         ("monster_intelligence", "monster_intelligence_adapters", "monster_intelligence_summons",
+                          "monster_intelligence_dungeons", "monster_intelligence_budget", "monster_intelligence_dormant"))
 
     def test_missing_intelligence_case_fails_despite_unrelated_passing_cases(self):
         for domain in evidence.INTELLIGENCE_DOMAINS:
@@ -184,6 +218,20 @@ class SocietyEvidenceTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.verified_society_results(self.root)
 
+    def test_optional_hunter_owner_requires_full_native_evidence_but_not_absence_cases(self):
+        result = self.coverage()
+        self.assertEqual(result["status"], "pass")
+        for domain in ("monster_intelligence_hunters", "monster_intelligence_continuity"):
+            with self.subTest(domain=domain):
+                self.assertFalse(set(self.methods[domain]).intersection(self.absent_names))
+                missing = self.methods[domain][0]
+                self.report(self.native, [name for name in self.native_names if name != missing])
+                result = self.coverage()
+                self.assertEqual(result["domains"][domain]["missing"], [missing])
+                self.assertEqual(result["monster_intelligence_without_optional_society"]["status"], "pass")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+
     def test_new_intelligence_regression_requires_fresh_native_and_absence_xml(self):
         path = self.sources / (evidence.SOCIETY_TESTS["monster_intelligence"] + ".java")
         path.write_text(path.read_text().removesuffix("}") +
@@ -197,7 +245,7 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.report(self.absent, self.absent_names + ["newlearningregression"])
         self.result.write_text(json.dumps({"society_coverage": self.coverage()}), encoding="utf-8")
         self.assertEqual(release.verified_society_results(self.root)["monster_intelligence"], 3)
-        self.assertEqual(self.coverage()["monster_intelligence_without_optional_society"]["passed"], 5)
+        self.assertEqual(self.coverage()["monster_intelligence_without_optional_society"]["passed"], 13)
 
     def test_new_annotated_regression_makes_older_xml_insufficient(self):
         path = self.sources / (evidence.SOCIETY_TESTS["civic"] + ".java")
@@ -239,11 +287,80 @@ class SocietyEvidenceTests(unittest.TestCase):
         (self.root / evidence.SOCIETY_SOURCE).unlink()
         self.assertIsNone(release.verified_society_results(self.root), "Older synthetic release fixtures remain applicable without production services")
 
+    def test_benchmark_requires_both_profile_logs_despite_complete_passing_xml(self):
+        for report, profile in ((self.native, "full"), (self.absent, "without_optional_society")):
+            with self.subTest(profile=profile):
+                log = report.parent / "logs/latest.log"
+                original = log.read_text()
+                log.unlink()
+                result = self.coverage()
+                self.assertEqual(result["native_passed"], len(self.native_names))
+                self.assertEqual(result["monster_intelligence_without_optional_society"]["status"], "pass")
+                self.assertEqual(result["monster_intelligence_benchmarks"]["profiles"][profile]["status"], "fail")
+                self.assertEqual(result["status"], "fail")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+                log.write_text(original)
+
+    def test_benchmark_rejects_missing_or_duplicate_configuration_and_nonphysical_scope(self):
+        mutations = [lambda value: value.update(schema=2),
+                     lambda value: value.update(active_bodies=15),
+                     lambda value: value.update(stored_fixture_identities=2047),
+                     lambda value: value.update(target_invulnerable=False),
+                     lambda value: value.update(stored_records_join_world=True),
+                     lambda value: value["samples"].pop(),
+                     lambda value: value["samples"].__setitem__(1, deepcopy(value["samples"][0])),
+                     lambda value: value["samples"][0].update(sophistication="UNMEASURED"),
+                     lambda value: value["samples"][0].update(retention=[])]
+        for index, mutate in enumerate(mutations):
+            with self.subTest(index=index):
+                value = self.measurement()
+                mutate(value)
+                self.benchmark(self.native, value=value)
+                self.assertEqual(self.coverage()["status"], "fail")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+
+    def test_benchmark_rejects_budget_starvation_empty_measurements_and_false_sizes(self):
+        invalid = {"sample_ticks": 0, "decision_budget": 128, "max_decisions": 5,
+                   "max_deferred": 0, "served_bodies": 15, "max_first_service_ticks": 41,
+                   "stored_identities": 2047, "encoded_mind_bytes": 32_000_001,
+                   "native_nbt_bytes": 499999, "serialization_nanos": 0,
+                   "process_heap_used_bytes": -1,
+                   "server_tick_nanos": {"mean": 0, "p95": 5, "max": 10},
+                   "cognition_tick_nanos": {"mean": 1, "p95": 20, "max": 10}}
+        for key, value in [*invalid.items(), ("max_decisions", True), ("serialization_nanos", float("nan"))]:
+            with self.subTest(key=key, value=value):
+                benchmark = self.measurement()
+                benchmark["samples"][0][key] = value
+                self.benchmark(self.absent, value=benchmark)
+                self.assertEqual(self.coverage()["status"], "fail")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+
+    def test_benchmark_rejects_malformed_duplicate_and_oversized_markers(self):
+        valid = "[native] " + evidence.INTELLIGENCE_BENCHMARK_MARKER + json.dumps(self.measurement()) + "\n"
+        for content in ("unrelated success\n", evidence.INTELLIGENCE_BENCHMARK_MARKER + "{invalid\n",
+                        valid + valid, valid + evidence.INTELLIGENCE_BENCHMARK_MARKER + "{invalid\n",
+                        evidence.INTELLIGENCE_BENCHMARK_MARKER + " " * 65537):
+            with self.subTest(length=len(content)):
+                (self.native.parent / "logs/latest.log").write_text(content)
+                self.assertEqual(self.coverage()["status"], "fail")
+
+    def test_benchmark_records_timing_without_inventing_machine_speed_limits(self):
+        benchmark = self.measurement()
+        for row in benchmark["samples"]:
+            row["server_tick_nanos"] = {"mean": 10**12, "p95": 10**13, "max": 10**14}
+            row["cognition_tick_nanos"] = {"mean": 10**11, "p95": 10**12, "max": 10**13}
+            row["serialization_nanos"] = 10**14
+        self.assertEqual(evidence.validate_intelligence_benchmark(benchmark), [])
+
     def test_collector_records_domain_counts_from_the_actual_native_reports(self):
         for source, directory in ((self.native, "gametest-world"), (self.absent, "gametest-without-society")):
             target = self.root / "addon/build" / directory / "gametest-results.xml"
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
+            shutil.copytree(source.parent / "logs", target.parent / "logs")
         with contextlib.redirect_stdout(io.StringIO()):
             collected = evidence.collect(self.root)
         self.assertEqual(collected["society_coverage"]["status"], "pass")
@@ -256,7 +373,26 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(verified["tournament_suppression_without_optional_society"], 2)
         self.assertEqual(verified["monster_intelligence"], 2)
         self.assertEqual(verified["monster_intelligence_adapters"], 2)
-        self.assertEqual(collected["society_coverage"]["monster_intelligence_without_optional_society"]["passed"], 4)
+        self.assertEqual(verified["monster_intelligence_summons"], 2)
+        self.assertEqual(verified["monster_intelligence_hunters"], 2)
+        self.assertEqual(verified["monster_intelligence_dungeons"], 2)
+        self.assertEqual(verified["monster_intelligence_continuity"], 2)
+        self.assertEqual(verified["monster_intelligence_budget"], 2)
+        self.assertEqual(verified["monster_intelligence_dormant"], 2)
+        self.assertEqual(collected["society_coverage"]["monster_intelligence_without_optional_society"]["passed"], 12)
+        for profile, heap in (("full", 123456), ("without_optional_society", 234567)):
+            artifact = json.loads((self.result.parent / ("intelligence-benchmark-" + profile + ".json")).read_text())
+            self.assertEqual(artifact["profile"], profile)
+            self.assertEqual(artifact["samples"][0]["process_heap_used_bytes"], heap)
+        self.benchmark(self.absent, heap=345678)
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+        (self.root / "addon/build/gametest-without-society/logs/latest.log").write_text("no measurement\n")
+        with contextlib.redirect_stdout(io.StringIO()):
+            failed = evidence.collect(self.root)
+        self.assertEqual(failed["society_coverage"]["status"], "fail")
+        self.assertTrue((self.result.parent / "intelligence-benchmark-full.json").is_file())
+        self.assertFalse((self.result.parent / "intelligence-benchmark-without_optional_society.json").exists())
 
 
 if __name__ == "__main__":

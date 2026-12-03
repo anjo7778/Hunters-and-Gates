@@ -4,6 +4,7 @@ import com.huntersandgates.society.NativeSocietyPowerBridge;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import com.nexshey.huntersociety.combat.HunterSkillLibrary;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
@@ -21,6 +22,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.combat.HunterCombatAIManager", remap = false)
 public abstract class HunterCombatAIManagerMixin {
+    @Inject(method="tickEntity(Lnet/solocraft/entity/HunterEntity;)V",at=@At("HEAD"))
+    private static void huntersgates$observeVisibleMonster(HunterEntity hunter,CallbackInfo callback){
+        com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.observeTarget(hunter);
+    }
+
+    @WrapOperation(method="chooseAction",at=@At(value="INVOKE",target=
+            "Lcom/nexshey/huntersociety/combat/HunterCombatAIManager;strategyModifier("
+            +"Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;DDI"
+            +"Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;)D"),require=1)
+    private static double huntersgates$learnedPreparation(SocietyHunterProfile profile,HunterSkillLibrary.Skill skill,
+            double distance,double health,int fatigue,@Coerce Object team,Operation<Double> original,
+            @Local(argsOnly=true) HunterEntity hunter,@Local(argsOnly=true) LivingEntity target){
+        return original.call(profile,skill,distance,health,fatigue,team)
+                +com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.preference(hunter,target,profile,skill);
+    }
+
     @Inject(method = "tickEntity(Lnet/solocraft/entity/HunterEntity;)V",
             at = @At(value = "INVOKE", target =
                     "Lcom/nexshey/huntersociety/combat/HunterSkillLibrary;skillsFor("

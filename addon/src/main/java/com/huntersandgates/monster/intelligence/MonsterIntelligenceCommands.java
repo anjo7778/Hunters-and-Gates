@@ -71,6 +71,7 @@ public final class MonsterIntelligenceCommands {
         source.sendSuccess(()->Component.literal("Monster intelligence: "+(data.enabled()?"enabled":"disabled")+"; "+s.sophistication()
                 +"; memory "+s.retention()+"; "+status.active()+" active / "+status.stored()+" remembered; "
                 +status.lastDecisions()+" of "+s.decisionsPerTick()+" decisions last tick; "+status.bytes()+" saved cognition bytes; "
-                +status.rejectedAdmissions()+" capacity rejections."),false);return 1;
+                +status.rejectedAdmissions()+" capacity rejections; last cognition update "
+                +String.format(java.util.Locale.ROOT,"%.3f",status.lastNanos()/1_000_000.0)+" ms."),false);return 1;
     }
 }

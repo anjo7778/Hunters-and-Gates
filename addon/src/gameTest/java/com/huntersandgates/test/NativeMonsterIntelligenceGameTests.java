@@ -1,6 +1,8 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.integration.NativeActionCastGate;
+import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.monster.MonsterGuardEntity;
 import com.huntersandgates.monster.MonsterGuardRuntime;
 import com.huntersandgates.monster.MonsterSocietySavedData;
@@ -30,10 +32,13 @@ import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -305,7 +310,7 @@ public final class NativeMonsterIntelligenceGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 80, batch = BATCH)
+    @GameTest(template = "empty", timeoutTicks = 80, batch = "monster_intelligence_perception")
     public static void monsterIntelligenceLearnsActualPaidBlasterCueOnceAndKeepsOcclusion(GameTestHelper helper) {
         var level = helper.getLevel();
         var caster = TestHunters.awakened(helper);
@@ -319,16 +324,23 @@ public final class NativeMonsterIntelligenceGameTests {
 
         var visible = stationary(helper, EntityType.ZOMBIE, new BlockPos(2, 2, 6));
         var hidden = stationary(helper, EntityType.ZOMBIE, new BlockPos(6, 2, 6));
-        visible.setYRot(180); visible.setYHeadRot(180);
-        hidden.setYRot(180); hidden.setYHeadRot(180);
+        visible.setYRot(180); visible.setYHeadRot(180); visible.setYBodyRot(180);
+        hidden.setYRot(180); hidden.setYHeadRot(180); hidden.setYBodyRot(180);
         // This fixture keeps both native brains active; actual terrain stabilizes
         // the hidden observer instead of asking a NoAI entity to run decisions.
+        helper.setBlock(new BlockPos(2, 1, 6), Blocks.STONE);
+        helper.setBlock(new BlockPos(6, 1, 6), Blocks.STONE);
+        for (int x = 1; x <= 3; x++) for (int z = 5; z <= 7; z++) {
+            if (x != 2 || z != 6) helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+        }
+        helper.setBlock(new BlockPos(2, 4, 6), Blocks.STONE);
         for (int x = 5; x <= 7; x++) for (int z = 5; z <= 7; z++) {
             for (int y = 2; y <= 6; y++) {
                 if (x != 6 || z != 6 || y == 6) helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
             }
         }
         visible.setNoAi(false); hidden.setNoAi(false);
+        visible.setNoGravity(false); hidden.setNoGravity(false);
         visible.setTarget(caster.player);
         helper.assertTrue(MonsterIntelligenceRuntime.canSee(visible, caster.player)
                         && !MonsterIntelligenceRuntime.canSee(hidden, caster.player),
@@ -347,11 +359,28 @@ public final class NativeMonsterIntelligenceGameTests {
             var visibleMind = MonsterIntelligenceRuntime.mind(visible).orElseThrow();
             var knowledge = visibleMind.knowledge(caster.player.getUUID(), "gaster_blaster", now, settings);
             helper.assertTrue(knowledge.isPresent() && knowledge.orElseThrow().directExposures() == 1,
-                    "Ordinary native ticks sense the committed charge once, not once per scanned frame");
+                    "Ordinary native ticks sense the committed charge once, not once per scanned frame; learned="
+                            + knowledge + " exposures=" + visibleMind.learnedExposures()
+                            + " decision=" + MonsterIntelligenceRuntime.lastDecision(visible)
+                            + " canSeeCaster=" + MonsterIntelligenceRuntime.canSee(visible, caster.player)
+                            + " mob=" + visible.position() + "/" + visible.getYHeadRot() + "/" + visible.getXRot()
+                            + " noAI=" + visible.isNoAi() + " controlled=" + PowerOperations.movementControlled(visible)
+                            + " beamRemoved=" + constructs.getFirst().isRemoved() + " beamAge="
+                            + constructs.getFirst().visualAge() + " caster=" + casterDetails(caster));
             var hiddenMind = MonsterIntelligenceRuntime.mind(hidden).orElseThrow();
             helper.assertTrue(hiddenMind.knowledge(caster.player.getUUID(), "gaster_blaster", now, settings).isEmpty(),
                     "Opaque terrain prevents direct identification of the caster and hidden blaster");
-            helper.succeed();
+            helper.assertTrue(constructs.getFirst().visualAge() < constructs.getFirst().chargeTicks(),
+                    "The real charge has not reached its native firing point");
+            constructs.getFirst().discard();
+            helper.startSequence().thenExecuteAfter(12, () -> {
+                long later = level.getServer().overworld().getGameTime();
+                var retained = MonsterIntelligenceRuntime.mind(visible).orElseThrow()
+                        .knowledge(caster.player.getUUID(), "gaster_blaster", later, settings).orElseThrow();
+                helper.assertTrue(retained.directExposures() == 1 && retained.dodges() == 0 && retained.blocks() == 0
+                                && retained.hits() == 0 && retained.failedCounters() == 0,
+                        "A canceled real charge remains an observation; removal alone cannot teach a successful defense or an impact");
+            }).thenSucceed();
         });
     }
 
@@ -390,6 +419,7 @@ public final class NativeMonsterIntelligenceGameTests {
         var observer = stationary(helper, EntityType.ZOMBIE, new BlockPos(3, 2, 1));
         var shooter = stationary(helper, EntityType.HUSK, new BlockPos(3, 2, 6));
         lookForward(observer);
+        shooter.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 200, 0, false, false));
         shooter.setInvisible(true);
         helper.assertTrue(!MonsterIntelligenceRuntime.canSee(observer, shooter),
                 "The source is genuinely hidden from the observer's native senses");
@@ -403,6 +433,8 @@ public final class NativeMonsterIntelligenceGameTests {
         helper.runAfterDelay(12, () -> {
             helper.assertTrue(observer.getHealth() < healthBefore && observer.getLastHurtByMob() == shooter,
                     "Native projectile collision actually applies the attributed hit");
+            helper.assertTrue(!MonsterIntelligenceRuntime.canSee(observer, shooter),
+                    "The shooter's actual native invisibility remains active through impact");
             long now = level.getServer().overworld().getGameTime();
             var saved = MonsterIntelligenceRuntime.data(level);
             var mind = saved.find(MonsterIntelligenceRuntime.identity(observer)).orElseThrow();
@@ -415,6 +447,46 @@ public final class NativeMonsterIntelligenceGameTests {
             var restored = reopened.find(MonsterIntelligenceRuntime.identity(observer)).orElseThrow();
             helper.assertTrue(restored.learnedExposures() == 1 && restored.opponentCount() == 0,
                     "Native persistence retains the anonymous accepted experience without manufacturing a target");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60, batch = BATCH)
+    public static void monsterIntelligenceLearnsAnActualNativeShieldBlock(GameTestHelper helper) {
+        // A husk keeps ordinary native shield resolution without a random
+        // daylight burn opening hurt immunity during the activation delay.
+        var observer = stationary(helper, EntityType.HUSK, new BlockPos(3, 2, 1));
+        var attacker = stationary(helper, EntityType.HUSK, new BlockPos(3, 2, 3));
+        lookForward(observer);
+        observer.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+        observer.startUsingItem(InteractionHand.OFF_HAND);
+        helper.runAfterDelay(6, () -> {
+            helper.assertTrue(observer.isBlocking(), "The real native equipped shield has completed its activation delay");
+            helper.assertTrue(observer.invulnerableTime <= 10 && MonsterIntelligenceRuntime.canSee(observer, attacker),
+                    "The actual visible shield source reaches a defender ready for a new native impact; immunity="
+                            + observer.invulnerableTime + " fire=" + observer.getRemainingFireTicks()
+                            + " head=" + observer.getYHeadRot());
+            float health = observer.getHealth();
+            var damage = helper.getLevel().damageSources().mobAttack(attacker);
+            observer.hurt(damage, 4);
+            helper.assertTrue(observer.getHealth() == health && observer.isBlocking(),
+                    "Native shield resolution actually blocks the hit without removing the existing guard");
+            var saved = MonsterIntelligenceRuntime.data(helper.getLevel());
+            long now = helper.getLevel().getServer().overworld().getGameTime();
+            var recorded = saved.find(MonsterIntelligenceRuntime.identity(observer))
+                    .flatMap(mind -> mind.knowledge(attacker.getUUID(), damage.getMsgId(), now, saved.settings()));
+            helper.assertTrue(recorded.isPresent(),
+                    "The final actual block must record a factual known-source outcome; enabled=" + saved.enabled()
+                            + " sourceVisible=" + MonsterIntelligenceRuntime.canSee(observer, attacker)
+                            + " mind=" + saved.find(MonsterIntelligenceRuntime.identity(observer)));
+            var knowledge = recorded.orElseThrow();
+            helper.assertTrue(knowledge.blocks() == 1 && knowledge.hits() == 0 && knowledge.failedCounters() == 0,
+                    "The immutable final native block event teaches a real defense, not armor absorption or a guessed cancellation");
+            var reopened = MonsterIntelligenceSavedData.load(saved.save(new CompoundTag(), helper.getLevel().registryAccess()),
+                    helper.getLevel().registryAccess());
+            helper.assertTrue(reopened.find(MonsterIntelligenceRuntime.identity(observer)).orElseThrow()
+                            .knowledge(attacker.getUUID(), damage.getMsgId(), now, reopened.settings()).orElseThrow().blocks() == 1,
+                    "The actual blocked outcome survives the native save adapter");
             helper.succeed();
         });
     }
@@ -472,6 +544,120 @@ public final class NativeMonsterIntelligenceGameTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "monster_intelligence_commitments")
+    public static void monsterIntelligenceYieldsToActualNativeConsumableSpellFuseAndRavagerSequence(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var saved = MonsterIntelligenceRuntime.data(level);
+        var original = saved.settings();
+        cleanup(helper, () -> saved.settings(original));
+        saved.settings(new IntelligenceSettings(original.sophistication(), original.retention(),
+                original.maxOpponents(), original.maxCuesPerOpponent(), original.maxReceipts(),
+                16, 1, original.maxMinds(), original.maxReports()));
+        for (int x = -2; x <= 8; x++) for (int z = -2; z <= 9; z++) {
+            helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            for (int y = 2; y <= 6; y++) helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+        }
+        var defender = stationary(helper, EntityType.HUSK, new BlockPos(3, 2, 1));
+        defender.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
+        defender.setHealth(100); // Disposable target survival pool, not an intelligence promotion.
+        lookForward(defender);
+
+        var witch = activeNative(helper, EntityType.WITCH, new BlockPos(3, 2, 5), defender);
+        double witchSpeed = witch.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        helper.assertTrue(witch.hurt(level.damageSources().mobAttack(defender), 8),
+                "A real accepted wound gives the native witch a reason to drink its own healing potion");
+        float woundedHealth = witch.getHealth();
+        var evoker = new net.minecraft.world.entity.monster.Evoker[1];
+        var creeper = new net.minecraft.world.entity.monster.Creeper[1];
+        var ravager = new net.minecraft.world.entity.monster.Ravager[1];
+        long[] phaseStarted = {level.getGameTime()};
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(witch.isDrinkingPotion() && witch.hurtTime == 0,
+                        "Ordinary native AI selects and starts a real potion after the wound"))
+                .thenExecute(() -> phaseStarted[0] = level.getGameTime()).thenIdle(3)
+                .thenExecute(() -> {
+                    helper.assertTrue(witch.isDrinkingPotion() && witch.getMainHandItem().is(Items.POTION),
+                            "The potion remains with its native drinking owner while cognition runs");
+                    assertNativeCommitment(helper, witch, phaseStarted[0]);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(!witch.isDrinkingPotion() && witch.getHealth() > woundedHealth,
+                        "The actual native potion completes and applies healing"))
+                .thenExecute(() -> {
+                    helper.assertTrue(witch.getMainHandItem().isEmpty()
+                                    && witch.getAttributeValue(Attributes.MOVEMENT_SPEED) == witchSpeed,
+                            "Native consumption removes its own item and temporary movement modifier");
+                    witch.discard();
+                    evoker[0] = activeNative(helper, EntityType.EVOKER, new BlockPos(3, 2, 5), defender);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(evoker[0].isCastingSpell(),
+                        "The actual native spell goal owns a live server casting timer"))
+                .thenExecute(() -> phaseStarted[0] = level.getGameTime()).thenIdle(3)
+                .thenExecute(() -> {
+                    helper.assertTrue(evoker[0].isCastingSpell(), "Cognition does not cancel the native spell windup");
+                    assertNativeCommitment(helper, evoker[0], phaseStarted[0]);
+                    evoker[0].discard(); // Dispose before the native summon spell produces unrelated fixture bodies.
+                    creeper[0] = activeNative(helper, EntityType.CREEPER, new BlockPos(3, 2, 5), defender);
+                    creeper[0].ignite(); // The same real ignition owner used by a native ignition interaction.
+                    phaseStarted[0] = level.getGameTime();
+                }).thenIdle(4)
+                .thenExecute(() -> {
+                    helper.assertTrue(creeper[0].isIgnited() && creeper[0].getSwelling(1) > 0,
+                            "The native fuse actually advances while intelligence yields");
+                    assertNativeCommitment(helper, creeper[0], phaseStarted[0]);
+                    creeper[0].discard();
+                    defender.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 1))));
+                    lookForward(defender);
+                    defender.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+                    defender.startUsingItem(InteractionHand.OFF_HAND);
+                }).thenIdle(6)
+                .thenWaitUntil(() -> helper.assertTrue(defender.isBlocking() && defender.invulnerableTime <= 10,
+                        "The real native shield is active and a new attack can resolve"))
+                .thenExecute(() -> {
+                    ravager[0] = activeNative(helper, EntityType.RAVAGER, new BlockPos(3, 2, 4), defender);
+                    // Stabilize the native random shield-reaction branch; no timer or outcome is assigned.
+                    ravager[0].getRandom().setSeed(4096);
+                    float health = defender.getHealth();
+                    ravager[0].doHurtTarget(defender);
+                    helper.assertTrue(defender.getHealth() == health && ravager[0].getAttackTick() > 0
+                                    && ravager[0].getStunnedTick() > 0,
+                            "An actual native attack and real shield block start the ravager attack/stun owners");
+                    phaseStarted[0] = level.getGameTime();
+                }).thenIdle(3)
+                .thenExecute(() -> {
+                    helper.assertTrue(ravager[0].getAttackTick() > 0 && ravager[0].getStunnedTick() > 0,
+                            "Cognition preserves both real native attack and stun timers");
+                    assertNativeCommitment(helper, ravager[0], phaseStarted[0]);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(ravager[0].getStunnedTick() == 0 && ravager[0].getRoarTick() > 0,
+                        "The native stun expires into its own actual recovery roar"))
+                .thenExecute(() -> phaseStarted[0] = level.getGameTime()).thenIdle(3)
+                .thenExecute(() -> {
+                    helper.assertTrue(ravager[0].getRoarTick() > 0, "The native recovery roar remains active");
+                    assertNativeCommitment(helper, ravager[0], phaseStarted[0]);
+                }).thenSucceed();
+    }
+
+    private static <T extends Mob> T activeNative(GameTestHelper helper, EntityType<T> type,
+                                                 BlockPos position, Mob target) {
+        T mob = type.create(helper.getLevel());
+        helper.assertTrue(mob != null, "The actual native commitment actor is registered");
+        mob.setPos(Vec3.atBottomCenterOf(helper.absolutePos(position)));
+        mob.setYRot(180); mob.setYHeadRot(180); mob.setYBodyRot(180);
+        cleanup(helper, mob::discard);
+        helper.assertTrue(helper.getLevel().addFreshEntity(mob), "The native action owner joins ordinary ticking");
+        mob.setTarget(target);
+        return mob;
+    }
+
+    private static void assertNativeCommitment(GameTestHelper helper, Mob mob, long since) {
+        var decision = MonsterIntelligenceRuntime.lastDecision(mob);
+        helper.assertTrue(!mob.isNoAi() && MonsterIntelligenceRuntime.lastDecisionTick(mob) >= since
+                        && decision.isPresent() && decision.orElseThrow().action() == Action.CONTINUE_NATIVE
+                        && decision.orElseThrow().reason().equals("native_action_committed"),
+                "A fresh actual cognition decision yields to the current native action; type=" + mob.getType()
+                        + " decision=" + decision + " movement=" + MonsterIntelligenceRuntime.movementDiagnostics(mob));
+    }
+
     @GameTest(template = "empty", timeoutTicks = 12_000, batch = "monster_intelligence_movement")
     public static void monsterIntelligenceDodgesPaidBeamThroughOrdinaryNavigation(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -511,7 +697,7 @@ public final class NativeMonsterIntelligenceGameTests {
         var observer = EntityType.CAVE_SPIDER.create(level);
         helper.assertTrue(observer != null, "The reviewed native insectoid is registered");
         observer.setPos(Vec3.atBottomCenterOf(center.offset(0, 0, 10)));
-        observer.setYRot(180); observer.setYHeadRot(180);
+        observer.setYRot(180); observer.setYHeadRot(180); observer.setYBodyRot(180);
         // A larger fixture health pool permits checking movement even if the real
         // attack still lands; the intelligence layer must preserve this baseline.
         observer.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
@@ -521,8 +707,14 @@ public final class NativeMonsterIntelligenceGameTests {
         observer.setTarget(caster.player);
         double nativeSpeed = observer.getAttributeValue(Attributes.MOVEMENT_SPEED);
         double nativeDamage = observer.getAttributeValue(Attributes.ATTACK_DAMAGE);
-
-        helper.runAfterDelay(5, () -> {
+        Vec3[] start = {null}, side = {null};
+        boolean[] reacted = {false}, pending = {false};
+        double[] largestLateralMotion = {0};
+        var observations = new ArrayList<String>();
+        var navigationSnapshots = new ArrayList<String>();
+        // Sequence polling does not add thousands of scheduled tasks while the
+        // GameTest callback map is itself being iterated.
+        helper.startSequence().thenExecuteAfter(5, () -> {
             helper.assertTrue(!observer.isNoAi() && observer.onGround(),
                     "The observation starts with ordinary AI and actual physical ground support");
             Vec3 aim = observer.getBoundingBox().getCenter().subtract(caster.player.getEyePosition()).normalize();
@@ -532,21 +724,30 @@ public final class NativeMonsterIntelligenceGameTests {
             helper.assertTrue(MonsterIntelligenceRuntime.canSee(observer, caster.player),
                     "The live observer has legitimate sight of the charging opponent");
             double manaBefore = caster.state().MP;
+            int expectedCost = HunterMana.cost(caster.player, PowerAbilities.byId("gaster_blaster").cost());
+            helper.assertTrue(!HunterMana.isFree(caster.player) && expectedCost > 0,
+                    "The live fixture remains a genuine paid survival caster; cost=" + expectedCost
+                            + " caster=" + casterDetails(caster));
             HunterAbilityRegistry.cast(caster.player, PowerAbilities.byId("gaster_blaster").name());
             var beams = level.getEntitiesOfClass(PowerConstructEntity.class,
                     caster.player.getBoundingBox().inflate(8), beam -> beam.ownedBy(caster.player)
                             && beam.kind() == PowerConstructEntity.BLASTER);
             helper.assertTrue(beams.size() == 1 && caster.state().MP < manaBefore,
-                    "The ordinary native paid cast is the only source of the live threat");
+                    "The ordinary native paid cast is the only source of the live threat; beams=" + beams.size()
+                            + " beforeMana=" + manaBefore + " quotedCost=" + expectedCost
+                            + " afterCost=" + HunterMana.cost(caster.player, PowerAbilities.byId("gaster_blaster").cost())
+                            + " caster=" + casterDetails(caster));
             var beam = beams.getFirst();
-            Vec3 start = observer.position();
-            Vec3 side = new Vec3(-beam.visualDirection().z, 0, beam.visualDirection().x).normalize();
-            boolean[] reacted = {false}, pending = {false};
-            double[] largestLateralMotion = {0};
-            helper.onEachTick(() -> {
+            start[0] = observer.position();
+            side[0] = new Vec3(-beam.visualDirection().z, 0, beam.visualDirection().x).normalize();
+        }).thenExecuteFor(45, () -> {
                 var decision = MonsterIntelligenceRuntime.lastDecision(observer);
                 if (decision.isPresent()) {
                     var chosen = decision.orElseThrow();
+                    String observed = chosen.action() + "/" + chosen.reason();
+                    if (observations.size() < 12 && (observations.isEmpty() || !observations.getLast().startsWith(observed + " ")))
+                        observations.add(observed + " head=" + observer.getYHeadRot() + " body=" + observer.yBodyRot
+                                + " canSee=" + MonsterIntelligenceRuntime.canSee(observer, caster.player));
                     if (chosen.reason().equals("reaction_pending")) pending[0] = true;
                     if (chosen.action() == Action.DODGE) {
                         var now = level.getServer().overworld().getGameTime();
@@ -559,22 +760,48 @@ public final class NativeMonsterIntelligenceGameTests {
                     }
                 }
                 if (reacted[0]) largestLateralMotion[0] = Math.max(largestLateralMotion[0],
-                        Math.abs(observer.position().subtract(start).dot(side)));
-            });
-            helper.runAfterDelay(45, () -> {
+                        Math.abs(observer.position().subtract(start[0]).dot(side[0])));
+                if (reacted[0] && navigationSnapshots.size() < 16) {
+                    String snapshot = movementSnapshot(observer);
+                    if (navigationSnapshots.isEmpty() || !navigationSnapshots.getLast().equals(snapshot))
+                        navigationSnapshots.add(snapshot);
+                }
+        }).thenExecute(() -> {
                 helper.assertTrue(pending[0] && reacted[0],
                         "Normal native ticks must pass through noticed reaction delay and then an actual dodge intent; last="
-                                + MonsterIntelligenceRuntime.lastDecision(observer));
+                                + MonsterIntelligenceRuntime.lastDecision(observer) + " pending=" + pending[0]
+                                + " reacted=" + reacted[0] + " observed=" + observations);
                 helper.assertTrue(largestLateralMotion[0] > .25,
                         "Native navigation physically moves across the observed beam lane; lateral="
-                                + largestLateralMotion[0] + " start=" + start + " end=" + observer.position());
+                                + largestLateralMotion[0] + " start=" + start[0] + " end=" + observer.position()
+                                + " navigation=" + navigationSnapshots + " final=" + movementSnapshot(observer));
+                long now = level.getServer().overworld().getGameTime();
+                var outcome = MonsterIntelligenceRuntime.mind(observer).orElseThrow()
+                        .knowledge(caster.player.getUUID(), "gaster_blaster", now,
+                                MonsterIntelligenceRuntime.settings(level)).orElseThrow();
+                helper.assertTrue(outcome.dodges() + outcome.failedCounters() == 1,
+                        "The fired native beam supplies one real evasion or failed-defense outcome, not a guessed success; outcome="
+                                + outcome + " health=" + observer.getHealth() + " navigation=" + navigationSnapshots);
                 helper.assertTrue(observer.getAttributeValue(Attributes.MOVEMENT_SPEED) == nativeSpeed
                                 && observer.getAttributeValue(Attributes.ATTACK_DAMAGE) == nativeDamage
                                 && observer.getMaxHealth() == 100,
                         "The decision uses native locomotion without speed, damage or health promotion");
-                helper.succeed();
-            });
-        });
+        }).thenSucceed();
+    }
+
+    private static String movementSnapshot(Mob mob) {
+        var path = mob.getNavigation().getPath();
+        var move = mob.getMoveControl();
+        var goals = mob.goalSelector.getAvailableGoals().stream()
+                .map(goal -> goal.getPriority() + ":" + goal.isRunning() + ":" + goal.getGoal().getClass().getSimpleName())
+                .sorted().toList();
+        return "pos=" + mob.position() + " goals=" + goals + " path="
+                + (path == null ? "null" : path.getTarget() + "/nodes=" + path.getNodeCount()
+                    + "/next=" + path.getNextNodeIndex() + "/reaches=" + path.canReach() + "/done=" + path.isDone())
+                + " move=" + move.hasWanted() + "/" + move.getWantedX() + "," + move.getWantedY() + "," + move.getWantedZ()
+                + " ground=" + mob.onGround() + " pose=" + mob.getPose()
+                + " controlled=" + PowerOperations.movementControlled(mob)
+                + " intelligence=" + MonsterIntelligenceRuntime.movementDiagnostics(mob);
     }
 
     private static <T extends Mob> T stationary(GameTestHelper helper, EntityType<T> type, BlockPos position) {
@@ -587,8 +814,20 @@ public final class NativeMonsterIntelligenceGameTests {
         return mob;
     }
 
+    private static String casterDetails(TestHunters fixture) {
+        return "alive=" + fixture.player.isAlive() + ", health=" + fixture.player.getHealth()
+                + ", mana=" + fixture.state().MP + ", family=" + PowerProfiles.family(fixture.player)
+                + ", creative=" + fixture.player.isCreative() + ", spectator=" + fixture.player.isSpectator()
+                + ", invisible=" + fixture.player.isInvisible()
+                + ", awakened=" + NativeHunterAccess.isAwakened(fixture.player)
+                + ", learned=" + NativeHunterAccess.hasLearned(fixture.player, PowerAbilities.byId("gaster_blaster").name())
+                + ", action=" + NativeActionCastGate.reason(fixture.player)
+                + ", eligible=" + PowerCombat.eligible(fixture.player, PowerFamily.SANS)
+                + ", cooldown=" + AbilityCooldowns.isOnCooldown(fixture.player, "huntersgates", "gaster_blaster");
+    }
+
     private static void lookForward(Mob mob) {
-        mob.setYRot(0); mob.setYHeadRot(0); mob.setXRot(0);
+        mob.setYRot(0); mob.setYHeadRot(0); mob.setYBodyRot(0); mob.setXRot(0);
     }
 
     private static void wall(GameTestHelper helper, boolean present) {

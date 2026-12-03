@@ -6,5 +6,6 @@ final class MonsterIntelligenceSocietyTest {
     @Test void authenticatedWitnessAndPreparedDefense(){MonsterIntelligenceSocietyAssertions.authenticatedWitnessAndPreparedDefense();}
     @Test void legacyMigrationAndStrictDecode(){MonsterIntelligenceSocietyAssertions.legacyMigrationAndStrictDecode();}
     @Test void disabledIntelligencePreservesNativeOwner(){MonsterIntelligenceSocietyAssertions.disabledIntelligencePreservesNativeOwner();}
+    @Test void escapedFounderDebriefsWithoutGivingAReplacementItsIdentity(){MonsterIntelligenceSocietyAssertions.escapedFounderDebriefsWithoutGivingAReplacementItsIdentity();}
     @Test void returningScoutDeliversOnlyAfterArrival(){MonsterIntelligenceSocietyAssertions.returningScoutDeliversOnlyAfterArrival();}
 }

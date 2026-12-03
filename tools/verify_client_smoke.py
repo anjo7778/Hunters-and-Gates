@@ -104,6 +104,7 @@ FLAT_DASHBOARDS |= NATIVE_EQUIPPED_FRAMES.keys()
 REQUIRED |= NATIVE_COMBAT_FRAMES.keys()
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
+REQUIRED.add("intelligence_combat")
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
@@ -336,6 +337,141 @@ def verify_native_combat_interface(screenshots, checks):
             raise ValueError("Invalid native combat interface equipped menu evidence: " + name)
 
 
+def verify_monster_intelligence(record, screenshots, checks, world_frames):
+    """Bind paid combat, delayed movement, actual outcomes and the same rendered bodies."""
+    if type(record) is not dict or any(record.get(key) is not True for key in (
+            "ordinary_ai", "native_tick_owner", "world_settings_unchanged", "native_cooldown",
+            "can_see_caster_at_cast", "reaction_pending", "native_attributes_unchanged",
+            "outcome_verified", "cleanup_complete", "screenshot_captured")):
+        raise ValueError("Monster intelligence lacks its actual native combat and cleanup proof.")
+    if record.get("ability") != "gaster_blaster" or record.get("observer_type") != "minecraft:cave_spider":
+        raise ValueError("Monster intelligence must exercise the reviewed real paid encounter.")
+    identities = []
+    for key in ("caster_uuid", "observer_uuid", "construct_uuid"):
+        raw = record.get(key)
+        try:
+            identity = UUID(raw) if type(raw) is str else None
+        except (ValueError, TypeError, AttributeError) as error:
+            raise ValueError("Monster intelligence has an invalid native identity.") from error
+        if identity is None or identity.int == 0 or str(identity) != raw:
+            raise ValueError("Monster intelligence requires canonical native identities.")
+        identities.append(raw)
+    if len(set(identities)) != 3:
+        raise ValueError("Monster intelligence caster, creature and attack must be distinct bodies.")
+
+    def number(key):
+        value = record.get(key)
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise ValueError("Monster intelligence needs finite measurements: " + key)
+        return value
+
+    if (number("mana_cost") <= 0 or number("mana_after") < 0
+            or abs(number("mana_before") - number("mana_after") - number("mana_cost")) > .0001):
+        raise ValueError("Monster intelligence must pay exactly one actual quoted mana cost.")
+    for attribute in ("movement_speed", "attack_damage", "max_health"):
+        if number(attribute + "_before") <= 0 or number(attribute + "_before") != number(attribute + "_after"):
+            raise ValueError("Monster intelligence may not modify native combat attributes for the reaction.")
+    if (number("fixture_max_health") != 100 or number("max_health_before") != 100
+            or not 0 < number("health_after") <= number("health_before") <= 100
+            or number("maximum_lateral_displacement") <= .25
+            or number("maximum_client_lateral_displacement") <= .25):
+        raise ValueError("Monster intelligence lacks actual physical movement in its disclosed survival fixture.")
+    integer_keys = ("cast_game_tick", "observed_game_tick", "reaction_pending_tick", "dodge_game_tick",
+                    "reaction_ticks", "measured_reaction_ticks", "observation_ticks", "cue_exposures",
+                    "dodges", "failed_counters", "observed_hits", "body_render_frames", "firing_render_frames")
+    if any(type(record.get(key)) is not int or record[key] < 0 for key in integer_keys):
+        raise ValueError("Monster intelligence timings and counters must be native nonnegative integers.")
+    if (not record["cast_game_tick"] <= record["observed_game_tick"] <= record["reaction_pending_tick"] < record["dodge_game_tick"]
+            or record["measured_reaction_ticks"] != record["dodge_game_tick"] - record["observed_game_tick"]
+            or not 3 <= record["reaction_ticks"] <= record["measured_reaction_ticks"]
+            or not 45 <= record["observation_ticks"] <= 200
+            or record["dodge_game_tick"] > record["cast_game_tick"] + record["observation_ticks"]):
+        raise ValueError("Monster intelligence reaction proof violates real observation and native tick ordering.")
+    if (record["dodges"] + record["failed_counters"] != 1 or record["cue_exposures"] < 2
+            or not 1 <= record["firing_render_frames"] <= record["body_render_frames"] <= world_frames
+            or record.get("outcome") != ("evaded" if record["dodges"] == 1 else "failed_evasion")
+            or record["failed_counters"] and record["health_after"] >= record["health_before"]):
+        raise ValueError("Monster intelligence must report an actual fired-beam outcome and rendered movement.")
+    history = record.get("decision_history")
+    if (type(history) is not list or not 2 <= len(history) <= 16
+            or any(type(step) is not dict or type(step.get("game_tick")) is not int for step in history)
+            or [step["game_tick"] for step in history] != sorted(step["game_tick"] for step in history)
+            or not any(step.get("reason") == "reaction_pending" for step in history)
+            or not any(step.get("action") == "DODGE" for step in history)):
+        raise ValueError("Monster intelligence requires the actual bounded reaction and decision history.")
+    for key in ("start_position", "end_position", "beam_direction"):
+        vector = record.get(key)
+        if type(vector) is not list or len(vector) != 3 or any(type(v) not in (int, float) or not math.isfinite(v) for v in vector):
+            raise ValueError("Monster intelligence requires finite native geometry.")
+    if abs(sum(v * v for v in record["beam_direction"]) - 1) > .0001:
+        raise ValueError("Monster intelligence beam direction must be its normalized native ray.")
+    frame = record.get("captured_frame")
+    screenshot = screenshots.get("intelligence_combat", {})
+    if (type(frame) is not dict or screenshot.get("native_intelligence") != frame
+            or record.get("screenshot") != "intelligence_combat" or screenshot.get("construct_kind") != 2
+            or type(screenshot.get("world_frame")) is not int or not 0 < screenshot["world_frame"] <= world_frames
+            or frame.get("observer_uuid") != record["observer_uuid"] or frame.get("construct_uuid") != record["construct_uuid"]
+            or frame.get("observer_renderer") not in ("CaveSpiderRenderer", "PSpiderRenderer") or frame.get("construct_renderer") != "PowerConstructRenderer"
+            or frame.get("native_body_drawn") is not True or frame.get("firing_construct_drawn") is not True
+            or type(frame.get("lateral_displacement")) not in (int, float) or not math.isfinite(frame["lateral_displacement"])
+            or frame["lateral_displacement"] <= .25
+            or type(frame.get("beam_length")) not in (int, float) or not math.isfinite(frame["beam_length"])
+            or not 0 < frame["beam_length"] <= 2048
+            or type(frame.get("construct_visual_age")) is not int or not 24 <= frame["construct_visual_age"] <= 200):
+        raise ValueError("Monster intelligence PNG must bind the exact native moving body and actual firing blaster.")
+    required = ("prepare native monster intelligence combat",
+                "native intelligence combat arena and ordinary creature settle",
+                "native intelligence creature synchronizes with its ordinary renderer",
+                "arm actual native intelligence firing frame",
+                "cast one paid blaster at the ordinary native creature",
+                "ordinary native ticks complete delayed movement and actual beam outcome",
+                "native intelligence firing screenshot saved", "clean up native intelligence combat fixture")
+    if any(checks.count(step) != 1 for step in required) or [checks.index(step) for step in required] != sorted(checks.index(step) for step in required):
+        raise ValueError("Monster intelligence lacks its uniquely completed native encounter sequence.")
+    presets = {s + "/" + r for s in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME")
+               for r in ("ENCOUNTER", "SHORT_TERM", "LONG_TERM", "LIFETIME")}
+    frames, native = record.get("preset_frame_intervals_ns"), record.get("preset_native_checks")
+    if (type(frames) is not dict or set(frames) != presets or type(native) is not dict or set(native) != presets
+            or record.get("frame_sweep_settings_restored") is not True
+            or type(record.get("frame_sweep_game_ticks")) is not int or not 1 <= record["frame_sweep_game_ticks"] <= 1600
+            or type(record.get("frame_timing_scope")) is not str or not record["frame_timing_scope"]):
+        raise ValueError("Monster intelligence requires all sixteen measured client presets and restored settings.")
+
+    def frame_times(sample, minimum):
+        if (type(sample) is not dict or type(sample.get("samples")) is not int or not minimum <= sample["samples"] <= 20000
+                or any(type(sample.get(key)) not in (int, float) or not math.isfinite(sample[key]) or sample[key] <= 0
+                       for key in ("mean_ns", "p95_ns", "max_ns"))
+                or sample["mean_ns"] > sample["max_ns"] or sample["p95_ns"] > sample["max_ns"]):
+            raise ValueError("Monster intelligence frame costs must be actual bounded positive timing samples.")
+
+    frame_times(record.get("combat_frame_intervals_ns"), 2)
+    for key in sorted(presets):
+        row, proof = frames[key], native[key]
+        frame_times(row, 20)
+        sophistication, retention = key.split("/")
+        if (row.get("sophistication") != sophistication or row.get("retention") != retention
+                or row.get("observer_uuid") != record["observer_uuid"] or row.get("native_body_drawn") is not True
+                or type(proof) is not dict or proof.get("observer_uuid") != record["observer_uuid"]
+                or any(proof.get(flag) is not True for flag in ("ordinary_ai", "native_attributes_unchanged", "observer_alive"))
+                or any(type(proof.get(field)) is not int or proof[field] < 0
+                       for field in ("game_tick", "active_minds", "stored_minds", "last_decisions", "decision_budget"))
+                or not 1 <= proof["decision_budget"] <= 128 or proof["last_decisions"] > proof["decision_budget"]
+                or not 1 <= proof["active_minds"] <= 4096 or not 1 <= proof["stored_minds"] <= 8192):
+            raise ValueError("Monster intelligence frame timing must match its live body and applied native preset.")
+    sweep_steps = ["begin separate native intelligence frame sweep"]
+    for s in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME"):
+        for r in ("ENCOUNTER", "SHORT_TERM", "LONG_TERM", "LIFETIME"):
+            preset = s + "/" + r
+            sweep_steps += ["apply native intelligence frame preset " + preset,
+                            "twenty actual native creature frame intervals " + preset,
+                            "verify native creature and budget for timed preset " + preset]
+    sweep_steps += ["restore original intelligence settings after timed frame sweep", "clean up native intelligence combat fixture"]
+    if (any(checks.count(step) != 1 for step in sweep_steps)
+            or [checks.index(step) for step in sweep_steps] != sorted(checks.index(step) for step in sweep_steps)
+            or checks.index(sweep_steps[0]) <= checks.index("native intelligence firing screenshot saved")):
+        raise ValueError("Monster intelligence frame sweep must follow real combat and restore settings before cleanup.")
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -383,7 +519,9 @@ def verify(evidence=EVIDENCE, expected=None):
     monsters = result.get("monster_society", {})
     if (set(monsters.get("rendered_species", [])) != MONSTER_SPECIES
             or any(monsters.get(key) is not True for key in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command",
-                "owner_projection_command", "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"))
+                "owner_projection_command", "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection",
+                "intelligence_native_damage", "intelligence_same_mind_after_rejoin", "intelligence_knowledge_after_reprojection"))
+            or type(monsters.get("intelligence_saved_exposures")) is not int or monsters["intelligence_saved_exposures"] < 1
             or not 0 < monsters.get("saved_health_fraction", 0) < 1):
         raise ValueError("Missing actual colony models, owner commands, or wounded survivor save/rejoin evidence.")
     if set(result.get("family_native_casts",[]))!=set(GALLERY):
@@ -605,6 +743,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
+    verify_monster_intelligence(result.get("monster_intelligence"), screenshots, result.get("checks", []), result["world_frames"])
     return result
 
 

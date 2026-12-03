@@ -1,0 +1,493 @@
+package com.huntersandgates.test.client;
+
+import com.huntersandgates.client.FamilyRenderAudit;
+import com.huntersandgates.client.PowerConstructRenderer;
+import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.monster.MonsterTerrain;
+import com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime;
+import com.huntersandgates.monster.intelligence.model.IntelligenceSettings;
+import com.huntersandgates.monster.intelligence.model.TacticalContext.Action;
+import com.huntersandgates.power.PowerAbilities;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.power.PowerProfiles;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.entity.CaveSpiderRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.CaveSpider;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.solocraft.api.AbilityCooldowns;
+import net.solocraft.api.skill.HunterAbilityRegistry;
+import net.solocraft.api.HunterMana;
+import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.util.CooldownManager;
+
+/** One paid native attack against an ordinary, freely moving creature in a disposable test arena. */
+public final class NativeIntelligenceClientProbe {
+    public static final String SCREENSHOT = "intelligence_combat";
+    private static final String ABILITY = "gaster_blaster";
+    private static final Vec3 ORIGIN = new Vec3(128.5, 81, 128.5);
+    private static final int OBSERVATION_TICKS = 45;
+    private static final int PRESET_FRAME_SAMPLES = 20;
+    private static volatile UUID observerId, constructId;
+    private static volatile Vec3 start, side;
+    private static volatile boolean active, screenshotCaptured;
+    private static volatile String failure;
+    private static volatile Map<String, Object> serverEvidence = Map.of();
+    private static final Map<String, Object> clientEvidence = new LinkedHashMap<>();
+    private static final List<Map<String, Object>> decisions = new ArrayList<>();
+    private static PowerFamily previousFamily;
+    private static Vec3 previousPosition;
+    private static float previousYaw, previousPitch, previousHealth;
+    private static boolean previousNoGravity;
+    private static long preparedAt, spawnedAt, castAt = -1, lastSample = -1;
+    private static long pendingAt = -1, dodgeAt = -1, firstObservedAt = -1;
+    private static int reactionTicks;
+    private static double speedBefore, damageBefore, maxHealthBefore, lateral;
+    private static float healthBefore;
+    private static volatile boolean outcomeChecked;
+    private static String lastDecision = "";
+    // Client-only state, reset at the real RenderFrameEvent.Pre boundary.
+    private static boolean bodyDrawn, currentFrameReady;
+    private static String bodyRenderer;
+    private static int bodyFrames, firingFrames;
+    private static double clientLateral;
+    private static Map<String, Object> currentFrame = Map.of();
+    private static final List<Long> combatFrameIntervals = new ArrayList<>();
+    private static long lastCombatFrame;
+    private static IntelligenceSettings originalSettings;
+    private static volatile IntelligenceSettings presetSettings;
+    private static volatile boolean sweeping;
+    private static volatile String presetKey, completedPreset;
+    private static long sweepStarted;
+    private static String clientPreset;
+    private static long lastPresetFrame;
+    private static final List<Long> presetFrameIntervals = new ArrayList<>();
+    private static final Map<String, Object> presetFrames = new LinkedHashMap<>();
+    private static final Map<String, Object> presetChecks = new LinkedHashMap<>();
+
+    private NativeIntelligenceClientProbe() {}
+
+    public static void installRenderAudit() {
+        if (ModList.get().isLoaded("epicfight")) EpicRenderAudit.install();
+    }
+
+    public static void prepare(ServerPlayer player) {
+        require(player.server.isSameThread() && !active && observerId == null,
+                "The intelligence probe requires one fresh server-owned fixture");
+        require(!player.isCreative() && !player.isSpectator() && !HunterMana.isFree(player),
+                "The intelligence proof requires a real paid survival caster");
+        require(MonsterIntelligenceRuntime.data(player.serverLevel()).enabled(),
+                "The world's actual intelligence configuration must already be enabled");
+        originalSettings = MonsterIntelligenceRuntime.settings(player.serverLevel());
+        previousFamily = PowerProfiles.family(player).orElseThrow();
+        previousPosition = player.position(); previousYaw = player.getYRot(); previousPitch = player.getXRot();
+        previousNoGravity = player.isNoGravity(); previousHealth = player.getHealth();
+        PowerProfiles.assignForTest(player, PowerFamily.SANS);
+        AbilityCooldowns.clear(player, "huntersgates", ABILITY);
+        player.setNoGravity(true);
+        player.setHealth(player.getMaxHealth());
+        player.connection.teleport(ORIGIN.x, ORIGIN.y, ORIGIN.z, 0, 0);
+        player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+        var vars = variables(player);
+        vars.Mana = HunterMana.maximum(player); vars.MP = vars.Mana;
+        CooldownManager.set(player, "mana_refresh", 12000);
+        vars.syncPlayerVariables(player);
+        preparedAt = now(player); active = true;
+        var record = new LinkedHashMap<String, Object>();
+        record.put("ability", ABILITY); record.put("caster_uuid", player.getUUID().toString());
+        record.put("observer_type", "minecraft:cave_spider");
+        record.put("fixture", "isolated 37 by 37 stone arena; native AI and gravity; test-only 100 HP survival pool; original movement and attack attributes");
+        record.put("fixture_max_health", 100); record.put("ordinary_ai", true);
+        record.put("native_tick_owner", true); record.put("world_settings_unchanged", true);
+        record.put("screenshot", SCREENSHOT);
+        serverEvidence = Map.copyOf(record);
+    }
+
+    /** Native player chunk loading and five ordinary entity ticks settle the fixture. */
+    public static boolean awaitSettled(ServerPlayer player) {
+        require(active && now(player) - preparedAt <= 180, "The actual loaded intelligence arena did not settle");
+        var level = player.serverLevel();
+        if (observerId == null) {
+            BlockPos center = BlockPos.containing(ORIGIN);
+            if (!MonsterTerrain.loadedArea(level, center, 48)) return false;
+            require(level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(24)).isEmpty(),
+                    "The combat evidence arena must contain no unrelated native mobs");
+            for (int x = -18; x <= 18; x++) for (int z = -18; z <= 18; z++) {
+                level.setBlockAndUpdate(center.offset(x, -1, z), Blocks.STONE.defaultBlockState());
+                for (int y = 0; y < 4; y++) level.setBlockAndUpdate(center.offset(x, y, z), Blocks.AIR.defaultBlockState());
+            }
+            CaveSpider observer = EntityType.CAVE_SPIDER.create(level);
+            require(observer != null, "The native cave spider is registered");
+            observer.setPos(ORIGIN.add(0, 0, 10));
+            observer.setYRot(180); observer.setYHeadRot(180); observer.setYBodyRot(180);
+            observer.setPersistenceRequired();
+            observer.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
+            observer.setHealth(100);
+            speedBefore = observer.getAttributeValue(Attributes.MOVEMENT_SPEED);
+            damageBefore = observer.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            maxHealthBefore = observer.getMaxHealth(); healthBefore = observer.getHealth();
+            require(!observer.isNoAi() && !observer.isNoGravity() && level.addFreshEntity(observer),
+                    "The evidence creature must join with its ordinary native movement owner");
+            observer.setTarget(player);
+            observerId = observer.getUUID(); spawnedAt = now(player);
+            var record = new LinkedHashMap<>(serverEvidence);
+            record.put("observer_uuid", observerId.toString());
+            record.put("movement_speed_before", speedBefore); record.put("attack_damage_before", damageBefore);
+            record.put("max_health_before", maxHealthBefore); record.put("health_before", healthBefore);
+            serverEvidence = Map.copyOf(record);
+            return false;
+        }
+        return now(player) - spawnedAt >= 5 && observer(player).onGround();
+    }
+
+    /** Exactly one normal native registry cast, after the screenshot is armed. */
+    public static void cast(ServerPlayer player) {
+        require(active && castAt < 0, "The real intelligence attack may be cast only once");
+        CaveSpider observer = observer(player);
+        require(!observer.isNoAi() && observer.onGround() && MonsterIntelligenceRuntime.canSee(observer, player),
+                "The native creature must actually see its opponent from physical ground support");
+        Vec3 aim = observer.getBoundingBox().getCenter().subtract(player.getEyePosition()).normalize();
+        float yaw = (float) Math.toDegrees(Math.atan2(-aim.x, aim.z));
+        float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, Math.hypot(aim.x, aim.z)));
+        player.connection.teleport(player.getX(), player.getY(), player.getZ(), yaw, pitch);
+        player.setYHeadRot(yaw);
+        double manaBefore = HunterMana.current(player);
+        int cost = HunterMana.cost(player, PowerAbilities.byId(ABILITY).cost());
+        require(!HunterMana.isFree(player) && cost > 0 && !AbilityCooldowns.isOnCooldown(player, "huntersgates", ABILITY),
+                "The real cast must be eligible and require native mana");
+        HunterAbilityRegistry.cast(player, PowerAbilities.byId(ABILITY).name());
+        var beams = player.serverLevel().getEntitiesOfClass(PowerConstructEntity.class,
+                player.getBoundingBox().inflate(8), beam -> beam.ownedBy(player)
+                        && beam.kind() == PowerConstructEntity.BLASTER && beam.sourceAbility().equals(ABILITY));
+        double manaAfter = HunterMana.current(player);
+        require(beams.size() == 1 && manaAfter < manaBefore
+                        && Math.abs(manaBefore - manaAfter - cost) < .0001
+                        && AbilityCooldowns.isOnCooldown(player, "huntersgates", ABILITY),
+                "The native registry must create exactly one blaster and pay exactly one quoted mana cost and cooldown");
+        var beam = beams.getFirst();
+        start = observer.position();
+        side = new Vec3(-beam.visualDirection().z, 0, beam.visualDirection().x).normalize();
+        constructId = beam.getUUID(); castAt = now(player);
+        var record = new LinkedHashMap<>(serverEvidence);
+        record.put("construct_uuid", constructId.toString()); record.put("cast_game_tick", castAt);
+        record.put("mana_before", manaBefore); record.put("mana_after", manaAfter); record.put("mana_cost", cost);
+        record.put("native_cooldown", true); record.put("can_see_caster_at_cast", true);
+        record.put("start_position", point(start)); record.put("beam_direction", point(beam.visualDirection()));
+        serverEvidence = Map.copyOf(record);
+    }
+
+    /** Read-only sampling. No tick, decision, navigation, velocity, damage or gaze is injected. */
+    public static void serverTick(ServerPlayer player) {
+        if (!active || castAt < 0 || outcomeChecked || failure != null || lastSample == now(player)) return;
+        lastSample = now(player);
+        try {
+            CaveSpider observer = observer(player);
+            var decision = MonsterIntelligenceRuntime.lastDecision(observer);
+            if (decision.isPresent()) {
+                var chosen = decision.orElseThrow();
+                long decidedAt = MonsterIntelligenceRuntime.lastDecisionTick(observer);
+                require(decidedAt >= 0 && decidedAt <= lastSample, "The observed native decision must have its actual server timestamp");
+                String key = chosen.action() + "/" + chosen.reason();
+                if (!key.equals(lastDecision) && decisions.size() < 16) {
+                    decisions.add(Map.of("game_tick", decidedAt, "sample_game_tick", lastSample,
+                            "action", chosen.action().name(), "reason", chosen.reason()));
+                    lastDecision = key;
+                }
+                if (chosen.reason().equals("reaction_pending") && pendingAt < 0) pendingAt = decidedAt;
+                if (chosen.action() == Action.DODGE && dodgeAt < 0) {
+                    var fact = MonsterIntelligenceRuntime.mind(observer).orElseThrow().knowledge(player.getUUID(), ABILITY,
+                            lastSample, MonsterIntelligenceRuntime.settings(player.serverLevel())).orElseThrow();
+                    dodgeAt = decidedAt; firstObservedAt = fact.firstObservedTick(); reactionTicks = chosen.reactionTicks();
+                    require(dodgeAt - firstObservedAt >= reactionTicks,
+                            "A native reaction cannot predate its observed cue and finite reaction delay");
+                }
+            }
+            if (dodgeAt >= 0) lateral = Math.max(lateral, Math.abs(observer.position().subtract(start).dot(side)));
+            require(!observer.isNoAi() && !observer.isNoGravity() && attributesUnchanged(observer),
+                    "The combat proof must retain ordinary AI, gravity and its original native attributes");
+        } catch (RuntimeException error) { failure = error.getMessage() == null ? error.toString() : error.getMessage(); }
+    }
+
+    public static boolean awaitOutcome(ServerPlayer player) {
+        serverTick(player);
+        require(failure == null, "Native intelligence encounter failed: " + failure);
+        if (castAt < 0 || now(player) - castAt < OBSERVATION_TICKS) return false;
+        CaveSpider observer = observer(player);
+        require(pendingAt >= 0 && dodgeAt >= 0 && lateral > .25,
+                "Ordinary native ticks did not produce delayed dodge intent and physical sideways movement: "
+                        + decisions + "; lateral=" + lateral);
+        var fact = MonsterIntelligenceRuntime.mind(observer).orElseThrow().knowledge(player.getUUID(), ABILITY,
+                now(player), MonsterIntelligenceRuntime.settings(player.serverLevel())).orElseThrow();
+        require(fact.dodges() + fact.failedCounters() == 1,
+                "Only the actual fired beam may record one successful or failed evasion: " + fact);
+        require(attributesUnchanged(observer), "Intelligence changed native combat attributes");
+        var record = new LinkedHashMap<>(serverEvidence);
+        record.put("reaction_pending", true); record.put("reaction_pending_tick", pendingAt);
+        record.put("observed_game_tick", firstObservedAt); record.put("dodge_game_tick", dodgeAt);
+        record.put("reaction_ticks", reactionTicks); record.put("measured_reaction_ticks", dodgeAt - firstObservedAt);
+        record.put("maximum_lateral_displacement", lateral); record.put("end_position", point(observer.position()));
+        record.put("decision_history", List.copyOf(decisions)); record.put("cue_exposures", fact.exposures());
+        record.put("dodges", fact.dodges()); record.put("failed_counters", fact.failedCounters());
+        record.put("observed_hits", fact.hits()); record.put("outcome", fact.dodges() == 1 ? "evaded" : "failed_evasion");
+        record.put("health_after", observer.getHealth()); record.put("movement_speed_after", observer.getAttributeValue(Attributes.MOVEMENT_SPEED));
+        record.put("attack_damage_after", observer.getAttributeValue(Attributes.ATTACK_DAMAGE));
+        record.put("max_health_after", observer.getMaxHealth()); record.put("native_attributes_unchanged", true);
+        record.put("observation_ticks", now(player) - castAt); record.put("outcome_verified", true);
+        serverEvidence = Map.copyOf(record); outcomeChecked = true;
+        return true;
+    }
+
+    public static boolean clientReady() {
+        var mc = Minecraft.getInstance();
+        Entity entity = clientEntity(observerId);
+        return entity instanceof CaveSpider spider && spider.isAlive() && !spider.isNoAi()
+                && mc.getEntityRenderDispatcher().getRenderer(spider) instanceof CaveSpiderRenderer;
+    }
+
+    public static void beginFrame() {
+        bodyDrawn = false; currentFrameReady = false; bodyRenderer = null;
+        if (ModList.get().isLoaded("epicfight")) EpicRenderAudit.beginFrame();
+    }
+
+    /** NeoForge posts this only after the native living renderer actually ran. */
+    public static void rendered(RenderLivingEvent.Post<?, ?> event) {
+        if (active && event.getEntity().getUUID().equals(observerId)
+                && event.getRenderer() instanceof CaveSpiderRenderer) {
+            bodyDrawn = true; bodyRenderer = "CaveSpiderRenderer";
+        }
+    }
+
+    public static void frame(Frustum frustum) {
+        if (!active || start == null || side == null) return;
+        if (ModList.get().isLoaded("epicfight") && EpicRenderAudit.completedDraw()) {
+            bodyDrawn = true; bodyRenderer = "PSpiderRenderer";
+        }
+        long timestamp = System.nanoTime();
+        if (!sweeping && !outcomeChecked) {
+            if (lastCombatFrame != 0 && combatFrameIntervals.size() < 256)
+                combatFrameIntervals.add(timestamp - lastCombatFrame);
+            lastCombatFrame = timestamp;
+        }
+        if (!bodyDrawn) { lastPresetFrame = 0; return; }
+        Entity entity = clientEntity(observerId);
+        if (!(entity instanceof CaveSpider observer) || !frustum.isVisible(observer.getBoundingBoxForCulling())) return;
+        if (sweeping) samplePresetFrame(observer, timestamp);
+        bodyFrames++;
+        double moved = Math.abs(observer.position().subtract(start).dot(side));
+        clientLateral = Math.max(clientLateral, moved);
+        Entity attack = clientEntity(constructId);
+        if (!(attack instanceof PowerConstructEntity beam) || beam.kind() != PowerConstructEntity.BLASTER
+                || !beam.sourceAbility().equals(ABILITY) || beam.beamLength() <= 0
+                || !frustum.isVisible(beam.getBoundingBoxForCulling())
+                || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(beam) instanceof PowerConstructRenderer)
+                || !FamilyRenderAudit.inFrame(ABILITY, "sans", "legacy_construct_2") || moved <= .25) return;
+        firingFrames++;
+        currentFrame = Map.of("observer_uuid", observerId.toString(), "construct_uuid", constructId.toString(),
+                "observer_renderer", bodyRenderer, "construct_renderer", "PowerConstructRenderer",
+                "observer_position", point(observer.position()), "lateral_displacement", moved,
+                "beam_length", beam.beamLength(), "construct_visual_age", beam.visualAge(),
+                "native_body_drawn", true, "firing_construct_drawn", true);
+        currentFrameReady = true;
+    }
+
+    public static boolean frameReady() { return currentFrameReady; }
+
+    /** Called only after the real framebuffer has passed the capture checks. */
+    public static Map<String, Object> captureEvidence() {
+        require(currentFrameReady && !currentFrame.isEmpty(), "The intelligence screenshot lacks its exact rendered combat frame");
+        clientEvidence.put("captured_frame", currentFrame);
+        clientEvidence.put("body_render_frames", bodyFrames); clientEvidence.put("firing_render_frames", firingFrames);
+        clientEvidence.put("maximum_client_lateral_displacement", clientLateral);
+        clientEvidence.put("screenshot_captured", true); screenshotCaptured = true;
+        return currentFrame;
+    }
+
+    /** The performance phase starts only after the finite real combat and its firing capture. */
+    public static void beginSweep(ServerPlayer player) {
+        require(outcomeChecked && screenshotCaptured && !sweeping
+                        && MonsterIntelligenceRuntime.settings(player.serverLevel()).equals(originalSettings),
+                "Paid combat must finish under the original settings before the separate preset frame sweep");
+        require(attributesUnchanged(observer(player)), "The frame sweep must retain the surviving native creature");
+        sweepStarted = now(player); sweeping = true;
+        // This moves only the camera's player after combat. The native cave
+        // spider keeps its AI, ground, speed, health, target and movement owner.
+        player.connection.teleport(ORIGIN.x, ORIGIN.y + 5, ORIGIN.z, 0, 40);
+        player.setDeltaMovement(Vec3.ZERO);
+        var record = new LinkedHashMap<>(serverEvidence);
+        record.put("world_settings_unchanged", false);
+        record.put("frame_timing_scope", "Total rendered frame interval, 30 FPS capped integrated smoke hardware; one live ordinary-AI cave spider; not isolated intelligence CPU time or a many-mob client benchmark");
+        serverEvidence = Map.copyOf(record);
+    }
+
+    public static void beginPreset(ServerPlayer player, IntelligenceSettings.Sophistication sophistication,
+            IntelligenceSettings.Retention retention) {
+        require(sweeping && now(player) - sweepStarted < 1600, "The bounded native frame sweep expired");
+        require(presetKey == null || presetChecks.containsKey(presetKey), "The previous native frame preset was not verified");
+        var next = originalSettings.withSophistication(sophistication).withRetention(retention);
+        MonsterIntelligenceRuntime.data(player.serverLevel()).settings(next);
+        require(!observer(player).isNoAi() && attributesUnchanged(observer(player)),
+                "A frame preset cannot disable or strengthen the actual creature");
+        presetSettings = next; completedPreset = null;
+        presetKey = sophistication.name() + "/" + retention.name();
+    }
+
+    private static void samplePresetFrame(CaveSpider observer, long timestamp) {
+        String key = presetKey;
+        if (key == null || key.equals(completedPreset)) return;
+        if (!key.equals(clientPreset)) {
+            clientPreset = key; presetFrameIntervals.clear(); lastPresetFrame = timestamp;
+            return;
+        }
+        require(observer.isAlive() && !observer.isNoAi(), "Each timed native frame must render a living ordinary-AI creature");
+        if (lastPresetFrame != 0 && presetFrameIntervals.size() < PRESET_FRAME_SAMPLES)
+            presetFrameIntervals.add(timestamp - lastPresetFrame);
+        lastPresetFrame = timestamp;
+        if (presetFrameIntervals.size() == PRESET_FRAME_SAMPLES) {
+            require(presetFrames.size() < 16 && !presetFrames.containsKey(key), "The client frame sweep exceeded its sixteen bounded presets");
+            var row = new LinkedHashMap<>(intervals(presetFrameIntervals));
+            row.put("sophistication", presetSettings.sophistication().name());
+            row.put("retention", presetSettings.retention().name());
+            row.put("observer_uuid", observerId.toString()); row.put("native_body_drawn", true);
+            row.put("observer_renderer", bodyRenderer);
+            presetFrames.put(key, Map.copyOf(row));
+            completedPreset = key;
+        }
+    }
+
+    public static boolean presetFrameReady() { return presetKey != null && presetKey.equals(completedPreset); }
+
+    public static void completePreset(ServerPlayer player) {
+        require(presetFrameReady() && MonsterIntelligenceRuntime.settings(player.serverLevel()).equals(presetSettings),
+                "The rendered timing samples must correspond to the actually applied native preset");
+        CaveSpider observer = observer(player);
+        require(!observer.isNoAi() && !observer.isNoGravity() && attributesUnchanged(observer),
+                "Each timed native preset must preserve the same ordinary creature and its attributes");
+        var diagnostics = MonsterIntelligenceRuntime.diagnostics(player.serverLevel());
+        presetChecks.put(presetKey, Map.of("ordinary_ai", true, "native_attributes_unchanged", true,
+                "observer_alive", true, "observer_uuid", observerId.toString(), "game_tick", now(player),
+                "active_minds", diagnostics.active(), "stored_minds", diagnostics.stored(),
+                "last_decisions", diagnostics.lastDecisions(), "decision_budget", presetSettings.decisionsPerTick()));
+        require(diagnostics.lastDecisions() <= presetSettings.decisionsPerTick(), "The timed native preset exceeded its configured decision budget");
+    }
+
+    public static void endSweep(ServerPlayer player) {
+        require(sweeping && presetChecks.size() == 16 && presetFrameReady(), "All sixteen actual native frame presets must finish");
+        MonsterIntelligenceRuntime.data(player.serverLevel()).settings(originalSettings);
+        require(MonsterIntelligenceRuntime.settings(player.serverLevel()).equals(originalSettings),
+                "The client frame sweep must restore the complete original world intelligence settings");
+        presetKey = null; sweeping = false;
+        var record = new LinkedHashMap<>(serverEvidence);
+        record.put("preset_native_checks", Map.copyOf(presetChecks));
+        record.put("frame_sweep_game_ticks", now(player) - sweepStarted);
+        record.put("frame_sweep_settings_restored", true); record.put("world_settings_unchanged", true);
+        serverEvidence = Map.copyOf(record);
+    }
+
+    /** Camera angles alone follow the already rendered body during the separate frame sweep. */
+    public static void performanceView(ViewportEvent.ComputeCameraAngles event) {
+        if (!sweeping) return;
+        var mc = Minecraft.getInstance();
+        Entity observer = clientEntity(observerId);
+        if (mc.player == null || observer == null) return;
+        Vec3 direction = observer.getBoundingBox().getCenter().subtract(mc.player.getEyePosition());
+        event.setYaw((float) Math.toDegrees(Math.atan2(-direction.x, direction.z)));
+        event.setPitch((float) -Math.toDegrees(Math.atan2(direction.y, Math.hypot(direction.x, direction.z))));
+        event.setRoll(0);
+    }
+
+    public static void cleanup(ServerPlayer player) {
+        require(outcomeChecked && screenshotCaptured && !sweeping
+                        && Boolean.TRUE.equals(serverEvidence.get("frame_sweep_settings_restored")),
+                "Actual native combat, its rendered frame and the restored preset sweep must finish before cleanup");
+        CaveSpider observer = observer(player);
+        observer.discard(); PowerCombat.clear(player);
+        PowerProfiles.assignForTest(player, previousFamily);
+        player.setNoGravity(previousNoGravity);
+        player.setHealth(Math.min(previousHealth, player.getMaxHealth()));
+        player.connection.teleport(previousPosition.x, previousPosition.y, previousPosition.z, previousYaw, previousPitch);
+        player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+        active = false;
+        var record = new LinkedHashMap<>(serverEvidence);
+        record.put("cleanup_complete", observer.isRemoved()
+                && player.serverLevel().getEntity(constructId) == null);
+        require(Boolean.TRUE.equals(record.get("cleanup_complete")), "The temporary encounter retained its native body or attack");
+        serverEvidence = Map.copyOf(record);
+    }
+
+    public static Map<String, Object> evidence() {
+        var record = new LinkedHashMap<>(serverEvidence);
+        record.putAll(clientEvidence);
+        if (!combatFrameIntervals.isEmpty()) record.put("combat_frame_intervals_ns", intervals(combatFrameIntervals));
+        if (!presetFrames.isEmpty()) record.put("preset_frame_intervals_ns", Map.copyOf(presetFrames));
+        if (failure != null) record.put("failure", failure);
+        return Map.copyOf(record);
+    }
+
+    private static Map<String, Object> intervals(List<Long> samples) {
+        var ordered = samples.stream().sorted().toList();
+        require(!ordered.isEmpty() && ordered.getFirst() > 0, "Rendered frame intervals must be actual positive clock measurements");
+        return Map.of("samples", ordered.size(), "mean_ns", ordered.stream().mapToLong(Long::longValue).average().orElseThrow(),
+                "p95_ns", ordered.get(Math.min(ordered.size() - 1, (int) Math.ceil(ordered.size() * .95) - 1)),
+                "max_ns", ordered.getLast());
+    }
+
+    /** Optional pinned public hook; no renderer is replaced or manually invoked. */
+    private static final class EpicRenderAudit {
+        private static yesman.epicfight.api.client.event.types.render.PrepareModelEvent prepared;
+        private static void install() {
+            yesman.epicfight.api.client.event.EpicFightClientEventHooks.Render.PREPARE_MODEL_TO_RENDER.registerEvent(
+                    event -> {
+                        if (active && event.getEntityPatch().getOriginal().getUUID().equals(observerId)
+                                && event.getRenderer() instanceof yesman.epicfight.client.renderer.patched.entity.PSpiderRenderer)
+                            prepared = event;
+                    }, "huntersgates:intelligence_client_probe");
+        }
+        private static void beginFrame() { prepared = null; }
+        private static boolean completedDraw() {
+            // The pinned renderer posts only after selecting a non-null body
+            // RenderType, then calls SkinnedMesh.draw unless the final event is
+            // canceled. AFTER_ENTITIES reads that settled result after rendering.
+            return prepared != null && !prepared.isCanceled();
+        }
+    }
+
+    private static boolean attributesUnchanged(CaveSpider observer) {
+        return observer.getAttributeValue(Attributes.MOVEMENT_SPEED) == speedBefore
+                && observer.getAttributeValue(Attributes.ATTACK_DAMAGE) == damageBefore
+                && observer.getMaxHealth() == maxHealthBefore;
+    }
+    private static CaveSpider observer(ServerPlayer player) {
+        Entity entity = observerId == null ? null : player.serverLevel().getEntity(observerId);
+        require(entity instanceof CaveSpider && entity.isAlive() && !entity.isRemoved(),
+                "The actual native intelligence observer disappeared or died");
+        return (CaveSpider) entity;
+    }
+    private static Entity clientEntity(UUID id) {
+        var level = Minecraft.getInstance().level;
+        if (id != null && level != null) for (Entity entity : level.entitiesForRendering())
+            if (entity.getUUID().equals(id)) return entity;
+        return null;
+    }
+    private static SololevelingModVariables.PlayerVariables variables(ServerPlayer player) {
+        return player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
+    }
+    private static long now(ServerPlayer player) { return player.server.overworld().getGameTime(); }
+    private static List<Double> point(Vec3 point) { return List.of(point.x, point.y, point.z); }
+    private static void require(boolean condition, String message) { if (!condition) throw new IllegalStateException(message); }
+}

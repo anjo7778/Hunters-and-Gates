@@ -34,20 +34,58 @@ The implementation and evidence columns are updated from the actual candidate
 source and executed checks before delivery. They must not be inferred from
 the roadmap alone.
 
-| Lane | Acceptance focus | Implementation and evidence |
+| Lane | Acceptance focus | Current implementation; acceptance remains separate |
 |---|---|---|
-| 6.9.1 | Individual cognition, species differences and lifetime development | Under implementation; no completion claim |
-| 6.9.2 | Sight, attention, uncertainty, provenance and lost contact | Under implementation; no completion claim |
-| 6.9.3 | Capability-limited physical tactics and reactions | Under implementation; no completion claim |
-| 6.9.4 | Bounded learning, retention, decay and replay protection | Under implementation; no completion claim |
-| 6.9.5 | Pack communication, leadership and morale | Under implementation; no completion claim |
-| 6.9.6 | NPC Hunter opposition and existing expedition interfaces | Under implementation; no completion claim |
-| 6.9.7 | Dungeon alarms, preparations, defense and retreat | Under implementation; no completion claim |
-| 6.9.8 | Adaptive bosses and real advanced-power counterplay | Under implementation; no completion claim |
-| 6.9.9 | Existing Monster Society strategy and knowledge transmission | Under implementation; no completion claim |
-| 6.9.10 | Compatible summons and autonomous power metadata | Under implementation; no completion claim |
-| 6.9.11 | Physical/offscreen ownership and persistent identity | Under implementation; no completion claim |
-| 6.9.12 | Presets, memory policies, native verification and finite work | Under implementation; no completion claim |
+| 6.9.1 | Individual cognition, species differences and lifetime development | `CognitionTraits` and `MonsterMind` provide deterministic individual traits, personalities, descriptive profiles and experience-based recognition/reaction. Native combat statistics remain with their existing owners. |
+| 6.9.2 | Sight, attention, uncertainty, provenance and lost contact | `MonsterIntelligenceRuntime` reads loaded sight geometry, attention, invisibility, light and actual emitted cues. Remembered targets remain at observed locations; anonymous sounds and hidden impacts reveal no caster identity. |
+| 6.9.3 | Capability-limited physical tactics and reactions | `IntelligentMovementGoal` installs bounded native paths after reaction and ownership checks. `NativeAttackOutcomes` learns from actual final damage/block events and committed projectile/beam geometry. A focused native paid-blaster scenario has passed physical lateral movement and actual outcome assertions; final source-wide acceptance remains separate. |
+| 6.9.4 | Bounded learning, retention, decay and replay protection | Versioned `MonsterMind` records and `MonsterIntelligenceSavedData` preserve bounded knowledge, provenance, receipts, selected retention and fair expiry. Schema 2 compacts expired encounter knowledge into dormant development records that retain traits, experience, morale and the replay floor; schema 1 migrates, while corrupt/future native NBT is preserved read-only. |
+| 6.9.5 | Pack communication, leadership and morale | `GroupCommunication` and `GroupTactics` supply bounded local reports, actual-member roles, cohesion and command changes. Runtime reports require visible/heard eligible allies and witnessed losses. |
+| 6.9.6 | NPC Hunter opposition and existing expedition interfaces | Common monster perception applies to players and NPC Hunters. Native Hunter profiles gain private bounded knowledge, existing-skill preference, verified survivor debriefs and paid academy knowledge transfer through existing owners. |
+| 6.9.7 | Dungeon alarms, preparations, defense and retreat | `NativeDungeonIntelligence` requires a real native instance and tracked encounter population, retains only visited locations and yields to native ability/state ownership. Native encounter acceptance is pending. |
+| 6.9.8 | Adaptive bosses and real advanced-power counterplay | Exact reviewed boss/creature adapters retain native phase controllers and movement locks. Actual committed attacks provide counterplay cues. Future advanced Sans abilities still require their separate runtime definitions. |
+| 6.9.9 | Existing Monster Society strategy and knowledge transmission | Existing colony, expedition, diplomacy and campaign owners use authenticated bounded knowledge, witnessed return reports and actual delivery timing. The saturated society checkpoint remains within the existing byte ceiling. |
+| 6.9.10 | Compatible summons and autonomous power metadata | Existing paid summon leases retain their owner, targets, duration and combat costs. `OwnedSummonIntelligence` gives eligible lease-owned summons private temporary cognition; resummoning does not copy a dismissed mind. |
+| 6.9.11 | Physical/offscreen ownership and persistent identity | Stable sentry identities, authenticated release/adoption and original-witness reports preserve existing body/population ownership. The continuity fixture includes compressed native-file round-trip and stale-body rejection; full client rejoin acceptance remains separate. |
+| 6.9.12 | Presets, memory policies, native verification and finite work | Owner configuration and diagnostics, finite decision/scan/path/state budgets and exact-case full/absence evidence are present. Final native, client and performance evidence must still be recorded below. |
+
+## Runtime policy and settings
+
+Reviewed first-party guards, selected vanilla hostiles, ten exact SLR creature
+implementations and four exact Dungeon Expansion implementations use the shared
+contracts. Registry identity and implementation class are both checked for native
+mod adapters. Unreviewed bosses such as Sillad retain their original movement
+owner. A compatible summon is admitted by its actual temporary owner and lease,
+not by treating every owned creature as an independent permanent population.
+
+The native attack tracker records a defense outcome only from final damage/block
+values or a real fired segment crossing a previously occupied body after a
+successful navigation start and actual movement. Removing a charge does not
+prove a dodge. A later actual hit by a returning projectile can correct an
+earlier evasion; distinct stable receipts keep that correction bounded and
+prevent replayed callbacks from teaching the same outcome repeatedly.
+
+The world owner can use `/hunterintelligence status`, `enabled true|false`,
+`sophistication basic|advanced|realistic|extreme`,
+`memory encounter|short_term|long_term|lifetime`, and `budget <1..128>`.
+`inspect` is an owner diagnostic for a visible nearby supported creature; it is
+not a public interface exposing private enemy plans. Disabled intelligence
+preserves existing records and leaves native gameplay owners in control.
+
+| Setting | Default or bounded behavior |
+|---|---|
+| Sophistication | Advanced; Basic uses simpler reactions, Realistic permits additional supported feints, and Extreme permits additional learned coordination. None changes damage or grants a new native skill. |
+| Retention | Long-term: 168,000 world ticks. Encounter is 1,200 ticks; Short-term is 12,000; Lifetime retains selected bounded facts without time expiry. |
+| Remembered opponents / cues | 8 opponents and 8 cues per opponent by default; hard caps are 32 and 16. |
+| Outcome receipts | 128 per mind by default, with a hard cap of 256 and a replay watermark protecting evicted old receipts. |
+| Decision work | 16 decisions per server tick, nominally every 10 ticks per eligible creature; a fair queue defers excess work. |
+| Stored individual minds | Default active admission cap 2,048; active and dormant identities together have a hard cap of 8,192 and a separate 32,000,000-byte encoded-state budget. Existing identities survive a lowered admission limit. |
+| Dormant development | An expired, unloaded identity retains a compact record of at most 256 encoded bytes. Expiry does not erase lifetime development or free a living identity slot; confirmed death retires that identity. |
+| Native attack watches | At most 256 live sources and 16 observers per source. These transient watches do not own or repeat combat effects. |
+
+All retention values count world ticks. Closed singleplayer worlds do not
+accumulate simulated observations. These bounds describe implementation limits,
+not a measured promise of thousands of simultaneous physical combatants.
 
 ## Verification procedure
 
@@ -83,16 +121,25 @@ and retain finite deadlines.
 
 ### Required native fixture coverage
 
-`NativeMonsterIntelligenceGameTests` and `NativeSlrIntelligenceGameTests` are
-part of both normal and Hunter-Society-absent GameTest runs. The evidence
-collector reads their actual annotated methods from the candidate source and requires each method to pass
+The evidence collector reads the actual annotated methods from every required
+intelligence holder in the candidate source and requires each method to pass
 exactly once in each report. Missing, skipped, failed, duplicate or non-native
 cases fail the existing release coverage check. An older report cannot satisfy
 a newly added regression, even if it contains many unrelated passing cases.
 
-The current source contains thirteen common native fixtures and five pinned
-SLR/expansion adapter fixtures. These source counts are requirements, not a
-claim of passing native runs. They cover:
+| Native holder | Current required cases | Required profiles |
+|---|---:|---|
+| `NativeMonsterIntelligenceGameTests` | 15 | Full and without optional Society |
+| `NativeSlrIntelligenceGameTests` | 5 | Full and without optional Society |
+| `NativeOwnedSummonIntelligenceGameTests` | 2 | Full and without optional Society |
+| `NativeDungeonIntelligenceGameTests` | 3 | Full and without optional Society |
+| `NativeSocietyHunterIntelligenceGameTests` | 6 | Full; requires the native Hunter Society owner |
+| `NativeSocietyContinuityIntelligenceGameTests` | 2 | Full; requires the native stale-body admission owner |
+| `NativeBudgetIntelligenceGameTests` | 1 | Full and without optional Society |
+| `NativeDormantIntelligenceGameTests` | 3 | Full and without optional Society |
+
+These 37 full-profile and 29 absence-profile cases are source requirements, not
+a claim of passing native runs. The common native fixtures cover:
 
 - Real forward sight, an opaque wall, a rear blind spot and bounded hearing.
 - The same native visibility geometry for a survival player and an NPC Hunter.
@@ -109,27 +156,76 @@ claim of passing native runs. They cover:
   exposure replay prevention and population conservation.
 - A real learned SANS blaster cast that spends native mana; active observers
   learn the visible charge once while an observer behind real cover cannot
-  identify its caster.
+  identify its caster. Discarding that charge before firing must not teach an
+  evasion, hit, block or failed counter.
 - Actual accepted native damage, native hurt-immunity rejection and persistence
   of the resulting experience. A real ticking arrow from an invisible shooter
   must record personal danger without leaking that shooter's identity.
+- A real equipped native shield, its activation delay and final blocked damage,
+  with a durable blocked-defense observation distinct from passive armor.
 - Actual paid telekinetic control, native cooldown rejection and intelligence
   yielding to the existing movement owner without granting a cleanse.
+- A wounded native witch's real potion consumption and healing, an evoker's
+  server-owned spell windup, an ignited creeper's advancing fuse, and an actual
+  shield-triggered ravager attack, stun and recovery roar. Fresh cognition
+  decisions must yield while those native actions remain committed.
 - A live cave spider observing a paid blaster, waiting its reaction delay and
   physically crossing the beam lane through ordinary native navigation. The
   fixture asserts movement, not guaranteed avoidance of all damage.
 - Exact pinned SLR and expansion creature admission without stat changes,
   native attack animation ownership, expansion combat states and existing
   ability controllers, and a real health-triggered boss phase transition.
+- Native Hunter profile persistence and quarantine, actual LOS, verified
+  settlement followed by physical return, paid mentor transfer, exact registered
+  physical identity, and real harm changing existing native withdrawal intent.
+- Schema migration and dormant development surviving native NBT reload,
+  retention changes, old-event replay and a saturated lifetime identity cap.
+- Copied physical guard identities must be rejected without retiring the
+  legitimate live representative or transferring its private learning.
 
 The stationary sensing fixtures use disabled locomotion only to stabilize
 geometry. They are not evidence of normal-tick movement or successful attack
 avoidance. Controlled observation and NBT fixtures do not substitute for
 actual paid attack, native damage-event or world-rejoin evidence.
 
-The collector's focused Python regression suites currently pass **18 society
-evidence tests and 18 release tests**. These results verify the evidence gate;
-they do not establish that the new native gameplay fixtures have passed.
+Full Python unittest discovery currently passes **362 tests**, including
+**24 society evidence tests and 18 release tests**. These results verify the
+Python tooling and evidence gates; they do not establish that the new native
+gameplay fixtures have passed.
+
+A local focused native run has now passed **all 37 current intelligence
+scenarios** with zero failures. This includes the actual paid movement and
+resolved attack outcomes, native commitment sequence, physical identity
+regressions, dormant development and all 16 workload configurations. This
+diagnostic profile is a preflight; the complete native suite, separate run
+without optional Society and rendered client/rejoin evidence are still required
+for final acceptance of the candidate release.
+
+### Required native workload measurements
+
+The budget fixture measures **16 live native hostiles** with ordinary AI and
+unchanged movement statistics, plus a separate save owner containing **2,048
+stored fixture identities**. The stored identities do not become physical
+combatants. Its target is deliberately invulnerable so that the measured
+workload persists across all four sophistication presets and four retention
+policies. This fixture does not claim that thousands of simultaneous loaded
+combatants have been tested.
+
+Each of the 16 configuration pairs records approximately 40 actual server
+ticks, the four-decision ceiling, deferred work, service of all 16 bodies,
+first-service delay, server/cognition mean, 95th percentile and maximum tick
+time, encoded-state and native-NBT sizes, serialization time and process heap
+use. The native fixture asserts the work ceiling and fair service. Timing and
+heap values are measurements of the test environment, not invented universal
+performance limits.
+
+`HG_INTELLIGENCE_BENCH` schema 1 is required exactly once in each profile's own
+native log. The collector validates all 16 distinct pairs, positive measurements,
+the configured budget, service within the measured window and the 32,000,000-byte
+encoded-state limit. Full and optional-Society-absent measurements are exported
+as separate artifacts. Packaging re-reads the actual copied logs and compares
+their complete validated measurements with the recorded summary; XML test counts
+alone cannot substitute for this evidence.
 
 An initial local offline Gradle run passed all **450 existing and new unit
 tests** and compiled the then-current GameTest sources. Later native fixtures

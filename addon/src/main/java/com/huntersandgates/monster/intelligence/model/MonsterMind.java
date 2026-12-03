@@ -82,6 +82,19 @@ public final class MonsterMind {
     public int receiptCount(){return receipts.size();}
     public int knowledgeCount(){return opponents.values().stream().mapToInt(o->o.cues.size()).sum();}
 
+    /** Forget expired encounter detail while retaining the same individual, development and replay barrier.
+     * The native owner calls this only after the complete encounter has exceeded its retention policy. */
+    public MonsterMind dormantCopy(long now){
+        if(now<clock)throw new IllegalArgumentException("Intelligence clock cannot rewind");
+        var copy=new MonsterMind(id,traits);copy.clock=now;copy.lastActivityTick=lastActivityTick;
+        copy.replayFloor=Math.max(replayFloor,clock);copy.learnedExposures=learnedExposures;copy.morale=morale;
+        return copy;
+    }
+    public boolean isDormantSnapshot(){
+        return opponents.isEmpty()&&receipts.isEmpty()&&shareable.isEmpty()&&anonymousSound==null
+                &&replayFloor>=lastActivityTick;
+    }
+
     /**
      * Refresh ordinary directly sensed position without inventing a new attack
      * exposure. Reports must enter observe() with their authentic event receipt.

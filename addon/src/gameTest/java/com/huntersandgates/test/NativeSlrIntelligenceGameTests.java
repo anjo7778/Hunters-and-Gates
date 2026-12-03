@@ -55,7 +55,12 @@ public final class NativeSlrIntelligenceGameTests {
                     "An idle creature gains no health, damage or speed and keeps its native attack boundary");
             mob.discard();
         }
-        var sovereign = nativeMob(helper, "sololeveling:sillad_boss", new BlockPos(3, 2, 3));
+        // Sillad's encounter owner also controls world admission; querying an unsupported
+        // implementation must not require bypassing that native spawn restriction.
+        var sovereign = (Mob) BuiltInRegistries.ENTITY_TYPE
+                .get(ResourceLocation.parse("sololeveling:sillad_boss")).create(helper.getLevel());
+        helper.assertTrue(sovereign != null, "The real Sillad implementation is registered");
+        cleanup(helper, sovereign::discard);
         helper.assertTrue(NativeMonsterProfiles.profile(sovereign).isEmpty()
                         && !MonsterIntelligenceRuntime.supported(sovereign),
                 "Sillad's complete native combat/navigation manager is not replaced by a generic movement goal");
@@ -172,7 +177,10 @@ public final class NativeSlrIntelligenceGameTests {
         double maxHealth = boss.getMaxHealth();
         double attackDamage = boss.getAttributeValue(Attributes.ATTACK_DAMAGE);
         double nativeSpeed = boss.getAttributeValue(Attributes.MOVEMENT_SPEED);
-        helper.assertTrue(boss.hurt(boss.damageSources().generic(), 1),
+        var attacker = nativeMob(helper, "minecraft:husk", new BlockPos(3, 2, 7));
+        // Pinned dungeon creatures intentionally ignore source-less environmental damage.
+        // A real entity-sourced hit uses their normal damage contract and records the wound.
+        helper.assertTrue(boss.hurt(boss.damageSources().mobAttack(attacker), 1),
                 "A native accepted wound starts the boss's own health/phase progression");
         boss.setHealth(boss.getMaxHealth() * .3f);
         // No native phase field, ability state or phase trigger is written here.

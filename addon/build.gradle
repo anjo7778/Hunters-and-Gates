@@ -55,7 +55,9 @@ if (slr == null || epicFight == null || hunterSociety == null || lostCities == n
 
 sourceSets {
     gameTest {
-        if (intelligenceOnly) java.include '**/*IntelligenceGameTests.java', '**/HuntersGatesTestMod.java', '**/TestHunters.java'
+        if (intelligenceOnly) java.exclude { details ->
+            details.name.endsWith('GameTests.java') && !details.name.endsWith('IntelligenceGameTests.java')
+        }
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) java.exclude '**/NativeSociety*GameTests.java'
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'

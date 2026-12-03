@@ -21,16 +21,8 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 /** Small initial native workshop recipes; the real registry, not a second crafting table, determines output. */
 public final class IndustrialMaterialWork {
     private IndustrialMaterialWork(){}
-    public static long budget(long wallet){
-        if(wallet<=100)return 0;
-        return Math.min(500,Math.min(wallet/10,wallet-100));
-    }
-    public static int batches(int count,int inputSize,int outputCount,int outputLimit){
-        if(count<=0||count>64||inputSize<=0||inputSize>9||count%inputSize!=0
-                ||outputCount<=0||outputLimit<=0||outputLimit>64)return 0;
-        int batches=count/inputSize;
-        return (long)batches*outputCount<=outputLimit?batches:0;
-    }
+    public static long budget(long wallet){return IndustrialMaterialPolicy.budget(wallet);}
+    public static int batches(int count,int inputSize,int outputCount,int outputLimit){return IndustrialMaterialPolicy.batches(count,inputSize,outputCount,outputLimit);}
 
     /** Consumes the entire homogeneous input lot or nothing. No custom components are discarded,
      * no remainder item is ignored, and no output is created when a datapack replaces the recipe. */
@@ -38,7 +30,7 @@ public final class IndustrialMaterialWork {
         if(server==null||!server.isSameThread()||raw==null||raw.isEmpty()
                 ||!ItemStack.matches(raw,new ItemStack(raw.getItem(),raw.getCount())))return ItemStack.EMPTY;
         String recipeId;Item expected;int side;int expectedCount=1;
-        if(raw.is(Items.STRING)){recipeId="white_wool";expected=Items.WHITE_WOOL;side=2;}
+        if(raw.is(Items.STRING)){recipeId="white_wool_from_string";expected=Items.WHITE_WOOL;side=2;}
         else if(raw.is(Items.SLIME_BALL)){recipeId="slime_block";expected=Items.SLIME_BLOCK;side=3;}
         else if(raw.is(Items.BONE)){recipeId="bone_meal";expected=Items.BONE_MEAL;side=1;expectedCount=3;}
         else if(raw.is(Items.RABBIT_HIDE)){recipeId="leather";expected=Items.LEATHER;side=2;}

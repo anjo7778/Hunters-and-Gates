@@ -309,7 +309,11 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         extra = p.read_json(source / 'addon/dependencies.lock.json')
         p.write_json(self.root / 'addon/dependencies.lock.json', extra)
         valid = deepcopy(self.lock)
-        self.assertEqual(len(dependencies.dependencies(self.root, valid)), 7)
+        expected = {m['projectID'] for m in valid['mods'] + valid['external_runtime'] + extra['mods']}
+        combined = dependencies.dependencies(self.root, valid)
+        self.assertEqual({m['projectID'] for m in combined}, expected)
+        self.assertEqual(len(combined), len(expected))
+        self.assertTrue({482378, 1259252}.issubset(expected), 'Both reviewed Phase 2 traversal pins must be retained')
         changed = deepcopy(valid)
         changed['external_runtime'][0]['runtimeGroup'] = None
         with self.assertRaisesRegex(p.PackError, 'locks disagree'):

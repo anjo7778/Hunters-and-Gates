@@ -515,6 +515,22 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void materialEscrowRecoveryReceiptsSurviveNativeNbtPruning(GameTestHelper helper){
+        com.huntersandgates.society.commerce.MaterialEscrowChecks.claimedMaterialRetainsSourceAfterWarehousePruneAndSave(helper);
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void materialEscrowRecoveryCapacityNeverEvictsOriginalSources(GameTestHelper helper){
+        com.huntersandgates.society.commerce.MaterialEscrowChecks.recoveryHistoryNeverEvictsReceiptsAtCapacity(helper);
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void materialEscrowNativeNbtRequiresExactSourceBoundOwnership(GameTestHelper helper){
+        com.huntersandgates.society.commerce.MaterialEscrowChecks.onlySourceBoundMaterialLotsMayHaveGuildOwnership(helper);
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

@@ -10,10 +10,19 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.neoforged.neoforge.client.event.RenderNameTagEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.TriState;
 import net.solocraft.entity.HunterEntity;
 
 /** Read-only, explicit dossier and observed incident views, not a mutation endpoint. */
 public final class SocietyDetailScreen extends Screen {
+    private static HunterEntity drawingPortrait;
+    static {
+        NeoForge.EVENT_BUS.addListener((RenderNameTagEvent event)->{
+            if(event.getEntity()==drawingPortrait)event.setCanRender(TriState.FALSE);
+        });
+    }
     private final SocietyScreen parent;
     private final Row record;
     private boolean map;
@@ -127,8 +136,13 @@ public final class SocietyDetailScreen extends Screen {
             CivicTheme.wrap(g,font,"Portrait unavailable",px+5,py+26,pw-10,3,CivicTheme.MUTED);
             return;
         }
-        InventoryScreen.renderEntityInInventoryFollowsMouse(g,px+1,py+1,px+pw-1,py+DossierLayout.PORTRAIT_HEIGHT-1,
-                Math.min(31,(pw-8)/2),0f,mouseX,mouseY,actor);
+        // The dossier heading already identifies this Hunter. Hide only this
+        // draw's floating world label without changing the native entity state.
+        var previousPortrait=drawingPortrait;drawingPortrait=actor;
+        try{
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g,px+1,py+1,px+pw-1,py+DossierLayout.PORTRAIT_HEIGHT-1,
+                    Math.min(31,(pw-8)/2),0f,mouseX,mouseY,actor);
+        }finally{drawingPortrait=previousPortrait;}
         portraitDrawn=true;portraitEntity=actor.getUUID().toString();
         portraitSkin=com.nexshey.huntersociety.presence.HunterAppearanceResolver.syncedSkinKey(actor);
     }

@@ -4,10 +4,13 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativeGrowthCodec;
 import com.huntersandgates.society.NativeGrowthState;
+import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
 import com.huntersandgates.society.NativeSocietyPresentationBridge;
 import com.huntersandgates.society.NativePowerCodec;
 import com.huntersandgates.society.NpcGrowthProfile;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.civic.CivicState;
 import com.nexshey.huntersociety.client.HunterSocietyHubScreen;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -57,6 +60,10 @@ public final class NativePresentationClientProbe {
         require(player.server.isSameThread() && actors.isEmpty() && NativeSocietyClientProbe.ready(player),
                 "Presentation fixture requires initialized native Society on the server thread");
         var data = HunterSocietySavedData.get(player.server.overworld());
+        var countries = CountryServer.data(player.server);
+        var services = SocietyServices.state(player.server);
+        require(countries.healthy() && services != null,
+                "Public presentation fixtures require healthy native regional and Association records");
         var guilds = GuildSavedData.get(player.server.overworld());
         var guild = guilds.createGuild("HG public rank fixture", player.getUUID(), player.getGameProfile().getName());
         require(guild != null, "Native guild creation could not authorize the disposable roster viewer");
@@ -93,6 +100,20 @@ public final class NativePresentationClientProbe {
             profile.presenceEntityId = hunter.getUUID();
             HunterPresenceManager.syncIdentity(profile, hunter, player.serverLevel().getGameTime());
             require(player.serverLevel().addFreshEntity(hunter), "Native presentation presence did not join");
+            // These actors are created after the current civic cycle has taken
+            // its population snapshot. Publish the explicit fixture's license
+            // in its actual region instead of waiting for a later society day.
+            // The production dossier still requires the normal disclosure gate.
+            long cycle = Math.max(0, data.getSimulationCycle());
+            NativeSocietyCountryBridge.reconcile(player.server, countries.state(), profile, cycle);
+            var citizen = countries.state().citizen(profile.hunterId);
+            require(citizen != null && citizen.active(), "Actual native presence must have a regional identity");
+            services.civic().observe(profile.hunterId, false, profile.name, citizen.residence(),
+                    registered.name(), CivicState.LicenseStatus.ACTIVE, cycle);
+            var disclosed = services.civic().publicProfile(profile.hunterId).orElseThrow();
+            require(disclosed.id().equals(profile.hunterId) && disclosed.country() == citizen.residence()
+                            && disclosed.rank().equals(registered.name()),
+                    "Portrait fixture must publish the exact actual native identity and registered rank");
             // Native join may temporarily overwrite CustomName; its real baseTick
             // restores the public persistent label and skin before clientReady.
             String skin = HunterAppearanceResolver.skinKey(profile);
@@ -100,13 +121,13 @@ public final class NativePresentationClientProbe {
             created.add(new Actor(profile.hunterId, hunter.getUUID(), profile.name, registered.name(), skin, growth, profile));
         }
         actors = List.copyOf(created);
-        data.setDirty(); guilds.markDirty();
+        data.setDirty(); guilds.markDirty(); countries.setDirty();
         var values = new LinkedHashMap<String, Object>();
         values.put("registered_ranks", ranks.stream().map(Enum::name).toList());
         values.put("profile_ids", actors.stream().map(actor -> actor.profile().toString()).toList());
         values.put("entity_ids", actors.stream().map(actor -> actor.entity().toString()).toList());
         values.put("native_functional_ranks", List.of("S", "S", "S", "S"));
-        values.put("fixture", "four explicitly prepared registered ranks; hidden current rank remains separate");
+        values.put("fixture", "four explicitly prepared native identities with disclosed Association licenses in their actual regions; registered ranks and hidden current ranks remain separate");
         evidence = Map.copyOf(values);
     }
 
@@ -117,6 +138,7 @@ public final class NativePresentationClientProbe {
         var actor=actors.getLast();
         require(actor.profile().toString().equals(profile)&&actor.entity().toString().equals(entity)&&actor.skin().equals(skin),
                 "Dossier portrait must draw the same actual native profile, tracked entity and synchronized appearance");
+        require(clientReady(),"Portrait drawing must preserve the actual native labels, skins and functional ranks");
         update(Map.of("dossier_native_portrait",true,"dossier_profile_uuid",profile,"dossier_entity_uuid",entity,"dossier_skin_key",skin));
     }
     public static List<String> registeredRanks() { return actors.stream().map(Actor::rank).toList(); }

@@ -1343,3 +1343,25 @@ and verifier validation; current native/runtime and rendered acceptance are
 tracked by the exact completion candidate's required workflows in PR #160.
 Publication and Test Studio pack activation continue to follow RELEASING.md;
 no prior published asset may be replaced or unverified candidate activated.
+
+### Rendered portrait checkpoint
+
+The first completion run at `2f1e6b7` (hosted merge `65a54d2`) passed the
+423 unit, 451 native and 290 optional-absence tests, all four city jobs,
+published-pack compatibility and Windows delivery. Its actual client stopped
+at the new portrait assertion, before the positive academy and guild journeys.
+The retained failure frame showed the exact native Hunter but no published
+Association registration. Newly created fixture profiles were absent from the
+current civic cycle's fixed population snapshot.
+
+The fixture now reconciles each actual native actor's regional identity and
+explicitly publishes its test Association license before opening the received
+dossier. The normal production disclosure and tracking requirements are
+unchanged. A local focused diagnostic rendered the correct profile, entity and
+packaged skin after that correction; it is not full rendered acceptance.
+Inspection also found the floating world label overlapping the portrait. The
+dossier now suppresses that label only during its native inventory render,
+restoring the render context in `finally` without changing entity identity.
+The client additionally verifies that native labels, skins and functional ranks
+remain intact. The corrected candidate still requires the complete hosted
+rendered journey and all exact-source release gates.

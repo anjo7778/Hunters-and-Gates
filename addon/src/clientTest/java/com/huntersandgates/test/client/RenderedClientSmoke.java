@@ -1141,6 +1141,9 @@ public final class RenderedClientSmoke {
                 waitTicks("render exact public dossier control",3);
                 action("open public Hunter dossier",()->{
                     var row=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativePresentationClientProbe.dossierProfileId())).findFirst().orElseThrow();
+                    check(row.card() instanceof SocietyView.Dossier dossier && dossier.registered()
+                                    && dossier.presenceEntityId()!=null,
+                            "The exact public portrait fixture must have a disclosed Association license and tracked native presence");
                     clickSocietyRowAction(row.id(),"Open dossier");
                 });
                 waitFor("actual tracked native portrait renders in public dossier",()->mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail

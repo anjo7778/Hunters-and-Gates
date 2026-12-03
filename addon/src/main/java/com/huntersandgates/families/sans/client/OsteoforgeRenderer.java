@@ -22,7 +22,10 @@ public final class OsteoforgeRenderer extends EntityRenderer<OsteoforgeManifesta
     @Override public ResourceLocation getTextureLocation(OsteoforgeManifestation e){return TextureAtlas.LOCATION_BLOCKS;}
     @Override public void render(OsteoforgeManifestation e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         var frame=e.visualFrame();String phase=frame.getString("phase");
-        boolean morph=phase.equals("morph");if(!morph&&!phase.equals("summon"))return;
+        // Once the native item is held, its actual hand renderer owns the morph.
+        // Never draw a second approximate hand-space weapon in this world pass.
+        if(!phase.equals("summon"))return;
+        boolean morph=false;
         int from=frame.getInt("from"),to=frame.getInt("to"),duration=frame.getInt("duration");
         if(from<0||from>2||to<0||to>2||duration!=(morph?OsteoforgeSkillRules.MORPH:OsteoforgeSkillRules.SUMMON))return;
         if(!(e.level().getEntity(frame.getInt("owner")) instanceof LivingEntity actor)||actor.isInvisible())return;
@@ -66,12 +69,35 @@ public final class OsteoforgeRenderer extends EntityRenderer<OsteoforgeManifesta
                     palette.rgb(SansAppearance.Channel.BONE_GLOW),1);
         }finally{pose.popPose();}
     }
+    static void drawHeldMorph(PoseStack pose,MultiBufferSource buffers,int from,int to,SansAppearance palette,double time){
+        var state=OsteoforgeSkillRules.pose(time,true);
+        pose.pushPose();
+        try{
+            pose.scale((float)state.scale(),(float)state.scale(),(float)state.scale());
+            int bone=palette.rgb(SansAppearance.Channel.BONE),glow=palette.rgb(SansAppearance.Channel.BONE_GLOW);
+            var v=buffers.getBuffer(RenderType.debugQuads());
+            shaft(v,pose,bone);
+            drawTip(pose,buffers,from,bone,glow,1-state.morph());
+            drawTip(pose,buffers,to,bone,glow,state.morph());
+        }finally{pose.popPose();}
+    }
     private static void draw(PoseStack pose,MultiBufferSource buffers,int form,int bone,int glow,double factor){
         if(factor<.025)return;
         pose.pushPose();pose.scale((float)factor,(float)factor,(float)factor);
-        var v=buffers.getBuffer(RenderType.debugQuads());
+        shaft(buffers.getBuffer(RenderType.debugQuads()),pose,bone);
+        drawTip(pose,buffers,form,bone,glow,1);
+        pose.popPose();
+    }
+    private static void shaft(VertexConsumer v,PoseStack pose,int bone){
         segment(v,pose,new Vec3(0,-.8,0),new Vec3(0,.65,0),.065,bone);
         segment(v,pose,new Vec3(0,-.80,0),new Vec3(0,-.66,0),.105,bone);
+    }
+    private static void drawTip(PoseStack pose,MultiBufferSource buffers,int form,int bone,int glow,double factor){
+        if(factor<.025)return;
+        pose.pushPose();
+        // Shrink toward the shared shaft junction instead of duplicating the shaft.
+        pose.translate(0,.55,0);pose.scale((float)factor,(float)factor,(float)factor);pose.translate(0,-.55,0);
+        var v=buffers.getBuffer(RenderType.debugQuads());
         if(form==0){
             segment(v,pose,new Vec3(0,.54,0),new Vec3(0,.96,0),.11,bone);
             segment(v,pose,new Vec3(0,.94,0),new Vec3(0,1.24,0),.045,glow);

@@ -54,7 +54,7 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
     /** Read-only synchronized appearance. Never authorizes gameplay or equipment. */
     public CompoundTag heldVisualFrame(){return entityData.get(HELD_VISUAL).copy();}
     public boolean presentsHeld(Request request){
-        if(request==null||!renderAdmitted()||!getUUID().equals(request.source()))return false;
+        if(request==null||request.form()==null||request.owner()==null||!renderAdmitted()||!getUUID().equals(request.source()))return false;
         var frame=entityData.get(HELD_VISUAL);
         return frame.hasUUID("owner")&&frame.getUUID("owner").equals(request.owner())
                 &&frame.getLong("generation")>0&&frame.getLong("generation")==request.generation()
@@ -202,6 +202,7 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
     private void present(String phase,int from,int to,long start,int duration){
         var frame=new CompoundTag();frame.putString("phase",phase);frame.putInt("from",from);frame.putInt("to",to);
         frame.putLong("start",start);frame.putInt("duration",duration);frame.putInt("owner",owner.getId());
+        frame.putUUID("owner_uuid",owner.getUUID());frame.putLong("generation",ledger==null?0:ledger.generation());
         frame.putDouble("x",floor.x);frame.putDouble("y",floor.y);frame.putDouble("z",floor.z);
         frame.putBoolean("left",owner.getMainArm()==HumanoidArm.LEFT);
         frame.putString("palette",AppearanceProfiles.snapshotForCast(owner).encode());entityData.set(VISUAL,frame);

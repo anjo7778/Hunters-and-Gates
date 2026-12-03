@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "base": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+  "source_tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "paths": [
+    {
+      "path": "tools/migrate_wukong_staff_runtime.mjs",
+      "base_blob": "9af86ed9e835372c9e37f5053dfa372cc478e902",
+      "target_blob": "846f926548f207ca3852d962bad8c47d836db014",
+      "bytes": 16424,
+      "sha256": "0a737deec3c4eee13ceeb8f99e8fadcdd9b5ac352b4a02f6f2a46354cd388804"
+    },
+    {
+      "path": "tools/wukong_provider.py",
+      "base_blob": "86623b54e1afc9f991b0aafeb5e157029f966bb1",
+      "target_blob": "460db018acdf82d3e196d72561cd38ca0da7f8e6",
+      "bytes": 21848,
+      "sha256": "b4753ec6e5fb6f6cd56c5f63e52bfb9f8bced6a41c404d0b8257c45a03a85bac"
+    },
+    {
+      "path": "tests/test_wukong_migration_paths.py",
+      "base_blob": null,
+      "target_blob": "1d71fc1b7b5d2d9f40c70a7188d3ddbd56258d7f",
+      "bytes": 6000,
+      "sha256": "6665782402d39d61ab9a1d3d58ee49f9d1ae48979ad92d27138c0e97d98938f7"
+    },
+    {
+      "path": "tests/fixtures/wukong_staff_source_inventory.json",
+      "base_blob": null,
+      "target_blob": "a89eb07b0e82c9f676013160b24ac9b4c52fa0e6",
+      "bytes": 13968,
+      "sha256": "8b410bbcf145d50412dc7bf0a30c67d9daa421f9911d0983d7ba209b8b50a289"
+    }
+  ],
+  "patch_sha256": "b267b8bc8f4736909eba0cb566352fe55787fe2033f562f449ae4b1dadf10843",
+  "patch_bytes": 24034,
+  "assertions": {
+    "original_exclusion_patterns_byte_identical": true,
+    "all_original_java_runtime_migration_bodies_byte_identical": true,
+    "provider_validator_only_exact_migration_rebuild_hash_changed": true,
+    "upstream_source_resource_license_runtime_class_and_source_closure_pins_unchanged": true,
+    "git_diff_check": true
+  },
+  "focused_validation": {
+    "command": "python -m unittest discover -s tests -p 'test_*wukong*.py' -v",
+    "passed": 36,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "negative_control": "negative-control.json"
+  },
+  "scope": "First-party tool path normalization and strict tests only. Native source changes, timeouts, workflows and repository refs untouched. Corrected real Windows qualification pending."
+}

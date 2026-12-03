@@ -1,0 +1,17 @@
+{
+  "kind": "actual_matcher_no_normalization_negative_control",
+  "source": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+  "mutation": "Only canonicalStaffSourcePath returns its original native input; the actual production exclusion regexes and matcher remain unchanged.",
+  "candidate_migration_sha256": "0a737deec3c4eee13ceeb8f99e8fadcdd9b5ac352b4a02f6f2a46354cd388804",
+  "posix": {
+    "retained": 61,
+    "excluded": 36
+  },
+  "windows": {
+    "retained": 97,
+    "excluded": 0,
+    "changed_receipts_have_native_backslashes": true
+  },
+  "result": "Reproduces original Windows 97-source closure and rejects equivalence with accepted 61/36 inventory.",
+  "limit": "Pure Node win32/posix path semantics; actual corrected Windows compilation/native runs still required."
+}

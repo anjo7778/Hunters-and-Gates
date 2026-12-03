@@ -112,6 +112,13 @@ public final class NativeSocietyEncounterGameTests {
                                 &&com.huntersandgates.society.raid.NativeTacticalReadiness.prepareThreat(f.guild,f.society,9)==1
                                 &&!com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(List.of(member),9),
                         "Actual transformed native preparation is deferred for a critically weak roster");
+                // This fighter's nominal rank-one baseline is high rather
+                // than critical, but an unscouted ranged-pressure hypothesis
+                // exposes a critical coverage deficit. Do not add a party.
+                member.power=700;member.combatFatigue=0;
+                helper.assertTrue((Double)method.invoke(null,f.guild,f.guildProfile,f.society)==0
+                                &&!com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(List.of(member),1),
+                        "Native pre-commit tactics defer a squad with a critical unscouted matchup");
                 member.power=250000;
                 helper.assertTrue(com.huntersandgates.society.raid.NativeTacticalReadiness.prepareThreat(f.guild,f.society,9)==9
                                 &&com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(List.of(member),9),

@@ -21,8 +21,13 @@ class TacticalDecisionRulesTest {
                 assertTrue(actual>=1&&actual<=rank);
                 assertTrue(actual==1||bestRisk(squads,threshold(actual)).ordinal()<=Risk.GUARDED.ordinal());
                 for(int higher=actual+1;higher<=rank;higher++)assertTrue(bestRisk(squads,threshold(higher)).ordinal()>Risk.GUARDED.ordinal());
-                var result=assess(squad,threshold(rank),Context.UNKNOWN);
-                assertEquals(result.ready()==1&&result.risk().ordinal()<Risk.CRITICAL.ordinal(),approveSelected(squad,threshold(rank)));
+                var baseline=assess(squad,threshold(rank),Context.UNKNOWN);
+                var worst=baseline.risk();
+                for(var context:Context.values()){
+                    var risk=assess(squad,threshold(rank),context).risk();
+                    if(risk.ordinal()>worst.ordinal())worst=risk;
+                }
+                assertEquals(baseline.ready()==1&&worst.ordinal()<Risk.CRITICAL.ordinal(),approveSelected(squad,threshold(rank)));
             }
         }
         var a=List.of(new Member(first,Role.FIGHTER,800,0,true));var b=List.of(new Member(second,Role.FIGHTER,800,0,true));
@@ -30,6 +35,36 @@ class TacticalDecisionRulesTest {
         assertTrue(approveSelected(List.of(new Member(first,Role.FIGHTER,100000,0,true)),90000));
         assertFalse(approveSelected(List.of(new Member(first,Role.FIGHTER,100000,0,true),
                 new Member(second,Role.HEALER,1000,100,false)),1100));
+    }
+    @Test void hypotheticalMatchupsCannotCertifyAnUnscoutedGateOrWeakenRisk(){
+        var id=new UUID(1,1);
+        var fragile=List.of(new Member(id,Role.FIGHTER,700,0,true));
+        var report=RaidContingency.assessUnscouted(fragile,1100);
+        assertEquals(Risk.HIGH,report.baseline().risk());
+        assertEquals(Risk.CRITICAL,report.worst());
+        assertTrue(report.baseline().unscouted());
+        assertEquals(4,report.scenarios().size());
+        assertFalse(approveSelected(fragile,1100));
+        assertFalse(approveSelected(List.of(),1100));
+        var random=new java.util.Random(31655);
+        for(int i=0;i<3000;i++){
+            long required=threshold(random.nextInt(1,10));
+            var roster=new java.util.ArrayList<Member>();
+            for(int j=0,n=random.nextInt(1,51);j<n;j++)
+                roster.add(new Member(new UUID(i,j),Role.values()[random.nextInt(Role.values().length)],
+                        random.nextLong(0,required*2+1),random.nextInt(101),random.nextBoolean()));
+            var actual=RaidContingency.assessUnscouted(roster,required);
+            var expected=java.util.Arrays.stream(Context.values()).map(c->assess(roster,required,c).risk())
+                    .max(java.util.Comparator.comparingInt(Enum::ordinal)).orElseThrow();
+            assertEquals(expected,actual.worst());
+            assertTrue(actual.worst().ordinal()>=actual.baseline().risk().ordinal());
+            assertEquals(actual.allReady()&&expected.ordinal()<Risk.CRITICAL.ordinal(),approveSelected(roster,required));
+            java.util.Collections.shuffle(roster,random);
+            assertEquals(actual,RaidContingency.assessUnscouted(roster,required));
+            var tired=roster.stream().map(m->new Member(m.id(),m.role(),m.nativePower(),
+                    Math.min(100,m.fatigue()+1),m.ready())).toList();
+            assertTrue(RaidContingency.assessUnscouted(tired,required).worst().ordinal()>=expected.ordinal());
+        }
     }
     @Test void actualActionPreferencesPreserveResourceBudget(){
         for(int health=0;health<=100;health+=5)for(int target=0;target<=100;target+=5)

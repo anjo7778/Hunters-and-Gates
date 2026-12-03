@@ -15,7 +15,8 @@ public final class TacticalRaidReadiness {
         if (squads.isEmpty() || squads.size() > 50) throw new IllegalArgumentException("Invalid native squad snapshot");
         Risk best = Risk.UNAVAILABLE;
         for (var squad : squads) {
-            var risk = assess(squad, threatPower, Context.UNKNOWN).risk();
+            var report = RaidContingency.assessUnscouted(squad, threatPower);
+            var risk = report.worst();
             if (risk.ordinal() < best.ordinal()) best = risk;
         }
         return best;
@@ -43,7 +44,7 @@ public final class TacticalRaidReadiness {
 
     /** Never edit the native selected party or its counters; decline the entire uncommitted unsafe party. */
     public static boolean approveSelected(List<Member> selected, long threatPower) {
-        var result = assess(selected, threatPower, Context.UNKNOWN);
-        return result.ready() == result.rosterSize() && result.risk().ordinal() < Risk.CRITICAL.ordinal();
+        var result = RaidContingency.assessUnscouted(selected, threatPower);
+        return result.allReady() && result.worst().ordinal() < Risk.CRITICAL.ordinal();
     }
 }

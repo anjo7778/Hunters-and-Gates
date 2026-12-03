@@ -1935,6 +1935,39 @@ justify it.
   inventory must still execute in CI before any new dungeon-content adapter
   is designed. This is not a claim that offscreen enemies were identified.
 
+## Fifty-fifth slice: uncertainty-aware autonomous raid preparation
+
+- Until actual gate-to-dungeon content and legitimate scouting evidence are
+  verified, assess each real squad against the existing baseline plus four
+  explicit hypothetical close-pressure, ranged-pressure, swarm and armored
+  scenarios. Use the worst risk across those assumptions. They are not
+  actual enemy discoveries or a guaranteed worst case of all dungeons.
+- The existing opt-in pre-commit guild preparation now selects the best
+  squad's conservative scenario risk; the native independent party may
+  decline a critically vulnerable party. Never combine separate squads,
+  increase a native proposed threat, alter an active deployment, override
+  permission or add a native reward. The existing native floor/fallback
+  at threat 1 remains. Emergency-response selection is unchanged.
+- Executed actual Java 21 smoke on the exact source: 10,000 randomized
+  squads, 252,742 member inputs, 321,215 scenario observations against an
+  independent integer-axis oracle, 10,000 proposed-threat selections,
+  6,004 stricter risk observations and 3,203 formerly acceptable parties
+  deferred across the synthetic/random and exhaustive solo cases.
+  Verified deterministic enumeration, fatigue monotonicity, duplicate
+  rejection, empty-roster denial and viable strong solo. The synthetic
+  counts are not measured native raid frequency or balance.
+  Tested RaidContingency blob `a1ed71ad67d8a7a6e2e044971f33dd8c014e505b`,
+  TacticalRaidReadiness blob `ecba7f32431204efad728cba79a2f9af0086bc78`,
+  and unchanged TacticalRaidAssessment blob
+  `6197a4345a7d52b8311aa49ed58993043d4e5cf2`.
+  Added JUnit and extended the real native preparation regression, which
+  still requires execution in Minecraft.
+- Checkpoint 54 raid-content audit and earlier 50–53 native runs were
+  queued at initial inspection. Actual enemy intelligence, scouting,
+  outcome resolution and extraction remain open. The five-context
+  calculation is bounded but native long-run workload and balance are
+  unverified. No main merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

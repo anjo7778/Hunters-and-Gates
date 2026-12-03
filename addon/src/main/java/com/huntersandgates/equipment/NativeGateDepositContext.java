@@ -111,5 +111,15 @@ public final class NativeGateDepositContext {
         }
         return List.copyOf(observed);
     }
+    /** Stricter, bounded candidate view for future workforce admission.
+     * Historical receipts and replaced ore cannot qualify. This is not an
+     * extraction authorization or a crash-atomic inventory transfer. */
+    public static List<GateDepositPlan.Placement> originalOreCandidates(ServerLevel level,UUID id){
+        if(level==null||id==null||!level.getServer().isSameThread())return List.of();
+        var observed=observedOreCells(level,id);
+        if(observed.isEmpty())return List.of();
+        var ledger=GateDepositLedger.get(level.getServer());
+        return observed.stream().filter(p->ledger.originalCandidate(id,p.cell())).toList();
+    }
     private NativeGateDepositContext(){}
 }

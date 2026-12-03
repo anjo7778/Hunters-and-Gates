@@ -30,9 +30,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/wukong-state-test"
-          javac -d "$RUNNER_TEMP/wukong-state-test" addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongState.java addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongProjection.java wukong-port-compile/tests/OsteoforgeWukongStateTest.java wukong-port-compile/tests/OsteoforgeWukongProjectionTest.java
+          javac -d "$RUNNER_TEMP/wukong-state-test" addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongState.java addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongProjection.java wukong-port-compile/tests/OsteoforgeWukongStateTest.java wukong-port-compile/tests/OsteoforgeWukongProjectionTest.java addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongRestoreTransaction.java wukong-port-compile/tests/OsteoforgeWukongRestoreTransactionTest.java
           java -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongStateTest
           java -Xmx256m -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongProjectionTest
+          java -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongRestoreTransactionTest
       - name: Prepare exact upstream source (not published)
         shell: bash
         run: |

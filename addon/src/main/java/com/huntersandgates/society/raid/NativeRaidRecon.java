@@ -91,6 +91,7 @@ public final class NativeRaidRecon {
             viewer.getPersistentData().remove(KEY);
             viewer.getPersistentData().remove(NativeRaidInstance.KEY);
             NativeRaidTraversal.finished(viewer);
+            NativeRaidHelperHandoff.finished(viewer);
         }
     }
 

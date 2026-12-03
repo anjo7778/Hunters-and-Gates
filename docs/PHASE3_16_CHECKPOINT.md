@@ -2488,6 +2488,49 @@ justify it.
   is introduced. Full native compilation/gameplay remains blocked on
   the validation queue. No main merge, publication or Test Studio activation.
 
+## Sixty-seventh slice: living native helper handoff at actual transition/cleanup
+
+- Latest check found the seven earlier validation jobs still queued.
+  No additional full-pack job launched. Pinned native SLHS bytecode
+  confirms updateTransitionTracking calls cleanupRaidHelpers and removes
+  the native physical roster, while spawnRaidHelpers later creates the
+  replacement bodies from the same assigned native roster. Native
+  cleanupRaidHelpers directly discards the physical entities, rather
+  than using the HunterPresenceManager save/discard hook. Its native
+  HunterCombatAIManager.captureRuntime copies only actual body fatigue.
+- Intercept those exact existing calls. Before transition, final or
+  interrupted cleanup and transient reset, require the confirmed native
+  session, matching assigned profile/body IDs, loaded living native
+  helper and party owner, exact registered raiding profile, no conflicting
+  loaded presence or player identity. Capture typed initialized native
+  fatigue using native captureRuntime and reuse the existing power and
+  owned-equipment persistence hooks. Do not write a dungeon location to
+  the native profile or invent medical status. After a normally returned
+  transition cleanup, remember living health only for an actually
+  removed source body. A later real native spawn of the same profile
+  may consume the exact pending record once. Never increase HP, and
+  cap both absolute HP and fraction of the new maximum. Dead, unknown,
+  unregistered or unremoved bodies cannot authorize restoration.
+- Persist at most 50 living observations in a strict canonical binary
+  record bound to native owner/gate/start/entry identity. Never overwrite
+  unconsumed or unreadable observations; require the old source UUID to
+  be absent from all loaded levels. Native session cleanup/abandon and
+  fresh confirmed admission remove obsolete records; interrupted session
+  cleanup now also releases recon and traversal extensions. This is
+  physical body continuity, not an extra medical/death, loot or outcome
+  owner. No new spawn, teleport, pathfinder or exit request.
+- Actual local Java 21 execution: 205,019 checks across 1,000 sessions,
+  24,752 living health samples and exact one-time consumptions, 3,000
+  malformed checkpoint refusals. Tested exact RaidHelperHealthHandoff
+  blob `b421c6a39fe730299388d7372fab4bfac9565518`. Added JUnit and a
+  controlled actual native admission/transition/respawn GameTest for
+  retained health, fatigue and no repeated restoration or outcome.
+  Native adapter compilation and transformed gameplay remain unverified.
+- Native exit availability and autonomous interior rescue are still
+  unfinished: the procedural exit decisions do not establish a lawful
+  currently traversable return route from a generated instance. No main
+  merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

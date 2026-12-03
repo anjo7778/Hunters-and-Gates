@@ -537,6 +537,82 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void nativeHelperTransitionPreservesLivingHealthAndFatigueWithoutDoubleRestore(GameTestHelper helper){
+        withReadyFixture(helper,f->{
+            NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
+            var viewer=f.player(true);var guild=f.guild(viewer);var gate=f.gate();
+            f.claim(viewer,guild,gate);
+            gate.setPos(gate.getX(),250,gate.getZ());f.near(viewer.player,gate);
+            var p=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),guild.id,"HG handoff Hunter","S","Fighter");
+            p.level=65;p.power=10000;p.awakeningPower=10000;p.powerCeiling=20000;p.potential=50;
+            p.status=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE;
+            p.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
+            f.data.putHunterProfile(p);
+            var row=new net.solocraft.guild.GuildHunter(p.hunterId,p.name,p.rank,p.hunterClass);
+            row.status="idle";guild.hunters.add(row);
+            var tags=viewer.player.getPersistentData();
+            var bodies=new ArrayList<net.solocraft.entity.HunterEntity>();
+            try{
+                var begin=GateEntryManager.class.getDeclaredMethod("beginRaid",ServerPlayer.class,Entity.class,
+                        GuildData.class,List.class,String.class,GuildSavedData.class,long.class);
+                begin.setAccessible(true);begin.invoke(null,viewer.player,gate,guild,List.of(row),"GUILD_PARTY",f.guilds,0L);
+                helper.assertTrue(tags.hasUUID("hs_active_gate")&&!tags.getBoolean("hs_active_gate_entered"),
+                        "Native paid/admitted party transaction is pending");
+                viewer.player.setPos(gate.getX(),gate.getY()+40,gate.getZ());
+                long now=helper.getLevel().getGameTime();
+                confirm(viewer.player,gate,f.guilds,now);
+                var spawn=GateEntryManager.class.getDeclaredMethod("spawnRaidHelpers",ServerPlayer.class,GuildSavedData.class);
+                spawn.setAccessible(true);spawn.invoke(null,viewer.player,f.guilds);
+                var roster=tags.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
+                helper.assertTrue(roster.size()==1&&roster.getCompound(0).hasUUID("id"),
+                        "The actual native spawn registers exactly one helper body");
+                var old=(net.solocraft.entity.HunterEntity)helper.getLevel().getEntity(roster.getCompound(0).getUUID("id"));
+                helper.assertTrue(old!=null&&old.isAlive(),"The original native helper is living and loaded");bodies.add(old);
+                old.setHealth(old.getMaxHealth()*.2f);
+                float hp=old.getHealth(),max=old.getMaxHealth();
+                p.combatFatigue=7;
+                old.getPersistentData().putInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE,73);
+                long raids=p.raids,wins=p.wins,losses=p.losses;
+                var init=GateEntryManager.class.getDeclaredMethod("initializeTransitionTracking",ServerPlayer.class,CompoundTag.class,long.class);
+                init.setAccessible(true);init.invoke(null,viewer.player,tags,now);
+                viewer.player.setPos(viewer.player.getX(),viewer.player.getY()-12,viewer.player.getZ());
+                var transition=GateEntryManager.class.getDeclaredMethod("updateTransitionTracking",ServerPlayer.class,CompoundTag.class,long.class);
+                transition.setAccessible(true);
+                helper.assertTrue(Boolean.FALSE.equals(transition.invoke(null,viewer.player,tags,now+1))
+                                &&old.isRemoved()&&!tags.contains("hs_active_gate_npcs")
+                                &&tags.hasUUID("hs_active_gate")&&p.combatFatigue==73,
+                        "Actual native transition cleanup removes the original body and preserves its real native fatigue");
+                String key=com.huntersandgates.society.raid.NativeRaidHelperHandoff.KEY;
+                var pending=com.huntersandgates.society.raid.RaidHelperHealthHandoff.load(tags.getByteArray(key));
+                helper.assertTrue(pending.pending().size()==1&&pending.pending().getFirst().body().equals(old.getUUID())
+                                &&pending.pending().getFirst().health()==hp,
+                        "Pending health represents only the actually discarded living body");
+                // Invoke the existing native spawn at the controlled post-transition boundary.
+                spawn.invoke(null,viewer.player,f.guilds);
+                var freshRows=tags.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
+                helper.assertTrue(freshRows.size()==1&&freshRows.getCompound(0).hasUUID("id"),
+                        "Native spawn recreates only the original assigned character");
+                var replacement=(net.solocraft.entity.HunterEntity)helper.getLevel().getEntity(freshRows.getCompound(0).getUUID("id"));
+                helper.assertTrue(replacement!=null&&replacement.isAlive()&&!replacement.getUUID().equals(old.getUUID()),
+                        "The replacement is a distinct actual native living body");bodies.add(replacement);
+                helper.assertTrue(replacement.getHealth()<=hp
+                                &&replacement.getHealth()/replacement.getMaxHealth()<=hp/max+1e-6
+                                &&!tags.contains(key)&&p.raids==raids&&p.wins==wins&&p.losses==losses,
+                        "Physical replacement cannot heal the wound, duplicate the pending snapshot or award raid outcomes");
+                replacement.setHealth(replacement.getMaxHealth());
+                spawn.invoke(null,viewer.player,f.guilds);
+                helper.assertTrue(replacement.getHealth()==replacement.getMaxHealth(),
+                        "Replayed spawn does not reapply a consumed observation after actual health changes");
+            }finally{
+                if(tags.hasUUID("hs_active_gate"))finish(viewer.player,f.guilds);
+                for(var body:bodies)if(!body.isRemoved())body.discard();
+                f.data.allHunterProfiles().removeIf(v->v.hunterId.equals(p.hunterId));
+                f.data.setDirty();
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void allowedPaidSoloRetainsNativePendingDebitAndAbortRefund(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var owner = f.player(false);

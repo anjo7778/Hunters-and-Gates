@@ -3,6 +3,7 @@ package com.huntersandgates.society.mixin;
 import com.huntersandgates.society.gate.GateAccessService;
 import com.huntersandgates.society.raid.NativeRaidRecon;
 import com.huntersandgates.society.raid.NativeRaidAssault;
+import com.huntersandgates.society.raid.NativeRaidHelperHandoff;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -15,6 +16,8 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.network.chat.Component;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -43,7 +46,56 @@ public abstract class CivicGateEntryMixin {
         boolean pending=player!=null&&player.getServer()!=null&&player.getServer().isSameThread()
                 &&!player.getPersistentData().getBoolean("hs_active_gate_entered");
         original.call(player,gate,guilds,now);
-        if(pending)NativeRaidRecon.confirmed(player,gate,now);
+        if(pending){
+            NativeRaidHelperHandoff.fresh(player,gate,now);
+            NativeRaidRecon.confirmed(player,gate,now);
+        }
+    }
+
+    // Exact native cleanup invocation: observe physical resources before native discard,
+    // then retain living health only for a successfully removed transition body.
+    @WrapOperation(method="updateTransitionTracking(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/nbt/CompoundTag;J)Z",
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/gate/GateEntryManager;cleanupRaidHelpers(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/nbt/CompoundTag;)V"),require=1)
+    private static void hg$handoffTransition(MinecraftServer server,CompoundTag tags,Operation<Void> original,
+            @Local(argsOnly=true) ServerPlayer player){
+        var capture=NativeRaidHelperHandoff.prepare(player,server,tags,true);
+        original.call(server,tags);
+        NativeRaidHelperHandoff.committed(player,capture);
+    }
+
+    @WrapOperation(method={"finishRaid(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/guild/GuildSavedData;)V",
+            "abandonInterruptedSession(Lnet/minecraft/server/level/ServerPlayer;)V"},
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/gate/GateEntryManager;cleanupRaidHelpers(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/nbt/CompoundTag;)V"),require=2)
+    private static void hg$saveFinalHelperResources(MinecraftServer server,CompoundTag tags,Operation<Void> original,
+            @Local(argsOnly=true) ServerPlayer player){
+        NativeRaidHelperHandoff.prepare(player,server,tags,false);
+        original.call(server,tags);
+    }
+
+    @WrapOperation(method="resetTransientState(Lnet/minecraft/server/MinecraftServer;)V",
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/gate/GateEntryManager;cleanupRaidHelpers(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/nbt/CompoundTag;)V"),require=1)
+    private static void hg$saveResetHelperResources(MinecraftServer server,CompoundTag tags,Operation<Void> original,
+            @Local ServerPlayer player){
+        NativeRaidHelperHandoff.prepare(player,server,tags,false);
+        original.call(server,tags);
+    }
+
+    @Inject(method="spawnRaidHelpers(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/guild/GuildSavedData;)V",at=@At("RETURN"),require=1)
+    private static void hg$restoreTransitionHealth(ServerPlayer player,GuildSavedData guilds,CallbackInfo callback){
+        NativeRaidHelperHandoff.restored(player);
+    }
+
+    @Inject(method={"abandonInterruptedSession(Lnet/minecraft/server/level/ServerPlayer;)V",
+            "onPlayerLoggedIn(Lnet/minecraft/server/level/ServerPlayer;)V",
+            "onPlayerLoggedOut(Lnet/minecraft/server/level/ServerPlayer;)V"},at=@At("RETURN"),require=3)
+    private static void hg$clearInterruptedExtensions(ServerPlayer player,CallbackInfo callback){
+        if(player!=null)NativeRaidRecon.finished(player);
+    }
+
+    @Inject(method="resetTransientState(Lnet/minecraft/server/MinecraftServer;)V",at=@At("RETURN"),require=1)
+    private static void hg$clearResetExtensions(MinecraftServer server,CallbackInfo callback){
+        if(server!=null&&server.isSameThread())
+            for(var player:server.getPlayerList().getPlayers())NativeRaidRecon.finished(player);
     }
 
     // Pinned SLHS findRaidTarget already queries only its native raid-hostile list.

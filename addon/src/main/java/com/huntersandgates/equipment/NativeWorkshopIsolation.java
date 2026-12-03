@@ -60,9 +60,10 @@ public final class NativeWorkshopIsolation {
         return ((Number)method.invoke(owner,args)).intValue();
     }
     /** Require exactly one real Pylon, its upper block, and no other adjacent
-     * native network node. Check donor-reported energy from both endpoints. */
+     * native network node. Check donor-reported energy from both endpoints.
+     * Zero is only used to observe an already-started job after energy consumption. */
     public static boolean isolated(ServerLevel level,BlockPos station,BlockPos pylon,int requiredMana){
-        if(level==null||station==null||pylon==null||requiredMana<1||!level.getServer().isSameThread()
+        if(level==null||station==null||pylon==null||requiredMana<0||!level.getServer().isSameThread()
                 ||!ModList.get().isLoaded("slrforge")||station.getY()!=pylon.getY()
                 ||Math.abs((long)station.getX()-pylon.getX())+Math.abs((long)station.getZ()-pylon.getZ())!=1)
             return false;

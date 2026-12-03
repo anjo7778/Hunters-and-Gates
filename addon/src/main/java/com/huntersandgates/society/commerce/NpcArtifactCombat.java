@@ -17,7 +17,8 @@ import net.minecraft.world.item.SwordItem;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.util.MageCombatHelper;
 
-/** Conservative native combat/environment triggers; never acquires new targets or creates power state. */
+/** Conservative native combat/environment triggers. Ordinary attack effects
+ * require an existing target; night vision delegates to the narrow threat observer. */
 final class NpcArtifactCombat {
     private static final double RANGE_SQUARED=64;
     static LivingEntity target(HunterEntity hunter){
@@ -25,10 +26,14 @@ final class NpcArtifactCombat {
         return validTarget(hunter,foe)?foe:null;
     }
     static boolean validTarget(HunterEntity hunter,LivingEntity foe){
-        // Initial hostile accessories deliberately target only actual hostile monsters,
-        // not players, other Hunters, NPC bystanders or passive animals.
+        return hunter.getTarget()==foe&&detectableTarget(hunter,foe);
+    }
+    /** Shared native threat, visibility and relationship boundary. */
+    static boolean detectableTarget(HunterEntity hunter,LivingEntity foe){
+        // Only actual hostile monsters, not players, other Hunters, NPC
+        // bystanders or passive animals.
         return !hunter.isNoAi()&&foe!=null&&foe instanceof Enemy&&foe!=hunter
-            &&hunter.getTarget()==foe&&foe.isAlive()&&!foe.isRemoved()&&foe.level()==hunter.level()
+            &&foe.isAlive()&&!foe.isRemoved()&&foe.level()==hunter.level()
             &&foe.distanceToSqr(hunter)<=RANGE_SQUARED
             &&!TournamentService.protectedEntity(foe)&&!TournamentSuppression.limited(foe)
             &&!NativeSocietyPowerBridge.allied(hunter,foe)
@@ -66,6 +71,7 @@ final class NpcArtifactCombat {
         double score=0;
         if(mode==CatalogArtifactEffects.Mode.SELF_STATUS){
             if(!CatalogArtifactEffects.statusAvailable(hunter,effect))return 0;
+            if(NpcArtifactVision.supports(effect))return NpcArtifactVision.valid(hunter,foe)?21+effect.ticks()/12000D:0;
             if(NpcArtifactMobility.jumpEffect(effect))return NpcArtifactMobility.jumpReady(hunter)?20+effect.amplifier()+effect.ticks()/12000D:0;
             if(status.equals(MobEffects.FIRE_RESISTANCE)&&!hunter.fireImmune()&&hunter.getRemainingFireTicks()>=40)score=72;
             else if(status.equals(MobEffects.WATER_BREATHING)&&hunter.isUnderWater()
@@ -96,6 +102,7 @@ final class NpcArtifactCombat {
     }
     static boolean apply(HunterEntity hunter,CatalogArtifactEffects.Effect effect,LivingEntity foe){
         if(urgency(hunter,effect,foe)<=0)return false;
+        if(NpcArtifactVision.supports(effect))return NpcArtifactVision.apply(hunter,effect,foe);
         if(effect.mode()==CatalogArtifactEffects.Mode.TARGET_FREEZE||effect.mode()==CatalogArtifactEffects.Mode.TARGET_IGNITE)
             return CatalogArtifactEffects.applyElemental(foe,effect);
         if(effect.mode()==CatalogArtifactEffects.Mode.KNOCKBACK)

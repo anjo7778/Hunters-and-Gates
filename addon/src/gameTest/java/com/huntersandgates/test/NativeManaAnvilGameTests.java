@@ -282,6 +282,42 @@ public final class NativeManaAnvilGameTests {
         runRoute(helper,stages,Set.of("huntersgates:argentite_sword","huntersgates:argentite_dagger","huntersgates:runefrost_chestplate"));
     }
 
+    @GameTest(template="empty",batch="equipment_workshop_isolation",timeoutTicks=500)
+    public static void nativeWorkshopIsolationRejectsSharedPylonNetwork(GameTestHelper helper)throws Exception{
+        if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        var level=helper.getLevel();var actor=TestHunters.awakened(helper);
+        try{
+            var player=actor.player;
+            for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),Blocks.STONE);
+            var station=helper.absolutePos(new BlockPos(3,2,3));
+            player.setYRot(0F);player.setPos(station.getX()+.5,station.getY(),station.getZ()-1.5);
+            place(helper,player,station,"slrforge:mana_anvil");
+            var pylon=station.north();
+            place(helper,player,pylon,"slrforge:mana_pylon");
+            var controller=level.getBlockEntity(pylon);
+            helper.assertTrue(!com.huntersandgates.equipment.NativeWorkshopIsolation.isolated(level,station,pylon,20),
+                "Empty Pylon cannot authorize real material transfer");
+            var fuel=feedPylon(helper,player,pylon);
+            helper.startSequence().thenWaitUntil(()->helper.assertTrue(fuel.getAsBoolean()&&integer(controller,"storedMana")>=20,
+                "Wait for physical Pylon to absorb an actual native crystal")).thenIdle(3).thenExecute(()->{
+                int before=integer(controller,"storedMana");
+                helper.assertTrue(com.huntersandgates.equipment.NativeWorkshopIsolation.isolated(level,station,pylon,20),
+                    "One physical isolated Pylon with exact donor network identity and energy is eligible");
+                helper.assertTrue(integer(controller,"storedMana")==before,"Isolation check never debits native mana");
+                helper.assertTrue(!com.huntersandgates.equipment.NativeWorkshopIsolation.isolated(level,station,pylon,before+1),
+                    "Insufficient actual mana is denied");
+                helper.assertTrue(!com.huntersandgates.equipment.NativeWorkshopIsolation.isolated(level,station,pylon.above(),20),
+                    "Upper Pylon block cannot masquerade as the real controller");
+                var extra=pylon.relative(Direction.EAST);
+                place(helper,player,extra,"slrforge:mana_pylon");
+                helper.assertTrue(!com.huntersandgates.equipment.NativeWorkshopIsolation.isolated(level,station,pylon,20),
+                    "An adjacent second physical network node invalidates the isolated pair");
+                helper.assertTrue(integer(controller,"storedMana")==before,"Rejecting a connected network does not debit its mana");
+                actor.close();
+            }).thenSucceed();
+        }catch(Exception|AssertionError failure){actor.close();throw failure;}
+    }
+
     private static List<NativeTwoSlotRecipeChecks.Stage> endgameRoute(String weapon){
         return List.of("huntersgates:forgeworks/shaping/"+weapon+"_blade",
                 "huntersgates:forgeworks/preparation/"+weapon+"_tempered_blade",

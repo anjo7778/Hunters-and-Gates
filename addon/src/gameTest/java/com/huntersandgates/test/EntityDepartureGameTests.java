@@ -92,6 +92,9 @@ public final class EntityDepartureGameTests {
             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
             var witnesses = List.of(f.witness(), f.witness());
             float health = f.actor.getHealth();
+            com.mojang.logging.LogUtils.getLogger().info("RETURN_NATIVE_DIAGNOSTIC origin={} start={} destination={} safe={} health={} feet={} head={} floor={}",
+                    h.absolutePos(BlockPos.ZERO),start,destination,com.huntersandgates.platform.PowerTargets.standable(f.actor,destination),health,
+                    f.level.getBlockState(BlockPos.containing(destination)),f.level.getBlockState(BlockPos.containing(destination).above()),f.level.getBlockState(floor));
             f.visibility(Visibility.HIDDEN);
             h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)
                             && f.actor.getPersistentData().contains("huntersgates:tournament_return"),
@@ -103,7 +106,12 @@ public final class EntityDepartureGameTests {
                                     && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
                                     && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
                                     && witnesses.stream().noneMatch(Entity::isRemoved),
-                            "Safe departure restores only the owned return, grants no health and preserves other section occupants");
+                            "Safe departure: actual="+f.actor.position()+", expected="+destination
+                                    +", saved="+f.actor.getPersistentData().contains("huntersgates:tournament_return")
+                                    +", pending="+EntityDepartureCleanup.pending(f.actor)+", health="+health+"/"+f.actor.getHealth()
+                                    +", witnesses="+witnesses.stream().map(e->e.isRemoved()?"removed":"present").toList()
+                                    +", currentSafe="+com.huntersandgates.platform.PowerTargets.standable(f.actor,destination)
+                                    +", ticks="+f.actor.tickCount);
                     f.actor.getPersistentData().put("huntersgates:tournament_return", saved.copy());
                     TournamentService.departed(f.actor);
                     h.assertTrue(!f.actor.getPersistentData().contains("huntersgates:tournament_return"),

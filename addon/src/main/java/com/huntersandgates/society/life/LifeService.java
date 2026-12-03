@@ -122,6 +122,7 @@ public final class LifeService {
         // Observe residency before choosing mentors. No birthplace/nationality or physical position is changed.
         state.observe(profile.hunterId, cycle, Math.max(0, profile.trainingSessions), Math.max(0, profile.raids),
                 active, dead, country, routine(profile, person));
+        com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.returned(server,data,profile);
         if (!active) return;
         state.registerInstructor(profile.hunterId);
         if (person.mentor() != null) {
@@ -188,6 +189,7 @@ public final class LifeService {
         teacher.combatFatigue = Math.min(100, teacher.combatFatigue + 2);
         pupil.releaseToIdleIfNotInjured();
         state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions);
+        com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.completedLesson(server,data,teacher,pupil,cycle);
         data.setDirty(); return true;
     }
 

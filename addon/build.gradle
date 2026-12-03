@@ -34,6 +34,10 @@ addonDependencies.mods.each { mod ->
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// Local diagnostic profile; release evidence still requires the complete native suites.
+def intelligenceOnly = providers.gradleProperty('intelligenceOnly').map { it.toBoolean() }.getOrElse(false)
+def gameTestDirectoryName = intelligenceOnly ? (withoutSociety ? 'intelligence-without-society' : 'intelligence-world') :
+        (withoutSociety ? 'gametest-without-society' : 'gametest-world')
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
     (fullPackRuntime || requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities') &&
@@ -51,6 +55,9 @@ if (slr == null || epicFight == null || hunterSociety == null || lostCities == n
 
 sourceSets {
     gameTest {
+        if (intelligenceOnly) java.exclude { details ->
+            details.name.endsWith('GameTests.java') && !details.name.endsWith('IntelligenceGameTests.java')
+        }
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) java.exclude '**/NativeSociety*GameTests.java'
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
@@ -107,7 +114,7 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
-            gameDirectory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         }
         clientSmoke {
             client()
@@ -194,7 +201,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
     doLast {
-        def directory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+        def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()

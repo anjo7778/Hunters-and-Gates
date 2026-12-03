@@ -2,6 +2,8 @@ package com.huntersandgates.monster;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime;
+import com.huntersandgates.monster.intelligence.model.IntelligenceSettings;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -150,6 +152,7 @@ public final class MonsterSocietyServer {
                 Math.clamp(damage,0,1_000_000),Math.clamp(speed,.01,2),Math.clamp(armor,0,1000));
         if (!saved.state().disasters().transfer(saved.state(),incident,mob.getUUID(),home,currentDay,profile)) return false;
         // Tombstone and conserved census are committed before retiring the original. A stale entity save is rejected on join.
+        com.huntersandgates.monster.intelligence.MonsterKnowledgeContinuity.adoptedEscape(level,mob,incident,home,saved);
         saved.setDirty(); mob.discard(); return true;
     }
     public static void escapeDied(ServerLevel level, UUID incident, UUID creature) {
@@ -282,6 +285,11 @@ public final class MonsterSocietyServer {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         var server = event.getServer(); if (server.overworld() == null) return;
         var saved = data(server, false);
+        if (saved != null && saved.healthy(seed(server))) {
+            var cognition = MonsterIntelligenceRuntime.data(server.overworld());
+            boolean enabled = cognition.healthy(seed(server)) && cognition.enabled();
+            saved.state().configureIntelligence(enabled ? cognition.settings() : IntelligenceSettings.defaults(),enabled);
+        }
         MonsterGuardRuntime.tick(server,saved);
         if (saved != null && saved.healthy(seed(server))) {
             if (saved.state().advance(day(server),16) != 0) saved.setDirty();

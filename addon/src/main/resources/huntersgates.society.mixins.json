@@ -30,6 +30,7 @@
     "HunterProgressionRulesMixin",
     "HunterAIHelperMixin",
     "HunterCombatAIManagerMixin",
+    "HunterCombatMovementIntelligenceMixin",
     "HunterPresenceManagerMixin",
     "HunterPresentationMixin",
     "HunterSocietyHubPresentationMixin",

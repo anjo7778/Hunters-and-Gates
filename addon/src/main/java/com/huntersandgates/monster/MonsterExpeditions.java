@@ -93,10 +93,15 @@ public final class MonsterExpeditions {
     }
     /** A raid may wait for a later-coordinate target to finish its own ecology. Only adjacent origins can be pending. */
     void resolveIncoming(MonsterSocietyState state, Region target, long day) {
-        for (Region home : candidates(target, 1)) {
+        for (Region home : candidates(target, 2)) {
             Mission mission = missions.get(home);
             if (mission != null && mission.status() == Status.ENGAGING && mission.target().equals(target) && mission.due() == day)
                 resolveRaid(state, home, mission, day);
+            // A later-coordinate recipient commits after the sender delivered its actual guards.
+            // The existing completed mission is the persisted pending-delivery receipt; no new queue is needed.
+            if (mission != null && mission.kind()==Kind.REINFORCE && mission.status()==Status.REINFORCED
+                    && mission.target().equals(target) && mission.observedDay()==day)
+                state.deliverReinforcementKnowledge(home,target,day,mission.departed());
         }
     }
     private void resolveRaid(MonsterSocietyState state, Region home, Mission m, long day) {
@@ -178,6 +183,7 @@ public final class MonsterExpeditions {
                 Observation sighting = observe(state, home, m.target(), day);
                 if (m.kind() == Kind.REINFORCE && needsAid(state, home, m.target(), day)) {
                     state.adjustExpeditionRoster(m.target(), MEMBERS, 0);
+                    state.deliverReinforcementKnowledge(home,m.target(),day,m.departed());
                     missions.put(home, new Mission(m.id(), m.target(), m.kind(), Status.REINFORCED, m.departed(), day, sighting, day));
                 } else {
                     missions.put(home, new Mission(m.id(), m.target(), m.kind(), Status.RETURNING, m.departed(), day + distance, sighting, day));
@@ -193,12 +199,14 @@ public final class MonsterExpeditions {
                 Mission completed = m.transition(result, day, m.observation(), m.observedDay());
                 missions.put(home, completed);
                 if (m.kind() == Kind.RAID) lastRaids.put(home, completed);
+                state.debriefExpedition(home,completed,day);
             } else throw new IllegalStateException("Unresolved raid from earlier day");
             return;
         }
         // One small group at a time; leave the champion and a home defense reserve behind.
         if (state.occupied(home) || state.campaigns().ruined(home) || day % 14 != 3 || day > Long.MAX_VALUE - 4 || c.extinct() || c.stage() < 2 || day - c.founded() < 28
-                || c.guards() - state.castes(home).exceptional() < 6 || state.strategy(home).orElseThrow().alert() >= 50) return;
+                || c.guards() - state.castes(home).exceptional() < 6 || state.strategy(home).orElseThrow().alert() >= 50
+                || state.preparingDefense(home,day)) return;
         Region target = null; Kind kind = Kind.REINFORCE;
         for (Region candidate : candidates(home, 2)) {
             if (needsAid(state, home, candidate, day)) { target = candidate; break; }
@@ -208,7 +216,8 @@ public final class MonsterExpeditions {
                 && m != null && m.kind() == Kind.SCOUT && m.status() == Status.SCOUTED
                 && m.observation() == Observation.RIVAL && day - m.observedDay() <= 28) {
             Colony rival = state.colony(m.target()).orElse(null);
-            if (rival != null && rival.founded() <= m.observedDay() && raidHostile(state, c, rival)) {
+            if (rival != null && rival.founded() <= m.observedDay() && raidHostile(state, c, rival)
+                    && !state.cautiousExpedition(home,m.target(),day)) {
                 target = m.target(); kind = Kind.RAID; intelDay = m.observedDay();
             }
         }

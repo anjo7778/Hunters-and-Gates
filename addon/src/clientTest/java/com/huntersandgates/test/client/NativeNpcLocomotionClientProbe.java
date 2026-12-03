@@ -148,7 +148,12 @@ public final class NativeNpcLocomotionClientProbe {
                     Blocks.AIR.defaultBlockState(), 3);
         }
         level.setDayTime(6_000);
-        player.setGameMode(GameType.SPECTATOR);
+        // Native Society deliberately unloads managed presence when only
+        // spectators are nearby. A normal Creative observer remains eligible
+        // while its ordinary flying ability holds the disposable camera steady.
+        player.setGameMode(GameType.CREATIVE);
+        player.getAbilities().flying = true;
+        player.onUpdateAbilities();
         player.teleportTo(baseX, baseY + .4, baseZ);
         player.setDeltaMovement(Vec3.ZERO);
         var data = HunterSocietySavedData.get(player.server.overworld());
@@ -158,6 +163,8 @@ public final class NativeNpcLocomotionClientProbe {
         HunterProgressionRules.recalculatePower(profile);
         HunterAppearanceResolver.ensureAppearance(profile);
         data.putHunterProfile(profile);
+        require(!player.isSpectator() && HunterPresenceManager.canMaterialize(profile),
+                "The actual observer and native profile must remain eligible for ordinary Society presence");
         nativeSkin = HunterAppearanceResolver.skinKey(profile);
         require(HunterSkinLibrary.isPackSkin(profile.appearanceSkinId), "Fixture must use a real packaged Hunter skin");
         expectedHunterTexture = HunterAppearanceResolver.textureLocation(nativeSkin).toString();
@@ -209,7 +216,7 @@ public final class NativeNpcLocomotionClientProbe {
                 "route_fixture", "Test-only MOVE/LOOK goal retains native goals; each stage requests one native PathNavigation route and sets sprint once; ordinary Mob ticks produce movement without repeated path, sprint, animation, or actor-position writes",
                 "equipment_fixture", "Native HunterEquipmentManager.setRaidReady called once after join; native equipment ticks retain the configured sword; chestplate added once before walking; disposable bodies and profile removed after the sequence",
                 "secretary_fixture", "Original NoAI role retained; actual idle rendering only",
-                "observer", "spectator camera in disposable flat test world"));
+                "observer", "Creative observer with native flying ability in disposable flat test world; counts as a nearby player under ordinary Society presence rules"));
     }
 
     public static boolean settled(ServerPlayer player) {
@@ -463,10 +470,33 @@ public final class NativeNpcLocomotionClientProbe {
     }
 
     private static void requireActors(ServerPlayer player) {
-        require(player.server.isSameThread() && hunter != null && unmanaged != null && secretary != null && hunter.isAlive() && unmanaged.isAlive() && secretary.isAlive()
-                && player.serverLevel().getEntity(hunterId) == hunter && player.serverLevel().getEntity(unmanagedId) == unmanaged
-                && player.serverLevel().getEntity(secretaryId) == secretary,
-                "The original native locomotion actors disappeared or were replaced");
+        require(player.server.isSameThread(), "Native locomotion actor checks require the actual server thread");
+        boolean eligible = !player.isSpectator() && profile != null && HunterPresenceManager.canMaterialize(profile);
+        boolean attached = hunter != null && unmanaged != null && secretary != null
+                && hunter.isAlive() && unmanaged.isAlive() && secretary.isAlive()
+                && player.serverLevel().getEntity(hunterId) == hunter
+                && player.serverLevel().getEntity(unmanagedId) == unmanaged
+                && player.serverLevel().getEntity(secretaryId) == secretary;
+        if (!eligible || !attached) throw new IllegalStateException(
+                "The original native locomotion actors disappeared, were replaced or lost native presence eligibility"
+                        + "; tick=" + player.serverLevel().getGameTime()
+                        + "; observerSpectator=" + player.isSpectator()
+                        + "; difficulty=" + player.serverLevel().getDifficulty()
+                        + "; profile=" + (profile == null ? "absent" : "[id=" + profile.hunterId
+                            + ", status=" + profile.status + ", operation=" + profile.operationalState
+                            + ", materializable=" + HunterPresenceManager.canMaterialize(profile)
+                            + ", anchored=" + profile.presenceAnchored + ", entity=" + profile.presenceEntityId + "]")
+                        + "; " + actorState(player, "managed", hunter, hunterId)
+                        + "; " + actorState(player, "ordinary", unmanaged, unmanagedId)
+                        + "; " + actorState(player, "secretary", secretary, secretaryId));
+    }
+    private static String actorState(ServerPlayer player, String label, Mob actor, UUID expectedId) {
+        Entity resolved = expectedId == null ? null : player.serverLevel().getEntity(expectedId);
+        return label + "[expected=" + expectedId + ", sameBody=" + (actor != null && resolved == actor)
+                + ", resolved=" + (resolved == null ? "absent" : resolved.getType() + "#" + resolved.getUUID())
+                + (actor == null ? ", original=absent" : ", alive=" + actor.isAlive() + ", removed=" + actor.isRemoved()
+                    + ", removal=" + actor.getRemovalReason() + ", health=" + actor.getHealth()
+                    + ", position=" + actor.position() + ", level=" + actor.level().dimension().location()) + "]";
     }
     private static boolean nativeGoalsPreserved() {
         return hunter.getNavigation() == hunterNavigation && secretary.getNavigation() == secretaryNavigation

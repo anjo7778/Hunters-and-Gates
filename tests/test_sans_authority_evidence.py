@@ -89,6 +89,12 @@ class SansAuthorityEvidenceTests(unittest.TestCase):
         self.reject(lambda d: d["screenshots"][names[1]].update(sha256=d["screenshots"][names[0]]["sha256"]))
         self.reject(lambda d: d["screenshots"][names[0]]["family_phase"].update(production_draws=[]))
 
+    def test_final_bone_capture_rejects_a_warning_marker_before_actual_firing(self):
+        name = "probe_sans_final_judgment_earned_bones"
+        for age in (0, 11):
+            with self.subTest(age=age):
+                self.reject(lambda d: d["screenshots"][name]["family_phase"]["geometry"]["nodes"][0].update(age=age))
+
     def test_positive_owner_never_substitutes_for_the_original_denied_actor(self):
         key = ROOTS[1]
         name = "probe_" + key + "_native_gate"

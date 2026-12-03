@@ -161,7 +161,8 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                                  "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "huntersgates.lostcities.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt",
                                  "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt", "META-INF/licenses/Civic-Original.txt", "META-INF/licenses/Appearance-Original.txt",
                                  "META-INF/licenses/Quaternius-Animated-Animals-CC0.txt",
-                                 "META-INF/licenses/Inter-OFL.txt", "META-INF/licenses/Rajdhani-OFL.txt", "META-INF/licenses/Orbitron-OFL.txt", "META-INF/licenses/Smartphone-Original.txt"}:
+                                 "META-INF/licenses/Inter-OFL.txt", "META-INF/licenses/Rajdhani-OFL.txt", "META-INF/licenses/Orbitron-OFL.txt", "META-INF/licenses/Smartphone-Original.txt",
+                                 "META-INF/licenses/Judgment-Fragment-Original.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             if "com/huntersandgates/huntersgates.class" not in seen:

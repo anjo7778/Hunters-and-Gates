@@ -39,6 +39,28 @@ public final class SansBlasterProfileGameTests {
     private static void close(TestHunters f,LivingEntity target){PowerCombat.clear(f.player);target.discard();f.close();}
 
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void profileQuoteRevalidatesActualNativeEntitlementBetweenCalls(GameTestHelper h){
+        try(var f=prepare(h);var other=prepare(h)){
+            String id="sans_twin_blasters";
+            h.assertTrue(SansBlasterProfiles.extended(f.player,true)
+                    &&SansBlasterProfiles.mix(f.player,id,List.of(Profile.PHANTOM,Profile.TITAN)),
+                    "A native Master captures two distinct earned extended profiles");
+            var quote=SansBlasterProfiles.snapshot(f.player,PowerCatalog.get().abilities().get(id));
+            long tick=h.getLevel().getGameTime();
+            h.assertTrue(quote.eligible(f.player)&&quote.range(f.player,0)==128&&quote.range(f.player,1)==256,
+                    "The captured Phantom and Titan retain their distinct native Master ranges");
+            h.assertTrue(!quote.eligible(null)&&!quote.eligible(other.player),"The immutable quote still belongs only to its original actor");
+            f.state().Level=80;f.state().prevLevel=80;
+            h.assertTrue(SansBlasterProfiles.available(f.player,Profile.PHANTOM)&&!SansBlasterProfiles.available(f.player,Profile.TITAN)
+                    &&!quote.eligible(f.player)&&quote.maximumRange(f.player)==0,
+                    "The next invocation observes revoked native Titan eligibility and exposes no range");
+            f.state().Level=81;f.state().prevLevel=81;
+            h.assertTrue(h.getLevel().getGameTime()==tick&&quote.eligible(f.player)&&quote.range(f.player,1)==256,
+                    "Restoring native entitlement in the same server tick revalidates the unchanged quote afresh");
+        }h.succeed();
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void profileNativeAdmissionRetainsMixedQuoteAcrossPreferenceChanges(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);String id="sans_twin_blasters";

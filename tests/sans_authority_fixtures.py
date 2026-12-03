@@ -63,7 +63,8 @@ def synthetic_receipt():
             draws = ["sans:bounded_corridor_apertures"]
         else:
             geometry.update(kind="gaster", owner_uuid=owner, nodes=[{"kind": 0 if phase == "bones" else 2,
-                "age": 26 if phase == "firing" else 3, "charge": 24, "length": 12 if phase == "firing" else 0, "width": 1}])
+                "age": 12 if phase == "bones" else 26 if phase == "firing" else 3, "charge": 12 if phase == "bones" else 24,
+                "length": 12 if phase == "firing" else 0, "width": 1}])
             draws = ["sans:paid_gaster_nodes_1"]
         frames[name] = {"source_ability": root, "filename": name + ".png", "construct_kind": -1, "world_frame": index,
             "sha256": hashlib.sha256(name.encode()).hexdigest(), "family_phase": {"ability": root, "phase": phase,

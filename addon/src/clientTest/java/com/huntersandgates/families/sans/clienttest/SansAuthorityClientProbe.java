@@ -62,7 +62,8 @@ public final class SansAuthorityClientProbe {
     private static final String DOMINION="sans_absolute_dominion",FINAL="sans_final_judgment",CORRIDOR="sans_infinite_corridor",ARMAGEDDON="sans_gaster_armageddon";
     private static volatile Fixture active;
     private SansAuthorityClientProbe() {}
-    public static Map<String,Object> evidence(){var f=active;return f==null?Map.of():f.published;}
+    public static Map<String,Object> evidence(){var f=active;if(f==null)return Map.of();
+        var data=new LinkedHashMap<>(f.published);data.put("native_progress_diagnostic",f.progress);return Map.copyOf(data);}
     public static void plan(Function<String,Host> hosts){
         var f=new Fixture();var first=hosts.apply(DOMINION);
         first.action("prepare separate earned Authority render observation",()->{
@@ -126,11 +127,12 @@ public final class SansAuthorityClientProbe {
         final Set<String> captured=Collections.synchronizedSet(new HashSet<>());
         final Map<String,Long> capturedFrames=new HashMap<>();
         final Queue<Observation> observations=new ArrayDeque<>();
-        volatile Map<String,Object> published=Map.of();volatile Map<String,Object> currentReceipt=Map.of();
+        volatile Map<String,Object> published=Map.of();volatile Map<String,Object> currentReceipt=Map.of(),progress=Map.of();
         volatile int currentId=-1;volatile UUID currentUuid;volatile String currentAbility="";
         volatile boolean godReady,closed,clientRemoved;volatile AssertionError failure;
         volatile boolean clientOwnerProfileSeen,ownerPlayerInfoRemoved,observerPlayerInfoPreserved;
-        int observedGoals;long questStarted;double targetSpeed,damageBudget;boolean sourceClosed;
+        int observedGoals,completionPolls;long questStarted,castGameTime,castStartedNanos,lastProgressTick=Long.MIN_VALUE;
+        double targetSpeed,damageBudget;boolean sourceClosed;
         int armageddonObservedTicks,armageddonFiringTicks,armageddonSegments,armageddonIntersections;
         boolean armageddonHostileObserved;
         int finalSharedIntersections;boolean finalControlPlaced,finalHostileObserved,finalCapturedTargetUnchanged;
@@ -234,6 +236,7 @@ public final class SansAuthorityClientProbe {
                 finalControlPlaced=true;
             }
             sources.put(id,source);currentId=source.getId();currentUuid=source.getUUID();
+            castGameTime=owner.serverLevel().getGameTime();castStartedNanos=System.nanoTime();completionPolls=0;lastProgressTick=Long.MIN_VALUE;
             var receipt=new LinkedHashMap<String,Object>();receipt.put("owner_uuid",owner.getUUID().toString());receipt.put("source_uuid",source.getUUID().toString());
             receipt.put("target_uuid",target.getUUID().toString());receipt.put("bystander_uuid",bystander.getUUID().toString());
             receipt.put("mana_before",before);receipt.put("mana_after_opening",HunterMana.current(owner));receipt.put("maximum_mana",maximum);receipt.put("opening_paid",paid);
@@ -242,7 +245,7 @@ public final class SansAuthorityClientProbe {
             receipt.put("target_scope",id.equals(FINAL)?"captured_victim":id.equals(ARMAGEDDON)?"observed_hostiles":"none");
             receipt.put("damage_budget_scope",id.equals(FINAL)?"captured_victim":id.equals(ARMAGEDDON)?"per_victim":"none");
             receipt.put("bystander_role",id.equals(FINAL)?"intersecting_unselected_hostile":id.equals(ARMAGEDDON)?"off_ray_hostile":"no_damage_control");
-            receipts.put(id,Map.copyOf(receipt));currentReceipt=receipts.get(id);publish();
+            receipts.put(id,Map.copyOf(receipt));currentReceipt=receipts.get(id);captureProgress(true);publish();
         }
         boolean drawn(String id,String phase){
             var mc=Minecraft.getInstance();if(!id.equals(currentAbility)||currentUuid==null||mc.level==null)return false;
@@ -254,7 +257,7 @@ public final class SansAuthorityClientProbe {
             if(source instanceof SansGasterController gaster){
                 var nodes=gaster.visualNodes();if(!gaster.visualOwner().filter(owner.getUUID()::equals).isPresent()
                         ||nodes.isEmpty()||!FamilyRenderAudit.inFrame(id,"paid_gaster_nodes_"+nodes.size()))return false;
-                if(phase.equals("bones"))return nodes.stream().anyMatch(n->n.kind()==PowerConstructEntity.BONE);
+                if(phase.equals("bones"))return nodes.stream().anyMatch(n->n.kind()==PowerConstructEntity.BONE&&n.age()>=n.charge());
                 if(phase.equals("warning"))return nodes.stream().anyMatch(n->n.kind()==PowerConstructEntity.BLASTER&&n.age()>=0&&n.age()<n.charge());
                 return captured.contains(id+":"+(id.equals(FINAL)?"bones":"warning"))
                         &&FamilyRenderAudit.frame()>capturedFrames.getOrDefault(id+":"+(id.equals(FINAL)?"bones":"warning"),Long.MAX_VALUE)
@@ -278,6 +281,7 @@ public final class SansAuthorityClientProbe {
         boolean completed(String id){
             if(failure!=null)throw failure;
             var source=sources.get(id);require(source!=null,"Expected the exact admitted source");
+            completionPolls++;captureProgress(false);
             if(id.equals(DOMINION))return source instanceof SansSpatialFieldController field&&field.active()
                     &&Math.abs(target.getAttributeValue(Attributes.MOVEMENT_SPEED)-targetSpeed*.65)<.00001;
             if(id.equals(CORRIDOR))return !source.isRemoved()&&source.controllerAge()>=24;
@@ -315,7 +319,7 @@ public final class SansAuthorityClientProbe {
                     "collision_margin",OFF_RAY_MARGIN,"observed_source_ticks",armageddonObservedTicks,"firing_ticks",armageddonFiringTicks,
                     "beam_segments_checked",armageddonSegments,"hostile_observed",armageddonHostileObserved,"intersections",armageddonIntersections));
             receipt.put("source_removed",source.isRemoved());receipt.put("cooldown_retained",AbilityCooldowns.isOnCooldown(owner,"huntersgates",id));
-            receipts.put(id,Map.copyOf(receipt));sourceClosed=true;publish();
+            receipts.put(id,Map.copyOf(receipt));sourceClosed=true;captureProgress(true);publish();
         }
         void recordCleanup(String id){
             var source=sources.get(id);require(sourceClosed&&source.isRemoved()&&AbilityCooldowns.isOnCooldown(owner,"huntersgates",id),"Owned close retains the paid native cooldown");
@@ -351,7 +355,7 @@ public final class SansAuthorityClientProbe {
         void tick(ServerTickEvent.Post event){
             if(closed||active!=this||owner==null)return;
             try{
-                owner.doTick();observeFinalControl();observeArmageddon();if(questStarted==0||godReady)return;long now=owner.server.overworld().getGameTime();
+                owner.doTick();observeFinalControl();observeArmageddon();captureProgress(false);if(questStarted==0||godReady)return;long now=owner.server.overworld().getGameTime();
                 if(!observations.isEmpty()&&now>=observations.peek().due()){
                     var pending=observations.remove();var challenge=SansGodQualificationQuest.goals().stream().filter(g->g.challenge().id().equals(pending.goal())).findFirst().orElseThrow().challenge();
                     String ability=pending.goal().equals("sans_god_quest_spatial")?"shortcut":challenge.abilities().stream().sorted().findFirst().orElseThrow();
@@ -449,6 +453,25 @@ public final class SansAuthorityClientProbe {
         private void observeOffRaySegment(Vec3 start,Vec3 end,double width){
             var body=bystander.getBoundingBox().inflate(.18*width+OFF_RAY_MARGIN);armageddonSegments++;
             if(body.contains(start)||body.clip(start,end).isPresent())armageddonIntersections++;
+        }
+        /** One bounded diagnostic snapshot, at most once per twenty ordinary
+         * server ticks between admission and cleanup. Never drives acceptance,
+         * revalidates a lease, changes source age or extends the host deadline. */
+        void captureProgress(boolean force){
+            if(owner==null||closed||sourceClosed&&!force)return;
+            var source=sources.get(currentAbility);if(source==null)return;
+            var level=owner.serverLevel();long now=level.getGameTime();
+            if(!force&&lastProgressTick!=Long.MIN_VALUE&&now-lastProgressTick<20)return;
+            lastProgressTick=now;var data=new LinkedHashMap<String,Object>();
+            data.put("ability",currentAbility);data.put("source_uuid",source.getUUID().toString());data.put("source_age",source.controllerAge());
+            data.put("server_game_time",now);data.put("elapsed_server_ticks",now-castGameTime);
+            data.put("elapsed_wall_ms",(System.nanoTime()-castStartedNanos)/1_000_000L);data.put("completion_polls",completionPolls);
+            data.put("source_entity_ticking",level.isPositionEntityTicking(source.blockPosition()));
+            data.put("owner_entity_ticking",level.isPositionEntityTicking(owner.blockPosition()));
+            data.put("target_entity_ticking",level.isPositionEntityTicking(target.blockPosition()));data.put("source_removed",source.isRemoved());
+            data.put("observed_source_ticks",armageddonObservedTicks);data.put("firing_ticks",armageddonFiringTicks);
+            data.put("beam_segments_checked",armageddonSegments);data.put("off_ray_intersections",armageddonIntersections);
+            progress=Map.copyOf(data);
         }
         Map<String,Object> qualification(){return Map.of("setup","synthetic_prior_mastery_and_room_witnesses","progression_playthrough",false,
                 "native_soul_warden_selected",true,"real_fragment_consumed",true,"authority_claimed",true,

@@ -296,6 +296,19 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(name=unknown), self.assertRaisesRegex(release.ReleaseError, "unexpected bundled file"):
                 release.inspect_jar(make_jar({unknown: notice.read_bytes()}), VERSION)
 
+    def test_archive_accepts_exact_judgment_fragment_provenance_notice_only(self):
+        root = Path(__file__).resolve().parents[1]
+        name = "META-INF/licenses/Judgment-Fragment-Original.txt"
+        notice = (root / "asset-library/licenses/Judgment-Fragment-Original.txt").read_bytes()
+        self.assertEqual(notice, (root / "addon/src/main/resources" / name).read_bytes())
+        release.inspect_jar(make_jar({name: notice}), VERSION)
+        for unknown in ("META-INF/licenses/Judgment-Fragment-Unreviewed.txt",
+                        "META-INF/licenses/Judgment-Fragment-Original.jar",
+                        "META-INF/licenses/nested/Judgment-Fragment-Original.txt",
+                        "assets/huntersgates/Judgment-Fragment-Original.jar"):
+            with self.subTest(name=unknown), self.assertRaisesRegex(release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unknown: notice}), VERSION)
+
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),
                          METADATA.replace('modId="huntersgates"', 'modId="foreign"', 1),

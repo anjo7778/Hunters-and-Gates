@@ -209,8 +209,8 @@ def verify_sans_authority(result):
             for node in nodes:
                 if any(type(node.get(k)) is not int or node[k] < 0 for k in ("kind", "age", "charge")) or node["kind"] not in (0, 2) or not _number(node.get("length"), 0, 2048) or not _number(node.get("width"), .01, 16):
                     _fail("sequence node is not a bounded native observation.")
-            if phase == "bones" and not any(n["kind"] == 0 for n in nodes):
-                _fail("Final Judgment has no drawn bone stage.")
+            if phase == "bones" and not any(n["kind"] == 0 and n["age"] >= n["charge"] for n in nodes):
+                _fail("Final Judgment has no actual firing bone geometry.")
             if phase == "warning" and not any(n["kind"] == 2 and n["age"] < n["charge"] for n in nodes):
                 _fail("Armageddon has no drawn paid charge warning.")
             if phase == "firing" and not any(n["kind"] == 2 and n["age"] >= n["charge"] and n["length"] > 0 for n in nodes):

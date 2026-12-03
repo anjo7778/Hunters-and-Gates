@@ -86,8 +86,9 @@ totals; this extension does not invent a higher native rank or refill resources.
 
 Final Judgment now uses its captured target throughout the finite sequence.
 Nearby bystanders cannot replace that target or multiply its three-blaster
-damage budget. Armageddon's entire Standard package retains its four-blaster
-budget rather than giving each skull a complete independent cast's damage.
+damage budget. Armageddon's Standard package retains a four-blaster exposure
+budget per victim across its 48 nodes; it can reach multiple observed hostiles.
+Crowded-combat balance remains a separate acceptance task.
 Existing native ray obstruction, protection, resistance, resource and cleanup
 checks remain active.
 
@@ -138,9 +139,14 @@ playthrough of the higher trials. Native world and player serialization round
 trips establish save/load behavior within the process, not an actual server
 restart.
 
-The [historical validation results](verification/sans-authority-god/README.md)
-and [continued verification record](verification/sans-authority-god/continued-validation.md)
-keep their respective counts and scope separate. The new positive Authority
-client probe compiles, but both local rendered attempts and the local full
-unfiltered native attempt ended without completed reports. Hosted rendered
-acceptance, full progression balance and cinematic presentation remain pending.
+The [historical validation results](verification/sans-authority-god/README.md),
+[continued local verification](verification/sans-authority-god/continued-validation.md)
+and [first hosted round](verification/sans-authority-god/continued-hosted-first-round.md)
+retain their original source identities, counts and acceptance boundaries.
+The first hosted round completed the full native suites, but failed packaging
+and rendered acceptance; the subsequent fixes address the exact notice allowlist,
+the airborne Levitation fixture and repeated Armageddon qualification work.
+The current required CI results and source are tracked in
+[draft PR #196](https://github.com/anjo7778/Hunters-and-Gates/pull/196).
+Full human progression balance and the separate cinematic presentation still
+require their own acceptance.

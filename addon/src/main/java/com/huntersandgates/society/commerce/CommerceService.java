@@ -870,7 +870,19 @@ public final class CommerceService {
         List<AuctionView> auctions = new ArrayList<>(); List<LotView> lots = new ArrayList<>(); List<OrderView> orders = new ArrayList<>();
         for (Lot lot : state.lots.values()) {
             if (lot.status == LotStatus.AUCTION) auctions.add(new AuctionView(lot.id, lot.title, "AUCTION", lot.bid, lot.reserve, lot.endsCycle,
-                    lot.owner.equals(viewer), !lot.owner.equals(viewer) && cycle < lot.endsCycle));
+                    lot.owner.equals(viewer), !lot.owner.equals(viewer) && cycle >= lot.openedCycle && cycle < lot.endsCycle));
+            else if(lot.status==LotStatus.FIXED_PRICE){
+                // Expose the existing original escrow lot, not another shop
+                // inventory. Missing registry data is retained but not sold.
+                ItemStack original;
+                try{original=decode(lot.stack,player.server);}
+                catch(RuntimeException unavailable){original=ItemStack.EMPTY;}
+                boolean eligible=!original.isEmpty()&&listingEligible(original,true)&&marketValue(original,data)>0
+                    &&!lot.uniqueAegis&&!lot.equipped&&lot.bidder==null&&lot.bid==0&&lot.bids==0;
+                String title=trim(lot.title,145)+(original.isEmpty()?" (unavailable)":" ×"+original.getCount());
+                auctions.add(new AuctionView(lot.id,title,"FIXED_PRICE",0,lot.reserve,lot.endsCycle,
+                    lot.owner.equals(viewer),eligible&&!lot.owner.equals(viewer)&&cycle>=lot.openedCycle&&cycle<lot.endsCycle));
+            }
             if (lot.owner.equals(viewer) && lot.status != LotStatus.CLAIMED) lots.add(new LotView(lot.id, lot.title, lot.status.name(), lot.status == LotStatus.STORED, lot.equipped));
         }
         for (Order order : state.orders.values()) if (order.player.equals(player.getUUID()) && order.status != OrderStatus.CLAIMED)

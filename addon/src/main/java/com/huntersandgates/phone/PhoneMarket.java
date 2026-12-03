@@ -24,13 +24,21 @@ public final class PhoneMarket {
     }
     public record Row(String title, String item, int quantity, int damage, int maxDamage,
                       String status, long reserve, long bid, long nextBid, long debit,
-                      long endsCycle, boolean owned, boolean leading, Action action,Shop shop) {
+                      long endsCycle, boolean owned, boolean leading, Action action,Shop shop,List<String> details) {
+        public static final int MAX_DETAILS=3, MAX_DETAIL=256;
+        public Row(String title,String item,int quantity,int damage,int maxDamage,String status,long reserve,long bid,
+                   long nextBid,long debit,long endsCycle,boolean owned,boolean leading,Action action,Shop shop){
+            this(title,item,quantity,damage,maxDamage,status,reserve,bid,nextBid,debit,endsCycle,owned,leading,action,shop,List.of());
+        }
         public Row(String title,String item,int quantity,int damage,int maxDamage,String status,long reserve,long bid,
                    long nextBid,long debit,long endsCycle,boolean owned,boolean leading,Action action){
             this(title,item,quantity,damage,maxDamage,status,reserve,bid,nextBid,debit,endsCycle,owned,leading,action,null);
         }
         public Row {
             Objects.requireNonNull(action); text(title, MAX_TITLE); text(item, MAX_ITEM); text(status, 40);
+            details=List.copyOf(details);
+            if(details.size()>MAX_DETAILS||shop!=null&&!details.isEmpty())throw new IllegalArgumentException("Invalid market details");
+            for(String detail:details)text(detail,MAX_DETAIL);
             if (quantity < 1 || damage < 0 || maxDamage < 0 || (maxDamage > 0 && damage > maxDamage)
                     || reserve < 0 || reserve > MAX_PRICE || bid < 0 || bid > MAX_PRICE
                     || nextBid < 0 || nextBid > MAX_PRICE || debit < 0 || debit > nextBid || endsCycle < 0)
@@ -84,10 +92,14 @@ public final class PhoneMarket {
         var matches=new ArrayList<Integer>();
         for(int i=0;i<view.rows().size();i++){
             Row row=view.rows().get(i);
-            if(category.includes(row)&&(term.isEmpty()||row.title().toLowerCase(Locale.ROOT).contains(term)
+            if(!category.includes(row))continue;
+            boolean matched=com.huntersandgates.society.commerce.MarketListingDetails.structured(term)
+                ?com.huntersandgates.society.commerce.MarketListingDetails.matchesClassification(row.details(),term)
+                :term.isEmpty()||row.title().toLowerCase(Locale.ROOT).contains(term)
                     ||row.item().toLowerCase(Locale.ROOT).contains(term)
-                    ||row.shop()!=null&&row.shop().address().toLowerCase(Locale.ROOT).contains(term)))
-                matches.add(i);
+                    ||row.shop()!=null&&row.shop().address().toLowerCase(Locale.ROOT).contains(term)
+                    ||row.details().stream().anyMatch(d->d.toLowerCase(Locale.ROOT).contains(term));
+            if(matched)matches.add(i);
         }
         return List.copyOf(matches);
     }

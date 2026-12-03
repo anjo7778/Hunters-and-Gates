@@ -84,7 +84,7 @@ public final class PhoneMarketService {
                 PhoneInbox.clean(BuiltInRegistries.ITEM.getKey(held.getItem()).toString(),PhoneMarket.MAX_ITEM),
                 held.getCount(),held.getDamageValue(),held.getMaxDamage(),
                 action==PhoneMarket.Action.OPEN_FIXED_PRICE?"NEW FIXED-PRICE LISTING":"NEW AUCTION",
-                0,0,0,0,0,true,false,action);
+                0,0,0,0,0,true,false,action,null,com.huntersandgates.equipment.EquipmentMarketPreview.details(held));
         return new Offer(null,CommerceState.Owner.player(viewer.getUUID()).toString(),"",exact,row);
     }
 
@@ -119,7 +119,8 @@ public final class PhoneMarketService {
                 stack.getCount(), stack.getDamageValue(), stack.getMaxDamage(),
                 lot.status==CommerceState.LotStatus.FIXED_PRICE&&cycle>=lot.endsCycle?"FIXED_PRICE EXPIRED":
                 lot.status == CommerceState.LotStatus.AUCTION && cycle >= lot.endsCycle ? "AWAITING SETTLEMENT" : lot.status.name(),
-                lot.reserve, lot.bid, next, debit, lot.endsCycle, own, leading, action);
+                lot.reserve, lot.bid, next, debit, lot.endsCycle, own, leading, action,null,
+                com.huntersandgates.equipment.EquipmentMarketPreview.details(stack));
         return new Offer(lot.id, lot.owner.toString(), Objects.toString(lot.bidder, ""), lot.stack.copy(), row);
     }
 

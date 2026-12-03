@@ -874,12 +874,7 @@ public final class CommerceService {
         try{return decode(lot.stack,server);}catch(RuntimeException unavailable){return ItemStack.EMPTY;}
     }
     private static List<String> listingDetails(ItemStack original){
-        if(original.isEmpty())return List.of("Original equipment details unavailable");
-        var details=new ArrayList<String>();
-        try{details.add(MarketListingDetails.classification(EquipmentMarketValue.profile(original).orElse(null)));}
-        catch(RuntimeException unavailable){details.add("Original equipment classification unavailable");}
-        if(original.isDamageableItem())details.add(MarketListingDetails.durability(original.getMaxDamage(),original.getDamageValue()));
-        return List.copyOf(details);
+        return com.huntersandgates.equipment.EquipmentMarketPreview.details(original);
     }
     public static Snapshot snapshot(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {
         Owner viewer = Owner.player(player.getUUID()); long cycle = data.getSimulationCycle();

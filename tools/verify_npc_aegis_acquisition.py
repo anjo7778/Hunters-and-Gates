@@ -16,6 +16,9 @@ import verify_god_acquisition as shared
 ROOT = Path(__file__).resolve().parents[1]
 TEST = "huntersgates:npc_aegis_native_acquisition"
 WORLD = "gametest-npc-aegis-acquisition"
+CHECKPOINT_FILE_LIMIT = 8 * 1024 * 1024
+CHECKPOINT_NBT_BUDGET = 64 * 1024 * 1024
+CHECKPOINTS = ("npc-aegis-funded-escrow.nbt", "npc-aegis-restored-escrow.nbt")
 FLAGS = (
     "native_public_party_admission", "native_helper_spawn_observed", "controlled_entrant_and_helpers",
     "nonwinning_helpers_ai_paused", "boss_health_unmodified", "boss_ai_unmodified", "native_god_protection_unchanged",
@@ -29,6 +32,7 @@ FLAGS = (
     "discarded_body_uuid_replacement_denied", "dead_native_body_row_denied", "duplicate_native_body_row_denied",
     "missing_native_player_participant_denied", "stale_native_session_witness_denied", "retired_original_body_denied",
     "funded_npc_escrow_reloaded", "restored_npc_escrow_reloaded", "npc_ledger_reloaded_before_use",
+    "conditional_native_return_recovery", "original_frame_held_until_recovery",
 )
 
 
@@ -64,6 +68,27 @@ def verify_evidence(row: dict) -> dict:
     shared.integer(row, "core_pickup_elapsed_ticks", unloaded + 1, 16_000)
     before = shared.integer(row, "native_cycle_before", 0, 2**63 - 1)
     after = shared.integer(row, "native_cycle_after", before + 7, 2**63 - 1)
+    injured = row.get("native_return_injured")
+    require(type(injured) is bool and row.get("native_return_recovery_owner") == "IndependentHunterPopulation.advanceDay",
+            "Conditional return recovery must use the actual independent native population owner")
+    injury_days = shared.integer(row, "native_return_injury_days", 0, 7)
+    recovery_cycles = shared.integer(row, "native_return_recovery_cycles", 0, 7)
+    require(recovery_cycles == (max(1, injury_days) if injured else 0) and (injured or injury_days == 0),
+            "Only the actually injured native return may receive its bounded original recovery cycles")
+    recovery_before = shared.integer(row, "native_recovery_cycle_before", before, after)
+    shared.integer(row, "native_recovery_cycle_after", recovery_before + recovery_cycles, recovery_before + recovery_cycles)
+    shared.integer(row, "native_frame_listing_cycle", recovery_before + recovery_cycles, after)
+    shared.integer(row, "native_checkpoint_file_limit", CHECKPOINT_FILE_LIMIT, CHECKPOINT_FILE_LIMIT)
+    shared.integer(row, "native_checkpoint_nbt_budget", CHECKPOINT_NBT_BUDGET, CHECKPOINT_NBT_BUDGET)
+    checkpoint_reads = row.get("native_checkpoint_reads")
+    require(type(checkpoint_reads) is dict and set(checkpoint_reads) == set(CHECKPOINTS),
+            "Both complete native Society checkpoint read observations are required")
+    for name in CHECKPOINTS:
+        observed = checkpoint_reads[name]
+        require(type(observed) is dict, "Missing native checkpoint reader observation: " + name)
+        shared.integer(observed, "compressed_bytes", 1, CHECKPOINT_FILE_LIMIT)
+        shared.integer(observed, "nbt_accounted_bytes", 1, CHECKPOINT_NBT_BUDGET)
+        shared.integer(observed, "native_hunter_profiles", 8, 1_000_000)
     require(row.get("npc_rank") == "S", "The controlled native helper must retain its human S licence")
     for key in ("actual_death_events", "actual_drop_events", "native_npc_refusals"):
         shared.integer(row, key, 1, 1)
@@ -140,7 +165,10 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
         "native-data/npc-aegis-restored-escrow.nbt": directory / "npc-aegis-restored-escrow.nbt",
         "native-data/npc-aegis-restored-ledger.dat": directory / "npc-aegis-restored-ledger.dat",
     }
-    hashes = {name: hashlib.sha256(shared.bounded_bytes(path)).hexdigest() for name, path in files.items()}
+    hashes, sizes = {}, {}
+    for name, path in files.items():
+        raw = shared.bounded_bytes(path, CHECKPOINT_FILE_LIMIT) if path.name in CHECKPOINTS else shared.bounded_bytes(path)
+        hashes[name], sizes[name] = hashlib.sha256(raw).hexdigest(), len(raw)
     require(hashes["native-data/npc-aegis-acquired-inventory.nbt"] == row["inventory_sha256"]
             and hashes["native-data/huntersgates_unique_aegis.dat"] == row["unique_ledger_sha256"],
             "Retained original native inventory/ledger bytes changed after the actual observation")
@@ -148,6 +176,9 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
                       ("npc-aegis-restored-escrow.nbt", "restored_escrow_sha256"),
                       ("npc-aegis-restored-ledger.dat", "npc_ledger_checkpoint_sha256")):
         require(hashes["native-data/" + name] == row[key], "Retained original NPC checkpoint bytes changed: " + name)
+    for name in CHECKPOINTS:
+        require(sizes["native-data/" + name] == row["native_checkpoint_reads"][name]["compressed_bytes"],
+                "Native checkpoint input size disagrees with the actual original file: " + name)
     return {"schema": 1, "scope": "native_npc_first_aegis_acquisition", "status": "pass", "test": TEST,
             "expected": 1, "passed": 1, "fresh_world_run": marker, "npc_first_owner": True,
             "original_use_and_resale": True, "artifact_sha256": hashes, **source}, files
@@ -172,3 +203,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

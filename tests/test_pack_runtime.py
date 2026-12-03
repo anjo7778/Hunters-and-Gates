@@ -289,7 +289,11 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         extra = p.read_json(source / 'addon/dependencies.lock.json')
         p.write_json(self.root / 'addon/dependencies.lock.json', extra)
         valid = deepcopy(self.lock)
-        self.assertEqual(len(dependencies.dependencies(self.root, valid)), 7)
+        prepared = dependencies.dependencies(self.root, valid)
+        self.assertEqual(len(prepared), 9)
+        self.assertTrue({658286, 266707, 388908, 482378, 1259252}.issubset(
+            {mod['projectID'] for mod in prepared}),
+            'Combined dependencies retain transport and accepted ParCool integrations')
         changed = deepcopy(valid)
         changed['external_runtime'][0]['runtimeGroup'] = None
         with self.assertRaisesRegex(p.PackError, 'locks disagree'):

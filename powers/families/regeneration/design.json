@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "family": "regeneration",
+  "definition": {
+    "transcendence": {
+      "name": "Eternal Body",
+      "mechanics": "Maintain a bounded record of actual hostile wounds and repair the most dangerous wound category first. A costly, limited stabilization can avert one eligible lethal outcome after earned preparation; it cannot repeatedly reset death for free.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Wound Memory",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Toxin Recovery",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Emergency Stabilization",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Recovery",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Scar Adaptation",
+        "mastery": "expert",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Full Reconstitution",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Eternal Body",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Suppression, sustained bursts, exhaustion and unrecoverable periods remain meaningful; friendly/self damage and temporary enemies provide no recovery-training credit.",
+    "npc_strategy": "Retreat when overwhelmed, prioritize survival over offensive casting, and spend a stabilization only on a real lethal threat.",
+    "optional_artifact": "Vital Seed",
+    "id": "regeneration",
+    "name": "Regeneration",
+    "category": "physical",
+    "registered_ids": [
+      "regeneration_1",
+      "regeneration_2",
+      "regeneration_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [
+      "adaptive_regeneration"
+    ],
+    "authority": {
+      "legacy_id": "regeneration_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

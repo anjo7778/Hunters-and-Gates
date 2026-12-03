@@ -1,0 +1,146 @@
+package com.huntersandgates.families.sans;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEvolution;
+import com.huntersandgates.power.*;
+import com.huntersandgates.progression.PowerProgression;
+import java.util.*;
+import java.util.function.Consumer;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.solocraft.api.AbilityCooldowns;
+import net.solocraft.api.HunterMana;
+
+/** Owner-only readout. All buttons use existing native commands; this channel never mutates gameplay. */
+@EventBusSubscriber(modid=HuntersGates.ID)
+public final class SansMenuNetwork {
+    public record Ability(String id,String name,boolean learned,int mana,int cooldown,int slots,String lock){
+        public Ability {
+            if(id==null||id.length()>128||name==null||name.length()>128||lock==null||lock.length()>2048
+                    ||mana< -1||cooldown<0||slots<0||slots>65535)throw new IllegalArgumentException("Unbounded ability readout");
+        }
+    }
+    public record State(boolean open,UUID owner,ResourceLocation world,long tick,int mana,int maximum,int level,String mastery,
+                        int reserve,int automation,int availableVariants,String variant,String placement,boolean extended,int selectedProfiles,int availableProfiles,
+                        int certificates,String progression,List<Ability> abilities) implements CustomPacketPayload {
+        public State {
+            if(owner==null||world==null||mana<0||maximum<0||level<0||reserve<0||reserve>90||automation<0||automation>63
+                    ||availableVariants<0||availableVariants>15||mastery==null||mastery.length()>64||variant==null||variant.length()>32||placement==null||placement.length()>32
+                    ||selectedProfiles<0||selectedProfiles>127||availableProfiles<0||availableProfiles>127||certificates<0||certificates>63
+                    ||progression==null||progression.length()>2048||abilities==null||abilities.size()>96)
+                throw new IllegalArgumentException("Unbounded Sans menu");
+            abilities=List.copyOf(abilities);
+            if(abilities.stream().map(Ability::id).distinct().count()!=abilities.size())throw new IllegalArgumentException("Duplicate ability readout");
+        }
+        public static final Type<State> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_menu_state"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,State> CODEC=new StreamCodec<>(){
+            public State decode(RegistryFriendlyByteBuf b){
+                boolean open=b.readBoolean();UUID owner=b.readUUID();var world=b.readResourceLocation();long tick=b.readLong();
+                int mana=b.readVarInt(),maximum=b.readVarInt(),level=b.readVarInt();String mastery=b.readUtf(64);
+                int reserve=b.readVarInt(),automation=b.readVarInt(),variants=b.readVarInt();String variant=b.readUtf(32),placement=b.readUtf(32);
+                boolean extended=b.readBoolean();int selected=b.readVarInt(),available=b.readVarInt(),certificates=b.readVarInt();String progression=b.readUtf(2048);
+                int count=b.readVarInt();if(count<0||count>96)throw new IllegalArgumentException("Too many Sans abilities");
+                var abilities=new ArrayList<Ability>(count);
+                for(int i=0;i<count;i++)abilities.add(new Ability(b.readUtf(128),b.readUtf(128),b.readBoolean(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readUtf(2048)));
+                return new State(open,owner,world,tick,mana,maximum,level,mastery,reserve,automation,variants,variant,placement,extended,selected,available,certificates,progression,abilities);
+            }
+            public void encode(RegistryFriendlyByteBuf b,State s){
+                b.writeBoolean(s.open);b.writeUUID(s.owner);b.writeResourceLocation(s.world);b.writeLong(s.tick);
+                b.writeVarInt(s.mana);b.writeVarInt(s.maximum);b.writeVarInt(s.level);b.writeUtf(s.mastery,64);
+                b.writeVarInt(s.reserve);b.writeVarInt(s.automation);b.writeVarInt(s.availableVariants);b.writeUtf(s.variant,32);b.writeUtf(s.placement,32);
+                b.writeBoolean(s.extended);b.writeVarInt(s.selectedProfiles);b.writeVarInt(s.availableProfiles);b.writeVarInt(s.certificates);b.writeUtf(s.progression,2048);
+                b.writeVarInt(s.abilities.size());for(var a:s.abilities){
+                    b.writeUtf(a.id,128);b.writeUtf(a.name,128);b.writeBoolean(a.learned);b.writeVarInt(a.mana);b.writeVarInt(a.cooldown);b.writeVarInt(a.slots);b.writeUtf(a.lock,2048);
+                }
+            }
+        };
+        public Type<State> type(){return TYPE;}
+    }
+    private static Consumer<State> receiver=state->{};
+    private static final Map<ServerPlayer,Long> LAST=new WeakHashMap<>();
+    private SansMenuNetwork(){}
+    private static int amount(double value){return Double.isFinite(value)?(int)Math.round(Math.max(0,Math.min(Integer.MAX_VALUE,value))):0;}
+    public static State snapshot(ServerPlayer p,boolean open){
+        if(p==null||!p.server.isSameThread()||!PowerCombat.eligible(p,PowerFamily.SANS))throw new IllegalArgumentException("Owned native Sans required");
+        var abilities=new ArrayList<Ability>();
+        for(var a:PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans")).sorted(Comparator.comparing(PowerCatalog.Ability::name)).toList()){
+            boolean learned=NativeHunterAccess.hasLearned(p,a.name());int slots=0;
+            for(int i=1;i<=16;i++)if(a.name().equals(NativeHunterAccess.equipped(p,i)))slots|=1<<(i-1);
+            abilities.add(new Ability(a.id(),a.name(),learned,NativeCastCommits.previewPlayerMana(p,a),
+                    AbilityCooldowns.remainingSeconds(p,HuntersGates.ID,a.id()),slots,lock(p,a,learned)));
+        }
+        int selected=0,available=0;
+        for(var mode:SansSustainedProfiles.Mode.values())if(mode!=SansSustainedProfiles.Mode.NONE){
+            if(SansSustainedProfiles.available(p,mode))available|=1<<mode.ordinal();
+            if(SansSustainedProfiles.snapshot(p,PowerCatalog.get().abilities().get(mode.root)).active())selected|=1<<mode.ordinal();
+        }
+        int automation=(SansAutomaticControls.blasters(p)?1:0)|(SansAutomaticControls.bones(p)?2:0);
+        String[] reactions={"survival","counter","reversal","spatial"};
+        for(int i=0;i<reactions.length;i++)if(SansReactionPreferences.enabled(p,reactions[i]))automation|=1<<(i+2);
+        var quote=SansBlasterProfiles.snapshot(p,PowerCatalog.get().abilities().get("gaster_blaster"));
+        int variants=0;for(var variant:SansBlasterProfiles.Profile.values())if(SansBlasterProfiles.available(p,variant))variants|=1<<variant.ordinal();
+        String progress=SansQualification.newTranscendent(p)?"New Transcendent qualification earned.":SansQualification.lockReason(p,JudgmentTrialProgress.Trial.TRANSCENDENCE);
+        if(progress.isBlank())progress="Ready for the separate Transcendence trial.";
+        progress+=" Authority and God: unavailable native qualification provider.";
+        return new State(open,p.getUUID(),p.level().dimension().location(),p.level().getGameTime(),amount(HunterMana.current(p)),amount(HunterMana.maximum(p)),
+                NativeHunterAccess.level(p),PowerProgression.earned(p,"sans").displayName(),SansAutomaticControls.reserve(p),automation,variants,
+                quote.profile(0).id(),SansBlasterPlacement.snapshot(p).mode().id(),quote.extended(),selected,available,Math.max(0,Math.min(63,SansQualification.branchMask(p))),
+                progress.length()>2048?progress.substring(0,2048):progress,abilities);
+    }
+    private static String lock(ServerPlayer p,PowerCatalog.Ability a,boolean learned){
+        if(SansRoadmapRules.requiresTrueAuthority(a.id())||SansRoadmapRules.requiresGodQualification(a.id()))return "Unavailable: the pinned native runtime has no verified "+(SansRoadmapRules.requiresGodQualification(a.id())?"God":"Authority")+" qualification provider.";
+        var refinement=SansSustainedProfiles.snapshot(p,a);
+        if(refinement.active()&&!refinement.eligible(p)){
+            var mode=refinement.mode();
+            if(mode==SansSustainedProfiles.Mode.AUTHORITY)return "Unavailable: the selected Authority profile needs a verified native qualification provider.";
+            if(mode==SansSustainedProfiles.Mode.LEGION)return "The selected Legion profile requires the separate new Transcendent qualification.";
+            return "Selected "+mode.id()+" profile requires the learned root, "+mode.mastery.displayName()+" mastery and native level "+SansQualification.effectiveLevel(p,mode.level)+".";
+        }
+        if(!SansBlasterProfiles.snapshot(p,a,refinement).eligible(p))return "The saved blaster composition requires an earned variant that is currently unavailable. Select Standard or reset this ability's mix.";
+        if((a.id().equals("sans_causality_lock")||a.id().equals("sans_gaster_constellation"))&&!SansQualification.newTranscendent(p)){
+            String reason=SansQualification.lockReason(p,JudgmentTrialProgress.Trial.TRANSCENDENCE);
+            return reason.isBlank()?"Complete the separate Transcendence trial.":reason;
+        }
+        if(a.id().equals(SansDimensionalRoutes.ID)&&!SansDimensionalRoutes.nativeAuthorized(p))return SansDimensionalRoutes.unavailableReason(p);
+        if(PowerEvolution.canUse(p,a)&&learned)return "";
+        if(a.id().equals("sans_authority")&&!NativeHunterAccess.isSystemPlayer(p))return "Requires the native System unlock and level 100.";
+        int level=SansRoadmapRules.contains(a.id())?SansQualification.effectiveLevel(p,SansRoadmapRules.level(a.id())):PowerEvolution.minimumLevel(a);
+        if(NativeHunterAccess.level(p)<level)return "Requires native level "+level+"; current level "+NativeHunterAccess.level(p)+".";
+        if(a.id().equals("sans_soul_marionette")){
+            var missing=new ArrayList<String>();
+            for(String id:List.of("sans_soul_grip","sans_blue_soul","sans_soul_slam","sans_soul_crush","sans_gravity_reversal")){
+                var required=PowerCatalog.get().abilities().get(id);if(!NativeHunterAccess.hasLearned(p,required.name()))missing.add(required.name());
+            }
+            if(!missing.isEmpty())return "Learn first: "+String.join(", ",missing)+".";
+        }
+        return "Requires "+a.requiredMastery().displayName()+" mastery and the original native learned-skill qualification.";
+    }
+    public static boolean send(ServerPlayer p,boolean open){
+        if(p==null||!p.server.isSameThread()||!PowerCombat.eligible(p,PowerFamily.SANS)||p.connection==null||!p.connection.hasChannel(State.TYPE.id()))return false;
+        long now=p.level().getGameTime();Long previous=LAST.get(p);if(previous!=null&&now>=previous&&now-previous<4)return false;
+        LAST.put(p,now);PacketDistributor.sendToPlayer(p,snapshot(p,open));return true;
+    }
+    public static void installClient(Consumer<State> value){receiver=Objects.requireNonNull(value);}
+    @SubscribeEvent public static void commands(RegisterCommandsEvent event){
+        event.getDispatcher().register(Commands.literal("huntersans").then(Commands.literal("menu")
+                .executes(c->{boolean sent=send(c.getSource().getPlayerOrException(),true);if(!sent)c.getSource().sendFailure(Component.literal("An awakened Sans owner and a compatible client are required. Try /hunterpowers status."));return sent?1:0;})
+                .then(Commands.literal("refresh").executes(c->send(c.getSource().getPlayerOrException(),false)?1:0))));
+    }
+    @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+    public static final class Network {
+        @SubscribeEvent public static void register(RegisterPayloadHandlersEvent event){event.registrar("sans-menu-1").optional().playToClient(State.TYPE,State.CODEC,
+                (state,context)->context.enqueueWork(()->receiver.accept(state)));}
+    }
+}

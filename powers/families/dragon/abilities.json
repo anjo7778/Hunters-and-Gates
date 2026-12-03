@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "family": "dragon",
+  "abilities": [
+    {
+      "id": "dragon_1",
+      "family": "dragon",
+      "name": "Hunter Draconic Ascension",
+      "summary": "Draconic Ascension \u2014 Dragon",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "dragon",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.4,
+          "armor": 5,
+          "slow_falling": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "dragon_2",
+      "family": "dragon",
+      "name": "Hunter Dragon Breath",
+      "summary": "Dragon Breath \u2014 Dragon",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 13,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "fire_ticks": 60
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "dragon_authority",
+      "family": "dragon",
+      "name": "Hunter Dragon Authority",
+      "summary": "God-class expression of Dragon.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "dragon",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.4,
+          "armor": 5,
+          "slow_falling": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

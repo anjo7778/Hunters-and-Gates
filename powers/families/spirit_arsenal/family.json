@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "family": "spirit_arsenal",
+  "definition": {
+    "id": "spirit_arsenal",
+    "name": "Spirit Arsenal",
+    "category": "weapons_and_summons",
+    "awakening_weight": 3,
+    "enabled": true,
+    "authority": "spirit_arsenal_authority",
+    "authority_eligible": false,
+    "status": "development_kit",
+    "player_use": true,
+    "npc_use": true,
+    "maximum_strength_determined_by_rarity": false,
+    "automatic_awakening": true,
+    "restricted": false,
+    "default_availability": "shared",
+    "rarity": "rare"
+  }
+}

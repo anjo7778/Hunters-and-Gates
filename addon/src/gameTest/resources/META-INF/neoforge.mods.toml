@@ -28,3 +28,6 @@ requiredMods=["slrdungeons"]
 [[mixins]]
 config="huntersgates.game_test.workshop_restart.mixins.json"
 requiredMods=["hunter_society", "slrforge"]
+
+[[mixins]]
+config="huntersgates.judgment-tests.mixins.json"

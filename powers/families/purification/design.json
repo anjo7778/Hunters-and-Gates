@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "purification",
+  "definition": {
+    "transcendence": {
+      "name": "Immutable Sanctity",
+      "mechanics": "Maintain a bounded clean refuge that removes eligible hostile effects while preserving beneficial and externally owned statuses. Cleansing a dangerous effect spends refuge allocation and opens a short vulnerability window.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Corruption Reading",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Clean Boundaries",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Cleanse",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Purity Ward",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Consecrated Path",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rebuking Light",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sanctified Refuge",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Immutable Sanctity",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Native energy, effect eligibility, suppressed wards and renewed pressure counter cleansing; it does not erase unrelated mod progression, forms or player choices.",
+    "npc_strategy": "Cleanse a genuine harmful effect, protect the recovery lane, and avoid stripping useful teammate effects.",
+    "optional_artifact": "Sanctity Bell",
+    "id": "purification",
+    "name": "Purification",
+    "category": "support",
+    "registered_ids": [
+      "purification_1",
+      "purification_2",
+      "purification_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "purification_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "clean_production_gates_passed",
+  "baseline_commit": "9c697ecf96946fcf3a509bb56fd549d3d60f6103",
+  "tested_source_commit": "e40ab8386d8a556919ac3e5595021e95e0b412a6",
+  "branch": "feature/funded-controller-admission",
+  "source_manifest_sha256": "abd73f7ba94d6144001b7054c73f9ad575ce0539dafa471835983131feaf2efa",
+  "shared_production_sha256": {
+    "addon/src/main/java/com/huntersandgates/platform/PowerEngine.java": "cddc74413b4ba85b3b8f0901c205599d0bf41874c5c8c096c5e8f7e11b0832c6",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModule.java": "d5ad51e0f7aaf94038079eb3b85106af53190d03388b51fcf71f0b1b3ea9cc0a",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModules.java": "a99fb08dd2a0333f3e751d474f899ae98df636fa6ce259a5c462cdff61fb1689",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyExecution.java": "2d7c33426300b8927b65cd55707d506fa2b1b9d13d535c505cc4cbcdcadd6414",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyConstructs.java": "895df6dff1818c29ee672908ad5b19112d67d23b83881d79cac6f3479f7f4502",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/LeasedFamilyController.java": "6f44f7b3d08659a16c8dc6a04dd348a4cf7266b7c694fde5154c7d30cd9897ad",
+    "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java": "56eedd1155402e786b41e931b7fd9c1893592f80673d3d2e1405d0f548e94c1d",
+    "addon/src/main/java/com/huntersandgates/mixin/ContributedCastCommitMixin.java": "01d42ef32afb693aba6b76b7d2639ab70c8286695a86928977aba286249daf56",
+    "addon/src/main/java/com/huntersandgates/society/NativeSocietyPowerBridge.java": "c1423c438f91947bf8853b208b0da15bba762c11c79ee9ae3201fe4243affb8a"
+  },
+  "same_nine_production_files_as_disposable_proof": true,
+  "verification": {
+    "all_four_java_source_sets": "compiled",
+    "jvm": {
+      "tests": 202,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reports": 40
+    },
+    "full_native": {
+      "tests": 450,
+      "failures": 0,
+      "errors": 0,
+      "native_observation_cases": 12,
+      "synthetic_fixture_cases_loaded": 0,
+      "xml_sha256": "c2bcea42bc28f91f022ed47615bb677b646cb08c8fbce2f015692ce09534b228",
+      "family_evidence_sha256": "1856e4a18f0ecd2f871e631121a08e342fe324d39509800359bbbc828277c0f5",
+      "log_sha256": "46c17faedf4f8ad6263e8436d5e14c21dad3c4f835da121d7de111a66608c965"
+    },
+    "society_absent_native": {
+      "tests": 248,
+      "failures": 0,
+      "errors": 0,
+      "native_observation_cases": 10,
+      "synthetic_fixture_cases_loaded": 0,
+      "xml_sha256": "1f7027b89d211cc28f4a5d008848a49463ee3addc68f3b97cc93950ddd1f3f0b",
+      "family_evidence_sha256": "d2c36ffbd64f0f59fccd592593b362538aabca5fa76f53430804debe8926949c",
+      "log_sha256": "d19625c20a1ddce241c8471a22443263b859982b5391a7d4e0c3dd00e5225009"
+    },
+    "build": "passed",
+    "jar_inspection": {
+      "jars": [
+        {
+          "file": "addon/build/libs/huntersgates-0.6.0-alpha.1.jar",
+          "sha256": "7c6b5b8a457ae9fdc29b1c6df1da2fd885d7dd6166a00d62aa8fd46c1e69affe",
+          "size": 2812742,
+          "forbidden_fixture_hits": [],
+          "runtime_catalog_sha256": "4f21af7eaf0a17dd89960ccd07226f910fd46cf37c8364908591d91a56ee2737"
+        }
+      ],
+      "passed": true,
+      "assets_tree_unchanged": true
+    },
+    "source_unchanged_across_all_gates": true
+  },
+  "production_content": {
+    "abilities": 279,
+    "catalogue_sha256": "4f21af7eaf0a17dd89960ccd07226f910fd46cf37c8364908591d91a56ee2737",
+    "new_fixture_abilities": 0,
+    "new_fixture_providers": 0,
+    "baseline_catalogue_provider_indexes_and_assets_preserved": true
+  },
+  "separate_disposable_proof": {
+    "manifest": "tools/fixtures/funded_controller/manifest.json",
+    "source_manifest_sha256": "5cb3a59217f71ecc38df0f8a468337ca60b9fbdc53d03de8a6a34bc748678937",
+    "full_native": {
+      "tests": 460,
+      "failures": 0,
+      "errors": 0,
+      "funded_cases": 10,
+      "xml_sha256": "dd62b2d85ec46130d138baa5a16a716009e826bf5e9db37bcba5f9d0d2feb187"
+    },
+    "society_absent_native": {
+      "tests": 254,
+      "failures": 0,
+      "errors": 0,
+      "funded_cases": 6,
+      "xml_sha256": "866c01656bc0730d9cd691b880046986d2d31b2e246936158ebf6ce5d5cd9b6f"
+    },
+    "receipt_sha256": "22fb8ceb87f2c7a690915648f607525f9073388be222fb4decc8e1f013eac4ea"
+  },
+  "limits": [
+    "One explicitly opted-in canonical EXTENSION/new controller only; non-opted-in admission is unchanged.",
+    "Guarded SPI/pure planning contract, not a Java sandbox or a change to legacy direct static cosmetic APIs.",
+    "Native pending presentation flag/distance gate tested; no new rendered client or performance gate.",
+    "Late safety denial retains actual payment. No refund or atomic rollback.",
+    "No old paid-generation custody/reservation/replacement/sacrifice/recovery/transfer implementation.",
+    "Summons494bd99 and Forms unpaidBreath/pastarraylost remain required future acceptance.",
+    "Nonspawn action proposal is review-only; no dummy-controller payments or typed equipped-item activation.",
+    "No installed instance, main branch, release or pin changed. Raw machine/user logs are retained privately, not committed."
+  ]
+}

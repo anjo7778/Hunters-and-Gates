@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "sans",
+  "definition": {
+    "family": "sans",
+    "primary": "#9eeaff",
+    "secondary": "#ffffff",
+    "shape": "soul",
+    "glyph": "magic_01",
+    "form": "none"
+  }
+}

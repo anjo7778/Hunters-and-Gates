@@ -2,6 +2,8 @@ package com.huntersandgates.tournament;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.platform.HumanPotential.Rank;
+import com.huntersandgates.platform.EntityDepartureCleanup;
+import com.huntersandgates.mixin.TournamentProjectileOwnerAccess;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.network.SocietyDirectory;
@@ -41,6 +43,8 @@ public final class TournamentService {
     private static final Map<MinecraftServer, Map<UUID, Long>> NEXT = new WeakHashMap<>();
     private static final Map<LivingEntity, Recovery> RECOVERY = new WeakHashMap<>();
     private static final Map<LivingEntity, Arena> SPECTATORS = new WeakHashMap<>();
+    private record DepartingProjectile(Projectile projectile, LivingEntity actor, Entity nativeOwner) {}
+    private static final Map<Projectile, DepartingProjectile> DEPARTING_PROJECTILES = new java.util.IdentityHashMap<>();
     private record Recovery(Arena arena, long until, float ceiling) {}
     private static final class Bout {
         final UUID event, match, firstId, secondId;
@@ -95,7 +99,7 @@ public final class TournamentService {
         CountryServer.requireThread(player.server);
         if (!society()) return no("Hunter Society is required for official tournament registration.");
         var saved = data(player.server); if (!saved.healthy()) return no("Tournament records are unreadable and preserved. Competitions are paused.");
-        if (!player.isAlive() || player.isRemoved()) return no("Return to active play before using tournament services.");
+        if (!player.isAlive() || player.isRemoved() || EntityDepartureCleanup.pending(player)) return no("Return to active play before using tournament services.");
         var state = saved.state(); long before = state.revision();
         try {
             Result result = switch (verb) {
@@ -207,7 +211,7 @@ public final class TournamentService {
             return "Academy NPC entrants must be enrolled in real mentorship or lessons.";
         if (event.rules().official() && !TournamentSocietyBridge.recognized(server, event, entrant))
             return "This Association does not recognize the entrant's current license.";
-        if (actor == null || !actor.isAlive() || !near(actor, event.arena(), 64)) return "The Hunter must be physically present near the venue.";
+        if (actor == null || !actor.isAlive() || EntityDepartureCleanup.pending(actor) || !near(actor, event.arena(), 64)) return "The Hunter must be physically present near the venue.";
         return TournamentSuppression.equipmentIssue(actor, event.rules().cap());
     }
     private static Result enrollNpc(MinecraftServer server, TournamentState state, UUID id, UUID hunter) {
@@ -343,6 +347,7 @@ public final class TournamentService {
     public static boolean opponents(Entity first, Entity second) {
         if (first == null || second == null || !first.isAlive() || !second.isAlive() || first.level() != second.level()) return false;
         LivingEntity firstOwner = damageOwner(first), secondOwner = damageOwner(second);
+        if (EntityDepartureCleanup.pending(firstOwner) || EntityDepartureCleanup.pending(secondOwner)) return false;
         Bout bout = bout(firstOwner);
         return bout != null && bout.other(firstOwner) == secondOwner
                 && TournamentArena.ring(bout.arena, firstOwner) && TournamentArena.ring(bout.arena, secondOwner)
@@ -351,7 +356,12 @@ public final class TournamentService {
     public static LivingEntity damageOwner(Entity source) {
         Entity current = source;
         for (int i = 0; i < 4 && current != null; i++) {
-            if (current instanceof Projectile projectile && projectile.getOwner() != null) { current = projectile.getOwner(); continue; }
+            if (current instanceof Projectile projectile) {
+                Entity nativeOwner = projectile.getOwner();
+                LivingEntity departing = pendingProjectileOwner(projectile);
+                if (departing != null) { current = departing; continue; }
+                if (nativeOwner != null) { current = nativeOwner; continue; }
+            }
             String raw = current.getPersistentData().getString("huntersgates_summoner");
             if (!raw.isBlank() && current.level() instanceof ServerLevel level) {
                 try { Entity owner = level.getEntity(UUID.fromString(raw)); if (owner != null && owner != current) { current = owner; continue; } }
@@ -361,9 +371,31 @@ public final class TournamentService {
         }
         return null;
     }
+    private static LivingEntity pendingProjectileOwner(Projectile projectile) {
+        if (projectile.level().isClientSide) return null;
+        var captured = DEPARTING_PROJECTILES.get(projectile);
+        if (captured == null || !EntityDepartureCleanup.pending(captured.actor(), EntityDepartureCleanup.Owner.TOURNAMENT)) return null;
+        Entity currentOwner = projectile.getOwner();
+        return (currentOwner == null || currentOwner == captured.nativeOwner())
+                && ((TournamentProjectileOwnerAccess) projectile).huntersgates$ownedBy(captured.nativeOwner()) ? captured.actor() : null;
+    }
+    /** A still-live intermediary summon can mask its unloaded participant in
+     * DamageSource.getEntity(). Only an already-observed pending projectile
+     * takes precedence; every other source keeps the ordinary native lookup. */
+    public static LivingEntity damageOwnerFrom(net.minecraft.world.damagesource.DamageSource source, boolean directFallback) {
+        Entity direct = source.getDirectEntity();
+        if (direct instanceof Projectile projectile) {
+            LivingEntity departing = pendingProjectileOwner(projectile);
+            if (departing != null) return departing;
+        }
+        LivingEntity owner = damageOwner(source.getEntity());
+        return owner != null || !directFallback ? owner : damageOwner(direct);
+    }
     public static boolean protectedEntity(Entity actor) {
         if (actor == null || actor.level().isClientSide || actor.getServer() == null) return false;
         LivingEntity owner = damageOwner(actor);
+        if (EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.TOURNAMENT)
+                || EntityDepartureCleanup.pending(owner, EntityDepartureCleanup.Owner.TOURNAMENT)) return true;
         if (participating(owner) || actor instanceof LivingEntity living && (SPECTATORS.containsKey(living) || RECOVERY.containsKey(living))) return true;
         var saved = DATA.get(actor.getServer());
         return actor instanceof LivingEntity && saved != null && saved.healthy() && saved.state().events().stream().filter(Event::active)
@@ -389,6 +421,7 @@ public final class TournamentService {
         bout.contested = true; if (owner == bout.first) bout.firstDamage += amount; else bout.secondDamage += amount;
     }
     public static void knockout(LivingEntity loser) {
+        if (EntityDepartureCleanup.pending(loser)) return;
         Bout bout = bout(loser); if (bout == null) return;
         bout.contested = true; finish(loser.getServer(), bout, bout.identity(bout.other(loser)), Outcome.KNOCKOUT);
     }
@@ -467,7 +500,7 @@ public final class TournamentService {
         setOpponent(first, second); setOpponent(second, first); inviteAudience(server, event);
     }
     private static boolean admissibleNow(LivingEntity actor) {
-        if (!actor.isAlive() || actor.isRemoved()) return false;
+        if (!actor.isAlive() || actor.isRemoved() || EntityDepartureCleanup.pending(actor)) return false;
         if (actor instanceof ServerPlayer player && (player.isCreative() || player.isSpectator())) return false;
         return !society() || TournamentSocietyBridge.activeLicense(actor);
     }
@@ -479,7 +512,7 @@ public final class TournamentService {
             try {
                 var person = TournamentSocietyBridge.npc(server, profile);
                 LivingEntity actor = TournamentSocietyBridge.loaded(server, person);
-                if (actor == null || participating(actor) || RECOVERY.containsKey(actor) || SPECTATORS.containsKey(actor)) continue;
+                if (actor == null || EntityDepartureCleanup.pending(actor) || participating(actor) || RECOVERY.containsKey(actor) || SPECTATORS.containsKey(actor)) continue;
                 saveReturn(actor); SPECTATORS.put(actor, event.arena()); Vec3 seat = TournamentArena.spectator(event.arena(), seats++);
                 if (actor instanceof Mob mob) mob.getNavigation().moveTo(seat.x, seat.y, seat.z, .8);
             } catch (IllegalArgumentException ignored) { /* Busy staff and unwilling Hunters keep their native activity. */ }
@@ -537,20 +570,57 @@ public final class TournamentService {
         var saved = data(server); if (saved.healthy() && saved.state().cancel(id, now(server))) saved.setDirty();
         Map<UUID, Long> next = NEXT.get(server); if (next != null) next.remove(id);
     }
+    private static boolean departureOwned(LivingEntity actor) {
+        return participating(actor) || RECOVERY.containsKey(actor) || SPECTATORS.containsKey(actor)
+                || TournamentSuppression.limited(actor) || actor.getPersistentData().contains(RETURN);
+    }
+    /** Only native non-player untracking needs deferred entity/position changes. */
+    public static void untracked(LivingEntity actor) {
+        if (!departureOwned(actor) || EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.TOURNAMENT)) return;
+        var captured = new ArrayList<DepartingProjectile>();
+        Bout active = bout(actor);
+        if (active != null && actor.level() instanceof ServerLevel level) {
+            // Native processUnloads may remove the body before ServerTick.Post,
+            // making Projectile.getOwner() forget it. Observe only this bout's
+            // existing cleanup area; no entities or ownership are changed here.
+            for (Entity entity : level.getEntities((Entity) null, TournamentArena.bounds(active.arena).inflate(32), e -> e instanceof Projectile)) {
+                var projectile = (Projectile) entity;
+                Entity nativeOwner = projectile.getOwner();
+                if (nativeOwner != null && damageOwner(projectile) == actor) {
+                    var retained = new DepartingProjectile(projectile, actor, nativeOwner);
+                    captured.add(retained); DEPARTING_PROJECTILES.put(projectile, retained);
+                }
+            }
+        }
+        EntityDepartureCleanup.defer(actor, EntityDepartureCleanup.Owner.TOURNAMENT, () -> {
+            try { departed(actor); }
+            finally {
+                for (var retained : captured) {
+                    // A real reassignment belongs to its new native owner and
+                    // must not be discarded using our earlier observation.
+                    Entity currentOwner = retained.projectile().getOwner();
+                    if ((currentOwner == null || currentOwner == retained.nativeOwner())
+                            && ((TournamentProjectileOwnerAccess) retained.projectile()).huntersgates$ownedBy(retained.nativeOwner())) retained.projectile().discard();
+                    DEPARTING_PROJECTILES.remove(retained.projectile(), retained);
+                }
+            }
+        });
+    }
     public static void departed(LivingEntity actor) {
-        if (!participating(actor) && !RECOVERY.containsKey(actor) && !SPECTATORS.containsKey(actor)
-                && !TournamentSuppression.limited(actor) && !actor.getPersistentData().contains(RETURN)) return;
+        if (!departureOwned(actor)) return;
         Bout active = bout(actor);
         if (active != null) finish(actor.getServer(), active, active.identity(active.other(actor)), Outcome.DISQUALIFICATION);
         RECOVERY.remove(actor); SPECTATORS.remove(actor); cleanup(actor); restoreReturn(actor);
     }
     public static void joined(LivingEntity actor) {
+        if (EntityDepartureCleanup.pending(actor)) return;
         if (!participating(actor)) { TournamentSuppression.cleanupStale(actor); restoreReturn(actor); }
     }
     public static void tick(MinecraftServer server) {
         if (!society()) return;
         var saved = data(server); if (!saved.healthy()) return; long tick = now(server); var state = saved.state();
         for (Bout bout : new ArrayList<>(bouts(server).values())) {
+            if (EntityDepartureCleanup.pending(bout.first) || EntityDepartureCleanup.pending(bout.second)) continue;
             Event event = state.event(bout.event);
             if (event == null || event.status() != Status.RUNNING || !state.enabled()) { cancel(server, bout.event); continue; }
             if (!bout.first.isAlive() || !bout.second.isAlive() || bout.first.isRemoved() || bout.second.isRemoved()
@@ -583,6 +653,7 @@ public final class TournamentService {
         }
         for (var entry : new ArrayList<>(RECOVERY.entrySet())) {
             LivingEntity actor = entry.getKey(); Recovery recovery = entry.getValue(); if (actor.getServer() != server) continue;
+            if (EntityDepartureCleanup.pending(actor)) continue;
             if (!actor.isAlive() || actor.isRemoved() || tick >= recovery.until() || actor.position().distanceToSqr(TournamentArena.medical(recovery.arena())) > 25) {
                 RECOVERY.remove(actor); restoreReturn(actor); continue;
             }
@@ -590,6 +661,7 @@ public final class TournamentService {
         }
         for (var entry : new ArrayList<>(SPECTATORS.entrySet())) {
             LivingEntity actor = entry.getKey(); if (actor.getServer() != server) continue;
+            if (EntityDepartureCleanup.pending(actor)) continue;
             if (!actor.isAlive() || actor.isRemoved() || !near(actor, entry.getValue(), 32)
                     || state.events().stream().noneMatch(e -> e.active() && e.arena().equals(entry.getValue()))) {
                 SPECTATORS.remove(actor); restoreReturn(actor);
@@ -635,6 +707,7 @@ public final class TournamentService {
         for (LivingEntity actor : new ArrayList<>(RECOVERY.keySet())) if (actor.getServer() == server) { cleanup(actor); restoreReturn(actor); RECOVERY.remove(actor); }
         for (LivingEntity actor : new ArrayList<>(SPECTATORS.keySet())) if (actor.getServer() == server) { restoreReturn(actor); SPECTATORS.remove(actor); }
         DATA.remove(server); BOUTS.remove(server); NEXT.remove(server);
+        DEPARTING_PROJECTILES.values().removeIf(captured -> captured.actor().getServer() == server);
     }
     private static void notify(LivingEntity actor, String text) { if (actor instanceof ServerPlayer player) player.displayClientMessage(Component.literal(text), false); }
     private static String title(String name) { String text = name.toLowerCase(Locale.ROOT).replace('_', ' '); return Character.toUpperCase(text.charAt(0)) + text.substring(1); }

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "family": "vector_manipulation",
+  "definition": {
+    "transcendence": {
+      "name": "Absolute Vector Calculus",
+      "mechanics": "Define a local reference frame and selectively rewrite bounded incoming/outgoing velocity components. Redirect only acquired trajectories, cap transferred momentum, and choose allies exempt from the frame.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Vector Read",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Directed Step",
+        "mastery": "intermediate",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Directional Ward",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Vector Pin",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Vector Cut",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Momentum Reversal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ally Deflection",
+        "mastery": "expert",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Vector Frame",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Absolute Vector Calculus",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Unknown vectors, area effects, line breaks and finite calculation/energy slots remain counters; no infinite acceleration or passive universal reflection.",
+    "npc_strategy": "Protect a directional lane, redirect a dangerous projectile, and use a pin only when it will not pull a threat into allies.",
+    "optional_artifact": "Vector Compass",
+    "id": "vector_manipulation",
+    "name": "Vector Manipulation",
+    "category": "physical",
+    "registered_ids": [
+      "vector_manipulation_1",
+      "vector_manipulation_2",
+      "vector_manipulation_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Vectors",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Resolve a multi-angle vector trial without infinite momentum or recursive reflection.",
+      "complete": "Change one supported local vector-frame relation with conserved bounds and protected exclusions.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

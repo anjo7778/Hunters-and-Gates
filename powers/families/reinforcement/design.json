@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "reinforcement",
+  "definition": {
+    "transcendence": {
+      "name": "Unified Reinforcement",
+      "mechanics": "Route finite reinforcement between an attacking limb, a guarded sector and an eligible ally. A transfer removes its prior allocation and respects native attack commitments; precision changes how force travels instead of simply adding permanent stats.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Force Alignment",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Limb",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Layered Brace",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Reinforcement",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Transmitted Strike",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Impact Return",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Transmission",
+        "mastery": "master",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Unified Reinforcement",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Finite allocation, recovery windows, suppression and mixed angles matter; no permanent native stat/rank changes or unlimited armor stacking.",
+    "npc_strategy": "Reinforce the current role, share protection with a vulnerable ally, and avoid reallocating during an unsafe native attack commitment.",
+    "optional_artifact": "Conductor Band",
+    "id": "reinforcement",
+    "name": "Reinforcement",
+    "category": "support",
+    "registered_ids": [
+      "reinforcement_1",
+      "reinforcement_2",
+      "reinforcement_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "reinforcement_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

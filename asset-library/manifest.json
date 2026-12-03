@@ -593,20 +593,97 @@
       "purpose": "Animated visual mantle wings only; no flight system, equipment, donor class or mod dependency."
     },
     {
-      "id": "huntersgates/gui/civic_theme.png",
-      "source": "Hunters & Gates original civic concept",
-      "source_path": "Original generated Countries, Hunter Society and Hunter Tablet concepts; SHA-256 recorded in docs/CIVIC_UI_REDESIGN.md",
-      "author": "Hunters & Gates project (generated concept artwork)",
-      "license": "PROJECT-ORIGINAL",
+      "id": "fx_undertale/textures/soul/soul_fill_blue.png",
+      "source": "FxUndertale",
+      "source_url": "https://modrinth.com/mod/fx_undertale/version/GGa0lBe2",
+      "source_path": "assets/fx_undertale/textures/gui/sprites/hud/soul_fill_blue.png",
+      "author": "dyed_fanxing",
+      "license": "MIT",
       "license_verified": true,
-      "attribution": "Project-original generated UI art. No third-party artwork copied and no additional license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/textures/gui/civic_theme.png",
-      "sha256": "d1ec6a03b37136592b69918eb0a062019f31d4624e1c35198d75f4d89bf3b6dd",
+      "license_evidence": "https://github.com/dyed-fanxing/fx-undertale/blob/040d6cdc451750eeaf9ba9b5332bd5b005661171/LICENSE",
+      "attribution": "Copyright (c) 2026 dyed_fanxing; retain MIT license notice.",
+      "source_archive_sha256": "59b1a53e9f152a9dc6059641aacb0dbb73d9eccfecfda3381f0d06a9459e0bd7",
+      "original_sha256": "84df4e4c23e2497bddec6c7a48b4cea395754623e3ccadab2654a6f04a229af8",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_fill_blue.png",
+      "sha256": "84df4e4c23e2497bddec6c7a48b4cea395754623e3ccadab2654a6f04a229af8",
+      "modifications": [],
+      "purpose": "Standalone Sans mechanical soul-state marker; no donor classes, equipment or runtime mod dependency."
+    },
+    {
+      "id": "fx_undertale/textures/soul/soul_outline_blue.png",
+      "source": "FxUndertale",
+      "source_url": "https://modrinth.com/mod/fx_undertale/version/GGa0lBe2",
+      "source_path": "assets/fx_undertale/textures/gui/sprites/hud/soul_outline_blue.png",
+      "author": "dyed_fanxing",
+      "license": "MIT",
+      "license_verified": true,
+      "license_evidence": "https://github.com/dyed-fanxing/fx-undertale/blob/040d6cdc451750eeaf9ba9b5332bd5b005661171/LICENSE",
+      "attribution": "Copyright (c) 2026 dyed_fanxing; retain MIT license notice.",
+      "source_archive_sha256": "59b1a53e9f152a9dc6059641aacb0dbb73d9eccfecfda3381f0d06a9459e0bd7",
+      "original_sha256": "656d92467f4a6316ed87dff424da018e8e70b5491a4f5aa3493851f6e8a61372",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_outline_blue.png",
+      "sha256": "656d92467f4a6316ed87dff424da018e8e70b5491a4f5aa3493851f6e8a61372",
+      "modifications": [],
+      "purpose": "Standalone Sans mechanical soul-state marker; no donor classes, equipment or runtime mod dependency."
+    },
+    {
+      "id": "fx_undertale/textures/soul/soul_monster_white.png",
+      "source": "FxUndertale",
+      "source_url": "https://modrinth.com/mod/fx_undertale/version/GGa0lBe2",
+      "source_path": "assets/fx_undertale/textures/gui/sprites/hud/soul_monster_white.png",
+      "author": "dyed_fanxing",
+      "license": "MIT",
+      "license_verified": true,
+      "license_evidence": "https://github.com/dyed-fanxing/fx-undertale/blob/040d6cdc451750eeaf9ba9b5332bd5b005661171/LICENSE",
+      "attribution": "Copyright (c) 2026 dyed_fanxing; retain MIT license notice.",
+      "source_archive_sha256": "59b1a53e9f152a9dc6059641aacb0dbb73d9eccfecfda3381f0d06a9459e0bd7",
+      "original_sha256": "6c046e2acef8a3b23cf38db3e7316fb45c1f7e85e837d9788e152cbdae5d73f7",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_monster_white.png",
+      "sha256": "6c046e2acef8a3b23cf38db3e7316fb45c1f7e85e837d9788e152cbdae5d73f7",
+      "modifications": [],
+      "purpose": "Standalone Sans mechanical soul-state marker; no donor classes, equipment or runtime mod dependency."
+    },
+    {
+      "id": "quaternius/animated_animals/wolf",
+      "source": "Quaternius Animated Animals",
+      "source_url": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "download_file_url": "https://drive.google.com/file/d/1lFQoQ9ln2Z2wGuFFWObj9i5jHqUl_ftG/view",
+      "source_path": "wolf.gltf",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": "https://drive.google.com/file/d/1F2uy8T2fRpdc6gZ4mnS02_C2E63WvKtn/view",
+      "attribution": "CC0 requires no attribution. Voluntary credit: animated animal model and original animations by Quaternius.",
+      "source_archive_sha256": "cc02e9d128b5715f352ee8bea086f97a35f1d875d240de99b0f9f2775c37d415",
+      "original_sha256": "cc02e9d128b5715f352ee8bea086f97a35f1d875d240de99b0f9f2775c37d415",
+      "path": "addon/src/main/resources/assets/huntersgates/meshes/creatures/wolf.json",
+      "sha256": "c6ef867ed1d6004ab81d156d63d929dde096c7fee75467122e3b5f3e2606328e",
       "modifications": [
-        "Crop text-free skyline, crystal, crest, portal, metal bezel and ornamental corner",
-        "Resize and quantize into the original 128x64 texture atlas"
+        "Extracted original triangle geometry, skin weights and material colors; converted selected authored idle/walk/attack animation transforms into bounded 20 Hz joint frames.",
+        "Retained the stag antlers as a rigid head attachment. No source scripts, donor code or additional animations packaged."
       ],
-      "purpose": "Civic interface decoration only; data and controls are supplied by Minecraft and the authenticated server."
+      "purpose": "Animated power summon presentation; no equippable item or donor mod dependency. Minecraft acceptance tracked separately."
+    },
+    {
+      "id": "quaternius/animated_animals/stag",
+      "source": "Quaternius Animated Animals",
+      "source_url": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "download_file_url": "https://drive.google.com/file/d/1URNoFeIFblJXPFOV6qwPrxZr5dLZ3YGx/view",
+      "source_path": "stag.gltf",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": "https://drive.google.com/file/d/1F2uy8T2fRpdc6gZ4mnS02_C2E63WvKtn/view",
+      "attribution": "CC0 requires no attribution. Voluntary credit: animated animal model and original animations by Quaternius.",
+      "source_archive_sha256": "170b964909d16d1ab4d428b1d714f25016913d32481acd9c3d62923192583be6",
+      "original_sha256": "170b964909d16d1ab4d428b1d714f25016913d32481acd9c3d62923192583be6",
+      "path": "addon/src/main/resources/assets/huntersgates/meshes/creatures/stag.json",
+      "sha256": "8007f0e2e9b943b18f5250c4e4b727c476e8f0eb6e8b7c0459bccc238dbc2e9a",
+      "modifications": [
+        "Extracted original triangle geometry, skin weights and material colors; converted selected authored idle/walk/attack animation transforms into bounded 20 Hz joint frames.",
+        "Retained the stag antlers as a rigid head attachment. No source scripts, donor code or additional animations packaged."
+      ],
+      "purpose": "Animated power summon presentation; no equippable item or donor mod dependency. Minecraft acceptance tracked separately."
     },
     {
       "id": "huntersgates/gui/civic_detail.png",
@@ -641,30 +718,168 @@
       "purpose": "Higher-resolution shared decorative panorama, with no baked statistics or controls."
     },
     {
-      "id": "huntersgates/modern/city_car.json",
+      "id": "huntersgates/gui/civic_theme.png",
+      "source": "Hunters & Gates original civic concept",
+      "source_path": "Original generated Countries, Hunter Society and Hunter Tablet concepts; SHA-256 recorded in docs/CIVIC_UI_REDESIGN.md",
+      "author": "Hunters & Gates project (generated concept artwork)",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original generated UI art. No third-party artwork copied and no additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/gui/civic_theme.png",
+      "sha256": "d1ec6a03b37136592b69918eb0a062019f31d4624e1c35198d75f4d89bf3b6dd",
+      "modifications": [
+        "Crop text-free skyline, crystal, crest, portal, metal bezel and ornamental corner",
+        "Resize and quantize into the original 128x64 texture atlas"
+      ],
+      "purpose": "Civic interface decoration only; data and controls are supplied by Minecraft and the authenticated server."
+    },
+    {
+      "id": "huntersgates/immersion/models/item/advanced_gate_scanner.json",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/advanced_gate_scanner.json",
+      "sha256": "900718d9825ee4d193c755e67304ed6cc2d6e79cbfc0d5b02396ccd17052f76f",
+      "modifications": [],
+      "purpose": "Original advanced Gate scanner item model."
+    },
+    {
+      "id": "huntersgates/immersion/models/item/gate_scanner.json",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/gate_scanner.json",
+      "sha256": "632b9261eb65ee246e72c08f1e362e6cd276a9cb4cdd70fec29864fe3e63c427",
+      "modifications": [],
+      "purpose": "Native generated item model referring to the original scanner icon."
+    },
+    {
+      "id": "huntersgates/immersion/models/item/slumber_elixir.json",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/slumber_elixir.json",
+      "sha256": "e1a45216ada4c5cb64cfd22c2af59000af1f06cec3ed73a30b1158315ad3b3a5",
+      "modifications": [],
+      "purpose": "Native model of original Slumber Elixir prototype."
+    },
+    {
+      "id": "huntersgates/immersion/sounds/emergency/gate_warning.ogg",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original procedural audio synthesis, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original synthesized sound; no third-party recording or musical composition copied.",
+      "path": "addon/src/main/resources/assets/huntersgates/sounds/emergency/gate_warning.ogg",
+      "sha256": "27eb1fbcf9b6e4be907c8db1d406ab80df228fe54fed140b2b9a8e48fdd0238e",
+      "modifications": [],
+      "purpose": "Two smoothly swept warning tones, 2.4 seconds, mono 16 kHz Ogg Vorbis for nearby public Gate-break alerts."
+    },
+    {
+      "id": "huntersgates/immersion/textures/item/advanced_gate_scanner.png",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/advanced_gate_scanner.png",
+      "sha256": "e4c51debe9f48b4ef3aed30109d42c84243f34459aa2119941b6fe4cdb3777ac",
+      "modifications": [],
+      "purpose": "Original 16x16 advanced scanner icon with distinct purple and cyan display."
+    },
+    {
+      "id": "huntersgates/immersion/textures/item/gate_scanner.png",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/gate_scanner.png",
+      "sha256": "4e31529c1a2741cb5129cc7812b69925570db42e14f54f99e6a98cbd868b5e5a",
+      "modifications": [],
+      "purpose": "Original 16x16 handheld scanner icon."
+    },
+    {
+      "id": "huntersgates/immersion/textures/item/hunter_license.png",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/hunter_license.png",
+      "sha256": "4c606e460e2562a039122ea76ed5b57c8ac379f86adaaa0b84acfb29e04d530b",
+      "modifications": [],
+      "purpose": "Original 16x16 physical Hunter license icon; no real credentials or private data in texture."
+    },
+    {
+      "id": "huntersgates/immersion/textures/item/slumber_elixir.png",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/slumber_elixir.png",
+      "sha256": "35bb5899d19b8a5ac31cad024e4a07cc4f4d0e258b7a0d23347e5154cb36e214",
+      "modifications": [],
+      "purpose": "Original 16x16 pixel-art specialized elixir prototype."
+    },
+    {
+      "id": "huntersgates/lang/en_us.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Reconciled original Phase 6 equipment, smartphone, immersion, medical, appearance, Osteoforge and Sans input translations.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
+      "sha256": "32f71fba431e43f51842b3f4f3c359559f4dd5a17bc1a5a0848ff14278aaa16b",
+      "modifications": [
+        "Combined independent first-party translation dictionaries; no duplicate keys or donor text.",
+        "Combined project-original Phase 2 appearance and immersion localization; both license notices retained.",
+        "Combined project-original appearance, Sans and smartphone localization keys; both original notices retained.",
+        "Preserved every Phase 6 and Sans key/value; the independent closed key list and original input bounds remain verified."
+      ],
+      "purpose": "Combined original English resources, including Phase 6 equipment translations, smartphone, medical, appearance and immersion localization; all original notices retained. Native appearance, Osteoforge and Sans reaction/input labels, and the original smartphone item name; existing translations are preserved."
+    },
+    {
+      "id": "huntersgates/modern/ambulance.json",
       "source": "Hunters & Gates original modern transport",
       "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/city_car.json",
-      "sha256": "1556e5445683a73c0d8786ddbfb24be287f5ac33aab6bd131590327390061295",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/ambulance.json",
+      "sha256": "baba9bda55c7725d6b13e411086c57cb38e5046bea0485c3145cc0014d318fa3",
       "modifications": [],
       "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
     },
     {
-      "id": "huntersgates/modern/city_taxi.json",
+      "id": "huntersgates/modern/ambulance_siren.ogg",
       "source": "Hunters & Gates original modern transport",
-      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "source_path": "Original synthesized 1.6-second mono frequency sweep (780\u20131040 Hz); generated for this project, encoded to Ogg Vorbis.",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
-      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/city_taxi.json",
-      "sha256": "f54760f81a600b480cd28b2f5b816ec1532d713f4962ce69c9d342334a2136bb",
+      "attribution": "Original synthesized audio, no sampled recording or third-party sound incorporated.",
+      "path": "addon/src/main/resources/assets/huntersgates/sounds/medical/ambulance_siren.ogg",
+      "sha256": "b4b9e3d3f0ef7285ae395289c79c9471b2a69e69465c79f2ebc91a4ea6a6a3c9",
       "modifications": [],
-      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+      "purpose": "Spatial emergency warning for actual player medical road journeys."
     },
     {
       "id": "huntersgates/modern/city_bus.json",
@@ -680,15 +895,41 @@
       "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
     },
     {
-      "id": "huntersgates/modern/ambulance.json",
+      "id": "huntersgates/modern/city_car.json",
       "source": "Hunters & Gates original modern transport",
       "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/ambulance.json",
-      "sha256": "baba9bda55c7725d6b13e411086c57cb38e5046bea0485c3145cc0014d318fa3",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/city_car.json",
+      "sha256": "1556e5445683a73c0d8786ddbfb24be287f5ac33aab6bd131590327390061295",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/modern/city_palette.png",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/automobile/city_palette.png",
+      "sha256": "be6153083b75436daf7a0805124e4aca47b8ae241a725ae4ba3ef5fea3d1f29d",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/modern/city_taxi.json",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/city_taxi.json",
+      "sha256": "f54760f81a600b480cd28b2f5b816ec1532d713f4962ce69c9d342334a2136bb",
       "modifications": [],
       "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
     },
@@ -719,44 +960,43 @@
       "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
     },
     {
-      "id": "huntersgates/modern/city_palette.png",
-      "source": "Hunters & Gates original modern transport",
-      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/automobile/city_palette.png",
-      "sha256": "be6153083b75436daf7a0805124e4aca47b8ae241a725ae4ba3ef5fea3d1f29d",
-      "modifications": [],
-      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
-    },
-    {
-      "id": "huntersgates/phone/en_us.json",
-      "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Reconciled original Phase 6 equipment, smartphone, immersion, medical, and appearance translations.",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
-      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "b7537ffda76a6b42e150b7c662e70b314dc14e36a2d85ae9b925a5b89db01b75",
-      "modifications": [
-        "Combined independent first-party translation dictionaries; no duplicate keys or donor text.",
-        "Combined project-original Phase 2 appearance and immersion localization; both license notices retained."
-      ],
-      "purpose": "Combined original English resources, including Phase 6 equipment translations, smartphone, medical, appearance and immersion localization; all original notices retained."
-    },
-    {
-      "id": "huntersgates/phone/smartphone.json",
+      "id": "huntersgates/phone/bank_card.json",
       "source": "Hunters & Gates original smartphone resources",
       "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/smartphone.json",
-      "sha256": "32bc15abc9d3f2c67517a7a3a016de18e244e06f6bd5bd3aff3debc7b89ef5ea",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bank_card.json",
+      "sha256": "4f481171a87ebd07b02612da4d4fc2999823dae9388bea66f612bb489963626f",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
+    },
+    {
+      "id": "huntersgates/phone/device_palette.png",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Original 32x32 solid-color 16-swatch RGB palette generated for the device models",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original first-party color palette; no donor textures or external binaries copied.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/device_palette.png",
+      "sha256": "e4b46e22c82fb4004152868205b9a5af91fd2bf29e4c8dd602ae15084ee717db",
+      "modifications": [],
+      "purpose": "Original opaque palette used by the eight detailed smartphone and accessory model definitions."
+    },
+    {
+      "id": "huntersgates/phone/gate_detector.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/gate_detector.json",
+      "sha256": "31d01c1edee75b645f479f3aa96f933a0b22db4e9bea720f461aac697fa0ec4b",
       "modifications": [
         "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
       ],
@@ -778,6 +1018,21 @@
       "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
+      "id": "huntersgates/phone/hunter_scanner.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/hunter_scanner.json",
+      "sha256": "a104a4f2f18307f32e2dd8bfaa289ce2233dee30da44cef3d47fe181ccc8530f",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
+    },
+    {
       "id": "huntersgates/phone/passport.json",
       "source": "Hunters & Gates original smartphone resources",
       "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
@@ -793,30 +1048,15 @@
       "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
-      "id": "huntersgates/phone/bank_card.json",
+      "id": "huntersgates/phone/smartphone.json",
       "source": "Hunters & Gates original smartphone resources",
       "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/bank_card.json",
-      "sha256": "4f481171a87ebd07b02612da4d4fc2999823dae9388bea66f612bb489963626f",
-      "modifications": [
-        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
-      ],
-      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
-    },
-    {
-      "id": "huntersgates/phone/vehicle_key.json",
-      "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/vehicle_key.json",
-      "sha256": "b3513bb5ccf375504daf912385d99f2653730e7e0f461ca69e5c39a60d982016",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/smartphone.json",
+      "sha256": "32bc15abc9d3f2c67517a7a3a016de18e244e06f6bd5bd3aff3debc7b89ef5ea",
       "modifications": [
         "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
       ],
@@ -838,164 +1078,19 @@
       "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
-      "id": "huntersgates/phone/hunter_scanner.json",
+      "id": "huntersgates/phone/vehicle_key.json",
       "source": "Hunters & Gates original smartphone resources",
       "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/hunter_scanner.json",
-      "sha256": "a104a4f2f18307f32e2dd8bfaa289ce2233dee30da44cef3d47fe181ccc8530f",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vehicle_key.json",
+      "sha256": "b3513bb5ccf375504daf912385d99f2653730e7e0f461ca69e5c39a60d982016",
       "modifications": [
         "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
       ],
       "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
-    },
-    {
-      "id": "huntersgates/phone/gate_detector.json",
-      "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/gate_detector.json",
-      "sha256": "31d01c1edee75b645f479f3aa96f933a0b22db4e9bea720f461aac697fa0ec4b",
-      "modifications": [
-        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
-      ],
-      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
-    },
-    {
-      "id": "huntersgates/modern/ambulance_siren.ogg",
-      "source": "Hunters & Gates original modern transport",
-      "source_path": "Original synthesized 1.6-second mono frequency sweep (780–1040 Hz); generated for this project, encoded to Ogg Vorbis.",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Original synthesized audio, no sampled recording or third-party sound incorporated.",
-      "path": "addon/src/main/resources/assets/huntersgates/sounds/medical/ambulance_siren.ogg",
-      "sha256": "b4b9e3d3f0ef7285ae395289c79c9471b2a69e69465c79f2ebc91a4ea6a6a3c9",
-      "modifications": [],
-      "purpose": "Spatial emergency warning for actual player medical road journeys."
-    },
-    {
-      "id": "huntersgates/phone/device_palette.png",
-      "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Original 32x32 solid-color 16-swatch RGB palette generated for the device models",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Original first-party color palette; no donor textures or external binaries copied.",
-      "path": "addon/src/main/resources/assets/huntersgates/textures/item/device_palette.png",
-      "sha256": "e4b46e22c82fb4004152868205b9a5af91fd2bf29e4c8dd602ae15084ee717db",
-      "modifications": [],
-      "purpose": "Original opaque palette used by the eight detailed smartphone and accessory model definitions."
-    },
-    {
-      "id": "huntersgates/immersion/textures/item/hunter_license.png",
-      "source": "Hunters & Gates original immersion props",
-      "source_path": "Original immersion development work, 2026-12-02",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/textures/item/hunter_license.png",
-      "sha256": "4c606e460e2562a039122ea76ed5b57c8ac379f86adaaa0b84acfb29e04d530b",
-      "modifications": [],
-      "purpose": "Original 16x16 physical Hunter license icon; no real credentials or private data in texture."
-    },
-    {
-      "id": "huntersgates/immersion/models/item/gate_scanner.json",
-      "source": "Hunters & Gates original immersion props",
-      "source_path": "Original immersion development work, 2026-12-02",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/gate_scanner.json",
-      "sha256": "632b9261eb65ee246e72c08f1e362e6cd276a9cb4cdd70fec29864fe3e63c427",
-      "modifications": [],
-      "purpose": "Native generated item model referring to the original scanner icon."
-    },
-    {
-      "id": "huntersgates/immersion/textures/item/gate_scanner.png",
-      "source": "Hunters & Gates original immersion props",
-      "source_path": "Original immersion development work, 2026-12-02",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/textures/item/gate_scanner.png",
-      "sha256": "4e31529c1a2741cb5129cc7812b69925570db42e14f54f99e6a98cbd868b5e5a",
-      "modifications": [],
-      "purpose": "Original 16x16 handheld scanner icon."
-    },
-    {
-      "id": "huntersgates/immersion/models/item/slumber_elixir.json",
-      "source": "Hunters & Gates original immersion props",
-      "source_path": "Original immersion development work, 2026-12-02",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/slumber_elixir.json",
-      "sha256": "e1a45216ada4c5cb64cfd22c2af59000af1f06cec3ed73a30b1158315ad3b3a5",
-      "modifications": [],
-      "purpose": "Native model of original Slumber Elixir prototype."
-    },
-    {
-      "id": "huntersgates/immersion/textures/item/slumber_elixir.png",
-      "source": "Hunters & Gates original immersion props",
-      "source_path": "Original immersion development work, 2026-12-02",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/textures/item/slumber_elixir.png",
-      "sha256": "35bb5899d19b8a5ac31cad024e4a07cc4f4d0e258b7a0d23347e5154cb36e214",
-      "modifications": [],
-      "purpose": "Original 16x16 pixel-art specialized elixir prototype."
-    },
-    {
-      "id": "huntersgates/immersion/models/item/advanced_gate_scanner.json",
-      "source": "Hunters & Gates original immersion props",
-      "source_path": "Original immersion development work, 2026-12-02",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/advanced_gate_scanner.json",
-      "sha256": "900718d9825ee4d193c755e67304ed6cc2d6e79cbfc0d5b02396ccd17052f76f",
-      "modifications": [],
-      "purpose": "Original advanced Gate scanner item model."
-    },
-    {
-      "id": "huntersgates/immersion/textures/item/advanced_gate_scanner.png",
-      "source": "Hunters & Gates original immersion props",
-      "source_path": "Original immersion development work, 2026-12-02",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
-      "path": "addon/src/main/resources/assets/huntersgates/textures/item/advanced_gate_scanner.png",
-      "sha256": "e4c51debe9f48b4ef3aed30109d42c84243f34459aa2119941b6fe4cdb3777ac",
-      "modifications": [],
-      "purpose": "Original 16x16 advanced scanner icon with distinct purple and cyan display."
-    },
-    {
-      "id": "huntersgates/immersion/sounds/emergency/gate_warning.ogg",
-      "source": "Hunters & Gates original immersion props",
-      "source_path": "Original procedural audio synthesis, 2026-12-02",
-      "author": "Hunters & Gates project",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Original synthesized sound; no third-party recording or musical composition copied.",
-      "path": "addon/src/main/resources/assets/huntersgates/sounds/emergency/gate_warning.ogg",
-      "sha256": "27eb1fbcf9b6e4be907c8db1d406ab80df228fe54fed140b2b9a8e48fdd0238e",
-      "modifications": [],
-      "purpose": "Two smoothly swept warning tones, 2.4 seconds, mono 16 kHz Ogg Vorbis for nearby public Gate-break alerts."
     },
     {
       "id": "typography/inter/font",
@@ -1027,35 +1122,6 @@
       "purpose": "Scoped native TrueType provider with vanilla fallback; not a global font replacement."
     },
     {
-      "id": "typography/rajdhani/font",
-      "source": "Rajdhani",
-      "source_url": "https://github.com/google/fonts/blob/659809eda7ec80537c26fcc286990c183a71dab0/ofl/rajdhani/Rajdhani-SemiBold.ttf",
-      "source_path": "ofl/rajdhani/Rajdhani-SemiBold.ttf",
-      "author": "Indian Type Foundry",
-      "license": "OFL-1.1",
-      "license_verified": true,
-      "license_evidence": "https://github.com/google/fonts/blob/659809eda7ec80537c26fcc286990c183a71dab0/ofl/rajdhani/OFL.txt",
-      "attribution": "Indian Type Foundry; unmodified font distributed with the SIL Open Font License 1.1.",
-      "original_sha256": "94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da",
-      "path": "addon/src/main/resources/assets/huntersgates/font/rajdhani.ttf",
-      "sha256": "94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da",
-      "modifications": [],
-      "purpose": "Power settings display headings; source revision 659809eda7ec80537c26fcc286990c183a71dab0"
-    },
-    {
-      "id": "typography/rajdhani/provider",
-      "source": "Hunters & Gates original civic concept",
-      "source_path": "First-party native font provider configuration",
-      "author": "Hunters & Gates",
-      "license": "PROJECT-ORIGINAL",
-      "license_verified": true,
-      "attribution": "Original project font provider configuration; the separately bundled typeface retains its own OFL notice.",
-      "path": "addon/src/main/resources/assets/huntersgates/font/rajdhani.json",
-      "sha256": "874120453126a9ea5b607f54c975b1b72fe7e752575dc0f58f19219ff300dc4e",
-      "modifications": [],
-      "purpose": "Scoped native TrueType provider with vanilla fallback; not a global font replacement."
-    },
-    {
       "id": "typography/orbitron/font",
       "source": "Orbitron",
       "source_url": "https://github.com/google/fonts/blob/659809eda7ec80537c26fcc286990c183a71dab0/ofl/orbitron/Orbitron%5Bwght%5D.ttf",
@@ -1083,6 +1149,253 @@
       "sha256": "1906b2fb1f4c28222dd82747a0ba410f62b8e7337cd111a17ed935354fec1f92",
       "modifications": [],
       "purpose": "Scoped native TrueType provider with vanilla fallback; not a global font replacement."
+    },
+    {
+      "id": "typography/rajdhani/font",
+      "source": "Rajdhani",
+      "source_url": "https://github.com/google/fonts/blob/659809eda7ec80537c26fcc286990c183a71dab0/ofl/rajdhani/Rajdhani-SemiBold.ttf",
+      "source_path": "ofl/rajdhani/Rajdhani-SemiBold.ttf",
+      "author": "Indian Type Foundry",
+      "license": "OFL-1.1",
+      "license_verified": true,
+      "license_evidence": "https://github.com/google/fonts/blob/659809eda7ec80537c26fcc286990c183a71dab0/ofl/rajdhani/OFL.txt",
+      "attribution": "Indian Type Foundry; unmodified font distributed with the SIL Open Font License 1.1.",
+      "original_sha256": "94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da",
+      "path": "addon/src/main/resources/assets/huntersgates/font/rajdhani.ttf",
+      "sha256": "94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da",
+      "modifications": [],
+      "purpose": "Power settings display headings; source revision 659809eda7ec80537c26fcc286990c183a71dab0"
+    },
+    {
+      "id": "typography/rajdhani/provider",
+      "source": "Hunters & Gates original civic concept",
+      "source_path": "First-party native font provider configuration",
+      "author": "Hunters & Gates",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project font provider configuration; the separately bundled typeface retains its own OFL notice.",
+      "path": "addon/src/main/resources/assets/huntersgates/font/rajdhani.json",
+      "sha256": "874120453126a9ea5b607f54c975b1b72fe7e752575dc0f58f19219ff300dc4e",
+      "modifications": [],
+      "purpose": "Scoped native TrueType provider with vanilla fallback; not a global font replacement."
+    }
+  ],
+  "first_party_assets": [
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/appearance/sans.json",
+      "source_path": "visuals/resourcepack/assets/huntersgates/appearance/sans.json",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "74bd2e44e8bc64348a3408e815e98cac412d7d84617de58678c7210d9f6e13b6",
+      "purpose": "Versioned Sans cosmetic palette definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/aura.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/aura.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "375303b31cb9dcef0256858928a672f79f4c95f6a642b7c925feb3c5ed178b45",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "501a5148b869ef09c610e39ea0f07fc4bf9c5b63",
+      "sha256": "e35edfab1c32281ccab298c4e6b2532fa68ae5c2e6b8d46eca0617a700fbd3eb",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/charge.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/charge.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "5b2debf5d74f35af75e26b773f30479425048383874dbbd5499d2e0c5644be92",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "2131a27db9841a5ca3359e7c7dda2fd0a6d584516ebe37aec48b6312c44702d0",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "63b7ff6bd368de838fbe6b2bd30a127eb3390818b2be6242d0789e1b6d3c6137",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/soul.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/soul.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "138d0f46716cf32c294ae76c0427f98ec58a495c1bcb6210b8910159f109a92e",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/spark.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/spark.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "9aaa63c2e65069c06893ba22508d3d1437d25b91323ad7aaf26051f6d6ea4304",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/trail.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/trail.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "f9a071cfb65f795de1454231cc8dd380ab2501ad2fedb76ea6fde0e5e3e00d5e",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/surface.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/surface.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "16896679c22dc7debe242e65fce40f6517e2e6eee919022be1ab1d4ad3766d61",
+      "purpose": "Animated portal interior and rotating energy layer"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/rim.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/rim.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "009c346be9b175c74002df9ae3a38172d1f227bd04e66b91e22d284593eabc24",
+      "purpose": "Gate rim and rank indicators"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/warning.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/warning.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "76f83b1b3b83f310957c82eda4cd37ad29e60e626e124fbd35856a3e8499a299",
+      "purpose": "Dungeon instability and break warning glyph"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/question.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/question.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "a7a0ebf7f38eda72702c4e92b442434b787fd66c4c7a9dec404810cd7af55878",
+      "purpose": "Unknown-state indicator"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/eclipse.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/eclipse.png",
+      "provenance": "Original procedural Omega gate mask created for the V5 visual development track; no third-party artwork.",
+      "source_commit": "001b8061a84419683ad1a1117be78f25572d9033",
+      "sha256": "bdf9c5dd8ac7703d05def43cbf6c66017d5d299237577eff7aca5ee427d68725",
+      "purpose": "Opaque dimensional eclipse interior"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/omega.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/omega.png",
+      "provenance": "Original procedural Omega gate mask created for the V5 visual development track; no third-party artwork.",
+      "source_commit": "001b8061a84419683ad1a1117be78f25572d9033",
+      "sha256": "4f52ae759c6ffbf9806e007f7c2429807a4029b9e10544aa8a63635c2e571e28",
+      "purpose": "Dedicated Omega rank glyph"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+      "provenance": "Original procedural equipment ornament mask created for the V6 visual development track; no third-party artwork.",
+      "source_commit": "e63b970c5928bdf1a8d4102dbd2e86d45eba6256",
+      "sha256": "12f08cdbe6a8b90aabbfaafec1ae3900c44c563141ced0db8403d78d090bc547",
+      "purpose": "Neutral elongated rune strip for weapon surface ornaments"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/socket.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/socket.png",
+      "provenance": "Original procedural equipment ornament mask created for the V6 visual development track; no third-party artwork.",
+      "source_commit": "e63b970c5928bdf1a8d4102dbd2e86d45eba6256",
+      "sha256": "1cf5f1ebd6160294ead005e6fade7cc8ed3cf4289d8016c91c02277e89fced3a",
+      "purpose": "Neutral gem/socket ornament for armor and accessories"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+      "provenance": "Original procedural UV atlas for the V6 armor-panel sample; no third-party artwork.",
+      "source_commit": "70eae53943abddc8cca99d4ba3234f92a739ee01",
+      "sha256": "531c3e843585c9c901e55fc1d772cc95de0b517ddb992b4a15d70adddbecf218",
+      "purpose": "Neutral base material mask matched to original three-face sample panel UVs"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+      "provenance": "Original procedural UV atlas for the V6 armor-panel sample; no third-party artwork.",
+      "source_commit": "70eae53943abddc8cca99d4ba3234f92a739ee01",
+      "sha256": "2d20d860b107cb674752033242b2e0eee72ab13c636b89bb80c93c607b508e73",
+      "purpose": "Independent emissive rune mask matched to original three-face sample panel UVs"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/ui/icons.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/ui/icons.png",
+      "source_commit": "d8ee139ed1cc0f618ead80700082247cf7b19be5",
+      "provenance": "Original vector line-art atlas generated from visuals/generate_system_icons.cjs; no third-party art.",
+      "purpose": "Neutral 25-cell native GUI artwork for skills, categories, equipment and gate status",
+      "sha256": "8d72209918434b1c1be60feb72e91a726fd6b02cc12200c9166d041bdf058b09"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: bone_barrage",
+      "sha256": "9a5f8923a3cbf66516c72a8d9cd297ba1ec455ea828a0539075d3f0b67da0cad"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/shortcut.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/shortcut.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: shortcut",
+      "sha256": "9454e1739176a719048f8c9e0dc72d59eaea4f3c935c614248f00cb509c617a5"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: gaster_blaster",
+      "sha256": "8c25167419051e9f1ce2fb96ac7cabd876e9bb1376d2554ea62405aac1a283ce"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: lightning_mantle",
+      "sha256": "3bb369fe62843b9884655e0e1e1e133de99cf4f30d04f2d56ab456cf999d9184"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: arc_lightning",
+      "sha256": "8f0af1e10c11b5dba08e7a28d97b88c6bb45762958d739d7eafe7a844e522c81"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: spirit_arsenal",
+      "sha256": "8ffd7f6f5177ebb9b09de933bd9c00415605f2b54e634aa0bda900cc6c34effe"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/kinetic_release.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/kinetic_release.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: kinetic_release",
+      "sha256": "5b69134f9d6e56e32082b606788d9467266642fda69dba32ff1f42abfae510ae"
     }
   ]
 }

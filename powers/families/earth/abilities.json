@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "family": "earth",
+  "abilities": [
+    {
+      "id": "earth_1",
+      "family": "earth",
+      "name": "Hunter Stone Spear",
+      "summary": "Stone Spear — Earth",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 7,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 0.5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "earth_2",
+      "family": "earth",
+      "name": "Hunter Earth Bastion",
+      "summary": "Earth Bastion — Earth",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 7,
+          "duration_ticks": 160,
+          "movement_speed": 0,
+          "mode": "earth"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "earth_authority",
+      "family": "earth",
+      "name": "Hunter Earth Authority",
+      "summary": "God-class expression of Earth.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 14,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 0.5
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "earth_fault_line",
+      "family": "earth",
+      "name": "Hunter Fault Line",
+      "summary": "Fault Line — Earth",
+      "detail": "Send four stone eruptions forward in sequence along solid ground. Struck enemies are briefly held. Gaps, walls and airborne targets break its reach. The raised stone fades and provides no physical cover.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "earth:fault_field",
+          "mode": "fault_line",
+          "node_count": 4,
+          "range": 16,
+          "damage": 4,
+          "charge_ticks": 12,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "earth_terraced_battlefield",
+      "family": "earth",
+      "name": "Hunter Terraced Battlefield",
+      "summary": "Terraced Battlefield — Earth",
+      "detail": "Raise a broad field of nine stone terraces that strike and briefly hold grounded enemies. Prepare a level, clear area; gaps and airborne enemies bypass the field. The terraces fade and provide no physical cover.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 340,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "earth:fault_field",
+          "mode": "terraces",
+          "node_count": 9,
+          "range": 16,
+          "damage": 6,
+          "charge_ticks": 24,
+          "duration_ticks": 140
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.families.sans.gametest.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["JudgmentHallTestAccess", "JudgmentSessionTestAccess", "JudgmentStoreTestAccess", "JudgmentGameTestSelectionMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -9,6 +9,37 @@ its named source. [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/1
 tracks the exact combined-source runs and merge decision. The active pack at
 this checkpoint is `0.5.0-alpha.7`.
 
+### Integration with current main
+
+Main first advanced to `8d43d919c9f83d5b3a85f720662f972ffb258e42`, tree
+`c50a84cfc5e4bc3730104c6736010f43488a3c72`, through the completed Sans
+combat/progression merge in PR #165. The next candidate preserves both that
+history and Phase 6 checkpoint `8886c0e50f217ad7e5ecb8ec52532835d829b5bf`,
+tree `645292ddc8bc92c65da64f5e56e74d8aecc25896`. The PR API's earlier base
+snapshot was stale: the actual branch ref introduced twenty conflicts, so no
+final acceptance workflow ran for `8886c0e5`. It then advanced to
+`afc794a1a461afb365ed6c3cde3124da83328d0f`, tree
+`2fbffb18aacb056eb1d95c7788e9f0949c0ebff7`, through PR #197. The combined
+candidate also retains that three-file native fixture update: tournament and
+Colossus preparation completes the existing arena's native FULL dependencies
+before timed callbacks, while actual entity-ticking admission, combat and
+objective assertions remain required. No client file changed in that update.
+
+The reconciliation retains both native and rendered suites, exact resource
+provenance, funded execution boundaries, and all existing workshop and journey
+bounds. Dimension changes remain within one client session; the actual saved
+rejoin still requires a new connection, integrated server and player. Laboratory
+experiments from funded/profile plans are recorded only after their existing
+successful payment and commit boundary. The combined powers graph requires
+twelve leaves: the original eleven plus the incoming native-staff qualification.
+Both workshop workflows remain additional mandatory gates. Focused Python and
+static merge reviews do not replace execution against the final combined tree.
+
+The separate alpha.1 publication attempts at `8d43d919` failed and did not
+publish a release. Those results do not qualify this alpha.2 candidate. The active pack
+definition remains the existing alpha.7 pin; release and activation remain
+pending until all required exact-source and released-pack checks pass.
+
 The initial combined trial used head
 `2978b98cfd25ae67502e6a6187fcdcc910671f3a`. Its executed merge
 `f9182fa891d68eddec50366dff4e50169483ae5e` has the identical tree

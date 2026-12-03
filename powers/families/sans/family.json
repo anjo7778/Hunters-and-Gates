@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "family": "sans",
+  "definition": {
+    "id": "sans",
+    "name": "Sans",
+    "category": "supernatural",
+    "awakening_weight": 1,
+    "enabled": true,
+    "authority": "sans_authority",
+    "authority_eligible": true,
+    "status": "development_kit",
+    "player_use": true,
+    "npc_use": true,
+    "maximum_strength_determined_by_rarity": false,
+    "automatic_awakening": true,
+    "restricted": true,
+    "default_availability": "player_exclusive",
+    "rarity": "restricted"
+  },
+  "module_provider": "com.huntersandgates.families.sans.SansModule",
+  "client_test_provider": "com.huntersandgates.families.sans.clienttest.SansCastClientProbe",
+  "game_test_provider": "com.huntersandgates.families.sans.gametest.ColossusNativeProbe"
+}

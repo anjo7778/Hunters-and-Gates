@@ -31,7 +31,7 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Verify optional city runtime and existing-world isolation
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :runGameTestServer
       - name: Generate physical country cities and verify real save/rejoin
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityClientSmoke

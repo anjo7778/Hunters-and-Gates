@@ -326,7 +326,7 @@ def verify_hand_lifecycle(result,evidence):
                 and abs(row.get("client_health",-999)-row["health_after"])<.01,"Actual native damage interruption not established")
         else:
             check(row["client_animation"] in mapped,"Native hand attack not mapped")
-        
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-profile",action="store_true",

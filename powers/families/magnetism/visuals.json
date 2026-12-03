@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "magnetism",
+  "definition": {
+    "family": "magnetism",
+    "primary": "#61a7cc",
+    "secondary": "#ff7777",
+    "shape": "metal",
+    "glyph": "spark_01",
+    "form": "none"
+  }
+}

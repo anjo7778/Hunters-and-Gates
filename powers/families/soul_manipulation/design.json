@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "family": "soul_manipulation",
+  "definition": {
+    "transcendence": {
+      "name": "Sovereign Soul Boundary",
+      "mechanics": "Maintain explicit bounded soul links with different hostile restraint and allied protection permissions. Sever a dangerous link to prevent spillover; stabilization preserves identity and never creates a copy of a player or hunter.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Soul Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Soul Boundary",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Soul Pin",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Spirit Stabilization",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Echo Trace",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Soul Reversal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Soul Constellation",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Soul Ward",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sovereign Soul Boundary",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Consent/ally rules, finite links, cleanse, suppression and resistance matter; it cannot rewrite personality, steal identities or create indefinite immortality.",
+    "npc_strategy": "Protect one vulnerable ally, disrupt a dangerous hostile link, and avoid exposing the squad to a shared damage route.",
+    "optional_artifact": "Soul Resonator",
+    "id": "soul_manipulation",
+    "name": "Soul Manipulation",
+    "category": "supernatural",
+    "registered_ids": [
+      "soul_manipulation_1",
+      "soul_manipulation_2",
+      "soul_manipulation_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Souls",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Stabilize an eligible ally and sever a hostile link while preserving identity and consent.",
+      "complete": "Choose a bounded soul-boundary rule that redirects only explicitly eligible interactions.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

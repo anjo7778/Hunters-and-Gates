@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "predator",
+  "definition": {
+    "family": "predator",
+    "primary": "#d6a33e",
+    "secondary": "#fff3aa",
+    "shape": "slash",
+    "glyph": "slash_01",
+    "form": "none"
+  }
+}

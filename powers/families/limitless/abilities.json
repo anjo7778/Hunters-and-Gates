@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "family": "limitless",
+  "abilities": [
+    {
+      "id": "limitless_1",
+      "family": "limitless",
+      "name": "Hunter Infinity Veil",
+      "summary": "Infinity Veil \u2014 Limitless",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "infinity",
+          "capacity": 5,
+          "duration_ticks": 120
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "limitless_2",
+      "family": "limitless",
+      "name": "Hunter Convergence",
+      "summary": "Convergence \u2014 Limitless",
+      "detail": "Uses native hunter mana and cooldowns. domain, beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pull",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.2
+        },
+        {
+          "type": "beam",
+          "damage": 12,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "limitless_authority",
+      "family": "limitless",
+      "name": "Hunter Limitless Authority",
+      "summary": "God-class expression of Limitless.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "infinity",
+          "capacity": 10,
+          "duration_ticks": 240
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

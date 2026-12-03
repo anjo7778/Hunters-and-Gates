@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "purification",
+  "definition": {
+    "family": "purification",
+    "primary": "#ffecb6",
+    "secondary": "#ffffff",
+    "shape": "soul",
+    "glyph": "light_01",
+    "form": "none"
+  }
+}

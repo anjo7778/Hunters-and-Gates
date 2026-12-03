@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "intangibility",
+  "definition": {
+    "transcendence": {
+      "name": "Selective Tangibility",
+      "mechanics": "Choose limited body/interaction phases while retaining a validated solid return frame. Phasing suspends incompatible offense and saves no permanent collision state; reconstitution validates the full native body volume.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Phase Awareness",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Solid Anchor",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Phase",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Spectral Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rescue Passage",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reentry Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Controlled Reconstitution",
+        "mastery": "master",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Tangibility",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Duration, safe anchors, suppression and energy drain constrain it; no spectator mode, permanent noclip, unloaded travel or attacking through walls while immune.",
+    "npc_strategy": "Use phase to escape a real threat, keep native retreat intent, and return to supported air before defending the squad.",
+    "optional_artifact": "Phase Anchor",
+    "id": "intangibility",
+    "name": "Intangibility",
+    "category": "support",
+    "registered_ids": [
+      "intangibility_1",
+      "intangibility_2",
+      "intangibility_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "intangibility_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

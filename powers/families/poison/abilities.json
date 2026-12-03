@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "poison",
+  "abilities": [
+    {
+      "id": "poison_1",
+      "family": "poison",
+      "name": "Hunter Venom Fang",
+      "summary": "Venom Fang \u2014 Poison",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 3,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:poison",
+          "amplifier": 0,
+          "duration_ticks": 100
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "poison_2",
+      "family": "poison",
+      "name": "Hunter Toxic Miasma",
+      "summary": "Toxic Miasma \u2014 Poison",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "poison",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:poison",
+          "amplifier": 0
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "poison_authority",
+      "family": "poison",
+      "name": "Hunter Poison Authority",
+      "summary": "God-class expression of Poison.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 6,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:poison",
+          "amplifier": 0,
+          "duration_ticks": 200
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

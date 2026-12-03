@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "reflection",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Reciprocity",
+      "mechanics": "Match a bounded set of incoming trajectories with explicit reflection planes. A returned effect keeps safe native attribution and cannot be reflected by the same chain again; an absorbed unmatched hit still hurts.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Angle Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Mirror Tuning",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Directional Mirror",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ally Reflection",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Return",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reciprocal Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Mirror Constellation",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Reciprocity",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Angles, threat type, simultaneous limit, suppression and non-projectile attacks provide counters; no infinite reflection recursion or ownership theft.",
+    "npc_strategy": "Face the real threat, protect an ally's lane, and choose to block rather than return a shot through friendly space.",
+    "optional_artifact": "Reciprocity Mirror",
+    "id": "reflection",
+    "name": "Reflection",
+    "category": "support",
+    "registered_ids": [
+      "reflection_1",
+      "reflection_2",
+      "reflection_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "reflection_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

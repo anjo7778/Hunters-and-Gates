@@ -257,5 +257,3 @@ def validate_terrain(terrain, expected_seed=None, expected_config=None):
     return {"seed": seed, "fingerprint": fingerprint, "geometry_fingerprint": geometry_fingerprint(seed, countries),
             "countries": countries, "sites": sites, "decisions": decisions, "sampled_coordinates": total,
             "sampler_diagnostics": diagnostics, "query_coordinates": all_queried}
-
-

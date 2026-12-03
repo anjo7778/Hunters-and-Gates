@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "family": "necromancy",
+  "definition": {
+    "transcendence": {
+      "name": "Deathless Host",
+      "mechanics": "Coordinate a small number of active leaders and shared formation representations for a larger visual host. Assign guard, ranged and restraint roles; losing a leader disables its formation until reconstituted at a real cost.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Grave Sense",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Bone Sentinel",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Deathly Scout",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Grave Circle",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Retainer Mending",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Grave Archer",
+        "mastery": "expert",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sacrificial Guard",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ordered Legion",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Command Hierarchy",
+        "mastery": "master",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Deathless Host",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Summons have no loot/XP, fragment ownership or infinite on-death chains; control range, suppression and leader loss matter; no duplication of native SLR shadow progression.",
+    "npc_strategy": "Use role-based formations, keep allies' paths clear, and recall a weak unit rather than replacing native shadow extraction or rewards.",
+    "optional_artifact": "Grave Standard",
+    "id": "necromancy",
+    "name": "Necromancy",
+    "category": "supernatural",
+    "registered_ids": [
+      "necromancy_1",
+      "necromancy_2",
+      "necromancy_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Death",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Maintain an organized temporary host, lose a leader and recover without farming deaths or replacing SLR shadows.",
+      "complete": "Assign a bounded death/retainer covenant with explicit expiry and no copied identities or permanent reward loops.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified."
+  }
+}

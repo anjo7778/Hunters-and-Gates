@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "family": "telepathy",
+  "abilities": [
+    {
+      "id": "telepathy_1",
+      "family": "telepathy",
+      "name": "Hunter Hunter Sense",
+      "summary": "Hunter Sense \u2014 Telepathy",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "radius": 16
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "telepathy_2",
+      "family": "telepathy",
+      "name": "Hunter Mind Lance",
+      "summary": "Mind Lance \u2014 Telepathy",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "interrupt",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 7
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "telepathy_authority",
+      "family": "telepathy",
+      "name": "Hunter Telepathy Authority",
+      "summary": "God-class expression of Telepathy.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "radius": 16
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

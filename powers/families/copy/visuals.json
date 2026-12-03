@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "copy",
+  "definition": {
+    "family": "copy",
+    "primary": "#a7c5dc",
+    "secondary": "#ffffff",
+    "shape": "rune",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

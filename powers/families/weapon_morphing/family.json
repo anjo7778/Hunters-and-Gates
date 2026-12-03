@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "family": "weapon_morphing",
+  "definition": {
+    "id": "weapon_morphing",
+    "name": "Weapon Morphing",
+    "category": "weapons_and_summons",
+    "awakening_weight": 1,
+    "enabled": true,
+    "authority": "weapon_morphing_authority",
+    "authority_eligible": false,
+    "status": "development_kit",
+    "player_use": true,
+    "npc_use": true,
+    "maximum_strength_determined_by_rarity": false,
+    "automatic_awakening": false,
+    "restricted": false,
+    "default_availability": "shared",
+    "rarity": "rare"
+  }
+}

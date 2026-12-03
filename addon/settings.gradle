@@ -6,3 +6,6 @@ pluginManagement {
 }
 
 rootProject.name = 'huntersgates'
+
+include 'wukongProvider'
+project(':wukongProvider').projectDir = file('../wukong-port-compile')

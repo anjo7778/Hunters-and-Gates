@@ -15,15 +15,60 @@ import urllib.parse
 import urllib.request
 import zipfile
 
+import wukong_provider
+
 
 REPOSITORY = "anjo7778/Hunters-and-Gates"
 MOD_ID = "huntersgates"
 CHECKSUMS = "SHA256SUMS"
+SLS_MIXIN_CONFIG = "huntersgates.sls_icons.mixins.json"
+SLS_MIXIN_CLASS = "com/huntersandgates/mixin/client/SlsSkillIconsMixin.class"
+SLS_MIXIN_DEFINITION = {"required": False, "minVersion": "0.8",
+                        "package": "com.huntersandgates.mixin",
+                        "compatibilityLevel": "JAVA_21",
+                        "client": ["client.SlsSkillIconsMixin"],
+                        "injectors": {"defaultRequire": 0}}
+LOST_CITIES_MIXIN_CONFIG = "huntersgates.lostcities.mixins.json"
+LOST_CITIES_MIXIN_DEFINITION = {
+    "required": True, "minVersion": "0.8",
+    "package": "com.huntersandgates.worldgen.lostcities.mixin",
+    "plugin": "com.huntersandgates.worldgen.lostcities.mixin.LostCitiesMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": ["CityFactorMixin", "ModernRoadCityGradeMixin", "ModernRoadCityReservationMixin",
+               "StructureAvoidanceMixin", "DisabledPlannedBridgeMixin",
+               "ChunkMapCityGenerationMixin", "ServerChunkCacheCityGenerationMixin",
+               "GenerationChunkHolderCityGenerationMixin", "CityConstructionVolumeMixin",
+               "CityPlacedFeatureMixin", "CityFeatureWriteProtectionMixin", "LostCitiesConfigAccessor",
+               "LostCitiesServerStoppingMixin", "MinecraftServerCityCleanupMixin"],
+    "injectors": {"defaultRequire": 1},
+}
+REVIEWED_MIXIN_DECLARATIONS = {
+    "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
+    "huntersgates.society.mixins.json": {
+        "config": "huntersgates.society.mixins.json", "requiredMods": ["hunter_society"]},
+    "huntersgates.client.mixins.json": {"config": "huntersgates.client.mixins.json"},
+    "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
+    "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
+    "huntersgates.aircraft.mixins.json": {"config": "huntersgates.aircraft.mixins.json"},
+    "huntersgates.workshop.mixins.json": {
+        "config": "huntersgates.workshop.mixins.json", "requiredMods": ["hunter_society", "slrforge"]},
+    "huntersgates.dungeons.mixins.json": {
+        "config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
+    LOST_CITIES_MIXIN_CONFIG: {"config": LOST_CITIES_MIXIN_CONFIG},
+    SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
+}
 RECEIPT = "release.json"
 MAX_JAR = 20 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
+PROVIDER_MANIFEST = "META-INF/jarjar/metadata.json"
+PROVIDER_FILES = {PROVIDER_MANIFEST, wukong_provider.NESTED_PATH, wukong_provider.SOURCES_PATH}
+PROVIDER_DECLARATION = {"jars": [{
+    "identifier": {"group": wukong_provider.GROUP, "artifact": wukong_provider.ARTIFACT},
+    "version": {"range": "[" + wukong_provider.VERSION + "]", "artifactVersion": wukong_provider.VERSION},
+    "path": wukong_provider.NESTED_PATH, "isObfuscated": False,
+}]}
 
 
 class ReleaseError(RuntimeError):
@@ -58,8 +103,43 @@ def publish_context(version: str, source_sha: str, environment: dict[str, str]) 
     release_ref(version, environment.get("GITHUB_REF", ""))
 
 
-def inspect_jar(data: bytes, version: str) -> None:
-    """Allow only our production classes, metadata and namespaced resources."""
+def mixin_configuration(jar: zipfile.ZipFile, name: str) -> dict:
+    info = jar.getinfo(name)
+    if not 0 < info.file_size <= 4096:
+        raise ReleaseError("Unexpected addon mixin configuration size.")
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ReleaseError("Duplicate addon mixin configuration key.")
+            result[key] = value
+        return result
+    return json.loads(jar.read(info).decode("utf-8"), object_pairs_hook=unique_object)
+
+
+def inspect_bundled_provider(jar: zipfile.ZipFile, required: bool = False) -> dict | None:
+    """Admit only the exact native component and its complete source companion."""
+    present = PROVIDER_FILES.intersection(jar.namelist())
+    if not present and not required:
+        return None
+    if present != PROVIDER_FILES:
+        raise ReleaseError("The native staff needs its runtime, sources and exact Jar-in-Jar declaration.")
+    try:
+        # Reuse the bounded, duplicate-key rejecting JSON reader. JSON's false
+        # must remain a boolean; integers are not equivalent metadata values.
+        declaration = mixin_configuration(jar, PROVIDER_MANIFEST)
+        if (json.dumps(declaration, sort_keys=True) != json.dumps(PROVIDER_DECLARATION, sort_keys=True)):
+            raise ReleaseError("Unexpected native staff Jar-in-Jar declaration.")
+        runtime = jar.read(wukong_provider.NESTED_PATH)
+        sources = jar.read(wukong_provider.SOURCES_PATH)
+        return {"runtime": wukong_provider.inspect_provider(runtime),
+                "sources": wukong_provider.inspect_sources(sources, runtime)}
+    except (ValueError, KeyError, UnicodeError, zipfile.BadZipFile) as error:
+        raise ReleaseError("Invalid native staff runtime or corresponding source companion.") from error
+
+
+def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) -> dict | None:
+    """Check owned classes and the one separately attributed native component."""
     if not 0 < len(data) <= MAX_JAR:
         raise ReleaseError("Unexpected addon JAR size.")
     try:
@@ -79,12 +159,13 @@ def inspect_jar(data: bytes, version: str) -> None:
                 if entry.is_dir():
                     continue
                 if name.endswith(".class"):
-                    if not name.startswith("com/huntersandgates/") or name.startswith("com/huntersandgates/test/"):
+                    if (not name.startswith("com/huntersandgates/") or name.startswith("com/huntersandgates/test/")
+                            or re.search(r"(?:GameTests|ClientProbe|Test)(?:\$[^/]*)?\.class$", name)):
                         raise ReleaseError("Production JAR contains test or third-party classes.")
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
+                elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
                                  "huntersgates.mixins.json",
                                  "huntersgates.society.mixins.json",
                                  "huntersgates.client.mixins.json",
@@ -92,6 +173,7 @@ def inspect_jar(data: bytes, version: str) -> None:
                                  "META-INF/licenses/FxUndertale-MIT.txt",
                                  "META-INF/licenses/Kenney-CC0.txt",
                                  "META-INF/licenses/Quaternius-CC0.txt",
+                                 "META-INF/licenses/Quaternius-Animated-Animals-CC0.txt",
                                  "META-INF/licenses/Wings-MIT.txt",
                                  "META-INF/licenses/Civic-Original.txt",
                                  "META-INF/licenses/Inter-OFL.txt",
@@ -157,7 +239,44 @@ def inspect_jar(data: bytes, version: str) -> None:
             if "com/huntersandgates/huntersgates.class" not in seen:
                 raise ReleaseError("Production addon entrypoint is missing.")
             metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))
-    except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError) as error:
+            provider = inspect_bundled_provider(jar, required=require_provider)
+            # Match the platform's exact reviewed declarations, including the
+            # optional Society dependency gate and the Lost Cities adapter.
+            # Unknown fields or conditional dependencies are not interchangeable.
+            mixins = metadata.get("mixins", [])
+            if (not isinstance(mixins,list) or any(not isinstance(entry,dict)
+                    or not isinstance(entry.get("config"),str)
+                    or entry != REVIEWED_MIXIN_DECLARATIONS.get(entry["config"])
+                    for entry in mixins) or len({entry["config"] for entry in mixins})!=len(mixins)):
+                raise ReleaseError("Unexpected or duplicate addon mixin declaration.")
+            sls_mixins=[entry for entry in mixins if entry["config"]==SLS_MIXIN_CONFIG]
+            config_present = SLS_MIXIN_CONFIG.lower() in seen
+            class_present = SLS_MIXIN_CLASS.lower() in seen
+            if config_present or class_present or sls_mixins:
+                if (not config_present or not class_present
+                        or sls_mixins != [{"config": SLS_MIXIN_CONFIG}]):
+                    raise ReleaseError("Addon mixin configuration, class and metadata must agree.")
+                config = mixin_configuration(jar, SLS_MIXIN_CONFIG)
+                if (config != SLS_MIXIN_DEFINITION or config.get("required") is not False
+                        or type(config["injectors"]["defaultRequire"]) is not int):
+                    raise ReleaseError("Unexpected client mixin configuration.")
+            lost_mixins = [entry for entry in mixins if entry["config"] == LOST_CITIES_MIXIN_CONFIG]
+            lost_classes = [LOST_CITIES_MIXIN_DEFINITION["plugin"]] + [
+                LOST_CITIES_MIXIN_DEFINITION["package"] + "." + name
+                for name in LOST_CITIES_MIXIN_DEFINITION["mixins"]]
+            lost_paths = [name.replace(".", "/") + ".class" for name in lost_classes]
+            archive_paths = set(jar.namelist())
+            if (lost_mixins or LOST_CITIES_MIXIN_CONFIG.lower() in seen
+                    or any(name.lower() in seen for name in lost_paths)):
+                if (lost_mixins != [{"config": LOST_CITIES_MIXIN_CONFIG}]
+                        or LOST_CITIES_MIXIN_CONFIG.lower() not in seen
+                        or any(name not in archive_paths for name in lost_paths)):
+                    raise ReleaseError("Lost Cities mixin configuration, owned classes and metadata must agree.")
+                config = mixin_configuration(jar, LOST_CITIES_MIXIN_CONFIG)
+                if (config != LOST_CITIES_MIXIN_DEFINITION or config.get("required") is not True
+                        or type(config["injectors"]["defaultRequire"]) is not int):
+                    raise ReleaseError("Unexpected Lost Cities mixin configuration.")
+    except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])
     if (metadata.get("modLoader") != "javafml" or len(mods) != 1
@@ -167,6 +286,7 @@ def inspect_jar(data: bytes, version: str) -> None:
     for mod, expected in {"minecraft": "[1.21.1]", "neoforge": "[21.1.259,21.2)", "sololeveling": "[1.3.3]"}.items():
         if dependencies.get(mod, {}).get("type") != "required" or dependencies[mod].get("versionRange") != expected:
             raise ReleaseError("Addon metadata does not match the tested native dependency versions.")
+    return provider
 
 
 def verified_results(path: Path, source_sha: str) -> dict:
@@ -202,7 +322,8 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
     version = version_at(root)
     filename = f"{MOD_ID}-{version}.jar"
     data = (root / "addon/build/libs" / filename).read_bytes()
-    inspect_jar(data, version)
+    provider = inspect_jar(data, version, require_provider=(
+        root / "addon/src/main/resources" / PROVIDER_MANIFEST).is_file())
     if (root / "asset-library/manifest.json").is_file():
         from verify_asset_library import verify
         verify(root, io.BytesIO(data))
@@ -210,12 +331,15 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
         from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
         try:
             verify_gameplay(catalog_at(root),json.loads((root / "test-results/powers/family-evidence.json").read_text()),source_sha,catalog_hash_at(root))
+            verify_gameplay(catalog_at(root),json.loads((root / "test-results/powers/family-evidence-without-society.json").read_text()),source_sha,catalog_hash_at(root),with_npcs=False)
         except (OSError,ValueError,KeyError,TypeError) as error:
-            raise ReleaseError("Every current family kit must pass native player/NPC coverage before packaging.") from error
+            raise ReleaseError("Every current family kit must pass native player/NPC and absent-Society player coverage before packaging.") from error
     record = {"schema": 1, "repository": REPOSITORY, "source_sha": source_sha,
               "version": version, "tag": "huntersgates-v" + version, "filename": filename,
               "size": len(data), "sha256": digest(data),
               "tests": verified_results(root / "test-results/powers/result.json", source_sha)}
+    if provider is not None:
+        record["bundled_providers"] = {"wukong": provider}
     if society := verified_society_results(root):
         record["tests"]["society_coverage"] = society
     if output.exists() and any(output.iterdir()):
@@ -245,7 +369,11 @@ def verify_bundle(root: Path, folder: Path, source_sha: str, expected_sha256: st
     if (len(data) != expected_size or digest(data) != expected_sha256
             or checksums != f"{expected_sha256}  {filename}\n".encode("ascii")):
         raise ReleaseError("Downloaded addon checksum or size mismatch.")
-    inspect_jar(data, version)
+    provider = inspect_jar(data, version, require_provider=(
+        root / "addon/src/main/resources" / PROVIDER_MANIFEST).is_file())
+    expected_providers = {"wukong": provider} if provider is not None else None
+    if record.get("bundled_providers") != expected_providers:
+        raise ReleaseError("Release receipt does not bind the exact native provider and source companion.")
     return record, data, checksums
 
 
@@ -288,6 +416,15 @@ class GitHub:
 
 
 def release_body(record: dict) -> str:
+    distribution = "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads."
+    if provider := record.get("bundled_providers", {}).get("wukong"):
+        runtime, sources = provider["runtime"], provider["sources"]
+        distribution = (
+            "This download contains the Hunters & Gates addon with the separately licensed native Wukong staff runtime "
+            f"`{runtime['version']}` at `{runtime['path']}`. "
+            f"Its complete corresponding-source archive is included at `{sources['path']}` and is not loaded as a mod. "
+            "Both component archives include their license, attribution and asset provenance. "
+            "Other required mods remain separate downloads.")
     return (f"Hunter powers {record['version']} for Minecraft 1.21.1, NeoForge 21.1.259 and SLR 1.3.3.\n\n"
             f"Source commit: `{record['source_sha']}`\n\n"
             f"SHA-256: `{record['sha256']}`\n\nSize: {record['size']} bytes.\n\n"
@@ -303,7 +440,7 @@ def release_body(record: dict) -> str:
             "tracks the separately verified released-pack activation. "
             "Managed installation uses the separately accepted pack manifest and lock on main.\n\n"
             "Licensed visual asset notices are included in META-INF/licenses; the repository asset library records provenance.\n\n"
-            "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads.")
+            + distribution)
 
 
 def publish_verified(client: GitHub, record: dict, jar: bytes, checksums: bytes) -> dict:

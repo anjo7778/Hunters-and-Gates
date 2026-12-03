@@ -53,22 +53,22 @@ jobs:
       - name: Compile exact combined source, unit and native fixture classes
         id: compile
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true assemble compileTestJava compileGameTestJava compileClientTestJava
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :assemble :compileTestJava :compileGameTestJava :compileClientTestJava
       - name: Execute ordinary unit tests
         if: steps.compile.outcome == 'success'
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test
       - name: Acquire the original God boss discovery through its actual fresh native instance
         if: always() && steps.compile.outcome == 'success'
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true runGodAcquisitionGameTest
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runGodAcquisitionGameTest
       - name: Independently require the single authentic acquisition and disk receipts
         if: always()
         run: python tools/verify_god_acquisition.py --source "$EXACT_SOURCE" --output test-results/phase6-preflight/god-acquisition
       - name: Acquire the NPC-first Aegis in its own fresh native world
         if: always() && steps.compile.outcome == 'success'
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true runNpcAegisAcquisitionGameTest
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest
       - name: Independently require the single NPC acquisition and original custody receipts
         if: always()
         run: python tools/verify_npc_aegis_acquisition.py --source "$EXACT_SOURCE" --output test-results/phase6-preflight/npc-aegis-acquisition
@@ -145,7 +145,7 @@ jobs:
         run: |
           filter="$(python tools/verify_phase6_workshop_preflight.py --filter)"
           cd addon
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true "-PgameTestFilter=$filter" runGameTestServer
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true "-PgameTestFilter=$filter" :runGameTestServer
       - name: Independently require every diagnostic test exactly once
         if: always()
         run: |
@@ -204,13 +204,13 @@ jobs:
         run: >-
           .\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m'
           -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
-          assemble compileTestJava compileGameTestJava compileClientTestJava
+          :assemble :compileTestJava :compileGameTestJava :compileClientTestJava
       - name: Exercise real Windows file locks, failed saves and separate-JVM restart
         if: steps.compile.outcome == 'success'
         working-directory: addon
         run: >-
           .\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m'
-          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test
           --tests 'com.huntersandgates.society.AtomicSocietySaveTest'
           --tests 'com.huntersandgates.society.AtomicSocietySaveProviderTest'
           --tests 'com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest'
@@ -220,7 +220,7 @@ jobs:
         run: >-
           .\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m'
           -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
-          runNpcAegisAcquisitionGameTest
+          :runNpcAegisAcquisitionGameTest
       - name: Independently require the single Windows NPC acquisition and original custody receipts
         if: always()
         run: >-
@@ -303,7 +303,7 @@ jobs:
           try {
             # Invoke the checked-in wrapper directly so cmd.exe cannot interpret
             # the required regular expression's pipes and parentheses as commands.
-            & "$env:JAVA_HOME/bin/java.exe" -Xmx64m -Xms64m -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true "-PgameTestFilter=$filter" runGameTestServer
+            & "$env:JAVA_HOME/bin/java.exe" -Xmx64m -Xms64m -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true "-PgameTestFilter=$filter" :runGameTestServer
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           } finally { Pop-Location }
       - name: Require complete exact-source Windows and native evidence without skips

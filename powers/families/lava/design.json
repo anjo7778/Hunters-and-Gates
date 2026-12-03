@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "lava",
+  "definition": {
+    "transcendence": {
+      "name": "Living Mantle",
+      "mechanics": "Cycle a finite heat allocation between solid protective crust and damaging molten vents. A cracked crust makes a vent vulnerable and the actor must choose where to cool and rebuild.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Cooling Crust",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Heat Pressure",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Magma Channels",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Volcanic Vent",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Molten Tempering",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Crust Rupture",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Caldera Field",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Basalt Carapace",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Mantle",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Water and cooling interrupt pressure; slow deployment and finite thermal allocation prevent simultaneous maximum offense/defense; no placed lava or free ore.",
+    "npc_strategy": "Prepare a defensive crust, vent away from friendly paths, and cool one lane before repositioning.",
+    "optional_artifact": "Mantle Core",
+    "id": "lava",
+    "name": "Lava",
+    "category": "elemental",
+    "registered_ids": [
+      "lava_1",
+      "lava_2",
+      "lava_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "lava_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

@@ -1,6 +1,9 @@
 package com.huntersandgates.platform;
 
 import com.huntersandgates.entity.PowerEffectEntity;
+import com.huntersandgates.families.sans.SansAdvancedTechniqueRules;
+import com.huntersandgates.power.NativeCastCommits;
+import net.solocraft.api.HunterMana;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
@@ -32,8 +35,17 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 /** Shared world operations with bounded lifetimes, native damage/target rules and explicit cleanup. */
 public final class PowerRuntime {
     private static final Map<LivingEntity,List<Active>> ACTIVE=new WeakHashMap<>();
-    private record OwnedStatus(PowerEngine.StepLease lease,DebuffLease effect,long until) {}
-    private static final Map<LivingEntity,List<OwnedStatus>> STATUSES=new WeakHashMap<>();
+    public enum StatusRelease { NONE,RELEASED,PENDING }
+    private static final int MAX_STATUSES=512,MAX_STATUSES_PER_ACTOR=32,STATUS_RETRY_TICKS=10,MAX_STATUS_RESTORE_ADDS=8;
+    private static final class OwnedStatus {
+        final PowerEngine.StepLease lease;final DebuffLease effect;final MobEffectInstance admitted;final long until;
+        boolean granting=true,retired,removed;long retryAt;
+        OwnedStatus(PowerEngine.StepLease lease,DebuffLease effect,long until){
+            this.lease=lease;this.effect=effect;this.admitted=copyEffect(effect.owned);this.until=until;effect.tracked=true;effect.granting=true;
+        }
+    }
+    // Retain bounded pending settlement even after the source leaves the level.
+    private static final Map<LivingEntity,List<OwnedStatus>> STATUSES=new IdentityHashMap<>();
     private static final ThreadLocal<Boolean> REFLECTING=ThreadLocal.withInitial(()->false);
     private static final String SUMMON_SESSION=UUID.randomUUID().toString();
     private static final class Active {
@@ -50,13 +62,25 @@ public final class PowerRuntime {
     private static final class DebuffLease {
         final LivingEntity target;
         final MobEffectInstance owned;
+        MobEffectInstance carrier;
         MobEffectInstance external;
         Entity externalSource;
-        int externalAt;
-        boolean restoring;
-        DebuffLease(LivingEntity target,MobEffectInstance owned){this.target=target;this.owned=owned;}
+        int externalAt,externalRevision,restoreCursor=-1;
+        boolean restoring,tracked,granting,cleaning,awaitingRestore;
+        boolean grantObserved,contributed=true;
+        MobEffectInstance restoration;
+        DebuffLease(LivingEntity target,MobEffectInstance owned){this.target=target;this.owned=owned;this.carrier=owned;}
     }
     private PowerRuntime() {}
+    /** Mark only a new, unadmitted temporary body with this runtime's cleanup session. */
+    public static boolean markTemporarySummon(LivingEntity owner,LivingEntity body){
+        if(owner==null||body==null||owner==body||body.isAddedToLevel()||body.isRemoved()
+                ||body.level()!=owner.level()||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        body.getPersistentData().putBoolean("huntersgates_temporary_summon",true);
+        body.getPersistentData().putString("huntersgates_summon_session",SUMMON_SESSION);
+        body.getPersistentData().putString("huntersgates_summoner",owner.getUUID().toString());
+        return true;
+    }
     public static int activeCount(){return ACTIVE.values().stream().mapToInt(List::size).sum();}
     public static int activeCount(LivingEntity actor){return ACTIVE.getOrDefault(actor,List.of()).size();}
     /** Read-only view of real live owned summon leases; untrusted tags alone never establish ownership. */
@@ -72,11 +96,14 @@ public final class PowerRuntime {
     }
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
     public static boolean applyStatus(LivingEntity actor,LivingEntity target,MobEffectInstance effect,PowerEngine.StepLease lease){
-        if(lease==null||!lease.valid(actor)||target==null||target.level()!=actor.level())return false;
+        if(actor==null||effect==null||lease==null||!lease.valid(actor)||target==null||target.level()!=actor.level())return false;
         if(!com.huntersandgates.tournament.TournamentSuppression.allowsEffect(actor,effect))return false;
-        if(!(actor instanceof net.solocraft.entity.HunterEntity)
-                &&!com.huntersandgates.tournament.TournamentSuppression.limited(actor))return target.addEffect(effect,actor);
         var spec=lease.step();
+        boolean extension=spec.type()==PowerCatalog.Operator.EXTENSION;
+        if(extension&&!com.huntersandgates.platform.extensions.FamilyModules.permitsStatus(actor,target,effect,lease))return false;
+        boolean ownedDomain=spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("ash");
+        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain&&!extension
+                &&!com.huntersandgates.tournament.TournamentSuppression.limited(actor))return target.addEffect(effect,actor);
         String effectId=BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString();
         boolean explicit=effectId.equals(spec.text("effect",""))&&effect.getAmplifier()<=spec.integer("amplifier",0);
         boolean marker=spec.type()==PowerCatalog.Operator.CONTROL&&Set.of("sense","mark").contains(spec.text("mode",""))
@@ -84,15 +111,81 @@ public final class PowerRuntime {
         boolean buff=(spec.type()==PowerCatalog.Operator.BUFF||spec.type()==PowerCatalog.Operator.TRANSFORMATION)&&actor==target
                 &&(spec.integer("slow_falling",0)>0&&effect.getEffect().equals(net.minecraft.world.effect.MobEffects.SLOW_FALLING)&&effect.getAmplifier()==0
                 ||spec.integer("resistance",0)>0&&effect.getEffect().equals(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)&&effect.getAmplifier()<spec.integer("resistance",0));
-        if((!explicit&&!marker&&!buff)||effect.getDuration()<1||effect.getDuration()>spec.integer("duration_ticks",160))return false;
-        if(target.hasEffect(effect.getEffect())||STATUSES.values().stream().mapToInt(List::size).sum()>=512)return false;
-        if(!target.addEffect(effect,actor)||target.getEffect(effect.getEffect())!=effect)return false;
-        STATUSES.computeIfAbsent(actor,key->new ArrayList<>()).add(new OwnedStatus(lease,new DebuffLease(target,effect),
-                actor.level().getGameTime()+Math.min(1200,Math.max(1,effect.getDuration()))));
+        if((!extension&&!explicit&&!marker&&!buff)||effect.getDuration()<1||effect.getDuration()>spec.integer("duration_ticks",160))return false;
+        if(target.hasEffect(effect.getEffect())||STATUSES.values().stream().mapToInt(List::size).sum()>=MAX_STATUSES
+                ||STATUSES.getOrDefault(actor,List.of()).size()>=MAX_STATUSES_PER_ACTOR
+                ||STATUSES.values().stream().flatMap(List::stream).anyMatch(s->!s.removed&&s.effect.target==target&&s.effect.owned.getEffect().equals(effect.getEffect())))return false;
+        var status=new OwnedStatus(lease,new DebuffLease(target,effect),actor.level().getGameTime()+Math.min(1200,effect.getDuration()));
+        // Native add callbacks can cancel this source or add a foreign effect.
+        // Reserve ownership first; the outer add must never resurrect retirement.
+        STATUSES.computeIfAbsent(actor,key->new ArrayList<>()).add(status);
+        boolean completed=false;
+        try{target.addEffect(effect,actor);completed=true;}
+        finally{
+            var current=target.getEffect(effect.getEffect());
+            var foreign=ageEffect(status.effect.external,Math.max(0,target.tickCount-status.effect.externalAt));
+            // Native update can install a hidden contribution yet return false.
+            // Its Added event identifies the actual carrier selected after Applicable.
+            status.effect.contributed=status.effect.grantObserved&&current==status.effect.carrier
+                    &&(foreign==null||!current.save().equals(foreign.save()));
+            status.granting=false;status.effect.granting=false;
+            if(!completed||status.retired||!statusLive(actor,status))settleStatus(actor,status);
+        }
+        // A retired grant can still physically exist when native removal vetoes
+        // settlement. Report that real effect so its native cast is not made free.
+        return !status.removed&&status.effect.contributed&&target.getEffect(effect.getEffect())==status.effect.carrier;
+    }
+    /** Cleanup remains legal after lease revocation; object identity selects only this source. */
+    public static StatusRelease releaseStatuses(LivingEntity actor,PowerEngine.StepLease lease){
+        if(actor==null||lease==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return StatusRelease.NONE;
+        return retireStatuses(actor,lease);
+    }
+    private static StatusRelease retireStatuses(LivingEntity actor,PowerEngine.StepLease exact){
+        boolean found=false,pending=false;
+        for(var status:List.copyOf(STATUSES.getOrDefault(actor,List.of())))if(exact==null||status.lease==exact){
+            found=true;if(!settleStatus(actor,status))pending=true;
+        }
+        return !found?StatusRelease.NONE:pending?StatusRelease.PENDING:StatusRelease.RELEASED;
+    }
+    private static boolean statusLive(LivingEntity actor,OwnedStatus status){
+        var target=status.effect.target;
+        if(status.retired||actor.isRemoved()||!actor.isAlive()||target.isRemoved()||!target.isAlive()||target.level()!=actor.level()
+                ||actor.level().getGameTime()>=status.until||!status.lease.valid(actor)||PowerOperations.suppressed(actor)
+                ||!status.effect.contributed||target.getEffect(status.effect.owned.getEffect())!=status.effect.carrier)return false;
+        if(status.lease.step().type()==PowerCatalog.Operator.EXTENSION)
+            return com.huntersandgates.platform.extensions.FamilyModules.permitsStatus(actor,target,status.admitted,status.lease);
+        return status.lease.step().type()!=PowerCatalog.Operator.DOMAIN||target.distanceToSqr(actor)<=Math.pow(status.lease.step().number("radius",5),2);
+    }
+    private static boolean settleStatus(LivingEntity actor,OwnedStatus status){
+        if(status.removed)return true;
+        boolean firstRetirement=!status.retired;
+        status.retired=true;
+        if(status.granting||status.effect.cleaning)return false;
+        long now=actor.level().getGameTime();
+        if(!firstRetirement&&now<status.retryAt)return false;
+        status.retryAt=now+STATUS_RETRY_TICKS;
+        if(!cleanupDebuff(status.effect))return false;
+        status.removed=true;
+        var statuses=STATUSES.get(actor);
+        if(statuses!=null){statuses.remove(status);if(statuses.isEmpty())STATUSES.remove(actor);}
         return true;
+    }
+    public static List<String> activeTechniques(LivingEntity actor,PowerCatalog.Operator... types){
+        var accepted=Set.of(types);long now=actor.level().getGameTime();
+        return ACTIVE.getOrDefault(actor,List.of()).stream().filter(s->accepted.contains(s.spec.type())&&valid(actor,s,now)).map(s->s.lease.abilityId()).filter(java.util.Objects::nonNull).distinct().limit(8).toList();
     }
     public static boolean activate(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(!admitted(actor,id,spec))return false;
+        if(SansAdvancedTechniqueRules.DOMINION.equals(id)){
+            if(!(actor instanceof ServerPlayer)||spec.type()!=PowerCatalog.Operator.DOMAIN||HunterMana.isFree(actor))return false;
+            var lease=PowerEngine.lease(actor,id,spec);
+            if(lease==null||!lease.valid(actor)||!canStartTimed(actor,id))return false;
+            return NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&receipt.paidAmount()>0
+                        &&!receipt.borrowed()&&SansAdvancedTechniqueRules.DOMINION.equals(receipt.abilityId())&&lease.valid(actor))
+                    timedWithLease(actor,id,spec,new ArrayList<>(),List.of(),lease);
+            });
+        }
         return switch(spec.type()){
             case TRANSFORMATION -> buff(actor,id,spec);
             case DEBUFF -> debuff(actor,id,spec);
@@ -113,8 +206,26 @@ public final class PowerRuntime {
     private static boolean timed(LivingEntity actor,String id,PowerCatalog.Step spec,List<LivingEntity> summons,List<DebuffLease> debuffs){
         if(!admitted(actor,id,spec))return false;
         PowerEngine.StepLease lease=PowerEngine.lease(actor,id,spec);if(lease==null)return false;
+        return timedWithLease(actor,id,spec,summons,debuffs,lease);
+    }
+    /** Only the exact active domain lease created after a native paid commit may control targets. */
+    static boolean ownsPaidDominion(LivingEntity actor,PowerEngine.StepLease lease){
+        if(actor==null||lease==null||!SansAdvancedTechniqueRules.DOMINION.equals(lease.abilityId())
+                ||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||PowerOperations.suppressed(actor))return false;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->
+                SansAdvancedTechniqueRules.DOMINION.equals(state.id)&&state.lease==lease
+                        &&state.spec==lease.step()&&valid(actor,state,level.getGameTime()));
+    }
+    private static boolean canStartTimed(LivingEntity actor,String id){
+        var states=ACTIVE.getOrDefault(actor,List.of());
+        return states.size()+PowerOperations.activeCount(actor)<4&&activeCount()<512
+                &&states.stream().noneMatch(state->state.id.equals(id));
+    }
+    private static boolean timedWithLease(LivingEntity actor,String id,PowerCatalog.Step spec,List<LivingEntity> summons,
+            List<DebuffLease> debuffs,PowerEngine.StepLease lease){
+        if(!lease.valid(actor)||!canStartTimed(actor,id))return false;
         List<Active> states=ACTIVE.computeIfAbsent(actor,key->new ArrayList<>());
-        if(states.size()+PowerOperations.activeCount(actor)>=4||activeCount()>=512||states.stream().anyMatch(state->state.id.equals(id)))return false;
         int style=switch(spec.type()){case BARRIER->PowerEffectEntity.DOME;case TRANSFORMATION->PowerEffectEntity.FORM;case DOMAIN->spec.text("mode","").equals("shrine")?PowerEffectEntity.SHRINE:PowerEffectEntity.VORTEX;default->PowerEffectEntity.SIGIL;};
         int duration=Math.max(1,Math.min(1200,spec.integer("duration_ticks",100)));
         var effect=spec.type()==PowerCatalog.Operator.DEBUFF?null:PowerEffectEntity.spawn(actor,lease.abilityId(),style,actor.position(),actor.position().add(0,2,0),(float)spec.number("radius",2),duration);
@@ -155,8 +266,13 @@ public final class PowerRuntime {
         var lease=PowerEngine.lease(actor,id,spec);
         return area(actor,spec,origin,lease);
     }
+    public static boolean deferredArea(LivingEntity actor,PowerCatalog.Step spec,Vec3 origin,PowerEngine.StepLease lease){
+        return spec.type()==PowerCatalog.Operator.AREA_ATTACK&&area(actor,spec,origin,lease);
+    }
     private static boolean area(LivingEntity actor,PowerCatalog.Step spec,Vec3 origin,PowerEngine.StepLease lease){
         if(lease==null||!lease.permits(actor,spec)||(spec.type()!=PowerCatalog.Operator.AREA_ATTACK&&spec.type()!=PowerCatalog.Operator.DOMAIN))return false;
+        if((SansAdvancedTechniqueRules.DOMINION.equals(lease.abilityId())||spec.text("mode","").equals("soul_dominion"))
+                &&!ownsPaidDominion(actor,lease))return false;
         int hits=0;double radius=spec.number("radius",5);
         for(var target:targets(actor,radius).stream().limit(spec.integer("target_limit",8)).toList()){
             if(target.position().distanceToSqr(origin)>radius*radius)continue;
@@ -164,7 +280,10 @@ public final class PowerRuntime {
             if(spec.number("damage",3)>0&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",3)),spec,lease))hits++;
             String mode=spec.text("mode","");
             if(Set.of("root","stasis","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.min(spec.integer("duration_ticks",100),Math.max(25,spec.integer("pulse_ticks",20)+5)),lease);
-            if(mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec,lease);
+            if(spec.number("damage",3)<=0&&!spec.text("effect","").isBlank()||mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec,lease);
+            if(mode.equals("judgment"))PowerOperations.applyControl(actor,target,"blue_soul",Math.min(spec.integer("duration_ticks",100),spec.integer("pulse_ticks",20)+5),lease);
+            if(mode.equals("soul_dominion")&&lease.abilityId().equals(SansAdvancedTechniqueRules.DOMINION))
+                PowerOperations.applyControl(actor,target,mode,Math.min(spec.integer("duration_ticks",100),spec.integer("pulse_ticks",10)+5),lease);
         }
         PowerEffectEntity.spawn(actor,lease.abilityId(),PowerEffectEntity.BURST,origin.add(0,.7,0),origin.add(PowerCombat.aim(actor)),(float)radius,18);
         return hits>0;
@@ -203,7 +322,7 @@ public final class PowerRuntime {
             }
             return false;
         }
-        return teleportUnchecked(actor,range,PowerEngine.currentAbility(actor));
+        return teleportUnchecked(actor,range,PowerEngine.currentAbility(actor),null);
     }
     public static boolean teleport(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(!admitted(actor,id,spec)||spec.type()!=PowerCatalog.Operator.TELEPORT)return false;
@@ -212,11 +331,12 @@ public final class PowerRuntime {
     public static boolean teleport(LivingEntity actor,PowerEngine.StepLease lease){
         if(lease==null||!lease.valid(actor)||(lease.step().type()!=PowerCatalog.Operator.TELEPORT&&lease.step().type()!=PowerCatalog.Operator.PORTAL))return false;
         if(actor instanceof net.solocraft.entity.HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter)&&!SocietyPowerAccess.mayAdvance(hunter))return false;
-        return teleportUnchecked(actor,lease.step().number("range",6),lease.abilityId());
+        var start=actor.position();boolean moved=teleportUnchecked(actor,lease.step().number("range",6),lease.abilityId(),lease);
+        if(moved)com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,start,actor.position(),lease);return moved;
     }
-    private static boolean teleportUnchecked(LivingEntity actor,double range,String abilityId){
+    private static boolean teleportUnchecked(LivingEntity actor,double range,String abilityId,PowerEngine.StepLease lease){
         if(!(actor.level() instanceof ServerLevel)||!Double.isFinite(range)||range<=0||range>64)return false;
-        if(actor instanceof ServerPlayer p&&range==6)return PowerCombat.shortcut(p);
+        if(actor instanceof ServerPlayer p&&range==6)return PowerCombat.shortcut(p,lease);
         ServerLevel level=(ServerLevel)actor.level();
         Vec3 direction=actor instanceof net.solocraft.entity.HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter)
                 ?PowerCombat.aim(actor):actor.getLookAngle();
@@ -226,6 +346,7 @@ public final class PowerRuntime {
             Vec3 dest=actor.position().add(aim.scale(distance));BlockPos feet=BlockPos.containing(dest);AABB body=actor.getBoundingBox().move(dest.subtract(actor.position()));
             if(!PowerCombat.isLoadedAndUnobstructed(level,actor,body)||!level.hasChunkAt(feet.below()))continue;
             if(!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP)||level.containsAnyLiquid(body))continue;
+            if(com.huntersandgates.families.sans.SansSpatialFields.blocksTeleport(actor,actor,dest,lease))return false;
             Vec3 start=actor.position();
             if(actor instanceof ServerPlayer p)p.connection.teleport(dest.x,dest.y,dest.z,p.getYRot(),p.getXRot());else actor.teleportTo(dest.x,dest.y,dest.z);
             PowerEffectEntity.spawn(actor,abilityId,PowerEffectEntity.PORTAL,start,start.add(0,2,0),1,25);
@@ -237,7 +358,7 @@ public final class PowerRuntime {
     private static boolean summon(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(!com.huntersandgates.tournament.TournamentSuppression.allowSummons(actor,Math.min(4,spec.integer("count",1))))return false;
         // A reviewed bounded summon allowlist prevents data packs spawning destructive bosses.
-        String type=spec.text("entity","minecraft:wolf");if(!Set.of("minecraft:wolf","minecraft:iron_golem","minecraft:skeleton","minecraft:phantom","minecraft:allay","minecraft:armor_stand").contains(type))return false;
+        String type=spec.text("entity","minecraft:wolf");if(!Set.of("minecraft:wolf","minecraft:iron_golem","minecraft:skeleton","minecraft:phantom","minecraft:allay","minecraft:armor_stand","huntersgates:power_summon").contains(type))return false;
         if(ACTIVE.getOrDefault(actor,List.of()).size()+PowerOperations.activeCount(actor)>=4||activeCount()>=512||ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(s->s.id.equals(id)))return false;
         ServerLevel level=(ServerLevel)actor.level();List<LivingEntity> created=new ArrayList<>();
         for(int i=0;i<Math.min(4,spec.integer("count",1));i++){
@@ -245,13 +366,13 @@ public final class PowerRuntime {
             if(!PowerCombat.isLoadedAndUnobstructed(level,actor,new AABB(pos.subtract(.7,0,.7),pos.add(.7,2.8,.7))))continue;
             EntityType<?> entityType=BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(type));Entity entity=entityType.create(level);
             if(!(entity instanceof LivingEntity living))continue;
+            if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature&&!creature.bind(actor,id,spec)){creature.discard();continue;}
+            if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.variant(i);
             living.setPos(pos);if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
             if(living instanceof Mob mob){mob.setNoAi(true);mob.setPersistenceRequired();}
             if(type.equals("minecraft:phantom")||type.equals("minecraft:allay"))living.setNoGravity(true);
             if(living instanceof net.minecraft.world.entity.decoration.ArmorStand puppet)puppet.setShowArms(true);
-            living.getPersistentData().putBoolean("huntersgates_temporary_summon",true);
-            living.getPersistentData().putString("huntersgates_summon_session",SUMMON_SESSION);
-            living.getPersistentData().putString("huntersgates_summoner",actor.getUUID().toString());
+            if(!markTemporarySummon(actor,living)){living.discard();continue;}
             living.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE,1200),actor);
             if(level.addFreshEntity(living)){
                 com.huntersandgates.tournament.TournamentSuppression.inheritSummonLimit(actor,living);
@@ -280,11 +401,13 @@ public final class PowerRuntime {
                 blocked=(float)Math.min(event.getAmount(),blocked+event.getAmount()*Math.min(.6,state.repeatedHits*.1));
             }
             event.setAmount(Math.max(0,event.getAmount()-blocked));
+            if(event.getSource().getEntity() instanceof LivingEntity attacker)com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.lease,com.huntersandgates.progression.MasteryEvidence.Kind.GUARD,blocked);
             if(state.spec.text("mode","").equals("mana_absorption")&&event.getSource().getEntity() instanceof LivingEntity enemy&&NativeHunterAccess.isValidTarget(actor,enemy))PowerOperations.restoreMana(actor,blocked*.25);
             if(state.spec.text("mode","").equals("kinetic_guard")&&blocked>0
                     &&event.getSource().getEntity() instanceof LivingEntity attacker&&NativeHunterAccess.isValidTarget(actor,attacker))PowerCombat.recordGuard(actor,blocked);
-            if(event.getSource().getEntity() instanceof LivingEntity attacker&&state.spec.number("reflection",0)>0){
+            if(event.getSource().getEntity() instanceof LivingEntity attacker&&state.spec.number("reflection",0)>0&&NativeHunterAccess.isValidTarget(actor,attacker)){
                 try{REFLECTING.set(true);NativeHunterAccess.hurt(actor,attacker,(float)(blocked*Math.min(1,state.spec.number("reflection",0))));}finally{REFLECTING.set(false);}
+                PowerTargets.effects(actor,attacker,state.spec,state.lease);
             }
             break;
         }
@@ -304,10 +427,10 @@ public final class PowerRuntime {
                         double heal=state.spec.number("heal",0);
                         for(var ally:PowerTargets.allies(actor,state.spec.number("radius",5))){
                             if(!state.lease.valid(actor))break;
-                            if(heal>0)ally.heal((float)Math.min(8,heal));if(state.spec.integer("cleanse",0)>0)PowerTargets.cleanse(ally);
+                            if(heal>0){float before=ally.getHealth();ally.heal((float)Math.min(8,heal));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,ally,state.lease,ally.getHealth()-before);}if(state.spec.integer("cleanse",0)>0)PowerTargets.cleanse(ally);
                         }
                     }
-                    if(state.spec.type()==PowerCatalog.Operator.TRANSFORMATION&&state.spec.number("heal",0)>0)actor.heal((float)Math.min(8,state.spec.number("heal",0)));
+                    if(state.spec.type()==PowerCatalog.Operator.TRANSFORMATION&&state.spec.number("heal",0)>0){float before=actor.getHealth();actor.heal((float)Math.min(8,state.spec.number("heal",0)));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,actor,state.lease,actor.getHealth()-before);}
                 }
             }
             if(states.isEmpty())ACTIVE.remove(actor,states);
@@ -321,13 +444,20 @@ public final class PowerRuntime {
             boolean healer=state.spec.text("mode","").equals("healer");
             Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
             Vec3 delta=goal.subtract(pet.position());
+            if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature){
+                creature.commanded(delta.lengthSqr()>3,false);
+                Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
+            }
             if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
             if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             if(actor.level().getGameTime()%20!=0)continue;
-            if(healer){actor.heal(1);PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,pet.getEyePosition(),actor.getEyePosition(),.08f,15);}
+            if(healer){
+                var patient=PowerTargets.allies(actor,6).stream().filter(a->a.getHealth()<a.getMaxHealth()).min(Comparator.comparingDouble(a->a.getHealth()/Math.max(1,a.getMaxHealth()))).orElse(null);
+                if(patient!=null){float before=patient.getHealth();patient.heal((float)Math.min(2,state.spec.number("heal",1)));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,patient,state.lease,patient.getHealth()-before);PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,pet.getEyePosition(),patient.getEyePosition(),.08f,15);if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.commanded(false,true);}
+            }
             else if(target!=null){
                 boolean ranged=state.spec.text("mode","").equals("ranged");
-                if(ranged||pet.distanceToSqr(target)<6){pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)),state.spec,state.lease);PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);}
+                if(ranged||pet.distanceToSqr(target)<6){pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)),state.spec,state.lease);if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.commanded(false,true);PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);}
             }
             if(state.spec.text("mode","").equals("puppet"))PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,actor.getEyePosition(),pet.getEyePosition(),.04f,25);
         }
@@ -342,7 +472,7 @@ public final class PowerRuntime {
         }
     }
     @SubscribeEvent public static void experience(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setDroppedExperience(0);}
-    public static void clear(LivingEntity actor){var states=ACTIVE.remove(actor);if(states!=null)states.forEach(state->cleanup(actor,state));var statuses=STATUSES.remove(actor);if(statuses!=null)statuses.forEach(status->cleanupDebuff(status.effect));PowerOperations.clear(actor);}
+    public static void clear(LivingEntity actor){var states=ACTIVE.remove(actor);if(states!=null)states.forEach(state->cleanup(actor,state));retireStatuses(actor,null);PowerOperations.clear(actor);}
     public static void refreshNpcPolicy(MinecraftServer server){
         for(var entry:List.copyOf(ACTIVE.entrySet())){
             var actor=entry.getKey();var states=entry.getValue();
@@ -357,6 +487,8 @@ public final class PowerRuntime {
         return actor.level()==state.level&&now<state.until&&state.lease.valid(actor);
     }
     private static void cleanup(LivingEntity actor,Active state){
+        PowerOperations.releaseControls(actor,state.lease);
+        retireStatuses(actor,state.lease);
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);
         for(var attribute:List.of(Attributes.MOVEMENT_SPEED,Attributes.ATTACK_DAMAGE,Attributes.SCALE,Attributes.ARMOR,Attributes.ATTACK_SPEED,Attributes.KNOCKBACK_RESISTANCE))if(actor.getAttribute(attribute)!=null)actor.getAttribute(attribute).removeModifier(id);
         if(state.effect!=null)state.effect.discard();
@@ -366,31 +498,42 @@ public final class PowerRuntime {
 
     /** Vanilla merges into the existing object. Preserve other sources without retaining our hidden contribution. */
     @SubscribeEvent public static void effectAdded(MobEffectEvent.Added event){
-        if(event.getEntity().level().isClientSide||event.getOldEffectInstance()==null)return;
+        if(event.getEntity().level().isClientSide)return;
         for(var states:ACTIVE.values())for(var state:states)for(var lease:state.debuffs){
             observeEffectAdded(lease,event);
         }
-        for(var statuses:STATUSES.values())for(var status:statuses)observeEffectAdded(status.effect,event);
+        for(var statuses:List.copyOf(STATUSES.values()))for(var status:List.copyOf(statuses))observeEffectAdded(status.effect,event);
     }
     private static void observeEffectAdded(DebuffLease lease,MobEffectEvent.Added event){
-            if(lease.restoring||lease.target!=event.getEntity()||lease.owned!=event.getOldEffectInstance())return;
+            var incomingEffect=event.getEffectInstance();
+            if(lease.target!=event.getEntity()||incomingEffect==lease.restoration
+                    ||!incomingEffect.getEffect().equals(lease.owned.getEffect()))return;
+            if(incomingEffect==lease.owned){
+                if(lease.tracked&&lease.granting){
+                    var old=event.getOldEffectInstance();
+                    lease.carrier=old==null?lease.owned:old;lease.grantObserved=true;
+                    // Applicable precedes native carrier selection. Its foreign
+                    // insertion is still entirely foreign at this boundary.
+                    if(old!=null){lease.external=copyEffect(old);lease.externalAt=lease.target.tickCount;lease.externalRevision++;lease.restoreCursor=-1;}
+                }
+                return;
+            }
+            if(lease.tracked){
+                if(!lease.granting&&!lease.cleaning&&!lease.awaitingRestore&&lease.carrier!=event.getOldEffectInstance())return;
+            }else if(lease.restoring||lease.owned!=event.getOldEffectInstance())return;
             int elapsed=Math.max(0,lease.target.tickCount-lease.externalAt);
             lease.external=ageEffect(lease.external,elapsed);
             MobEffectInstance incoming=copyEffect(event.getEffectInstance());
             if(lease.external==null)lease.external=incoming;else lease.external.update(incoming);
             lease.externalAt=lease.target.tickCount;
             lease.externalSource=event.getEffectSource();
+            lease.externalRevision++;lease.restoreCursor=-1;
     }
     private static void refreshStatuses(MinecraftServer server){
-        for(var entry:List.copyOf(STATUSES.entrySet())){
-            var actor=entry.getKey();var statuses=entry.getValue();
+        for(var actor:List.copyOf(STATUSES.keySet())){
+            var statuses=STATUSES.get(actor);if(statuses==null)continue;
             if(server!=null&&actor.getServer()!=server)continue;
-            statuses.removeIf(status->{
-                if(status.lease.valid(actor)&&actor.level().getGameTime()<status.until
-                        &&status.effect.target.getEffect(status.effect.owned.getEffect())==status.effect.owned)return false;
-                cleanupDebuff(status.effect);return true;
-            });
-            if(statuses.isEmpty())STATUSES.remove(actor,statuses);
+            for(var status:List.copyOf(statuses))if(!status.granting&&(status.retired||!statusLive(actor,status)))settleStatus(actor,status);
         }
     }
 
@@ -417,13 +560,70 @@ public final class PowerRuntime {
         if(hidden==null)aged.remove("hidden_effect");else aged.put("hidden_effect",hidden);
         return aged;
     }
-    private static void cleanupDebuff(DebuffLease lease){
-        if(lease.target.getEffect(lease.owned.getEffect())!=lease.owned)return;
-        lease.restoring=true;
+    private static boolean cleanupDebuff(DebuffLease lease){
+        if(lease.cleaning)return false;
+        var current=lease.target.getEffect(lease.owned.getEffect());
+        if(!lease.awaitingRestore&&(!lease.contributed||current!=lease.carrier))return true;
+        lease.cleaning=true;lease.restoring=true;
         try{
+            if(!lease.awaitingRestore&&current==lease.carrier){
+                if(!lease.target.removeEffect(lease.owned.getEffect()))return lease.target.getEffect(lease.owned.getEffect())!=lease.carrier;
+                lease.contributed=false;lease.awaitingRestore=true;lease.restoreCursor=-1;
+            }
+            // An unrelated replacement never authorizes removing it. While our
+            // foreign-only restoration is pending, merge through native add and
+            // keep the receipt if a veto still blocks an older contribution.
+            current=lease.target.getEffect(lease.owned.getEffect());
             var external=ageEffect(lease.external,Math.max(0,lease.target.tickCount-lease.externalAt));
-            if(lease.target.removeEffect(lease.owned.getEffect())&&external!=null)lease.target.addEffect(external,lease.externalSource);
-        }finally{lease.restoring=false;}
+            if(external==null){lease.awaitingRestore=false;return true;}
+            if(containsContribution(current,external)){lease.awaitingRestore=false;return true;}
+            if(current==null){
+                restoreEffect(lease,external); // An empty native slot accepts the full saved hidden chain.
+            }else{
+                // Native update ignores incoming hidden chains. Replay the saved
+                // foreign-only layers weak-to-strong with a bounded native budget.
+                var layers=effectLayers(external);
+                int cursor=lease.restoreCursor<0||lease.restoreCursor>=layers.size()?layers.size()-1:lease.restoreCursor;
+                int revision=lease.externalRevision;
+                for(int adds=0;cursor>=0&&adds<MAX_STATUS_RESTORE_ADDS;adds++,cursor--){
+                    restoreEffect(lease,layers.get(cursor));
+                    if(revision!=lease.externalRevision){lease.restoreCursor=-1;break;}
+                    lease.restoreCursor=cursor-1;
+                }
+            }
+            var latest=ageEffect(lease.external,Math.max(0,lease.target.tickCount-lease.externalAt));
+            boolean settled=latest==null||containsContribution(lease.target.getEffect(lease.owned.getEffect()),latest);
+            if(settled)lease.awaitingRestore=false;
+            return settled;
+        }finally{lease.restoring=false;lease.cleaning=false;}
     }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event){ACTIVE.forEach((actor,states)->states.forEach(state->cleanup(actor,state)));ACTIVE.clear();STATUSES.values().forEach(statuses->statuses.forEach(status->cleanupDebuff(status.effect)));STATUSES.clear();}
+    private static void restoreEffect(DebuffLease lease,MobEffectInstance effect){
+        lease.restoration=effect;
+        try{lease.target.addEffect(effect,lease.externalSource);}
+        finally{lease.restoration=null;}
+    }
+    private static List<MobEffectInstance> effectLayers(MobEffectInstance effect){
+        List<MobEffectInstance> layers=new ArrayList<>();
+        CompoundTag saved=(CompoundTag)effect.save();var id=saved.get("id");
+        while(true){
+            if(layers.size()>=256)throw new IllegalArgumentException("Effect stack exceeds native amplifier bounds");
+            var node=saved.copy();node.remove("hidden_effect");if(id!=null)node.put("id",id.copy());
+            var layer=MobEffectInstance.load(node);if(layer==null)throw new IllegalArgumentException("Invalid native effect layer");layers.add(layer);
+            if(!saved.contains("hidden_effect",Tag.TAG_COMPOUND))return layers;
+            saved=saved.getCompound("hidden_effect");
+        }
+    }
+    private static boolean containsContribution(MobEffectInstance current,MobEffectInstance expected){
+        if(current==null)return false;
+        var merged=copyEffect(current);var layers=effectLayers(expected);
+        for(int index=layers.size()-1;index>=0;index--)merged.update(layers.get(index));
+        return merged.save().equals(current.save());
+    }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){
+        for(var entry:List.copyOf(ACTIVE.entrySet()))for(var state:List.copyOf(entry.getValue()))cleanup(entry.getKey(),state);
+        ACTIVE.clear();
+        for(var actor:List.copyOf(STATUSES.keySet()))retireStatuses(actor,null);
+        // A native veto cannot be force-removed or made durable by this transient owner.
+        STATUSES.clear();
+    }
 }

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "family": "illusions",
+  "abilities": [
+    {
+      "id": "illusions_1",
+      "family": "illusions",
+      "name": "Hunter Mirror Images",
+      "summary": "Mirror Images \u2014 Illusions",
+      "detail": "Uses native hunter mana and cooldowns. decoy.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 3,
+          "duration_ticks": 120
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "illusions_2",
+      "family": "illusions",
+      "name": "Hunter False Horizon",
+      "summary": "False Horizon \u2014 Illusions",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "confuse",
+          "range": 14,
+          "duration_ticks": 70,
+          "target_limit": 4,
+          "effect": "minecraft:blindness"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "illusions_authority",
+      "family": "illusions",
+      "name": "Hunter Illusions Authority",
+      "summary": "God-class expression of Illusions.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 3,
+          "duration_ticks": 240
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

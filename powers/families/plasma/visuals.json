@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "plasma",
+  "definition": {
+    "family": "plasma",
+    "primary": "#b451fc",
+    "secondary": "#ffe5ff",
+    "shape": "storm",
+    "glyph": "spark_01",
+    "form": "none"
+  }
+}

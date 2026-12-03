@@ -46,8 +46,18 @@ public final class FamilySpellRenderer {
                 for(int i=0;i<8;i++){double a=i*Math.PI/4;FamilyGeometry.sprite(pose,buffers,new Vec3(Math.cos(a)*r,.2+Math.sin(progress*Math.PI)*.8,Math.sin(a)*r),theme.glyph(),theme.primary(),alpha*.6f,.35f,i*45);}
             }
             case PowerEffectEntity.VORTEX,PowerEffectEntity.SHRINE -> {
-                FamilyGeometry.sigil(pose,buffers,theme,radius,age,alpha*.8f);
-                for(int i=0;i<12;i++){double a=i*Math.PI/6+age*.025;Vec3 at=new Vec3(Math.cos(a)*radius*.7,.3+(i%3)*.5,Math.sin(a)*radius*.7);FamilyGeometry.sprite(pose,buffers,at,theme.glyph(),theme.primary(),alpha*.55f,.6f,(float)age*2+i*30);}
+                if(entity.mode().equals("ash")){
+                    for(int i=0;i<32;i++){
+                        double a=i*Math.PI*2/32+age*.009,r=radius*(.2+(i%4)*.18);
+                        Vec3 at=new Vec3(Math.cos(a)*r,.35+(i%3)*.55+Math.sin(age*.035+i)*.15,Math.sin(a)*r);
+                        FamilyGeometry.sprite(pose,buffers,at,"smoke_07",i%2==0?0x504952:0x8b7d77,alpha*.9f,1.45f,(float)age*.35f+i*37);
+                        if(i%3==0)FamilyGeometry.sprite(pose,buffers,at.add(0,-.2,0),"spark_01",0xd88745,alpha*.7f,.06f,(float)age*2);
+                    }
+                    FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"ash_veil");
+                }else{
+                    FamilyGeometry.sigil(pose,buffers,theme,radius,age,alpha*.8f);
+                    for(int i=0;i<12;i++){double a=i*Math.PI/6+age*.025;Vec3 at=new Vec3(Math.cos(a)*radius*.7,.3+(i%3)*.5,Math.sin(a)*radius*.7);FamilyGeometry.sprite(pose,buffers,at,theme.glyph(),theme.primary(),alpha*.55f,.6f,(float)age*2+i*30);}
+                }
                 if(entity.style()==PowerEffectEntity.SHRINE)FamilyGeometry.shrine(pose,buffers,radius);
             }
             case PowerEffectEntity.PORTAL -> {

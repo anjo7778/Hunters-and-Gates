@@ -67,25 +67,42 @@ public final class PowerTargets {
         return level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);
     }
     public static boolean safeTeleport(LivingEntity actor,Vec3 destination){
+        return safeTeleportAttributed(actor,destination,PowerEngine.currentAbility(actor),null);
+    }
+    public static boolean safeTeleport(LivingEntity actor,Vec3 destination,PowerEngine.StepLease lease){
+        return lease!=null&&lease.valid(actor)&&safeTeleportAttributed(actor,destination,lease.abilityId(),lease);
+    }
+    private static boolean safeTeleportAttributed(LivingEntity actor,Vec3 destination,String source,PowerEngine.StepLease lease){
         if(!standable(actor,destination))return false;
+        if(com.huntersandgates.families.sans.SansSpatialFields.blocksTeleport(actor,actor,destination,lease))return false;
         Vec3 start=actor.position();
         if(actor instanceof ServerPlayer player)player.connection.teleport(destination.x,destination.y,destination.z,player.getYRot(),player.getXRot());else actor.teleportTo(destination.x,destination.y,destination.z);
         actor.setDeltaMovement(Vec3.ZERO);actor.fallDistance=0;
-        com.huntersandgates.entity.PowerEffectEntity.spawn(actor,com.huntersandgates.entity.PowerEffectEntity.PORTAL,start,start.add(0,2,0),1,15);
+        if(lease==null)com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,start,destination,source);
+        else com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,start,destination,lease);
+        com.huntersandgates.entity.PowerEffectEntity.spawn(actor,source,com.huntersandgates.entity.PowerEffectEntity.PORTAL,start,start.add(0,2,0),1,15);
         return true;
     }
     public static boolean hit(LivingEntity actor,LivingEntity target,float damage,PowerCatalog.Step spec){
         return hit(actor,target,damage,spec,PowerEngine.lease(actor,PowerCombat.abilityForStep(actor,spec),spec));
+    }
+    public static boolean hit(LivingEntity actor,LivingEntity target,float damage,PowerCatalog.Step spec,String source){
+        return hit(actor,target,damage,spec,PowerEngine.lease(actor,source,spec));
     }
     public static boolean hit(LivingEntity actor,LivingEntity target,float damage,PowerCatalog.Step spec,PowerEngine.StepLease lease){
         if(lease==null||!lease.permits(actor,spec)||!NativeHunterAccess.isValidTarget(actor,target))return false;
         double bonus=spec.number("execute_bonus",0)*(1-target.getHealth()/Math.max(1,target.getMaxHealth()));
         if(target.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD))bonus+=spec.number("undead_bonus",0);
         float before=target.getHealth()+target.getAbsorptionAmount();
-        if(!NativeHunterAccess.hurt(actor,target,(float)Math.min(1024,damage*(1+bonus))))return false;
+        float nativeDamage=com.huntersandgates.families.sans.SansNativePassives.magicDamage(actor,(float)(damage*(1+bonus)),lease);
+        if("sans_karmic_retribution".equals(lease.abilityId()))nativeDamage=Math.min(nativeDamage,Math.max(0,target.getHealth()-1));
+        if(nativeDamage<=0)return false;
+        if(!NativeHunterAccess.hurt(actor,target,(float)Math.min(1024,nativeDamage)))return false;
         if(!lease.valid(actor))return true;
         effects(actor,target,spec,lease);
         double life=spec.number("lifesteal",0);float actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
+        com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,spec,lease,actual,true);
+        if(actual>0)com.huntersandgates.families.sans.SansSoulRefinements.outcome(actor,target,lease);
         if(life>0)actor.heal((float)Math.min(8,actual*life));
         double force=spec.number("knockback",0);if(force>0)target.knockback(Math.min(1.5,force),actor.getX()-target.getX(),actor.getZ()-target.getZ());
         return true;
@@ -104,6 +121,9 @@ public final class PowerTargets {
     }
     public static boolean cleanse(LivingEntity actor){
         var ids=actor.getActiveEffects().stream().filter(e->!e.getEffect().value().isBeneficial()).map(MobEffectInstance::getEffect).toList();
-        ids.forEach(actor::removeEffect);actor.clearFire();actor.setTicksFrozen(0);return !ids.isEmpty();
+        boolean changed=!ids.isEmpty()||actor.isOnFire()||actor.getTicksFrozen()>0;
+        ids.forEach(actor::removeEffect);actor.clearFire();actor.setTicksFrozen(0);
+        changed|=com.huntersandgates.families.sans.SansSoulRefinements.cleanse(actor);
+        return PowerOperations.cleanseRetribution(actor)||changed;
     }
 }

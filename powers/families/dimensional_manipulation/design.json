@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "family": "dimensional_manipulation",
+  "definition": {
+    "transcendence": {
+      "name": "Absolute Space",
+      "mechanics": "Partition a bounded loaded battlefield into authored spatial cells and alter adjacency only between valid paired boundaries. Occupants keep identity and collision; breaking an anchor restores ordinary adjacency safely.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Spatial Survey",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Fold Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rift Anchor",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Folded Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Planar Cut",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Pocket Refuge",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Angle Inversion",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Folded Battlefield",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Refuge Corridor",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Absolute Space",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Finite cells, explicit supported dimensions, seals and clear exits constrain it; no arbitrary new dimension generation or inaccessible player prisons.",
+    "npc_strategy": "Build a safe corridor, cut a hostile lane, and preserve an obvious exit for its own squad.",
+    "optional_artifact": "Dimensional Prism",
+    "id": "dimensional_manipulation",
+    "name": "Dimensional Manipulation",
+    "category": "spatial",
+    "registered_ids": [
+      "dimensional_manipulation_1",
+      "dimensional_manipulation_2",
+      "dimensional_manipulation_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [
+      "singularity"
+    ],
+    "authority": {
+      "name": "Authority of Dimensions",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Maintain and close a valid spatial network while evacuating every eligible occupant.",
+      "complete": "Rewrite a bounded adjacency relation with paired safe exits and an explicit dimension policy.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

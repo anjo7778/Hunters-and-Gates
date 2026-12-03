@@ -21,7 +21,16 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /** Server-authoritative world editing. Common registration never loads a client screen. */
 public final class PowerPolicyNetwork {
     public record FamilyInfo(String id, String name, String category, boolean implemented,
-                             boolean playerUse, boolean npcUse, boolean restricted) {}
+                             boolean playerUse, boolean npcUse, boolean restricted, List<String> progressionWarnings) {
+        public FamilyInfo(String id,String name,String category,boolean implemented,boolean playerUse,boolean npcUse,boolean restricted){
+            this(id,name,category,implemented,playerUse,npcUse,restricted,List.of());
+        }
+        public FamilyInfo {
+            progressionWarnings=List.copyOf(progressionWarnings);
+            if(progressionWarnings.size()>16||progressionWarnings.stream().anyMatch(s->s.isBlank()||s.length()>512))
+                throw new IllegalArgumentException("Invalid progression notices");
+        }
+    }
     private static volatile Consumer<Reply> clientReceiver = ignored -> {};
     // Main-thread handlers only. Weak keys release disconnected players without a session registry.
     private static final Map<ServerPlayer, RequestBudget> BUDGETS = new WeakHashMap<>();
@@ -33,29 +42,33 @@ public final class PowerPolicyNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
+        var registrar = event.registrar("2");
         registrar.playToServer(Read.TYPE, Read.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player && allowed(player)) {
-                context.reply(reply(payload.requestId(), "loaded", "World settings loaded.", PowerPolicyServer.snapshot(player)));
+                context.reply(reply(player,payload.requestId(), "loaded", "World settings loaded.", PowerPolicyServer.snapshot(player)));
             }
         });
         registrar.playToServer(Apply.TYPE, Apply.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player && allowed(player)) {
                 var result = PowerPolicyServer.apply(player, payload.expectedRevision(), payload.policy());
-                context.reply(reply(payload.requestId(), result.status(), result.message(), result.snapshot()));
+                context.reply(reply(player,payload.requestId(), result.status(), result.message(), result.snapshot()));
             }
         });
         registrar.playToClient(Reply.TYPE, Reply.CODEC, (payload, context) -> clientReceiver.accept(payload));
     }
 
-    private static Reply reply(long requestId, String status, String message, PowerPolicyServer.Snapshot snapshot) {
+    private static Reply reply(ServerPlayer viewer,long requestId, String status, String message, PowerPolicyServer.Snapshot snapshot) {
         return new Reply(requestId, status, message, snapshot.revision(), snapshot.policy(), snapshot.canEdit(),
-                snapshot.legacyUniqueBlocked(), snapshot.holders(), snapshot.notice(), catalog());
+                snapshot.legacyUniqueBlocked(), snapshot.holders(), snapshot.notice(), catalog(viewer));
     }
 
     public static List<FamilyInfo> catalog() {
+        return catalog(null);
+    }
+    public static List<FamilyInfo> catalog(ServerPlayer viewer) {
         return PowerCatalog.get().families().values().stream().map(family -> new FamilyInfo(family.id(), family.name(),
-                family.category(), family.enabled(), family.playerUse(), family.npcUse(), family.restricted()))
+                family.category(), family.enabled(), family.playerUse(), family.npcUse(), family.restricted(),
+                family.id().equals("sans")?com.huntersandgates.families.sans.SansQualification.configurationWarnings(viewer):List.of()))
                 .toList();
     }
 
@@ -128,9 +141,13 @@ public final class PowerPolicyNetwork {
                 String notice = buffer.readUtf(2048);
                 int familyCount = PowerPolicyWire.boundedCount(buffer);
                 List<FamilyInfo> catalog = new ArrayList<>();
-                for (int i = 0; i < familyCount; i++) catalog.add(new FamilyInfo(buffer.readUtf(80),
-                        buffer.readUtf(100), buffer.readUtf(80), buffer.readBoolean(), buffer.readBoolean(),
-                        buffer.readBoolean(), buffer.readBoolean()));
+                for (int i = 0; i < familyCount; i++) {
+                    String id=buffer.readUtf(80),name=buffer.readUtf(100),category=buffer.readUtf(80);
+                    boolean implemented=buffer.readBoolean(),playerUse=buffer.readBoolean(),npcUse=buffer.readBoolean(),restricted=buffer.readBoolean();
+                    int count=buffer.readVarInt();if(count<0||count>16)throw new DecoderException("Invalid progression notice count");
+                    var warnings=new ArrayList<String>();for(int j=0;j<count;j++)warnings.add(buffer.readUtf(512));
+                    catalog.add(new FamilyInfo(id,name,category,implemented,playerUse,npcUse,restricted,warnings));
+                }
                 return new Reply(request, status, message, revision, policy, canEdit, blocked, holders, notice, catalog);
             }
             @Override public void encode(RegistryFriendlyByteBuf buffer, Reply payload) {
@@ -153,6 +170,8 @@ public final class PowerPolicyNetwork {
                     buffer.writeUtf(family.id(), 80); buffer.writeUtf(family.name(), 100); buffer.writeUtf(family.category(), 80);
                     buffer.writeBoolean(family.implemented()); buffer.writeBoolean(family.playerUse());
                     buffer.writeBoolean(family.npcUse()); buffer.writeBoolean(family.restricted());
+                    buffer.writeVarInt(family.progressionWarnings().size());
+                    for(String warning:family.progressionWarnings())buffer.writeUtf(warning,512);
                 }
             }
         };

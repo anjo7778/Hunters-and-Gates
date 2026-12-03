@@ -94,7 +94,7 @@ jobs:
           cd addon
           ./gradlew --no-daemon -PfullPackRuntime=true \
             "-PtaczRuntimeJar=$RUNNER_TEMP/tacz-trial/tacz-neoforge-1.21.1-1.2.0-hotfix.jar" \
-            "-PtaczRuntimeSha256=$digest" runGameTestServer
+            "-PtaczRuntimeSha256=$digest" :runGameTestServer
       - name: Preserve exact trial receipt and native reports (no donor JARs)
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

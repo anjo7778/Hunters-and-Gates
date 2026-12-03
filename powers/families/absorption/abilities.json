@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "family": "absorption",
+  "abilities": [
+    {
+      "id": "absorption_1",
+      "family": "absorption",
+      "name": "Hunter Absorption Mantle",
+      "summary": "Absorption Mantle \u2014 Absorption",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 160,
+          "mode": "mana_absorption"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "absorption_2",
+      "family": "absorption",
+      "name": "Hunter Siphon Pulse",
+      "summary": "Siphon Pulse \u2014 Absorption",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "mana_drain",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 4,
+          "drain": 20
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "absorption_authority",
+      "family": "absorption",
+      "name": "Hunter Absorption Authority",
+      "summary": "God-class expression of Absorption.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 10,
+          "duration_ticks": 320,
+          "mode": "mana_absorption"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

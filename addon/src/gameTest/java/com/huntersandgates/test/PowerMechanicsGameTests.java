@@ -40,6 +40,14 @@ public final class PowerMechanicsGameTests {
              var restored = TestHunters.unawakened(helper);
              var respawn = TestHunters.unawakened(helper)) {
             PowerProfiles.assignForTest(original.player, PowerFamily.SPIRIT_ARSENAL);
+            PowerProfiles.assignForTest(original.player, PowerFamily.fromId("fire").orElseThrow());
+            var challenge=new com.huntersandgates.progression.MasteryChallenge("controlled_flame",com.huntersandgates.policy.PowerMastery.INTERMEDIATE,
+                    java.util.Set.of(com.huntersandgates.progression.MasteryEvidence.Kind.HIT),java.util.Set.of("fire_1"),1,1,1,20,1,false);
+            helper.assertTrue(com.huntersandgates.progression.PowerProgression.observe(original.player,"fire",java.util.List.of(challenge),
+                    new com.huntersandgates.progression.MasteryEvidence(java.util.UUID.randomUUID(),java.util.UUID.randomUUID(),java.util.UUID.randomUUID(),
+                            "fire_1",com.huntersandgates.progression.MasteryEvidence.Kind.HIT,100,4,true,false,false)),"Server-observed family progress is committed");
+            PowerProfiles.assignForTest(original.player, PowerFamily.SPIRIT_ARSENAL);
+            var powers=com.huntersandgates.progression.PowerProgression.get(original.player).orElseThrow();
             CompoundTag saved = original.player.saveWithoutId(new CompoundTag());
             restored.player.load(saved);
             helper.assertTrue(PowerProfiles.family(restored.player).orElseThrow() == PowerFamily.SPIRIT_ARSENAL,
@@ -48,6 +56,13 @@ public final class PowerMechanicsGameTests {
             EventHooks.onPlayerClone(respawn.player, original.player, true);
             helper.assertTrue(PowerProfiles.family(respawn.player).orElseThrow() == PowerFamily.SPIRIT_ARSENAL,
                     "NeoForge death cloning must copy the saved family attachment");
+            helper.assertTrue(com.huntersandgates.progression.PowerProgression.get(restored.player).orElseThrow().equals(powers)
+                            &&com.huntersandgates.progression.PowerProgression.get(respawn.player).orElseThrow().equals(powers),
+                    "Actual save/load and death clone preserve all acquired powers, independent mastery, witnesses and selected family");
+            helper.assertTrue(powers.families().get("fire").earned()==com.huntersandgates.policy.PowerMastery.INTERMEDIATE
+                            &&powers.families().get("spirit_arsenal").earned()==com.huntersandgates.policy.PowerMastery.BEGINNER
+                            &&PowerCombat.eligible(original.player,PowerFamily.fromId("fire").orElseThrow()),
+                    "Training one family does not raise another; selecting the arsenal retains access to acquired Fire");
             helper.assertTrue(!PowerProfiles.ensureAwakening(original.player),
                     "An existing family must not be assigned again by reevaluation");
             helper.assertTrue(PowerProfiles.family(original.player).orElseThrow() == PowerFamily.SPIRIT_ARSENAL,

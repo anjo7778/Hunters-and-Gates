@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "family": "plasma",
+  "status": "in_progress",
+  "gaps": [
+    "Contained channels, shared heat, cutting-plane geometry and vented/overheated state need synchronized phase changes; no free damage or terrain conversion.",
+    "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+    "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
+  ],
+  "candidates": [
+    {
+      "id": "academycraft",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/Paindar/AcademyCraft/tree/5c03855504adbab48997735a74a0ae6a7a66ce04",
+      "author": "Paindar",
+      "source_version": "5c03855504adbab48997735a74a0ae6a7a66ce04",
+      "source_files": [
+        "src/main/resources/assets/academy/shaders/plasma_body.frag",
+        "src/main/resources/assets/academy/shaders/plasma_body.vert",
+        "src/main/resources/assets/academy/sounds/vecmanip/plasma_cannon.ogg"
+      ],
+      "license": "Unresolved asset permission and origin",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/Paindar/AcademyCraft/blob/5c03855504adbab48997735a74a0ae6a7a66ce04/README.md"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Relevant plasma shaders/audio were located, but no root art license or source-specific permission was established in this fork. Existing exclusion retained; no import.",
+      "comparison": {
+        "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+        "visible_improvement": "",
+        "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_components",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+      "source_files": [
+        "PNG (Transparent)/spark_01.png",
+        "PNG (Transparent)/trace_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/trace_01",
+        "assets:kenney/particles/spark_01"
+      ],
+      "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+      "comparison": {
+        "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+        "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+        "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+      },
+      "rendered_artifacts": []
+    }
+  ],
+  "existing_asset_refs": [
+    "assets:kenney/dirt_01",
+    "assets:kenney/flame_01",
+    "assets:kenney/light_01",
+    "assets:kenney/particles/circle_03",
+    "assets:kenney/particles/magic_01",
+    "assets:kenney/particles/magic_02",
+    "assets:kenney/particles/spark_01",
+    "assets:kenney/particles/star_01",
+    "assets:kenney/slash_01",
+    "assets:kenney/smoke_07",
+    "assets:kenney/trace_01",
+    "assets:kenney/twirl_01",
+    "assets:quaternius/claymore.mtl",
+    "assets:quaternius/claymore.obj",
+    "assets:quaternius/spirit_blade_0.json",
+    "assets:quaternius/spirit_blade_1.json",
+    "assets:quaternius/spirit_blade_2.json",
+    "assets:quaternius/sword_2.mtl",
+    "assets:quaternius/sword_2.obj",
+    "assets:quaternius/sword_golden.mtl",
+    "assets:quaternius/sword_golden.obj",
+    "assets:wings/angel_wings.png",
+    "assets:wings/dragon_wings.png",
+    "assets:wings/evil_wings.png",
+    "assets:wings/fire_wings.png",
+    "assets:wings/wing_rig.json",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/socket.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/eclipse.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/omega.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/question.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/rim.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/surface.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/warning.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/kinetic_release.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/shortcut.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+    "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/ui/icons.png"
+  ],
+  "preserved_exclusions": [
+    "academycraft",
+    "ars_nouveau",
+    "electroblobs_wizardry",
+    "irons_spells",
+    "psi",
+    "roots_legacy",
+    "spell_engine",
+    "tricksy_foxes",
+    "weapons_of_miracles"
+  ]
+}

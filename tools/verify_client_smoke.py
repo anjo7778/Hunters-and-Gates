@@ -10,6 +10,11 @@ import struct
 from uuid import UUID
 
 from compatibility import scrub
+from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_menu
+from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
+from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
+from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
+from family_evidence import NATIVE_ADMISSION_DENIALS
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
 
@@ -21,19 +26,63 @@ CATALOG=json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/ca
 CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_bytes()).hexdigest()
 GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
+FIELDS={key for key,a in GALLERY.items()if any(s['type']=='field'for s in a['operators'])}
+ARMAMENTS={key for key,a in GALLERY.items()if any(s['type']=='formation'and s.get('behavior')=='armament'for s in a['operators'])}
+ARMAMENT_FLIGHTS={key for key in ARMAMENTS if any(s.get('mode')in {'volley','pinning','dominion','parry'}for s in GALLERY[key]['operators'])}
 PROJECTILES={key for key,a in GALLERY.items() if any(s["type"]=="projectile" for s in a["operators"])}
 CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN", "WORLD_SETTLING", "NATIVE_ANNOUNCEMENT",
                     "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
                     "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
                     "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
-                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY", "MONSTER_NOT_READY"}
+                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY", "MONSTER_NOT_READY", "FAMILY_CONDITION"}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
-REQUIRED |= {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected", "npc_gaster_blaster"}
+REQUIRED|={'active_'+key for key in FIELDS}
+REQUIRED|={'flight_'+key for key in ARMAMENT_FLIGHTS}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
-                  "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_mastery_wide": "MASTERY",
-                  "settings_conflict": "AWAKENING"}
-REQUIRED |= SETTINGS_PAGES.keys()
-REQUIRED |= {"npc_kinetic_release", "tournament_arena"}
+                  "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_mastery_wide": "MASTERY", "settings_conflict": "AWAKENING"}
+REQUIRED |= SETTINGS_PAGES.keys() | {"npc_gaster_blaster"}
+REQUIRED.add("npc_kinetic_release")
+REQUIRED |= {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED.add("fx_color_reference")
+REQUIRED |= COLOSSUS_MENU_PAGES.keys()
+REQUIRED |= set(SANS_EYE_CAPTURES)
+if "sans_osteoforge" in GALLERY:
+    REQUIRED |= set(OSTEOFORGE_CAPTURES)
+if "sans_gaster_constellation" in GALLERY:
+    REQUIRED |= set(SANS_REMOTE_CAPTURES)
+
+
+TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
+TOGGLE_CHECKS={"snapshot shader toggle fixture state","disable shaders through native Iris API",
+    "verify disabled shader retains world pack order quality and expired effects",
+    "restore shaders through native Iris API","verify restored shader retains world pack order quality and expired effects",
+    *(name+" screenshot saved" for name in TOGGLE_FRAMES)}
+
+
+def verify_toggle(result, shader):
+    """The ordinary shader-active receipt cannot substitute for the off/on round trip."""
+    screenshots=result.get("screenshots",{})
+    receipts=result.get("shader_toggle_checkpoints")
+    if not isinstance(receipts,dict) or set(receipts)!={"frame/"+name for name in TOGGLE_FRAMES}:
+        raise ValueError("Missing shader toggle frame receipts.")
+    if not TOGGLE_CHECKS.issubset(result.get("checks",[])):
+        raise ValueError("Missing shader toggle state-preservation checks.")
+    frames=[]
+    for index,name in enumerate(TOGGLE_FRAMES):
+        expected=dict(shader,selected_pack_name=shader["shader_pack_name"])
+        if index==1:
+            expected.update(shaders_enabled=False,shader_pack_in_use=False,shader_pack_name="(off)")
+        if receipts["frame/"+name]!=expected:
+            raise ValueError("Wrong shader toggle pipeline or selected pack: "+name)
+        frames.append(screenshots[name])
+    numbers=[entry.get("world_frame") for entry in frames]
+    if (any(type(number) is not int or number<=0 for number in numbers)
+            or not numbers[0]<numbers[1]<numbers[2]):
+        raise ValueError("Shader toggle captures are not three ordered world frames.")
+    if frames[1]["sha256"] in {frames[0]["sha256"],frames[2]["sha256"]}:
+        raise ValueError("Shader toggle disabled frame did not differ from enabled captures.")
+
+REQUIRED.add("tournament_arena")
 COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVIEW",
                  "countries_cities": "CITIES", "countries_rankings": "RANKINGS",
                  "countries_relations": "RELATIONS", "countries_policy": "POLICY", "countries_conflict": "POLICY",
@@ -131,6 +180,34 @@ RANKED_GALLERY_ENTITIES = {
     "A": ("huntersgates:orc_warrior", "huntersgates:young_dragon"),
     "S": ("sololeveling:demon_knight", "sololeveling:cerberus"),
 }
+
+
+PERFORMANCE_CAPACITIES={'gaster_blaster':1,'sans_quad_blasters':4,'sans_blaster_barrage':8,'sans_blaster_formation':16,
+                        'sans_blaster_wall':24,'sans_blaster_tunnel':32,'sans_judgment_rain':64}
+ARMAMENT_PERFORMANCE={'arsenal_blade_guard':(4,'guard'),'arsenal_guided_volley':(8,'flight'),
+                     'arsenal_infinite_blade_dominion':(16,'mixed'),'arsenal_thousandfold_phalanx':(32,'flight'),'arsenal_skyfall':(64,'flight')}
+PERFORMANCE_CAPACITIES.update({key:value[0]for key,value in ARMAMENT_PERFORMANCE.items()})
+
+
+def verify_performance(result):
+    records=result.get('formation_performance',{})
+    if set(records)!=set(PERFORMANCE_CAPACITIES):raise ValueError('Missing actual progressive formation performance measurements')
+    for key,capacity in PERFORMANCE_CAPACITIES.items():
+        entry=records[key]
+        weapons=key in ARMAMENT_PERFORMANCE
+        if weapons and (entry.get('presentation')!='licensed_projected_weapons' or entry.get('activity_mode')!=ARMAMENT_PERFORMANCE[key][1]):
+            raise ValueError('Weapon performance must identify its actual guarded, flying or mixed presentation: '+key)
+        if any(entry.get(field)!=capacity for field in ('visible_capacity','max_visible','max_active'if weapons else'max_firing'))or entry.get('production_casts')!=3 or entry.get('controller_leaks')!=0 or entry.get('native_mana_spent',0)<=0:
+            raise ValueError('Performance workload lacks its full visible/firing capacity, native payment or cleanup: '+key)
+        for field,minimum in (('frame_ms',15),('active_frame_ms'if weapons else'firing_frame_ms',5),('server_tick_ms',10)):
+            metric=entry.get(field,{})
+            if type(metric.get('samples'))is not int or metric['samples']<minimum or any(type(metric.get(n))not in (int,float)or not math.isfinite(metric[n])or metric[n]<=0 for n in ('mean','p50','p95','p99','max')):
+                raise ValueError('Performance receipt lacks real finite frame/tick samples: '+key)
+            if not metric['p50']<=metric['p95']<=metric['p99']<=metric['max']:raise ValueError('Invalid performance percentiles: '+key)
+        maximum=entry.get('heap_max_bytes',0)
+        if type(maximum)is not int or maximum<=0 or any(type(entry.get(n))is not int or not 0<entry[n]<=maximum for n in ('heap_before_bytes','heap_after_bytes')):
+            raise ValueError('Missing bounded actual heap measurements: '+key)
+    # This validates measurement provenance/coverage, not crowded balance or a universal FPS promise.
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -497,11 +574,73 @@ def verify_upper_generated_ores(result):
         raise ValueError("Upper generated ore execution step missing.")
 
 
+def formation_steps(ability):
+    return [step for step in ability['operators'] if step['type'] in {'beam','bone_field','formation'}
+            and step.get('node_count',0)>0 and step.get('behavior')!='armament']
+
+
+def verify_family_probes(catalog, result):
+    for ability in catalog['abilities']:
+        if any(step['type']=='extension' for step in ability['operators']):
+            checks=result.get('family_probe_checks',{}).get(ability['id'])
+            if (not isinstance(checks,list) or not 1<=len(checks)<=32
+                    or any(not isinstance(check,str) or not check.strip() or len(check)>256 for check in checks)):
+                raise ValueError('Family extension lacks bounded client-probe assertions: '+ability['id'])
+
+
+def verify_native_qualification_denials(catalog, result):
+    """Only exact unavailable native prerequisites may substitute a visible denial for a cast."""
+    denied=result.get('family_native_qualification_denied',{})
+    abilities={ability['id']:ability for ability in catalog['abilities']}
+    if not isinstance(denied,dict):raise ValueError('Invalid native qualification denial receipt.')
+    for key,receipt in denied.items():
+        if key not in NATIVE_ADMISSION_DENIALS or key not in abilities or abilities[key].get('family')!='sans' or not isinstance(receipt,dict):
+            raise ValueError('Unsupported native qualification denial: '+str(key))
+        name='probe_'+key+'_native_gate';reason=NATIVE_ADMISSION_DENIALS[key]
+        if (receipt.get('reason')!=reason or receipt.get('native_dispatch_recognized') is not True
+                or type(receipt.get('committed_casts')) is not int or receipt['committed_casts']!=0
+                or receipt.get('cooldown_started') is not False or receipt.get('native_qualification_available') is not False
+                or receipt.get('native_state_preserved') is not True or receipt.get('screen_capture')!=name):
+            raise ValueError('Native denial lacks an actual unchanged, rejected admission: '+key)
+        before=receipt.get('mana_before');after=receipt.get('mana_after')
+        if any(type(value) not in (int,float) or not math.isfinite(value) or value<=0 for value in (before,after)) or before!=after:
+            raise ValueError('Denied native admission changed mana: '+key)
+        capture=result.get('screenshots',{}).get(name,{});screen=capture.get('family_screen',{})
+        if (capture.get('source_ability')!=key or type(capture.get('render_frame')) is not int or capture['render_frame']<1
+                or screen.get('ability')!=key or screen.get('reason')!=reason
+                or screen.get('native_qualification_available') is not False
+                or type(screen.get('committed_casts')) is not int or screen['committed_casts']!=0
+                or type(screen.get('drawn_frames')) is not int or screen['drawn_frames']<2):
+            raise ValueError('Unavailable native gate lacks its actual rendered denial screen: '+key)
+        if key in result.get('family_native_casts',[]) or key in result.get('family_render_audit',{}):
+            raise ValueError('A denied native root cannot also claim successful gameplay or attack rendering: '+key)
+    return set(denied)
+
+
+NEW_TRANSCENDENT_FIXTURE_ROOTS = {'sans_causality_lock', 'sans_gaster_constellation'}
+
+
+def verify_qualification_fixtures(catalog, result):
+    """Render tests may load explicit earned-state fixtures, never claim a progression playthrough or native future entitlement."""
+    required = NEW_TRANSCENDENT_FIXTURE_ROOTS & {ability['id'] for ability in catalog['abilities']}
+    fixtures = result.get('family_qualification_fixtures', {})
+    if type(fixtures) is not dict or set(fixtures) != required:
+        raise ValueError('New Transcendent rendering requires the exact declared client-only earned-state fixtures.')
+    expected = {'setup': 'synthetic_earned_state', 'progression_playthrough': False,
+                'new_transcendent_qualified': True, 'master_certificates': 6,
+                'transcendence_trial_certified': True, 'true_authority_qualified': False,
+                'god_qualified': False, 'native_state_preserved': True}
+    for key, receipt in fixtures.items():
+        if type(receipt) is not dict or set(receipt) != set(expected) or any(
+                type(receipt[field]) is not type(value) or receipt[field] != value for field, value in expected.items()):
+            raise ValueError('Client newT setup must preserve native state and distinguish rendering from earning progression: ' + key)
+
+
 def verify_capture_diagnostics(result, screenshots):
     """Check the fixed-size diagnostic counters without replacing render gates."""
     diagnostics = result.get("capture_diagnostics")
-    if type(diagnostics) is not dict or not 0 < len(diagnostics) <= 512:
-        raise ValueError("Capture diagnostics must use the bounded 512-capture map.")
+    if type(diagnostics) is not dict or not 0 < len(diagnostics) <= 1024:
+        raise ValueError("Capture diagnostics must use the bounded 1024-capture map.")
     known_fields = {"construct_kind", "source_ability", "frames_considered", "frame_limit", "saturated", "captured",
                     "first_rejection_counts", "last_rejection", "minimum_construct_age", "max_construct_age",
                     "max_source_client_age", "max_source_server_age", "max_visible_source_client_age",
@@ -737,13 +876,23 @@ def verify_native_combat_interface(screenshots, checks):
             raise ValueError("Invalid native combat interface equipped menu evidence: " + name)
 
 
-def verify(evidence=EVIDENCE, expected=None):
+def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_shader_toggle=False):
+    if require_shader_toggle and shader_mode not in ("complementary","photon"):
+        raise ValueError("Shader toggle requires an active pinned shader mode.")
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
+    if result.get("verification_scope", "full") != "full":
+        raise ValueError("Focused gallery evidence cannot establish complete rendered client acceptance.")
     if result.get("schema") != 1 or result.get("status") != "passed" or result.get("source_commit") != expected:
         raise ValueError("Rendered client did not pass for the current source commit.")
     if result.get("catalog_sha256")!=CATALOG_SHA:
         raise ValueError("Rendered client tested different kit definitions.")
+    if "sans_gaster_constellation" in GALLERY:
+        verify_sans_remote_cues(result)
+    verify_family_probes(CATALOG,result)
+    denied=verify_native_qualification_denials(CATALOG,result)
+    verify_qualification_fixtures(CATALOG,result)
+    verify_performance(result)
     verify_ranked_gallery_trials(result)
     verify_live_ore_trial(result)
     verify_ranked_live_trials(result)
@@ -754,8 +903,16 @@ def verify(evidence=EVIDENCE, expected=None):
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")
     screenshots = result.get("screenshots", {})
-    if not REQUIRED.issubset(screenshots):
-        raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+    denied_frames={prefix+key for key in denied for prefix in ('family_','firing_','active_','flight_')}
+    required=(REQUIRED-denied_frames)|{'probe_'+key+'_native_gate' for key in denied}
+    if require_shader_toggle:required|=set(TOGGLE_FRAMES)
+    if not required.issubset(screenshots):
+        if require_shader_toggle and not set(TOGGLE_FRAMES).issubset(screenshots):
+            raise ValueError("Client evidence is missing a required shader toggle screenshot.")
+        raise ValueError("Client evidence is missing an ability, beam, native denial, or reconnect screenshot.")
+    casts=result.get("family_native_casts",[])
+    if set(casts)!=set(GALLERY)-denied or len(casts)!=len(GALLERY)-len(denied):
+        raise ValueError("Every available family ability must cast through the native skill interface.")
     verify_native_combat_interface(screenshots, result.get("checks", []))
     verify_interface_journeys(result, screenshots, result.get("checks", []))
     phone = result.get("phone", {})
@@ -794,21 +951,76 @@ def verify(evidence=EVIDENCE, expected=None):
                 "owner_projection_command", "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"))
             or not 0 < monsters.get("saved_health_fraction", 0) < 1):
         raise ValueError("Missing actual colony models, owner commands, or wounded survivor save/rejoin evidence.")
-    if set(result.get("family_native_casts",[]))!=set(GALLERY):
-        raise ValueError("Every family ability must cast through the native skill interface.")
     audit=result.get("family_render_audit",{})
     for key,a in GALLERY.items():
+        if key in denied:continue
         gameplay=result.get("family_gameplay",{}).get(key,{})
         if not gameplay.get("mana_after",0)<gameplay.get("mana_before",0) or gameplay.get("evolution_eligible") is not True:
             raise ValueError("Native gallery ability had no accepted gameplay effect: "+key)
+        formations=formation_steps(a)
+        fields=[s for s in a['operators']if s['type']=='field']
+        armaments=[s for s in a['operators']if s['type']=='formation'and s.get('behavior')=='armament']
+        if any(s.get('behavior','offense')!='offense'for s in formations)or any(s.get('mode')=='firebreak'for s in fields)or any(s.get('mode')in {'guard','parry','escort','citadel','dominion'}for s in armaments):
+            if type(gameplay.get('real_hostile_interceptions'))is not int or gameplay['real_hostile_interceptions']<1:
+                raise ValueError('Defensive formation lacks an actual hostile interception: '+key)
+        for formation in formations:
+            expected=formation['node_count'];charge=screenshots['family_'+key];firing=screenshots.get('firing_'+key,{})
+            if formation.get('behavior')=='absolute_judgment':
+                plan=gameplay.get('autonomy',{});threats=plan.get('threats',0);maximum=plan.get('maximum_constructs',0)
+                if type(threats)is not int or not 1<=threats<=16 or type(maximum)is not int or not 3<=maximum<=16:
+                    raise ValueError('Autonomy lacks a bounded native threat/allocation receipt: '+key)
+                expected=min(maximum,16,1+min(6,threats)*2+(3 if plan.get('strongest_health',0)>80 else 0))
+                # Default defense priority assigns one bone and up to two guards;
+                # only the remaining skulls fire, with no fake beams on guards.
+                expected_firing=expected-1-(2 if expected>=4 else 1)
+                if plan.get('expected_nodes')!=expected or plan.get('expected_bones')!=1 or plan.get('expected_firing')!=expected_firing or not 0<=plan.get('reserve_percent',-1)<=90:
+                    raise ValueError('Autonomy receipt disagrees with its threat-scaled default allocation: '+key)
+                if any(frame.get('formation_nodes')!=expected or frame.get('formation_bone_nodes')!=1 for frame in (charge,firing)) or firing.get('formation_firing_nodes')!=expected_firing:
+                    raise ValueError('Autonomy did not render its mixed allocation and real firing skulls: '+key)
+            elif charge.get('formation_nodes')!=expected or key in BEAMS and (firing.get('formation_nodes')!=expected or firing.get('formation_firing_nodes')!=expected):
+                raise ValueError('Formation did not render every configured skull and aligned firing beam: '+key)
+        for field in fields:
+            charge=screenshots['family_'+key];active=screenshots['active_'+key];expected=field['node_count']
+            if any(frame.get('field_cells')!=expected or type(frame.get('field_height'))not in (int,float)
+                   or not math.isfinite(frame['field_height']) or abs(frame['field_height']-field.get('height',3))>.001
+                   for frame in (charge,active))or not 1<=active.get('active_field_cells',0)<=expected:
+                raise ValueError('Field lacks its actual full allocation, configured column height or active rendered phase: '+key)
+            if a['family']+':active_field_cells_'+str(active['active_field_cells'])not in audit.get(key,[]):
+                raise ValueError('Field lacks actual production flame rendering: '+key)
+            if a['family']+':animated_native_flame'not in audit.get(key,[]):
+                raise ValueError('Field lacks its actual animated fire-atlas rendering: '+key)
+        for armament in armaments:
+            expected=gameplay.get('expected_armament_blades');maximum=armament['node_count']
+            if type(expected)is not int or not 1<=expected<=maximum or armament.get('mode')!='dominion'and expected!=maximum:
+                raise ValueError('Weapon allocation lacks its bounded native cast receipt: '+key)
+            capture=screenshots['family_'+key]
+            try:str(UUID(capture.get('armament_controller_uuid','')))
+            except (ValueError,TypeError,AttributeError)as error:raise ValueError('Weapon frame lacks its actual controller identity: '+key)from error
+            if capture.get('armament_blades')!=expected or a['family']+':armament_blades_'+str(expected)not in audit.get(key,[]):
+                raise ValueError('Weapon frame lacks every licensed projected blade: '+key)
+            if key in ARMAMENT_FLIGHTS:
+                flight=screenshots['flight_'+key];flying=flight.get('armament_flying')
+                if (flight.get('armament_controller_uuid')!=capture['armament_controller_uuid']or type(flying)is not int or not 1<=flying<=expected
+                        or a['family']+':armament_flying_'+str(flying)not in audit.get(key,[])):
+                    raise ValueError('Weapon flight must show the same real allocation traveling: '+key)
+        if key=='arsenal_recall':
+            capture=screenshots['family_'+key]
+            if (capture.get('armament_controller_uuid')!=gameplay.get('recalled_controller_uuid')or type(gameplay.get('recalled_blades'))is not int
+                    or not 1<=capture.get('armament_blades',0)<=gameplay['recalled_blades']):
+                raise ValueError('Recall frame must show the actual rearranged owned allocation: '+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)
+        if any(s['type']=='domain'and s.get('mode')=='ash'for s in a['operators'])and a['family']+':ash_veil'not in audit[key]:
+            raise ValueError('Missing the authored ash-cloud production renderer: '+key)
+        if any(s['type']=='control'and s.get('mode')in {'blue_soul','soul_slam','gravity_reverse','soul_lock','karma'}for s in a['operators']):
+            if a['family']+':mechanical_soul_state'not in audit[key]or screenshots['family_'+key].get('soul_state_marker')is not True:
+                raise ValueError('Missing an actual licensed mechanical soul-state marker: '+key)
         if key in BEAMS:
             if a["family"]+":beam_firing" not in audit[key] and a["family"]!="sans":
                 raise ValueError("Family beam never rendered its firing stage: "+key)
             firing=screenshots["firing_"+key]
             step=next(s for s in a["operators"] if s["type"]=="beam")
-            component="legacy_construct_2" if a["family"]=="sans" else "beam_firing"
+            component="formation_firing" if formation_steps(a) else "legacy_construct_2" if a["family"]=="sans" else "beam_firing"
             length=firing.get("beam_length")
             age=firing.get("construct_age")
             if (firing.get("source_ability")!=key or firing.get("render_component")!=component
@@ -819,13 +1031,16 @@ def verify(evidence=EVIDENCE, expected=None):
         expected_models={s["entity"] for s in a["operators"] if s["type"]=="summon"}
         if not expected_models.issubset(result.get("family_native_models",{}).get(key,[])):
             raise ValueError("Missing rendered native summon model: "+key)
+        licensed={s['model']for s in a['operators']if s['type']=='summon'and s.get('model')}
+        if not licensed.issubset(screenshots['family_'+key].get('licensed_creatures',[]))or any(a['family']+':licensed_creature_'+model not in audit[key]for model in licensed):
+            raise ValueError('Missing actual licensed creature geometry in its capture frame: '+key)
         scales=[s["scale"] for s in a["operators"] if s["type"]=="transformation" and "scale" in s]
         if scales:
             actual=screenshots["family_"+key].get("client_actor_scale",0)
             baseline=gameplay.get("base_scale",0)
             if not math.isfinite(actual) or baseline<=0 or abs(actual-baseline*scales[0])>.01:
                 raise ValueError("Missing synchronized client transformation scale: "+key)
-    for name in REQUIRED:
+    for name in required:
         entry = screenshots[name]
         if entry.get("filename") != name + ".png":
             raise ValueError("Unexpected screenshot path in client evidence.")
@@ -835,6 +1050,7 @@ def verify(evidence=EVIDENCE, expected=None):
         if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
             raise ValueError("Client screenshot does not match its recorded hash.")
         width, height = struct.unpack(">II", data[16:24])
+        min_colors=3 if name in {"system_icon_atlas","system_skill_textures","society_art_original","society_art_active"} else 33
         if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360:
             raise ValueError("Blank or inconsistent framebuffer capture.")
         colors = entry.get("sampled_colors")
@@ -845,9 +1061,34 @@ def verify(evidence=EVIDENCE, expected=None):
                     or not 6 <= cells <= 48 or not 2 <= rows <= 6 or not 2 <= columns <= 8
                     or cells > rows * columns or cells < max(rows, columns)):
                 raise ValueError("Blank or inconsistent dashboard framebuffer capture: "+name)
-        elif type(colors) is not int or colors <= 32:
+        elif type(colors) is not int or colors < min_colors:
             raise ValueError("Blank or inconsistent framebuffer capture.")
+    if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
+        raise ValueError("Animated effect frames must differ.")
     required_checks = {
+        "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",
+        "five original Epic Fight textures drawn",
+        "epicfight_art_original screenshot saved",
+        "original Epic Fight artwork fixture closed",
+        "five replacement Epic Fight textures drawn",
+        "epicfight_art_active screenshot saved",
+        "replacement Epic Fight artwork fixture closed",
+        "five original Weapons of Miracles textures drawn",
+        "wom_art_original screenshot saved",
+        "original Weapons of Miracles artwork fixture closed",
+        "five replacement Weapons of Miracles textures drawn",
+        "wom_art_active screenshot saved",
+        "replacement Weapons of Miracles artwork fixture closed",
+        "four original Forgeworks textures drawn", "forgeworks_art_original screenshot saved", "original Forgeworks fixture closed",
+        "four replacement Forgeworks textures drawn", "forgeworks_art_active screenshot saved", "replacement Forgeworks fixture closed",
+        "six original SLR textures drawn", "slr_art_original screenshot saved", "original artwork fixture closed",
+        "six replacement SLR textures drawn", "slr_art_active screenshot saved", "replacement artwork fixture closed",
+        "verify actual SLS resolver and native fallback",
+        "native System remains locked before fixture grant", "temporary native System access and slots synchronized",
+        "open actual native equipped skills window", "native equipped skills window draws three original icons",
+        "native_sls_skills screenshot saved", "native equipped skills window closed", "original native System access restored",
+        "all original System icon cells rendered", "system_icon_atlas screenshot saved", "all 25 icon cells contain visible artwork", "System icon fixture returns to gameplay",
+        "all standalone skill textures rendered", "system_skill_textures screenshot saved", "all seven standalone skill textures contain visible artwork",
         "unawakened command rejects assignment", "native skills synchronize before System unlock",
         "combat off cannot cast", "survival cast consumes native mana",
         "cooldown repeat does not spend twice", "insufficient mana cannot create a cast",
@@ -856,17 +1097,54 @@ def verify(evidence=EVIDENCE, expected=None):
         "family change clears mantle", "real damage event credits guard energy",
         "kinetic release damages target and spends charge",
         "family and native progress survive actual reconnect", "clean singleplayer shutdown",
+        "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores",
         "native NPC growth saved with native profile", "native NPC growth survives actual reconnect",
         "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
         "native NPC family and cooldown survive actual reconnect",
         "creation power draft reaches the real server", "open world settings through pause entry",
-        "planned power settings remain locked", "unapplied settings never change the server",
+        "implemented power settings are editable", "unapplied settings never change the server",
         "stale settings response preserves the unsaved draft", "stale payload cannot overwrite current world settings",
         "explicit settings reload adopts current revision", "owner payload commits the displayed world settings",
         "world power settings survive actual reconnect",
         "actual native NPC guard earns Kinetic energy", "native NPC Kinetic AI spends charge and native fatigue",
         "native NPC Kinetic wave rendered screenshot", "native Kinetic state saved without transient charge",
         "native Kinetic family and cooldown survive actual reconnect",
+        "appearance editor opens via owner payload", "appearance editor saves Crimson via owner payload",
+        "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect",
+        "fx_color_reference screenshot saved", "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
+        "restore local visual quality and clear gallery",
+        "fx_animation_early screenshot saved", "fx_animation_late screenshot saved",
+        "animated gallery has different frame samples",
+        "actual bone_barrage synchronized Crimson palette", "actual gaster_blaster synchronized Crimson palette",
+        "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels",
+        "actual Shortcut receives Crimson endpoint appearance",
+        "actual blaster eye cue selected from synchronized owner", "expired cast removes player eye cue",
+        "actual player head layer submits Crimson eye vertices",
+        "gate_gallery_stable screenshot saved", "gate_gallery_break screenshot saved",
+        "Low quality retains dungeon break markers", "stable Red Gate has no break warning", "clear isolated gate gallery",
+        "Omega emblem retained at Low quality", "Omega break retains warnings", "Explicit stabilization overlay renders",
+        "gate_gallery_omega_low screenshot saved", "gate_gallery_omega_break screenshot saved", "gate_gallery_omega_stabilizing screenshot saved",
+        "near gate labels render and far labels are culled", "gate_gallery_labels screenshot saved",
+        "gate inspector exposes exact reported snapshot", "gate_inspection screenshot saved",
+        "update inspector from explicit provider snapshot", "gate_inspection_break screenshot saved", "gate inspector returns to gameplay",
+        "Low equipment ornament cores retained", "Cinematic equipment budget verified",
+        "equipment_gallery_low screenshot saved", "equipment_gallery_cinematic screenshot saved",
+        "equipment gallery displays fire sample", "select same-rarity shadow sample",
+        "equipment_preview_fire screenshot saved", "equipment_preview_shadow screenshot saved", "equipment preview returns to gameplay",
+        "equipment_uv_sweep screenshot saved", "UV material and emission layers remain independent", "weapon sweep uses sampled base and tip",
+        "city fixture blocks synchronized", "city_vanilla screenshot saved",
+        "office interior synchronized", "city_interior_vanilla screenshot saved",
+        "active office viewpoint synchronized", "city_interior_active screenshot saved",
+        "Omega environment fixture synchronized", "dungeon_omega_vanilla screenshot saved",
+        "demon environment viewpoint synchronized", "dungeon_demon_active screenshot saved",
+        "Omega environment viewpoint synchronized", "dungeon_omega_active screenshot saved",
+        "volcanic environment viewpoint synchronized", "dungeon_volcanic_active screenshot saved",
+        "forest environment viewpoint synchronized", "dungeon_forest_active screenshot saved",
+        "celestial environment viewpoint synchronized", "dungeon_celestial_active screenshot saved",
+        "corrupted environment viewpoint synchronized", "dungeon_corrupted_active screenshot saved",
+        "city resource reload completed", "verify loaded city textures and all sixteen road facings",
+        "city_packs_active screenshot saved", "original resource reload completed",
+        "verify all prior resources restored", "city_packs_restored screenshot saved",
         "creation country draft reaches the real server", "open country records through native settings entry",
         "verify paged overview retains authoritative countries", "residence changes without teleport or nationality change",
         "unapplied country names never change world records", "stale country response preserves local name draft",
@@ -911,6 +1189,59 @@ def verify(evidence=EVIDENCE, expected=None):
     required_checks.update("ranked live "+rank+" "+stage for rank in ("C","B","A","S") for stage in RANKED_LIVE_STAGES)
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
+    if shader_mode=="baseline":
+        if result.get("shader_environment")!={"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"}:
+            raise ValueError("Missing explicit no-shader baseline evidence.")
+    elif shader_mode in ("iris-off","complementary","photon"):
+        locked=json.loads((ROOT/"addon/shader-test.lock.json").read_text(encoding="utf-8"))
+        mods={a["role"]:a for a in locked["artifacts"]}
+        active=shader_mode!="iris-off"
+        shader={"mode":shader_mode,"iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
+                "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
+                "shaders_enabled":active,"shader_pack_in_use":active,"runtime_pins_verified":True}
+        stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
+        if active:
+            shader.update(shader_pack_name=mods[shader_mode]["filename"],
+                          shader_pack_sha256=mods[shader_mode]["sha256"],fallback=False,
+                          shader_test_profile="sh-skylight-off" if shader_mode=="photon" else "original-settings")
+            stages.extend("frame/"+capture for capture in (
+                "gaster_blaster","gaster_beam","shortcut","reconnected","fx_color_reference","fx_gallery_low","fx_gallery_cinematic",
+                "fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored"))
+        checkpoints=result.get("shader_checkpoints")
+        valid=isinstance(checkpoints,dict) and set(checkpoints)==set(stages)
+        if valid:
+            for stage in stages:
+                expected_stage=dict(shader)
+                actual=checkpoints[stage]
+                if active and stage=="title" and isinstance(actual,dict) and type(actual.get("shader_pack_in_use")) is bool:
+                    expected_stage["shader_pack_in_use"]=actual["shader_pack_in_use"]
+                if actual!=expected_stage:
+                    valid=False
+                    break
+        if result.get("shader_environment")!=shader or not valid:
+            label="shader-active" if active else "shader-off"
+            raise ValueError("Missing actual pinned Iris/Sodium "+label+" checkpoint evidence.")
+        required_shader_checks={"verify actual renderer environment at title","verify actual renderer environment after join",
+                "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
+                "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"}
+        if not required_shader_checks.issubset(result.get("checks",[])):
+            raise ValueError("Missing actual shader runtime behavior check.")
+        if active:
+            expected_galleries={"fx_gallery_low","fx_gallery_cinematic"}
+            if require_shader_toggle:
+                expected_galleries.update(("fx_gallery_shader_before_toggle","fx_gallery_shader_restored"))
+            colors=result.get("shader_gallery_color_evidence",{})
+            if set(colors)!=expected_galleries:
+                raise ValueError("Missing localized shader gallery color receipts")
+            for name,counts in colors.items():
+                if (set(counts)!={"upper_red","lower_cyan"}
+                        or any(type(n) is not int or n<=20 for n in counts.values())
+                        or screenshots[name]["sha256"]==screenshots["fx_color_reference"]["sha256"]):
+                    raise ValueError("Shader gallery did not show independent red and cyan effects: "+name)
+        if require_shader_toggle:
+            verify_toggle(result,shader)
+    else:
+        raise ValueError("Unknown shader test mode.")
     if result.get("compatibility_mods") != {"epicfight": True, "wom": True}:
         raise ValueError("Compatibility evidence requires Epic Fight and Weapons of Miracles loaded together.")
     beam=result.get("observed_beam_geometry", {})
@@ -981,7 +1312,7 @@ def verify(evidence=EVIDENCE, expected=None):
             or type(radius) not in (int, float) or not math.isfinite(radius) or not 0 < radius <= 5.5):
         raise ValueError("Native Kinetic NPC frame must show the matching live synchronized wave.")
     settings = result.get("world_settings", {})
-    flags = ("creation_handoff", "owner_authorized", "planned_locked", "stale_rejected",
+    flags = ("creation_handoff", "owner_authorized", "implemented_editable", "stale_rejected",
              "draft_preserved", "owner_packet_apply", "save_rejoin_verified",
              "selected_start_applied", "unique_owner_claim", "unique_competitor_rejected")
     revisions = [settings.get(name) for name in ("base_revision", "conflict_revision", "applied_revision", "saved_revision", "reconnected_revision")]
@@ -1011,11 +1342,97 @@ def verify(evidence=EVIDENCE, expected=None):
     if (screenshots["settings_creation"].get("result_status") != "draft_applied"
             or screenshots["settings_conflict"].get("result_status") != "conflict"):
         raise ValueError("World settings frames are missing the committed creation draft or rejected stale edit.")
+    if result.get("icon_visible_cells")!={"system_icon_atlas":25,"system_skill_textures":7}:
+        raise ValueError("Missing per-cell visible System artwork evidence.")
+    native=result.get("native_sls_icons",{})
+    expected_icons={"huntersgates:textures/appearance/skills/"+name+".png" for name in
+                    ("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")}
+    if (native.get("version")!="1.2.0" or native.get("release")!="1.2.2"
+            or native.get("jar_sha256")!="04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b"
+            or native.get("resolved_skills")!=7
+            or native.get("donor_preserved") is not True or native.get("unknown_fallback_preserved") is not True
+            or set(native.get("textures",[]))!=expected_icons):
+        raise ValueError("Missing actual native SLS resolver or fallback evidence.")
+    window=result.get("native_sls_window",{})
+    if (window.get("window")!="com.nexs.sls.client.hud.SkillsWindow"
+            or window.get("native_access") is not True
+            or set(window.get("renderer_textures",[]))!={"huntersgates:textures/appearance/skills/"+name+".png"
+                                                        for name in ("bone_barrage","shortcut","gaster_blaster")}):
+        raise ValueError("Missing actual native equipped-window artwork evidence.")
+    city=result.get("city_resource_packs", {})
+    if (city.get("loaded_textures")!=89 or city.get("loaded_models")!=4
+            or city.get("baked_dungeon_faces")!=40
+            or city.get("baked_interior_faces")!=12
+            or city.get("baked_road_facings")!=16 or city.get("restored") is not True
+            or city.get("restored_resources")!=city.get("loaded_textures",0)+4
+            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip","file/HG-Forgeworks-Materials.zip","file/HG-EpicFight-Skill-Art.zip","file/HG-WoM-Skill-Art.zip","file/HG-HunterSociety-Office-Materials.zip"]):
+        raise ValueError("Missing native city resource reload and road model evidence.")
+    slr_dimensions=city.get("slr_art_dimensions",{})
+    expected_slr_paths={"assets/sololeveling/textures/screens/"+stem+".png" for stem in
+                        ("icon_magicmissiles","icon_shadowstep","icon_telekinesis","icon_swordbeam","icon_slashfury","icon_groundslam")}
+    if (set(slr_dimensions)!=expected_slr_paths or city.get("restored_slr_art")!=6
+            or any(not isinstance(value,str) or not re.fullmatch(r"[0-9]{2,3}x[0-9]{2,3}",value)
+                   or any(not 16<=int(n)<=512 for n in value.split("x"))
+                   for value in slr_dimensions.values())):
+        raise ValueError("Missing native SLR artwork dimensions or restoration evidence.")
+    forge_dimensions=city.get("forgeworks_dimensions",{})
+    forge_bindings=city.get("forgeworks_baked_bindings",{})
+    expected_forge={"assets/slrforge/textures/block/"+name+".png" for name in ("forge_side","gem_cutting_station_side","mana_anvil_side","mana_pylon_base_side")}
+    if (set(forge_dimensions)!=expected_forge or set(forge_bindings)!=expected_forge
+            or city.get("restored_forgeworks_art")!=4
+            or any(not isinstance(v,str) or not re.fullmatch(r"slrforge:[a-z0-9_/]+",v) for v in forge_bindings.values())
+            or any(not isinstance(v,str) or not re.fullmatch(r"[0-9]{2,3}x[0-9]{2,3}",v)
+                   or any(not 16<=int(n)<=512 for n in v.split("x")) for v in forge_dimensions.values())):
+        raise ValueError("Missing native Forgeworks material bindings or restoration evidence.")
+    if result.get("society_visible_textures")!={"society_art_original":6,"society_art_active":6}:
+        raise ValueError("Missing actual computer texture pixels in both Hunter Society galleries.")
+    society_dims=city.get("society_dimensions",{})
+    society_bindings=city.get("society_baked_bindings",{})
+    expected_society={"assets/hunter_society/textures/block/computer/"+stem+".png" for stem in ("bras","supp","connect")}
+    if (society_dims!={p:"16x16" for p in expected_society}
+            or set(society_bindings)!=expected_society
+            or any(v!="hunter_society:guild_computer" for v in society_bindings.values())
+            or city.get("protected_computer_images")!=3 or city.get("restored_society_art")!=3):
+        raise ValueError("Missing native Hunter Society material or protected-resource evidence.")
+    if screenshots["society_art_original"]["sha256"]==screenshots["society_art_active"]["sha256"]:
+        raise ValueError("Hunter Society material frame did not change.")
+    combat_dimensions=city.get("combat_art_dimensions",{})
+    expected_combat={"assets/epicfight/textures/gui/skills/dodge/roll.png",
+                     "assets/epicfight/textures/gui/skills/dodge/step.png",
+                     "assets/epicfight/textures/gui/skills/guard/guard.png",
+                     "assets/epicfight/textures/gui/skills/guard/impact_guard.png",
+                     "assets/epicfight/textures/gui/skills/guard/parrying.png",
+                     "assets/wom/textures/gui/skills/dodge/precise_roll.png",
+                     "assets/wom/textures/gui/skills/dodge/ender_step.png",
+                     "assets/wom/textures/gui/skills/guard/counter_attack.png",
+                     "assets/wom/textures/gui/skills/guard/perfect_bulwark.png",
+                     "assets/wom/textures/gui/skills/guard/vengeful_parry.png"}
+    if (set(combat_dimensions)!=expected_combat or city.get("restored_combat_art")!=10
+            or any(not isinstance(v,str) or not re.fullmatch(r"[0-9]{2,3}x[0-9]{2,3}",v)
+                   or any(not 16<=int(n)<=512 for n in v.split("x")) for v in combat_dimensions.values())):
+        raise ValueError("Missing native combat artwork dimensions or restoration evidence.")
+    for prefix in ("epicfight","wom"):
+        if screenshots[prefix+"_art_original"]["sha256"]==screenshots[prefix+"_art_active"]["sha256"]:
+            raise ValueError("Combat artwork frame did not change: "+prefix)
+    if screenshots["forgeworks_art_original"]["sha256"]==screenshots["forgeworks_art_active"]["sha256"]:
+        raise ValueError("Forgeworks artwork frame did not change.")
+    if screenshots["slr_art_original"]["sha256"]==screenshots["slr_art_active"]["sha256"]:
+        raise ValueError("SLR artwork frame did not change.")
+    if screenshots["city_vanilla"]["sha256"]==screenshots["city_packs_active"]["sha256"]:
+        raise ValueError("City resource capture did not change.")
+    if screenshots["city_interior_vanilla"]["sha256"]==screenshots["city_interior_active"]["sha256"]:
+        raise ValueError("City interior resource capture did not change.")
+    if screenshots["dungeon_omega_vanilla"]["sha256"]==screenshots["dungeon_omega_active"]["sha256"]:
+        raise ValueError("Omega environment resource capture did not change.")
     verify_countries(result.get("countries", {}), screenshots)
     verify_civic_layouts(screenshots)
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
+    verify_colossus_menu(result)
+    verify_sans_eye(result)
+    if "sans_osteoforge" in GALLERY:
+        verify_osteoforge(result)
     verify_tournaments(result.get("tournaments", {}), screenshots, result.get("checks", []))
     verify_tournament_enrollment(result, screenshots, result.get("checks", []))
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
@@ -1404,12 +1821,13 @@ def verify_squad(squad, screenshots):
     except (ValueError, TypeError, AttributeError) as error:
         raise ValueError("Native squad evidence requires actual group, actors and beam identities.") from error
     flags = ("normal_native_tick", "native_team_target_adopted", "custom_cooldown_untouched_at_heal",
-             "native_resource_commit_observed", "enemy_defeated", "no_manual_cast_or_resource_action")
+             "enemy_defeated", "no_manual_cast_or_resource_action", "native_resource_commit_observed", "custom_resource_commit_observed")
     hp = [squad.get(key) for key in ("ally_health_before", "ally_health_after_heal", "ally_max_health",
                                     "target_health_before", "target_health_after")]
     ticks = [squad.get(key) for key in ("heal_game_tick", "native_ready_after_heal", "cast_game_tick",
                                       "defeat_game_tick", "ability_ready_at", "custom_global_ready_at")]
     fatigue = [squad.get(key) for key in ("native_fatigue_before", "native_fatigue_after_heal", "native_fatigue_after_custom")]
+    before_custom = squad.get("native_fatigue_before_custom_commit")
     if (len({group, caster, ally, target, construct}) != 5 or any(squad.get(flag) is not True for flag in flags)
             or squad.get("roles") != ["Healer", "Tanker"] or squad.get("family") != "sans"
             or squad.get("ability") != "gaster_blaster" or squad.get("native_heal_skill") != "Heal Beam"
@@ -1419,7 +1837,8 @@ def verify_squad(squad, screenshots):
             or squad.get("damage_owner_uuid") != caster
             or any(type(value) not in (int, float) or not math.isfinite(value) for value in hp)
             or any(type(value) is not int or value < 0 for value in ticks)
-            or any(type(value) is not int or not 0 <= value <= 100 for value in fatigue)):
+            or any(type(value) is not int or not 0 <= value <= 100 for value in fatigue)
+            or type(before_custom) is not int or not 0 <= before_custom < fatigue[2]):
         raise ValueError("Native squad evidence is missing actual heal, shared timing, custom cost or attributed defeat.")
     before, healed, maximum, target_before, target_after = hp
     heal_tick, native_ready, cast_tick, defeat_tick, ability_ready, custom_ready = ticks
@@ -1552,11 +1971,19 @@ def verify_native_palette(frame, framed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collect-only", action="store_true")
+    parser.add_argument("--shader-mode", choices=("baseline","iris-off","complementary","photon"), default="baseline")
+    parser.add_argument("--require-shader-toggle", action="store_true")
     args = parser.parse_args()
-    collect()
+    if args.require_shader_toggle and args.shader_mode not in ("complementary","photon"):
+        parser.error("--require-shader-toggle requires complementary or photon")
+    suffix="-toggle" if args.require_shader_toggle else ""
+    directory="client-iris-test-world" if args.shader_mode=="iris-off" else "client-"+args.shader_mode+suffix+"-test-world"
+    client=CLIENT if args.shader_mode=="baseline" else ROOT/"addon/build"/directory
+    evidence=client/"client-evidence"
+    collect(client,evidence)
     if not args.collect_only:
-        result = verify()
-        print(f"Rendered client passed {len(result['checks'])} steps; all {len(GALLERY)} expanded abilities, countries, world settings, public ranks, native NPC combat and reconnect have current frame evidence.")
+        result = verify(evidence,shader_mode=args.shader_mode,require_shader_toggle=args.require_shader_toggle)
+        print(f"Rendered client passed {len(result['checks'])} steps; {len(GALLERY)+len(LEGACY)} abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence.")
 
 
 if __name__ == "__main__":

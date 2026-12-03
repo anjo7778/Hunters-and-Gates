@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "family": "copy",
+  "abilities": [
+    {
+      "id": "copy_1",
+      "family": "copy",
+      "name": "Hunter Observe Technique",
+      "summary": "Observe Technique \u2014 Copy",
+      "detail": "Uses native hunter mana and cooldowns. copy.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "copy",
+          "range": 16,
+          "duration_ticks": 300
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "copy_2",
+      "family": "copy",
+      "name": "Hunter Replay Technique",
+      "summary": "Replay Technique \u2014 Copy",
+      "detail": "Uses native hunter mana and cooldowns. copy.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "replay"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "copy_authority",
+      "family": "copy",
+      "name": "Hunter Copy Authority",
+      "summary": "God-class expression of Copy.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "copy",
+          "range": 16,
+          "duration_ticks": 400
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

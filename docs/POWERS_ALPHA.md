@@ -1,7 +1,7 @@
 # Hunter powers — 0.4.0-alpha.1 starter-kit alpha
 
-The source now implements all 74 requested families: 149 starter skills and 74
-player-only Authorities. [Every kit and its evidence](FAMILY_STATUS.md) is listed
+The source implements development kits for all 74 requested families.
+[Every kit, its current ability count and its evidence](FAMILY_STATUS.md) is listed
 in the implementation table. [The engine contract](POWER_PLATFORM.md) documents
 the actual scope, bounds and limitations. The installed profile follows the
 verified `pack.lock.json` release pin, rather than an arbitrary development JAR.
@@ -30,8 +30,25 @@ tournament, expanded society-growth or parkour roadmap.
    still uses the native registry, costs and cooldowns. `/hunterpowers help`
    gives first-use guidance.
 
-All families have an Authority unlock at native System ownership plus native
-level 100. The addon never grants the System, levels, rank or a separate XP pool.
+### Switching ability hotbar pages
+
+The ability hotbar already has **two pages of eight slots**. In the pinned
+SLR 1.3.3, **Skill Page 1 / 2** defaults to **Z**; use the current assignment
+shown under Controls → Solo Leveling Keybinds if you have remapped it.
+Enable native **Toggle Combat Mode** to use the skill bar. Number keys 1–8
+cast the corresponding skill on the active page.
+
+The page switch changes the ability bar and preserves the vanilla item slots.
+Page one holds equipped slots 1–8; page two holds slots 9–16. For example,
+`/hunterpowers equip 9 gaster_blaster` places a learned, owned Gaster Blaster
+in the first visible slot of page two. `/hunterpowers status` shows the active
+page and equipped skills. Both pages share the same native mana pool, and an
+ability keeps its cooldown when changing pages or equipped slots.
+
+Legacy true Authorities retain native System ownership plus native level 100
+gates. Current policy has 16 Authority candidates; the other 58 historical
+Authority IDs are Master signatures, as tracked in [family status](FAMILY_STATUS.md).
+The addon never grants the System, levels, rank or a separate XP pool.
 NPC hunters have saved independent hidden human potential at or below X and use
 native cooldowns without a fabricated player-capability mana pool. Player-only
 Authorities cannot be learned/cast by NPCs. Wider society growth and expanded
@@ -48,7 +65,7 @@ The original seven ids/names are retained: `bone_barrage`, `shortcut`,
 `gaster_blaster`, `lightning_mantle`, `arc_lightning`, `spirit_arsenal`, and
 `kinetic_release`. Existing learned skills, equipped choices and cooldown keys
 remain compatible. Arsenal Guard and Impact Brace extend the original families.
-The full 223-skill table is data-driven; it is not a promise that each fictional
+The skill catalogue is data-driven; it is not a promise that each fictional
 family already has every possible move or final encounter balance.
 
 Sans uses extracted MIT FxUndertale model/texture/animation/audio assets without
@@ -85,6 +102,34 @@ gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
 `runClient` starts normal development gameplay. `runClientSmoke` creates the
 disposable `addon/build/client-test-world/`; no launcher profile or personal world
 is used. Production excludes both test mods and all third-party mod classes.
+
+For a local regression diagnosis, `-PclientSmokeGallery` accepts exact,
+comma-separated gallery ability IDs. Empty, unknown, duplicate and legacy
+standalone selectors are rejected. For example, from `addon/`, this selects all
+six Sans refinement roots plus Constellation's remote-view and management-menu
+probes:
+
+```sh
+./gradlew --no-daemon -PfullPackRuntime=true \
+  -PclientSmokeGallery=sans_bone_armor,sans_blaster_shield,sans_orbital_blasters,sans_autonomous_bone_manipulation,sans_absolute_judgment,sans_authority,sans_gaster_constellation \
+  runClientSmoke
+```
+
+The selected scenarios retain their ordinary native creation/settings setup,
+awakening, survival payment, qualification, real input, gameplay and framebuffer
+assertions. Shield completes its original hostile-arrow interception and firing
+frame before its separate Guardian profile is tested. Constellation includes
+the real eight-chunk view setting, remote warning/firing frames at 110 and 180
+blocks, and the 69-entry menu. This local mode skips unrelated gallery, movement,
+performance, resource-pack and reconnect stages. It uses the baseline renderer
+and the separate disposable `addon/build/client-gallery-test-world/` directory;
+its `client-evidence/result.json` and PNGs are local diagnostic evidence.
+
+A successful selection reports `status: focused_passed`,
+`verification_scope: focused_gallery` and the exact `gallery_selection`.
+`verify_client_smoke.py` rejects these receipts as full acceptance, including if
+their status is changed to `passed`. Complete CI and release verification still
+use the unfiltered `runClientSmoke` command and full verifier.
 
 The native family matrix exercises every player skill, every NPC starter and
 each NPC Authority denial. Safety checks cover actual damage, recovery, control,

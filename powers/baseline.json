@@ -1,0 +1,4801 @@
+{
+  "schema": 1,
+  "source_sha": "0cc0ef59bf57dac9e12099476835acf8cc10331b",
+  "families": [
+    "sans",
+    "lightning",
+    "spirit_arsenal",
+    "kinetic",
+    "crystal",
+    "earth",
+    "fire",
+    "ice",
+    "lava",
+    "nature",
+    "water",
+    "weather",
+    "wind",
+    "adaptation",
+    "bloodcraft",
+    "poison",
+    "predator",
+    "regeneration",
+    "super_speed",
+    "super_strength",
+    "ultra_instinct",
+    "vector_manipulation",
+    "absorption",
+    "chakra",
+    "creation",
+    "darkness",
+    "destruction",
+    "divine_energy",
+    "ki",
+    "light",
+    "nen",
+    "plasma",
+    "dimensional_manipulation",
+    "gravity",
+    "limitless",
+    "magnetism",
+    "portals",
+    "probability",
+    "reality",
+    "telekinesis",
+    "teleportation",
+    "time",
+    "ability_theft",
+    "copy",
+    "cursed_energy",
+    "illusions",
+    "mind_manipulation",
+    "necromancy",
+    "shrine",
+    "soul_manipulation",
+    "telepathy",
+    "beast_summoning",
+    "gate_of_babylon",
+    "puppet_master",
+    "spirit_contract",
+    "ten_shadows",
+    "weapon_morphing",
+    "weapon_projection",
+    "angel",
+    "beast_transformation",
+    "devil",
+    "dragon",
+    "elemental_body",
+    "phoenix",
+    "saiyan",
+    "titan",
+    "barriers",
+    "healing",
+    "intangibility",
+    "nullification",
+    "purification",
+    "reflection",
+    "reinforcement",
+    "sealing"
+  ],
+  "abilities": [
+    {
+      "id": "bone_barrage",
+      "family": "sans",
+      "native_name": "Bone Barrage"
+    },
+    {
+      "id": "shortcut",
+      "family": "sans",
+      "native_name": "Hunter Shortcut"
+    },
+    {
+      "id": "gaster_blaster",
+      "family": "sans",
+      "native_name": "Gaster Blaster"
+    },
+    {
+      "id": "lightning_mantle",
+      "family": "lightning",
+      "native_name": "Lightning Mantle"
+    },
+    {
+      "id": "arc_lightning",
+      "family": "lightning",
+      "native_name": "Hunter Arc Lightning"
+    },
+    {
+      "id": "spirit_arsenal",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Spirit Arsenal"
+    },
+    {
+      "id": "kinetic_release",
+      "family": "kinetic",
+      "native_name": "Kinetic Release"
+    },
+    {
+      "id": "fire_1",
+      "family": "fire",
+      "native_name": "Hunter Cinder Lance"
+    },
+    {
+      "id": "fire_2",
+      "family": "fire",
+      "native_name": "Hunter Flame Front"
+    },
+    {
+      "id": "water_1",
+      "family": "water",
+      "native_name": "Hunter Undertow"
+    },
+    {
+      "id": "water_2",
+      "family": "water",
+      "native_name": "Hunter Tidal Break"
+    },
+    {
+      "id": "earth_1",
+      "family": "earth",
+      "native_name": "Hunter Stone Spear"
+    },
+    {
+      "id": "earth_2",
+      "family": "earth",
+      "native_name": "Hunter Earth Bastion"
+    },
+    {
+      "id": "wind_1",
+      "family": "wind",
+      "native_name": "Hunter Wind Cutter"
+    },
+    {
+      "id": "wind_2",
+      "family": "wind",
+      "native_name": "Hunter Slipstream"
+    },
+    {
+      "id": "ice_1",
+      "family": "ice",
+      "native_name": "Hunter Frost Lance"
+    },
+    {
+      "id": "ice_2",
+      "family": "ice",
+      "native_name": "Hunter Frozen Ground"
+    },
+    {
+      "id": "lava_1",
+      "family": "lava",
+      "native_name": "Hunter Molten Spear"
+    },
+    {
+      "id": "lava_2",
+      "family": "lava",
+      "native_name": "Hunter Magma Crucible"
+    },
+    {
+      "id": "crystal_1",
+      "family": "crystal",
+      "native_name": "Hunter Prism Lance"
+    },
+    {
+      "id": "crystal_2",
+      "family": "crystal",
+      "native_name": "Hunter Prism Aegis"
+    },
+    {
+      "id": "nature_1",
+      "family": "nature",
+      "native_name": "Hunter Thorn Bind"
+    },
+    {
+      "id": "nature_2",
+      "family": "nature",
+      "native_name": "Hunter Verdant Sanctuary"
+    },
+    {
+      "id": "weather_1",
+      "family": "weather",
+      "native_name": "Hunter Storm Front"
+    },
+    {
+      "id": "weather_2",
+      "family": "weather",
+      "native_name": "Hunter Pressure Squall"
+    },
+    {
+      "id": "super_strength_1",
+      "family": "super_strength",
+      "native_name": "Hunter Seismic Blow"
+    },
+    {
+      "id": "super_strength_2",
+      "family": "super_strength",
+      "native_name": "Hunter Overpower"
+    },
+    {
+      "id": "super_speed_1",
+      "family": "super_speed",
+      "native_name": "Hunter Velocity Burst"
+    },
+    {
+      "id": "super_speed_2",
+      "family": "super_speed",
+      "native_name": "Hunter Afterimage Rush"
+    },
+    {
+      "id": "regeneration_1",
+      "family": "regeneration",
+      "native_name": "Hunter Accelerated Recovery"
+    },
+    {
+      "id": "regeneration_2",
+      "family": "regeneration",
+      "native_name": "Hunter Second Wind"
+    },
+    {
+      "id": "bloodcraft_1",
+      "family": "bloodcraft",
+      "native_name": "Hunter Crimson Lance"
+    },
+    {
+      "id": "bloodcraft_2",
+      "family": "bloodcraft",
+      "native_name": "Hunter Sanguine Tether"
+    },
+    {
+      "id": "poison_1",
+      "family": "poison",
+      "native_name": "Hunter Venom Fang"
+    },
+    {
+      "id": "poison_2",
+      "family": "poison",
+      "native_name": "Hunter Toxic Miasma"
+    },
+    {
+      "id": "adaptation_1",
+      "family": "adaptation",
+      "native_name": "Hunter Adaptive Carapace"
+    },
+    {
+      "id": "adaptation_2",
+      "family": "adaptation",
+      "native_name": "Hunter Adaptive Recovery"
+    },
+    {
+      "id": "ultra_instinct_1",
+      "family": "ultra_instinct",
+      "native_name": "Hunter Autonomous Evasion"
+    },
+    {
+      "id": "ultra_instinct_2",
+      "family": "ultra_instinct",
+      "native_name": "Hunter Reflex Counter"
+    },
+    {
+      "id": "predator_1",
+      "family": "predator",
+      "native_name": "Hunter Prey Mark"
+    },
+    {
+      "id": "predator_2",
+      "family": "predator",
+      "native_name": "Hunter Predatory Rush"
+    },
+    {
+      "id": "vector_manipulation_1",
+      "family": "vector_manipulation",
+      "native_name": "Hunter Vector Reversal"
+    },
+    {
+      "id": "vector_manipulation_2",
+      "family": "vector_manipulation",
+      "native_name": "Hunter Vector Impulse"
+    },
+    {
+      "id": "ki_1",
+      "family": "ki",
+      "native_name": "Hunter Ki Volley"
+    },
+    {
+      "id": "ki_2",
+      "family": "ki",
+      "native_name": "Hunter Focused Wave"
+    },
+    {
+      "id": "chakra_1",
+      "family": "chakra",
+      "native_name": "Hunter Chakra Threads"
+    },
+    {
+      "id": "chakra_2",
+      "family": "chakra",
+      "native_name": "Hunter Chakra Spiral"
+    },
+    {
+      "id": "nen_1",
+      "family": "nen",
+      "native_name": "Hunter Ren"
+    },
+    {
+      "id": "nen_2",
+      "family": "nen",
+      "native_name": "Hunter En"
+    },
+    {
+      "id": "light_1",
+      "family": "light",
+      "native_name": "Hunter Radiant Lance"
+    },
+    {
+      "id": "light_2",
+      "family": "light",
+      "native_name": "Hunter Radiant Flash"
+    },
+    {
+      "id": "darkness_1",
+      "family": "darkness",
+      "native_name": "Hunter Umbral Bind"
+    },
+    {
+      "id": "darkness_2",
+      "family": "darkness",
+      "native_name": "Hunter Nightfall"
+    },
+    {
+      "id": "plasma_1",
+      "family": "plasma",
+      "native_name": "Hunter Plasma Lance"
+    },
+    {
+      "id": "plasma_2",
+      "family": "plasma",
+      "native_name": "Hunter Ionized Burst"
+    },
+    {
+      "id": "absorption_1",
+      "family": "absorption",
+      "native_name": "Hunter Absorption Mantle"
+    },
+    {
+      "id": "absorption_2",
+      "family": "absorption",
+      "native_name": "Hunter Siphon Pulse"
+    },
+    {
+      "id": "destruction_1",
+      "family": "destruction",
+      "native_name": "Hunter Erasure Ray"
+    },
+    {
+      "id": "destruction_2",
+      "family": "destruction",
+      "native_name": "Hunter Annihilation Pulse"
+    },
+    {
+      "id": "creation_1",
+      "family": "creation",
+      "native_name": "Hunter Guardian Fabrication"
+    },
+    {
+      "id": "creation_2",
+      "family": "creation",
+      "native_name": "Hunter Mend Matter"
+    },
+    {
+      "id": "divine_energy_1",
+      "family": "divine_energy",
+      "native_name": "Hunter Sanctified Ray"
+    },
+    {
+      "id": "divine_energy_2",
+      "family": "divine_energy",
+      "native_name": "Hunter Divine Grace"
+    },
+    {
+      "id": "teleportation_1",
+      "family": "teleportation",
+      "native_name": "Hunter Blink Strike"
+    },
+    {
+      "id": "teleportation_2",
+      "family": "teleportation",
+      "native_name": "Hunter Return Anchor"
+    },
+    {
+      "id": "portals_1",
+      "family": "portals",
+      "native_name": "Hunter Gate Step"
+    },
+    {
+      "id": "portals_2",
+      "family": "portals",
+      "native_name": "Hunter Rift Crosscut"
+    },
+    {
+      "id": "gravity_1",
+      "family": "gravity",
+      "native_name": "Hunter Gravitic Well"
+    },
+    {
+      "id": "gravity_2",
+      "family": "gravity",
+      "native_name": "Hunter Repulsion"
+    },
+    {
+      "id": "magnetism_1",
+      "family": "magnetism",
+      "native_name": "Hunter Magnetic Grip"
+    },
+    {
+      "id": "magnetism_2",
+      "family": "magnetism",
+      "native_name": "Hunter Rail Spike"
+    },
+    {
+      "id": "telekinesis_1",
+      "family": "telekinesis",
+      "native_name": "Hunter Psychic Grip"
+    },
+    {
+      "id": "telekinesis_2",
+      "family": "telekinesis",
+      "native_name": "Hunter Psychic Throw"
+    },
+    {
+      "id": "limitless_1",
+      "family": "limitless",
+      "native_name": "Hunter Infinity Veil"
+    },
+    {
+      "id": "limitless_2",
+      "family": "limitless",
+      "native_name": "Hunter Convergence"
+    },
+    {
+      "id": "dimensional_manipulation_1",
+      "family": "dimensional_manipulation",
+      "native_name": "Hunter Rift Lattice"
+    },
+    {
+      "id": "dimensional_manipulation_2",
+      "family": "dimensional_manipulation",
+      "native_name": "Hunter Folded Refuge"
+    },
+    {
+      "id": "time_1",
+      "family": "time",
+      "native_name": "Hunter Temporal Lock"
+    },
+    {
+      "id": "time_2",
+      "family": "time",
+      "native_name": "Hunter Borrowed Moment"
+    },
+    {
+      "id": "probability_1",
+      "family": "probability",
+      "native_name": "Hunter Fortune Ward"
+    },
+    {
+      "id": "probability_2",
+      "family": "probability",
+      "native_name": "Hunter Misfortune Field"
+    },
+    {
+      "id": "reality_1",
+      "family": "reality",
+      "native_name": "Hunter Rule of Stillness"
+    },
+    {
+      "id": "reality_2",
+      "family": "reality",
+      "native_name": "Hunter Restorative Rewrite"
+    },
+    {
+      "id": "necromancy_1",
+      "family": "necromancy",
+      "native_name": "Hunter Skeletal Retainer"
+    },
+    {
+      "id": "necromancy_2",
+      "family": "necromancy",
+      "native_name": "Hunter Grave Grasp"
+    },
+    {
+      "id": "soul_manipulation_1",
+      "family": "soul_manipulation",
+      "native_name": "Hunter Soul Tether"
+    },
+    {
+      "id": "soul_manipulation_2",
+      "family": "soul_manipulation",
+      "native_name": "Hunter Soul Ward"
+    },
+    {
+      "id": "cursed_energy_1",
+      "family": "cursed_energy",
+      "native_name": "Hunter Black Flash"
+    },
+    {
+      "id": "cursed_energy_2",
+      "family": "cursed_energy",
+      "native_name": "Hunter Cursed Reinforcement"
+    },
+    {
+      "id": "shrine_1",
+      "family": "shrine",
+      "native_name": "Hunter Dismantle"
+    },
+    {
+      "id": "shrine_2",
+      "family": "shrine",
+      "native_name": "Hunter Malevolent Shrine"
+    },
+    {
+      "id": "illusions_1",
+      "family": "illusions",
+      "native_name": "Hunter Mirror Images"
+    },
+    {
+      "id": "illusions_2",
+      "family": "illusions",
+      "native_name": "Hunter False Horizon"
+    },
+    {
+      "id": "telepathy_1",
+      "family": "telepathy",
+      "native_name": "Hunter Hunter Sense"
+    },
+    {
+      "id": "telepathy_2",
+      "family": "telepathy",
+      "native_name": "Hunter Mind Lance"
+    },
+    {
+      "id": "mind_manipulation_1",
+      "family": "mind_manipulation",
+      "native_name": "Hunter Discord Command"
+    },
+    {
+      "id": "mind_manipulation_2",
+      "family": "mind_manipulation",
+      "native_name": "Hunter Psychic Interdiction"
+    },
+    {
+      "id": "copy_1",
+      "family": "copy",
+      "native_name": "Hunter Observe Technique"
+    },
+    {
+      "id": "copy_2",
+      "family": "copy",
+      "native_name": "Hunter Replay Technique"
+    },
+    {
+      "id": "ability_theft_1",
+      "family": "ability_theft",
+      "native_name": "Hunter Seize Technique"
+    },
+    {
+      "id": "ability_theft_2",
+      "family": "ability_theft",
+      "native_name": "Hunter Stolen Echo"
+    },
+    {
+      "id": "gate_of_babylon_1",
+      "family": "gate_of_babylon",
+      "native_name": "Hunter Royal Treasury"
+    },
+    {
+      "id": "gate_of_babylon_2",
+      "family": "gate_of_babylon",
+      "native_name": "Hunter Golden Bulwark"
+    },
+    {
+      "id": "weapon_projection_1",
+      "family": "weapon_projection",
+      "native_name": "Hunter Traced Blade"
+    },
+    {
+      "id": "weapon_projection_2",
+      "family": "weapon_projection",
+      "native_name": "Hunter Traced Guard"
+    },
+    {
+      "id": "ten_shadows_1",
+      "family": "ten_shadows",
+      "native_name": "Hunter Divine Dogs"
+    },
+    {
+      "id": "ten_shadows_2",
+      "family": "ten_shadows",
+      "native_name": "Hunter Nue"
+    },
+    {
+      "id": "beast_summoning_1",
+      "family": "beast_summoning",
+      "native_name": "Hunter Hunting Pack"
+    },
+    {
+      "id": "beast_summoning_2",
+      "family": "beast_summoning",
+      "native_name": "Hunter Beast Bond"
+    },
+    {
+      "id": "puppet_master_1",
+      "family": "puppet_master",
+      "native_name": "Hunter Marionette"
+    },
+    {
+      "id": "puppet_master_2",
+      "family": "puppet_master",
+      "native_name": "Hunter Binding Strings"
+    },
+    {
+      "id": "spirit_contract_1",
+      "family": "spirit_contract",
+      "native_name": "Hunter Bound Guardian"
+    },
+    {
+      "id": "spirit_contract_2",
+      "family": "spirit_contract",
+      "native_name": "Hunter Pact Blessing"
+    },
+    {
+      "id": "weapon_morphing_1",
+      "family": "weapon_morphing",
+      "native_name": "Hunter Morphing Edge"
+    },
+    {
+      "id": "weapon_morphing_2",
+      "family": "weapon_morphing",
+      "native_name": "Hunter Elastic Slash"
+    },
+    {
+      "id": "saiyan_1",
+      "family": "saiyan",
+      "native_name": "Hunter Super Saiyan"
+    },
+    {
+      "id": "saiyan_2",
+      "family": "saiyan",
+      "native_name": "Hunter Meteor Rush"
+    },
+    {
+      "id": "phoenix_1",
+      "family": "phoenix",
+      "native_name": "Hunter Phoenix Mantle"
+    },
+    {
+      "id": "phoenix_2",
+      "family": "phoenix",
+      "native_name": "Hunter Rebirth Covenant"
+    },
+    {
+      "id": "dragon_1",
+      "family": "dragon",
+      "native_name": "Hunter Draconic Ascension"
+    },
+    {
+      "id": "dragon_2",
+      "family": "dragon",
+      "native_name": "Hunter Dragon Breath"
+    },
+    {
+      "id": "devil_1",
+      "family": "devil",
+      "native_name": "Hunter Devil Trigger"
+    },
+    {
+      "id": "devil_2",
+      "family": "devil",
+      "native_name": "Hunter Infernal Rend"
+    },
+    {
+      "id": "angel_1",
+      "family": "angel",
+      "native_name": "Hunter Seraphic Mantle"
+    },
+    {
+      "id": "angel_2",
+      "family": "angel",
+      "native_name": "Hunter Judgment Lance"
+    },
+    {
+      "id": "titan_1",
+      "family": "titan",
+      "native_name": "Hunter Titan Form"
+    },
+    {
+      "id": "titan_2",
+      "family": "titan",
+      "native_name": "Hunter Titan Stomp"
+    },
+    {
+      "id": "elemental_body_1",
+      "family": "elemental_body",
+      "native_name": "Hunter Elemental Body"
+    },
+    {
+      "id": "elemental_body_2",
+      "family": "elemental_body",
+      "native_name": "Hunter Elemental Discharge"
+    },
+    {
+      "id": "beast_transformation_1",
+      "family": "beast_transformation",
+      "native_name": "Hunter Primal Form"
+    },
+    {
+      "id": "beast_transformation_2",
+      "family": "beast_transformation",
+      "native_name": "Hunter Rending Pounce"
+    },
+    {
+      "id": "healing_1",
+      "family": "healing",
+      "native_name": "Hunter Restoring Touch"
+    },
+    {
+      "id": "healing_2",
+      "family": "healing",
+      "native_name": "Hunter Sanctuary"
+    },
+    {
+      "id": "barriers_1",
+      "family": "barriers",
+      "native_name": "Hunter Aegis Dome"
+    },
+    {
+      "id": "barriers_2",
+      "family": "barriers",
+      "native_name": "Hunter Bulwark Pulse"
+    },
+    {
+      "id": "reinforcement_1",
+      "family": "reinforcement",
+      "native_name": "Hunter Body Reinforcement"
+    },
+    {
+      "id": "reinforcement_2",
+      "family": "reinforcement",
+      "native_name": "Hunter Impact Fortification"
+    },
+    {
+      "id": "sealing_1",
+      "family": "sealing",
+      "native_name": "Hunter Binding Sigil"
+    },
+    {
+      "id": "sealing_2",
+      "family": "sealing",
+      "native_name": "Hunter Hex Lock"
+    },
+    {
+      "id": "reflection_1",
+      "family": "reflection",
+      "native_name": "Hunter Mirror Ward"
+    },
+    {
+      "id": "reflection_2",
+      "family": "reflection",
+      "native_name": "Hunter Reversal Field"
+    },
+    {
+      "id": "intangibility_1",
+      "family": "intangibility",
+      "native_name": "Hunter Phase Walk"
+    },
+    {
+      "id": "intangibility_2",
+      "family": "intangibility",
+      "native_name": "Hunter Spectral Passage"
+    },
+    {
+      "id": "purification_1",
+      "family": "purification",
+      "native_name": "Hunter Purifying Light"
+    },
+    {
+      "id": "purification_2",
+      "family": "purification",
+      "native_name": "Hunter Consecration"
+    },
+    {
+      "id": "nullification_1",
+      "family": "nullification",
+      "native_name": "Hunter Disrupt"
+    },
+    {
+      "id": "nullification_2",
+      "family": "nullification",
+      "native_name": "Hunter Null Field"
+    },
+    {
+      "id": "kinetic_brace",
+      "family": "kinetic",
+      "native_name": "Impact Brace"
+    },
+    {
+      "id": "arsenal_guard",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Arsenal Guard"
+    },
+    {
+      "id": "sans_authority",
+      "family": "sans",
+      "native_name": "Hunter Sans Authority"
+    },
+    {
+      "id": "lightning_authority",
+      "family": "lightning",
+      "native_name": "Hunter Lightning Authority"
+    },
+    {
+      "id": "spirit_arsenal_authority",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Spirit Arsenal Authority"
+    },
+    {
+      "id": "kinetic_authority",
+      "family": "kinetic",
+      "native_name": "Hunter Kinetic Authority"
+    },
+    {
+      "id": "crystal_authority",
+      "family": "crystal",
+      "native_name": "Hunter Crystal Authority"
+    },
+    {
+      "id": "earth_authority",
+      "family": "earth",
+      "native_name": "Hunter Earth Authority"
+    },
+    {
+      "id": "fire_authority",
+      "family": "fire",
+      "native_name": "Hunter Fire Authority"
+    },
+    {
+      "id": "ice_authority",
+      "family": "ice",
+      "native_name": "Hunter Ice Authority"
+    },
+    {
+      "id": "lava_authority",
+      "family": "lava",
+      "native_name": "Hunter Lava Authority"
+    },
+    {
+      "id": "nature_authority",
+      "family": "nature",
+      "native_name": "Hunter Nature Authority"
+    },
+    {
+      "id": "water_authority",
+      "family": "water",
+      "native_name": "Hunter Water Authority"
+    },
+    {
+      "id": "weather_authority",
+      "family": "weather",
+      "native_name": "Hunter Weather Authority"
+    },
+    {
+      "id": "wind_authority",
+      "family": "wind",
+      "native_name": "Hunter Wind Authority"
+    },
+    {
+      "id": "adaptation_authority",
+      "family": "adaptation",
+      "native_name": "Hunter Adaptation Authority"
+    },
+    {
+      "id": "bloodcraft_authority",
+      "family": "bloodcraft",
+      "native_name": "Hunter Bloodcraft Authority"
+    },
+    {
+      "id": "poison_authority",
+      "family": "poison",
+      "native_name": "Hunter Poison Authority"
+    },
+    {
+      "id": "predator_authority",
+      "family": "predator",
+      "native_name": "Hunter Predator Authority"
+    },
+    {
+      "id": "regeneration_authority",
+      "family": "regeneration",
+      "native_name": "Hunter Regeneration Authority"
+    },
+    {
+      "id": "super_speed_authority",
+      "family": "super_speed",
+      "native_name": "Hunter Super Speed Authority"
+    },
+    {
+      "id": "super_strength_authority",
+      "family": "super_strength",
+      "native_name": "Hunter Super Strength Authority"
+    },
+    {
+      "id": "ultra_instinct_authority",
+      "family": "ultra_instinct",
+      "native_name": "Hunter Ultra Instinct Authority"
+    },
+    {
+      "id": "vector_manipulation_authority",
+      "family": "vector_manipulation",
+      "native_name": "Hunter Vector Manipulation Authority"
+    },
+    {
+      "id": "absorption_authority",
+      "family": "absorption",
+      "native_name": "Hunter Absorption Authority"
+    },
+    {
+      "id": "chakra_authority",
+      "family": "chakra",
+      "native_name": "Hunter Chakra Authority"
+    },
+    {
+      "id": "creation_authority",
+      "family": "creation",
+      "native_name": "Hunter Creation Authority"
+    },
+    {
+      "id": "darkness_authority",
+      "family": "darkness",
+      "native_name": "Hunter Darkness Authority"
+    },
+    {
+      "id": "destruction_authority",
+      "family": "destruction",
+      "native_name": "Hunter Destruction Authority"
+    },
+    {
+      "id": "divine_energy_authority",
+      "family": "divine_energy",
+      "native_name": "Hunter Divine Energy Authority"
+    },
+    {
+      "id": "ki_authority",
+      "family": "ki",
+      "native_name": "Hunter Ki Authority"
+    },
+    {
+      "id": "light_authority",
+      "family": "light",
+      "native_name": "Hunter Light Authority"
+    },
+    {
+      "id": "nen_authority",
+      "family": "nen",
+      "native_name": "Hunter Nen Authority"
+    },
+    {
+      "id": "plasma_authority",
+      "family": "plasma",
+      "native_name": "Hunter Plasma Authority"
+    },
+    {
+      "id": "dimensional_manipulation_authority",
+      "family": "dimensional_manipulation",
+      "native_name": "Hunter Dimensional Manipulation Authority"
+    },
+    {
+      "id": "gravity_authority",
+      "family": "gravity",
+      "native_name": "Hunter Gravity Authority"
+    },
+    {
+      "id": "limitless_authority",
+      "family": "limitless",
+      "native_name": "Hunter Limitless Authority"
+    },
+    {
+      "id": "magnetism_authority",
+      "family": "magnetism",
+      "native_name": "Hunter Magnetism Authority"
+    },
+    {
+      "id": "portals_authority",
+      "family": "portals",
+      "native_name": "Hunter Portals Authority"
+    },
+    {
+      "id": "probability_authority",
+      "family": "probability",
+      "native_name": "Hunter Probability Authority"
+    },
+    {
+      "id": "reality_authority",
+      "family": "reality",
+      "native_name": "Hunter Reality Authority"
+    },
+    {
+      "id": "telekinesis_authority",
+      "family": "telekinesis",
+      "native_name": "Hunter Telekinesis Authority"
+    },
+    {
+      "id": "teleportation_authority",
+      "family": "teleportation",
+      "native_name": "Hunter Teleportation Authority"
+    },
+    {
+      "id": "time_authority",
+      "family": "time",
+      "native_name": "Hunter Time Authority"
+    },
+    {
+      "id": "ability_theft_authority",
+      "family": "ability_theft",
+      "native_name": "Hunter Ability Theft Authority"
+    },
+    {
+      "id": "copy_authority",
+      "family": "copy",
+      "native_name": "Hunter Copy Authority"
+    },
+    {
+      "id": "cursed_energy_authority",
+      "family": "cursed_energy",
+      "native_name": "Hunter Cursed Energy Authority"
+    },
+    {
+      "id": "illusions_authority",
+      "family": "illusions",
+      "native_name": "Hunter Illusions Authority"
+    },
+    {
+      "id": "mind_manipulation_authority",
+      "family": "mind_manipulation",
+      "native_name": "Hunter Mind Manipulation Authority"
+    },
+    {
+      "id": "necromancy_authority",
+      "family": "necromancy",
+      "native_name": "Hunter Necromancy Authority"
+    },
+    {
+      "id": "shrine_authority",
+      "family": "shrine",
+      "native_name": "Hunter Shrine Authority"
+    },
+    {
+      "id": "soul_manipulation_authority",
+      "family": "soul_manipulation",
+      "native_name": "Hunter Soul Manipulation Authority"
+    },
+    {
+      "id": "telepathy_authority",
+      "family": "telepathy",
+      "native_name": "Hunter Telepathy Authority"
+    },
+    {
+      "id": "beast_summoning_authority",
+      "family": "beast_summoning",
+      "native_name": "Hunter Beast Summoning Authority"
+    },
+    {
+      "id": "gate_of_babylon_authority",
+      "family": "gate_of_babylon",
+      "native_name": "Hunter Gate of Babylon Authority"
+    },
+    {
+      "id": "puppet_master_authority",
+      "family": "puppet_master",
+      "native_name": "Hunter Puppet Master Authority"
+    },
+    {
+      "id": "spirit_contract_authority",
+      "family": "spirit_contract",
+      "native_name": "Hunter Spirit Contract Authority"
+    },
+    {
+      "id": "ten_shadows_authority",
+      "family": "ten_shadows",
+      "native_name": "Hunter Ten Shadows Authority"
+    },
+    {
+      "id": "weapon_morphing_authority",
+      "family": "weapon_morphing",
+      "native_name": "Hunter Weapon Morphing Authority"
+    },
+    {
+      "id": "weapon_projection_authority",
+      "family": "weapon_projection",
+      "native_name": "Hunter Weapon Projection Authority"
+    },
+    {
+      "id": "angel_authority",
+      "family": "angel",
+      "native_name": "Hunter Angel Authority"
+    },
+    {
+      "id": "beast_transformation_authority",
+      "family": "beast_transformation",
+      "native_name": "Hunter Beast Transformation Authority"
+    },
+    {
+      "id": "devil_authority",
+      "family": "devil",
+      "native_name": "Hunter Devil Authority"
+    },
+    {
+      "id": "dragon_authority",
+      "family": "dragon",
+      "native_name": "Hunter Dragon Authority"
+    },
+    {
+      "id": "elemental_body_authority",
+      "family": "elemental_body",
+      "native_name": "Hunter Elemental Body Authority"
+    },
+    {
+      "id": "phoenix_authority",
+      "family": "phoenix",
+      "native_name": "Hunter Phoenix Authority"
+    },
+    {
+      "id": "saiyan_authority",
+      "family": "saiyan",
+      "native_name": "Hunter Saiyan Authority"
+    },
+    {
+      "id": "titan_authority",
+      "family": "titan",
+      "native_name": "Hunter Titan Authority"
+    },
+    {
+      "id": "barriers_authority",
+      "family": "barriers",
+      "native_name": "Hunter Barriers Authority"
+    },
+    {
+      "id": "healing_authority",
+      "family": "healing",
+      "native_name": "Hunter Healing Authority"
+    },
+    {
+      "id": "intangibility_authority",
+      "family": "intangibility",
+      "native_name": "Hunter Intangibility Authority"
+    },
+    {
+      "id": "nullification_authority",
+      "family": "nullification",
+      "native_name": "Hunter Nullification Authority"
+    },
+    {
+      "id": "purification_authority",
+      "family": "purification",
+      "native_name": "Hunter Purification Authority"
+    },
+    {
+      "id": "reflection_authority",
+      "family": "reflection",
+      "native_name": "Hunter Reflection Authority"
+    },
+    {
+      "id": "reinforcement_authority",
+      "family": "reinforcement",
+      "native_name": "Hunter Reinforcement Authority"
+    },
+    {
+      "id": "sealing_authority",
+      "family": "sealing",
+      "native_name": "Hunter Sealing Authority"
+    },
+    {
+      "id": "sans_blaster_wall",
+      "family": "sans",
+      "native_name": "Blaster Wall"
+    },
+    {
+      "id": "sans_twin_blasters",
+      "family": "sans",
+      "native_name": "Hunter Twin Blasters"
+    },
+    {
+      "id": "sans_quad_blasters",
+      "family": "sans",
+      "native_name": "Hunter Quad Blasters"
+    },
+    {
+      "id": "sans_crossfire",
+      "family": "sans",
+      "native_name": "Hunter Crossfire"
+    },
+    {
+      "id": "sans_blaster_barrage",
+      "family": "sans",
+      "native_name": "Hunter Blaster Barrage"
+    },
+    {
+      "id": "sans_tracking_blasters",
+      "family": "sans",
+      "native_name": "Hunter Tracking Blasters"
+    },
+    {
+      "id": "sans_blaster_shield",
+      "family": "sans",
+      "native_name": "Hunter Blaster Shield"
+    },
+    {
+      "id": "sans_counter_blaster",
+      "family": "sans",
+      "native_name": "Hunter Counter Blaster"
+    },
+    {
+      "id": "sans_orbital_blasters",
+      "family": "sans",
+      "native_name": "Hunter Orbital Blasters"
+    },
+    {
+      "id": "sans_blaster_formation",
+      "family": "sans",
+      "native_name": "Hunter Blaster Formation"
+    },
+    {
+      "id": "sans_concentrated_judgment",
+      "family": "sans",
+      "native_name": "Hunter Concentrated Judgment"
+    },
+    {
+      "id": "sans_blaster_dome",
+      "family": "sans",
+      "native_name": "Hunter Blaster Dome"
+    },
+    {
+      "id": "sans_blaster_tunnel",
+      "family": "sans",
+      "native_name": "Hunter Blaster Tunnel"
+    },
+    {
+      "id": "sans_judgment_rain",
+      "family": "sans",
+      "native_name": "Hunter Judgment Rain"
+    },
+    {
+      "id": "sans_bone_spikes",
+      "family": "sans",
+      "native_name": "Hunter Bone Spikes"
+    },
+    {
+      "id": "sans_bone_wall",
+      "family": "sans",
+      "native_name": "Hunter Bone Wall"
+    },
+    {
+      "id": "sans_bone_prison",
+      "family": "sans",
+      "native_name": "Hunter Bone Prison"
+    },
+    {
+      "id": "sans_bone_wave",
+      "family": "sans",
+      "native_name": "Hunter Bone Wave"
+    },
+    {
+      "id": "sans_bone_armor",
+      "family": "sans",
+      "native_name": "Hunter Bone Armor"
+    },
+    {
+      "id": "sans_blue_bones",
+      "family": "sans",
+      "native_name": "Hunter Blue Bones"
+    },
+    {
+      "id": "sans_bone_storm",
+      "family": "sans",
+      "native_name": "Hunter Bone Storm"
+    },
+    {
+      "id": "sans_autonomous_bone_manipulation",
+      "family": "sans",
+      "native_name": "Hunter Autonomous Bone Manipulation"
+    },
+    {
+      "id": "sans_blue_soul",
+      "family": "sans",
+      "native_name": "Hunter Blue Soul"
+    },
+    {
+      "id": "sans_soul_slam",
+      "family": "sans",
+      "native_name": "Hunter Soul Slam"
+    },
+    {
+      "id": "sans_gravity_reversal",
+      "family": "sans",
+      "native_name": "Hunter Gravity Reversal"
+    },
+    {
+      "id": "sans_soul_immobilization",
+      "family": "sans",
+      "native_name": "Hunter Soul Immobilization"
+    },
+    {
+      "id": "sans_chain_shortcut",
+      "family": "sans",
+      "native_name": "Hunter Chain Shortcut"
+    },
+    {
+      "id": "sans_emergency_shortcut",
+      "family": "sans",
+      "native_name": "Hunter Emergency Shortcut"
+    },
+    {
+      "id": "sans_instinctive_dodge",
+      "family": "sans",
+      "native_name": "Hunter Instinctive Dodge"
+    },
+    {
+      "id": "sans_karmic_retribution",
+      "family": "sans",
+      "native_name": "Hunter Karmic Retribution"
+    },
+    {
+      "id": "sans_judgment_domain",
+      "family": "sans",
+      "native_name": "Hunter Judgment Domain"
+    },
+    {
+      "id": "sans_absolute_judgment",
+      "family": "sans",
+      "native_name": "Hunter Absolute Judgment"
+    },
+    {
+      "id": "ten_shadows_round_deer",
+      "family": "ten_shadows",
+      "native_name": "Hunter Round Deer"
+    },
+    {
+      "id": "fire_firebreak",
+      "family": "fire",
+      "native_name": "Hunter Firebreak"
+    },
+    {
+      "id": "fire_flame_jet",
+      "family": "fire",
+      "native_name": "Hunter Flame Jet"
+    },
+    {
+      "id": "fire_flame_pillar",
+      "family": "fire",
+      "native_name": "Hunter Flame Pillar"
+    },
+    {
+      "id": "fire_ash_veil",
+      "family": "fire",
+      "native_name": "Hunter Ash Veil"
+    },
+    {
+      "id": "fire_kindled_mark",
+      "family": "fire",
+      "native_name": "Hunter Kindled Mark"
+    },
+    {
+      "id": "fire_backdraft_counter",
+      "family": "fire",
+      "native_name": "Hunter Backdraft Counter"
+    },
+    {
+      "id": "fire_warmth_transfer",
+      "family": "fire",
+      "native_name": "Hunter Warmth Transfer"
+    },
+    {
+      "id": "fire_crown_of_embers",
+      "family": "fire",
+      "native_name": "Hunter Crown of Embers"
+    },
+    {
+      "id": "fire_controlled_firestorm",
+      "family": "fire",
+      "native_name": "Hunter Controlled Firestorm"
+    },
+    {
+      "id": "fire_primordial_flame",
+      "family": "fire",
+      "native_name": "Hunter Primordial Flame"
+    },
+    {
+      "id": "arsenal_blade_guard",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Blade Guard"
+    },
+    {
+      "id": "arsenal_recall",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Arsenal Recall"
+    },
+    {
+      "id": "arsenal_guided_volley",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Guided Volley"
+    },
+    {
+      "id": "arsenal_pinning_lances",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Pinning Lances"
+    },
+    {
+      "id": "arsenal_blade_step",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Blade Step"
+    },
+    {
+      "id": "arsenal_parrying_constellation",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Parrying Constellation"
+    },
+    {
+      "id": "arsenal_escort_blades",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Escort Blades"
+    },
+    {
+      "id": "arsenal_thousandfold_phalanx",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Thousandfold Phalanx"
+    },
+    {
+      "id": "arsenal_citadel",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Arsenal Citadel"
+    },
+    {
+      "id": "arsenal_infinite_blade_dominion",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Infinite Blade Dominion"
+    },
+    {
+      "id": "arsenal_skyfall",
+      "family": "spirit_arsenal",
+      "native_name": "Hunter Skyfall Arsenal"
+    }
+  ],
+  "mastery": [
+    {
+      "id": "sans_intermediate",
+      "family": "sans",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "sans_advanced",
+      "family": "sans",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "sans_expert",
+      "family": "sans",
+      "unlocks": "expert"
+    },
+    {
+      "id": "sans_master",
+      "family": "sans",
+      "unlocks": "master"
+    },
+    {
+      "id": "sans_transcendent",
+      "family": "sans",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "lightning_intermediate",
+      "family": "lightning",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "lightning_advanced",
+      "family": "lightning",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "lightning_expert",
+      "family": "lightning",
+      "unlocks": "expert"
+    },
+    {
+      "id": "lightning_master",
+      "family": "lightning",
+      "unlocks": "master"
+    },
+    {
+      "id": "lightning_transcendent",
+      "family": "lightning",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "spirit_arsenal_intermediate",
+      "family": "spirit_arsenal",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "spirit_arsenal_advanced",
+      "family": "spirit_arsenal",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "spirit_arsenal_expert",
+      "family": "spirit_arsenal",
+      "unlocks": "expert"
+    },
+    {
+      "id": "spirit_arsenal_master",
+      "family": "spirit_arsenal",
+      "unlocks": "master"
+    },
+    {
+      "id": "spirit_arsenal_transcendent",
+      "family": "spirit_arsenal",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "kinetic_intermediate",
+      "family": "kinetic",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "kinetic_advanced",
+      "family": "kinetic",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "kinetic_expert",
+      "family": "kinetic",
+      "unlocks": "expert"
+    },
+    {
+      "id": "kinetic_master",
+      "family": "kinetic",
+      "unlocks": "master"
+    },
+    {
+      "id": "kinetic_transcendent",
+      "family": "kinetic",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "crystal_intermediate",
+      "family": "crystal",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "crystal_advanced",
+      "family": "crystal",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "crystal_expert",
+      "family": "crystal",
+      "unlocks": "expert"
+    },
+    {
+      "id": "crystal_master",
+      "family": "crystal",
+      "unlocks": "master"
+    },
+    {
+      "id": "crystal_transcendent",
+      "family": "crystal",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "earth_intermediate",
+      "family": "earth",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "earth_advanced",
+      "family": "earth",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "earth_expert",
+      "family": "earth",
+      "unlocks": "expert"
+    },
+    {
+      "id": "earth_master",
+      "family": "earth",
+      "unlocks": "master"
+    },
+    {
+      "id": "earth_transcendent",
+      "family": "earth",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "fire_intermediate",
+      "family": "fire",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "fire_advanced",
+      "family": "fire",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "fire_expert",
+      "family": "fire",
+      "unlocks": "expert"
+    },
+    {
+      "id": "fire_master",
+      "family": "fire",
+      "unlocks": "master"
+    },
+    {
+      "id": "fire_transcendent",
+      "family": "fire",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "ice_intermediate",
+      "family": "ice",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "ice_advanced",
+      "family": "ice",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "ice_expert",
+      "family": "ice",
+      "unlocks": "expert"
+    },
+    {
+      "id": "ice_master",
+      "family": "ice",
+      "unlocks": "master"
+    },
+    {
+      "id": "ice_transcendent",
+      "family": "ice",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "lava_intermediate",
+      "family": "lava",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "lava_advanced",
+      "family": "lava",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "lava_expert",
+      "family": "lava",
+      "unlocks": "expert"
+    },
+    {
+      "id": "lava_master",
+      "family": "lava",
+      "unlocks": "master"
+    },
+    {
+      "id": "lava_transcendent",
+      "family": "lava",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "nature_intermediate",
+      "family": "nature",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "nature_advanced",
+      "family": "nature",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "nature_expert",
+      "family": "nature",
+      "unlocks": "expert"
+    },
+    {
+      "id": "nature_master",
+      "family": "nature",
+      "unlocks": "master"
+    },
+    {
+      "id": "nature_transcendent",
+      "family": "nature",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "water_intermediate",
+      "family": "water",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "water_advanced",
+      "family": "water",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "water_expert",
+      "family": "water",
+      "unlocks": "expert"
+    },
+    {
+      "id": "water_master",
+      "family": "water",
+      "unlocks": "master"
+    },
+    {
+      "id": "water_transcendent",
+      "family": "water",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "weather_intermediate",
+      "family": "weather",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "weather_advanced",
+      "family": "weather",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "weather_expert",
+      "family": "weather",
+      "unlocks": "expert"
+    },
+    {
+      "id": "weather_master",
+      "family": "weather",
+      "unlocks": "master"
+    },
+    {
+      "id": "weather_transcendent",
+      "family": "weather",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "wind_intermediate",
+      "family": "wind",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "wind_advanced",
+      "family": "wind",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "wind_expert",
+      "family": "wind",
+      "unlocks": "expert"
+    },
+    {
+      "id": "wind_master",
+      "family": "wind",
+      "unlocks": "master"
+    },
+    {
+      "id": "wind_transcendent",
+      "family": "wind",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "adaptation_intermediate",
+      "family": "adaptation",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "adaptation_advanced",
+      "family": "adaptation",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "adaptation_expert",
+      "family": "adaptation",
+      "unlocks": "expert"
+    },
+    {
+      "id": "adaptation_master",
+      "family": "adaptation",
+      "unlocks": "master"
+    },
+    {
+      "id": "adaptation_transcendent",
+      "family": "adaptation",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "bloodcraft_intermediate",
+      "family": "bloodcraft",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "bloodcraft_advanced",
+      "family": "bloodcraft",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "bloodcraft_expert",
+      "family": "bloodcraft",
+      "unlocks": "expert"
+    },
+    {
+      "id": "bloodcraft_master",
+      "family": "bloodcraft",
+      "unlocks": "master"
+    },
+    {
+      "id": "bloodcraft_transcendent",
+      "family": "bloodcraft",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "poison_intermediate",
+      "family": "poison",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "poison_advanced",
+      "family": "poison",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "poison_expert",
+      "family": "poison",
+      "unlocks": "expert"
+    },
+    {
+      "id": "poison_master",
+      "family": "poison",
+      "unlocks": "master"
+    },
+    {
+      "id": "poison_transcendent",
+      "family": "poison",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "predator_intermediate",
+      "family": "predator",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "predator_advanced",
+      "family": "predator",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "predator_expert",
+      "family": "predator",
+      "unlocks": "expert"
+    },
+    {
+      "id": "predator_master",
+      "family": "predator",
+      "unlocks": "master"
+    },
+    {
+      "id": "predator_transcendent",
+      "family": "predator",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "regeneration_intermediate",
+      "family": "regeneration",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "regeneration_advanced",
+      "family": "regeneration",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "regeneration_expert",
+      "family": "regeneration",
+      "unlocks": "expert"
+    },
+    {
+      "id": "regeneration_master",
+      "family": "regeneration",
+      "unlocks": "master"
+    },
+    {
+      "id": "regeneration_transcendent",
+      "family": "regeneration",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "super_speed_intermediate",
+      "family": "super_speed",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "super_speed_advanced",
+      "family": "super_speed",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "super_speed_expert",
+      "family": "super_speed",
+      "unlocks": "expert"
+    },
+    {
+      "id": "super_speed_master",
+      "family": "super_speed",
+      "unlocks": "master"
+    },
+    {
+      "id": "super_speed_transcendent",
+      "family": "super_speed",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "super_strength_intermediate",
+      "family": "super_strength",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "super_strength_advanced",
+      "family": "super_strength",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "super_strength_expert",
+      "family": "super_strength",
+      "unlocks": "expert"
+    },
+    {
+      "id": "super_strength_master",
+      "family": "super_strength",
+      "unlocks": "master"
+    },
+    {
+      "id": "super_strength_transcendent",
+      "family": "super_strength",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "ultra_instinct_intermediate",
+      "family": "ultra_instinct",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "ultra_instinct_advanced",
+      "family": "ultra_instinct",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "ultra_instinct_expert",
+      "family": "ultra_instinct",
+      "unlocks": "expert"
+    },
+    {
+      "id": "ultra_instinct_master",
+      "family": "ultra_instinct",
+      "unlocks": "master"
+    },
+    {
+      "id": "ultra_instinct_transcendent",
+      "family": "ultra_instinct",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "vector_manipulation_intermediate",
+      "family": "vector_manipulation",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "vector_manipulation_advanced",
+      "family": "vector_manipulation",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "vector_manipulation_expert",
+      "family": "vector_manipulation",
+      "unlocks": "expert"
+    },
+    {
+      "id": "vector_manipulation_master",
+      "family": "vector_manipulation",
+      "unlocks": "master"
+    },
+    {
+      "id": "vector_manipulation_transcendent",
+      "family": "vector_manipulation",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "absorption_intermediate",
+      "family": "absorption",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "absorption_advanced",
+      "family": "absorption",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "absorption_expert",
+      "family": "absorption",
+      "unlocks": "expert"
+    },
+    {
+      "id": "absorption_master",
+      "family": "absorption",
+      "unlocks": "master"
+    },
+    {
+      "id": "absorption_transcendent",
+      "family": "absorption",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "chakra_intermediate",
+      "family": "chakra",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "chakra_advanced",
+      "family": "chakra",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "chakra_expert",
+      "family": "chakra",
+      "unlocks": "expert"
+    },
+    {
+      "id": "chakra_master",
+      "family": "chakra",
+      "unlocks": "master"
+    },
+    {
+      "id": "chakra_transcendent",
+      "family": "chakra",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "creation_intermediate",
+      "family": "creation",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "creation_advanced",
+      "family": "creation",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "creation_expert",
+      "family": "creation",
+      "unlocks": "expert"
+    },
+    {
+      "id": "creation_master",
+      "family": "creation",
+      "unlocks": "master"
+    },
+    {
+      "id": "creation_transcendent",
+      "family": "creation",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "darkness_intermediate",
+      "family": "darkness",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "darkness_advanced",
+      "family": "darkness",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "darkness_expert",
+      "family": "darkness",
+      "unlocks": "expert"
+    },
+    {
+      "id": "darkness_master",
+      "family": "darkness",
+      "unlocks": "master"
+    },
+    {
+      "id": "darkness_transcendent",
+      "family": "darkness",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "destruction_intermediate",
+      "family": "destruction",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "destruction_advanced",
+      "family": "destruction",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "destruction_expert",
+      "family": "destruction",
+      "unlocks": "expert"
+    },
+    {
+      "id": "destruction_master",
+      "family": "destruction",
+      "unlocks": "master"
+    },
+    {
+      "id": "destruction_transcendent",
+      "family": "destruction",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "divine_energy_intermediate",
+      "family": "divine_energy",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "divine_energy_advanced",
+      "family": "divine_energy",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "divine_energy_expert",
+      "family": "divine_energy",
+      "unlocks": "expert"
+    },
+    {
+      "id": "divine_energy_master",
+      "family": "divine_energy",
+      "unlocks": "master"
+    },
+    {
+      "id": "divine_energy_transcendent",
+      "family": "divine_energy",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "ki_intermediate",
+      "family": "ki",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "ki_advanced",
+      "family": "ki",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "ki_expert",
+      "family": "ki",
+      "unlocks": "expert"
+    },
+    {
+      "id": "ki_master",
+      "family": "ki",
+      "unlocks": "master"
+    },
+    {
+      "id": "ki_transcendent",
+      "family": "ki",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "light_intermediate",
+      "family": "light",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "light_advanced",
+      "family": "light",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "light_expert",
+      "family": "light",
+      "unlocks": "expert"
+    },
+    {
+      "id": "light_master",
+      "family": "light",
+      "unlocks": "master"
+    },
+    {
+      "id": "light_transcendent",
+      "family": "light",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "nen_intermediate",
+      "family": "nen",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "nen_advanced",
+      "family": "nen",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "nen_expert",
+      "family": "nen",
+      "unlocks": "expert"
+    },
+    {
+      "id": "nen_master",
+      "family": "nen",
+      "unlocks": "master"
+    },
+    {
+      "id": "nen_transcendent",
+      "family": "nen",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "plasma_intermediate",
+      "family": "plasma",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "plasma_advanced",
+      "family": "plasma",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "plasma_expert",
+      "family": "plasma",
+      "unlocks": "expert"
+    },
+    {
+      "id": "plasma_master",
+      "family": "plasma",
+      "unlocks": "master"
+    },
+    {
+      "id": "plasma_transcendent",
+      "family": "plasma",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "dimensional_manipulation_intermediate",
+      "family": "dimensional_manipulation",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "dimensional_manipulation_advanced",
+      "family": "dimensional_manipulation",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "dimensional_manipulation_expert",
+      "family": "dimensional_manipulation",
+      "unlocks": "expert"
+    },
+    {
+      "id": "dimensional_manipulation_master",
+      "family": "dimensional_manipulation",
+      "unlocks": "master"
+    },
+    {
+      "id": "dimensional_manipulation_transcendent",
+      "family": "dimensional_manipulation",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "gravity_intermediate",
+      "family": "gravity",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "gravity_advanced",
+      "family": "gravity",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "gravity_expert",
+      "family": "gravity",
+      "unlocks": "expert"
+    },
+    {
+      "id": "gravity_master",
+      "family": "gravity",
+      "unlocks": "master"
+    },
+    {
+      "id": "gravity_transcendent",
+      "family": "gravity",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "limitless_intermediate",
+      "family": "limitless",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "limitless_advanced",
+      "family": "limitless",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "limitless_expert",
+      "family": "limitless",
+      "unlocks": "expert"
+    },
+    {
+      "id": "limitless_master",
+      "family": "limitless",
+      "unlocks": "master"
+    },
+    {
+      "id": "limitless_transcendent",
+      "family": "limitless",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "magnetism_intermediate",
+      "family": "magnetism",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "magnetism_advanced",
+      "family": "magnetism",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "magnetism_expert",
+      "family": "magnetism",
+      "unlocks": "expert"
+    },
+    {
+      "id": "magnetism_master",
+      "family": "magnetism",
+      "unlocks": "master"
+    },
+    {
+      "id": "magnetism_transcendent",
+      "family": "magnetism",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "portals_intermediate",
+      "family": "portals",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "portals_advanced",
+      "family": "portals",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "portals_expert",
+      "family": "portals",
+      "unlocks": "expert"
+    },
+    {
+      "id": "portals_master",
+      "family": "portals",
+      "unlocks": "master"
+    },
+    {
+      "id": "portals_transcendent",
+      "family": "portals",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "probability_intermediate",
+      "family": "probability",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "probability_advanced",
+      "family": "probability",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "probability_expert",
+      "family": "probability",
+      "unlocks": "expert"
+    },
+    {
+      "id": "probability_master",
+      "family": "probability",
+      "unlocks": "master"
+    },
+    {
+      "id": "probability_transcendent",
+      "family": "probability",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "reality_intermediate",
+      "family": "reality",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "reality_advanced",
+      "family": "reality",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "reality_expert",
+      "family": "reality",
+      "unlocks": "expert"
+    },
+    {
+      "id": "reality_master",
+      "family": "reality",
+      "unlocks": "master"
+    },
+    {
+      "id": "reality_transcendent",
+      "family": "reality",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "telekinesis_intermediate",
+      "family": "telekinesis",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "telekinesis_advanced",
+      "family": "telekinesis",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "telekinesis_expert",
+      "family": "telekinesis",
+      "unlocks": "expert"
+    },
+    {
+      "id": "telekinesis_master",
+      "family": "telekinesis",
+      "unlocks": "master"
+    },
+    {
+      "id": "telekinesis_transcendent",
+      "family": "telekinesis",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "teleportation_intermediate",
+      "family": "teleportation",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "teleportation_advanced",
+      "family": "teleportation",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "teleportation_expert",
+      "family": "teleportation",
+      "unlocks": "expert"
+    },
+    {
+      "id": "teleportation_master",
+      "family": "teleportation",
+      "unlocks": "master"
+    },
+    {
+      "id": "teleportation_transcendent",
+      "family": "teleportation",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "time_intermediate",
+      "family": "time",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "time_advanced",
+      "family": "time",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "time_expert",
+      "family": "time",
+      "unlocks": "expert"
+    },
+    {
+      "id": "time_master",
+      "family": "time",
+      "unlocks": "master"
+    },
+    {
+      "id": "time_transcendent",
+      "family": "time",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "ability_theft_intermediate",
+      "family": "ability_theft",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "ability_theft_advanced",
+      "family": "ability_theft",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "ability_theft_expert",
+      "family": "ability_theft",
+      "unlocks": "expert"
+    },
+    {
+      "id": "ability_theft_master",
+      "family": "ability_theft",
+      "unlocks": "master"
+    },
+    {
+      "id": "ability_theft_transcendent",
+      "family": "ability_theft",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "copy_intermediate",
+      "family": "copy",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "copy_advanced",
+      "family": "copy",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "copy_expert",
+      "family": "copy",
+      "unlocks": "expert"
+    },
+    {
+      "id": "copy_master",
+      "family": "copy",
+      "unlocks": "master"
+    },
+    {
+      "id": "copy_transcendent",
+      "family": "copy",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "cursed_energy_intermediate",
+      "family": "cursed_energy",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "cursed_energy_advanced",
+      "family": "cursed_energy",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "cursed_energy_expert",
+      "family": "cursed_energy",
+      "unlocks": "expert"
+    },
+    {
+      "id": "cursed_energy_master",
+      "family": "cursed_energy",
+      "unlocks": "master"
+    },
+    {
+      "id": "cursed_energy_transcendent",
+      "family": "cursed_energy",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "illusions_intermediate",
+      "family": "illusions",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "illusions_advanced",
+      "family": "illusions",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "illusions_expert",
+      "family": "illusions",
+      "unlocks": "expert"
+    },
+    {
+      "id": "illusions_master",
+      "family": "illusions",
+      "unlocks": "master"
+    },
+    {
+      "id": "illusions_transcendent",
+      "family": "illusions",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "mind_manipulation_intermediate",
+      "family": "mind_manipulation",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "mind_manipulation_advanced",
+      "family": "mind_manipulation",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "mind_manipulation_expert",
+      "family": "mind_manipulation",
+      "unlocks": "expert"
+    },
+    {
+      "id": "mind_manipulation_master",
+      "family": "mind_manipulation",
+      "unlocks": "master"
+    },
+    {
+      "id": "mind_manipulation_transcendent",
+      "family": "mind_manipulation",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "necromancy_intermediate",
+      "family": "necromancy",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "necromancy_advanced",
+      "family": "necromancy",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "necromancy_expert",
+      "family": "necromancy",
+      "unlocks": "expert"
+    },
+    {
+      "id": "necromancy_master",
+      "family": "necromancy",
+      "unlocks": "master"
+    },
+    {
+      "id": "necromancy_transcendent",
+      "family": "necromancy",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "shrine_intermediate",
+      "family": "shrine",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "shrine_advanced",
+      "family": "shrine",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "shrine_expert",
+      "family": "shrine",
+      "unlocks": "expert"
+    },
+    {
+      "id": "shrine_master",
+      "family": "shrine",
+      "unlocks": "master"
+    },
+    {
+      "id": "shrine_transcendent",
+      "family": "shrine",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "soul_manipulation_intermediate",
+      "family": "soul_manipulation",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "soul_manipulation_advanced",
+      "family": "soul_manipulation",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "soul_manipulation_expert",
+      "family": "soul_manipulation",
+      "unlocks": "expert"
+    },
+    {
+      "id": "soul_manipulation_master",
+      "family": "soul_manipulation",
+      "unlocks": "master"
+    },
+    {
+      "id": "soul_manipulation_transcendent",
+      "family": "soul_manipulation",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "telepathy_intermediate",
+      "family": "telepathy",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "telepathy_advanced",
+      "family": "telepathy",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "telepathy_expert",
+      "family": "telepathy",
+      "unlocks": "expert"
+    },
+    {
+      "id": "telepathy_master",
+      "family": "telepathy",
+      "unlocks": "master"
+    },
+    {
+      "id": "telepathy_transcendent",
+      "family": "telepathy",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "beast_summoning_intermediate",
+      "family": "beast_summoning",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "beast_summoning_advanced",
+      "family": "beast_summoning",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "beast_summoning_expert",
+      "family": "beast_summoning",
+      "unlocks": "expert"
+    },
+    {
+      "id": "beast_summoning_master",
+      "family": "beast_summoning",
+      "unlocks": "master"
+    },
+    {
+      "id": "beast_summoning_transcendent",
+      "family": "beast_summoning",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "gate_of_babylon_intermediate",
+      "family": "gate_of_babylon",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "gate_of_babylon_advanced",
+      "family": "gate_of_babylon",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "gate_of_babylon_expert",
+      "family": "gate_of_babylon",
+      "unlocks": "expert"
+    },
+    {
+      "id": "gate_of_babylon_master",
+      "family": "gate_of_babylon",
+      "unlocks": "master"
+    },
+    {
+      "id": "gate_of_babylon_transcendent",
+      "family": "gate_of_babylon",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "puppet_master_intermediate",
+      "family": "puppet_master",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "puppet_master_advanced",
+      "family": "puppet_master",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "puppet_master_expert",
+      "family": "puppet_master",
+      "unlocks": "expert"
+    },
+    {
+      "id": "puppet_master_master",
+      "family": "puppet_master",
+      "unlocks": "master"
+    },
+    {
+      "id": "puppet_master_transcendent",
+      "family": "puppet_master",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "spirit_contract_intermediate",
+      "family": "spirit_contract",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "spirit_contract_advanced",
+      "family": "spirit_contract",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "spirit_contract_expert",
+      "family": "spirit_contract",
+      "unlocks": "expert"
+    },
+    {
+      "id": "spirit_contract_master",
+      "family": "spirit_contract",
+      "unlocks": "master"
+    },
+    {
+      "id": "spirit_contract_transcendent",
+      "family": "spirit_contract",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "ten_shadows_intermediate",
+      "family": "ten_shadows",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "ten_shadows_advanced",
+      "family": "ten_shadows",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "ten_shadows_expert",
+      "family": "ten_shadows",
+      "unlocks": "expert"
+    },
+    {
+      "id": "ten_shadows_master",
+      "family": "ten_shadows",
+      "unlocks": "master"
+    },
+    {
+      "id": "ten_shadows_transcendent",
+      "family": "ten_shadows",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "weapon_morphing_intermediate",
+      "family": "weapon_morphing",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "weapon_morphing_advanced",
+      "family": "weapon_morphing",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "weapon_morphing_expert",
+      "family": "weapon_morphing",
+      "unlocks": "expert"
+    },
+    {
+      "id": "weapon_morphing_master",
+      "family": "weapon_morphing",
+      "unlocks": "master"
+    },
+    {
+      "id": "weapon_morphing_transcendent",
+      "family": "weapon_morphing",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "weapon_projection_intermediate",
+      "family": "weapon_projection",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "weapon_projection_advanced",
+      "family": "weapon_projection",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "weapon_projection_expert",
+      "family": "weapon_projection",
+      "unlocks": "expert"
+    },
+    {
+      "id": "weapon_projection_master",
+      "family": "weapon_projection",
+      "unlocks": "master"
+    },
+    {
+      "id": "weapon_projection_transcendent",
+      "family": "weapon_projection",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "angel_intermediate",
+      "family": "angel",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "angel_advanced",
+      "family": "angel",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "angel_expert",
+      "family": "angel",
+      "unlocks": "expert"
+    },
+    {
+      "id": "angel_master",
+      "family": "angel",
+      "unlocks": "master"
+    },
+    {
+      "id": "angel_transcendent",
+      "family": "angel",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "beast_transformation_intermediate",
+      "family": "beast_transformation",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "beast_transformation_advanced",
+      "family": "beast_transformation",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "beast_transformation_expert",
+      "family": "beast_transformation",
+      "unlocks": "expert"
+    },
+    {
+      "id": "beast_transformation_master",
+      "family": "beast_transformation",
+      "unlocks": "master"
+    },
+    {
+      "id": "beast_transformation_transcendent",
+      "family": "beast_transformation",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "devil_intermediate",
+      "family": "devil",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "devil_advanced",
+      "family": "devil",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "devil_expert",
+      "family": "devil",
+      "unlocks": "expert"
+    },
+    {
+      "id": "devil_master",
+      "family": "devil",
+      "unlocks": "master"
+    },
+    {
+      "id": "devil_transcendent",
+      "family": "devil",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "dragon_intermediate",
+      "family": "dragon",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "dragon_advanced",
+      "family": "dragon",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "dragon_expert",
+      "family": "dragon",
+      "unlocks": "expert"
+    },
+    {
+      "id": "dragon_master",
+      "family": "dragon",
+      "unlocks": "master"
+    },
+    {
+      "id": "dragon_transcendent",
+      "family": "dragon",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "elemental_body_intermediate",
+      "family": "elemental_body",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "elemental_body_advanced",
+      "family": "elemental_body",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "elemental_body_expert",
+      "family": "elemental_body",
+      "unlocks": "expert"
+    },
+    {
+      "id": "elemental_body_master",
+      "family": "elemental_body",
+      "unlocks": "master"
+    },
+    {
+      "id": "elemental_body_transcendent",
+      "family": "elemental_body",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "phoenix_intermediate",
+      "family": "phoenix",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "phoenix_advanced",
+      "family": "phoenix",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "phoenix_expert",
+      "family": "phoenix",
+      "unlocks": "expert"
+    },
+    {
+      "id": "phoenix_master",
+      "family": "phoenix",
+      "unlocks": "master"
+    },
+    {
+      "id": "phoenix_transcendent",
+      "family": "phoenix",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "saiyan_intermediate",
+      "family": "saiyan",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "saiyan_advanced",
+      "family": "saiyan",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "saiyan_expert",
+      "family": "saiyan",
+      "unlocks": "expert"
+    },
+    {
+      "id": "saiyan_master",
+      "family": "saiyan",
+      "unlocks": "master"
+    },
+    {
+      "id": "saiyan_transcendent",
+      "family": "saiyan",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "titan_intermediate",
+      "family": "titan",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "titan_advanced",
+      "family": "titan",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "titan_expert",
+      "family": "titan",
+      "unlocks": "expert"
+    },
+    {
+      "id": "titan_master",
+      "family": "titan",
+      "unlocks": "master"
+    },
+    {
+      "id": "titan_transcendent",
+      "family": "titan",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "barriers_intermediate",
+      "family": "barriers",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "barriers_advanced",
+      "family": "barriers",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "barriers_expert",
+      "family": "barriers",
+      "unlocks": "expert"
+    },
+    {
+      "id": "barriers_master",
+      "family": "barriers",
+      "unlocks": "master"
+    },
+    {
+      "id": "barriers_transcendent",
+      "family": "barriers",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "healing_intermediate",
+      "family": "healing",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "healing_advanced",
+      "family": "healing",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "healing_expert",
+      "family": "healing",
+      "unlocks": "expert"
+    },
+    {
+      "id": "healing_master",
+      "family": "healing",
+      "unlocks": "master"
+    },
+    {
+      "id": "healing_transcendent",
+      "family": "healing",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "intangibility_intermediate",
+      "family": "intangibility",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "intangibility_advanced",
+      "family": "intangibility",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "intangibility_expert",
+      "family": "intangibility",
+      "unlocks": "expert"
+    },
+    {
+      "id": "intangibility_master",
+      "family": "intangibility",
+      "unlocks": "master"
+    },
+    {
+      "id": "intangibility_transcendent",
+      "family": "intangibility",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "nullification_intermediate",
+      "family": "nullification",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "nullification_advanced",
+      "family": "nullification",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "nullification_expert",
+      "family": "nullification",
+      "unlocks": "expert"
+    },
+    {
+      "id": "nullification_master",
+      "family": "nullification",
+      "unlocks": "master"
+    },
+    {
+      "id": "nullification_transcendent",
+      "family": "nullification",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "purification_intermediate",
+      "family": "purification",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "purification_advanced",
+      "family": "purification",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "purification_expert",
+      "family": "purification",
+      "unlocks": "expert"
+    },
+    {
+      "id": "purification_master",
+      "family": "purification",
+      "unlocks": "master"
+    },
+    {
+      "id": "purification_transcendent",
+      "family": "purification",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "reflection_intermediate",
+      "family": "reflection",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "reflection_advanced",
+      "family": "reflection",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "reflection_expert",
+      "family": "reflection",
+      "unlocks": "expert"
+    },
+    {
+      "id": "reflection_master",
+      "family": "reflection",
+      "unlocks": "master"
+    },
+    {
+      "id": "reflection_transcendent",
+      "family": "reflection",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "reinforcement_intermediate",
+      "family": "reinforcement",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "reinforcement_advanced",
+      "family": "reinforcement",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "reinforcement_expert",
+      "family": "reinforcement",
+      "unlocks": "expert"
+    },
+    {
+      "id": "reinforcement_master",
+      "family": "reinforcement",
+      "unlocks": "master"
+    },
+    {
+      "id": "reinforcement_transcendent",
+      "family": "reinforcement",
+      "unlocks": "transcendent"
+    },
+    {
+      "id": "sealing_intermediate",
+      "family": "sealing",
+      "unlocks": "intermediate"
+    },
+    {
+      "id": "sealing_advanced",
+      "family": "sealing",
+      "unlocks": "advanced"
+    },
+    {
+      "id": "sealing_expert",
+      "family": "sealing",
+      "unlocks": "expert"
+    },
+    {
+      "id": "sealing_master",
+      "family": "sealing",
+      "unlocks": "master"
+    },
+    {
+      "id": "sealing_transcendent",
+      "family": "sealing",
+      "unlocks": "transcendent"
+    }
+  ],
+  "orders": {
+    "visuals": [
+      "sans",
+      "lightning",
+      "spirit_arsenal",
+      "kinetic",
+      "fire",
+      "water",
+      "earth",
+      "wind",
+      "ice",
+      "lava",
+      "crystal",
+      "nature",
+      "weather",
+      "super_strength",
+      "super_speed",
+      "regeneration",
+      "bloodcraft",
+      "poison",
+      "adaptation",
+      "ultra_instinct",
+      "predator",
+      "vector_manipulation",
+      "ki",
+      "chakra",
+      "nen",
+      "light",
+      "darkness",
+      "plasma",
+      "absorption",
+      "destruction",
+      "creation",
+      "divine_energy",
+      "teleportation",
+      "portals",
+      "gravity",
+      "magnetism",
+      "telekinesis",
+      "limitless",
+      "dimensional_manipulation",
+      "time",
+      "probability",
+      "reality",
+      "necromancy",
+      "soul_manipulation",
+      "cursed_energy",
+      "shrine",
+      "illusions",
+      "telepathy",
+      "mind_manipulation",
+      "copy",
+      "ability_theft",
+      "gate_of_babylon",
+      "weapon_projection",
+      "ten_shadows",
+      "beast_summoning",
+      "puppet_master",
+      "spirit_contract",
+      "weapon_morphing",
+      "saiyan",
+      "phoenix",
+      "dragon",
+      "devil",
+      "angel",
+      "titan",
+      "elemental_body",
+      "beast_transformation",
+      "healing",
+      "barriers",
+      "reinforcement",
+      "sealing",
+      "reflection",
+      "intangibility",
+      "purification",
+      "nullification"
+    ],
+    "design": [
+      "sans",
+      "lightning",
+      "spirit_arsenal",
+      "kinetic",
+      "crystal",
+      "earth",
+      "fire",
+      "ice",
+      "lava",
+      "nature",
+      "water",
+      "weather",
+      "wind",
+      "adaptation",
+      "bloodcraft",
+      "poison",
+      "predator",
+      "regeneration",
+      "super_speed",
+      "super_strength",
+      "ultra_instinct",
+      "vector_manipulation",
+      "absorption",
+      "chakra",
+      "creation",
+      "darkness",
+      "destruction",
+      "divine_energy",
+      "ki",
+      "light",
+      "nen",
+      "plasma",
+      "dimensional_manipulation",
+      "gravity",
+      "limitless",
+      "magnetism",
+      "portals",
+      "probability",
+      "reality",
+      "telekinesis",
+      "teleportation",
+      "time",
+      "ability_theft",
+      "copy",
+      "cursed_energy",
+      "illusions",
+      "mind_manipulation",
+      "necromancy",
+      "shrine",
+      "soul_manipulation",
+      "telepathy",
+      "beast_summoning",
+      "gate_of_babylon",
+      "puppet_master",
+      "spirit_contract",
+      "ten_shadows",
+      "weapon_morphing",
+      "weapon_projection",
+      "angel",
+      "beast_transformation",
+      "devil",
+      "dragon",
+      "elemental_body",
+      "phoenix",
+      "saiyan",
+      "titan",
+      "barriers",
+      "healing",
+      "intangibility",
+      "nullification",
+      "purification",
+      "reflection",
+      "reinforcement",
+      "sealing"
+    ],
+    "mastery": [
+      "sans",
+      "lightning",
+      "spirit_arsenal",
+      "kinetic",
+      "crystal",
+      "earth",
+      "fire",
+      "ice",
+      "lava",
+      "nature",
+      "water",
+      "weather",
+      "wind",
+      "adaptation",
+      "bloodcraft",
+      "poison",
+      "predator",
+      "regeneration",
+      "super_speed",
+      "super_strength",
+      "ultra_instinct",
+      "vector_manipulation",
+      "absorption",
+      "chakra",
+      "creation",
+      "darkness",
+      "destruction",
+      "divine_energy",
+      "ki",
+      "light",
+      "nen",
+      "plasma",
+      "dimensional_manipulation",
+      "gravity",
+      "limitless",
+      "magnetism",
+      "portals",
+      "probability",
+      "reality",
+      "telekinesis",
+      "teleportation",
+      "time",
+      "ability_theft",
+      "copy",
+      "cursed_energy",
+      "illusions",
+      "mind_manipulation",
+      "necromancy",
+      "shrine",
+      "soul_manipulation",
+      "telepathy",
+      "beast_summoning",
+      "gate_of_babylon",
+      "puppet_master",
+      "spirit_contract",
+      "ten_shadows",
+      "weapon_morphing",
+      "weapon_projection",
+      "angel",
+      "beast_transformation",
+      "devil",
+      "dragon",
+      "elemental_body",
+      "phoenix",
+      "saiyan",
+      "titan",
+      "barriers",
+      "healing",
+      "intangibility",
+      "nullification",
+      "purification",
+      "reflection",
+      "reinforcement",
+      "sealing"
+    ]
+  },
+  "outputs": {
+    "catalogue": {
+      "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "sha256": "d5281787b9d8d52150920d919371fbc688b06340286495f9922c46bf37ceb1fe"
+    },
+    "mastery": {
+      "path": "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+      "sha256": "86dc706a3ec60a76908b7a29c362ecd191f634199ee83a8ca226deebb1eac538"
+    },
+    "visuals": {
+      "path": "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+      "sha256": "6ae19fe9caa84c1c26a151dda0540d8b0fe7b346351de111afca4b021a855080"
+    },
+    "design": {
+      "path": "docs/power-designs/catalogue.json",
+      "sha256": "1aa12b2cb7fcc6dcf470f416e151bfb766442b8d2afac251898d9efa5f9dc349"
+    },
+    "assets": {
+      "path": "asset-library/manifest.json",
+      "sha256": "5800506b9d00196b60c2ce6cbfe11195fea7a815a88ebc7e752cf547b5485a32"
+    }
+  },
+  "asset_order": {
+    "assets": [
+      "assets:fx_undertale/geo/entity/gaster_blaster.geo.json",
+      "assets:fx_undertale/geo/entity/flying_bone.geo.json",
+      "assets:fx_undertale/textures/entity/gaster_blaster.png",
+      "assets:fx_undertale/textures/entity/gaster_blaster_eyes.png",
+      "assets:fx_undertale/textures/entity/bone.png",
+      "assets:fx_undertale/animations/entity/gaster_blaster.animation.json",
+      "assets:fx_undertale/animations/entity/bone.animation.json",
+      "assets:kenney/particles/magic_01",
+      "assets:kenney/particles/magic_02",
+      "assets:kenney/particles/star_01",
+      "assets:kenney/particles/spark_01",
+      "assets:kenney/particles/circle_03",
+      "assets:quaternius/spirit_blade_0.json",
+      "assets:quaternius/sword_golden.obj",
+      "assets:quaternius/sword_golden.mtl",
+      "assets:quaternius/spirit_blade_1.json",
+      "assets:quaternius/claymore.obj",
+      "assets:quaternius/claymore.mtl",
+      "assets:quaternius/spirit_blade_2.json",
+      "assets:quaternius/sword_2.obj",
+      "assets:quaternius/sword_2.mtl",
+      "assets:fx_undertale/sounds/gaster_charge",
+      "assets:fx_undertale/sounds/gaster_fire",
+      "assets:kenney/flame_01",
+      "assets:kenney/smoke_07",
+      "assets:kenney/slash_01",
+      "assets:kenney/twirl_01",
+      "assets:kenney/dirt_01",
+      "assets:kenney/light_01",
+      "assets:kenney/trace_01",
+      "assets:wings/angel_wings.png",
+      "assets:wings/fire_wings.png",
+      "assets:wings/evil_wings.png",
+      "assets:wings/dragon_wings.png",
+      "assets:wings/wing_rig.json",
+      "assets:fx_undertale/textures/soul/soul_fill_blue.png",
+      "assets:fx_undertale/textures/soul/soul_outline_blue.png",
+      "assets:fx_undertale/textures/soul/soul_monster_white.png",
+      "assets:quaternius/animated_animals/wolf",
+      "assets:quaternius/animated_animals/stag"
+    ],
+    "first_party_assets": [
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/appearance/sans.json",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/aura.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/charge.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/soul.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/spark.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/sans/trail.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/surface.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/rim.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/warning.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/question.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/eclipse.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/gate/omega.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/socket.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/ui/icons.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/shortcut.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+      "first_party_assets:addon/src/main/resources/assets/huntersgates/textures/appearance/skills/kinetic_release.png"
+    ]
+  },
+  "legacy_asset_paths": {
+    "sans": [
+      "addon/src/main/resources/assets/huntersgates/geo/sans/gaster_blaster.geo.json",
+      "addon/src/main/resources/assets/huntersgates/geo/sans/bone.geo.json",
+      "addon/src/main/resources/assets/huntersgates/textures/entity/sans/gaster_blaster.png",
+      "addon/src/main/resources/assets/huntersgates/textures/entity/sans/gaster_blaster_eyes.png",
+      "addon/src/main/resources/assets/huntersgates/textures/entity/sans/bone.png",
+      "addon/src/main/resources/assets/huntersgates/animations/sans/gaster_blaster.animation.json",
+      "addon/src/main/resources/assets/huntersgates/animations/sans/bone.animation.json",
+      "addon/src/main/resources/assets/huntersgates/sounds/sans/gaster_charge.ogg",
+      "addon/src/main/resources/assets/huntersgates/sounds/sans/gaster_fire.ogg",
+      "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_fill_blue.png",
+      "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_outline_blue.png",
+      "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_monster_white.png",
+      "addon/src/main/resources/assets/huntersgates/appearance/sans.json",
+      "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/aura.png",
+      "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+      "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/charge.png",
+      "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+      "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+      "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/soul.png",
+      "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/spark.png",
+      "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/trail.png"
+    ],
+    "lightning": [],
+    "spirit_arsenal": [],
+    "kinetic": [],
+    "crystal": [],
+    "earth": [],
+    "fire": [],
+    "ice": [],
+    "lava": [],
+    "nature": [],
+    "water": [],
+    "weather": [],
+    "wind": [],
+    "adaptation": [],
+    "bloodcraft": [],
+    "poison": [],
+    "predator": [],
+    "regeneration": [],
+    "super_speed": [],
+    "super_strength": [],
+    "ultra_instinct": [],
+    "vector_manipulation": [],
+    "absorption": [],
+    "chakra": [],
+    "creation": [],
+    "darkness": [],
+    "destruction": [],
+    "divine_energy": [],
+    "ki": [],
+    "light": [],
+    "nen": [],
+    "plasma": [],
+    "dimensional_manipulation": [],
+    "gravity": [],
+    "limitless": [],
+    "magnetism": [],
+    "portals": [],
+    "probability": [],
+    "reality": [],
+    "telekinesis": [],
+    "teleportation": [],
+    "time": [],
+    "ability_theft": [],
+    "copy": [],
+    "cursed_energy": [],
+    "illusions": [],
+    "mind_manipulation": [],
+    "necromancy": [],
+    "shrine": [],
+    "soul_manipulation": [],
+    "telepathy": [],
+    "beast_summoning": [],
+    "gate_of_babylon": [],
+    "puppet_master": [],
+    "spirit_contract": [],
+    "ten_shadows": [
+      "addon/src/main/resources/assets/huntersgates/meshes/creatures/wolf.json",
+      "addon/src/main/resources/assets/huntersgates/meshes/creatures/stag.json"
+    ],
+    "weapon_morphing": [],
+    "weapon_projection": [],
+    "angel": [],
+    "beast_transformation": [],
+    "devil": [],
+    "dragon": [],
+    "elemental_body": [],
+    "phoenix": [],
+    "saiyan": [],
+    "titan": [],
+    "barriers": [],
+    "healing": [],
+    "intangibility": [],
+    "nullification": [],
+    "purification": [],
+    "reflection": [],
+    "reinforcement": [],
+    "sealing": []
+  },
+  "authority_candidates": [
+    "sans",
+    "adaptation",
+    "vector_manipulation",
+    "creation",
+    "destruction",
+    "divine_energy",
+    "dimensional_manipulation",
+    "gravity",
+    "limitless",
+    "probability",
+    "reality",
+    "time",
+    "ability_theft",
+    "copy",
+    "necromancy",
+    "soul_manipulation"
+  ],
+  "policy_defaults": {
+    "sans": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "sans_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "lightning": {
+      "awakening_weight": 4,
+      "enabled": true,
+      "authority": "lightning_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "spirit_arsenal": {
+      "awakening_weight": 3,
+      "enabled": true,
+      "authority": "spirit_arsenal_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "kinetic": {
+      "awakening_weight": 4,
+      "enabled": true,
+      "authority": "kinetic_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
+    },
+    "crystal": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "crystal_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "earth": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "earth_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "fire": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "fire_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "ice": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "ice_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "lava": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "lava_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "nature": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "nature_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "water": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "water_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "weather": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "weather_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "wind": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "wind_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
+    },
+    "adaptation": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "adaptation_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
+    },
+    "bloodcraft": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "bloodcraft_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
+    },
+    "poison": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "poison_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
+    },
+    "predator": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "predator_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "regeneration": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "regeneration_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
+    },
+    "super_speed": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "super_speed_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
+    },
+    "super_strength": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "super_strength_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
+    },
+    "ultra_instinct": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "ultra_instinct_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "vector_manipulation": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "vector_manipulation_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
+    },
+    "absorption": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "absorption_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "chakra": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "chakra_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "creation": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "creation_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "darkness": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "darkness_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "destruction": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "destruction_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "divine_energy": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "divine_energy_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "ki": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "ki_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "light": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "light_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "nen": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "nen_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "plasma": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "plasma_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "dimensional_manipulation": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "dimensional_manipulation_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "gravity": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "gravity_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "limitless": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "limitless_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "magnetism": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "magnetism_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "portals": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "portals_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "probability": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "probability_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "reality": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "reality_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "telekinesis": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "telekinesis_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "teleportation": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "teleportation_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "time": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "time_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "ability_theft": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "ability_theft_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "copy": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "copy_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "cursed_energy": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "cursed_energy_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "illusions": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "illusions_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
+    },
+    "mind_manipulation": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "mind_manipulation_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
+    },
+    "necromancy": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "necromancy_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
+    },
+    "shrine": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "shrine_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "soul_manipulation": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "soul_manipulation_authority",
+      "authority_eligible": true,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
+    },
+    "telepathy": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "telepathy_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
+    },
+    "beast_summoning": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "beast_summoning_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "gate_of_babylon": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "gate_of_babylon_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "puppet_master": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "puppet_master_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "spirit_contract": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "spirit_contract_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "ten_shadows": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "ten_shadows_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "weapon_morphing": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "weapon_morphing_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "weapon_projection": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "weapon_projection_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "angel": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "angel_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "beast_transformation": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "beast_transformation_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "devil": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "devil_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "dragon": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "dragon_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "elemental_body": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "elemental_body_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "phoenix": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "phoenix_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "saiyan": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "saiyan_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
+    },
+    "titan": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "titan_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "barriers": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "barriers_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "healing": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "healing_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "intangibility": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "intangibility_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "nullification": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "nullification_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "purification": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "purification_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "reflection": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "reflection_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "reinforcement": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "reinforcement_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    },
+    "sealing": {
+      "awakening_weight": 1,
+      "enabled": true,
+      "authority": "sealing_authority",
+      "authority_eligible": false,
+      "status": "development_kit",
+      "player_use": true,
+      "npc_use": true,
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "family": "teleportation",
+  "abilities": [
+    {
+      "id": "teleportation_1",
+      "family": "teleportation",
+      "name": "Hunter Blink Strike",
+      "summary": "Blink Strike \u2014 Teleportation",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "blink_strike",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 7
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "teleportation_2",
+      "family": "teleportation",
+      "name": "Hunter Return Anchor",
+      "summary": "Return Anchor \u2014 Teleportation",
+      "detail": "Uses native hunter mana and cooldowns. anchor.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "anchor",
+          "duration_ticks": 300,
+          "range": 16
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "teleportation_authority",
+      "family": "teleportation",
+      "name": "Hunter Teleportation Authority",
+      "summary": "God-class expression of Teleportation.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "blink_strike",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "damage": 14
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

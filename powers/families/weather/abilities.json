@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "weather",
+  "abilities": [
+    {
+      "id": "weather_1",
+      "family": "weather",
+      "name": "Hunter Storm Front",
+      "summary": "Storm Front \u2014 Weather",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "storm",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "knockback": 0.35
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "weather_2",
+      "family": "weather",
+      "name": "Hunter Pressure Squall",
+      "summary": "Pressure Squall \u2014 Weather",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 6,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.2
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "weather_authority",
+      "family": "weather",
+      "name": "Hunter Weather Authority",
+      "summary": "God-class expression of Weather.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "storm",
+          "radius": 5,
+          "damage": 4,
+          "duration_ticks": 240,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "knockback": 0.35
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

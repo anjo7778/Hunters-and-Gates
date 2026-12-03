@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "family": "limitless",
+  "definition": {
+    "transcendence": {
+      "name": "Discriminating Infinity",
+      "mechanics": "Allocate spatial defense to chosen incoming trajectories while manually admitting allied actions and ordinary movement. Interleave separate pull/repel anchors; a convergence attack spends those anchors and exposes a defense window.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Spatial Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Admission",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reversal Red",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Spatial Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Blue Anchor",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Convergence Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Infinity Priority",
+        "mastery": "expert",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Hollow Convergence",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Bounded Void",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Discriminating Infinity",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Energy drain, threat count, suppression, domains and space-disrupting counters remain effective; no permanent universal invulnerability or instant kill.",
+    "npc_strategy": "Protect against the most dangerous trajectory, preserve native melee openings, and withdraw if too many threats overload its finite defense allocation.",
+    "optional_artifact": "Infinity Lens",
+    "id": "limitless",
+    "name": "Limitless",
+    "category": "spatial",
+    "registered_ids": [
+      "limitless_1",
+      "limitless_2",
+      "limitless_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Infinity",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Protect selected lanes, admit friendly interactions and defeat a convergence challenge while reserves remain finite.",
+      "complete": "Define a local spatial approach rule with an authored bypass, visible limit and finite protected interactions.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

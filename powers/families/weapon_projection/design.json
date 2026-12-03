@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "weapon_projection",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Armament Memory",
+      "mechanics": "Retain authored weapon patterns with distinct collision and combat roles. A projection can be sacrificed into a bounded effect; tracing an appearance does not copy a mod's code, equipment ownership or all of its power.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Structural Trace",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Armament Memory",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Paired Projection",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Traced Interposition",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Borrowed Shape",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Broken Phantasm",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Projected Arsenal",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Armament Memory",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Patterns require observation, have explicit exclusions and expire without loot; breaking a projection removes its associated function.",
+    "npc_strategy": "Pick the pattern its squad needs, protect an exposed ally, and sacrifice a projection only for a meaningful opening.",
+    "optional_artifact": "Tracing Lens",
+    "id": "weapon_projection",
+    "name": "Weapon Projection",
+    "category": "weapons_and_summons",
+    "registered_ids": [
+      "weapon_projection_1",
+      "weapon_projection_2",
+      "weapon_projection_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "weapon_projection_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the existing licensed CC0 Quaternius weapon meshes with source-specific portal, trail and impact effects. Native Epic Fight/WoM remains responsible for equipped weapon animation; large projections use shared controllers."
+  }
+}

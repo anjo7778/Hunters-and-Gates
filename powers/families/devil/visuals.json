@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "devil",
+  "definition": {
+    "family": "devil",
+    "primary": "#c93154",
+    "secondary": "#f2b2dd",
+    "shape": "void",
+    "glyph": "flame_01",
+    "form": "devil"
+  }
+}

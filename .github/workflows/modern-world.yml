@@ -26,16 +26,16 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Test physical roads, native engines, aircraft, ownership and civilian integration
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
       - name: Reject stale transport test holders when switching to the city-only runtime
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true verifyGameTestRuntimeIsolation
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation
       - name: Verify optional Society absence with city and transport engines installed
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
       - name: Restore the full test profile without inheriting absence-run outputs
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true verifyGameTestRuntimeIsolation
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation
       - name: Preserve exact-source native acceptance records
         if: always()
         run: |
@@ -148,7 +148,7 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke
+        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
       - name: Independently verify original frames, every paid leg and native reload evidence
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
       - name: Collect bounded scrubbed client diagnostics
@@ -187,7 +187,7 @@ jobs:
       # here. The client must independently generate and operate it.
       - name: Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true runModernClientSmoke
+        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true :runModernClientSmoke
       - name: Require actual paid ferry motion, native pause continuity, original frames and same-world reload
         run: python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source "$GITHUB_SHA" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause
       - name: Collect bounded scrubbed client diagnostics
@@ -228,10 +228,10 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Generate the forward manifest in a fresh normal-noise modern world
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} runModernOrderForward
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} :runModernOrderForward
       - name: Generate the opposite order in a separate fresh process and world
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} runModernOrderReverse
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} :runModernOrderReverse
       - name: Compare all actual block IDs and independent physical plan identities
         run: python tools/compare_modern_generation_order.py --expected-source "$GITHUB_SHA" --expected-seed ${{ matrix.seed }} --output addon/build/modern-order-${{ matrix.seed }}-comparison.json
       - name: Collect bounded scrubbed generation diagnostics

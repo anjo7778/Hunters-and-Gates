@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "family": "shrine",
+  "definition": {
+    "transcendence": {
+      "name": "Surgical Shrine",
+      "mechanics": "Assign cuts to a bounded set of exposed hostile surfaces within a controlled domain. A focused cutting line sacrifices area coverage; friendly and structural exclusions remain authoritative.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Cut Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Cleave",
+        "mastery": "intermediate",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Crosscut Lanes",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Severing Screen",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Measured Reprisal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "World-Cutting Line",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Surgical Shrine",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Occlusion, domain breaks, suppression and finite cut cadence permit escape; no arbitrary world slicing, infinite hits or automatic deletion of bosses.",
+    "npc_strategy": "Choose a narrow useful lane, maintain friendly exclusion, and avoid domains around civilians.",
+    "optional_artifact": "Shrine Measuring Seal",
+    "id": "shrine",
+    "name": "Shrine",
+    "category": "supernatural",
+    "registered_ids": [
+      "shrine_1",
+      "shrine_2",
+      "shrine_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "shrine_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

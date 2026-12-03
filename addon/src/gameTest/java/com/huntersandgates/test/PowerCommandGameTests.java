@@ -182,10 +182,10 @@ public final class PowerCommandGameTests {
             helper.assertTrue(constructCount(fixture) == 3 && Math.abs(NativeHunterAccess.mana(player) - (before - cost)) < .0001,
                     "A refused repeat must not add constructs or spend more mana");
             PowerProfiles.assignForTest(player, PowerFamily.LIGHTNING);
-            NativeHunterAccess.learn(player, "Bone Barrage");
+            NativeHunterAccess.learn(player,PowerAbilities.byId("fire_1").name());
             messages.clear();
-            helper.assertTrue(run(source, "hunterpowers cast bone_barrage") == 0 && messages.contains("Sans family"),
-                    "Stale learned entries must not bypass family ownership, even for diagnostic casts");
+            helper.assertTrue(run(source,"hunterpowers cast fire_1")==0&&messages.contains("Fire family"),
+                    "A stale native skill entry cannot supply a family absent from the acquired portfolio");
         }
         helper.succeed();
     }

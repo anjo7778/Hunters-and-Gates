@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "family": "barriers",
+  "challenges": [
+    {
+      "id": "barriers_intermediate",
+      "name": "Intercept a Real Hit",
+      "objective": "Use Hunter Aegis Dome for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
+      "unlocks": "intermediate",
+      "kinds": [
+        "guard"
+      ],
+      "abilities": [
+        "barriers_1"
+      ],
+      "outcomes": 3,
+      "targets": 2,
+      "encounters": 1,
+      "minimum_interval": 80,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "barriers_advanced",
+      "name": "Measured Bulwark Pulse",
+      "objective": "Use Hunter Bulwark Pulse for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "unlocks": "advanced",
+      "kinds": [
+        "hit"
+      ],
+      "abilities": [
+        "barriers_2"
+      ],
+      "outcomes": 4,
+      "targets": 3,
+      "encounters": 2,
+      "minimum_interval": 100,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "barriers_expert",
+      "name": "Protection Under Pressure",
+      "objective": "Use Hunter Aegis Dome for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "expert",
+      "kinds": [
+        "guard"
+      ],
+      "abilities": [
+        "barriers_1"
+      ],
+      "outcomes": 6,
+      "targets": 3,
+      "encounters": 3,
+      "minimum_interval": 140,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    },
+    {
+      "id": "barriers_master",
+      "name": "Dome and Reprisal",
+      "objective": "Use Hunter Bulwark Pulse for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "unlocks": "master",
+      "kinds": [
+        "hit"
+      ],
+      "abilities": [
+        "barriers_2"
+      ],
+      "outcomes": 8,
+      "targets": 4,
+      "encounters": 4,
+      "minimum_interval": 180,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "combination"
+      ]
+    },
+    {
+      "id": "barriers_transcendent",
+      "name": "Layered Aegis Discipline",
+      "objective": "Use Hunter Aegis Dome for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "transcendent",
+      "kinds": [
+        "guard"
+      ],
+      "abilities": [
+        "barriers_1"
+      ],
+      "outcomes": 12,
+      "targets": 5,
+      "encounters": 5,
+      "minimum_interval": 240,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    }
+  ]
+}

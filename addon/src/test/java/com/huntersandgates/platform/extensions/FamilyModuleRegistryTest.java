@@ -1,0 +1,34 @@
+package com.huntersandgates.platform.extensions;
+
+import com.huntersandgates.platform.PowerCatalog;
+import java.util.Set;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class FamilyModuleRegistryTest {
+    @Test void theExtensionDiscriminatorIsAppendedWithoutChangingSavedLegacyOrdinals(){
+        assertEquals(0,PowerCatalog.Operator.PROJECTILE.ordinal());assertEquals(26,PowerCatalog.Operator.BONE_FIELD.ordinal());
+        assertEquals(27,PowerCatalog.Operator.FIELD.ordinal());assertEquals(28,PowerCatalog.Operator.FIELD_ACTION.ordinal());assertEquals(29,PowerCatalog.Operator.EXTENSION.ordinal());
+    }
+    @Test void limitsAreFiniteWithoutBootingMinecraft(){
+        assertDoesNotThrow(()->new FamilyModule.Limits(1,9,200,24));
+        assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(0,9,200,24));
+        assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(5,9,200,24));
+        assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,65,200,24));
+        assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,9,1201,24));
+        assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,9,200,Double.NaN));
+        assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,9,200,513));
+    }
+    @Test void nativeMovementMetadataIsDefaultDeniedAndExplicit(){
+        var ordinary=handler(false);var movement=handler(true);
+        assertFalse(ordinary.nativeMovement());assertTrue(movement.nativeMovement());
+    }
+    private static FamilyModule.Handler handler(boolean movement){return movement?new MetadataHandler(){
+        @Override public boolean nativeMovement(){return true;}
+    }:new MetadataHandler();}
+    private static class MetadataHandler implements FamilyModule.Handler{
+        @Override public Set<String> parameters(){return Set.of();}
+        @Override public void validate(PowerCatalog.Step step){}
+        @Override public boolean execute(FamilyExecution execution){throw new AssertionError("Metadata routing must not execute a handler");}
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "illusions",
+  "definition": {
+    "family": "illusions",
+    "primary": "#af83d0",
+    "secondary": "#edddff",
+    "shape": "spatial",
+    "glyph": "magic_01",
+    "form": "none"
+  }
+}

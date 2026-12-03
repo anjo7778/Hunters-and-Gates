@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "family": "gate_of_babylon",
+  "definition": {
+    "id": "gate_of_babylon",
+    "name": "Gate of Babylon",
+    "category": "weapons_and_summons",
+    "awakening_weight": 1,
+    "enabled": true,
+    "authority": "gate_of_babylon_authority",
+    "authority_eligible": false,
+    "status": "development_kit",
+    "player_use": true,
+    "npc_use": true,
+    "maximum_strength_determined_by_rarity": false,
+    "automatic_awakening": false,
+    "restricted": false,
+    "default_availability": "shared",
+    "rarity": "rare"
+  },
+  "module_provider": "com.huntersandgates.families.gate_of_babylon.TreasuryModule",
+  "client_module_provider": "com.huntersandgates.families.gate_of_babylon.client.TreasuryClientModule",
+  "game_test_provider": "com.huntersandgates.families.gate_of_babylon.gametest.TreasuryNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.gate_of_babylon.clienttest.TreasuryClientProbe"
+}

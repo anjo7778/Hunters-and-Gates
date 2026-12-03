@@ -71,6 +71,9 @@ ordering="AFTER"
 side="BOTH"
 
 [[mixins]]
+config="huntersgates.sls_icons.mixins.json"
+
+[[mixins]]
 config="huntersgates.lostcities.mixins.json"
 
 [[mixins]]

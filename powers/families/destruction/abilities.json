@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "family": "destruction",
+  "abilities": [
+    {
+      "id": "destruction_1",
+      "family": "destruction",
+      "name": "Hunter Erasure Ray",
+      "summary": "Erasure Ray \u2014 Destruction",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 15,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "destruction_2",
+      "family": "destruction",
+      "name": "Hunter Annihilation Pulse",
+      "summary": "Annihilation Pulse \u2014 Destruction",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 12,
+          "radius": 6,
+          "target_limit": 8
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "destruction_authority",
+      "family": "destruction",
+      "name": "Hunter Destruction Authority",
+      "summary": "God-class expression of Destruction.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 30,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 20
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

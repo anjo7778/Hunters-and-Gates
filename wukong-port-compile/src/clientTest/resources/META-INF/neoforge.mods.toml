@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LGPL-2.1-only"
+[[mods]]
+modId="wukong_client_test"
+version="1.0.0"
+displayName="Wukong Native Staff Rendered Acceptance"
+[[dependencies.wukong_client_test]]
+modId="wukong"
+type="required"
+versionRange="[1.0.0-neoforge-staff-port.1]"
+ordering="AFTER"
+side="CLIENT"
+[[mixins]]
+config="wukong.client_test.mixins.json"

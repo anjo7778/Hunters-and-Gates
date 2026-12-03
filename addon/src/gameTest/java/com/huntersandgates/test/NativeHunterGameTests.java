@@ -165,14 +165,14 @@ public final class NativeHunterGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void operatorFamilySwitchRemovesOldNativeLearnedEntries(GameTestHelper helper) {
+    public static void selectingAnotherAcquiredFamilyRetainsNativeLearnedEntries(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             PowerProfiles.assignForTest(fixture.player, PowerFamily.SANS);
             PowerProfiles.assignForTest(fixture.player, PowerFamily.KINETIC);
             for (var ability : PowerAbilities.all()) {
                 helper.assertTrue(SkillListHelper.skills(fixture.player).contains(ability.name())
-                                == (ability.family() == PowerFamily.KINETIC&&com.huntersandgates.platform.PowerEvolution.canUse(fixture.player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))),
-                        "Operator family switch must update the existing native skill list: " + ability.name());
+                                == ((ability.family()==PowerFamily.KINETIC||ability.family()==PowerFamily.SANS)&&com.huntersandgates.platform.PowerEvolution.canUse(fixture.player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))),
+                        "Selecting another owned family preserves both native skill sets: " + ability.name());
             }
         }
         helper.succeed();

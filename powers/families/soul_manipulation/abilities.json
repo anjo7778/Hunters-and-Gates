@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "soul_manipulation",
+  "abilities": [
+    {
+      "id": "soul_manipulation_1",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Tether",
+      "summary": "Soul Tether \u2014 Soul Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "drain",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 4,
+          "lifesteal": 0.4
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "soul_manipulation_2",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Ward",
+      "summary": "Soul Ward \u2014 Soul Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. barrier, heal.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 6,
+          "duration_ticks": 160
+        },
+        {
+          "type": "heal",
+          "heal": 3
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "soul_manipulation_authority",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Manipulation Authority",
+      "summary": "God-class expression of Soul Manipulation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "drain",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "damage": 8,
+          "lifesteal": 0.4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

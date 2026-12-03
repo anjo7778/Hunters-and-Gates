@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "telekinesis",
+  "definition": {
+    "family": "telekinesis",
+    "primary": "#cb8cef",
+    "secondary": "#fbe8ff",
+    "shape": "spatial",
+    "glyph": "magic_01",
+    "form": "none"
+  }
+}

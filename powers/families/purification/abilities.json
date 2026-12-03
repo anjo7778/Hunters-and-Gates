@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "family": "purification",
+  "abilities": [
+    {
+      "id": "purification_1",
+      "family": "purification",
+      "name": "Hunter Purifying Light",
+      "summary": "Purifying Light \u2014 Purification",
+      "detail": "Uses native hunter mana and cooldowns. heal.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 4,
+          "cleanse": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "purification_2",
+      "family": "purification",
+      "name": "Hunter Consecration",
+      "summary": "Consecration \u2014 Purification",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "purify",
+          "radius": 5,
+          "damage": 4,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "undead_bonus": 0.75
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "purification_authority",
+      "family": "purification",
+      "name": "Hunter Purification Authority",
+      "summary": "God-class expression of Purification.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8,
+          "cleanse": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

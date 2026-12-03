@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "telepathy",
+  "definition": {
+    "transcendence": {
+      "name": "Shared Awareness",
+      "mechanics": "Share bounded threat observations and warnings between eligible squad members. The network improves reaction choice and coordination while each hunter keeps native personality, target rules and agency.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Intent Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Warning",
+        "mastery": "intermediate",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Linked Awareness",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Interruption",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Psychic Quiet",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Thought Reprisal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Squad Mindlink",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Awareness",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Range, line interruptions, mental wards and suppression break communication; no reading private player text, controlling allies or exposing hidden potential.",
+    "npc_strategy": "Warn the ally facing a real threat, interrupt an exposed hostile action, and avoid issuing a competing squad scheduler.",
+    "optional_artifact": "Thought Beacon",
+    "id": "telepathy",
+    "name": "Telepathy",
+    "category": "supernatural",
+    "registered_ids": [
+      "telepathy_1",
+      "telepathy_2",
+      "telepathy_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "telepathy_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

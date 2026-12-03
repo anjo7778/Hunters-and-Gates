@@ -59,7 +59,7 @@ jobs:
         run: |
           $java = Join-Path $env:JAVA_HOME 'bin/java'
           if ($IsWindows) { $java += '.exe' }
-          & $java -Xmx64m -Xms64m -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true prepareWorkshopRestartRun prepareWorkshopRestartEnvironment
+          & $java -Xmx64m -Xms64m -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :prepareWorkshopRestartRun :prepareWorkshopRestartEnvironment
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Interrupt and reopen all six actual native custody boundaries
         run: >-

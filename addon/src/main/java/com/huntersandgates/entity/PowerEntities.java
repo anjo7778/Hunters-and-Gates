@@ -1,4 +1,6 @@
 package com.huntersandgates.entity;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
+import com.huntersandgates.families.fire.PowerFieldEntity;
 
 import com.huntersandgates.HuntersGates;
 import net.minecraft.core.registries.Registries;
@@ -17,6 +19,18 @@ public final class PowerEntities {
             "medical_stretcher",()->EntityType.Builder.<MedicalStretcherEntity>of(MedicalStretcherEntity::new,MobCategory.MISC)
                     .sized(2.3f,.75f).clientTrackingRange(6).updateInterval(1).noSave().noSummon().build(HuntersGates.ID+":medical_stretcher"));
     private PowerEntities() {}
+    public static final DeferredHolder<EntityType<?>,EntityType<PowerArmamentEntity>> ARMAMENT=TYPES.register(
+            "armament_controller",()->EntityType.Builder.<PowerArmamentEntity>of(PowerArmamentEntity::new,MobCategory.MISC)
+            .sized(.1f,.1f).clientTrackingRange(10).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":armament_controller"));
+    public static final DeferredHolder<EntityType<?>,EntityType<PowerFieldEntity>> FIELD=TYPES.register(
+            "power_field",()->EntityType.Builder.<PowerFieldEntity>of(PowerFieldEntity::new,MobCategory.MISC)
+            .sized(.1f,.1f).clientTrackingRange(10).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":power_field"));
+    public static final DeferredHolder<EntityType<?>,EntityType<PowerSummonEntity>> SUMMON=TYPES.register(
+            "power_summon",()->EntityType.Builder.<PowerSummonEntity>of(PowerSummonEntity::new,MobCategory.MISC)
+            .sized(.9f,1.1f).clientTrackingRange(8).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":power_summon"));
+    public static final DeferredHolder<EntityType<?>,EntityType<PowerFormationEntity>> FORMATION=TYPES.register(
+            "formation_controller",()->EntityType.Builder.<PowerFormationEntity>of(PowerFormationEntity::new,MobCategory.MISC)
+            .sized(.1f,.1f).clientTrackingRange(10).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":formation_controller"));
     public static final DeferredHolder<EntityType<?>,EntityType<PowerEffectEntity>> EFFECT=TYPES.register(
             "power_effect",()->EntityType.Builder.<PowerEffectEntity>of(PowerEffectEntity::new,MobCategory.MISC)
             .sized(.1f,.1f).clientTrackingRange(8).updateInterval(1).noSave().noSummon().build(HuntersGates.ID+":power_effect"));

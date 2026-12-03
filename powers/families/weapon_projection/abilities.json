@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "family": "weapon_projection",
+  "abilities": [
+    {
+      "id": "weapon_projection_1",
+      "family": "weapon_projection",
+      "name": "Hunter Traced Blade",
+      "summary": "Traced Blade \u2014 Weapon Projection",
+      "detail": "Uses native hunter mana and cooldowns. formation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "formation",
+          "count": 1,
+          "damage": 11,
+          "speed": 1.6,
+          "lifetime": 70,
+          "charge_ticks": 8,
+          "interval_ticks": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "weapon_projection_2",
+      "family": "weapon_projection",
+      "name": "Hunter Traced Guard",
+      "summary": "Traced Guard \u2014 Weapon Projection",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 160,
+          "reflection": 0.35
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "weapon_projection_authority",
+      "family": "weapon_projection",
+      "name": "Hunter Weapon Projection Authority",
+      "summary": "God-class expression of Weapon Projection.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "formation",
+          "count": 1,
+          "damage": 22,
+          "speed": 1.6,
+          "lifetime": 70,
+          "charge_ticks": 8,
+          "interval_ticks": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

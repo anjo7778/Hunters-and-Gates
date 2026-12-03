@@ -165,6 +165,7 @@ public final class RenderedClientSmoke {
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Map<String,Integer> societyFrameEvidence=new LinkedHashMap<>();
+    private Map<String,Object> operationsClickDiagnostic=Map.of();
     private final Queue<Step> steps = new ArrayDeque<>();
     private final Set<String> focusedGallery=focusedGallerySelection();
     private final List<String> passed = new ArrayList<>();
@@ -994,11 +995,11 @@ public final class RenderedClientSmoke {
             serverAction("prepare positive native Hunter candidate projection",NativeSocietyMonsterClientProbe::preparePickerCandidates);
             waitFor("real eligible candidates reach the live client",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.dispatchAvailable()&&!operations.pending()&&operations.currentEligibleCandidateCount()>=2);
-            action("open exact native Hunter picker without a request",()->{
-                clickWidget("Select Hunter");
+            operationsClick("open exact native Hunter picker without a request",Set.of("Select Hunter"),
+                    operations->operations.dispatchAvailable()&&operations.currentEligibleCandidateCount()>=2,
+                    (operations,selectedBefore)->{
                 check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen,
                         "Hunter picker replaced the incident screen");
-                var operations=(com.huntersandgates.client.settings.IncidentOperationsScreen)mc.screen;
                 check(operations.showingHunterPicker()&&!operations.confirmingDispatch()&&!operations.pending(),
                         "Opening the Hunter picker must be a read-only local action");
                 check(operations.pickerCandidateCount()>=2&&operations.pickerCandidateCount()<=12&&operations.pickerHasSelection(),
@@ -1024,59 +1025,66 @@ public final class RenderedClientSmoke {
             screenCapture("society_command_hunter_picker");
             waitFor("exact selected Hunter remains available for review",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.showingHunterPicker()&&operations.pickerCanRequest()&&!operations.pending());
-            action("review the exact selected native Hunter without submission",()->{
-                var operations=(com.huntersandgates.client.settings.IncidentOperationsScreen)mc.screen;
-                int before=operations.pickerSelectedIndex();
-                var request=widgets(mc.screen.children()).stream().filter(widget->widget.active&&widget.visible
-                        &&java.util.Set.of("Request selected Hunter","Request Hunter").contains(widget.getMessage().getString()))
-                        .findFirst().orElseThrow(()->new IllegalStateException("Missing selected Hunter review control"));
-                clickWidget(request,"Review exact selected Hunter");
-                check(operations.confirmingDispatch()&&!operations.pending()&&operations.pickerSelectedIndex()==before,
+            operationsClick("review the exact selected native Hunter without submission",Set.of("Request selected Hunter","Request Hunter"),
+                    operations->operations.showingHunterPicker()&&operations.pickerCanRequest()&&!operations.confirmingDispatch(),
+                    (operations,selectedBefore)->{
+                check(operations.confirmingDispatch()&&!operations.pending()&&operations.pickerSelectedIndex()==selectedBefore,
                         "Exact Hunter review changed selection or submitted a command");
             });
             screenCapture("society_command_hunter_picker_review");
-            action("dismiss exact Hunter review without submission",()->clickWidget("Cancel request"));
+            operationsClick("dismiss exact Hunter review without submission","Cancel request",
+                    operations->operations.showingHunterPicker()&&operations.confirmingDispatch()&&!operations.confirmingRecall());
             waitFor("picker can return to the same incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.showingHunterPicker()&&!operations.pending()&&!operations.confirmingDispatch());
-            action("return from Hunter picker to live map",()->clickWidget("Map"));
+            operationsClick("return from Hunter picker to live map","Map",
+                    operations->operations.showingHunterPicker()&&!operations.confirmingDispatch());
             serverAction("Hunter picker leaves the native dispatch queue untouched",NativeSocietyMonsterClientProbe::pickerUnchanged);
             waitFor("native dispatch remains available after picker",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&!operations.showingHunterPicker()&&operations.dispatchAvailable()&&!operations.pending());
-            action("open emergency dispatch confirmation",()->clickWidget("Request reinforcement"));
+            operationsClick("open emergency dispatch confirmation","Request reinforcement",
+                    operations->!operations.showingHunterPicker()&&operations.dispatchAvailable()&&!operations.confirmingDispatch());
             action("verify the request is only a local confirmation",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.confirmingDispatch()&&!operations.pending(),"Opening a dispatch confirmation must not submit a request"));
             screenCapture("society_command_dispatch_review");
-            action("dismiss the unsubmitted reinforcement request",()->clickWidget("Cancel request"));
+            operationsClick("dismiss the unsubmitted reinforcement request","Cancel request",
+                    operations->!operations.showingHunterPicker()&&operations.confirmingDispatch()&&!operations.confirmingRecall());
             serverAction("dismissed confirmation leaves the native queue untouched",NativeSocietyMonsterClientProbe::reviewDismissed);
             waitFor("dispatch is still available after dismissal",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.dispatchAvailable()&&!operations.pending());
-            action("review emergency dispatch again",()->clickWidget("Request reinforcement"));
-            action("submit owner-confirmed native reinforcement request",()->clickWidget("Confirm request"));
+            operationsClick("review emergency dispatch again","Request reinforcement",
+                    operations->!operations.showingHunterPicker()&&operations.dispatchAvailable()&&!operations.confirmingDispatch());
+            operationsClick("submit owner-confirmed native reinforcement request","Confirm request",
+                    operations->!operations.showingHunterPicker()&&operations.dispatchAvailable()
+                            &&operations.confirmingDispatch()&&!operations.confirmingRecall());
             waitFor("owner request receives actual native status",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.received()&&!operations.pending()
                     &&java.util.Set.of("QUEUED","DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
             serverAwait("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
             waitFor("live client can refresh native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&!operations.pending());
-            action("refresh current native responder positions",()->clickWidget("Refresh"));
+            operationsClick("refresh current native responder positions","Refresh",operations->!operations.confirmingDispatch());
             waitFor("live client receives native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.received()&&!operations.pending()
                     &&java.util.Set.of("DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
             waitFor("native responder positions visible on the live terrain map",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.received()&&operations.responderCount()>0&&operations.onMapResponderCount()>0);
             screenCapture("society_command_dispatch_receipt");
-            action("read the current native response telemetry",()->clickWidget("Details"));
+            operationsClick("read the current native response telemetry","Details",
+                    operations->operations.received()&&!operations.showingDetails()&&!operations.confirmingDispatch());
             action("verify live report details",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.showingDetails()&&operations.received(),"Live operations detail lost the server observation"));
             screenCapture("society_command_live_details");
-            action("return to live map for withdrawal",()->clickWidget("Map"));
+            operationsClick("return to live map for withdrawal","Map",
+                    operations->operations.showingDetails()&&!operations.confirmingDispatch());
             waitFor("owner can recall current physical native response",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.recallAvailable()&&!operations.pending());
-            action("review actual native team recall",()->clickWidget("Recall team"));
+            operationsClick("review actual native team recall","Recall team",
+                    operations->operations.recallAvailable()&&!operations.confirmingDispatch());
             action("recall review remains local until confirmed",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.confirmingRecall()&&!operations.pending(),"Recall review must not submit a mutation"));
             screenCapture("society_command_recall_review");
-            action("submit owner-confirmed native withdrawal request",()->clickWidget("Confirm recall"));
+            operationsClick("submit owner-confirmed native withdrawal request","Confirm recall",
+                    operations->operations.recallAvailable()&&operations.confirmingRecall());
             waitFor("client receives authenticated withdrawal command status",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.received()&&!operations.pending()
                     &&java.util.Set.of("QUEUED","WITHDRAWN","NO_WITHDRAWAL").contains(operations.dispatchStatus()));
@@ -3317,6 +3325,53 @@ public final class RenderedClientSmoke {
         serverAction("restore original hand items after phone proof",PhoneClientProbe::cleanup);
     }
 
+    private void operationsClick(String name,String message,
+            java.util.function.Predicate<com.huntersandgates.client.settings.IncidentOperationsScreen> ready){
+        operationsClick(name,Set.of(message),ready,(screen,selectedBefore)->{});
+    }
+
+    private void operationsClick(String name,Set<String> messages,
+            java.util.function.Predicate<com.huntersandgates.client.settings.IncidentOperationsScreen> ready,
+            java.util.function.BiConsumer<com.huntersandgates.client.settings.IncidentOperationsScreen,Integer> afterClick){
+        waitFor(name,()->{
+            operationsClickDiagnostic=operationsClickState(name,messages,false);
+            if(!(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations)
+                    ||!operations.displays(NativeSocietyMonsterClientProbe.rowId())||operations.pending()||!ready.test(operations))return false;
+            var widget=widgets(operations.children()).stream().filter(candidate->candidate.active&&candidate.visible
+                    &&messages.contains(candidate.getMessage().getString())).findFirst().orElse(null);
+            if(widget==null)return false;
+            int selectedBefore=operations.pickerSelectedIndex();
+            // A periodic read can rebuild controls between separate GUI steps.
+            // Observe and click in this same client callback; once clicked, this
+            // step completes without retrying any submitted native mutation.
+            clickWidget(widget,widget.getMessage().getString());
+            operationsClickDiagnostic=operationsClickState(name,messages,true);
+            afterClick.accept(operations,selectedBefore);
+            return true;
+        });
+    }
+
+    private Map<String,Object> operationsClickState(String name,Set<String> messages,boolean clicked){
+        Map<String,Object> state=new LinkedHashMap<>();
+        state.put("step",name);state.put("expected_widgets",messages.stream().sorted().toList());
+        state.put("clicked",clicked);state.put("render_frame",renderedFrames);
+        state.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
+        if(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations){
+            state.put("same_incident",operations.displays(NativeSocietyMonsterClientProbe.rowId()));
+            state.put("pending",operations.pending());state.put("received",operations.received());
+            state.put("dispatch_status",operations.dispatchStatus());state.put("dispatch_available",operations.dispatchAvailable());
+            state.put("recall_available",operations.recallAvailable());state.put("confirming_dispatch",operations.confirmingDispatch());
+            state.put("confirming_recall",operations.confirmingRecall());state.put("hunter_picker",operations.showingHunterPicker());
+            state.put("selected_index",operations.pickerSelectedIndex());state.put("sampled_tick",operations.sampledTick());
+            state.put("widgets",widgets(operations.children()).stream().limit(24).map(widget->{
+                String label=widget.getMessage().getString();
+                return Map.<String,Object>of("label",label.substring(0,Math.min(100,label.length())),
+                        "active",widget.active,"visible",widget.visible);
+            }).toList());
+        }
+        return Map.copyOf(state);
+    }
+
     private void clickWidget(String message) {
         var widget = widgets(mc.screen.children()).stream()
                 .filter(candidate -> candidate.active && candidate.visible && candidate.getMessage().getString().equals(message))
@@ -5287,6 +5342,7 @@ public final class RenderedClientSmoke {
             evidence.put("monster_society",MonsterClientProbe.evidence());
             evidence.put("phone",PhoneClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
+            evidence.put("incident_operations_click_diagnostic",operationsClickDiagnostic);
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("player_academy",NativePlayerAcademyClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("academy_position_diagnostic",academyPositionDiagnostic);

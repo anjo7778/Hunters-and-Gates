@@ -8,6 +8,7 @@
     "HunterSocietySavedDataMixin",
     "SocietyServicesSavedDataMixin",
     "WorkshopDataStorageAccessor",
+    "WorkshopChunkMapInvoker",
     "AtomicSocietyFileSaveMixin",
     "LifeCareerMixin",
     "LifeOutcomeMixin",

@@ -29,7 +29,14 @@ def society_methods(root: Path) -> dict[str, list[str]]:
     """Read the current annotated tests, so adding a regression also strengthens the release gate."""
     expected = {}
     seen = set()
-    for domain, name in SOCIETY_TESTS.items():
+    suites = dict(SOCIETY_TESTS)
+    city_source = root / "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java"
+    workshop_source = root / "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopCityFurnishing.java"
+    if city_source.is_file() and workshop_source.is_file():
+        # A combined tree must contain and pass the real city workshop fixture;
+        # absent fixture or missing native XML is a release-gate failure.
+        suites["workshop_city"] = "NativeSocietyWorkshopCityGameTests"
+    for domain, name in suites.items():
         path = root / "addon/src/gameTest/java/com/huntersandgates/test" / (name + ".java")
         source = path.read_text(encoding="utf-8")
         source = _JAVA_COMMENTS.sub(lambda match: "" if match.group().startswith(("//", "/*")) else match.group(), source)

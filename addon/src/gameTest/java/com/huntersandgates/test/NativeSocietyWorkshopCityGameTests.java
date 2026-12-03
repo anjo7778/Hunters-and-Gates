@@ -1,0 +1,166 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
+import com.huntersandgates.country.CountryConfig;
+import com.huntersandgates.country.CountrySavedData;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.country.CountryState;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.commerce.CommerceState;
+import com.huntersandgates.society.life.LifeService;
+import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.fml.ModList;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.init.SololevelingModEntities;
+
+/**
+ * Required when the actual city source is combined with Phase 6. Controlled
+ * infrastructure fixture: actual frozen city plan, public deed, native worker
+ * and loaded chunk proof. Not a claim of natural fresh-world generation.
+ */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyWorkshopCityGameTests {
+    @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch="equipment_workshop_city",timeoutTicks=200)
+    public static void assignedPublicCityWorkshopFurnishesRealNativePairOnlyOnce(GameTestHelper helper)throws Exception{
+        if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        var level=helper.getLevel();var server=level.getServer();
+        var data=SocietyServices.nativeData(server);
+        var carrier=(SocietyServicesCarrier)(Object)data;
+        var previous=carrier.hg$getServices();Tag quarantine=carrier.hg$getQuarantinedServices();
+        var infraField=InfrastructureServer.class.getDeclaredField("ACTIVE");infraField.setAccessible(true);
+        var infra=(Map<ServerLevel,InfrastructureSavedData>)infraField.get(null);
+        var oldInfrastructure=infra.get(level);
+        var countryField=CountryServer.class.getDeclaredField("ACTIVE");countryField.setAccessible(true);
+        var countryCache=(Map<MinecraftServer,CountrySavedData>)countryField.get(null);
+        var previousCountry=CountryServer.data(server);
+        var originalBlocks=new LinkedHashMap<BlockPos,BlockState>();
+        var originalProof=new LinkedHashMap<LevelChunk,Optional<String>>();
+        SocietyHunterProfile smith=null;HunterEntity actor=null;
+        try{
+            carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
+            var services=SocietyServices.state(server);var commerce=services.commerce();
+            services.life().settings(false,true);
+            long cycle=Math.max(0,data.getSimulationCycle());
+            var countries=new CountryState(606,new CountryConfig(2,8192,1));
+            countryCache.put(server,new CountrySavedData(countries));
+            smith=new SocietyHunterProfile(UUID.randomUUID(),null,"Workshop city specialist","E","Fighter");
+            smith.level=1;smith.potential=50;smith.awakeningPower=100;smith.powerCeiling=500;
+            smith.marketGold=1000;smith.professionalReputation=100;
+            smith.markIndependent();HunterProgressionRules.recalculatePower(smith);data.putHunterProfile(smith);
+            services.life().enroll(smith.hunterId,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,cycle,0,0);
+            services.life().observe(smith.hunterId,cycle,0,0,true,false,0,LifeState.Routine.AVAILABLE);
+            helper.assertTrue(LifeService.changeCareer(server,smith.hunterId,LifeState.Career.BLACKSMITH),"Actual native workshop specialist");
+            var capital=countries.country(0).cities().getFirst();
+            countries.enroll(smith.hunterId,false,"Test",capital.x(),capital.z(),true,null,cycle);
+
+            // The ordinary GameTest origin can be beyond the city's bounded
+            // coordinates. Use the established disposable city-fixture range.
+            int x=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1000)*512;
+            int z=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1000)*512;
+            int y=80;
+            var footprint=new InfrastructurePlan.Footprint(x,z,x+31,z+31);
+            var facility=new InfrastructurePlan.Facility("f/0/0/workshop/0",new SiteKey(0,0),FacilityKind.WORKSHOP,
+                footprint,y,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.WORKSHOP,footprint,y));
+            var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);
+            constructor.setAccessible(true);
+            var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(facility),List.of(),List.of());
+            var completion=InfrastructureSavedData.create(plan);
+            services.cityLife().bind(plan.fingerprint());
+            helper.assertTrue(services.cityLife().registerFacility(facility.id(),"WORKSHOP",0,0,facility.address()),
+                "Existing city deed owner registers the actual public workshop");
+            infra.put(level,completion);
+            for(int cx=x>>4;cx<=(x+31)>>4;cx++)for(int cz=z>>4;cz<=(z+31)>>4;cz++){
+                var chunk=level.getChunk(cx,cz);
+                originalProof.put(chunk,chunk.hasData(InfrastructureServer.CHUNK_PROOF)
+                    ?Optional.of(chunk.getData(InfrastructureServer.CHUNK_PROOF)):Optional.empty());
+                chunk.removeData(InfrastructureServer.CHUNK_PROOF);
+            }
+            var station=new BlockPos(x+20,y+1,z+26);var pylon=station.east();var approach=station.north(2);
+            for(int bx=x+17;bx<=x+24;bx++)for(int bz=z+22;bz<=z+29;bz++)for(int by=y;by<=y+4;by++){
+                var pos=new BlockPos(bx,by,bz);
+                helper.assertTrue(level.getBlockEntity(pos)==null,"Controlled bay does not replace pre-existing block entities");
+                var expected=ModernFacilityTemplates.block(facility,bx,by,bz);
+                helper.assertTrue(expected!=null&&!expected.hasBlockEntity(),"Original bay is a clear template area: "+pos);
+                originalBlocks.put(pos,level.getBlockState(pos));level.setBlock(pos,expected,3);
+            }
+            actor=(HunterEntity)SololevelingModEntities.HUNTER.get().create(level);
+            helper.assertTrue(actor!=null,"Real native Hunter");
+            actor.setPos(approach.getX()+.5,approach.getY(),approach.getZ()+.5);
+            actor.setNoGravity(true);actor.setNoAi(false);HunterPresenceManager.syncIdentity(smith,actor,level.getGameTime());
+            helper.assertTrue(level.addFreshEntity(actor),"Native specialist presence is physically loaded");
+            smith.presenceEntityId=actor.getUUID();
+            var admission=Class.forName("com.huntersandgates.society.commerce.NpcWorkshopAdmission");
+            var assigned=admission.getDeclaredMethod("assignedBay",HunterEntity.class);assigned.setAccessible(true);
+            helper.assertTrue(((Optional<?>)assigned.invoke(null,actor)).isEmpty(),
+                "A registered deed without complete infrastructure never admits workshop installation");
+            for(var chunk:originalProof.keySet())completion.markComplete(chunk.getPos().x,chunk.getPos().z);
+            var bay=((Optional<?>)assigned.invoke(null,actor)).orElseThrow();
+            var furnishing=Class.forName("com.huntersandgates.society.commerce.WorkshopCityFurnishing");
+            var ready=furnishing.getDeclaredMethod("readyOrInstall",ServerLevel.class,CommerceState.class,bay.getClass());
+            ready.setAccessible(true);
+            helper.assertTrue(!(Boolean)ready.invoke(null,level,commerce,bay)&&level.getBlockState(station).isAir(),
+                "Completion metadata alone cannot place a machine without the actual loaded chunk proof");
+            for(var chunk:originalProof.keySet())chunk.setData(InfrastructureServer.CHUNK_PROOF,plan.fingerprint());
+            level.setBlock(station,Blocks.COBBLESTONE.defaultBlockState(),3);
+            helper.assertTrue(!(Boolean)ready.invoke(null,level,commerce,bay)&&level.getBlockState(station).is(Blocks.COBBLESTONE)
+                &&level.getBlockState(pylon).isAir(),"Altered city bay cannot be overwritten");
+            level.setBlock(station,ModernFacilityTemplates.block(facility,station.getX(),station.getY(),station.getZ()),3);
+            data.setDirty();level.getDataStorage().save();
+            helper.assertTrue(!data.isDirty(),"Initial original native Society file is available");
+            helper.assertTrue((Boolean)ready.invoke(null,level,commerce,bay),
+                "Real verified public workshop bay installs the actual native Mana Anvil and Pylon");
+            var anvil=level.getBlockEntity(station);var power=level.getBlockEntity(pylon);
+            helper.assertTrue(anvil!=null&&power!=null&&NativeForgePowerGameTests.integer(power,"storedMana")==0,
+                "Native infrastructure installs no free mana");
+            var inv=NativeForgePowerGameTests.stationInventory(anvil);
+            for(int slot=0;slot<inv.getSlots();slot++)helper.assertTrue(inv.getStackInSlot(slot).isEmpty(),"No free original manufacturing stock");
+            helper.assertTrue((Boolean)ready.invoke(null,level,commerce,bay)&&level.getBlockEntity(station)==anvil
+                &&level.getBlockEntity(pylon)==power,"Repeated installation does not replace original machines");
+            var recovered=CommerceState.fromTag(commerce.toTag());
+            helper.assertTrue(recovered.toTag().equals(commerce.toTag()),"Exact one-time furnishing receipt survives serialization");
+            level.setBlock(station,Blocks.AIR.defaultBlockState(),3);
+            helper.assertTrue(!(Boolean)ready.invoke(null,level,commerce,bay)&&level.getBlockState(station).isAir(),
+                "Removed public equipment cannot be minted again from a completed receipt");
+        }finally{
+            if(actor!=null)actor.discard();
+            if(smith!=null)data.allHunterProfiles().remove(smith);
+            for(var entry:originalBlocks.entrySet())level.setBlock(entry.getKey(),entry.getValue(),3);
+            for(var entry:originalProof.entrySet()){
+                if(entry.getValue().isPresent())entry.getKey().setData(InfrastructureServer.CHUNK_PROOF,entry.getValue().get());
+                else entry.getKey().removeData(InfrastructureServer.CHUNK_PROOF);
+                entry.getKey().setUnsaved(true);
+            }
+            if(oldInfrastructure==null)infra.remove(level);else infra.put(level,oldInfrastructure);
+            countryCache.put(server,previousCountry);
+            carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);
+            data.setDirty();level.getDataStorage().save();
+        }
+        helper.succeed();
+    }
+    private NativeSocietyWorkshopCityGameTests(){}
+}

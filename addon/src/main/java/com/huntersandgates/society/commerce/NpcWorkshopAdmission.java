@@ -40,7 +40,7 @@ public final class NpcWorkshopAdmission {
                            IndustrialKnowledge.Key production,long observedAt){
         public Prepared{materials=List.copyOf(materials);}
     }
-    private static boolean available(Lot lot,Owner owner,int country){
+    static boolean available(Lot lot,Owner owner,int country){
         return lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&lot.stockCountry==country
             &&!lot.uniqueAegis&&!lot.equipped&&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null
             &&lot.accessorySlot.isEmpty()&&lot.bidder==null&&lot.freight==null&&lot.refining==null&&lot.refiningFor==null;
@@ -54,6 +54,32 @@ public final class NpcWorkshopAdmission {
             &&actor.isAlive()&&!actor.isRemoved()&&!actor.isNoAi()&&actor.getTarget()==null&&!actor.isPassenger()
             &&actor.getUUID().equals(profile.presenceEntityId)&&!TournamentService.protectedEntity(actor)
             &&!TournamentSuppression.limited(actor)&&!PowerOperations.suppressed(actor)&&!PowerOperations.phasing(actor);
+    }
+    /** A single designated ground-floor machinery bay in the existing city plan. */
+    record Bay(Workplace workplace,BlockPos station,BlockPos pylon,BlockPos approach){}
+    static Optional<Bay> assignedBay(HunterEntity actor){
+        if(actor==null||!(actor.level() instanceof ServerLevel level)||level!=level.getServer().overworld()
+                ||!level.getServer().isSameThread())return Optional.empty();
+        var server=level.getServer();var services=SocietyServices.state(server);
+        if(services==null)return Optional.empty();
+        var data=SocietyServices.nativeData(server);var profile=HunterPresenceManager.profileFor(data,actor);
+        if(!eligible(actor,profile,server)||data.getHunterProfile(profile.hunterId)!=profile)return Optional.empty();
+        var countries=CountryServer.data(server);
+        if(!countries.healthy())return Optional.empty();
+        var citizen=countries.state().citizen(profile.hunterId);
+        var person=services.life().person(profile.hunterId);
+        if(citizen==null||person==null||!Set.of("BLACKSMITH","ENGINEER").contains(person.career().name()))return Optional.empty();
+        int country=citizen.residence();
+        if(country<0||country>=countries.state().config().countryCount())return Optional.empty();
+        return CityAccess.bay(level,profile.hunterId,country,person.career().name(),actor.blockPosition());
+    }
+    static Optional<UUID> eligibleWorker(HunterEntity actor){
+        if(actor==null||!(actor.level() instanceof ServerLevel level)||level!=level.getServer().overworld()
+                ||!level.getServer().isSameThread())return Optional.empty();
+        var data=SocietyServices.nativeData(level.getServer());
+        var profile=HunterPresenceManager.profileFor(data,actor);
+        return eligible(actor,profile,level.getServer())&&data.getHunterProfile(profile.hunterId)==profile
+            ?Optional.of(profile.hunterId):Optional.empty();
     }
     /**
      * The caller chooses a reviewed stage and a nearby actual controller. No
@@ -238,7 +264,7 @@ public final class NpcWorkshopAdmission {
      * Exact optional city API from the Phase 4/7 integration. Missing or
      * incompatible city state fails closed; do not create a second deed owner.
      */
-    private static final class CityAccess{
+    static final class CityAccess{
         private record Api(Method plan,Method ready,Method assigned,Method at,Method fingerprint,
                            Method facilityId,Method kind,Method country,Method passage,
                            Method city,Method cityFingerprint,Method property,Method propertyKind,
@@ -270,6 +296,53 @@ public final class NpcWorkshopAdmission {
         private static boolean sameFacility(Object plan,Object expected,BlockPos pos)throws ReflectiveOperationException{
             var found=at(plan,pos);
             return found!=null&&API.facilityId.invoke(expected).equals(API.facilityId.invoke(found));
+        }
+        static Optional<Bay> bay(ServerLevel level,UUID hunter,int country,String profession,BlockPos actor){
+            if(API==null)return Optional.empty();
+            try{
+                var plan=((Optional<?>)API.plan.invoke(null,level)).orElse(null);
+                if(plan==null)return Optional.empty();
+                var facility=((Optional<?>)API.assigned.invoke(null,plan,hunter,country,profession)).orElse(null);
+                if(facility==null||!sameFacility(plan,facility,actor))return Optional.empty();
+                var type=facility.getClass();var box=type.getMethod("footprint").invoke(facility);
+                int width=((Number)box.getClass().getMethod("width").invoke(box)).intValue();
+                int depth=((Number)box.getClass().getMethod("depth").invoke(box)).intValue();
+                if(width!=32||depth!=32)return Optional.empty();
+                int x=((Number)box.getClass().getMethod("minX").invoke(box)).intValue();
+                int z=((Number)box.getClass().getMethod("minZ").invoke(box)).intValue();
+                int y=((Number)type.getMethod("groundY").invoke(facility)).intValue();
+                // Original modern_furnished_v4 WORKSHOP: near the existing
+                // rear workstation row, away from the central entry aisle.
+                var station=new BlockPos(x+20,y+1,z+26);var pylon=station.east();
+                var approach=station.north(2);
+                var workplace=resolve(level,hunter,country,profession,actor,station,pylon).orElse(null);
+                if(workplace==null||!sameFacility(plan,facility,pylon.above())||!sameFacility(plan,facility,approach))return Optional.empty();
+                return Optional.of(new Bay(workplace,station,pylon,approach));
+            }catch(ReflectiveOperationException|LinkageError|RuntimeException incompatible){return Optional.empty();}
+        }
+        /** The actual chunk's existing city generation proof, not just plan coordinates. */
+        static boolean proof(ServerLevel level,Bay bay,BlockPos pos,boolean pristine){
+            if(API==null||level.isOutsideBuildHeight(pos))return false;
+            var chunk=level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+            if(chunk==null)return false;
+            try{
+                var plan=((Optional<?>)API.plan.invoke(null,level)).orElse(null);
+                if(plan==null||!bay.workplace().infrastructure().equals(API.fingerprint.invoke(plan)))return false;
+                var facility=at(plan,pos);
+                if(facility==null||!bay.workplace().facility().equals(API.facilityId.invoke(facility))
+                        ||Boolean.TRUE.equals(API.passage.invoke(facility,pos)))return false;
+                var infra=Class.forName("com.huntersandgates.city.infrastructure.InfrastructureServer");
+                var raw=infra.getField("CHUNK_PROOF").get(null);
+                if(!(raw instanceof java.util.function.Supplier<?> supplier))return false;
+                var attachment=supplier.get();
+                if(!(attachment instanceof net.neoforged.neoforge.attachment.AttachmentType<?> proof))return false;
+                if(!chunk.hasData(proof)||!bay.workplace().infrastructure().equals(chunk.getData(proof)))return false;
+                if(!pristine)return true;
+                var template=Class.forName("com.huntersandgates.city.infrastructure.ModernFacilityTemplates");
+                var expected=template.getMethod("block",facility.getClass(),int.class,int.class,int.class)
+                    .invoke(null,facility,pos.getX(),pos.getY(),pos.getZ());
+                return expected!=null&&expected.equals(level.getBlockState(pos))&&level.getBlockEntity(pos)==null;
+            }catch(ReflectiveOperationException|LinkageError|RuntimeException incompatible){return false;}
         }
         static Optional<Workplace> resolve(ServerLevel level,UUID hunter,int country,String profession,
                                            BlockPos actor,BlockPos station,BlockPos pylon){

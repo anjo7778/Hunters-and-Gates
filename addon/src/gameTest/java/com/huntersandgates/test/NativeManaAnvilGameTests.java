@@ -184,11 +184,16 @@ public final class NativeManaAnvilGameTests {
             if(stage.recipe().startsWith("huntersgates:forgeworks/")){
                 var patternStack=stage.pattern()==null?ItemStack.EMPTY:stack(helper,stage.pattern());
                 var stock=components.values().stream().map(ItemStack::copy).toList();
-                workPlan=com.huntersandgates.equipment.NativeStationWorkPlan.plan(helper.getLevel(),
-                    ResourceLocation.parse(stage.recipe()),stock,patternStack).orElseThrow();
+                var planned=com.huntersandgates.equipment.NativeStationWorkPlan.plan(helper.getLevel(),
+                    ResourceLocation.parse(stage.recipe()),stock,patternStack);
+                helper.assertTrue(planned.isPresent(),"Reviewed native planner admits exact physical recipe "+stage.recipe());
+                workPlan=planned.get();
                 int manaBefore=integer(pylon,"storedMana");
-                var observation=com.huntersandgates.equipment.NativeAnvilWorksite.inspect(helper.getLevel(),
-                    station.getBlockPos(),workPlan).orElseThrow();
+                var reasons=new ArrayList<String>();
+                var inspected=com.huntersandgates.equipment.NativeAnvilWorksite.inspect(helper.getLevel(),
+                    station.getBlockPos(),workPlan,reasons::add);
+                helper.assertTrue(inspected.isPresent(),"Native worksite admission for "+stage.recipe()+": "+reasons);
+                var observation=inspected.get();
                 helper.assertTrue(observation.station().equals(station.getBlockPos())
                     &&observation.pylon().equals(pylon.getBlockPos())&&observation.mode().equals(target)
                     &&observation.outputSlot()==output&&observation.patternSlot()==patternSlot

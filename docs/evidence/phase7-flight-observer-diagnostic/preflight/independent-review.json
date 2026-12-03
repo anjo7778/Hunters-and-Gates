@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "reviewer": "forge_navigation",
+  "candidate": "ddba5665ee251c1647ca15fb751f7c87594333cd",
+  "tree": "4c8248b33fedaa1ec199fab9203602574f8458ee",
+  "parent": "325831dc42f04978855347aed131f55f88fccbf6",
+  "workflow_sha256": "2cc9b5327e3183328bfb6c2bff428f74e188004f7d9b9aba675a1a66ca76ef86",
+  "patch_sha256": "64ea6246d2743cab4480d4d07f5d4d48a81a0d73b36361f61e0368f89c1b7c21",
+  "target_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java": "b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e"
+  },
+  "original_files_independently_verified": 3177,
+  "candidate_files_independently_verified": 3179,
+  "only_new_paths": [
+    ".github/diagnostics/phase7-flight-observation.patch",
+    ".github/workflows/flight-observation-diagnostic.yml"
+  ],
+  "patch_numstat": "241\t0\taddon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java\n56\t0\taddon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\n",
+  "patch_check_passed": true,
+  "patched_bytes_independently_reconstructed": true,
+  "yaml_parsed": true,
+  "bash_blocks_checked": 7,
+  "python_blocks_parsed": 2,
+  "actual_authentication_dry_run_receipt_verified": true,
+  "all_dry_run_artifact_hashes_verified": true,
+  "original_full_normal_command": "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke",
+  "native_game_invocations_in_workflow": 1,
+  "reviewer_game_invocations": 0,
+  "source_mutations_by_reviewer": 0,
+  "ref_mutations_by_reviewer": 0,
+  "review": "No material issue. Corrected observer purity independently audited from pinned bytecode and original source; all original fixture/control/deadline code preserved. Diagnostic is not canonical acceptance."
+}

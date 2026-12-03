@@ -1,0 +1,65 @@
+{
+  "purpose": "Read-only artifact-name and dependent-job review before one exact-source build job rerun",
+  "observed_at_utc": "2026-12-03 11:03:34 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47077728354,
+  "original_build_job_id": 144153243958,
+  "production_head": "325831dc42f04978855347aed131f55f88fccbf6",
+  "ci_merge": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "action": {
+    "repository": "actions/upload-artifact",
+    "commit": "b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+    "version": "6.0.0",
+    "locked_actions_artifact_version": "5.0.1",
+    "package_blob_sha": "9cbe19eb836bdf5c7cac353b44302566ef1dd229",
+    "package_lock_blob_sha": "c92fb75ebe3dc826da33f26166a7718cf4f214d6",
+    "upload_source_blob_sha": "6c06d5355f583a8d22c281cb9bf2da0661dd5ceb",
+    "bundled_upload_blob_sha": "49b0d3595c3d34064f14da64b5006353059d0dcb",
+    "source_deletion_behavior": "deleteArtifactIfExists is called only if inputs.overwrite is true; the original workflow does not enable overwrite.",
+    "create_request_scope": "Runtime-token workflowRunBackendId, workflowJobRunBackendId, name and version=4; backend uniqueness implementation is not public.",
+    "duplicate_lookup_behavior": "Pinned bundled getArtifactPublic and getArtifactInternal select highest ID among multiple same-name results."
+  },
+  "official_artifact_package": {
+    "repository": "actions/toolkit",
+    "version_commit": "7b29e6727802b2253edf31642f883c182774d2c5",
+    "package_version": "5.0.1",
+    "package_blob_sha": "828fbde0d1d40866b22f5fa911698d06a957d5f4",
+    "client_source_blob_sha": "255652702e255ef1a551b9389ab8c7972f0accd4",
+    "documented_behavior": "getArtifact interface documentation explicitly recognizes reruns as permitting multiple artifacts with the same name within the same public workflow run."
+  },
+  "original_artifact_api_observation": {
+    "id": 15705161487,
+    "name": "huntersgates-test-results-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "size_in_bytes": 231722,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705161487",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705161487/zip",
+    "expired": false,
+    "created_at": "2026-12-03T09:41:34Z",
+    "expires_at": "2026-12-10T09:41:33Z",
+    "updated_at": "2026-12-03T09:41:34Z",
+    "digest": "sha256:cadf0d9c175eebbee717870cc2598a3bc842532f7910aef20068a4e5428d0490",
+    "workflow_run": {
+      "id": 47077728354,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "checkpoint/phase7-completion-20261203",
+      "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+    }
+  },
+  "conclusion": {
+    "same_name_rerun": "Expected to create a distinct new artifact; not a known doomed 409 condition based solely on retained prior-attempt name.",
+    "no_required_action": "Do not delete the original artifact or alter overwrite/name settings.",
+    "precision_limit": "This review does not promise backend availability or perpetual visibility of an older attempt. Preserve externally retained immutable originals and identify new artifacts by exact IDs and hashes.",
+    "rerun_scope": "Official docs say same SHA/ref is used; selected job and dependent jobs rerun. The PR does not satisfy the original push/release-branch publication guard.",
+    "mutations_performed": false,
+    "reruns_launched": 0
+  },
+  "primary_sources": [
+    "https://github.com/actions/upload-artifact/blob/b7c566a772e6b6bfb58ed0dc250532a479d7789f/package-lock.json",
+    "https://github.com/actions/upload-artifact/blob/b7c566a772e6b6bfb58ed0dc250532a479d7789f/src/upload/upload-artifact.ts",
+    "https://github.com/actions/upload-artifact/blob/b7c566a772e6b6bfb58ed0dc250532a479d7789f/dist/upload/index.js",
+    "https://github.com/actions/toolkit/blob/7b29e6727802b2253edf31642f883c182774d2c5/packages/artifact/package.json",
+    "https://github.com/actions/toolkit/blob/7b29e6727802b2253edf31642f883c182774d2c5/packages/artifact/src/internal/client.ts",
+    "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+  ]
+}

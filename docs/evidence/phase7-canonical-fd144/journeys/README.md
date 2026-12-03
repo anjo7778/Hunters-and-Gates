@@ -25,3 +25,11 @@ Passenger-flight boarding, movement and arrival; private charter; private-aircra
 The original artifact is `15709170724`, 13821742 bytes, SHA-256 `64bbdafa370ccf799c6e77d36b3cc0a998f6b83bcabaa36ad0da74d89119fef4`. Its complete original archive was verified before extraction. Four selected original PNGs are retained here, and their direct visual-review scope is recorded in the receipt. Agent review is not a human playtest.
 
 `native-flight-source-audit.json` separately records the pinned source-derived route/depot sequencing and native scheduling behavior. It explicitly distinguishes static source facts from observations of the failed run. No source, selector, native timetable, input handling, acceptance assertion or time bound changed during this investigation.
+
+## Exact timing summaries
+
+[timing.json](timing.json) accounts for the 900 original step-arm records using their retained UTC log timestamps and separately records the fixture's monotonic watchdog values. The four completed rail boarding intervals total 1208.794726 seconds of log wall time. Flight boarding exhausted its 240-second step allowance with 45.334 seconds still remaining under the whole-fixture limit. Log spans include scheduling and delivery effects; they are not CPU measurements or estimates of the time required by unfinished stages.
+
+[native-wall-timing.json](native-wall-timing.json) compares all 600 retained server progress readings for those four rail waits with their separately measured monotonic wall spans, and reconciles the client and parallel diagnostic streams. Native advancement was close to measured wall duration across those completed windows. The 50-millisecond native increment per server tick is a clock-unit identity; wall progression is assessed from actual elapsed measurements. The repeated client readings are not independent measurements, and the missing flight native-clock interval is not inferred from the rail data. These summaries assign no timetable, CPU, collision, or visibility cause and preserve the failed canonical result and every original bound.
+
+The separate [flight observer preflight checkpoint](../../phase7-flight-observer-diagnostic/README.md) records the pending observation-only reproduction and the pending exact-source build recheck. It does not supply a flight result or a production repair.

@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "scope": "Docs-only pending checkpoint; preparation and original evidence, without new gameplay outcomes or repair/acceptance claims.",
+  "prepared_at_utc": "2026-12-03T11:08:07.252469+00:00",
+  "local_parent": "823c559a20aaf16ef431d0e88ea63555252f9020",
+  "remote_evidence_parent": "203d827d2d394e494f0a752b102e3a797c500f92",
+  "equal_parent_tree": "6427ea939351aca646935384fd771c6b985d3154",
+  "pending_observations": [
+    {
+      "run": 47090594198,
+      "job": 144198185034,
+      "observed_at_utc": "2026-12-03T11:05:58.952Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "active_step": "Exercise the original complete normal journey once with read-only flight observations",
+      "observation_source": "physical_forestry monitoring agent report of its actual read-only GitHub API observation",
+      "outcome": "pending"
+    },
+    {
+      "run": 47077728354,
+      "run_attempt": 2,
+      "job": 144203829352,
+      "requested_at_utc": "2026-12-03T11:03:42Z",
+      "observed_at_utc": "2026-12-03T11:06:03Z",
+      "status": "in_progress",
+      "conclusion": null,
+      "active_step": "Build addon and run unit tests",
+      "observation_source": "wood_supply monitoring agent report of its actual read-only GitHub API observation",
+      "outcome": "pending"
+    }
+  ],
+  "verification": {
+    "all_six_original_preflight_payload_hashes_match_original_receipt": true,
+    "decompressed_authenticated_manifest_matches_source_authentication_hash": true,
+    "both_timing_summaries_bind_to_retained_original_result_and_log_hashes": true,
+    "native_wall_derived_sample_hash_matches_retained_compressed_samples": true,
+    "interpretation_guide_copy_sha256": "51c6a71bcb288014bd6635c0bc85bfdc6c5e954f0e6a296ab501894a50bf63b8",
+    "rerun_review_copy_sha256": "966865ca90488cc27210ced9ce5a6ba1266d8ef37fde1aec140b9c326e1e958d",
+    "pinned_depot_repeat_reduction_static_classfile_check": "BootstrapMethods entry11 resolves to java.lang.Math.max(long,long); inspected class bytes without launching a JVM.",
+    "games_tests_or_new_workflow_runs_for_this_checkpoint": 0,
+    "artifact_deletions": 0,
+    "canonical_or_diagnostic_source_ref_changes": 0
+  },
+  "files": {
+    "docs/evidence/phase7-canonical-fd144/journeys/README.md": {
+      "bytes": 5996,
+      "sha256": "d9ad806aa014149a330bac956eb830d71388a32225bbc67697cf1ba6ff6159e1"
+    },
+    "docs/evidence/phase7-canonical-fd144/journeys/native-wall-timing.json": {
+      "bytes": 36715,
+      "sha256": "bbef4849ecae2f3a0cf7f24c20976be69b449e17fc8adfef483b4171f2514617"
+    },
+    "docs/evidence/phase7-canonical-fd144/journeys/timing.json": {
+      "bytes": 16335,
+      "sha256": "7b9006a5f1567720503cfeade86204eadb46514eff5cc6f9368aba9637b55ae3"
+    },
+    "docs/evidence/phase7-canonical-fd144/run-attempt-1-jobs.json": {
+      "bytes": 52612,
+      "sha256": "3afa34a2a1c4f7c1f9681d7ae82fffb8da034676856fc21a50147fd55ad08b84"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/README.md": {
+      "bytes": 3917,
+      "sha256": "967203754bd0e96e4da2ea69a8680bfc5b213ba80b4542b2c0b8f3e98e5e6631"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/authenticated-files.json.gz": {
+      "bytes": 228930,
+      "sha256": "f34aef42b69aa747e47ea9d4c4ee08df358c4b0185656ff2c4aca04f0142e9af"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/authentication-dry-run-verification.json": {
+      "bytes": 1257,
+      "sha256": "676cdbce6fb8e9144f0a5276c3cff54f0f609a00b89a92130035f1c0aa64748e"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/client-compilation.log": {
+      "bytes": 958,
+      "sha256": "cb34a9ce98944da9fb9c717e32bc5a338da748fab92ba1a54565f3f737fe272d"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/independent-review.json": {
+      "bytes": 2094,
+      "sha256": "ceb0fa9ede1224aff602ac0d60100f2fdd6feee8f5f543c121cd43565e27ada5"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/interpretation-guide.md": {
+      "bytes": 8401,
+      "sha256": "51c6a71bcb288014bd6635c0bc85bfdc6c5e954f0e6a296ab501894a50bf63b8"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/observer-source-receipt.json": {
+      "bytes": 2304,
+      "sha256": "62a6c41306f320982db1428aa6543af04caa10f258b6acfb5f3ab97329a4e504"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/receipt.json": {
+      "bytes": 1841,
+      "sha256": "7b779ee3c0749f459f9fce8af1c1e946ad5937799a959982fcfad73ba8e09583"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/rerun-artifact-review.json": {
+      "bytes": 4175,
+      "sha256": "966865ca90488cc27210ced9ce5a6ba1266d8ef37fde1aec140b9c326e1e958d"
+    },
+    "docs/evidence/phase7-flight-observer-diagnostic/preflight/source-authentication.json": {
+      "bytes": 1946,
+      "sha256": "b42db869379242ab582bf66406c60fb9e778f49dfc872c0aa853307cb1d3dfd8"
+    }
+  },
+  "limits": [
+    "Pending status is fixed at the stated observation times, not an assertion of later completion.",
+    "Original failures and original bounds remain unchanged.",
+    "Preparation compilation/authentication is distinct from gameplay acceptance.",
+    "This receipt does not assign the cause of original passenger-flight unavailability or the red-return first-attempt failure."
+  ]
+}

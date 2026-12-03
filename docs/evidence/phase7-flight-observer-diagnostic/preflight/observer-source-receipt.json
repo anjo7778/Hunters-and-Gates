@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "Diagnostic-only two-file client fixture patch; not canonical acceptance or a production fix",
+  "base_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "base_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "commit": "57d49d729fe47e86c9c3251a81c4ea98e1ef5e47",
+  "tree": "b3581c7ede2184cb44ccd9d5d69930c29498dbd1",
+  "files": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java": {
+      "bytes": 20755,
+      "sha256": "b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "bytes": 63397,
+      "sha256": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b"
+    }
+  },
+  "patch": {
+    "path": "/tmp/phase7-flight-observation-final.patch",
+    "bytes": 28756,
+    "sha256": "64ea6246d2743cab4480d4d07f5d4d48a81a0d73b36361f61e0368f89c1b7c21"
+  },
+  "validation": {
+    "task": "compileClientTestJava",
+    "profiles": [
+      "fullPackRuntime=true",
+      "cityRuntime=true",
+      "transportRuntime=true"
+    ],
+    "offline": true,
+    "game_launched": false,
+    "result": "BUILD SUCCESSFUL in 10s",
+    "log": "/tmp/phase7-flight-observer-final-compile.log",
+    "log_sha256": "cb34a9ce98944da9fb9c717e32bc5a338da748fab92ba1a54565f3f737fe272d",
+    "git_diff_check": "passed",
+    "original_fixture_lines": "preserved verbatim in order; additions only",
+    "independent_review": "Parent root source review and forge pinned transitive-getter/field purity review passed for these exact file hashes"
+  },
+  "bounds": {
+    "minimum_request_interval_millis": 2000,
+    "pending_server_reads": 1,
+    "recent_history": 16,
+    "maximum_sample_characters": 65536,
+    "ordinary_flight_step_millis": 240000,
+    "whole_fixture_minutes": 45,
+    "process_minutes": 48,
+    "job_minutes": 60
+  },
+  "limitations": [
+    "No runtime result for this probe yet.",
+    "Exact native head position deliberately unavailable because the native getter can mutate its path cache and shared RNG; existing raw motion fields and path endpoints are recorded.",
+    "Observation errors and truncation are explicit; no observation controls admission, movement, selector, timetable or deadline."
+  ]
+}

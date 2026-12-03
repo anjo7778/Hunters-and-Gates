@@ -1,0 +1,958 @@
+{
+  "schema": 1,
+  "scope": "Read-only comparison of all retained boarding clock streams from the original FAILED fd144 full normal journey. No new tests, games, source edits, retries or clock/timetable/budget changes.",
+  "provenance": {
+    "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "source_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "run": 47077728354,
+    "job": 144153245098,
+    "result": {
+      "path": "/tmp/phase7-modern-journeys-fd144/result.json",
+      "bytes": 702425,
+      "sha256": "71aa6f1e15daf5b836970423dabb71f4f386eb902f8d47c6bcf84be7ecf062bf"
+    },
+    "job_log": {
+      "path": "/tmp/phase7-modern-journey-job-144153245098.log",
+      "bytes": 2802489,
+      "sha256": "f379c7f9b0c4a864f1a5db4e52d38f8673f418dbc81323c120cd00e39c101c64"
+    },
+    "derived_boarding_samples": {
+      "path": "/tmp/phase7-modern-journey-boarding-samples-fd144.json",
+      "bytes": 1528042,
+      "sha256": "305b506155aea7058106000db9ce3bb1eea018c7d0dc8654a308f6aca9d938e3"
+    }
+  },
+  "sample_accounting": {
+    "completed_progress_server_readings": 600,
+    "progress_intervals": 596,
+    "client_boarding_logs_with_native_clock": 594,
+    "independent_10_second_rail_logs": 122,
+    "duplicate_timetable_logs_checked": 594,
+    "frozen_entry_clocks_checked": 4,
+    "flight_samples_without_native_clock_excluded": 119,
+    "log_lines_with_leading_bom_stripped_for_timestamp_parsing_only": [
+      1,
+      4735
+    ]
+  },
+  "groups": [
+    {
+      "journey": "international_train",
+      "leg": 1,
+      "ticket": "c4008d4b-bda7-4b85-9c07-0bdb40a896bf",
+      "origin_platform": "-3086165268387305408",
+      "destination_platform": "1050382974756862439",
+      "native_route": "1752635760023450680",
+      "boarded_native_vehicle": "6540222014646084283",
+      "completed_server_progress": {
+        "sample_count": 179,
+        "interval_count": 178,
+        "first_server_tick": 11171,
+        "last_server_tick": 18386,
+        "first_native_millis": 1796291661363,
+        "last_native_millis": 1796292022113,
+        "server_tick_span": 7215,
+        "native_millisecond_span": 360750,
+        "wall_millisecond_span": 360713.0,
+        "overall_native_milliseconds_per_wall_millisecond": 1.0001025746230383,
+        "interval_wall_milliseconds": {
+          "count": 178,
+          "minimum": 1955.0,
+          "median": 2022.0,
+          "maximum": 2078.0
+        },
+        "interval_server_ticks": {
+          "count": 178,
+          "minimum": 39,
+          "median": 40.0,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 178,
+          "minimum": 1950,
+          "median": 2000.0,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 178,
+          "minimum": 0.9770395701025891,
+          "median": 0.9980282861735147,
+          "maximum": 1.0229540918163673
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 178,
+          "minimum": 0.9770395701025891,
+          "median": 0.9980282861735147,
+          "maximum": 1.0229540918163673
+        },
+        "unchanged_native_read_intervals": 0,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "wall_clock_source": "NativeTimetableObservation.Reading.observedAtNanos (System.nanoTime on the server); elapsed values are serialized at whole-millisecond precision relative to the first reading."
+      },
+      "client_boarding_log": {
+        "sample_count": 178,
+        "interval_count": 177,
+        "first_server_tick": 11171,
+        "last_server_tick": 18305,
+        "first_native_millis": 1796291661363,
+        "last_native_millis": 1796292018063,
+        "server_tick_span": 7134,
+        "native_millisecond_span": 356700,
+        "wall_millisecond_span": 358585.949,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9947405942556884,
+        "interval_wall_milliseconds": {
+          "count": 177,
+          "minimum": 1900.0287,
+          "median": 2000.899,
+          "maximum": 2104.0944
+        },
+        "interval_server_ticks": {
+          "count": 177,
+          "minimum": 0,
+          "median": 40,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 177,
+          "minimum": 0,
+          "median": 2000,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 177,
+          "minimum": 0.0,
+          "median": 1.0003880076343896,
+          "maximum": 1.0526156789105343
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 176,
+          "minimum": 0.9509140994600995,
+          "median": 1.0003998635387632,
+          "maximum": 1.0526156789105343
+        },
+        "unchanged_native_read_intervals": 1,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T09:58:55.7264438Z",
+        "last_utc": "2026-12-03T10:04:54.3123928Z",
+        "client_tick_minus_latest_completed_server_read_tick": {
+          "count": 178,
+          "minimum": 0,
+          "median": 40.0,
+          "maximum": 41
+        },
+        "all_clock_pairs_present_in_progress_receipt": true,
+        "repeated_read_samples": [
+          7
+        ]
+      },
+      "parallel_10_second_rail_log": {
+        "sample_count": 36,
+        "interval_count": 35,
+        "first_server_tick": 11171,
+        "last_server_tick": 18190,
+        "first_native_millis": 1796291661363,
+        "last_native_millis": 1796292012313,
+        "server_tick_span": 7019,
+        "native_millisecond_span": 350950,
+        "wall_millisecond_span": 350897.3773,
+        "overall_native_milliseconds_per_wall_millisecond": 1.0001499660681563,
+        "interval_wall_milliseconds": {
+          "count": 35,
+          "minimum": 9898.0232,
+          "median": 10001.8158,
+          "maximum": 10102.0123
+        },
+        "interval_server_ticks": {
+          "count": 35,
+          "minimum": 200,
+          "median": 200,
+          "maximum": 202
+        },
+        "interval_native_milliseconds": {
+          "count": 35,
+          "minimum": 10000,
+          "median": 10000,
+          "maximum": 10100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 35,
+          "minimum": 0.9901776260830055,
+          "median": 1.0000051400264198,
+          "maximum": 1.0150329511005403
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 35,
+          "minimum": 0.9901776260830055,
+          "median": 1.0000051400264198,
+          "maximum": 1.0150329511005403
+        },
+        "unchanged_native_read_intervals": 0,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T09:58:55.7149216Z",
+        "last_utc": "2026-12-03T10:04:46.6122989Z",
+        "client_tick_minus_server_read_tick": {
+          "count": 36,
+          "minimum": 0,
+          "median": 1.0,
+          "maximum": 2
+        }
+      },
+      "duplicate_timetable_log": {
+        "sample_count": 178,
+        "interval_count": 177,
+        "first_server_tick": 11171,
+        "last_server_tick": 18305,
+        "first_native_millis": 1796291661363,
+        "last_native_millis": 1796292018063,
+        "server_tick_span": 7134,
+        "native_millisecond_span": 356700,
+        "wall_millisecond_span": 358586.2716,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9947396993432474,
+        "interval_wall_milliseconds": {
+          "count": 177,
+          "minimum": 1900.1779,
+          "median": 2000.9868,
+          "maximum": 2105.8052
+        },
+        "interval_server_ticks": {
+          "count": 177,
+          "minimum": 0,
+          "median": 40,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 177,
+          "minimum": 0,
+          "median": 2000,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 177,
+          "minimum": 0.0,
+          "median": 1.0007070996366032,
+          "maximum": 1.0525330286180048
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 176,
+          "minimum": 0.9505898600199396,
+          "median": 1.0007236485618374,
+          "maximum": 1.0525330286180048
+        },
+        "unchanged_native_read_intervals": 1,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T09:58:55.7272732Z",
+        "last_utc": "2026-12-03T10:04:54.3135448Z",
+        "clock_pairs_duplicate_client_decision_stream": true
+      },
+      "original_step_log": {
+        "start_utc": "2026-12-03T09:58:55.5127853Z",
+        "next_step_utc": "2026-12-03T10:04:56.4115784Z",
+        "next_step": "verify authenticated native boarding for international_train leg 1",
+        "wall_milliseconds": 360898.7931,
+        "wall_minus_server_observation_span_milliseconds": 185.79310000000987
+      },
+      "clock_unit_identity_scope": "The measured native clock is 50ms per server tick in these recorded pairs. Wall progression is calculated separately from measured elapsed time; 50ms/tick alone is not 20TPS."
+    },
+    {
+      "journey": "return_train",
+      "leg": 1,
+      "ticket": "2f64297c-e815-4232-b4eb-e9d474853341",
+      "origin_platform": "1050382974756862439",
+      "destination_platform": "-3086165268387305408",
+      "native_route": "1752635760023450680",
+      "boarded_native_vehicle": "-4471665090570596830",
+      "completed_server_progress": {
+        "sample_count": 260,
+        "interval_count": 259,
+        "first_server_tick": 19943,
+        "last_server_tick": 30446,
+        "first_native_millis": 1796292099963,
+        "last_native_millis": 1796292625113,
+        "server_tick_span": 10503,
+        "native_millisecond_span": 525150,
+        "wall_millisecond_span": 525127.0,
+        "overall_native_milliseconds_per_wall_millisecond": 1.0000437989286401,
+        "interval_wall_milliseconds": {
+          "count": 259,
+          "minimum": 1772.0,
+          "median": 2024.0,
+          "maximum": 2335.0
+        },
+        "interval_server_ticks": {
+          "count": 259,
+          "minimum": 40,
+          "median": 40,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 259,
+          "minimum": 2000,
+          "median": 2000,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 259,
+          "minimum": 0.8565310492505354,
+          "median": 0.999000999000999,
+          "maximum": 1.18510158013544
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 259,
+          "minimum": 0.8565310492505354,
+          "median": 0.999000999000999,
+          "maximum": 1.18510158013544
+        },
+        "unchanged_native_read_intervals": 0,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "wall_clock_source": "NativeTimetableObservation.Reading.observedAtNanos (System.nanoTime on the server); elapsed values are serialized at whole-millisecond precision relative to the first reading."
+      },
+      "client_boarding_log": {
+        "sample_count": 258,
+        "interval_count": 257,
+        "first_server_tick": 19943,
+        "last_server_tick": 30324,
+        "first_native_millis": 1796292099963,
+        "last_native_millis": 1796292619013,
+        "server_tick_span": 10381,
+        "native_millisecond_span": 519050,
+        "wall_millisecond_span": 521094.4227,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9960766751457307,
+        "interval_wall_milliseconds": {
+          "count": 257,
+          "minimum": 1900.0484,
+          "median": 2001.0044,
+          "maximum": 2105.0474
+        },
+        "interval_server_ticks": {
+          "count": 257,
+          "minimum": 0,
+          "median": 40,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 257,
+          "minimum": 0,
+          "median": 2000,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 257,
+          "minimum": 0.0,
+          "median": 1.000128716565822,
+          "maximum": 1.05272276215203
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 256,
+          "minimum": 0.9506099660142678,
+          "median": 1.000176508432582,
+          "maximum": 1.05272276215203
+        },
+        "unchanged_native_read_intervals": 1,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:06:14.2176812Z",
+        "last_utc": "2026-12-03T10:14:55.3121039Z",
+        "client_tick_minus_latest_completed_server_read_tick": {
+          "count": 258,
+          "minimum": 1,
+          "median": 40.0,
+          "maximum": 42
+        },
+        "all_clock_pairs_present_in_progress_receipt": true,
+        "repeated_read_samples": [
+          3
+        ]
+      },
+      "parallel_10_second_rail_log": {
+        "sample_count": 53,
+        "interval_count": 52,
+        "first_server_tick": 19943,
+        "last_server_tick": 30373,
+        "first_native_millis": 1796292099963,
+        "last_native_millis": 1796292621463,
+        "server_tick_span": 10430,
+        "native_millisecond_span": 521500,
+        "wall_millisecond_span": 521498.992,
+        "overall_native_milliseconds_per_wall_millisecond": 1.0000019328896421,
+        "interval_wall_milliseconds": {
+          "count": 52,
+          "minimum": 9900.7156,
+          "median": 10000.60195,
+          "maximum": 10104.3794
+        },
+        "interval_server_ticks": {
+          "count": 52,
+          "minimum": 200,
+          "median": 200.0,
+          "maximum": 202
+        },
+        "interval_native_milliseconds": {
+          "count": 52,
+          "minimum": 10000,
+          "median": 10000.0,
+          "maximum": 10100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 52,
+          "minimum": 0.9896698851193176,
+          "median": 0.9999803053926593,
+          "maximum": 1.0101853690152143
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 52,
+          "minimum": 0.9896698851193176,
+          "median": 0.9999803053926593,
+          "maximum": 1.0101853690152143
+        },
+        "unchanged_native_read_intervals": 0,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:06:14.2128395Z",
+        "last_utc": "2026-12-03T10:14:55.7118315Z",
+        "client_tick_minus_server_read_tick": {
+          "count": 53,
+          "minimum": 0,
+          "median": 1,
+          "maximum": 2
+        }
+      },
+      "duplicate_timetable_log": {
+        "sample_count": 258,
+        "interval_count": 257,
+        "first_server_tick": 19943,
+        "last_server_tick": 30324,
+        "first_native_millis": 1796292099963,
+        "last_native_millis": 1796292619013,
+        "server_tick_span": 10381,
+        "native_millisecond_span": 519050,
+        "wall_millisecond_span": 521094.9426,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9960756813531968,
+        "interval_wall_milliseconds": {
+          "count": 257,
+          "minimum": 1899.6089,
+          "median": 2001.8423,
+          "maximum": 2105.3179
+        },
+        "interval_server_ticks": {
+          "count": 257,
+          "minimum": 0,
+          "median": 40,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 257,
+          "minimum": 0,
+          "median": 2000,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 257,
+          "minimum": 0.0,
+          "median": 1.0002840806789128,
+          "maximum": 1.0533577886227927
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 256,
+          "minimum": 0.9500012896267507,
+          "median": 1.0003174268387323,
+          "maximum": 1.0533577886227927
+        },
+        "unchanged_native_read_intervals": 1,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:06:14.2186384Z",
+        "last_utc": "2026-12-03T10:14:55.3135810Z",
+        "clock_pairs_duplicate_client_decision_stream": true
+      },
+      "original_step_log": {
+        "start_utc": "2026-12-03T10:06:14.1145177Z",
+        "next_step_utc": "2026-12-03T10:14:59.4136356Z",
+        "next_step": "verify authenticated native boarding for return_train leg 1",
+        "wall_milliseconds": 525299.1179,
+        "wall_minus_server_observation_span_milliseconds": 172.1178999999538
+      },
+      "clock_unit_identity_scope": "The measured native clock is 50ms per server tick in these recorded pairs. Wall progression is calculated separately from measured elapsed time; 50ms/tick alone is not 20TPS."
+    },
+    {
+      "journey": "metro_transfer",
+      "leg": 1,
+      "ticket": "c569e707-96b6-4d5d-bc1e-85049306810e",
+      "origin_platform": "-5185881247354840567",
+      "destination_platform": "1050382974756862439",
+      "native_route": "-198766831421999288",
+      "boarded_native_vehicle": "-4471665090570596830",
+      "completed_server_progress": {
+        "sample_count": 123,
+        "interval_count": 122,
+        "first_server_tick": 32004,
+        "last_server_tick": 36950,
+        "first_native_millis": 1796292703013,
+        "last_native_millis": 1796292950313,
+        "server_tick_span": 4946,
+        "native_millisecond_span": 247300,
+        "wall_millisecond_span": 247278.0,
+        "overall_native_milliseconds_per_wall_millisecond": 1.0000889686911087,
+        "interval_wall_milliseconds": {
+          "count": 122,
+          "minimum": 2000.0,
+          "median": 2025.0,
+          "maximum": 2072.0
+        },
+        "interval_server_ticks": {
+          "count": 122,
+          "minimum": 40,
+          "median": 40.0,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 122,
+          "minimum": 2000,
+          "median": 2000.0,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 122,
+          "minimum": 0.9775171065493646,
+          "median": 0.9985022466300549,
+          "maximum": 1.0223953261927945
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 122,
+          "minimum": 0.9775171065493646,
+          "median": 0.9985022466300549,
+          "maximum": 1.0223953261927945
+        },
+        "unchanged_native_read_intervals": 0,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "wall_clock_source": "NativeTimetableObservation.Reading.observedAtNanos (System.nanoTime on the server); elapsed values are serialized at whole-millisecond precision relative to the first reading."
+      },
+      "client_boarding_log": {
+        "sample_count": 122,
+        "interval_count": 121,
+        "first_server_tick": 32004,
+        "last_server_tick": 36869,
+        "first_native_millis": 1796292703013,
+        "last_native_millis": 1796292946263,
+        "server_tick_span": 4865,
+        "native_millisecond_span": 243250,
+        "wall_millisecond_span": 245197.0925,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9920590718260658,
+        "interval_wall_milliseconds": {
+          "count": 121,
+          "minimum": 1992.8705,
+          "median": 2000.9544,
+          "maximum": 2104.971
+        },
+        "interval_server_ticks": {
+          "count": 121,
+          "minimum": 0,
+          "median": 40,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 121,
+          "minimum": 0,
+          "median": 2000,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 121,
+          "minimum": 0.0,
+          "median": 1.0003868996334333,
+          "maximum": 1.0515856333973181
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 120,
+          "minimum": 0.9501318545481149,
+          "median": 1.0004512827037866,
+          "maximum": 1.0515856333973181
+        },
+        "unchanged_native_read_intervals": 1,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:16:17.3201162Z",
+        "last_utc": "2026-12-03T10:20:22.5172087Z",
+        "client_tick_minus_latest_completed_server_read_tick": {
+          "count": 122,
+          "minimum": 0,
+          "median": 40.0,
+          "maximum": 41
+        },
+        "all_clock_pairs_present_in_progress_receipt": true,
+        "repeated_read_samples": [
+          2
+        ]
+      },
+      "parallel_10_second_rail_log": {
+        "sample_count": 25,
+        "interval_count": 24,
+        "first_server_tick": 32004,
+        "last_server_tick": 36818,
+        "first_native_millis": 1796292703013,
+        "last_native_millis": 1796292943713,
+        "server_tick_span": 4814,
+        "native_millisecond_span": 240700,
+        "wall_millisecond_span": 240703.5172,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9999853878329619,
+        "interval_wall_milliseconds": {
+          "count": 24,
+          "minimum": 9897.7786,
+          "median": 10003.5352,
+          "maximum": 10101.2296
+        },
+        "interval_server_ticks": {
+          "count": 24,
+          "minimum": 200,
+          "median": 200.0,
+          "maximum": 202
+        },
+        "interval_native_milliseconds": {
+          "count": 24,
+          "minimum": 10000,
+          "median": 10000.0,
+          "maximum": 10100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 24,
+          "minimum": 0.989978487371478,
+          "median": 0.9999623118371614,
+          "maximum": 1.0151635638099745
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 24,
+          "minimum": 0.989978487371478,
+          "median": 0.9999623118371614,
+          "maximum": 1.0151635638099745
+        },
+        "unchanged_native_read_intervals": 0,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:16:17.3129546Z",
+        "last_utc": "2026-12-03T10:20:18.0164718Z",
+        "client_tick_minus_server_read_tick": {
+          "count": 25,
+          "minimum": 0,
+          "median": 1,
+          "maximum": 1
+        }
+      },
+      "duplicate_timetable_log": {
+        "sample_count": 122,
+        "interval_count": 121,
+        "first_server_tick": 32004,
+        "last_server_tick": 36869,
+        "first_native_millis": 1796292703013,
+        "last_native_millis": 1796292946263,
+        "server_tick_span": 4865,
+        "native_millisecond_span": 243250,
+        "wall_millisecond_span": 245196.2115,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9920626363348195,
+        "interval_wall_milliseconds": {
+          "count": 121,
+          "minimum": 1994.2022,
+          "median": 2001.2036,
+          "maximum": 2105.7737
+        },
+        "interval_server_ticks": {
+          "count": 121,
+          "minimum": 0,
+          "median": 40,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 121,
+          "minimum": 0,
+          "median": 2000,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 121,
+          "minimum": 0.0,
+          "median": 1.0004855856790094,
+          "maximum": 1.0527646125106835
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 120,
+          "minimum": 0.9501617816711607,
+          "median": 1.0005156666785402,
+          "maximum": 1.0527646125106835
+        },
+        "unchanged_native_read_intervals": 1,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:16:17.3216525Z",
+        "last_utc": "2026-12-03T10:20:22.5178640Z",
+        "clock_pairs_duplicate_client_decision_stream": true
+      },
+      "original_step_log": {
+        "start_utc": "2026-12-03T10:16:17.2125110Z",
+        "next_step_utc": "2026-12-03T10:20:24.6123802Z",
+        "next_step": "verify authenticated native boarding for metro_transfer leg 1",
+        "wall_milliseconds": 247399.8692,
+        "wall_minus_server_observation_span_milliseconds": 121.86919999998645
+      },
+      "clock_unit_identity_scope": "The measured native clock is 50ms per server tick in these recorded pairs. Wall progression is calculated separately from measured elapsed time; 50ms/tick alone is not 20TPS."
+    },
+    {
+      "journey": "metro_transfer",
+      "leg": 2,
+      "ticket": "c569e707-96b6-4d5d-bc1e-85049306810e",
+      "origin_platform": "1050382974756862439",
+      "destination_platform": "1658786387448600374",
+      "native_route": "-6016711426091239933",
+      "boarded_native_vehicle": "-4471665090570596830",
+      "completed_server_progress": {
+        "sample_count": 38,
+        "interval_count": 37,
+        "first_server_tick": 37744,
+        "last_server_tick": 39247,
+        "first_native_millis": 1796292990013,
+        "last_native_millis": 1796293065163,
+        "server_tick_span": 1503,
+        "native_millisecond_span": 75150,
+        "wall_millisecond_span": 75164.0,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9998137406205099,
+        "interval_wall_milliseconds": {
+          "count": 37,
+          "minimum": 2000.0,
+          "median": 2030.0,
+          "maximum": 2074.0
+        },
+        "interval_server_ticks": {
+          "count": 37,
+          "minimum": 40,
+          "median": 41,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 37,
+          "minimum": 2000,
+          "median": 2050,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 37,
+          "minimum": 0.9789525208027411,
+          "median": 0.9985022466300549,
+          "maximum": 1.0194174757281553
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 37,
+          "minimum": 0.9789525208027411,
+          "median": 0.9985022466300549,
+          "maximum": 1.0194174757281553
+        },
+        "unchanged_native_read_intervals": 0,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "wall_clock_source": "NativeTimetableObservation.Reading.observedAtNanos (System.nanoTime on the server); elapsed values are serialized at whole-millisecond precision relative to the first reading."
+      },
+      "client_boarding_log": {
+        "sample_count": 36,
+        "interval_count": 35,
+        "first_server_tick": 37744,
+        "last_server_tick": 39124,
+        "first_native_millis": 1796292990013,
+        "last_native_millis": 1796293059013,
+        "server_tick_span": 1380,
+        "native_millisecond_span": 69000,
+        "wall_millisecond_span": 70997.3955,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9718666369951557,
+        "interval_wall_milliseconds": {
+          "count": 35,
+          "minimum": 1995.7799,
+          "median": 2000.2981,
+          "maximum": 2104.2374
+        },
+        "interval_server_ticks": {
+          "count": 35,
+          "minimum": 0,
+          "median": 41,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 35,
+          "minimum": 0,
+          "median": 2050,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 35,
+          "minimum": 0.0,
+          "median": 1.000118914138891,
+          "maximum": 1.027167374518603
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 34,
+          "minimum": 0.9512291045286163,
+          "median": 1.0001363188831063,
+          "maximum": 1.027167374518603
+        },
+        "unchanged_native_read_intervals": 1,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:21:04.3146722Z",
+        "last_utc": "2026-12-03T10:22:15.3120677Z",
+        "client_tick_minus_latest_completed_server_read_tick": {
+          "count": 36,
+          "minimum": 1,
+          "median": 40.0,
+          "maximum": 41
+        },
+        "all_clock_pairs_present_in_progress_receipt": true,
+        "repeated_read_samples": [
+          4
+        ]
+      },
+      "parallel_10_second_rail_log": {
+        "sample_count": 8,
+        "interval_count": 7,
+        "first_server_tick": 37744,
+        "last_server_tick": 39147,
+        "first_native_millis": 1796292990013,
+        "last_native_millis": 1796293060163,
+        "server_tick_span": 1403,
+        "native_millisecond_span": 70150,
+        "wall_millisecond_span": 70101.0563,
+        "overall_native_milliseconds_per_wall_millisecond": 1.0006981877675358,
+        "interval_wall_milliseconds": {
+          "count": 7,
+          "minimum": 9997.9827,
+          "median": 10000.6667,
+          "maximum": 10099.8373
+        },
+        "interval_server_ticks": {
+          "count": 7,
+          "minimum": 200,
+          "median": 200,
+          "maximum": 201
+        },
+        "interval_native_milliseconds": {
+          "count": 7,
+          "minimum": 10000,
+          "median": 10000,
+          "maximum": 10050
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 7,
+          "minimum": 0.9950655343725191,
+          "median": 1.0000654742866015,
+          "maximum": 1.0050044622198124
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 7,
+          "minimum": 0.9950655343725191,
+          "median": 1.0000654742866015,
+          "maximum": 1.0050044622198124
+        },
+        "unchanged_native_read_intervals": 0,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:21:04.3118880Z",
+        "last_utc": "2026-12-03T10:22:14.4129443Z",
+        "client_tick_minus_server_read_tick": {
+          "count": 8,
+          "minimum": 1,
+          "median": 1.0,
+          "maximum": 1
+        }
+      },
+      "duplicate_timetable_log": {
+        "sample_count": 36,
+        "interval_count": 35,
+        "first_server_tick": 37744,
+        "last_server_tick": 39124,
+        "first_native_millis": 1796292990013,
+        "last_native_millis": 1796293059013,
+        "server_tick_span": 1380,
+        "native_millisecond_span": 69000,
+        "wall_millisecond_span": 70997.7263,
+        "overall_native_milliseconds_per_wall_millisecond": 0.9718621087729116,
+        "interval_wall_milliseconds": {
+          "count": 35,
+          "minimum": 1993.0441,
+          "median": 2001.8357,
+          "maximum": 2103.627
+        },
+        "interval_server_ticks": {
+          "count": 35,
+          "minimum": 0,
+          "median": 41,
+          "maximum": 42
+        },
+        "interval_native_milliseconds": {
+          "count": 35,
+          "minimum": 0,
+          "median": 2050,
+          "maximum": 2100
+        },
+        "interval_native_milliseconds_per_wall_millisecond": {
+          "count": 35,
+          "minimum": 0.0,
+          "median": 1.0000957591689403,
+          "maximum": 1.028577340561606
+        },
+        "positive_update_native_milliseconds_per_wall_millisecond": {
+          "count": 34,
+          "minimum": 0.9507388904972222,
+          "median": 1.0001896947961735,
+          "maximum": 1.028577340561606
+        },
+        "unchanged_native_read_intervals": 1,
+        "all_native_delta_equals_server_tick_delta_times_50": true,
+        "first_utc": "2026-12-03T10:21:04.3151128Z",
+        "last_utc": "2026-12-03T10:22:15.3128391Z",
+        "clock_pairs_duplicate_client_decision_stream": true
+      },
+      "original_step_log": {
+        "start_utc": "2026-12-03T10:21:04.2145750Z",
+        "next_step_utc": "2026-12-03T10:22:19.4115208Z",
+        "next_step": "verify authenticated native boarding for metro_transfer leg 2",
+        "wall_milliseconds": 75196.9458,
+        "wall_minus_server_observation_span_milliseconds": 32.94580000000133
+      },
+      "clock_unit_identity_scope": "The measured native clock is 50ms per server tick in these recorded pairs. Wall progression is calculated separately from measured elapsed time; 50ms/tick alone is not 20TPS."
+    }
+  ],
+  "pooled_progress_intervals_excluding_between_leg_gaps": {
+    "interval_count": 596,
+    "interval_wall_milliseconds": {
+      "count": 596,
+      "minimum": 1772,
+      "median": 2024.0,
+      "maximum": 2335
+    },
+    "interval_native_milliseconds": {
+      "count": 596,
+      "minimum": 1950,
+      "median": 2000.0,
+      "maximum": 2100
+    },
+    "interval_server_ticks": {
+      "count": 596,
+      "minimum": 39,
+      "median": 40.0,
+      "maximum": 42
+    },
+    "native_milliseconds_per_wall_millisecond": {
+      "count": 596,
+      "minimum": 0.8565310492505354,
+      "median": 0.9985022466300549,
+      "maximum": 1.18510158013544
+    },
+    "sum_native_milliseconds": 1208350,
+    "sum_wall_milliseconds": 1208282,
+    "ratio_of_summed_native_to_wall_milliseconds": 1.0000562782529243
+  },
+  "queue_latency": {
+    "recorded": false,
+    "reason": "Original readings omit submission and completion timestamp pairs. client_tick minus latest server sample tick is sample recency on synchronized tick labels, not a measurement of queue latency or wall milliseconds.",
+    "future_flight_probe_semantics": "queue_to_completion_millis in the separately reviewed new probe measures submission through client consumption, including queue, observation work and polling/delivery; it does not isolate server queue delay."
+  },
+  "main_observations": [
+    "Each completed wait accumulated native milliseconds close to its independently recorded server-observation monotonic wall span: 360750/360713,525150/525127,247300/247278,75150/75164 milliseconds.",
+    "The original two-second client decision/timetable logs repeat one native reading per leg and usually show the previous completed reading. All 594 decision clock pairs match a retained progress reading; their median client-minus-server tick-label difference is 40 for every leg.",
+    "All 122 separate ten-second rail diagnostics have progressing native clocks and median client-minus-server tick-label difference 1. Their log-wall spans closely track native advancement over their observed windows.",
+    "The return-train server-observation wall interval range is 1.772\u20132.335 seconds, with native increments 2.000\u20132.100 seconds; short-interval ratios vary more than whole-wait ratios. These samples do not identify the cause of that variation.",
+    "Long completed rail boarding waits were accompanied by continuing measured native progression. No flight clock was retained in the original failed wait, so rail measurements cannot establish flight progression or the reason flight service was unavailable."
+  ],
+  "limits": [
+    "50ms per native server tick is a clock-unit identity, not a wall-time server tick-rate measurement. All comparisons to wall time above use actual retained elapsed values or log timestamps.",
+    "Server progress uses monotonic System.nanoTime-derived elapsed milliseconds. CI log timestamps are a different clock and can include scheduling, rendering, buffering and log-delivery delay; interval comparisons are labeled by stream.",
+    "Two-second client clock records and timetable log records contain the same read pairs and must not be counted as independent native measurements. Frozen entries and boarded endpoints duplicate the first and final progress reads.",
+    "The four waits are separate observation windows; pooled intervals exclude between-leg gaps. No native/wall timestamp is extrapolated into the missing flight observer interval.",
+    "A wait beginning after ticket purchase and ending at one boarding does not measure consecutive-arrival headway by itself. No schedule, CPU, collision, visibility or timetable cause is assigned from these ratios.",
+    "Original 45/48/60-minute whole-fixture/process/job bounds and 240-second ordinary-flight/stall guards remain unchanged; failed canonical gate remains failed."
+  ]
+}

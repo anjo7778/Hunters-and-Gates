@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "scope": "Local workflow authentication and missing-runtime collection dry run only; no game or verifier invoked",
+  "source_commit": "ddba5665ee251c1647ca15fb751f7c87594333cd",
+  "source_tree": "4c8248b33fedaa1ec199fab9203602574f8458ee",
+  "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+  "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "authenticated_originals": 3177,
+  "patch_sha256": "64ea6246d2743cab4480d4d07f5d4d48a81a0d73b36361f61e0368f89c1b7c21",
+  "target_after_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java": "b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e"
+  },
+  "authentication_passed": true,
+  "missing_runtime_collection_passed": true,
+  "source_before_after_separately_retained_and_equal": true,
+  "game_invocations": 0,
+  "verifier_invocations": 0,
+  "candidate_worktree_restored_clean": true,
+  "candidate_only_new_paths": [
+    ".github/diagnostics/phase7-flight-observation.patch",
+    ".github/workflows/flight-observation-diagnostic.yml"
+  ]
+}

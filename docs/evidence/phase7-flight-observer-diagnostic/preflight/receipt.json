@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "compiled_reviewed_and_hosted_run_started",
+  "canonical_head_unchanged": "325831dc42f04978855347aed131f55f88fccbf6",
+  "canonical_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "diagnostic_pr": 187,
+  "diagnostic_run": 47090594198,
+  "diagnostic_job": 144198185034,
+  "diagnostic_head": "eb8efeee8b9c4f7905df537af37c36129d181af3",
+  "diagnostic_merge": "ffedc14ef9127ca6a8a55aeda02e33a4f24bcf4f",
+  "diagnostic_tree": "4c8248b33fedaa1ec199fab9203602574f8458ee",
+  "observer_local_commit": "57d49d729fe47e86c9c3251a81c4ea98e1ef5e47",
+  "workflow_local_commit": "ddba5665ee251c1647ca15fb751f7c87594333cd",
+  "patch_sha256": "64ea6246d2743cab4480d4d07f5d4d48a81a0d73b36361f61e0368f89c1b7c21",
+  "files": {
+    "authenticated-files.json.gz": {
+      "bytes": 228930,
+      "sha256": "f34aef42b69aa747e47ea9d4c4ee08df358c4b0185656ff2c4aca04f0142e9af"
+    },
+    "authentication-dry-run-verification.json": {
+      "bytes": 1257,
+      "sha256": "676cdbce6fb8e9144f0a5276c3cff54f0f609a00b89a92130035f1c0aa64748e"
+    },
+    "client-compilation.log": {
+      "bytes": 958,
+      "sha256": "cb34a9ce98944da9fb9c717e32bc5a338da748fab92ba1a54565f3f737fe272d"
+    },
+    "independent-review.json": {
+      "bytes": 2094,
+      "sha256": "ceb0fa9ede1224aff602ac0d60100f2fdd6feee8f5f543c121cd43565e27ada5"
+    },
+    "observer-source-receipt.json": {
+      "bytes": 2304,
+      "sha256": "62a6c41306f320982db1428aa6543af04caa10f258b6acfb5f3ab97329a4e504"
+    },
+    "source-authentication.json": {
+      "bytes": 1946,
+      "sha256": "b42db869379242ab582bf66406c60fb9e778f49dfc872c0aa853307cb1d3dfd8"
+    }
+  },
+  "boundary": "Local compilation and source/authentication review only; no local game. Hosted result is not known at this checkpoint. Original full journey and all timing/acceptance constraints remain."
+}

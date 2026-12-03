@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "scope": "Read-only wall-time allocation of original failed canonical full normal-journey run; no profiling attribution, native-time substitution, source changes, tests or retries.",
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "source_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "run": 47077728354,
+  "job": 144153245098,
+  "original_log": {
+    "path": "/tmp/phase7-modern-journey-job-144153245098.log",
+    "bytes": 2802489,
+    "sha256": "f379c7f9b0c4a864f1a5db4e52d38f8673f418dbc81323c120cd00e39c101c64"
+  },
+  "original_result": {
+    "path": "/tmp/phase7-modern-journeys-fd144/result.json",
+    "sha256": "71aa6f1e15daf5b836970423dabb71f4f386eb902f8d47c6bcf84be7ecf062bf"
+  },
+  "method": [
+    "Parsed 900 Modern verification step-arm log records, excluding the separate beta-warning notice. Exact source armNextStep logs the name immediately before beginning its watchdog deadline; each next step is armed only after the preceding condition completes.",
+    "Intervals are differences of GitHub-retained UTC log-emission timestamps. They include the intervening condition, scheduling, rendering and any log-delivery delay; they are not CPU times or native simulation durations.",
+    "Whole fixture and flight-step elapsed milliseconds are original monotonic-watchdog values from result.json. The boarding-start budget follows by subtraction; selection-start remaining budget adds the recorded selection-to-boarding log span and is therefore an estimate.",
+    "No absolute UTC fixture-constructor start is emitted. The 36.666s difference between total monotonic duration and first-step-to-failure log duration is an unallocated pre-first-step/log-clock residual, not a measured CPU or loading category."
+  ],
+  "step_start_count": 900,
+  "completed_result_check_count": 900,
+  "allocation_from_first_armed_step": [
+    {
+      "stage": "Creation UI and first world join",
+      "start_step": "title screen ready",
+      "end_step": "retain the actual customer identity",
+      "start_utc": "2026-12-03T09:43:40.9115543Z",
+      "end_utc": "2026-12-03T09:45:10.6124956Z",
+      "start_log_line": 1362,
+      "end_log_line": 2340,
+      "log_wall_seconds": "89.7009413"
+    },
+    {
+      "stage": "Generated facility scenes and ordinary service purchases",
+      "start_step": "retain the actual customer identity",
+      "end_step": "begin observed journey cost window",
+      "start_utc": "2026-12-03T09:45:10.6124956Z",
+      "end_utc": "2026-12-03T09:48:39.6126274Z",
+      "start_log_line": 2340,
+      "end_log_line": 2523,
+      "log_wall_seconds": "209.0001318"
+    },
+    {
+      "stage": "Bus and native road directions",
+      "start_step": "begin observed journey cost window",
+      "end_step": "select border_taxi from the actual frozen road graph",
+      "start_utc": "2026-12-03T09:48:39.6126274Z",
+      "end_utc": "2026-12-03T09:51:09.9146945Z",
+      "start_log_line": 2523,
+      "end_log_line": 2663,
+      "log_wall_seconds": "150.3020671"
+    },
+    {
+      "stage": "Border taxi",
+      "start_step": "select border_taxi from the actual frozen road graph",
+      "end_step": "select an actual generated dealership and public parking",
+      "start_utc": "2026-12-03T09:51:09.9146945Z",
+      "end_utc": "2026-12-03T09:57:35.0115503Z",
+      "start_log_line": 2663,
+      "end_log_line": 2831,
+      "log_wall_seconds": "385.0968558"
+    },
+    {
+      "stage": "Six purchased native road vehicle renderers",
+      "start_step": "select an actual generated dealership and public parking",
+      "end_step": "select normally generated international_train stops",
+      "start_utc": "2026-12-03T09:57:35.0115503Z",
+      "end_utc": "2026-12-03T09:58:50.6115248Z",
+      "start_log_line": 2831,
+      "end_log_line": 3193,
+      "log_wall_seconds": "75.5999745"
+    },
+    {
+      "stage": "Outbound international train",
+      "start_step": "select normally generated international_train stops",
+      "end_step": "select normally generated return_train stops",
+      "start_utc": "2026-12-03T09:58:50.6115248Z",
+      "end_utc": "2026-12-03T10:06:10.3174825Z",
+      "start_log_line": 3193,
+      "end_log_line": 3851,
+      "log_wall_seconds": "439.7059577"
+    },
+    {
+      "stage": "Return international train",
+      "start_step": "select normally generated return_train stops",
+      "end_step": "select normally generated metro_transfer stops",
+      "start_utc": "2026-12-03T10:06:10.3174825Z",
+      "end_utc": "2026-12-03T10:16:11.9125492Z",
+      "start_log_line": 3851,
+      "end_log_line": 4671,
+      "log_wall_seconds": "601.5950667"
+    },
+    {
+      "stage": "Both metro-transfer legs",
+      "start_step": "select normally generated metro_transfer stops",
+      "end_step": "select normally generated passenger_flight stops",
+      "start_utc": "2026-12-03T10:16:11.9125492Z",
+      "end_utc": "2026-12-03T10:22:46.5128060Z",
+      "start_log_line": 4671,
+      "end_log_line": 5493,
+      "log_wall_seconds": "394.6002568"
+    },
+    {
+      "stage": "Passenger-flight endpoints, terminal, payment and approach",
+      "start_step": "select normally generated passenger_flight stops",
+      "end_step": "walk through the actual native open doors for passenger_flight leg 1",
+      "start_utc": "2026-12-03T10:22:46.5128060Z",
+      "end_utc": "2026-12-03T10:23:18.5145344Z",
+      "start_log_line": 5493,
+      "end_log_line": 5527,
+      "log_wall_seconds": "32.0017284"
+    },
+    {
+      "stage": "Passenger-flight boarding until step failure",
+      "start_step": "walk through the actual native open doors for passenger_flight leg 1",
+      "end_step": "original watchdog failure",
+      "start_utc": "2026-12-03T10:23:18.5145344Z",
+      "end_utc": "2026-12-03T10:27:18.9115352Z",
+      "start_log_line": 5527,
+      "end_log_line": 5648,
+      "log_wall_seconds": "240.3970008"
+    }
+  ],
+  "largest_individual_step_intervals": [
+    {
+      "start_step": "walk through the actual native open doors for return_train leg 1",
+      "end_step": "verify authenticated native boarding for return_train leg 1",
+      "start_utc": "2026-12-03T10:06:14.1145177Z",
+      "end_utc": "2026-12-03T10:14:59.4136356Z",
+      "start_log_line": 3880,
+      "end_log_line": 4455,
+      "log_wall_seconds": "525.2991179"
+    },
+    {
+      "start_step": "walk through the actual native open doors for international_train leg 1",
+      "end_step": "verify authenticated native boarding for international_train leg 1",
+      "start_utc": "2026-12-03T09:58:55.5127853Z",
+      "end_utc": "2026-12-03T10:04:56.4115784Z",
+      "start_log_line": 3224,
+      "end_log_line": 3635,
+      "log_wall_seconds": "360.8987931"
+    },
+    {
+      "start_step": "walk through the actual native open doors for metro_transfer leg 1",
+      "end_step": "verify authenticated native boarding for metro_transfer leg 1",
+      "start_utc": "2026-12-03T10:16:17.2125110Z",
+      "end_utc": "2026-12-03T10:20:24.6123802Z",
+      "start_log_line": 4702,
+      "end_log_line": 4979,
+      "log_wall_seconds": "247.3998692"
+    },
+    {
+      "start_step": "walk through the actual native open doors for passenger_flight leg 1",
+      "end_step": "original watchdog failure",
+      "start_utc": "2026-12-03T10:23:18.5145344Z",
+      "end_utc": "2026-12-03T10:27:18.9115352Z",
+      "start_log_line": 5527,
+      "end_log_line": 5648,
+      "log_wall_seconds": "240.3970008"
+    },
+    {
+      "start_step": "border_taxi travelled checkpoint 256m",
+      "end_step": "border_taxi travelled checkpoint 512m",
+      "start_utc": "2026-12-03T09:51:29.1164883Z",
+      "end_utc": "2026-12-03T09:54:13.7115614Z",
+      "start_log_line": 2703,
+      "end_log_line": 2723,
+      "log_wall_seconds": "164.5950731"
+    },
+    {
+      "start_step": "fresh world joined",
+      "end_step": "retain the actual customer identity",
+      "start_utc": "2026-12-03T09:43:44.5115535Z",
+      "end_utc": "2026-12-03T09:45:10.6124956Z",
+      "start_log_line": 1577,
+      "end_log_line": 2340,
+      "log_wall_seconds": "86.1009421"
+    },
+    {
+      "start_step": "walk through the actual native open doors for metro_transfer leg 2",
+      "end_step": "verify authenticated native boarding for metro_transfer leg 2",
+      "start_utc": "2026-12-03T10:21:04.2145750Z",
+      "end_utc": "2026-12-03T10:22:19.4115208Z",
+      "start_log_line": 5194,
+      "end_log_line": 5279,
+      "log_wall_seconds": "75.1969458"
+    },
+    {
+      "start_step": "bus travelled checkpoint 256m",
+      "end_step": "bus travelled checkpoint 512m",
+      "start_utc": "2026-12-03T09:50:04.5124988Z",
+      "end_utc": "2026-12-03T09:51:02.6120839Z",
+      "start_log_line": 2589,
+      "end_log_line": 2598,
+      "log_wall_seconds": "58.0995851"
+    },
+    {
+      "start_step": "explore reserved chunks for AIRPORT",
+      "end_step": "verify actual completed AIRPORT",
+      "start_utc": "2026-12-03T09:46:21.2115563Z",
+      "end_utc": "2026-12-03T09:47:17.6125045Z",
+      "start_log_line": 2368,
+      "end_log_line": 2371,
+      "log_wall_seconds": "56.4009482"
+    },
+    {
+      "start_step": "explore only bus origin and destination footprints",
+      "end_step": "wait for bus endpoint construction receipts",
+      "start_utc": "2026-12-03T09:48:39.9145190Z",
+      "end_utc": "2026-12-03T09:49:31.0122566Z",
+      "start_log_line": 2529,
+      "end_log_line": 2533,
+      "log_wall_seconds": "51.0977376"
+    },
+    {
+      "start_step": "border_taxi travelled checkpoint 512m",
+      "end_step": "border_taxi travelled checkpoint 768m",
+      "start_utc": "2026-12-03T09:54:13.7115614Z",
+      "end_utc": "2026-12-03T09:54:59.9125259Z",
+      "start_log_line": 2723,
+      "end_log_line": 2734,
+      "log_wall_seconds": "46.2009645"
+    },
+    {
+      "start_step": "border_taxi travelled checkpoint 1792m",
+      "end_step": "border_taxi travelled checkpoint 2048m",
+      "start_utc": "2026-12-03T09:56:44.1155058Z",
+      "end_utc": "2026-12-03T09:57:29.2115968Z",
+      "start_log_line": 2761,
+      "end_log_line": 2772,
+      "log_wall_seconds": "45.0960910"
+    },
+    {
+      "start_step": "explore reserved chunks for RAIL_STATION",
+      "end_step": "verify actual completed RAIL_STATION",
+      "start_utc": "2026-12-03T09:45:10.8125153Z",
+      "end_utc": "2026-12-03T09:45:49.3155094Z",
+      "start_log_line": 2343,
+      "end_log_line": 2345,
+      "log_wall_seconds": "38.5029941"
+    },
+    {
+      "start_step": "border_taxi travelled checkpoint 768m",
+      "end_step": "border_taxi travelled checkpoint 1024m",
+      "start_utc": "2026-12-03T09:54:59.9125259Z",
+      "end_utc": "2026-12-03T09:55:31.2125185Z",
+      "start_log_line": 2734,
+      "end_log_line": 2741,
+      "log_wall_seconds": "31.2999926"
+    },
+    {
+      "start_step": "explore reserved chunks for SUPERMARKET",
+      "end_step": "verify actual completed SUPERMARKET",
+      "start_utc": "2026-12-03T09:47:43.4174356Z",
+      "end_utc": "2026-12-03T09:48:13.8134798Z",
+      "start_log_line": 2409,
+      "end_log_line": 2410,
+      "log_wall_seconds": "30.3960442"
+    },
+    {
+      "start_step": "explore only passenger_flight endpoint footprints",
+      "end_step": "verify completed passenger_flight endpoints",
+      "start_utc": "2026-12-03T10:22:46.6122878Z",
+      "end_utc": "2026-12-03T10:23:14.0125022Z",
+      "start_log_line": 5494,
+      "end_log_line": 5498,
+      "log_wall_seconds": "27.4002144"
+    },
+    {
+      "start_step": "border_taxi travelled checkpoint 1024m",
+      "end_step": "border_taxi travelled checkpoint 1280m",
+      "start_utc": "2026-12-03T09:55:31.2125185Z",
+      "end_utc": "2026-12-03T09:55:56.5125555Z",
+      "start_log_line": 2741,
+      "end_log_line": 2747,
+      "log_wall_seconds": "25.3000370"
+    },
+    {
+      "start_step": "border_taxi travelled checkpoint 1280m",
+      "end_step": "border_taxi travelled checkpoint 1536m",
+      "start_utc": "2026-12-03T09:55:56.5125555Z",
+      "end_utc": "2026-12-03T09:56:20.4123434Z",
+      "start_log_line": 2747,
+      "end_log_line": 2755,
+      "log_wall_seconds": "23.8997879"
+    },
+    {
+      "start_step": "border_taxi travelled checkpoint 1536m",
+      "end_step": "border_taxi travelled checkpoint 1792m",
+      "start_utc": "2026-12-03T09:56:20.4123434Z",
+      "end_utc": "2026-12-03T09:56:44.1155058Z",
+      "start_log_line": 2755,
+      "end_log_line": 2761,
+      "log_wall_seconds": "23.7031624"
+    },
+    {
+      "start_step": "explore reserved chunks for BUS_TERMINAL",
+      "end_step": "verify actual completed BUS_TERMINAL",
+      "start_utc": "2026-12-03T09:45:53.4218995Z",
+      "end_utc": "2026-12-03T09:46:16.4116566Z",
+      "start_log_line": 2359,
+      "end_log_line": 2360,
+      "log_wall_seconds": "22.9897571"
+    }
+  ],
+  "scheduled_rail_boarding_intervals": [
+    {
+      "start_step": "walk through the actual native open doors for international_train leg 1",
+      "end_step": "verify authenticated native boarding for international_train leg 1",
+      "start_utc": "2026-12-03T09:58:55.5127853Z",
+      "end_utc": "2026-12-03T10:04:56.4115784Z",
+      "start_log_line": 3224,
+      "end_log_line": 3635,
+      "log_wall_seconds": "360.8987931"
+    },
+    {
+      "start_step": "walk through the actual native open doors for return_train leg 1",
+      "end_step": "verify authenticated native boarding for return_train leg 1",
+      "start_utc": "2026-12-03T10:06:14.1145177Z",
+      "end_utc": "2026-12-03T10:14:59.4136356Z",
+      "start_log_line": 3880,
+      "end_log_line": 4455,
+      "log_wall_seconds": "525.2991179"
+    },
+    {
+      "start_step": "walk through the actual native open doors for metro_transfer leg 1",
+      "end_step": "verify authenticated native boarding for metro_transfer leg 1",
+      "start_utc": "2026-12-03T10:16:17.2125110Z",
+      "end_utc": "2026-12-03T10:20:24.6123802Z",
+      "start_log_line": 4702,
+      "end_log_line": 4979,
+      "log_wall_seconds": "247.3998692"
+    },
+    {
+      "start_step": "walk through the actual native open doors for metro_transfer leg 2",
+      "end_step": "verify authenticated native boarding for metro_transfer leg 2",
+      "start_utc": "2026-12-03T10:21:04.2145750Z",
+      "end_utc": "2026-12-03T10:22:19.4115208Z",
+      "start_log_line": 5194,
+      "end_log_line": 5279,
+      "log_wall_seconds": "75.1969458"
+    }
+  ],
+  "rail_totals": {
+    "four_boarding_wait_log_wall_seconds": "1208.7947260",
+    "three_itinerary_stage_log_wall_seconds": "1435.9012812",
+    "other_rail_itinerary_step_log_wall_seconds": "227.1065552"
+  },
+  "budgets": {
+    "whole_fixture_ms": 2700000,
+    "process_minutes": 48,
+    "job_minutes": 60,
+    "ordinary_flight_step_ms": 240000,
+    "at_failure": {
+      "whole_elapsed_monotonic_ms": 2654666,
+      "step_elapsed_monotonic_ms": 240007,
+      "whole_remaining_ms": 45334
+    },
+    "at_flight_boarding_step_start": {
+      "utc_log": "2026-12-03T10:23:18.5145344Z",
+      "whole_remaining_monotonic_ms": 285341,
+      "calculation": "2700000 - (2654666 - 240007)"
+    },
+    "at_flight_selection_step_start": {
+      "utc_log": "2026-12-03T10:22:46.5128060Z",
+      "selection_to_boarding_log_wall_seconds": "32.0017284",
+      "estimated_whole_remaining_seconds": "317.3427284",
+      "precision_limit": "Budget anchor is monotonic; added setup interval is UTC log wall time. Approximate, not an exact shared-clock timestamp."
+    },
+    "log_flight_step_seconds": "240.3970008",
+    "log_minus_monotonic_flight_step_seconds": "0.3900008",
+    "first_armed_step_to_failure_log_wall_seconds": "2617.9999809",
+    "unallocated_pre_first_step_or_log_clock_residual_seconds": "36.6660191"
+  },
+  "interpretation_limits": [
+    "Flight hit the original 240-second step deadline with 45.334 seconds still available under the whole 45-minute fixture deadline.",
+    "The longest intervals were real boarding waits and journey/checkpoint spans. Their duration alone does not show CPU saturation, a simulation slowdown, collision, timetable failure or a particular cause.",
+    "None of the figures are estimates of how much time unfinished passenger flight, charter, private flights or same-world reopen require.",
+    "All 45/48/60-minute and 240-second limits remain unchanged; this receipt neither recommends nor authorizes extending them."
+  ]
+}

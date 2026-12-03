@@ -258,3 +258,22 @@ No depot-return shortcut, retired-body inference, route/timetable change,
 capacity reduction or altered physics is used. Earlier physical-return
 prototypes remain source-specific diagnostics rather than this gate's evidence.
 Actual paid boarding and alighting remain mandatory in the full client.
+
+
+The first merged-interface cohort executed 600 native cases; its aircraft and
+physical-counter regressions passed, while an older BOAT check used the same
+raw display-platform comparison. That check now uses the unchanged shared
+`NativePlatformArrival` predicate too. Its original path, native clock, mode,
+return requirement and timeout stay unchanged.
+
+The cold landmark case also exhausted 2,300 fixture ticks in under one wall
+second before asynchronous FULL chunks could settle. The fixture now lets
+Minecraft's existing managed task loop service only the original held ticket's
+pending chunk work, in slices of at most five seconds and a 100-second wall
+bound inside the original nominal 115-second observation allowance. The
+2,400/2,300-tick caps stay unchanged. It adds no tickets/requests, forces no
+chunks, invokes no extra native builder/tick, changes no world clock and grants
+no synthetic completion. The original task/ticket must remain present; the
+original builder still must run exactly once with all FULL chunks and its
+native ticket, create real geometry, settle the save codec, and release its
+own ticket. These corrections still require fresh complete native evidence.

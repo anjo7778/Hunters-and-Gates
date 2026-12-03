@@ -36,19 +36,24 @@ public final class IncidentOperationsScreen extends Screen {
     long revision(){return revision;}
     int focus(){return focus;}
     public boolean displays(String id){return target.equals(id);}
-    public boolean received(){return view!=null&&!stale;}
+    public boolean received(){return fresh();}
     public int sampleCount(){return view==null?0:view.terrain().size();}
     public int responderCount(){return view==null?0:view.responders().size();}
+    public int onMapResponderCount(){return fresh()?view.onMapCount():0;}
     public boolean showingDetails(){return details;}
     public boolean pending(){return requestId>=0;}
     public boolean confirmingDispatch(){return confirming;}
     public boolean dispatchAvailable(){return fresh()&&view.mayRequest();}
+    public boolean cancelAvailable(){return fresh()&&view.status()==Dispatch.QUEUED;}
+    public int assignedCount(){return view==null?0:view.added();}
+    public long sampledTick(){return view==null?-1:view.sampledTick();}
     public String dispatchStatus(){return view==null?"UNAVAILABLE":view.status().name();}
     private boolean fresh(){return view!=null&&!stale&&System.nanoTime()-lastReceived<=STALE_NS;}
 
-    void waiting(long id,boolean dispatch){
-        requestId=id;dispatching=dispatch;requestedAt=lastPoll=System.nanoTime();confirming=false;
-        if(dispatch)actionMessage="Submitting the confirmed request; do not resend.";
+    void waiting(long id,String verb){
+        requestId=id;dispatching=!verb.equals("incident_live");requestedAt=lastPoll=System.nanoTime();confirming=false;
+        if(dispatching)actionMessage=verb.equals("incident_cancel")?"Cancelling the queued request; do not resend.":
+                "Submitting the confirmed request; do not resend.";
         rebuildWidgets();
     }
     void receive(SocietyNetwork.Reply reply){
@@ -66,14 +71,14 @@ public final class IncidentOperationsScreen extends Screen {
         }
         rebuildWidgets();
     }
-    private void request(boolean dispatch){
+    private void request(String verb){
         if(!ready||pending()||minecraft==null||minecraft.player==null||minecraft.level==null)return;
-        if(dispatch&&!dispatchAvailable())return;
-        SocietyClient.requestOperations(this,dispatch);
+        if(verb.equals("incident_dispatch")&&!dispatchAvailable()||verb.equals("incident_cancel")&&!cancelAvailable())return;
+        SocietyClient.requestOperations(this,verb);
     }
     private void focus(int next){
         if(pending()||view==null||next<0||next>=view.focusCount()||next==focus)return;
-        focus=next;page=0;confirming=false;stale=true;request(false);
+        focus=next;page=0;confirming=false;stale=true;request("incident_live");
     }
     @Override public void tick(){
         super.tick();
@@ -86,11 +91,11 @@ public final class IncidentOperationsScreen extends Screen {
         if(confirming&&(!fresh()||now-confirmStarted>STALE_NS)){
             confirming=false;rebuildWidgets();
         }
-        if(!pending()&&!confirming&&ready&&now-lastPoll>=POLL_NS)request(false);
+        if(!pending()&&!confirming&&ready&&now-lastPoll>=POLL_NS)request("incident_live");
     }
     private void reviewDispatch(){
         if(pending()||!dispatchAvailable())return;
-        if(confirming){request(true);return;}
+        if(confirming){request("incident_dispatch");return;}
         confirming=true;confirmStarted=System.nanoTime();rebuildWidgets();
     }
     @Override protected void init(){
@@ -104,12 +109,19 @@ public final class IncidentOperationsScreen extends Screen {
         int third=(w-24)/3,half=(w-24)/2;
         button("Previous area","Prev area",x+8,y+36,third,()->focus(focus-1),!pending()&&view!=null&&focus>0,false);
         button("Next area","Next area",x+12+third,y+36,third,()->focus(focus+1),!pending()&&view!=null&&focus+1<view.focusCount(),false);
-        button("Refresh","Refresh",x+w-third-8,y+36,third,()->{confirming=false;request(false);},!pending(),false);
-        String label=confirming?"Confirm request":"Request reinforcement";
-        var dispatch=button(label,confirming?"Confirm":"Reinforce",x+8,y+h-47,half,this::reviewDispatch,
-                !pending()&&dispatchAvailable(),confirming);
-        dispatch.setTooltip(Tooltip.create(Component.literal("Request an eligible additional native team. No Hunter is created, no border policy is bypassed, and no assignment is guaranteed.")));
-        if(confirming)button("Cancel request","Cancel",x+16+half,y+h-47,half,()->{confirming=false;rebuildWidgets();},true,false);
+        button("Refresh","Refresh",x+w-third-8,y+36,third,()->{confirming=false;request("incident_live");},!pending(),false);
+        boolean queued=view!=null&&view.status()==Dispatch.QUEUED;
+        if(queued){
+            var cancel=button("Cancel queued request","Cancel queued",x+8,y+h-47,half,
+                    ()->request("incident_cancel"),!pending()&&cancelAvailable(),false);
+            cancel.setTooltip(Tooltip.create(Component.literal("Cancel an unconsumed request only. Existing Hunter assignments will not be recalled.")));
+        }else{
+            String label=confirming?"Confirm request":"Request reinforcement";
+            var dispatch=button(label,confirming?"Confirm":"Reinforce",x+8,y+h-47,half,this::reviewDispatch,
+                    !pending()&&dispatchAvailable(),confirming);
+            dispatch.setTooltip(Tooltip.create(Component.literal("Request eligible additional native Hunters. No Hunter is created, no border policy is bypassed, and no assignment is guaranteed.")));
+            if(confirming)button("Cancel request","Cancel",x+16+half,y+h-47,half,()->{confirming=false;rebuildWidgets();},true,false);
+        }
         if(details){
             var lines=new ArrayList<FormattedCharSequence>();
             append(lines,"Current incident operations · "+(fresh()?"recent observation":"unavailable or last received sample"));
@@ -133,7 +145,7 @@ public final class IncidentOperationsScreen extends Screen {
                     append(lines,"Observed responder "+(i+1)+": X "+responder.x()+" / Z "+responder.z()+(view.onMap(responder)?"":" · outside current map"));
                 }
             }
-            append(lines,"Pending requests are session-only. They expire if the native response does not consume them; reopening a world never resends a request.");
+            append(lines,"Pending requests are session-only. Cancel a queued request before its native callback consumes it. Requests also expire; reopening a world never resends one.");
             append(lines,"The original native response chooses qualified Hunters and owns movement, injuries, clearance, rewards and persistence.");
             text=List.copyOf(lines);reading=new ReadingLayout(h-24,64,11,text.size(),page);page=reading.page;
             int fourth=(w-28)/4;
@@ -154,7 +166,7 @@ public final class IncidentOperationsScreen extends Screen {
         b.active=enabled;return b;
     }
     private String dispatchText(){
-        if(dispatching)return "Submitting confirmed request";
+        if(dispatching)return "Submitting emergency command";
         if(confirming)return "Confirm a lawful native reinforcement request";
         if(view==null||!fresh())return "Dispatch unavailable until a current response is received";
         return switch(view.status()){
@@ -164,6 +176,7 @@ public final class IncidentOperationsScreen extends Screen {
             case DISPATCHED->"Native response assigned "+view.added()+" additional Hunters";
             case NO_ADDITIONAL_TEAM->"Native response assigned no additional Hunters";
             case EXPIRED->"Request expired without a native assignment";
+            case CANCELLED->"Queued request cancelled; existing deployments unchanged";
         };
     }
     private String rosterText(){

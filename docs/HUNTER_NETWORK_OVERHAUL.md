@@ -646,3 +646,89 @@ physical roster, bounded wire and rendered-client test sources.
 Full native and rendered verification, including the positive owner
 dispatch path in an integrated game, are still required. No release
 or installed pack change. Preserve Revision 11's existing CI candidate.
+
+## Revision 15 checkpoint — dispatch cancellation and retained terminal states
+
+Revision 11 fully passed addon workflow 46975983145 and compatibility
+workflow 46975983085. The actual client log records 2,558 checks and
+321 screenshots; the native job records 438 and 282 required native
+tests. Revisions 12–14 remain in draft PR #93; its compatibility workflow
+46986338797 passed and full addon workflow 46986338791 remained queued
+when inspected. This checkpoint preserves that active candidate.
+
+An owner can now cancel a still-queued reinforcement command. Server
+authorization and revision checks apply to cancellation just as to
+dispatch. The queue changes only an unconsumed request; it cannot recall
+an existing roster or undo a completed assignment. Cancellation respects
+the existing cooldown; a stale observation does not erase the explicit
+cancelled/expired state from the queue. The UI displays the appropriate
+action, submits no mutation from automatic polling, and does not
+automatically retry timed-out commands. Wire protocol 8 adds the
+CANCELLED enum value at the end; use matching addon builds.
+
+Local Java 21 compiled exact queue blob
+0cb5c5e6f1ef69d24913ae136afdc645067e6163 and operations-view blob
+becd95ccbaceb9766f9db7e386f342cf6d3a7aa2 against a minimal Card interface.
+The previous harness plus cancellation/expiry checks passed 285,033
+assertions. Native compilation, rendered validation and release remain
+pending for this checkpoint. Do not replace an existing release.
+
+### Rendered owner-command acceptance
+
+Extend the disposable native escape scene with the pinned actual native
+Incident constructor, observing its response context before any command.
+The rendered client must open the real confirmation, dismiss it without
+queuing a command, reopen it, and send the owner-authenticated request.
+The server fixture must observe a queued or already-consumed command
+from that packet; if still queued, it runs the existing native
+ensureResponse callback. Require a genuine terminal DISPATCHED or
+NO_ADDITIONAL_TEAM receipt, consistent with its actual added count, and
+forbid cancellation/replay of that completed command. Capture the
+confirmation and the actual result. This integrated fixture proves
+owner request and native consumption; it does not manufacture eligible
+Hunters to guarantee a successful additional assignment. The separate
+native regional fixture retains the positive lawful additional-Hunter
+assignment, closed-border exclusion, and actual loaded-body position
+assertions. Both suites must pass before acceptance. Native compilation
+and client execution of these new tests are pending.
+
+The strict rendered evidence verifier now requires the four live
+operations framebuffer captures, their actual screen identity, bounded
+terrain counts, confirmation state, monotonically received sample ticks,
+and a matching terminal native command receipt. Its synthetic Python
+regression fixture tests missing owner authorization, false native
+consumption, missing terrain, invalid confirmation, mismatched counts
+and stale capture chronology. No existing verifier requirements are
+removed. If the real scheduler has already consumed the request, the
+rendered fixture leaves that scheduler's incident and clearance
+lifecycle intact; only a fixture-driven native response is explicitly
+settled by its test cleanup after confirmed death.
+
+## Revision 16 — real receipt and independent survivor fixture isolation
+
+Revision 15 rendered job 143858287513 reached the confirmed owner command,
+actual native callback, terminal DISPATCHED receipt and all four live
+operations captures. The retained original artifact 15666627151 records
+one additional native assignment, six physical responders at command
+consumption, and 36 real terrain samples; later captured roster snapshots
+contained zero physical bodies. The full run correctly failed after
+these steps: a native Hunter from the response scene killed the separate
+Orc persistence fixture before save (NoSuchElementException in
+MonsterClientProbe.beforeSave). This is not a completed rendered gate.
+
+Replace the generic permanently protected serverFixture exemption for
+the emergency callback with an explicit test-only exemption restricted
+to actual native responder tags matching this one breach. Refresh the
+live packet after the native callback and require a populated, in-bounds
+responder map before capturing its receipt. After confirmed defeat, wait
+for actual native resolution and clearance, end that precise exemption,
+then observe the ordinary test-only background cleanup before starting
+the independent survivor fixture. Do not disable combat, fabricate
+responses, remove native profiles or change production dispatch logic.
+Strengthen the strict framebuffer verifier to require positive physical
+and in-map observations, actual settlement and scene isolation. The
+original native combat, injury, save/rejoin, and verification deadlines
+are unchanged.
+
+New exact-source native and rendered verification remains necessary.
+The older independent city gates and compatibility remain mandatory.

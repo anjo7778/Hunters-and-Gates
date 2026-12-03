@@ -9,7 +9,7 @@ public record IncidentOperationsView(long sampledTick,int centerX,int centerZ,in
                                      Dispatch status,boolean mayRequest,int added) implements SocietyView.Card {
     public static final int GRID=11,STEP=16,MAX_TERRAIN=GRID*GRID,MAX_RESPONDERS=32,MAX_FOCUS=65;
     public enum Surface { LAND, WATER, LAVA, VEGETATION, ROCK, SAND }
-    public enum Dispatch { UNAVAILABLE, READY, QUEUED, DISPATCHED, NO_ADDITIONAL_TEAM, EXPIRED }
+    public enum Dispatch { UNAVAILABLE, READY, QUEUED, DISPATCHED, NO_ADDITIONAL_TEAM, EXPIRED, CANCELLED }
     public record Terrain(int index,int height,Surface surface){
         public Terrain {Objects.requireNonNull(surface);if(index<0||index>=MAX_TERRAIN||height< -4096||height>4096)throw new IllegalArgumentException("Invalid terrain sample");}
     }

@@ -236,6 +236,10 @@ public final class NativeSocietyMonsterGateGameTests {
                     helper.assertTrue(!CountryServer.canEdit(stranger.player)&&denied.status().equals("denied")&&denied.rows().isEmpty()
                             &&NativeMonsterGateBridge.responseView(f.server,id).status()==com.huntersandgates.monster.EmergencyDispatchQueue.Status.READY,
                             "A non-owner cannot request dispatch or obtain live operations telemetry");
+                    var cancel=new com.huntersandgates.society.network.SocietyNetwork.Request(3,0,
+                            com.huntersandgates.society.network.SocietyView.Page.ASSOCIATION,0,"incident_cancel","outbreak-"+id,"0");
+                    helper.assertTrue(com.huntersandgates.monster.IncidentOperationsService.handle(stranger.player,cancel,0,0).status().equals("denied"),
+                            "A non-owner cannot cancel native emergency requests");
                     var read=new com.huntersandgates.society.network.SocietyNetwork.Request(2,0,
                             com.huntersandgates.society.network.SocietyView.Page.ASSOCIATION,0,"incident_live","outbreak-"+id,"0");
                     helper.assertTrue(com.huntersandgates.monster.IncidentOperationsService.handle(stranger.player,read,0,0).rows().isEmpty(),
@@ -266,6 +270,7 @@ public final class NativeSocietyMonsterGateGameTests {
                         &&view.hg$monsterResponders().size()<=NativeMonsterGateBridge.COALITION_LIMIT,
                         "A request is fulfilled through the real native roster and lawful coalition selection only");
                 helper.assertTrue(!NativeMonsterGateBridge.requestReinforcement(f.server,id)
+                        &&!NativeMonsterGateBridge.cancelReinforcement(f.server,id)
                         &&f.hunters.stream().allMatch(p->p.wins==0&&p.raids==0),
                         "Repeated commands neither duplicate teams nor create rewards");
             }

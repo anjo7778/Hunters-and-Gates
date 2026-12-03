@@ -46,10 +46,16 @@ public final class IncidentOperationsService {
         var ledger=saved.state().disasters();
         boolean active=!incident.nativeResolved()&&incident.rank()>=1&&incident.rank()<=9&&!ledger.canResolve(saved.state(),id);
         String status="loaded",message="Current loaded terrain and physical native response positions.";
-        if(request.verb().equals("incident_dispatch")){
-            if(!viewer.isAlive()||viewer.isRemoved()){status="denied";message="Respawn before requesting an emergency response.";}
+        if(request.verb().equals("incident_dispatch")||request.verb().equals("incident_cancel")){
+            if(!viewer.isAlive()||viewer.isRemoved()){status="denied";message="Respawn before changing an emergency response.";}
             else if(request.revision()!=revision){status="conflict";message="Society policies changed; review current conditions before requesting again.";}
-            else if(!active||!NativeMonsterGateBridge.requestReinforcement(server,id)){
+            else if(request.verb().equals("incident_cancel")){
+                if(NativeMonsterGateBridge.cancelReinforcement(server,id)){
+                    status="applied";message="Queued reinforcement request cancelled. Existing native deployments are unchanged.";
+                }else{
+                    status="denied";message="No unconsumed request remains. This action cannot recall Hunters already assigned.";
+                }
+            }else if(!active||!NativeMonsterGateBridge.requestReinforcement(server,id)){
                 status="denied";message="No current native response can accept another reinforcement request, or a request is pending or cooling down.";
             }else{status="applied";message="Reinforcement requested. The native response will check eligible Hunters, legal crossings, strength and capacity.";}
         }else if(!request.verb().equals("incident_live"))

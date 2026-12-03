@@ -135,6 +135,62 @@ public final class NativeTransportOwnershipGameTests {
     private static HunterSocietySavedData load(CompoundTag tag,HolderLookup.Provider registries)throws Exception{
         var load=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);load.setAccessible(true);return (HunterSocietySavedData)load.invoke(null,tag,registries);
     }
+    /** The native expiry owner, wallet and saved-booking record only. Flight
+     * geometry/door admission remain the separate genuine client journey gate. */
+    @GameTest(template="empty",batch="huntersgates_charter_booking_window",timeoutTicks=56_000)
+    public static void paidCharterBookingSurvivesARealLaterDoorWindowThenExpiresOnce(GameTestHelper helper)throws Exception {
+        var city=new NativeSocietyCityLifeGameTests.Fixture(helper,false);
+        var customer=TestHunters.unawakened(helper);city.registerPlayer(customer.player);
+        customer.state().golds=1_000;
+        var simulator=MtrNativeAdapter.simulator(city.level).orElseThrow();
+        var extra=new org.mtr.core.data.VehicleExtraData(new org.mtr.core.serializer.JsonReader(new org.mtr.libraries.com.google.gson.JsonObject()));
+        var body=new org.mtr.core.data.Vehicle(extra,null,org.mtr.core.data.TransportMode.AIRPLANE,simulator);
+        long nativeId=body.getId();UUID ticket=UUID.randomUUID(),registration=PrivateAirService.recordId(city.level,nativeId);
+        var route=new Route("charter/"+nativeId+"/"+ticket,"f/0/0/airport/0","f/1/0/airport/0",Mode.FLIGHT,0,
+                1701,500,48,1,ServiceStatus.READY,"native_charter_expiry_owner_fixture",List.of("mtr/expiry_fixture"));
+        var actor=new Actor(ActorKind.PLAYER,customer.player.getUUID());long created=TransportService.clock(city.level.getServer());
+        var state=new TransportState[]{TransportService.state(city.level.getServer())};state[0].register(route);
+        helper.assertTrue(com.nexshey.huntersociety.market.PlayerGuildFunds.spend(customer.player,500),"The actual native wallet pays for this expiry-owner fixture");
+        state[0].book(ticket,actor,Purpose.PERSONAL,List.of(route),created,"");
+        state[0].registerVehicle(new Vehicle(registration,new Actor(ActorKind.PUBLIC,new UUID(0,1)),"mtr:a320",route.origin(),
+                VehicleStatus.TRAVELLING,registration,null,customer.player.getUUID(),Long.MAX_VALUE,0,true,Set.of(),0,100,"mtr/123/"+nativeId));
+        var fleet=Map.of(nativeId,body);boolean[] closed={false},saved={false},boundary={false};long started=System.nanoTime();
+        Runnable close=()->{if(!closed[0]){closed[0]=true;customer.close();city.close();}};
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
+            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info){}
+            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner){close.run();}
+            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner){close.run();}
+            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo old,net.minecraft.gametest.framework.GameTestInfo next,net.minecraft.gametest.framework.GameTestRunner runner){close.run();}
+        });
+        helper.onEachTick(()->{
+            if(closed[0])return;
+            try {
+                helper.assertTrue(System.nanoTime()-started<java.util.concurrent.TimeUnit.SECONDS.toNanos(90),"Bounded native expiry-owner fixture; no world/transport clock edits");
+                long elapsed=TransportService.clock(city.level.getServer())-created;
+                if(city.level.getGameTime()%10==0)PrivateAirService.advance(city.level,state[0],fleet);
+                if(elapsed>=205&&!saved[0]){
+                    var trip=state[0].trip(ticket);long gold=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(customer.player);
+                    helper.assertTrue(!trip.terminal()&&PrivateAirService.mayBoard(state[0],trip,nativeId,customer.player.getUUID())&&gold==500,
+                            "A paid charter must survive the real205-second later-door interval; status="+trip.status()+", gold="+gold+", elapsed="+elapsed);
+                    var encoded=TransportCodec.encode(state[0]);var restored=TransportCodec.decode(encoded);
+                    helper.assertTrue(TransportCodec.encode(restored).equals(encoded)&&restored.trip(ticket).createdCycle()==created,"Native saved booking keeps its original creation clock, owner and paid escrow");
+                    var services=SocietyServices.state(city.level.getServer());city.carrier.hg$setServices(new SocietyServicesState(services.life(),services.commerce(),services.civic(),services.policyRevision(),services.cityLife(),restored));
+                    state[0]=restored;saved[0]=true;
+                }
+                if(elapsed==2700){helper.assertTrue(!state[0].trip(ticket).terminal(),"The exact native boarding-window boundary remains usable");boundary[0]=true;}
+                if(elapsed>=2701){
+                    PrivateAirService.advance(city.level,state[0],fleet);
+                    helper.assertTrue(saved[0]&&boundary[0]&&state[0].trip(ticket).status()==Status.CANCELLED
+                            &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(customer.player)==1000
+                            &&!PrivateAirService.mayBoard(state[0],state[0].trip(ticket),nativeId,customer.player.getUUID()),"Native expiry cancels the same unboarded reservation and refunds its500 paid gold once");
+                    PrivateAirService.advance(city.level,state[0],fleet);
+                    helper.assertTrue(com.nexshey.huntersociety.market.PlayerGuildFunds.balance(customer.player)==1000&&state[0].refund(actor)==0&&fleet.get(nativeId)==body,"Repeated expiry creates no duplicate refund or replacement native body");
+                    close.run();helper.succeed();
+                }
+            }catch(Throwable failure){close.run();if(failure instanceof RuntimeException runtime)throw runtime;throw new IllegalStateException(failure);}
+        });
+    }
+
     private static final class Fixture implements AutoCloseable{
         final NativeSocietyCityLifeGameTests.Fixture city;final TestHunters owner,buyer;final InfrastructurePlan.Facility dealer,parking;
         final AABB parkingBox;final List<ChunkPos> forced=new ArrayList<>();final List<GuildData> guilds=new ArrayList<>();final List<SocietyPlayerProfile> accounts=new ArrayList<>();boolean closed;

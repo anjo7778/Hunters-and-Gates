@@ -146,7 +146,7 @@ public final class NativeTransportAirDispatchGameTests {
                             helper.assertTrue(error<.25,"Native arrival guidance differs from actual original open stop by "+error+"m");
                         }
                     }
-                    helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null,"Read-only guidance cannot load native route chunks");
+                    helper.assertTrue(fixture.level.getChunkSource().getChunkNow(fixture.x>>4,fixture.z>>4)==null,"Read-only guidance cannot load native route chunks");
                     validated.add(siding);
                     System.out.println("HG_NATIVE_AIR_PREVIEW vehicle="+vehicle.getId()+" siding="+siding+" forecastTick="+predictedAt.get(siding)+" actualOpenStopTick="+ticks[0]+" originalRemaining="+prediction.remaining());
                     if(validated.size()==2){done[0]=true;fixture.succeedAfterCleanup(helper);return;}

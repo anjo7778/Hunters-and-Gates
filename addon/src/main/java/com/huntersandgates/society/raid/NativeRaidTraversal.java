@@ -68,6 +68,7 @@ public final class NativeRaidTraversal {
                 return List.of("Native room boundaries changed; the old return trail is unavailable.");
         var exit=RaidExitEvidence.review(reviewed.access().exit(),reviewed.access().volumes(),state.points());
         var result=new ArrayList<String>();
+        result.addAll(NativeRaidHelperHandoff.describeMuster(player,reviewed.access()));
         result.add(switch(exit.status()){
             case UNKNOWN -> "Native return status unavailable.";
             case SUPPRESSED -> "Native return portal is suppressed.";

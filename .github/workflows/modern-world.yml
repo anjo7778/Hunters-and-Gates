@@ -49,13 +49,35 @@ jobs:
           fi
           python - <<'PY'
           from pathlib import Path
+          import gzip
+          import hashlib
+          import json
+          import os
           import shutil
           destination = Path('addon/build/modern-native-evidence')
+          logs = []
           for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
               for name in ('terrain-cost.json', 'coarse-survey-cost.json'):
                   source = Path('addon/build') / folder / 'road-evidence' / name
                   if source.is_file():
                       shutil.copyfile(source, destination / (profile + '-' + name))
+              source = Path('addon/build') / folder / 'logs' / 'latest.log'
+              if source.is_file():
+                  archive = destination / (profile + '-latest.log.gz')
+                  digest = hashlib.sha256()
+                  size = 0
+                  with source.open('rb') as original, archive.open('wb') as output:
+                      with gzip.GzipFile(filename='', mode='wb', fileobj=output, compresslevel=6, mtime=0) as compressed:
+                          while chunk := original.read(1024 * 1024):
+                              digest.update(chunk)
+                              size += len(chunk)
+                              compressed.write(chunk)
+                  logs.append({'profile': profile, 'source': source.as_posix(), 'archive': archive.name,
+                               'original_bytes': size, 'original_sha256': digest.hexdigest(),
+                               'compressed_bytes': archive.stat().st_size})
+          (destination / 'server-logs.json').write_text(json.dumps({
+              'schema': 1, 'source_commit': os.environ['GITHUB_SHA'], 'logs': logs,
+          }, indent=2) + '\n')
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()

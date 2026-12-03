@@ -1,17 +1,41 @@
-# Active local work: Phase 7 testing continuation
+# Active work: Phase 7 testing, draft PR 193
 
 Continue from [the 3 December testing record](docs/PHASE7_TESTING_CONTINUATION.md).
-The isolated branch `integration/phase7-phase4-current-20261203` reconciles
-Phase 7 corrections with reviewed Phase 4 source `101069c6897aff00c10f09414d36ace2cd2bc4b2`.
-Canonical Phase 7 acceptance remains open at 9/11 jobs. Preserve the original
-failed runs and use exact combined-source results for all remaining gates.
-Frozen local source `4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58` passed the
-full build, 715 JVM tests, 546 Python tests, 706 source/packaged asset checks,
-and 5/5 focused native cases selected from 771. The final retention commit changes
-only documentation/evidence. The full hosted matrix and rendered acceptance
-remain required. Do not stage the local `addon/build` or `.runtime-libs` symlinks.
-New branch publication is awaiting explicit authorization after automatic
-approval review rejected the earlier GitHub push. No release is activated.
+The user authorized publication of the isolated integration branch and its
+[draft PR 193](https://github.com/anjo7778/Hunters-and-Gates/pull/193), against
+`checkpoint/phase7-completion-20261203`. Initial published head
+`7adf219002cff76d2a66c2263a24d47625cc30bc` exports the exact local snapshot
+`b8d6c25551bad1ee0b3021353dbae089a58e1e4d`, tree
+`c42c7a3448edbe1c2e4de04b6bac063128dcbfa9`, with reviewed Phase 4 parent
+`101069c6897aff00c10f09414d36ace2cd2bc4b2`.
+
+[Run 47160648485](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47160648485)
+tests actual PR merge `7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660`, with that
+same tree. At 13:18 Toronto on December 3, nine acceptance jobs passed, the
+ordinary rendered client failed, and the normal transport journey was still
+running. Full modern native passed 771 cases and its Society-absence profile
+passed 485; these include the 673/402 ordinary profile cases. Build, city,
+generation-order and coastal pause/reopen receipts were independently checked.
+Complete modern job-console retrieval remains unavailable; original source-bound
+XML and successful job steps are preserved without claiming that missing audit.
+A collection-only workflow addition preserves actual server logs in future
+artifacts without changing test commands or time limits.
+
+The client failure was a test nameplate expectation that omitted an authorized
+native guild mark. Fixture-only correction
+`c851de142f3e359746d77cbc9884757a17b6437b`, tree
+`8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28`, passed a complete local client
+run: 3,495 checks, 404 recorded captures, all 384 required captures, exit 0,
+and both unchanged strict validators. Independent visual review covered 40
+original PNGs. Preserve the earlier hosted failure and separate local exit-137
+attempt. This local pass needs hosted confirmation on the corrected source.
+Do not cancel the initial normal journey before preserving its outcome.
+
+Phase 7 remains unaccepted and unreleased. The explicit AIR approval retains
+45-minute AIR limits, a 75-minute whole fixture, 78-minute process and 90-minute
+CI job. No extension is authorized by this record. Upstream Phase 4 commits
+after `101069` have not been silently merged. Do not stage the local
+`addon/build` or `.runtime-libs` symlinks.
 
 The previous integration handoffs below are retained as historical context.
 

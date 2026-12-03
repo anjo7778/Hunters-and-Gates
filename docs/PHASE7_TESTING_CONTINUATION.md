@@ -1,6 +1,120 @@
 # Phase 7 testing continuation — 3 December 2026
 
-## Acceptance remains open
+## Current hosted continuation: draft PR 193
+
+The user authorized publication of the prepared integration branch and its
+[draft PR 193](https://github.com/anjo7778/Hunters-and-Gates/pull/193). The first
+[hosted run 47160648485](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47160648485),
+attempt 1, is still completing. Phase 7 is not accepted, released or activated.
+
+| Source identity | Exact value |
+| --- | --- |
+| Original local integration snapshot | `b8d6c25551bad1ee0b3021353dbae089a58e1e4d` |
+| Published integration head | `7adf219002cff76d2a66c2263a24d47625cc30bc` |
+| Actual CI merge | `7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660` |
+| Identical published and CI tree | `c42c7a3448edbe1c2e4de04b6bac063128dcbfa9` |
+| Reviewed Phase 4 parent | `101069c6897aff00c10f09414d36ace2cd2bc4b2` |
+
+Publication used authenticated Git Data operations after approval. Every file
+path, mode and blob was checked against the local tree. The API-created
+snapshot has a different commit identity; the original local history remains
+intact. Changes after the locally tested `4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58`
+were documentation/evidence only.
+
+### First hosted matrix, observed at 13:18 Toronto on December 3
+
+Nine required jobs passed, one failed, and the normal journey remains in
+progress. All results below belong to the initial CI merge above.
+
+| Required job | Observed result |
+| --- | --- |
+| Build and ordinary native | Passed: 715 JVM, 546 Python, 673 ordinary native and 402 Society-absence cases; 706 packaged assets verified |
+| Full modern native | Passed: 771 full and 485 Society-absence cases; zero failures, errors, skips or duplicate case IDs |
+| Rendered cities | Passed: 714 native cases, 58 rendered checks, five reviewed original images and actual save/rejoin |
+| City generation order, seeds 3 and 23 | Both passed: 467 checks, six frames and 98 equal full-height chunks per seed |
+| Modern generation order, seeds 24 and 29 | Both passed: 226/238 equal chunks, 12/15 facilities and zero retained tickets |
+| City-disabled control | Intended diagnostic passed; city audit acceptance remains false, with 97 differing chunks and 61 differing block IDs |
+| Coastal ferry | Passed: 180 checks, nine captures, both paid legs, actual 24,001 ms pause and same-world reopen |
+| Ordinary rendered client | Failed at the original public-dossier label assertion; complete corrected local result below |
+| Normal physical journeys | Running; full flight/charter/private-aircraft and common-world reopen acceptance remain outstanding |
+
+The [hosted receipt bundle](evidence/phase7-pr193-hosted-initial/MANIFEST.json)
+retains the original verification, artifact and job receipts.
+
+These profiles overlap: the 771 modern cases retain all 673 ordinary cases;
+the 485 modern absence cases retain all 402 ordinary absence cases. Do not add
+them as distinct coverage. Both timber cases, both landmark cases and the
+old/new signal controls passed. Ordinary runtime mod lists were inspected in
+the complete console log. Modern XML, source identities and runtime-isolation
+steps passed; repeated transport errors blocked retrieval of its complete
+console. That specific mod-list audit remains unverified. A collection-only
+workflow addition preserves exact full/absence server logs as gzip with hashes
+for a future run. It does not recover the missing console or alter commands.
+
+Coastal evidence records native travel of 131.556565 and 127.350257 metres and
+two 2-gold fares. During 482 real pause render frames, server/native clocks,
+vehicle and passenger remained unchanged. Actual reopen retained four fleet
+identities and five plan identities; the subsequent observed 3,050 native
+milliseconds equal 61 server ticks. This is coastal acceptance only.
+
+### Client correction and complete local verification
+
+The original hosted client completed 2,535 checks and 290 declared captures
+before failing the second dossier assertion. Its first assertion established
+the actual native profile, entity and skin; the portrait was available. The
+four-actor predicate expected labels to end in bare actor names. Native
+synchronization legitimately appended guild marks after the fixture published
+active association licenses. Original earlier/later PNGs show that transition.
+Raw per-actor states were not recorded at the exact failure instant, so no
+first failing actor is invented.
+
+Fixture-only commit `c851de142f3e359746d77cbc9884757a17b6437b`, tree
+`8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28`, records actual authorized guild
+marks on the server thread and requires those exact labels. It retains all
+four original rank/name/entity/visibility/skin/functional-rank predicates and
+both dossier assertions. Bounded failure-only diagnostics rethrow the original
+exception. Production code, native synchronization, clocks, movement, immunity,
+fixture waits and timeouts are unchanged.
+
+The first local attempt used a 4 GiB client heap. The client JVM exited 137
+after 783 checks, before the dossier gate; Gradle returned 1. No out-of-memory cause is asserted without kernel
+proof; it is not a pass. The complete fresh retry used a 2 GiB heap, the same
+full plan and deadlines. It finished with **exit 0, 3,495 checks, 404 recorded
+captures, all 384 required captures, and 10,218 world frames**. Both unchanged
+strict validators passed. All 450 original files remained unchanged during
+independent verification.
+
+Independent review inspected 40 original PNGs: all 11 upstream phone captures,
+all 23 Phase 7 phone captures, the regional map, nameplates/dossier, and three
+forge poses. No blocking visual issue was found. Long nameplates overlap at
+the original camera distance; exact all-four text agreement is established by
+the mandatory predicates. Curios slot, activation, charge, cooldown and denial
+checks passed without a dedicated image, actual reconnect or live Aegis claim.
+The [client evidence manifest](evidence/phase7-pr193-client-c851/MANIFEST.json)
+retains original hashes, receipts, selected images and these limits.
+
+The local correction does not change the failed hosted source's result. The
+corrected published revision must pass the complete hosted matrix.
+
+### Newer upstream work remains separate
+
+Separate Phase 4 [run 47155716742](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47155716742)
+tested merge `13eef779f3aa977a0ea4f06c074840b50b3c6553`, tree
+`36cf25b1d1a823467de7841b65a143dad7404903`. It completed a paid
+9,100.322518-metre public flight and exact destination alighting, then failed
+the 75-minute total watchdog during private-charter boarding. The charter's own
+native bound had not expired. It paid 500 gold, but no completed charter or
+final reopen receipt exists. The hosted strict verifier was skipped after the
+gameplay failure. This is separate upstream evidence, not Phase 7 acceptance
+or an established cause of delayed boarding.
+
+No later upstream gate, shrine, AIR setup or validator change is included
+without separate review. The [explicit AIR approval](PHASE4_NATIVE_AIR_WAIT_APPROVAL.md)
+still fixes 45-minute AIR/component limits, the 240-second clock-stall guard,
+75-minute full fixture, 78-minute process and 90-minute CI job. No deadline has
+been extended.
+
+## Historical canonical acceptance and initial local preparation
 
 The canonical Phase 7 source remains `c06c855fe504dd147797d0734e96931e8edc6443`
 in [PR 182](https://github.com/anjo7778/Hunters-and-Gates/pull/182).
@@ -214,7 +328,7 @@ See the complete [final validation summary](evidence/phase7-testing-continuation
 [Python receipt](evidence/phase7-testing-continuation/final-validation/receipt.json),
 and [native receipt](evidence/phase7-testing-continuation/final-validation/native-focused/receipt.json).
 
-## Remaining acceptance and publication
+## Historical remaining gates before authorized publication
 
 The full native profiles and Society-absence controls, strict rendered client
 and normal journeys, coastal pause/reopen, independent generation-order
@@ -223,13 +337,11 @@ on the combined candidate. The five-case native selection is deliberately
 focused; it does not replace the full 771-case inventory or the canonical matrix.
 The original canonical source still has 9/11 jobs passed and remains draft.
 
-New hosted execution requires publishing the concrete candidate branch.
-Automatic approval review rejected the earlier attempted GitHub push because
-the current instruction did not explicitly authorize external code publication.
-No alternate publication route has been used. The prepared next action is to
-push `integration/phase7-phase4-current-20261203` and open a draft PR against
-`checkpoint/phase7-completion-20261203`, preserving the failed canonical source
-while running the full matrix on the new combined revision.
+The initial push was rejected by automatic approval review because the earlier
+instruction did not explicitly authorize external code publication. The user
+subsequently approved the concrete integration branch and draft PR, now
+published as recorded above. Publication does not merge source, release it or
+activate a managed pack.
 
 Local build/dependency paths in this isolated checkout are untracked symlinks
 to prepared runtime inputs and outputs; they are not candidate source files and

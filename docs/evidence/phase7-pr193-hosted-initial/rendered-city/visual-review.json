@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-12-03T17:50:53.009531+00:00",
+  "reviewer": "assistant /root/facility_verification",
+  "job_id": 144446828696,
+  "run_id": 47160648485,
+  "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "original_result_status": "passed",
+  "recovery_note": "Direct inspection occurred before the /tmp environment reset; these restored image bytes are authenticated by the identical original GitHub ZIP digest and per-member hashes. No generated or edited substitute images.",
+  "status": "strict original city verification passed; all five required original frames inspected",
+  "limits": [
+    "The report does not claim user visual acceptance.",
+    "Vehicle driveability and intercity connectivity are outside this fixture.",
+    "Distant blue background remains; no universal flatness or full-horizon guarantee is inferred."
+  ],
+  "frames": [
+    {
+      "file": "cities_creation.png",
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "world_frame": 0,
+      "observation": "The actual world setup screen visibly enables physical cities and describes new-world-only behavior.",
+      "persistent_selected_copy": true
+    },
+    {
+      "file": "capital_skyline.png",
+      "sha256": "6baea5303fad19f2fbc374549f995bc4aab7c2cfed2ff8a54e65ee2672e46118",
+      "world_frame": 160,
+      "observation": "Capital building facades, roofs, windows, grass parcels and paved streets are visibly rendered.",
+      "persistent_selected_copy": true
+    },
+    {
+      "file": "regional_skyline.png",
+      "sha256": "84d949685e1f78bd4db988543ea08ea8d5c3d06f41175c39751b4c96f2f83b1f",
+      "world_frame": 678,
+      "observation": "A distinct regional building cluster and paved crossing are visibly rendered.",
+      "persistent_selected_copy": true
+    },
+    {
+      "file": "roads_status.png",
+      "sha256": "8126c9b2dd946071572e4f3c13d5c95d7b6f270f5bd42a3ba3010280209d28bb",
+      "world_frame": 733,
+      "observation": "The readable road-plan message explicitly reports road construction and vehicle travel as pending.",
+      "persistent_selected_copy": true
+    },
+    {
+      "file": "city_rejoined.png",
+      "sha256": "020454b3015953a80a553c7abd048eeb138e965161e20e716c1f397db675a705",
+      "world_frame": 878,
+      "observation": "Capital buildings and streets remain visibly present after the actual save/rejoin.",
+      "persistent_selected_copy": true
+    }
+  ]
+}

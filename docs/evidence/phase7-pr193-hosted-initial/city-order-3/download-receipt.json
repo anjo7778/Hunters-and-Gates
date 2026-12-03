@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-03T17:45:30.926077+00:00",
+  "artifact_id": 15752334988,
+  "artifact_name": "huntersgates-city-order-3-7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "original_zip": "artifact-15752334988.zip",
+  "bytes": 2555121,
+  "sha256": "a4cea879018e50f53e80a59a5ab23ef9f54414ca4d4bcf358c88793235a56e6d",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 9,
+  "uncompressed_bytes": 13021272,
+  "disposable_extraction": "/tmp/phase7-ci-193-recovery/city-order-3/original",
+  "download_source": "Exact connector-returned short-lived signed URL; not retained"
+}

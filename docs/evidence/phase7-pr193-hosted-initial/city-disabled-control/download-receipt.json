@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-03T17:45:30.448394+00:00",
+  "artifact_id": 15754861129,
+  "artifact_name": "huntersgates-city-disabled-order-control-7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "original_zip": "artifact-15754861129.zip",
+  "bytes": 59466,
+  "sha256": "6af35c98f49dcffcff94a2675dcc01916e7d0194a393742fac1392898b77e1a8",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 3,
+  "uncompressed_bytes": 488162,
+  "disposable_extraction": "/tmp/phase7-ci-193-recovery/city-disabled-control/original",
+  "download_source": "Exact connector-returned short-lived signed URL; not retained"
+}

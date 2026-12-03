@@ -80,11 +80,12 @@ public final class CommerceService {
         var reviewed=EquipmentMarketValue.profile(held).orElse(null);
         if(reviewed!=null&&reviewed.unique())
             return fail("World-unique relics require explicit ownership transfer until audited auction settlement is supported.");
-        // Exact first-party reviewed stacks may be auctioned even if the
-        // native market does not yet list them. No other foreign whitelist
-        // or direct native buyback behavior is changed.
+        // Exact first-party reviewed stacks and the plain coal required by
+        // the nine native refining recipes may enter funded auction escrow.
+        // Coal is an explicit input exception, not a broad native whitelist
+        // override or a direct buyback; the seller's reserve is a real offer.
         long suggested=reviewed==null?0:marketValue(held,data);
-        if(reviewed!=null?suggested<=0:!HunterMarketManager.isPersonalMarketSellable(held))
+        if(reviewed!=null?suggested<=0:!NpcRefining.plainFuel(held)&&!HunterMarketManager.isPersonalMarketSellable(held))
             return fail("This item has no valid ordinary market appraisal.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);

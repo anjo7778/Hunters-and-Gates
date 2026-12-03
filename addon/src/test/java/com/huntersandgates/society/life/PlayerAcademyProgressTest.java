@@ -39,6 +39,11 @@ final class PlayerAcademyProgressTest {
     @Test void nativeLifeCheckpointRetainsCoursesAndMigratesLegacy(){
         UUID player=UUID.randomUUID();var state=new LifeState();
         var start=Profile.EMPTY.enroll(0,5,7);
+        assertFalse(state.storePlayerAcademy(player,Profile.EMPTY,start));
+        UUID instructor=UUID.randomUUID();
+        state.enroll(instructor,LifeState.Career.INSTRUCTOR,LifeState.Specialty.FRONTLINE,"Teach",false,25,false,0,0,0);
+        state.observe(instructor,0,0,0,true,false,0,LifeState.Routine.INSTRUCTING);
+        state.registerInstructor(instructor);
         assertTrue(state.storePlayerAcademy(player,Profile.EMPTY,start));
         assertFalse(state.storePlayerAcademy(player,Profile.EMPTY,start));
         assertEquals(start,LifeState.fromJson(state.toJson()).playerAcademy(player));

@@ -42,10 +42,15 @@ public final class RaidTraversalTrail {
     }
     /** Only return past observed waypoints when still standing on the fresh end of this trail. */
     public static List<Point> backtrack(State state,Point actual,long now,int limit){
-        if(state==null||actual==null||limit<1||limit>16||state.mode()!=Mode.CONNECTED
+        return state==null?List.of():backtrackTo(state,actual,state.points().getFirst(),now,limit);
+    }
+    /** No path beyond already observed points; the caller still owns native exit permission. */
+    public static List<Point> backtrackTo(State state,Point actual,Point destination,long now,int limit){
+        if(state==null||actual==null||destination==null||limit<1||limit>16||state.mode()!=Mode.CONNECTED
                 ||!actual.equals(state.last())||now<state.tick()||now-state.tick()>MAX_GAP)return List.of();
+        int goal=state.points().indexOf(destination);if(goal<0)return List.of();
         var result=new ArrayList<Point>();
-        for(int i=state.points().size()-2;i>=0&&result.size()<limit;i--)result.add(state.points().get(i));
+        for(int i=state.points().size()-2;i>=goal&&result.size()<limit;i--)result.add(state.points().get(i));
         return List.copyOf(result);
     }
     public static byte[] save(State state){

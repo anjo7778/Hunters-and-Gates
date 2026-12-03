@@ -661,6 +661,53 @@ public final class NativeSocietyEncounterGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeInstanceReturnMetadataDoesNotExposeUndiscoveredExit(GameTestHelper helper){
+        // Isolated actual SLR saved-data instance, not generated-room gameplay.
+        // No existing world instance, portal or player is created/moved.
+        var data=new net.solocraft.dungeon.runtime.DungeonInstanceSavedData();
+        var id=UUID.randomUUID();
+        var definition=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slrdungeons","hg_exit_fixture");
+        data.create(id,definition,helper.getLevel().dimension(),316L,10,helper.getLevel().getGameTime());
+        var instance=data.getInstance(id).orElseThrow();
+        try{
+            var start=new net.minecraft.core.BlockPos(0,70,0);var exit=new net.minecraft.core.BlockPos(2,70,0);
+            instance.setPlayerStart(start);
+            instance.addOccupiedVolume(new net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds(start,new net.minecraft.core.BlockPos(8,74,8)));
+            var volumes=List.of(new com.huntersandgates.society.raid.RaidInstanceScope.Volume(
+                    new com.huntersandgates.society.raid.RaidInstanceScope.Point(0,70,0),
+                    new com.huntersandgates.society.raid.RaidInstanceScope.Point(8,74,8)));
+            var visited=new java.util.ArrayList<com.huntersandgates.society.raid.RaidInstanceScope.Point>();
+            visited.add(new com.huntersandgates.society.raid.RaidInstanceScope.Point(0,70,0));
+            instance.setExit(exit);
+            instance.setReturnPortalDeferred(false);instance.setReturnPortalSuppressed(false);
+            var read=com.huntersandgates.society.raid.NativeRaidExitStatus.read(instance);
+            var report=com.huntersandgates.society.raid.RaidExitEvidence.review(read,volumes,visited);
+            helper.assertTrue(report.status()==com.huntersandgates.society.raid.RaidExitEvidence.Status.NOT_OBSERVED
+                            &&report.observedPosition()==null,
+                    "The native registered exit does not disclose an unvisited position");
+            visited.add(new com.huntersandgates.society.raid.RaidInstanceScope.Point(1,70,0));
+            visited.add(new com.huntersandgates.society.raid.RaidInstanceScope.Point(2,70,0));
+            report=com.huntersandgates.society.raid.RaidExitEvidence.review(read,volumes,visited);
+            helper.assertTrue(report.status()==com.huntersandgates.society.raid.RaidExitEvidence.Status.OBSERVED
+                            &&visited.getLast().equals(report.observedPosition()),
+                    "Only an actually recorded native exit waypoint is reported by the pure evidence review");
+            instance.setReturnPortalDeferred(true);
+            report=com.huntersandgates.society.raid.RaidExitEvidence.review(
+                    com.huntersandgates.society.raid.NativeRaidExitStatus.read(instance),volumes,visited);
+            helper.assertTrue(report.status()==com.huntersandgates.society.raid.RaidExitEvidence.Status.DEFERRED
+                            &&report.observedPosition()==null,
+                    "Native deferred placement supersedes earlier observed coordinates");
+            instance.setReturnPortalSuppressed(true);
+            report=com.huntersandgates.society.raid.RaidExitEvidence.review(
+                    com.huntersandgates.society.raid.NativeRaidExitStatus.read(instance),volumes,visited);
+            helper.assertTrue(report.status()==com.huntersandgates.society.raid.RaidExitEvidence.Status.SUPPRESSED
+                            &&report.observedPosition()==null&&instance.exit().orElseThrow().equals(exit),
+                    "Native suppression is reported without clearing or replacing the existing exit marker");
+        }finally{data.remove(id);}
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void independentAbstractScopeCannotAdoptEmptyOrObservedGate(GameTestHelper helper){
         try(var f=fixture(helper)){
             var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;

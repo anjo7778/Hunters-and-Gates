@@ -66,18 +66,32 @@ public final class NativeRaidTraversal {
         for(var p:state.points())
             if(!RaidInstanceScope.contains(reviewed.access().volumes(),p))
                 return List.of("Native room boundaries changed; the old return trail is unavailable.");
-        if(state.mode()!=RaidTraversalTrail.Mode.CONNECTED||!state.last().equals(position(player))
-                ||now-state.tick()>RaidTraversalTrail.MAX_GAP)
-            return List.of("Return trail interrupted. It can reconnect only at an already recorded waypoint.",
-                    "No unobserved route or exit is inferred.");
+        var exit=RaidExitEvidence.review(reviewed.access().exit(),reviewed.access().volumes(),state.points());
         var result=new ArrayList<String>();
-        result.add("Observed return trail: "+(state.points().size()-1)+" recorded steps toward the confirmed entry position.");
-        var points=RaidTraversalTrail.backtrack(state,position(player),now,6);
+        result.add(switch(exit.status()){
+            case UNKNOWN -> "Native return status unavailable.";
+            case SUPPRESSED -> "Native return portal is suppressed.";
+            case DEFERRED -> "Native return portal placement is deferred.";
+            case NOT_REGISTERED -> "No return position is currently registered by the native instance.";
+            case NOT_OBSERVED -> "Native return position exists but has not been recorded on your current traversal trail.";
+            case OBSERVED -> "Native return position matches an observed waypoint; its actual portal interaction is not certified.";
+        });
+        if(state.mode()!=RaidTraversalTrail.Mode.CONNECTED||!state.last().equals(position(player))
+                ||now-state.tick()>RaidTraversalTrail.MAX_GAP){
+            result.add("Return trail interrupted. Reconnect at an already recorded waypoint.");
+            result.add("No unobserved route or exit is inferred.");
+            return List.copyOf(result);
+        }
+        boolean knownExit=exit.status()==RaidExitEvidence.Status.OBSERVED;
+        var destination=knownExit?exit.observedPosition():state.points().getFirst();
+        int steps=state.points().size()-1-state.points().indexOf(destination);
+        result.add("Observed return trail: "+steps+" recorded steps toward "+(knownExit?"the native return marker.":"the confirmed entry position."));
+        var points=RaidTraversalTrail.backtrackTo(state,position(player),destination,now,6);
         for(int i=0;i<points.size();i++){
             var p=points.get(i);result.add((i+1)+": "+p.x()+", "+p.y()+", "+p.z());
         }
-        if(points.isEmpty())result.add("You are at the recorded entry observation.");
-        result.add("Past observed positions only; current terrain, hazards and exit availability are not certified.");
+        if(points.isEmpty())result.add(knownExit?"You are at the recorded return marker.":"You are at the recorded entry observation.");
+        result.add("Past observed positions only; current terrain, hazards and exit interaction permission are not certified.");
         return List.copyOf(result);
     }
 }

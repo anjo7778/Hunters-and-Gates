@@ -2570,6 +2570,51 @@ justify it.
   remain incomplete. The forecast and receipts are not actual clears.
   Do not merge or publish a release before acceptance.
 
+## Advanced Raids consolidated integration follow-up (checkpoint 69)
+
+- Actual corrected checkpoints 63 and 64 compiled and executed 490
+  required native GameTests, with 489 passing in each run. Checkpoint
+  64 run 47015618743 artifact 15681328455 reports all 433 unit tests
+  passed, 143/144 required society cases passed, and one failed native
+  test: nearbyraidplanusesonlyvisiblenativerankandpermittedsquad.
+  Optional-absent runtime did not run after the required failure.
+- Retrieved the exact native XML and verified the failing combined
+  preservation assertion. Reviewed the SHA-256-pinned SLHS JAR's
+  GateOperationsManager.persistentOperation: its ownership lookup
+  synchronizes the saved mining operation's x/y/z to the current gate.
+  The fixture claimed the gate then moved it to y=310 before taking a
+  stale operation snapshot. Set the final fixture location before the
+  actual native claim and split (without weakening) the exact profile,
+  full operation and deployment preservation assertions. The corrected
+  test still requires a native rerun.
+- The completed checkpoint-64 pinned audit confirms the public
+  DungeonInstanceSavedData.Instance exit(), completed(),
+  returnPortalDeferred() and returnPortalSuppressed() accessors.
+  Read those flags from the same currently verified native instance,
+  not a separate operation registry. Suppression and deferral override
+  prior waypoint observations. A registered exit outside verified
+  occupied volumes or not already in the observed trail provides no
+  disclosed coordinates. The existing raidroute command can backtrack
+  to a previously observed native return marker, otherwise it retains
+  the actual entry observation. Never claim that a saved exit position
+  constitutes a present usable portal, authorize an interaction,
+  unlock a red gate or teleport a participant.
+- Executed Java 21 standalone ExitSmoke on exact RaidExitEvidence
+  blob `c2c163197d67385ae78c38bac0d4a64dd3a488a1`, updated
+  RaidTraversalTrail blob `96029d766692208827f6c3c8cdedc029baebb253`
+  and RaidInstanceScope blob `286ba6fc60b22c7581eac1783e4846b9bae3a5b2`:
+  5,000 generated layouts, 765,000 passing checks of suppressed/deferred
+  metadata, hidden and outside-volume markers, observed-only route
+  selection, stale rejection and trail codec round-trip. Added JUnit
+  and an isolated actual SLR saved-instance metadata GameTest. This
+  is not native generated-dungeon movement or exit acceptance.
+- Consolidated exact-source CI 47026800097 was queued. Actual autonomous
+  interior generation and exploration, verified portal interaction
+  permission, physical casualty transportation/rescue, authoritative
+  individual encounter settlement and rendered/performance acceptance
+  remain unfinished. No main merge or release. The branch must not
+  be described as complete merely because an earlier subset passed.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

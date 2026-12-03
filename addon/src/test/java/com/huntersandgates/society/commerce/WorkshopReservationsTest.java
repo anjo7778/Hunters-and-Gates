@@ -98,6 +98,58 @@ class WorkshopReservationsTest {
         assertTrue(saved.productionEvidence(job.production()).isEmpty());
     }
 
+    private static CompoundTag stackTag(String item,int count){
+        var tag=new CompoundTag();tag.putString("id",item);tag.putInt("count",count);return tag;
+    }
+    @Test void transferIntentRetainsOriginalsAndNeverReleasesOrReplays(){
+        var state=new CommerceState();var hunter=UUID.randomUUID();
+        var a=stock(state,hunter,"huntersgates:argentite_ingot",5);
+        var b=stock(state,hunter,"huntersgates:argentite_ingot",4);
+        var pattern=stock(state,hunter,"huntersgates:sword_pattern",1);
+        var job=job(hunter,"workshop-a",new BlockPos(1,64,1),new BlockPos(2,64,1),
+            debit(a,2,false),debit(b,1,false),debit(pattern,1,true));
+        assertTrue(WorkshopReservations.reserve(state,job));
+        var packed=stackTag("huntersgates:argentite_ingot",3);
+        var transfer=new WorkshopTransfers.Transfer(job.id(),WorkshopTransfers.Phase.INTENT,56,100,20,40,
+            "SHAPING",2,3,List.of(packed,new CompoundTag()),pattern.stack,stackTag(job.production().item(),1));
+        var wrong=new WorkshopTransfers.Transfer(job.id(),WorkshopTransfers.Phase.INTENT,56,100,20,40,
+            "SHAPING",2,3,List.of(stackTag("huntersgates:argentite_ingot",4),new CompoundTag()),
+            pattern.stack,stackTag(job.production().item(),1));
+        assertFalse(WorkshopTransfers.begin(state,job,wrong));
+        assertTrue(WorkshopTransfers.begin(state,job,transfer));
+        assertFalse(WorkshopTransfers.begin(state,job,transfer));
+        assertFalse(WorkshopReservations.release(state,job.id()));
+        packed.putInt("count",64);
+        transfer.inputs().getFirst().putInt("count",64);
+        assertEquals(3,transfer.insertion(0).getInt("count"));
+        assertTrue(transfer.insertion(transfer.outputSlot()).isEmpty());
+        var loaded=CommerceState.fromTag(state.toTag());
+        assertEquals(transfer,loaded.workshopTransfers.get(job.id()));
+        assertTrue(WorkshopReservations.currentOriginals(loaded,loaded.workshopJobs.get(job.id())));
+        assertFalse(WorkshopReservations.release(loaded,job.id()));
+        assertTrue(WorkshopTransfers.loaded(loaded,job.id()));
+        assertFalse(WorkshopTransfers.loaded(loaded,job.id()));
+        var after=CommerceState.fromTag(loaded.toTag());
+        assertEquals(WorkshopTransfers.Phase.LOADED,after.workshopTransfers.get(job.id()).phase());
+        WorkshopTransfers.quarantine(after,job.id());
+        var quarantined=CommerceState.fromTag(after.toTag());
+        assertEquals(WorkshopTransfers.Phase.QUARANTINED,quarantined.workshopTransfers.get(job.id()).phase());
+        assertFalse(WorkshopReservations.release(quarantined,job.id()));
+        assertFalse(WorkshopTransfers.loaded(quarantined,job.id()));
+        assertEquals(a.stack,quarantined.lot(a.id).stack);
+        assertEquals(b.stack,quarantined.lot(b.id).stack);
+        assertEquals(pattern.stack,quarantined.lot(pattern.id).stack);
+        assertEquals(3,quarantined.lots().size());
+        assertTrue(quarantined.productionEvidence(job.production()).isEmpty());
+
+        var corrupt=quarantined.toTag();
+        var row=corrupt.getList("workshop_transfers",net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0);
+        row.getList("inputs",net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).putInt("count",4);
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(corrupt));
+        var missing=quarantined.toTag();missing.remove("workshop_jobs");
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(missing));
+    }
+
     @Test void invalidAndOrphanedLocksFailClosed(){
         var state=new CommerceState();var hunter=UUID.randomUUID();
         var a=stock(state,hunter,"huntersgates:argentite_ingot",5);

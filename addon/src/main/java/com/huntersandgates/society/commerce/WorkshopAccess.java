@@ -30,6 +30,11 @@ public final class WorkshopAccess {
         if(level==null||position==null||!level.dimension().equals(Level.OVERWORLD)
                 ||!level.getServer().isSameThread()||!ModList.get().isLoaded("hunter_society")
                 ||!ModList.get().isLoaded("slrforge"))return false;
+        // A machine marker is authoritative for denial even if the society
+        // save rolled back to a pre-transfer snapshot or lost the journal.
+        if(WorkshopMachineCustody.at(level,position))return true;
+        if(perimeter)for(var direction:Direction.values())
+            if(WorkshopMachineCustody.at(level,position.relative(direction)))return true;
         var data=SocietyServices.nativeData(level.getServer());
         var carrier=(SocietyServicesCarrier)(Object)data;
         // In a quarantined society save the set of reserved sites is

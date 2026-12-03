@@ -169,7 +169,10 @@ public final class NpcWorkshopAdmission {
     static boolean cancelBeforeTransfer(MinecraftServer server,UUID id){
         if(server==null||id==null||!server.isSameThread())return false;
         var services=SocietyServices.state(server);
-        if(services==null||!WorkshopReservations.release(services.commerce(),id))return false;
+        if(services==null)return false;
+        var job=services.commerce().workshopJobs.get(id);
+        if(job==null||!WorkshopMachineCustody.unmarkedLoaded(server.overworld(),job)
+                ||!WorkshopReservations.release(services.commerce(),id))return false;
         SocietyServices.changed(server);return true;
     }
 
@@ -184,7 +187,9 @@ public final class NpcWorkshopAdmission {
                 ||!actor.getUUID().equals(job.presence())||!nearby(actor,job.station())||!nearby(actor,job.pylon())
                 ||level.getGameTime()<job.observedAt())return Optional.empty();
         var server=level.getServer();var services=SocietyServices.state(server);
-        if(services==null||!WorkshopReservations.currentOriginals(services.commerce(),job))return Optional.empty();
+        if(services==null||services.commerce().workshopTransfers.containsKey(job.id())
+                ||!WorkshopMachineCustody.unmarkedLoaded(level,job)
+                ||!WorkshopReservations.currentOriginals(services.commerce(),job))return Optional.empty();
         var data=HunterSocietySavedData.get(server.overworld());
         var profile=HunterPresenceManager.profileFor(data,actor);
         if(!eligible(actor,profile,server)||!job.hunter().equals(profile.hunterId)

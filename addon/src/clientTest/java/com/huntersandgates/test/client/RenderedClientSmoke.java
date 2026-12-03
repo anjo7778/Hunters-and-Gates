@@ -91,6 +91,9 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import com.huntersandgates.client.settings.NativeCombatPresentation;
+import net.solocraft.client.gui.EquippedAbilitiesScreen;
+import net.solocraft.util.SystemClientConfig;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -211,6 +214,7 @@ public final class RenderedClientSmoke {
     private long countryConflictRevision;
     private long savedCountryRevision;
     private Vec3 migrationPosition;
+    private boolean originalNativeCustomHud,originalNativeLegacyHud;
     private CountryServer.CitizenView savedCitizenship;
     private List<Object> savedCountryGeometry;
     private final Map<String, Object> countryEvidence = new LinkedHashMap<>();
@@ -511,6 +515,38 @@ public final class RenderedClientSmoke {
         pressMapping("native combat toggle input", () -> SololevelingModKeyMappings.SKILL_CYCLE_BUTTON);
         waitFor("native combat mode synchronizes", () -> clientVars() != null && clientVars().combatmode);
         serverAwait("server sees native combat mode", p -> vars(p).combatmode);
+        serverAction("enable real modern HUD in disposable native fixture",p->{
+            originalNativeCustomHud=vars(p).CustomHUD;vars(p).CustomHUD=true;vars(p).syncPlayerVariables(p);
+        });
+        action("retain native legacy HUD preference",()->{
+            originalNativeLegacyHud=SystemClientConfig.isLegacyOverlayEnabled();
+            SystemClientConfig.setLegacyOverlayEnabled(false);
+        });
+        waitFor("native modern vitals and first skill page actually render",()->clientVars()!=null
+                &&clientVars().CustomHUD&&nativeCombatDrawn(1));
+        screenshot("native_combat_hud_page1",-1);
+        action("desktop scale for native equipped skill screen",()->{mc.options.guiScale().set(1);mc.resizeDisplay();});
+        pressMapping("open real native equipped abilities",()->SololevelingModKeyMappings.OPEN_PANEL);
+        waitFor("actual native equipped abilities menu and scoped font",()->mc.screen instanceof EquippedAbilitiesScreen
+                &&NativeCombatPresentation.usesCivicFont(mc.screen));
+        waitTicks("native equipped menu opening animation",20);
+        action("select native menu first page",()->{
+            if(widgets(mc.screen.children()).stream().anyMatch(w->w.active&&w.visible&&w.getMessage().getString().equals("Page 1")))
+                clickWidget("Page 1");
+            check(nativeSkillMenuPage(1),"First native equipped skill page did not open");
+        });
+        screenCapture("native_equipped_slots_page1");
+        action("switch actual native equipped menu to second page",()->clickWidget("Page 2"));
+        action("native equipped menu retains second page and font",()->check(nativeSkillMenuPage(2)
+                &&NativeCombatPresentation.usesCivicFont(mc.screen),"Native skill menu page or typography lost"));
+        screenCapture("native_equipped_slots_page2");
+        action("return to first native equipped menu page",()->clickWidget("Page 1"));
+        action("close native equipped menu without editing slots",()->clickWidget("Close"));
+        waitFor("native equipped menu closes through original lifecycle",()->mc.screen==null);
+        action("restore ordinary HUD scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
+        serverAction("opening native skill pages preserves actual equipment and combat mode",p->check(
+                vars(p).combatmode&&vars(p).PskillPage==1&&ability("bone_barrage").equals(NativeHunterAccess.equipped(p,1))
+                        &&!cooldown(p,"bone_barrage"),"Viewing native skill pages changed equipment, combat page or cooldown"));
 
         castWithCapture("bone_barrage", 1, PowerConstructEntity.BONE);
         serverAction("survival cast consumes native mana", p -> {
@@ -541,6 +577,12 @@ public final class RenderedClientSmoke {
         waitFor("page two slot synchronizes", () -> ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player, 16)));
         pressMapping("native skill page toggle", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("second skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 2);
+        waitFor("native modern vitals and second skill page actually render",()->nativeCombatDrawn(2));
+        screenshot("native_combat_hud_page2",-1);
+        serverAction("restore original native custom HUD preference",p->{
+            vars(p).CustomHUD=originalNativeCustomHud;vars(p).syncPlayerVariables(p);
+        });
+        action("restore original native legacy HUD preference",()->SystemClientConfig.setLegacyOverlayEnabled(originalNativeLegacyHud));
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
         action("arm blaster beam capture", () -> {
             beginCapture("gaster_beam", PowerConstructEntity.BLASTER);
@@ -2504,6 +2546,22 @@ public final class RenderedClientSmoke {
         serverAction("restore disposable gear health and position",p->{NativeHandLifecycleProbe.restore(p);resetPosition(p);});
     }
 
+    private boolean nativeCombatDrawn(int page){
+        var vars=clientVars();
+        return mc.player!=null&&mc.screen==null&&vars!=null&&vars.combatmode
+                &&NativeCombatPresentation.lastPage()==page&&NativeCombatPresentation.skillFrames()==1
+                &&NativeCombatPresentation.vitalBars()==2&&NativeCombatPresentation.customHudFontUsed()
+                &&Float.isFinite(NativeCombatPresentation.mana())&&Float.isFinite(NativeCombatPresentation.maxMana())
+                &&NativeCombatPresentation.maxMana()>0&&NativeCombatPresentation.mana()>=0
+                &&NativeCombatPresentation.mana()==(float)Math.max(0d,vars.MP)
+                &&NativeCombatPresentation.maxMana()==(float)Math.max(1d,vars.Mana)
+                &&NativeCombatPresentation.health()==mc.player.getHealth()
+                &&NativeCombatPresentation.maxHealth()==Math.max(1f,mc.player.getMaxHealth());
+    }
+    private boolean nativeSkillMenuPage(int page){
+        return mc.screen instanceof EquippedAbilitiesScreen&&widgets(mc.screen.children()).stream().anyMatch(w->
+                w.active&&w.visible&&w.getMessage().getString().equals(page==1?"Page 2":"Page 1"));
+    }
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
     private void pressMapping(String name, java.util.function.Supplier<KeyMapping> mapping) {
         action(name + " down", () -> mapping.get().setDown(true));
@@ -2848,6 +2906,7 @@ public final class RenderedClientSmoke {
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen
+                    || mc.screen instanceof EquippedAbilitiesScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
@@ -2938,6 +2997,22 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
+                if(name.startsWith("native_combat_hud_page")){
+                    int page=name.endsWith("1")?1:2;
+                    check(nativeCombatDrawn(page),"Native resource or skill page proof does not match captured frame");
+                    capture.put("native_skill_page",page);capture.put("native_skill_strips",NativeCombatPresentation.skillFrames());
+                    capture.put("native_vital_bars",NativeCombatPresentation.vitalBars());
+                    capture.put("native_scoped_font",NativeCombatPresentation.customHudFontUsed());
+                    capture.put("native_hud_values",Map.of("hp",NativeCombatPresentation.health(),"max_hp",NativeCombatPresentation.maxHealth(),
+                            "mp",NativeCombatPresentation.mana(),"max_mp",NativeCombatPresentation.maxMana()));
+                    capture.put("native_state_matches",true);
+                }
+                if(name.startsWith("native_equipped_slots_page")){
+                    int page=name.endsWith("1")?1:2;
+                    check(nativeSkillMenuPage(page)&&NativeCombatPresentation.usesCivicFont(mc.screen),"Native equipped page or scoped font missing");
+                    capture.put("screen","sololeveling_equipped_abilities");capture.put("native_skill_page",page);
+                    capture.put("native_scoped_font",true);capture.put("native_menu_instance",true);
+                }
                 if(directionalCapture(name)){
                     var draw=SansFacingAudit.current(directionalSkull);
                     check(draw.get("muzzle_dot") instanceof Number dot&&dot.doubleValue()>.9999,"Actual captured typed renderer pose is misaligned: "+draw);

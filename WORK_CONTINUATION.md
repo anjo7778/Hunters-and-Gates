@@ -1,4 +1,15 @@
-# Current branch: Phase 2 continuation
+# Current branch: Phase 8 simulation baseline
+
+The user authorized starting Phase 8. Work is isolated on
+`feature/phase8-simulation-baseline`, based on released main
+`e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28`.
+Read [`docs/PHASE8_SIMULATION_BASELINE.md`](docs/PHASE8_SIMULATION_BASELINE.md)
+for the scope, measurement boundaries, verification and remaining work.
+The candidate version is `0.5.0-alpha.8-phase8.1`; the managed release pin is
+unchanged. Preserve the ongoing Phase 6/7 and other development branches.
+No Phase 8 final integration or release acceptance is implied by this kickoff.
+
+# Historical branch handoff: Phase 2 continuation
 
 This branch continues combat, movement and appearance in PR #54. Start with
 [`docs/PHASE2_NEXT_CHAT_HANDOFF.md`](docs/PHASE2_NEXT_CHAT_HANDOFF.md) and the

@@ -52,7 +52,19 @@ public final class CountryServer {
     public record Result(String status, String message, Snapshot snapshot) {}
     private static final Map<MinecraftServer, CountrySavedData> ACTIVE = new WeakHashMap<>();
     private static final Set<MinecraftServer> NEW_GEOGRAPHY = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Map<MinecraftServer, RegionalSimulationMetrics> REGIONAL_METRICS =
+            Collections.synchronizedMap(new WeakHashMap<>());
     private CountryServer() {}
+
+    /** Bounded diagnostics only; this does not load SavedData or enumerate any characters. */
+    public static RegionalSimulationMetrics.Snapshot regionalMetrics(MinecraftServer server) {
+        requireThread(server);
+        return REGIONAL_METRICS.computeIfAbsent(server, ignored -> new RegionalSimulationMetrics()).snapshot();
+    }
+    public static void recordRegionalTick(MinecraftServer server, RegionalSimulationMetrics.TickSample sample) {
+        requireThread(server);
+        REGIONAL_METRICS.computeIfAbsent(server, ignored -> new RegionalSimulationMetrics()).record(sample);
+    }
 
     public static CountrySavedData data(MinecraftServer server) {
         requireThread(server);
@@ -183,19 +195,38 @@ public final class CountryServer {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void tick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer(); CountrySavedData saved = data(server);
-        if (!saved.healthy()) return;
+        long admissionStarted = System.nanoTime();
+        if (!saved.healthy()) {
+            recordRegionalTick(server, RegionalSimulationMetrics.TickSample.unavailable(
+                    server.overworld().getGameTime(), ModList.get().isLoaded("hunter_society")
+                            ? RegionalSimulationMetrics.Mode.NATIVE_SOCIETY : RegionalSimulationMetrics.Mode.WORLD_TIME,
+                    RegionalSimulationMetrics.Status.COUNTRY_DATA_UNAVAILABLE,
+                    Math.max(0, System.nanoTime() - admissionStarted)));
+            return;
+        }
         if (server.getTickCount() % 20 == 0) for (ServerPlayer player : server.getPlayerList().getPlayers()) registerPlayer(player, saved);
         if (ModList.get().isLoaded("hunter_society")) NativeSocietyCountryBridge.tick(server);
         else {
+            long started = System.nanoTime();
             long before = saved.state().changes();
-            saved.state().advance(server.overworld().getGameTime() / 24000, 16, System.nanoTime() + 1_000_000);
+            long observedCycle = server.overworld().getGameTime() / 24000;
+            long advanceStarted = System.nanoTime();
+            int processed = saved.state().advance(observedCycle, 16,
+                    System.nanoTime() + RegionalSimulationMetrics.SOFT_BUDGET_NANOS);
+            long advanceNanos = Math.max(0, System.nanoTime() - advanceStarted);
             if (saved.state().changes() != before) saved.setDirty();
+            recordRegionalTick(server, new RegionalSimulationMetrics.TickSample(server.overworld().getGameTime(),
+                    RegionalSimulationMetrics.Mode.WORLD_TIME, RegionalSimulationMetrics.Status.RUNNING, false,
+                    0, 0, processed, saved.state().pendingCount(), saved.state().citizenCount(),
+                    observedCycle, saved.state().completedCycle(), saved.state().workCycle(),
+                    0, 0, advanceNanos, Math.max(0, System.nanoTime() - started)));
         }
     }
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {
         ACTIVE.remove(event.getServer());
         NEW_GEOGRAPHY.remove(event.getServer());
+        REGIONAL_METRICS.remove(event.getServer());
         if (ModList.get().isLoaded("hunter_society")) NativeSocietyCountryBridge.reset();
     }
 }

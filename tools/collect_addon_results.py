@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 
 from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
+from phase8_simulation_evidence import from_files as phase8_baseline
 
 
 SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
@@ -161,6 +162,17 @@ def collect(root: Path) -> dict:
                 result["population_benchmark"] = benchmark
                 (output / "population-benchmark.json").write_text(
                     json.dumps({"commit": result["commit"], **benchmark}, indent=2) + "\n", encoding="utf-8")
+    # This development-only baseline requires the exact population XML pass,
+    # matching source/run markers, current raw XML and bounded valid observations.
+    # An unverified report replaces any old summary; it grants no release gate.
+    try:
+        result["phase8_simulation"] = phase8_baseline(
+            native_log, build / "gametest-world" / "gametest-results.xml", result["commit"])
+    except (OSError, ValueError, TypeError, ET.ParseError) as error:
+        result["phase8_simulation"] = {"schema": 1, "status": "unverified", "error": str(error),
+                                       "whole_world_acceptance": False}
+    (output / "phase8-simulation-baseline.json").write_text(
+        json.dumps(result["phase8_simulation"], indent=2, allow_nan=False) + "\n", encoding="utf-8")
     text = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(text, encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

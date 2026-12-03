@@ -23,6 +23,7 @@ FLAGS = (
     "prerequisite_stock_preprovisioned", "original_core_and_frame_consumed", "npc_first_owner", "actual_npc_ward",
     "native_seven_day_resale", "stale_bearer_denied", "cooldown_preserved", "production_ledger_reloaded_from_disk",
     "inventory_reloaded_from_disk", "original_event_replay_denied", "sole_final_original", "controlled_native_simulation_cycles",
+    "original_helper_preserved_during_navigation",
 )
 
 
@@ -41,6 +42,9 @@ def verify_evidence(row: dict) -> dict:
             "The fixture must disclose its controlled native simulation clock and actual work processing")
     shared.integer(row, "native_resale_cycle_threshold", 7, 7)
     shared.integer(row, "fixture_loaded_chunks", 1, 16)
+    shared.integer(row, "controlled_navigation_steps", 1, 16_000)
+    require(shared.positive(row, "maximum_player_navigation_step") <= 4,
+            "Controlled navigation must preserve the original native party through bounded per-tick movement")
     before = shared.integer(row, "native_cycle_before", 0, 2**63 - 1)
     after = shared.integer(row, "native_cycle_after", before + 7, 2**63 - 1)
     require(row.get("npc_rank") == "S", "The controlled native helper must retain its human S licence")

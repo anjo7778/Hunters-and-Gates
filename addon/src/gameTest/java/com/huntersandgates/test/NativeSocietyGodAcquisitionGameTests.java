@@ -294,6 +294,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
         void beforeEntry() throws Exception {}
         void confirmEntry(){GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"solo");}
         boolean readyForBoss(){return true;}
+        boolean moveToEncounter(Vec3 position)throws Exception {move(position);return true;}
         LivingEntity damageActor(){return hunter.player;}
         UUID finder(){return hunter.player.getUUID();}
         net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> attackType(){return DamageTypes.PLAYER_ATTACK;}
@@ -425,7 +426,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     for (int z = lair.bounds().min().getZ() >> 4; z <= lair.bounds().max().getZ() >> 4; z++) force(x, z);
                 var target = encounter.triggerBounds().map(NativeSocietyGodAcquisitionGameTests::center)
                         .orElseGet(() -> center(lair.bounds()));
-                move(Vec3.atBottomCenterOf(target));
+                if(!moveToEncounter(Vec3.atBottomCenterOf(target)))return false;
                 stage = 3; stageTick = now; return false;
             }
             if (stage == 3) {

@@ -123,12 +123,15 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
         SocietyHunterProfile finderProfile;
         HunterEntity raidBody,homeBody;
+        NativeAegisDiscovery.NpcParty admittedParty;
         Mob threat;
         CommerceState commerce;
         Lot frame,core,alternative;
         UUID originalDrop;
         long openingCycle,framePaid,npcGoldBeforeBid,usedAt,readyAt,uniqueRevision;
-        int afterPhase,altarStrikes,npcRefusals;
+        int afterPhase,altarStrikes,npcRefusals,navigationSteps;
+        long lastNavigationTick=Long.MIN_VALUE;
+        double largestNavigationStep;
         boolean copiedDropDenied,missingRosterDenied,nativeReturn,wardObserved,staleBearerDenied,tradeObserved;
         ItemStack usedBearer;
 
@@ -199,10 +202,30 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking");
             for(var body:nativeHelpers)if(body!=raidBody)body.setNoAi(true);
-            helper.assertTrue(NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null
+            admittedParty=NativeAegisDiscovery.npcParty(raidBody,instance.id());
+            helper.assertTrue(admittedParty!=null
                     &&!instance.participants().contains(finderProfile.hunterId),
                 "The exact helper is authorized through the actual player participant and native roster, without adding an NPC participant");
             return true;
+        }
+        @Override boolean moveToEncounter(Vec3 position)throws Exception{return moveWithinOriginalParty(position);}
+        boolean moveWithinOriginalParty(Vec3 position)throws Exception{
+            // Native entry transition tracking intentionally retires helpers
+            // after a large player teleport. Exercise controlled navigation in
+            // small per-tick steps, without rewriting that native tracking or
+            // selecting a replacement body after a transition.
+            helper.assertTrue(raidBody!=null&&raidBody.isAlive()&&!raidBody.isRemoved()
+                    &&dungeon.getEntity(raidBody.getUUID())==raidBody&&admittedParty.body().equals(raidBody.getUUID())
+                    &&hunter.player.getPersistentData().hasUUID("hs_active_gate_party_id")
+                    &&admittedParty.party().equals(hunter.player.getPersistentData().getUUID("hs_active_gate_party_id")),
+                "Controlled navigation retains the exact original live native helper and admitted party: "+status());
+            var delta=position.subtract(hunter.player.position());double distance=delta.length();
+            if(distance<.001)return true;
+            long now=home.getGameTime();if(lastNavigationTick==now)return false;
+            double step=Math.min(4,distance);
+            super.move(hunter.player.position().add(delta.scale(step/distance)));
+            lastNavigationTick=now;navigationSteps++;largestNavigationStep=Math.max(largestNavigationStep,step);
+            return distance<=4;
         }
         @Override void fight(long now)throws Exception{
             helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
@@ -221,7 +244,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(now%2!=0)return;
                 for(int i=0;i<DivineAltars.altarCount(god);i++){
                     var altar=DivineAltars.interaction(god,i);if(altar==null||altar.isRemoved())continue;
-                    move(altar.position().add(0,0,1.2));
+                    if(!moveWithinOriginalParty(altar.position().add(0,0,1.2)))return;
                     helper.assertTrue(hunter.player.canInteractWithEntity(altar,0)&&hunter.player.hasLineOfSight(altar),
                         "Every native altar strike comes from a real player in reach of the original interaction body");
                     hunter.player.attack(altar);altarStrikes++;return;
@@ -229,10 +252,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 return;
             }
             if(lastAttack!=Long.MIN_VALUE&&now-lastAttack<20)return;
-            var approach=attackPosition();move(approach.add(0,0,1));
+            var approach=attackPosition();if(!moveWithinOriginalParty(approach.add(0,0,1)))return;
             raidBody.teleportTo(approach.x,approach.y,approach.z);raidBody.setDeltaMovement(Vec3.ZERO);
             helper.assertTrue(lair.bounds().contains(raidBody.blockPosition())&&raidBody.hasLineOfSight(boss)
-                    &&raidBody.distanceToSqr(boss)<9&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null
+                    &&raidBody.distanceToSqr(boss)<9&&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id()))
                     &&!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
                 "Real NPC melee is permitted only by the untouched native altar window and original admitted helper body");
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
@@ -270,7 +293,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
                 if(portals.isEmpty())return false;
                 helper.assertTrue(portals.size()==1,"Native boss completion creates one original scoped return portal");
-                move(portals.getFirst().position());portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);
+                if(!moveWithinOriginalParty(portals.getFirst().position()))return false;
+                portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);
                 afterPhase=1;return false;
             }
             if(afterPhase==1){
@@ -387,6 +411,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("npc_rank",finderProfile.rank);row.put("npc_power",finderProfile.power);row.put("npc_system_or_god_access_granted",false);
             row.put("controlled_entrant_and_helpers",true);row.put("nonwinning_helpers_ai_paused",true);
             row.put("fixture_loaded_chunks",tickets.size());
+            row.put("original_helper_preserved_during_navigation",admittedParty.body().equals(raidBody.getUUID()));
+            row.put("controlled_navigation_steps",navigationSteps);row.put("maximum_player_navigation_step",largestNavigationStep);
             row.put("boss_health_unmodified",true);row.put("boss_ai_unmodified",true);row.put("boss_initial_health",initialBossHealth);
             row.put("native_god_protection_unchanged",dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE));
             row.put("native_npc_refusals",npcRefusals);row.put("actual_player_altar_strikes",altarStrikes);row.put("native_npc_attacks",attacks);

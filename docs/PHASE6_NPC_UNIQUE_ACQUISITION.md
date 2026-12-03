@@ -26,6 +26,8 @@ The fixture uses controlled human S profiles generated through the native power 
 
 The acceptance also discloses its time controls: it advances `HunterSocietySavedData.nextSimulationCycle` and calls the existing `CommerceService.advance` to exercise funded settlement and the seven-cycle resale threshold. This proves behavior at the actual native simulation-cycle boundary. It does not claim that seven gameplay days elapsed. The ward itself expires through ordinary game ticks before the idle resale decision.
 
+Controlled player navigation advances at most four blocks per game tick. The native entry manager retires helper bodies after a large player teleport; the fixture respects that original transition policy and keeps the same admitted helper body through navigation and combat. It does not rewrite transition samples, recreate a removed body, or swap to a replacement helper.
+
 The same journey checks copied ground-drop rejection, absent helper-membership rejection, original NPC pickup before player acquisition, native return and canonical rematerialization, funded frame acquisition, two-original consumption, NPC ward use, the existing resale decision, funded player purchase, cooldown continuity, stale-token rejection, compressed inventory reload, production ledger reload, and original-event replay denial.
 
 The core full-pack profile is sufficient for this dedicated case: real SLR, Hunter Society, Dungeon Expansion, Forgeworks and Curios remain present. Lost Cities and the transport engines are exercised by their separate integration suites.

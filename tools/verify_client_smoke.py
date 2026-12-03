@@ -47,6 +47,10 @@ REQUIRED |= SOCIETY_PAGES.keys()
 MARKET_INSPECTION_FRAMES = {"society_market_inspect": False, "society_market_compare": True,
                             "society_market_compare_wide": True}
 REQUIRED |= MARKET_INSPECTION_FRAMES.keys()
+SERVICE_RECORD_FRAMES = {"society_service_quote_details": ("QUOTE", False),
+                         "society_service_quote_actions": ("QUOTE", True),
+                         "society_service_contract_details": ("CONTRACT", False),
+                         "society_service_contract_actions": ("CONTRACT", True)}
 OPERATIONS_PAGES = {
     "society_command_live_terrain": (False, False),
     "society_command_hunter_picker": (False, False),
@@ -87,7 +91,7 @@ PHONE_PAGES = {"phone_news": "NEWS", "phone_bank": "BANK", "phone_market": "MARK
                "phone_inbox": "INBOX", "phone_contacts": "CONTACTS", "phone_rankings": "RANKINGS",
                "phone_alerts": "ALERTS", "phone_market_wide": "MARKET",
                "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
-FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map"}
+FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map"} | SERVICE_RECORD_FRAMES.keys()
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
@@ -698,8 +702,40 @@ def verify_market_comparison(services, screenshots, checks):
             raise ValueError("Market comparison frame does not match the two native escrow lots: " + name)
 
 
+def verify_service_records(services, screenshots, checks):
+    required = {"open actual native quote detail record", "verify service quote actions remain local",
+                "native quote reader does not charge wallet", "open actual purchased native contract details",
+                "verify actual contract offers cancellation", "review contract cancellation without submission",
+                "native contract detail and dismissed review conserve wallet and terms"}
+    ends, retainer = services.get("contract_ends"), services.get("contract_retainer")
+    if (services.get("contract_read_only") is not True or not required.issubset(checks)
+            or type(ends) is not int or ends < 0 or type(retainer) is not int or retainer < 0):
+        raise ValueError("Missing native service record and read-only contract evidence.")
+    quote_id = None
+    for name, (kind, actions) in SERVICE_RECORD_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("screen") != "huntersgates_service_record" or frame.get("construct_kind") != -2
+                or frame.get("record_kind") != kind or frame.get("actions") is not actions
+                or frame.get("ready") is not True or type(frame.get("snapshot_day")) is not int
+                or frame["snapshot_day"] < 0 or type(frame.get("offered_actions")) is not int):
+            raise ValueError("Invalid rendered native service record: " + name)
+        if kind == "QUOTE":
+            if (frame.get("quote_gold") != 350 or frame.get("quote_days") != 7
+                    or frame["offered_actions"] != 2 or not frame.get("record_id")):
+                raise ValueError("Native service record quote terms are missing: " + name)
+            if quote_id is None:
+                quote_id = frame["record_id"]
+            elif quote_id != frame["record_id"]:
+                raise ValueError("Native service record lost exact quote selection: " + name)
+        elif (frame.get("record_id") != services.get("contract_uuid") or frame.get("contract_status") != "ACTIVE"
+                or frame.get("contract_ends") != ends or frame.get("contract_retainer") != retainer
+                or frame["snapshot_day"] > ends or frame["offered_actions"] != 1):
+            raise ValueError("Native service record contract terms contradict the actual owner contract: " + name)
+
+
 def verify_society_services(services, screenshots, checks):
     verify_market_comparison(services, screenshots, checks)
+    verify_service_records(services, screenshots, checks)
     flags = ("registration_packet", "auction_packet", "quote_before_payment", "service_packet",
              "owner_packet", "stale_rejected", "save_rejoin_verified", "claim_after_rejoin")
     required = {"Association packet registers actual native player", "auction packet preserves original item in escrow",

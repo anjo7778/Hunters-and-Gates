@@ -8,6 +8,7 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.test.NativeTimetableBound;
 import com.huntersandgates.test.NativeAirArrivalPreview;
 import com.huntersandgates.test.BoardingApproachPath;
+import com.huntersandgates.test.NativePassengerObservation;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -120,6 +121,8 @@ public final class RenderedModernTransitJourneys {
         Vec3 approachDoor;
         List<Vec3> approachPath=List.of();
         int approachPoint;
+        long deferredRiderSamples;
+        double maximumRiderPoseError;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
             nativeRoute=MtrNativeAdapter.stableId("route/"+route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElseThrow());
@@ -614,11 +617,49 @@ public final class RenderedModernTransitJourneys {
         }
         require(separation<=allowance*allowance,"Passenger position diverged from the actual native vehicle");
         double distance=p.position().distanceTo(leg.previous);long elapsed=Math.max(0,now-leg.lastTick);
+        if(airMode(ride)){
+            Vec3 rider=nativeAirRiderPose(vehicle,p.getUUID());
+            double error=p.position().distanceTo(rider);
+            leg.maximumRiderPoseError=Math.max(leg.maximumRiderPoseError,error);
+            // Native client movement arrives through ordinary player packets.
+            // During cold generation a queued old position can lag the actual
+            // native rider pose. It must not replace the last coherent sample's
+            // position/time or count toward any movement checkpoint.
+            var decision=NativePassengerObservation.assess(error,distance,elapsed);
+            if(decision==NativePassengerObservation.Decision.DEFER_DELAYED_POSITION){
+                if(++leg.deferredRiderSamples==1||leg.deferredRiderSamples%40==0)
+                    LOG.info("Native air passenger sample deferred journey={} tick={} rider_error={} passenger={} native_rider={}",ride.name,now,error,p.position(),rider);
+                return false;
+            }
+            require(decision==NativePassengerObservation.Decision.ACCEPT,"Native journey contains an unexplained position jump");
+        }
         require(distance<=8+12*elapsed,"Native journey contains an unexplained position jump");
         leg.travelled+=distance;leg.maxStep=Math.max(leg.maxStep,distance);leg.maxAltitude=Math.max(leg.maxAltitude,p.getY());
         leg.previous=p.position();leg.lastTick=now;
         if(leg.samples.size()<256&&(leg.samples.isEmpty()||now-((Number)leg.samples.getLast().get("tick")).longValue()>=40))sample(p,leg);
         return leg.travelled>=checkpoint;
+    }
+
+    /** Same original non-gangway local rider coordinates and native car pose
+     * used by MTR's renderer. Read-only geometry; never moves or boards a body. */
+    private static Vec3 nativeAirRiderPose(org.mtr.core.data.Vehicle vehicle,UUID identity){
+        var riders=new ArrayList<org.mtr.core.data.VehicleRidingEntity>();
+        vehicle.vehicleExtraData.iterateRidingEntities(r->{if(r.uuid.equals(identity))riders.add(r);});
+        require(riders.size()==1,"Actual native air rider record is missing or duplicated");
+        var rider=riders.getFirst();var cars=vehicle.getVehicleCarsAndPositions();
+        require(rider.isOnVehicle()&&!rider.getIsOnGangway()&&cars.size()==1&&rider.getRidingCar()==0,
+                "Air continuity requires the original single-car native rider");
+        var pair=cars.getFirst();require(pair.left().getVehicleId().equals("a320"),"Unsupported native air rider model");
+        var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
+        for(var bogie:pair.right()){
+            var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
+            poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));
+        }
+        var pose=new PositionAndRotation(poses,pair.left(),true);
+        var local=new Vec3(rider.getX(),rider.getY(),rider.getZ());
+        Vec3 point=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+        require(Double.isFinite(point.x)&&Double.isFinite(point.y)&&Double.isFinite(point.z),"Non-finite actual native rider pose");
+        return point;
     }
 
     /** Last completed, bounded server observations survive the watchdog report.
@@ -745,6 +786,8 @@ public final class RenderedModernTransitJourneys {
                 values.put("native_route",Long.toString(l.nativeRoute));
             }
             if(!l.clockPause.isEmpty())values.put("native_clock_pause_probe",l.clockPause);
+            if(airMode(ride))values.put("rider_observation",Map.of("deferred_samples",l.deferredRiderSamples,"maximum_pose_error",l.maximumRiderPoseError,
+                    "coherent_pose_limit",NativePassengerObservation.MAX_RIDER_POSE_ERROR,"original_jump_base",8,"original_jump_per_tick",12));
             values.put("travelled_metres",l.travelled);values.put("maximum_observed_step",l.maxStep);values.put("maximum_altitude",l.maxAltitude);values.put("countries",List.copyOf(l.countries));values.put("samples",List.copyOf(l.samples));return values;}).toList());
         result.put("endpoint_chunk_requests",explicitRequests-ride.requestsBefore);result.put("route_preload_requests",0);
         result.put("boarding","Ordinary player movement through real rendered native doors; native platform predicate required");

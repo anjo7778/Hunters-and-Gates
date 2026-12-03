@@ -27,3 +27,26 @@ The actual corrected client replay is still required. Native geometry proof
 alone does not establish boarding or complete Phase 4. The ordinary 240-second
 boarding limit, 45-minute AIR diagnostic and approved 75-minute complete journey
 are unchanged. No final-source release, publication or activation is claimed.
+
+## Delayed passenger observation discovered in the next actual replay
+
+The c656852 replay paid, boarded and passed the 256-metre checkpoint, then failed
+at the 512-metre stage. Original server records show a delayed player position
+about 44 metres behind the vehicle at tick 3370; the catch-up was 51.0546 metres
+at tick 3371 (the unchanged one-tick limit is 20). The original vehicle/rider
+identity was retained and the final player/head separation was 5.162 metres.
+This failed result is preserved, including normal world shutdown and raw logs.
+
+The next test-only observer requires the actual server player to match the
+original native non-gangway rider/car transform within eight metres before the
+sample can update its previous position/time or count towards a checkpoint.
+A delayed sample cannot acquire progress. The last coherent time remains the
+reference; an actually coherent one-tick teleport still fails the original
+8 + 12 * elapsedTicks bound. The original 62-metre head guard is also unchanged.
+There is no fixture movement, replacement passenger, native packet fabrication,
+clock change or production modification. A permanently incoherent body makes no
+progress and remains subject to the original 240-second step deadline.
+
+The recorded delayed/catch-up sequence, genuine one-tick jump and permanently
+lagging negatives are covered by JVM regressions. Actual rider-transform
+alignment and the complete corrected real flight remain unaccepted until replay.

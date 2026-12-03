@@ -1,0 +1,42 @@
+package com.huntersandgates.test;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class NativePassengerObservationTest {
+    @Test void delayedPacketDoesNotReplaceLastCoherentTimeOrAddTravel(){
+        // Actual c656 replay: old server pose at 3370 lagged the real rider by
+        // about 44m; its catch-up at 3371 was 51m in one apparent sample tick.
+        long previousTick=3323;double previousX=-1155.740;
+        double travel=0;
+        if(NativePassengerObservation.assess(44.171,Math.abs(-1253.732-previousX),3370-previousTick)==NativePassengerObservation.Decision.ACCEPT){
+            travel+=Math.abs(-1253.732-previousX);previousX=-1253.732;previousTick=3370;
+        }
+        assertEquals(3323,previousTick);assertEquals(0,travel);
+        assertTrue(NativePassengerObservation.coherent(5.162));
+        double distance=Math.abs(-1303.123-previousX);
+        assertEquals(NativePassengerObservation.Decision.ACCEPT,NativePassengerObservation.assess(5.162,distance,3371-previousTick));
+        // Updating the time/position from that delayed packet reproduces the
+        // original failure. No threshold is increased to accept it.
+        assertTrue(Math.abs(-1303.123-(-1253.732))>8+12*(3371-3370));
+    }
+    @Test void actualCoherentOneTickTeleportStillFailsOriginalSpeedBound(){
+        assertTrue(NativePassengerObservation.coherent(0));
+        assertEquals(NativePassengerObservation.Decision.UNEXPLAINED_JUMP,NativePassengerObservation.assess(0,51.05463769146769,1));
+    }
+    @Test void aPermanentlyLaggingBodyCannotEarnAnyCheckpoint(){
+        int accepted=0;
+        for(int i=0;i<4800;i++)if(NativePassengerObservation.assess(44.171,51,i)==NativePassengerObservation.Decision.ACCEPT)accepted++;
+        assertEquals(0,accepted);
+    }
+    @Test void invalidAndBoundaryPoseErrorsAreFailClosed(){
+        assertTrue(NativePassengerObservation.coherent(8));
+        assertFalse(NativePassengerObservation.coherent(Math.nextUp(8d)));
+        assertFalse(NativePassengerObservation.coherent(-1));
+        assertFalse(NativePassengerObservation.coherent(Double.NaN));
+        assertFalse(NativePassengerObservation.coherent(Double.POSITIVE_INFINITY));
+        assertEquals(NativePassengerObservation.Decision.INVALID,NativePassengerObservation.assess(0,Double.NaN,1));
+        assertEquals(NativePassengerObservation.Decision.INVALID,NativePassengerObservation.assess(0,1,-1));
+        assertEquals(NativePassengerObservation.Decision.INVALID,NativePassengerObservation.assess(Double.NaN,1,1));
+    }
+}

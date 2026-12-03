@@ -1915,17 +1915,41 @@ public final class RenderedClientSmoke {
         serverAction("registered smartphone main-hand use sends native payload",p->PhoneClientProbe.use(p,InteractionHand.MAIN_HAND));
         waitFor("phone opens from actual server payload",()->mc.screen instanceof PhoneScreen);
         action("phone reads native wallet and public map",()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
+        action("phone uses scoped civic font and native tab controls",()->check(mc.screen instanceof PhoneScreen phone
+                &&phone.civicLayoutReady()&&phone.selectedTabHighlighted()
+                &&com.huntersandgates.client.settings.CivicTypography.loaded("inter"),
+                "Phone did not load its scoped civic typography or selected tab"));
+        action("open actual phone Inbox tab",()->clickWidget("Inbox"));screenCapture("phone_inbox");
+        action("open actual phone People tab",()->clickWidget("People"));screenCapture("phone_contacts");
+        action("open actual phone Ranks tab",()->clickWidget("Ranks"));screenCapture("phone_rankings");
+        action("open actual phone Alerts tab",()->clickWidget("Alerts"));screenCapture("phone_alerts");
         action("open actual phone News tab",()->clickWidget("News"));
         screenCapture("phone_news");
         action("open actual phone Bank tab",()->clickWidget("Bank"));
         screenCapture("phone_bank");
         action("open actual phone Market tab",()->clickWidget("Market"));
         screenCapture("phone_market");
+        action("resize actual phone to desktop civic layout",()->{
+            var screen=mc.screen;mc.options.guiScale().set(1);mc.resizeDisplay();
+            check(mc.screen==screen&&screen instanceof PhoneScreen phone&&phone.civicDesktopLayout()
+                    &&phone.activeTab().equals("MARKET")&&phone.selectedTabHighlighted(),"Desktop phone lost selected app");
+        });
+        screenCapture("phone_market_wide");
+        action("restore ordinary phone layout",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
         action("open actual phone Map tab",()->clickWidget("Map"));
         screenCapture("phone_map");
+        action("open actual saved regional site map",()->clickWidget("Open map"));
+        action("verify regional site map uses the actual saved sites",()->check(
+                mc.screen instanceof com.huntersandgates.client.PhoneMapScreen map&&map.civicLayoutReady()
+                &&map.siteCount()>0&&map.selectedSite()==0&&!map.isPauseScreen(),"Actual regional map did not open"));
+        screenCapture("phone_regional_map");
+        action("return from site map to the same phone app",()->clickWidget("Back"));
+        action("phone map return preserves selected tab",()->check(mc.screen instanceof PhoneScreen phone
+                &&phone.activeTab().equals("MAP")&&phone.selectedTabHighlighted(),"Regional map lost its parent tab"));
         action("resize actual phone to automatic GUI scale",()->{
             mc.options.guiScale().set(0);mc.resizeDisplay();
-            check(mc.screen instanceof PhoneScreen phone&&phone.activeTab().equals("MAP"),"Phone scale change lost the selected tab");
+            check(mc.screen instanceof PhoneScreen phone&&phone.activeTab().equals("MAP")&&phone.civicLayoutReady()
+                    &&phone.selectedTabHighlighted()&&!phone.civicDesktopLayout(),"Phone scale change lost the selected tab or layout");
         });
         screenCapture("phone_map_auto");
         action("restore ordinary phone scale and close",()->{
@@ -2747,7 +2771,9 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen
+                    || mc.screen instanceof com.huntersandgates.client.PhoneMapScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen
@@ -3015,6 +3041,15 @@ public final class RenderedClientSmoke {
                         capture.put("gui_width",phone.width);capture.put("gui_height",phone.height);
                         capture.put("gui_scale",mc.options.guiScale().get());
                         capture.put("non_pausing",!phone.isPauseScreen());
+                        capture.put("civic_ready",phone.civicLayoutReady());capture.put("desktop_phone",phone.civicDesktopLayout());
+                        capture.put("selected_tab_highlight",phone.selectedTabHighlighted());capture.put("visible_line_capacity",phone.visibleLineCapacity());
+                        capture.put("civic_font_loaded",com.huntersandgates.client.settings.CivicTypography.loaded("inter"));
+                    } else if(mc.screen instanceof com.huntersandgates.client.PhoneMapScreen map){
+                        capture.put("screen","huntersgates_phone_regional_map");capture.put("site_count",map.siteCount());
+                        capture.put("selected_site",map.selectedSite());capture.put("civic_ready",map.civicLayoutReady());
+                        capture.put("civic_font_loaded",com.huntersandgates.client.settings.CivicTypography.loaded("inter"));
+                        capture.put("non_pausing",!map.isPauseScreen());capture.put("gui_scale",mc.options.guiScale().get());
+                        capture.put("gui_width",map.width);capture.put("gui_height",map.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");

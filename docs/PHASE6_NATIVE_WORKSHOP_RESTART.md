@@ -11,6 +11,7 @@ the original host, fault, resume, provider and XML reports remain unchanged.
 | --- | --- | --- | --- |
 | `779595a5a79f75ae678156d90376e2dbcc5beed4` | 6/6 actual process cuts passed | 6/6 actual process cuts passed | Explicit opt-in |
 | `149a7e4c0e14068a0c9b9c27b3adb122b9822122` | 6/6 actual process cuts passed | 6/6 actual process cuts passed | Default on with both native runtimes; explicit opt-out retained |
+| `2978b98cfd25ae67502e6a6187fcdcc910671f3a` | 6/6 actual process cuts passed | 6/6 actual process cuts passed | Same default/opt-out; independent actual providers in [run 47162755263](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755263) |
 
 Retained receipts: [initial two-provider qualification](evidence/phase6-workshop-restart-779595/receipt.json)
 and [default-on two-provider qualification](evidence/phase6-workshop-default-149a7e4c/receipt.json).
@@ -34,8 +35,10 @@ custody handling are unchanged.
 
 These are exact-source component qualifications. Candidate `0.6.0-alpha.2`
 is not released; the active pack remains `0.5.0-alpha.7`. PR #190 remains at
-`779595` pending integration and final-source gates. The later NPC and rail
-diagnostics do not turn these workshop records into a combined acceptance.
+`2978b98c`; its independent workshop restart jobs passed, but the combined
+powers trial failed other gates. The next corrected source must pass its own
+final-source gates. NPC and rail diagnostics do not turn these workshop records
+into a combined acceptance.
 See [current status](PHASE6_NATIVE_COMPLETION_STATUS.md). Abrupt JVM exit on
 these providers does not establish hardware power-loss atomicity, arbitrary
 network-filesystem behavior or recovery from foreign/corrupt checkpoints.

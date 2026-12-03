@@ -27,7 +27,10 @@ public final class TestHunters implements AutoCloseable {
     private final EmbeddedChannel channel;
 
     private TestHunters(GameTestHelper helper) {
-        var level = helper.getLevel();
+        this(helper, helper.getLevel());
+    }
+
+    private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level) {
         var profile = new GameProfile(UUID.randomUUID(), "HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
@@ -53,7 +56,15 @@ public final class TestHunters implements AutoCloseable {
     }
 
     static TestHunters awakened(GameTestHelper helper) {
-        var fixture = unawakened(helper);
+        return awaken(helper, unawakened(helper));
+    }
+
+    /** Controlled secondary-level component setup; not entry or reconnect evidence. */
+    static TestHunters awakenedInLevel(GameTestHelper helper, net.minecraft.server.level.ServerLevel level) {
+        return awaken(helper, new TestHunters(helper, level));
+    }
+
+    private static TestHunters awaken(GameTestHelper helper, TestHunters fixture) {
         helper.assertTrue(HunterClassRegistry.assign(fixture.player, HunterClassRegistry.FIGHTER),
                 "Native class assignment must succeed in fixture setup");
         helper.assertTrue(NativeHunterAccess.isAwakened(fixture.player), "Fixture must be awakened");

@@ -56,17 +56,24 @@ public final class SanctuaryLayout {
     private static void put(Map<BlockPos,BlockState> map,SanctuaryLedger.Plot p,int dx,int y,int dz,Block block){
         map.put(new BlockPos(p.x()+dx,y,p.z()+dz),block.defaultBlockState());
     }
-    /** Loaded-only ownership check, never generates chunks from background ticks. */
-    static boolean signatureMatches(ServerLevel level,SanctuaryLedger.Plot plot){
-        if(!PrivateSanctuary.isSanctuary(level)||!level.getServer().isSameThread())return false;
+    enum Signature { MATCH, UNAVAILABLE, MISMATCH }
+    /** Observe only already loaded chunks. A missing chunk is not evidence of
+     * another owner, but any available wrong marker rejects the whole signature. */
+    static Signature signature(ServerLevel level,SanctuaryLedger.Plot plot){
+        if(!PrivateSanctuary.isSanctuary(level)||!level.getServer().isSameThread())return Signature.MISMATCH;
+        boolean unavailable=false;
         for(int bit=0;bit<128;bit++){
             long word=bit<64?plot.owner().getMostSignificantBits():plot.owner().getLeastSignificantBits();
             var pos=new BlockPos(plot.x()-8+bit%16,61,plot.z()-4+bit/16);
             var expected=((word>>>(bit%64))&1L)==0?Blocks.BLACK_CONCRETE:Blocks.WHITE_CONCRETE;
-            if(level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)==null
-                    ||!level.getBlockState(pos).is(expected))return false;
+            var chunk=level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+            if(chunk==null)unavailable=true;
+            else if(!chunk.getBlockState(pos).is(expected))return Signature.MISMATCH;
         }
-        return true;
+        return unavailable?Signature.UNAVAILABLE:Signature.MATCH;
+    }
+    static boolean signatureMatches(ServerLevel level,SanctuaryLedger.Plot plot){
+        return signature(level,plot)==Signature.MATCH;
     }
     /** Explicit command only: prepare the four owned chunks, no permanent force tickets.
      * Preflight all expected writes before mutation. Only air or identical expected blocks

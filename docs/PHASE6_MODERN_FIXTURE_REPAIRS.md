@@ -1,65 +1,96 @@
 # Phase 6 modern fixture repairs and outstanding runtime proof
 
-## Current evidence reconstructed on 2026-12-03
+## Current evidence — 2026-12-03
 
-This status was reconstructed after the execution environment reset from the
-original reports restored at `61f9a8aa850899b1bca3b346394b35ce9f839cc2`, exact
-source records and the retained recovery manifest. New receipt summaries are
-marked as reconstructions. Original reports, logs and PNGs are unchanged.
-Candidate **0.6.0-alpha.2** remains unaccepted as a combined source; active pack
-**0.5.0-alpha.7** and PR #190 head `779595` remain separate.
+Candidate **0.6.0-alpha.2** remains unaccepted as a combined source. The active
+pack is **0.5.0-alpha.7**. PR #190 head `2978b98c` and its executed merge
+`f9182fa8` share tree `8d513c2ae5ea43ff0ee097f210125e3af34fdb73`. The original
+[combined powers run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755180)
+finished with failed build packaging, native modern, client and full-journey
+leaves. Its city/generation controls and coastal ferry passed. See the
+[current acceptance ledger](PHASE6_NATIVE_COMPLETION_STATUS.md) for each gate.
 
-### Completed components and retained failures
+### Native repairs and separate replay evidence
 
-- **Road occupancy:** the reviewed `101069` source, tested at PR merge
-  `0af715ad39d7a562304bdc8149dfddf2ac3c70a2`, passed 605 native cases and 402
-  without-Society cases. Its [receipt](evidence/phase6-road-native-101069/receipt.json)
-  keeps both different trees explicit. The original hitbox sweep and red/dark
-  signal controls remain; road-crossing occupancy excludes unrelated arms and
-  retains genuine on-path pedestrians. This native proof does not complete
-  the generated full passenger journey.
-- **Shrine reservations:** reviewed `407ecd30`, tested at merge
-  `b9384e6194c13c8b3777b042ec38b5b8e1f19b63`, passed 608 native and 405
-  without-Society cases. The [native record](evidence/phase6-shrine-native-407ecd30/receipt.json)
-  does not promote the other failed workflow components into passes.
-- **Coastal ferry:** exact `1691583ea46067f26e7b07bed8dfb25925b7da05` passed
-  the hosted strict ferry job: 179 checks, nine captures, actual paid outbound
-  and return travel, the deliberate native pause and original-world save/rejoin.
-  [Original report and captures](evidence/phase6-ferry-1691583/receipt.json)
-  retain the pass separately from the parallel failed rail job.
-- **Earlier combined trial:** `779595` was checked out as equal-tree merge
-  `fab23318`. Its ferry stopped at endpoint exploration, normal journeys failed
-  the return-train 512 m unexplained-jump assertion, and client rendering
-  failed a native portrait/nameplate guard. Native modern passed 839/839;
-  without-Society passed 490/491 with the sanctuary accessor failure. All
-  remain preserved in the [trial receipt](evidence/phase6-integration-trial-779595/receipt.json).
+- **Road occupancy:** reviewed `101069`, executed at merge `0af715ad`, passed
+  605 native and 402 without-Society cases. The [receipt](evidence/phase6-road-native-101069/receipt.json)
+  preserves both different trees. The original hitbox and red/dark signal
+  controls remain; crossing occupancy excludes unrelated arms and retains
+  genuine on-path pedestrians.
+- **Shrine reservations:** reviewed `407ecd30`, executed at merge `b9384e61`,
+  passed 608 native and 405 without-Society cases. The [native record](evidence/phase6-shrine-native-407ecd30/receipt.json)
+  does not promote other failed workflow components into passes.
+- **Native modern wallet observation:** combined f918 failed one of 846 cases
+  at the Tanker mace compound funds assertion. Read-only replay `36cd0064`
+  passed all 846, retaining 21 actual canonical wallet/escrow snapshots. The
+  earlier failure did not reproduce. [Both original outcomes](evidence/phase6-native-weapon-funds-36cd006/README.md)
+  are retained; no economic repair is claimed. The bounded observation helper
+  has separate [full/absent/full compilation proof](evidence/phase6-native-funds-isolation-5981936/README.md).
 
-### Cold-load and rail limits
+### Coastal ferry qualification and cold-load limits
 
-The successful 169 ferry run used the canonical **8 GiB heap** and the unchanged
-**240-second ordinary step watchdog**. Its cold endpoint exploration took
-**236.398 seconds**, leaving only **3.602 seconds** of margin. This is a real
-completed fixture, not a comfortable cold-load performance guarantee. The
-original endpoint timing and ticket reviews are retained alongside that
-receipt; no route preloading or relaxed arrival assertion is implied.
+The latest combined f918 ferry passed **179 checks and nine original captures**,
+actual paid outbound/return travel, a 24.002-second server pause with unchanged
+native clock/tick, and actual reopen without duplicate tickets. Cold endpoint
+exploration used **186.100 of the unchanged 240 seconds**; warm exploration took
+2.299 seconds. Each leg retained its 24 endpoint requests and zero corridor
+preloads. [Original results, frames, timing and source binding](evidence/phase6-ferry-f9182fa8/README.md)
+are preserved independently from the failed full-journey job.
 
-The same source's strict rail journey still failed after the disposable
-observer drifted/fell while awaiting boarding. Native door geometry and the
-clock had valid observations; the exact cause remains unproven. The next
-candidate uses ordinary native crouch for the controlled platform wait. Its
-full hosted replay at `0b7851a`, [run 47158185570](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47158185570),
-is active at this checkpoint. Acceptance remains pending and must retain the original train, route,
-ticket, movement continuity, destination and common save/reopen checks.
+The earlier `1691583` ferry also passed the strict 179-check/nine-capture gate,
+but its cold exploration took 236.398/240 seconds. That [original source-specific
+pass](evidence/phase6-ferry-1691583/receipt.json) remains valid within its recorded
+scope. Neither measurement establishes a universal cold-load guarantee. Both
+used the canonical 8 GiB heap and original endpoint footprints.
 
-The later full client at `80a9b81f` passed all three strict verifiers, 3,528
-checks and 400 captures after the narrow native-vault metadata repair. It
-covers that client component; it cannot substitute for the incomplete modern
-rail/air/charter/private-aircraft journey or final combined-source generation
-and absence gates. See [client evidence](evidence/phase6-client-80a9b81f/receipt.json).
+### Full journey failures and unresolved cost
 
-All historical diagnoses below retain their original scope. Their references
-to unexecuted fixture candidates or unchanged heap describe that earlier
-checkpoint and do not override the later measured results above.
+The original `1691583` rail attempt failed after the observer drifted/fell while
+waiting to board; the precise cause was unproved. The reviewed fixture uses
+ordinary native crouch during the finite rail/metro platform wait and releases
+it before the original standing/door-walk check. It changes no body position,
+velocity, collision, gravity, native door geometry, fare or timeout.
+
+The isolated `0b7851a` replay and combined f918 trial each recorded **993 checks
+and 46 capture keys**, including paid outbound/return train, both metro legs and
+public-flight arrivals. Both then failed the original **75-minute total fixture
+budget**, before a complete charter or reload. The isolated charter wait had
+reached **146.440 seconds**; combined f918 had reached **45.569 seconds**. Those
+are cumulative boarding waits, separate from the watchdog's current-step age.
+The strict full-result verifier was skipped after each native client failure.
+
+The [0b originals](evidence/phase6-rail-0b7851a/README.md) and
+[combined f918 originals](evidence/phase6-rail-f9182fa8/README.md) retain their
+failed statuses, exact reports/logs/watchdogs, selected arrival PNGs and explicit
+image limits. Return/metro framing partly occludes some views. Actual original
+alighting receipts support native arrival; those stills do not prove charter,
+reopen or complete flight continuity.
+
+Original observations record substantial wall-time gaps during flight. The
+combined 44-observation span is 987.252685 wall seconds for 2,664 server ticks
+and 133.2 native seconds. This is observation-to-observation timing, not the
+cost of one `tickServer` call. The existing HEAD/RETURN probe excludes outer
+event-loop work, and the retained terminal watchdog sampled the later charter
+wait. No expensive call path has yet been attributed from those records.
+
+Diagnostic source `701f13f`, [run 47180204992](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47180204992),
+adds a bounded read-only Java-stack observer during the existing paid AIR leg.
+Its sampling labels lifecycle transitions and heartbeat changes and reads no
+native world objects off-thread. Seed 24, 8 GiB heap, view/simulation distance 5,
+30 FPS and original 75/78/90-minute fixture/shell/job deadlines remain unchanged.
+The diagnostic is not a performance repair or acceptance waiver.
+
+All train, route, ticket, native motion, destination, charter/private-aircraft
+and common save/reopen assertions remain mandatory on the final combined tree.
+A separate passing rendered-client source cannot substitute for this journey,
+independent-world generation or optional-runtime absence.
+
+### Recovery provenance
+
+Earlier evidence and missing derived summaries were restored after an execution
+environment reset through `61f9a8aa850899b1bca3b346394b35ce9f839cc2`. Regenerated
+summaries identify themselves; original reports, logs and PNGs remain unchanged.
+The historical sections below retain their original source and diagnosis limits.
 
 ## Historical records preserved from the restored checkpoint
 

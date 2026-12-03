@@ -1,90 +1,119 @@
 # Phase 6 native completion candidate
 
-## Current status reconstructed on 2026-12-03
+## Current acceptance state — 2026-12-03
 
-**Candidate: 0.6.0-alpha.2. Active pack: 0.5.0-alpha.7. Final acceptance remains
-open.** [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190) remains
-a combined-source acceptance candidate after checkpoint
-`779595a5a79f75ae678156d90376e2dbcc5beed4`; component diagnostic sources
-qualify only their recorded components. Current main was
-`e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28` at this checkpoint.
+**Candidate: 0.6.0-alpha.2. Active pack: 0.5.0-alpha.7. Phase 6 is not yet
+accepted, released or activated.** [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190)
+remains a draft at `2978b98cfd25ae67502e6a6187fcdcc910671f3a`. Its executed
+merge `f9182fa891d68eddec50366dff4e50169483ae5e` has the identical tree
+`8d513c2ae5ea43ff0ee097f210125e3af34fdb73`. Main was independently checked at
+`e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28` after that trial completed.
 
-This summary and seven missing derived receipts were reconstructed after the
-execution environment reset. Original evidence was restored through commit
-`61f9a8aa850899b1bca3b346394b35ce9f839cc2`, tree
-`8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855`, and checked against the exact
-[recovery manifest](https://github.com/anjo7778/Hunters-and-Gates/blob/55d183a/tools/phase6_evidence_recovery_manifest.json).
-The new receipts identify their reconstruction and prior missing summary hash;
-they do not impersonate the lost derived bytes or modify any original report.
+The separate correction branch retains the qualified NPC/provider changes,
+bounded native funds observations and runtime isolation. Checkpoint
+`38c96bb8f139f5c4ef0a94b7ea2cda49cc7f8d2b` additionally preserves original
+Sanctuary reconnect and both failed full-journey evidence bundles. It does not
+promote any component result into acceptance of a later combined source.
+The NPC/provider checkpoint passed 584 Python tests; the subsequent publisher
+status-link update passed its 25 existing tests. Native and rendered gates
+remain separate from those tooling results.
 
-## Later completed components
+## Latest combined trial
 
-| Scope and exact source | Observed result | Evidence |
+The original [powers run 47162755180](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755180)
+finished with four failed leaf jobs. The failures remain failed.
+
+| Exact combined scope | Observed outcome | Retained evidence or original run |
 | --- | --- | --- |
-| Workshop abrupt-process recovery, `779595` | Linux/ext4 and Windows/NTFS each passed all six cuts, exact original custody and non-replay. This source still used the explicit opt-in. | [Restart originals](evidence/phase6-workshop-restart-779595/receipt.json) |
-| Workshop default activation, `149a7e4c` | 55/55 required native cases on each provider, 9/9 Windows checkpoint units and 6/6 process cuts on each provider. | [Default-on qualification](evidence/phase6-workshop-default-149a7e4c/receipt.json) |
-| Full rendered client, `80a9b81f` | Client, appearance and history verifiers passed; 3,528 checks, 400 primary captures, both actual reconnect sequences. | [Client receipt and original reviews](evidence/phase6-client-80a9b81f/receipt.json) |
-| Road occupancy, `101069` with actual checkout `0af715ad` | Native 605/605 and without-Society 402/402 passed. The receipt preserves the distinct head and merge trees. | [Road originals](evidence/phase6-road-native-101069/receipt.json) |
-| Shrine reservation, `407ecd30` with actual checkout `b9384e61` | Native 608/608 and without-Society 405/405 passed; other workflow failures are not hidden. | [Shrine originals](evidence/phase6-shrine-native-407ecd30/receipt.json) |
-| Coastal ferry, `1691583` | Hosted strict ferry job passed 179 checks, nine original frames, paid outbound/return travel and native save/rejoin. Cold exploration used 236.398/240 seconds. | [Ferry receipt](evidence/phase6-ferry-1691583/receipt.json) |
-| Canonical diagnostic collectors, `8c88f00d` | 18/18 hosted Python scenarios across all three embedded bodies, including bounded long-line stress; no native acceptance claim. | [Actual run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47153820244) |
+| Core build/native | Native 747/747, without-Society 413/413 and separate genuine acquisition checks passed. Packaging rejected 812 unit cases with zero failures and one OS-specific skip. | [Original powers run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755180) |
+| Native modern | One of 846 cases failed the compound Tanker mace proceeds/gold assertion; the original report lacks values identifying its cause. | [Original failure and bounded replay](evidence/phase6-native-weapon-funds-36cd006/README.md) |
+| Rendered client | Stopped at 3,483 checks/398 captures during the actual inside-Sanctuary reconnect. The original exit branch is unproved. | [Original failed client](evidence/phase6-client-f9182fa8/README.md) |
+| City and generation controls | Rendered cities, both city seeds, both modern seeds and city-disabled control passed. | [Original powers run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755180) |
+| Coastal ferry | Passed 179 checks/nine original frames, actual paid outbound and return travel, native clock pause and reopen. Cold endpoint exploration used 186.100/240 seconds. | [Original ferry report, frames and review](evidence/phase6-ferry-f9182fa8/README.md) |
+| Full modern journey | Failed the original 75-minute total deadline after 993 checks/46 captures and recorded train, return-train, two metro-leg and public-flight arrivals. Only 45.569 seconds of charter waiting had completed; charter/reload acceptance was not reached. | [Original full-journey failure](evidence/phase6-rail-f9182fa8/README.md) |
+| Two-provider workshop preflight | Both providers passed 55 required native cases. Windows completed its provider and genuine NPC checks; Linux failed genuine NPC acquisition when one finite melee approach search had no candidate. | [Original preflight run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755338) |
+| Two-provider workshop restart | Both Linux/ext4 and Windows/NTFS passed all six actual interruption/reopen pairs with exact original custody and non-replay. | [Original restart run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755263) |
 
-The coordinator now defaults on when both `hunter_society` and `slrforge` are
-loaded. The legacy `huntersgates.experimentalNativeWorkshops` property remains
-an explicit override; `false` disables it and missing native owners keep it off.
-The controlled scheduler fixture first sets the property false and proves no
-debit/progress, then clears it and exercises the actual default. Existing
-worker, deed, payment, original-stock, custody and bounded-work rules remain.
-Earlier default-off statements below describe their historical sources.
+History, Curios, optional-currency and the existing published-pack server and
+Windows delivery jobs also passed. The pack jobs tested the active alpha.7 pin;
+they provide no alpha.2 release or activation evidence.
 
-The client pass includes original residence/gallery, combat/movement, vault
-deposit and rejoined-vault captures, exact withdrawal/return checks, both
-genuine reconnects and the twelve-app phone/market/bank continuity. Original
-reviews disclose native banner/chat occlusion and the absence of dedicated
-post-withdrawal and post-return stills. No human visual acceptance is claimed.
+## Qualified corrections and separate replays
 
-## Preserved failures and open gates
+| Exact source | Observed result and boundary | Evidence |
+| --- | --- | --- |
+| `9ee4d686` | Actual Linux and Windows providers each passed nine cases with zero skips. Windows exercised real delete-sharing denial/retry; Linux proved its native unsupported-option and open-handle replacement behavior. The strict publisher still rejects skipped cases. | [Provider originals](evidence/phase6-save-provider-9ee4d686/README.md) |
+| `ec6a1507` | Genuine NPC-first Aegis acquisition, both complete Society reloads, original custody/use/resale and a genuinely injured return passed. The original injury lasted exactly three controlled native recovery cycles. Zero unavailable approach searches occurred in this pass, so the new bounded wait branch is not claimed as observed. | [Original NPC proof and limits](evidence/phase6-npc-ec6a1507/README.md) |
+| `36cd0064` | All 846 native cases passed with 21 bounded wallet/escrow observations: NPC 980 gold, original 20-gold payable, then actual seller claim to 20. The earlier failure did not reproduce; no economy repair is claimed. | [Failed and successful originals](evidence/phase6-native-weapon-funds-36cd006/README.md) |
+| `5981936` | Actual full → Society-absent → full compilation/linking passed 161 → 102 → 161 holders. The helper and excluded Society holders were explicitly absent from the reduced output. Minecraft was not launched in this isolation check. | [Original compilation sequence](evidence/phase6-native-funds-isolation-5981936/README.md) |
+| `a009c70b` | The original client and all three strict verifiers passed 3,528 checks/400 captures with a read-only reconnect observer. The new valid owner had 0/4 signature chunks at tick 1, 1/4 at ticks 2–3 and 4/4 by tick 4; its first guard poll was tick 5. This proves an unavailable window, not the earlier failed Post branch. | [Original report, observations and frames](evidence/phase6-sanctuary-rejoin-a009c70b/README.md) |
+| `96c10f1` and `8f5c572` | The separate Sanctuary production correction passed two full client replays, each with 3,528 checks/400 captures and all three strict verifiers. Their focused native failures remain preserved. | [First replay](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47178919826), [second replay](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47181320004) |
+| `10b5bd0c` | Both actual native profiles passed exactly 2/2 expected Sanctuary cases with no failures, skips, missing or duplicate cases. Source hashes and strict verifier outputs match their originals. Each reported three real registered gallery bodies in HIDDEN sections and zero query-visible bodies; original ownership/section membership and exact cleanup were asserted independently. The full client replay remains in progress. | [Original focused qualification](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47184678426) |
 
-- The `779595` integration trial used checkout `fab23318` with the same tree.
-  Native modern passed 839/839, but without-Society passed 490/491: the sanctuary
-  case failed an unavailable `CityEntitySectionsAccessor` cast. The original
-  client portrait guard, ferry exploration timeout and return-train jump
-  failures remain in the [trial receipt](evidence/phase6-integration-trial-779595/receipt.json).
-- Source `149a7e4c` passed the real worn-item vault deposit and custody checks
-  but failed native-vault capture metadata. The [original failure](evidence/phase6-vault-capture-149a7e4c/receipt.json)
-  remains failed. The strict screen/menu/owner/original proof was retained in
-  the narrow `80a9b81f` repair and subsequent full client pass.
-- Genuine NPC acquisition at `48c723c` reached the original God kill, core
-  pickup, native return and funded frame, then its full-Society test read
-  exceeded 16 MiB NBT accounting. The measured envelope needs 36,845,842
-  accounted bytes. The reviewed fixture correction uses bounded 64 MiB NBT
-  accounting plus an 8 MiB compressed-file limit, complete original equality
-  and conditional native injury recovery. The subsequent [run 47157037895](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47157037895)
-  failed earlier at the composite pre-melee guard after one actual hit, so the
-  repaired reload/recovery was not reached. Separate player/refusal 1+1 cases
-  and 20 tooling checks passed. The body-specific positioning at `4719a744`
-  subsequently passes the complete genuine NPC route in [run 47159501919](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47159501919),
-  including both full native Society reloads, NPC-first ledger reload, actual
-  ward use, seven-cycle resale, funded player claim and final replay guards.
-  Its healthy return uses zero injury-recovery cycles; no injured-branch pass
-  is claimed. The [original receipt](evidence/phase6-npc-4719a744/receipt.json)
-  records the finite costs and controls. Production authorization is unchanged;
-  the combined source's multiline diagnostic-only delta still needs its gates.
-- The `1691583` rail component failed after observer drift/fall during platform
-  waiting. Native doors and clock were observed working; the cause is unproven.
-  The ordinary-crouch replay at `0b7851a` ([47158185570](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47158185570))
-  is active at this checkpoint and must pass the unchanged strict journey.
-- All final combined-source native, optional-absence, separate genuine player
-  and NPC, both-provider workshop, rendered, city/modern travel and independent
-  generation gates remain necessary. Component receipts and restored files
-  do not certify the later integrated tree.
+The separate Sanctuary candidate distinguishes `MATCH`, `UNAVAILABLE` and
+`MISMATCH` using only already loaded native chunks. Missing chunks preserve an
+otherwise valid owner's checkpoint while facilities remain closed. Any loaded
+wrong owner marker wins over missing chunks and retains the original scheduled
+exit. Original authority checks and out-of-plot recovery still run. The candidate
+acquires no chunks and extends no timeout. The focused controls explicitly use
+controlled native chunks and manual due/non-due guard calls; they do not claim
+natural reconnect timing. Ordinary native travel and the original rendered
+reconnect assertions remain separate. The exact reviewed five-file port is now
+in the correction candidate; its final combined-source gates remain required.
 
-No release or activation follows from these receipts. Publish the reviewed
-alpha.2 source through the existing exact-source gates, then activate its actual
-released pin separately while preserving alpha.7's ten CF records. The intended
-schema-3 set is 13 CF archives, two reviewed external runtimes and one addon.
-Published Studio 0.5.2 already contains the exact candidate delivery library.
-See [release policy](RELEASING.md) and [runtime delivery](PACK_RUNTIME_DELIVERY.md).
+## Remaining transport and final-source gates
+
+The isolated `0b7851a` journey also failed the unchanged 75-minute total deadline,
+after recorded paid native arrivals but only 146.440 seconds of charter waiting.
+Its [complete compact failure bundle](evidence/phase6-rail-0b7851a/README.md)
+retains the original result, watchdog, diagnostic log and five arrival images.
+Both this run and the combined f918 run have empty reload results. Selected
+metro/return images have disclosed interior occlusion; actual alighting is
+supported by the original runtime receipts, not inferred from those stills.
+
+The combined flight's 44 original observations span 987.252685 seconds of wall
+time for 2,664 server ticks/133.2 native seconds. The existing HEAD/RETURN cost
+probe excludes outer event-loop work. These observations do not identify the
+expensive call path. The read-only stack observer at `701f13f`, in
+[run 47180204992](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47180204992),
+retains the original full journey, seed, native motion/clock, 8 GiB heap, display
+settings and 75/78/90-minute fixture/shell/job limits. No performance repair or
+complete journey pass is claimed at this checkpoint.
+
+All final-source build/native/optional-absence, genuine player and NPC,
+two-provider workshop, rendered client/city/modern travel and independent
+world-generation gates must pass before merge. The two workshop workflows
+remain explicit release gates even though they are not direct publisher needs.
+After source acceptance, publish alpha.2 through the existing immutable release
+procedure while main's complete tree stays frozen. Then activate the actual
+published JAR pin in a separate change and qualify its real released-pack server
+and Windows install/update/rollback/resync/repair paths. Preserve the ten active
+CurseForge records and six overrides. The intended schema-3 runtime has 13 CF,
+two reviewed external and one first-party archive. Published Studio 0.5.2 already
+contains the matching delivery library.
+
+See [release policy](RELEASING.md), [runtime delivery](PACK_RUNTIME_DELIVERY.md),
+[workshop qualification](PHASE6_NATIVE_WORKSHOP_SCHEDULER_ACCEPTANCE.md) and
+[modern fixture history](PHASE6_MODERN_FIXTURE_REPAIRS.md).
+
+## Preserved earlier qualification and recovery provenance
+
+Earlier source-specific positives remain available: [default-on workshops at
+149a7e4c](evidence/phase6-workshop-default-149a7e4c/receipt.json), [client at
+80a9b81f](evidence/phase6-client-80a9b81f/receipt.json), [native roads](evidence/phase6-road-native-101069/receipt.json),
+[native shrine reservation](evidence/phase6-shrine-native-407ecd30/receipt.json),
+[ferry at 1691583](evidence/phase6-ferry-1691583/receipt.json), [healthy NPC return
+at 4719a744](evidence/phase6-npc-4719a744/receipt.json), and the [failed 779595
+integration trial](evidence/phase6-integration-trial-779595/receipt.json).
+
+The initial summary and seven missing derived receipts were reconstructed after
+the execution environment reset. Original evidence was restored through
+`61f9a8aa850899b1bca3b346394b35ce9f839cc2`, tree
+`8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855`, against the retained
+[recovery manifest](https://github.com/anjo7778/Hunters-and-Gates/blob/55d183a/tools/phase6_evidence_recovery_manifest.json).
+Those reconstructed receipts disclose their prior missing summary hashes and do
+not impersonate lost bytes or alter original reports. The history below remains
+unchanged; its present-tense claims belong to its recorded sources.
 
 ## Historical records preserved from the restored checkpoint
 

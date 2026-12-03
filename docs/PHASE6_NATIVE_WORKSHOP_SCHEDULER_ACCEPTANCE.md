@@ -36,9 +36,22 @@ New refusal controls added to the existing unique-Aegis component case and the
 separate genuine NPC acquisition fixture still require their final combined
 source's gates. A synthetic component test is not a genuine first discovery.
 
+The later exact `2978b98c` preflight again passed all 55 required native cases
+on both real providers. Windows completed its full provider/genuine-NPC path;
+Linux subsequently failed genuine NPC acquisition at an unavailable finite
+melee approach. Both providers independently passed all six restart cuts in
+[run 47162755263](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755263).
+The full combined powers trial failed other gates and is not accepted.
+
+The zero-skip provider correction at `9ee4d686` passed all nine cases on each
+actual OS. Linux now tests its own unsupported delete-sharing option and native
+open-handle replacement; Windows keeps its real deny/retry path. The publisher's
+zero-skip requirement remains strict. See [original provider reports](evidence/phase6-save-provider-9ee4d686/README.md).
+
 Candidate version remains **0.6.0-alpha.2** and the active pack remains
-**0.5.0-alpha.7**. PR #190 at `779595` is pending. This documentation restoration
-does not certify the integrated source, publish an addon or activate a pack.
+**0.5.0-alpha.7**. PR #190 at `2978b98c` is a failed combined trial pending a
+corrected source and fresh final gates. These component records do not publish
+an addon or activate a pack. See [current status](PHASE6_NATIVE_COMPLETION_STATUS.md).
 
 ## Historical records preserved from the restored checkpoint
 

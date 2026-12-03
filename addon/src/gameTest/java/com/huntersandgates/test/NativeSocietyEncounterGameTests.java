@@ -358,6 +358,33 @@ public final class NativeSocietyEncounterGameTests {
                             level,gate,isolated,f.society,stepTick,false);
                     helper.assertTrue(java.util.Arrays.equals(saved,envelope.getByteArray("state")),
                             "Repeated native observation cannot replay forecast progress");
+                    // Controlled local model input, not a real native injury/death.
+                    // The actual raid occupation, roster, profile and due tick stay unchanged.
+                    var weakened=new java.util.ArrayList<com.huntersandgates.society.raid.ExpeditionProgress.Member>();
+                    for(int i=0;i<initial.members().size();i++){
+                        var m=initial.members().get(i);
+                        int condition=initial.members().size()==1?10:i==0?0:100;
+                        weakened.add(new com.huntersandgates.society.raid.ExpeditionProgress.Member(m.id(),m.offense(),m.guard(),
+                                m.reach(),condition,0,m.loadout()));
+                    }
+                    var retreat=com.huntersandgates.society.raid.ExpeditionProgress.start(initial.plan(),weakened);
+                    var predicted=com.huntersandgates.society.raid.ForecastWithdrawal.advance(retreat,stepTick);
+                    envelope.putByteArray("state",com.huntersandgates.society.raid.ExpeditionProgress.save(retreat));
+                    envelope.remove("withdrawal_reason");envelope.remove("rescue_needed");
+                    com.huntersandgates.society.raid.NativeAbstractGuildRaid.observeForecast(
+                            level,gate,isolated,f.society,stepTick,false);
+                    helper.assertTrue(envelope.getInt("schema")==2
+                                    &&envelope.getString("withdrawal_reason").equals(predicted.reason().name())
+                                    &&envelope.contains("rescue_needed",net.minecraft.nbt.Tag.TAG_BYTE)
+                                    &&envelope.getBoolean("rescue_needed")==predicted.rescueNeeded()
+                                    &&predicted.step().state().equals(com.huntersandgates.society.raid.ExpeditionProgress.load(envelope.getByteArray("state")))
+                                    &&forecastBefore.equals(f.hunters.stream().map(SocietyHunterProfile::save).toList())
+                                    &&tags.getLong("hs_live_npc_raid_due")==due,
+                            "Exact native occupation persists modeled retreat and casualty transport without touching real resources or the schedule");
+                    var retreatSaved=envelope.copy();
+                    com.huntersandgates.society.raid.NativeAbstractGuildRaid.observeForecast(
+                            level,gate,isolated,f.society,stepTick,false);
+                    helper.assertTrue(retreatSaved.equals(envelope),"Replayed withdrawal cannot spend a second transport action");
                     envelope.putByteArray("state",new byte[]{1,2,3});
                     com.huntersandgates.society.raid.NativeAbstractGuildRaid.observeForecast(
                             level,gate,isolated,f.society,stepTick+1,false);

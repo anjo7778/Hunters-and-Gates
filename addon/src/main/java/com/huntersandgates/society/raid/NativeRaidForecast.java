@@ -45,7 +45,7 @@ final class NativeRaidForecast {
                     m.reach(),m.condition(),m.fatigue(),NativeSocietyPowerBridge.raidForecastLoadout(
                             level.getServer(),data.getHunterProfile(m.id())))).toList();
             state=ExpeditionProgress.start(state.plan(),members);
-            var envelope=new CompoundTag();envelope.putInt("schema",1);
+            var envelope=new CompoundTag();envelope.putInt("schema",2);
             envelope.put("occupation",token.copy());envelope.putByteArray("state",ExpeditionProgress.save(state));
             gate.getPersistentData().put(key,envelope);
         }catch(IllegalArgumentException unsupported){
@@ -59,7 +59,8 @@ final class NativeRaidForecast {
         var tags=gate.getPersistentData();
         if(!tags.contains(key,Tag.TAG_COMPOUND)){block(gate,key);return;}
         var envelope=tags.getCompound(key);
-        if(!envelope.contains("schema",Tag.TAG_INT)||envelope.getInt("schema")!=1
+        int schema=envelope.getInt("schema");
+        if(!envelope.contains("schema",Tag.TAG_INT)||(schema!=1&&schema!=2)
                 ||!envelope.contains("occupation",Tag.TAG_COMPOUND)||!token.equals(envelope.getCompound("occupation"))
                 ||!envelope.contains("state",Tag.TAG_BYTE_ARRAY)){block(gate,key);return;}
         try{
@@ -68,8 +69,38 @@ final class NativeRaidForecast {
                     ||now<state.tick()&&now<state.plan().deadline()){
                 block(gate,key);return;
             }
-            var next=ExpeditionProgress.advance(state,now,ExpeditionProgress.Order.CONTINUE).state();
-            if(!next.equals(state))envelope.putByteArray("state",ExpeditionProgress.save(next));
+            // Legacy admitted forecasts retain their original policy. New
+            // occupations can predict a coordinated withdrawal; no native
+            // deployment, casualty or outcome is actually changed.
+            if(schema==1){
+                var next=ExpeditionProgress.advance(state,now,ExpeditionProgress.Order.CONTINUE).state();
+                if(!next.equals(state))envelope.putByteArray("state",ExpeditionProgress.save(next));
+                return;
+            }
+            if(!validWithdrawalMetadata(envelope,state)){block(gate,key);return;}
+            var result=ForecastWithdrawal.advance(state,now);
+            var next=result.step().state();
+            if(!next.equals(state)){
+                byte[] encoded=ExpeditionProgress.save(next);
+                if(!result.step().decisions().isEmpty()&&result.reason()!=ForecastWithdrawal.Reason.CONTINUE){
+                    if(result.reason()!=ForecastWithdrawal.Reason.ALREADY_WITHDRAWING)
+                        envelope.putString("withdrawal_reason",result.reason().name());
+                    envelope.putBoolean("rescue_needed",result.rescueNeeded());
+                }
+                envelope.putByteArray("state",encoded);
+            }
         }catch(IllegalArgumentException unsupported){block(gate,key);}
+    }
+
+    private static boolean validWithdrawalMetadata(CompoundTag envelope,ExpeditionProgress.State state){
+        if(!envelope.contains("withdrawal_reason"))
+            return !envelope.contains("rescue_needed")
+                    &&state.phase()!=ExpeditionProgress.Phase.WITHDRAWING&&state.phase()!=ExpeditionProgress.Phase.WITHDRAWN;
+        if(!envelope.contains("withdrawal_reason",Tag.TAG_STRING)||!envelope.contains("rescue_needed",Tag.TAG_BYTE)
+                ||state.phase()==ExpeditionProgress.Phase.ACTIVE||state.phase()==ExpeditionProgress.Phase.OBJECTIVES_COMPLETE)
+            return false;
+        var reason=ForecastWithdrawal.Reason.valueOf(envelope.getString("withdrawal_reason"));
+        return reason!=ForecastWithdrawal.Reason.CONTINUE&&reason!=ForecastWithdrawal.Reason.ALREADY_WITHDRAWING
+                &&(state.phase()!=ExpeditionProgress.Phase.WITHDRAWN||!envelope.getBoolean("rescue_needed"));
     }
 }

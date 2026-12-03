@@ -1989,6 +1989,48 @@ justify it.
   persisted scouting discoveries or actual enemy-specific offscreen combat.
   The queued pinned content audit is still required for those.
 
+## Fifty-sixth slice: automatic withdrawal and casualty-aware forecast extraction (3.16.10e)
+
+- For newly admitted native gate forecasts only, choose withdrawal on a
+  modeled incapacitation, critical condition in at least half the roster
+  (condition below 25), severe fatigue in at least half (85 or higher),
+  or only enough remaining possible observations for the planned exit.
+  These are provisional local policy thresholds, not measured native
+  casualty or exit facts. Existing legacy forecast envelopes keep their
+  prior policy. Do not change the native due tick or force real retreat.
+- During a modeled withdrawal, each existing positive-condition carrier
+  (condition at least 25, fatigue at most 85) can attempt to transport one
+  exact incapacitated member. Prefer healthier, less fatigued, higher
+  guard carriers with stable identity ties. Transport uses the same
+  withdrawal action plus three local fatigue units, and does not heal,
+  revive or give the casualty another action. Newly incapacitated members
+  or failed transport stall the entire shared exit step. The forecast
+  can reach its deadline without completing evacuation; it never claims
+  a successful full extraction while a member is unaccounted for.
+- Persist the first withdrawal reason and latest modeled rescue-needed
+  flag in native gate forecast envelope schema 2, using the existing
+  encounter byte codec unchanged. Reject inconsistent or unsupported
+  metadata while retaining original data until occupation cleanup.
+  Observer entry, actual native gate clear, exact roster and ownership
+  checks remain in force. No actual injuries, physical body movement,
+  rescue dispatch, participant additions, inventory, money, rewards
+  or native outcome changes are authorized by these estimates.
+- Actual standalone Java 21 execution against the exact checkpoint-53
+  core sources: 8,000 randomized scenarios, 5,056,969 assertions,
+  55,776 observed turns, 38,589 withdrawal turns, 57,391 modeled
+  transport attempts, 14,581 stalled withdrawal turns and 4,850 completed
+  modeled withdrawals. Verified conservation, unique transport identities,
+  deterministic ordering, replay/reload, expiry, strong solo and
+  saturated-clock behavior. Tested ForecastWithdrawal blob
+  `e03f2331a63ec7870216a5afa07f4764bde796de`. Added JUnit regressions and
+  extended the real native gate fixture with controlled model inputs;
+  native compilation, entity save/rejoin and gameplay remain unverified.
+- At initial inspection checkpoint 50 server validation was running;
+  checkpoint 51–55 jobs including the dungeon inventory were queued.
+  Actual authoritative withdrawal, casualty recovery, reinforcement,
+  interior scouting and physical/offscreen settlement remain open.
+  No main merge, published artifact or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

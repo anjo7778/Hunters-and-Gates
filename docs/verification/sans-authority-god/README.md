@@ -1,5 +1,10 @@
 # Sans Authority/God validation
 
+This page preserves the earlier validation record and its original counts.
+The [December 3 continuation](continued-validation.md) records the integrated
+tree, the later full Python regression, and two additional native acceptance
+cases. Its results do not retroactively change the historical run below.
+
 Gameplay source: `6198a7584069e0c2f9603b5dad0117db08b4f550`, based on the
 separate integration branch at `ba834946de63adba2d929dbf4ba7d1e4f60ea379`.
 Later provenance and review-document commits do not change the tested Java.

@@ -60,6 +60,11 @@ payment. Attempting an offensive action fails restraint. Defensive, healing and
 safe movement actions remain available. No Authority-only root is needed to
 earn Authority, and Armageddon is never an Ascension prerequisite.
 
+Resistance warns the player to use cover or defense against its incoming soul
+strike. The instruction to interrupt a marked guardian belongs to the dedicated
+Soul chamber's interruptible channel. This prompt correction changes no combat
+rule or objective threshold.
+
 The God quest requires fresh post-Authority evidence from all six branches,
 each in three distinct encounters, plus a genuine hit with each paid native
 arsenal form and one native defense. See
@@ -120,10 +125,22 @@ preserves the earlier certificate. A certificate alone never restores a claim.
 
 The automated checks cover the bounded progression rules, replay/custody rules,
 schema migration, native item admission, paid technique dispatch and selected
-live Hall mechanics. Qualification fixtures disclose their synthetic prior
-mastery/room witnesses and then exercise the real native job selection, item
-delivery/consumption, journal and final checkpoint APIs. They are not evidence
-of a complete human playthrough of all higher rooms or a naturally completed
-God quest. Exact pass counts and any remaining failures are recorded with the
-change's [validation results](verification/sans-authority-god/README.md). Rendered cinematic acceptance and full progression
-balance remain separate checks.
+live Hall mechanics. Earlier qualification fixtures disclose synthetic prior
+mastery/room witnesses before exercising native job selection, item
+delivery/consumption, journal and final checkpoint APIs.
+
+A supplemental native run completes the new God quest using actual paid actions
+across three encounters after a disclosed prior Authority fixture. A separate
+case completes one actual Coordination room from empty measured proof inside
+the same genuinely admitted session, after a disclosed two-room prefix. Both
+use controlled scripted opponents. Neither establishes a complete human
+playthrough of the higher trials. Native world and player serialization round
+trips establish save/load behavior within the process, not an actual server
+restart.
+
+The [historical validation results](verification/sans-authority-god/README.md)
+and [continued verification record](verification/sans-authority-god/continued-validation.md)
+keep their respective counts and scope separate. The new positive Authority
+client probe compiles, but both local rendered attempts and the local full
+unfiltered native attempt ended without completed reports. Hosted rendered
+acceptance, full progression balance and cinematic presentation remain pending.

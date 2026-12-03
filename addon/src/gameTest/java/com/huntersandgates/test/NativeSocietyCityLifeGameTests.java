@@ -515,6 +515,103 @@ public final class NativeSocietyCityLifeGameTests {
             helper.assertTrue(restored.hg$getServices().cityLife().incident(incident).workers().equals(event.workers()),"Real responder identities and completed disaster outcome survive the native checkpoint");
         }helper.succeed();
     }
+
+    /** Controlled at-work fixture, real player listing, funded civilian bid,
+     * exact settlement and native save envelope. Not a travel or physical-use test. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void fundedDutyMarketTransfersOriginalStockWithoutMintingGold(GameTestHelper helper)throws Exception{
+        if(!net.neoforged.fml.ModList.get().isLoaded("tacz")){
+            helper.assertTrue(!Boolean.getBoolean("huntersgates.requireTacz"),"Explicit optional trial must load the actual candidate");
+            helper.succeed();return;
+        }
+        helper.assertTrue(com.huntersandgates.immersion.NativeTaczDuty.supplyReady(),"Actual optional native supply API links");
+        var api=Class.forName("com.tacz.guns.api.TimelessAPI");
+        var gunBuilder=Class.forName("com.tacz.guns.api.item.builder.GunItemBuilder");
+        var ammoBuilder=Class.forName("com.tacz.guns.api.item.builder.AmmoItemBuilder");
+        java.util.List<ItemStack> supplies=new ArrayList<>();
+        for(Object entry:(java.util.Set<?>)api.getMethod("getAllCommonAmmoIndex").invoke(null)){
+            if(!(entry instanceof Map.Entry<?,?> row)||!(row.getKey() instanceof net.minecraft.resources.ResourceLocation id))continue;
+            Object builder=ammoBuilder.getMethod("create").invoke(null);
+            ammoBuilder.getMethod("setId",net.minecraft.resources.ResourceLocation.class).invoke(builder,id);
+            ItemStack stack=(ItemStack)ammoBuilder.getMethod("build").invoke(builder);
+            if(stack.getMaxStackSize()>=3&&com.huntersandgates.immersion.NativeTaczDuty.supplyAccepted(stack))supplies.add(stack.copyWithCount(3));
+        }
+        ItemStack equipment=ItemStack.EMPTY,stock=ItemStack.EMPTY;
+        for(Object entry:(java.util.Set<?>)api.getMethod("getAllCommonGunIndex").invoke(null)){
+            if(!(entry instanceof Map.Entry<?,?> row)||!(row.getKey() instanceof net.minecraft.resources.ResourceLocation id))continue;
+            Object builder=gunBuilder.getMethod("create").invoke(null);
+            gunBuilder.getMethod("setId",net.minecraft.resources.ResourceLocation.class).invoke(builder,id);
+            ItemStack stack=(ItemStack)gunBuilder.getMethod("build").invoke(builder);
+            if(!com.huntersandgates.immersion.NativeTaczDuty.accepted(stack))continue;
+            for(ItemStack supply:supplies)if(com.huntersandgates.immersion.NativeTaczDuty.compatibleSupply(stack,supply)){
+                equipment=stack;stock=supply;break;
+            }
+            if(!stock.isEmpty())break;
+        }
+        helper.assertTrue(!equipment.isEmpty()&&!stock.isEmpty(),"Actual loaded optional registry provides an admitted compatible item pair");
+        try(var fixture=new Fixture(helper,true);var seller=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();
+            var commerce=SocietyServices.state(server).commerce();
+            var city=fixture.state;
+            var worker=city.civilians().stream().filter(c->c.workplace().isEmpty()&&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            helper.assertTrue(city.employ(worker.id(),fixture.police.id()),"Real civilian identity holds an actual fixture public duty job");
+            // Only arrival is seeded; no wallet debit, bid, payment or lot ownership is seeded.
+            var location=worker.getClass().getDeclaredField("location");location.setAccessible(true);location.set(worker,fixture.police.id());
+            var routine=worker.getClass().getDeclaredField("routine");routine.setAccessible(true);routine.set(worker,CityLifeState.Routine.WORKING);
+            helper.assertTrue(city.creditCivilian(worker.id(),1000),"Controlled initial civilian wallet is funded");
+            long cycle=fixture.data.getSimulationCycle();
+            seller.state().golds=1000;
+            long initialWorker=worker.gold(),initialSeller=PlayerGuildFunds.balance(seller.player);
+            var owner=com.huntersandgates.society.commerce.CommerceState.Owner.civilian(worker.id());
+            var service=com.huntersandgates.society.commerce.CommerceService.class;
+            var settle=service.getDeclaredMethod("settle",net.minecraft.server.MinecraftServer.class,HunterSocietySavedData.class,
+                    com.huntersandgates.society.commerce.CommerceState.class,com.huntersandgates.society.commerce.CommerceState.Lot.class,long.class);
+            settle.setAccessible(true);
+            // A compatible supply cannot be purchased before the original equipment is owned.
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,stock.copy());
+            var supplyListing=com.huntersandgates.society.commerce.CommerceService.openAuction(seller.player,fixture.data,commerce,10,1);
+            helper.assertTrue(supplyListing.ok()&&seller.player.getMainHandItem().isEmpty(),"Original finite native supply enters the real auction escrow");
+            var supplyLot=commerce.lot(supplyListing.id());
+            com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,worker.id(),cycle);
+            helper.assertTrue(supplyLot.bidder==null&&worker.gold()==initialWorker,"Unowned equipment denies supply procurement without debit");
+            seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,equipment.copy());
+            var equipmentListing=com.huntersandgates.society.commerce.CommerceService.openAuction(seller.player,fixture.data,commerce,10,1);
+            helper.assertTrue(equipmentListing.ok()&&seller.player.getMainHandItem().isEmpty(),"Original equipment enters the actual auction");
+            var equipmentLot=commerce.lot(equipmentListing.id());
+            // Revoked availability is rejected, not silently treated as a working NPC.
+            routine.set(worker,CityLifeState.Routine.HOME);
+            com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,worker.id(),cycle);
+            helper.assertTrue(equipmentLot.bidder==null&&worker.gold()==initialWorker,"Off-duty worker cannot acquire equipment");
+            routine.set(worker,CityLifeState.Routine.WORKING);
+            com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,worker.id(),cycle);
+            helper.assertTrue(owner.equals(equipmentLot.bidder)&&equipmentLot.bid==10&&worker.gold()==initialWorker-10,"Existing NPC wallet funds actual equipment auction bid exactly once");
+            // Call the real settlement routine at the listing's end, without advancing
+            // unrelated native NPC profiles in the disposable city fixture.
+            settle.invoke(null,server,fixture.data,commerce,equipmentLot,equipmentLot.endsCycle);
+            helper.assertTrue(owner.equals(equipmentLot.owner)&&equipmentLot.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.STORED
+                    &&ItemStack.matches(equipment,ItemStack.parseOptional(server.registryAccess(),equipmentLot.stack)),"Actual settlement transfers the sole original equipment to the worker");
+            com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,worker.id(),cycle);
+            helper.assertTrue(owner.equals(supplyLot.bidder)&&supplyLot.bid==10&&worker.gold()==initialWorker-20,"Existing compatible equipment permits one finite supply purchase");
+            com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,worker.id(),cycle);
+            helper.assertTrue(worker.gold()==initialWorker-20&&supplyLot.bids==1,"Repeated procurement cannot replay escrow debit");
+            settle.invoke(null,server,fixture.data,commerce,supplyLot,supplyLot.endsCycle);
+            helper.assertTrue(owner.equals(supplyLot.owner)&&supplyLot.dutySupply&&supplyLot.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.STORED
+                    &&ItemStack.matches(stock,ItemStack.parseOptional(server.registryAccess(),supplyLot.stack)),"Original finite stock transfers with its exact count and components");
+            helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimProceeds(seller.player,fixture.data,commerce).ok()
+                    &&PlayerGuildFunds.balance(seller.player)==initialSeller+20
+                    &&worker.gold()+PlayerGuildFunds.balance(seller.player)==initialWorker+initialSeller
+                    &&commerce.payments().isEmpty(),"Both real wallet transfers conserve total gold and settle once");
+            helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.claimProceeds(seller.player,fixture.data,commerce).ok(),"Already claimed seller payments cannot replay");
+            var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
+            var recovered=restored.hg$getServices();
+            helper.assertTrue(recovered!=null&&recovered.cityLife().civilian(worker.id()).gold()==initialWorker-20
+                    &&owner.equals(recovered.commerce().lot(supplyLot.id).owner)
+                    &&ItemStack.matches(stock,ItemStack.parseOptional(server.registryAccess(),recovered.commerce().lot(supplyLot.id).stack)),
+                    "Actual native save envelope preserves funded wallet and sole exact supply ownership");
+        }
+        helper.succeed();
+    }
+
     static final class Fixture implements AutoCloseable{
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;

@@ -1,6 +1,7 @@
 package com.huntersandgates.immersion;
 
 import com.mojang.logging.LogUtils;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -22,9 +23,12 @@ public final class NativeTaczDuty {
     private static boolean failed;
     private static boolean supplyFailed;
     private static SupplyApi supplyApi;
-    private record SupplyApi(Class<?> item,Method id,Method index,Method compatible,Method reload,Method cancelReload){}
-    private record Api(Class<?> gun,Class<?> operator,Method id,Method index,Method dummy,
-                       Method inventory,Method amount,Method chamber,Method draw,Method shoot,
+    private record SupplyApi(Class<?> item,Class<?> box,Method id,Method index,Method compatible,
+                             Method compatibleBox,Method reload,Method cancelReload,Method dataHolder,
+                             Field reloadState,Method isReloading,Method isReloadFinishing){}
+    private record Api(Class<?> gun,Class<?> operator,Method id,Method index,Method data,
+                       Method reloadData,Method infinite,Method dummy,Method inventory,Method amount,
+                       Method chamber,Method draw,Method shoot,Method bolt,Object needBolt,
                        Method checkAmmo,Method consumeAmmo){}
     private NativeTaczDuty(){}
     private static Api api(){
@@ -34,11 +38,17 @@ public final class NativeTaczDuty {
             Class<?> gun=Class.forName("com.tacz.guns.api.item.IGun");
             Class<?> operator=Class.forName("com.tacz.guns.api.entity.IGunOperator");
             Class<?> timeless=Class.forName("com.tacz.guns.api.TimelessAPI");
+            Class<?> index=Class.forName("com.tacz.guns.resource.index.CommonGunIndex");
+            Class<?> data=Class.forName("com.tacz.guns.resource.pojo.data.gun.GunData");
+            Class<?> reloadData=Class.forName("com.tacz.guns.resource.pojo.data.gun.GunReloadData");
+            Class<?> result=Class.forName("com.tacz.guns.api.entity.ShootResult");
             api=new Api(gun,operator,gun.getMethod("getGunId",ItemStack.class),
                     timeless.getMethod("getCommonGunIndex",ResourceLocation.class),
+                    index.getMethod("getGunData"),data.getMethod("getReloadData"),reloadData.getMethod("isInfinite"),
                     gun.getMethod("useDummyAmmo",ItemStack.class),gun.getMethod("useInventoryAmmo",ItemStack.class),
                     gun.getMethod("getCurrentAmmoCount",ItemStack.class),gun.getMethod("hasBulletInBarrel",ItemStack.class),
                     operator.getMethod("draw",Supplier.class),operator.getMethod("shoot",Supplier.class,Supplier.class),
+                    operator.getMethod("bolt"),result.getField("NEED_BOLT").get(null),
                     operator.getMethod("needCheckAmmo"),operator.getMethod("consumesAmmoOrNot"));
             return api;
         }catch(ReflectiveOperationException|LinkageError|RuntimeException error){disable(error);return null;}
@@ -54,11 +64,17 @@ public final class NativeTaczDuty {
         if(supplyApi!=null)return supplyApi;
         try{
             Class<?> item=Class.forName("com.tacz.guns.api.item.IAmmo");
+            Class<?> box=Class.forName("com.tacz.guns.api.item.IAmmoBox");
             Class<?> timeless=Class.forName("com.tacz.guns.api.TimelessAPI");
-            return supplyApi=new SupplyApi(item,item.getMethod("getAmmoId",ItemStack.class),
+            Class<?> dataHolder=Class.forName("com.tacz.guns.entity.shooter.ShooterDataHolder");
+            Class<?> reloadState=Class.forName("com.tacz.guns.api.entity.ReloadState$StateType");
+            return supplyApi=new SupplyApi(item,box,item.getMethod("getAmmoId",ItemStack.class),
                     timeless.getMethod("getCommonAmmoIndex",ResourceLocation.class),
                     item.getMethod("isAmmoOfGun",ItemStack.class,ItemStack.class),
-                    a.operator().getMethod("reload"),a.operator().getMethod("cancelReload"));
+                    box.getMethod("isAmmoBoxOfGun",ItemStack.class,ItemStack.class),
+                    a.operator().getMethod("reload"),a.operator().getMethod("cancelReload"),
+                    a.operator().getMethod("getDataHolder"),dataHolder.getField("reloadStateType"),
+                    reloadState.getMethod("isReloading"),reloadState.getMethod("isReloadFinishing"));
         }catch(ReflectiveOperationException|LinkageError|RuntimeException error){disableSupply(error);return null;}
     }
     private static void disableSupply(Throwable error){
@@ -91,20 +107,57 @@ public final class NativeTaczDuty {
         for(int i=0;i<cap.getSlots();i++)if(ItemStack.matches(cap.getStackInSlot(i),view))matches++;
         return matches==1;
     }
+    private static boolean exclusiveNativeSupply(LivingEntity body,ItemStack view,SupplyApi s)
+            throws ReflectiveOperationException{
+        return nativeInventoryOwnsView(body,view)&&noOtherNativeSupply(body,view,s);
+    }
+    private static boolean noOtherNativeSupply(LivingEntity body,ItemStack view,SupplyApi s)
+            throws ReflectiveOperationException{
+        var cap=body.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY,null);
+        if(cap==null||cap.getSlots()>64)return false;
+        var hand=body.getMainHandItem();
+        for(int i=0;i<cap.getSlots();i++){
+            var stack=cap.getStackInSlot(i);
+            if(stack.isEmpty()||ItemStack.matches(stack,view))continue;
+            Object source=stack.getItem();
+            // Native reload scans both loose ammunition and ammunition boxes.
+            // A competing source need not satisfy our market admission policy.
+            if(s.item().isInstance(source)
+                    &&!Boolean.FALSE.equals(s.compatible().invoke(source,hand,stack)))return false;
+            if(s.box().isInstance(source)
+                    &&!Boolean.FALSE.equals(s.compatibleBox().invoke(source,hand,stack)))return false;
+        }
+        return true;
+    }
+    /** Revalidate delayed native extraction before the living entity ticks.
+     * Read the authoritative native state: the synchronized state can lag a
+     * reload started during the preceding post-tick. False requires releasing
+     * the duty view; native cancelReload alone may not interrupt every definition. */
+    public static boolean permitsNativeReplenishmentTick(LivingEntity body,ItemStack view){
+        var a=api();var s=supplyApi();
+        if(a==null||s==null||!managed(body)||!a.operator().isInstance(body))return false;
+        try{
+            Object state=s.reloadState().get(s.dataHolder().invoke(body));
+            if(Boolean.FALSE.equals(s.isReloading().invoke(state)))return true;
+            if(!Boolean.TRUE.equals(a.checkAmmo().invoke(body))
+                    ||!Boolean.TRUE.equals(a.consumeAmmo().invoke(body)))return false;
+            if(compatibleSupply(body.getMainHandItem(),view)&&exclusiveNativeSupply(body,view,s))return true;
+            // Native default reload consumes on the feeding -> finishing
+            // transition. Let its finishing phase complete after the paid stack
+            // is exhausted, while still rejecting every unowned native source.
+            return view.isEmpty()&&Boolean.TRUE.equals(s.isReloadFinishing().invoke(state))
+                    &&noOtherNativeSupply(body,ItemStack.EMPTY,s);
+        }catch(ReflectiveOperationException|RuntimeException error){disableSupply(error);return false;}
+    }
     public static void replenishFromNativeInventory(LivingEntity body,ItemStack view){
         var a=api();var s=supplyApi();
         if(a==null||s==null||!managed(body)||!a.operator().isInstance(body)
-                ||!compatibleSupply(body.getMainHandItem(),view)||!nativeInventoryOwnsView(body,view))return;
+                ||!compatibleSupply(body.getMainHandItem(),view))return;
         // Refuse another matching native inventory source; the paid view is the
         // only supply this integration is allowed to ask the optional mod to use.
-        var cap=body.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY,null);
-        if(cap==null||cap.getSlots()>64)return;
-        for(int i=0;i<cap.getSlots();i++){
-            var stack=cap.getStackInSlot(i);
-            if(!ItemStack.matches(stack,view)&&compatibleSupply(body.getMainHandItem(),stack))return;
-        }
         try{
             var hand=body.getMainHandItem();
+            if(!exclusiveNativeSupply(body,view,s))return;
             if(!Boolean.TRUE.equals(a.checkAmmo().invoke(body))||!Boolean.TRUE.equals(a.consumeAmmo().invoke(body))
                     ||((Number)a.amount().invoke(hand.getItem(),hand)).intValue()>0
                     ||Boolean.TRUE.equals(a.chamber().invoke(hand.getItem(),hand)))return;
@@ -122,8 +175,11 @@ public final class NativeTaczDuty {
         if(a==null||item==null||item.isEmpty()||item.getCount()!=1||!a.gun().isInstance(item.getItem()))return false;
         try{
             Object gun=item.getItem();
-            return a.id().invoke(gun,item) instanceof ResourceLocation id
-                    &&a.index().invoke(null,id) instanceof Optional<?> found&&found.isPresent()
+            if(!(a.id().invoke(gun,item) instanceof ResourceLocation id)
+                    ||!(a.index().invoke(null,id) instanceof Optional<?> found)||found.isEmpty())return false;
+            Object data=a.data().invoke(found.get());
+            Object reloadData=a.reloadData().invoke(data);
+            return Boolean.FALSE.equals(a.infinite().invoke(reloadData))
                     &&!Boolean.TRUE.equals(a.dummy().invoke(gun,item))
                     &&!Boolean.TRUE.equals(a.inventory().invoke(gun,item));
         }catch(ReflectiveOperationException|RuntimeException error){disable(error);return false;}
@@ -168,7 +224,8 @@ public final class NativeTaczDuty {
             if(!Boolean.TRUE.equals(a.checkAmmo().invoke(body))||!Boolean.TRUE.equals(a.consumeAmmo().invoke(body)))return;
             if(((Number)a.amount().invoke(gun,item)).intValue()<=0&&!Boolean.TRUE.equals(a.chamber().invoke(gun,item)))return;
             body.lookAt(EntityAnchorArgument.Anchor.EYES,target.getEyePosition());
-            a.shoot().invoke(body,(Supplier<Float>)body::getXRot,(Supplier<Float>)body::getYRot);
+            Object result=a.shoot().invoke(body,(Supplier<Float>)body::getXRot,(Supplier<Float>)body::getYRot);
+            if(result==a.needBolt())a.bolt().invoke(body);
         }catch(ReflectiveOperationException|RuntimeException error){disable(error);}
     }
 }

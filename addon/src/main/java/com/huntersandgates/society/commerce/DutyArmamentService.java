@@ -10,6 +10,8 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.tournament.TournamentService;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.combat.HunterVisibilityManager;
+import com.nexshey.huntersociety.equipment.HunterEquipmentManager;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -116,12 +118,65 @@ public final class DutyArmamentService {
         }
         var profile=SocietyServices.nativeData(server).getHunterProfile(owner.id());var person=services.life().person(owner.id());
         var journey=services.cityLife().hunterJourney(owner.id());
+        var tag=body.getPersistentData();
         return profile!=null&&person!=null&&!profile.canonical&&profile.status==HunterLifeStatus.ACTIVE
                 &&profile.isOperationallyIdle()&&!profile.retirementRequested&&profile.injuryDaysRemaining<=0
                 &&!profile.hasIndependentWorldActivity()&&!profile.hasActivePublicContractReservation(level.getGameTime())
                 &&!CommerceService.securityReserved(owner.id())&&(journey==null||journey.terminal())
+                &&!HunterVisibilityManager.isConcealed(body)&&!tag.getBoolean(HunterEquipmentManager.TAG_RAID_READY)
+                &&!tag.getBoolean("hs_raid_helper")&&!tag.getBoolean("hs_support_helper")
+                &&!tag.getBoolean("hs_gate_staging_helper")&&!tag.getBoolean("hs_gate_break_responder")
                 &&DutyArmamentPolicy.profession(person.career().name())
                 &&ProfessionDutyService.publicDuty(services,owner.id())==ProfessionDutyService.Duty.SECURITY_ADVISORY;
+    }
+
+    /** The native drawer/sheather may defer only an exact current duty view.
+     * Invalid authority releases its views before native equipment takes over. */
+    public static boolean retainNativeHand(HunterEntity hunter,EquipmentSlot slot){
+        return retainDutyHand(hunter,slot);
+    }
+    /** Villager trade previews are temporary hand displays, not changes of
+     * ownership. They defer only while this exact civilian duty view is valid. */
+    public static boolean retainNativeCivilianHand(Villager civilian){
+        return retainDutyHand(civilian,EquipmentSlot.MAINHAND);
+    }
+    private static boolean retainDutyHand(Mob body,EquipmentSlot slot){
+        if(body==null||slot!=EquipmentSlot.MAINHAND&&slot!=EquipmentSlot.OFFHAND
+                ||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        if(!body.getPersistentData().hasUUID(VIEW)){
+            DutySupplyService.release(body);return false;
+        }
+        if(level.getEntity(body.getUUID())!=body){discardStaleView(body);return false;}
+        var services=SocietyServices.state(level.getServer());var owner=owner(body,level);
+        if(services==null||!onDuty(body,level,owner)
+                ||!NativeTaczDuty.ready()||!NativeTaczDuty.accepted(body.getMainHandItem())
+                ||!DutyItemProjection.matches(body.getMainHandItem(),body.getPersistentData().getUUID(VIEW))
+                ||!capture(body,level,owner,services.commerce())){
+            release(body);return false;
+        }
+        return slot==EquipmentSlot.MAINHAND
+                ||DutySupplyService.retainNativeHand(body,level,owner,services.commerce());
+    }
+
+    /** Validate the sole loaded owner before native reload can extract inventory.
+     * Releasing removes the supplier's hand even for native definitions whose
+     * cancelReload action does not interrupt their delayed feed. */
+    public static void beforeNativeTick(Entity entity){
+        if(!(entity instanceof Mob body)||!(body.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread())return;
+        if(!body.getPersistentData().hasUUID(VIEW)){
+            if(DutySupplyService.projected(body))DutySupplyService.release(body);
+            return;
+        }
+        if(level.getEntity(body.getUUID())!=body){discardStaleView(body);return;}
+        var services=SocietyServices.state(level.getServer());var owner=owner(body,level);
+        if(services==null||!NativeTaczDuty.ready()
+                ||!capture(body,level,owner,services.commerce())||!onDuty(body,level,owner)
+                ||!NativeTaczDuty.accepted(body.getMainHandItem())
+                ||!DutyItemProjection.matches(body.getMainHandItem(),body.getPersistentData().getUUID(VIEW))){
+            release(body);return;
+        }
+        DutySupplyService.beforeNativeTick(body,level,owner,services.commerce());
     }
 
     /** Loaded projection is never allowed to overwrite unrelated native equipment. */

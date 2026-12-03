@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "verified_on": "2026-12-03",
+  "branch": "implementation/gun-native-reload",
+  "source": {
+    "base_commit": "291dbfaac7209d9a0e5bd954c28c72776aac979b",
+    "inputs_sha256": {
+      "addon/build.gradle": "c5d3df763078c426f8e0f5bd10f580625e81ec48d558c3186a4db9553c6d049e",
+      "addon/dependencies.lock.json": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1",
+      "addon/gradle.properties": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": "44f236d9d4ae4aeee75d2f1ac0c6b8f98190611a2dcd65c0b2c000449a02c0ce",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDutyHunterGameTests.java": "ae84741194946fc3fd33a8505f6177bac90f27886c133de27d4f21a635932c9f",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDutyReloadGameTests.java": "d59651514aaafe4f3841620a5ddee96d4e2841f0106c0032a4ef47ec45b5d42f",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDutyStockGameTests.java": "d41c32ef37733d15b7ffcedd6e76ce0604b2fa0751a3f2e768b98687cbdfa814",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": "5b4f65c57cc7098162b6f77591af2c4e81a2f000773207afe320c93358b2dcef",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java": "7ace28cf3cb464256d95bc2fb17226740c59e521d530b9b7d89c2090c8842d7c",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadPlanGameTests.java": "a0e3e7094621ba29d296cde8508ac22417f428a949d5e526f172feae4acdb7b0",
+      "addon/src/main/java/com/huntersandgates/immersion/NativeTaczDuty.java": "04dbef21e30ceeba51b0d11704f92fb0cf7e39d8adfd3d7aba904520fa25bb3a",
+      "addon/src/main/java/com/huntersandgates/society/SocietyCommerceEvents.java": "4a086ee7add56f501c55ae6087fd3ec12e9d7507f01db011f815bcb69d3b5968",
+      "addon/src/main/java/com/huntersandgates/society/commerce/DutyArmamentService.java": "3a7690e2ec0e434dedd9779868b0b55f1c869ff644890a7f5403a7954cfcef0d",
+      "addon/src/main/java/com/huntersandgates/society/commerce/DutySupplyService.java": "d9b2c37c453f39b0764e109230c556df869fc04db3eab91a8ec02b8f8fd10965",
+      "addon/src/main/java/com/huntersandgates/society/mixin/CityCivilianDutyDisplayMixin.java": "1054cb5669332b88b1777e1a5accceaf189c434d923f34cc74a84958349409fa",
+      "addon/src/main/java/com/huntersandgates/society/mixin/CommerceEquipmentMixin.java": "cf38708ce1c96b95d689138d8eeacd3b91ee745b8af3f0430bc4e0af52b33371",
+      "addon/src/main/resources/huntersgates.society.mixins.json": "0b9e8387db5c40748abf08e8dc965b3e6c35d02137121b6b16e96591a9108fab",
+      "pack.lock.json": "e9b562231c2ea1a9f47cf3f4e244ad0ca9662441f5e71723b794c9691d383f14"
+    },
+    "identity_note": "Base commit plus these changed/new source and runtime configuration hashes identifies the tested code; documentation and evidence additions do not change compiled inputs."
+  },
+  "native_profiles": [
+    {
+      "report": "full-native-tacz.xml",
+      "tests": 618,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "unfiltered": true,
+      "gradle_exit_code": 0,
+      "properties": {
+        "fullPackRuntime": true,
+        "cityRuntime": true,
+        "transportRuntime": true,
+        "withoutSociety": false,
+        "tacz": true
+      },
+      "sha256": "da96f65d6afe3779970e01dd47d9336630bea64b5f81e8e0593b477687121c43"
+    },
+    {
+      "report": "full-native-without-tacz.xml",
+      "tests": 530,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "unfiltered": true,
+      "gradle_exit_code": 0,
+      "properties": {
+        "fullPackRuntime": true,
+        "cityRuntime": false,
+        "transportRuntime": false,
+        "withoutSociety": false,
+        "tacz": false
+      },
+      "sha256": "5368445a890ae2b3992c2aea6cffcb75b1ed88cc298ae76d3ceae4188ddc33bd"
+    },
+    {
+      "report": "full-native-without-society.xml",
+      "tests": 325,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "unfiltered": true,
+      "gradle_exit_code": 0,
+      "properties": {
+        "fullPackRuntime": true,
+        "cityRuntime": false,
+        "transportRuntime": false,
+        "withoutSociety": true,
+        "tacz": true
+      },
+      "sha256": "fd64fe44467970dd4aaabddd3f7019c65b140943d3f220cc2922ea05b670192c"
+    }
+  ],
+  "standalone_java": {
+    "tests": 485,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python": {
+    "tests": 380,
+    "failures": 0,
+    "exit_code": 0
+  },
+  "asset_integrity": {
+    "licensed_records": 55,
+    "exit_code": 0
+  },
+  "addon_build": {
+    "success": true,
+    "filename": "huntersgates-0.6.0-alpha.1.jar",
+    "sha256": "f7d9d267b46582de1549e5ddffe9c39aed7a6c843fbc683986e909a188ace0d0",
+    "released": false
+  },
+  "tacz_candidate": {
+    "project": "SzzJttH8",
+    "version": "tJiZL0He",
+    "filename": "tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+    "size": 68558038,
+    "sha512": "cd14c1a2711164353c400e620459ca82f3f890e641789e79fa3710eea727973b36a09ec7330652fd52cf92664c7bd867e3df49fadb390da052df0c136b658349",
+    "sha1": "760cfbbd52783213567d4d7b167caafd1654854b",
+    "sha256": "f07dc9cab8c3baa27bbbb740e38c30512cae38972d5d4792a3c0d21bc82ad601",
+    "url": "https://cdn.modrinth.com/data/SzzJttH8/versions/tJiZL0He/tacz-neoforge-1.21.1-1.2.0-hotfix.jar"
+  },
+  "scope": [
+    "Actual native reload, manual bolt, projectile creation and finite paid stock conservation.",
+    "Native saved-data envelope reopen and older entity rejoin; no claim of process restart or crash recovery.",
+    "Native Hunter and civilian equipment arbitration; normal equipment and off-duty trading controls.",
+    "Full city/transport/TaCZ native suite plus the two optional-dependency absence profiles."
+  ],
+  "release_state": "Development source only. Frozen PR139, active pack pins, release publication and Test Studio activation are unchanged."
+}

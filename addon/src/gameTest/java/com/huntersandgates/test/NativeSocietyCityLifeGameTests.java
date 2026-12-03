@@ -298,7 +298,7 @@ public final class NativeSocietyCityLifeGameTests {
 
     /** Qualification is initial component setup; payment is the genuine transformed SLR cast. */
     private static void fundedLaboratoryExperiment(GameTestHelper helper,boolean drain)throws Exception{
-        try(var fixture=new Fixture(helper,true);var actor=FormationGameTests.prepare(helper,com.huntersandgates.policy.PowerMastery.EXPERT)){
+        try(var fixture=new Fixture(helper,true);var actor=FormationGameTests.prepare(helper,com.huntersandgates.policy.PowerMastery.MASTER)){
             fixture.buildArena();actor.state().Level=100;actor.state().prevLevel=100;
             com.huntersandgates.power.PowerProfiles.ensureAwakening(actor.player);
             actor.state().golds=1_000;actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));

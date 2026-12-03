@@ -80,6 +80,16 @@ class WorkshopRestartEvidenceTest(unittest.TestCase):
                 else: resume[field] = "00000000-0000-4000-8000-000000000099"
                 with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
 
+    def test_replay_window_must_follow_original_custody_clock_catch_up(self):
+        fault, resume, host = pair("released_markers")
+        # A completely settled original can reopen early, but observing 400
+        # early ticks cannot stand in for the post-interruption replay window.
+        resume["finished_tick"] = fault["interruption_time"] + 399
+        with self.assertRaisesRegex(ValueError, "Replay observation began"):
+            gate.verify_pair(fault, resume, host)
+        resume["finished_tick"] += 1
+        self.assertEqual(gate.verify_pair(fault, resume, host)["cut"], "released_markers")
+
     def test_native_startup_timestamp_requires_exact_level_data_comparison(self):
         fault, resume, host = pair()
         resume["resume_owner_sha256"]["level.dat"] = "d" * 64

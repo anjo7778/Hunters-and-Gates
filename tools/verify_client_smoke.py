@@ -1089,7 +1089,8 @@ def verify_sanctuary(proof, screenshots, checks):
                 or frame.get("physical_layout_verified") is not True
                 or type(frame.get("scene_frames")) is not int or not 3<=frame["scene_frames"]<=10_000):
             raise ValueError("Sanctuary screenshot lacks its current exact owner, dimension and physical layout: "+name)
-        if is_vault and (frame.get("screen_class")!="net.minecraft.client.gui.screens.inventory.ContainerScreen"
+        if is_vault and (capture.get("screen")!="huntersgates_sanctuary_vault"
+                or frame.get("screen_class")!="net.minecraft.client.gui.screens.inventory.ContainerScreen"
                 or frame.get("menu_class")!="net.minecraft.world.inventory.ChestMenu" or frame.get("screen_menu_identity") is not True
                 or frame.get("menu_type")!="minecraft:generic_9x6" or frame.get("vault_slots")!=54
                 or type(frame.get("menu_id")) is not int or not 1<=frame["menu_id"]<=100
@@ -1471,6 +1472,7 @@ def verify_squad(squad, screenshots):
 def verify_presentation(presentation, screenshots):
     ranks = ["SS", "SSS", "EX", "X"]
     flags = ("client_nameplates_synced", "packaged_skin_identity_preserved", "functional_rank_preserved",
+             "guild_member_mark_preserved",
              "hidden_state_not_published", "native_tablet_authorized", "native_roster_payload_received",
              "national_rankings_observed", "save_rejoin_verified", "restored_public_projection_verified")
     try:
@@ -1481,6 +1483,7 @@ def verify_presentation(presentation, screenshots):
     national_ranks = presentation.get("national_registered_ranks")
     country = presentation.get("country_id")
     if (any(presentation.get(flag) is not True for flag in flags)
+            or presentation.get("guild_member_mark") != " • [HG public rank fixture]"
             or presentation.get("registered_ranks") != ranks or presentation.get("roster_registered_ranks") != ranks
             or presentation.get("native_functional_ranks") != ["S"] * 4 or presentation.get("native_roster_tab") != "hunters"
             or len(profiles) != 4 or len(entities) != 4 or len(set(profiles + entities)) != 8

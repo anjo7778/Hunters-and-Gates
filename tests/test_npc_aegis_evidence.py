@@ -29,6 +29,10 @@ def original_evidence():
                cycle_control="HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance", actual_death_events=1, actual_drop_events=1,
                native_npc_refusals=1, npc_power=100_000, actual_player_altar_strikes=12, native_npc_attacks=30,
                native_npc_damage_hits=30, actual_funded_frame_price=20, final_revision=4, native_elapsed_ticks=1600,
+               npc_melee_geometry_policy="recheck_native_geometry_within_original_combat_budget",
+               npc_melee_geometry_unavailable_observations=0, npc_melee_geometry_recoveries=0,
+               first_unavailable_melee_geometry={}, first_melee_geometry_recovery_elapsed_ticks=-1,
+               native_combat_tick_limit=10_000, native_npc_attack_limit=400,
                boss_initial_health=4000.0, native_npc_damage=4000.0, encounter="boss_0", marker="lair/boss",
                inventory_sha256="a" * 64, unique_ledger_sha256="b" * 64,
                funded_escrow_sha256="c" * 64, restored_escrow_sha256="d" * 64, npc_ledger_checkpoint_sha256="e" * 64)
@@ -36,6 +40,26 @@ def original_evidence():
              "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
     row.update({name: str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/" + name)) for name in names})
     row.update(discovery_finder=row["npc_profile"], final_owner=row["native_player_participant"])
+    return row
+
+
+def observed_geometry_wait():
+    row = original_evidence()
+    row.update(npc_melee_geometry_unavailable_observations=3, npc_melee_geometry_recoveries=1,
+               first_melee_geometry_recovery_elapsed_ticks=303,
+               first_unavailable_melee_geometry={
+                   "elapsed_ticks":300, "combat_elapsed_ticks":100,
+                   "npc_body":row["npc_raid_body"], "boss":row["boss"],
+                   "npc_position":[4312.7,99.0,4104.5], "player_position":[4313.7,99.0,4104.5],
+                   "boss_position":[4310.5,99.0,4104.5], "boss_eye":[4310.5,100.65,4104.5],
+                   "npc_eye_height":1.62, "player_eye_height":1.62,
+                   "lair_min":[4280,90,4080], "lair_max":[4340,110,4140],
+                   "boss_alive":True, "boss_no_ai":False, "npc_body_loaded":True,
+                   "altar_open":True, "native_protected":False,
+                   "candidates":{"npc_positions":24, "npc_outside_room":0, "npc_outside_reach":4,
+                                 "npc_collision":8, "npc_eye_ray_blocked":10, "npc_positions_clear":2,
+                                 "player_outside_room":3, "player_collision":13, "candidate_pairs":0},
+               })
     return row
 
 
@@ -84,6 +108,46 @@ class NpcAegisEvidenceTests(unittest.TestCase):
     def test_complete_native_journey_accepts(self):
         row = original_evidence()
         self.assertEqual(verify_evidence(row), row)
+
+    def test_bounded_geometry_waits_disclose_only_observed_native_recoveries(self):
+        row = observed_geometry_wait()
+        self.assertEqual(verify_evidence(row), row)
+        row.update(npc_melee_geometry_recoveries=0, first_melee_geometry_recovery_elapsed_ticks=-1)
+        self.assertEqual(verify_evidence(row), row)
+        # An encounter with no missing geometry keeps an explicitly empty receipt.
+        self.assertEqual(verify_evidence(original_evidence()), original_evidence())
+
+    def test_geometry_waits_cannot_widen_bounds_or_substitute_original_observations(self):
+        for changed in ({"npc_melee_geometry_policy":"force boss movement"},
+                        {"native_combat_tick_limit":10_001}, {"native_npc_attack_limit":401},
+                        {"npc_melee_geometry_unavailable_observations":True},
+                        {"npc_melee_geometry_unavailable_observations":10_001},
+                        {"npc_melee_geometry_recoveries":4}, {"first_unavailable_melee_geometry":{}},
+                        {"first_melee_geometry_recovery_elapsed_ticks":300},
+                        {"first_melee_geometry_recovery_elapsed_ticks":1601}):
+            with self.subTest(changed=changed):
+                row=observed_geometry_wait();row.update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        for changed in ({"npc_body":original_evidence()["npc_profile"]},
+                        {"boss":original_evidence()["original_source_gate"]}, {"boss_alive":False},
+                        {"boss_no_ai":True}, {"npc_body_loaded":False}, {"native_protected":1},
+                        {"altar_open":None}, {"elapsed_ticks":119}, {"combat_elapsed_ticks":10_000},
+                        {"boss_position":[0.0,float("nan"),0.0]}, {"boss_eye":[1.0,2.0]},
+                        {"lair_min":[4341,90,4080]}, {"npc_eye_height":0}, {"candidates":{}}):
+            with self.subTest(snapshot=changed):
+                row=observed_geometry_wait();row["first_unavailable_melee_geometry"].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        for key,value in (("npc_positions",25),("candidate_pairs",1),("npc_eye_ray_blocked",9),
+                          ("player_collision",12),("npc_outside_room",-1)):
+            with self.subTest(counter=key,value=value):
+                row=observed_geometry_wait();row["first_unavailable_melee_geometry"]["candidates"][key]=value
+                with self.assertRaises(ValueError):verify_evidence(row)
+        for row in (original_evidence(), observed_geometry_wait()):
+            row["npc_melee_geometry_recoveries"]=0
+            row["first_melee_geometry_recovery_elapsed_ticks"]=303
+            with self.assertRaises(ValueError):verify_evidence(row)
+        row=original_evidence();row["first_unavailable_melee_geometry"]=observed_geometry_wait()["first_unavailable_melee_geometry"]
+        with self.assertRaises(ValueError):verify_evidence(row)
 
     def test_every_native_and_negative_observation_is_required(self):
         for flag in FLAGS:

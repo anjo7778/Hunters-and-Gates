@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "kind": "independent_read_only_artifact_verification",
+  "source_commit": "80a9b81ffcc5a3f9ed1fb6a93d56737533cc2f89",
+  "run_id": 47144825196,
+  "job_id": 144389855744,
+  "artifact_id": 15747586189,
+  "artifact_bytes": 70136068,
+  "artifact_sha256": "871e999c8ce7bf227b91cd9add0dab1326c82863106959aa8b196c6e7ff3932e",
+  "artifact_members": 447,
+  "result_sha256": "f4d0f0337c5aad7e88cd053b48e936b6775ebbf8fc180d3169d55710c3fa124d",
+  "recorded_at": "2026-12-03T16:10:29.483810+00:00",
+  "checks": 3528,
+  "screenshots": 400,
+  "verifiers": [
+    "client",
+    "phase2_appearance",
+    "history"
+  ],
+  "verifier_source": {
+    "verify_client_smoke.py": "6aefb8a30bc782058996031d030d5ffee9834345c6711814c9aba05a4c4edcb9",
+    "verify_phase2_appearance.py": "48f945dba7f147436b3308e0777cf50b2732597607fd2ca07fbc51678e9ab4b6",
+    "verify_history_client.py": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580"
+  },
+  "human_visual_acceptance": "not_claimed",
+  "reviewed_at": "2026-12-03T16:14:33.993341+00:00",
+  "branch": "diagnostic/phase6-rendered-client-20261203",
+  "parent_commit": "149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+  "source_tree": "8c642cfab04b18dbf79ca5116ede1332065d57c4",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47144825196",
+  "original_archive_members_byte_equal_after_direct_verifiers": 447,
+  "review_kind": "assistant visual inspection of original images; no image edits",
+  "reviewed_images": [
+    {
+      "filename": "sanctuary_residence.png",
+      "sha256": "5b350ae4c3a9c736ea1d878b343f2bb87ab45efbcb2f8033e3b229ceb98e7da5"
+    },
+    {
+      "filename": "sanctuary_gallery.png",
+      "sha256": "e0169b46ccfc2239341d6eb1ec26d62d444e5a2013b1adbb48b2d9538414b2b7"
+    },
+    {
+      "filename": "sanctuary_target.png",
+      "sha256": "227b0431ec7dc45c73c9aaffcc4d67f7638b5d62660529ab1244a8b9b4e39903"
+    },
+    {
+      "filename": "sanctuary_sparring.png",
+      "sha256": "a5aa0db7ca216fb70575adde8a86b04cfdb3cea4b02ed71824f182799978568c"
+    },
+    {
+      "filename": "sanctuary_vault_deposit.png",
+      "sha256": "3360152d49c3a777f8ced83a8d1fb610864851d8d3292b0175179baa26b6861f"
+    },
+    {
+      "filename": "sanctuary_vault_rejoined.png",
+      "sha256": "24f5f4d1237c2d1a7992f44048d1cf5d182e628d66f318a6952a53440e8a39c6"
+    },
+    {
+      "filename": "sanctuary_rejoined.png",
+      "sha256": "6990e1ed13c5870afd9db9f18be58d3d97eb7d5358e7699f72427b20d7d87005"
+    },
+    {
+      "filename": "sanctuary_inside_rejoined.png",
+      "sha256": "5ada8e9a1a7eaeed06d5784a5c0fc238c6926782f4ed7456f9032352b576ae4b"
+    },
+    {
+      "filename": "reconnect_gaster_fixture.png",
+      "sha256": "675d55dd249858e8b08a8cc56d2fc61579ac8081188cea7562545d417fb68a2d"
+    },
+    {
+      "filename": "reconnected.png",
+      "sha256": "c26b107270663d233ac4c579bb6e3ef09cfd9609d032cf62c9cfc28d323b1505"
+    },
+    {
+      "filename": "phone_bank.png",
+      "sha256": "a4170f08b8f93d1435515c73187657e0fac3df3cb53822e233e5fda348244a9f"
+    },
+    {
+      "filename": "phone_payment_confirm.png",
+      "sha256": "2403266cec2e7f1e8743737e3608b8a07e62dfee44267005c4b298727aafe45e"
+    },
+    {
+      "filename": "phone_payment_result.png",
+      "sha256": "50ccacc09d68270c92561bf4c3fa529e28effff69489f28e6c3019827949ba79"
+    },
+    {
+      "filename": "phone_market.png",
+      "sha256": "66c8718fbeb383dfaa06e2269826e63a861919140b040976214ea8e114ed7253"
+    },
+    {
+      "filename": "phone_inbox.png",
+      "sha256": "abcb1775b324763cc9a6f8b40ab2eb7fc5b1f8ce86c09477b67b6b00956729b0"
+    },
+    {
+      "filename": "phone_contacts.png",
+      "sha256": "918fab9dc7c2ffd98c69f6d414d8cb3f761a76e2d87aee2416e8433169429c8a"
+    },
+    {
+      "filename": "phone_rankings.png",
+      "sha256": "339e5fed8df47cf111046328958c9b245de895170f03f150ccf03e13bd4e9313"
+    },
+    {
+      "filename": "phone_alerts.png",
+      "sha256": "4c111e00f4d1dc044266b3e5106046324dd72da5c3e9933267c486edd1ab04d1"
+    },
+    {
+      "filename": "phone_estate.png",
+      "sha256": "b77eb9fc8a800668149dc0fa579e45c15ab2075cef9d4caa8a744dcb8548cad0"
+    },
+    {
+      "filename": "phone_identity.png",
+      "sha256": "c20d7046e8b675cdb7b21b5defc8dfcce5fa586ba74e3832e86242cb306cd9ac"
+    },
+    {
+      "filename": "phone_safety.png",
+      "sha256": "d418c407345d48d4d7b556b05b391103812603cdbda3820a895dd4806d44555a"
+    },
+    {
+      "filename": "phone_travel.png",
+      "sha256": "0e5558ee3ea55ee71bc651f94a1140a01453706420e636dfc0c27c604853e9c3"
+    },
+    {
+      "filename": "phone_news.png",
+      "sha256": "3bf9743faae94eb76ed0dbbb74f7f8895db6c994405ac0cc179e4744b1740ab8"
+    },
+    {
+      "filename": "phone_owned_bank.png",
+      "sha256": "a4170f08b8f93d1435515c73187657e0fac3df3cb53822e233e5fda348244a9f"
+    },
+    {
+      "filename": "phone_owned_market.png",
+      "sha256": "66c8718fbeb383dfaa06e2269826e63a861919140b040976214ea8e114ed7253"
+    },
+    {
+      "filename": "phone_market_wide.png",
+      "sha256": "a9b34245b637281f3814ab362f90ab02390d261ae1310d771127b8506ca5a25d"
+    },
+    {
+      "filename": "phone_map.png",
+      "sha256": "9ea7d00034a21d1454832975b3f001d6540e912ccb0b8c486f0c258942b0fdc8"
+    },
+    {
+      "filename": "phone_regional_map.png",
+      "sha256": "3808e449162cb985356aeae75b3d1da93f3de6cba9f0ef9f7e4c7a18b62dab54"
+    },
+    {
+      "filename": "phone_map_auto.png",
+      "sha256": "9ea7d00034a21d1454832975b3f001d6540e912ccb0b8c486f0c258942b0fdc8"
+    },
+    {
+      "filename": "phone_rejoined.png",
+      "sha256": "3bf9743faae94eb76ed0dbbb74f7f8895db6c994405ac0cc179e4744b1740ab8"
+    },
+    {
+      "filename": "society_market.png",
+      "sha256": "1c912e3808b2a27291aeb32cb0d3cc81179300647a80f307123b9ebea838ab44"
+    },
+    {
+      "filename": "society_market_inspect.png",
+      "sha256": "b787b344c8e5d322e799cca2c19c6b41cf0393beb46df8394f30ca4594f40ed5"
+    },
+    {
+      "filename": "society_market_compare.png",
+      "sha256": "285ff3f158c15f496ee443e450c7246462fec21957f1e84553eda575055de947"
+    },
+    {
+      "filename": "society_market_compare_wide.png",
+      "sha256": "15a634279a170ef01cd5b0970264c7a57df3941d6339c9189ca801d2d78cd369"
+    },
+    {
+      "filename": "society_rejoined_claim.png",
+      "sha256": "3d0f7416dc9369fa7ad15a022f012e1224a18bf632ddb9de05ccf303bb102af4"
+    },
+    {
+      "filename": "native_tab_market.png",
+      "sha256": "d0c4b893b952ce3e73e005032e028ea96ad9b91bb0411490b946eff510fbfd36"
+    },
+    {
+      "filename": "phase2_parkour_fast_run.png",
+      "sha256": "242ba4c4db665655e9494a2471bbd4dc573c6a9094522510b4fe3c5e7d0a456b"
+    },
+    {
+      "filename": "phase2_parkour_slide.png",
+      "sha256": "6e42bce8d5be3ea51438d3e4b149dff21d6568c45c552fd004dc0988474a3f1d"
+    },
+    {
+      "filename": "phase2_parkour_stairs.png",
+      "sha256": "c34deb292f115d995cfb7e7275046f6425b935b5d29e0446ea5f38d92b5a5155"
+    },
+    {
+      "filename": "phase2_parkour_crawl_under_roof.png",
+      "sha256": "c911461ddb99319814bb9bfcd20c396a3b5e077d10ff3a2ca7ebbebcf28bee94"
+    },
+    {
+      "filename": "phase2_parkour_vault.png",
+      "sha256": "7cef6681488a21e2ff29773c48454b951c8ccc252d94412e315b7f833aaf3fbc"
+    },
+    {
+      "filename": "phase2_live_guard.png",
+      "sha256": "51f5b8e06fa31d0d6332ccc4829b6dc8d4090053ac58b0c1c770efd346a88b13"
+    },
+    {
+      "filename": "phase2_live_parry.png",
+      "sha256": "1e179427b178a69846448df86a18612cb6d510c8cf64227d6e7c2e30d7cca5c0"
+    },
+    {
+      "filename": "phase2_live_rear.png",
+      "sha256": "9c82f0e0c7da9edb10e60590c1bc11a14ed030692d7932a356ccf91d2f45794e"
+    },
+    {
+      "filename": "phase2_live_dodge.png",
+      "sha256": "0407ef463dcdcc53bedf0c91f24ef0eb1385383d828649effd781efe3ef7d4fd"
+    },
+    {
+      "filename": "phase2_hands_offhand.png",
+      "sha256": "d01b3c31e4b66a4f75ad675bc74293e30189ca15b733e432e4817e382af59d9a"
+    },
+    {
+      "filename": "phase2_hands_interrupt.png",
+      "sha256": "1769576e47500f702fb6ab2449617e0361ca6768b51877d762a47015e1226698"
+    },
+    {
+      "filename": "phase2_hands_recovery.png",
+      "sha256": "40d53b841b00dac85aab4dde5ac95357b13c8309ca80510a439c016bc1603ed4"
+    },
+    {
+      "filename": "native_combat_hud_page1.png",
+      "sha256": "33b41837ea6da01c79a3cc82d23fb093d9baf4770e0a15b8d2d8d03431c40ebd"
+    },
+    {
+      "filename": "native_combat_hud_page2.png",
+      "sha256": "8f748264e370ffaff214858ce89e4d6f5cda81307bbfa21602d0259085ac6b7c"
+    }
+  ],
+  "sanctuary": {
+    "inside_logout_cleanup": true,
+    "fixture": "Temporary native System/level eligibility and empty gear in disposable world; no natural unlock claim",
+    "vault_slots": 54,
+    "sanctuary_vault_rejoined_captured": true,
+    "native_entry": true,
+    "native_lab_preview": true,
+    "target_finisher_intercepted": false,
+    "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+    "sanctuary_residence_captured": true,
+    "inside_no_resumed_simulation": true,
+    "spar_target_uuid": "8a8b310b-3643-43a6-a29f-6e8029452ba8",
+    "sanctuary_inside_rejoined_captured": true,
+    "native_return": true,
+    "health_not_refunded": true,
+    "native_ai_ticks": 55,
+    "vault_rejoined_sha256": "3fec5a7412b9df799243fa581db423dd2e96dc234fe2f1fe8fb959ac4465338e",
+    "native_ai_displacement": 2.9730326691406552,
+    "vault_deposited_sha256": "3fec5a7412b9df799243fa581db423dd2e96dc234fe2f1fe8fb959ac4465338e",
+    "origin": [
+      0.5,
+      81.0,
+      0.5
+    ],
+    "native_ai_health_damage": 3.0,
+    "vault_withdrawn": true,
+    "sanctuary_vault_deposit_captured": true,
+    "transient_cleanup": true,
+    "vault_deposit_storage_count": 1,
+    "vault_fixture": "One explicitly provisioned worn, named and serialized native sword; no acquisition or reward claim",
+    "reentered_same_plot": true,
+    "vault_damage": 37,
+    "plot_index": 0,
+    "vault_first_rejoin": true,
+    "vault_withdrawn_storage_count": 0,
+    "sanctuary_sparring_captured": true,
+    "client_melee_packet_observed": true,
+    "sanctuary_rejoined_captured": true,
+    "practice_target_uuid": "12c21bb9-249b-4df4-8226-1c6e01d18e36",
+    "vault_withdrawn_sha256": "3fec5a7412b9df799243fa581db423dd2e96dc234fe2f1fe8fb959ac4465338e",
+    "inside_rejoin": true,
+    "vault_deposit_inventory_count": 0,
+    "owner_checkpoint_verified": true,
+    "rejoin_return": true,
+    "vault_serial": "3ad545c5-cac6-43cc-b665-32298e9556eb",
+    "sanctuary_gallery_captured": true,
+    "sanctuary_target_captured": true,
+    "inside_checkpoint_retained": true,
+    "vault_inside_rejoin": true,
+    "vault_item": "minecraft:iron_sword",
+    "vault_stack_sha256": "3fec5a7412b9df799243fa581db423dd2e96dc234fe2f1fe8fb959ac4465338e",
+    "vault_withdrawn_inventory_count": 1,
+    "logout_target_uuid": "e4d0bd55-b3f3-449b-9bf0-5c0abd059757",
+    "foreign_checkpoint_rejected": true,
+    "unlock_level": 200,
+    "native_save_rejoin": true,
+    "vault_deposited": true,
+    "target_health_damage": 0.968817949295044,
+    "native_sparring": true,
+    "inside_disconnect": true,
+    "native_gallery": true,
+    "no_progression_rewards": true
+  },
+  "phone": {
+    "malformed_denied": true,
+    "owner_rejoined": true,
+    "main_hand_use": true,
+    "native_wallet": 9650,
+    "map_sites": 21,
+    "off_hand_use": true,
+    "non_pausing": true,
+    "foreign_denied": true,
+    "fixture_restored": true,
+    "authenticated_payload": true
+  },
+  "society_services": {
+    "quote_before_payment": true,
+    "contract_uuid": "79e0a316-93be-4340-bed5-1a450d984506",
+    "comparison_auction_uuid": "ea87b6fa-40da-4fd0-b148-8826f3b64673",
+    "premium": 350,
+    "auction_uuid": "33c28de8-46ea-4709-a7c7-0ace81907acc",
+    "returned_item_count": 1,
+    "comparison_escrow_verified": true,
+    "service_packet": true,
+    "wallet_after": 9650,
+    "saved_policy_revision": 2,
+    "save_rejoin_verified": true,
+    "wallet_before": 10000,
+    "academy_assignment_packet": true,
+    "reconnected_policy_revision": 2,
+    "claim_after_rejoin": true,
+    "owner_packet": true,
+    "contract_ends": 8,
+    "contract_read_only": true,
+    "contract_retainer": 0,
+    "registration_packet": true,
+    "auction_packet": true,
+    "stale_rejected": true,
+    "fixture": "Test-only 10000 gold funding and one marked damaged sword; all actions use authenticated UI packets.",
+    "comparison_read_only": true,
+    "comparison_returned_count": 1
+  },
+  "visual_findings": [
+    "Native vault deposit and reopened 6-by-9 menus show the worn original sword in slot 0. Actual ContainerScreen/ChestMenu identity, owner, serial, count and unchanged stack SHA are verified by original receipts.",
+    "All 12 phone applications retain readable labels and selected-tab state. The native bank deposit visibly changes 9650 available/0 savings to 9550 available/100 savings; later restored bank shows 9650/0. Market snapshots and original-item claim survive reconnect.",
+    "Homes, Safety and Travel show explicit unavailable-world states in this client fixture. This archive does not establish complete modern property/emergency/travel service journeys.",
+    "Temporary native skill/welcome banners and ordinary chat obscure portions of sanctuary/gallery/combat and early parkour views. Residence geometry, target bodies and native vault contents remain visible.",
+    "No dedicated post-withdrawal or post-safe-return screenshot exists. Those outcomes are established by strict server/client custody, cleanup and return checkpoints in result.json.",
+    "The single first-person offhand animation still has no visible hand/sword at that exact frame. Native hand/animation/draw state and recovery are recorded separately; static screenshots alone do not establish continuous motion."
+  ],
+  "fixture_limits": [
+    "Disposable native System/level eligibility is disclosed; no natural unlock claim.",
+    "Original vault sword is explicitly provisioned, worn, named and serialized; no acquisition or reward claim.",
+    "Movement/combat uses native key mappings and real packets, not physical OS keyboard operation.",
+    "Original result retains human_visual_acceptance=not_claimed."
+  ]
+}

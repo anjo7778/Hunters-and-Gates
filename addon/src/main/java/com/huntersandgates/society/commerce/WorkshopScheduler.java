@@ -16,9 +16,10 @@ import net.solocraft.entity.HunterEntity;
 import static com.huntersandgates.society.commerce.CommerceState.*;
 
 /**
- * Bounded experimental coordinator of the existing native transaction owners.
+ * Bounded coordinator of the existing native transaction owners.
  * No forced chunk loads, fake players, synthetic fuel, direct assembly, or
- * repeat of an ambiguous transfer. Default-off until native qualification.
+ * repeat of an ambiguous transfer. Both native owners are required; the legacy
+ * JVM property remains an explicit operator opt-out.
  */
 public final class WorkshopScheduler {
     private static final int MAX_CANDIDATES=256, MAX_ACTIVE=4, MAX_RECIPE_PROBES=4;
@@ -34,7 +35,7 @@ public final class WorkshopScheduler {
         boolean preferExisting=true,preferClosed=true;
     }
     public static boolean enabled(){
-        return Boolean.getBoolean("huntersgates.experimentalNativeWorkshops")
+        return Boolean.parseBoolean(System.getProperty("huntersgates.experimentalNativeWorkshops", "true"))
             &&ModList.get().isLoaded("hunter_society")&&ModList.get().isLoaded("slrforge");
     }
     /** Called by the city deed owner immediately before a paid workshop sale.

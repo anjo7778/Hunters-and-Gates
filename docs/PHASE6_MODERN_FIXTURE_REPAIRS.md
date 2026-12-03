@@ -1,5 +1,75 @@
 # Phase 6 modern fixture repairs and outstanding runtime proof
 
+## Current evidence reconstructed on 2026-12-03
+
+This status was reconstructed after the execution environment reset from the
+original reports restored at `61f9a8aa850899b1bca3b346394b35ce9f839cc2`, exact
+source records and the retained recovery manifest. New receipt summaries are
+marked as reconstructions. Original reports, logs and PNGs are unchanged.
+Candidate **0.6.0-alpha.2** remains unaccepted as a combined source; active pack
+**0.5.0-alpha.7** and PR #190 head `779595` remain separate.
+
+### Completed components and retained failures
+
+- **Road occupancy:** the reviewed `101069` source, tested at PR merge
+  `0af715ad39d7a562304bdc8149dfddf2ac3c70a2`, passed 605 native cases and 402
+  without-Society cases. Its [receipt](evidence/phase6-road-native-101069/receipt.json)
+  keeps both different trees explicit. The original hitbox sweep and red/dark
+  signal controls remain; road-crossing occupancy excludes unrelated arms and
+  retains genuine on-path pedestrians. This native proof does not complete
+  the generated full passenger journey.
+- **Shrine reservations:** reviewed `407ecd30`, tested at merge
+  `b9384e6194c13c8b3777b042ec38b5b8e1f19b63`, passed 608 native and 405
+  without-Society cases. The [native record](evidence/phase6-shrine-native-407ecd30/receipt.json)
+  does not promote the other failed workflow components into passes.
+- **Coastal ferry:** exact `1691583ea46067f26e7b07bed8dfb25925b7da05` passed
+  the hosted strict ferry job: 179 checks, nine captures, actual paid outbound
+  and return travel, the deliberate native pause and original-world save/rejoin.
+  [Original report and captures](evidence/phase6-ferry-1691583/receipt.json)
+  retain the pass separately from the parallel failed rail job.
+- **Earlier combined trial:** `779595` was checked out as equal-tree merge
+  `fab23318`. Its ferry stopped at endpoint exploration, normal journeys failed
+  the return-train 512 m unexplained-jump assertion, and client rendering
+  failed a native portrait/nameplate guard. Native modern passed 839/839;
+  without-Society passed 490/491 with the sanctuary accessor failure. All
+  remain preserved in the [trial receipt](evidence/phase6-integration-trial-779595/receipt.json).
+
+### Cold-load and rail limits
+
+The successful 169 ferry run used the canonical **8 GiB heap** and the unchanged
+**240-second ordinary step watchdog**. Its cold endpoint exploration took
+**236.398 seconds**, leaving only **3.602 seconds** of margin. This is a real
+completed fixture, not a comfortable cold-load performance guarantee. The
+original endpoint timing and ticket reviews are retained alongside that
+receipt; no route preloading or relaxed arrival assertion is implied.
+
+The same source's strict rail journey still failed after the disposable
+observer drifted/fell while awaiting boarding. Native door geometry and the
+clock had valid observations; the exact cause remains unproven. The next
+candidate uses ordinary native crouch for the controlled platform wait. Its
+full hosted replay at `0b7851a`, [run 47158185570](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47158185570),
+is active at this checkpoint. Acceptance remains pending and must retain the original train, route,
+ticket, movement continuity, destination and common save/reopen checks.
+
+The later full client at `80a9b81f` passed all three strict verifiers, 3,528
+checks and 400 captures after the narrow native-vault metadata repair. It
+covers that client component; it cannot substitute for the incomplete modern
+rail/air/charter/private-aircraft journey or final combined-source generation
+and absence gates. See [client evidence](evidence/phase6-client-80a9b81f/receipt.json).
+
+All historical diagnoses below retain their original scope. Their references
+to unexecuted fixture candidates or unchanged heap describe that earlier
+checkpoint and do not override the later measured results above.
+
+## Historical records preserved from the restored checkpoint
+
+The sections below retain the earlier implementation and acceptance history.
+Their present-tense status, older version numbers, default-off policy and
+remaining-gate descriptions apply to those recorded sources; the current
+status above supersedes them without changing their original evidence.
+
+### Phase 6 modern fixture repairs and outstanding runtime proof
+
 Two original hosted modern checks failed on PR #183 head
 `05738461fe233bff07ff08f79282ada89981d8f3`. Their checkout merge commit was
 `280e6a6cf4e02ccf4e4781347c8f43ba9a8efaf6`, with the same source tree
@@ -19,7 +89,7 @@ compilation passed with both candidates present. The original successful build
 log is retained beside the failure receipts and is labeled as later candidate
 evidence. It does not change the original hosted failures into passes.
 
-## Coastal ferry: return to native ticks while a requested endpoint generates
+#### Coastal ferry: return to native ticks while a requested endpoint generates
 
 The [original ferry job](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47067459752/job/144118015659)
 expired while exploring only the existing endpoint footprints, before its paid
@@ -51,7 +121,7 @@ lifecycle review found no concrete ownership or ordering defect. Complete
 hosted ferry movement, fare, native arrival, captures and save/reopen still
 decide acceptance.
 
-## Seed 29 reverse generation: allow native unloads before the final full save
+#### Seed 29 reverse generation: allow native unloads before the final full save
 
 The [original seed-29 order job](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47067459752/job/144118015127)
 completed the forward fixture. Its reverse fixture completed all 238 explicit
@@ -105,7 +175,7 @@ the independent review's two ownership/lifecycle findings. These controls valida
 hosted forward/reverse generation and full saved-world comparison remain
 pending.
 
-## Later hosted replay at the preceding d2f3155f checkpoint
+#### Later hosted replay at the preceding d2f3155f checkpoint
 
 The next hosted source replay ran before either candidate above was uploaded.
 Its original artifacts are retained in

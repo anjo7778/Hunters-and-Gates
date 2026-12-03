@@ -23,6 +23,31 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class SocietyWireGameTests {
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void nativeWorkshopActivationHonorsDefaultsAndOptOut(GameTestHelper helper) {
+        String key = "huntersgates.experimentalNativeWorkshops";
+        String previous = System.getProperty(key);
+        boolean nativeOwners = ModList.get().isLoaded("hunter_society") && ModList.get().isLoaded("slrforge");
+        try {
+            System.clearProperty(key);
+            helper.assertTrue(com.huntersandgates.society.commerce.WorkshopScheduler.enabled() == nativeOwners,
+                    "Ordinary workshops default on only with both actual native owners; absent runtimes remain disabled");
+            for (String value : List.of("true", "TRUE")) {
+                System.setProperty(key, value);
+                helper.assertTrue(com.huntersandgates.society.commerce.WorkshopScheduler.enabled() == nativeOwners,
+                        "The retained opt-in cannot override either missing native owner");
+            }
+            for (String value : List.of("false", "FALSE", "", "invalid")) {
+                System.setProperty(key, value);
+                helper.assertTrue(!com.huntersandgates.society.commerce.WorkshopScheduler.enabled(),
+                        "Explicit opt-out and malformed legacy property values remain disabled");
+            }
+        } finally {
+            if (previous == null) System.clearProperty(key); else System.setProperty(key, previous);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void wardrobePropPacketUsesOnlyBoundedCosmeticFields(GameTestHelper helper) {
         var role=com.huntersandgates.immersion.WardrobeLook.Role.ASSOCIATION;
         var uuid=UUID.randomUUID();

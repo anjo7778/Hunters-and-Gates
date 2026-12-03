@@ -165,7 +165,7 @@ public final class NativeSocietyWorkshopSchedulerGameTests {
             previousProperty = System.getProperty(ENABLE);
             stage = NativeStationWorkPlan.requirements(RECIPE).orElseThrow();
             production = new IndustrialKnowledge.Key(SEED, 0, stage.recipe(), stage.output());
-            System.clearProperty(ENABLE);
+            System.setProperty(ENABLE, "false");
             try {
                 prepare();
             } catch (Exception | Error failure) {
@@ -297,12 +297,27 @@ public final class NativeSocietyWorkshopSchedulerGameTests {
                             && level.getEntity(actor.getUUID()) == actor && actor.getUUID().equals(smith.presenceEntityId),
                     "Ordinary native reconciliation retains the same authoritative worker and commerce owner");
             if (!enabled) {
-                helper.assertTrue(level.getBlockState(station).isAir() && level.getBlockState(pylon).isAir()
-                                && commerce.productionEvidence(production).isEmpty() && smith.marketGold == walletAfterPurchase,
-                        "Real ticks with the experimental switch disabled perform no autonomous work or payment");
-                if (elapsed >= 60) { System.setProperty(ENABLE, "true"); enabled = true; }
+                helper.assertTrue(!WorkshopScheduler.enabled() && level.getBlockState(station).isAir()
+                                && level.getBlockState(pylon).isAir() && commerce.productionEvidence(production).isEmpty()
+                                && smith.marketGold == walletAfterPurchase && PlayerGuildFunds.balance(seller.player) == 503
+                                && smith.xp == 0 && commerce.payments().isEmpty() && commerce.lots().size() == 3,
+                        "Sixty real ticks with the explicit opt-out perform no autonomous work, debit or refund");
+                for (var lot : originals) {
+                    var actual = ItemStack.parseOptional(level.registryAccess(), lot.stack);
+                    var expected = originalStacks.get(BuiltInRegistries.ITEM.getKey(actual.getItem()).toString());
+                    helper.assertTrue(commerce.lot(lot.id) == lot && lot.status == CommerceState.LotStatus.STORED
+                                    && expected != null && ItemStack.matches(actual, expected),
+                            "Explicit opt-out preserves every exact paid original input without reservation or consumption");
+                }
+                if (elapsed >= 60) {
+                    System.clearProperty(ENABLE);
+                    helper.assertTrue(WorkshopScheduler.enabled(), "Both native owners enable ordinary workshops without a JVM opt-in");
+                    enabled = true;
+                }
                 return;
             }
+            helper.assertTrue(System.getProperty(ENABLE) == null && WorkshopScheduler.enabled(),
+                    "The active manufacture uses the production default throughout ordinary native ticks");
             // Observation only: production EntityTickEvent and ServerTickEvent subscribers
             // own offer/tick, and the registered native block entity owns all fuel/crafting.
             var snapshot = commerce.toTag();

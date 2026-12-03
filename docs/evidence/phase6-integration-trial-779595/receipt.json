@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "scope": "Failed cumulative integration trial; individual positive components do not constitute acceptance.",
+  "status": "failed",
+  "source_commit": "fab23318d1851fc7449d27f13d5d85b7f50674d0",
+  "release_acceptance": false,
+  "final_combined_source_acceptance": false,
+  "reconstruction": {
+    "regenerated_after_environment_reset": true,
+    "reconstructed_on": "2026-12-03",
+    "kind": "New derived receipt regenerated from restored originals and authenticated source/artifact metadata",
+    "original_derived_receipt_bytes_recovered": false,
+    "prior_missing_derived_receipt": {
+      "git_blob": "a8d8959f93aebd5966440415cc15a91760fb5419",
+      "bytes": 4328,
+      "sha256": "06c6d26152138cd0d238e484c2310264ace826c7081c3049a7c253a9ab01af27"
+    },
+    "restored_evidence_commit": "61f9a8aa850899b1bca3b346394b35ce9f839cc2",
+    "restored_evidence_tree": "8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855",
+    "recovery_manifest": "https://github.com/anjo7778/Hunters-and-Gates/blob/55d183a/tools/phase6_evidence_recovery_manifest.json",
+    "restored_originals_verified_against_manifest": true,
+    "original_reports_modified": false,
+    "validation_scope": "Recounted retained XML, inspected original JSON and checked original file sizes/SHA-256. No Minecraft process or full native-disk verifier was rerun for this documentation reconstruction."
+  },
+  "artifacts": [
+    {
+      "id": 15734341662,
+      "name": "huntersgates-rendered-client-fab23318d1851fc7449d27f13d5d85b7f50674d0",
+      "bytes": 61590237,
+      "sha256": "e37435ee219b58adccf0ab93cf5e7ed3a10da5298ca5ecbbbfdd0b011a47b7b3",
+      "run_id": 47127223915,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47127223915",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    },
+    {
+      "id": 15735031901,
+      "name": "huntersgates-modern-coastal-ferry-fab23318d1851fc7449d27f13d5d85b7f50674d0",
+      "bytes": 102513,
+      "sha256": "af5686386c1c2262aa67185d743229c374f74ac5a5c346d256e7e8ff0349f893",
+      "run_id": 47127223915,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47127223915",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    },
+    {
+      "id": 15738842828,
+      "name": "huntersgates-modern-journeys-fab23318d1851fc7449d27f13d5d85b7f50674d0",
+      "bytes": 11098997,
+      "sha256": "34e23b621283b092fa9f5a787703404c89fec3afdf949ee1f00806347a68a1e0",
+      "run_id": 47127223915,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47127223915",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    },
+    {
+      "id": 15737515255,
+      "name": "huntersgates-modern-native-fab23318d1851fc7449d27f13d5d85b7f50674d0",
+      "bytes": 33150,
+      "sha256": "a777fb28fd807b0e1e0bb1604f4e30b0566bc3fe291867372fe6b4b89b4ca332",
+      "run_id": 47127223915,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47127223915",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    }
+  ],
+  "retained_original_files": [
+    {
+      "path": "client/failure-frame.png",
+      "bytes": 52729,
+      "sha256": "70c3ec74313b70f6d082dbb3de7a7c31aaa4938f752b53cfffab9fe885a6a426",
+      "restored_git_blob": "1e6d3d5b6d58af565342b2cccca2f2d49421186f"
+    },
+    {
+      "path": "client/native_registered_nameplates.png",
+      "bytes": 112658,
+      "sha256": "de6801954bd04223f29e3b1e9ed338e482c78efb5f7c6d0db3ce07d2596d75f7",
+      "restored_git_blob": "63e89ff47e23e457294a6e7e0e57925360f2c43c"
+    },
+    {
+      "path": "client/npc_squad_heal.png",
+      "bytes": 123232,
+      "sha256": "bc2f993c865a6d703bd94d38f0a4048d83dcc6cb7a6bc2c7ec08173ebf1884c0",
+      "restored_git_blob": "64a107d512f368b391cc8c3cff23e1e53fa97e2b"
+    },
+    {
+      "path": "client/result.json",
+      "bytes": 823116,
+      "sha256": "08801451e1ea2afaac3b9745124e25c9e03129d3894a3830b50dedca7f7ab241",
+      "restored_git_blob": "a42d07dd9102a5e177e4a9c479cd8e1ea40865d9"
+    },
+    {
+      "path": "ferry/diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 26339,
+      "sha256": "304900cfb66b02ceb0fa64895353cd04c2c7e9851358bb2fde9351d45334bbd9",
+      "restored_git_blob": "c73115a0fda1c97c51069e3209af92544a0c3413"
+    },
+    {
+      "path": "ferry/result.json",
+      "bytes": 24288,
+      "sha256": "594f99bda5611e01e6d27a1fa65180475bbbb2c9188cb14dbfc1d2fe86eff185",
+      "restored_git_blob": "49cdefd03f288a910e10f6c0fe14c720b438f006"
+    },
+    {
+      "path": "modern-journeys/diagnostic-latest.log.txt",
+      "bytes": 262068,
+      "sha256": "72fb92acc9d28497d31f443171b88546d1c8ed0b9943eb5a4e0dd00b49547578",
+      "restored_git_blob": "c55e6a3ff27b1cd02bb30e6d167b1efe3dca21bd"
+    },
+    {
+      "path": "modern-journeys/result.json",
+      "bytes": 367613,
+      "sha256": "febd1f69f2b1902cb792a0ae001e0154bda345913a2de4cbbed7a5473e982c11",
+      "restored_git_blob": "beda49ee2382d387145d0145f60f8e3730c81d84"
+    },
+    {
+      "path": "modern-journeys/return_train_leg1_boarded.png",
+      "bytes": 252025,
+      "sha256": "e989fcf5c9bb05610436f4cf49c7f494efe3d00434eb39a03d638a0b86630b0d",
+      "restored_git_blob": "96e01464e170faa947e62dbe7af17563410f8734"
+    },
+    {
+      "path": "modern-journeys/return_train_leg1_moving.png",
+      "bytes": 366164,
+      "sha256": "bbc332a11933216e35754a78c247dded21db5d1fcdd9f4a4cafe85a700b56ad7",
+      "restored_git_blob": "6f9efeec90ded80787e819ea15164bb6b3ef86db"
+    },
+    {
+      "path": "modern-native/full-native.xml",
+      "bytes": 97507,
+      "sha256": "ce41a89d68ea4e1a44c220f0c9fe74e5b1349bece3ccd0320465cb9b4cab5a2f",
+      "restored_git_blob": "cbdcf86bd3ddff08e22f83042187d975841f19ce"
+    },
+    {
+      "path": "modern-native/source.json",
+      "bytes": 167,
+      "sha256": "a3194b5401b61e46835b24408e41da32e9fbfd47a904438ac38ded26115d3f7d",
+      "restored_git_blob": "e0a26e75bc71a72d144060a4296badcc6f98de50"
+    },
+    {
+      "path": "modern-native/without-society.xml",
+      "bytes": 55697,
+      "sha256": "74542bb5debc1bad413afd8c217c7a0d0849228ec27af8fe90af613dc1a6b5a8",
+      "restored_git_blob": "f119b9d02b9de0f9a473d34ca1919f0061c97108"
+    }
+  ],
+  "requested_head": "779595a5a79f75ae678156d90376e2dbcc5beed4",
+  "checked_out_merge_commit": "fab23318d1851fc7449d27f13d5d85b7f50674d0",
+  "identical_source_tree": "11a07bbcc05f433dce3266c19ee82527a6933f40",
+  "source_tree_equivalence": true,
+  "run_id": 47127223915,
+  "components": {
+    "client": {
+      "status": "failed",
+      "checks": 2535,
+      "captures": 290,
+      "current_step": "public dossier preserves native profile model and skin",
+      "error": "java.lang.IllegalStateException: Portrait drawing must preserve the actual native labels, skins and functional ranks",
+      "original_result": "client/result.json"
+    },
+    "ferry": {
+      "status": "failed",
+      "checks": 26,
+      "captures": 1,
+      "current_step": "explore only coastal_ferry endpoint footprints",
+      "error": "Disposable city fixture watchdog: step deadline exceeded",
+      "original_result": "ferry/result.json"
+    },
+    "modern-journeys": {
+      "status": "failed",
+      "checks": 726,
+      "captures": 34,
+      "current_step": "return_train leg 1 native movement checkpoint 512m",
+      "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native journey contains an unexplained position jump",
+      "original_result": "modern-journeys/result.json"
+    },
+    "modern-native": {
+      "status": "failed",
+      "full": {
+        "cases": 839,
+        "passed": 839,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "issues": []
+      },
+      "without_society": {
+        "cases": 491,
+        "passed": 490,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "issues": [
+          {
+            "name": "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation",
+            "kind": "failure",
+            "message": "(-13982404, -60, 7609295) class net.minecraft.server.level.ServerLevel cannot be cast to class com.huntersandgates.society.mixin.CityEntitySectionsAccessor (net.minecraft.server.level.ServerLevel is in module minecraft@1.21.1 of loader 'TRANSFORMER' @5bb7643d; com.huntersandgates.society.mixin.CityEntitySectionsAccessor is in module huntersgates@0.6.0-alpha.2 of loader 'TRANSFORMER' @5bb7643d)"
+          }
+        ]
+      }
+    }
+  },
+  "workflow_jobs": [
+    {
+      "id": 144326861120,
+      "name": "build-and-test",
+      "conclusion": "failure",
+      "status": "completed"
+    },
+    {
+      "id": 144326861714,
+      "name": "client-smoke / rendered-client",
+      "conclusion": "failure",
+      "status": "completed"
+    },
+    {
+      "id": 144326861903,
+      "name": "modern-smoke / native-modern",
+      "conclusion": "failure",
+      "status": "completed"
+    },
+    {
+      "id": 144326861973,
+      "name": "modern-smoke / rendered-journeys",
+      "conclusion": "failure",
+      "status": "completed"
+    },
+    {
+      "id": 144326862134,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144326862474,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "conclusion": "failure",
+      "status": "completed"
+    },
+    {
+      "id": 144326862539,
+      "name": "city-smoke / independent-city-orders (3)",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144326862552,
+      "name": "city-smoke / independent-city-orders (23)",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144326862718,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144326862733,
+      "name": "city-smoke / rendered-cities",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144326863246,
+      "name": "city-smoke / city-disabled-order-control",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144353554816,
+      "name": "publish-prerelease",
+      "conclusion": "skipped",
+      "status": "completed"
+    }
+  ],
+  "scope_limit": "Selected originals only; successful child checks do not override failed build/native/rendered gates."
+}

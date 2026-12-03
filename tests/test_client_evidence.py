@@ -157,6 +157,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "profile_ids": [f"10000000-0000-4000-8000-{index:012d}" for index in range(4)],
                 "entity_ids": [f"20000000-0000-4000-8000-{index:012d}" for index in range(4)],
                 "client_nameplates_synced": True, "packaged_skin_identity_preserved": True, "functional_rank_preserved": True,
+                "guild_member_mark_preserved": True, "guild_member_mark": " • [HG public rank fixture]",
                 "hidden_state_not_published": True, "native_tablet_authorized": True, "native_roster_payload_received": True,
                 "national_rankings_observed": True, "save_rejoin_verified": True, "restored_public_projection_verified": True,
                 "native_roster_tab": "hunters", "country_id": 4, "national_registered_ranks": ["SS", "SSS", "EX", "X"]}}
@@ -585,6 +586,7 @@ class ClientEvidenceTests(unittest.TestCase):
             if name=="sanctuary_gallery":
                 frame["display_uuids"]=["10000000-0000-4000-8000-00000000000"+str(i) for i in (4,5,6)]
             if name.startswith("sanctuary_vault_"):
+                self.result["screenshots"][name]["screen"]="huntersgates_sanctuary_vault"
                 frame.update({"menu_type":"minecraft:generic_9x6","menu_id":2,"vault_slots":54,
                     "screen_class":"net.minecraft.client.gui.screens.inventory.ContainerScreen",
                     "menu_class":"net.minecraft.world.inventory.ChestMenu","screen_menu_identity":True,
@@ -640,6 +642,11 @@ class ClientEvidenceTests(unittest.TestCase):
 
     def test_sanctuary_vault_capture_requires_exact_native_screen_menu_and_gui_classification(self):
         for name in ("sanctuary_vault_deposit","sanctuary_vault_rejoined"):
+            for screen in (None,"hunter_society_hub","sololeveling_equipped_abilities","huntersgates_settings"):
+                with self.subTest(name=name,screen=screen):
+                    captures=deepcopy(self.result["screenshots"]);captures[name]["screen"]=screen
+                    with self.assertRaises(ValueError):
+                        client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
             for field,value in (("screen_class","com.huntersandgates.client.PowerSettingsScreen"),
                                 ("screen_class","net.minecraft.client.gui.screens.inventory.InventoryScreen"),
                                 ("menu_class","net.minecraft.world.inventory.InventoryMenu"),
@@ -1640,11 +1647,18 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_public_native_rank_evidence_requires_real_viewers_and_saved_identities(self):
         original = deepcopy(self.result)
         for field, value in (("client_nameplates_synced", False), ("packaged_skin_identity_preserved", False),
+                             ("guild_member_mark_preserved", False), ("guild_member_mark_preserved", None),
+                             ("guild_member_mark", None), ("guild_member_mark", ""),
+                             ("guild_member_mark", " • [Another guild]"),
+                             ("guild_member_mark", " • [HG public rank fixture]extra"),
                              ("native_tablet_authorized", False), ("hidden_state_not_published", False),
                              ("save_rejoin_verified", False), ("native_functional_ranks", ["X"] * 4),
                              ("roster_registered_ranks", ["X"] * 4), ("national_registered_ranks", [])):
             self.result = deepcopy(original)
-            self.result["native_presentation"][field] = value
+            if value is None:
+                self.result["native_presentation"].pop(field)
+            else:
+                self.result["native_presentation"][field] = value
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native presentation"):
                 client.verify(self.evidence, "abc123")

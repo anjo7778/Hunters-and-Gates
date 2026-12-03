@@ -148,7 +148,7 @@ public final class NativeSocietyWorkshopRestartGameTests {
                     "Host run marker matches this dedicated process");
             check(world.startsWith(directory) && world.getFileName().toString().equals("native-world"),
                     "Only the host's disposable native-world is in scope");
-            System.clearProperty(ENABLE);
+            System.setProperty(ENABLE, "false");
             report.put("schema", 1); report.put("run", run); report.put("cut", cut); report.put("stage", mode);
             report.put("pid", ProcessHandle.current().pid()); report.put("process_started", ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("started", Instant.now().toString()); report.put("provider", world.getFileSystem().provider().getClass().getName());
@@ -218,7 +218,9 @@ public final class NativeSocietyWorkshopRestartGameTests {
             report.put("baseline_time", fixture.getLong("baseline_time"));
             report.put("setup", "Controlled paid original input setup only; subsequent processing uses ordinary native ticks");
             report.put("baseline_owner_sha256", ownerHashes());
-            System.setProperty(ENABLE, "true"); enabled = true;
+            System.clearProperty(ENABLE);
+            check(WorkshopScheduler.enabled(), "Both native owners enable the production default without a JVM opt-in");
+            enabled = true;
         }
 
         @SuppressWarnings("unchecked")
@@ -337,8 +339,12 @@ public final class NativeSocietyWorkshopRestartGameTests {
             if (!enabled) {
                 check(!WorkshopScheduler.enabled(), "The coordinator remains disabled until native identity reload is verified");
                 report.put("original_body_loaded", true); report.put("original_body", body.toString());
-                System.setProperty(ENABLE, "true"); enabled = true;
+                System.clearProperty(ENABLE);
+                check(WorkshopScheduler.enabled(), "Original native recovery uses the production default without a JVM opt-in");
+                enabled = true;
             }
+            check(System.getProperty(ENABLE) == null && WorkshopScheduler.enabled(),
+                    "The same original recovery continues under the production default");
             var snapshot = commerce.toTag();
             check(snapshot.getList("workshop_jobs", Tag.TAG_COMPOUND).size()
                             + snapshot.getList("workshop_closed", Tag.TAG_COMPOUND).size()
@@ -364,7 +370,12 @@ public final class NativeSocietyWorkshopRestartGameTests {
                     && commerce.productionEvidence(production).isPresent() && ACTIVE.stream().noneMatch(snapshot::contains);
             if (complete) {
                 verifyComplete();
-                if (completed < 0) completed = level.getGameTime();
+                // The controller/Society checkpoint may be newer than level.dat.
+                // Keep observing the exact settled originals through ordinary
+                // native clock catch-up, then another full replay-control window.
+                // In particular, released markers need no further work and can
+                // reopen before the older world clock reaches their saved cut.
+                if (completed < 0) completed = Math.max(level.getGameTime(), fault.getLong("cut_time"));
                 if (level.getGameTime() - completed >= 300) finish("completed_exactly_once");
             }
             check(level.getGameTime() - began < 5500, "Native recovery deadline without setting world time: " + snapshot);

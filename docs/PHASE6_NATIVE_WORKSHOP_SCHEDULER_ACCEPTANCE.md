@@ -1,11 +1,60 @@
 # Phase 6 native city workshop scheduler qualification
 
+## Current activation and source-specific proof
+
+This section was reconstructed on 2026-12-03 after the execution environment
+reset from restored original evidence. The historical implementation account
+below is preserved; its opt-in policy describes the earlier source.
+
+The candidate now defaults the existing native workshop coordinator on only
+when both `hunter_society` and `slrforge` are loaded. It retains the exact
+`huntersgates.experimentalNativeWorkshops` override, explicit `false` opt-out
+and disabled missing-runtime behavior. It adds no UI/config schema or new
+economic owner and does not change costs, deed/body authorization, original
+stock, active-work limits, chunk-loading permissions or recovery semantics.
+
+The controlled fixture explicitly sets the property false for its disabled
+phase and proves no native work, debit or input mutation. It then clears the
+property and observes ordinary native entity/server/block-entity ticks through
+real manufacture, ordered persistence, exact settlement and non-replay.
+`nativeWorkshopActivationHonorsDefaultsAndOptOut` covers the policy directly;
+the native scheduler and existing unique-Aegis controls remain separate cases.
+
+At exact `149a7e4c0e14068a0c9b9c27b3adb122b9822122`, Linux and Windows each
+passed the **55 required native cases**. Windows also passed **nine checkpoint
+units**, including actual NTFS sharing-lock denial and recovery. Each provider
+separately passed **all six actual workshop interruption/reopen pairs**.
+See the [default-on receipt](evidence/phase6-workshop-default-149a7e4c/receipt.json)
+and the [restart acceptance boundary](PHASE6_NATIVE_WORKSHOP_RESTART.md).
+The preceding `779595` two-provider six-cut proof used the explicit opt-in and
+is retained independently.
+
+The original 149 rendered-client job failed native-vault capture metadata;
+the workflow as a whole was not a pass. The later `80a9b81f` full client pass
+does not change this original failure or qualify every subsequent source.
+New refusal controls added to the existing unique-Aegis component case and the
+separate genuine NPC acquisition fixture still require their final combined
+source's gates. A synthetic component test is not a genuine first discovery.
+
+Candidate version remains **0.6.0-alpha.2** and the active pack remains
+**0.5.0-alpha.7**. PR #190 at `779595` is pending. This documentation restoration
+does not certify the integrated source, publish an addon or activate a pack.
+
+## Historical records preserved from the restored checkpoint
+
+The sections below retain the earlier implementation and acceptance history.
+Their present-tense status, older version numbers, default-off policy and
+remaining-gate descriptions apply to those recorded sources; the current
+status above supersedes them without changing their original evidence.
+
+### Phase 6 native city workshop scheduler qualification
+
 This checkpoint adds a focused acceptance test for the existing experimental
 coordinator. It does not change its production activation policy. The earlier
 history-owner integration is a separate dependency and has its own evidence in
 `PHASE6_NATIVE_HISTORY_INTEGRATION.md`.
 
-## Exact missing positive boundary
+#### Exact missing positive boundary
 
 The existing assigned-city test proves an authoritative public workshop deed,
 native worker visibility, completed infrastructure and physical chunk proof,
@@ -65,7 +114,7 @@ pass marker followed by an operating-system kill is not used as the verdict.
 The native result covers the compiled classes identified in that record; it does
 not qualify later untested source or turn an optional-mod early return into proof.
 
-## Executable Windows and failed-save qualification
+#### Executable Windows and failed-save qualification
 
 The single `windows-workshop-qualification` job in
 `.github/workflows/phase6-workshop-preflight.yml` checks out the exact PR head with
@@ -109,7 +158,7 @@ that tested checkpoint; later paid laboratory research is outside its scope.
 The abrupt-exit case covers a failed Society file checkpoint, not every
 independent machine/Society write boundary.
 
-### Integrity failure exposed by the new tests
+##### Integrity failure exposed by the new tests
 
 The first full local unit execution compiled the new cases and found two real
 failures: the native `NbtIo.writeCompressed` convenience path wraps its writer in
@@ -139,7 +188,7 @@ v8 receipt does not qualify later individual-objective or Phase 4 edits. The
 subsequent Windows result and remaining restart qualification are described
 above.
 
-## Save behavior already implemented
+#### Save behavior already implemented
 
 | Boundary | Current owner and safeguard | Existing evidence type |
 | --- | --- | --- |
@@ -150,7 +199,7 @@ above.
 | Recoverable split state | Positive physical insertion or complete extraction witnesses can reconcile their corresponding older Society journal. Original stock and final outputs remain held until the ordered release barriers pass. | Native fuel witness recovery, native capture/reopen and pure custody transition tests. |
 | Uncertain custody | Missing, foreign, malformed or inconsistent evidence cannot authorize another insertion, guessed refund, output fabrication or original-stock release. | Existing custody/isolation/guard negatives; unresolved transactions remain protected or quarantined. |
 
-## Qualification that these tests do not establish
+#### Qualification that these tests do not establish
 
 - **Windows provider behavior:** the actual Windows Server 2025/NTFS repair
   run established its tested sharing-lock denial/recovery and failed-checkpoint

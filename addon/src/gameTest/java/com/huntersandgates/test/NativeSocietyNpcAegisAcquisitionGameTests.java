@@ -136,6 +136,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         final List<SocietyHunterProfile> profiles=new ArrayList<>();
         final java.util.Map<String,java.util.Map<String,Long>> checkpointReads=new LinkedHashMap<>();
         java.util.Map<String,Object> firstMeleeGuardFailure=java.util.Map.of();
+        java.util.Map<String,Object> firstUnavailableMeleeGeometry=java.util.Map.of();
+        int unavailableMeleeObservations,meleeGeometryRecoveries;
+        long firstMeleeGeometryRecovery=-1;
+        boolean waitingForMeleeGeometry;
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
@@ -406,32 +410,71 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         record MeleeApproach(Vec3 npc,Vec3 player){}
         MeleeApproach npcMeleeApproach(){
             var candidates=new ArrayList<MeleeApproach>();
+            int[] counts=new int[7];
             for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
                     new Vec3(2.2,0,0),new Vec3(-2.2,0,0),new Vec3(0,0,2.2),new Vec3(0,0,-2.2),
                     new Vec3(1.55,0,1.55),new Vec3(-1.55,0,1.55),new Vec3(1.55,0,-1.55),new Vec3(-1.55,0,-1.55))){
                 Vec3 npc=boss.position().add(offset).add(0,height,0);
-                if(!lair.bounds().contains(BlockPos.containing(npc))||npc.distanceToSqr(boss.position())>=9
-                        ||!dungeon.noCollision(raidBody,raidBody.getBoundingBox().move(npc.subtract(raidBody.position()))))continue;
+                if(!lair.bounds().contains(BlockPos.containing(npc))){counts[0]++;continue;}
+                if(npc.distanceToSqr(boss.position())>=9){counts[1]++;continue;}
+                if(!dungeon.noCollision(raidBody,raidBody.getBoundingBox().move(npc.subtract(raidBody.position())))){counts[2]++;continue;}
                 var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(npc.add(0,raidBody.getEyeHeight(),0),boss.getEyePosition(),
                     net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,raidBody));
-                if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)continue;
+                if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS){counts[3]++;continue;}
+                counts[4]++;
                 for(var playerOffset:List.of(new Vec3(1,0,0),new Vec3(-1,0,0),new Vec3(0,0,1),new Vec3(0,0,-1),
                         new Vec3(.71,0,.71),new Vec3(-.71,0,.71),new Vec3(.71,0,-.71),new Vec3(-.71,0,-.71))){
                     var player=npc.add(playerOffset);
-                    if(lair.bounds().contains(BlockPos.containing(player))
-                            &&dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(player.subtract(hunter.player.position()))))
-                        candidates.add(new MeleeApproach(npc,player));
+                    if(!lair.bounds().contains(BlockPos.containing(player))){counts[5]++;continue;}
+                    if(!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(player.subtract(hunter.player.position())))){counts[6]++;continue;}
+                    candidates.add(new MeleeApproach(npc,player));
                 }
             }
-            return candidates.stream().min(java.util.Comparator.comparingDouble(candidate->candidate.player().distanceToSqr(hunter.player.position())))
-                .orElseThrow(()->new IllegalStateException("No clear bounded original NPC melee approach to "+boss.position()+": "+status()));
+            var selected=candidates.stream().min(java.util.Comparator.comparingDouble(candidate->candidate.player().distanceToSqr(hunter.player.position())))
+                .orElse(null);
+            if(selected==null){
+                unavailableMeleeObservations++;waitingForMeleeGeometry=true;
+                if(firstUnavailableMeleeGeometry.isEmpty()){
+                    var facts=new LinkedHashMap<String,Object>();
+                    facts.put("elapsed_ticks",home.getGameTime()-startedTick);facts.put("combat_elapsed_ticks",home.getGameTime()-stageTick);
+                    facts.put("npc_body",raidBody.getStringUUID());facts.put("boss",boss.getStringUUID());
+                    facts.put("npc_position",coordinates(raidBody.position()));facts.put("player_position",coordinates(hunter.player.position()));
+                    facts.put("boss_position",coordinates(boss.position()));facts.put("boss_eye",coordinates(boss.getEyePosition()));
+                    facts.put("npc_eye_height",raidBody.getEyeHeight());facts.put("player_eye_height",hunter.player.getEyeHeight());
+                    facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                    facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                    facts.put("boss_alive",boss.isAlive());facts.put("boss_no_ai",boss instanceof Mob mob&&mob.isNoAi());
+                    facts.put("npc_body_loaded",dungeon.getEntity(raidBody.getUUID())==raidBody);
+                    facts.put("altar_open",DivineAltars.isOpen((DungeonMobEntity)boss));
+                    facts.put("native_protected",GodDominion.refuses((DungeonMobEntity)boss,raidBody.damageSources().mobAttack(raidBody)));
+                    facts.put("candidates",java.util.Map.of("npc_positions",24,"npc_outside_room",counts[0],"npc_outside_reach",counts[1],
+                        "npc_collision",counts[2],"npc_eye_ray_blocked",counts[3],"npc_positions_clear",counts[4],
+                        "player_outside_room",counts[5],"player_collision",counts[6],"candidate_pairs",0));
+                    firstUnavailableMeleeGeometry=java.util.Map.copyOf(facts);
+                    LogUtils.getLogger().info("HG_NPC_FIRST_UNAVAILABLE_MELEE_GEOMETRY {}",
+                        new GsonBuilder().setPrettyPrinting().create().toJson(firstUnavailableMeleeGeometry));
+                }
+                // No movement or attack is issued without an actual valid
+                // pair. Ordinary native ticks/AI may make one available later;
+                // fight() still enforces its unchanged tick and attack bounds.
+                return null;
+            }
+            if(waitingForMeleeGeometry){
+                waitingForMeleeGeometry=false;meleeGeometryRecoveries++;
+                if(firstMeleeGeometryRecovery<0)firstMeleeGeometryRecovery=home.getGameTime()-startedTick;
+                LogUtils.getLogger().info("HG_NPC_MELEE_GEOMETRY_AVAILABLE observations={} recoveries={} elapsed_ticks={}",
+                    unavailableMeleeObservations,meleeGeometryRecoveries,home.getGameTime()-startedTick);
+            }
+            return selected;
         }
+        static List<Double> coordinates(Vec3 position){return List.of(position.x,position.y,position.z);}
         boolean approachForNpcMelee(boolean expectProtected)throws Exception{
             var god=(DungeonMobEntity)boss;
             boolean protectedBefore=GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody));
             boolean openBefore=DivineAltars.isOpen(god);
             Vec3 priorPlayer=hunter.player.position(),priorNpc=raidBody.position();
             var approach=npcMeleeApproach();
+            if(approach==null)return false;
             if(!moveWithinOriginalParty(approach.player()))return false;
             raidBody.teleportTo(approach.npc().x,approach.npc().y,approach.npc().z);raidBody.setDeltaMovement(Vec3.ZERO);
             String positions="npc="+raidBody.position()+" player="+hunter.player.position()+" boss="+boss.position()+" "+status();
@@ -446,11 +489,13 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 facts.put("actual_distance_squared",raidBody.distanceToSqr(boss));facts.put("actual_native_admission",admitted);
                 facts.put("expected_protected",expectProtected);facts.put("native_protected",protectedNow);
                 facts.put("altar_open",DivineAltars.isOpen(god));facts.put("prior_native_protected",protectedBefore);facts.put("prior_altar_open",openBefore);
-                facts.put("prior_player",priorPlayer.toString());facts.put("prior_npc",priorNpc.toString());facts.put("positions",positions);
+                facts.put("prior_player",priorPlayer.toString());facts.put("prior_npc",priorNpc.toString());
+                facts.put("npc_position",raidBody.position().toString());facts.put("player_position",hunter.player.position().toString());
+                facts.put("boss_position",boss.position().toString());facts.put("fixture_status",status());
                 facts.put("actual_party",String.valueOf(actualParty));facts.put("native_profile_status",finderProfile.status.name());
                 facts.put("native_operational_state",finderProfile.operationalState.name());facts.put("helper_no_ai",raidBody.isNoAi());
                 firstMeleeGuardFailure=java.util.Map.copyOf(facts);
-                LogUtils.getLogger().info("HG_NPC_FIRST_MELEE_GUARD_FAILURE {}",new GsonBuilder().create().toJson(firstMeleeGuardFailure));
+                LogUtils.getLogger().info("HG_NPC_FIRST_MELEE_GUARD_FAILURE {}",new GsonBuilder().setPrettyPrinting().create().toJson(firstMeleeGuardFailure));
             }
             helper.assertTrue(inside,
                 "Both real original party bodies remain inside the actual boss room: "+positions);
@@ -769,6 +814,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("navigation_tickets_released",navigationTicketsReleased);
             row.put("original_helper_preserved_during_navigation",admittedParty.body().equals(raidBody.getUUID()));
             row.put("controlled_navigation_steps",navigationSteps);row.put("maximum_player_navigation_step",largestNavigationStep);
+            row.put("npc_melee_geometry_policy","recheck_native_geometry_within_original_combat_budget");
+            row.put("npc_melee_geometry_unavailable_observations",unavailableMeleeObservations);row.put("npc_melee_geometry_recoveries",meleeGeometryRecoveries);
+            row.put("first_unavailable_melee_geometry",firstUnavailableMeleeGeometry);row.put("first_melee_geometry_recovery_elapsed_ticks",firstMeleeGeometryRecovery);
+            row.put("native_combat_tick_limit",10_000);row.put("native_npc_attack_limit",400);
             row.put("native_spawn_admission_witness",admittedParty!=null);row.put("original_source_gate",gate.getStringUUID());
             row.put("original_gate_chunk_unloaded",originalGateUnloaded);row.put("gate_unloaded_through_original_pickup",corePickupTick>gateUnloadTick);
             row.put("gate_unload_elapsed_ticks",gateUnloadTick-startedTick);row.put("core_pickup_elapsed_ticks",corePickupTick-startedTick);

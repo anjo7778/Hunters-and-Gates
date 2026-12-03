@@ -1,0 +1,79 @@
+{
+  "kind": "independent_original_artifact_validation",
+  "source_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "source_tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "run_id": 47210930214,
+  "job_id": 144627804838,
+  "artifact_id": 15781143975,
+  "archive_bytes": 19187631,
+  "archive_sha256": "41970a0e8494b11b5102d22cf7a620297c2e8d4d2ef8343b0484ee5eb90a4b87",
+  "archive_hash_size_crc_and_all_members_verified": true,
+  "all_members_unchanged_after_replay": true,
+  "original_runtime_status": "passed",
+  "original_runtime_checks": 1376,
+  "original_capture_keys": 58,
+  "original_members": 60,
+  "hosted_runtime_step": "success",
+  "hosted_runtime_duration_seconds": 3923,
+  "hosted_strict_step": "failure",
+  "independent_original_cli": "failure",
+  "independent_exit_code": 1,
+  "exact_failure": "The passenger native vehicle is absent from the original saved fleet.",
+  "saved_and_reopened_fleets_equal": true,
+  "saved_native_fleet": [
+    "-3957995326085963608",
+    "-1434283016906327952",
+    "-402220638239394059",
+    "5039054444887237592",
+    "5153609240861864932"
+  ],
+  "reopened_native_fleet": [
+    "-3957995326085963608",
+    "-1434283016906327952",
+    "-402220638239394059",
+    "5039054444887237592",
+    "5153609240861864932"
+  ],
+  "native_passenger_reload": {
+    "route_preload_requests": 0,
+    "duplicate_ticket_count": 0,
+    "tickets": [
+      "43efa1ce-38b1-48fe-9ff3-b65fc77a5bdb",
+      "f3e67a22-ef6a-48ad-a530-40c46487b228",
+      "998f155f-4f84-4193-8ec8-744b4d517323",
+      "3b3179d7-756e-4205-890f-8a4568c2c03c",
+      "7bb648bf-97f2-4a06-85ff-6832d53bba68"
+    ],
+    "arrived_count": 5
+  },
+  "reopen": {
+    "game_tick_delta": 61,
+    "native_millis_delta": 3050,
+    "wallet": 769208,
+    "deed_preserved": true,
+    "city_terrain_resampled": false
+  },
+  "fixture": "modern_complete",
+  "fixture_total_limit_millis": 4500000,
+  "retained_original_pngs": [
+    "passenger_flight_leg1_arrival.png",
+    "private_charter_ticket.png",
+    "private_charter_leg1_arrival.png",
+    "private_plane_airborne.png",
+    "private_helicopter_airborne.png",
+    "reopened_private_helicopter.png",
+    "reopened_property.png",
+    "private_hangar_plane.png"
+  ],
+  "unretained_original_png_count": 50,
+  "complete_archive_location": "Original Actions artifact15781143975; verified original ZIP retained locally outside the repository.",
+  "representative_frames_reviewed": true,
+  "human_visual_acceptance": "not_claimed",
+  "image_limits": [
+    "Selected A320 arrival images are close views of the original aircraft and passenger, not a visual identity certificate.",
+    "The hangar-plane image is dark and only supports a limited silhouette/interior observation.",
+    "Native purchase/flight/fuel/reopen identities are established by original runtime records, not still images alone."
+  ],
+  "private_component_check": "The unchanged original validate_private_aircraft and its six expected capture checks separately pass; this does not replace the failed full gate.",
+  "scope": "No later-source or full acceptance claim; no source/index/ref/deadline/geometry change by reviewer."
+}

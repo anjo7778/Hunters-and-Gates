@@ -1,0 +1,160 @@
+{
+  "kind": "decoded_original_github_job_record",
+  "run_id": 47210930214,
+  "job": {
+    "id": 144627804631,
+    "run_id": 47210930214,
+    "workflow_name": "Hunter powers addon",
+    "head_branch": "integration/phase6-final-acceptance-20261203",
+    "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47210930214",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWB8r6M8AAAAhrH0p1w",
+    "head_sha": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144627804631",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47210930214/job/144627804631",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T21:50:20Z",
+    "started_at": "2026-12-03T21:51:05Z",
+    "completed_at": "2026-12-03T22:05:50Z",
+    "name": "city-smoke / rendered-cities",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-03T21:51:05Z",
+        "completed_at": "2026-12-03T21:51:07Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-03T21:51:07Z",
+        "completed_at": "2026-12-03T21:51:10Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-03T21:51:10Z",
+        "completed_at": "2026-12-03T21:51:10Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-03T21:51:10Z",
+        "completed_at": "2026-12-03T21:51:10Z"
+      },
+      {
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-03T21:51:10Z",
+        "completed_at": "2026-12-03T21:51:19Z"
+      },
+      {
+        "name": "Prepare verified optional city fixture",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-03T21:51:19Z",
+        "completed_at": "2026-12-03T21:51:29Z"
+      },
+      {
+        "name": "Verify optional city runtime and existing-world isolation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-03T21:51:29Z",
+        "completed_at": "2026-12-03T22:02:13Z"
+      },
+      {
+        "name": "Generate physical country cities and verify real save/rejoin",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-03T22:02:13Z",
+        "completed_at": "2026-12-03T22:05:43Z"
+      },
+      {
+        "name": "Require current successful client evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-03T22:05:43Z",
+        "completed_at": "2026-12-03T22:05:45Z"
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-03T22:05:45Z",
+        "completed_at": "2026-12-03T22:05:45Z"
+      },
+      {
+        "name": "Retain native city regression XML",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-03T22:05:45Z",
+        "completed_at": "2026-12-03T22:05:45Z"
+      },
+      {
+        "name": "Upload bounded client evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-03T22:05:45Z",
+        "completed_at": "2026-12-03T22:05:47Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-03T22:05:47Z",
+        "completed_at": "2026-12-03T22:05:47Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-03T22:05:47Z",
+        "completed_at": "2026-12-03T22:05:47Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-12-03T22:05:47Z",
+        "completed_at": "2026-12-03T22:05:47Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-12-03T22:05:47Z",
+        "completed_at": "2026-12-03T22:05:47Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144627804631",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000007490,
+    "runner_name": "GitHub Actions 1000007490",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+}

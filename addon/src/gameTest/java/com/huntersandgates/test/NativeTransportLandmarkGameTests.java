@@ -91,6 +91,7 @@ public final class NativeTransportLandmarkGameTests {
             ticks++;
             // Normal LevelTickEvent advances the original pending job; no manual world clock or repeated native driver.
             if (builds == 0) {
+                if (ticks >= 2300) NativeLandmarkFailureObservation.failed(h, data, at, kind, ticks, builds);
                 h.assertTrue(ticks < 2300, "Native landmark must eventually finish, rather than being deferred forever");
                 return;
             }

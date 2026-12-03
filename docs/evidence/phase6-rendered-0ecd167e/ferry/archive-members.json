@@ -1,0 +1,78 @@
+{
+  "kind": "independent_archive_validation",
+  "artifact_id": 15778916089,
+  "archive_bytes": 3211661,
+  "archive_sha256": "c5dffe8436765116e4a2289776ba9ff3926938529799ad95c971771c531a0ae3",
+  "run_id": 47210930214,
+  "source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "safe_unique_member_paths": true,
+  "all_crcs_valid": true,
+  "members": [
+    {
+      "path": "coastal_ferry_leg1_arrival.png",
+      "bytes": 640524,
+      "sha256": "3930959b479b9184fd3820965116b47b95d9640a08a25eaa2af46d2d3d4b4d66",
+      "git_blob": "5285a015029d2b036210fb628bb32eb1e8871fb3"
+    },
+    {
+      "path": "coastal_ferry_leg1_boarded.png",
+      "bytes": 398056,
+      "sha256": "068ca60b9f382929617cd77472e8249f9dcd806c9d08b0c10d87a1e329f390e2",
+      "git_blob": "e4ed33b931ee7831eccdb4af1fc00fefeb0f9e3b"
+    },
+    {
+      "path": "coastal_ferry_leg1_moving.png",
+      "bytes": 490473,
+      "sha256": "04d55ba544e424490d6fa2e5d4e76a9661d13554db02c4d47387e28ce52ad008",
+      "git_blob": "c3e7574fac9502692d63d865598162ba06d4b644"
+    },
+    {
+      "path": "coastal_ferry_ticket.png",
+      "bytes": 107877,
+      "sha256": "59d8f939348d9e07f3d927c36e485959c4c599878643eca479a5a2cdd64e538d",
+      "git_blob": "cd19fbb494bf484bfe55eda276371ee3ba03fee2"
+    },
+    {
+      "path": "creation.png",
+      "bytes": 97180,
+      "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+      "git_blob": "e16876d2ff07197a4cb33babb586cac791516d5f"
+    },
+    {
+      "path": "diagnostic-latest.log.txt",
+      "bytes": 261514,
+      "sha256": "9aa314be547462c5e8f8cfc1c6aa816f008457ac17ad8e50d489ec7a91ef267c",
+      "git_blob": "b27121451fb223666bbb2feadcc354edb8aa2fef"
+    },
+    {
+      "path": "result.json",
+      "bytes": 201901,
+      "sha256": "3731e6ebe74a0e59bccd4b0ae40ed72e5064e4099ba66b1d6e764530658fa63d",
+      "git_blob": "2b48bebbf2d806e9cc61a45d7d1509a10db091cd"
+    },
+    {
+      "path": "return_ferry_leg1_arrival.png",
+      "bytes": 477115,
+      "sha256": "9caf31ff31c73a9582fd96a59f599a0de2464e65313a3205fafd9f2718006dd1",
+      "git_blob": "aec49521395723c129084e8a7ca0f73d9999fcf9"
+    },
+    {
+      "path": "return_ferry_leg1_boarded.png",
+      "bytes": 526246,
+      "sha256": "937df566a0d47ef03071022fe8f1168e2f7b70d8cc63899e31cdb775b0ec8b39",
+      "git_blob": "2aa59bec4d903b234b33a12b6fd8b361131093de"
+    },
+    {
+      "path": "return_ferry_leg1_moving.png",
+      "bytes": 478200,
+      "sha256": "904254a2446f29dde498c6018a835077a7e5ad021bdd5716759a88438c2d2b21",
+      "git_blob": "0fbfb8b27f0a42d5f8d70ee68902d11f9a3eaed3"
+    },
+    {
+      "path": "return_ferry_ticket.png",
+      "bytes": 95777,
+      "sha256": "b218d9f150196ad5c90aa9b26b5939b4cca2dcfc18c392310b13684bf737ed45",
+      "git_blob": "5fe482df47b039d6ff18f99f522a1866884acffe"
+    }
+  ]
+}

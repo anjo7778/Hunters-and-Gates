@@ -1,0 +1,152 @@
+{
+  "kind": "independent_read_only_temporal_identity_review",
+  "source_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "strict_status": "FAILED",
+  "original_verifier_blob": "b7cd284517cc4c9c165c5be33a207dbacb2d1dd0",
+  "failure": "verify_modern_journeys.py:347: The passenger native vehicle is absent from the original saved fleet.",
+  "missing_native_vehicle": "-5771424180040760284",
+  "arrival_tick": 45720,
+  "live_terminal_witness": {
+    "observation": 33,
+    "server_tick": 45720,
+    "ticket": "3b3179d7-756e-4205-890f-8a4568c2c03c",
+    "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "native_vehicle": "-5771424180040760284",
+    "ticket_status": "ARRIVED",
+    "arrived_observed": true,
+    "native_vehicle_present": true,
+    "native_fleet_size": 5,
+    "fleet_snapshot_limit": 32,
+    "destination_platform": "7238920621574046047",
+    "native_riding": true,
+    "selected_native_state": {
+      "current_platform": "7238920621574046047",
+      "siding": "-1421784914162110817",
+      "current_route": "-6821857069838878450",
+      "head": [
+        516.5,
+        72.0,
+        240.5
+      ],
+      "stopping_point": 9158.323008447553,
+      "on_route": true,
+      "native_serialized_state": {
+        "nextStoppingIndexAto": 24,
+        "sidingDepartureTime": 600000,
+        "elapsedDwellTime": 1200,
+        "railProgress": 9158.323008447553,
+        "speed": 0.0,
+        "nextStoppingIndexManual": 24
+      },
+      "path_sections": 50,
+      "departure_index": 4,
+      "door_multiplier": 1,
+      "manual": false,
+      "moving": false,
+      "next_platform": "-1358129296099358633",
+      "next_route": "0",
+      "vehicle": "-5771424180040760284",
+      "reversed": false,
+      "stop_index": 1,
+      "speed_target": 0.0
+    }
+  },
+  "post_arrival_window": [
+    {
+      "progress_index": 23,
+      "wall_elapsed_millis": 115807,
+      "server_tick": 48694,
+      "native_fleet": [
+        {
+          "path_sections": 50,
+          "siding": "-1421784914162110817",
+          "on_route": true,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-5771424180040760284"
+        },
+        {
+          "path_sections": 96,
+          "siding": "3327868111132099946",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-3957995326085963608"
+        },
+        {
+          "path_sections": 50,
+          "siding": "-1421784914162110817",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-1434283016906327952"
+        }
+      ],
+      "riding_native_vehicle": "",
+      "native_millis": 1796337294713
+    },
+    {
+      "progress_index": 24,
+      "wall_elapsed_millis": 120839,
+      "server_tick": 48795,
+      "native_fleet": [
+        {
+          "path_sections": 96,
+          "siding": "3327868111132099946",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-3957995326085963608"
+        },
+        {
+          "path_sections": 50,
+          "siding": "-1421784914162110817",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-1434283016906327952"
+        }
+      ],
+      "riding_native_vehicle": "",
+      "native_millis": 1796337299763
+    }
+  ],
+  "checkpoint_tick": 58882,
+  "contract_rationale": [
+    "Actual boarding is authenticated by the paid ticket and simulator rider identity; validated AIR final_fleet binds native ID/siding/model/paid route/platform and final riding observation.",
+    "Every coherent travel sample retains the native identity; existing no-jump/distance/altitude/country and exact alighting/arrival-capture checks must remain.",
+    "Cached final sample IDs alone are insufficient: observePassenger detects production ARRIVED before its next live-body lookup. Existing forced terminal diagnostic separately reads the actual selected native body and current managed fleet.",
+    "The terminal original body is present, stopped with open doors at the paid destination, while the original ticket is ARRIVED. This is arrival-time identity proof, not a promise of indefinite survival until the later save.",
+    "Save-time fleet uniqueness and exact saved-to-reopened equality remain a separate mandatory checkpoint. All historical arrived tickets and private owned identities must remain exact.",
+    "Do not synthesize a validation fleet solely from leg.native_vehicle. Do not require the boarded ID in entry_fleet when native standby creation can legitimately occur during an unchanged timetable wait.",
+    "At the terminal server tick native_riding may still be true while native exit publication settles; actual client exit and server alighting are observed afterward."
+  ],
+  "producer_bounds": {
+    "movement_observation_retained_limit": 32,
+    "movement_observation_interval_millis": 10000,
+    "fleet_snapshot_limit": 32,
+    "existing_position_sample_bounds": [
+      2,
+      258
+    ],
+    "air_wait_progress_bounds": [
+      1,
+      4096
+    ],
+    "air_fleet_bounds": [
+      1,
+      128
+    ],
+    "native_air_pool_max_per_siding": 2
+  },
+  "limits": [
+    "The exact removal callback is not logged. The public body disappears between native observations before the save checkpoint; native return/depot retirement is a source-supported consistent mechanism, not a directly observed callback.",
+    "This review neither modifies nor bypasses the original failed verifier.",
+    "The normal arrival and private component receipts do not change the full gate verdict."
+  ]
+}

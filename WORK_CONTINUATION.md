@@ -1,6 +1,79 @@
 # Phase 6 continuation — candidate, not released
 
-## Current checkpoint reconstructed on 2026-12-03
+## Current Phase 6 acceptance checkpoint
+
+The active task remains **finish Phase 6**, target **0.6.0-alpha.2**, through
+source acceptance, immutable publication and separate managed-pack activation.
+[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190) remains in draft.
+The exact original `0ca29a8f` / `0ecd167e` combined trial is not accepted:
+Windows compilation failed its staff path filter; core NPC acquisition failed
+one altar approach observation; native-modern failed landmark completion and
+NPC Babylon target damage. The full journey completed its runtime and reopen,
+then failed strict verification because an earlier public aircraft had already
+left the native fleet before the save checkpoint. The original trial finished
+with seventeen passing and four failed execution leaves. Original reports and the detailed source-specific
+[completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) preserve those facts.
+Its runtime completion does not override the failed strict gate.
+
+The next source combines the reviewed Windows correction `5104bac2`, the
+bounded altar recheck and strict evidence validation, and failure-only landmark
+and Babylon observations. A reviewed verifier correction distinguishes
+actual aircraft identity through arrival from the later current fleet's exact
+save/reopen identity. A bounded read-only observation retains exact native path
+evidence for finite final stops whose display metadata is zero; ordinary
+arrival and finite-stop controls passed 64 focused Python tests. Purchased vehicle ownership and all paid-ticket checks
+remain required. Every native owner, target, geometry, clock and
+original acceptance bound remains authoritative. The assembled Python tooling
+passed 826 tests; this is separate from final-source native/rendered acceptance.
+Require all 21 final execution leaves, including both workshop providers, before
+merge. No alpha.2 publication or activation has occurred.
+
+Main has advanced through alpha.1 activation `c5a29912` and documentation/evidence
+`d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee`. The next source retains the exact
+active alpha.1 manifest and lock, all ten CF pins and six overrides, and the
+completed Sans release material below. Alpha.1 acceptance does not qualify
+Phase 6. Offline alpha.2 preparation is reconciled at `800057b1`; its actual
+published alpha.2 JAR hash/size remain mandatory before the separate activation.
+
+The earlier recovery record and preserved histories below apply to their named
+sources. Their previous active-pin and remaining-task statements are historical.
+
+## Delivered baseline: Sans 0.6.0-alpha.1
+
+The active managed release is **0.6.0-alpha.1**. Sans implementation is delivered
+through [source PR #165](https://github.com/anjo7778/Hunters-and-Gates/pull/165)
+and [native preparation PR #197](https://github.com/anjo7778/Hunters-and-Gates/pull/197),
+the [immutable release](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.6.0-alpha.1),
+and the separately verified pack activation. The
+[release and activation receipt](docs/verification/sans-0.6.0-alpha.1.json)
+records the exact source commits, source tree, public JAR size and hash,
+component identities, native/rendered acceptance, published-pack compatibility,
+and Windows installation/update/rollback/resync/repair evidence.
+
+Start with the [Sans playable guide](docs/SANS_PLAYABLE_GUIDE.md),
+[final design](docs/SANS_FINAL_DESIGN.md), and
+[native staff scope](docs/WUKONG_STAFF_PORT.md). Sans retains 69 catalogue roots,
+including four unavailable Authority/God roots. The included original JinGuBang
+provider preserves four stances, 21 combos, native Focus and dodge; it grants no
+independent Wukong spells. Agony and Moonless retain their original providers.
+
+For use, close Minecraft and Prism, open Test Studio **0.5.1 or newer**, choose
+**Hunters & Gates → Get latest build**, and confirm **Pack 0.6.0-alpha.1** and
+**Powers 0.6.0-alpha.1** before launching. Publication and activation do not by
+themselves update a user's local installation.
+
+For maintenance, inspect current remote `main` and the receipt before editing.
+Runtime changes require a new immutable version and the
+[release procedure](docs/RELEASING.md). Keep the four unsupported qualification
+roots unavailable until their actual native hooks are verified. Broader family
+movesets, future Authority/God stages and empirical balance remain separate
+work in the [roadmap](docs/ROADMAP.md).
+
+The previous Phase 5 delivery record below is retained as historical release
+evidence. It is not the acceptance record for the current Sans release.
+
+
+## Earlier recovery checkpoint reconstructed on 2026-12-03
 
 This section was reconstructed after the execution environment reset from the
 restored source/evidence checkpoint `61f9a8aa850899b1bca3b346394b35ce9f839cc2`

@@ -32,6 +32,9 @@ def original_evidence():
                npc_melee_geometry_policy="recheck_native_geometry_within_original_combat_budget",
                npc_melee_geometry_unavailable_observations=0, npc_melee_geometry_recoveries=0,
                first_unavailable_melee_geometry={}, first_melee_geometry_recovery_elapsed_ticks=-1,
+               npc_altar_geometry_policy="recheck_native_geometry_within_original_combat_budget",
+               npc_altar_geometry_unavailable_observations=0, npc_altar_geometry_recoveries=0,
+               first_unavailable_altar_geometry={}, first_altar_geometry_recovery_elapsed_ticks=-1,
                native_combat_tick_limit=10_000, native_npc_attack_limit=400,
                boss_initial_health=4000.0, native_npc_damage=4000.0, encounter="boss_0", marker="lair/boss",
                inventory_sha256="a" * 64, unique_ledger_sha256="b" * 64,
@@ -59,6 +62,35 @@ def observed_geometry_wait():
                    "candidates":{"npc_positions":24, "npc_outside_room":0, "npc_outside_reach":4,
                                  "npc_collision":8, "npc_eye_ray_blocked":10, "npc_positions_clear":2,
                                  "player_outside_room":3, "player_collision":13, "candidate_pairs":0},
+               })
+    return row
+
+
+def observed_altar_geometry_wait():
+    """Synthetic parser control; these coordinates do not claim a native run."""
+    row = original_evidence()
+    row.update(npc_altar_geometry_unavailable_observations=3, npc_altar_geometry_recoveries=1,
+               first_altar_geometry_recovery_elapsed_ticks=306,
+               first_unavailable_altar_geometry={
+                   "elapsed_ticks":300, "combat_elapsed_ticks":100,
+                   "instance":row["instance"], "npc_body":row["npc_raid_body"],
+                   "player":row["native_player_participant"], "boss":row["boss"],
+                   "altar":str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/original-altar")),
+                   "altar_index":1, "altar_count":4, "original_altar":True, "altar_loaded":True, "altar_removed":False,
+                   "npc_position":[4100.0,98.0,4260.0], "player_position":[4099.0,98.0,4260.0],
+                   "boss_position":[4102.0,97.0,4261.0], "altar_position":[4102.5,98.0,4261.5],
+                   "npc_eye":[4100.0,99.62,4260.0], "player_eye":[4099.0,99.62,4260.0],
+                   "boss_eye":[4102.0,103.0,4261.0], "altar_eye":[4102.5,99.0,4261.5],
+                   "npc_bounds":[4099.7,98.0,4259.7,4100.3,99.8,4260.3],
+                   "player_bounds":[4098.7,98.0,4259.7,4099.3,99.8,4260.3],
+                   "boss_bounds":[4100.0,97.0,4259.0,4104.0,105.0,4263.0],
+                   "altar_bounds":[4102.0,98.0,4261.0,4103.0,100.0,4262.0],
+                   "player_pose":"STANDING", "npc_eye_height":1.62, "player_eye_height":1.62,
+                   "lair_min":[4072,96,4246], "lair_max":[4102,109,4276],
+                   "boss_alive":True, "boss_no_ai":False, "npc_body_loaded":True,
+                   "altar_open":False, "native_window_ticks_left":0,
+                   "candidates":{"positions":27, "outside_room":9, "outside_eye_reach":0,
+                                 "player_collision":7, "eye_ray_blocked":11, "clear":0},
                })
     return row
 
@@ -147,6 +179,107 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             row["first_melee_geometry_recovery_elapsed_ticks"]=303
             with self.assertRaises(ValueError):verify_evidence(row)
         row=original_evidence();row["first_unavailable_melee_geometry"]=observed_geometry_wait()["first_unavailable_melee_geometry"]
+        with self.assertRaises(ValueError):verify_evidence(row)
+
+    def test_altar_waits_accept_only_observed_search_recoveries(self):
+        row = observed_altar_geometry_wait()
+        self.assertEqual(verify_evidence(row), row)
+        # Real native phase/window progress can finish the journey without
+        # another successful search; no same-altar continuation is fabricated.
+        row.update(npc_altar_geometry_recoveries=0, first_altar_geometry_recovery_elapsed_ticks=-1)
+        self.assertEqual(verify_evidence(row), row)
+        self.assertEqual(verify_evidence(original_evidence()), original_evidence())
+        row=observed_altar_geometry_wait()
+        row.update(npc_altar_geometry_unavailable_observations=1, npc_altar_geometry_recoveries=0,
+                   first_altar_geometry_recovery_elapsed_ticks=-1)
+        row["first_unavailable_altar_geometry"]["combat_elapsed_ticks"]=9_999
+        row["first_unavailable_altar_geometry"]["elapsed_ticks"]=10_100
+        row.update(core_pickup_elapsed_ticks=10_101, native_elapsed_ticks=10_200)
+        self.assertEqual(verify_evidence(row), row)
+
+    def test_altar_receipt_fields_are_mandatory_even_without_a_wait(self):
+        fields=("npc_altar_geometry_policy", "npc_altar_geometry_unavailable_observations",
+                "npc_altar_geometry_recoveries", "first_unavailable_altar_geometry",
+                "first_altar_geometry_recovery_elapsed_ticks")
+        for factory in (original_evidence, observed_altar_geometry_wait):
+            for key in fields:
+                with self.subTest(factory=factory.__name__, missing=key):
+                    row=factory();row.pop(key)
+                    with self.assertRaises(ValueError):verify_evidence(row)
+        for changed in ({"npc_altar_geometry_recoveries":1},
+                        {"first_altar_geometry_recovery_elapsed_ticks":306},
+                        {"first_unavailable_altar_geometry":observed_altar_geometry_wait()["first_unavailable_altar_geometry"]}):
+            with self.subTest(changed=changed):
+                row=original_evidence();row.update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+
+    def test_altar_waits_cannot_expand_original_budget_or_invent_recovery_time(self):
+        for changed in ({"npc_altar_geometry_policy":"move original altar"},
+                        {"native_combat_tick_limit":10_001}, {"native_npc_attack_limit":401},
+                        {"npc_altar_geometry_unavailable_observations":True},
+                        {"npc_altar_geometry_unavailable_observations":5_001},
+                        {"npc_altar_geometry_unavailable_observations":251},
+                        {"npc_altar_geometry_recoveries":4}, {"first_unavailable_altar_geometry":{}},
+                        {"first_altar_geometry_recovery_elapsed_ticks":300},
+                        {"first_altar_geometry_recovery_elapsed_ticks":301},
+                        {"first_altar_geometry_recovery_elapsed_ticks":800},
+                        {"first_altar_geometry_recovery_elapsed_ticks":1601},
+                        {"npc_altar_geometry_recoveries":0, "first_altar_geometry_recovery_elapsed_ticks":306}):
+            with self.subTest(changed=changed):
+                row=observed_altar_geometry_wait();row.update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        for changed in ({"elapsed_ticks":119}, {"elapsed_ticks":800},
+                        {"combat_elapsed_ticks":10_000}, {"combat_elapsed_ticks":301}):
+            with self.subTest(snapshot=changed):
+                row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        row=observed_altar_geometry_wait()
+        row.update(core_pickup_elapsed_ticks=10_101, native_elapsed_ticks=10_200,
+                   first_altar_geometry_recovery_elapsed_ticks=10_100)
+        row["first_unavailable_altar_geometry"].update(elapsed_ticks=10_098, combat_elapsed_ticks=9_998)
+        with self.assertRaises(ValueError):verify_evidence(row)
+
+    def test_altar_snapshot_keeps_original_live_native_identities_and_window(self):
+        first=observed_altar_geometry_wait()["first_unavailable_altar_geometry"]
+        for key in first:
+            with self.subTest(missing=key):
+                row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].pop(key)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        for changed in ({"instance":original_evidence()["original_source_gate"]},
+                        {"npc_body":original_evidence()["npc_profile"]},
+                        {"player":original_evidence()["native_returning_presence"]},
+                        {"boss":original_evidence()["original_source_gate"]},
+                        {"altar":original_evidence()["boss"]}, {"altar":"replacement"},
+                        {"altar_count":0}, {"altar_count":5}, {"altar_index":-1}, {"altar_index":4},
+                        {"original_altar":False}, {"altar_loaded":False}, {"altar_removed":True},
+                        {"boss_alive":False}, {"boss_no_ai":True}, {"npc_body_loaded":False},
+                        {"altar_open":True}, {"native_window_ticks_left":1},
+                        {"player_pose":""}, {"npc_eye_height":0}, {"player_eye_height":float("inf")}):
+            with self.subTest(snapshot=changed):
+                row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+
+    def test_altar_candidate_geometry_is_finite_and_all_27_buckets_close(self):
+        first=observed_altar_geometry_wait()["first_unavailable_altar_geometry"]
+        for key in ("npc_position", "player_position", "boss_position", "altar_position",
+                    "npc_eye", "player_eye", "boss_eye", "altar_eye", "lair_min", "lair_max",
+                    "npc_bounds", "player_bounds", "boss_bounds", "altar_bounds"):
+            for value in ([], [0, 1], [float("nan")] * len(first[key]), [True] * len(first[key])):
+                with self.subTest(key=key,value=value):
+                    row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"][key]=value
+                    with self.assertRaises(ValueError):verify_evidence(row)
+        for changed in ({"player_bounds":[1,2,3,1,2,3]}, {"altar_bounds":[2,2,2,1,1,1]},
+                        {"lair_min":[4103,96,4246]}, {"lair_min":[4072.0,96,4246]}):
+            with self.subTest(snapshot=changed):
+                row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        for key,value in (("positions",28), ("outside_room",-1), ("outside_eye_reach",True),
+                          ("player_collision",8), ("eye_ray_blocked",10), ("clear",1), ("invented_bucket",0)):
+            with self.subTest(counter=key,value=value):
+                row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"]["candidates"][key]=value
+                with self.assertRaises(ValueError):verify_evidence(row)
+        row=observed_altar_geometry_wait()
+        row["first_unavailable_altar_geometry"]["candidates"].update(eye_ray_blocked=10, clear=1)
         with self.assertRaises(ValueError):verify_evidence(row)
 
     def test_every_native_and_negative_observation_is_required(self):

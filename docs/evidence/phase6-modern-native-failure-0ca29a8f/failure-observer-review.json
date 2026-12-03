@@ -1,0 +1,35 @@
+{
+  "status": "peer-reviewed failure-only observation, no runtime qualification yet",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+      "sha256": "2e2175619f1ce56aee4c7b251f26f31c0ad4343a68b2a409924d45f7de8001c1",
+      "bytes": 9794
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+      "sha256": "cf9d6431f54abc1e742f23bc29f9168760772ffb26d15b4162932758c277fc06",
+      "bytes": 14031
+    }
+  ],
+  "originalInspectorCommit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+  "originalInspectorBlob": "c6caa00cf4b19273cc30bee04a53ef7737b25c3d",
+  "unchangedBounds": {
+    "observations": 2300,
+    "testTicks": 2400,
+    "sequenceTicks": 2301
+  },
+  "scope": "No production change, native work request, clock/budget change or pass-path read; existing assertion still fails after snapshot",
+  "independent_peer_review": {
+    "reviewer": "merge_client_acceptance",
+    "result": "no material blocker",
+    "unchanged_helper_bodies": 8,
+    "scope": "Static failure-only read/collector review; no runtime pass claimed"
+  }
+}

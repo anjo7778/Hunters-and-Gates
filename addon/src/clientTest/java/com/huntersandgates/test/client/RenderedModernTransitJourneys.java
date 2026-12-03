@@ -977,6 +977,10 @@ public final class RenderedModernTransitJourneys {
                 facts.put("destination_platform_matches_stop",platform!=null&&platform.containsPos(leg.destination.inside())&&platform.containsPos(leg.destination.entrance()));
                 if(vehicle!=null){
                     facts.put("selected_native_state",nativeVehicleObservation(vehicle,true));
+                    var extra=vehicle.vehicleExtraData;
+                    if(force&&leg.arrived&&airMode(ride)&&extra.getThisPlatformId()==0&&extra.getNextPlatformId()==0
+                            &&extra.getThisRouteId()==0&&extra.getNextRouteId()==0)
+                        facts.put("native_final_platform_witness",nativeFinalPlatformWitness(vehicle,platform,leg.destinationPlatform));
                     var head=vehicle.getHeadPositionAndTiltAngle().position();
                     facts.put("passenger_head_distance_squared",p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z())));
                     facts.put("allowed_distance",Math.max(48,vehicle.vehicleExtraData.getTotalVehicleLength()+32));
@@ -1032,6 +1036,29 @@ public final class RenderedModernTransitJourneys {
                 "interval_millis",MOVEMENT_OBSERVATION_NANOS/1_000_000,"retained_limit",MAX_MOVEMENT_OBSERVATIONS,
                 "observations_total",leg.movementObservationCount,"observations",List.copyOf(leg.movementObservations)));
         LOG.info("HG_NATIVE_PASSENGER_MOVEMENT {}",encoded);
+    }
+    /** Two existing immutable path entries only, on a forced AIR arrival whose
+     * display metadata has advanced beyond the final platform. This mirrors
+     * NativePlatformArrival's read-only predicate; it never advances a journey. */
+    private static Map<String,Object> nativeFinalPlatformWitness(org.mtr.core.data.Vehicle vehicle,Platform platform,long destination){
+        var extra=vehicle.vehicleExtraData;double stoppingPoint=extra.getStoppingPoint();
+        int size=extra.immutablePath.size();
+        int index=Double.isFinite(stoppingPoint)&&size>0
+                ?org.mtr.core.tool.Utilities.getIndexFromConditionalList(extra.immutablePath,stoppingPoint):-1;
+        Map<String,Object> facts=new LinkedHashMap<>();facts.put("schema",1);
+        facts.put("native_vehicle",Long.toString(vehicle.getId()));facts.put("destination_platform",Long.toString(destination));
+        facts.put("matches_native_arrival",NativePlatformArrival.matches(vehicle,platform));
+        facts.put("previous_platform",Long.toString(extra.getPreviousPlatformId()));
+        facts.put("path_size",size);facts.put("path_index",index);facts.put("stopping_point",stoppingPoint);facts.put("stop_index",extra.getStopIndex());
+        if(index>=1&&index<size){
+            var completed=extra.immutablePath.get(index-1);var outgoing=extra.immutablePath.get(index);
+            facts.put("completed",Map.of("saved_rail",Long.toString(completed.getSavedRailBaseId()),
+                    "dwell_millis",completed.getDwellTime(),"end_distance",completed.getEndDistance(),"stop_index",completed.getStopIndex(),
+                    "first_endpoint_in_platform",platform!=null&&platform.containsPos(completed.getOrderedPosition1()),
+                    "second_endpoint_in_platform",platform!=null&&platform.containsPos(completed.getOrderedPosition2())));
+            facts.put("outgoing",Map.of("start_distance",outgoing.getStartDistance(),"stop_index",outgoing.getStopIndex()));
+        }
+        return Map.copyOf(facts);
     }
     private static List<Map<String,Object>> nativeCarPoseInputs(org.mtr.core.data.Vehicle vehicle){
         var cars=vehicle.getVehicleCarsAndPositions();var result=new ArrayList<Map<String,Object>>();

@@ -6,8 +6,8 @@
 qualification assembled before final-source acceptance, publication and pack
 activation. Those are separate gates; a passing result below applies only to
 its named source. [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190)
-tracks the exact combined-source runs and merge decision. The active pack at
-this checkpoint is `0.5.0-alpha.7`.
+tracks the exact combined-source runs and merge decision. Main has now activated
+`0.6.0-alpha.1`; this alpha.2 source candidate preserves that active release pin.
 
 ### Integration with current main
 
@@ -35,10 +35,28 @@ twelve leaves: the original eleven plus the incoming native-staff qualification.
 Both workshop workflows remain additional mandatory gates. Focused Python and
 static merge reviews do not replace execution against the final combined tree.
 
-The separate alpha.1 publication attempts at `8d43d919` failed and did not
-publish a release. Those results do not qualify this alpha.2 candidate. The active pack
-definition remains the existing alpha.7 pin; release and activation remain
-pending until all required exact-source and released-pack checks pass.
+The separate alpha.1 publication attempts at `8d43d919` failed. A later
+[alpha.1 release from `afc794a1`](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.6.0-alpha.1)
+was published on 2026-12-03 at 21:56:26 UTC. Main then advanced to
+`c5a29912ba7190cb4eb03986d059df53b72979d3`, tree
+`bb162edc02df4445e04131cab0ede4f01f7d3a3c`, through activation PR #198.
+That merge changes only `manifest.json` and `pack.lock.json`: the active addon
+is 16,887,087 bytes with SHA256
+`1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02`.
+The next Phase 6 candidate retains both files byte-for-byte from that main,
+including its unchanged ten third-party pins and six overrides. The source
+and all other paths are unchanged by this activation. The earlier alpha.7 pack
+checks remain historical alpha.7 evidence. Alpha.2 publication and activation
+remain pending until their own exact-source and released-pack checks pass.
+
+Main subsequently advanced through documentation PR #199 to
+`d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee`, tree
+`7d05caedcfde32e04515f19fdc3d712788eb218e`. Its thirteen changed paths contain
+five documentation files, one source-bound Sans verification receipt and seven
+original release-source screenshots. No runtime or active-pin bytes change.
+The Phase 6 candidate retains that release material and the exact active pin,
+with Phase 6 still identified as the pending current task. Those Sans results
+do not substitute for this candidate's acceptance.
 
 The initial combined trial used head
 `2978b98cfd25ae67502e6a6187fcdcc910671f3a`. Its executed merge
@@ -56,7 +74,126 @@ The NPC/provider checkpoint passed 584 Python tests; the subsequent publisher
 status-link update passed its 25 existing tests. Native and rendered gates
 remain separate from those tooling results.
 
-## Latest combined trial
+## Combined trial at `0ca29a8f`
+
+The reconciled head `0ca29a8f901945f7ba469fc7372ccdae5398b4ac` and actual
+GitHub merge checkout `0ecd167e156963dcc1243e7fac1c369b27d8baa6` share tree
+`2c8e1003b5e841fc1f5bc4dff749a7c0280d696a`. This trial is not accepted.
+Its [powers run 47210930214](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47210930214)
+and [workshop preflight run 47210930402](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47210930402)
+finished with seventeen passing and four failed execution leaves out of the
+required twenty-one. The failures include:
+
+- Windows compilation retained 97 Wukong Java sources instead of the approved
+  61. Windows relative paths use backslashes, so the slash-only exclusions did
+  not remove 36 spell, clone and armor sources; the compiler reported 129
+  errors. The reviewed correction at `5104bac256f1be819b15b711eafb3b8a7960bb83`
+  canonicalizes source paths before the unchanged exclusions and migration
+  receipts. The exact source inventory and all upstream/runtime/resource pins
+  remain unchanged. Focused preparation/provider/bundle/path checks passed
+  36/36, including the actual matcher against Windows and POSIX paths. The
+  [original failure and independent reviews](evidence/phase6-windows-source-paths-0ca29a8f/README.md)
+  do not substitute for corrected Windows execution.
+- Core passed 951 ordinary Java records, 1,011 general native records and the
+  separate genuine player acquisition, with zero failures, errors or skips in
+  those stages. Its separate NPC acquisition then failed on the first empty
+  27-position altar approach search, after 80 real attacks, 71 native hits and
+  80 player altar strikes. The original helper remained alive and loaded.
+  The earlier melee wait had genuinely recovered after 13 unavailable
+  observations. The failing altar observation did not retain rejection
+  buckets, so neither the precise obstruction nor whether it would clear is
+  established. The later Society-absence stage was skipped after this failure.
+
+The [original core reports and source binding](evidence/phase6-npc-altar-failure-0ca29a8f/README.md)
+retain the failed case, missing final custody inputs and original diagnostic log.
+
+The full-profile Linux preflight passed all 55 workshop cases and separate
+genuine player/NPC acquisitions on these same source bytes. Both providers
+also passed all six actual workshop restart boundaries in
+[run 47210930217](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47210930217).
+The ordinary rendered client, rendered city, coastal ferry and native-staff
+jobs passed. Both city seeds, both modern seeds and the city-disabled control
+also passed. These results remain source-specific; every final candidate gate
+still requires its own outcome.
+The compatibility and Windows delivery jobs tested the existing alpha.7 pack.
+
+The same trial's native-modern job then failed two of 1,111 native cases:
+`native_landmark_waits_and_finishes_with_its_original_ticket` and
+`family_npc_gate_of_babylon`. The other 1,109 records passed, with no errors or
+skips. The former reached its unchanged 2,300-observation assertion without
+construction; the latter did not satisfy its combined native-hit/target-health
+assertion after the original 85-tick observation. Neither failed report records
+enough state to identify its cause. The same Babylon fixture passed in the core
+profile, and the modern player Babylon case passed. All implicated source files
+are unchanged from the reviewed main parent. Later modern Society-absence and
+isolation stages were skipped. These failures remain blocking; neither a
+production repair nor a complete native-modern pass is claimed.
+
+The [exact modern artifact and reviews](evidence/phase6-modern-native-failure-0ca29a8f/README.md)
+preserve both failures. The next source adds only failure-bound observations to
+these cases: landmark state is read after the original 2,300 bound is reached,
+and Babylon's combined damage result is frozen before its terminal snapshot.
+Neither observation can turn a failed predicate into a pass. Published node
+views are labeled as presentation state; a controller removed at the existing
+85-tick check may have reached its ordinary 80-tick lifetime. No cause is inferred
+from terminal removal alone.
+
+The [original full journey report and failure](evidence/phase6-modern-journeys-0ecd167e/README.md)
+retain the runtime's completed 1,376 checks and 58 original captures,
+including the paid charter, personally owned aircraft and actual world reopen.
+Its strict verification nevertheless failed: the earlier public flight's
+aircraft `-5771424180040760284` was absent from the later saved fleet. The
+unchanged local verifier reproduces that failure on the original artifact.
+The aircraft remains bound to all 33 original movement samples through arrival
+at tick 45,720, remains present later, and disappears between observations at
+ticks 48,694 and 48,795. The save checkpoint occurs at tick 58,882. Saved and
+reopened fleets contain the same five other native identities, and all five
+arrived passenger tickets survive with zero duplicates. This is a failed strict
+gate, not a full journey acceptance or a 75-minute runtime timeout.
+
+The [pinned lifecycle review](evidence/phase6-public-fleet-lifecycle-0ecd167e/README.md)
+shows that the native engine can retire an extra off-route aircraft when a finite
+circuit returns to its depot. The observed timing is consistent with the
+original 297,662 ms circuit, but no removal callback was captured. The evidence
+therefore establishes disappearance before saving, without claiming the exact
+removal branch executed. Public flights and paid one-flight charters do not
+confer permanent title to a public fleet body. The reviewed verifier correction
+binds each flight to its actual boarding fleet and live native body at
+arrival, using the original forced terminal observation as well as movement
+samples and actual alighting. The separate current-fleet save/reopen equality, paid-ticket retention,
+and exact purchased-road and personally owned aircraft identities remain
+required. No native vehicle, motion, lifecycle or acceptance clock is changed.
+Final review also identified the existing finite-final-stop arrival branch,
+where all current/next route and platform display IDs are zero. A valid arrival
+then requires the original previous platform and exact completed/outgoing path
+boundary evidence. The reviewed five-file change covers that production
+predicate as well as ordinary current-platform arrivals. Its 27 added
+client-fixture lines read only two existing immutable native path entries on a
+forced AIR arrival with zero display metadata; they cannot change native travel
+or authorization. The first ordinary-stop-only review and its subsequent
+scope correction remain preserved. All 64 focused AIR/journey/foundation Python
+tests passed on the final files, with no failures, errors or skips. A separate
+root review rejects seven mutations of the actual original report. Synthetic
+finite-stop inputs do not establish native execution of that branch. The
+[source, controls and independent reviews](evidence/phase6-air-temporal-verifier-0ecd167e/README.md)
+remain separate from the required fresh hosted combined-source gate.
+
+The next fixture correction rechecks the same 27 positions around the first
+live original altar on later ordinary eligible ticks. An unavailable search
+issues no movement or strike. All room, reach, collision, ray and immediate
+native interaction checks remain required, as do the original 10,000 combat
+ticks, 400 attacks, 16,000 total GameTest ticks, 240-second wall bound and
+sixteen-ticket cap. A persistent obstruction still fails those bounds. Bounded
+first-unavailable rejection counts and original-body observations disclose
+what occurs; a later complete pass must independently verify them.
+
+The [source and collector reviews](evidence/phase6-npc-altar-recheck-5104bac2/README.md)
+bind the exact altar fixture and strict receipt validator. All 826 assembled
+[Python regression tests passed](evidence/phase6-python-after-5104bac2/README.md)
+before the later Babylon observation and documentation/evidence ports. This is
+tooling evidence, separate from native execution on the final combined source.
+
+## Initial combined trial
 
 The original [powers run 47162755180](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755180)
 finished with four failed leaf jobs. The failures remain failed.
@@ -172,8 +309,22 @@ That selection limitation is explicit in the evidence. Source `a9898336`, in
 [run 47196296582](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47196296582),
 corrects only the fixed task-name selection and bounded category counts. It
 retains the original full journey, seed, native motion/clock, 8 GiB heap, display
-settings and 75/78/90-minute fixture/shell/job limits. No performance repair or
-complete journey pass is claimed.
+settings and 75/78/90-minute fixture/shell/job limits. That diagnostic also
+failed its original 75-minute deadline after 993 checks and 46 captures, with
+empty reload evidence and 436.064 seconds of private-charter waiting. Its
+[original reports, bounded samples and independent reviews](evidence/phase6-rail-a9898336/README.md)
+retain 25 complete active-session records: 23 ordinary movement FULL waits and
+two native dry-spawn FULL waits, alongside selected RUNNABLE generation work.
+The 30 producer-thread observations include six SLR utility height-query
+observations, nine depth-limited density/spline observations and other native
+generation work. These are point samples, not duration shares or distinct task
+counts. Worker 57 accumulated 33.973042098 seconds of CPU over 35.204260882
+seconds between samples 1 and 8 across several operations. Exact awaited
+future/task identities, repeated query keys and whole-flight attribution remain
+unobserved; 165 later capture opportunities were dropped by the original
+payload bound. The root rederived the summary byte-for-byte from its original
+inputs. No performance repair or complete journey pass is claimed. This older
+source also predates the public-service classification correction below.
 
 A separate public-service classification correction is qualified at source
 `88275d79c8d4fda3ed1c30e97b1f2c65145c74ea`. Generated MTR services retain

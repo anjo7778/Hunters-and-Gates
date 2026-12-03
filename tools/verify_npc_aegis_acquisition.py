@@ -86,6 +86,85 @@ def verify_melee_geometry(row: dict) -> None:
         shared.integer(row, "first_melee_geometry_recovery_elapsed_ticks", -1, -1)
 
 
+def verify_altar_geometry(row: dict) -> None:
+    require = shared.require
+    require(row.get("npc_altar_geometry_policy") == "recheck_native_geometry_within_original_combat_budget",
+            "Unavailable native altar geometry must use ordinary rechecks inside the original combat budget")
+    shared.integer(row, "native_combat_tick_limit", 10_000, 10_000)
+    shared.integer(row, "native_npc_attack_limit", 400, 400)
+    observations = shared.integer(row, "npc_altar_geometry_unavailable_observations", 0, 5_000)
+    recoveries = shared.integer(row, "npc_altar_geometry_recoveries", 0, observations)
+    first = row.get("first_unavailable_altar_geometry")
+    require(type(first) is dict, "Missing first unavailable native altar geometry observation")
+    if observations == 0:
+        require(first == {} and recoveries == 0, "Unobserved native altar waits must not be invented")
+        shared.integer(row, "first_altar_geometry_recovery_elapsed_ticks", -1, -1)
+        return
+    last_tick = min(row["native_elapsed_ticks"], row["core_pickup_elapsed_ticks"] - 1)
+    first_tick = shared.integer(first, "elapsed_ticks", row["gate_unload_elapsed_ticks"], last_tick)
+    combat_tick = shared.integer(first, "combat_elapsed_ticks", 0, min(9_999, first_tick))
+    # The original fight searches at most once on each even native tick. A
+    # recovery requires its own later successful search, in the same budget.
+    remaining_searches = min((10_000 - combat_tick + 1) // 2, (last_tick - first_tick + 2) // 2)
+    require(observations + recoveries <= remaining_searches,
+            "Native altar search counts exceed their actual remaining combat/runtime window")
+    for observed, original in (("instance", "instance"), ("npc_body", "npc_raid_body"),
+                               ("player", "native_player_participant"), ("boss", "boss")):
+        require(first.get(observed) == row[original],
+                "Native altar waits must retain the exact original instance and participant: " + observed)
+    altar = shared.exact_uuid(first.get("altar"), "first unavailable native altar")
+    require(altar not in {row[key] for key in ("instance", "npc_profile", "npc_raid_body", "native_player_participant", "boss")},
+            "The original native altar cannot be substituted with another participant")
+    # The pinned native altar owner attempts exactly four authored offsets.
+    altar_count = shared.integer(first, "altar_count", 1, 4)
+    shared.integer(first, "altar_index", 0, altar_count - 1)
+    require(first.get("original_altar") is True and first.get("altar_loaded") is True
+            and first.get("altar_removed") is False,
+            "The observed altar must be the original live body returned by the native altar owner")
+    require(first.get("boss_alive") is True and first.get("boss_no_ai") is False
+            and first.get("npc_body_loaded") is True,
+            "An altar wait cannot replace or immobilize the original native encounter")
+    require(first.get("altar_open") is False,
+            "An altar approach wait must disclose the actual closed native window")
+    shared.integer(first, "native_window_ticks_left", 0, 0)
+    for key in ("npc_position", "player_position", "boss_position", "altar_position",
+                "npc_eye", "player_eye", "boss_eye", "altar_eye", "lair_min", "lair_max"):
+        value = first.get(key)
+        require(type(value) is list and len(value) == 3
+                and all(type(component) in (int, float) and math.isfinite(component) for component in value),
+                "Missing finite original native altar geometry: " + key)
+    require(all(type(component) is int for key in ("lair_min", "lair_max") for component in first[key])
+            and all(low <= high for low, high in zip(first["lair_min"], first["lair_max"])),
+            "The original native altar room must retain its observed block coordinates")
+    for key in ("npc_bounds", "player_bounds", "boss_bounds", "altar_bounds"):
+        value = first.get(key)
+        require(type(value) is list and len(value) == 6
+                and all(type(component) in (int, float) and math.isfinite(component) for component in value)
+                and all(low < high for low, high in zip(value[:3], value[3:])),
+                "Missing finite nonempty original native body bounds: " + key)
+    require(type(first.get("player_pose")) is str and re.fullmatch(r"[A-Z_]{1,32}", first["player_pose"]) is not None,
+            "The original player pose must be recorded separately from candidate geometry")
+    for key in ("npc_eye_height", "player_eye_height"):
+        shared.positive(first, key)
+    counts = first.get("candidates")
+    buckets = ("outside_room", "outside_eye_reach", "player_collision", "eye_ray_blocked", "clear")
+    require(type(counts) is dict and set(counts) == {"positions", *buckets},
+            "Missing exact mutually exclusive native altar candidate rejection counts")
+    shared.integer(counts, "positions", 27, 27)
+    require(sum(shared.integer(counts, key, 0, 27) for key in buckets) == 27,
+            "An empty native altar search must account for all unchanged 27 positions")
+    shared.integer(counts, "clear", 0, 0)
+    if recoveries:
+        recovery_tick = shared.integer(row, "first_altar_geometry_recovery_elapsed_ticks", first_tick + 2, last_tick)
+        require((recovery_tick - first_tick) % 2 == 0 and combat_tick + recovery_tick - first_tick < 10_000,
+                "Native altar recovery must be a later ordinary search inside the unchanged combat budget")
+    else:
+        # A native window/phase can progress while geometry is unavailable. The
+        # complete death/drop/custody route does not invent a search recovery or
+        # claim that one altar object persisted across native phase transitions.
+        shared.integer(row, "first_altar_geometry_recovery_elapsed_ticks", -1, -1)
+
+
 def verify_evidence(row: dict) -> dict:
     require = shared.require
     require(type(row) is dict and type(row.get("schema")) is int and row["schema"] == 1
@@ -156,6 +235,7 @@ def verify_evidence(row: dict) -> dict:
     values = [shared.exact_uuid(row.get(key), key) for key in identities]
     require(len(set(values)) == len(values), "Distinct native actors, originals and world identity were conflated")
     verify_melee_geometry(row)
+    verify_altar_geometry(row)
     require(row.get("discovery_finder") == row["npc_profile"]
             and row.get("final_owner") == row["native_player_participant"],
             "The original NPC discoverer and final funded owner lineage do not agree")

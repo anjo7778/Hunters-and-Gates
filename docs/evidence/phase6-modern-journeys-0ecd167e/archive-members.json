@@ -1,0 +1,373 @@
+{
+  "artifact_id": 15781143975,
+  "archive_bytes": 19187631,
+  "archive_sha256": "41970a0e8494b11b5102d22cf7a620297c2e8d4d2ef8343b0484ee5eb90a4b87",
+  "source_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "source_tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "run_id": 47210930214,
+  "job_id": 144627804838,
+  "all_crcs_valid": true,
+  "safe_unique_member_paths": true,
+  "members": [
+    {
+      "path": "border_taxi_moving.png",
+      "bytes": 551042,
+      "sha256": "1498df48114f32c6dad705248b7cc212f8a98603806057c492d2a43af2052623",
+      "git_blob": "aa17149a1864bba7e712399e6324f8d94f43ded7"
+    },
+    {
+      "path": "border_taxi_paid_ticket.png",
+      "bytes": 112750,
+      "sha256": "72c1dac6133bea85b15155b48d881d6b4801acfc40fa5f95479081ae4da0d39d",
+      "git_blob": "d82378efe3d49147a8d596f0fed7d4f2101551d8"
+    },
+    {
+      "path": "airport.png",
+      "bytes": 622771,
+      "sha256": "1bc7875954fd53ae759ec5e2da662d1f2efb1a73c9aad8dcee2a69dd096886ea",
+      "git_blob": "d1893b0867c65928c02a4679942be346a7972088"
+    },
+    {
+      "path": "border_taxi_boarded.png",
+      "bytes": 595987,
+      "sha256": "e227cef92a0be73a6da9b2bdac33f07538b1c349542b4298c478116965087194",
+      "git_blob": "563807b13002da148f4cf5f5f41136c43e222255"
+    },
+    {
+      "path": "bus_boarded.png",
+      "bytes": 576143,
+      "sha256": "6e592cdf927cde03c472781c89bafbef1947e8d001c3b0459e2b387ea7e4ee67",
+      "git_blob": "c489dfc13f9c53b153baca9a50bb29418d3cf8cd"
+    },
+    {
+      "path": "bus_moving.png",
+      "bytes": 414898,
+      "sha256": "20c7f17b4133740dbc31595c71464bb8c6f819c21b58be4f78834d1055a17f10",
+      "git_blob": "086a975db9669865dc2271e59b9a49848837d86e"
+    },
+    {
+      "path": "bus_paid_ticket.png",
+      "bytes": 128053,
+      "sha256": "af21ea53df3aa0f7b193adf1e3d9fb1cf9baf5395dc7f4558090a0fb5648c393",
+      "git_blob": "7486c205a090c9dc156d1a69cf191dae0fe2fd3b"
+    },
+    {
+      "path": "bus_terminal.png",
+      "bytes": 767816,
+      "sha256": "8503c2bc883346df973fadbb7667ca106a7eb04d2692ca629fb79df557f2d8b6",
+      "git_blob": "2a70c1b2f6eae376cdd4bbfcdd262032bd390994"
+    },
+    {
+      "path": "creation.png",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "git_blob": "10df14c1b3ffb5a83397a42288a8581ed19661af"
+    },
+    {
+      "path": "diagnostic-latest.log.txt",
+      "bytes": 261874,
+      "sha256": "a32d60399e241489051066ed0eda072565e9ca3d3b169cb2ac82ce9cdfd23248",
+      "git_blob": "08fafee53b8727bb5cc6018ffad8edc6c7495e86"
+    },
+    {
+      "path": "hospital.png",
+      "bytes": 1055779,
+      "sha256": "8009901661908ccb18eacdaa2d1f09406e511a4be425eaf5709152e491ee92bb",
+      "git_blob": "19e58b6732c3a25c00662a753152fff4e6e7d268"
+    },
+    {
+      "path": "hospital_treatment.png",
+      "bytes": 84829,
+      "sha256": "746f58178d09007ca7674f021f76bc868851288a182817dda6a8f081689db099",
+      "git_blob": "44aae739b252dc8b3f52f85c7a998c6b124a546b"
+    },
+    {
+      "path": "international_train_leg1_arrival.png",
+      "bytes": 193243,
+      "sha256": "d51c1f869b857df763bc7afc46acf8064f1b55473bd1516d3a214395e7262135",
+      "git_blob": "0538060aa66ee59d68306c7bec914b47581b45d4"
+    },
+    {
+      "path": "international_train_leg1_boarded.png",
+      "bytes": 273230,
+      "sha256": "0446e74680b232294620e93c10bc67da74378877c58c797cc18c02bc3ad9b586",
+      "git_blob": "d423d9022b8a929ac378547064d90bed45b7e27e"
+    },
+    {
+      "path": "international_train_leg1_moving.png",
+      "bytes": 274924,
+      "sha256": "328abbe27face87a3f0d2afb43c6b38b0dc82d183dac211d9f1ae056455012d0",
+      "git_blob": "7b3f77a9f82f46d1f140bff433e32277948aa922"
+    },
+    {
+      "path": "international_train_ticket.png",
+      "bytes": 129112,
+      "sha256": "3ef537a7e6e8eea5991fdc1f6e1f82ba5c864c5f63a5f10c78750d1dac5995bb",
+      "git_blob": "854db39d03f3514a16b39dbd8dd2a5a0d90fc9b0"
+    },
+    {
+      "path": "metro_transfer_leg1_arrival.png",
+      "bytes": 305289,
+      "sha256": "bbee7eabed3cdef7867b4a6c40399fa7825a8fde130b366f91fd1b8f98ed554c",
+      "git_blob": "8f66f1f8c5205a22297922b0d5be31aa190f6b24"
+    },
+    {
+      "path": "metro_transfer_leg1_moving.png",
+      "bytes": 261730,
+      "sha256": "1fa9ca183ca97132529c0818a116470d96f52bddaadec1a871c895810bace1a4",
+      "git_blob": "556e2f8855e27ca1c874650e1a592a3fb6d19156"
+    },
+    {
+      "path": "metro_transfer_leg1_boarded.png",
+      "bytes": 274967,
+      "sha256": "c494707cb9325dd3d3c0e45ce1eb40ca394754bfd36fb8c45b92fc5208aeadc1",
+      "git_blob": "b21373b5ca7eacf359268ef31dae907156258ac7"
+    },
+    {
+      "path": "metro_transfer_leg2_arrival.png",
+      "bytes": 187617,
+      "sha256": "6abb575895757db4672c818e02c4c471ae0f5329971b7d60e36903ea994f483b",
+      "git_blob": "2b1b893fdb9bab574cef7fb3ab6cbba3646ee300"
+    },
+    {
+      "path": "metro_transfer_leg2_boarded.png",
+      "bytes": 252339,
+      "sha256": "46ac30b344db1d637f1dfd3d131593832c3e5be1af0a977d1f90cba8b2e1661c",
+      "git_blob": "61e76ec9f30e2199691f3b9ec04d184bd5769efd"
+    },
+    {
+      "path": "metro_transfer_leg2_moving.png",
+      "bytes": 294811,
+      "sha256": "a70f6dada60f8d3a1546af4cda85f1808f9dc4749cc3d6940ac37b89be3605c8",
+      "git_blob": "d0ff0dfa612f7ad8751de053847d0aed2b6c0275"
+    },
+    {
+      "path": "metro_transfer_ticket.png",
+      "bytes": 120935,
+      "sha256": "fc6dbb0da900c4a295d6e371f841a691dc03ab02fd1eb3141225bf8a45072dd2",
+      "git_blob": "d86b751706d2ca6af56bbde8dd9e6250ecc5fe50"
+    },
+    {
+      "path": "parking.png",
+      "bytes": 992756,
+      "sha256": "fae5a9fc8d28419f800bae77f1aa86bcf2d5b2eb8f2f035057ba13076d362352",
+      "git_blob": "aa259b00ecdafa3a3b35683d28bf69ab2889e5db"
+    },
+    {
+      "path": "passenger_flight_leg1_arrival.png",
+      "bytes": 173489,
+      "sha256": "2885422b89b6b546f811e6f4e5f2c4d5143cca8814c4a93b9c0b6eb21cb79a4d",
+      "git_blob": "1ffc90e7ceaa631df6d82ced46c56b0cd408f17d"
+    },
+    {
+      "path": "passenger_flight_leg1_boarded.png",
+      "bytes": 147051,
+      "sha256": "2b5750e995bb01d4c71df69b4cdc087cc59a3783c67f6b24fdaa62701fa1ab93",
+      "git_blob": "1738228bd188f6ab08fe2bbeff33c5df7925d957"
+    },
+    {
+      "path": "passenger_flight_leg1_moving.png",
+      "bytes": 140509,
+      "sha256": "5d4d785dd40bab48f0f1a56502c3d2303e3144e6fd7acafae72036d9819a3ee0",
+      "git_blob": "b3d52e22b61776cd698149e1e3d4c965a52674c4"
+    },
+    {
+      "path": "passenger_flight_ticket.png",
+      "bytes": 99480,
+      "sha256": "3c02e1cf69198ec122242f9c41d9a14cf1fab946219b9538165b067ae2e5c528",
+      "git_blob": "abfe1783a2d1dea248c1f061bc422971f24d60c5"
+    },
+    {
+      "path": "penthouse.png",
+      "bytes": 114211,
+      "sha256": "6811db67f0333b9a23111a075dff453fbc4871f22fb6712e80e12a0f16e9e2a9",
+      "git_blob": "9252fbef7a252cd2afbdd9885f7c74fd3df61f8b"
+    },
+    {
+      "path": "private_charter_leg1_arrival.png",
+      "bytes": 164370,
+      "sha256": "c63ba6085cf3b5fd9ff7164edd738a944b5a7f992ee6217b60697c63a3053f59",
+      "git_blob": "9378213e8513319829a5377d2645a764ce7f3414"
+    },
+    {
+      "path": "private_charter_leg1_boarded.png",
+      "bytes": 223680,
+      "sha256": "c9a7bfb056ebd5c87884de4b856afb8d2f6cb283577757501af5da0e5d55471d",
+      "git_blob": "3156f6f58dfe258112d0d27d70e647d9145f00be"
+    },
+    {
+      "path": "private_charter_leg1_moving.png",
+      "bytes": 238597,
+      "sha256": "f830262f50f05efafdc3935b1e23c93c04936f93291071f21684f47fa6e047f4",
+      "git_blob": "c88d6e6c37a9a8229a7a64b231be16eff2a34877"
+    },
+    {
+      "path": "private_charter_ticket.png",
+      "bytes": 104038,
+      "sha256": "6a62ea205727d451ff65fcb3a368730b79323d7ee7f85fb322436c1a2f3e9513",
+      "git_blob": "6ed07353e62cb1416da76e274903ec62b88a2413"
+    },
+    {
+      "path": "private_hangar_plane.png",
+      "bytes": 757144,
+      "sha256": "e983c0590cae45191c44913de1d65e9b0b83134d7714f8254927ba519c91a46b",
+      "git_blob": "eb5067042b20e6523032cd990edb32faf6df9a8a"
+    },
+    {
+      "path": "private_helicopter_parked.png",
+      "bytes": 606699,
+      "sha256": "b9600bdd100fb4ae30950fb786297c85aaed737115a0a6e76852e42a7c0e1f9f",
+      "git_blob": "ea240e4260750dd2b5e817c2116d0733eee5ccb9"
+    },
+    {
+      "path": "private_plane_airborne.png",
+      "bytes": 185375,
+      "sha256": "68d67b19bfa32e85226a1c3f195af0bcfde1600ad73667aea416798ec9bd588c",
+      "git_blob": "249a9c0c24a35f757c16d6d33db1c85b9ddd706e"
+    },
+    {
+      "path": "private_plane_parked.png",
+      "bytes": 319909,
+      "sha256": "aa1d07cebc1e2b6a83fda5bf33360f40adbe0e9c7a3f48a2da196856a24f7e4e",
+      "git_blob": "f66b8156ec30e36b7dde7882ca45a51f7e916c6b"
+    },
+    {
+      "path": "private_helicopter_airborne.png",
+      "bytes": 648635,
+      "sha256": "66d5e6197510779047e8f2b87acc413fecd07395450cd9d5310d9828e8d0d35d",
+      "git_blob": "c9b450309a45d510cead6987c77f672bcef727a7"
+    },
+    {
+      "path": "property_offer.png",
+      "bytes": 109942,
+      "sha256": "491d26797cb2f19855746d96d1442891bb8e7c8b2a74bcc755a7a58f8454788f",
+      "git_blob": "a554697750c4b8496662d5413697f44ee4e1f9b7"
+    },
+    {
+      "path": "property_owned.png",
+      "bytes": 103593,
+      "sha256": "e042af3dd10807ac979d4f6fef192d898aff36a7fa8f2f5b180fbf48fc2fa532",
+      "git_blob": "afc6972cc337495fd995bc9e21023521a8c36394"
+    },
+    {
+      "path": "reopened_private_helicopter.png",
+      "bytes": 608258,
+      "sha256": "9379dbff9dbe50f5c026aaf85154df1f34f7231cd2c2f975c768736a377ca14d",
+      "git_blob": "ddd2c0c0c9425c4271fd12934f30a386cab63f9d"
+    },
+    {
+      "path": "rail_station.png",
+      "bytes": 200333,
+      "sha256": "905ceadf7b46921a220024dc7cca4347bd4bcf0b7c8008639d2c22097a06aa9e",
+      "git_blob": "0a0ffd6eecf45f2be9c5e788fec728f3d384cfef"
+    },
+    {
+      "path": "reopened_property.png",
+      "bytes": 115117,
+      "sha256": "2e5f937fc09671ee2b3cbebbbe46502cbcc31955b54155f5ad3e2c0b73c10906",
+      "git_blob": "a3e7f82e1a0545b274520aad441f6ec553b5b01b"
+    },
+    {
+      "path": "result.json",
+      "bytes": 1599450,
+      "sha256": "57582ad0ed3822bce511afac56033a0ceef17e950b5ac1d25958c03d152bb428",
+      "git_blob": "dea13582094e17503b2d7dab2a24acddf6e08360"
+    },
+    {
+      "path": "return_train_leg1_arrival.png",
+      "bytes": 251457,
+      "sha256": "abd4899b42676dce90b00666b840a87d6fffc4054dec98bb965a29ac26d77e60",
+      "git_blob": "987a00354069d6b31d35e67c78cdff40e39c7ffc"
+    },
+    {
+      "path": "return_train_leg1_boarded.png",
+      "bytes": 245163,
+      "sha256": "e5735649b20b9664ab09a820b57267bad0995fbfcd5a3d95115186071a01f134",
+      "git_blob": "0bba3e3e4b0adda025f14cf9dabeaa218759c044"
+    },
+    {
+      "path": "return_train_leg1_moving.png",
+      "bytes": 276134,
+      "sha256": "43bfcb6a33e3bf2218d828c5307f5bbd17ab8a7de95a480a9ceb906a93d303b2",
+      "git_blob": "ebf10438becd4d1314d0c5879b0c76532290f19d"
+    },
+    {
+      "path": "return_train_ticket.png",
+      "bytes": 119239,
+      "sha256": "8fda8d4eac25e97c2e4c7ee02da54104483fae8fa20d7f608de1c488f41c8fa8",
+      "git_blob": "f85396f881bb788223f452cdb252faa281592b1e"
+    },
+    {
+      "path": "road_directions_active.png",
+      "bytes": 129121,
+      "sha256": "03eb079e403861589479cebbe91e2cb3cd4099008e4d1d4ed915acd413188b8d",
+      "git_blob": "915d788474be2715e5e78f365d0426de830c4580"
+    },
+    {
+      "path": "shop_purchase.png",
+      "bytes": 112625,
+      "sha256": "0955d15874af9e57391754052998bb5e8d8bd7449ef849ca27dc611e5f58de2c",
+      "git_blob": "a2fab28e2d6d737c319817ef43203dc558ab91a0"
+    },
+    {
+      "path": "supermarket.png",
+      "bytes": 451686,
+      "sha256": "22ba7491d28a764a0fb340aef5fce9a1b314587f8477e98741f3138df5f44bd2",
+      "git_blob": "6c4d5aac09752eae8352c21021d70dae09ce55e5"
+    },
+    {
+      "path": "training_center.png",
+      "bytes": 377310,
+      "sha256": "2d22ad3843a1ebb57035100135c96e5ec4938aef129ac18721a583f082ada4a5",
+      "git_blob": "9210a0cdbed672a937f67e86806f6868c17d36a6"
+    },
+    {
+      "path": "training_systems.png",
+      "bytes": 94448,
+      "sha256": "13fda8913a2c12faad17f7c00e94fb26743ffdd7bbcde277512b0b41a0cfea15",
+      "git_blob": "6951fb79121843368985978bdffea7d3089bcb01"
+    },
+    {
+      "path": "vehicle_ambulance.png",
+      "bytes": 618145,
+      "sha256": "df14d77dab166e1652b564367c65da544abeb30097ad455ea7e49d273d543af3",
+      "git_blob": "cc4c898fb9fe7083623a4fe02c10a7a82f72e12e"
+    },
+    {
+      "path": "vehicle_city_car.png",
+      "bytes": 619778,
+      "sha256": "cef3d4e2a980b6dd081d56d501dca5bae1dc993017e199f23405a89402f25d6d",
+      "git_blob": "04dcffe5dcf897668bba4b331f235ebe12485093"
+    },
+    {
+      "path": "vehicle_city_bus.png",
+      "bytes": 611152,
+      "sha256": "715f1f51184218d72a041ec68dd2d388475d06a101bf2a28c7c0be8f64ce85e7",
+      "git_blob": "bf8401183ac54de2746b4fcfad6637a2712ec86e"
+    },
+    {
+      "path": "vehicle_delivery_van.png",
+      "bytes": 617393,
+      "sha256": "97403efb08de73b1203c22e7432d1c02a1c321048c8a35507b5a3c6e9c47d4d4",
+      "git_blob": "fe50b06153078dbe07b81393df31a2889c6288be"
+    },
+    {
+      "path": "vehicle_city_taxi.png",
+      "bytes": 620378,
+      "sha256": "428fa9f1eb703a09c991c007eabc3917bcf8ded78b13abab2c9c9f924a1ef48a",
+      "git_blob": "0b140681c710a69cedcd9e86ee11b396491801ef"
+    },
+    {
+      "path": "vehicle_freight_truck.png",
+      "bytes": 616747,
+      "sha256": "a018ae1e9440b5c4e214e435612e65418727b894051f69629bfa441c1d5e6ec3",
+      "git_blob": "74dbaf8e5dd2eb6239884475b19d8e42e1d70f77"
+    },
+    {
+      "path": "vehicle_reopened_city_bus.png",
+      "bytes": 611406,
+      "sha256": "3481bdcc780d4718dcb7767e55d882a4d851db9200ce8a5a686eaf7eebe2b6f8",
+      "git_blob": "8dfb503252a21d63950d7485204a054f293d34d9"
+    }
+  ]
+}

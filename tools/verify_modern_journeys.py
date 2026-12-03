@@ -214,6 +214,127 @@ def samples(values, entity, key, speed, label, allow_alighting=False):
     return travelled
 
 
+def validate_air_destination(terminal, selected, leg):
+    """Mirror native ordinary and finite-final-stop arrival evidence."""
+    if selected["current_platform"] == leg["destination_platform"]:
+        # Native display-route metadata may already describe the outgoing path.
+        # The boarded route/destination remains fixed by the AIR wait verifier.
+        return
+    require(all(selected[key] == "0" for key in ("current_platform", "next_platform", "current_route", "next_route")),
+            "The live original AIR body is not at its paid destination platform.")
+    witness = mapping(terminal.get("native_final_platform_witness"), "Native finite final-platform witness")
+    require(set(witness) == {"schema", "native_vehicle", "destination_platform", "matches_native_arrival", "previous_platform",
+                            "path_size", "path_index", "stopping_point", "stop_index", "completed", "outgoing"},
+            "Native finite final-platform witness is incomplete or has unknown fields.")
+    integer(witness.get("schema"), 1, 1, "Native finite final-platform schema")
+    require(witness.get("native_vehicle") == leg["native_vehicle"] and witness.get("destination_platform") == leg["destination_platform"]
+            and witness.get("previous_platform") == leg["destination_platform"] and witness.get("matches_native_arrival") is True,
+            "Native finite final-platform witness lacks the original body and positive destination match.")
+    size = integer(witness.get("path_size"), 2, 131072, "Native finite path size")
+    integer(selected.get("path_sections"), size, size, "Observed original native path size")
+    integer(witness.get("path_index"), 1, size - 1, "Native completed/outgoing path boundary")
+    stop = number(witness.get("stopping_point"), -math.inf, math.inf, "Native finite stopping point")
+    require(number(selected.get("stopping_point"), -math.inf, math.inf, "Observed original native stopping point") == stop,
+            "Native finite stopping point differs from the selected live body.")
+    stop_index = integer(witness.get("stop_index"), 1, 2 ** 31 - 1, "Native outgoing stop index")
+    integer(selected.get("stop_index"), stop_index, stop_index, "Observed original native stop index")
+    completed = mapping(witness.get("completed"), "Native completed platform path")
+    outgoing = mapping(witness.get("outgoing"), "Native outgoing siding path")
+    require(set(completed) == {"saved_rail", "dwell_millis", "end_distance", "stop_index", "first_endpoint_in_platform", "second_endpoint_in_platform"}
+            and set(outgoing) == {"start_distance", "stop_index"}, "Native final-platform path entries are incomplete or unbounded.")
+    require(completed.get("saved_rail") == leg["destination_platform"] and completed.get("first_endpoint_in_platform") is True
+            and completed.get("second_endpoint_in_platform") is True, "Native completed path does not lie inside the paid destination platform.")
+    integer(completed.get("dwell_millis"), 1, 2 ** 63 - 1, "Native completed platform dwell")
+    require(number(completed.get("end_distance"), -math.inf, math.inf, "Native completed platform end") == stop
+            and number(outgoing.get("start_distance"), -math.inf, math.inf, "Native outgoing siding start") == stop,
+            "Native final-platform path does not share its exact observed stopping boundary.")
+    integer(completed.get("stop_index"), stop_index - 1, stop_index - 1, "Native completed platform stop index")
+    integer(outgoing.get("stop_index"), stop_index, stop_index, "Native outgoing path stop index")
+
+
+def validate_air_arrival(result, receipt, leg, name, index, owner):
+    """Bind the completed leg to the live original body at actual arrival.
+
+    ARRIVED samples carry the cached boarded ID. The forced server observation
+    supplies the separate live-body lookup and fleet witness before later native
+    circuit retirement; it does not claim to observe that retirement callback.
+    """
+    container = mapping(mapping(result.get("native_journey_observations"), "Native movement observations")
+                        .get(f"{name}_leg{index + 1}"), "Original AIR movement observation")
+    for key, expected in (("schema", 1), ("interval_millis", 10_000), ("retained_limit", 32)):
+        integer(container.get(key), expected, expected, "AIR observation " + key)
+    require(container.get("kind") == "native_passenger_movement_observation_v1", "AIR arrival observation kind changed.")
+    total = integer(container.get("observations_total"), 1, 2 ** 63 - 1, "AIR movement observation count")
+    observations = container.get("observations")
+    require(type(observations) is list and len(observations) == min(total, 32), "AIR movement observation tail is missing or unbounded.")
+    previous_tick = leg["start_tick"]
+    for offset, supplied in enumerate(observations):
+        terminal = mapping(supplied, "Original AIR movement observation row")
+        ordinal = total - len(observations) + offset + 1
+        integer(terminal.get("observation"), ordinal, ordinal, "AIR movement observation ordinal")
+        previous_tick = integer(terminal.get("server_tick"), previous_tick, leg["arrival_tick"], "AIR movement observation tick")
+        require(terminal.get("native_vehicle") == leg["native_vehicle"] and terminal.get("ticket") == receipt["ticket"],
+                "AIR movement observation changed the original body or paid ticket.")
+    require(previous_tick == leg["arrival_tick"] and leg["samples"][0]["tick"] == leg["start_tick"]
+            and leg["samples"][-1]["tick"] == leg["arrival_tick"], "AIR arrival is not bound to the actual leg sample times.")
+    require(terminal.get("journey") == name and type(terminal.get("leg")) is int and terminal["leg"] == index + 1
+            and terminal.get("player_uuid") == owner and "observation_error" not in terminal,
+            "AIR terminal observation belongs to another journey, leg or passenger, or is incomplete.")
+    for key in ("arrived_observed", "ticket_present", "player_alive", "native_plan_present", "native_simulator_present",
+                "native_admission_ready", "native_vehicle_present", "destination_platform_present", "destination_platform_matches_stop"):
+        require(terminal.get(key) is True, "AIR terminal observation lacks " + key + ".")
+    require(terminal.get("ticket_status") == "ARRIVED" and terminal.get("destination_platform") == leg["destination_platform"],
+            "AIR terminal observation does not confirm the paid destination arrival.")
+    # Native removal from the rider list and the later client exit are asynchronous.
+    # Both true and false occur in genuine terminal observations of successful trips.
+    require(type(terminal.get("native_riding")) is bool, "AIR terminal native rider state is missing.")
+    position = finite_vector(terminal.get("server_position"), 3, "AIR terminal passenger position")
+    require(position == leg["samples"][-1]["position"], "AIR arrival sample differs from its contemporaneous passenger position.")
+    integer(terminal.get("fleet_snapshot_limit"), 32, 32, "AIR terminal native fleet limit")
+    size = integer(terminal.get("native_fleet_size"), 1, 32, "AIR terminal complete native fleet size")
+    fleet = terminal.get("native_fleet")
+    require(type(fleet) is list and len(fleet) == size, "AIR terminal fleet is missing or truncated.")
+    rows = {}; previous_id = None
+    body_fields = {"vehicle", "siding", "head", "moving", "on_route", "current_platform", "next_platform", "current_route", "next_route", "door_multiplier"}
+    for supplied in fleet:
+        body = mapping(supplied, "AIR terminal native body")
+        require(set(body) == body_fields, "AIR terminal native body is incomplete or has unknown fields.")
+        native = verify_native_timetable.identity(body.get("vehicle"), "AIR terminal native vehicle")
+        require(previous_id is None or int(native) > previous_id, "AIR terminal native fleet is duplicated or reordered.")
+        previous_id = int(native); rows[native] = body
+        verify_native_timetable.identity(body.get("siding"), "AIR terminal native siding")
+        for key in ("current_platform", "next_platform", "current_route", "next_route"):
+            verify_native_timetable.identity(body.get(key), "AIR terminal " + key, zero=True)
+        finite_vector(body.get("head"), 3, "AIR terminal native head")
+        require(type(body.get("moving")) is bool and type(body.get("on_route")) is bool, "AIR terminal native motion state is missing.")
+        number(body.get("door_multiplier"), -1, 1, "AIR terminal native doors")
+    native = leg["native_vehicle"]
+    selected = mapping(terminal.get("selected_native_state"), "Live original AIR arrival body")
+    finite_vector(selected.get("head"), 3, "Live original AIR arrival head")
+    number(selected.get("door_multiplier"), -1, 1, "Live original AIR arrival doors")
+    require(native in rows and {key: selected.get(key) for key in body_fields} == rows[native],
+            "AIR arrival lacks one matching live original body in the complete native fleet.")
+    boarded = next(body for body in leg["native_wait"]["final_fleet"] if body["vehicle"] == native)
+    require(selected.get("siding") == boarded["siding"] and selected.get("on_route") is True
+            and selected.get("moving") is False and selected["door_multiplier"] > 0,
+            "The live original AIR body is not stopped with open doors on its original siding's route.")
+    validate_air_destination(terminal, selected, leg)
+    alighting = mapping(leg.get("alighting"), "Actual AIR alighting")
+    require(alighting.get("journey") == name and type(alighting.get("leg")) is int and alighting["leg"] == index + 1,
+            "AIR alighting belongs to another journey or leg.")
+    integer(alighting.get("server_tick"), leg["arrival_tick"], receipt["arrival_tick"], "Actual AIR alighting server tick")
+    integer(alighting.get("client_tick_after_exit"), 0, 2 ** 63 - 1, "Actual AIR client exit tick")
+    finite_vector(alighting.get("client_position_after_exit"), 3, "Actual AIR client exit position")
+    server = finite_vector(alighting.get("server_position"), 3, "Actual AIR alighting server position")
+    target = finite_vector(alighting.get("expected_platform_position"), 3, "Actual AIR alighting platform position")
+    destination = mapping(terminal.get("destination_exit"), "AIR terminal destination exit")
+    require(target == finite_vector(destination.get("position"), 3, "AIR observed destination exit position"),
+            "AIR alighting changed its observed destination exit.")
+    distance = number(alighting.get("distance_squared"), 0, 9, "Actual AIR alighting distance")
+    require(distance < 9 and math.isclose(distance, math.dist(server, target) ** 2, rel_tol=1e-9, abs_tol=1e-8),
+            "Actual AIR alighting is outside the generated destination platform.")
+
+
 def validate_navigation(value, bus, owner):
     value = mapping(value, "Native terminal road directions")
     require(uuid(value.get("player_uuid"), "Road direction player") == owner
@@ -344,15 +465,15 @@ def validate_journeys(result):
             require(leg.get("mode") == mode and leg.get("origin") == previous, "Native transfer itinerary is disconnected.")
             facility(leg.get("destination")); previous = leg["destination"]
             native = leg.get("native_vehicle")
-            require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
             begin = integer(leg.get("start_tick"), start, end, "Native boarding tick")
             if mode in ("INTERNATIONAL_RAIL", "METRO"):
+                require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
                 verify_native_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet, expected_mode="TRAIN")
                 if index:
                     require(legs[index - 1]["destination_platform"] == leg["origin_platform"],
                             "The paid native rail transfer changes its actual connecting platform.")
             elif mode == "FLIGHT":
-                verify_air_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet,
+                verify_air_timetable.validate(leg.get("native_wait"), leg, start,
                                               offer_before_purchase=name == "private_charter")
             integer(leg.get("arrival_tick"), begin + 1, end, "Native alighting tick")
             distance = number(leg.get("travelled_metres"), 8, 32768, "Actual native travel distance")
@@ -368,6 +489,7 @@ def validate_journeys(result):
             values = leg.get("samples")
             samples(values, native, "native_vehicle", 12, name)
             require(values[-1].get("arrived") is True, "Native samples lack actual arrival.")
+            if mode == "FLIGHT": validate_air_arrival(result, receipt, leg, name, index, next(iter(owners)))
             countries = leg.get("countries")
             # CountryState.countryAt returns -1 outside any configured country.
             # The controlled fixture has countries 0 and 1; neutral flight space

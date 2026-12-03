@@ -1,0 +1,77 @@
+{
+  "kind": "independent_validation",
+  "scope": "client",
+  "source_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "run_id": 47210930214,
+  "artifact_id": 15777509744,
+  "job_id": 144627804574,
+  "archive_bytes": 113740468,
+  "archive_sha256": "96e954e21e51d2eb195e950fa1f5e892c4f7bef1823c44d5a8bcc7e0bc497ae7",
+  "hosted_job_conclusion": "success",
+  "archive_sha256_and_size_verified": true,
+  "zip_crcs_verified": true,
+  "unique_safe_member_paths_verified": true,
+  "complete_original_members": 700,
+  "all_original_members_rechecked_after_verification": true,
+  "all_png_members": 697,
+  "registered_capture_keys": 653,
+  "recorded_checks": 5687,
+  "strict_original_verification": "PASS",
+  "strict_verifier_exit_code": 0,
+  "retained_original_pngs": [
+    "tournament_arena.png",
+    "probe_sans_twin_blasters_eye_saved_before.png",
+    "probe_sans_twin_blasters_eye_saved_rejoined.png",
+    "sanctuary_inside_rejoined.png",
+    "sanctuary_vault_rejoined.png",
+    "sanctuary_gallery.png",
+    "phone_identity.png"
+  ],
+  "unretained_png_count": 690,
+  "full_png_set_location": "Original Actions ZIP artifact 15777509744; complete member manifest retained here.",
+  "selected_frames_were_visually_inspected": true,
+  "human_visual_acceptance": "not_claimed",
+  "original_preservation": "Report/log gzip members decode to exact original ZIP bytes. Raw auxiliary files and selected PNGs are byte-identical. No lost earlier derived review was reconstructed as an original.",
+  "replay_scope": "Verifiers ran against the complete extracted original archive. This compact subset omits required images and cannot reproduce the complete strict replay without recovering the original ZIP.",
+  "local_strict_verifiers": [
+    "verify_client_smoke.verify",
+    "verify_phase2_appearance.verify",
+    "verify_history_client.verify"
+  ],
+  "eye_save_rejoin_receipt": {
+    "world_changed": true,
+    "new_epoch": 2,
+    "saved_settings": "1:always_on:right",
+    "server_player_changed": true,
+    "disconnected": true,
+    "rejoined_settings": "1:always_on:right",
+    "old_epoch": 1
+  },
+  "eye_epoch_limit": "Targeted saved/rejoined captures prove epoch 1 to 2. The later Sanctuary reconnect makes the final global Eye diagnostic epoch 3; it is not substituted for the targeted pair.",
+  "sanctuary_original_flags": {
+    "native_entry": true,
+    "native_save_rejoin": true,
+    "inside_disconnect": true,
+    "inside_rejoin": true,
+    "inside_checkpoint_retained": true,
+    "vault_first_rejoin": true,
+    "vault_inside_rejoin": true,
+    "rejoin_return": true,
+    "transient_cleanup": true
+  },
+  "vault_original_stack_sha256": "3ea3c02f60f3aac24fbc59a11bcb989238f8667161f3c3ce213da2fc189f2009",
+  "fixture_limits": [
+    "Temporary native System/level eligibility and empty gear in disposable world; no natural unlock claim",
+    "One explicitly provisioned worn, named and serialized native sword; no acquisition or reward claim"
+  ],
+  "frame_notes": {
+    "tournament_arena.png": "Native arena and marked floor visible, with no death screen. This pass does not establish the cause of the earlier different-source fall.",
+    "probe_sans_twin_blasters_eye_saved_before.png": "Original player/model before saved disconnect; exact render/session semantics come from original wire/draw/save fields.",
+    "probe_sans_twin_blasters_eye_saved_rejoined.png": "Original player/model after actual rejoin; original native save record reports new player/world and unchanged settings.",
+    "sanctuary_inside_rejoined.png": "Original reopened interior visible; native welcome/quest overlays obscure part of the scene.",
+    "sanctuary_vault_rejoined.png": "System Vault shows recorded sword in storage; original receipt establishes serialized custody.",
+    "sanctuary_gallery.png": "Gallery stations/labels visible with native overlays partly covering the scene.",
+    "phone_identity.png": "All twelve app tabs and registered S-rank identity/license panel are legible."
+  }
+}

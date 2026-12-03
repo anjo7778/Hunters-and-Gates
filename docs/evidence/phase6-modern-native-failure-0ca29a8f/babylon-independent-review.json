@@ -1,0 +1,30 @@
+{
+  "kind": "independent_failure_only_treasury_observation_review",
+  "status": "no_material_issue_found",
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "path": "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java",
+  "base_blob": "8ad75345ce54c9c9ff9f104c939edaa324ba007b",
+  "candidate_blob": "45fbc7abfbed04e2d79d4cac16828573590352b5",
+  "candidate_bytes": 15346,
+  "candidate_sha256": "0e655f57ef1341b8ec36d10b7e823952c7349f91d7746b4c93671016a1c55ff9",
+  "patch_sha256": "2f694959a6174e091d2f2b3f6890bf0b264912c5f07c77abd24ea5df2ef91ad8",
+  "checks": [
+    "Only the family-owned native probe differs from the base; diff-check passes.",
+    "The exact original hits>0 and target health decrease predicate is frozen before diagnostics and remains authoritative.",
+    "No new observation cadence, successful-case I/O, native tick, movement, damage, resource spend, source permission, deadline or assertion relaxation.",
+    "Every authored Treasury charge is at most30 ticks, so the existing extension observation maximum85 remains the actual observation interval.",
+    "Actor, target and controller identities and current native status are retained; body lookup and native admission readers do not request or acquire chunks.",
+    "Reviewed retained pinned ServerLevel, PersistentEntitySectionManager and DistanceManager excerpts implement current status/map reads only.",
+    "Lease/funding admission traverses existing authority, policy and collision checks without issuing funding or spending resources.",
+    "Published nodes are explicitly distinguished from current allocation and hit-target history; only a bounded last-synchronized presentation frame is retained.",
+    "One failure JSON is capped at65536 bytes and64 published nodes; fixed profile/actor filenames bound output.",
+    "The existing native-modern always-run collector creates its directory without clearing it and uploads the whole directory; core retains compact scalar facts in original XML."
+  ],
+  "runtime_validation": "Not performed; no JVM, native replay or broad tests were launched by this reviewer.",
+  "limits": [
+    "The observation is terminal failure state and cannot identify a continuous trajectory or historical cause by itself.",
+    "A removed or invalid controller at85 ticks may reflect normal expiry of an80-tick controller.",
+    "The original0ecd Babylon failure remains unproved; a later pass does not establish its cause.",
+    "Native-modern retains the full JSON through its existing upload; core is only guaranteed the enriched XML facts."
+  ]
+}

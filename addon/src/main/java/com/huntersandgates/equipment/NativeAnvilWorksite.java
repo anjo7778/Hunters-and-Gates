@@ -77,7 +77,13 @@ public final class NativeAnvilWorksite {
             Object mode=station.getClass().getMethod("mode").invoke(station);
             if(!(mode instanceof Enum<?> value)||!stage.mode().equals(value.name()))return rejected(reason,"native mode "+mode+" expected "+stage.mode());
             boolean usesPattern=(Boolean)station.getClass().getMethod("usesPattern").invoke(station);
-            if(usesPattern!=(stage.pattern()!=null))return rejected(reason,"native pattern policy "+usesPattern+" expected "+(stage.pattern()!=null));
+            // The native controller exposes a dedicated physical pattern slot
+            // in both modes. Recipe requirements are validated by the actual
+            // registered recipe and plan, not by assuming that this station
+            // capability flag is false for assembly.
+            if(stage.pattern()!=null&&!usesPattern)return rejected(reason,"native shaping station does not support the required pattern");
+            if((stage.pattern()==null)!=plan.pattern().isEmpty())
+                return rejected(reason,"packed pattern differs from the reviewed recipe");
             Object handler=station.getClass().getMethod("getItemHandler",Direction.class).invoke(station,(Object)null);
             if(!(handler instanceof IItemHandler inventory)||integer(station,"inputSlots")!=2)return rejected(reason,"native handler or two-input layout unavailable");
             int output=integer(station,"outputSlot"),pattern=integer(station,"patternSlot");

@@ -242,3 +242,18 @@ physics, passenger predicates and all approved client wait limits are unchanged.
 These corrections require new native and rendered CI receipts; the original
 failed cohort remains a failed cohort, and neither change declares Phase 4
 complete.
+
+
+The follow-up `69c6629` cohort passed the independent coastal-ferry gate,
+confirming the diagnostic classification correction. Its native suite retained
+one failure among 588 cases: the repeated-aircraft check depended on one native
+pool ID surviving its depot return until a later departure opened its doors.
+Actual native max-two pools may replace that returned ID. The server-only test
+now retains the observed original body and accepts its native stopped,
+not-on-route return inside its exact original home siding, after real A and B
+open stops and the original altitude/distance assertions. It still requires two
+completed circuits from each siding and at most one active aircraft. This is
+**fleet-return evidence**, not paid terminal-alighting evidence; the full client
+continues to require actual native open-door boarding and destination alighting.
+No native schedules, capacity, movement or dispatch owner changes accompany
+this fixture correction. Failed original reports remain failed and retained.

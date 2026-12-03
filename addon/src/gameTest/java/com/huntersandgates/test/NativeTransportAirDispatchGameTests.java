@@ -51,8 +51,15 @@ public final class NativeTransportAirDispatchGameTests {
                                         &&siding.getVehicleCars().size()==1&&siding.getVehicleCars().getFirst().getVehicleId().equals("a320"),
                                 "Same original A320 model and max-two fleet capacity remain unchanged");
                     }
-                    for(var vehicle:fleet.values()) {
+                    // MTR may replace a returned max-two-pool body with its
+                    // parked successor. Retain only the original native object
+                    // so its completed depot return can still be observed.
+                    var observed=new LinkedHashMap<>(fleet);
+                    for(var entry:progress.entrySet())if(entry.getValue().stage==2&&entry.getValue().observed!=null)
+                        observed.putIfAbsent(entry.getKey(),entry.getValue().observed);
+                    for(var vehicle:observed.values()) {
                         var track=progress.computeIfAbsent(vehicle.getId(),ignored->new Progress());
+                        helper.assertTrue(track.observed==null||track.observed==vehicle,"One native journey identity cannot bind another body");track.observed=vehicle;
                         var head=vehicle.getHeadPositionAndTiltAngle().position();
                         track.minX=Math.min(track.minX,head.x());track.maxX=Math.max(track.maxX,head.x());track.maxY=Math.max(track.maxY,head.y());
                         var extra=vehicle.vehicleExtraData;
@@ -64,13 +71,15 @@ public final class NativeTransportAirDispatchGameTests {
                             else if(track.stage==1&&platform==destination.getId()&&extra.getThisRouteId()==fixture.publicRoute)track.stage=2;
                             else if(track.stage==2&&platform==origin.getId())track.stage=3;
                         }
+                        boolean returnedToDepot=track.stage==2&&nativeDepotReturn(simulator,fixture,vehicle);
+                        if(returnedToDepot)track.stage=3;
                         if(track.stage==3) {
                             helper.assertTrue(track.maxY>380&&track.maxX-track.minX>1000,"One original native aircraft physically flies the full A-B-A route");
                             helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null,
                                     "Unobserved native aircraft do not load remote world chunks");
                             completed.merge(extra.getSidingId(),1,Integer::sum);track.stage=0;
-                            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_ROUNDTRIP tick={} vehicle={} siding={} completed={}",
-                                    ticks[0],vehicle.getId(),extra.getSidingId(),completed);
+                            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_ROUNDTRIP tick={} vehicle={} siding={} completion={} completed={}",
+                                    ticks[0],vehicle.getId(),extra.getSidingId(),returnedToDepot?"original_native_depot_return":"open_return_platform",completed);
                             if(completed.size()==2&&completed.values().stream().allMatch(count->count>=2)){
                                 helper.assertTrue(maximumActive[0]<=1,"Native departures reserve the shared service while both original max-two fleets remain available");
                                 fixture.log(ticks[0],progress);fixture.close();helper.succeed();return;
@@ -152,7 +161,27 @@ public final class NativeTransportAirDispatchGameTests {
             if(ticks[0]>=64000){fixture.log(ticks[0],Map.of());helper.fail("Native usable arrival not validated; ready="+readySamples[0]+" eligible="+eligibleSamples[0]+" read="+readSamples[0]+" validatedSidings="+validated.size());}
         });
     }
-    private static final class Progress {int stage;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,maxY=Double.NEGATIVE_INFINITY;}
+    /** The last public platform may lead straight into its native depot without
+     * an open-door dwell. This proves native fleet return only; actual paid
+     * platform alighting remains an unchanged mandatory client gate. */
+    private static boolean nativeDepotReturn(org.mtr.core.simulation.Simulator simulator,Fixture fixture,Vehicle vehicle) {
+        var extra=vehicle.vehicleExtraData;
+        if(vehicle.getIsOnRoute()||vehicle.isMoving())return false;
+        var siding=simulator.sidingIdMap.get(extra.getSidingId());
+        if(siding==null||siding.rail==null)return false;
+        var home=fixture.plan.stops().stream().filter(stop->stop.depot()
+                &&stop.facility().id().equals(fixture.origin.facility().id())
+                &&siding.containsPos(stop.inside())&&siding.containsPos(stop.entrance())).findFirst().orElse(null);
+        if(home==null)return false;
+        var head=vehicle.getHeadPositionAndTiltAngle().position();var a=home.inside();var b=home.entrance();
+        // SavedRailBase.containsPos means EXACT ENDPOINT membership, not an
+        // interior test. Native vehicle X/Z positions use block centres.
+        double epsilon=1e-5;
+        return head.x()>=Math.min(a.getX(),b.getX())+.5-epsilon&&head.x()<=Math.max(a.getX(),b.getX())+.5+epsilon
+                &&head.y()>=Math.min(a.getY(),b.getY())-epsilon&&head.y()<=Math.max(a.getY(),b.getY())+epsilon
+                &&head.z()>=Math.min(a.getZ(),b.getZ())+.5-epsilon&&head.z()<=Math.max(a.getZ(),b.getZ())+.5+epsilon;
+    }
+    private static final class Progress {int stage;Vehicle observed;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,maxY=Double.NEGATIVE_INFINITY;}
     @GameTest(template="empty",batch="huntersgates_native_air_rider_denial",timeoutTicks=2000)
     @SuppressWarnings("unchecked")
     public static void nativeRiderRegistryWithoutPassengerRecordsCannotOverrideVanillaCollision(GameTestHelper helper)throws Exception {
@@ -254,7 +283,9 @@ public final class NativeTransportAirDispatchGameTests {
                 var head=vehicle.getHeadPositionAndTiltAngle().position();var p=progress.get(vehicle.getId());
                 values.add(Map.of("id",Long.toString(vehicle.getId()),"on_route",vehicle.getIsOnRoute(),"moving",vehicle.isMoving(),
                         "head",List.of(head.x(),head.y(),head.z()),"stage",p==null?0:p.stage,
-                        "platform",Long.toString(vehicle.vehicleExtraData.getThisPlatformId()),"doors",vehicle.vehicleExtraData.getDoorMultiplier()));
+                        "platform",Long.toString(vehicle.vehicleExtraData.getThisPlatformId()),"doors",vehicle.vehicleExtraData.getDoorMultiplier(),
+                        "siding",Long.toString(vehicle.vehicleExtraData.getSidingId()),"this_route",Long.toString(vehicle.vehicleExtraData.getThisRouteId()),
+                        "next_route",Long.toString(vehicle.vehicleExtraData.getNextRouteId())));
             }
             com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_START tick={} native_millis={} registration={} fleet={}",
                     tick,simulator.getCurrentMillis(),RailInfrastructureServer.status(level),values);

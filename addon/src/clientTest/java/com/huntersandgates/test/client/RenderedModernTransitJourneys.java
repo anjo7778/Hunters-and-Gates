@@ -71,6 +71,7 @@ public final class RenderedModernTransitJourneys {
         volatile UUID ticket;
         volatile CityTerminalNetwork.Snapshot ticketReply;
         volatile long charterAircraft;
+        CompletableFuture<PrivateAirService.Offer> charterOfferPending;
         List<Route> routes=List.of();
         List<Leg> legs=List.of();
         Set<UUID> ticketsBefore=Set.of();
@@ -111,7 +112,7 @@ public final class RenderedModernTransitJourneys {
         Map<String,Object> nativeWait=Map.of();
         long nativeRequestedAt,nativeFirstObservedAt;
         long nativeAirWaitStartedAt,nativeAirEntryDelayMillis;
-        String boardingStep;
+        String boardingStep,nativeObservationStep;
         NativeTimetableObservation railObserver;
         CompletableFuture<NativeTimetableObservation.Reading> railPending;
         Map<String,Object> railEntry=Map.of();
@@ -197,10 +198,7 @@ public final class RenderedModernTransitJourneys {
         ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" tickets");
         ui.uiAction("filter actual "+ride.name+" departures",a->a.verb().equals("travel_mode")&&a.value().equals(ride.filter));
         if(ride.charter){
-            h.serverAwait("wait for a real empty charter aircraft with open doors",p->{
-                var offer=PrivateAirService.offer(p,ride.origin.id(),ride.destination.id());
-                if(!offer.available())return false;ride.charterAircraft=offer.aircraft();return true;
-            });
+            h.nativeWaitFor("wait for a real empty charter aircraft with open doors",()->charterOffer(ride));
             h.action("refresh actual private aircraft offer",()->h.click("Refresh"));
         }
         h.serverAction("record "+ride.name+" native wallet and existing tickets",p->{
@@ -578,7 +576,35 @@ public final class RenderedModernTransitJourneys {
             return leg.railObserver.read(player,leg.vehicle);
         });
     }
+    private boolean charterOffer(Ride ride) {
+        Leg leg=ride.legs.getFirst();leg.boardingStep="wait for a real empty charter aircraft with open doors";
+        // This is the same native open-door window needed to board. Begin the
+        // approved immutable AIR observation before purchase, then retain its
+        // exact entry/deadline/history through actual ticketing and boarding.
+        nativeWait(ride,leg);
+        if(leg.nativeReading==null)return false;
+        if(ride.charterOfferPending!=null&&ride.charterOfferPending.isDone()) {
+            var offer=ride.charterOfferPending.join();ride.charterOfferPending=null;
+            if(offer.available()){ride.charterAircraft=offer.aircraft();return true;}
+        }
+        if(ride.charterOfferPending==null) {
+            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,"Charter availability lost its actual native player/server");
+            UUID playerId=mc.player.getUUID();
+            ride.charterOfferPending=server.submit(()->{
+                var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Actual charter customer absent");
+                return PrivateAirService.offer(player,ride.origin.id(),ride.destination.id());
+            });
+        }
+        return false;
+    }
     private boolean nativeWait(Ride ride,Leg leg){
+        if(!Objects.equals(leg.nativeObservationStep,leg.boardingStep)) {
+            // An old read may finish after the intervening ordinary menu steps.
+            // Drop only its future handle; the read has no mutations. Preserve
+            // the original observer, entry, deadline, wall start and history,
+            // then obtain a fresh timestamp for this new exact watchdog step.
+            leg.nativeObservationStep=leg.boardingStep;leg.nativePending=null;leg.nativeRequestedAt=0;
+        }
         if(airMode(ride)){
             long now=System.nanoTime();if(leg.nativeAirWaitStartedAt==0)leg.nativeAirWaitStartedAt=now;
             require(now-leg.nativeAirWaitStartedAt<2_700_000_000_000L,"Approved AIR boarding 45-minute wall limit exceeded");

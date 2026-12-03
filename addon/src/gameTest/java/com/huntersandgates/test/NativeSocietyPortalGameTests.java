@@ -167,6 +167,18 @@ public final class NativeSocietyPortalGameTests {
                 &&row.actions().stream().anyMatch(a->a.verb().equals("fixed_price_buy"))
                 &&row.actions().stream().noneMatch(a->a.verb().equals("auction_bid")||a.verb().equals("fixed_price_cancel")),
                 "Buyer sees the exact whole-lot price, not an auction or a foreign cancellation");
+            helper.assertTrue(row.lines().contains("Grade: UNGRADED · Rarity: UNCLASSIFIED · Type: UNCLASSIFIED")
+                &&row.lines().contains("Durability: "+(original.getMaxDamage()-71)+"/"+original.getMaxDamage())
+                &&row.lines().size()<=5,"Actual damaged original preview does not invent a grade");
+            var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(11,offer.revision(),Page.MARKET,0,"filter","","grade:S"));
+            helper.assertTrue(filtered.rows().stream().noneMatch(r->r.id().equals(id))
+                &&filtered.rows().stream().anyMatch(r->r.id().equals("proceeds")),"Grade filter retains payment access but excludes ungraded gear");
+            var ungraded=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(12,offer.revision(),Page.MARKET,0,"filter","","grade:ungraded"));
+            helper.assertTrue(ungraded.rows().stream().anyMatch(r->r.id().equals(id)),"Ungraded filter finds actual original");
+            var cleared=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(13,offer.revision(),Page.MARKET,0,"filter","",""));
+            helper.assertTrue(cleared.rows().stream().anyMatch(r->r.id().equals(id))&&buyer.state().golds==1000
+                &&lot.status==CommerceState.LotStatus.FIXED_PRICE&&state.commerce().payments().isEmpty(),
+                "Filtering and clearing preserve original custody and funds");
             for(var bad:java.util.List.of(
                 new SocietyNetwork.Request(3,offer.revision(),Page.MARKET,0,"fixed_price_buy",id,"99"),
                 new SocietyNetwork.Request(4,offer.revision(),Page.MARKET,0,"fixed_price_cancel",id,"100"),

@@ -352,7 +352,8 @@ def validate_journeys(result):
                     require(legs[index - 1]["destination_platform"] == leg["origin_platform"],
                             "The paid native rail transfer changes its actual connecting platform.")
             elif mode == "FLIGHT":
-                verify_air_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet)
+                verify_air_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet,
+                                              offer_before_purchase=name == "private_charter")
             integer(leg.get("arrival_tick"), begin + 1, end, "Native alighting tick")
             distance = number(leg.get("travelled_metres"), 8, 32768, "Actual native travel distance")
             number(leg.get("maximum_observed_step"), 0, distance, "Native maximum step")
@@ -368,7 +369,12 @@ def validate_journeys(result):
             samples(values, native, "native_vehicle", 12, name)
             require(values[-1].get("arrived") is True, "Native samples lack actual arrival.")
             countries = leg.get("countries")
-            require(type(countries) is list and set(countries) <= {0, 1} and len(countries) == len(set(countries)), "Native country observations are invalid.")
+            # CountryState.countryAt returns -1 outside any configured country.
+            # The controlled fixture has countries 0 and 1; neutral flight space
+            # must not replace either actual endpoint-country observation below.
+            require(type(countries) is list and 1 <= len(countries) <= 3
+                    and all(type(country) is int and country in (-1, 0, 1) for country in countries)
+                    and len(countries) == len(set(countries)), "Native country observations are invalid.")
             require(facility(leg["origin"]) in countries and facility(leg["destination"]) in countries, "Native passenger never reached both endpoint countries.")
             for suffix in ("boarded", "moving", "arrival"):
                 expected_images[f"{name}_leg{index + 1}_{suffix}"] = "native gameplay"

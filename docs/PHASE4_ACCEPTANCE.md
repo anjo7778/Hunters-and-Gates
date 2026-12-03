@@ -1,6 +1,6 @@
 # Phase 4 completion and acceptance ledger
 
-This ledger follows every accepted Phase 4.1–4.18 row in `ROADMAP.md`. It is a
+This ledger follows every accepted Phase 4.1â€“4.18 row in `ROADMAP.md`. It is a
 completion checklist, not a release declaration. A source file, enum, synthetic
 test report or model declaration does not count as a completed gameplay feature.
 The final source commit and retained native/rendered artifacts must be recorded
@@ -348,7 +348,7 @@ gates, publication and installed-pack delivery still require fresh acceptance.
 The `fd7fe36` hosted full runtime passes 602 native cases. Its separate
 Society-absent profile retains a failed arrival-preview case: only one original
 siding yielded a usable read at hardcoded airport A within the unchanged
-64,000-tick bound. Public service is A–B–A, with separate home connectors; final
+64,000-tick bound. Public service is Aâ€“Bâ€“A, with separate home connectors; final
 return to A is not another departure. The preview regression now selects each
 original siding's exact native home hub and requires an actual onward public
 stop there. Both original sidings, same-vehicle forecasts, native A320/bogie
@@ -369,3 +369,66 @@ method. A new actual-arrival orientation assertion and bounded native stop/progr
 values accompany the unchanged per-bogie error check. This test-guidance-only
 correction still needs native and full rendered proof; production gameplay and
 the currently running `fd7fe36` local world are untouched.
+
+
+The `2bc4f8a` native run validates the reversed forecast at the actual open stop
+with the unchanged position tolerance, then rejects the remaining home-hub
+coverage requirement. The route-start siding's initial A approach was excluded by the guide's
+shared first/last-platform ID check. The fixture now tracks bounded
+(siding, platform) pairs and requires coverage of **both original sidings and
+both airports**, each at a genuine onward public stop. It retains same-vehicle
+forecasts, exact original depot binding, arrival orientation/model/bogie checks,
+JSON and native-clock immutability, both unloaded airport checks and the
+64,000-tick bound. This replaces an unsuitable observation target with broader
+actual coverage; it still requires fresh native validation.
+
+
+The candidate also distinguishes that first A pickup with the original native
+previous/next route context while preserving connector guidance. The sustained
+A–B–A case now asserts that an actual proved final return remains ineligible
+for another outbound pickup and must observe that counter before completing.
+Both-siding/both-airport forecast coverage and the original movement, geometry,
+clock, capacity and time bounds remain required; no native route is changed.
+
+
+The focused native candidate passes both original aircraft tests: both siding
+and airport forecast coverage, same native bodies and bogies, sub-0.25 m error,
+immutable native state/clock, and actual final-return rejection. This is a
+focused two-test result, not the combined native or rendered acceptance gate.
+
+The unchanged `fd7fe36` local full journey completes in approximately 61 minutes
+with 1,376 checks and 58 original captures, including all flights and save/reopen.
+Its original wrapper receipt remains rejected: the independent validator
+incorrectly excludes `CountryState.countryAt`'s exact `-1` neutral-space sentinel.
+The validator correction permits only unique typed integers in {-1, 0, 1} for
+this two-country fixture and still requires both actual endpoint countries.
+Negative controls reject unknown countries, booleans, strings, duplicates and
+neutral-only or missing-endpoint observations. Original reports, frames and
+failed receipts are not edited. Separate revalidation must identify both the
+original runtime and corrected validator source; new-head acceptance remains
+subject to the complete current-source gates.
+
+
+The next independent review correctly reaches the charter's original pre-purchase
+AIR entry. The previously approved fixture begins observation at the real empty,
+open-door offer and retains the same deadline/history through purchase and boarding;
+the old verifier incorrectly required that entry to occur after ticketing. The
+corrected charter-only validation requires entry no later than the actual purchase,
+and preserves the original fleet/schedules, native clock, actual boarding and single
+45-minute wall cap. Public flights retain post-purchase entry. Negative controls
+reject a reset after purchase or a modified original deadline. No native evidence
+or runtime timer is rewritten. The first neutral-country review remains rejected
+and preserved separately; this combined verifier correction needs fresh review.
+
+
+The latest hosted coastal failure again expires the unchanged ordinary 240-second
+endpoint-preparation step, before any ferry purchase or boarding. Its original
+archive and native thread dump are retained. The client fixture now requests the
+same bounded endpoint footprints through at most four original native FULL chunk
+futures, yielding between observations instead of synchronously monopolizing a
+server tick in getChunk. Every future must complete successfully before endpoint
+readiness and actual paid travel. There are no corridor requests, new ticket
+owners, force-loads, generation substitutions, changed routes or expanded limits.
+This is an unaccepted fixture scheduling candidate until compilation and actual
+coastal/full native-rendered checks pass. The unrelated immutable-palette cache
+prototype remains outside this change and unmerged.

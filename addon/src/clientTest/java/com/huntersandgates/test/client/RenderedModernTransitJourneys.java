@@ -49,6 +49,8 @@ public final class RenderedModernTransitJourneys {
     private final RenderedModernRoadJourneys ui;
     private final Minecraft mc;
     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
+    private static final int MAX_PENDING_ENDPOINTS=4;
+    private final Queue<CompletableFuture<net.minecraft.server.level.ChunkResult<net.minecraft.world.level.chunk.ChunkAccess>>> endpointChunks=new ArrayDeque<>();
     private final List<Ride> completed=new ArrayList<>();
     private final Ride train=new Ride("international_train","RAIL",RAIL,1,false);
     private final Ride returnTrain=new Ride("return_train","RAIL",RAIL,1,false);
@@ -337,8 +339,22 @@ public final class RenderedModernTransitJourneys {
         ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;exploration.addAll(chunks);
     }
     private boolean explore(ServerPlayer p){
-        require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");ChunkPos next=exploration.poll();if(next==null)return true;
-        require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");p.serverLevel().getChunk(next.x,next.z);return exploration.isEmpty();
+        require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");
+        // Let normal server/chunk executors make progress between bounded native
+        // FULL requests. A synchronous getChunk can monopolize a whole server
+        // tick while the endpoint's original city dependency domain generates.
+        endpointChunks.removeIf(future->{
+            if(!future.isDone())return false;
+            require(future.join().isSuccess(),"A requested native endpoint chunk failed to reach FULL");
+            return true;
+        });
+        while(endpointChunks.size()<MAX_PENDING_ENDPOINTS&&!exploration.isEmpty()){
+            ChunkPos next=exploration.remove();
+            require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
+            endpointChunks.add(p.serverLevel().getChunkSource().getChunkFuture(next.x,next.z,
+                    net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true));
+        }
+        return exploration.isEmpty()&&endpointChunks.isEmpty();
     }
 
     /** Inspect immutable native resources to aim ordinary walking. This never

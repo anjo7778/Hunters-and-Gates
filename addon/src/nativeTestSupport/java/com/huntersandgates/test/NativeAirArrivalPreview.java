@@ -36,9 +36,15 @@ public final class NativeAirArrivalPreview {
      * rather than steering toward an aircraft which is about to enter its depot. */
     public static boolean servesNextStop(Vehicle vehicle,long platform,org.mtr.core.data.Route route) {
         if(route==null||route.getRoutePlatforms().isEmpty()||vehicle.vehicleExtraData.getNextPlatformId()!=platform)return false;
-        var last=route.getRoutePlatforms().getLast().getPlatform();if(last==null)return false;
+        var first=route.getRoutePlatforms().getFirst().getPlatform();
+        var last=route.getRoutePlatforms().getLast().getPlatform();if(first==null||last==null)return false;
         var extra=vehicle.vehicleExtraData;
-        return extra.getThisRouteId()==route.getId()?last.getId()!=platform:extra.getNextRouteId()==route.getId();
+        if(extra.getThisRouteId()!=route.getId())return extra.getNextRouteId()==route.getId();
+        // On a finite A-B-A service, the first pickup and final return share A's ID.
+        // Native previous/next route context distinguishes the initial pickup even
+        // when thisRoute already names the upcoming public route during approach.
+        return last.getId()!=platform || first.getId()==platform
+                &&extra.getPreviousRouteId()!=route.getId()&&extra.getNextRouteId()==route.getId();
     }
     public static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target) {
         if (vehicle.getTransportMode() != TransportMode.AIRPLANE || !vehicle.isValid() || !vehicle.isMoving()) return null;

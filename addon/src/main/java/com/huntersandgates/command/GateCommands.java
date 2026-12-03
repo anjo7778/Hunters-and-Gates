@@ -29,6 +29,9 @@ public final class GateCommands {
                 .then(Commands.literal("help").executes(context -> help(context.getSource())))
                 .then(Commands.literal("raidintel").executes(context -> raidIntel(context.getSource())))
                 .then(Commands.literal("raidroute").executes(context -> raidRoute(context.getSource())))
+                .then(Commands.literal("raidretreat")
+                        .then(Commands.literal("on").executes(context -> raidRetreat(context.getSource(),true)))
+                        .then(Commands.literal("off").executes(context -> raidRetreat(context.getSource(),false))))
                 .then(Commands.literal("raidplan")
                         .then(Commands.literal("nearby").executes(context -> nearbyRaidPlan(context.getSource())))
                         .then(Commands.argument("threat", IntegerArgumentType.integer(1,9))
@@ -95,6 +98,13 @@ public final class GateCommands {
         return 1;
     }
 
+    private static int raidRetreat(CommandSourceStack source,boolean withdraw) throws CommandSyntaxException {
+        var result=com.huntersandgates.society.raid.NativeRaidRetreatOrder.set(source.getPlayerOrException(),withdraw);
+        if(!result.ok())return fail(source,result.message());
+        success(source,result.message());
+        return 1;
+    }
+
     private static int nearbyRaidPlan(CommandSourceStack source) throws CommandSyntaxException {
         var player=source.getPlayerOrException();
         var gate=GateAccessService.nearestGate(player);
@@ -128,6 +138,7 @@ public final class GateCommands {
         success(source, "/huntergates raidplan nearby assesses saved NPC squads against a visible nearby Gate's native rank and hypothetical threats.");
         success(source, "/huntergates raidintel shows actual hostile sightings made by your current confirmed raid helpers.");
         success(source, "/huntergates raidroute shows your recorded return waypoints in a verified generated instance; not exit permission.");
+        success(source, "/huntergates raidretreat <on|off> requests or cancels regrouping during a confirmed raid; native danger, entry and exit rules remain.");
         success(source, "/huntergates permit <solo|party|both> requests Association permission for one world day, subject to eligibility.");
         success(source, "/huntergates grant <player> <solo|party|both> <days:1-30> grants temporary entry; /huntergates revoke <player> removes a grant you control. The recipient must be online.");
         success(source, "Guild masters manage permissions for their guild's gate. The world owner manages Association/government gate permissions.");

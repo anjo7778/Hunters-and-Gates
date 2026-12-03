@@ -49,11 +49,29 @@ MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
-PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_payment_result":"PAYMENTS","phone_market":"MARKET"}
+PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_payment_result":"PAYMENTS","phone_market":"MARKET",
+             "phone_market_search":"MARKET_SEARCH","phone_market_empty":"MARKET","phone_market_wide":"MARKET",
+             "phone_market_original":"MARKET","phone_market_expired":"MARKET","phone_market_rarity":"MARKET",
+             "phone_news":"NEWS","phone_inbox":"INBOX","phone_people":"CONTACTS","phone_ranks":"RANKINGS",
+             "phone_alerts":"ALERTS","phone_map":"MAP","phone_homes":"ESTATE","phone_identity":"IDENTITY",
+             "phone_safety":"SAFETY","phone_travel":"TRAVEL","phone_map_detail":"MAP_DETAIL",
+             "phone_messages":"MESSAGES","phone_preferences":"PREFERENCES"}
 REQUIRED |= PHONE_PAGES.keys()
 PHONE_CHECKS={"open actual smartphone through native held-item packet","authenticated smartphone screen opens",
               "phone deposit debits original native wallet","phone withdrawal restores exactly the original native wallet",
-              "restore held item and verify no money created"}
+              "restore held item and verify no money created",
+              "native market search screen opens","enter search and choose fixed-price category",
+              "filtered market contains no purchasable row","reset market search and category",
+              "market returns after resetting local filter","phone regional map opens",
+              "phone messages screen opens","phone preference screen opens",
+              "inspect phone at wide native GUI scale","restore ordinary phone GUI scale",
+              "banking invalidation disables stale auction action","fresh owned phone opens after banking",
+              "positive market search retains own auction action",
+              "verify original native rarity and enchantment preview",
+              "rarity and enchantment filter retains the original authorized row",
+              "market browsing preserves original escrow ownership and balance"}
+PHONE_CHECKS |= {"actual phone app "+page+" is non-pausing" for page in
+                 ("NEWS","INBOX","CONTACTS","RANKINGS","ALERTS","MAP","ESTATE","IDENTITY","SAFETY","TRAVEL")}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
@@ -491,6 +509,18 @@ def verify_phone(screenshots, checks):
                 or type(frame.get("gui_width")) is not int or type(frame.get("gui_height")) is not int
                 or frame["gui_width"]<238 or frame["gui_height"]<120):
             raise ValueError("Missing actual rendered smartphone page: "+name)
+    if screenshots["phone_market_wide"]["gui_width"] <= screenshots["phone_market"]["gui_width"]:
+        raise ValueError("Phone wide layout must use a genuinely larger native GUI width.")
+    for name in ("phone_market_original","phone_market_rarity"):
+        frame=screenshots[name]
+        if (frame.get("market_item")!="minecraft:diamond_sword"
+                or frame.get("market_title")!="Society escrow verification"
+                or frame.get("market_native_rarity") not in {"COMMON","UNCOMMON","RARE","EPIC"}
+                or frame.get("market_preview_partial") is not False
+                or frame.get("market_enchantments")!=[{"id":"minecraft:sharpness","level":3,"stored":False}]):
+            raise ValueError("Missing actual original item rarity/enchantment preview: "+name)
+    if screenshots["phone_market_original"]["market_native_rarity"]!=screenshots["phone_market_rarity"]["market_native_rarity"]:
+        raise ValueError("Local filtering must retain the exact native item rarity.")
 
 
 def verify_gate_access(access, screenshots, checks):

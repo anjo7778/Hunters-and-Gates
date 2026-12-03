@@ -2660,6 +2660,32 @@ justify it.
   represent this local living-body rescue as completion of those
   roadmap requirements. No main merge or Test Studio activation.
 
+## Checkpoint 71: current native fatigue governs living rescue
+
+- Verified checkpoint 69 consolidated native server validation (run
+  47030298040, exact tested commit e8fe2746fe0ec620f39897c8dcfeecc7e3bf3c2b):
+  492/492 full-pack and 282/282 optional-absent required GameTests passed.
+  The rendered-client evidence is explicitly separate. Checkpoint 70
+  run 47035813839 was still queued at inspection; this is not evidence
+  of accepted casualty transport.
+- Local rescue eligibility and continuation now read current initialized
+  native HunterCombatAIManager fatigue from the exact loaded helper body,
+  rather than a potentially stale saved profile. The already-reviewed
+  native profile is the fallback only for uninitialized AI. Missing or
+  malformed initialized runtime fatigue refuses optional transport;
+  no native fatigue, resource, health or injury value is written by the
+  new read path. All native movement and settlement authority remains.
+- Extended the existing actual native squad fixture to challenge the
+  stale-ready profile with an exhausted live carrier and a malformed
+  initialized runtime, then restore the valid runtime and retain the
+  original actual mounting and leader-proximity dismount assertions.
+  These new assertions are authored, not yet executed. Preserve the
+  current verification branch and its queued job; the new source is
+  isolated until exact-source compilation and Minecraft tests pass.
+- Autonomous NPC instance entry, lawful exit traversal, remote rescue,
+  authoritative shared-content encounter outcomes and final rendered /
+  performance acceptance remain open. No merge, publication or activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

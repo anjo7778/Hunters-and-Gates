@@ -68,7 +68,8 @@ final class WorkshopReservations {
             &&lot.refining==null&&lot.refiningFor==null&&lot.stack.equals(debit.snapshot());
     }
     static boolean working(CommerceState state,UUID hunter){
-        return state.workshopJobs.values().stream().anyMatch(job->job.hunter().equals(hunter));
+        return state.workshopJobs.values().stream().anyMatch(job->job.hunter().equals(hunter))
+            ||state.workshopClosed.values().stream().anyMatch(receipt->receipt.hunter().equals(hunter));
     }
     /** Site claims are tied to the saved reservation, not a transient actor.
      * The immediate six-sided perimeter is protected against adjacent
@@ -104,7 +105,8 @@ final class WorkshopReservations {
      */
     static boolean reserve(CommerceState state,Job job){
         if(state.workshopJobs.size()>=MAX_JOBS||state.workshopJobs.containsKey(job.id())
-                ||state.workshopClosed.containsKey(job.id())||WorkshopCollection.protects(state,job.station(),false)
+                ||state.workshopClosed.containsKey(job.id())||state.workshopClosed.values().stream().anyMatch(receipt->receipt.hunter().equals(job.hunter()))
+                ||WorkshopCollection.protects(state,job.station(),false)
                 ||WorkshopCollection.protects(state,job.pylon(),false)||WorkshopCollection.protects(state,job.pylon().above(),false)
                 ||otherWork(state,job.hunter())||!state.canReserveProduction(job.production())
                 ||state.workshopJobs.values().stream().anyMatch(old->!compatible(old,job)))return false;

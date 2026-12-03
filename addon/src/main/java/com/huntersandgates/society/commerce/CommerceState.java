@@ -23,7 +23,7 @@ public final class CommerceState {
     public static final long MAX_PRICE = 1_000_000_000_000L;
 
     public enum Kind { PLAYER, HUNTER, GUILD }
-    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT, REFINING, WORKSHOP_RESERVED }
+    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT, REFINING, WORKSHOP_RESERVED, WORKSHOP_SETTLED }
     public enum OrderStatus { WORKING, READY, CANCELLED, CLAIMED }
     public enum ContractKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
     public enum ContractStatus { ACTIVE, COMPLETED, EXPIRED }

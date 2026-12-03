@@ -10,7 +10,8 @@
     "MtrServerClockMixin",
     "MtrVehicleSnapshotClockMixin",
     "MtrPassengerPacketMixin",
-    "MtrTrainDepartureMixin"
+    "MtrTrainDepartureMixin",
+    "MtrPlayerTickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

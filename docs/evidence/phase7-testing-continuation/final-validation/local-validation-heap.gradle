@@ -1,0 +1,11 @@
+allprojects {
+    tasks.withType(JavaExec).configureEach {
+        maxHeapSize = '1536m'
+        jvmArgs '-XX:ActiveProcessorCount=2'
+    }
+    tasks.withType(Test).configureEach {
+        maxHeapSize = '512m'
+        maxParallelForks = 1
+        jvmArgs '-XX:ActiveProcessorCount=2'
+    }
+}

@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "tested_commit": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+  "tested_tree": "6389cff839cb30979eb8087c48941223183ee7fc",
+  "build": "passed",
+  "jvm_unit_tests": {
+    "tests": 715,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python_tests": {
+    "tests": 546,
+    "failures": 0,
+    "errors": 0
+  },
+  "native_tests": {
+    "selected": 5,
+    "registered": 771,
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "full_suite": false
+  },
+  "licensed_assets": {
+    "source": 706,
+    "packaged": 706
+  },
+  "compilation": [
+    "main",
+    "test",
+    "gameTest",
+    "clientTest"
+  ],
+  "native_runtime_holders_linked": 140,
+  "watchdog_checks": 5,
+  "support_column_controls": "valid cellar plus six corrupt/bounds controls",
+  "canonical_phase7_jobs": {
+    "passed": 9,
+    "total": 11,
+    "source": "c06c855fe504dd147797d0734e96931e8edc6443",
+    "replaced_by_this_local_validation": false
+  },
+  "pending": [
+    "full native profiles and Society-absence controls",
+    "full rendered client and facility image review",
+    "complete normal paid journeys including flight/charter/private aircraft and same-world reopen",
+    "coastal journey/pause/reopen and independent generation-order controls",
+    "full hosted canonical matrix on combined source"
+  ],
+  "publication": {
+    "performed": false,
+    "requires_explicit_approval_after_automatic_review_rejection": true
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 1618,
+      "sha256": "5aa015f1bf6c20b227ad62ea41f332baf9dd5f8a3668049d940a63191427d92e"
+    },
+    "assets-final.log": {
+      "bytes": 62,
+      "sha256": "b81a7655de7bce18e82963bc1cd6ccd9456039718d3dcc45a866f0151268e345"
+    },
+    "assets-result.json": {
+      "bytes": 554,
+      "sha256": "b78727ce9195d9a7e92e212acefa4775133592e1c73c0831293640ab2fff9325"
+    },
+    "files.json": {
+      "bytes": 2005,
+      "sha256": "07e4a833c3a89c4a387b5917472c94b65806430bc002f1e75347290c02e6ff1a"
+    },
+    "gradle-build.log": {
+      "bytes": 2416,
+      "sha256": "0b7c4a45f19f8aa5ddadc75ff1f67da32bb0918d2d9532ab60030fbd7fdc497d"
+    },
+    "gradle-receipt.json": {
+      "bytes": 2009,
+      "sha256": "2731523ef80410aa8d9d4cb583a214dfe090420ce0ce7b2611b4755908677539"
+    },
+    "input-source-hashes.json": {
+      "bytes": 18232,
+      "sha256": "bc5bf28db75ea3060f519b82bce4127c6000d1c7e4398a70322349a33c57ed6f"
+    },
+    "intermediate-python-before-fixture-correction.log": {
+      "bytes": 1864,
+      "sha256": "5106bb115299f1211dbd70eb51cc0b50eea73d062aac4f53a2bb82304ed7f37e"
+    },
+    "local-validation-heap.gradle": {
+      "bytes": 292,
+      "sha256": "69406f137789194aca24269bcf7e05f3cf3433afc9657724b5ead6b71bcbd1bc"
+    },
+    "native-focused/README.md": {
+      "bytes": 5045,
+      "sha256": "40c61a6e242760e4dc40b0340e9cf1e7aa228fcf075314da59582906b048609c"
+    },
+    "native-focused/RunGameTask.javap.txt": {
+      "bytes": 3276,
+      "sha256": "c93a5171b82f880faf23f60a95017b8eac5cd730b70422ed823635dc8992f435"
+    },
+    "native-focused/files.json": {
+      "bytes": 3819,
+      "sha256": "6a54d183f0e51af8bb3eb2491a3d52872aaac6cccb58f5df913926dcbe2f7af0"
+    },
+    "native-focused/gameTestServerLegacyClasspath.txt": {
+      "bytes": 12193,
+      "sha256": "e9fa2893c6e2b3de752a51c5b2ebff61b5abc46ad175020d1ba98df7bebd4633"
+    },
+    "native-focused/gameTestServerLog4j2.xml": {
+      "bytes": 5960,
+      "sha256": "c030dc5b9a8973363bc89d49ba493f5f48b770a21bfc67a53d6ec5c98a2bc1a6"
+    },
+    "native-focused/gameTestServerRunProgramArgs.txt": {
+      "bytes": 288,
+      "sha256": "3136b281bde3c971bf498b7a3df6b2a202875a799d428b5a82547b5a180dc985"
+    },
+    "native-focused/gameTestServerRunVmArgs.txt": {
+      "bytes": 2578,
+      "sha256": "0b89b89aa481aefd511e14a0622d2e09f36c514f451bf2cafc3c03664f6cc118"
+    },
+    "native-focused/gametest-results.xml": {
+      "bytes": 805,
+      "sha256": "0631312ab9e5a131607289579f6101b0ff449da55fee4427323c2738b93382c8"
+    },
+    "native-focused/heap.gradle": {
+      "bytes": 292,
+      "sha256": "69406f137789194aca24269bcf7e05f3cf3433afc9657724b5ead6b71bcbd1bc"
+    },
+    "native-focused/launch-capture.gradle": {
+      "bytes": 1435,
+      "sha256": "9a563e2eaf819572253bf83165e865194b4c5279d36535fbb97ead50c7a5a95b"
+    },
+    "native-focused/native-launch.json": {
+      "bytes": 21315,
+      "sha256": "b5f492145411ac66eaa873018c2e5e3bad85d91a99ffa2fe57b7ee9470290913"
+    },
+    "native-focused/native-preflight.json": {
+      "bytes": 371,
+      "sha256": "8f120df2ebd9ec7728ab788c02424861fc2595b3b1cacec0a4c98d4dc9943870"
+    },
+    "native-focused/native-process.json": {
+      "bytes": 69,
+      "sha256": "e861d5ee56eeeec362b3fef6c087852d617aac03ec85c254570949768c71d881"
+    },
+    "native-focused/native.log": {
+      "bytes": 83352,
+      "sha256": "ca3844a107ab5a156312f28d1f6ed0cbe3277a630e3d719558fc0633e11db8ae"
+    },
+    "native-focused/observed-native-proof.json": {
+      "bytes": 3732,
+      "sha256": "36e76043c372a2934bd3e996a3cfbec785277fdfdfea2cfafac0b3200add5a10"
+    },
+    "native-focused/observed-native-proof.txt": {
+      "bytes": 3169,
+      "sha256": "4956668c93c167552257f6ed5af5db76350c33d22429fad1b61452e638a7def2"
+    },
+    "native-focused/prepare-input.json": {
+      "bytes": 1963,
+      "sha256": "c4170f32af0c9e7980ad333756790b91a9e81acebae20beb575d34a0436e971f"
+    },
+    "native-focused/prepare-result.json": {
+      "bytes": 330,
+      "sha256": "f14e97e5fa71caa33f430765a47a61743650a5296db9ffd06da09a58e79c9bbb"
+    },
+    "native-focused/prepare.log": {
+      "bytes": 1549,
+      "sha256": "bfa7775817fc407fadd2fdd3629a31ce8c880905f948e1f50291e14f55273f43"
+    },
+    "native-focused/prepared-world-inputs.json": {
+      "bytes": 1482,
+      "sha256": "779a0d61c4ec84c236861afebb9228c1b97aec6df1303febb6a3f7c19af320c7"
+    },
+    "native-focused/receipt.json": {
+      "bytes": 7153,
+      "sha256": "f741f220c9a94980eb9192cf70b715aeafc2cd217174329efe8474909e97c703"
+    },
+    "native-focused/run-focused.py": {
+      "bytes": 13488,
+      "sha256": "4cfac50e8e649b9fa6cefa604633bea4ebe6d926fd76492197eba69f407652fd"
+    },
+    "native-focused/run-input.json": {
+      "bytes": 21381,
+      "sha256": "dcc1b7246433e8522944eb428899b617289ed3fdcc139e721c0dec84c7c93c8f"
+    },
+    "native-focused/run-result.json": {
+      "bytes": 1530,
+      "sha256": "243e9af00ec2310ed762ff00bbca16798b61abe714b29f0d95bc37cf3a135555"
+    },
+    "native-focused/runtime-inputs.json": {
+      "bytes": 957687,
+      "sha256": "598eedea850e101ddf0814c1aee810ead7da182af405c772aab0a9472a445c77"
+    },
+    "native-focused/selection.json": {
+      "bytes": 1528,
+      "sha256": "e2690e4960ee6df56c8057e3e0faeb8dd7808eeebd30a043e9d4172600d13df7"
+    },
+    "native-focused/source-inputs.json": {
+      "bytes": 4804,
+      "sha256": "6a3e3e802b02d060b95ba8f510c357a557d98fbae16c83d24e5cb94506b51eee"
+    },
+    "native-focused/unchanged-tests.json": {
+      "bytes": 1724,
+      "sha256": "429f58e8a6dc1365613d30b48d830f4475183b95c7fe39b320bc9fd8240f6fe1"
+    },
+    "packaged-assets.log": {
+      "bytes": 62,
+      "sha256": "b81a7655de7bce18e82963bc1cd6ccd9456039718d3dcc45a866f0151268e345"
+    },
+    "python-final.log": {
+      "bytes": 95253,
+      "sha256": "fe983909b75350536e9637efa0e624455232e941c955af158d6ca350dbd9a486"
+    },
+    "python-result.json": {
+      "bytes": 674,
+      "sha256": "dfc2bf710f355ceb140e90f98ac0918a34b00f4a77e8267a552c4e5873b20223"
+    },
+    "receipt.json": {
+      "bytes": 3437,
+      "sha256": "9f3e21e49e1a4f8f6b2f1dc91b30c0484f06289ab20b22c698584093fb0fbf87"
+    },
+    "remote-status-at-review.json": {
+      "bytes": 1247,
+      "sha256": "666bff2a61bd939e5895b7d2800d64bbe83ca86f9fcbf01bcd51aeaca709ca84"
+    },
+    "run_validation.py": {
+      "bytes": 1614,
+      "sha256": "e1fa56ba05f9bcc43668655ce335e975c29b8a7c33c26521d7a702f284f0255c"
+    },
+    "tracked-source-tree.txt": {
+      "bytes": 442840,
+      "sha256": "bada03811805c4139d824bf1c4e0be2d0c2e45f7d388a93e6889b3f60feb7c5d"
+    },
+    "unit-results-original.zip": {
+      "bytes": 95004,
+      "sha256": "643c4f825bf0985055ad4d4edad1c286492b792343323dd26f85fa5b2f2abd66"
+    }
+  }
+}

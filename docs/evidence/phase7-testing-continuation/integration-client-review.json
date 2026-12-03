@@ -1,0 +1,84 @@
+{
+  "root": "/tmp/phase7-isolated-integration-a74b51486894",
+  "scope": "Six resolved files: PhoneScreen, PhoneCivicLayout, its existing pure test, RenderedClientSmoke, Python client verifier and its tests. Shared index untouched. Root owns NativeSocietyServicesClientProbe and RenderedModernTransitJourneys.",
+  "original_phase7_phone_journey_unchanged_except_capture_prefix": true,
+  "phase7_phone_capture_count": 23,
+  "phase7_transaction_method_block_bytes_unchanged": 12452,
+  "unique_java_literal_assertions_and_diagnostics_from_both_parents_retained": true,
+  "phone_layout": "Default 8-app geometry preserved; 12 apps have 6 compact columns at frame width >=288 and 4 below, original compact native auto viewport still usable; desktop 12-row sidebar; paired native action controls remain separate.",
+  "pending": [
+    "Root integrated full compilation and Java unit/layout tests",
+    "Original native rendered interface/phone/forge/Curios suite and image review"
+  ],
+  "files": {
+    "addon/src/main/java/com/huntersandgates/client/PhoneScreen.java": {
+      "bytes": 41978,
+      "sha256": "c94719fabcc190f726e53a319ab78bf924a52042410bbbe0cfae7fc28430ce9e"
+    },
+    "addon/src/main/java/com/huntersandgates/client/PhoneCivicLayout.java": {
+      "bytes": 2744,
+      "sha256": "8343c1eb8e243882ecb8d4f00458c5abe9172b3c775f9cd7769c3a93358a232a"
+    },
+    "addon/src/test/java/com/huntersandgates/client/PhoneCivicLayoutTest.java": {
+      "bytes": 2644,
+      "sha256": "398176301157d5a06286d23e857e3e018b8f7c36d4367409a016493d8642daa0"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java": {
+      "bytes": 318196,
+      "sha256": "d1562641f22b0e46705bd7647b2f3e167ca9e8dabd2e233da3f379dc26f8b2a3"
+    },
+    "tools/verify_client_smoke.py": {
+      "bytes": 117461,
+      "sha256": "21b7bf3f7b1e9032a45539271c857fbee394dc120d7055e92956fe90586942b1"
+    },
+    "tests/test_client_evidence.py": {
+      "bytes": 123306,
+      "sha256": "d447603b9e52b2ceba5aabe783b9ce9b2a1dfbe3be119dc0f656d7504aeb86cb"
+    }
+  },
+  "independent_phone_capture_sets": {
+    "upstream": 11,
+    "phase7": 23,
+    "disjoint": true
+  },
+  "original_validator_AST_retained": [
+    "Phase7 Curios",
+    "Phase7 forge",
+    "Phase7 phone (namespace only)",
+    "upstream incident operations",
+    "upstream native combat interface"
+  ],
+  "validation": {
+    "full_profile_production_compile": "passed by root; JDK21, full/city/transport profile, 1m07s; no errors, 30 existing deprecation warnings",
+    "python_first_run": "72 original tests passed; added synthetic substitution test failed because unchanged strict filename gate rejected it before intended rarity check; only fixture filename corrected.",
+    "python_final_log": "/workspace/scratch/a74b51486894/integration-client-evidence-tests-final.log",
+    "python_final_result": "73 tests passed",
+    "python_final_log_sha256": "859b48839ab0dd036826eadf301e0c438019a6288eccceeafbe2923844251446"
+  },
+  "peer_reviews": {
+    "java": {
+      "reviewer": "road_tick_review",
+      "result": "No concrete merge defect",
+      "all_four_source_hashes_match": true,
+      "phase7_transaction_reply_lease_helpers_byte_identical": 21,
+      "all_parent_phone_methods_retained": true,
+      "all_parent_metadata_keys_retained": true,
+      "upstream_tournament_helpers_and_late_capture_recheck_unchanged": true
+    },
+    "python": {
+      "reviewer": "timber_failure_review",
+      "result": "No concrete losses",
+      "all_original_parent_test_functions_retained": true,
+      "all_required_check_sets_retained": true,
+      "original_phone_maps_exact_except_phase7_prefix": true,
+      "both_verifier_families_invoked": true
+    }
+  },
+  "scoped_diff_check": "passed",
+  "assigned_conflict_markers": "none",
+  "independent_reviews": {
+    "java": "road_tick_review: no missing methods or metadata; 21 transaction helpers and original phonePlan preserved; upstream tournament helpers unchanged",
+    "python": "timber_failure_review: no lost predicates, test methods or required checks; exact independent 11/23 phone maps",
+    "rendered_acceptance": false
+  }
+}

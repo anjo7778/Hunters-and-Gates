@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "review": "Phase 7 / current Phase 4 landmark hook consolidation",
+  "parents": {
+    "ours": "e1e336467d655f65703df278f6f431f8bf88e074",
+    "upstream": "101069c6897aff00c10f09414d36ace2cd2bc4b2"
+  },
+  "status": "Source correction and static review only; merged native application and gameplay checks remain pending.",
+  "finding": {
+    "scope": "The combined configs enabled two independent lifecycle owners on LandmarkHandler.raiseTick.",
+    "before": "Phase7 redirected the sole release and wrapped finish with unconditional finally-release; upstream wrapped the same release and finish and released in its modern-world finally. A combined modern finish therefore had duplicate release ownership.",
+    "inference_limit": "No merged native crash or harmful double-ticket removal was observed. This correction removes the concrete overlapping hooks without asserting a reproduced runtime failure.",
+    "pinned_jar": {
+      "filename": "slrdungeons-0.34.1-beta.jar",
+      "bytes": 89310737,
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    },
+    "pinned_class": {
+      "name": "fr.saruki.slrdungeons.content.LandmarkHandler",
+      "sha256": "40652a5bfaf810ea62636dbe5118f57048d6a7ac025ff3915a9067cf48e3b474",
+      "fresh_javap_c_p_l_sha256": "d713d99a72f82f51eb414e2f87787e4cb51806c79dccbf313b991b7560f09eef"
+    },
+    "bytecode": {
+      "raiseTick_unready_clock_read_offset": 106,
+      "raiseTick_native_patience_ticks": 600,
+      "raiseTick_release_offsets": [
+        168
+      ],
+      "raiseTick_finish_offsets": [
+        176
+      ],
+      "release": "Construct ChunkPos(base); invoke ServerChunkCache.removeRegionTicket(TICKET, chunkPos, 2, chunkPos) at offset19; return."
+    }
+  },
+  "correction": {
+    "edited_source": "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/NativeLandmarkChunkMixin.java",
+    "removed": [
+      "huntersgates$retainNativeTicket wrapper",
+      "huntersgates$finishWhileNativeTicketIsHeld wrapper",
+      "unused release shadow",
+      "unused Operation and WrapOperation imports"
+    ],
+    "preserved": [
+      "Both modern-world raiseTick HEAD and chunksReady HEAD readiness gates, including annotations, remain verbatim upstream.",
+      "NativeLandmarkChunks radius2 non-loading getChunkNow inspection remains byte-for-byte upstream.",
+      "NativeLandmarkReadinessMixin remains byte-for-byte ours: unready native timeout fallback is suppressed, the native pending claim/ticket persists, finish runs once and releases in finally.",
+      "Native reset/abort release call sites remain untouched.",
+      "No placement, saved-state migration, world-clock change, force-loading, synthetic builder or extra queue was added."
+    ],
+    "before_sha256": "ebae0dc471f4975e24b8aed1dc52ffe991fbc596cbf44e7741e908465453149d"
+  },
+  "unchanged_native_controls": [
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "entry": "landmarks() -> huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "parent": "upstream",
+      "covers": [
+        "Actual unloaded region and original native admission",
+        "Modern whole radius2 region FULL before one original Farwatch builder",
+        "Original native ticket held during builder and absent afterward",
+        "Settled original pending/saved state, actual geometry and native save codec"
+      ],
+      "limits": {
+        "timeout_ticks": 2400,
+        "sequence_observation_ticks": 2301,
+        "eventual_observation_ticks": 2300,
+        "wall_allowance_seconds": 100
+      },
+      "does_not_cover": [
+        "Native reset",
+        "Deliberate builder exception"
+      ]
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java",
+      "entry": "originalLandmarkWaitsBeyondPatienceBuildsOnceAndReleasesItsTicket",
+      "parent": "ours",
+      "covers": [
+        "Actual FEATURES/FULL future gate and same pending claim/ticket beyond650 native ticks",
+        "One original successful builder, actual geometry and ticket through builder",
+        "20 further actual ticks without rebuild or ticket retention",
+        "Original reset of a genuinely pending job, ticket removal and no late build",
+        "Deliberate native build-call failure propagates unchanged, releases ticket, leaves claim unraised"
+      ],
+      "limits": {
+        "timeout_ticks": 1000000,
+        "wall_bound_seconds": 90,
+        "pending_min_native_ticks": 650,
+        "settled_native_ticks": 20
+      }
+    }
+  ],
+  "static_checks": {
+    "readiness_gates_verbatim": true,
+    "lifecycle_owner_unchanged": true,
+    "modern_test_unchanged": true,
+    "lifecycle_test_unchanged": true,
+    "radius2_helper_unchanged": true,
+    "diff_check_passed": true
+  },
+  "sha256": {
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/NativeLandmarkChunkMixin.java": "9c13b233519961dfab670863f96ccf734e7c52a409ba2fe34033f0352bd90f31",
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLandmarkReadinessMixin.java": "950865159068de42f3ae0c33aacb8c10fb20d8b91ea1151c25d50fd826f98c0a",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeLandmarkChunks.java": "d20e569b82435e50d460695013501f5564f8bbc0f6b514c19da52160a0bc5825",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": "49b2a60b8b4af89908b5a1889db2e284518f52c713c08e2a3702bf6db3dc0a07",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java": "f441edfe5789ca19cf9fa615e376b67e0a05dcd15d6382aca85cbdf7f4c03071"
+  },
+  "execution": {
+    "builds_run_by_this_review": 0,
+    "native_runs_by_this_review": 0,
+    "staging_or_commits": false,
+    "new_tests_added": false,
+    "next_gate": "Root-owned compile and targeted native application/lifecycle checks after candidate freezes."
+  }
+}

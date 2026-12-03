@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "parents": [
+    "e1e336467d655f65703df278f6f431f8bf88e074",
+    "101069c6897aff00c10f09414d36ace2cd2bc4b2"
+  ],
+  "decisions": [
+    "Retain exact original Sharpness III fixture: existing Phase7 phone asserts minecraft:sharpness level3; upstream interface only requires visible nonempty enchantment metadata.",
+    "Retain finite read-only flight observer, history and motion/input/nearby-body diagnostics. Observer does not feed native waiting or movement.",
+    "Retain all upstream AIR approach fields, approved immutable native bounds, rider observations and native door-pad/approach checks.",
+    "When no native door is selected, use upstream ordinary AIR approach for AIR; keep original supported no-jump platform waiting input for rail/metro.",
+    "When native door is selected, preserve upstream AIR door-pad check and route through the equivalent existing walkToward(target,true) helper."
+  ],
+  "files": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "a8eee11575c8a4dccf4c4a680c1c30cad4d3cff3c36caadd2a4fba20732f39ca",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeSocietyServicesClientProbe.java": "9497343ae9a7000449d8a9b57a7c99bf90a8455ad099096d3e1565c30ac947d1"
+  },
+  "runtime_acceptance": false,
+  "independent_review": {
+    "reviewer": "road_tick_review",
+    "result": "No concrete issue",
+    "all_upstream_require_expressions_unchanged": true,
+    "upstream_existing_methods_missing": false,
+    "only_changed_existing_upstream_method": "walkIntoVehicle",
+    "upstream_wait_approach_continuity_rider_and_receipt_methods": "byte-identical",
+    "retained_original_flight_observer_snapshot_and_walking_methods": "byte-identical",
+    "lexical_delimiters_balanced": true,
+    "runtime_acceptance": false
+  }
+}

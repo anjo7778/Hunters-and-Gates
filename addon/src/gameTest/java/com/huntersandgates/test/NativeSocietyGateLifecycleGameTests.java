@@ -529,7 +529,15 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 && cleared.indexOf(gate.getStringUUID()) == cleared.lastIndexOf(gate.getStringUUID())
                                 && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
                                 && !GateEntryManager.isOccupied(gate),
-                        "The actual scoped native return restores the original world and clears the same native session once");
+                        "The actual scoped native return restores the original world and clears the same native session once; "
+                                + "dungeoning=" + hunter.state().dungeoning
+                                + ", instanceTag=" + hunter.player.getPersistentData().getString("slr_dungeon_instance")
+                                + ", participant=" + instance.participants().contains(hunter.player.getUUID())
+                                + ", distanceSquared=" + hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin))
+                                + ", clearOccurrences=" + (cleared.contains(gate.getStringUUID())
+                                        ? cleared.indexOf(gate.getStringUUID()) + "/" + cleared.lastIndexOf(gate.getStringUUID()) : "none")
+                                + ", instancePresent=" + DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isPresent()
+                                + ", occupied=" + GateEntryManager.isOccupied(gate));
                 } catch (GameTestAssertException originalFailure) {
                     try {
                         observeRedReturn("original-return-assertion-failed", instance, cleared);

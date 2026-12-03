@@ -65,6 +65,83 @@ def identities(value, context):
     return {key: digest(item, context + "." + key) for key, item in value.items()}
 
 
+def facility_readiness(capture, scan):
+    """Verify each frame's native readiness observation, not pixel visibility.
+
+    Four compiled section anchors do not prove the whole building is visible;
+    the retained original PNG still requires direct visual review.
+    """
+    observed = mapping(capture.get("facility_readiness"), "Facility capture readiness")
+    require(observed.get("policy") == "native_facility_capture_readiness_v1"
+            and observed.get("facility") == capture.get("facility")
+            and observed.get("dimension") == "minecraft:overworld"
+            and observed.get("ready") is True and observed.get("reason") == "ready",
+            "Facility frame lacks its exact ready native observation.")
+    camera = mapping(observed.get("camera"), "Facility camera")
+    require(camera.get("initialized") is True and camera.get("same_player") is True
+            and camera.get("detached") is False and camera.get("matches") is True
+            and observed.get("camera_type") == "FIRST_PERSON",
+            "Facility camera is not the original first-person observer.")
+    bounds, entrance = scan["bounds"], scan["entrance"]
+    feet = finite_vector(camera.get("requested_feet"), 3, "Requested facility viewpoint")
+    expected_feet = [(bounds[0] + bounds[3]) / 2,
+                     entrance[1] - 1 + max(24, BLUEPRINTS[scan["kind"]]["floors"] * 5 + 12),
+                     bounds[2] - 26]
+    require(feet == expected_feet, "Facility capture changed the original viewpoint.")
+    player = finite_vector(observed.get("player_position"), 3, "Actual facility observer")
+    require(sum((a - b) ** 2 for a, b in zip(feet, player)) < 4,
+            "Facility observer did not reach the original viewpoint.")
+    height = finite_vector([observed.get("player_eye_height")], 1, "Native observer eye height")[0]
+    require(0 < height <= 3, "Native observer eye height is invalid.")
+    eye = finite_vector(camera.get("requested_eye"), 3, "Requested facility eye")
+    actual_eye = finite_vector(camera.get("actual_eye"), 3, "Actual facility eye")
+    require(eye == [feet[0], feet[1] + height, feet[2]]
+            and sum((a - b) ** 2 for a, b in zip(eye, actual_eye)) < 4,
+            "Facility camera did not reach the original native viewpoint.")
+    yaw, pitch, roll = finite_vector([camera.get(key) for key in ("yaw", "pitch", "roll")], 3, "Facility camera angles")
+    require(abs((yaw + 180) % 360 - 180) <= 0.5 and abs(pitch - 28) <= 0.5
+            and abs((roll + 180) % 360 - 180) <= 0.5,
+            "Facility camera did not reach the original native orientation.")
+    terminal = list(entrance)
+    terminal[2 if entrance[0] in (bounds[0], bounds[3]) else 0] += 3
+    wanted = {"terminal": terminal, "entrance": entrance,
+              "headroom": [entrance[0], entrance[1] + 1, entrance[2]],
+              "foundation": [entrance[0], entrance[1] - 1, entrance[2]]}
+    samples = observed.get("samples")
+    require(type(samples) is list and len(samples) == 4, "Facility frame requires all four native scan samples.")
+    origins, roles = set(), set()
+    for sample in samples:
+        sample = mapping(sample, "Facility cached sample")
+        role = sample.get("role")
+        require(role in wanted and role not in roles and sample.get("position") == wanted[role]
+                and all(type(v) is int for v in sample["position"]), "Facility capture sample identity changed or repeated.")
+        roles.add(role)
+        require(sample.get("cached_full") is True and sample.get("matches") is True
+                and type(sample.get("expected")) is str and 0 < len(sample["expected"]) <= 1024
+                and sample.get("actual") == sample["expected"], "Facility sample lacks the matching cached native block.")
+        if role == "terminal":
+            require(sample["actual"].startswith("Block{minecraft:lectern}"), "Facility terminal sample is not the native lectern.")
+        origins.add(tuple(v // 16 * 16 for v in sample["position"]))
+    count = integer(observed.get("view_section_count"), 1, 4096, "Bounded native view sections")
+    integer(observed.get("visible_section_count"), 1, count, "Bounded native visible sections")
+    sections = observed.get("sections")
+    require(type(sections) is list and len(sections) == len(origins), "Facility frame lacks an exact sampled render section.")
+    seen = set()
+    for section in sections:
+        section = mapping(section, "Facility native render section")
+        origin = tuple(finite_vector(section.get("requested_origin"), 3, "Facility section origin"))
+        require(all(type(v) is int for v in origin) and origin in origins and origin not in seen
+                and section.get("actual_origin") == list(origin), "Facility render section was missing, reused or duplicated.")
+        seen.add(origin)
+        require(section.get("exact_origin") is True and section.get("nonempty_compiled") is True
+                and section.get("dirty") is False and section.get("visible") is True,
+                "Facility section has not reached native compiled visible readiness.")
+        require(section.get("original_completion_observed") is True and section.get("native_task_completed") is True
+                and section.get("native_task_result") == "SUCCESSFUL" and section.get("same_latest_task") is True
+                and section.get("same_compiled_mesh") is True,
+                "Facility section's latest native rebuild and uploads have not completed successfully.")
+
+
 def validate(result, expected_source, expected_seed, expected_country_size=1024):
     require(type(expected_source) is str and re.fullmatch(r"[0-9a-f]{40}", expected_source),
             "A full expected source commit is required.")
@@ -77,7 +154,16 @@ def validate(result, expected_source, expected_seed, expected_country_size=1024)
     recorded = datetime.fromisoformat(result.get("recorded_at", "").replace("Z", "+00:00"))
     require(recorded.tzinfo is not None, "The evidence timestamp must include its timezone.")
     checks = result.get("checks")
-    require(type(checks) is list and len(checks) <= 1000
+    # The complete paid/public/private/reopen fixture contains 1,376 finite
+    # action receipts. Keep a separate bounded envelope for that declared
+    # 75-minute fixture; ordinary metadata and coastal checks keep their limits.
+    complete = result.get("fixture") == "modern_complete"
+    if complete:
+        require(type(result.get("fixture_total_limit_millis")) is int
+                and result["fixture_total_limit_millis"] == 4_500_000,
+                "Complete modern evidence needs the approved 75-minute fixture budget.")
+    check_limit = 1536 if complete else 1000
+    require(type(checks) is list and len(checks) <= check_limit
             and all(type(check) is str and len(check) <= 256 for check in checks), "Completed checks must be bounded.")
     required = (*CHECKS, *("verify actual completed " + kind for kind in KINDS),
                 *(name + " screenshot captured" for name in IMAGES))
@@ -209,6 +295,7 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=24, expected_c
                     and capture.get("facility") in result["facilities"], "Facility image is not bound to its actual scan.")
             require(result["facilities"][capture["facility"]]["kind"] == name.upper(),
                     "Facility image label does not match its actual scanned kind.")
+            facility_readiness(capture, result["facilities"][capture["facility"]])
         elif name != "creation":
             require(capture.get("view") == "CityTerminalScreen", "Service capture does not show the real terminal UI.")
     facts["screenshots"] = len(screenshots)

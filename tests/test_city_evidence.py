@@ -339,7 +339,10 @@ class CityEvidenceTests(unittest.TestCase):
         self.assertEqual(city.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             city.verify(self.evidence, "different")
-        with patch.dict("os.environ", {"GITHUB_SHA": "different"}):
+        # Replace the consulted mapping rather than clearing/restoring the
+        # process environment. On Windows, restoring an empty Git config value
+        # through putenv deletes it and breaks unrelated later subprocesses.
+        with patch.object(city.os, "environ", {**city.os.environ, "GITHUB_SHA": "different"}):
             with self.assertRaisesRegex(ValueError, "current source"):
                 city.verify(self.evidence)
 
@@ -700,14 +703,21 @@ class CityEvidenceTests(unittest.TestCase):
         self.reject(lambda report: report["screenshots"]["capital_skyline"].__setitem__("observer_position", [True, 128, 0]), "finite")
         self.reject(lambda report: report["screenshots"]["capital_skyline"].__setitem__("observer_aim", [float("nan"), 0]), "Non-finite")
 
-    def test_missing_capture_unexpected_path_and_symlink_are_rejected(self):
+    def test_missing_capture_and_unexpected_path_are_rejected(self):
         self.reject(lambda report: report["screenshots"].pop("regional_skyline"), "screenshot")
         self.reject(lambda report: report["screenshots"]["capital_skyline"].__setitem__("filename", "../outside.png"), "path")
+
+    def test_symlink_capture_is_rejected(self):
         image = self.evidence / "capital_skyline.png"
         image.unlink()
         target = self.root / "outside.png"
         target.write_bytes(self.png)
-        image.symlink_to(target)
+        try:
+            image.symlink_to(target)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows does not grant this process symbolic-link creation privilege.")
+            raise
         with self.assertRaisesRegex(ValueError, "regular evidence"):
             city.verify(self.evidence, "abc123")
 

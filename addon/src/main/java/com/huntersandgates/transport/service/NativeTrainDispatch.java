@@ -5,16 +5,17 @@ import org.mtr.core.data.*;
 import org.mtr.core.simulation.Simulator;
 import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArraySet;
 
-/** Keeps automatic trains and ferries on the existing native timetable, with one active
- * vehicle per physically connected generated track component. No passing tracks
- * exist in this generation policy. Independent components run concurrently. */
+/** Uses the existing native departure owner for generated surface and air services.
+ * One active vehicle occupies a connected generated service without passing lanes.
+ * Native routes, timetable opportunities, vehicle capacities and physics remain owners. */
 final class NativeTrainDispatch {
     private record Snapshot(long nativeMillis,List<SingleTrackDispatch.Train> trains) {}
     private final SingleTrackDispatch dispatch;
     private final Map<String,Integer> sidings=new HashMap<>();
     private final Map<Integer,List<Long>> depots=new HashMap<>();
     private final Map<Integer,Snapshot> snapshots=new HashMap<>();
-    static boolean controlled(TransportMode mode){return mode==TransportMode.TRAIN||mode==TransportMode.BOAT;}
+    static boolean surface(TransportMode mode){return mode==TransportMode.TRAIN||mode==TransportMode.BOAT;}
+    static boolean controlled(TransportMode mode){return surface(mode)||mode==TransportMode.AIRPLANE;}
 
     NativeTrainDispatch(RailInfrastructurePlan plan){
         List<SingleTrackDispatch.Section> sections=new ArrayList<>();
@@ -23,6 +24,18 @@ final class NativeTrainDispatch {
             var ends=new ArrayList<>(positions);if(ends.size()!=2)throw new IllegalArgumentException("Native rail has no two endpoints");
             Position a=ends.get(0),b=ends.get(1);
             sections.add(new SingleTrackDispatch.Section(track.rail().getHexId(),new SingleTrackDispatch.Node(a.getX(),a.getY(),a.getZ()),
+                    new SingleTrackDispatch.Node(b.getX(),b.getY(),b.getZ())));
+        }
+        // MTR generates the original airborne curves between these airport
+        // platforms. Reserve their existing service connection through this same
+        // owner; these are topology edges, never new native rails or world paths.
+        for(var link:plan.links()){
+            var from=plan.stop(link.from()).orElseThrow();var to=plan.stop(link.to()).orElseThrow();
+            if(from.depot()||to.depot()||from.track().getTransportMode()!=TransportMode.AIRPLANE
+                    ||to.track().getTransportMode()!=TransportMode.AIRPLANE)continue;
+            var a=from.inside();var b=to.inside();
+            sections.add(new SingleTrackDispatch.Section("native_air_service/"+link.id(),
+                    new SingleTrackDispatch.Node(a.getX(),a.getY(),a.getZ()),
                     new SingleTrackDispatch.Node(b.getX(),b.getY(),b.getZ())));
         }
         dispatch=new SingleTrackDispatch(sections);

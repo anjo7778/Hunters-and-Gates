@@ -7,6 +7,7 @@ from uuid import UUID
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_modern_journeys as gate
+from test_air_timetable import wait_for_leg
 
 
 def identity(index):
@@ -25,7 +26,7 @@ def rail_wait(boarding=200, elapsed=1000, origin="11", destination="12"):
     offsets = [*range(0, elapsed, 120_000), elapsed]
     return {"schema": 1, "policy": "finite_native_train_rotation_v1", "native_transport_mode": "TRAIN",
         "quantum_millis": 50, "stop_grace_millis": 10_000, "stall_wall_limit_millis": 240_000,
-        "fixture_total_limit_millis": 2_700_000, "origin_platform": origin, "destination_platform": destination,
+        "fixture_total_limit_millis": 4_500_000, "origin_platform": origin, "destination_platform": destination,
         "native_route": "71", "entry_server_tick": entry_tick, "entry_native_millis": entry,
         "component_section_count": 32, "schedules": [schedule], "final_schedules": [final],
         "rotation_millis": 1_010_050, "residual_millis": 410_050, "budget_millis": 1_420_100,
@@ -100,6 +101,11 @@ def synthetic():
                 legs[-1].update(origin_platform=platforms[0], destination_platform=platforms[1], native_route="71",
                     native_wait=rail_wait(start, origin=platforms[0], destination=platforms[1]),
                     alighting={"native_vehicle": "123", "destination_platform": platforms[1]})
+            elif mode == "FLIGHT":
+                platforms=("12","11") if name=="private_charter" else ("11","12")
+                legs[-1].update(origin_platform=platforms[0],destination_platform=platforms[1],native_route="71",
+                    alighting={"native_vehicle":"123","destination_platform":platforms[1]})
+                legs[-1]["native_wait"]=wait_for_leg(legs[-1], 5000 if name == "private_charter" else 500)
         journeys[name + "_journey"] = {"ticket": ticket, "origin": origin, "destination": destination,
             "paid": 100, "gold_before": 800000, "gold_after": 799900, "start_tick": 100, "arrival_tick": 1000,
             "route_preload_requests": 0, "endpoint_chunk_requests": 10, "legs": legs,
@@ -143,10 +149,20 @@ def synthetic():
     journeys["reopened_private_aircraft_renderer"] = deepcopy(helicopter["renderer"])
     journeys["reopened_private_aircraft_storage"] = {k: helicopter[k] for k in ("registration", "native_entity", "owner_uuid", "native_data_sha256")}
     journeys["reopened_private_aircraft_storage"]["duplicate_body_count"] = 0
-    return {"journeys": journeys, "services": {"native_fleet_saved": ["123"]}}
+    return {"fixture_total_limit_millis": 4_500_000, "journeys": journeys, "services": {"native_fleet_saved": ["123"]}}
 
 
 class ModernJourneyGateTests(unittest.TestCase):
+    def test_public_flight_and_charter_require_their_actual_bound_air_wait(self):
+        changes=[lambda leg:leg.pop("native_wait"),lambda leg:leg["native_wait"].update(policy="finite_native_train_rotation_v1"),
+            lambda leg:leg["native_wait"].update(deadline_native_millis=9_999_999),lambda leg:leg.update(origin_platform="99"),
+            lambda leg:leg["native_wait"]["schedules"][0].update(max_vehicles=1)]
+        for name in ("passenger_flight","private_charter"):
+            for change in changes:
+                with self.subTest(journey=name,change=change):
+                    result=synthetic();change(result["journeys"][name+"_journey"]["legs"][0])
+                    with self.assertRaises(ValueError):gate.validate_journeys(result)
+
     def test_every_paid_rail_leg_requires_its_bound_train_wait(self):
         changes = [lambda leg: leg.pop("native_wait"),
             lambda leg: leg["native_wait"].pop("native_transport_mode"),
@@ -173,6 +189,24 @@ class ModernJourneyGateTests(unittest.TestCase):
         self.assertIn("metro_transfer_leg2_arrival", result["expected_images"])
         # Actual verify() additionally requires the full foundation report,
         # original source identity and decoded screenshot files.
+
+    def test_neutral_airspace_preserves_both_actual_endpoint_countries(self):
+        result = synthetic()
+        result["journeys"]["passenger_flight_journey"]["legs"][0]["countries"] = [0, -1, 1]
+        result["journeys"]["private_charter_journey"]["legs"][0]["countries"] = [1, -1, 0]
+        self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
+
+    def test_neutral_country_cannot_hide_invalid_or_missing_endpoint_observations(self):
+        invalid = ([0, -1, 2, 1], [0, -2, 1], [0, False, 1], [0, True, -1],
+                   [0, "-1", 1], [0, [-1], 1], [0, -1, -1, 1], [-1], [0, -1],
+                   [-1, 1], [], None, "0,-1,1")
+        for name in ("passenger_flight", "private_charter"):
+            for countries in invalid:
+                with self.subTest(journey=name, countries=countries):
+                    result = synthetic()
+                    result["journeys"][name + "_journey"]["legs"][0]["countries"] = countries
+                    with self.assertRaises(ValueError):
+                        gate.validate_journeys(result)
 
     def test_missing_cancelled_or_early_navigation_cannot_pass(self):
         changes = [lambda j: j.pop("road_navigation"),
@@ -305,7 +339,7 @@ class NativeTrainWaitContractTests(unittest.TestCase):
                 wait = rail_wait(); change(wait)
                 with self.assertRaises(ValueError): self.validate(wait)
 
-    def test_mode_identity_progress_and_original_total_bounds_are_required(self):
+    def test_mode_identity_progress_and_approved_total_bounds_are_required(self):
         changes = [lambda w: w.update(native_transport_mode="BOAT"),
             lambda w: w.update(policy="finite_native_ferry_rotation_v1"),
             lambda w: w.pop("native_transport_mode"),
@@ -313,7 +347,8 @@ class NativeTrainWaitContractTests(unittest.TestCase):
             lambda w: w.update(destination_platform="99"),
             lambda w: w.update(native_route="99"),
             lambda w: w.update(stall_wall_limit_millis=240_001),
-            lambda w: w.update(fixture_total_limit_millis=2_700_001),
+            lambda w: w.update(fixture_total_limit_millis=2_700_000),
+            lambda w: w.update(fixture_total_limit_millis=4_500_001),
             lambda w: w.update(schedule_revalidations=1),
             lambda w: w["progress"][-1].update(native_millis=999_950),
             lambda w: w["progress"][-1].update(native_millis=1_001_001),
@@ -328,4 +363,17 @@ class NativeTrainWaitContractTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.validate(rail_wait(), mode="FERRY")
 
 
-if __name__ == "__main__":unittest.main()
+
+
+class CompleteTravelBudgetTests(unittest.TestCase):
+    def test_full_budget_is_exact_and_cannot_borrow_ferry_or_unbounded_allowance(self):
+        gate.validate_journeys(synthetic())
+        for value in (None, True, 2_700_000, 4_500_001, 9_000_000):
+            with self.subTest(value=value):
+                result=synthetic()
+                result["fixture_total_limit_millis"]=value
+                with self.assertRaises(ValueError):
+                    gate.validate_journeys(result)
+
+if __name__ == "__main__":
+    unittest.main()

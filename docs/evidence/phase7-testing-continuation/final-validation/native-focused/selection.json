@@ -1,0 +1,33 @@
+{
+  "diagnostic_only": true,
+  "filter": "^(?:originalLandmarkWaitsBeyondPatienceBuildsOnceAndReleasesItsTicket|huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket|originalCollectorWalksChopsAndListsFiniteOriginalOak|postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls|actualSignalHeadsRespectFullBlockAndEntityTickingWithoutMovingTheClock)$",
+  "cases": [
+    {
+      "name": "originalLandmarkWaitsBeyondPatienceBuildsOnceAndReleasesItsTicket",
+      "batch": "huntersgates_native_landmark_readiness",
+      "timeout_ticks": 1000000
+    },
+    {
+      "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "batch": "native_landmark_ticket",
+      "timeout_ticks": 2400
+    },
+    {
+      "name": "originalCollectorWalksChopsAndListsFiniteOriginalOak",
+      "batch": "huntersgates_native_timber",
+      "timeout_ticks": 1000
+    },
+    {
+      "name": "postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls",
+      "batch": "huntersgates_native_timber_post_control_isolation",
+      "timeout_ticks": 1000
+    },
+    {
+      "name": "actualSignalHeadsRespectFullBlockAndEntityTickingWithoutMovingTheClock",
+      "batch": "huntersgates_signal_three_states",
+      "timeout_ticks": 6000
+    }
+  ],
+  "batch_policy": "Five unchanged distinct native batches; no specified execution order. Pinned runner completes the current batch before the next test body.",
+  "original_internal_wall_bounds_and_fixture_controls": "unchanged"
+}

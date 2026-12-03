@@ -1,3 +1,20 @@
+# Active local work: Phase 7 testing continuation
+
+Continue from [the 3 December testing record](docs/PHASE7_TESTING_CONTINUATION.md).
+The isolated branch `integration/phase7-phase4-current-20261203` reconciles
+Phase 7 corrections with reviewed Phase 4 source `101069c6897aff00c10f09414d36ace2cd2bc4b2`.
+Canonical Phase 7 acceptance remains open at 9/11 jobs. Preserve the original
+failed runs and use exact combined-source results for all remaining gates.
+Frozen local source `4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58` passed the
+full build, 715 JVM tests, 546 Python tests, 706 source/packaged asset checks,
+and 5/5 focused native cases selected from 771. The final retention commit changes
+only documentation/evidence. The full hosted matrix and rendered acceptance
+remain required. Do not stage the local `addon/build` or `.runtime-libs` symlinks.
+New branch publication is awaiting explicit authorization after automatic
+approval review rejected the earlier GitHub push. No release is activated.
+
+The previous integration handoffs below are retained as historical context.
+
 # Manhwa / Phase 2 / Phase 4 integration candidate — NOT RELEASED
 
 This frozen reconciliation combines stacked immersion a500e88ab65fdec504027bae947c993c68ef78f0 with main b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5. Preserve both acceptance histories. The retained 0.6.0-alpha.1 addon version is a development candidate only; no tag, publication, release or activation is authorized by this merge. See docs/MANHWA_CITY_INTEGRATION.md.
@@ -93,6 +110,21 @@ combat results have separate native evidence.
 ## Phase 4 continuation record from immersion parent
 
 # Phase 4 — finish acceptance, publication and activation
+
+## Current handoff to Codex — December 2, 2026
+
+The user asked Codex to handle the remaining work. Start with
+[PHASE4_CODEX_HANDOFF.md](docs/PHASE4_CODEX_HANDOFF.md) on
+`checkpoint/phase4-codex-handoff-20261202`; it supersedes the historical pending
+state below. Canonical candidate `e5c9575` passed nine of eleven source jobs.
+The full normal journey reached metro boarding and failed the unchanged
+45-minute whole-fixture limit. The optional-Society test-fixture failure has a
+locally validated correction included here, together with read-only rolling
+boarding diagnostics and original failed-run evidence. No production metro fix
+has been demonstrated. The focused local replay was stopped during client
+loading for the user's handoff; it is interrupted, neither passed nor failed.
+Main and the active alpha.5 pack remain unchanged. Complete actual acceptance,
+publication and separate activation before calling Phase 4 finished.
 
 The user explicitly requested complete Phase 4.1–4.18 delivery, most recently
 on 2026-12-02. Continue through publication and separate Test Studio activation.
@@ -313,6 +345,21 @@ published and verified. Update acceptance, roadmap, README and player guidance
 to the actual final results, including cold-generation latency, single-track
 capacity and benchmark limits. A published active pin does not establish that
 the user has synchronized a local installation.
+
+## Accepted main integration and current full-travel budget
+
+This candidate preserves main b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5,
+including the accepted Phase 2 combat, traversal, controls and appearance work.
+Its original [Phase 2 handoff](docs/PHASE2_NEXT_CHAT_HANDOFF.md) and
+[verification record](docs/PHASE2_COMBAT_MOVEMENT_APPEARANCE.md) remain intact.
+The combined source keeps the intended Phase 4 version 0.6.0-alpha.1.
+
+The user explicitly approved the [complete-travel test budget](docs/PHASE4_COMPLETE_TRAVEL_BUDGET.md):
+75 minutes for the full fixture, 78 for its process and 90 for that CI job.
+This supersedes older full-run limits in this historical handoff only.
+Other fixture budgets, native per-wait bounds and 240-second step/stall guards
+remain unchanged. Actual final combined acceptance, publication and activation
+are still pending; component proofs do not grant completion.
 
 ## Prior Phase 5 — release handoff and delivery guide
 

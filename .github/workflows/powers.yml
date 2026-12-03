@@ -30,6 +30,8 @@ on:
       - '.github/workflows/powers.yml'
       - '.github/workflows/client.yml'
       - 'tools/verify_client_smoke.py'
+      - 'tools/verify_interface_journeys.py'
+      - 'tools/verify_tournament_enrollment.py'
       - 'tools/verify_asset_library.py'
       - 'tools/convert_spirit_mesh.py'
       - 'asset-library/**'

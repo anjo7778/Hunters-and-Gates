@@ -1,0 +1,148 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :createMinecraftArtifacts
+Loaded 131 artifacts from /tmp/phase7-isolated-integration-a74b51486894/addon/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+ ✓ Completed downloadJson in 0.03s
+*** Started working on downloadClient
+*** Started working on downloadClientMappings
+*** Started working on downloadServer
+ ✓ Completed downloadClientMappings in 0.03s
+ ✓ Completed downloadServer in 0.03s
+ ✓ Completed downloadClient in 0.03s
+*** Started working on stripClient
+ ♻ Used cache of stripClient in 0.00s
+*** Started working on mergeMappings
+ ♻ Used cache of mergeMappings in 0.00s
+*** Started working on extractServer
+ ♻ Used cache of extractServer in 0.00s
+*** Started working on stripServer
+ ♻ Used cache of stripServer in 0.00s
+*** Started working on merge
+ ♻ Used cache of merge in 0.00s
+*** Started working on rename
+ ♻ Used cache of rename in 0.00s
+*** Started working on decompile
+ ♻ Used cache of decompile in 0.00s
+*** Started working on inject
+ ♻ Used cache of inject in 0.00s
+*** Started working on patch
+ ♻ Used cache of patch in 0.00s
+*** Started working on applyNeoforgePatches
+ ♻ Used cache of applyNeoforgePatches in 0.00s
+*** Started working on transformSources
+ ♻ Used cache of transformSources in 0.00s
+*** Started working on recompile
+ ♻ Used cache of recompile in 0.00s
+*** Started working on sourcesWithNeoForge
+ ♻ Used cache of sourcesWithNeoForge in 0.00s
+*** Started working on compiledWithNeoForge
+ ♻ Used cache of compiledWithNeoForge in 0.00s
+*** Started working on sourcesAndCompiledWithNeoForge
+ ♻ Used cache of sourcesAndCompiledWithNeoForge in 0.00s
+Total runtime: 1.90s
+
+
+> Task :verifyPinnedDependencies
+
+> Task :compileJava
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java:16: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                          ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java:16: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                                                ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                                  ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/service/TransportNativeClockNetwork.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                          ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/service/TransportNativeClockNetwork.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                                                ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/service/TransportEngineSetup.java:10: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                          ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/service/TransportEngineSetup.java:10: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                                                ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/monster/MonsterEntities.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/monster/MonsterEntities.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/immersion/OptionalTaczImmunity.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/immersion/OptionalTaczImmunity.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/immersion/ImmersionItems.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/immersion/ImmersionItems.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/settings/CityTerminalClient.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/settings/CityTerminalClient.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                                  ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceControls.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                      ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceControls.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                              ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/RangedWeaponModels.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/RangedWeaponModels.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/ProfessionWardrobeLayer.java:37: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/ProfessionWardrobeLayer.java:37: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/PowerClient.java:10: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                             ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/PowerClient.java:10: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                     ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/MonsterGuardRenderer.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/MonsterGuardRenderer.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/ArtifactClientKeys.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/client/ArtifactClientKeys.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+30 warnings
+
+[Incubating] Problems report is available at: file:///tmp/phase7-isolated-integration-a74b51486894/addon/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 7s
+3 actionable tasks: 3 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

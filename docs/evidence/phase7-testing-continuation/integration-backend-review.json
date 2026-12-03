@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T15:15:29.377538+00:00",
+  "reviewer": "timber_failure_review",
+  "checkout": "/tmp/phase7-isolated-integration-a74b51486894",
+  "branch": "integration/phase7-phase4-current-20261203",
+  "parents": {
+    "ours": "e1e336467d655f65703df278f6f431f8bf88e074",
+    "upstream_phase4": "101069c6897aff00c10f09414d36ace2cd2bc4b2"
+  },
+  "scope": "Resolve only the seven assigned backend/GameTest files; write this authorized receipt. No staging, commit, build, runtime execution, remote mutation or saved-data reset.",
+  "files": {
+    "addon/src/main/java/com/huntersandgates/HuntersGates.java": {
+      "bytes": 5586,
+      "sha256": "771b14b302ab2b421664a37a5c30011c77f35476aa021fd37ca05c40fe0cada8"
+    },
+    "addon/src/main/java/com/huntersandgates/monster/NativeMonsterGateBridge.java": {
+      "bytes": 31853,
+      "sha256": "bae72a483a8686dc7117f8b987fc2e5034e556f3c34d265dede6ab55e2b3d843"
+    },
+    "addon/src/main/java/com/huntersandgates/society/SocietyPortal.java": {
+      "bytes": 79540,
+      "sha256": "687d9caa1ebfb3f38c6553c15726110545f40d2760690c677da64c7d471f6a9e"
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": {
+      "bytes": 182676,
+      "sha256": "f0d25b5b568735c981bc69d3af386fe423ea3030d00c29a1881ad3a49bcf17cf"
+    },
+    "addon/src/main/java/com/huntersandgates/society/mixin/MonsterGateBreakMixin.java": {
+      "bytes": 9138,
+      "sha256": "67af7b89a48956cdf4f0af2fa20958c68dcfb713ab52f0c288423c12c8d7b0cd"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": {
+      "bytes": 51454,
+      "sha256": "b63319c439b817cef1dcbbae56b4f6ba3de5a5c94a77492b2278e292b2052c8b"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadDiagnosticsGameTests.java": {
+      "bytes": 4314,
+      "sha256": "3c0153e1f86f31d731e738baf2b79a4994dc804b59528a3598e82b00307e220a"
+    }
+  },
+  "decisions": {
+    "addon/src/main/java/com/huntersandgates/HuntersGates.java": [
+      "Keep all Phase6 equipment, bestiary, immersion and phone registrations. Register the phone exactly once at the newer upstream position after infrastructure attachments."
+    ],
+    "addon/src/main/java/com/huntersandgates/monster/NativeMonsterGateBridge.java": [
+      "Union server-stop cleanup: remove upstream DISPATCHES and retain Phase6 HunterRescueRequests.stopped.",
+      "Retain upstream emergency dispatch/withdrawal additions alongside existing rescue response observation and preferred-origin logic."
+    ],
+    "addon/src/main/java/com/huntersandgates/society/SocietyPortal.java": [
+      "Adopt upstream typed SocietyDirectory.Selection/Projection and sections, paginated card projection, and first-page pinned service quotes.",
+      "For structured MARKET queries, first select the requested section without plain-text query, then apply the existing MarketListingDetails matcher. That matcher retains payable/claimable records and real accept_offer quotes. Scope projection still follows upstream order.",
+      "Retain all fixed-price action cases and upstream player-academy cases.",
+      "Keep guild crest description, license-card action, public Gate surveys, Hunter Spotlight printing and Press commission rows. Assign guild offices to OFFICES, license to LICENSE, crises to EMERGENCIES, surveys/spotlights to REPORTS, standings to RANKINGS, and public fixed-price/press/auction rows to the existing AUCTIONS section.",
+      "All action verbs from both parents remain. Native refining recipe support and Phase6 settings/medical-owner controls remain."
+    ],
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": [
+      "Keep Phase6 listingStack/listingDetails helpers used by auction and fixed-price snapshots. Add both upstream bounded previewItem overloads and previewLot.",
+      "Extend previewLot visibility to the already-public FIXED_PRICE state as well as public AUCTION and the viewer-owned STORED state. Other owners private stored lots and other nonpublic states remain excluded; only bounded ItemPreview/ItemMetadata is projected."
+    ],
+    "addon/src/main/java/com/huntersandgates/society/mixin/MonsterGateBreakMixin.java": [
+      "Call native driveCombat exactly once with Phase6 HunterRescueRequests.prioritizeCombat output, then run upstream observeDispatch before closing the response context.",
+      "Retain upstream withdrawal reconciliation, settlement wrappers and health/release observers."
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": [
+      "Keep the full original native-return predicate and Phase7 failure-only observer/rethrow with suppressed observation failures. Add upstream descriptive return-state fields to the assertion message.",
+      "All45 ours assertTrue/False predicates remain exactly; all44 upstream predicates remain in order. The additional ours predicate verifies a player instance is not silently credited to a guild. No timeout or scenario change."
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadDiagnosticsGameTests.java": [
+      "Retain ours direct call to the merged public RoadTrafficServer.blockDiagnostics accessor. Both parent fixes avoid enumerating unrelated optional-Society method signatures; MethodHandles are unnecessary once the accessor is public.",
+      "Keep upstream throws Throwable declaration. All seven predicates and original200-tick bound remain."
+    ]
+  },
+  "verification": {
+    "conflict_markers_remaining_in_seven_files": 0,
+    "git_diff_check": "passed",
+    "lexical_delimiters_balanced_in_all_seven": true,
+    "phone_registration_hooks_exactly_once": true,
+    "gametest_assertion_checks": {
+      "NativeSocietyGateLifecycleGameTests": {
+        "merged": 45,
+        "ours_exact": true,
+        "upstream_44_preserved_in_order": true
+      },
+      "NativeTransportRoadDiagnosticsGameTests": {
+        "merged": 7,
+        "ours_exact": true,
+        "upstream_exact": true
+      }
+    },
+    "gametest_annotations": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": {
+        "count": 3,
+        "identical_to_ours": true,
+        "annotations": [
+          "@GameTest(template = \"empty\", batch = DEADLINE, timeoutTicks = 12_000)",
+          "@GameTest(template = \"empty\", batch = NEIGHBORS, timeoutTicks = 12_000)",
+          "@GameTest(template = \"empty\", batch = RED, timeoutTicks = 30_000)"
+        ]
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadDiagnosticsGameTests.java": {
+        "count": 1,
+        "identical_to_ours": true,
+        "annotations": [
+          "@GameTest(template=\"empty\",timeoutTicks=200,batch=\"huntersgates_native_road_diagnostics\")"
+        ]
+      }
+    },
+    "society_action_verb_counts": {
+      "ours": 60,
+      "upstream": 48,
+      "merged": 63
+    },
+    "society_missing_parent_action_verbs": [],
+    "compile_api_source_review": [
+      "SocietyDirectory Selection/Projection APIs and page ownership match merged call sites.",
+      "SocietyView ItemPreview has both4/5-argument constructors, implements Card, and Row.withCard accepts it.",
+      "PublicItemMetadata.from accepts HolderLookup.Provider in the same commerce package.",
+      "Merged LotStatus includes FIXED_PRICE.",
+      "Merged RoadTrafficServer.blockDiagnostics is public with ServerLevel/AABB arguments and Map<String,String> return.",
+      "HunterRescueRequests.prioritizeCombat returns List<Mob>; same-package stopped/nativeObserved calls remain accessible; observeDispatch is public.",
+      "Offer record and its constructor call both include QuotePreview."
+    ],
+    "compiled": false,
+    "runtime_tested": false
+  },
+  "saved_world_air_compatibility": {
+    "review_only": true,
+    "dispatch_policy": "native_single_track_train_ferry_departure_v1",
+    "policy_changed_for_air_topology": false,
+    "fingerprint_basis": "RailInfrastructurePlan canonical string includes unchanged SingleTrackDispatch.POLICY; added AIR service topology edges are created in NativeTrainDispatch and are not added to canonical plan tracks/links/airspace fields.",
+    "operational_checkpoints_skip_configuration": true,
+    "already_on_route_vehicles_bypass_departure_admission": true,
+    "limitation": "The upstream AIR fix prevents new opposing departures but does not itself invalidate or recover an otherwise compatible operational save with already-deadlocked airborne vehicles. Other unrelated fingerprint changes may reject a particular old save, but no AIR-specific recovery or migration is established.",
+    "reset_migration_or_policy_change_applied": false
+  },
+  "remaining_risks": [
+    "A complete Java compile and native mixin/runtime validation remain pending until the coordinator permits builds.",
+    "Combined Phase6 rescue prioritization with upstream emergency withdrawal/dispatch needs the merged native incident tests.",
+    "Fixed-price/public item previews and structured filters need merged market/UI tests; projection sections use the existing AUCTIONS category for public fixed-price and Press listings.",
+    "No saved AIR deadlock recovery is claimed or introduced."
+  ]
+}

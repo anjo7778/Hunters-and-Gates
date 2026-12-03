@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-12-03T14:59:59.100572+00:00",
+  "head": "3bce3b04d00cbc215e95c5954a01936b86ff5cdd",
+  "status": "",
+  "files": {
+    "addon/src/main/java/com/huntersandgates/transport/roads/RoadFurnitureServer.java": "e4a5d11522d9fb856115641f33590770bd3084150791f9d988f7b485910a882a",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSignalBlockTickingGameTests.java": "97f08f6782c5eb98f0c067913e759a582023ce217949977a175492ea391cdfa5"
+  },
+  "source_note": "Additive regression only; production predicate remains canonical c06c bytes.",
+  "runtime": "fullPackRuntime=true, cityRuntime=true, transportRuntime=true",
+  "filter": "actualSignalHeadsRespectFullBlockAndEntityTickingWithoutMovingTheClock",
+  "gradle_heap_mib": 512,
+  "native_heap_mib": 1536,
+  "active_processor_count": 2,
+  "workers": 1,
+  "fresh_disposable_world": true
+}

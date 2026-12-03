@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import http.client
+import ssl
+import time
+from urllib.error import URLError
 from pathlib import Path
 
 import packlib
@@ -38,6 +42,40 @@ def dependencies(root: Path, lock: dict) -> list[dict]:
     return result
 
 
+def _interrupted_transfer(error: BaseException) -> bool:
+    # packlib wraps transport failures; inspect typed causes, never error text.
+    # Certificate, HTTP, redirect-policy and integrity failures are not retried.
+    seen = set()
+    for _ in range(8):
+        if id(error) in seen:
+            return False
+        seen.add(id(error))
+        if isinstance(error, ssl.SSLCertVerificationError):
+            return False
+        if isinstance(error, (ConnectionResetError, ConnectionAbortedError, TimeoutError,
+                              ssl.SSLEOFError, http.client.RemoteDisconnected, http.client.IncompleteRead)):
+            return True
+        following = error.reason if isinstance(error, URLError) else error.__cause__
+        if not isinstance(following, BaseException):
+            return False
+        error = following
+    return False
+
+
+def fetch_with_retries(url: str) -> bytes:
+    """At most three identical, policy-checked transfers for a connection interruption."""
+    for attempt in range(3):
+        try:
+            return packlib.download(url)
+        except packlib.PackError as error:
+            if attempt == 2 or not _interrupted_transfer(error):
+                raise
+            print(f"Native dependency transfer interrupted; retry {attempt + 2}/3.")
+            time.sleep(attempt + 1)
+    raise AssertionError("Unreachable bounded dependency retry")
+
+
+
 def prepare(root: Path, full_pack: bool = False) -> list[Path]:
     root = Path(root).resolve()
     _, lock = packlib.validate(root)
@@ -53,7 +91,7 @@ def prepare(root: Path, full_pack: bool = False) -> list[Path]:
         path = packlib.inside(root, destination / mod["filename"])
         if (not path.is_file() or path.stat().st_size != mod["size"]
                 or packlib.file_hash(path) != mod["sha256"]):
-            packlib.atomic(path, packlib.mod_bytes(mod, cache))
+            packlib.atomic(path, packlib.mod_bytes(mod, cache, fetch=fetch_with_retries))
         prepared.append(path)
         print(f"Verified {mod['filename']} ({mod['sha256']})")
     return prepared

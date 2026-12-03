@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T15:35:45.371750+00:00",
+  "source_commit": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+  "source_tree": "6389cff839cb30979eb8087c48941223183ee7fc",
+  "tracked_source_clean": true,
+  "profiles": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "withoutSociety": false
+  },
+  "tasks": [
+    "build",
+    "compileClientTestJava"
+  ],
+  "offline": true,
+  "jdk": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2",
+  "gradle_heap_mib": 512,
+  "java_exec_heap_mib": 1536,
+  "test_heap_mib": 512,
+  "max_workers": 1,
+  "active_processors": 2,
+  "test_parallel_forks": 1,
+  "build_exit_code": 0,
+  "unit_xml_files": 149,
+  "unit_totals": {
+    "tests": 715,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "compiled": [
+    "main",
+    "clientTest",
+    "gameTest",
+    "test"
+  ],
+  "runtime_holders_linked": 140,
+  "separate_jvm_watchdog_checks": 5,
+  "support_controls": "valid cellar plus six corrupt/bounds controls",
+  "asset_records_source_and_packaged": 706,
+  "jar": {
+    "path": "/tmp/phase7-combined-validation-build-a74b51486894/libs/huntersgates-0.6.0-alpha.1.jar",
+    "bytes": 7160521,
+    "sha256": "ccbdc95df3c9a82a5b7ee8b2f57469d87d70b404d86ba6091e3c7aa91e98b3c0",
+    "published": false
+  },
+  "runtime_acceptance": "No full native or rendered journey acceptance claimed by this build receipt",
+  "artifacts": {
+    "unit-results-original.zip": {
+      "bytes": 95004,
+      "sha256": "643c4f825bf0985055ad4d4edad1c286492b792343323dd26f85fa5b2f2abd66"
+    },
+    "gradle-build.log": {
+      "bytes": 2416,
+      "sha256": "0b7c4a45f19f8aa5ddadc75ff1f67da32bb0918d2d9532ab60030fbd7fdc497d"
+    },
+    "packaged-assets.log": {
+      "bytes": 62,
+      "sha256": "b81a7655de7bce18e82963bc1cd6ccd9456039718d3dcc45a866f0151268e345"
+    },
+    "local-validation-heap.gradle": {
+      "bytes": 292,
+      "sha256": "69406f137789194aca24269bcf7e05f3cf3433afc9657724b5ead6b71bcbd1bc"
+    }
+  }
+}

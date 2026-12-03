@@ -1,0 +1,27 @@
+import groovy.json.JsonOutput
+
+allprojects {
+    afterEvaluate {
+        tasks.register('captureNativeSignalLaunch') {
+            doLast {
+                def nativeRun = tasks.named('runGameTestServer').get()
+                // RunGameTask.exec adds precisely these configured inputs to JavaExec
+                // before delegating. Read them here without invoking that task.
+                def selectedEnvironment = nativeRun.environmentProperty.get()
+                def record = [
+                    executable: nativeRun.javaLauncher.get().executablePath.asFile.toString(),
+                    workingDirectory: nativeRun.gameDirectory.get().asFile.toString(),
+                    allJvmArgs: nativeRun.allJvmArgs,
+                    mainClass: nativeRun.mainClass.orNull,
+                    mainModule: nativeRun.mainModule.orNull,
+                    classpath: (nativeRun.classpath.files + nativeRun.classpathProvider.files).collect { it.toString() },
+                    args: nativeRun.args,
+                    argumentProviders: nativeRun.argumentProviders.collect { it.asArguments().toList() },
+                    selectedEnvironment: selectedEnvironment
+                ]
+                new File('/tmp/phase7-native-block-signals-evidence/native-launch.json').text = JsonOutput.prettyPrint(JsonOutput.toJson(record)) + '\n'
+                logger.lifecycle('Recorded native launch inputs without running the native Java process.')
+            }
+        }
+    }
+}

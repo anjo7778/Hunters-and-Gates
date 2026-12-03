@@ -11,6 +11,8 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
+from interface_journey_fixtures import add_interface_journeys
+from tournament_enrollment_fixtures import add_tournament_enrollment
 
 
 def png_fixture(seed=0):
@@ -30,7 +32,16 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "catalog_sha256":client.CATALOG_SHA,
-            "monster_response": {"native_escape_observed": True, "public_association_card_rendered": True},
+            "monster_response": {"native_escape_observed": True, "public_association_card_rendered": True,
+                "dispatch_review_dismissed": True, "owner_dispatch_packet": True, "native_request_consumed": True,
+                "dispatch_outcome": "DISPATCHED", "additional_hunters": 2, "physical_responders": 2,
+                "response_scene_isolated": True, "owner_recall_packet": True,
+                "withdrawal_held_for_debrief": True, "withdrawn_hunters": 2,
+                "picker_positive_native_projection": True, "picker_review_dismissed": True,
+                "scheduler_owned_incident": True, "native_debrief_released": True,
+                "picker_controlled_primary": True, "picker_background_restored": True,
+                "picker_initial_roster": 5, "picker_initial_power": 400, "picker_required_power": 5000,
+                "picker_native_candidate_count": 2},
             "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
                 "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
                 "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
@@ -149,11 +160,20 @@ class ClientEvidenceTests(unittest.TestCase):
                 "hidden_state_not_published": True, "native_tablet_authorized": True, "native_roster_payload_received": True,
                 "national_rankings_observed": True, "save_rejoin_verified": True, "restored_public_projection_verified": True,
                 "native_roster_tab": "hunters", "country_id": 4, "national_registered_ranks": ["SS", "SSS", "EX", "X"]}}
+        # Synthetic identity metadata for verifier rejection tests, never a native portrait capture.
+        presentation = self.result["native_presentation"]
+        presentation.update({"dossier_native_portrait": True,
+            "dossier_profile_uuid": presentation["profile_ids"][-1],
+            "dossier_entity_uuid": presentation["entity_ids"][-1],
+            "dossier_skin_key": "synthetic/native/skin"})
         self.result["society_services"] = {"registration_packet": True, "auction_packet": True, "quote_before_payment": True,
             "service_packet": True, "owner_packet": True, "stale_rejected": True, "save_rejoin_verified": True,
             "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
             "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
-            "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222"}
+            "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222",
+            "comparison_auction_uuid": "33333333-3333-4333-8333-333333333333", "comparison_escrow_verified": True,
+            "comparison_read_only": True, "comparison_returned_count": 1,
+            "contract_read_only": True, "contract_ends": 12, "contract_retainer": 0}
         self.result["tournaments"] = {"arena_packet": True, "create_packet": True, "enter_packet": True,
             "withdraw_packet": True, "wallet_before": 10000, "wallet_after": 10000,
             "license_country": 5, "venue_country": 5, "entry_preflight": True, "physical_venue_ready": True,
@@ -327,6 +347,18 @@ class ClientEvidenceTests(unittest.TestCase):
             "show restored gate status through real command", "connected client receives restored gate status",
             "gate_access_status screenshot saved", "clean gate command fixture without changing native ownership"]
         self.result["checks"] = [name for name in self.result["checks"] if name not in lifecycle] + lifecycle
+        self.result["checks"] += sorted(client.OPERATIONS_CHECKS)
+        self.result["checks"] += ["auction comparison item through real client packet", "two exact items remain in native escrow",
+            "both authorized comparison previews received", "verify comparison mode", "resize exact comparison to desktop scale",
+            "market comparison preserves both exact lots and native wallet",
+            "comparison item returns once without disturbing original escrow"]
+        self.result["checks"] += ["open actual native quote detail record", "verify service quote actions remain local",
+            "native quote reader does not charge wallet", "open actual purchased native contract details",
+            "verify actual contract offers cancellation", "review contract cancellation without submission",
+            "native contract detail and dismissed review conserve wallet and terms"]
+        self.result["phone"] = {key: True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
+            "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored")}
+        self.result["phone"].update({"native_wallet": 10000, "map_sites": 7})
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -335,6 +367,60 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
+        for name, comparing in client.MARKET_INSPECTION_FRAMES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_market_inspection", "construct_kind": -2,
+                "comparison": comparing, "comparison_count": 1, "selected_lot": self.result["society_services"]["auction_uuid"],
+                "comparison_lot": self.result["society_services"]["comparison_auction_uuid"],
+                "item_type": "minecraft:diamond_sword", "comparison_type": "minecraft:diamond_sword",
+                "damage": 87, "comparison_damage": 31, "reserve": 1_000_000_000, "comparison_reserve": 999_999_999,
+                "side_by_side": comparing, "gui_width": 960 if name.endswith("_wide") else 480,
+                "gui_height": 540 if name.endswith("_wide") else 270})
+        self.result["checks"] += ["open actual personal academy qualification", "verify no unearned certificates",
+            "personal course reader leaves enrollment and certificates unchanged"]
+        for name, certificates in client.PLAYER_ACADEMY_FRAMES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_player_academy", "construct_kind": -2,
+                "ready": True, "certificates": certificates, "certificate_count": 0, "enrolled": False,
+                "progress": 0, "required": 1, "can_exam": False, "snapshot_day": 5})
+        for name, (kind, actions) in client.SERVICE_RECORD_FRAMES.items():
+            quote = kind == "QUOTE"
+            self.result["screenshots"][name].update({"screen": "huntersgates_service_record", "construct_kind": -2,
+                "record_id": "quote-fixture" if quote else self.result["society_services"]["contract_uuid"],
+                "record_kind": kind, "snapshot_day": 5, "actions": actions, "ready": True,
+                "offered_actions": 2 if quote else 1, "quote_gold": 350 if quote else -1, "quote_days": 7 if quote else -1,
+                "contract_status": "" if quote else "ACTIVE", "contract_ends": -1 if quote else 12,
+                "contract_retainer": -1 if quote else 0})
+        for name, page in client.PHONE_PAGES.items():
+            wide = name == "phone_market_wide"
+            self.result["screenshots"][name].update({"screen": "huntersgates_phone", "page": page,
+                "construct_kind": -2, "non_pausing": True, "gui_width": 960 if wide else 320,
+                "gui_height": 540 if wide else 240, "civic_ready": True, "civic_font_loaded": True,
+                "selected_tab_highlight": True, "desktop_phone": wide, "visible_line_capacity": 15 if wide else 3,
+                "gui_scale": 0 if name == "phone_map_auto" else 1 if wide else 2})
+        self.result["screenshots"]["phone_regional_map"].update({"screen": "huntersgates_phone_regional_map",
+            "construct_kind": -2, "non_pausing": True, "civic_ready": True, "civic_font_loaded": True,
+            "gui_scale": 2, "gui_width": 480, "gui_height": 270, "site_count": 7, "selected_site": 0})
+        # Synthetic verifier inputs only, never actual Minecraft evidence.
+        for index, (name, (details, confirming)) in enumerate(client.OPERATIONS_PAGES.items()):
+            settled = name in {"society_command_dispatch_receipt", "society_command_live_details", "society_command_recall_review"}
+            withdrawn = name == "society_command_recall_receipt"
+            picker = name in {"society_command_hunter_picker", "society_command_hunter_picker_review"}
+            self.result["screenshots"][name].update({"screen": "huntersgates_incident_live_operations",
+                "construct_kind": -2, "details": details, "confirming_dispatch": confirming,
+                "confirming_recall": name == "society_command_recall_review",
+                "hunter_picker": picker,
+                "command_feedback": "NONE" if picker or name in {"society_command_live_terrain",
+                    "society_command_dispatch_review"} else "ACCEPTED",
+                "picker_candidates": 2 if picker else 0,
+                "picker_visible_rows": 2 if picker else 0,
+                "picker_first_index": 0,
+                "picker_selected_index": 1 if picker else -1,
+                "picker_page": 0,
+                "picker_pages": 1 if picker else 0,
+                "picker_selected": picker,
+                "picker_request_available": picker,
+                "terrain_samples": 50, "physical_responders": 2 if settled else 0, "on_map_responders": 2 if settled else 0,
+                "sampled_tick": 100 + index, "dispatch_status": "WITHDRAWN" if withdrawn else "DISPATCHED" if settled else "READY",
+                "assigned_hunters": 2 if settled else 0, "withdrawn_hunters": 2 if withdrawn else 0})
         self.result["screenshots"]["gate_access_status"].update({"actor": "native_gate_command_status", "construct_kind": -1,
             "gate_uuid": gate_id, "status_feedback_received": True, "client_gate_synced": True})
         for key in client.BEAMS:
@@ -344,13 +430,29 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"]["firing_"+key].update({"source_ability":key,
                 "construct_kind":2 if sans else 4,"construct_age":step.get("charge_ticks",16),
                 "beam_length":step.get("range",24),"render_component":"legacy_construct_2" if sans else "beam_firing"})
+        self.result["checks"] += ["native modern vitals and first skill page actually render",
+            "native modern vitals and second skill page actually render",
+            "actual native equipped abilities menu and scoped font", "switch actual native equipped menu to second page",
+            "native equipped menu retains second page and font",
+            "opening native skill pages preserves actual equipment and combat mode",
+            "restore original native custom HUD preference", "restore original native legacy HUD preference"]
+        for name, page in client.NATIVE_COMBAT_FRAMES.items():
+            self.result["screenshots"][name].update({"construct_kind": -1, "native_skill_page": page,
+                "native_skill_strips": 1, "native_vital_bars": 2, "native_scoped_font": True,
+                "native_state_matches": True, "native_hud_values": {"hp": 20, "max_hp": 20, "mp": 100, "max_mp": 1000},
+                "native_skill_badges": {"1":"huntersgates:bone_barrage"} if page==1 else {"16":"huntersgates:gaster_blaster"}})
+        for name, page in client.NATIVE_EQUIPPED_FRAMES.items():
+            self.result["screenshots"][name].update({"construct_kind": -2, "screen": "sololeveling_equipped_abilities",
+                "native_skill_page": page, "native_scoped_font": True, "native_menu_instance": True})
         for name, page in client.SOCIETY_PAGES.items():
             self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
                 "construct_kind": -2, "owner_authorized": True, "rows": 4,
                 "result_status": "conflict" if name == "society_conflict" else "applied"})
         self.result["screenshots"]["tournament_arena"].update({"arena_uuid": self.result["tournaments"]["arena_uuid"],
             "camera_type": "FIRST_PERSON", "world_geometry_verified": True, "construct_kind": -1,
-            "announcements_clear": True, "native_announcement_state": {"active": False, "queued": 0}})
+            "venue_center_dot": 1.0,
+            "announcements_clear": True, "native_announcement_state": {"active": False, "queued": 0,
+                "clear_ticks": 10, "clear_world_frames": 4}})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -393,6 +495,10 @@ class ClientEvidenceTests(unittest.TestCase):
             "item_player_distance": 2.25, "item_center_dot": 1.0})
         self.result["screenshots"]["native_registered_nameplates"].update({"actor": "managed_native_npcs", "construct_kind": -1,
             "visible_actor_count": 4, "entity_ids": self.result["native_presentation"]["entity_ids"], "registered_ranks": ["SS", "SSS", "EX", "X"]})
+        self.result["screenshots"].setdefault("society_hunter_dossier", {}).update({
+            "screen": "huntersgates_society_details", "construct_kind": -2,
+            "native_portrait": True, "portrait_profile": presentation["profile_ids"][-1],
+            "portrait_entity": presentation["entity_ids"][-1], "portrait_skin": "synthetic/native/skin"})
         for name, framed, width, height, scale in (
                 ("native_registered_roster", True, 480, 270, 222/270),
                 ("native_registered_roster_wide", True, 960, 540, 492/540),
@@ -407,12 +513,12 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
                 "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
-        self.result["checks"] += sorted(client.PHONE_CHECKS)
-        for name,page in client.PHONE_PAGES.items():
+        self.result["checks"] += sorted(client.PHASE7_PHONE_CHECKS)
+        for name,page in client.PHASE7_PHONE_PAGES.items():
             self.result["screenshots"][name].update({"screen":"huntersgates_phone","page":page,
-                "gui_width":960 if name=="phone_market_wide" else 480,
-                "gui_height":540 if name=="phone_market_wide" else 270,"construct_kind":-2})
-        for name in ("phone_market_original","phone_market_rarity"):
+                "gui_width":960 if name=="phase7_phone_market_wide" else 480,
+                "gui_height":540 if name=="phase7_phone_market_wide" else 270,"construct_kind":-2})
+        for name in ("phase7_phone_market_original","phase7_phone_market_rarity"):
             self.result["screenshots"][name].update({
                 "market_item":"minecraft:diamond_sword","market_title":"Society escrow verification",
                 "market_native_rarity":"UNCOMMON","market_preview_partial":False,
@@ -433,6 +539,8 @@ class ClientEvidenceTests(unittest.TestCase):
                     "anvil":[0,81,4],"age":age,"partial":0,"angle":angle,"mesh_submitted":True,
                     "attachment":"native_humanoid","joint":"right_arm","palm_offset":0,"original_held_item_retained":True}})
             self.result["checks"].append(name+" screenshot saved")
+        add_interface_journeys(self.result)
+        add_tournament_enrollment(self.result)
         # Synthetic protocol inputs for verifier rejection tests; these counters
         # and health values are not actual rendered-gameplay evidence.
         diagnostics = self.result["capture_diagnostics"] = {}
@@ -808,6 +916,59 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result = good
         self.save()
 
+    def test_live_operations_require_authenticated_command_and_real_receipt(self):
+        good = deepcopy(self.result)
+        for field, bad in (("owner_dispatch_packet", False), ("native_request_consumed", False),
+                           ("additional_hunters", 0), ("dispatch_outcome", "QUEUED")):
+            self.result = deepcopy(good); self.result["monster_response"][field] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "emergency dispatch"):
+                client.verify(self.evidence, "abc123")
+        for name, field, bad in (
+                ("society_command_live_terrain", "terrain_samples", 0),
+                ("society_command_hunter_picker", "hunter_picker", False),
+                ("society_command_hunter_picker", "command_feedback", "ACCEPTED"),
+                ("society_command_dispatch_receipt", "command_feedback", "UNKNOWN"),
+                ("society_command_recall_receipt", "command_feedback", "REJECTED"),
+                ("society_command_hunter_picker", "picker_candidates", 13),
+                ("society_command_hunter_picker", "picker_candidates", 1),
+                ("society_command_hunter_picker_review", "confirming_dispatch", False),
+                ("society_command_hunter_picker_review", "dispatch_status", "QUEUED"),
+                ("society_command_hunter_picker_review", "picker_selected_index", -1),
+                ("society_command_hunter_picker", "picker_visible_rows", 0),
+                ("society_command_hunter_picker", "picker_first_index", 2),
+                ("society_command_hunter_picker", "picker_selected_index", 2),
+                ("society_command_hunter_picker", "picker_pages", 0),
+                ("society_command_live_terrain", "picker_visible_rows", 1),
+                ("society_command_hunter_picker", "picker_candidates", 0),
+                ("society_command_hunter_picker", "picker_selected", False),
+                ("society_command_live_terrain", "picker_request_available", True),
+                ("society_command_dispatch_review", "confirming_dispatch", False),
+                ("society_command_dispatch_receipt", "assigned_hunters", 3),
+                ("society_command_dispatch_receipt", "on_map_responders", 0),
+                ("society_command_dispatch_receipt", "sampled_tick", 0)):
+            self.result = deepcopy(good); self.result["screenshots"][name][field] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "[Ee]mergency"):
+                client.verify(self.evidence, "abc123")
+        self.result = good
+        self.save()
+
+    def test_recall_evidence_requires_actual_owner_and_retained_debrief(self):
+        good = deepcopy(self.result)
+        for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0),
+                           ("scheduler_owned_incident", False), ("native_debrief_released", False),
+                           ("picker_controlled_primary", False), ("picker_background_restored", False),
+                           ("picker_initial_roster", 0), ("picker_initial_power", 5000),
+                           ("picker_required_power", 400), ("picker_native_candidate_count", 1)):
+            self.result = deepcopy(good); self.result["monster_response"][key] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "emergency dispatch"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["screenshots"]["society_command_recall_receipt"]["withdrawn_hunters"] = 3
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Emergency recall"):
+            client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
+
     def test_society_requires_actual_money_item_and_rejoin_evidence(self):
         good = deepcopy(self.result)
         for field, bad in (("wallet_after", 10000), ("returned_item_count", 2), ("reconnected_policy_revision", 0),
@@ -818,6 +979,72 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
             client.verify(self.evidence, "abc123")
+
+    def test_native_combat_interface_requires_real_draws_and_pages(self):
+        good = deepcopy(self.result)
+        for name, key, bad in (("native_combat_hud_page1", "native_skill_page", 2),
+                ("native_combat_hud_page2", "native_vital_bars", 0),
+                ("native_combat_hud_page1", "native_skill_strips", 2),
+                ("native_combat_hud_page2", "native_skill_badges", {"1":"huntersgates:bone_barrage"}),
+                ("native_combat_hud_page1", "native_skill_badges", {}),
+                ("native_combat_hud_page1", "native_scoped_font", False),
+                ("native_combat_hud_page2", "native_state_matches", False),
+                ("native_equipped_slots_page2", "native_menu_instance", False),
+                ("native_equipped_slots_page1", "native_skill_page", 2)):
+            self.result = deepcopy(good); self.result["screenshots"][name][key] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "native combat interface"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["screenshots"]["native_combat_hud_page1"]["native_hud_values"]["max_mp"] = 0
+        self.save()
+        with self.assertRaisesRegex(ValueError, "native combat interface"):
+            client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
+
+    def test_personal_academy_does_not_invent_exam_credit(self):
+        good = deepcopy(self.result)
+        for name, key, bad in (("society_player_course", "can_exam", True),
+                ("society_player_course", "progress", 1), ("society_player_certificates", "certificate_count", 1),
+                ("society_player_certificates", "certificates", False)):
+            self.result = deepcopy(good); self.result["screenshots"][name][key] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "personal academy"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
+
+    def test_service_details_require_exact_native_record_and_conservation(self):
+        good = deepcopy(self.result)
+        self.result["society_services"]["contract_read_only"] = False
+        self.save()
+        with self.assertRaisesRegex(ValueError, "service record"):
+            client.verify(self.evidence, "abc123")
+        for name, key, bad in (("society_service_quote_details", "quote_gold", 349),
+                ("society_service_quote_actions", "record_id", "other"),
+                ("society_service_contract_details", "contract_retainer", 1),
+                ("society_service_contract_actions", "actions", False),
+                ("society_service_contract_actions", "offered_actions", 0)):
+            self.result = deepcopy(good)
+            self.result["screenshots"][name][key] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "service record"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
+
+    def test_market_comparison_requires_two_real_lots_and_read_only_conservation(self):
+        good = deepcopy(self.result)
+        for field, value in (("comparison_escrow_verified", False), ("comparison_read_only", False),
+                             ("comparison_returned_count", 2), ("comparison_auction_uuid", good["society_services"]["auction_uuid"])):
+            self.result = deepcopy(good); self.result["society_services"][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Mm]arket comparison"):
+                client.verify(self.evidence, "abc123")
+        for name, field, value in (("society_market_compare", "comparison_count", 0),
+                ("society_market_compare", "comparison_lot", good["society_services"]["auction_uuid"]),
+                ("society_market_compare", "comparison_damage", 87), ("society_market_compare", "comparison_reserve", 1),
+                ("society_market_compare_wide", "side_by_side", False),
+                ("society_market_compare_wide", "gui_width", 480)):
+            self.result = deepcopy(good); self.result["screenshots"][name][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "Market comparison"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
 
     def test_tournament_evidence_requires_real_entry_and_no_training_money(self):
         good = deepcopy(self.result)
@@ -840,8 +1067,12 @@ class ClientEvidenceTests(unittest.TestCase):
         good = deepcopy(self.result)
         for field, bad in (("arena_uuid", good["tournaments"]["event_uuid"]), ("world_geometry_verified", False),
                            ("camera_type", "THIRD_PERSON_BACK"), ("construct_kind", -2), ("announcements_clear", False),
+                           ("venue_center_dot", .5), ("venue_center_dot", True), ("venue_center_dot", float("nan")),
                            ("native_announcement_state", {"active": True, "queued": 0}),
-                           ("native_announcement_state", {"active": False, "queued": 1})):
+                           ("native_announcement_state", {"active": False, "queued": 1}),
+                           ("native_announcement_state", {"active": False, "queued": 0, "clear_ticks": 9, "clear_world_frames": 4}),
+                           ("native_announcement_state", {"active": False, "queued": 0, "clear_ticks": 10, "clear_world_frames": 3}),
+                           ("native_announcement_state", {"active": False, "queued": 0, "clear_ticks": True, "clear_world_frames": 4})):
             self.result = deepcopy(good)
             self.result["screenshots"]["tournament_arena"][field] = bad
             self.save()
@@ -943,6 +1174,55 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "[Gg]ate"):
             client.verify(self.evidence, "abc123")
+
+    def test_phone_requires_real_owner_and_original_reconnect(self):
+        good = deepcopy(self.result)
+        for key in ("foreign_denied", "owner_rejoined", "authenticated_payload"):
+            self.result = deepcopy(good)
+            self.result["phone"][key] = False
+            self.save()
+            with self.assertRaisesRegex(ValueError, "smartphone"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["screenshots"]["phone_map_auto"]["gui_scale"] = 2
+        self.save()
+        with self.assertRaisesRegex(ValueError, "smartphone"):
+            client.verify(self.evidence, "abc123")
+
+    def test_phone_civic_layout_and_actual_map_are_required(self):
+        good = deepcopy(self.result)
+        for name, field, bad in (("phone_inbox", "civic_font_loaded", False),
+                ("phone_contacts", "selected_tab_highlight", False), ("phone_market_wide", "desktop_phone", False),
+                ("phone_map_auto", "visible_line_capacity", 0), ("phone_regional_map", "site_count", 1),
+                ("phone_regional_map", "selected_site", -1)):
+            self.result = deepcopy(good); self.result["screenshots"][name][field] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "smartphone"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
+
+    def test_original_and_phase7_phone_journeys_require_independent_frames(self):
+        # Two real journeys previously reused these names. Neither proof set may
+        # replace the other after the twelve-app/civic interface integration.
+        self.assertTrue(set(client.PHONE_PAGES).isdisjoint(client.PHASE7_PHONE_PAGES))
+        self.assertEqual(23,len(client.PHASE7_PHONE_PAGES))
+        good=deepcopy(self.result)
+        for name in ("phone_market", "phase7_phone_market", "phone_regional_map", "phase7_phone_map_detail"):
+            with self.subTest(missing=name):
+                self.result=deepcopy(good)
+                del self.result["screenshots"][name]
+                self.save()
+                with self.assertRaisesRegex(ValueError,"screenshot"):
+                    client.verify(self.evidence,"abc123")
+        self.result=deepcopy(good)
+        # An ordinary upstream market frame cannot supply the Phase7 native
+        # escrow item's exact rarity and Sharpness III preview.
+        self.result["screenshots"]["phase7_phone_market_original"]=deepcopy(good["screenshots"]["phone_market"])
+        self.result["screenshots"]["phase7_phone_market_original"]["filename"]="phase7_phone_market_original.png"
+        self.save()
+        with self.assertRaisesRegex(ValueError,"original item rarity/enchantment"):
+            client.verify(self.evidence,"abc123")
+        self.result=good
+        self.save()
 
     def test_failed_or_incomplete_run_cannot_pass(self):
         for status in ("running", "failed", "not_run"):
@@ -1326,6 +1606,51 @@ class ClientEvidenceTests(unittest.TestCase):
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native presentation"):
                 client.verify(self.evidence, "abc123")
+
+    def test_dossier_portrait_requires_an_actual_native_render_observation(self):
+        presentation = self.result["native_presentation"]
+        screenshots = self.result["screenshots"]
+        client.verify_presentation(presentation, screenshots)
+        for source, field, value in (("presentation", "dossier_native_portrait", False),
+                                     ("frame", "native_portrait", False),
+                                     ("frame", "screen", "static_portrait"),
+                                     ("frame", "construct_kind", -1)):
+            observed, frames = deepcopy(presentation), deepcopy(screenshots)
+            target = observed if source == "presentation" else frames["society_hunter_dossier"]
+            target[field] = value
+            with self.subTest(source=source, field=field), self.assertRaisesRegex(ValueError, "dossier must draw"):
+                client.verify_presentation(observed, frames)
+
+    def test_dossier_portrait_cannot_substitute_another_registered_profile_or_entity(self):
+        presentation = self.result["native_presentation"]
+        screenshots = self.result["screenshots"]
+        for field, wrong in (("portrait_profile", presentation["profile_ids"][0]),
+                             ("portrait_entity", presentation["entity_ids"][0]),
+                             ("portrait_entity", presentation["profile_ids"][-1])):
+            frames = deepcopy(screenshots)
+            frames["society_hunter_dossier"][field] = wrong
+            with self.subTest(field=field, wrong=wrong), self.assertRaisesRegex(ValueError, "dossier must draw"):
+                client.verify_presentation(presentation, frames)
+        for observed_field, frame_field, wrong in (
+                ("dossier_profile_uuid", "portrait_profile", presentation["profile_ids"][0]),
+                ("dossier_entity_uuid", "portrait_entity", presentation["entity_ids"][0])):
+            observed, frames = deepcopy(presentation), deepcopy(screenshots)
+            observed[observed_field] = frames["society_hunter_dossier"][frame_field] = wrong
+            with self.subTest(field=observed_field), self.assertRaisesRegex(ValueError, "dossier must draw"):
+                client.verify_presentation(observed, frames)
+
+    def test_dossier_portrait_must_use_the_exact_bounded_synchronized_skin_key(self):
+        presentation = self.result["native_presentation"]
+        screenshots = self.result["screenshots"]
+        frames = deepcopy(screenshots)
+        frames["society_hunter_dossier"]["portrait_skin"] = "synthetic/another/skin"
+        with self.assertRaisesRegex(ValueError, "dossier must draw"):
+            client.verify_presentation(presentation, frames)
+        for invalid in ("", "x" * 513, None, True):
+            observed, frames = deepcopy(presentation), deepcopy(screenshots)
+            observed["dossier_skin_key"] = frames["society_hunter_dossier"]["portrait_skin"] = invalid
+            with self.subTest(skin=invalid), self.assertRaisesRegex(ValueError, "dossier must draw"):
+                client.verify_presentation(observed, frames)
 
     def test_public_native_rank_frames_require_visible_actors_and_registered_pages(self):
         original = deepcopy(self.result)

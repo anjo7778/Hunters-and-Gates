@@ -1,0 +1,51 @@
+{
+  "started_utc": "2026-12-03T15:41:48.213646+00:00",
+  "source": {
+    "head": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+    "tree": "6389cff839cb30979eb8087c48941223183ee7fc",
+    "tracked_status": ""
+  },
+  "command": [
+    "/tmp/phase7-isolated-integration-a74b51486894/addon/gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-I",
+    "/tmp/phase7-combined-final-validation/native-focused/heap.gradle",
+    "-I",
+    "/tmp/phase7-combined-final-validation/native-focused/launch-capture.gradle",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PgameTestFilter=^(?:originalLandmarkWaitsBeyondPatienceBuildsOnceAndReleasesItsTicket|huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket|originalCollectorWalksChopsAndListsFiniteOriginalOak|postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls|actualSignalHeadsRespectFullBlockAndEntityTickingWithoutMovingTheClock)$",
+    "prepareGameTestEnvironment",
+    "prepareGameTestServerRun",
+    "verifyGameTestRuntimeIsolation",
+    "captureFocusedNativeLaunch"
+  ],
+  "cwd": "/tmp/phase7-isolated-integration-a74b51486894/addon",
+  "explicit_public_environment": {
+    "JAVA_HOME": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2",
+    "GRADLE_USER_HOME": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache",
+    "GITHUB_SHA": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+    "JAVA_TOOL_OPTIONS": null,
+    "JDK_JAVA_OPTIONS": null,
+    "_JAVA_OPTIONS": null,
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": null
+  },
+  "fresh_world_absent": true,
+  "resources": {
+    "memory": {
+      "MemTotal": "10206448 kB",
+      "MemAvailable": "2884116 kB",
+      "SwapTotal": "0 kB",
+      "SwapFree": "0 kB"
+    },
+    "tmp_free_bytes": 1598054400,
+    "workspace_free_bytes": 119275520,
+    "active_java_processes": []
+  }
+}

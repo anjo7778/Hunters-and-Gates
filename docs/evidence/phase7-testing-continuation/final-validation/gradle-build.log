@@ -1,0 +1,58 @@
+[0.001s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/5 because it is locked by another process (errno = 11)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :verifyPinnedDependencies
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+> Task :test
+
+> Task :compileClientTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processClientTestResources
+> Task :clientTestClasses
+
+> Task :verifyCityFixtureWatchdog
+CITY_WATCHDOG_SEPARATE_JVM_CHECKS_PASSED: 5 checks
+
+> Task :verifyCitySupportColumns
+City support column checks passed: valid cellar plus six corrupt/bounds controls
+
+> Task :compileGameTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportDispatchGameTests.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processGameTestResources
+> Task :gameTestClasses
+
+> Task :verifyGameTestRuntimeIsolation
+Linked 140 GameTest holders in pack-cities-transport-society-no-tacz using isolated compiled output.
+
+> Task :check
+> Task :build
+
+[Incubating] Problems report is available at: file:///tmp/phase7-isolated-integration-a74b51486894/addon/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 4s
+14 actionable tasks: 13 executed, 1 up-to-date

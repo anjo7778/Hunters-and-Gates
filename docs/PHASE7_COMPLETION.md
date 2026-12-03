@@ -1,5 +1,11 @@
 # Phase 7 — implemented scope and completion gates
 
+**Latest continuation:** [3 December testing and reconciliation](PHASE7_TESTING_CONTINUATION.md)
+records the later canonical 9/11 result, authenticated failed 900-check diagnostic,
+timber fixture and native signal regressions, stricter facility capture readiness,
+and the local combined candidate. Acceptance remains open; the historical
+checkpoints below retain their original source and runtime boundaries.
+
 Recorded checkpoint: 2026-12-03. The required [PR 182 checks](https://github.com/anjo7778/Hunters-and-Gates/pull/182/checks) and their exact-source artifacts are the authority for final combined acceptance. The table below records passed gates, failed candidates and narrower follow-up results on their named sources and runtime profiles. A result does not certify later changes or another profile; every required gate must pass on the final combined revision. This page records no release or pack activation.
 
 The [roadmap](ROADMAP.md#7-smartphones-communications-and-modern-services--implemented-acceptance-tracked-in-pr-182) remains the requirements authority. [PHASE7_SMARTPHONE.md](PHASE7_SMARTPHONE.md) preserves the development history; its older statements about missing features and pending tests describe those earlier checkpoints.

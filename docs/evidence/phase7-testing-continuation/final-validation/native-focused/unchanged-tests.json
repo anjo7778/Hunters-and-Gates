@@ -1,0 +1,34 @@
+[
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java",
+    "comparison_commit": "c06c855fe504dd147797d0734e96931e8edc6443",
+    "lookup_exit_code": 0,
+    "current_sha256": "f441edfe5789ca19cf9fa615e376b67e0a05dcd15d6382aca85cbdf7f4c03071",
+    "comparison_sha256": "f441edfe5789ca19cf9fa615e376b67e0a05dcd15d6382aca85cbdf7f4c03071",
+    "exact_source_bytes_unchanged": true
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+    "comparison_commit": "101069c6897aff00c10f09414d36ace2cd2bc4b2",
+    "lookup_exit_code": 0,
+    "current_sha256": "49b2a60b8b4af89908b5a1889db2e284518f52c713c08e2a3702bf6db3dc0a07",
+    "comparison_sha256": "49b2a60b8b4af89908b5a1889db2e284518f52c713c08e2a3702bf6db3dc0a07",
+    "exact_source_bytes_unchanged": true
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+    "comparison_commit": "e1e336467d655f65703df278f6f431f8bf88e074",
+    "lookup_exit_code": 0,
+    "current_sha256": "2bf3652983d8063df19fc024e78f649a83f88bffa7e8eced66161f91adaf445f",
+    "comparison_sha256": "2bf3652983d8063df19fc024e78f649a83f88bffa7e8eced66161f91adaf445f",
+    "exact_source_bytes_unchanged": true
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSignalBlockTickingGameTests.java",
+    "comparison_commit": "3bce3b04d00cbc215e95c5954a01936b86ff5cdd",
+    "lookup_exit_code": 0,
+    "current_sha256": "97f08f6782c5eb98f0c067913e759a582023ce217949977a175492ea391cdfa5",
+    "comparison_sha256": "97f08f6782c5eb98f0c067913e759a582023ce217949977a175492ea391cdfa5",
+    "exact_source_bytes_unchanged": true
+  }
+]

@@ -1,20 +1,20 @@
 # Phase 4 activation draft: 0.6.0-alpha.1
 
 These files prepare the managed pack definition for review. They are inactive:
-the root `manifest.json` and `pack.lock.json` still select `0.5.0-alpha.5`.
+the root `manifest.json` and `pack.lock.json` still select `0.5.0-alpha.6`.
 The final Hunters & Gates release and its complete acceptance evidence are still
 required before activation. The integration baseline is current main
-`0ee7d04ae382e763f98d4ac86c9cdd319c1bb141`, including the merged interface,
+`f9ada79fcfc17cae5a07e59608450c6aba79eae2`, including the merged interface,
 monster-society and Phase 5 tournament work. The combined candidate retains
-`0.6.0-alpha.1`, advancing main's published `0.5.0-alpha.5` source version.
-The final Windows upgrade/rollback baseline is the published `0.5.0-alpha.5`.
+`0.6.0-alpha.1`, advancing main's published `0.5.0-alpha.6` pack and accepted `0.5.0-alpha.7` interface source.
+The final Windows upgrade/rollback baseline is the published `0.5.0-alpha.6`.
 
 ## Prepared files
 
 | File | Purpose |
 | --- | --- |
-| `manifest.candidate.json` | Pack version `0.6.0-alpha.1`, the existing seven CurseForge entries, and the exact Lost Cities and MTR entries from the dependency lock |
-| `pack.lock.template.json` | Schema 3 definition with nine CurseForge artifacts, two reviewed external runtimes, the intended addon release identity, and the existing override hashes |
+| `manifest.candidate.json` | Pack version `0.6.0-alpha.1`, the existing ten CurseForge entries, and the exact Lost Cities and MTR entries from the dependency lock |
+| `pack.lock.template.json` | Schema 3 definition with twelve CurseForge artifacts, two reviewed external runtimes, the intended addon release identity, and the existing override hashes |
 | `activation.json` | Provenance, actual local runtime hash checks, published Studio evidence, pending fields, and remaining acceptance gates |
 
 The addon's `size` and `sha256` are deliberately `null`. The production validator
@@ -32,7 +32,7 @@ temporary development JAR, or earlier version can stand in for the final release
 
 The manifest contains only real CurseForge project/file pairs. Automobility and
 Simple Planes belong to `external_runtime`; the addon belongs to `first_party`.
-The resulting managed installation has twelve mod artifacts. Existing baseline
+The resulting managed installation has fifteen mod artifacts. Existing baseline
 dependencies and configuration override bytes remain the same.
 
 All four locally pinned runtime archives were checked against their exact size

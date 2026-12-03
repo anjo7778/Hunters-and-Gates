@@ -2,6 +2,8 @@ package com.huntersandgates.society.commerce;
 
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -13,6 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * Block-entity and SavedData disk writes are not assumed to be atomic. */
 final class WorkshopMachineCustody {
     private static final String MARKER="huntersgates_workshop_transfer";
+    private static final String CAPTURE="huntersgates_workshop_capture";
     private static final ResourceLocation ANVIL=ResourceLocation.parse("slrforge:mana_anvil");
     private static final ResourceLocation PYLON=ResourceLocation.parse("slrforge:mana_pylon");
     private static boolean loaded(ServerLevel level,BlockPos pos){
@@ -30,7 +33,7 @@ final class WorkshopMachineCustody {
     static BlockEntity pylon(ServerLevel level,BlockPos pos){return controller(level,pos,PYLON);}
     static BlockEntity pylon(ServerLevel level,WorkshopReservations.Job job){return pylon(level,job.pylon());}
     private static boolean hasMarker(BlockEntity entity){
-        return entity!=null&&entity.getPersistentData().contains(MARKER);
+        return entity!=null&&(entity.getPersistentData().contains(MARKER)||entity.getPersistentData().contains(CAPTURE));
     }
     static boolean marked(BlockEntity entity,UUID job){
         return entity!=null&&entity.getPersistentData().hasUUID(MARKER)&&job.equals(entity.getPersistentData().getUUID(MARKER));
@@ -53,16 +56,52 @@ final class WorkshopMachineCustody {
         }
         return marked(level,job);
     }
+    /**
+     * Save the actual fully extracted output and pattern with the same
+     * controller that now holds neither. This is an extraction receipt,
+     * never a second spendable inventory or a recipe preview.
+     */
+    static boolean recordCapture(ServerLevel level,CommerceState state,WorkshopReservations.Job job,
+                                 WorkshopCollection.Capture receipt){
+        var transfer=state.workshopTransfers.get(job.id());
+        var station=anvil(level,job);
+        if(transfer==null||transfer.phase()!=WorkshopTransfers.Phase.COLLECTING
+                ||!marked(level,job)||!WorkshopReservations.currentOriginals(state,job)
+                ||!WorkshopCollection.matches(transfer,receipt)
+                ||station.getPersistentData().contains(CAPTURE))return false;
+        var tag=new CompoundTag();tag.putUUID("job",receipt.job());
+        tag.put("output",receipt.output());tag.put("pattern",receipt.pattern());
+        tag.putLong("collected",receipt.collectedAt());
+        station.getPersistentData().put(CAPTURE,tag);station.setChanged();return true;
+    }
+    static WorkshopCollection.Capture captured(ServerLevel level,WorkshopReservations.Job job){
+        if(!marked(level,job))return null;
+        var data=anvil(level,job).getPersistentData();
+        if(!data.contains(CAPTURE,Tag.TAG_COMPOUND))return null;
+        var tag=data.getCompound(CAPTURE);
+        if(!tag.hasUUID("job")||!tag.getUUID("job").equals(job.id())
+                ||!tag.contains("output",Tag.TAG_COMPOUND)||!tag.contains("pattern",Tag.TAG_COMPOUND)
+                ||!tag.contains("collected",Tag.TAG_LONG))return null;
+        try{
+            return new WorkshopCollection.Capture(job.id(),tag.getCompound("output"),tag.getCompound("pattern"),tag.getLong("collected"));
+        }catch(IllegalArgumentException invalid){return null;}
+    }
     /** A partially cleared checkpoint may be retried, never erase another job's marker. */
     static boolean matchingOrAbsent(BlockEntity entity,UUID job){
-        return entity!=null&&(!hasMarker(entity)||marked(entity,job));
+        if(entity==null)return false;
+        var data=entity.getPersistentData();
+        if(data.contains(MARKER)&&!marked(entity,job))return false;
+        if(!data.contains(CAPTURE))return true;
+        if(!data.contains(CAPTURE,Tag.TAG_COMPOUND))return false;
+        var receipt=data.getCompound(CAPTURE);
+        return receipt.hasUUID("job")&&job.equals(receipt.getUUID("job"));
     }
     static boolean clearSettled(ServerLevel level,CommerceState state,WorkshopCollection.Closed receipt){
         if(!WorkshopCollection.currentHeld(state,receipt))return false;
         var station=anvil(level,receipt.station());var source=pylon(level,receipt.pylon());
         if(!matchingOrAbsent(station,receipt.job())||!matchingOrAbsent(source,receipt.job()))return false;
         for(var entity:java.util.List.of(station,source)){
-            entity.getPersistentData().remove(MARKER);entity.setChanged();
+            entity.getPersistentData().remove(MARKER);entity.getPersistentData().remove(CAPTURE);entity.setChanged();
         }
         return !hasMarker(station)&&!hasMarker(source);
     }

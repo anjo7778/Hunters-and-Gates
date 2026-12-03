@@ -905,6 +905,143 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** Direct public dispatcher coverage; disposable geometry and explicit relocation are fixture controls. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    @SuppressWarnings("unchecked")
+    public static void nativeCityStoryRescueDispatcherTracksExactJourney(GameTestHelper helper)throws Exception{
+        NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            var level=fixture.level;var server=level.getServer();
+            var archive=(ChronicleCarrier)(Object)fixture.data;
+            var previousArchive=archive.hg$getChronicleSnapshot();
+            var cacheField=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");
+            cacheField.setAccessible(true);
+            var cache=(Map<net.minecraft.server.MinecraftServer,com.huntersandgates.country.CountrySavedData>)cacheField.get(null);
+            var previousCountries=com.huntersandgates.country.CountryServer.data(server);
+            var countries=new com.huntersandgates.country.CountryState(7L,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(server,new com.huntersandgates.country.CountrySavedData(countries));
+            net.minecraft.world.entity.npc.Villager body=null;
+            try{
+                long cycle=fixture.data.getSimulationCycle();
+                helper.assertTrue(cycle>=0&&fixture.data.isWorldAgeInitialized(),"Use initialized native history clock");
+                UUID region=com.huntersandgates.history.CivicChronicleSource.countryRegion(countries.seed(),0);
+                var history=WorldChronicle.existingWorld(countries.seed(),cycle,WorldChronicle.Era.ESTABLISHED,List.of(region));
+                archive.hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+                var civic=fixture.carrier.hg$getServices().civic();
+                com.huntersandgates.history.NativeChronicleRuntime.bind(server,fixture.data,civic);
+                UUID player=actor.player.getUUID(),source=UUID.randomUUID();
+                var capital=countries.country(0).cities().getFirst();
+                helper.assertTrue(countries.enroll(player,true,"",capital.x(),capital.z(),true,null,cycle).residence()==0,
+                        "Disposable Hunter has native country registration");
+                civic.observe(player,true,"HG Rescue Story",0,"C",com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,cycle);
+                actor.state().golds=100;
+                var person=fixture.state.civilians().stream().filter(c->c.home().equals(fixture.apartment.id())).findFirst().orElseThrow();
+                setCityField(person,"location",fixture.apartment.id());
+                setCityField(person,"routine",CityLifeState.Routine.EVACUATING);
+                setCityField(person,"health",8);setCityField(person,"nextTravelTick",0L);
+                var start=fixture.apartment.entrance();var finish=fixture.hospital.entrance();
+                var incident=fixture.state.reportIncident(source,CityLifeState.IncidentKind.GATE_BREAK,0,0,"disposable-rescue-dispatcher-fixture",
+                        new CityLifeState.Position(start.getX(),start.getY(),start.getZ()),cycle);
+                setCityField(incident,"status",CityLifeState.IncidentStatus.EVACUATING);
+                setCityField(incident,"hospital",fixture.hospital.id());setCityField(incident,"shelter",fixture.hotel.id());
+                var affected=CityLifeState.Incident.class.getDeclaredField("affected");affected.setAccessible(true);
+                ((java.util.Set<UUID>)affected.get(incident)).add(person.id());
+                var transport=SocietyServices.state(server).transport();
+                transport.register(new TransportState.Route("fixture/public_rescue_walk",fixture.apartment.id(),fixture.hospital.id(),
+                        TransportState.Mode.WALK,0,160,0,1,1,TransportState.ServiceStatus.READY,"explicit_native_rescue_fixture",List.of()));
+                for(var pos:List.of(start,finish))for(int x=0;x<=4;x++)for(int y=0;y<=2;y++)
+                    level.setBlock(pos.offset(x,y,0),Blocks.AIR.defaultBlockState(),3);
+                body=EntityType.VILLAGER.create(level);body.setUUID(person.id());body.setNoAi(true);body.setNoGravity(true);
+                body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+                body.setPos(Vec3.atBottomCenterOf(start));body.setHealth(8);
+                helper.assertTrue(level.addFreshEntity(body),"Original living native evacuee is present");
+                actor.player.setPos(Vec3.atBottomCenterOf(start.offset(3,0,0)));
+                var type=StoryObjectives.Type.CIVILIAN_RESCUE;
+                UUID root=CityChronicleSource.rootId(source,CityChronicleSource.IncidentType.GATE_BREAK);
+                long wallet=PlayerGuildFunds.balance(actor.player),civilianGold=person.gold();
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"accept").ok()
+                        &&person.trip()==null,"No archived public incident means no acceptance");
+                helper.assertTrue(CityChronicleSource.incident(history,source,region,CityChronicleSource.IncidentType.GATE_BREAK,
+                        CityChronicleSource.Stage.EVACUATING,false,cycle).changed()&&history.archivedEvent(root).isPresent(),
+                        "The exact native incident is now archived");
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&person.trip()==null,"Public dispatcher requires objective acceptance");
+                helper.assertTrue(com.huntersandgates.citylife.CityStoryWork.offers(actor.player).stream()
+                        .anyMatch(o->o.source().equals(source)&&o.type()==type&&o.available()&&o.fee()==0),
+                        "Actual public offer advertises free emergency dispatch");
+                helper.assertTrue(com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"accept").ok()
+                        &&StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.ACCEPTED&&person.trip()==null,
+                        "Acceptance records intent without booking transport");
+                actor.player.setPos(Vec3.atBottomCenterOf(start.offset(32,0,0)));
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&person.trip()==null,"Remote dispatch is rejected without a ticket");
+                actor.player.setPos(Vec3.atBottomCenterOf(start.offset(3,0,0)));
+                helper.assertTrue(com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.DISPATCHED,
+                        "Public dispatcher books native transport and records private dispatch");
+                var claim=StoryObjectives.rescueTicket(history,player,root).orElseThrow();
+                var trip=com.huntersandgates.transport.service.TransportService.trip(server,claim.trip());
+                helper.assertTrue(trip!=null&&claim.civilian().equals(person.id())&&claim.trip().equals(person.trip())
+                        &&trip.actor().id().equals(person.id())&&trip.purpose()==TransportState.Purpose.EMERGENCY
+                        &&trip.destination().equals(fixture.hospital.id())&&trip.paid()==0
+                        &&claim.destination().equals(StoryObjectives.rescueDestination(trip.destination()))
+                        &&PlayerGuildFunds.balance(actor.player)==wallet&&person.gold()==civilianGold,
+                        "Private receipt matches actual free journey and destination");
+                int dispatchedCount=history.archivedCount();
+                int tripCount=transport.trips().size();
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&person.trip().equals(trip.id())&&transport.trips().size()==tripCount
+                        &&history.archivedCount()==dispatchedCount,
+                        "Replay cannot book another trip or claim arrival at origin");
+                var dispatched=load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+                var savedHistory=((ChronicleCarrier)(Object)dispatched).hg$getChronicleSnapshot().chronicle();
+                var savedServices=((SocietyServicesCarrier)(Object)dispatched).hg$getServices();
+                helper.assertTrue(savedServices.cityLife().civilian(person.id()).trip().equals(trip.id())
+                        &&savedServices.transport().trips().stream().anyMatch(t->t.id().equals(trip.id()))
+                        &&StoryObjectives.rescueTicket(savedHistory,player,root).orElseThrow().equals(claim),
+                        "Native save preserves exact journey and private receipt");
+                helper.assertTrue(!com.huntersandgates.transport.service.TransportService.completeWalk(server,trip.actor(),trip.id()),
+                        "Origin cannot satisfy native arrival");
+                // Explicit fixture relocation: this is not proof of autonomous routing.
+                body.setPos(Vec3.atBottomCenterOf(finish));
+                helper.assertTrue(com.huntersandgates.transport.service.TransportService.completeWalk(server,trip.actor(),trip.id()),
+                        "Original living body at assigned stop satisfies native arrival predicate");
+                var update=CityLifeService.class.getDeclaredMethod("updateTrip",net.minecraft.server.MinecraftServer.class,
+                        CityLifeState.class,CityLifeState.Civilian.class);update.setAccessible(true);
+                update.invoke(null,server,fixture.state,person);
+                helper.assertTrue(person.trip()==null&&person.location().equals(fixture.hospital.id())
+                        &&person.routine()==CityLifeState.Routine.SHELTERED,"Native city owner commits safe arrival");
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.DISPATCHED,
+                        "Native arrival alone cannot prove in-person confirmation");
+                actor.player.setPos(Vec3.atBottomCenterOf(finish.offset(3,0,0)));
+                helper.assertTrue(com.huntersandgates.citylife.CityStoryWork.offers(actor.player).stream()
+                        .anyMatch(o->o.source().equals(source)&&o.type()==type&&o.actionable())
+                        &&com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.COMPLETED,
+                        "Public dispatcher credits exact native arrival only in person");
+                int completedCount=history.archivedCount();
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&history.archivedCount()==completedCount&&transport.trips().size()==tripCount
+                        &&PlayerGuildFunds.balance(actor.player)==wallet&&person.gold()==civilianGold,
+                        "Replay cannot duplicate credit, booking, fee or reward");
+                var completed=load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+                var completedHistory=((ChronicleCarrier)(Object)completed).hg$getChronicleSnapshot().chronicle();
+                var completedServices=((SocietyServicesCarrier)(Object)completed).hg$getServices();
+                var restoredPerson=completedServices.cityLife().civilian(person.id());
+                helper.assertTrue(restoredPerson.trip()==null&&restoredPerson.location().equals(fixture.hospital.id())
+                        &&restoredPerson.routine()==CityLifeState.Routine.SHELTERED
+                        &&StoryObjectives.status(completedHistory,player,root,type)==StoryObjectives.Status.COMPLETED
+                        &&completedHistory.publicPage(0,128).stream().noneMatch(e->e.kind().name().startsWith("STORY_")),
+                        "Combined native reload retains completed rescue without disclosing private objective");
+            }finally{
+                if(body!=null)body.discard();
+                archive.hg$setChronicleSnapshot(previousArchive);
+                cache.put(server,previousCountries);fixture.data.setDirty();
+            }
+        }helper.succeed();
+    }
+
     private static void setCityField(Object target,String name,Object value)throws Exception{
         var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
     }

@@ -15,9 +15,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.solocraft.entity.HunterEntity;
 
 /**
- * Unscheduled native material staging and read-only recovery observation.
- * No direct recipe assembly, ticking, mana writes, output collection or
- * completion evidence. The native station owns actual processing.
+ * Unscheduled native material staging, recovery observation and collection.
+ * No direct recipe assembly, forced ticking or mana writes. The native
+ * station owns processing; settlement still requires durable reconciliation.
  */
 final class WorkshopNativeTransfer {
     enum Observation { UNAVAILABLE, UNCERTAIN, PROCESSING, READY, QUARANTINED }
@@ -128,6 +128,68 @@ final class WorkshopNativeTransfer {
             if(exactInventory(level,handler,transfer,false))return Observation.PROCESSING;
             return Observation.UNCERTAIN;
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return Observation.UNCERTAIN;}
+    }
+    private static boolean empty(WorkshopGuardedInventory inventory){
+        for(int slot=0;slot<inventory.getSlots();slot++)if(!inventory.getStackInSlot(slot).isEmpty())return false;
+        return true;
+    }
+    /**
+     * Unscheduled, one-shot collection of actual native output. A partial
+     * extraction is quarantined, never replayed or refunded from previews.
+     * The captured receipt is still unavailable to the market.
+     */
+    static boolean collect(ServerLevel level,WorkshopReservations.Job job){
+        if(observe(level,job)!=Observation.READY)return false;
+        var server=level.getServer();var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var state=services.commerce();var transfer=state.workshopTransfers.get(job.id());
+        var station=WorkshopMachineCustody.anvil(level,job);
+        try{
+            var handler=inventory(station);
+            if(!layout(station,handler,transfer)||!exactInventory(level,handler,transfer,true)
+                    ||!WorkshopCollection.capacity(state,job))return false;
+            var expected=decode(level,transfer.expectedOutput());var pattern=decode(level,transfer.pattern());
+            if(!ItemStack.matches(handler.extractItem(transfer.outputSlot(),expected.getCount(),true),expected)
+                    ||!pattern.isEmpty()&&!ItemStack.matches(handler.extractItem(transfer.patternSlot(),pattern.getCount(),true),pattern))
+                return false;
+            if(!WorkshopCollection.begin(state,job))return false;
+            SocietyServices.changed(server);
+            var actual=handler.extractReserved(state,job,transfer.outputSlot());
+            if(!ItemStack.matches(actual,expected))return quarantine(level,state,job);
+            var recovered=pattern.isEmpty()?ItemStack.EMPTY:handler.extractReserved(state,job,transfer.patternSlot());
+            if(!ItemStack.matches(recovered,pattern)||!empty(handler))return quarantine(level,state,job);
+            var receipt=new WorkshopCollection.Capture(job.id(),encode(level,actual),encode(level,recovered),level.getGameTime());
+            if(!WorkshopCollection.capture(state,job,receipt))return quarantine(level,state,job);
+            SocietyServices.changed(server);return true;
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){
+            var current=state.workshopTransfers.get(job.id());
+            if(current!=null&&current.phase()==WorkshopTransfers.Phase.COLLECTING)return quarantine(level,state,job);
+            return false;
+        }
+    }
+    /**
+     * Candidate settlement, deliberately not scheduled. The caller must
+     * establish ordered persistence before enabling this path in gameplay.
+     * The closed receipt and machine markers remain; no automatic reopening.
+     */
+    static boolean settleCaptured(ServerLevel level,WorkshopReservations.Job job,long cycle){
+        if(level==null||job==null||!level.getServer().isSameThread())return false;
+        var server=level.getServer();var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var state=services.commerce();var transfer=state.workshopTransfers.get(job.id());
+        var captured=state.workshopCaptures.get(job.id());
+        if(transfer==null||transfer.phase()!=WorkshopTransfers.Phase.CAPTURED||captured==null
+                ||level.getGameTime()<captured.collectedAt()||!WorkshopMachineCustody.marked(level,job)
+                ||!WorkshopReservations.currentOriginals(state,job)
+                ||!NativeWorkshopIsolation.isolated(level,job.station(),job.pylon(),0))return false;
+        var station=WorkshopMachineCustody.anvil(level,job);var pylon=WorkshopMachineCustody.pylon(level,job);
+        try{
+            var handler=inventory(station);
+            if(!layout(station,handler,transfer)||!empty(handler)
+                    ||transfer.initialMana()-integer(pylon,"storedMana")!=transfer.manaCost())return false;
+            if(!WorkshopCollection.settle(state,job,cycle))return false;
+            SocietyServices.changed(server);return true;
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
     }
     private WorkshopNativeTransfer(){}
 }

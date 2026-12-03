@@ -339,6 +339,17 @@ public final class NativeSocietyEncounterGameTests {
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
     @SuppressWarnings("unchecked")
     public static void nativeAbstractGuildOccupationUsesContextAndCannotResumeAfterObservation(GameTestHelper helper)throws Exception {
+        exerciseNativeGuildOccupation(helper,false);
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    @SuppressWarnings("unchecked")
+    public static void nativePhysicalPresenceWatermarkRejectsUnloadedOrReplacedRaidParticipant(GameTestHelper helper)throws Exception {
+        exerciseNativeGuildOccupation(helper,true);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void exerciseNativeGuildOccupation(GameTestHelper helper,boolean physical)throws Exception {
         try(var f=fixture(helper)){
             var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
             var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
@@ -440,20 +451,71 @@ public final class NativeSocietyEncounterGameTests {
                                 level,gate,isolated,f.society,rank,due-1,base,false)==base,
                         "A not-yet-due native occupation cannot change the requirement");
                 var frozen=tags.getCompound("huntersgates_abstract_guild_raid").copy();
-                helper.assertTrue(frozen.getInt("schema")==2&&frozen.getLong("due")==due,
-                        "The native occupation token freezes the actual due tick");
+                helper.assertTrue(frozen.getInt("schema")==3&&frozen.getLong("due")==due,
+                        "The native occupation token freezes the actual due tick and physical evidence");
+                if(physical){
+                    var p=f.society.getHunterProfile(occupied.getFirst());
+                    var beforeBody=p.save();
+                    long initialEpoch=com.huntersandgates.society.raid.NativeRaidPresence.epoch(p);
+                    var body=(HunterEntity)SololevelingModEntities.HUNTER.get().create(level);
+                    helper.assertTrue(body!=null,"Native Hunter body is available");
+                    body.setPos(gate.getX()+1,gate.getY(),gate.getZ());
+                    body.setNoGravity(true);body.setNoAi(true);
+                    HunterPresenceManager.syncIdentity(p,body,level.getGameTime());
+                    try{
+                        helper.assertTrue(level.addFreshEntity(body)&&HunterPresenceManager.profileFor(f.society,body)==p,
+                                "The actual native physical body is linked to the admitted Hunter");
+                        long beforeSave=com.huntersandgates.society.raid.NativeRaidPresence.epoch(p);
+                        var savePhysical=HunterPresenceManager.class.getDeclaredMethod("savePhysicalState",
+                                SocietyHunterProfile.class,HunterEntity.class,long.class);
+                        savePhysical.setAccessible(true);
+                        savePhysical.invoke(null,p,body,level.getGameTime());
+                        long afterSave=com.huntersandgates.society.raid.NativeRaidPresence.epoch(p);
+                        helper.assertTrue(afterSave>beforeSave&&afterSave>initialEpoch,
+                                "A real native physical save invalidates even a same-tick abstract admission");
+                    }finally{body.discard();}
+                    long observedEpoch=com.huntersandgates.society.raid.NativeRaidPresence.epoch(p);
+                    var reloaded=SocietyHunterProfile.load(p.save());
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeRaidPresence.epoch(reloaded)==observedEpoch,
+                            "Physical observation persists in the native Hunter record");
+                    var stale=SocietyHunterProfile.load(beforeBody);
+                    f.society.putHunterProfile(stale);
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeRaidPresence.epoch(stale)==observedEpoch,
+                            "Replacing the exact native identity with an older profile cannot erase physical evidence");
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
+                                    level,gate,isolated,f.society,rank,due,base,false)==base
+                                    &&!tags.contains("huntersgates_abstract_guild_raid"),
+                            "Even after physical discard and stale profile replacement the old gate token cannot resume abstract resolution");
+                    com.huntersandgates.society.raid.NativeAbstractGuildRaid.started(level,gate,isolated,f.society,false);
+                    helper.assertTrue(!tags.contains("huntersgates_abstract_guild_raid")
+                                    &&com.nexshey.huntersociety.gate.GateWorldRuntime.isLiveNpcRaid(gate)
+                                    &&tags.getLong("hs_live_npc_raid_due")==due,
+                            "A replayed admission callback cannot regain authority or change the native occupied raid");
+                    var malformed=p.save();
+                    malformed.putString(com.huntersandgates.society.raid.NativeRaidPresence.KEY,"unknown");
+                    var invalid=SocietyHunterProfile.load(malformed);
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeRaidPresence.epoch(invalid)<0
+                                    &&invalid.save().getString(com.huntersandgates.society.raid.NativeRaidPresence.KEY).equals("unknown"),
+                            "Unreadable presence evidence is retained rather than reset to an eligible epoch");
+                }else{
                 try{
                     tags.putLong("hs_live_npc_raid_due",due+1);
                     helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
                                     level,gate,isolated,f.society,rank,due+1,base,false)==base,
                             "A rescheduled native occupation cannot reuse the old tactical token");
                 }finally{tags.putLong("hs_live_npc_raid_due",due);}
-                var oldToken=frozen.copy();oldToken.putInt("schema",1);oldToken.remove("due");
+                helper.assertTrue(!tags.contains("huntersgates_abstract_guild_raid")
+                                &&com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
+                                    level,gate,isolated,f.society,rank,due,base,false)==base,
+                        "Restoring a rescheduled due tick cannot resurrect the revoked token");
+                // Reinsert the isolated fixture's original snapshot only to exercise
+                // independent corruption and observer probes, not a gameplay re-admission.
+                var oldToken=frozen.copy();oldToken.putInt("schema",2);
                 try{
                     tags.put("huntersgates_abstract_guild_raid",oldToken);
                     helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
                                     level,gate,isolated,f.society,rank,due,base,false)==base,
-                            "Legacy tokens with no frozen due tick retain native resolution");
+                            "Legacy tokens with no reviewed physical evidence retain native resolution");
                 }finally{tags.put("huntersgates_abstract_guild_raid",frozen);}
                 var observer=UUID.randomUUID();
                 com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,true);
@@ -464,6 +526,7 @@ public final class NativeSocietyEncounterGameTests {
                                 &&com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
                                     level,gate,isolated,f.society,rank,due,base,false)==base,
                         "A real native observer transition permanently returns the occupation to its native calculation");
+                }
             }finally{
                 com.nexshey.huntersociety.gate.GateWorldRuntime.clearGateRuntime(gate);
                 com.nexshey.huntersociety.gate.GateEntryManager.clearRaidOccupancy(gate);

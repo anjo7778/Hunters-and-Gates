@@ -2087,6 +2087,44 @@ justify it.
   6 annotated methods in that class including the new case; this is
   not a passed native test. Native integration acceptance remains queued.
 
+## Fifty-eighth slice: persisted physical authority watermark and stale occupation revocation
+
+- Native Hunter records now retain a monotonic physical-observation watermark.
+  Existing native save/discard hooks and optional native Hunter entity join/leave
+  events observe only the exact registered non-player Hunter when raiding or
+  in a native independent world activity. The server thread owns updates.
+  A same-tick observation consumes the previous watermark; a profile replacement
+  retains the strongest existing evidence. Unrecognized saved tags are preserved
+  and deny optional abstract authority; saturation also denies it. No new
+  health, fatigue, power, loot, death, outcome or native movement authority.
+- Fresh guild and independent occupation tokens freeze each member's epoch
+  and native presence pointer/last-seen tick. Any loaded native body or
+  changed physical evidence revokes the token; a stale/malformed occupation
+  or disabled policy cannot resume simply by returning to the earlier state
+  after a validation observation. Keep blocked forecast bytes until native
+  cleanup. Preexisting schema-2 guild / schema-1 independent tokens remain
+  native-only. Actual native observer entry still discards the forecast.
+- Scope guild admission to the genuine fresh native tryStartNpcRaid
+  invocation, using the same bounded identity evidence used by independent
+  raids. No adoption of an already live occupation, recursive invocation,
+  or gate invalidated within admission. Never cancel or replace the native
+  start. Continue checking tokens even when the forecast is absent or blocked.
+- Executed actual standalone Java 21 watermark smoke (exact helper blob
+  `8d3449bf2979b67fe25fbcd6c5f35c0a9bc0e9ee`): 10,000 sequences,
+  1,000,000 operations, 1,998,481 checks, 166,842 observations,
+  333,359 replacements and 1,658 invalid-evidence inputs passed.
+  Added JUnit and extended native admission fixture with actual Hunter
+  creation, native savePhysicalState invocation, discard, profile save/load,
+  stale replacement, malformed evidence and no-replay checks. These new
+  native fixtures have not executed yet. The standalone test is not proof
+  of native event ordering or physical save/rejoin.
+- Checkpoint 52–57 native jobs and dungeon-content audit were still queued
+  at inspection. A single-authority transfer of actual interior progress,
+  real rescue/evacuation, native outcome integration and final balance
+  acceptance remain open. This change prevents conflicting optional
+  authority; it does not transfer predicted injuries or simulate physical
+  combat. No main merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

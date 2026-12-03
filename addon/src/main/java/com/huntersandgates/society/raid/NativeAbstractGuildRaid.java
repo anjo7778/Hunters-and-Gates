@@ -23,12 +23,29 @@ public final class NativeAbstractGuildRaid {
     private static final String RED="hs_live_npc_raid_red_gate";
     private static final String DUE="hs_live_npc_raid_due";
     private static final int FORECAST_INTERVAL=400;
+    private static final ThreadLocal<RaidAdmissionScope<Entity>> SCOPE=new ThreadLocal<>();
     private record Occupation(CompoundTag token,List<SocietyHunterProfile> profiles,int rank,boolean red,long due) {}
     private NativeAbstractGuildRaid() {}
+
+    /** Only a fresh native invocation may create a new optional ownership snapshot. */
+    public static boolean begin(ServerLevel level,Entity gate,HunterSocietySavedData data,boolean observed){
+        var previous=SCOPE.get();
+        if(previous!=null){previous.invalidateAll();return false;}
+        if(!validLevel(level,gate)||observed||!NativeTacticalReadiness.enabled(level.getServer(),data)
+                ||GateWorldRuntime.isLiveNpcRaid(gate)
+                ||com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime.isLiveIndependentRaid(gate))return false;
+        var scope=new RaidAdmissionScope<Entity>();scope.offer(gate);SCOPE.set(scope);return true;
+    }
+    public static void end(){SCOPE.remove();}
+    private static boolean validLevel(ServerLevel level,Entity gate){
+        return level!=null&&gate!=null&&gate.level()==level&&!gate.isRemoved()&&level.getServer().isSameThread();
+    }
 
     /** Called after the actual native successful start. Never create or reserve a raid here. */
     public static void started(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data,
                                boolean observed) {
+        var scope=SCOPE.get();
+        if(scope==null||!validLevel(level,gate)||!scope.take(gate)||!GateWorldRuntime.isLiveNpcRaid(gate))return;
         clear(gate);
         if(observed)return;
         var current=capture(level,gate,guilds,data);
@@ -46,6 +63,7 @@ public final class NativeAbstractGuildRaid {
 
     public static void clear(Entity gate) {
         if(gate!=null&&gate.level() instanceof ServerLevel level&&level.getServer().isSameThread()){
+            var scope=SCOPE.get();if(scope!=null)scope.invalidate(gate);
             gate.getPersistentData().remove(TOKEN);
             NativeRaidForecast.clear(gate,NativeRaidForecast.GUILD);
         }
@@ -59,25 +77,35 @@ public final class NativeAbstractGuildRaid {
      */
     public static long requiredPower(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data,
                                      int rank,long now,long nativeRequirement,boolean observed) {
-        if(observed||gate==null||nativeRequirement<1||nativeRequirement>AbstractRaidPressure.MAX_NATIVE_POWER
-                ||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return nativeRequirement;
+        if(!validLevel(level,gate)||nativeRequirement<1||nativeRequirement>AbstractRaidPressure.MAX_NATIVE_POWER)return nativeRequirement;
+        if(observed){clear(gate);return nativeRequirement;}
+        if(!gate.getPersistentData().contains(TOKEN))return nativeRequirement;
         var current=capture(level,gate,guilds,data);
-        if(current==null||rank!=current.rank()||now<current.due()
-                ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return nativeRequirement;
+        if(current==null||!current.token().equals(gate.getPersistentData().getCompound(TOKEN))){
+            revoke(gate);return nativeRequirement;
+        }
+        if(rank!=current.rank()||now<current.due())return nativeRequirement;
         var roster=roster(level,current);
         return roster==null?nativeRequirement:AbstractRaidPressure.assess(roster,nativeRequirement,current.red()).adjustedRequirement();
     }
 
-    public static boolean tracksForecast(Entity gate){return NativeRaidForecast.tracked(gate,NativeRaidForecast.GUILD);}
+    private static void revoke(Entity gate){
+        var scope=SCOPE.get();if(scope!=null)scope.invalidate(gate);
+        gate.getPersistentData().remove(TOKEN);
+        NativeRaidForecast.block(gate,NativeRaidForecast.GUILD);
+    }
+    public static boolean tracksForecast(Entity gate){
+        return gate!=null&&(gate.getPersistentData().contains(TOKEN)||NativeRaidForecast.tracked(gate,NativeRaidForecast.GUILD));
+    }
 
     /** Called on the native loaded-gates observation only; forecasts never settle an operation. */
     public static void observeForecast(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data,
                                        long now,boolean observed){
-        if(!tracksForecast(gate))return;
+        if(!validLevel(level,gate)||!tracksForecast(gate))return;
         if(observed){clear(gate);return;}
         var current=capture(level,gate,guilds,data);
         if(current==null||!current.token().equals(gate.getPersistentData().getCompound(TOKEN))){
-            NativeRaidForecast.block(gate,NativeRaidForecast.GUILD);return;
+            revoke(gate);return;
         }
         var roster=roster(level,current);
         if(roster==null){NativeRaidForecast.block(gate,NativeRaidForecast.GUILD);return;}
@@ -88,10 +116,6 @@ public final class NativeAbstractGuildRaid {
     private static List<AbstractRaidPressure.Member> roster(ServerLevel level,Occupation current){
         var roster=new ArrayList<AbstractRaidPressure.Member>();
         for(var profile:current.profiles()){
-            // Looking up an existing entity UUID does not load a chunk. Even
-            // an ambiguous or stale loaded UUID makes the extension defer.
-            if(profile.presenceEntityId!=null)for(var dimension:level.getServer().getAllLevels())
-                if(dimension.getEntity(profile.presenceEntityId)!=null)return null;
             var role=NativeTacticalReadiness.role(profile.hunterClass);
             if(role==TacticalRaidAssessment.Role.UNKNOWN||profile.power<0
                     ||profile.power>AbstractRaidPressure.MAX_NATIVE_POWER||profile.combatFatigue<0||profile.combatFatigue>100
@@ -127,17 +151,22 @@ public final class NativeAbstractGuildRaid {
             var profile=data.getHunterProfile(id);
             if(profile==null||!id.equals(profile.hunterId)||!guildId.equals(profile.slrGuildId)
                     ||guild.getHunter(id)==null||profile.retirementRequested||profile.status==null
+                    ||data.getPlayerProfile(id)!=null||level.getServer().getPlayerList().getPlayer(id)!=null
                     ||profile.status!=HunterLifeStatus.ACTIVE&&profile.status!=HunterLifeStatus.INJURED
                     ||profile.operationalState!=HunterOperationalState.RAIDING
                     ||profile.hasIndependentWorldActivity())return null;
             profiles.add(profile);
         }
         boolean red=tags.getBoolean(RED);
-        var token=new CompoundTag();token.putInt("schema",2);token.putUUID("gate",gate.getUUID());
+        var token=new CompoundTag();token.putInt("schema",3);token.putUUID("gate",gate.getUUID());
         token.putUUID("guild",guildId);token.putLong("started",started);token.putLong("due",due);
         token.putInt("rank",rank);token.putBoolean("red",red);
         var members=new ListTag();
-        for(UUID id:sorted){var row=new CompoundTag();row.putUUID("id",id);members.add(row);}
+        for(var profile:profiles){
+            var row=new CompoundTag();row.putUUID("id",profile.hunterId);
+            if(!NativeRaidPresence.capture(level.getServer(),profile,row))return null;
+            members.add(row);
+        }
         token.put("members",members);
         return new Occupation(token,List.copyOf(profiles),rank,red,due);
     }

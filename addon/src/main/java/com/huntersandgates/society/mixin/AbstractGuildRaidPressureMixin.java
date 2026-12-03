@@ -2,6 +2,7 @@ package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.raid.NativeAbstractGuildRaid;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -23,12 +24,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class AbstractGuildRaidPressureMixin {
     @Shadow private static boolean hasActiveObservers(Entity gate){throw new AssertionError();}
 
-    @Inject(method="tryStartNpcRaid(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;"
+    @WrapMethod(method="tryStartNpcRaid(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;"
             +"Lnet/solocraft/guild/GuildSavedData;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;JLjava/util/Random;)Z",
-            at=@At("RETURN"))
-    private static void huntersgates$ownNewAbstractOccupation(ServerLevel level,Entity gate,GuildSavedData guilds,
-            HunterSocietySavedData data,long now,Random random,CallbackInfoReturnable<Boolean> callback){
-        if(callback.getReturnValueZ())NativeAbstractGuildRaid.started(level,gate,guilds,data,hasActiveObservers(gate));
+            remap=false,require=1)
+    private static boolean huntersgates$ownNewAbstractOccupation(ServerLevel level,Entity gate,GuildSavedData guilds,
+            HunterSocietySavedData data,long now,Random random,Operation<Boolean> original){
+        if(!NativeAbstractGuildRaid.begin(level,gate,data,gate==null||hasActiveObservers(gate)))
+            return original.call(level,gate,guilds,data,now,random);
+        try{
+            boolean started=original.call(level,gate,guilds,data,now,random);
+            if(started)NativeAbstractGuildRaid.started(level,gate,guilds,data,hasActiveObservers(gate));
+            return started;
+        }finally{NativeAbstractGuildRaid.end();}
     }
 
     @Inject(method="setObservedByPlayer(Lnet/minecraft/world/entity/Entity;Ljava/util/UUID;Z)V",at=@At("HEAD"))

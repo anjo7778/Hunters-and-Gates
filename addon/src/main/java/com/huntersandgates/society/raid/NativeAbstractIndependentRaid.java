@@ -39,7 +39,8 @@ public final class NativeAbstractIndependentRaid {
         var scope=SCOPE.get();
         if(scope==null||gate==null||gate.level()!=scope.level||gate.isRemoved())return;
         if(observed){observed(gate,true);return;}
-        if(IndependentHunterWorldRuntime.isLiveIndependentRaid(gate))return;
+        if(IndependentHunterWorldRuntime.isLiveIndependentRaid(gate)
+                ||com.nexshey.huntersociety.gate.GateWorldRuntime.isLiveNpcRaid(gate))return;
         scope.evidence.offer(gate);
     }
 
@@ -80,14 +81,25 @@ public final class NativeAbstractIndependentRaid {
         NativeRaidForecast.clear(gate,NativeRaidForecast.INDEPENDENT);
     }
 
-    public static boolean tracksForecast(Entity gate){return NativeRaidForecast.tracked(gate,NativeRaidForecast.INDEPENDENT);}
+    private static boolean validLevel(ServerLevel level,Entity gate){
+        return level!=null&&gate!=null&&gate.level()==level&&!gate.isRemoved()&&level.getServer().isSameThread();
+    }
+    private static void revoke(Entity gate){
+        var scope=SCOPE.get();
+        if(scope!=null&&scope.level==gate.level())scope.evidence.invalidate(gate);
+        gate.getPersistentData().remove(TOKEN);
+        NativeRaidForecast.block(gate,NativeRaidForecast.INDEPENDENT);
+    }
+    public static boolean tracksForecast(Entity gate){
+        return gate!=null&&(gate.getPersistentData().contains(TOKEN)||NativeRaidForecast.tracked(gate,NativeRaidForecast.INDEPENDENT));
+    }
 
     public static void observeForecast(ServerLevel level,Entity gate,HunterSocietySavedData data,long now,boolean observed){
-        if(!tracksForecast(gate))return;
+        if(!validLevel(level,gate)||!tracksForecast(gate))return;
         if(observed){clear(gate);return;}
         var current=capture(level,gate,data);
         if(current==null||!current.token().equals(gate.getPersistentData().getCompound(TOKEN))){
-            NativeRaidForecast.block(gate,NativeRaidForecast.INDEPENDENT);return;
+            revoke(gate);return;
         }
         NativeRaidForecast.observe(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),current.members(),
                 current.due(),current.rank(),false,FORECAST_INTERVAL,now);
@@ -96,11 +108,14 @@ public final class NativeAbstractIndependentRaid {
     /** Change only the original resolver's required power, never its success roll or settlement. */
     public static long requiredPower(ServerLevel level,Entity gate,HunterSocietySavedData data,int rank,
                                      long now,long nativeRequirement,boolean observed){
-        if(observed||gate==null||nativeRequirement<1||nativeRequirement>AbstractRaidPressure.MAX_NATIVE_POWER
-                ||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return nativeRequirement;
+        if(!validLevel(level,gate)||nativeRequirement<1||nativeRequirement>AbstractRaidPressure.MAX_NATIVE_POWER)return nativeRequirement;
+        if(observed){clear(gate);return nativeRequirement;}
+        if(!gate.getPersistentData().contains(TOKEN))return nativeRequirement;
         var current=capture(level,gate,data);
-        if(current==null||rank!=current.rank()||now<current.due()
-                ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return nativeRequirement;
+        if(current==null||!current.token().equals(gate.getPersistentData().getCompound(TOKEN))){
+            revoke(gate);return nativeRequirement;
+        }
+        if(rank!=current.rank()||now<current.due())return nativeRequirement;
         // This independent native resolver does not expose the guild red-gate flag.
         // Do not invent a red-gate multiplier or replace any native threat modifier.
         return AbstractRaidPressure.assess(current.members(),nativeRequirement,false).adjustedRequirement();
@@ -130,8 +145,6 @@ public final class NativeAbstractIndependentRaid {
                     ||p.independentActivityGateRank!=rank||p.independentActivityStartedTick<0
                     ||p.independentActivityStartedTick>due||data.getPlayerProfile(id)!=null
                     ||level.getServer().getPlayerList().getPlayer(id)!=null)return null;
-            if(p.presenceEntityId!=null)for(var dimension:level.getServer().getAllLevels())
-                if(dimension.getEntity(p.presenceEntityId)!=null)return null;
             var role=NativeTacticalReadiness.role(p.hunterClass);
             if(role==TacticalRaidAssessment.Role.UNKNOWN||p.power<0||p.power>AbstractRaidPressure.MAX_NATIVE_POWER
                     ||p.combatFatigue<0||p.combatFatigue>100||p.discipline<0||p.discipline>100
@@ -139,9 +152,10 @@ public final class NativeAbstractIndependentRaid {
             roster.add(new AbstractRaidPressure.Member(id,p.power,role.offense,role.endurance,role.reach,
                     p.combatFatigue,p.discipline,p.reliability,p.status==HunterLifeStatus.INJURED||p.injuryDaysRemaining>0));
             var row=new CompoundTag();row.putUUID("id",id);row.putLong("started",p.independentActivityStartedTick);
+            if(!NativeRaidPresence.capture(level.getServer(),p,row))return null;
             members.add(row);
         }
-        var token=new CompoundTag();token.putInt("schema",1);token.putUUID("gate",gate.getUUID());
+        var token=new CompoundTag();token.putInt("schema",2);token.putUUID("gate",gate.getUUID());
         token.putUUID("group",group);token.putLong("due",due);token.putInt("rank",rank);token.put("members",members);
         return new Occupation(token,List.copyOf(roster),rank,due);
     }

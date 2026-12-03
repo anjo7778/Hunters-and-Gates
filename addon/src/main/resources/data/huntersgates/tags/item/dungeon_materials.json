@@ -15,6 +15,15 @@
     "minecraft:rabbit_hide",
     "minecraft:prismarine_shard",
     "minecraft:prismarine_crystals",
-    "minecraft:shulker_shell"
+    "minecraft:shulker_shell",
+    "huntersgates:raw_argentite",
+    "huntersgates:raw_mithril",
+    "huntersgates:raw_adamantite",
+    "huntersgates:raw_orichalcum",
+    "huntersgates:raw_aetherium",
+    "huntersgates:raw_abyssium",
+    "huntersgates:raw_astralite",
+    "huntersgates:raw_voidsteel",
+    "huntersgates:raw_primordium"
   ]
 }

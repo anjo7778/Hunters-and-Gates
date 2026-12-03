@@ -649,7 +649,8 @@ public final class JudgmentHall {
             if(now>=nextChannel){
                 var guardian=enemies.values().stream().filter(Mob::isAlive).findFirst().orElse(null);if(guardian==null)return;
                 channelTarget=guardian.getUUID();channelStrike=now+40;guardian.setNoAi(true);guardian.setDeltaMovement(Vec3.ZERO);
-                tell("Soul channel — interrupt the marked guardian with a useful owned soul technique.");
+                tell(chamber==Chamber.RESISTANCE?"Soul strike incoming — use cover or defense."
+                        :"Soul channel — interrupt the marked guardian with a useful owned soul technique.");
             }
         }
         void mark(Vec3 at,double radius){

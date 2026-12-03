@@ -29,6 +29,7 @@
     "TournamentTargetMixin",
     "TournamentSkillDispatchMixin",
     "TournamentSkillRegistryMixin",
+    "TournamentProjectileOwnerAccess",
     "NativeActionCastMixin"
   ],
   "client": [

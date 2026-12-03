@@ -72,6 +72,10 @@ public final class JudgmentRoomReachabilityGameTests {
         int boneCast,bossRoot;boolean colossusCommanded;long woundedAt=-1000;
         String lastReport="before admission";
         String lastDamage="none",lastActionWait="none";boolean damageWatching,readinessReported;
+        long spaceFirstReady=-1;
+        int spaceDependencyChunks,spaceReadyTicks,spaceWaitTicks,spaceHazards,spacePaidCasts;
+        boolean spaceHazardPresent;
+        final Deque<String> spaceTrace=new ArrayDeque<>();
         final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> damageObserver=this::observeDamage;
         final Set<Integer> phases=new HashSet<>();
         Room(GameTestHelper h,int checkpoint){this(h,checkpoint,false);}
@@ -117,6 +121,7 @@ public final class JudgmentRoomReachabilityGameTests {
             // Readiness must not add an uncontrolled fight before the measured
             // native casts, guards, hostile wounds and real guardian defeats.
             stageOpponents(session().enemies().values());
+            if(room()==3)completeSpaceChunkDependencies();
             f.acknowledgeNativeTeleports();
             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
@@ -159,7 +164,18 @@ public final class JudgmentRoomReachabilityGameTests {
             var mobs=s.enemies().values().stream().filter(Mob::isAlive).toList();
             stageOpponents(mobs);
             if(room()==8&&!readinessReported){readinessReported=true;LOGGER.info("JUDGMENT_VITALITY_NATIVE first callback: health={}, position={}, fallDistance={}, readiness={}",p.getHealth(),p.position(),p.fallDistance,readiness());}
-            if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())||mobs.stream().anyMatch(m->m.tickCount==0))return;
+            if(room()==3){
+                if(s.hazard()!=null&&!spaceHazardPresent){spaceHazards++;traceSpace("hazard "+spaceHazards+" at "+s.hazard());}
+                spaceHazardPresent=s.hazard()!=null;
+            }
+            if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())||mobs.stream().anyMatch(m->m.tickCount==0)){
+                if(room()==3)spaceWaitTicks++;
+                return;
+            }
+            if(room()==3){
+                spaceReadyTicks++;
+                if(spaceFirstReady<0){spaceFirstReady=p.level().getGameTime();LOGGER.info("JUDGMENT_SPACE_NATIVE actual first readiness: {}",readiness());}
+            }
             observed=true;p.doTick();p.setOnGround(true);
             // Actual native death can precede the next Hall checkpoint tick.
             // An empty room is observed, never replaced with a synthetic kill.
@@ -191,7 +207,7 @@ public final class JudgmentRoomReachabilityGameTests {
                 }
                 case 2 -> attack(mobs,now);
                 case 3 -> {
-                    if(s.hazard()!=null&&p.position().distanceToSqr(s.hazard())<2.56&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")){
+                    if(s.hazard()!=null&&p.position().distanceToSqr(s.hazard())<2.56&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")&&nativeCastReady()){
                         p.setYRot(p.getX()>JudgmentArenaLayout.center(3)?90:-90);p.setXRot(0);p.setYHeadRot(p.getYRot());cast("shortcut",null,false);
                     }else if(s.hazard()==null&&s.visitedSeals().size()<4){
                         int next=java.util.stream.IntStream.range(0,4).filter(i->!s.visitedSeals().contains(i)).findFirst().orElseThrow();
@@ -211,10 +227,40 @@ public final class JudgmentRoomReachabilityGameTests {
         }
         boolean stateSystem(){return NativeHunterAccess.isSystemPlayer(f.player);}
         void stageOpponents(Collection<? extends Mob> mobs){for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}}
+        void completeSpaceChunkDependencies(){
+            // This accelerated GameTest crosses all four seals and paid blink
+            // destinations. Complete the native radius-two FULL prerequisites
+            // for those room chunks before the timed fixture callbacks. The
+            // existing Hall ticket owns this footprint; no custom ticket, entity tick,
+            // hazard, receipt or objective is added by this preparation.
+            int center=JudgmentArenaLayout.center(room()),radius=JudgmentArenaLayout.RADIUS;
+            var required=new TreeSet<Long>();
+            for(int x=Math.floorDiv(center-radius,16);x<=Math.floorDiv(center+radius,16);x++)
+                for(int z=Math.floorDiv(-radius,16);z<=Math.floorDiv(radius,16);z++)
+                    for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++)
+                        required.add(net.minecraft.world.level.ChunkPos.asLong(x+dx,z+dz));
+            var level=f.player.serverLevel();
+            for(long key:required)level.getChunk(net.minecraft.world.level.ChunkPos.getX(key),
+                    net.minecraft.world.level.ChunkPos.getZ(key),net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+            spaceDependencyChunks=required.size();
+            LOGGER.info("JUDGMENT_SPACE_NATIVE completed {} native FULL dependencies for the authored room footprint",spaceDependencyChunks);
+        }
+        void traceSpace(String event){
+            spaceTrace.addLast("+"+(f.player.level().getGameTime()-started)+": "+event);
+            while(spaceTrace.size()>12)spaceTrace.removeFirst();
+        }
+        String latestSpaceEvent(){
+            String last=spaceTrace.peekLast();
+            return last==null?"none":last.substring(0,Math.min(last.length(),160));
+        }
         String readiness(){
             var s=session();if(s==null)return "no session";
             return "owner="+f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())+"; guardians="+
-                    s.enemies().values().stream().map(m->m.getId()+":ticks="+m.tickCount+",ticking="+f.player.serverLevel().isPositionEntityTicking(m.blockPosition())+",noAi="+m.isNoAi()+",pos="+m.position()).toList();
+                    s.enemies().values().stream().map(m->m.getId()+":ticks="+m.tickCount+",ticking="+f.player.serverLevel().isPositionEntityTicking(m.blockPosition())+",noAi="+m.isNoAi()+",pos="+m.position()).toList()
+                    +(room()==3?"; space FULL="+spaceDependencyChunks+", elapsed="+(f.player.level().getGameTime()-started)
+                            +", firstReady="+(spaceFirstReady<0?-1:spaceFirstReady-started)+", readyTicks="+spaceReadyTicks+", waitTicks="+spaceWaitTicks
+                            +", hazards="+spaceHazards+", paidCasts="+spacePaidCasts+", position="+f.player.position()+", hazard="+s.hazard()
+                            +", cooldown="+AbilityCooldowns.remainingTicks(f.player,"huntersgates","shortcut")+", latest="+latestSpaceEvent():"");
         }
         void observeDamage(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre event){
             if(event.getEntity()!=f.player)return;
@@ -266,7 +312,7 @@ public final class JudgmentRoomReachabilityGameTests {
                     var patch=EpicFightCapabilities.getServerPlayerPatch(p);
                     if(s.guards()<2){line(mobs.getFirst(),1.8);nativeGuard(mobs.getFirst(),now);return;}
                     patch.resetHolding();
-                    if(s.hazard()!=null&&p.position().distanceToSqr(s.hazard())<2.56&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")){
+                    if(s.hazard()!=null&&p.position().distanceToSqr(s.hazard())<2.56&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","shortcut")&&nativeCastReady()){
                         p.setYRot(p.getX()>JudgmentArenaLayout.center(3)?90:-90);p.setXRot(0);p.setYHeadRot(p.getYRot());cast("shortcut",null,false);
                     }else if(s.hazard()==null&&s.visitedSeals().size()<4){
                         int next=java.util.stream.IntStream.range(0,4).filter(i->!s.visitedSeals().contains(i)).findFirst().orElseThrow();
@@ -375,11 +421,16 @@ public final class JudgmentRoomReachabilityGameTests {
         }
         void cast(String id,Mob target,boolean feet){
             var p=f.player;if(target!=null){p.lookAt(EntityAnchorArgument.Anchor.EYES,feet?target.position():target.getEyePosition());p.setYHeadRot(p.getYRot());}
-            double before=HunterMana.current(p);String admission=castReadiness(id);
+            double before=HunterMana.current(p);Vec3 beforePosition=p.position();String admission=castReadiness(id);
             boolean handled=HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get(id).name());
             h.assertTrue(handled&&HunterMana.current(p)<before,
                     "Actual native paid room technique "+id+"; "+JudgmentHallTestAccess.status(p)
                             +"; handled="+handled+", mana="+before+"->"+HunterMana.current(p)+"; admission="+admission);castAt=p.level().getGameTime();
+            if(room()==3&&id.equals("shortcut")){
+                spacePaidCasts++;
+                traceSpace("paid shortcut "+spacePaidCasts+" from "+beforePosition+" to "+p.position()
+                        +", mana="+before+"->"+HunterMana.current(p)+", "+JudgmentHallTestAccess.status(p));
+            }
         }
         void attack(List<Mob> mobs,long now){
             if(mobs.isEmpty()||now-attackAt<12)return;attackAt=now;
@@ -392,6 +443,11 @@ public final class JudgmentRoomReachabilityGameTests {
                     +"; last action wait="+lastActionWait+"; last damage="+lastDamage;
             close();h.fail(failure.getMessage()+"; last room="+status+details);
         }}
-        @Override public void close(){if(closed)return;closed=true;if(damageWatching){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(damageObserver);damageWatching=false;}if(f.player.level().dimension().equals(JudgmentHall.DIMENSION))JudgmentHallTestAccess.leave(f.player,true);f.close();}
+        @Override public void close(){
+            if(closed)return;closed=true;
+            if(room()==3)LOGGER.info("JUDGMENT_SPACE_NATIVE bounded cue/cast trace: {}",spaceTrace);
+            if(damageWatching){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(damageObserver);damageWatching=false;}
+            if(f.player.level().dimension().equals(JudgmentHall.DIMENSION))JudgmentHallTestAccess.leave(f.player,true);f.close();
+        }
     }
 }

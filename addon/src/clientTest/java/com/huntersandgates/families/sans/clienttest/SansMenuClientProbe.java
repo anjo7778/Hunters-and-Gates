@@ -2,6 +2,8 @@ package com.huntersandgates.families.sans.clienttest;
 
 import com.huntersandgates.families.sans.SansMenuNetwork;
 import com.huntersandgates.families.sans.SansQualification;
+import com.huntersandgates.families.sans.JudgmentNativeAccess;
+import com.huntersandgates.families.sans.JudgmentTrialProgress;
 import com.huntersandgates.families.sans.client.SansControlScreen;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.test.client.extensions.FamilyClientProbe.Host;
@@ -17,7 +19,17 @@ final class SansMenuClientProbe {
     private SansMenuClientProbe() {}
     static void plan(Host host){
         CompoundTag[] progression={null};
-        host.serverAction("retain actual qualification before opening Sans controls",p->progression[0]=p.getData(PowerProfiles.PROGRESSION).copy());
+        JudgmentNativeAccess.View[] nativeState={null};
+        String[] prerequisites=new String[2];
+        host.serverAction("retain actual qualification before opening Sans controls",p->{
+            progression[0]=p.getData(PowerProfiles.PROGRESSION).copy();
+            nativeState[0]=JudgmentNativeAccess.view(p).orElseThrow();
+            prerequisites[0]=SansQualification.lockReason(p,JudgmentTrialProgress.Trial.AUTHORITY);
+            prerequisites[1]=SansQualification.lockReason(p,JudgmentTrialProgress.Trial.ASCENSION);
+            host.check(!prerequisites[0].isBlank()&&!prerequisites[1].isBlank()
+                    &&!SansQualification.trueAuthority(p)&&!SansQualification.godQualified(p),
+                    "The disposable Transcendent gallery has genuine unearned Authority and Ascension prerequisites");
+        });
         host.action("open production Sans controls with the owner command",()->Minecraft.getInstance().player.connection.sendCommand("huntersans menu"));
         host.await("actual owner menu packet opens its production screen",()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT
                 &&screen().observedState().owner().equals(Minecraft.getInstance().player.getUUID()));
@@ -35,13 +47,24 @@ final class SansMenuClientProbe {
                 "The production screen exposes the separately earned original-root profiles"));
         capture(host,SansControlScreen.Page.COLOSSUS);
         page(host,SansControlScreen.Page.PROGRESSION,"Progression");
-        host.action("assert the genuine Authority limitation is visible",()->host.check(screen().observedState().progression().contains("Authority")
-                &&screen().observedState().progression().contains("unavailable"),"The native progress readout explains unavailable Authority without granting it"));
+        host.action("assert the actual earned Authority and Ascension prerequisites are visible",()->{
+            var state=screen().observedState();
+            host.check(state.progression().contains("Unavailable: True Authority.")&&state.progression().contains(prerequisites[0])
+                    &&state.progression().contains("Unavailable: God of Judgment.")&&state.progression().contains(prerequisites[1])
+                    &&!state.progression().contains("True Authority earned.")&&!state.progression().contains("God of Judgment earned."),
+                    "The decoded native progress readout explains this owner's actual earned prerequisites without granting them");
+            for(String id:List.of("sans_absolute_dominion","sans_final_judgment","sans_infinite_corridor","sans_gaster_armageddon")){
+                String reason=id.equals("sans_gaster_armageddon")?prerequisites[1]:prerequisites[0];
+                host.check(state.abilities().stream().anyMatch(a->a.id().equals(id)&&!a.lock().isBlank()&&a.lock().contains(reason)),
+                        "The production loadout retains the actual earned prerequisite on "+id);
+            }
+        });
         capture(host,SansControlScreen.Page.PROGRESSION);
         host.action("close the production Sans control screen",()->click("Close"));
         host.await("production menu returns to native gameplay",()->Minecraft.getInstance().screen==null);
         host.serverAction("menu navigation preserves the actual qualification",p->host.check(
-                progression[0].equals(p.getData(PowerProfiles.PROGRESSION))&&!SansQualification.trueAuthority(p)&&!SansQualification.godQualified(p),
+                progression[0].equals(p.getData(PowerProfiles.PROGRESSION))&&nativeState[0].equals(JudgmentNativeAccess.view(p).orElseThrow())
+                        &&!SansQualification.trueAuthority(p)&&!SansQualification.godQualified(p),
                 "Opening and navigating the production menu grants no skill, certificate, Authority, or God qualification"));
     }
     private static void page(Host host,SansControlScreen.Page page,String button){

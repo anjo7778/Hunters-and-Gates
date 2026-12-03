@@ -129,7 +129,7 @@ public final class OsteoforgeCycleClientProbe {
             host.check(HunterMana.current(p)==paidBalance,"No additional native mana at held generation "+generation);
             switchedAt=p.level().getGameTime();return true;
         });
-        host.armCasterFrameCapture(key,ID,()->ready(form,generation)
+        host.armCasterFrameCapture(key,ID,()->ready(form,generation)&&visibleNativeHandPose(form,generation)
                     &&(form!=OsteoforgeNativeForms.Form.STAFF||provider!=OsteoforgeSwitchLedger.StaffProvider.JINGUBANG||visibleStaffDraw())
                     &&FamilyRenderAudit.inFrame(ID,"osteoforge_held_"+form.name().toLowerCase(Locale.ROOT))
                     &&(form!=OsteoforgeNativeForms.Form.ECLIPSE||FamilyRenderAudit.inFrame(ID,"osteoforge_eclipse_handle")),
@@ -215,6 +215,26 @@ public final class OsteoforgeCycleClientProbe {
     private boolean ready(OsteoforgeNativeForms.Form form,long generation){
         var request=clientRequest(form,generation);if(request.isEmpty()||OsteoforgeHeldRenderObservation.current(request.orElseThrow()).isEmpty())return false;
         return nativeSynchronized();
+    }
+    @SuppressWarnings("unchecked")
+    private boolean visibleNativeHandPose(OsteoforgeNativeForms.Form form,long generation){
+        var request=clientRequest(form,generation);if(request.isEmpty())return false;
+        var draw=OsteoforgeHeldRenderObservation.current(request.orElseThrow()).orElse(Map.of());
+        var transform=(Map<String,Object>)draw.getOrDefault("transform",Map.of());
+        var mesh=(Map<String,Object>)draw.getOrDefault("mesh",Map.of());
+        var before=(List<Number>)transform.getOrDefault("before",List.of());
+        if(before.size()!=16||!(mesh.get("actor_scale") instanceof Number scale)
+                ||!Double.isFinite(scale.doubleValue())||scale.doubleValue()<=0)return false;
+        // The pinned native player scale is .9375. Its composite equip_item
+        // animation grows Tool_R from .001 while the base still reports idle.
+        // Wait for an actual meaningful hand pose; never normalize its matrix.
+        // Morph captures deliberately keep their genuine shrinking poses.
+        for(int column=0;column<3;column++){
+            double x=before.get(column*4).doubleValue(),y=before.get(column*4+1).doubleValue(),z=before.get(column*4+2).doubleValue();
+            double basis=Math.sqrt(x*x+y*y+z*z);
+            if(!Double.isFinite(basis)||basis<.8*scale.doubleValue())return false;
+        }
+        return true;
     }
     private boolean nativeSynchronized(){var client=clientNative();return !client.isEmpty()
             &&client.entrySet().stream().allMatch(e->Objects.equals(e.getValue(),nativeReadout.get(e.getKey())));}

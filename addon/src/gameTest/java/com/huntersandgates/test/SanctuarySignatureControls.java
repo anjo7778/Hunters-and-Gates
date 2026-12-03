@@ -55,21 +55,6 @@ final class SanctuarySignatureControls {
                 f.assertPartial("The due owner poll does not acquire the three missing native chunks");
                 f.assertCustody();
 
-                p.setPos(f.plot.x()-9.5,64,f.plot.z()-5.5);
-                h.assertTrue(!SanctuaryFacilities.refreshGallery(p),"Unavailable signature refuses actual gallery admission");
-                p.setPos(f.plot.x()+8.5,64,f.plot.z()-6.5);
-                h.assertTrue(!SanctuaryFacilities.atLaboratory(p)&&SanctuaryFacilities.labReport(p).isEmpty()
-                    &&p.getServer().getCommands().getDispatcher().execute(
-                        "huntersystem sanctuary facilities lab research",p.createCommandSourceStack())==0,
-                    "Unavailable signature refuses native laboratory inspection and paid research admission");
-                p.setPos(f.plot.x()+3.5,64,f.plot.z()-1.5);p.setOnGround(true);
-                h.assertTrue(!SanctuaryFacilities.beginCourse(p),"Unavailable signature refuses movement-course admission at its real start");
-                p.setPos(f.plot.x()+4.5,64,f.plot.z()-1.5);p.setOnGround(true);
-                h.assertTrue(!SanctuaryCombatPractice.start(p,SanctuaryCombatPractice.Mode.TARGET)
-                    &&SanctuaryCombatPractice.report(p).isEmpty(),
-                    "Unavailable signature refuses combat-practice admission and private reports");
-                f.assertPartial("All real facility entry points remain loaded-only");f.assertCustody();
-
                 p.setPos(f.plot.x()+13.5,64,f.plot.z()+6.5);f.tick(false);
                 h.assertTrue(p.serverLevel()==level
                     &&p.position().distanceToSqr(Vec3.atBottomCenterOf(SanctuaryLayout.landing(f.plot)))<1
@@ -88,6 +73,40 @@ final class SanctuarySignatureControls {
                 h.assertTrue(signature(level,f.plot).equals("MISMATCH")&&f.loaded()==1,
                     "A real later loaded wrong marker dominates the three genuinely absent chunks");
                 f.tick(true);f.assertReturned();f.assertCustody();
+            }
+
+            // NeoForge Entity.setPosRaw loads the destination chunk for an
+            // added entity. Use a different actual owner for each station, so
+            // fixture navigation cannot populate the intentionally absent
+            // signature chunks before the real facility admission call.
+            for(String facility:List.of("gallery","laboratory","practice")){
+                double x=facility.equals("gallery")?-9.5:facility.equals("laboratory")?8.5:3.5;
+                double z=facility.equals("gallery")?-5.5:facility.equals("laboratory")?-6.5:-1.5;
+                try(var f=new Owner(h,level,origin,x,z)){
+                    var p=f.player();var position=p.position();var checkpoint=p.getData(PrivateSanctuary.RETURN).copy();
+                    f.tick(true);
+                    h.assertTrue(p.serverLevel()==level&&p.position().equals(position)
+                        &&p.getData(PrivateSanctuary.RETURN).equals(checkpoint),
+                        "A due unavailable-signature poll preserves the actual owner at its loaded physical station: "+facility);
+                    switch(facility){
+                        case "gallery"->h.assertTrue(!SanctuaryFacilities.refreshGallery(p),
+                            "Unavailable signature refuses actual gallery admission at its native station");
+                        case "laboratory"->h.assertTrue(!SanctuaryFacilities.atLaboratory(p)&&SanctuaryFacilities.labReport(p).isEmpty()
+                            &&p.getServer().getCommands().getDispatcher().execute(
+                                "huntersystem sanctuary facilities lab research",p.createCommandSourceStack())==0,
+                            "Unavailable signature refuses native laboratory inspection and paid research admission");
+                        case "practice"->{
+                            h.assertTrue(!SanctuaryFacilities.beginCourse(p),
+                                "Unavailable signature refuses movement-course admission at its real start");
+                            p.setPos(f.plot.x()+4.5,64,f.plot.z()-1.5);p.setOnGround(true);
+                            h.assertTrue(!SanctuaryCombatPractice.start(p,SanctuaryCombatPractice.Mode.TARGET)
+                                &&SanctuaryCombatPractice.report(p).isEmpty(),
+                                "Unavailable signature refuses combat-practice admission and private reports");
+                        }
+                        default->throw new IllegalStateException(facility);
+                    }
+                    f.assertPartial("The actual facility call acquires no absent native signature chunk: "+facility);f.assertCustody();
+                }
             }
 
             try(var f=new Owner(h,level,origin)){
@@ -162,7 +181,8 @@ final class SanctuarySignatureControls {
         final ThreadLocal<ServerLevel> writing;
         CompoundTag vault,ledgerSnapshot;ListTag inventory;double xp,gold;
 
-        @SuppressWarnings("unchecked") Owner(GameTestHelper h,ServerLevel level,BlockPos origin)throws Exception{
+        Owner(GameTestHelper h,ServerLevel level,BlockPos origin)throws Exception{this(h,level,origin,.5,6.5);}
+        @SuppressWarnings("unchecked") Owner(GameTestHelper h,ServerLevel level,BlockPos origin,double x,double z)throws Exception{
             this.h=h;this.level=level;this.origin=origin;
             hunter=TestHunters.awakenedInLevel(h,level);var p=player();
             var get=SanctuaryLedger.class.getDeclaredMethod("get",net.minecraft.server.MinecraftServer.class);get.setAccessible(true);
@@ -176,9 +196,9 @@ final class SanctuarySignatureControls {
             try{
                 h.assertTrue(loaded()==0&&signature(level,plot).equals("UNAVAILABLE")&&loaded()==0,
                     "The actual remote owner plot starts absent and observation acquires no native chunk");
-                load(new ChunkPos(plot.x()>>4,plot.z()>>4));
+                load(new ChunkPos(BlockPos.containing(plot.x()+x,64,plot.z()+z)));
                 hunter.state().Player=true;hunter.state().Level=PrivateSanctuary.UNLOCK_LEVEL;hunter.state().dungeoning=false;
-                p.setPos(plot.x()+.5,64,plot.z()+6.5);p.setOnGround(true);
+                p.setPos(plot.x()+x,64,plot.z()+z);p.setOnGround(true);
                 byId.put(p.getUUID(),p);players.add(p);level.addNewPlayer(p);
                 p.setData(PrivateSanctuary.RETURN,new PrivateSanctuary.ReturnPoint(p.getUUID(),plot.index(),
                     origin.getX()+.5,origin.getY(),origin.getZ()+.5,0,0).save());
@@ -200,7 +220,11 @@ final class SanctuarySignatureControls {
         ServerPlayer player(){return hunter.player;}
         int loaded(){int count=0;for(int x=(plot.x()-8)>>4;x<=(plot.x()+7)>>4;x++)
             for(int z=(plot.z()-4)>>4;z<=(plot.z()+3)>>4;z++)if(level.getChunkSource().getChunkNow(x,z)!=null)count++;return count;}
-        void assertPartial(String message)throws Exception{h.assertTrue(loaded()==1&&signature(level,plot).equals("UNAVAILABLE")&&loaded()==1,message);}
+        void assertPartial(String message)throws Exception{
+            int before=loaded();String observed=signature(level,plot);int after=loaded();
+            h.assertTrue(before==1&&observed.equals("UNAVAILABLE")&&after==1,
+                message+" loaded="+before+"->"+after+" signature="+observed);
+        }
         void load(ChunkPos pos){
             var chunk=level.getChunk(pos.x,pos.z);chunks.put(pos,chunk);
             SanctuaryLayout.plan(plot).forEach((block,state)->{if(new ChunkPos(block).equals(pos))write(block,state);});

@@ -26,6 +26,9 @@ public final class HuntersGates {
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
+        if (ModList.get().isLoaded("epicfight")) {
+            com.huntersandgates.integration.epic.NativeNpcLocomotion.init(modBus);
+        }
         modBus.addListener(this::commonSetup);
         com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);

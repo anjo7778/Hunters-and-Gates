@@ -26,6 +26,9 @@ A published addon tag does not itself change the installed pack pin.
 - Keep SLR's System/status window and one authoritative progression model.
 - Use Epic Fight and native Weapons of Miracles combat; add compatible ParCool /
   Epic ParCool traversal after testing the exact versions together.
+- Human NPCs should use natural idle, walking and running animations. Standard
+  vanilla humanoid walking is not the intended final presentation; preserve
+  creature-specific rigs and authenticate each supported NPC integration.
 - Reuse existing/native-compatible animations, including visible active-cast
   movement. No custom player combat animation pipeline.
 - This is independent from the SAO gameplay project. No SAO wheel, floor system,
@@ -111,6 +114,12 @@ Remaining acceptance: full integrated source verification, chained native
 attacks and innates, live defense and interruption, camera/obstacle coverage,
 control/visual review with the private profile, published dependency pins and
 Windows delivery. The active managed release remains 0.5.0-alpha.5.
+
+The [NPC locomotion candidate](NPC_LOCOMOTION.md) adds native Epic Fight
+presentation for exact SLR Hunters and the stationary Association secretary,
+preserving existing AI, skins, equipment and action ownership. It has separate
+native and rendered acceptance gates. It does not claim a universal civilian or
+boss conversion, or completed NPC Epic Fight weapon combos.
 
 ## 2.5. Power catalogue, mastery and awakening policy — partially implemented
 

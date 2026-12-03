@@ -22,6 +22,8 @@ on:
       - 'overrides/**'
       - '.github/workflows/powers.yml'
       - '.github/workflows/client.yml'
+      - '.github/workflows/npc-locomotion.yml'
+      - 'tools/verify_npc_locomotion.py'
       - 'tools/verify_client_smoke.py'
       - 'tools/verify_interface_journeys.py'
       - 'tools/verify_tournament_enrollment.py'
@@ -40,6 +42,9 @@ concurrency:
 jobs:
   client-smoke:
     uses: ./.github/workflows/client.yml
+
+  npc-locomotion-smoke:
+    uses: ./.github/workflows/npc-locomotion.yml
 
   city-smoke:
     uses: ./.github/workflows/city-client.yml
@@ -104,7 +109,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke]
+    needs: [build-and-test, client-smoke, npc-locomotion-smoke, city-smoke]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

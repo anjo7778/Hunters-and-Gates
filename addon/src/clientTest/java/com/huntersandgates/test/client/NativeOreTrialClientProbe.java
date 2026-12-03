@@ -126,6 +126,8 @@ public final class NativeOreTrialClientProbe {
                 new BlockPos(p.cell().x(),p.cell().y(),p.cell().z()))),"Exact witnessed original authored placement cells");
             var remainingWitness=com.huntersandgates.equipment.NativeGateDepositContext.observedOreCells(level,generatedId);
             check(remainingWitness.size()==total-extracted.size(),"Loaded native survey reflects actual physical extraction");
+            check(com.huntersandgates.equipment.NativeGateDepositContext.originalOreCandidates(level,generatedId).equals(remainingWitness),
+                "Ordinary generator original candidates retire with physical extraction");
             NativeOreTrial.generated(level,trial.dungeon(),result);
             check(ledger.confirmedPlacements(generatedId).filter(confirmed::equals).isPresent(),
                 "Generation replay cannot amend exact placement evidence");

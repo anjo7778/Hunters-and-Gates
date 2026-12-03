@@ -207,8 +207,22 @@ public final class NativeFlightStallObservation {
         long[] all = bean.getAllThreadIds();
         long[] candidates = Arrays.copyOf(all, Math.min(all.length, MAX_CANDIDATES));
         List<ThreadInfo> relevant = new ArrayList<>();
-        for (ThreadInfo info : bean.getThreadInfo(candidates, 0))
-            if (info != null && (info.getThreadName().equals("Render thread") || worker(info.getThreadName()))) relevant.add(info);
+        int[] categories = new int[10];
+        for (ThreadInfo info : bean.getThreadInfo(candidates, 0)) {
+            if (info == null) continue;
+            String name = info.getThreadName();
+            int category = workerCategory(name);
+            if (category >= 0) categories[category]++;
+            else if (name.equals("Render thread")) categories[9]++;
+            if (name.equals("Render thread") || category >= 0) relevant.add(info);
+        }
+        // These fixed categories describe the earlier bounded metadata read,
+        // including eligible renamed workers omitted by the four-extra cap.
+        text.add("metadata_worldgen=" + categories[0] + " metadata_light=" + categories[1]
+                + " metadata_sorter=" + categories[2] + " metadata_init_biomes=" + categories[3]
+                + " metadata_wgen_fill_noise=" + categories[4] + " metadata_ioworker_chunk=" + categories[5]
+                + " metadata_ioworker_poi=" + categories[6] + " metadata_ioworker_entities=" + categories[7]
+                + " metadata_numbered_workers=" + categories[8] + " metadata_render=" + categories[9] + "\n");
         relevant.sort(Comparator.comparingInt((ThreadInfo info) -> info.getThreadName().equals("Render thread") ? 0
                 : info.getThreadState() == Thread.State.RUNNABLE ? 1 : 2).thenComparingLong(ThreadInfo::getThreadId));
         LinkedHashSet<Long> selected = new LinkedHashSet<>();
@@ -256,7 +270,23 @@ public final class NativeFlightStallObservation {
     }
 
     private static boolean worker(String name) {
-        return name.matches("(?:Worker-Main-|IO-Worker-|ForkJoinPool\\.commonPool-worker-)[0-9]+");
+        return workerCategory(name) >= 0;
+    }
+    private static int workerCategory(String name) {
+        // Pinned native dev tasks temporarily replace the idle worker name.
+        // Exact task aliases avoid excluding the worker while it performs work;
+        // arbitrary thread names, storage paths and world names remain excluded.
+        return switch (name) {
+            case "worldgen" -> 0;
+            case "light" -> 1;
+            case "sorter" -> 2;
+            case "init_biomes" -> 3;
+            case "wgen_fill_noise" -> 4;
+            case "IOWorker-chunk" -> 5;
+            case "IOWorker-poi" -> 6;
+            case "IOWorker-entities" -> 7;
+            default -> name.matches("(?:Worker-Main-|IO-Worker-|ForkJoinPool\\.commonPool-worker-)[0-9]+") ? 8 : -1;
+        };
     }
     private static String safeWorker(String name) { return worker(name) ? name : "<redacted>"; }
     private static String symbol(String value) {

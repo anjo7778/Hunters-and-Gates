@@ -66,6 +66,7 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSystemArchive.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSystemVault.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.command.ArtifactCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.command.SkillRunestoneCommands.class);
         if (ModList.get().isLoaded("hunter_society")) {

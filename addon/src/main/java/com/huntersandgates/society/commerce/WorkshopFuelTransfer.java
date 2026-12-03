@@ -158,5 +158,25 @@ final class WorkshopFuelTransfer {
             return WorkshopSaveCheckpoint.society(level,state);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
     }
+    /** Read-only observation for the physical fuel animation. The native
+     * Pylon owns the energy change; a visual cue does not advance custody. */
+    static WorkshopMotionPlan.Action presentation(ServerLevel level,WorkshopFuel.Charge f){
+        var state=state(level);
+        if(state==null||!WorkshopFuel.current(state,f)||f.phase()==WorkshopFuel.Phase.QUARANTINED
+                ||!WorkshopMachineCustody.fuelWitness(level,f)||level.getGameTime()<f.started())return null;
+        var station=WorkshopMachineCustody.anvil(level,f.station());var source=WorkshopMachineCustody.pylon(level,f.pylon());
+        if(station==null||source==null)return null;
+        try{
+            var handler=inventory(source);var unit=ItemStack.parseOptional(level.registryAccess(),f.unit());
+            if(!empty(inventory(station))||handler==null||handler.getSlots()!=1||!exactAbsorptionApi(source)
+                ||!WorkshopSupplyCatalog.plain(unit)||!NativeWorkshopIsolation.isolatedFuel(level,f.station(),f.pylon(),0,unit))return null;
+            int actual=mana(source);long elapsed=level.getGameTime()-f.started();
+            if(f.phase()!=WorkshopFuel.Phase.SETTLED&&actual==f.initial()&&elapsed<=40
+                &&ItemStack.matches(handler.getStackInSlot(0),unit))return WorkshopMotionPlan.Action.LOAD_CRYSTAL;
+            if(empty(handler)&&elapsed>=19&&elapsed<=120&&actual>f.initial()&&actual<=10000
+                &&(f.phase()!=WorkshopFuel.Phase.SETTLED||actual==f.charged()))return WorkshopMotionPlan.Action.CHARGED;
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return null;}
+        return null;
+    }
     private WorkshopFuelTransfer(){}
 }

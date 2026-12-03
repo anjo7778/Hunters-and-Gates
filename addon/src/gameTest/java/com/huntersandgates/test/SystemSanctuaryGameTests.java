@@ -331,7 +331,7 @@ public final class SystemSanctuaryGameTests {
     }
     private static void trackingRecovery(GameTestHelper helper,TestHunters fixture,
             net.minecraft.server.level.ServerLevel level,SanctuaryLedger.Plot plot,
-            net.minecraft.world.phys.AABB area){
+            net.minecraft.world.phys.AABB area)throws ReflectiveOperationException{
         var player=fixture.player;
         double xp=fixture.state().Xp,gold=fixture.state().golds,nativeLevel=fixture.state().Level;
         int vanillaXp=player.totalExperience;
@@ -342,7 +342,11 @@ public final class SystemSanctuaryGameTests {
         helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.SPAR),
                 "Tracking-loss control starts an actual owner-scoped native sparring lease");
         var original=practiceTarget(level,area);
-        var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections();
+        // Exercise the same native section owner even when optional Society
+        // accessors are absent; the recovery regression remains mandatory.
+        @SuppressWarnings("unchecked")
+        var sections=(net.minecraft.world.level.entity.PersistentEntitySectionManager<net.minecraft.world.entity.Entity>)
+            field(level,net.minecraft.server.level.ServerLevel.class,"entityManager");
         var chunk=new net.minecraft.world.level.ChunkPos(original.blockPosition());
         helper.assertTrue(net.minecraft.core.SectionPos.of(original.blockPosition()).equals(net.minecraft.core.SectionPos.of(player.blockPosition()))
                 &&level.getEntity(original.getUUID())==original&&level.getEntity(player.getUUID())==player,

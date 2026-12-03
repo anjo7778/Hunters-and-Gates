@@ -73,6 +73,9 @@ def launch(java: Path, vm: Path, program: Path, launch_config: dict, classpath_f
            case: Path, run: str, cut: str, stage: str, timeout: int, heap: int) -> dict:
     command = [str(java), f"-Xmx{heap}m", "-Xms256m", "-XX:ActiveProcessorCount=4", "-XX:MaxDirectMemorySize=256m",
                "@" + str(classpath_file), "@" + str(vm), *launch_config["jvm_provider_arguments"],
+               # Pause before any native startup callback. The fixture clears
+               # this explicit opt-out only after verifying the original owners.
+               "-Dhuntersgates.experimentalNativeWorkshops=false",
                "-Dhuntersgates.workshopRestartStage=" + stage,
                "-Dhuntersgates.workshopRestartCut=" + cut, "-Dhuntersgates.workshopRestartRun=" + run,
                launch_config["main_class"], "@" + str(program)]

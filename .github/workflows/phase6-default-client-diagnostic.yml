@@ -1,0 +1,216 @@
+name: Phase 6 default and rendered client diagnostic
+
+on:
+  push:
+    branches: ['diagnostic/phase6-default-client-20261203']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-default-client-diagnostic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rendered-client:
+    uses: ./.github/workflows/client.yml
+
+  exact-workshop-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact checkout and diagnostic test gate
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXACT_SOURCE"
+          python -m unittest discover -s tests -p test_phase6_workshop_preflight.py -v
+          python -m unittest discover -s tests -p test_god_acquisition.py -v
+      - name: Prepare verified native dependencies
+        id: deps
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile exact combined source, unit and native fixture classes
+        id: compile
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true assemble compileTestJava compileGameTestJava compileClientTestJava
+      - name: Execute ordinary unit tests
+        if: steps.compile.outcome == 'success'
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test
+      - name: Acquire the original God boss discovery through its actual fresh native instance
+        if: always() && steps.compile.outcome == 'success'
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true runGodAcquisitionGameTest
+      - name: Independently require the single authentic acquisition and disk receipts
+        if: always()
+        run: python tools/verify_god_acquisition.py --source "$EXACT_SOURCE" --output test-results/phase6-preflight/god-acquisition
+      - name: Run required workshop and known failing native regressions in a disposable world
+        if: always() && steps.compile.outcome == 'success'
+        run: |
+          filter="$(python tools/verify_phase6_workshop_preflight.py --filter)"
+          cd addon
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true "-PgameTestFilter=$filter" runGameTestServer
+      - name: Independently require every diagnostic test exactly once
+        if: always()
+        run: |
+          mkdir -p test-results/phase6-preflight
+          if test -f addon/build/gametest-world/gametest-results.xml; then
+            cp addon/build/gametest-world/gametest-results.xml test-results/phase6-preflight/native.xml
+          fi
+          python tools/verify_phase6_workshop_preflight.py --source "$EXACT_SOURCE" --report test-results/phase6-preflight/native.xml --output test-results/phase6-preflight/result.json
+      - name: Audit pinned callback and machine control flow
+        if: always() && steps.deps.outcome == 'success'
+        run: python tools/audit_phase6_callback.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-workshop-diagnostic-${{ env.EXACT_SOURCE }}
+          path: test-results/phase6-preflight/
+          if-no-files-found: warn
+          retention-days: 7
+
+  windows-workshop-qualification:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require Windows and the exact candidate source
+        run: |
+          if (-not $IsWindows) { throw 'A real Windows runner is required.' }
+          $actual = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $env:EXACT_SOURCE) { throw 'Wrong source checkout.' }
+          python -m unittest discover -s tests -p 'test_phase6_workshop*.py' -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prepare hash-verified pinned native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile exact combined production and fixture classes
+        id: compile
+        working-directory: addon
+        run: >-
+          .\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m'
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          assemble compileTestJava compileGameTestJava compileClientTestJava
+      - name: Exercise real Windows file locks, failed saves and separate-JVM restart
+        if: steps.compile.outcome == 'success'
+        working-directory: addon
+        run: >-
+          .\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m'
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test
+          --tests 'com.huntersandgates.society.AtomicSocietySaveTest'
+          --tests 'com.huntersandgates.society.AtomicSocietySaveProviderTest'
+          --tests 'com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest'
+      - name: Execute every required native workshop case including ordinary scheduler ticks
+        if: always() && steps.compile.outcome == 'success'
+        run: |
+          $filter = python tools/verify_phase6_workshop_preflight.py --filter
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location addon
+          try {
+            # Invoke the checked-in wrapper directly so cmd.exe cannot interpret
+            # the required regular expression's pipes and parentheses as commands.
+            & "$env:JAVA_HOME/bin/java.exe" -Xmx64m -Xms64m -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true "-PgameTestFilter=$filter" runGameTestServer
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+      - name: Require complete exact-source Windows and native evidence without skips
+        if: always()
+        run: >-
+          python tools/verify_phase6_workshop_windows.py --source "$env:EXACT_SOURCE"
+          --native-report addon/build/gametest-world/gametest-results.xml
+          --unit-reports addon/build/test-results/test
+          --output test-results/phase6-windows/qualification.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-workshop-windows-${{ env.EXACT_SOURCE }}
+          path: test-results/phase6-windows/
+          if-no-files-found: error
+          retention-days: 7
+
+  native-process-restart:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            provider: Linux
+          - runner: windows-latest
+            provider: Windows
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact source and negative evidence controls
+        run: |
+          $actual = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $env:EXACT_SOURCE) { throw 'Wrong source checkout.' }
+          python -m unittest discover -s tests -p test_workshop_restart.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Fetch hash-verified original native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile and prepare the normal dedicated native launcher
+        working-directory: addon
+        run: |
+          $java = Join-Path $env:JAVA_HOME 'bin/java'
+          if ($IsWindows) { $java += '.exe' }
+          & $java -Xmx64m -Xms64m -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true prepareWorkshopRestartRun prepareWorkshopRestartEnvironment
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Interrupt and reopen all six actual native custody boundaries
+        run: >-
+          python tools/run_workshop_restart.py --source "$env:EXACT_SOURCE"
+          --heap-mib 2048 --output test-results/phase6-workshop-restart
+      - name: Independently require every original process and provider receipt
+        if: always()
+        run: >-
+          python tools/verify_workshop_restart.py --source "$env:EXACT_SOURCE"
+          --require-os '${{ matrix.provider }}'
+          --report test-results/phase6-workshop-restart/host-result.json
+          --output test-results/phase6-workshop-restart/verified-provider.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-workshop-restart-${{ matrix.provider }}-${{ env.EXACT_SOURCE }}
+          path: test-results/phase6-workshop-restart/
+          if-no-files-found: error
+          retention-days: 7

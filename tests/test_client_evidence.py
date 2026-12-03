@@ -157,6 +157,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "profile_ids": [f"10000000-0000-4000-8000-{index:012d}" for index in range(4)],
                 "entity_ids": [f"20000000-0000-4000-8000-{index:012d}" for index in range(4)],
                 "client_nameplates_synced": True, "packaged_skin_identity_preserved": True, "functional_rank_preserved": True,
+                "guild_member_mark_preserved": True, "guild_member_mark": " • [HG public rank fixture]",
                 "hidden_state_not_published": True, "native_tablet_authorized": True, "native_roster_payload_received": True,
                 "national_rankings_observed": True, "save_rejoin_verified": True, "restored_public_projection_verified": True,
                 "native_roster_tab": "hunters", "country_id": 4, "national_registered_ranks": ["SS", "SSS", "EX", "X"]}}
@@ -1640,11 +1641,18 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_public_native_rank_evidence_requires_real_viewers_and_saved_identities(self):
         original = deepcopy(self.result)
         for field, value in (("client_nameplates_synced", False), ("packaged_skin_identity_preserved", False),
+                             ("guild_member_mark_preserved", False), ("guild_member_mark_preserved", None),
+                             ("guild_member_mark", None), ("guild_member_mark", ""),
+                             ("guild_member_mark", " • [Another guild]"),
+                             ("guild_member_mark", " • [HG public rank fixture]extra"),
                              ("native_tablet_authorized", False), ("hidden_state_not_published", False),
                              ("save_rejoin_verified", False), ("native_functional_ranks", ["X"] * 4),
                              ("roster_registered_ranks", ["X"] * 4), ("national_registered_ranks", [])):
             self.result = deepcopy(original)
-            self.result["native_presentation"][field] = value
+            if value is None:
+                self.result["native_presentation"].pop(field)
+            else:
+                self.result["native_presentation"][field] = value
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native presentation"):
                 client.verify(self.evidence, "abc123")

@@ -11,6 +11,9 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 TEST_ROOT = Path("addon/src/gameTest/java/com/huntersandgates/test")
 REQUIRED = {
+    "SocietyWireGameTests": (
+        "nativeWorkshopActivationHonorsDefaultsAndOptOut",
+    ),
     "NativeManaAnvilGameTests": (
         "nativeTwoSlotAnvilProducesSwordAndInfusedArmor",
         "nativeWorkshopIsolationRejectsSharedPylonNetwork",

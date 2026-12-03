@@ -1,0 +1,37 @@
+name: Phase 6 collector diagnostic
+
+on:
+  push:
+    branches: ['diagnostic/phase6-ci-collector-20261203']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-ci-collector-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  collector-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned YAML parser
+        run: python -m pip install --disable-pip-version-check --no-deps PyYAML==6.0.2
+      - name: Audit original workflow gates and execute actual embedded collectors
+        run: python tools/diagnostics/verify_phase6_ci_collectors.py
+      - name: Retain exact diagnostic receipts and canonical workflow patch
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase6-ci-collector-${{ github.sha }}
+          path: test-results/phase6-collector/
+          if-no-files-found: error
+          retention-days: 7

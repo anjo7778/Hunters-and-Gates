@@ -79,6 +79,7 @@ public final class NativeSocietyGateLifecycleGameTests {
     private static final String DEADLINE = "huntersgates_native_gate_deadline";
     private static final String NEIGHBORS = "huntersgates_native_gate_neighbors";
     private static final String RED = "huntersgates_native_red_gate_journey";
+    private static final String HANDOFF = "huntersgates_native_gate_clear_handoff";
     private static final ResourceLocation DUNGEON = ResourceLocation.parse("slrdungeons:blood_catacombs");
     private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.parse("sololeveling:dungeon_dimension_d"));
@@ -96,6 +97,11 @@ public final class NativeSocietyGateLifecycleGameTests {
     @AfterBatch(batch = RED)
     public static void restoreRedRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
 
+    @BeforeBatch(batch = HANDOFF)
+    public static void prepareHandoffRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
+    @AfterBatch(batch = HANDOFF)
+    public static void restoreHandoffRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
+
     @GameTest(template = "empty", batch = DEADLINE, timeoutTicks = 12_000)
     public static void savedNativeDeadlineExpiresOnNativeTicksAndSpawnsOneRealBreak(GameTestHelper helper) {
         run(helper, false, false);
@@ -111,7 +117,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         run(helper, true, false);
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_native_gate_clear_handoff", timeoutTicks = 30_000)
+    @GameTest(template = "empty", batch = HANDOFF, timeoutTicks = 30_000)
     public static void nativeCompletionSignalSurvivesCleanupUntilTheReturningRaidSettles(GameTestHelper helper) {
         run(helper, true, false, true);
     }
@@ -535,6 +541,14 @@ public final class NativeSocietyGateLifecycleGameTests {
                 List<Portal12Entity> portals = exits();
                 if (portals.isEmpty()) return false;
                 helper.assertTrue(portals.size() == 1, "Native completion creates exactly one scoped actual return portal");
+                if (forceNativeConsumption) {
+                    // Wait for the original gate owner's actual 20-tick cleanup
+                    // cadence before beginning the real return. No clock/body
+                    // state is changed to make the native consumer eligible.
+                    Entity originalGate = overworld.getEntity(gate.getUUID());
+                    if (originalGate == null || originalGate.tickCount % 20 != 0) return false;
+                    gate = originalGate;
+                }
                 hunter.player.setPos(portals.getFirst().position());
                 actorTagBeforeReturn = hunter.player.getPersistentData().getString("dungeon_tag");
                 portalTagBeforeReturn = portals.getFirst().getPersistentData().getString("dungeon_tag");
@@ -575,10 +589,11 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 + ", nativeProfileClears=" + nativeProfileClearsBefore + "/" + nativeProfileClears());
                 if (nativeConsumptions == 0) {
                     Entity actualGate = overworld.getEntity(gate.getUUID());
-                    if (actualGate == null) return false;
+                    if (actualGate == null || actualGate.tickCount % 20 != 0) return false;
                     helper.assertTrue(net.solocraft.util.GateCompletionTokens.contains(cleared, gate.getStringUUID()),
                             "The real completion signal remains until its original native consumer accepts it");
                     net.solocraft.procedures.IsGateClearedProcedure.execute(overworld, actualGate);
+                    return false; // Observe the original removal on the next real tick.
                 }
                 helper.assertTrue(nativeConsumptions == 1
                                 && !net.solocraft.util.GateCompletionTokens.contains(SololevelingModVariables.MapVariables.get(overworld).GatesCleared, gate.getStringUUID())

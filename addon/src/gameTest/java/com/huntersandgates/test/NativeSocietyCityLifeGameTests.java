@@ -884,6 +884,64 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void paidOriginalOakSuppliesNativePlanksSticksAndBlacksmithSword(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var seller=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();var data=fixture.data;var services=SocietyServices.state(server);
+            var ledger=services.commerce();long cycle=data.getSimulationCycle();
+            var smith=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,"Wood supply smith","E","Fighter");
+            smith.level=1;smith.potential=50;smith.awakeningPower=100;smith.powerCeiling=500;smith.marketGold=1000;smith.markIndependent();
+            com.nexshey.huntersociety.hunter.HunterProgressionRules.recalculatePower(smith);data.putHunterProfile(smith);
+            try{
+                services.life().enroll(smith.hunterId,com.huntersandgates.society.life.LifeState.Career.BLACKSMITH,
+                        com.huntersandgates.society.life.LifeState.Specialty.FRONTLINE,"Wood supply",false,25,false,cycle,0,0);
+                services.life().observe(smith.hunterId,cycle,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.WORKING);
+                var commerce=com.huntersandgates.society.commerce.CommerceService.class;
+                var owner=com.huntersandgates.society.commerce.CommerceState.Owner.hunter(smith.hunterId);
+                var step=commerce.getDeclaredMethod("autonomousBlacksmith",net.minecraft.server.MinecraftServer.class,
+                        HunterSocietySavedData.class,com.huntersandgates.society.commerce.CommerceState.class,
+                        com.nexshey.huntersociety.data.SocietyHunterProfile.class,long.class);step.setAccessible(true);
+                long sellerGold=PlayerGuildFunds.balance(seller.player);
+                var iron=new ItemStack(Items.IRON_INGOT,2);
+                seller.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,iron.copy());
+                var ironOffer=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(seller.player,data,ledger,1,3);
+                helper.assertTrue(ironOffer.ok()&&com.huntersandgates.society.commerce.CommerceService.buyFixedPriceHunter(
+                        server,data,ledger,smith.hunterId,ironOffer.id(),1).ok(),"Smith owns the exact paid original iron lot");
+                var original=new ItemStack(Items.OAK_LOG,2);
+                seller.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,original.copy());
+                var offered=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(seller.player,data,ledger,1,3);
+                helper.assertTrue(offered.ok()&&seller.player.getMainHandItem().isEmpty(),"Plain wood enters actual finite escrow");
+                step.invoke(null,server,data,ledger,smith,cycle);
+                var bought=ledger.lot(offered.id());
+                helper.assertTrue(bought.owner.equals(owner)&&ItemStack.matches(original,ItemStack.parseOptional(server.registryAccess(),bought.stack))
+                        &&smith.marketGold==998,"Native daily decision buys exact real wood at the listed price, without abstract delivery");
+                java.util.function.ToIntFunction<net.minecraft.world.item.Item> count=item->ledger.lots().stream()
+                        .filter(l->l.owner.equals(owner)&&l.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.STORED)
+                        .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack)).filter(stack->stack.is(item)).mapToInt(ItemStack::getCount).sum();
+                step.invoke(null,server,data,ledger,smith,cycle);
+                helper.assertTrue(count.applyAsInt(Items.OAK_LOG)==1&&count.applyAsInt(Items.OAK_PLANKS)==4
+                        &&count.applyAsInt(Items.STICK)==0,"One original log is consumed by the actual oak planks recipe");
+                step.invoke(null,server,data,ledger,smith,cycle);
+                helper.assertTrue(count.applyAsInt(Items.OAK_LOG)==1&&count.applyAsInt(Items.OAK_PLANKS)==2
+                        &&count.applyAsInt(Items.STICK)==4,"Two real planks become exactly four sticks in a separate decision");
+                step.invoke(null,server,data,ledger,smith,cycle);
+                helper.assertTrue(count.applyAsInt(Items.IRON_INGOT)==0&&count.applyAsInt(Items.STICK)==3
+                        &&ledger.lots().stream().filter(l->l.owner.equals(owner)&&l.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.FIXED_PRICE)
+                          .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack)).filter(stack->stack.is(Items.IRON_SWORD)).count()==1,
+                        "Actual native sword consumes the paid iron and one genuinely crafted stick");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimProceeds(seller.player,data,ledger).ok()
+                        &&PlayerGuildFunds.balance(seller.player)==sellerGold+2&&smith.marketGold==998,
+                        "Only two original paid listings move gold; intermediate conversions never mint money");
+                var restored=(SocietyServicesCarrier)(Object)load(data.save(new CompoundTag(),server.registryAccess()),server.registryAccess());
+                var recovered=restored.hg$getServices().commerce();
+                helper.assertTrue(recovered.lots().stream().filter(l->l.owner.equals(owner)).map(l->ItemStack.parseOptional(server.registryAccess(),l.stack))
+                        .filter(stack->stack.is(Items.STICK)).mapToInt(ItemStack::getCount).sum()==3
+                        &&ItemStack.matches(ItemStack.parseOptional(server.registryAccess(),recovered.lot(offered.id()).stack),new ItemStack(Items.OAK_LOG)),
+                        "Exact remaining original log and crafted sticks survive native save/reload");
+            }finally{data.allHunterProfiles().remove(smith);}
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
     public static void staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var source=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper)){

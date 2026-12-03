@@ -18,9 +18,17 @@ public final class NativeTransportCharterGameTests {
     private NativeTransportCharterGameTests(){}
     @GameTest(template="empty",timeoutTicks=100)
     public static void savedExclusiveFlightRejectsForeignPaidPassengersAndWrongAircraft(GameTestHelper helper){
+        exercise(helper,ServiceStatus.READY);
+    }
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void provisionedNativeCharterRetainsOriginalPublicServiceAndExclusiveCustody(GameTestHelper helper){
+        exercise(helper,ServiceStatus.PROVISIONED);
+    }
+    private static void exercise(GameTestHelper helper,ServiceStatus status){
         var state=new TransportState();UUID customer=UUID.randomUUID(),guest=UUID.randomUUID(),stranger=UUID.randomUUID();
         UUID ticket=UUID.randomUUID();long nativeId=87654321;
-        var direct=route("mtr/direct",25);var charter=route("charter/"+nativeId+"/"+ticket,500);
+        var direct=route(status==ServiceStatus.PROVISIONED?"mtr/direct/0":"mtr/direct",25,status);
+        var charter=route("charter/"+nativeId+"/"+ticket,500,status);
         state.register(direct);state.register(charter);
         helper.assertTrue(state.itinerary(direct.origin(),direct.destination(),0,500,Set.of(Mode.FLIGHT),
                 TransportState::publicPassengerRoute,3).equals(List.of(direct)),
@@ -51,8 +59,11 @@ public final class NativeTransportCharterGameTests {
         helper.assertTrue(!PrivateAirService.mayBoard(restored,restored.trip(booked.id()),nativeId,customer),"A cancelled charter still authenticated a passenger");
         helper.assertTrue(!PrivateAirService.guestChangeAllowed(restored,customer,ticket,registration,stranger,true),
                 "A cancelled charter cannot grant new boarding permissions");
+        helper.assertTrue(state.route(direct.id())==direct&&restored.route(direct.id()).status()==status
+                &&restored.route(charter.id()).status()==status,
+                "Public classification, native save and exclusive custody preserve both original service statuses");
         helper.succeed();
     }
-    private static Route route(String id,long fare){return new Route(id,"f/0/0/airport/0","f/1/1/airport/0",Mode.FLIGHT,0,
-            1500,fare,45,1,ServiceStatus.READY,"native-aircraft-fixture",List.of("mtr/direct"));}
+    private static Route route(String id,long fare,ServiceStatus status){return new Route(id,"f/0/0/airport/0","f/1/1/airport/0",Mode.FLIGHT,0,
+            1500,fare,45,1,status,"native-aircraft-fixture",List.of("mtr/direct"));}
 }

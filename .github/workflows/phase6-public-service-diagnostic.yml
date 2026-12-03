@@ -1,0 +1,158 @@
+name: Phase 6 native public service diagnostic
+
+on:
+  push:
+    branches: [diagnostic/phase6-native-public-service-20261203]
+
+permissions:
+  contents: read
+
+jobs:
+  public-service-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require the exact diagnostic source
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code
+      - name: Prepare the pinned complete native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run all ordinary unit tests and compile native fixtures
+        id: unit
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test compileGameTestJava
+      - name: Exercise both original-status native charter custody controls
+        id: native
+        working-directory: addon
+        run: >-
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          '-PgameTestFilter=^(savedExclusiveFlightRejectsForeignPaidPassengersAndWrongAircraft|provisionedNativeCharterRetainsOriginalPublicServiceAndExclusiveCustody)$'
+          runGameTestServer
+      - name: Preserve originals and require exact source-specific cases
+        if: always()
+        env:
+          UNIT_OUTCOME: ${{ steps.unit.outcome }}
+          NATIVE_OUTCOME: ${{ steps.native.outcome }}
+        shell: python {0}
+        run: |
+          from pathlib import Path
+          import hashlib
+          import json
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import xml.etree.ElementTree as ET
+          sys.path.insert(0, 'tools')
+          from collect_addon_results import counts, _society_cases, _society_domain
+          from compatibility import scrub
+
+          root = Path('.')
+          output = root / 'test-results/phase6-public-service'
+          output.mkdir(parents=True, exist_ok=True)
+          errors = []
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          tree = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
+          if source != os.environ['GITHUB_SHA'] or subprocess.run(['git', 'diff', '--quiet']).returncode:
+              errors.append('Checkout differs from the exact workflow source')
+          source_paths = [
+              'addon/src/main/java/com/huntersandgates/transport/service/TransportState.java',
+              'addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java',
+              'addon/src/main/java/com/huntersandgates/transport/service/TransportService.java',
+              'addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java',
+              'addon/src/main/java/com/huntersandgates/phone/PhoneTravelService.java',
+              'addon/src/test/java/com/huntersandgates/transport/service/TransportStateTest.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java',
+              'addon/build.gradle', 'addon/dependencies.lock.json',
+          ]
+          def record(path):
+              raw = path.read_bytes()
+              return {'path': path.as_posix(), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+          sources = []
+          for name in source_paths:
+              row = record(root / name)
+              row['git_blob'] = subprocess.check_output(['git', 'rev-parse', 'HEAD:' + name], text=True).strip()
+              raw = (root / name).read_bytes()
+              if hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() != row['git_blob']:
+                  errors.append('Source bytes differ: ' + name)
+              sources.append(row)
+          compiled = []
+          for path in [
+              root / 'addon/build/classes/java/main/com/huntersandgates/transport/service/TransportState.class',
+              root / 'addon/build/classes/java/test/com/huntersandgates/transport/service/TransportStateTest.class',
+              root / 'addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeTransportCharterGameTests.class',
+          ]:
+              if path.is_file():
+                  compiled.append(record(path))
+              else:
+                  errors.append('Missing exact compiled class: ' + path.as_posix())
+
+          units = sorted((root / 'addon/build/test-results/test').glob('TEST-*.xml'))
+          unit_result = counts(units)
+          unit_dir = output / 'unit-xml'
+          unit_dir.mkdir(exist_ok=True)
+          unit_methods = []
+          for path in units:
+              shutil.copyfile(path, unit_dir / path.name)
+              if path.name == 'TEST-com.huntersandgates.transport.service.TransportStateTest.xml':
+                  unit_methods = [case.get('name', '').removesuffix('()') for case in ET.parse(path).iter('testcase')]
+          required_units = {
+              'generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures',
+              'provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning',
+              'exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock',
+          }
+          if any(unit_methods.count(name) != 1 for name in required_units):
+              errors.append('Required public-service unit cases are missing or duplicated')
+          if unit_result['status'] != 'pass' or unit_result['failed'] != 0 or unit_result['skipped'] != 0:
+              errors.append('Complete ordinary unit suite did not pass without skips')
+
+          native_path = root / 'addon/build/gametest-world/gametest-results.xml'
+          native_methods = [
+              'savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft',
+              'provisionednativecharterretainsoriginalpublicserviceandexclusivecustody',
+          ]
+          cases, invalid = _society_cases([native_path])
+          native_result = _society_domain(native_methods, cases, invalid)
+          if native_path.is_file():
+              shutil.copyfile(native_path, output / 'native.xml')
+          if native_result['status'] != 'pass' or set(cases) != set(native_methods):
+              errors.append('Expected exactly the two successful, unskipped native custody cases')
+          log = root / 'addon/build/gametest-world/logs/latest.log'
+          if log.is_file():
+              with log.open('rb') as stream:
+                  stream.seek(max(0, log.stat().st_size - 262144))
+                  tail = stream.read(262144).decode('utf-8', errors='replace')
+              (output / 'native-log-tail.scrubbed.txt').write_text(scrub(tail))
+          if os.environ['UNIT_OUTCOME'] != 'success' or os.environ['NATIVE_OUTCOME'] != 'success':
+              errors.append('An original unit/native workflow command did not succeed')
+          evidence = {
+              'schema': 1, 'source_commit': source, 'source_tree': tree,
+              'status': 'passed' if not errors else 'failed', 'errors': errors,
+              'scope': 'All ordinary unit tests plus two selected native saved-reservation controls. This is not full native, rendered flight, phone, final-source or release acceptance.',
+              'unit_tests': unit_result, 'required_unit_methods': sorted(required_units),
+              'native_controls': native_result, 'source_files': sources, 'compiled_files': compiled,
+              'runtime_jars': [record(path) for path in sorted((root / 'addon/.runtime-libs').glob('*.jar'))],
+          }
+          (output / 'receipt.json').write_text(json.dumps(evidence, indent=2) + '\n')
+          print(json.dumps({'status': evidence['status'], 'unit_tests': unit_result, 'native_controls': native_result, 'errors': errors}, indent=2))
+          if errors:
+              raise SystemExit(1)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-public-service-${{ github.sha }}
+          path: test-results/phase6-public-service/
+          if-no-files-found: error
+          retention-days: 14

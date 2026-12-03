@@ -83,6 +83,51 @@ final class TransportStateTest {
         assertEquals(List.of(direct,connection),s.itinerary("home","work",0,10,Set.of(Mode.TAXI,Mode.BUS),TransportState::publicPassengerRoute,2),
                 "A fast two-leg arrival at the hub cannot prune the only itinerary with one remaining leg");
     }
+    @Test void generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures(){
+        for(var mode:List.of(Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
+                Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT)){
+            var s=new TransportState();String link="mtr/native-"+mode.name().toLowerCase(Locale.ROOT);
+            var outbound=new Route(link+"/0","origin","destination",mode,0,1500,25,45,1,
+                    ServiceStatus.PROVISIONED,"native-plan",List.of(link));
+            var returning=new Route(link+"/1","destination","origin",mode,0,1500,25,45,1,
+                    ServiceStatus.PROVISIONED,"native-plan",List.of(link));
+            s.register(outbound);s.register(returning);
+            assertTrue(TransportState.publicPassengerRoute(outbound));
+            assertEquals(List.of(outbound),s.itinerary("origin","destination",0,25,Set.of(mode),TransportState::publicPassengerRoute,1));
+            assertEquals(List.of(returning),s.itinerary("destination","origin",0,25,Set.of(mode),TransportState::publicPassengerRoute,1));
+            assertSame(outbound,s.route(outbound.id()));
+            assertEquals(ServiceStatus.PROVISIONED,s.route(outbound.id()).status(),"Classification must not promote or replace native service state");
+            s.closeRoad(link,true);
+            assertTrue(s.itinerary("origin","destination",0,25,Set.of(mode),TransportState::publicPassengerRoute,1).isEmpty(),
+                    "An existing corridor closure still blocks a provisioned native public service");
+            s.closeRoad(link,false);
+            assertEquals(List.of(outbound),s.itinerary("origin","destination",0,25,Set.of(mode),TransportState::publicPassengerRoute,1));
+        }
+    }
+    @Test void provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning(){
+        var nativeModes=Set.of(Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
+                Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT);
+        for(var mode:Mode.values())if(!nativeModes.contains(mode))
+            assertFalse(TransportState.publicPassengerRoute(new Route("mtr/link/0","origin","destination",mode,0,
+                    1500,25,45,1,ServiceStatus.PROVISIONED,"native-plan",List.of("mtr/link"))));
+        for(var status:ServiceStatus.values())if(status!=ServiceStatus.READY&&status!=ServiceStatus.PROVISIONED)
+            assertFalse(TransportState.publicPassengerRoute(new Route("mtr/link/0","origin","destination",Mode.FLIGHT,0,
+                    1500,25,45,1,status,"native-plan",List.of("mtr/link"))));
+        for(String id:List.of("mtr/link","mtr/link/2","mtr/other/0","road/link/0","rescue/mtr/link/0",
+                "charter/12/mtr/link/0","owned/mtr/link/0","ownedwalk/mtr/link/0"))
+            assertFalse(TransportState.publicPassengerRoute(new Route(id,"origin","destination",Mode.FLIGHT,0,
+                    1500,25,45,1,ServiceStatus.PROVISIONED,"native-plan",List.of("mtr/link"))));
+        for(var edges:List.of(List.<String>of(),List.of("road/link"),List.of("mtr/other"),List.of("mtr/link","mtr/other")))
+            assertFalse(TransportState.publicPassengerRoute(new Route("mtr/link/0","origin","destination",Mode.FLIGHT,0,
+                    1500,25,45,1,ServiceStatus.PROVISIONED,"native-plan",edges)));
+        assertFalse(TransportState.publicPassengerRoute(null));
+    }
+    @Test void exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock(){
+        for(var status:List.of(ServiceStatus.READY,ServiceStatus.PROVISIONED))
+            for(String id:List.of("rescue/free","charter/12/private","owned/private","ownedwalk/private"))
+                assertFalse(TransportState.publicPassengerRoute(new Route(id,"origin","destination",Mode.FLIGHT,0,
+                        1500,25,45,1,status,"native-plan",List.of("mtr/link"))));
+    }
     @Test void oneAuthoritativeTravelerCannotBookTwoActiveTickets(){
         var s=state();s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");assertFalse(s.canBook(ACTOR,List.of(s.route("b")),0));
         assertThrows(IllegalStateException.class,()->s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,""));

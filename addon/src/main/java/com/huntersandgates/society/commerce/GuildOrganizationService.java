@@ -108,10 +108,10 @@ public final class GuildOrganizationService {
         Organization org=commerce.organizations.organizations.get(guild.id);
         if(org!=null&&(org.branches.containsKey(country)||org.branches.size()>=MAX_BRANCHES))return failure("The guild already has this office or has reached its three-office limit.");
         if(org==null&&commerce.organizations.organizations.size()>=MAX_GUILDS)return failure("The regional organization registry is full.");
-        if(!GuildTreasuryManager.spend(guild,BRANCH_SETUP,data,GuildTreasuryManager.FlowKind.OPERATIONS))return failure("The guild treasury needs "+BRANCH_SETUP+" gold; operating each funded day costs another "+BRANCH_DAILY+".");
+        if(!GuildTreasuryManager.spend(guild,BRANCH_SETUP,data,GuildTreasuryManager.FlowKind.OPERATIONS))return failure("The guild treasury needs "+BRANCH_SETUP+" Credits; operating each funded day costs another "+BRANCH_DAILY+".");
         if(org==null){org=new Organization(guild.id);org.observedOwner=guild.ownerUUID;commerce.organizations.organizations.put(guild.id,org);}
         org.branches.put(country,new Branch(country,cycle));commerce.changed();data.setDirty();
-        return success("Regional recruitment office opened for 500 guild gold. Funded days cost 25; native signing bonuses and salaries are additional.",guild.id);
+        return success("Regional recruitment office opened for 500 guild Credits. Funded days cost 25; native signing bonuses and salaries are additional.",guild.id);
     }
     public static CommerceService.Result closeBranch(ServerPlayer player,HunterSocietySavedData data,CommerceState commerce,UUID guildId,int country){
         thread(player.server);GuildData guild=GuildSavedData.get(player.server.overworld()).getGuild(guildId);

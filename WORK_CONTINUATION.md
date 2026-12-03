@@ -1,6 +1,18 @@
-# Phase 4 — final combined acceptance and delivery
+# Food and Credits integration â€” alpha.3 candidate
 
-Current continuation, December 3, 2026: finish Phase 4.1–4.18 through the reviewed
+The user authorized adding the food/Credits work after asking to protect Phase 4
+payments. Continue from [the combined integration record](docs/PHASE419_PHASE4_INTEGRATION.md).
+This branch preserves the latest Phase 4 candidate `a24d3c65`, current main
+`d720e76b`, and isolated food source `cd81a5cf`; it does not modify Phase 4's
+independent running branch. Existing worlds retain their payment authority; new
+worlds offer Credits by default. Publication and installed-pack delivery require
+the exact combined acceptance gates, including the preserved original journeys.
+The separate Phase 4 alpha.2 candidate and immutable Sans alpha.1 are retained.
+The following Phase 4 continuation is preserved as its own upstream record.
+
+# Phase 4 â€” final combined acceptance and delivery
+
+Current continuation, December 3, 2026: finish Phase 4.1â€“4.18 through the reviewed
 source merge, immutable publication and separate installed-pack activation.
 The previous Phase 4 source passed all eleven gates, including the complete
 1,376-check/58-capture travel journey. Current main's Sans alpha.1 implementation,

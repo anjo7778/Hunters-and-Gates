@@ -22,13 +22,20 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class HuntersGates {
     public static final String ID = "huntersgates";
 
-    public HuntersGates(IEventBus modBus) {
+    public HuntersGates(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
+                com.huntersandgates.currency.WorldCurrencyConfig.SPEC, com.huntersandgates.currency.WorldCurrencyConfig.FILE);
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         PowerProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.city.infrastructure.InfrastructureServer.ATTACHMENTS.register(modBus);
         com.huntersandgates.city.infrastructure.ModernTerrainBaseline.ATTACHMENTS.register(modBus);
         com.huntersandgates.transport.roads.RoadConstructionServer.ATTACHMENTS.register(modBus);
         if (ModList.get().isLoaded("mtr")) com.huntersandgates.transport.service.RailInfrastructureServer.ATTACHMENTS.register(modBus);
+        com.huntersandgates.food.FoodItems.ITEMS.register(modBus);
+        com.huntersandgates.food.FoodStaples.BLOCKS.register(modBus);
+        com.huntersandgates.food.FoodStaples.ITEMS.register(modBus);
+        modBus.addListener(com.huntersandgates.food.FoodNetwork::register);
+        modBus.addListener(com.huntersandgates.currency.WorldCurrencyNetwork::register);
         AppearanceProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
         com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);

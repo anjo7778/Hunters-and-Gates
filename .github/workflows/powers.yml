@@ -37,6 +37,13 @@ on:
       - 'pack.lock.json'
       - 'overrides/**'
       - '.github/workflows/powers.yml'
+      - '.github/workflows/food-economy.yml'
+      - '.github/workflows/currency-economy.yml'
+      - 'tools/prepare_food_test.py'
+      - 'tools/prepare_currency_test.py'
+      - 'tools/verify_food_results.py'
+      - 'tools/verify_currency_results.py'
+      - 'tools/food_ci_diagnostics.py'
       - '.github/workflows/client.yml'
       - 'tools/verify_client_smoke.py'
       - 'tools/verify_interface_journeys.py'
@@ -72,6 +79,12 @@ jobs:
 
   modern-smoke:
     uses: ./.github/workflows/modern-world.yml
+
+  food-economy:
+    uses: ./.github/workflows/food-economy.yml
+
+  currency-economy:
+    uses: ./.github/workflows/currency-economy.yml
 
   build-and-test:
     runs-on: ubuntu-latest
@@ -116,7 +129,8 @@ jobs:
       - name: Validate pack definition
         run: python -m unittest discover -s tests -v
       - name: Prepare verified native dependencies
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
       - name: Verify asset permissions, source hashes and required notices
         run: python tools/verify_asset_library.py
       - name: Build addon and run unit tests
@@ -152,7 +166,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff]
+    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff, food-economy, currency-economy]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

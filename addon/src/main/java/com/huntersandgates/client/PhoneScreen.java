@@ -1,5 +1,7 @@
 package com.huntersandgates.client;
 
+import com.huntersandgates.currency.client.CurrencyClientLabels;
+
 import com.huntersandgates.phone.PhoneNetwork;
 import com.huntersandgates.client.settings.CivicTypography;
 import com.huntersandgates.client.settings.PhoneCivicTheme;
@@ -181,10 +183,10 @@ public final class PhoneScreen extends Screen {
                 add(content, c.advisory(), 0xffd2deed);
             }
             case BANK -> {
-                add(content, "Available: " + bank.wallet() + " gold", 0xff91dbb8);
-                add(content, "Pending proceeds: " + bank.pending() + " gold (" + bank.count() + ")", 0xffffca85);
+                add(content, "Available: " + bank.wallet() + CurrencyClientLabels.text(" Credits"), 0xff91dbb8);
+                add(content, "Pending proceeds: " + bank.pending() + CurrencyClientLabels.text(" Credits (") + bank.count() + ")", 0xffffca85);
                 add(content, collecting ? "Collecting through native economy..." : bank.message(), 0xffafbed0);
-                for (var payment : bank.payments()) add(content, payment.amount() + " gold · " + payment.reason(), 0xffd2deed);
+                for (var payment : bank.payments()) add(content, payment.amount() + CurrencyClientLabels.text(" Credits · ") + payment.reason(), 0xffd2deed);
                 if (bank.count() > bank.payments().size())
                     add(content, "Showing " + bank.payments().size() + " of " + bank.count() + " payable records.", 0xffafbed0);
             }
@@ -194,8 +196,8 @@ public final class PhoneScreen extends Screen {
                 add(content, r.item(), 0xffa8bdd5);
                 add(content, r.status() + (r.owned() ? " · Your item" : r.leading() ? " · Leading bidder" : ""), 0xff77d9e9);
                 if (r.maxDamage() > 0) add(content, "Durability " + (r.maxDamage() - r.damage()) + "/" + r.maxDamage(), 0xffa8bdd5);
-                add(content, "Reserve " + r.reserve() + " · funded bid " + r.bid() + " gold", 0xffd2deed);
-                if (r.nextBid() > 0) add(content, "Next bid " + r.nextBid() + " · debit " + r.debit() + " gold", 0xffffca85);
+                add(content, "Reserve " + r.reserve() + " · funded bid " + r.bid() + CurrencyClientLabels.text(" Credits"), 0xffd2deed);
+                if (r.nextBid() > 0) add(content, "Next bid " + r.nextBid() + " · debit " + r.debit() + CurrencyClientLabels.text(" Credits"), 0xffffca85);
                 add(content, "Ends society day " + r.endsCycle(), 0xffa8bdd5);
                 add(content, marketPending ? "Requesting native settlement..." : market.message(), 0xffafbed0);
                 if (market.total() > market.rows().size())
@@ -236,7 +238,7 @@ public final class PhoneScreen extends Screen {
             var line=lines.get(i);g.drawString(font,line.value(),left+layout.textX,y,line.color(),false);y+=layout.pitch;
         }
         int statusWidth=(tab==Tab.BANK||tab==Tab.MARKET||tab==Tab.MAP)?layout.actionX()-layout.bodyX-6:layout.bodyWidth;
-        String status=tab==Tab.BANK?"Native gold":(count()>0?(page+1)+" / "+count():"No records");
+        String status=tab==Tab.BANK?CurrencyClientLabels.text("Credits"):(count()>0?(page+1)+" / "+count():"No records");
         if(tab!=Tab.BANK&&tab!=Tab.MARKET&&tab!=Tab.MAP)status+=" · Service alerts "+(view.inbox().alerts()?"ON":"OFF")+" · Sneak + use";
         PhoneCivicTheme.text(g,font,status,left+layout.bodyX,top+layout.actionY()+5,statusWidth,0xffb0c0d0);
     }

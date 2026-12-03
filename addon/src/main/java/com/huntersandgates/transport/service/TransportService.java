@@ -136,7 +136,10 @@ public final class TransportService {
             return fail("Goods already dispatched must be collected at the destination.");
         if (!state.cancel(trip.actor(), tripId, cycle)) return fail("Leave the vehicle before cancelling; an owned car already travelling must reach a safe stop first.");
         claimRefund(server, trip.actor()); SocietyServices.changed(server);
-        return new TripResult(true, "Unused travel refunded to its original account; completed legs remain paid.", tripId);
+        boolean pending = state.refund(trip.actor()) > 0;
+        return new TripResult(true, pending
+                ? "Travel cancelled. Its unused fare is retained for the original account until that account can receive it."
+                : "Unused travel refunded to its original account; completed legs remain paid.", tripId);
     }
 
     public static TripResult board(ServerPlayer player, UUID tripId) {
@@ -223,7 +226,7 @@ public final class TransportService {
                 || player.distanceToSqr(Vec3.atCenterOf(dealer.entrance())) > 24 * 24) return fail("Choose a completed dealership and nearby garage or parking facility.");
         if (state.vehicles.size() >= TransportState.MAX_VEHICLES || !ModList.get().isLoaded("automobility")) return fail("The native vehicle engine or registration capacity is unavailable.");
         if (!CityLifeService.canUseGarage(player,garage)) return fail("Choose public parking or a garage you own, rent, or have permission to use.");
-        if (state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " gold.");
+        if (state.changes() > Long.MAX_VALUE - 2 || state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " gold.");
         UUID id = UUID.randomUUID();
         state.registerVehicle(new Vehicle(id, new Actor(ActorKind.PLAYER, player.getUUID()), model, garage,
                 VehicleStatus.STORED, UUID.nameUUIDFromBytes(("vehicle:" + id).getBytes(StandardCharsets.UTF_8)), null, null, -1,
@@ -258,8 +261,10 @@ public final class TransportService {
 
     public static boolean claimRefund(MinecraftServer server, Actor actor) {
         var state = state(server); if (state == null) return false;
-        long amount = state.refund(actor); if (amount <= 0 || !credit(server, actor, amount)) return false;
-        state.claimRefund(actor, amount); SocietyServices.changed(server); return true;
+        long amount = state.refund(actor);
+        if (!state.canClaimRefund(actor, amount) || !credit(server, actor, amount)) return false;
+        if (!state.claimRefund(actor, amount)) throw new IllegalStateException("A paid native refund changed during server-thread settlement");
+        SocietyServices.changed(server); return true;
     }
 
     public static RoadVehicleRoute.Path roadPath(ServerLevel level, Route route) {

@@ -1,0 +1,150 @@
+name: Credits and Phase 4 payments
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: currency-economy-${{ github.ref }}
+  cancel-in-progress: true
+
+# Only disposable development worlds load the optional external currency JAR.
+# This job cannot publish, activate a pack, update its delivery pins, or merge.
+jobs:
+  native-credits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: lightman-with-society
+            args: ''
+            evidence_args: ''
+          - profile: lightman-without-society
+            args: '-PwithoutSociety=true'
+            evidence_args: ''
+          - profile: lightman-phase4-services
+            args: '-PcityRuntime=true -PtransportRuntime=true'
+            evidence_args: '--phase4'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify currency fixture and strict evidence tooling
+        run: python -m unittest discover -s tests -p 'test_currency*.py' -v
+      - name: Prepare verified external development dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_food_test.py
+      - name: Compile and test Credits accounting
+        working-directory: addon
+        run: ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyTestsOnly=true -PcurrencyBackend=lightmanscurrency ${{ matrix.args }} build --max-workers=2
+      - name: Exercise the real bank, public commerce and private Gold separation
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx768m -PfullPackRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyTestsOnly=true -PcurrencyBackend=lightmanscurrency ${{ matrix.args }} runGameTestServer --max-workers=2
+      - name: Require every Credits test and exact native bank evidence
+        run: python tools/verify_currency_results.py --root . --xml addon/build/gametest-currency-world/gametest-results.xml --runtime addon/build/gametest-currency-world/currency-runtime.json ${{ matrix.evidence_args }} --source-sha "$GITHUB_SHA" --output 'test-results/currency/${{ matrix.profile }}.json'
+      - name: Require food transactions with the currency profile
+        run: python tools/verify_food_results.py native --root . --xml addon/build/gametest-currency-world/gametest-results.xml --source-sha "$GITHUB_SHA" --output 'test-results/currency/food-${{ matrix.profile }}.json'
+      - name: Summarize bounded native evidence
+        if: always()
+        run: python tools/food_ci_diagnostics.py --xml addon/build/gametest-currency-world/gametest-results.xml
+      - name: Upload currency compatibility evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: currency-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            test-results/currency/
+            addon/build/test-results/test/
+            addon/build/gametest-currency-world/gametest-results.xml
+            addon/build/gametest-currency-world/currency-runtime.json
+            addon/build/gametest-currency-world/food-runtime.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  rendered-credits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install software rendering
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare exact client dependencies and isolated bank configuration
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_food_test.py
+      - name: Select Credits in the new-world screen, buy food, save, and rejoin
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx768m -PfullPackRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runFoodClientSmoke --max-workers=2
+      - name: Require bank debit, unchanged System Gold and rendered persistence
+        run: python tools/verify_food_results.py client --root . --evidence addon/build/food-client-test-world/food-evidence --currency-backend lightmanscurrency --source-sha "$GITHUB_SHA" --output test-results/currency/client.json
+      - name: Expose original captures for visual review
+        if: always()
+        run: python tools/food_ci_diagnostics.py --client addon/build/food-client-test-world/food-evidence
+      - name: Upload rendered Credits evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: currency-rendered-client-${{ github.sha }}
+          path: |
+            test-results/currency/client.json
+            addon/build/food-client-test-world/food-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+  legacy-wallet-with-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the actual bank with all original Phase 4 dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run unchanged Phase 4 native payments with the bank installed
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runGameTestServer --max-workers=2
+      - name: Require the original wallet, fractions, and independent bank to survive
+        run: python tools/verify_currency_results.py --legacy --root . --xml addon/build/gametest-legacy-currency-world/gametest-results.xml --runtime addon/build/gametest-legacy-currency-world/legacy-currency-runtime.json --source-sha "$GITHUB_SHA" --output test-results/currency/preserved-legacy.json
+      - name: Upload original-wallet compatibility evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: currency-preserved-legacy-${{ github.sha }}
+          path: |
+            test-results/currency/preserved-legacy.json
+            addon/build/gametest-legacy-currency-world/gametest-results.xml
+            addon/build/gametest-legacy-currency-world/legacy-currency-runtime.json
+          if-no-files-found: warn
+          retention-days: 14

@@ -31,7 +31,7 @@ public final class PhoneNetwork {
             if (!(context.player() instanceof ServerPlayer player) || !connected(player)) return;
             var bank = ModList.get().isLoaded("hunter_society")
                     ? PhoneBankService.collect(player, payload.token())
-                    : PhoneBank.unavailable("Native economy is unavailable.");
+                    : PhoneCredits.snapshot(player);
             context.reply(new BankReply(payload.token(), bank));
         });
         registrar.playToClient(MarketReply.TYPE, MarketReply.CODEC, (payload, context) -> marketReceiver.accept(payload));
@@ -70,6 +70,7 @@ public final class PhoneNetwork {
             this(feed, inbox, publicView, bank, market, PhoneMap.unavailable());
         }
         Open withMap(PhoneMap.View map) { return new Open(feed, inbox, publicView, bank, market, map); }
+        Open withBank(PhoneBank.View bank) { return new Open(feed, inbox, publicView, bank, market, map); }
         public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v5"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {

@@ -65,6 +65,8 @@ public final class NativeSocietyPresentationBridge {
                 || !viewer.getServer().isSameThread() || "debug".equals(snapshot.getString("tab"))
                 || !snapshot.contains("view", Tag.TAG_COMPOUND)) return snapshot;
         CompoundTag projected = snapshot.copy();
+        if (projected.contains("feedback", Tag.TAG_STRING))
+            projected.putString("feedback", WorldCurrencyLabels.forCurrency(projected.getString("feedback"), com.huntersandgates.currency.WorldCredits.displaysCredits(viewer)));
         projectNode(viewer.getServer(), projected.getCompound("view"), 0, new int[]{MAX_SNAPSHOT_NODES});
         return projected;
     }
@@ -72,6 +74,8 @@ public final class NativeSocietyPresentationBridge {
     private static void projectNode(MinecraftServer server, Tag node, int depth, int[] remaining) {
         if (node == null || depth > MAX_SNAPSHOT_DEPTH || remaining[0]-- <= 0) return;
         if (node instanceof CompoundTag row) {
+            if (row.contains("message", Tag.TAG_STRING))
+                row.putString("message", WorldCurrencyLabels.forCurrency(row.getString("message"), com.huntersandgates.currency.WorldCredits.displaysCredits(server)));
             // Native roster/profile/contact rows use key; transfer offers use hunterKey.
             // World standings use integer rank plus a separate string hunterRank.
             if (!row.getBoolean("player")

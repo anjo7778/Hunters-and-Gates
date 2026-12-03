@@ -68,9 +68,9 @@ public final class TournamentCommands {
                                         .executes(context -> action(context, "enroll", text(context, "event"), text(context, "hunter"))))))
                 .then(Commands.literal("fund")
                         .then(Commands.argument("event", StringArgumentType.word())
-                                .then(Commands.argument("gold", LongArgumentType.longArg(1))
+                                .then(Commands.argument("credits", LongArgumentType.longArg(1))
                                         .executes(context -> action(context, "fund", text(context, "event"),
-                                                Long.toString(LongArgumentType.getLong(context, "gold")))))))
+                                                Long.toString(LongArgumentType.getLong(context, "credits")))))))
                 .then(Commands.literal("frequency")
                         .then(Commands.argument("days", IntegerArgumentType.integer(1, 365))
                                 .executes(context -> action(context, "frequency", "",
@@ -105,11 +105,13 @@ public final class TournamentCommands {
         var player = source.getPlayerOrException();
         try {
             var result = TournamentService.action(player, "tournament_" + verb, target, value);
+            String message = com.huntersandgates.society.WorldCurrencyLabels.forCurrency(result.message(),
+                    com.huntersandgates.currency.WorldCredits.displaysCredits(player));
             if (!result.ok()) {
-                source.sendFailure(Component.literal(result.message()));
+                source.sendFailure(Component.literal(message));
                 return 0;
             }
-            source.sendSuccess(() -> Component.literal(result.message()), false);
+            source.sendSuccess(() -> Component.literal(message), false);
             return 1;
         } catch (IllegalArgumentException | IllegalStateException invalid) {
             source.sendFailure(Component.literal(invalid.getMessage() == null ? "That tournament request is not valid." : invalid.getMessage()));
@@ -126,7 +128,7 @@ public final class TournamentCommands {
                 "/huntertournament limiter release — withdraw the power limiter; doing so during an eligible event disqualifies you.",
                 "/huntertournament claim <event> — collect an earned, funded prize once.",
                 "Organizer: arena create [name] | arena list | create <training|academy|national|international|guild> <newcomer|open> <rank> [arena]",
-                "Organizer: enroll <event> <hunter UUID> | start <event> | fund <event> <gold> | frequency <1–365> | enabled <true|false>",
+                "Organizer: enroll <event> <hunter UUID> | start <event> | fund <event> <amount> | frequency <1–365> | enabled <true|false>",
                 "Newcomer eligibility uses your real assessment. Open rank limits enforce effective power; mana concealment only changes disclosure."))
             source.sendSuccess(() -> Component.literal(line), false);
         return 1;

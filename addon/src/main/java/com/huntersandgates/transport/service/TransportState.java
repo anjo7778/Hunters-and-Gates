@@ -180,7 +180,7 @@ public final class TransportState {
     }
 
     public boolean canBook(Actor actor, List<Route> itinerary, long cycle) {
-        if (actor == null || cycle < 0 || cycle > Long.MAX_VALUE - 1_000_000 || trips.size() >= MAX_TRIPS
+        if (actor == null || changes == Long.MAX_VALUE || cycle < 0 || cycle > Long.MAX_VALUE - 1_000_000 || trips.size() >= MAX_TRIPS
                 || itinerary.isEmpty() || itinerary.size() > MAX_LEGS
                 || trips.values().stream().anyMatch(t -> t.actor.equals(actor) && !t.terminal())) return false;
         long fare = 0;
@@ -210,7 +210,7 @@ public final class TransportState {
 
     public boolean cancel(Actor actor, UUID id, long cycle) {
         Trip trip = trips.get(id);
-        if (trip == null || !trip.actor.equals(actor) || trip.terminal() || trip.materialized || cycle < trip.lastCycle) return false;
+        if (changes == Long.MAX_VALUE || trip == null || !trip.actor.equals(actor) || trip.terminal() || trip.materialized || cycle < trip.lastCycle) return false;
         Vehicle reserved=reservedOwnedVehicle(trip);
         Route current=routes.get(trip.currentRoute());
         if(reserved!=null&&current.mode==Mode.CAR&&trip.elapsed>0)return false;
@@ -220,8 +220,22 @@ public final class TransportState {
         changed(); return true;
     }
 
+    /** A failed external settlement keeps its funded value in the existing native refund owner.
+     * Reserve one revision to retain it and one to finish its eventual claim. */
+    public boolean canRetainRefund(Actor actor, long amount) {
+        return actor != null && amount > 0 && amount <= MAX_MONEY && changes <= Long.MAX_VALUE - 2
+                && refund(actor) <= MAX_MONEY - amount
+                && (refunds.containsKey(actor) || refunds.size() < MAX_TRIPS);
+    }
+    public boolean retainRefund(Actor actor, long amount) {
+        if (!canRetainRefund(actor, amount) || !addRefund(actor, amount)) return false;
+        changed(); return true;
+    }
+    public boolean canClaimRefund(Actor actor, long amount) {
+        return actor != null && changes < Long.MAX_VALUE && amount > 0 && refund(actor) == amount;
+    }
     public boolean claimRefund(Actor actor, long amount) {
-        if (amount <= 0 || refund(actor) != amount) return false;
+        if (!canClaimRefund(actor, amount)) return false;
         refunds.remove(actor); changed(); return true;
     }
 

@@ -36,12 +36,30 @@ OSTEOFORGE_KEYS = {
     'key.huntersgates.soul_up',
     'message.huntersgates.soul_control_inputs',
     'item.huntersgates.smartphone',
+    'block.huntersgates.coffee_crop',
+    'item.huntersgates.coffee',
+    'item.huntersgates.coffee_beans',
+    'item.huntersgates.dungeon_ration',
+    'item.huntersgates.dungeon_ration.benefit',
+    'item.huntersgates.edible_monster_cut',
+    'item.huntersgates.food.refresh',
+    'item.huntersgates.fries',
+    'item.huntersgates.high_protein_meal',
+    'item.huntersgates.high_protein_meal.benefit',
+    'item.huntersgates.hunter_breakfast',
+    'item.huntersgates.hunter_breakfast.benefit',
+    'item.huntersgates.mana_infused_meal',
+    'item.huntersgates.mana_infused_meal.benefit',
+    'item.huntersgates.monster_steak',
+    'item.huntersgates.monster_steak.benefit',
+    'item.huntersgates.pre_raid_feast',
+    'item.huntersgates.pre_raid_feast.benefit',
 }
 
 
 def verify_osteoforge_language(root):
     data = art_bytes(root, OSTEOFORGE_LANG)
-    if len(data) > 2048:
+    if len(data) > 4096:  # Bounded combined Sans, phone and food localization; exact keys below.
         raise ValueError("Oversized Osteoforge localization")
 
     def unique_keys(pairs):
@@ -140,9 +158,17 @@ PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATH
 NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 PHONE_SOURCE = "Hunters & Gates original smartphone resources"
 PHONE_PATHS = {PREFIX + "assets/huntersgates/models/item/smartphone.json"}
+FOOD_SOURCE = "Hunters & Gates original food resources"
+FOOD_PATHS = {PREFIX + "assets/huntersgates/models/item/" + name + ".json" for name in
+              ("edible_monster_cut", "hunter_breakfast", "high_protein_meal", "mana_infused_meal",
+               "dungeon_ration", "monster_steak", "pre_raid_feast", "coffee_beans", "coffee", "fries")}
+FOOD_PATHS.add(PREFIX + "assets/huntersgates/blockstates/coffee_crop.json")
+FOOD_PATHS.update(PREFIX + "assets/huntersgates/models/block/coffee_crop_age" + str(age) + ".json" for age in range(8))
 FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
               for family in ("Inter", "Rajdhani", "Orbitron")}
 PROJECT_ORIGINALS[PHONE_SOURCE] = PHONE_PATHS
+PROJECT_ORIGINALS[FOOD_SOURCE] = FOOD_PATHS
+NOTICES[FOOD_SOURCE] = "Food-Original.txt"
 NOTICES["Quaternius Animated Animals"] = "Quaternius-Animated-Animals-CC0.txt"
 NOTICES.update({PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt",
                 ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "Inter": "Inter-OFL.txt",

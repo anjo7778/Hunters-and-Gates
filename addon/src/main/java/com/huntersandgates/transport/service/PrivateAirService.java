@@ -63,11 +63,15 @@ public final class PrivateAirService {
         var level=player.serverLevel();var from=InfrastructureServer.facility(level,origin).orElse(null);
         if(from==null||level!=player.server.overworld()||player.distanceToSqr(Vec3.atCenterOf(from.entrance()))>24*24)
             return fail("Reserve private air travel at the departure airport terminal.");
+        var state=TransportService.state(player.server);
+        // The route, native aircraft registration and paid ticket each consume one persisted revision.
+        // Reserve all three before any wallet debit; rejected preparation may also remove its temporary route.
+        if(state==null||state.routes().size()>=TransportState.MAX_ROUTES||state.changes()>Long.MAX_VALUE-3)
+            return fail("The bounded departure registry is full.");
         Offer offer=offer(player,origin,destination);
         if(!offer.available())return fail(offer.message());
         if(offer.aircraft()!=aircraftId||offer.fare()>maximumFare)return fail("The available aircraft or fare changed. Refresh the departure list.");
-        var state=TransportService.state(player.server);Actor actor=new Actor(ActorKind.PLAYER,player.getUUID());
-        if(state.routes().size()>=TransportState.MAX_ROUTES)return fail("The bounded departure registry is full.");
+        Actor actor=new Actor(ActorKind.PLAYER,player.getUUID());
         UUID ticket=UUID.randomUUID();var source=state.route(offer.route());
         var route=new Route(PREFIX+aircraftId+"/"+ticket,origin,destination,Mode.FLIGHT,source.country(),source.distance(),
                 offer.fare(),source.duration(),1,source.status(),source.verification(),source.roadEdges());

@@ -22,7 +22,10 @@ pack's lock schema.
    natural coastal ferry return, and both full-height modern generation-order
    comparisons. Retain the current tournament and monster-society evidence gates
    when integrating a new source; a Phase 4 release cannot omit concurrent main
-   features.
+   features. Food and currency are also required reusable gates: native food
+   present/absent profiles, bank with/without Society, bank with real Phase 4
+   transport/city services, the complete legacy wallet profile with Lightman
+   installed, and rendered native currency selection/purchase/rejoin.
 4. The publication job checks that its source tree matches current `main`, verifies
    the exact build artifact, and creates a draft prerelease on its source commit.
    It uploads only the addon JAR and `SHA256SUMS`, checks GitHub's uploaded asset

@@ -42,6 +42,12 @@ LOST_CITIES_MIXIN_DEFINITION = {
     "injectors": {"defaultRequire": 1},
 }
 REVIEWED_MIXIN_DECLARATIONS = {
+    "huntersgates.food.mixins.json": {"config": "huntersgates.food.mixins.json"},
+    "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
+    "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
+    "huntersgates.aircraft.mixins.json": {"config": "huntersgates.aircraft.mixins.json"},
+    "huntersgates.dungeons.mixins.json": {"config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
+
     "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
     "huntersgates.society.mixins.json": {
         "config": "huntersgates.society.mixins.json", "requiredMods": ["hunter_society"]},
@@ -49,12 +55,6 @@ REVIEWED_MIXIN_DECLARATIONS = {
     LOST_CITIES_MIXIN_CONFIG: {"config": LOST_CITIES_MIXIN_CONFIG},
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
 }
-REVIEWED_MIXIN_DECLARATIONS.update({
-    "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
-    "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
-    "huntersgates.aircraft.mixins.json": {"config": "huntersgates.aircraft.mixins.json"},
-    "huntersgates.dungeons.mixins.json": {"config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
-})
 RECEIPT = "release.json"
 MAX_JAR = 20 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
@@ -163,7 +163,11 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, 'META-INF/MANIFEST.MF', 'META-INF/licenses/Appearance-Original.txt', 'META-INF/licenses/Civic-Original.txt', 'META-INF/licenses/FxUndertale-MIT.txt', 'META-INF/licenses/Inter-OFL.txt', 'META-INF/licenses/Kenney-CC0.txt', 'META-INF/licenses/Modern-Original.txt', 'META-INF/licenses/Orbitron-OFL.txt', 'META-INF/licenses/Quaternius-Animated-Animals-CC0.txt', 'META-INF/licenses/Quaternius-CC0.txt', 'META-INF/licenses/Rajdhani-OFL.txt', 'META-INF/licenses/Smartphone-Original.txt', 'META-INF/licenses/Wings-MIT.txt', 'META-INF/neoforge.mods.toml', 'huntersgates.aircraft.mixins.json', 'huntersgates.client.mixins.json', 'huntersgates.dungeons.mixins.json', 'huntersgates.lostcities.mixins.json', 'huntersgates.mixins.json', 'huntersgates.modern.mixins.json', 'huntersgates.society.mixins.json', 'huntersgates.transport.mixins.json', 'pack.mcmeta'}:
+                elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
+                                 "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "huntersgates.lostcities.mixins.json", "huntersgates.food.mixins.json", "META-INF/licenses/Food-Original.txt", "huntersgates.transport.mixins.json", "huntersgates.aircraft.mixins.json", "huntersgates.modern.mixins.json", "huntersgates.dungeons.mixins.json", "META-INF/licenses/Modern-Original.txt", "META-INF/licenses/FxUndertale-MIT.txt",
+                                 "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt", "META-INF/licenses/Civic-Original.txt", "META-INF/licenses/Appearance-Original.txt",
+                                 "META-INF/licenses/Quaternius-Animated-Animals-CC0.txt",
+                                 "META-INF/licenses/Inter-OFL.txt", "META-INF/licenses/Rajdhani-OFL.txt", "META-INF/licenses/Orbitron-OFL.txt", "META-INF/licenses/Smartphone-Original.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             if "com/huntersandgates/huntersgates.class" not in seen:
@@ -206,6 +210,16 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                 if (config != LOST_CITIES_MIXIN_DEFINITION or config.get("required") is not True
                         or type(config["injectors"]["defaultRequire"]) is not int):
                     raise ReleaseError("Unexpected Lost Cities mixin configuration.")
+            if "huntersgates.food.mixins.json" in seen:
+                config = json.loads(jar.read("huntersgates.food.mixins.json"))
+                if config != {"required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.mixin",
+                              "compatibilityLevel": "JAVA_21", "mixins": ["FoodExhaustionMixin"],
+                              "injectors": {"defaultRequire": 1}}:
+                    raise ReleaseError("Food mixin configuration does not match the bounded native hunger hook.")
+                if ("com/huntersandgates/food/mixin/foodexhaustionmixin.class" not in seen
+                        or sum(item.get("config") == "huntersgates.food.mixins.json"
+                               for item in metadata.get("mixins", [])) != 1):
+                    raise ReleaseError("Food mixin class and sole metadata declaration must accompany its configuration.")
     except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])

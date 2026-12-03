@@ -47,6 +47,11 @@ public final class CityTerminalPortal {
             case SERVICES -> services(player,facility,state);
             case DIRECTORY -> directory(player,facility,plan);
         };
+        boolean credits = com.huntersandgates.currency.WorldCredits.displaysCredits(player);
+        java.util.function.UnaryOperator<String> moneyText = text -> com.huntersandgates.society.WorldCurrencyLabels.forCurrency(text, credits);
+        message = moneyText.apply(message);
+        rows = rows.stream().map(row -> new Row(row.title(), row.lines().stream().map(moneyText).toList(),
+                row.actions().stream().map(action -> new Action(moneyText.apply(action.label()), action.verb(), action.target(), action.value())).toList())).toList();
         if(rows.size()>16384)rows=rows.subList(0,16384);
         int offset=Math.min(request.offset(),Math.max(0,rows.size()-1));if(rows.isEmpty())offset=0;
         return new Snapshot(facility.id(),facility.kind().label(),facility.address(),request.section(),message,

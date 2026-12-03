@@ -44,7 +44,7 @@ public final class SmartphoneItem extends Item {
         if (owner.isShiftKeyDown()) PhoneProfiles.toggle(owner);
         PhoneNetwork.Open view = ModList.get().isLoaded("hunter_society")
                 ? PhoneSociety.open(owner) : new PhoneNetwork.Open(PhoneFeed.unavailable(),
-                PhoneInbox.unavailable(PhoneProfiles.read(owner).map(PhoneInbox.State::alerts).orElse(false)));
+                PhoneInbox.unavailable(PhoneProfiles.read(owner).map(PhoneInbox.State::alerts).orElse(false))).withBank(PhoneCredits.snapshot(owner));
         PhoneNetwork.open(owner, view.withMap(PhoneMapService.snapshot(owner)));
         return InteractionResultHolder.sidedSuccess(stack, false);
     }

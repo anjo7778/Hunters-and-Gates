@@ -15,7 +15,7 @@ public final class SocietyView {
     }
     public record Action(String verb, String label, String valueHint) {}
     /** Bounded presentation values, never an inventory stack, native NBT or a transaction entitlement. */
-    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle, IncidentOperationsView {}
+    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle, IncidentOperationsView, ServiceContract {}
     public record Plain() implements Card {}
     public record ItemPreview(String itemId,int count,int damage,int maxDamage,ItemMetadata metadata) implements Card {
         public ItemPreview(String itemId,int count,int damage,int maxDamage){
@@ -45,6 +45,15 @@ public final class SocietyView {
         public Provider {
             if(profession==null||profession.isBlank()||profession.length()>128)
                 throw new IllegalArgumentException("Invalid provider profession");
+        }
+    }
+    public enum ServiceKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
+    public enum ServiceStatus { ACTIVE, COMPLETED, EXPIRED }
+    /** Owner-only recorded contract terms; no financial entitlement, counterparty identity or private data. */
+    public record ServiceContract(ServiceKind kind,ServiceStatus status,long endsCycle,long unusedRetainer) implements Card {
+        public ServiceContract {
+            java.util.Objects.requireNonNull(kind);java.util.Objects.requireNonNull(status);
+            if(endsCycle<0||unusedRetainer<0)throw new IllegalArgumentException("Invalid service contract");
         }
     }
     /** Only the existing public Association profile is included; no private progression or broker history. */

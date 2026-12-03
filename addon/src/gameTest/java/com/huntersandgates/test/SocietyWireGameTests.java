@@ -143,6 +143,93 @@ public final class SocietyWireGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void boundedCommerceCardTypesRoundTrip(GameTestHelper helper) {
+        var sword=new ItemPreview("minecraft:diamond_sword",1,87,1561,
+                new com.huntersandgates.society.network.ItemMetadata(com.huntersandgates.society.network.ItemMetadata.Rarity.RARE,
+                        List.of("Sharpness II"),List.of(),List.of(new com.huntersandgates.society.network.ItemMetadata.Modifier(
+                        "minecraft:generic.attack_damage","MAINHAND",com.huntersandgates.society.network.ItemMetadata.Operation.ADD_VALUE,3.25)),true));
+        var book=new ItemPreview("minecraft:enchanted_book",1,0,0,
+                new com.huntersandgates.society.network.ItemMetadata(com.huntersandgates.society.network.ItemMetadata.Rarity.UNCOMMON,
+                        List.of(),List.of("Mending"),List.of(),false));
+        var cards=List.<Card>of(new Plain(),sword,new WorkProgress(2,3),
+                new QuotePreview(350,7,null,null,false),new QuotePreview(120,1,sword,book,false),
+                new QuotePreview(210,3,sword,null,true),new Provider("BLACKSMITH"),
+                new ServiceContract(ServiceKind.INSURANCE,ServiceStatus.ACTIVE,31,0),
+                new ServiceContract(ServiceKind.SECURITY,ServiceStatus.EXPIRED,30,125),
+                new Dossier("B",true,"Country","ACTIVE","Registered Hunter",4,2,1,
+                        java.util.UUID.fromString("00000000-0000-0000-0000-000000000123")),
+                new Dossier("E",false,"","","",0,0,0),
+                new Crisis(CrisisPhase.DISASTER,4,-1024,256,2,3,4,16,List.of(new WitnessRegion(-4,1),new WitnessRegion(-3,1))),
+                new Bracket(BracketStatus.FINISHED,"E",2,List.of("Anonymous Hunter","Anonymous Hunter"),
+                        List.of(new BracketBout(0,0,"Anonymous Hunter","Anonymous Hunter",2,BoutResult.KNOCKOUT,true)),"Anonymous Hunter"),
+                new GuildPanel("Leader","Recorded politics",false,-1,List.of(new GuildMember("Member","C","")),
+                        List.of(new GuildOffice(1,"Region",true,"Recruiting",false))),
+                new GuildPanel("Owner","Owner leadership",true,1000000,List.of(new GuildMember("Officer","B","VICE_MASTER","00000000-0000-0000-0000-000000000001")),
+                        List.of(new GuildOffice(1,"Region",true,"Recruiting",true)),
+                        new GuildAdministration(0,"Home",1,8,1,1,0,0,25,25,
+                                List.of(new GuildRegion(1,"Region","ALLIED",true,true,true,false)))),
+                new PlayerAcademy(0,true,3,8,List.of(new AcademicCertificate(0,7))),
+                new PlayerAcademy(-1,false,0,-1,List.of()),
+                new AcademyPanel(0,"Region",2,7,false,List.of(new AcademyInstructor("Teacher","FRONTLINE",""))),
+                new AcademyPanel(1,"Region",2,7,true,List.of(new AcademyInstructor("Teacher","MEDIC","00000000-0000-0000-0000-000000000001"))),
+                new NewsArticle(ArticleKind.REPORT,"RESCUE","Region",2,true,false,"As published."),
+                new NewsArticle(ArticleKind.MEMORIAL,"MEMORIAL","Region",3,false,false,"Recorded achievements."),
+                new com.huntersandgates.society.network.IncidentOperationsView(100,8,8,0,2,2,
+                        List.of(new com.huntersandgates.society.network.IncidentOperationsView.Terrain(0,63,
+                                com.huntersandgates.society.network.IncidentOperationsView.Surface.WATER)),
+                        List.of(new com.huntersandgates.society.network.IncidentOperationsView.Responder(9,-3)),
+                        com.huntersandgates.society.network.IncidentOperationsView.Dispatch.DISPATCHED,false,1));
+        var rows=new ArrayList<Row>();
+        for(int i=0;i<cards.size();i++)rows.add(new Row("card"+i,"Record",List.of("Details"),List.of(),cards.get(i)));
+        for(int offset=0;offset<rows.size();offset+=com.huntersandgates.society.network.SocietyView.PAGE_SIZE){
+            var chunk=rows.subList(offset,Math.min(rows.size(),offset+com.huntersandgates.society.network.SocietyView.PAGE_SIZE));
+            var reply=new SocietyNetwork.Reply(8+offset,new Snapshot(Page.SERVICES,offset,rows.size(),0,0,true,false,"loaded","",chunk));
+            var b=buffer(helper);
+            try {
+                SocietyNetwork.Reply.CODEC.encode(b,reply);
+                helper.assertTrue(reply.equals(SocietyNetwork.Reply.CODEC.decode(b))&&b.readableBytes()==0,
+                        "All presentation variants round-trip in bounded pages without actual item NBT");
+            } finally {b.release();}
+        }
+        var malformed=buffer(helper);
+        try {
+            malformed.writeVarLong(1);malformed.writeByte(Page.MARKET.ordinal());
+            malformed.writeVarInt(0);malformed.writeVarInt(1);malformed.writeVarLong(0);malformed.writeVarLong(0);
+            malformed.writeBoolean(true);malformed.writeBoolean(false);malformed.writeUtf("loaded");malformed.writeUtf("");
+            malformed.writeVarInt(1);malformed.writeUtf("row");malformed.writeUtf("Item");malformed.writeVarInt(0);malformed.writeVarInt(0);
+            malformed.writeByte(1);malformed.writeUtf("minecraft:diamond_sword");malformed.writeVarInt(1);malformed.writeVarInt(100);malformed.writeVarInt(10);
+            rejects(helper,()->SocietyNetwork.Reply.CODEC.decode(malformed),"Impossible durability is rejected before client rendering");
+        } finally {malformed.release();}
+        var oversized=buffer(helper);
+        try{
+            oversized.writeVarLong(1);oversized.writeByte(Page.MARKET.ordinal());
+            oversized.writeVarInt(0);oversized.writeVarInt(1);oversized.writeVarLong(0);oversized.writeVarLong(0);
+            oversized.writeBoolean(true);oversized.writeBoolean(false);oversized.writeUtf("loaded");oversized.writeUtf("");
+            oversized.writeVarInt(1);oversized.writeUtf("row");oversized.writeUtf("Item");oversized.writeVarInt(0);oversized.writeVarInt(0);
+            oversized.writeByte(1);oversized.writeUtf("minecraft:diamond_sword");oversized.writeVarInt(1);oversized.writeVarInt(0);oversized.writeVarInt(1561);
+            oversized.writeByte(com.huntersandgates.society.network.ItemMetadata.Rarity.RARE.ordinal());oversized.writeBoolean(false);
+            oversized.writeVarInt(com.huntersandgates.society.network.ItemMetadata.MAX_ENCHANTMENTS+1);
+            rejects(helper,()->SocietyNetwork.Reply.CODEC.decode(oversized),"Oversized public enchantment metadata is rejected before allocation");
+        }finally{oversized.release();}
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void oversizedLiveTerrainIsRejectedBeforeAllocation(GameTestHelper helper){
+        var b=buffer(helper);
+        try{
+            b.writeVarLong(1);b.writeByte(Page.ASSOCIATION.ordinal());b.writeVarInt(0);b.writeVarInt(1);
+            b.writeVarLong(0);b.writeVarLong(0);b.writeBoolean(true);b.writeBoolean(true);b.writeUtf("loaded");b.writeUtf("");
+            b.writeVarInt(1);b.writeUtf("row");b.writeUtf("Live");b.writeVarInt(0);b.writeVarInt(0);
+            b.writeByte(11);b.writeVarLong(0);b.writeInt(8);b.writeInt(8);b.writeVarInt(0);b.writeVarInt(1);b.writeInt(0);
+            b.writeByte(com.huntersandgates.society.network.IncidentOperationsView.Dispatch.READY.ordinal());b.writeBoolean(true);b.writeVarInt(0);
+            b.writeVarInt(com.huntersandgates.society.network.IncidentOperationsView.MAX_TERRAIN+1);
+            rejects(helper,()->SocietyNetwork.Reply.CODEC.decode(b),"Oversized live terrain data must fail before allocation");
+        }finally{b.release();}
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void malformedSocietyChoicesFailBeforeServerMutation(GameTestHelper helper) {
         var page = buffer(helper);
         try {

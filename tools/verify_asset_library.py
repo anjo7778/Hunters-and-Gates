@@ -13,13 +13,20 @@ ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
 ORIGINAL_TEXT_SOURCE = "Hunters & Gates original appearance localization"
 ORIGINAL_TEXT_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
-                  PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png"}
+                  PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png",
+                  *(PREFIX + "assets/huntersgates/font/" + name + ".json" for name in ("inter", "rajdhani", "orbitron"))}
 MODERN_SOURCE = "Hunters & Gates original modern transport"
 MODERN_PATHS = {PREFIX + "assets/huntersgates/automobile_models/frame/" + name + ".json"
                 for name in ("city_car", "city_taxi", "city_bus", "ambulance", "delivery_van", "freight_truck")}
 MODERN_PATHS.add(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
 PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, ORIGINAL_TEXT_SOURCE: {ORIGINAL_TEXT_PATH}}
 NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+PHONE_SOURCE = "Hunters & Gates original smartphone resources"
+PHONE_PATHS = {PREFIX + "assets/huntersgates/models/item/smartphone.json"}
+FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
+              for family in ("Inter", "Rajdhani", "Orbitron")}
+PROJECT_ORIGINALS[PHONE_SOURCE] = PHONE_PATHS
+NOTICES.update({PHONE_SOURCE: "Smartphone-Original.txt", "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"})
 
 
 def verify(root=ROOT, jar=None):
@@ -34,13 +41,18 @@ def verify(root=ROOT, jar=None):
         parts = PurePosixPath(path)
         if (parts.is_absolute() or "\\" in path or ":" in path or ".." in parts.parts
                 or not path.startswith((PREFIX + "assets/huntersgates/", "asset-library/sources/"))
-                or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl"} or path.lower() in tracked):
+                or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl", ".ttf"} or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
-        original = item.get("source") in PROJECT_ORIGINALS
+        source = item.get("source")
+        original = source in PROJECT_ORIGINALS
+        allowed_original_paths = PROJECT_ORIGINALS.get(source, set())
+        font_source = item.get("source") in FONT_PATHS
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
-                or (original and (path not in PROJECT_ORIGINALS[item["source"]] or item.get("license") != "PROJECT-ORIGINAL"))
-                or (not original and item.get("license") not in {"MIT", "CC0-1.0"})):
+                or (original and (path not in allowed_original_paths or item.get("license") != "PROJECT-ORIGINAL"))
+                or (font_source and (item.get("license") != "OFL-1.1" or path != FONT_PATHS[item["source"]]))
+                or (not original and not font_source and item.get("license") not in {"MIT", "CC0-1.0"})
+                or (parts.suffix.lower() == ".ttf" and not font_source)):
             raise ValueError("Unverified redistribution permission")
         for field in ("author", "source_path", "attribution", "purpose"):
             if not isinstance(item.get(field), str) or not item[field].strip():

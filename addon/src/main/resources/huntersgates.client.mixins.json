@@ -10,7 +10,19 @@
     "EpicBodyContourMixin",
     "EpicAppearanceModelMixin",
     "CameraPositionInvoker",
-    "CameraClearanceMixin"
+    "CameraClearanceMixin",
+    "CivicFontAccessor",
+    "NativeScreenFontAccessor",
+    "NativeSystemTypographyMixin",
+    "NativeSystemChromeFontMixin",
+    "NativeSystemWidgetFontMixin",
+    "NativeVitalsThemeMixin",
+    "NativeSkillBarThemeMixin",
+    "NativeManaOnlyTypographyMixin",
+    "NativeSocietyGateFontMixin",
+    "NativeSocietyTutorialFontMixin",
+    "NativeSocietyWelcomeFontMixin",
+    "NativeEquippedLabelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

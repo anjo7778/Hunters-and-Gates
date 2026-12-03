@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("12");
+        var registrar = event.registrar("13");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -165,11 +165,21 @@ public final class SocietyNetwork {
             case GuildPanel guild -> {
                 b.writeByte(8);b.writeUtf(guild.leader(),160);b.writeUtf(guild.politics(),256);b.writeBoolean(guild.owner());b.writeLong(guild.treasury());
                 b.writeVarInt(guild.members().size());
-                for(var member:guild.members()){b.writeUtf(member.name(),80);b.writeUtf(member.rank(),16);b.writeUtf(member.grade(),32);}
+                for(var member:guild.members()){b.writeUtf(member.name(),80);b.writeUtf(member.rank(),16);b.writeUtf(member.grade(),32);b.writeUtf(member.managementTarget(),36);}
                 b.writeVarInt(guild.offices().size());
                 for(var office:guild.offices()){
                     b.writeByte(office.country());b.writeUtf(office.name(),128);b.writeBoolean(office.funded());
                     b.writeUtf(office.lastRecruitment(),256);b.writeBoolean(office.mayClose());
+                }
+                var admin=guild.administration();b.writeBoolean(admin!=null);
+                if(admin!=null){
+                    b.writeByte(admin.home());b.writeUtf(admin.homeName(),128);b.writeVarInt(admin.roster());b.writeInt(admin.target());
+                    b.writeVarInt(admin.teams());b.writeVarInt(admin.available());b.writeVarInt(admin.recovering());b.writeVarInt(admin.committed());
+                    b.writeVarLong(admin.dailySalary());b.writeVarLong(admin.officeUpkeep());b.writeByte(admin.regions().size());
+                    for(var region:admin.regions()){
+                        b.writeByte(region.country());b.writeUtf(region.name(),128);b.writeUtf(region.relation(),32);
+                        b.writeBoolean(region.travel());b.writeBoolean(region.emergency());b.writeBoolean(region.office());b.writeBoolean(region.mayOpen());
+                    }
                 }
             }
             case AcademyPanel academy -> {
@@ -243,10 +253,21 @@ public final class SocietyNetwork {
     private static GuildPanel readGuild(RegistryFriendlyByteBuf b){
         String leader=b.readUtf(160),politics=b.readUtf(256);boolean owner=b.readBoolean();long treasury=b.readLong();
         int count=bounded(b.readVarInt(),0,50);var members=new ArrayList<GuildMember>(count);
-        for(int i=0;i<count;i++)members.add(new GuildMember(b.readUtf(80),b.readUtf(16),b.readUtf(32)));
+        for(int i=0;i<count;i++)members.add(new GuildMember(b.readUtf(80),b.readUtf(16),b.readUtf(32),b.readUtf(36)));
         int officesCount=bounded(b.readVarInt(),0,3);var offices=new ArrayList<GuildOffice>(officesCount);
         for(int i=0;i<officesCount;i++)offices.add(new GuildOffice(b.readUnsignedByte(),b.readUtf(128),b.readBoolean(),b.readUtf(256),b.readBoolean()));
-        return new GuildPanel(leader,politics,owner,treasury,members,offices);
+        GuildAdministration admin=null;
+        if(b.readBoolean()){
+            int home=bounded(b.readByte(),-1,31);String name=b.readUtf(128);
+            int roster=bounded(b.readVarInt(),0,50),target=bounded(b.readInt(),-1,50),teams=bounded(b.readVarInt(),0,10000);
+            int available=bounded(b.readVarInt(),0,50),recovering=bounded(b.readVarInt(),0,50),committed=bounded(b.readVarInt(),0,50);
+            long salary=nonnegative(b.readVarLong()),upkeep=nonnegative(b.readVarLong());
+            int regionCount=bounded(b.readUnsignedByte(),0,31);var regions=new ArrayList<GuildRegion>(regionCount);
+            for(int i=0;i<regionCount;i++)regions.add(new GuildRegion(bounded(b.readUnsignedByte(),0,31),b.readUtf(128),b.readUtf(32),
+                    b.readBoolean(),b.readBoolean(),b.readBoolean(),b.readBoolean()));
+            admin=new GuildAdministration(home,name,roster,target,teams,available,recovering,committed,salary,upkeep,regions);
+        }
+        return new GuildPanel(leader,politics,owner,treasury,members,offices,admin);
     }
     private static AcademyPanel readAcademy(RegistryFriendlyByteBuf b){
         int country=bounded(b.readUnsignedByte(),0,63);String region=b.readUtf(128);

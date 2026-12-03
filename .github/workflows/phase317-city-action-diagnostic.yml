@@ -1,0 +1,58 @@
+name: Phase 3.17 focused native city-story action
+on:
+  push:
+    branches: ['diagnostic/phase317-city-story-actions']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-native-city-action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify pinned native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify independent release-gate regression
+        run: python -m unittest discover -s tests -p test_history_release_gate.py -v
+      - name: Exercise real native public city-story dispatcher
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=^nativecitystoryactionauthorizespaysandarchivesexactlyonce$' runGameTestServer
+      - name: Require the exact single successful native result
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import json
+          import xml.etree.ElementTree as ET
+          root = Path('addon/build/gametest-world/gametest-results.xml')
+          cases = ET.parse(root).getroot().findall('.//testcase')
+          assert len(cases) == 1, 'Focused test selected an unexpected number of native cases'
+          case = cases[0]
+          assert case.get('name', '').lower().endswith('nativecitystoryactionauthorizespaysandarchivesexactlyonce'), 'Wrong native test'
+          assert all(case.find(tag) is None for tag in ('failure', 'error', 'skipped')), 'Native test did not pass'
+          Path('addon/build/gametest-world/focused-source.json').write_text(json.dumps({
+              'source_commit': os.environ['GITHUB_SHA'],
+              'scope': 'Single disposable native city-story dispatcher diagnostic; not full combined acceptance',
+              'test': case.get('name'), 'status': 'passed',
+          }, indent=2))
+          PY
+      - name: Preserve focused native report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase317-city-action-${{ github.sha }}
+          path: |
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/focused-source.json
+          if-no-files-found: warn
+          retention-days: 7

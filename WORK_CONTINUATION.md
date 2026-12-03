@@ -9,6 +9,20 @@ The candidate version is `0.5.0-alpha.8-phase8.1`; the managed release pin is
 unchanged. Preserve the ongoing Phase 6/7 and other development branches.
 No Phase 8 final integration or release acceptance is implied by this kickoff.
 
+The first slice is implemented and locally verified. Tested source
+`93a455549c2c7ab4d65bd42c6720aefe61fbfe19` passed the build/compilation,
+433 unit cases, 454 native cases and 291 native cases with optional Society
+absent. The source-bound population report is measured. Use
+`/huntersimulation status` to inspect bounded regional metrics as world owner
+or administrator in the development candidate. See the baseline document for
+the separate Python receipts and measurement limits.
+
+Next: profile larger population tiers and the synchronous native daily pass;
+prove injured-health continuity and real save/reopen; then coordinate the
+shared simulation interfaces with the other development lanes. Final hosted,
+rendered, integration and deployment gates remain separate. Keep the original
+results; do not turn this initial measured cohort into a world-scale claim.
+
 # Historical branch handoff: Phase 2 continuation
 
 This branch continues combat, movement and appearance in PR #54. Start with

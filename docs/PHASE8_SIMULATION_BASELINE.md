@@ -74,10 +74,38 @@ remain separate from subsequent source verification.
 
 Independent review then strengthened the evidence collector against malformed
 legacy markers and required the final regional sample to come from the current
-or preceding server tick. The focused Python evidence and collector checks
-passed. Final native and optional-Society-absence checks are pending on that
-reviewed source. No rendered-client, broad Phase 8 integration or release
-acceptance is established by these local checks.
+or preceding server tick. Final source
+`93a455549c2c7ab4d65bd42c6720aefe61fbfe19`, tree
+`672c391ba64dd828f13683dbfad4c2414955a23a`, passed:
+
+| Check | Observed result |
+|---|---|
+| Full addon build and main/GameTest/client compilation | Passed |
+| Java unit cases | 433 passed; zero failures or skips |
+| Fresh-world full-pack native cases | 454 passed; zero failures or skips |
+| Fresh-world native cases without optional Hunter Society | 291 passed; zero failures or skips |
+| Final Python delta | 16 Phase 8 evidence tests and 13 existing society evidence tests passed |
+| Strict population evidence validator | Measured; sample tick 2475 against observation tick 2476 |
+| Native save/shutdown | Both processes exited 0 after normal shutdown |
+
+The [final evidence directory](evidence/phase8-baseline-93a455549/README.md)
+retains native XML, scrubbed logs, original hashes, unit reports and the baseline.
+The complete 361-case Python suite passed on the preceding source; the final
+Python-only changes have the focused coverage above. Later documentation and
+evidence commits do not alter the tested Java, Python or build inputs.
+
+On this two-processor, 2 GiB-heap headless test runtime, active server ticks had
+p50 **8.924 ms**, p95 **25.351 ms** and maximum **367.486 ms**. The independent
+256-invocation regional window had p95 **0.119 ms** and maximum **1.963 ms**.
+The separately observed synchronous native daily pass took **171.130 ms**.
+This identifies the daily pass as a candidate for the next profiling step; it
+does not establish its cost at other population sizes. The cohort is added to
+the ordinary native bootstrap and suite world, rather than being the entire
+world population. These measurements are not rendered-client FPS or a user's
+hardware performance guarantee.
+
+Hosted review, rendered-client verification, actual disk restart/health
+continuity, broad Phase 8 integration and release acceptance remain pending.
 
 ## Remaining Phase 8 work
 

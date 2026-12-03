@@ -167,10 +167,13 @@ final class WorkshopNativeTransfer {
      * The captured receipt is still unavailable to the market.
      */
     static boolean collect(ServerLevel level,WorkshopReservations.Job job){
-        if(observe(level,job)!=Observation.READY)return false;
+        if(level==null||job==null||!level.getServer().isSameThread())return false;
         var server=level.getServer();var services=SocietyServices.state(server);
         if(services==null)return false;
         var state=services.commerce();var transfer=state.workshopTransfers.get(job.id());
+        if(transfer==null||!WorkshopReservations.currentOriginals(state,job)
+                ||(transfer.phase()!=WorkshopTransfers.Phase.LOADED&&transfer.phase()!=WorkshopTransfers.Phase.COLLECTING)
+                ||inspectPhysical(level,job,transfer)!=Observation.READY)return false;
         var station=WorkshopMachineCustody.anvil(level,job);
         try{
             var handler=inventory(station);
@@ -180,7 +183,10 @@ final class WorkshopNativeTransfer {
             if(!ItemStack.matches(handler.extractItem(transfer.outputSlot(),expected.getCount(),true),expected)
                     ||!pattern.isEmpty()&&!ItemStack.matches(handler.extractItem(transfer.patternSlot(),pattern.getCount(),true),pattern))
                 return false;
-            if(!WorkshopCollection.begin(state,job))return false;
+            if(transfer.phase()==WorkshopTransfers.Phase.LOADED&&!WorkshopCollection.begin(state,job))return false;
+            // An interrupted COLLECTING phase may continue only with the
+            // complete untouched native output and pattern still present,
+            // no extraction receipt, and the same staged witness and mana.
             if(!WorkshopSaveCheckpoint.society(level,state))return quarantine(level,state,job);
             var actual=handler.extractReserved(state,job,transfer.outputSlot());
             if(!ItemStack.matches(actual,expected))return quarantine(level,state,job);

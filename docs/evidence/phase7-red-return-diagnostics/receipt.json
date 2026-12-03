@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "task": "Investigate canonical ordinary native red-gate return failure",
+  "production_fix": "none",
+  "base_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "base_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "canonical_run": 47077728354,
+  "canonical_job": 144153243958,
+  "original_ci_failure_reproduced": false,
+  "original_assertion": "The actual scoped native return restores the original world and clears the same native session once",
+  "diagnostic_scope": "Three read-only snapshots before/after original native portal interaction and immediately before unchanged final return assertion; no native/manual ticks or state repair",
+  "unchanged_bounds": {
+    "wall_seconds": 120,
+    "native_game_test_ticks": 30000
+  },
+  "profile": {
+    "fullPackRuntime": true,
+    "cityRuntime": false,
+    "transportRuntime": false
+  },
+  "focused": {
+    "filter": "nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath",
+    "fresh_world": true,
+    "native_cases": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "build_successful": true,
+    "native_return_tick": 76,
+    "final_assertion_tick": 77,
+    "return_position": [
+      603.5,
+      80.0,
+      344.5
+    ],
+    "return_distance_squared": 9.25
+  },
+  "full_ordinary": {
+    "filter": null,
+    "fresh_world": true,
+    "native_cases": 656,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "build_successful": true,
+    "native_return_tick": 11518,
+    "final_assertion_tick": 11519,
+    "return_position": [
+      603.5,
+      80.0,
+      344.5
+    ],
+    "return_distance_squared": 9.25
+  },
+  "observed_behavior": "Native flags/tag/participant/native instance clear synchronously during original portal interaction; existing readiness waits one native tick for Society active gate/occupancy cleanup; every original predicate then passes.",
+  "conclusion": "Original CI failure remains unexplained. No production, readiness, timeout or assertion change is justified by these passing traces.",
+  "status": "unresolved_original_ci_failure",
+  "raw_log_sha256": {
+    "ci-failure.log": "eb62e9b758dfe5a6623603e67e058640a25d068a29d61d8fa3b0b9c365e2ec06",
+    "focused-pass.log": "69dbbf1070365c0e9ed1dc7c85cda71dc4c13690d344535af37ba06823aa5d48",
+    "full-ordinary-pass.log": "33483d26bed46e659b9fa75f99abf6c214b8abd1f66139e67f93c309cf6dd01a"
+  },
+  "xml_counts": {
+    "ci-failure.xml": {
+      "cases": 656,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "focused-pass.xml": {
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full-ordinary-pass.xml": {
+      "cases": 656,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "assertion_and_bounds_unchanged_verified": true,
+  "diagnostic_source_sha256": "85431a1caae5d70252401d110ce1516fb63e7e4e7a82f401caa4318d8b4df1f4",
+  "exact_source_diff_uncompressed_sha256": "092cbf42b0534799d0a4a3681c85a5fc173b7ced5bc96d11cd5728c734931476",
+  "native_runtime": {
+    "filename": "SLR1.3.3.jar",
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+  },
+  "canonical_failure": {
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47077728354/job/144153243958",
+    "artifact_id": 15705161487,
+    "artifact_sha256": "cadf0d9c175eebbee717870cc2598a3bc842532f7910aef20068a4e5428d0490",
+    "native_cases": 656,
+    "passed": 655,
+    "failed_case": "nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath",
+    "failing_source_line": 523,
+    "native_return_constituents_recorded": false,
+    "ordinary_society_absence": "not_run_after_failure"
+  },
+  "review_conclusion": "Existing CI logs record encounter/boss coordinates only, not returned player position or return-state constituents. Native safe-return starts at requested cell inside the fixture platform. An unchanged intact platform is safe, but original CI block state and saved coordinates were not captured. No failed constituent or safe narrow fix can be inferred.",
+  "evidence_sha256": {
+    "README.md": "b40a3cb239dc1607a4524956959525ba612c6846b8d8945bd7b8e627f8a3937e",
+    "ci-failure-excerpt.log.txt": "e05adde7e29090433d8b6106f021a93239224c1a90e41543799aa281c2ff31c0",
+    "ci-failure.log.gz": "4586c350400fea9fad93d8f29a4064132a8b9cec30d4a136aceb6f72d29cec6d",
+    "ci-failure.xml": "e3f1f113b526a0cc3a3a1481b0a18b297ef260c76e572b8540525d4c6e7ceec7",
+    "exact-source.diff.gz": "9467ed42f6a1482807956f31f5203bb951f403298edf744632e03340ebb46f57",
+    "focused-pass-observations.log.txt": "ef5031ffeca07594fc557be5164a1fce741bc56c69953337e471f113924d30d2",
+    "focused-pass.log.gz": "f9b8ee5c38ea40366cc1491d04b6170afe8e44f62e9ff909aa7f5ab6de2ebd8b",
+    "focused-pass.xml": "626e230803b5dc1a60432100adbac59feeb318630dcc3159e7455da8365500b2",
+    "full-ordinary-pass-observations.log.txt": "77bb3d736707135eea5183d90da1f80ef37f42e869089d5a181160e56b817b0e",
+    "full-ordinary-pass.log.gz": "07e53722deca0b21ff265535638f6618f60ced5183887b2044bb07ccb06177cc",
+    "full-ordinary-pass.xml": "05909bfe95c2d559fcf12c91c6f1ec0d325c131e139adf7df7f0fed17202a83f",
+    "native-return-bytecode.txt": "373b918bc1141c693a7e8596c1f0f5752cca4f8865f8136c23fde39a9ea3503c"
+  }
+}

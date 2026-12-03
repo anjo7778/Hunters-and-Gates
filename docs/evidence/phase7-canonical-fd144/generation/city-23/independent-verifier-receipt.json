@@ -1,0 +1,37 @@
+{
+  "case": {
+    "name": "city-23",
+    "id": 15706290045,
+    "seed": 23,
+    "kind": "city"
+  },
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "cwd": "/workspace/scratch/848ad0b8d481/phase7-canonical-coastal-47077728354/verification-source",
+  "argv": [
+    "python",
+    "tools/verify_city_terrain_audit.py",
+    "--evidence",
+    "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15706290045/extracted",
+    "--expected-source",
+    "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "--expected-seed",
+    "23"
+  ],
+  "started_at": "2026-12-03T10:01:55.053045+00:00",
+  "elapsed_seconds": 3.0843035180005245,
+  "exit_code": 0,
+  "stdout": "Verified seed 23: two fresh normal worlds, reversed regional discovery, 98 matching full-height chunks, 196 explicit FULL requests and six actual screenshots.\n",
+  "stderr": "",
+  "original_evidence_unchanged": true,
+  "original_file_sha256": {
+    "reverse_creation.png": "f5a431efae10ecc531b817336db1dd0a1a519326a7dea95183e46a153272b8a6",
+    "generation-diagnostics.json": "ca6ef23f86925b5ffd22e262458e3f1cc302668b9aa13c3b98148791632ceab6",
+    "forward_regional_1.png": "f5b7210361a6810ac06c7418e9550d08a1f3a4c1eb3dc3483195ce8d5e7c5a08",
+    "reverse_regional_1.png": "d8c2003a6d3b88ac1ed6e0f2549d69a56e3ab7e99defd179e856fd962c5eeaf3",
+    "forward_regional_2.png": "47a28ecc0443748798ad5dfbe08a322e8d76d0e5b53fef739629f422713a8ddf",
+    "result.json": "c25de1c98832cf360fb3742df088558fe29d72c76cfcc38322c838167bd4abc7",
+    "forward_creation.png": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4",
+    "diagnostic-latest.log.txt": "44e4bb3a33c7cbd7c1afbbb8838a83c66879ce72d6d5e0e9cd8e6eecda71f079",
+    "reverse_regional_2.png": "ef847e1417fe6f135e01c4b46ec217c30ababfa32fedbd6fbd47aa8ec9823e2b"
+  }
+}

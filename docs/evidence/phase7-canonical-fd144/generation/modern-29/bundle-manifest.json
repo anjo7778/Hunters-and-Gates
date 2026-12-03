@@ -1,0 +1,83 @@
+{
+  "case": "modern-29",
+  "artifact_id": 15706183889,
+  "job_id": 144153244933,
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "verifier_exit_code": 0,
+  "scope": {
+    "compared_chunks": 238,
+    "full_height_blocks_per_world": 23396352,
+    "differences": [],
+    "original_comparison_byte_identical": true,
+    "hash_scope": "all block registry IDs in complete build-height 16x16 chunks, ordered y/z/x; mutable state properties excluded"
+  },
+  "files": [
+    {
+      "path": "generation/modern-29/original-api-receipt.json",
+      "stored_bytes": 816,
+      "stored_sha256": "2187cd931765406a10866bda75712427c09ecc02d6b3520d1d50c91fc0121cf0",
+      "original_bytes": 816,
+      "original_sha256": "2187cd931765406a10866bda75712427c09ecc02d6b3520d1d50c91fc0121cf0",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "generation/modern-29/independent-verifier-receipt.json",
+      "stored_bytes": 6936,
+      "stored_sha256": "2225e48cf12867e9381db6d0e9a049b8980a48d8daf8c783f759c744400b39a5",
+      "original_bytes": 6936,
+      "original_sha256": "2225e48cf12867e9381db6d0e9a049b8980a48d8daf8c783f759c744400b39a5",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "generation/modern-29/original/modern-order-29-comparison.json.gz",
+      "stored_bytes": 1285,
+      "stored_sha256": "33038ba49627cc763abf30934686805a452b35b08c86dcee25ac7ab263763707",
+      "original_bytes": 4516,
+      "original_sha256": "1ed27cde8efbade9f112797e1fc7650c7274cc5120a21db9458fbd6611e6d0d9",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-29/original/modern-order-29-forward/modern-evidence/diagnostic-latest.log.txt.gz",
+      "stored_bytes": 23552,
+      "stored_sha256": "2160a5c8c8a9c2ca5fbbc94264ba72d7949458f5b5fa591ba88f25a7994c1003",
+      "original_bytes": 262084,
+      "original_sha256": "34c3e5db59e74517779e056032e34dc067e3a38db9e4e4def129d4e355e0f7c4",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-29/original/modern-order-29-forward/modern-evidence/result.json.gz",
+      "stored_bytes": 48434,
+      "stored_sha256": "993fe9136b2ba6638c2036c29c4a1ce494b7f25594205106ec844eb6ccea3f0a",
+      "original_bytes": 491154,
+      "original_sha256": "5e17111ae0da05eec8551db2b45b376ac76d2f974163d1725f65853a32a37b7a",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-29/original/modern-order-29-reverse/modern-evidence/diagnostic-latest.log.txt.gz",
+      "stored_bytes": 23474,
+      "stored_sha256": "15ab3967c527f9691732cc3c18d45ade1f96505ce5dfe4f7853136fad5fcd62d",
+      "original_bytes": 262084,
+      "original_sha256": "0b826a812cc6a92278f008bdbd94a269165d98cfcd36f98526b28437c55ded68",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-29/original/modern-order-29-reverse/modern-evidence/result.json.gz",
+      "stored_bytes": 49230,
+      "stored_sha256": "c375436211f3c8691b1f37f7aa1145379c616dd7b7c051ff370e27ffef5f599b",
+      "original_bytes": 491126,
+      "original_sha256": "42277252a5b372a1b1cdb1e6651ae54c874c93fe68d19a826dc07f61d6f75f9d",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-29/independent-comparison.json",
+      "stored_bytes": 4516,
+      "stored_sha256": "1ed27cde8efbade9f112797e1fc7650c7274cc5120a21db9458fbd6611e6d0d9",
+      "original_bytes": 4516,
+      "original_sha256": "1ed27cde8efbade9f112797e1fc7650c7274cc5120a21db9458fbd6611e6d0d9",
+      "encoding": "original bytes"
+    }
+  ],
+  "full_original_artifact_zip": "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15706183889/artifact-15706183889.zip",
+  "full_original_extraction": "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15706183889/extracted",
+  "required_original_capture_policy": "Original strict verifier decoded every required original PNG. Compact bundle retains report/receipt/PNG hashes; generation PNGs remain in separately retained original artifact."
+}

@@ -1,0 +1,91 @@
+{
+  "case": "modern-24",
+  "artifact_id": 15707231810,
+  "job_id": 144153244695,
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "verifier_exit_code": 0,
+  "scope": {
+    "compared_chunks": 226,
+    "full_height_blocks_per_world": 22216704,
+    "differences": [],
+    "original_comparison_byte_identical": true,
+    "hash_scope": "all block registry IDs in complete build-height 16x16 chunks, ordered y/z/x; mutable state properties excluded"
+  },
+  "files": [
+    {
+      "path": "generation/modern-24/original-api-receipt.json",
+      "stored_bytes": 816,
+      "stored_sha256": "d9f8817da56c7043a913eb4f9c508a08d4d1f8eec63bfd6ab3ec17dc27d35462",
+      "original_bytes": 816,
+      "original_sha256": "d9f8817da56c7043a913eb4f9c508a08d4d1f8eec63bfd6ab3ec17dc27d35462",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "generation/modern-24/original-job-receipt.json",
+      "stored_bytes": 2644,
+      "stored_sha256": "6a169fd9b82e0df09a7994ef337dab505e84b63397f9cdf7ed7c5ada08737438",
+      "original_bytes": 2644,
+      "original_sha256": "6a169fd9b82e0df09a7994ef337dab505e84b63397f9cdf7ed7c5ada08737438",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "generation/modern-24/independent-verifier-receipt.json",
+      "stored_bytes": 6936,
+      "stored_sha256": "0996f828b127e09bfed057f47af6f1f7305b00a0ae2a4f047781c9a3da2320a0",
+      "original_bytes": 6936,
+      "original_sha256": "0996f828b127e09bfed057f47af6f1f7305b00a0ae2a4f047781c9a3da2320a0",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "generation/modern-24/independent-comparison.json",
+      "stored_bytes": 4515,
+      "stored_sha256": "f6254f323c7e3807d7f153da71b27d9294faab17ce8983ef2f15dc8a78fe9a6e",
+      "original_bytes": 4515,
+      "original_sha256": "f6254f323c7e3807d7f153da71b27d9294faab17ce8983ef2f15dc8a78fe9a6e",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "generation/modern-24/original/modern-order-24-comparison.json.gz",
+      "stored_bytes": 1254,
+      "stored_sha256": "3190d81f0cf1fdc539d469cb3f77c8f8f16dd2981eb5d2553132c30dc2b1f9c0",
+      "original_bytes": 4515,
+      "original_sha256": "f6254f323c7e3807d7f153da71b27d9294faab17ce8983ef2f15dc8a78fe9a6e",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-24/original/modern-order-24-forward/modern-evidence/diagnostic-latest.log.txt.gz",
+      "stored_bytes": 24396,
+      "stored_sha256": "c76515ac84a18d2dec905dfb5a84be56149b0e25e40cec486b0957c833a4255e",
+      "original_bytes": 262076,
+      "original_sha256": "3710620102da1327e9acbdc69b11ef2bb083c80d1c65b2123760638f50b09575",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-24/original/modern-order-24-forward/modern-evidence/result.json.gz",
+      "stored_bytes": 44869,
+      "stored_sha256": "65ffbfd5685df8f980135ec732f771be70d24be69e7fdafeaa94b312663128a6",
+      "original_bytes": 447846,
+      "original_sha256": "de6e48375ba3ed1d214dd0d67c3bed6b8e57d56231f8585af15ccb00e51b14a8",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-24/original/modern-order-24-reverse/modern-evidence/diagnostic-latest.log.txt.gz",
+      "stored_bytes": 24625,
+      "stored_sha256": "4cf2e6de8a2031fade5db9dc9b0fee498680b4682f209d0a38eda2aaaa20f3eb",
+      "original_bytes": 261434,
+      "original_sha256": "de431441e2bfe8fd3950b23992e87c614c937f68eb53110e7377a0184c8d548e",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/modern-24/original/modern-order-24-reverse/modern-evidence/result.json.gz",
+      "stored_bytes": 45354,
+      "stored_sha256": "e533cf33d7bb641d17e664f15c402478cd5d4e3df6c583b0a5d30d3581dd6a22",
+      "original_bytes": 447846,
+      "original_sha256": "a6534f3d13ae215dc8d57fe6a1868b634247b278936d8d6765230ff6a5ac52ad",
+      "encoding": "gzip; decompressed bytes are original"
+    }
+  ],
+  "full_original_artifact_zip": "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15707231810/artifact-15707231810.zip",
+  "full_original_extraction": "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15707231810/extracted",
+  "required_original_capture_policy": "Original strict verifier decoded every required original PNG. Compact bundle retains report/receipt/PNG hashes; generation PNGs remain in separately retained original artifact."
+}

@@ -1,0 +1,79 @@
+{
+  "files": [
+    {
+      "path": "coastal/receipt.json",
+      "stored_bytes": 5215,
+      "stored_sha256": "76b4645977ca706eb85805fe2bedd44e159884204b8f233e8b1c11a8d817e89b",
+      "original_bytes": 5215,
+      "original_sha256": "76b4645977ca706eb85805fe2bedd44e159884204b8f233e8b1c11a8d817e89b",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "coastal/original-api-receipts.json",
+      "stored_bytes": 3833,
+      "stored_sha256": "ed62862e559321f85849ebcaa1492aef032522907306dabc7516e6dab584b5f0",
+      "original_bytes": 3833,
+      "original_sha256": "ed62862e559321f85849ebcaa1492aef032522907306dabc7516e6dab584b5f0",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "coastal/verifier-source-files.json",
+      "stored_bytes": 9379,
+      "stored_sha256": "77009cef19d849aa5a70eb51455a545e923f1cd93ecb86d94a9b94569c49084c",
+      "original_bytes": 9379,
+      "original_sha256": "77009cef19d849aa5a70eb51455a545e923f1cd93ecb86d94a9b94569c49084c",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "coastal/result.json.gz",
+      "stored_bytes": 19209,
+      "stored_sha256": "74db2ce72e6f4f9915f0d325fb2b94d5322b24620489112b3c5784b7f1ba8642",
+      "original_bytes": 239714,
+      "original_sha256": "d06a2243219a2198a2003b7ce26dfbeb2993f6bfeaa3d277454752dfc78780a6",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "coastal/diagnostic-latest.log.txt.gz",
+      "stored_bytes": 25329,
+      "stored_sha256": "4eb206ae18abd114aba8075e545dcf95954dfc129b67dddbf6020b7a40034b90",
+      "original_bytes": 261776,
+      "original_sha256": "116b7035bd45d0d0df8011e36e2bb62a323a2caf7be1780daa91e79858884154",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "coastal/coastal_ferry_leg1_boarded.png",
+      "stored_bytes": 460872,
+      "stored_sha256": "2079c97a4b8b3fdfa63d907387c453e6c0d047b2aee8fec6de5245fa407b1a99",
+      "original_bytes": 460872,
+      "original_sha256": "2079c97a4b8b3fdfa63d907387c453e6c0d047b2aee8fec6de5245fa407b1a99",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "coastal/coastal_ferry_leg1_moving.png",
+      "stored_bytes": 514557,
+      "stored_sha256": "1eb560db28a6ccf5c9f0a08842df295b09ab2d47235a6a9b4d772905b35e214b",
+      "original_bytes": 514557,
+      "original_sha256": "1eb560db28a6ccf5c9f0a08842df295b09ab2d47235a6a9b4d772905b35e214b",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "coastal/return_ferry_leg1_moving.png",
+      "stored_bytes": 682396,
+      "stored_sha256": "5f7ae9a6960e1180e3eb54cd2e2cadcb2d04ee37e36a45d1666750ff4293cfe1",
+      "original_bytes": 682396,
+      "original_sha256": "5f7ae9a6960e1180e3eb54cd2e2cadcb2d04ee37e36a45d1666750ff4293cfe1",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "coastal/return_ferry_leg1_arrival.png",
+      "stored_bytes": 488488,
+      "stored_sha256": "88fa8c5ab29d0532fe93637b3dea7ff8cd8a86e26114bc4ebe47a76df5819b2b",
+      "original_bytes": 488488,
+      "original_sha256": "88fa8c5ab29d0532fe93637b3dea7ff8cd8a86e26114bc4ebe47a76df5819b2b",
+      "encoding": "original bytes"
+    }
+  ],
+  "full_original_artifact_zip": "/workspace/scratch/848ad0b8d481/phase7-canonical-coastal-47077728354/artifact-15706313338.zip",
+  "full_original_extraction": "/workspace/scratch/848ad0b8d481/phase7-canonical-coastal-47077728354/extracted",
+  "full_original_job_log": "/workspace/scratch/848ad0b8d481/phase7-canonical-coastal-47077728354/job-144153244713.log"
+}

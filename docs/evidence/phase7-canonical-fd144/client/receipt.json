@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "source_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "pr_head": "325831dc42f04978855347aed131f55f88fccbf6",
+  "workflow_run": 47077728354,
+  "job_id": 144153244896,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47077728354/job/144153244896",
+  "artifact": {
+    "id": 15705985803,
+    "bytes": 62596690,
+    "sha256": "0f90f8e08644cc44c47d458918915967863eb42a47ea4ce949c63dfb769e9c15"
+  },
+  "status": "passed",
+  "producer_recorded_at": "2026-12-03T09:47:53.609942683Z",
+  "checks": 2922,
+  "captures": 336,
+  "all_capture_hashes_rechecked": true,
+  "independent_validators": {
+    "verify_client_smoke": "passed",
+    "verify_phase2_appearance": "passed",
+    "expected_source": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729"
+  },
+  "selected_original_capture_metadata": {
+    "phase7_forge_raised": {
+      "sampled_colors": 291,
+      "width": 960,
+      "filename": "phase7_forge_raised.png",
+      "world_frame": 8681,
+      "height": 540,
+      "construct_kind": -1,
+      "forge_visual": {
+        "anvil": [
+          0,
+          81,
+          4
+        ],
+        "palm_offset": 0.0,
+        "actor_uuid": "378db9f8-a097-45ca-b241-b7c7a61ae336",
+        "mesh_submitted": true,
+        "partial": 0.20003486,
+        "hammer_uuid": "b53f20e6-afd7-49cc-92df-615b3c45de71",
+        "age": 0,
+        "original_held_item_retained": true,
+        "attachment": "native_humanoid",
+        "angle": -34.4198,
+        "joint": "right_arm"
+      },
+      "construct_age": 0,
+      "viewpoint": "controlled first-person workstation view",
+      "client_actor_scale": 1.0,
+      "sha256": "908512c30bfd110a00f239b7eaeb2e01ac6ffa40f0c47f874e87a47b82563d89"
+    },
+    "phase7_forge_impact": {
+      "sampled_colors": 292,
+      "width": 960,
+      "filename": "phase7_forge_impact.png",
+      "world_frame": 8686,
+      "height": 540,
+      "construct_kind": -1,
+      "forge_visual": {
+        "anvil": [
+          0,
+          81,
+          4
+        ],
+        "palm_offset": 0.0,
+        "actor_uuid": "378db9f8-a097-45ca-b241-b7c7a61ae336",
+        "mesh_submitted": true,
+        "partial": 0.64003503,
+        "hammer_uuid": "b53f20e6-afd7-49cc-92df-615b3c45de71",
+        "age": 4,
+        "original_held_item_retained": true,
+        "attachment": "native_humanoid",
+        "angle": 38.957825,
+        "joint": "right_arm"
+      },
+      "construct_age": 0,
+      "viewpoint": "controlled first-person workstation view",
+      "client_actor_scale": 1.0,
+      "sha256": "09a8edbb87f028271c166cea085c406d763fdbdbf1c4aa2598c9c1324559a01b"
+    },
+    "phase7_forge_recovery": {
+      "sampled_colors": 293,
+      "width": 960,
+      "filename": "phase7_forge_recovery.png",
+      "world_frame": 8692,
+      "height": 540,
+      "construct_kind": -1,
+      "forge_visual": {
+        "anvil": [
+          0,
+          81,
+          4
+        ],
+        "palm_offset": 0.0,
+        "actor_uuid": "378db9f8-a097-45ca-b241-b7c7a61ae336",
+        "mesh_submitted": true,
+        "partial": 0.70003504,
+        "hammer_uuid": "b53f20e6-afd7-49cc-92df-615b3c45de71",
+        "age": 8,
+        "original_held_item_retained": true,
+        "attachment": "native_humanoid",
+        "angle": -21.348606,
+        "joint": "right_arm"
+      },
+      "construct_age": 0,
+      "viewpoint": "controlled first-person workstation view",
+      "client_actor_scale": 1.0,
+      "sha256": "32bcf9de8a2ece27f39845f72a04afa0088a871b56771329b9e2739bc91cf645"
+    },
+    "phone_market_original": {
+      "market_title": "Society escrow verification",
+      "world_frame": 8557,
+      "construct_kind": -2,
+      "height": 540,
+      "dashboard_contrast_cells": 39,
+      "construct_age": 0,
+      "market_native_rarity": "RARE",
+      "screen": "huntersgates_phone",
+      "dashboard_contrast_rows": 6,
+      "width": 960,
+      "filename": "phone_market_original.png",
+      "gui_width": 480,
+      "market_item": "minecraft:diamond_sword",
+      "market_enchantments": [
+        {
+          "level": 3,
+          "stored": false,
+          "id": "minecraft:sharpness"
+        }
+      ],
+      "dashboard_contrast_columns": 8,
+      "viewpoint": "native game screen",
+      "client_actor_scale": 1.0,
+      "sha256": "2d2fbdd6e8688f0d195face68682b7ab37f9c4b242c4277394debef5824b879a",
+      "page": "MARKET",
+      "gui_height": 270,
+      "sampled_colors": 243,
+      "market_preview_partial": false
+    },
+    "phone_bank": {
+      "client_actor_scale": 1.0,
+      "dashboard_contrast_columns": 8,
+      "width": 960,
+      "sha256": "e494cc6b133d6b0cec6025d55156f5f857da800512f43ae70b09ecca4eadd652",
+      "gui_height": 270,
+      "construct_kind": -2,
+      "dashboard_contrast_cells": 38,
+      "dashboard_contrast_rows": 6,
+      "construct_age": 0,
+      "viewpoint": "native game screen",
+      "page": "BANK",
+      "filename": "phone_bank.png",
+      "height": 540,
+      "sampled_colors": 256,
+      "world_frame": 8328,
+      "screen": "huntersgates_phone",
+      "gui_width": 480
+    }
+  },
+  "agent_visual_review": {
+    "scope": "five listed unmodified native captures inspected directly",
+    "forge": "Raised, anvil impact and recovery frames visible; native_humanoid/right_arm attachment and retained original iron sword are the producer evidence boundary.",
+    "phone": "Original-item market detail and native wallet screens visible and legible.",
+    "not_claimed": [
+      "Human playtest approval",
+      "Rendered Epic Fight joint attachment",
+      "Autonomous manufacturing in these controlled forge frames",
+      "Full client process restart",
+      "Complete Phase 7 acceptance"
+    ]
+  },
+  "source_file_sha256": {
+    "result.json": "a958b30e2ccd4e1fddd9daa89f3ebbd8fe7e9cd81ca093a5c7c738b402614c6f",
+    "diagnostic-latest.log.txt": "b1e33e0bf8a22b1f933708232858121f7207a03db39b5748307adcdd2b044d22"
+  },
+  "evidence_sha256": {
+    "original-client-diagnostic.log.gz": "219a11e778f03ea016ab1360ba179300d11ccb945a2b5b712d4dc78e0eb4220f",
+    "original-result.json.gz": "6a93c8184e5d4a0e8f3abd9b14cf59a85065d03e5674784fa49e4e8671802ec1",
+    "phase7_forge_impact.png": "09a8edbb87f028271c166cea085c406d763fdbdbf1c4aa2598c9c1324559a01b",
+    "phase7_forge_raised.png": "908512c30bfd110a00f239b7eaeb2e01ac6ffa40f0c47f874e87a47b82563d89",
+    "phase7_forge_recovery.png": "32bcf9de8a2ece27f39845f72a04afa0088a871b56771329b9e2739bc91cf645",
+    "phone_bank.png": "e494cc6b133d6b0cec6025d55156f5f857da800512f43ae70b09ecca4eadd652",
+    "phone_market_original.png": "2d2fbdd6e8688f0d195face68682b7ab37f9c4b242c4277394debef5824b879a"
+  }
+}

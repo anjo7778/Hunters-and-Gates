@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "workflow_run": 47077728034,
+  "job_id": 144153243241,
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "status": "pass",
+  "artifact": {
+    "id": 15703249554,
+    "bytes": 106278,
+    "sha256": "ee3babed2a98efdddfd75dbf5f7a0f7a5a2ac980462eded033d4aaa7e12d9fb1"
+  },
+  "verified_original_stages": {
+    "manifest": "pass",
+    "mod_downloads": "pass",
+    "loader_install": "pass",
+    "startup": "pass",
+    "tick_save_shutdown": "pass"
+  },
+  "verified_locked_first_party": {
+    "name": "Hunters & Gates powers",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "modId": "huntersgates",
+    "version": "0.5.0-alpha.5",
+    "tag": "huntersgates-v0.5.0-alpha.5",
+    "filename": "huntersgates-0.5.0-alpha.5.jar",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.5.0-alpha.5/huntersgates-0.5.0-alpha.5.jar",
+    "size": 2676633,
+    "sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+    "side": "both"
+  },
+  "scope": "Original locked released 0.5.0-alpha.5 pack: dedicated-server boot, native ticks, save and shutdown. This does not establish release, activation or Windows delivery of the new 0.6.0-alpha.1 source.",
+  "files_sha256": {
+    "junit.xml": "4572a059d63195b375c412ab2a8cedc4a0ee1067dc201f70dcffc2a2424233b9",
+    "original-artifact.zip": "ee3babed2a98efdddfd75dbf5f7a0f7a5a2ac980462eded033d4aaa7e12d9fb1",
+    "result.json": "ef5937dea115dddcbc726fe6a5a10ef28a8115e9f9b7bc996cd211b9c8af6cfd"
+  }
+}

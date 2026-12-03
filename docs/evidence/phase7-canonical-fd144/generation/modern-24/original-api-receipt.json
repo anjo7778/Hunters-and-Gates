@@ -1,0 +1,19 @@
+{
+  "id": 15707231810,
+  "name": "huntersgates-modern-order-24-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "size_in_bytes": 179516,
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15707231810",
+  "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15707231810/zip",
+  "expired": false,
+  "created_at": "2026-12-03T10:04:05Z",
+  "expires_at": "2026-12-17T10:04:04Z",
+  "updated_at": "2026-12-03T10:04:05Z",
+  "digest": "sha256:484614592de43aaa882d0607ba64d53a7280a9ecd80491fa267017848ede635d",
+  "workflow_run": {
+    "id": 47077728354,
+    "repository_id": 1478437864,
+    "head_repository_id": 1478437864,
+    "head_branch": "checkpoint/phase7-completion-20261203",
+    "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+  }
+}

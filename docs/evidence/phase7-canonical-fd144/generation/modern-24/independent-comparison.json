@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "seed": 24,
+  "identities": {
+    "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+    "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+    "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+    "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+    "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882"
+  },
+  "independent_worlds": [
+    "hunters-gates-modern-smoke-order-24-forward",
+    "hunters-gates-modern-smoke-order-24-reverse"
+  ],
+  "compared_chunks": 226,
+  "full_height_blocks_per_world": 22216704,
+  "differences": [],
+  "costs": {
+    "forward": {
+      "road_base_height_calls": 14,
+      "native_city_base_height_calls": 166,
+      "native_city_sample_coordinates": 83,
+      "road_sample_coordinates": 7,
+      "native_city_sample_nanos": 1873631086,
+      "facilities_planned": 77,
+      "road_vertices": 414,
+      "road_sample_nanos": 188692185
+    },
+    "reverse": {
+      "road_base_height_calls": 14,
+      "native_city_base_height_calls": 166,
+      "native_city_sample_coordinates": 83,
+      "road_sample_coordinates": 7,
+      "native_city_sample_nanos": 2444905013,
+      "facilities_planned": 77,
+      "road_vertices": 414,
+      "road_sample_nanos": 72027863
+    }
+  },
+  "native_feature_ordering": {
+    "forward": {
+      "snapshot_capture_nanos": 5303858165,
+      "maximum_outer_read_radius": 2,
+      "largest_snapshot_capture_nanos": 37800171,
+      "maximum_mutable_read_radius": 1,
+      "high_held_features": 120,
+      "captured_attachment_nbt_bytes": 214948234,
+      "admitted_features": 2229,
+      "observed_block_reads": 137021398,
+      "captured_terrain_sections": 167280,
+      "loaded_terrain_views": 1467,
+      "draining": false,
+      "lighting": {
+        "observed_native_light_reads": 546039,
+        "active_sessions": 1,
+        "native_empty_sky_value": 15,
+        "stopped": false,
+        "native_empty_block_value": 0,
+        "allocated_light_sections": 0,
+        "maximum_light_read_radius": 1,
+        "policy": "native_uninitialized_features_light_v1",
+        "completed_native_scopes": 2488,
+        "active_scopes": 0
+      },
+      "native_decorators": 2229,
+      "completed_features": 2229,
+      "active_sessions": 1,
+      "captured_block_entity_nbt_bytes": 0,
+      "held_tickets": 0,
+      "policy": "canonical_native_modern_features_v1",
+      "terrain_requests": 644181,
+      "original_terrain_captures": 6970,
+      "captured_terrain_block_entities": 0,
+      "failed": false,
+      "held_features": 0,
+      "high_held_tickets": 2117,
+      "observed_block_writes": 6423377,
+      "stopped": false,
+      "immutable_outer_reads": 25040,
+      "largest_attachment_nbt_bytes": 45118,
+      "dependency_requests": 18602
+    },
+    "reverse": {
+      "maximum_mutable_read_radius": 1,
+      "high_held_features": 162,
+      "captured_attachment_nbt_bytes": 212302848,
+      "admitted_features": 2186,
+      "observed_block_reads": 136344155,
+      "captured_terrain_sections": 165120,
+      "loaded_terrain_views": 676,
+      "draining": false,
+      "lighting": {
+        "active_sessions": 1,
+        "native_empty_sky_value": 15,
+        "stopped": false,
+        "native_empty_block_value": 0,
+        "allocated_light_sections": 0,
+        "maximum_light_read_radius": 1,
+        "policy": "native_uninitialized_features_light_v1",
+        "completed_native_scopes": 2445,
+        "active_scopes": 0,
+        "observed_native_light_reads": 515003
+      },
+      "native_decorators": 2186,
+      "completed_features": 2186,
+      "active_sessions": 1,
+      "captured_block_entity_nbt_bytes": 0,
+      "held_tickets": 0,
+      "policy": "canonical_native_modern_features_v1",
+      "terrain_requests": 631754,
+      "original_terrain_captures": 6880,
+      "captured_terrain_block_entities": 0,
+      "failed": false,
+      "held_features": 0,
+      "high_held_tickets": 2257,
+      "observed_block_writes": 6442809,
+      "stopped": false,
+      "immutable_outer_reads": 25040,
+      "largest_attachment_nbt_bytes": 45118,
+      "dependency_requests": 18366,
+      "snapshot_capture_nanos": 5357415791,
+      "maximum_outer_read_radius": 2,
+      "largest_snapshot_capture_nanos": 39215116
+    }
+  },
+  "slowest_full_request_millis": {
+    "forward": 98581.497319,
+    "reverse": 84967.895689
+  },
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729"
+}

@@ -1,0 +1,83 @@
+{
+  "case": "city-23",
+  "artifact_id": 15706290045,
+  "job_id": 144153244773,
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "verifier_exit_code": 0,
+  "scope": {
+    "configuration": {
+      "regional_cities": 8,
+      "country_size": 8192,
+      "country_count": 1
+    },
+    "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+    "comparison": {
+      "all_block_counts_equal": true,
+      "profile_equal": true,
+      "survey_equal": true,
+      "representatives_equal": true,
+      "matched_chunks": 98,
+      "generation_policy_equal": true,
+      "all_block_hashes_equal": true,
+      "geometry_equal": true,
+      "manifest_equal": true,
+      "all_native_metadata_equal": true,
+      "native_event_sets_complete": true,
+      "feature_pipeline_equal": true,
+      "explicit_full_requests": 196,
+      "native_site_order_reversed": true,
+      "worlds_distinct": true,
+      "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+      "request_order_reversed": true
+    },
+    "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+    "human_visual_acceptance": "not_claimed",
+    "transport_acceptance": "not_tested",
+    "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof"
+  },
+  "files": [
+    {
+      "path": "generation/city-23/original-api-receipt.json",
+      "stored_bytes": 815,
+      "stored_sha256": "d6a214d4a0458ef7a5ff84be66df816c0c53ece2f77b4237b4cdeda23db16880",
+      "original_bytes": 815,
+      "original_sha256": "d6a214d4a0458ef7a5ff84be66df816c0c53ece2f77b4237b4cdeda23db16880",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "generation/city-23/independent-verifier-receipt.json",
+      "stored_bytes": 1816,
+      "stored_sha256": "a5b872e6f6cf0ad0b8c6065ac13860ac13bb6c27e49145db8d4bc3b64ebdccef",
+      "original_bytes": 1816,
+      "original_sha256": "a5b872e6f6cf0ad0b8c6065ac13860ac13bb6c27e49145db8d4bc3b64ebdccef",
+      "encoding": "original bytes"
+    },
+    {
+      "path": "generation/city-23/original/diagnostic-latest.log.txt.gz",
+      "stored_bytes": 19575,
+      "stored_sha256": "971a3ec8c003643119edde58b2df42155c09b345bf6f3cea3a1c6f836733d197",
+      "original_bytes": 262054,
+      "original_sha256": "44e4bb3a33c7cbd7c1afbbb8838a83c66879ce72d6d5e0e9cd8e6eecda71f079",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/city-23/original/generation-diagnostics.json.gz",
+      "stored_bytes": 2278,
+      "stored_sha256": "f7d3e83184ae2fd008267b2cf219f23060e425e5a8f587d9d8a2fb43ddcb186f",
+      "original_bytes": 34712,
+      "original_sha256": "ca6ef23f86925b5ffd22e262458e3f1cc302668b9aa13c3b98148791632ceab6",
+      "encoding": "gzip; decompressed bytes are original"
+    },
+    {
+      "path": "generation/city-23/original/result.json.gz",
+      "stored_bytes": 205951,
+      "stored_sha256": "82a5ae6f15376d670e502bd91b99f676f42e26a6688001c7faad82b2012448e8",
+      "original_bytes": 9941570,
+      "original_sha256": "c25de1c98832cf360fb3742df088558fe29d72c76cfcc38322c838167bd4abc7",
+      "encoding": "gzip; decompressed bytes are original"
+    }
+  ],
+  "full_original_artifact_zip": "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15706290045/artifact-15706290045.zip",
+  "full_original_extraction": "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15706290045/extracted",
+  "required_original_capture_policy": "Original strict verifier decoded every required original PNG. Compact bundle retains report/receipt/PNG hashes; generation PNGs remain in separately retained original artifact."
+}

@@ -1,0 +1,102 @@
+{
+  "run_id": 47077728354,
+  "job_id": 144153244713,
+  "head": "325831dc42f04978855347aed131f55f88fccbf6",
+  "ci_merge": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "artifact": {
+    "id": 15706313338,
+    "name": "huntersgates-modern-coastal-ferry-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "size_in_bytes": 3337318,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706313338",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706313338/zip",
+    "expired": false,
+    "created_at": "2026-12-03T09:56:38Z",
+    "expires_at": "2026-12-17T09:56:37Z",
+    "updated_at": "2026-12-03T09:56:38Z",
+    "digest": "sha256:78268862591362e8ba9ce90323b4ae577f221b73ea8d2b1a3c300a3636b0872b",
+    "workflow_run": {
+      "id": 47077728354,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "checkpoint/phase7-completion-20261203",
+      "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+    }
+  },
+  "native_workflow_conclusion": "success",
+  "independent_verifier": {
+    "cwd": "/workspace/scratch/848ad0b8d481/phase7-canonical-coastal-47077728354/verification-source",
+    "argv": [
+      "python",
+      "tools/verify_modern_ferry.py",
+      "--evidence",
+      "/workspace/scratch/848ad0b8d481/phase7-canonical-coastal-47077728354/extracted",
+      "--expected-source",
+      "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "--expected-seed",
+      "70",
+      "--countries",
+      "8",
+      "--country-size",
+      "4096",
+      "--regionals",
+      "3",
+      "--require-clock-pause"
+    ],
+    "chunk_id": "b9d406",
+    "wall_time_seconds": 3.2438e-05,
+    "exit_code": 0,
+    "original_token_count": 22,
+    "output": "{\"ferry_journeys\": 2, \"seed\": 70, \"source\": \"fd144fd78bdcce226f7992bcd5d79e3aba5b5729\"}\n"
+  },
+  "report_status": "passed",
+  "completed_checks": 179,
+  "original_screenshot_count": 9,
+  "original_frames_visually_inspected": [
+    "coastal_ferry_leg1_boarded.png",
+    "coastal_ferry_leg1_moving.png",
+    "return_ferry_leg1_moving.png",
+    "return_ferry_leg1_arrival.png"
+  ],
+  "endpoint_log_window": {
+    "first_original_line": "2026-12-03T09:44:40.1232593Z [09:44:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only coastal_ferry endpoint footprints",
+    "next_original_line": "2026-12-03T09:47:16.0241279Z [09:47:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed coastal_ferry endpoints",
+    "github_log_observed_seconds": 155.900868,
+    "native_log_precision": "one second",
+    "original_step_limit_seconds": 240,
+    "interpretation": "Observed transition interval in original job log; not CPU attribution or a profiling measurement."
+  },
+  "observer_protection": {
+    "exit_server_tick": 5952,
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative.",
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "saved_entity_invulnerable": false,
+    "entry_ability_invulnerable": true,
+    "entity_or_ability_state_modified": false,
+    "entry_server_tick": 122,
+    "removed_before_checkpoint": true,
+    "active": false,
+    "entry_game_mode": "spectator",
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "reopened_original_state_verified": true,
+    "cancelled_mob_damage_events": 0,
+    "entry_entity_invulnerable": false,
+    "saved_ability_invulnerable": false,
+    "saved_game_mode": "survival"
+  },
+  "scope": "Canonical coastal result only; other matrix acceptance remains separate. Original disposable customer funding, observer relocation and endpoint exploration fixture scope is preserved.",
+  "file_hashes": {
+    "extracted/coastal_ferry_leg1_arrival.png": "1da6b927194a82c382959b5d21b1eed8e02fdb9ae08e151ab3b6244b88280d00",
+    "extracted/coastal_ferry_leg1_boarded.png": "2079c97a4b8b3fdfa63d907387c453e6c0d047b2aee8fec6de5245fa407b1a99",
+    "extracted/coastal_ferry_leg1_moving.png": "1eb560db28a6ccf5c9f0a08842df295b09ab2d47235a6a9b4d772905b35e214b",
+    "extracted/coastal_ferry_ticket.png": "30541fc69763392805ba837457991069ed6168f03a647eac65c5ddc8beb7deaa",
+    "extracted/creation.png": "8306a8cec587baa0f116acdfb076dec457152e80c626a3871e793cecbacfcc8f",
+    "extracted/diagnostic-latest.log.txt": "116b7035bd45d0d0df8011e36e2bb62a323a2caf7be1780daa91e79858884154",
+    "extracted/result.json": "d06a2243219a2198a2003b7ce26dfbeb2993f6bfeaa3d277454752dfc78780a6",
+    "extracted/return_ferry_leg1_arrival.png": "88fa8c5ab29d0532fe93637b3dea7ff8cd8a86e26114bc4ebe47a76df5819b2b",
+    "extracted/return_ferry_leg1_boarded.png": "926fe1df7977af71bbd5f8baf36dfe2e9f7bb1a0e97e3a24348923ad5a3ed3f8",
+    "extracted/return_ferry_leg1_moving.png": "5f7ae9a6960e1180e3eb54cd2e2cadcb2d04ee37e36a45d1666750ff4293cfe1",
+    "extracted/return_ferry_ticket.png": "e5b698becfeee79c15fd4da07418a8b65489851a6d38743556082d4ad0e72d83"
+  },
+  "job_log_sha256": "5b39decb78222d3b55a4cba790bb1c0a0ccdd1667911ec0f8aac0ff7c2116d17"
+}

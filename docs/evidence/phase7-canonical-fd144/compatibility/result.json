@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "status": "pass",
+  "stages": {
+    "manifest": "pass",
+    "mod_downloads": "pass",
+    "loader_install": "pass",
+    "startup": "pass",
+    "tick_save_shutdown": "pass"
+  },
+  "client_gameplay": "not_tested",
+  "note": "Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.",
+  "commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "mods": [
+    {
+      "name": "GeckoLib",
+      "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+      "mod_ids": [
+        "geckolib"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Solo Leveling: Reawakening [SLR]",
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "mod_ids": [
+        "sololeveling"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "SLR | Solo Leveling: System",
+      "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+      "mod_ids": [
+        "sls"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "SLR: Forgeworks",
+      "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+      "mod_ids": [
+        "slrforge"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "[SLR] Dungeon Expansion",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "mod_ids": [
+        "slrdungeons"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "SLR | Solo Leveling: Hunter Society",
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "mod_ids": [
+        "hunter_society"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Epic Fight",
+      "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+      "mod_ids": [
+        "epicfight"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Curios API",
+      "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+      "mod_ids": [
+        "curios"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Hunters & Gates powers",
+      "sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+      "mod_ids": [
+        "huntersgates"
+      ],
+      "side": "both"
+    }
+  ],
+  "elapsed_seconds": 55.41
+}

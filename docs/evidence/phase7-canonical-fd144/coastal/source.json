@@ -1,0 +1,20 @@
+{
+  "run_id": 47077728354,
+  "head_commit": "325831dc42f04978855347aed131f55f88fccbf6",
+  "ci_merge_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "git_ids": {
+    "addon/src/main": "619b79bf7d661f42e5b03cda34ad7d142119cc51",
+    "addon/src/clientTest": "748fceb7c5dd121db904267f83fd40e82852ef59",
+    "addon/src/gameTest": "266939decd656572d884398fadb4562b94401c3c",
+    "addon/build.gradle": "d22db2ed3516020a99651956bd5cecbc0a42ef7a",
+    "addon/gradle.properties": "544a58126d2965747ba0c8226eaaad0976ff20d9",
+    "pack.lock.json": "540df5302e792994743473dcf114124dd1ef289e",
+    ".github/workflows/modern-world.yml": "fb0e3b2165201f54ba8307ec6e762f1d0d1e3243",
+    ".github/workflows/city-client.yml": "9559e375221935da233075ee0b9b22e00ba70b88",
+    "tools/verify_modern_ferry.py": "a75ed2c14028cc387798c2728211822ee15dbff2",
+    "tools/compare_modern_generation_order.py": "cad6485e80da3e65b98440cac5dd50b0f7892f2b",
+    "tools/verify_city_terrain_audit.py": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+  },
+  "verifier_snapshot_receipt": "verifier-source-files.json"
+}

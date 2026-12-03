@@ -1,0 +1,457 @@
+Read-only javap excerpts from pinned SLR1.3.3.jar
+SHA256 06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb
+Methods from DungeonDimensionPlayerLeavesDimensionProcedure and global DungeonInstanceSavedData.get.
+
+  private static boolean returnToSavedOverworld(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: instanceof    #104                // class net/minecraft/server/level/ServerPlayer
+       4: ifeq          22
+       7: aload_0
+       8: checkcast     #104                // class net/minecraft/server/level/ServerPlayer
+      11: astore_1
+      12: aload_1
+      13: invokevirtual #106                // Method net/minecraft/server/level/ServerPlayer.level:()Lnet/minecraft/world/level/Level;
+      16: invokevirtual #81                 // Method net/minecraft/world/level/Level.isClientSide:()Z
+      19: ifeq          24
+      22: iconst_0
+      23: ireturn
+      24: aload_1
+      25: getfield      #107                // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      28: getstatic     #19                 // Field net/minecraft/world/level/Level.OVERWORLD:Lnet/minecraft/resources/ResourceKey;
+      31: invokevirtual #111                // Method net/minecraft/server/MinecraftServer.getLevel:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/server/level/ServerLevel;
+      34: astore_2
+      35: aload_2
+      36: ifnonnull     41
+      39: iconst_0
+      40: ireturn
+      41: aload_1
+      42: getstatic     #50                 // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      45: aconst_null
+      46: invokevirtual #335                // Method net/minecraft/server/level/ServerPlayer.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      49: checkcast     #60                 // class java/util/Optional
+      52: new           #62                 // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      55: dup
+      56: invokespecial #64                 // Method net/solocraft/network/SololevelingModVariables$PlayerVariables."<init>":()V
+      59: invokevirtual #65                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      62: checkcast     #62                 // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      65: astore_3
+      66: aload_3
+      67: getfield      #336                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.DunX:D
+      70: ldc2_w        #340                // double 3.0d
+      73: dadd
+      74: dstore        4
+      76: aload_3
+      77: getfield      #342                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.DunY:D
+      80: dstore        6
+      82: aload_3
+      83: getfield      #345                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.DunZ:D
+      86: dstore        8
+      88: aload_2
+      89: dload         4
+      91: dload         6
+      93: dload         8
+      95: invokestatic  #348                // Method findSafeOverworldReturn:(Lnet/minecraft/server/level/ServerLevel;DDD)Lnet/minecraft/core/BlockPos;
+      98: astore        10
+     100: aload_1
+     101: iconst_0
+     102: invokevirtual #352                // Method net/minecraft/server/level/ServerPlayer.setNoGravity:(Z)V
+     105: aload_1
+     106: dconst_0
+     107: dconst_0
+     108: dconst_0
+     109: invokevirtual #356                // Method net/minecraft/server/level/ServerPlayer.setDeltaMovement:(DDD)V
+     112: aload_1
+     113: fconst_0
+     114: putfield      #360                // Field net/minecraft/server/level/ServerPlayer.fallDistance:F
+     117: aload_1
+     118: aload_2
+     119: aload         10
+     121: invokevirtual #364                // Method net/minecraft/core/BlockPos.getX:()I
+     124: i2d
+     125: ldc2_w        #366                // double 0.5d
+     128: dadd
+     129: aload         10
+     131: invokevirtual #368                // Method net/minecraft/core/BlockPos.getY:()I
+     134: i2d
+     135: aload         10
+     137: invokevirtual #370                // Method net/minecraft/core/BlockPos.getZ:()I
+     140: i2d
+     141: ldc2_w        #366                // double 0.5d
+     144: dadd
+     145: aload_1
+     146: invokevirtual #146                // Method net/minecraft/server/level/ServerPlayer.getYRot:()F
+     149: aload_1
+     150: invokevirtual #150                // Method net/minecraft/server/level/ServerPlayer.getXRot:()F
+     153: invokevirtual #153                // Method net/minecraft/server/level/ServerPlayer.teleportTo:(Lnet/minecraft/server/level/ServerLevel;DDDFF)V
+     156: iconst_1
+     157: ireturn
+
+  private static net.minecraft.core.BlockPos findSafeOverworldReturn(net.minecraft.server.level.ServerLevel, double, double, double);
+    Code:
+       0: dload_1
+       1: dload_3
+       2: dload         5
+       4: invokestatic  #392                // Method net/minecraft/core/BlockPos.containing:(DDD)Lnet/minecraft/core/BlockPos;
+       7: astore        7
+       9: aload_0
+      10: aload         7
+      12: invokevirtual #388                // Method net/minecraft/server/level/ServerLevel.getChunk:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/chunk/ChunkAccess;
+      15: pop
+      16: bipush        9
+      18: newarray       int
+      20: dup
+      21: iconst_0
+      22: iconst_0
+      23: iastore
+      24: dup
+      25: iconst_1
+      26: iconst_1
+      27: iastore
+      28: dup
+      29: iconst_2
+      30: iconst_m1
+      31: iastore
+      32: dup
+      33: iconst_3
+      34: iconst_2
+      35: iastore
+      36: dup
+      37: iconst_4
+      38: bipush        -2
+      40: iastore
+      41: dup
+      42: iconst_5
+      43: iconst_3
+      44: iastore
+      45: dup
+      46: bipush        6
+      48: bipush        -3
+      50: iastore
+      51: dup
+      52: bipush        7
+      54: iconst_4
+      55: iastore
+      56: dup
+      57: bipush        8
+      59: bipush        -4
+      61: iastore
+      62: astore        8
+      64: iconst_0
+      65: istore        9
+      67: iload         9
+      69: bipush        8
+      71: if_icmpgt     258
+      74: iload         9
+      76: ineg
+      77: istore        10
+      79: iload         10
+      81: iload         9
+      83: if_icmpgt     252
+      86: iload         9
+      88: ineg
+      89: istore        11
+      91: iload         11
+      93: iload         9
+      95: if_icmpgt     246
+      98: iload         10
+     100: invokestatic  #396                // Method java/lang/Math.abs:(I)I
+     103: iload         11
+     105: invokestatic  #396                // Method java/lang/Math.abs:(I)I
+     108: invokestatic  #402                // Method java/lang/Math.max:(II)I
+     111: iload         9
+     113: if_icmpeq     119
+     116: goto          240
+     119: aload         8
+     121: astore        12
+     123: aload         12
+     125: arraylength
+     126: istore        13
+     128: iconst_0
+     129: istore        14
+     131: iload         14
+     133: iload         13
+     135: if_icmpge     176
+     138: aload         12
+     140: iload         14
+     142: iaload
+     143: istore        15
+     145: aload         7
+     147: iload         10
+     149: iload         15
+     151: iload         11
+     153: invokevirtual #406                // Method net/minecraft/core/BlockPos.offset:(III)Lnet/minecraft/core/BlockPos;
+     156: astore        16
+     158: aload_0
+     159: aload         16
+     161: invokestatic  #410                // Method isSafeStandingPosition:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+     164: ifeq          170
+     167: aload         16
+     169: areturn
+     170: iinc          14, 1
+     173: goto          131
+     176: aload_0
+     177: getstatic     #414                // Field net/minecraft/world/level/levelgen/Heightmap$Types.MOTION_BLOCKING_NO_LEAVES:Lnet/minecraft/world/level/levelgen/Heightmap$Types;
+     180: aload         7
+     182: invokevirtual #364                // Method net/minecraft/core/BlockPos.getX:()I
+     185: iload         10
+     187: iadd
+     188: aload         7
+     190: invokevirtual #370                // Method net/minecraft/core/BlockPos.getZ:()I
+     193: iload         11
+     195: iadd
+     196: invokevirtual #420                // Method net/minecraft/server/level/ServerLevel.getHeight:(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I
+     199: istore        12
+     201: new           #199                // class net/minecraft/core/BlockPos
+     204: dup
+     205: aload         7
+     207: invokevirtual #364                // Method net/minecraft/core/BlockPos.getX:()I
+     210: iload         10
+     212: iadd
+     213: iload         12
+     215: aload         7
+     217: invokevirtual #370                // Method net/minecraft/core/BlockPos.getZ:()I
+     220: iload         11
+     222: iadd
+     223: invokespecial #424                // Method net/minecraft/core/BlockPos."<init>":(III)V
+     226: astore        13
+     228: aload_0
+     229: aload         13
+     231: invokestatic  #410                // Method isSafeStandingPosition:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+     234: ifeq          240
+     237: aload         13
+     239: areturn
+     240: iinc          11, 1
+     243: goto          91
+     246: iinc          10, 1
+     249: goto          79
+     252: iinc          9, 1
+     255: goto          67
+     258: aload_0
+     259: aload         7
+     261: invokestatic  #427                // Method surfaceAboveFluid:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;
+     264: astore        9
+     266: aload         9
+     268: ifnull        274
+     271: aload         9
+     273: areturn
+     274: aload_0
+     275: invokevirtual #378                // Method net/minecraft/server/level/ServerLevel.getSharedSpawnPos:()Lnet/minecraft/core/BlockPos;
+     278: invokevirtual #431                // Method net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;
+     281: astore        10
+     283: aload_0
+     284: aload         10
+     286: invokevirtual #388                // Method net/minecraft/server/level/ServerLevel.getChunk:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/chunk/ChunkAccess;
+     289: pop
+     290: aload_0
+     291: aload         10
+     293: invokestatic  #410                // Method isSafeStandingPosition:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+     296: ifeq          302
+     299: aload         10
+     301: areturn
+     302: aload_0
+     303: getstatic     #414                // Field net/minecraft/world/level/levelgen/Heightmap$Types.MOTION_BLOCKING_NO_LEAVES:Lnet/minecraft/world/level/levelgen/Heightmap$Types;
+     306: aload         10
+     308: invokevirtual #364                // Method net/minecraft/core/BlockPos.getX:()I
+     311: aload         10
+     313: invokevirtual #370                // Method net/minecraft/core/BlockPos.getZ:()I
+     316: invokevirtual #420                // Method net/minecraft/server/level/ServerLevel.getHeight:(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I
+     319: istore        11
+     321: new           #199                // class net/minecraft/core/BlockPos
+     324: dup
+     325: aload         10
+     327: invokevirtual #364                // Method net/minecraft/core/BlockPos.getX:()I
+     330: iload         11
+     332: aload         10
+     334: invokevirtual #370                // Method net/minecraft/core/BlockPos.getZ:()I
+     337: invokespecial #424                // Method net/minecraft/core/BlockPos."<init>":(III)V
+     340: areturn
+
+  private static boolean isSafeStandingPosition(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_1
+       1: invokevirtual #368                // Method net/minecraft/core/BlockPos.getY:()I
+       4: aload_0
+       5: invokevirtual #434                // Method net/minecraft/server/level/ServerLevel.getMinBuildHeight:()I
+       8: if_icmple     24
+      11: aload_1
+      12: invokevirtual #368                // Method net/minecraft/core/BlockPos.getY:()I
+      15: aload_0
+      16: invokevirtual #437                // Method net/minecraft/server/level/ServerLevel.getMaxBuildHeight:()I
+      19: iconst_1
+      20: isub
+      21: if_icmplt     26
+      24: iconst_0
+      25: ireturn
+      26: aload_1
+      27: invokevirtual #456                // Method net/minecraft/core/BlockPos.below:()Lnet/minecraft/core/BlockPos;
+      30: astore_2
+      31: aload_0
+      32: aload_2
+      33: invokevirtual #443                // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      36: astore_3
+      37: aload_0
+      38: aload_1
+      39: invokevirtual #443                // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      42: astore        4
+      44: aload_0
+      45: aload_1
+      46: invokevirtual #431                // Method net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;
+      49: invokevirtual #443                // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      52: astore        5
+      54: aload_3
+      55: aload_0
+      56: aload_2
+      57: getstatic     #459                // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+      60: invokevirtual #465                // Method net/minecraft/world/level/block/state/BlockState.isFaceSturdy:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
+      63: ifeq          131
+      66: aload_3
+      67: invokevirtual #469                // Method net/minecraft/world/level/block/state/BlockState.getFluidState:()Lnet/minecraft/world/level/material/FluidState;
+      70: invokevirtual #473                // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z
+      73: ifeq          131
+      76: aload         4
+      78: invokevirtual #469                // Method net/minecraft/world/level/block/state/BlockState.getFluidState:()Lnet/minecraft/world/level/material/FluidState;
+      81: invokevirtual #473                // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z
+      84: ifeq          131
+      87: aload         5
+      89: invokevirtual #469                // Method net/minecraft/world/level/block/state/BlockState.getFluidState:()Lnet/minecraft/world/level/material/FluidState;
+      92: invokevirtual #473                // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z
+      95: ifeq          131
+      98: aload         4
+     100: aload_0
+     101: aload_1
+     102: invokevirtual #447                // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+     105: invokevirtual #453                // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+     108: ifeq          131
+     111: aload         5
+     113: aload_0
+     114: aload_1
+     115: invokevirtual #431                // Method net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;
+     118: invokevirtual #447                // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+     121: invokevirtual #453                // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+     124: ifeq          131
+     127: iconst_1
+     128: goto          132
+     131: iconst_0
+     132: ireturn
+
+  private static void resetDungeonReturnState(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: invokevirtual #88                 // Method net/minecraft/world/entity/Entity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+       4: ldc           #236                // String slr_dungeon_instance
+       6: invokevirtual #238                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+       9: astore_1
+      10: aload_0
+      11: instanceof    #104                // class net/minecraft/server/level/ServerPlayer
+      14: ifeq          59
+      17: aload_0
+      18: checkcast     #104                // class net/minecraft/server/level/ServerPlayer
+      21: astore_2
+      22: aload_1
+      23: invokevirtual #242                // Method java/lang/String.isBlank:()Z
+      26: ifne          59
+      29: aload_2
+      30: invokevirtual #476                // Method net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+      33: invokestatic  #528                // Method net/solocraft/dungeon/runtime/DungeonInstanceSavedData.get:(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData;
+      36: astore_3
+      37: aload_3
+      38: aload_1
+      39: invokestatic  #533                // Method java/util/UUID.fromString:(Ljava/lang/String;)Ljava/util/UUID;
+      42: invokevirtual #539                // Method net/solocraft/dungeon/runtime/DungeonInstanceSavedData.getInstance:(Ljava/util/UUID;)Ljava/util/Optional;
+      45: aload_2
+      46: aload_3
+      47: invokedynamic #543,  0            // InvokeDynamic #10:accept:(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData;)Ljava/util/function/Consumer;
+      52: invokevirtual #547                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      55: goto          59
+      58: astore_3
+      59: aload_0
+      60: invokevirtual #88                 // Method net/minecraft/world/entity/Entity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      63: ldc           #236                // String slr_dungeon_instance
+      65: invokevirtual #384                // Method net/minecraft/nbt/CompoundTag.remove:(Ljava/lang/String;)V
+      68: aload_0
+      69: invokevirtual #88                 // Method net/minecraft/world/entity/Entity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      72: ldc_w         #555                // String slr_red_gate_territory
+      75: invokevirtual #384                // Method net/minecraft/nbt/CompoundTag.remove:(Ljava/lang/String;)V
+      78: aload_0
+      79: invokevirtual #88                 // Method net/minecraft/world/entity/Entity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      82: ldc_w         #557                // String slr_red_gate_wave_notice
+      85: invokevirtual #384                // Method net/minecraft/nbt/CompoundTag.remove:(Ljava/lang/String;)V
+      88: aload_0
+      89: getstatic     #50                 // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      92: aconst_null
+      93: invokevirtual #56                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      96: checkcast     #60                 // class java/util/Optional
+      99: aload_0
+     100: invokedynamic #559,  0            // InvokeDynamic #11:accept:(Lnet/minecraft/world/entity/Entity;)Ljava/util/function/Consumer;
+     105: invokevirtual #547                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     108: return
+    Exception table:
+       from    to  target type
+          29    55    58   Class java/lang/IllegalArgumentException
+
+  private static void lambda$resetDungeonReturnState$10(net.minecraft.world.entity.Entity, net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    Code:
+       0: aload_1
+       1: iconst_0
+       2: putfield      #302                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.BossKilled:Z
+       5: aload_1
+       6: iconst_0
+       7: putfield      #323                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.dungeoning:Z
+      10: aload_1
+      11: aload_0
+      12: invokevirtual #562                // Method net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V
+      15: return
+
+  private static void lambda$resetDungeonReturnState$9(net.minecraft.server.level.ServerPlayer, net.solocraft.dungeon.runtime.DungeonInstanceSavedData, net.solocraft.dungeon.runtime.DungeonInstanceSavedData$Instance);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: invokestatic  #565                // Method net/solocraft/dungeon/runtime/DungeonEncounterRuntime.clearHighlightsFor:(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;)V
+       5: aload_2
+       6: aload_0
+       7: invokevirtual #520                // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      10: invokevirtual #571                // Method net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.removeParticipant:(Ljava/util/UUID;)Z
+      13: pop
+      14: aload_0
+      15: invokevirtual #577                // Method net/minecraft/server/level/ServerPlayer.getServer:()Lnet/minecraft/server/MinecraftServer;
+      18: aload_2
+      19: invokestatic  #581                // Method net/solocraft/dungeon/runtime/SnowRedGateArenaManager.onParticipantExited:(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;)V
+      22: aload_1
+      23: invokevirtual #585                // Method net/solocraft/dungeon/runtime/DungeonInstanceSavedData.pruneCompletedEmptyInstances:()I
+      26: pop
+      27: return
+
+  public static net.solocraft.dungeon.runtime.DungeonInstanceSavedData get(net.minecraft.server.level.ServerLevel);
+    Code:
+       0: aload_0
+       1: ifnonnull     14
+       4: new           #16                 // class java/lang/IllegalArgumentException
+       7: dup
+       8: ldc           #18                 // String A server level is required.
+      10: invokespecial #20                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: invokevirtual #23                 // Method net/minecraft/server/level/ServerLevel.getServer:()Lnet/minecraft/server/MinecraftServer;
+      18: invokestatic  #29                 // Method get:(Lnet/minecraft/server/MinecraftServer;)Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData;
+      21: areturn
+
+  public static net.solocraft.dungeon.runtime.DungeonInstanceSavedData get(net.minecraft.server.MinecraftServer);
+    Code:
+       0: aload_0
+       1: ifnonnull     14
+       4: new           #16                 // class java/lang/IllegalArgumentException
+       7: dup
+       8: ldc           #33                 // String A Minecraft server is required.
+      10: invokespecial #20                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: invokevirtual #35                 // Method net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+      18: astore_1
+      19: aload_1
+      20: invokevirtual #41                 // Method net/minecraft/server/level/ServerLevel.getDataStorage:()Lnet/minecraft/world/level/storage/DimensionDataStorage;
+      23: getstatic     #45                 // Field FACTORY:Lnet/minecraft/world/level/saveddata/SavedData$Factory;
+      26: ldc           #49                 // String sololeveling_dungeon_instances
+      28: invokevirtual #51                 // Method net/minecraft/world/level/storage/DimensionDataStorage.computeIfAbsent:(Lnet/minecraft/world/level/saveddata/SavedData$Factory;Ljava/lang/String;)Lnet/minecraft/world/level/saveddata/SavedData;
+      31: checkcast     #1                  // class net/solocraft/dungeon/runtime/DungeonInstanceSavedData
+      34: areturn

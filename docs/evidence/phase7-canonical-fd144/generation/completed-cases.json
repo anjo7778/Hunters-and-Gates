@@ -1,0 +1,102 @@
+[
+  {
+    "case": "modern-29",
+    "artifact_id": 15706183889,
+    "job_id": 144153244933,
+    "status": "passed",
+    "scope": {
+      "compared_chunks": 238,
+      "full_height_blocks_per_world": 23396352,
+      "differences": [],
+      "original_comparison_byte_identical": true,
+      "hash_scope": "all block registry IDs in complete build-height 16x16 chunks, ordered y/z/x; mutable state properties excluded"
+    }
+  },
+  {
+    "case": "city-23",
+    "artifact_id": 15706290045,
+    "job_id": 144153244773,
+    "status": "passed",
+    "scope": {
+      "configuration": {
+        "regional_cities": 8,
+        "country_size": 8192,
+        "country_count": 1
+      },
+      "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+      "comparison": {
+        "all_block_counts_equal": true,
+        "profile_equal": true,
+        "survey_equal": true,
+        "representatives_equal": true,
+        "matched_chunks": 98,
+        "generation_policy_equal": true,
+        "all_block_hashes_equal": true,
+        "geometry_equal": true,
+        "manifest_equal": true,
+        "all_native_metadata_equal": true,
+        "native_event_sets_complete": true,
+        "feature_pipeline_equal": true,
+        "explicit_full_requests": 196,
+        "native_site_order_reversed": true,
+        "worlds_distinct": true,
+        "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+        "request_order_reversed": true
+      },
+      "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+      "human_visual_acceptance": "not_claimed",
+      "transport_acceptance": "not_tested",
+      "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof"
+    }
+  },
+  {
+    "case": "city-3",
+    "artifact_id": 15705730617,
+    "job_id": 144153244774,
+    "status": "passed",
+    "scope": {
+      "configuration": {
+        "country_count": 1,
+        "country_size": 8192,
+        "regional_cities": 8
+      },
+      "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+      "comparison": {
+        "profile_equal": true,
+        "all_block_counts_equal": true,
+        "request_order_reversed": true,
+        "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+        "worlds_distinct": true,
+        "native_site_order_reversed": true,
+        "explicit_full_requests": 196,
+        "feature_pipeline_equal": true,
+        "native_event_sets_complete": true,
+        "all_native_metadata_equal": true,
+        "manifest_equal": true,
+        "geometry_equal": true,
+        "all_block_hashes_equal": true,
+        "generation_policy_equal": true,
+        "matched_chunks": 98,
+        "representatives_equal": true,
+        "survey_equal": true
+      },
+      "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+      "human_visual_acceptance": "not_claimed",
+      "transport_acceptance": "not_tested",
+      "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof"
+    }
+  },
+  {
+    "case": "modern-24",
+    "artifact_id": 15707231810,
+    "job_id": 144153244695,
+    "status": "passed",
+    "scope": {
+      "compared_chunks": 226,
+      "full_height_blocks_per_world": 22216704,
+      "differences": [],
+      "original_comparison_byte_identical": true,
+      "hash_scope": "all block registry IDs in complete build-height 16x16 chunks, ordered y/z/x; mutable state properties excluded"
+    }
+  }
+]

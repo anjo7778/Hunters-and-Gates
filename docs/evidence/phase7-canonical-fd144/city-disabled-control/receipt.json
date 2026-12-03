@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "run_id": 47077728354,
+  "job_id": 144153244620,
+  "artifact_id": 15704966655,
+  "artifact_bytes": 59849,
+  "artifact_sha256": "968da4b9b9cba3235e34302005f6c7a2315c5841afb7250981f5de92ea227b7f",
+  "status": "diagnostic_completed",
+  "independent_comparator": "passed; dictionary-identical to original CI comparator output",
+  "seed": 3,
+  "city_audit_acceptance": false,
+  "scope": "City-disabled normal-world control only; does not pass or replace the strict city-world audit.",
+  "normal_worlds_distinct": true,
+  "same_runtime": true,
+  "matched_manifest_chunks": 98,
+  "explicit_full_requests": 196,
+  "request_order_reversed": true,
+  "base_height_and_feature_inputs_equal": true,
+  "all_block_hashes_equal": false,
+  "all_block_counts_equal": false,
+  "differing_hash_chunks": 97,
+  "differing_count_chunks": 97,
+  "files_sha256": {
+    "forward-result.json.gz": "d9a9e4c088f73cff35c384baca4bb89fb0f85bdde03a16ce7906aac54e05ba4a",
+    "original-artifact.zip": "968da4b9b9cba3235e34302005f6c7a2315c5841afb7250981f5de92ea227b7f",
+    "original-comparison.json.gz": "6136e7d2e79146d437923b6ef14d03c03ddaea1f8740bd2bc17366dcd7f97aec",
+    "reverse-result.json.gz": "10ee1d947767b90062c6afaa73da8c785ea42439135967ed9a92204eb418e6a7"
+  },
+  "original_uncompressed_sha256": {
+    "forward-result.json": "39a1c17095a4fd548ce61048e8accc45dcde72cd6052bd19671057853bb7488e",
+    "reverse-result.json": "b01960ac6860abc571e50193e05c6affaac8f11d5d0cd24b4a0c266985efbf6d",
+    "original-comparison.json": "191e7ec5f971f60ef8d04485d8d181395f8c7fe817150f20f864ac34d1ec44c7"
+  }
+}

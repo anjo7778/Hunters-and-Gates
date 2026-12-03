@@ -1,0 +1,39 @@
+{
+  "case": {
+    "name": "modern-29",
+    "id": 15706183889,
+    "seed": 29,
+    "kind": "modern"
+  },
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "cwd": "/workspace/scratch/848ad0b8d481/phase7-canonical-coastal-47077728354/verification-source",
+  "argv": [
+    "python",
+    "tools/compare_modern_generation_order.py",
+    "--forward",
+    "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15706183889/extracted/modern-order-29-forward/modern-evidence",
+    "--reverse",
+    "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15706183889/extracted/modern-order-29-reverse/modern-evidence",
+    "--expected-source",
+    "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "--expected-seed",
+    "29",
+    "--output",
+    "/workspace/scratch/848ad0b8d481/phase7-canonical-orders-47077728354/artifact-15706183889/independent-comparison.json"
+  ],
+  "started_at": "2026-12-03T10:01:55.028609+00:00",
+  "elapsed_seconds": 1.859662232996925,
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"passed\",\n  \"seed\": 29,\n  \"identities\": {\n    \"rail\": \"19b1318570c00d52e299329ca189d170b17df0ca74858294b2bd868ba1791c5c\",\n    \"cities\": \"4dc1b953694386950306f657a4926d18ec11c436dec08cc2ed8094b8089c4a44\",\n    \"roads\": \"572026b0d5c79d2f1a8b66a6c906770adb49a6a972401174e54892017dd4080e\",\n    \"facilities\": \"128409149acd15c8b1c6d37baf98cc335613cb0cde156b27f0646557d689a2f3\",\n    \"construction\": \"75f1914bda9706bcd092b94a346156c9c5b38f5ddd398af86bcc3e8e805166ea\"\n  },\n  \"independent_worlds\": [\n    \"hunters-gates-modern-smoke-order-29-forward\",\n    \"hunters-gates-modern-smoke-order-29-reverse\"\n  ],\n  \"compared_chunks\": 238,\n  \"full_height_blocks_per_world\": 23396352,\n  \"differences\": [],\n  \"costs\": {\n    \"forward\": {\n      \"native_city_base_height_calls\": 166,\n      \"native_city_sample_coordinates\": 83,\n      \"road_sample_coordinates\": 8,\n      \"native_city_sample_nanos\": 1392053430,\n      \"facilities_planned\": 77,\n      \"road_vertices\": 406,\n      \"road_sample_nanos\": 79056065,\n      \"road_base_height_calls\": 16\n    },\n    \"reverse\": {\n      \"facilities_planned\": 77,\n      \"road_vertices\": 406,\n      \"road_sample_nanos\": 147460478,\n      \"road_base_height_calls\": 16,\n      \"native_city_base_height_calls\": 166,\n      \"native_city_sample_coordinates\": 83,\n      \"road_sample_coordinates\": 8,\n      \"native_city_sample_nanos\": 1504041102\n    }\n  },\n  \"native_feature_ordering\": {\n    \"forward\": {\n      \"observed_block_reads\": 178032080,\n      \"captured_terrain_sections\": 179160,\n      \"loaded_terrain_views\": 1625,\n      \"draining\": false,\n      \"lighting\": {\n        \"allocated_light_sections\": 0,\n        \"maximum_light_read_radius\": 1,\n        \"policy\": \"native_uninitialized_features_light_v1\",\n        \"completed_native_scopes\": 2684,\n        \"active_scopes\": 0,\n        \"observed_native_light_reads\": 40418,\n        \"active_sessions\": 1,\n        \"native_empty_sky_value\": 15,\n        \"stopped\": false,\n        \"native_empty_block_value\": 0\n      },\n      \"native_decorators\": 2434,\n      \"completed_features\": 2434,\n      \"active_sessions\": 1,\n      \"captured_block_entity_nbt_bytes\": 0,\n      \"held_tickets\": 0,\n      \"terrain_requests\": 703426,\n      \"policy\": \"canonical_native_modern_features_v1\",\n      \"original_terrain_captures\": 7465,\n      \"captured_terrain_block_entities\": 0,\n      \"failed\": false,\n      \"held_features\": 0,\n      \"high_held_tickets\": 2012,\n      \"observed_block_writes\": 7661856,\n      \"stopped\": false,\n      \"immutable_outer_reads\": 213662,\n      \"largest_attachment_nbt_bytes\": 45520,\n      \"dependency_requests\": 20192,\n      \"snapshot_capture_nanos\": 6134023308,\n      \"maximum_outer_read_radius\": 2,\n      \"largest_snapshot_capture_nanos\": 1666011852,\n      \"maximum_mutable_read_radius\": 1,\n      \"high_held_features\": 125,\n      \"captured_attachment_nbt_bytes\": 237371436,\n      \"admitted_features\": 2434\n    },\n    \"reverse\": {\n      \"failed\": false,\n      \"held_features\": 0,\n      \"high_held_tickets\": 2145,\n      \"observed_block_writes\": 7472320,\n      \"stopped\": false,\n      \"immutable_outer_reads\": 186170,\n      \"largest_attachment_nbt_bytes\": 45520,\n      \"dependency_requests\": 19304,\n      \"snapshot_capture_nanos\": 4103584244,\n      \"maximum_outer_read_radius\": 2,\n      \"largest_snapshot_capture_nanos\": 34996153,\n      \"maximum_mutable_read_radius\": 1,\n      \"high_held_features\": 140,\n      \"captured_attachment_nbt_bytes\": 234011672,\n      \"admitted_features\": 2345,\n      \"observed_block_reads\": 174231092,\n      \"captured_terrain_sections\": 176352,\n      \"loaded_terrain_views\": 709,\n      \"draining\": false,\n      \"lighting\": {\n        \"policy\": \"native_uninitialized_features_light_v1\",\n        \"completed_native_scopes\": 2595,\n        \"active_scopes\": 0,\n        \"observed_native_light_reads\": 40337,\n        \"active_sessions\": 1,\n        \"native_empty_sky_value\": 15,\n        \"stopped\": false,\n        \"native_empty_block_value\": 0,\n        \"allocated_light_sections\": 0,\n        \"maximum_light_read_radius\": 1\n      },\n      \"native_decorators\": 2345,\n      \"completed_features\": 2345,\n      \"active_sessions\": 1,\n      \"captured_block_entity_nbt_bytes\": 0,\n      \"held_tickets\": 0,\n      \"policy\": \"canonical_native_modern_features_v1\",\n      \"terrain_requests\": 677705,\n      \"original_terrain_captures\": 7348,\n      \"captured_terrain_block_entities\": 0\n    }\n  },\n  \"slowest_full_request_millis\": {\n    \"forward\": 66230.233616,\n    \"reverse\": 37519.11492\n  },\n  \"source_commit\": \"fd144fd78bdcce226f7992bcd5d79e3aba5b5729\"\n}\n",
+  "stderr": "",
+  "original_evidence_unchanged": true,
+  "original_file_sha256": {
+    "modern-order-29-comparison.json": "1ed27cde8efbade9f112797e1fc7650c7274cc5120a21db9458fbd6611e6d0d9",
+    "modern-order-29-reverse/modern-evidence/result.json": "42277252a5b372a1b1cdb1e6651ae54c874c93fe68d19a826dc07f61d6f75f9d",
+    "modern-order-29-reverse/modern-evidence/diagnostic-latest.log.txt": "0b826a812cc6a92278f008bdbd94a269165d98cfcd36f98526b28437c55ded68",
+    "modern-order-29-reverse/modern-evidence/creation.png": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+    "modern-order-29-forward/modern-evidence/result.json": "5e17111ae0da05eec8551db2b45b376ac76d2f974163d1725f65853a32a37b7a",
+    "modern-order-29-forward/modern-evidence/diagnostic-latest.log.txt": "34c3e5db59e74517779e056032e34dc067e3a38db9e4e4def129d4e355e0f7c4",
+    "modern-order-29-forward/modern-evidence/creation.png": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "source": {
+    "run_id": 47077728354,
+    "head_commit": "325831dc42f04978855347aed131f55f88fccbf6",
+    "actual_ci_merge": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "actual_ci_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "repository": "anjo7778/Hunters-and-Gates"
+  },
+  "job": {
+    "id": 144153244661,
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 15705591591,
+    "name": "huntersgates-rendered-cities-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "bytes": 2105373,
+    "sha256": "0c978dc57ebcf34a8a820ffae4ffdc48918032adc8baf70594a18b229f3cb6a8",
+    "original_download_filename": "rendered-cities-original.zip",
+    "retained_archive": null,
+    "retained_contents": "Original native XML, complete compressed result.json, calibration JSON, all five original PNG files; complete decoded job log retained separately",
+    "digest_matched_github_api": true,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47077728354/artifacts/15705591591"
+  },
+  "native": {
+    "tests": 697,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 697,
+    "failures": []
+  },
+  "native_command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runGameTestServer",
+  "native_filter": null,
+  "rendered": {
+    "status": "passed",
+    "checks": 58,
+    "screenshots": 5,
+    "explicit_chunk_requests": 15,
+    "explicit_chunk_request_limit": 104,
+    "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "world": {
+      "country_count": 1,
+      "seed": 9,
+      "preset": "minecraft:normal",
+      "regional_cities": 1,
+      "folder": "hunters-gates-city-smoke",
+      "country_size": 1024
+    },
+    "recorded_at": "2026-12-03T09:47:03.941022329Z"
+  },
+  "limits": {
+    "human_visual_acceptance": "not_claimed",
+    "generation_order_comparison": "not_run",
+    "generation_order_limit": "one world plus same-world save/rejoin; capital can generate during native spawn preparation",
+    "vehicle_driveability": "not_tested",
+    "intercity_connectivity": "not_tested",
+    "chunk_request_scope": "only fixture FULL requests; ordinary spawn preparation and client render-distance loading are separate"
+  },
+  "original_result": {
+    "file": "result.json.gz",
+    "uncompressed_bytes": 5680988,
+    "uncompressed_sha256": "257c81a1965e0ec24dc5a1593b0f84b647ec45874915688f12467e766e22a3b9",
+    "contents": "Complete original artifact result.json, compressed without modifying its bytes"
+  },
+  "screenshots": {
+    "capital_skyline": {
+      "filename": "capital_skyline.png",
+      "bytes": 531029,
+      "sha256": "33e353753914d919d4d81fef0bd1f0e2daa28d94e61adc1d83be9220ed92767c",
+      "expected_result_sha256": "33e353753914d919d4d81fef0bd1f0e2daa28d94e61adc1d83be9220ed92767c",
+      "hash_matches_original_result": true,
+      "width": 960,
+      "height": 540
+    },
+    "regional_skyline": {
+      "filename": "regional_skyline.png",
+      "bytes": 432750,
+      "sha256": "6ded6b0566f158706e17c208c8b88b1d1d0cbf6456adcd49d2e918366236640c",
+      "expected_result_sha256": "6ded6b0566f158706e17c208c8b88b1d1d0cbf6456adcd49d2e918366236640c",
+      "hash_matches_original_result": true,
+      "width": 960,
+      "height": 540
+    },
+    "city_rejoined": {
+      "filename": "city_rejoined.png",
+      "bytes": 564810,
+      "sha256": "ecacb0bb8217240839923c1dad5aab5bd2a3519afd24f7ed8b027b820c9fa6cf",
+      "expected_result_sha256": "ecacb0bb8217240839923c1dad5aab5bd2a3519afd24f7ed8b027b820c9fa6cf",
+      "hash_matches_original_result": true,
+      "width": 960,
+      "height": 540
+    },
+    "roads_status": {
+      "filename": "roads_status.png",
+      "bytes": 486374,
+      "sha256": "91181dd3e523129246e5aaca72fbba15d9a5cabe6e3dee3e2a24d97d7bc73dbc",
+      "expected_result_sha256": "91181dd3e523129246e5aaca72fbba15d9a5cabe6e3dee3e2a24d97d7bc73dbc",
+      "hash_matches_original_result": true,
+      "width": 960,
+      "height": 540
+    },
+    "cities_creation": {
+      "filename": "cities_creation.png",
+      "bytes": 27438,
+      "sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4",
+      "expected_result_sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4",
+      "hash_matches_original_result": true,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "checks": [
+    "title screen ready",
+    "open actual normal world creation",
+    "native creation screen ready",
+    "set fixed normal-noise seed and disposable observation rules",
+    "open Hunters and Gates creation tab",
+    "open native creation settings",
+    "creation settings ready",
+    "open country creation editor",
+    "country creation editor ready",
+    "edit country and regional-site counts",
+    "enable physical cities through real toggle",
+    "apply country and physical-city choices",
+    "request cities_creation screenshot",
+    "cities_creation screenshot saved",
+    "return to parent creation settings",
+    "return to native creation screen",
+    "create actual configured world",
+    "confirmed native creation warning for disposable city world",
+    "actual singleplayer world joined",
+    "retain actual client identity",
+    "verify active country plan and native profile",
+    "capital actual building and street blocks verified",
+    "position observer at capital",
+    "postponed known Hunter Society tutorial in disposable city session",
+    "capital city chunks and observer synchronized",
+    "capital generated scene settles",
+    "request capital_skyline screenshot",
+    "capital_skyline screenshot saved",
+    "regional actual building and street blocks verified",
+    "position observer at regional",
+    "regional city chunks and observer synchronized",
+    "regional generated scene settles",
+    "request regional_skyline screenshot",
+    "regional_skyline screenshot saved",
+    "outside footprint denies native city generation",
+    "verify every actual city foundation and adjoining terrain column",
+    "checkpoint actual generated blocks before save",
+    "prepare connected client road feedback",
+    "inspect automatic road topology with real permission-zero commands",
+    "actual road status and planned route feedback received",
+    "request roads_status screenshot",
+    "roads_status screenshot saved",
+    "restore city observer chat options",
+    "save and close actual city world",
+    "city server fully closed",
+    "reopen exact saved city world",
+    "saved city world joined",
+    "rejoin preserves native profile and country geometry",
+    "rejoin preserves automatic road graph and planned route",
+    "rejoin preserves all generated block hashes",
+    "position rejoined capital observer",
+    "rejoined city chunks and observer synchronized",
+    "rejoined scene settles",
+    "request city_rejoined screenshot",
+    "city_rejoined screenshot saved",
+    "city evidence complete",
+    "clean city client shutdown",
+    "final city server fully closed"
+  ],
+  "compressed_log": {
+    "file": "city-job.log.gz",
+    "uncompressed_bytes": 1425619,
+    "uncompressed_sha256": "d8831f055e518a01453754e6c29c2b7105cca88b25818245c565c2c572158177",
+    "contents": "Complete original decoded GitHub job log; no lines omitted"
+  },
+  "retained_file_sha256": {
+    "README.md": "5e12b4ac89359f36ac6e42155e3822ab4c03902d19d0dd671e1ffd2ea6bf4eec",
+    "capital_skyline.png": "33e353753914d919d4d81fef0bd1f0e2daa28d94e61adc1d83be9220ed92767c",
+    "cities_creation.png": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4",
+    "city-job.log.gz": "90af2b3dc0b8d574c9c1fcd4394258b585cfdf6816fea62d08fea8eab1aa1011",
+    "city_rejoined.png": "ecacb0bb8217240839923c1dad5aab5bd2a3519afd24f7ed8b027b820c9fa6cf",
+    "native-city-tests.xml": "937f72fbcb0385f7ff4ef0682da37efd01d8695ce2edf85f6c04c0b854adfae9",
+    "regional_skyline.png": "6ded6b0566f158706e17c208c8b88b1d1d0cbf6456adcd49d2e918366236640c",
+    "result.json.gz": "a3273d2fc956be7ba62109f89b2fb22c533239f6692c56c61c2c7c45d292b998",
+    "roads_status.png": "91181dd3e523129246e5aaca72fbba15d9a5cabe6e3dee3e2a24d97d7bc73dbc",
+    "terrain-calibration.json": "00a151c0c15b7413dcb983c003f945d8144acccba920e84535bb97d0a0b143dd"
+  }
+}

@@ -41,14 +41,16 @@ final class GateWorkforceService {
             return null;
         var countries = CountryServer.data(server);
         if (!countries.healthy()) return null;
-        var measurement = GateScannerService.forInspector(body, countries.state(), country);
-        if (measurement == null || viewer.distanceToSqr(measurement.gate()) > 16 * 16
-                || !viewer.hasLineOfSight(measurement.gate())) return null;
-        var gate = measurement.gate();
-        var operation = data.getGateMiningOperation(gate.getUUID());
-        if (operation == null || !guild.id.equals(operation.guildId)
-                || !GateOperationsManager.isOwnedBy(gate, guild)) return null;
-        return new Context(guild,guilds,measurement);
+        var measurement = GateScannerService.forInspector(body,countries.state(),country,candidate -> {
+            var gate = candidate.gate();
+            if (viewer.distanceToSqr(gate) > GateScannerService.RANGE * GateScannerService.RANGE
+                    || !viewer.hasLineOfSight(gate)) return false;
+            var operation = data.getGateMiningOperation(gate.getUUID());
+            return operation != null && guild.id.equals(operation.guildId)
+                    && operation.gateRank == candidate.threat()
+                    && GateOperationsManager.isOwnedBy(gate,guild);
+        });
+        return measurement == null ? null : new Context(guild,guilds,measurement);
     }
 
     static ProfessionDutyService.Result interact(ServerPlayer viewer, HunterSocietySavedData data,

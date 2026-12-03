@@ -37,12 +37,33 @@ jobs:
           mkdir -p test-results/manhwa
           javap -public -classpath 'addon/.runtime-libs/*' \
             com.nexshey.huntersociety.gate.GateOperationsManager \
+            com.nexshey.huntersociety.gate.GateEntryManager \
+            com.nexshey.huntersociety.compat.DungeonExpansionCompatibility \
             com.nexshey.huntersociety.data.GateMiningOperation \
             com.nexshey.huntersociety.guild.GuildStorageManager \
             com.nexshey.huntersociety.equipment.HunterEquipmentManager \
             com.nexshey.huntersociety.data.HunterSocietySavedData \
             > test-results/manhwa/native-api.txt
           cat test-results/manhwa/native-api.txt
+      - name: Inventory candidate native dungeon material API classes
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import re
+          found = set()
+          for jar in Path("addon/.runtime-libs").glob("*.jar"):
+              with ZipFile(jar) as archive:
+                  for name in archive.namelist():
+                      if (name.startswith(("com/nexshey/huntersociety/", "net/solocraft/"))
+                          and name.endswith(".class") and "$" not in name
+                          and re.search(r"raid|dungeon|reward|loot|drop|collect|material", name, re.I)):
+                          found.add(name[:-6].replace("/", "."))
+          result = "\n".join(sorted(found)) + "\n"
+          Path("test-results/manhwa/native-material-api-classes.txt").write_text(result, encoding="utf-8")
+          print(result)
+          PY
       - name: Acquire and hash-check actual optional candidate
         run: python tools/prepare_tacz_trial.py "$RUNNER_TEMP/tacz-trial" --receipt test-results/manhwa/tacz-candidate.json
       - name: Run real optional-runtime GameTests without publishing anything

@@ -3,6 +3,7 @@ package com.huntersandgates.immersion;
 import com.huntersandgates.society.gate.GateAccessService;
 import com.huntersandgates.country.CountryState;
 import java.util.Comparator;
+import java.util.function.Predicate;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
@@ -23,22 +24,28 @@ public final class GateScannerService {
     }
 
     static Measurement forInspector(LivingEntity inspector, CountryState countries, int country) {
-        if (!(inspector.level() instanceof ServerLevel level) || !level.getServer().isSameThread()
+        return forInspector(inspector,countries,country,measurement -> true);
+    }
+
+    /** Apply the caller's existing authority and stock checks before choosing a visible Gate. */
+    static Measurement forInspector(LivingEntity inspector, CountryState countries, int country,
+                                    Predicate<Measurement> eligible) {
+        if (inspector == null || eligible == null || !(inspector.level() instanceof ServerLevel level) || !level.getServer().isSameThread()
                 || !level.dimension().equals(Level.OVERWORLD) || !inspector.isAlive() || inspector.isRemoved()
                 || countries == null || country < 0
                 || countries.countryAt(inspector.getX(), inspector.getZ()) != country) return null;
-        Entity gate = level.getEntitiesOfClass(Entity.class, inspector.getBoundingBox().inflate(RANGE),
+        return level.getEntitiesOfClass(Entity.class, inspector.getBoundingBox().inflate(RANGE),
                 candidate -> candidate != inspector && !candidate.isRemoved()
                         && inspector.distanceToSqr(candidate) <= RANGE * RANGE
                         && GuildGateHelper.isDeployableGate(candidate)
                         && level.getEntity(candidate.getUUID()) == candidate
                         && countries.countryAt(candidate.getX(), candidate.getZ()) == country
                         && inspector.hasLineOfSight(candidate))
-                .stream().min(Comparator.comparingDouble((Entity e) -> inspector.distanceToSqr(e))
-                        .thenComparing(Entity::getUUID)).orElse(null);
-        if (gate == null) return null;
-        int threat = DungeonExpansionCompatibility.gateRank(gate);
-        return threat >= 1 && threat <= 9 ? new Measurement(gate, threat) : null;
+                .stream().map(gate -> new Measurement(gate,DungeonExpansionCompatibility.gateRank(gate)))
+                .filter(measurement -> measurement.threat() >= 1 && measurement.threat() <= 9)
+                .filter(eligible)
+                .min(Comparator.comparingDouble((Measurement m) -> inspector.distanceToSqr(m.gate()))
+                        .thenComparing(m -> m.gate().getUUID())).orElse(null);
     }
 
     private static boolean canScan(ServerPlayer player) {

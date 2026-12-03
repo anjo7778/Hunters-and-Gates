@@ -110,15 +110,19 @@ public final class NativeMiningWork {
         if(!autonomousGuild(server,data,guild)||guild.getHunter(profile.hunterId)==null)return;
         var saved=CountryServer.data(server);
         if(!saved.healthy())return;
-        var measured=GateScannerService.forInspector(body,saved.state(),country);
-        if(measured==null||!secure(server,measured.gate()))return;
-        var op=data.getGateMiningOperation(measured.gate().getUUID());
-        if(op==null||!guild.id.equals(op.guildId)||!GateOperationsManager.isOwnedBy(measured.gate(),guild)
-                ||op.gateRank!=measured.threat())return;
         var career=services.life().person(profile.hunterId).career();
         // Actual native extraction occurs in the existing mining scheduler.
         // The worker cannot credit an idle inspection as successful extraction.
         if(career!=LifeState.Career.PORTER)return;
+        var measured=GateScannerService.forInspector(body,saved.state(),country,candidate -> {
+            var gate=candidate.gate();
+            if(!secure(server,gate))return false;
+            var operation=data.getGateMiningOperation(gate.getUUID());
+            return operation!=null&&guild.id.equals(operation.guildId)&&operation.stored>0
+                    &&operation.gateRank==candidate.threat()&&GateOperationsManager.isOwnedBy(gate,guild);
+        });
+        if(measured==null)return;
+        var op=data.getGateMiningOperation(measured.gate().getUUID());
         if(transferStored(server,data,guild,op)>0&&services.life().recordProfessionalWork(profile.hunterId,cycle))
             data.setDirty();
     }

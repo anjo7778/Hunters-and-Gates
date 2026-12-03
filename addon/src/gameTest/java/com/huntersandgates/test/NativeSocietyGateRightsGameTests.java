@@ -242,6 +242,10 @@ public final class NativeSocietyGateRightsGameTests {
             var guild = f.guild(owner);
             Entity gate = f.gate();
             f.claim(owner,guild,gate);
+            // A nearer unclaimed Gate must not hide the worker's own native claim.
+            Entity unrelated = f.gate();
+            f.near(owner.player,gate);
+            f.near(visitor.player,gate);
             var p = new SocietyHunterProfile(UUID.randomUUID(),null,"Resource worker","E","Fighter");
             p.joinGuild(guild.id,0);
             guild.hunters.add(new net.solocraft.guild.GuildHunter(p.hunterId,p.name,p.rank,p.hunterClass));
@@ -253,7 +257,10 @@ public final class NativeSocietyGateRightsGameTests {
             f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
             var body = (net.solocraft.entity.HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             try {
-                body.setPos(gate.getX()-1,gate.getY(),gate.getZ()+1);
+                body.setPos(gate.getX()+1.75,gate.getY(),gate.getZ()+1);
+                helper.assertTrue(body.distanceToSqr(unrelated)<body.distanceToSqr(gate)
+                                && !GateOperationsManager.isOwnedGate(unrelated),
+                        "A nearer real deployable Gate has no guild mining claim");
                 body.setNoGravity(true); body.setNoAi(true);
                 com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
                 helper.assertTrue(helper.getLevel().addFreshEntity(body),"Real resource worker is present");
@@ -282,7 +289,7 @@ public final class NativeSocietyGateRightsGameTests {
                 var before = f.operation(gate).save().copy();
                 var result = com.huntersandgates.immersion.ProfessionDutyService.interact(owner.player,p.hunterId);
                 helper.assertTrue(result.ok() && result.message().contains("native guild claim verified")
-                        && result.message().contains("not remaining stock"),"Owner sees actual native claim and labelled base reserve");
+                        && result.message().contains("not remaining stock"),"Owner sees actual native claim despite a closer unrelated Gate");
                 helper.assertTrue(before.equals(f.operation(gate).save()) && life.person(p.hunterId).workDays()==0,
                         "A status read does not extract, pay, or credit an imaginary work day");
                 f.grant(owner,visitor,gate,Mode.BOTH,3);
@@ -305,7 +312,10 @@ public final class NativeSocietyGateRightsGameTests {
                 f.state.conceal(p.hunterId,true);
                 helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(owner.player,p.hunterId).ok(),
                         "A concealed worker cannot be invoked through a public service");
-                helper.assertTrue(before.equals(f.operation(gate).save()),"Denied actions leave native operation intact");
+                helper.assertTrue(before.equals(f.operation(gate).save())
+                                && !GateOperationsManager.isOwnedGate(unrelated)
+                                && f.data.getGateMiningOperation(unrelated.getUUID()) == null,
+                        "Read and denied actions leave both native Gates unchanged");
             } finally {
                 if(body!=null)body.discard();
                 f.data.allHunterProfiles().remove(p);

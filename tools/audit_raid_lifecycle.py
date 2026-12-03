@@ -12,8 +12,12 @@ REQUIRED = {
     "GateWorldRuntime", "IndependentHunterWorldRuntime", "ProceduralGateRunSavedData",
     "DungeonInstanceSavedData", "DungeonInstanceSavedData$Instance",
     "ProceduralGateRunSavedData$ExitDecision", "ProceduralGateRunSavedData$ReturnRequest",
+    # Actual downstream call edges confirmed by the successful focused audit.
+    "DungeonRuntimeGenerator", "DungeonRuntimeGenerator$GenerationResult",
+    "DungeonEncounterRuntime", "DungeonArrival", "PlayerEntryGenerationGuard",
+    "ProceduralDungeonCompletionHandler",
 }
-LIFECYCLE = re.compile(r"enter|entry|exit|return|leave|participant|entrant|teleport|spawn|cleanup|clear|complete|finish|resolve|raid|instance|transfer|remove|admit|record", re.I)
+LIFECYCLE = re.compile(r"enter|entry|exit|return|leave|participant|entrant|teleport|spawn|cleanup|clear|complete|finish|resolve|raid|instance|transfer|remove|admit|record|generat|restore|arrive|begin|validat|prune|choose|run|binding|start|cancel|reset", re.I)
 DECLARATION = re.compile(r"^  \S.*\([^;]*\).*;\s*$")
 REFERENCE = re.compile(r"// (?:Method|InterfaceMethod|Field) (\S+)$")
 MAX_METHODS = 160

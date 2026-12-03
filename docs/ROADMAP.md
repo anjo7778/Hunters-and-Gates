@@ -943,6 +943,13 @@ baseline, not proof of the new mechanics.
 
 ### Phase 3.17 — Dynamic World History and Story — planned
 
+The separate story expansion branch now has an implementation and content plan
+in [STORY_ERA_VOICE_PLAN.md](STORY_ERA_VOICE_PLAN.md). It distinguishes the native
+initial Cartenon selection from the later Architect return, preserves the four
+starting eras, and tracks the journal/dialogue/voice work and its remaining
+gameplay acceptance. It does not supersede the shared history owner or mark
+this phase complete.
+
 **Accepted scope, not implemented or verified.** Build an original, emergent
 world history on the Phase 3.16 society rather than a fixed replay of the
 manhwa. The player participates in the world's story but is not its only

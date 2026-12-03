@@ -229,6 +229,7 @@ neoForge {
 
 dependencies {
     compileOnly files(".runtime-libs/${slr.filename}")
+    compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 1679201 }.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
     compileOnly files(".runtime-libs/${hunterSociety.filename}")
     compileOnly files(".runtime-libs/${lostCities.filename}")

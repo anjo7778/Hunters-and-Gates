@@ -57,6 +57,7 @@ public final class MonsterGuardRuntime {
                 if (automatic) { pos=MonsterTerrain.surface(level,pos.getX(),pos.getZ()); if (pos==null) continue; }
                 if (!MonsterTerrain.place(level,guard,pos,home)) continue;
                 guard.setHome(origin);
+                refreshExceptionalTactics(state,guard);
                 if (!level.addFreshEntity(guard)) return null;
                 UUID faction=state.controller(home);
                 ACTIVE.computeIfAbsent(server,ignored->new LinkedHashMap<>()).put(lease.id(),new Active(guard,observer.getUUID(),faction,level.getGameTime(),automatic));
@@ -109,6 +110,24 @@ public final class MonsterGuardRuntime {
             NativeMonsterGateBridge.attachColonyThreat(entity,incident.id(),incident.rank(),incident.name(),
                     new BlockPos(incident.anchor().x(),incident.anchor().y(),incident.anchor().z())));
     }
+    /** Actual current lease and stable exceptional identity only. A body never
+     * gains an elite posture from a copied name, forged role or a stale lease. */
+    public static boolean refreshExceptionalTactics(MonsterSocietyState state,MonsterGuardEntity guard){
+        if(state==null||guard==null||guard.lease()==null||guard.role()!=MonsterPresences.Role.EXCEPTIONAL
+                ||!guard.isAlive()||guard.isRemoved()||!(guard.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread())return false;
+        var lease=guard.lease();
+        if(state.presence(lease.home()).filter(lease::equals).isEmpty())return false;
+        var elite=state.elite(lease.home()).filter(e->e.alive()&&e.id().equals(guard.individualId())).orElse(null);
+        var colony=state.colony(lease.home()).orElse(null);
+        if(elite==null||colony==null||colony.extinct())return false;
+        var campaign=state.campaign(lease.home()).map(MonsterCampaigns.Plan::objective).orElse(MonsterCampaigns.Objective.SUSTAIN);
+        var next=EliteTactics.choose(elite.trait(),campaign,guard.getHealth()/guard.getMaxHealth(),
+            colony.stock(),colony.population());
+        guard.elitePosture(next);
+        return true;
+    }
+
     /** Called with the actual native entity. A canceled death is not a confirmed casualty. */
     public static boolean finish(MonsterSocietyState state, MonsterGuardEntity guard) {
         var lease=guard.lease(); if (lease==null) return false;
@@ -174,6 +193,8 @@ public final class MonsterGuardRuntime {
                         || admitted&&!saved.state().controller(lease.home()).equals(record.faction());
                 if (admitted && !guard.isRemoved() && !guard.confirmedDead() && guard.getHealth()>0) {
                     if (saved.state().updatePresenceHealth(lease.home(),lease.id(),guard.getHealth()/guard.getMaxHealth())) saved.setDirty();
+                    if(!outside&&guard.role()==MonsterPresences.Role.EXCEPTIONAL&&guard.tickCount%20==0)
+                        refreshExceptionalTactics(saved.state(),guard);
                     if (!outside && viewer!=null && viewer.distanceToSqr(guard)<=32*32
                             && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(viewer,guard)) {
                         if (saved.state().observePresence(lease.home(),lease.id(),guard.getBlockX(),guard.getBlockZ())) saved.setDirty();

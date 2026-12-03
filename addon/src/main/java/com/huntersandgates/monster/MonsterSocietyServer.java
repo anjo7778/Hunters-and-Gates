@@ -91,6 +91,9 @@ public final class MonsterSocietyServer {
                 case RECOVERY -> "Clearance confirmed. The area remains under observation during recovery.";
                 case RESOLVED -> "No tracked active threats remain after the recovery watch.";
             };
+            var exceptional=WorldClassThreats.assess(saved.state(),i.id());
+            if(exceptional.isPresent())
+                advisory="WORLD-CLASS EMERGENCY. God-tier coalition response requested; existing lawful availability still applies. "+advisory;
             return new CrisisReport(i.id(),i.name(),phase,ledger.reportedSeverity(i.id()),i.anchor().x(),i.anchor().z(),
                     ledger.knownTerritories(i.id()).size(),i.confirmedLosses(),i.responders().size(),
                     Math.max(i.detectedDay(),i.changedDay()),advisory);
@@ -261,7 +264,20 @@ public final class MonsterSocietyServer {
             source.sendSuccess(() -> Component.literal("Founded abstract " + species + " colony in " + colony.region() + ". No entities, loot or terrain changes are created."), false); return 1;
         } catch (IllegalArgumentException invalid) { source.sendFailure(Component.literal(invalid.getMessage())); return 0; }
     }
+    private static int worldThreats(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var viewer=source.getPlayerOrException();
+        var saved=existingData(viewer.getServer());
+        var reports=saved==null?List.<WorldClassThreats.Report>of():WorldClassThreats.reports(saved.state());
+        viewer.sendSystemMessage(Component.literal("[Association] World-class threats • "+reports.size()+" active witnessed incidents"));
+        for(var report:reports.stream().limit(16).toList())
+            viewer.sendSystemMessage(Component.literal(report.name()+" | "+report.phase().name().toLowerCase(Locale.ROOT)
+                +" | origin "+report.anchor().x()+", "+report.anchor().z()+" | "+report.knownAreas()
+                +" observed affected area(s) | "+report.trackedEscapes()+" tracked escapes"
+                +" | God-tier coalition response requirement; no guarantee of available responders"));
+        return 1;
+    }
     @SubscribeEvent public static void commands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("hunterthreats").executes(ctx->worldThreats(ctx.getSource())));
         LiteralArgumentBuilder<CommandSourceStack> found = Commands.literal("found");
         for (var species : MonsterSocietyState.Species.values()) found.then(Commands.literal(species.name().toLowerCase(Locale.ROOT)).executes(ctx -> found(ctx.getSource(), species)));
         event.getDispatcher().register(Commands.literal("hgmobs").requires(MonsterSocietyServer::owner)

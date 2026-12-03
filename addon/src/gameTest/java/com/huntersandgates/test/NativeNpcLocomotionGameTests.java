@@ -207,6 +207,42 @@ public final class NativeNpcLocomotionGameTests {
                 }).thenSucceed();
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    public static void npcLocomotionReadsActualSupportWithoutChangingStationarySecretary(GameTestHelper helper) {
+        BlockPos floor = new BlockPos(3, 1, 3);
+        helper.setBlock(floor, Blocks.STONE);
+        var secretary = (SecretaryEntity) createHuman(helper, "secretary", floor.above());
+        helper.assertTrue(secretary.isNoAi() && !secretary.onGround(),
+                "The real native stationary Secretary begins without a synthesized ground flag");
+        helper.assertTrue(helper.getLevel().addFreshEntity(secretary), "The native service body joins its actual floor");
+        var owners = Owners.capture(secretary);
+        var attributes = attributes(secretary);
+        Vec3 position = secretary.position();
+        var patch = EpicFightCapabilities.getEntityPatch(secretary, LivingEntityPatch.class);
+        helper.assertTrue(patch instanceof NativeHumanLocomotionPatch<?>, "The actual service body owns the presentation patch");
+
+        // Ordinary ticks do not move a native NoAI service body or synthesize
+        // onGround. Only actual test terrain changes; the actor and animator are
+        // never repositioned, driven, enabled or assigned a fabricated pose.
+        helper.startSequence().thenIdle(4).thenExecute(() -> {
+            helper.assertTrue(patch.getCurrentLivingMotion() == LivingMotions.IDLE,
+                    "The same stationary body uses idle while its real floor supports its feet");
+            helper.setBlock(floor, Blocks.AIR);
+        }).thenIdle(2).thenExecute(() -> {
+            helper.assertTrue(patch.getCurrentLivingMotion() == LivingMotions.FALL,
+                    "A genuinely unsupported NoAI body retains the native airborne motion");
+            helper.setBlock(floor, Blocks.STONE);
+        }).thenIdle(2).thenExecute(() -> {
+            helper.assertTrue(patch.getCurrentLivingMotion() == LivingMotions.IDLE
+                            && secretary.isNoAi() && !secretary.onGround()
+                            && secretary.position().equals(position) && secretary.getDeltaMovement().lengthSqr() < 1.0e-8,
+                    "Restored physical support returns to idle without changing native AI, ground flags, position or velocity");
+            owners.assertRetained(helper, secretary);
+            assertAttributesRetained(helper, secretary, attributes,
+                    "Read-only presentation support retains native attribute ownership");
+        }).thenSucceed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
     public static void npcLocomotionDoesNotConvertUnreviewedCreatureRigs(GameTestHelper helper) {
         for (EntityType<? extends Mob> type : List.of(EntityType.COW, EntityType.VILLAGER, MonsterEntities.GUARD.get())) {

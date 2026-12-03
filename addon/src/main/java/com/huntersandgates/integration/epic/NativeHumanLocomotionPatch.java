@@ -9,6 +9,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import yesman.epicfight.api.animation.Animator;
 import yesman.epicfight.api.animation.LivingMotions;
@@ -82,7 +83,7 @@ public final class NativeHumanLocomotionPatch<T extends Mob> extends MobPatch<T>
         if (!original.isAlive() || nativeActionOwnsPresentation()) motion = LivingMotions.IDLE;
         else if (original.isInWaterOrBubble()) {
             motion = original.isSwimming() ? LivingMotions.SWIM : LivingMotions.FLOAT;
-        } else if (!original.onGround() && !original.onClimbable()) {
+        } else if (!hasGroundSupportForPresentation() && !original.onClimbable()) {
             motion = original.getDeltaMovement().y > .02 ? LivingMotions.JUMP : LivingMotions.FALL;
         } else if (original.walkAnimation.speed() > .01F
                 || original.getDeltaMovement().horizontalDistanceSqr() > .0001) {
@@ -91,6 +92,20 @@ public final class NativeHumanLocomotionPatch<T extends Mob> extends MobPatch<T>
         } else motion = LivingMotions.IDLE;
         currentLivingMotion = motion;
         currentCompositeMotion = motion;
+    }
+
+    private boolean hasGroundSupportForPresentation() {
+        if (original.onGround()) return true;
+        // Native NoAI service NPCs do not run LivingEntity.travel, so a body
+        // spawned directly on its floor can retain onGround=false indefinitely.
+        // Read its actual block support without changing AI, velocity or ground
+        // flags. A moving or genuinely unsupported body keeps airborne motion.
+        if (!original.isNoAi() || !(original.getDeltaMovement().lengthSqr() < 1.0e-8)
+                || original.walkAnimation.speed() > .01F) return false;
+        AABB body = original.getBoundingBox();
+        AABB feet = new AABB(body.minX + 1.0e-4, body.minY - 1.0e-3, body.minZ + 1.0e-4,
+                body.maxX - 1.0e-4, body.minY + 1.0e-5, body.maxZ - 1.0e-4);
+        return original.level().getBlockCollisions(original, feet).iterator().hasNext();
     }
 
     /** Read-only render admission; action frames keep the original native renderer. */

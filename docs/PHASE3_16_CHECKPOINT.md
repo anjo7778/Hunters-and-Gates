@@ -2846,6 +2846,41 @@ justify it.
   creation, portal interaction, remote rescue and authoritative outcomes
   remain incomplete. No main merge or Test Studio activation.
 
+## Checkpoint 78: session-bound withdrawal request for native squads
+
+- Consolidated checkpoint 75 server validation 47044679060 completed
+  successfully on commit 180837003464b9c7e00dfdb780bbd2e7b85bdc35.
+  Actual logs confirm 492/492 full-pack and 282/282 optional-absent
+  GameTests passed; artifact 15691213108. This includes checkpoints
+  71–73 casualty transport enhancements, not checkpoints 76–78.
+- Add the current-owner /huntergates raidretreat on|off control. The
+  request is bound to an exact verified native raid session and its
+  existing instance proof. It requires the enabled tactical policy and
+  four to eight accounted-for living native helpers. Revalidate the
+  request at target selection. Missing/foreign/stale evidence, changed
+  ownership, unsupported squads, or disabled tactics cannot authorize
+  the requested pursuit deferral. Native session cleanup and fresh
+  confirmed entry clear the private request.
+- An active request permits the existing native assault-follow branch
+  instead of another distant pursuit even when the squad is not injured
+  or exhausted. Immediate threats, concealed or unreviewed opponents,
+  current engagements, ranged or elevated native threats and original
+  bodyguard selection remain native. No new navigation engine,
+  teleportation, forced disengagement, exit authorization or settlement.
+  The current raidintel report displays the order's status.
+- Actual local Java 21 standalone smoke compiled the exact committed
+  RaidRegroupPolicy blob be6ecfa6d11994ccef5a99723244aea0df3820bd.
+  All 80,000 assertions passed across 20,000 randomized groups with
+  independent eligibility checks, replayed legacy policy, duplicate
+  identities and shuffled order. 908 groups qualified for requested
+  withdrawal. Added JUnit and controlled native target-selection
+  assertions; the new native integration has not yet been verified.
+- Expanded dungeon lifecycle audit 47047909610 remained queued at
+  initial inspection. Fully autonomous NPC dungeon creation/entry,
+  portal traversal, remote rescue dispatch, authoritative encounter
+  outcomes and final rendered/performance acceptance remain unfinished.
+  No main merge or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

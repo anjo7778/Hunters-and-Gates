@@ -134,7 +134,7 @@ SOURCE_FILES = frozenset(name.split("$", 1)[0].removesuffix(".class") + ".java"
 # The Gradle wrapper is deliberately not a runtime provider dependency.
 REBUILD_FILES = {
     "rebuild/tools/prepare_wukong_staff_registry.mjs": "93f7df658de0e38aa5e1620e0e5e86eae9f1f471196925109d73645520e6e5ff",
-    "rebuild/tools/prepare_wukong_staff_neoforge.mjs": "d6d8c35df201f0266c41c135b8d3db61148b6fa267d8de7ad8f4aa573117c226",
+    "rebuild/tools/prepare_wukong_staff_neoforge.mjs": "113196167031d4b7850d2aca2609141bb4f5688d5f2dd3d76e9d9eb56fc970d0",
     "rebuild/tools/migrate_wukong_staff_runtime.mjs": "dae5253fc041746abb8af2621fc8a65830bd7738c0a94256b8f7256ab262ecca",
     "rebuild/tools/prepare_wukong_staff_resources.mjs": "5a8b4e0b18a22feb21db97aa48af2635905d43e69cd89904ba0952983d0454bc",
     "rebuild/wukong-port-compile/build.gradle": "11ecf5b5a38de0f2836fba4350be5003b399b8d4b9c8ed9405fb2f443a8b3120",

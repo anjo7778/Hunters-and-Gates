@@ -338,6 +338,25 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(client.release["draft"])
         self.assertEqual(pin["sha256"], record["sha256"])
         self.assertEqual(pin["url"], f"https://github.com/{release.REPOSITORY}/releases/download/{record['tag']}/{self.filename}")
+        self.assertTrue(client.release["body"].endswith(
+            "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads."))
+        self.assertNotIn("native Wukong staff", client.release["body"])
+
+    def test_release_description_identifies_bundled_runtime_and_unloaded_corresponding_sources(self):
+        record, _, _ = self.packaged()
+        runtime = {"version": "1.0.0-neoforge-staff-port.1",
+                   "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar"}
+        sources = {"path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar"}
+        record["bundled_providers"] = {"wukong": {"runtime": runtime, "sources": sources}}
+        body = release.release_body(record)
+        self.assertIn("separately licensed native Wukong staff runtime", body)
+        for identity in (runtime["version"], runtime["path"], sources["path"]):
+            self.assertIn("`" + identity + "`", body)
+        self.assertIn("complete corresponding-source archive", body)
+        self.assertIn("is not loaded as a mod", body)
+        self.assertIn("license, attribution and asset provenance", body)
+        self.assertTrue(body.endswith("Other required mods remain separate downloads."))
+        self.assertNotIn("contains only the Hunters & Gates addon", body)
 
     def test_source_tree_must_match_reviewed_main_before_any_write(self):
         record, jar, checksums = self.packaged()

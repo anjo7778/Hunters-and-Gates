@@ -122,7 +122,14 @@ public final class WukongClientSmoke {
             check(minimumTargetHealth<initialTargetHealth,"Native original staff attacks damage the real target");
             check(maximumEarnedFocus>0,"Native original attack outcomes earn Focus");return true;
         });
-        serverReady("original heavy action ready",p->{var patch=EpicFightCapabilities.getServerPlayerPatch(p);return p.onGround()&&!patch.getEntityState().inaction();});
+        serverReady("original heavy action ready",p->{var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+            var data=patch.getSkill(SkillSlots.WEAPON_INNATE).getDataManager();
+            // A heavy press inside an original combo's derive window selects
+            // a different native action. Observe expiry; never clear its keys.
+            return p.onGround()&&!patch.getEntityState().inaction()
+                    &&data.getDataValue(WukongSkillDataKeys.CAN_FIRST_TIMER)<=0
+                    &&data.getDataValue(WukongSkillDataKeys.CAN_SECOND_TIMER)<=0;
+        });
         await("client original heavy action ready",()->mc.player.onGround()&&!EpicFightCapabilities.getLocalPlayerPatch(mc.player).getEntityState().inaction());
         server("record actual Focus before native heavy request",p->{heavyFocusBefore=focus(p);return true;});
         action("hold original heavy key",()->{holdHeavy=true;EpicFightKeyMappings.WEAPON_INNATE_SKILL.setDown(true);});
@@ -286,7 +293,11 @@ public final class WukongClientSmoke {
         throw new IllegalStateException("Native button absent: "+text);}
     private static List<AbstractWidget> widgets(List<? extends GuiEventListener> children){var result=new ArrayList<AbstractWidget>();for(var child:children){if(child instanceof AbstractWidget w)result.add(w);if(child instanceof ContainerEventHandler c)result.addAll(widgets(c.children()));}return result;}
     private void check(boolean value,String reason){if(!value)throw new IllegalStateException(reason);checks.add(reason);}
-    private void fail(Throwable failure){if(done)return;done=true;holdHeavy=false;EpicFightKeyMappings.WEAPON_INNATE_SKILL.setDown(false);failure.printStackTrace();report("failed",failure.toString());mc.stop();}
+    private void fail(Throwable failure){if(done)return;done=true;failure.printStackTrace();
+        // Preserve the actual failed input state before releasing test input.
+        try{report("failed",failure.toString());}
+        finally{holdHeavy=false;EpicFightKeyMappings.WEAPON_INNATE_SKILL.setDown(false);mc.stop();}
+    }
     private void report(String status,String error){try{
         Files.createDirectories(output);var evidence=new LinkedHashMap<String,Object>();evidence.put("schema",1);evidence.put("status",status);
         evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("scope","original native staff client/server acceptance; no Sans provider admission");
@@ -295,7 +306,15 @@ public final class WukongClientSmoke {
         evidence.put("attacks",attackProof);evidence.put("heavy",heavyProof);evidence.put("dodge",dodgeProof);
         evidence.put("native_diagnostic",nativeDiagnostic);evidence.put("heavy_key_down",EpicFightKeyMappings.WEAPON_INNATE_SKILL.isDown());
         if(mc.player!=null){var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
-            if(patch!=null)evidence.put("current_client_animation",String.valueOf(patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName()));}
+            if(patch!=null){
+                evidence.put("current_client_animation",String.valueOf(patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName()));
+                var innate=patch.getSkill(SkillSlots.WEAPON_INNATE);var data=innate.getDataManager();
+                evidence.put("client_native_input",Map.of("innate",innate.getSkill()==null?"":innate.getSkill().getRegistryName().toString(),
+                        "key_pressing",data.hasData(WukongSkillDataKeys.KEY_PRESSING)&&data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),
+                        "charging",data.hasData(WukongSkillDataKeys.IS_CHARGING)&&data.getDataValue(WukongSkillDataKeys.IS_CHARGING),
+                        "first_derive_timer",data.hasData(WukongSkillDataKeys.CAN_FIRST_TIMER)?data.getDataValue(WukongSkillDataKeys.CAN_FIRST_TIMER):0,
+                        "second_derive_timer",data.hasData(WukongSkillDataKeys.CAN_SECOND_TIMER)?data.getDataValue(WukongSkillDataKeys.CAN_SECOND_TIMER):0));
+            }}
         evidence.put("camera","oblique native third-person rear camera; original actor aim unchanged");
         evidence.put("last_draw",draw);evidence.put("server_animation",serverAnimation);evidence.put("client_animation",clientAnimation);
         Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

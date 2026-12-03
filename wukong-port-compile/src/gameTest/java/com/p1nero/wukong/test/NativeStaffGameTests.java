@@ -10,21 +10,31 @@ import com.p1nero.wukong.epicfight.skill.custom.wukong.UpdateWeaponInnatePacket;
 import com.p1nero.wukong.epicfight.weapon.WukongWeaponCategories;
 import com.p1nero.wukong.item.WukongItems;
 import com.p1nero.wukong.listener.CommonForgeEvent;
+import io.netty.buffer.Unpooled;
 import java.lang.reflect.Modifier;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import yesman.epicfight.api.animation.AnimationManager;
+import yesman.epicfight.network.EpicFightServerBoundPayloadHandler;
+import yesman.epicfight.network.client.CPHandleSkillData;
 import yesman.epicfight.registry.EpicFightRegistries;
 import yesman.epicfight.registry.entries.EpicFightSkills;
 import yesman.epicfight.skill.Skill;
+import yesman.epicfight.skill.SkillDataKey;
+import yesman.epicfight.skill.SkillSlot;
 import yesman.epicfight.skill.SkillSlots;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 
@@ -117,25 +127,69 @@ public final class NativeStaffGameTests {
             player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(WukongItems.JIN_GU_BANG.get()));
             h.assertTrue(CommonForgeEvent.initializeStaff(patch),"Original staff must initialize before packet admission");
             var data=patch.getSkill(SkillSlots.WEAPON_INNATE).getDataManager();
-            var context=(net.neoforged.neoforge.network.handling.IPayloadContext)java.lang.reflect.Proxy.newProxyInstance(
-                    NativeStaffGameTests.class.getClassLoader(),new Class<?>[]{net.neoforged.neoforge.network.handling.IPayloadContext.class},
+            var context=(IPayloadContext)java.lang.reflect.Proxy.newProxyInstance(
+                    NativeStaffGameTests.class.getClassLoader(),new Class<?>[]{IPayloadContext.class},
                     (proxy,method,args)-> {
                         if(method.getName().equals("player"))return player;
                         throw new AssertionError("Unexpected packet fixture method: "+method.getName());
                     });
-            send(context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,new byte[]{1});
-            h.assertTrue(data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Valid native physical press reaches the real handler");
-            send(context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,new byte[]{0});
-            h.assertTrue(!data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Valid release reaches the native handler");
-            send(context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.IS_SPECIAL_SUCCESS,new byte[]{1});
-            h.assertTrue(!data.getDataValue(WukongSkillDataKeys.IS_SPECIAL_SUCCESS),"Client cannot forge see-through success");
-            send(context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,new byte[]{2});
-            send(context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,new byte[]{1,0});
-            send(context,SkillSlots.WEAPON_PASSIVE,WukongSkillDataKeys.KEY_PRESSING,new byte[]{1});
-            h.assertTrue(!data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Malformed or wrong-slot input is denied");
+            h.assertTrue(send(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,new byte[]{1})==1
+                    &&data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Canonical press reaches the real native decoder exactly once");
+            h.assertTrue(send(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,new byte[]{0})==1
+                    &&!data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Canonical release reaches the real native decoder exactly once");
+
+            byte[] nonzeroMiddle=new byte[256];nonzeroMiddle[0]=1;nonzeroMiddle[128]=1;
+            byte[] nonzeroLast=new byte[256];nonzeroLast[0]=1;nonzeroLast[255]=1;
+            byte[] invalidPaddedBoolean=new byte[256];invalidPaddedBoolean[0]=2;
+            byte[] oversized=new byte[257];oversized[0]=1;
+            byte[] doubled=new byte[512];doubled[0]=1;
+            for (byte[] malformed:new byte[][]{new byte[0],new byte[]{2},new byte[]{(byte)255},
+                    new byte[]{1,0},nonzeroMiddle,nonzeroLast,invalidPaddedBoolean,oversized,doubled}) {
+                h.assertTrue(send(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,malformed)==0
+                        &&!data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),
+                        "Malformed input is rejected before consuming any bytes or changing native state: "+malformed.length);
+            }
+            h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.IS_SPECIAL_SUCCESS,true)==0
+                    &&!data.getDataValue(WukongSkillDataKeys.IS_SPECIAL_SUCCESS),"Even native-shaped input cannot forge see-through success");
+            h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_PASSIVE,WukongSkillDataKeys.KEY_PRESSING,true)==0
+                    &&!data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Native-shaped input in the wrong slot is denied");
+            h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.Thrust_KEY_PRESSING,true)==0,
+                    "A Thrust hold is denied while Smash is active");
+
+            // Exercise the unchanged native constructor, registered Boolean encoder and
+            // full STREAM_CODEC: its one written byte arrives as a 256-byte array.
+            Skill[] expected={WukongSkills.SMASH_HEAVY_ATTACK,WukongSkills.THRUST_HEAVY_ATTACK,
+                    WukongSkills.PILLAR_HEAVY_ATTACK,WukongSkills.GREATSAGE_HEAVY_ATTACK};
+            for (int index:new int[]{0,2,3}) {
+                new UpdateWeaponInnatePacket(index).execute(player);
+                h.assertTrue(patch.getSkill(SkillSlots.WEAPON_INNATE).getSkill()==expected[index],
+                        "The matching original stance must be active before its native wire inputs: "+index);
+                data=patch.getSkill(SkillSlots.WEAPON_INNATE).getDataManager();
+                h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,true)==1
+                        &&data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Native held input survives its real wire codec in stance "+index);
+                h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,false)==1
+                        &&!data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Native release survives its real wire codec in stance "+index);
+            }
+            new UpdateWeaponInnatePacket(1).execute(player);
+            data=patch.getSkill(SkillSlots.WEAPON_INNATE).getDataManager();
+            h.assertTrue(patch.getSkill(SkillSlots.WEAPON_INNATE).getSkill()==WukongSkills.THRUST_HEAVY_ATTACK,
+                    "Original Thrust stance must be active for its two physical inputs");
+            for (var key:List.of(WukongSkillDataKeys.Thrust_KEY_PRESSING,WukongSkillDataKeys.IS_ATTACK_KEY_DOWN)) {
+                h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_INNATE,key,true)==1&&data.getDataValue(key),
+                        "Native Thrust press survives its real wire codec: "+key.getId());
+                h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_INNATE,key,false)==1&&!data.getDataValue(key),
+                        "Native Thrust release survives its real wire codec: "+key.getId());
+            }
+            h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,true)==0,
+                    "The other stances' hold is denied while Thrust is active");
+
+            new UpdateWeaponInnatePacket(0).execute(player);
+            h.assertTrue(patch.getSkill(SkillSlots.WEAPON_INNATE).getSkill()==WukongSkills.SMASH_HEAVY_ATTACK,
+                    "Original Smash must be restored before the unequipped-input check");
+            data=patch.getSkill(SkillSlots.WEAPON_INNATE).getDataManager();
             player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
-            send(context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,new byte[]{1});
-            h.assertTrue(!data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Unequipped staff cannot accept a late press");
+            h.assertTrue(sendNative(h,context,SkillSlots.WEAPON_INNATE,WukongSkillDataKeys.KEY_PRESSING,true)==0
+                    &&!data.getDataValue(WukongSkillDataKeys.KEY_PRESSING),"Unequipped staff cannot accept a late native-shaped press");
             h.succeed();
         }
     }
@@ -172,12 +226,32 @@ public final class NativeStaffGameTests {
         }
     }
 
-    private static void send(net.neoforged.neoforge.network.handling.IPayloadContext context,
-                             yesman.epicfight.skill.SkillSlot slot,net.minecraft.core.Holder<yesman.epicfight.skill.SkillDataKey<?>> key,byte[] bytes) {
-        var packet=new yesman.epicfight.network.client.CPHandleSkillData(slot,key,bytes);
+    private static int send(GameTestHelper h,IPayloadContext context,SkillSlot slot,Holder<SkillDataKey<?>> key,byte[] bytes) {
+        return sendEncoded(h,context,new CPHandleSkillData(slot,key,bytes),bytes.length);
+    }
+
+    private static int sendNative(GameTestHelper h,IPayloadContext context,SkillSlot slot,
+                                  DeferredHolder<SkillDataKey<?>,SkillDataKey<Boolean>> key,boolean pressed) {
+        var packet=new CPHandleSkillData(slot,key);
+        key.value().encode(packet.buffer(),pressed);
+        return sendEncoded(h,context,packet,256);
+    }
+
+    private static int sendEncoded(GameTestHelper h,IPayloadContext context,CPHandleSkillData packet,int expectedBytes) {
+        var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),context.player().registryAccess());
+        CPHandleSkillData decoded=null;
         try {
-            yesman.epicfight.network.EpicFightServerBoundPayloadHandler.handleSkillData(packet,context);
+            CPHandleSkillData.STREAM_CODEC.encode(wire,packet);
+            decoded=CPHandleSkillData.STREAM_CODEC.decode(wire);
+            h.assertTrue(!wire.isReadable(),"The actual native codec must consume the complete wire packet");
+            h.assertTrue(decoded.buffer().readableBytes()==expectedBytes,
+                    "The pinned native codec must expose the exact encoded payload length: "+expectedBytes);
+            int start=decoded.buffer().readerIndex();
+            EpicFightServerBoundPayloadHandler.handleSkillData(decoded,context);
+            return decoded.buffer().readerIndex()-start;
         } finally {
+            if(decoded!=null)decoded.buffer().release();
+            wire.release();
             packet.buffer().release();
         }
     }

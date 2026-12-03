@@ -48,14 +48,20 @@ def prepare(root: Path = ROOT, upstream: Path | None = None) -> None:
         raise RuntimeError("Node.js is required to reproduce the native staff sources.")
     output = root / ".wukong-port-work"
     ownership = output / ".generated-source-inventory.json"
-    if output.exists():
-        if output.is_symlink() or not ownership.is_file():
+    if output.exists() or output.is_symlink():
+        if output.is_symlink() or not output.is_dir():
             raise RuntimeError("Existing Wukong output is not owned by this generator; move it aside first.")
-        prior = json.loads(ownership.read_text())
-        actual = {str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
-                  for path in output.rglob("*") if path.is_file() and path != ownership}
-        if prior != actual or any(path.is_symlink() for path in output.rglob("*")):
-            raise RuntimeError("Generated Wukong output contains local changes; they are preserved.")
+        # Gradle creates declared output directories before invoking this task.
+        # An empty directory has nothing to replace; nonempty trees still need
+        # our exact inventory and must contain no local edits or links.
+        if any(output.iterdir()):
+            if not ownership.is_file():
+                raise RuntimeError("Existing Wukong output is not owned by this generator; move it aside first.")
+            prior = json.loads(ownership.read_text())
+            actual = {str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
+                      for path in output.rglob("*") if path.is_file() and path != ownership}
+            if prior != actual or any(path.is_symlink() for path in output.rglob("*")):
+                raise RuntimeError("Generated Wukong output contains local changes; they are preserved.")
     # Build a new directory completely before replacing our unedited generated
     # output. A failed migration must not leave a partial usable source tree.
     with tempfile.TemporaryDirectory(prefix=".wukong-prepare-", dir=root) as temporary:

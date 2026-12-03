@@ -344,6 +344,15 @@ class GitHub:
 
 
 def release_body(record: dict) -> str:
+    distribution = "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads."
+    if provider := record.get("bundled_providers", {}).get("wukong"):
+        runtime, sources = provider["runtime"], provider["sources"]
+        distribution = (
+            "This download contains the Hunters & Gates addon with the separately licensed native Wukong staff runtime "
+            f"`{runtime['version']}` at `{runtime['path']}`. "
+            f"Its complete corresponding-source archive is included at `{sources['path']}` and is not loaded as a mod. "
+            "Both component archives include their license, attribution and asset provenance. "
+            "Other required mods remain separate downloads.")
     return (f"Hunter powers {record['version']} for Minecraft 1.21.1, NeoForge 21.1.259 and SLR 1.3.3.\n\n"
             f"Source commit: `{record['source_sha']}`\n\n"
             f"SHA-256: `{record['sha256']}`\n\nSize: {record['size']} bytes.\n\n"
@@ -352,7 +361,7 @@ def release_body(record: dict) -> str:
             "Its separate artifact records native keybinding/network checks and framebuffer captures. "
             "Physical combat input and visual polish remain separate playtests.\n\n"
             "Licensed visual asset notices are included in META-INF/licenses; the repository asset library records provenance.\n\n"
-            "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads.")
+            + distribution)
 
 
 def publish_verified(client: GitHub, record: dict, jar: bytes, checksums: bytes) -> dict:

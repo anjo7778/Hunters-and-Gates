@@ -445,6 +445,13 @@ public final class SocietyPortal {
             }
             case NEWS -> {
                 monsterCrisisRows(viewer,result);
+                for(var report:com.huntersandgates.society.commerce.NpcArtifactScout.publicReports(viewer.server)){
+                    long age=viewer.server.overworld().getGameTime()-report.observedAt();
+                    result.add(row("gate-survey-"+report.gate(),"Public Gate survey · "+report.rank(),
+                        List.of("Overworld X "+report.x()+" · Y "+report.y()+" · Z "+report.z(),
+                            "Native binding: "+report.dungeon(),"Observed "+age+" ticks ago · revalidated at refresh.",
+                            "Information only. Recheck the Gate and normal entry requirements."),List.of()));
+                }
                 var civic = CivicService.snapshot(viewer, state.civic());
                 var regions = CountryServer.data(viewer.server);
                 if (regions.healthy()) {

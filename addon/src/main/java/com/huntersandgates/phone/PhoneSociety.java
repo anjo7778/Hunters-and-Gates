@@ -22,6 +22,25 @@ public final class PhoneSociety {
         var feed = PhoneFeed.project(snapshot.news().stream().map(n -> new PhoneFeed.Source(
                 n.id(), n.topic().name().replace('_', ' '), n.name(), n.detail(),
                 n.country(), n.cycle(), n.anonymous(), n.verified())).toList());
+        // Recent live surveys are an ephemeral projection, not invented civic news
+        // or a persisted discovery/entry right. Only a known jurisdiction can
+        // enter the existing bounded country-indexed phone report format.
+        var countries=com.huntersandgates.country.CountryServer.data(viewer.server);
+        if(countries.healthy()){
+            var reports=new ArrayList<PhoneFeed.Report>();
+            long day=Math.max(0,SocietyServices.nativeData(viewer.server).getSimulationCycle());
+            for(var survey:com.huntersandgates.society.commerce.NpcArtifactScout.publicReports(viewer.server)){
+                int country=countries.state().countryAt(survey.x(),survey.z());
+                if(country<0||country>31)continue;
+                reports.add(new PhoneFeed.Report("Public Gate survey · "+survey.rank(),
+                    "Overworld X "+survey.x()+" Y "+survey.y()+" Z "+survey.z()
+                        +" · revalidated at refresh. Reopen to update; no entry permission.",country,day,true));
+            }
+            if(!reports.isEmpty()){
+                reports.addAll(feed.reports());
+                feed=new PhoneFeed.Snapshot(true,reports.stream().limit(PhoneFeed.MAX_REPORTS).toList());
+            }
+        }
         var publicView = PhonePublicService.snapshot(viewer, services);
         var bank = PhoneBankService.open(viewer, services);
         var market = PhoneMarketService.open(viewer, services);

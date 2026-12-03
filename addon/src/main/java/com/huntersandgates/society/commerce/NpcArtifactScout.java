@@ -96,5 +96,29 @@ public final class NpcArtifactScout {
         return entity instanceof DatapackGateEntity gate&&publicGate(server,gate)
             &&report.equals(observation(gate,report.observedAt()))?Optional.of(report):Optional.empty();
     }
+    /** Latest currently public paid observations, not a gate discovery scan.
+     * No reporter identity, chunk loading, grant, claim or mutation. */
+    public static java.util.List<ScoutReport> publicReports(MinecraftServer server){
+        if(server==null||!server.isSameThread())return java.util.List.of();
+        var services=SocietyServices.state(server);if(services==null)return java.util.List.of();
+        long now=server.overworld().getGameTime();
+        var candidates=services.commerce().scoutReports.values().stream()
+            .filter(report->fresh(report,now))
+            .sorted(Comparator.comparingLong(ScoutReport::observedAt).reversed().thenComparing(ScoutReport::gate)
+                .thenComparing(ScoutReport::dungeon).thenComparingInt(ScoutReport::x)
+                .thenComparingInt(ScoutReport::y).thenComparingInt(ScoutReport::z))
+            .limit(128).toList();
+        var result=new java.util.ArrayList<ScoutReport>(12);
+        var seen=new java.util.HashSet<UUID>();
+        for(var report:candidates){
+            if(seen.contains(report.gate()))continue;
+            var entity=server.overworld().getEntity(report.gate());
+            if(!(entity instanceof DatapackGateEntity gate)||!publicGate(server,gate)
+                    ||!report.equals(observation(gate,report.observedAt())))continue;
+            seen.add(report.gate());result.add(report);
+            if(result.size()>=12)break;
+        }
+        return java.util.List.copyOf(result);
+    }
     private NpcArtifactScout(){}
 }

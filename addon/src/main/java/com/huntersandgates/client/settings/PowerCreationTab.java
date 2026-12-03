@@ -18,5 +18,6 @@ public final class PowerCreationTab extends GridLayoutTab {
                 button -> PowerSettingsClient.openCreation(parent)).width(210).build());
         rows.addChild(new StringWidget(Component.literal("Availability, awakening odds and NPC mastery"), font));
         rows.addChild(new StringWidget(Component.literal("Applied before the first hunters are enrolled."), font));
+        com.huntersandgates.food.client.FoodCreationClient.controls(parent, rows);
     }
 }

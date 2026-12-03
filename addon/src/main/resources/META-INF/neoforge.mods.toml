@@ -19,6 +19,9 @@ requiredMods=["hunter_society"]
 [[mixins]]
 config="huntersgates.client.mixins.json"
 
+[[mixins]]
+config="huntersgates.food.mixins.json"
+
 [[dependencies.huntersgates]]
 modId="hunter_society"
 type="optional"

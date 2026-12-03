@@ -643,17 +643,18 @@
     {
       "id": "huntersgates/lang/en_us.json",
       "source": "Hunters & Gates original appearance localization",
-      "source_path": "Original English key and category labels authored for the Phase 2 native appearance control, plus first-party smartphone item name from PR #56.",
+      "source_path": "Original English appearance, smartphone and Phase 4.19 food labels and benefit tooltips authored for Hunters & Gates.",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "Project-original localization text; no donor assets.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "33f4256fa0eef002a42a5e0e3582670b75fa043f755570b1f401b47e59eb569b",
+      "sha256": "fbf429068351a651d6e2a741737004758231787f28080a278c7cfa46914f5657",
       "modifications": [
-        "Combined project-original appearance and smartphone localization keys; both original notices retained."
+        "Combined project-original appearance and smartphone localization keys; both original notices retained.",
+        "Add original food names and timed meal benefit descriptions; original food notice retained."
       ],
-      "purpose": "Configurable native appearance key label and category, and the original smartphone item name."
+      "purpose": "Native appearance control, smartphone name, and original food item names and benefit tooltips."
     },
     {
       "id": "typography/inter/font",
@@ -754,6 +755,97 @@
       "sha256": "e53f844abbe186683395a77923673ee33b119b292adcb9fafe7cc25158e9fb74",
       "modifications": [],
       "purpose": "Original cuboid item geometry referencing only vanilla Minecraft block textures by resource ID."
+    },
+    {
+      "id": "food/items/edible_monster_cut",
+      "source": "Hunters & Gates original food resources",
+      "source_path": "Original Phase 4.19 JSON item definition referencing existing Minecraft textures at runtime.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original model definition; no donor or Minecraft texture files redistributed.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/edible_monster_cut.json",
+      "sha256": "e8aa1da78249e4fd737b864bc25f1fc8971609fd493bfd713927a371d99b73c5",
+      "modifications": [],
+      "purpose": "Native inventory icon for the original edible monster cut."
+    },
+    {
+      "id": "food/items/hunter_breakfast",
+      "source": "Hunters & Gates original food resources",
+      "source_path": "Original Phase 4.19 JSON item definition referencing existing Minecraft textures at runtime.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original model definition; no donor or Minecraft texture files redistributed.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/hunter_breakfast.json",
+      "sha256": "de332d940d4c74471c967d8dd33b899db7df8809fb6d87c81495dc68c4004e34",
+      "modifications": [],
+      "purpose": "Native inventory icon for the original hunter breakfast."
+    },
+    {
+      "id": "food/items/high_protein_meal",
+      "source": "Hunters & Gates original food resources",
+      "source_path": "Original Phase 4.19 JSON item definition referencing existing Minecraft textures at runtime.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original model definition; no donor or Minecraft texture files redistributed.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/high_protein_meal.json",
+      "sha256": "9b73db3f82724eb665101b152adb6d39857bfec143215f8b72fd8f6ffef2bbf6",
+      "modifications": [],
+      "purpose": "Native inventory icon for the original high protein meal."
+    },
+    {
+      "id": "food/items/mana_infused_meal",
+      "source": "Hunters & Gates original food resources",
+      "source_path": "Original Phase 4.19 JSON item definition referencing existing Minecraft textures at runtime.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original model definition; no donor or Minecraft texture files redistributed.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_infused_meal.json",
+      "sha256": "264ab5290932f3f4a81f4e4ce637bc34dfb905c213065c5bc6d2d20bef82f00a",
+      "modifications": [],
+      "purpose": "Native inventory icon for the original mana infused meal."
+    },
+    {
+      "id": "food/items/dungeon_ration",
+      "source": "Hunters & Gates original food resources",
+      "source_path": "Original Phase 4.19 JSON item definition referencing existing Minecraft textures at runtime.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original model definition; no donor or Minecraft texture files redistributed.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/dungeon_ration.json",
+      "sha256": "784484df4c2b237850fdb9ee0d0411e20212e41f6db0b62bb70c883ecf31c2be",
+      "modifications": [],
+      "purpose": "Native inventory icon for the original dungeon ration."
+    },
+    {
+      "id": "food/items/monster_steak",
+      "source": "Hunters & Gates original food resources",
+      "source_path": "Original Phase 4.19 JSON item definition referencing existing Minecraft textures at runtime.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original model definition; no donor or Minecraft texture files redistributed.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/monster_steak.json",
+      "sha256": "4965b1bf2b2214a96862161c0d7b38da654c719dc3fa0251963f0fe9ecc90fd6",
+      "modifications": [],
+      "purpose": "Native inventory icon for the original monster steak."
+    },
+    {
+      "id": "food/items/pre_raid_feast",
+      "source": "Hunters & Gates original food resources",
+      "source_path": "Original Phase 4.19 JSON item definition referencing existing Minecraft textures at runtime.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original model definition; no donor or Minecraft texture files redistributed.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/pre_raid_feast.json",
+      "sha256": "f6d45bfa4867dad5e86e40bf57650df3db1f2483b48633357c8cb77739a4194f",
+      "modifications": [],
+      "purpose": "Native inventory icon for the original pre raid feast."
     }
   ]
 }

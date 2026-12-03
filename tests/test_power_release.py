@@ -188,6 +188,19 @@ class ReleaseTests(unittest.TestCase):
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
         release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
+    def test_food_mixin_requires_exact_owned_class_and_metadata(self):
+        name = "huntersgates.food.mixins.json"
+        config = json.loads((Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name).read_text())
+        metadata = METADATA + '\n[[mixins]]\nconfig="huntersgates.food.mixins.json"\n'
+        contents = {name: json.dumps(config), "com/huntersandgates/food/mixin/FoodExhaustionMixin.class": CLASS}
+        release.inspect_jar(make_jar(contents, metadata=metadata), VERSION)
+        for invalid in (dict(contents, **{name: json.dumps(dict(config, package="foreign.mixins"))}),
+                        {name: json.dumps(config)}):
+            with self.assertRaisesRegex(release.ReleaseError, "Food mixin"):
+                release.inspect_jar(make_jar(invalid, metadata=metadata), VERSION)
+        with self.assertRaisesRegex(release.ReleaseError, "sole metadata"):
+            release.inspect_jar(make_jar(contents), VERSION)
+
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)
         with self.assertRaises(release.ReleaseError):

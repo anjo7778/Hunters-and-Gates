@@ -1,0 +1,143 @@
+package com.huntersandgates.food;
+
+import com.google.gson.JsonParser;
+import com.huntersandgates.food.economy.FoodEconomy;
+import com.huntersandgates.food.world.FoodDistrictPlan;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/** One authoritative world ledger. Malformed/future data is preserved and quarantined, never reseeded. */
+public final class FoodSavedData extends SavedData {
+    public static final String NAME="huntersgates_food_economy";
+    public static final int SCHEMA=1;
+    public static final class District {
+        public final String id,dimension,fingerprint;
+        public final BlockPos origin;
+        public int nextBlock;
+        public boolean commissioned;
+        private FoodDistrictPlan plan;
+        public District(String id,String dimension,BlockPos origin) {
+            this.id=id;this.dimension=dimension;this.origin=origin.immutable();
+            this.plan=createPlan(id,origin);this.fingerprint=plan.fingerprint();
+        }
+        public FoodDistrictPlan plan(){if(plan==null)plan=createPlan(id,origin);return plan;}
+    }
+    FoodSettings settings=FoodSettings.defaults();
+    FoodEconomy economy=new FoodEconomy();
+    final List<District> districts=new ArrayList<>();
+    final Set<UUID> materialized=new HashSet<>();
+    final Set<String> livestockFounded=new HashSet<>();
+    final Set<UUID> nativeHunters=new HashSet<>();
+    final Map<String,Map<Long,String>> cropAssignments=new HashMap<>();
+    private final Set<String> suspendedSites=new HashSet<>();
+    private CompoundTag quarantine;
+    String notice="";
+    public FoodSavedData(){}
+    public FoodSettings settings(){return settings;}
+    public FoodEconomy economy(){return economy;}
+    public List<District> districts(){return List.copyOf(districts);}
+    public boolean healthy(){return quarantine==null;}
+    /** Native damage observations survive unloading and restart until an actual loaded repair is observed. */
+    public void observeSiteReadiness(String businessId,boolean ready){
+        if(!healthy()||economy.business(businessId)==null)throw new IllegalStateException("Cannot observe an unknown or quarantined food site");
+        boolean changed=ready?suspendedSites.remove(businessId):suspendedSites.add(businessId);
+        if(changed)setDirty();
+    }
+    public boolean offscreenWorkAllowed(String businessId){return healthy()&&economy.business(businessId)!=null&&!suspendedSites.contains(businessId);}
+    public Set<String> suspendedSites(){return Set.copyOf(suspendedSites);}
+    public void settings(FoodSettings value){if(!healthy())throw new IllegalStateException("Food data quarantined");settings=value;setDirty();}
+    public static FoodDistrictPlan createPlan(String id,BlockPos origin){
+        var specs=new ArrayList<FoodDistrictPlan.BusinessSpec>();
+        for(var kind:FoodEconomy.BusinessKind.values())
+            specs.add(new FoodDistrictPlan.BusinessSpec(FoodEconomy.businessId(id,kind),kind.name(),label(kind.name())));
+        return FoodDistrictPlan.plan(origin,specs);
+    }
+    static String label(String id){String text=id.toLowerCase(java.util.Locale.ROOT).replace('_',' ');return Character.toUpperCase(text.charAt(0))+text.substring(1);}
+    public static FoodSavedData load(CompoundTag tag,HolderLookup.Provider registries){
+        var data=new FoodSavedData();
+        try{
+            if(!tag.contains("schema",Tag.TAG_INT)||tag.getInt("schema")!=SCHEMA
+                    ||!tag.contains("enabled",Tag.TAG_BYTE)||!tag.contains("hunger",Tag.TAG_STRING)
+                    ||!tag.contains("economy",Tag.TAG_STRING)||tag.getString("economy").length()>4_000_000)
+                throw new IllegalArgumentException("Unknown or invalid food save schema");
+            data.settings=new FoodSettings(tag.getBoolean("enabled"),FoodSettings.Hunger.parse(tag.getString("hunger")));
+            data.economy=FoodEconomy.fromJson(JsonParser.parseString(tag.getString("economy")).getAsJsonObject());
+            requireList(tag,"districts",Tag.TAG_COMPOUND);
+            ListTag districts=tag.getList("districts",Tag.TAG_COMPOUND);
+            if(districts.size()>6)throw new IllegalArgumentException("Too many food districts");
+            Set<String> identities=new HashSet<>();
+            for(Tag raw:districts){
+                CompoundTag row=(CompoundTag)raw;
+                if(!row.getString("id").matches("[a-z0-9_]{1,32}")||!identities.add(row.getString("id")))throw new IllegalArgumentException("Invalid district id");
+                var d=new District(row.getString("id"),row.getString("dimension"),BlockPos.of(row.getLong("origin")));
+                if(!d.fingerprint.equals(row.getString("fingerprint")))throw new IllegalArgumentException("Food structure definition changed");
+                d.nextBlock=row.getInt("cursor");d.commissioned=row.getBoolean("commissioned");
+                if(d.nextBlock<0||d.nextBlock>d.plan().placements().size()||d.commissioned&&d.nextBlock!=d.plan().placements().size())
+                    throw new IllegalArgumentException("Invalid construction progress");
+                data.districts.add(d);
+            }
+            readIds(tag,"materialized",data.materialized);readIds(tag,"native_hunters",data.nativeHunters);
+            requireList(tag,"livestock_founded",Tag.TAG_STRING);
+            var founded=tag.getList("livestock_founded",Tag.TAG_STRING);
+            if(founded.size()>128)throw new IllegalArgumentException("Invalid animal holdings");
+            for(Tag value:founded)data.livestockFounded.add(value.getAsString());
+            requireList(tag,"suspended_sites",Tag.TAG_STRING);
+            var suspended=tag.getList("suspended_sites",Tag.TAG_STRING);
+            if(suspended.size()>FoodEconomy.MAX_BUSINESSES)throw new IllegalArgumentException("Too many suspended food sites");
+            for(Tag value:suspended){String business=value.getAsString();
+                if(data.economy.business(business)==null||!data.suspendedSites.add(business))
+                    throw new IllegalArgumentException("Invalid suspended food site owner");}
+            requireList(tag,"crop_assignments",Tag.TAG_COMPOUND);
+            var crops=tag.getList("crop_assignments",Tag.TAG_COMPOUND);
+            if(crops.size()>192)throw new IllegalArgumentException("Too many assigned crop plots");
+            for(Tag raw:crops){var row=(CompoundTag)raw;String business=row.getString("business"),recipe=row.getString("recipe");
+                if(data.economy.business(business)==null||!recipe.startsWith("huntersgates:native_crop/"))throw new IllegalArgumentException("Unknown crop owner");
+                if(data.cropAssignments.computeIfAbsent(business,ignored->new HashMap<>()).put(row.getLong("plot"),recipe)!=null)
+                    throw new IllegalArgumentException("Duplicate assigned crop plot");}
+            data.setDirty(false);
+        }catch(RuntimeException invalid){
+            data.quarantine=tag.copy();data.notice="Food economy paused: saved data could not be read; original records preserved.";
+            data.setDirty(false);
+            com.mojang.logging.LogUtils.getLogger().error("Hunters & Gates food data quarantined: {}",invalid.getMessage());
+        }
+        return data;
+    }
+    private static void readIds(CompoundTag tag,String key,Set<UUID> result){
+        requireList(tag,key,Tag.TAG_STRING);
+        var rows=tag.getList(key,Tag.TAG_STRING);if(rows.size()>FoodEconomy.MAX_CITIZENS)throw new IllegalArgumentException("Too many food actors");
+        for(Tag row:rows)if(!result.add(UUID.fromString(row.getAsString())))throw new IllegalArgumentException("Duplicate food actor");
+    }
+    private static void requireList(CompoundTag tag,String key,int element){
+        if(!(tag.get(key) instanceof ListTag list)||!list.isEmpty()&&list.getElementType()!=element)
+            throw new IllegalArgumentException("Invalid food list: "+key);
+    }
+    @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries){
+        if(quarantine!=null)return quarantine.copy();
+        tag.putInt("schema",SCHEMA);tag.putBoolean("enabled",settings.enabled());tag.putString("hunger",settings.hunger().name());
+        tag.putString("economy",economy.toJson().toString());
+        var ds=new ListTag();
+        for(var d:districts){var row=new CompoundTag();row.putString("id",d.id);row.putString("dimension",d.dimension);
+            row.putLong("origin",d.origin.asLong());row.putString("fingerprint",d.fingerprint);row.putInt("cursor",d.nextBlock);row.putBoolean("commissioned",d.commissioned);ds.add(row);}
+        tag.put("districts",ds);writeIds(tag,"materialized",materialized);writeIds(tag,"native_hunters",nativeHunters);
+        var founded=new ListTag();livestockFounded.stream().sorted().forEach(id->founded.add(StringTag.valueOf(id)));tag.put("livestock_founded",founded);
+        var suspended=new ListTag();suspendedSites.stream().sorted().forEach(id->suspended.add(StringTag.valueOf(id)));tag.put("suspended_sites",suspended);
+        var crops=new ListTag();cropAssignments.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(owner->
+            owner.getValue().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry->{var row=new CompoundTag();
+                row.putString("business",owner.getKey());row.putLong("plot",entry.getKey());row.putString("recipe",entry.getValue());crops.add(row);}));
+        tag.put("crop_assignments",crops);
+        return tag;
+    }
+    private static void writeIds(CompoundTag tag,String key,Set<UUID> ids){var rows=new ListTag();ids.stream().sorted().forEach(id->rows.add(StringTag.valueOf(id.toString())));tag.put(key,rows);}
+}

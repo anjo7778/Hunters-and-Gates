@@ -1,0 +1,9 @@
+Hunters & Gates original food resources
+
+The first-party food item model definitions and English food names/tooltips were
+authored for Hunters & Gates Phase 4.19. The item models reference textures already
+provided by Minecraft at runtime; no Minecraft texture files are redistributed.
+Optional food mods supply their own registered models and cooking equipment.
+No reference-map builds, donor artwork, third-party JARs or mod textures are bundled.
+
+These original definitions may be distributed with the Hunters & Gates project.

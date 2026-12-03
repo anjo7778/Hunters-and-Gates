@@ -1,0 +1,315 @@
+"""Negative evidence cases: stale coverage, wrong fixtures, forged receipts and PNGs."""
+import contextlib
+import copy
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
+import zlib
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import verify_food_results as food
+
+SOURCE = "a" * 40
+
+
+def png(seed=0, blank=False):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    row = bytes(640 * 3) if blank else bytes((x + seed) % 256 for x in range(640 * 3))
+    pixels = (b"\0" + row) * 360
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 640, 360, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
+
+
+class FoodEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.ci = patch.dict(os.environ, {"GITHUB_SHA": SOURCE})
+        self.ci.start()
+        self.addCleanup(self.ci.stop)
+        target = self.root / food.TEST_DIR
+        target.mkdir(parents=True)
+        for source in (ROOT / food.TEST_DIR).glob("Food*GameTests.java"):
+            shutil.copyfile(source, target / source.name)
+        shutil.copyfile(ROOT / food.LOCK, self.root / food.LOCK)
+        self.methods = food.food_methods(self.root)
+        self.names = [name for names in self.methods.values() for name in names]
+        self.xml = self.root / "native/gametest-results.xml"
+        self.xml.parent.mkdir()
+        self.witness = self.xml.parent / "food-runtime.json"
+        self.evidence = self.root / "client/food-evidence"
+        self.evidence.mkdir(parents=True)
+        self.mods = self.loaded_mods()
+        self.runtime = {"schema": 1, "food_runtime": True, "source_commit": SOURCE, "mods": self.mods}
+        self.write_native()
+        self.write_json(self.witness, self.runtime)
+        captures = {}
+        for index, name in enumerate(food.CAPTURES):
+            data = png(index)
+            (self.evidence / (name + ".png")).write_bytes(data)
+            captures[name] = {"file": name + ".png", "width": 640, "height": 360, "sha256": food.digest(data)}
+        self.client = {
+            "schema": 1, "status": "passed", "recorded_at": "2026-12-03T16:00:00Z", "source_commit": SOURCE,
+            "frame_count": 200, "checks": list(food.CLIENT_CHECKS), "captures": captures,
+            "scope": "Disposable native client; explicit test fixtures", "fixture_grants": "Test-only founding stock and native gold",
+            "human_visual_acceptance": "not claimed", "physical_keyboard_input": "not claimed",
+            "observations": {
+                "creation_settings": {"enabled": True, "hunger": "RELAXED"},
+                "food_runtime": True, "food_mods": self.mods,
+                "physical_sites": sorted(food.BUSINESSES), "placed_blocks": 50000,
+                "meal_items": sorted(food.MEALS), "actual_save_rejoin": True,
+                "food_money_at_save": 10000, "food_money_after_rejoin": 10000,
+                "purchase": {"item": "minecraft:bread", "price": 6, "wallet_before": 1000,
+                             "wallet_after": 994, "native_item_count": 1},
+            },
+        }
+        self.write_client()
+
+    @staticmethod
+    def write_json(path, value):
+        path.write_text(json.dumps(value), encoding="utf-8")
+
+    def loaded_mods(self, absent=False):
+        lock = json.loads((self.root / food.LOCK).read_text())
+        result = {}
+        for mod in lock["mods"]:
+            row = {"expected_version": mod["modVersion"], "version": None if absent else mod["modVersion"],
+                   "status": "ABSENT" if absent else "READY"}
+            if not absent:
+                row.update(filename=mod["filename"], sha256=mod["sha256"])
+            result[mod["modId"]] = row
+        return result
+
+    def write_native(self, cases=None):
+        suite = ET.Element("testsuite", failures="0", skipped="0", errors="0")
+        for name in self.names if cases is None else cases:
+            ET.SubElement(suite, "testcase", name=name, classname="huntersgates:empty", status="run")
+        ET.ElementTree(suite).write(self.xml)
+
+    def write_client(self):
+        self.write_json(self.evidence / "result.json", self.client)
+
+    def native(self, absent=False):
+        return food.verify_native(self.root, self.xml, SOURCE, absent)
+
+    def rendered(self):
+        self.write_client()
+        return food.verify_client(self.root, self.evidence, SOURCE)
+
+    def test_current_native_methods_pass_exactly_once_with_actual_artifact_hashes(self):
+        result = self.native()
+        self.assertEqual("passed", result["status"])
+        self.assertEqual(len(self.names), result["expected"])
+        self.assertEqual(result["expected"], result["passed"])
+        self.assertEqual(9, len(result["fixture"]["loaded_mods"]))
+        self.assertEqual(food.digest((self.root / food.LOCK).read_bytes()), result["fixture"]["lock_sha256"])
+        self.assertEqual(SOURCE, result["source"]["source_commit"])
+        self.assertEqual(set(self.methods), set(result["coverage"]))
+        self.assertEqual(food.digest(self.xml.read_bytes()), result["reports"]["xml"]["sha256"])
+
+    def test_new_annotated_regression_strengthens_gate_without_changing_verifier(self):
+        path = self.root / food.TEST_DIR / "FoodNewGameTests.java"
+        path.write_text('class FoodNewGameTests { @GameTest(template="empty") public static void newRegression(GameTestHelper h) {} }')
+        with self.assertRaisesRegex(food.FoodEvidenceError, "newregression"):
+            self.native()
+        self.write_native(self.names + ["newregression"])
+        self.assertEqual(len(self.names) + 1, self.native()["expected"])
+
+    def test_comments_and_string_literals_cannot_invent_source_coverage(self):
+        path = self.root / next(iter(self.methods))
+        path.write_text(path.read_text() + '\n// @GameTest() public static void fake() {}\n'
+                        + '/* @GameTest() public static void fake2() {} */\n'
+                        + 'class Text { String s = "@GameTest() public static void fake3() {}"; }\n')
+        self.assertEqual(self.methods, food.food_methods(self.root))
+
+    def test_unsupported_or_duplicate_annotations_fail_closed(self):
+        path = self.root / food.TEST_DIR / "FoodNewGameTests.java"
+        for text in ('@GameTest() private static void hidden() {}',
+                     '@GameTest() public static void ' + self.names[0] + '() {}'):
+            path.write_text("class New {" + text + "}")
+            with self.subTest(text=text), self.assertRaises(food.FoodEvidenceError):
+                self.native()
+
+    def test_missing_and_duplicate_native_results_cannot_be_replaced_by_aggregate_counts(self):
+        for names in (self.names[1:], self.names + [self.names[0]]):
+            self.write_native(names)
+            with self.subTest(count=len(names)), self.assertRaisesRegex(food.FoodEvidenceError, "exactly once"):
+                self.native()
+
+    def test_focused_food_profile_cannot_load_stale_non_food_classes(self):
+        self.runtime["food_tests_only"] = True
+        self.write_json(self.witness, self.runtime)
+        self.assertTrue(self.native()["food_tests_only"])
+        self.write_native(self.names + ["unrelatedstalesuite"])
+        with self.assertRaisesRegex(food.FoodEvidenceError, "stale"):
+            self.native()
+
+    def test_failed_skipped_disabled_wrong_namespace_and_notrun_cases_fail(self):
+        for invalid in ("failure", "error", "skipped", "disabled", "namespace", "notrun"):
+            self.write_native()
+            tree = ET.parse(self.xml)
+            case = tree.getroot().find("testcase")
+            if invalid == "namespace":
+                case.set("classname", "forged:empty")
+            elif invalid == "notrun":
+                case.set("status", "notrun")
+            else:
+                ET.SubElement(case, invalid)
+            tree.write(self.xml)
+            with self.subTest(invalid=invalid), self.assertRaises(food.FoodEvidenceError):
+                self.native()
+
+    def test_bad_xml_and_reported_aggregate_failure_are_rejected(self):
+        for value in (b"not xml", b'<!DOCTYPE testsuite [<!ENTITY a "boom">]><testsuite/>' ,
+                      self.xml.read_bytes().replace(b'failures="0"', b'failures="1"')):
+            self.xml.write_bytes(value)
+            with self.subTest(value=value[:30]), self.assertRaises(food.FoodEvidenceError):
+                self.native()
+
+    def test_absence_mode_still_requires_every_current_food_test_and_no_loaded_mods(self):
+        self.runtime.update(food_runtime=False, mods=self.loaded_mods(absent=True))
+        self.write_json(self.witness, self.runtime)
+        result = self.native(absent=True)
+        self.assertEqual(len(self.names), result["expected"])
+        self.assertEqual([], result["fixture"]["loaded_mods"])
+        self.assertEqual("without-food", result["fixture"]["mode"])
+        with self.assertRaisesRegex(food.FoodEvidenceError, "verification mode"):
+            self.native()
+        self.write_native(self.names[:-1])
+        with self.assertRaises(food.FoodEvidenceError):
+            self.native(absent=True)
+
+    def test_incomplete_wrong_version_and_wrong_loaded_bytes_cannot_claim_fixture_pass(self):
+        original = copy.deepcopy(self.runtime)
+        for mode in ("missing", "version", "expected_version", "filename", "sha256", "status"):
+            self.runtime = copy.deepcopy(original)
+            if mode == "missing":
+                self.runtime["mods"].pop("farmersdelight")
+            else:
+                self.runtime["mods"]["farmersdelight"][mode] = "wrong"
+            self.write_json(self.witness, self.runtime)
+            with self.subTest(mode=mode), self.assertRaises(food.FoodEvidenceError):
+                self.native()
+
+    def test_stale_or_missing_runtime_witness_cannot_be_attributed_to_current_ci(self):
+        for commit in ("local", "b" * 40, None):
+            self.runtime["source_commit"] = commit
+            self.write_json(self.witness, self.runtime)
+            with self.subTest(commit=commit), self.assertRaisesRegex(food.FoodEvidenceError, "attributed"):
+                self.native()
+        self.witness.unlink()
+        with self.assertRaisesRegex(food.FoodEvidenceError, "Missing"):
+            self.native()
+
+    def test_source_sha_cannot_override_ci_identity(self):
+        with self.assertRaisesRegex(food.FoodEvidenceError, "contradicts"):
+            food.verify_native(self.root, self.xml, "b" * 40)
+
+    def test_client_requires_seven_actual_pngs_native_purchase_and_real_rejoin(self):
+        result = self.rendered()
+        self.assertEqual(7, result["captures_passed"])
+        self.assertEqual(len(food.CLIENT_CHECKS), result["checks_passed"])
+        self.assertEqual(9, len(result["fixture"]["loaded_mods"]))
+        self.assertEqual("not claimed", result["human_visual_acceptance"])
+        for name, capture in result["captures"].items():
+            self.assertEqual(food.digest((self.evidence / (name + ".png")).read_bytes()), capture["sha256"])
+
+    def test_purchase_and_save_checks_cannot_be_missing_duplicated_or_reordered(self):
+        original = list(self.client["checks"])
+        purchase = "paid menu purchase settles against native wallet and returns one real stack"
+        for mode in ("missing", "duplicate", "reorder"):
+            checks = list(original)
+            if mode == "missing":
+                checks.remove(purchase)
+            elif mode == "duplicate":
+                checks.append(purchase)
+            else:
+                checks.remove(purchase)
+                checks.append(purchase)
+            self.client["checks"] = checks
+            with self.subTest(mode=mode), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+
+    def test_incomplete_failed_and_wrong_source_client_runs_fail(self):
+        original = copy.deepcopy(self.client)
+        for field, value in (("status", "running"), ("status", "failed"), ("error", "failure"),
+                             ("current_step", "still saving"), ("source_commit", "b" * 40), ("frame_count", 0)):
+            self.client = copy.deepcopy(original)
+            self.client[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+
+    def test_missing_capture_mismatched_hash_dimensions_and_traversal_fail(self):
+        original = copy.deepcopy(self.client["captures"])
+        name = food.CAPTURES[0]
+        for mode in ("missing", "hash", "width", "traversal"):
+            self.client["captures"] = copy.deepcopy(original)
+            row = self.client["captures"][name]
+            if mode == "missing":
+                self.client["captures"].pop(name)
+            elif mode == "hash":
+                row["sha256"] = "0" * 64
+            elif mode == "width":
+                row["width"] = 641
+            else:
+                row["file"] = "../outside.png"
+            with self.subTest(mode=mode), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+
+    def test_corrupt_truncated_and_blank_capture_rejected_even_with_matching_recorded_hash(self):
+        name = food.CAPTURES[0]
+        original = png()
+        for data in (original[:-8], original[:33] + b"broken" + original[39:], png(blank=True), b""):
+            (self.evidence / (name + ".png")).write_bytes(data)
+            self.client["captures"][name]["sha256"] = food.digest(data)
+            with self.subTest(bytes=len(data)), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+
+    def test_native_receipt_must_charge_exact_price_once_and_deliver_item(self):
+        original = copy.deepcopy(self.client["observations"]["purchase"])
+        for key, value in (("wallet_after", 1000), ("wallet_after", -1), ("price", 0),
+                           ("price", True), ("native_item_count", 0), ("item", "not-an-id")):
+            self.client["observations"]["purchase"] = {**original, key: value}
+            with self.subTest(key=key, value=value), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+
+    def test_client_cannot_skip_saved_world_physical_sites_meals_or_fixture(self):
+        original = copy.deepcopy(self.client["observations"])
+        for key, value in (("actual_save_rejoin", False), ("physical_sites", []), ("meal_items", []),
+                           ("food_runtime", False), ("food_mods", {}), ("placed_blocks", 0)):
+            self.client["observations"] = {**original, key: value}
+            with self.subTest(key=key), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+
+    def test_duplicate_json_members_are_not_silently_overwritten(self):
+        self.witness.write_text('{"schema":1,"schema":1}')
+        with self.assertRaisesRegex(food.FoodEvidenceError, "Duplicate JSON"):
+            self.native()
+
+    def test_cli_writes_machine_readable_success_and_failure_with_nonzero_exit(self):
+        output = self.root / "summary/native.json"
+        args = ["native", "--root", str(self.root), "--xml", str(self.xml), "--source-sha", SOURCE,
+                "--output", str(output)]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(0, food.main(args))
+            self.assertEqual("passed", json.loads(output.read_text())["status"])
+            self.write_native(self.names[1:])
+            self.assertEqual(1, food.main(args))
+        failure = json.loads(output.read_text())
+        self.assertEqual("failed", failure["status"])
+        self.assertIn("exactly once", failure["error"])
+
+
+if __name__ == "__main__":
+    unittest.main()

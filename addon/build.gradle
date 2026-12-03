@@ -34,6 +34,19 @@ addonDependencies.mods.each { mod ->
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// Separate opt-in fixture. Never modifies the managed pack or its delivery pins.
+def foodRuntime = providers.gradleProperty('foodRuntime').map { it.toBoolean() }.getOrElse(false)
+// Dedicated food CI can exercise every food regression without loading the
+// unrelated native suites. This is independent of optional food-mod presence.
+def foodTestsOnly = providers.gradleProperty('foodTestsOnly').map { it.toBoolean() }.getOrElse(false)
+def gameTestDirectory = foodRuntime || foodTestsOnly ? 'gametest-food-world' : withoutSociety ? 'gametest-without-society' : 'gametest-world'
+def foodHeap = providers.gradleProperty('foodHeap').getOrElse('2G')
+if (!(foodHeap ==~ /[1-9][0-9]*[mMgG]/)) throw new GradleException('Invalid food fixture heap size.')
+def foodLock = new JsonSlurper().parse(file('food-test.lock.json'))
+if (foodLock.schema != 1 || foodLock.integrationAllowed != false ||
+        foodLock.purpose != 'isolated-food-development-only' || foodLock.minecraft != minecraft_version ||
+        foodLock.neoforge != neo_version) throw new GradleException('Invalid isolated food fixture lock.')
+def foodMods = foodRuntime ? foodLock.mods : []
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
     (fullPackRuntime || requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities') &&
@@ -51,6 +64,13 @@ if (slr == null || epicFight == null || hunterSociety == null || lostCities == n
 
 sourceSets {
     gameTest {
+        if (foodTestsOnly) {
+            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java'
+            // A separate output prevents a prior full-suite compile from
+            // leaving discoverable non-food test classes on this runtime path.
+            java.destinationDirectory.set(layout.buildDirectory.dir('classes/java/foodGameTest'))
+            output.resourcesDir = layout.buildDirectory.dir('resources/foodGameTest').get().asFile
+        }
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) java.exclude '**/NativeSociety*GameTests.java'
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
@@ -61,6 +81,14 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+}
+
+if (foodTestsOnly) {
+    tasks.named('compileGameTestJava', JavaCompile).configure {
+        destinationDirectory.set(layout.buildDirectory.dir('classes/java/foodGameTest'))
+    }
+    sourceSets.gameTest.output.classesDirs.setFrom(layout.buildDirectory.dir('classes/java/foodGameTest'))
+    sourceSets.gameTest.output.classesDirs.builtBy(tasks.named('compileGameTestJava'))
 }
 
 configurations {
@@ -107,7 +135,9 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
-            gameDirectory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+            systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
+            systemProperty 'huntersgates.foodTestsOnly', foodTestsOnly.toString()
+            gameDirectory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
         }
         clientSmoke {
             client()
@@ -116,6 +146,15 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir('client-test-world').get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
+        }
+        foodClientSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('food-client-test-world').get().asFile
+            systemProperty 'huntersgates.foodSmoke', 'true'
+            systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
+            programArguments.addAll('--username', 'HG_Food_Test', '--width', '960', '--height', '540')
         }
         cityClientSmoke {
             client()
@@ -149,6 +188,7 @@ neoForge {
         }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
+            if (foodRuntime) jvmArguments.addAll('-Xmx' + foodHeap, '-XX:ActiveProcessorCount=2')
         }
     }
 }
@@ -161,6 +201,7 @@ dependencies {
     compileOnly files(".runtime-libs/${parCool.filename}")
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    foodMods.each { mod -> localRuntime files(".food-test-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -171,6 +212,12 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
+        foodMods.each { mod ->
+            def artifact = file(".food-test-libs/${mod.filename}")
+            if (!artifact.isFile() || artifact.length() != mod.size ||
+                    MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != mod.sha256)
+                throw new GradleException("Isolated food artifact missing or changed: ${mod.filename}. Run tools/prepare_food_test.py.")
+        }
         (runtimeMods + [hunterSociety, lostCities, parCool]).unique { it.projectID }.each { mod ->
             def artifact = file(".runtime-libs/${mod.filename}")
             if (!artifact.isFile()) {
@@ -194,10 +241,11 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
     doLast {
-        def directory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+        def directory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
+        new File(directory, 'food-runtime.json').delete()
         new File(directory, 'family-evidence.json').delete()
         delete new File(directory, 'terrain-evidence')
         new File(directory, 'server.properties').text =
@@ -248,6 +296,17 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
 tasks.named('runClientSmoke').configure {
     dependsOn prepareClientSmokeEnvironment
 }
+
+def prepareFoodClientEnvironment = tasks.register('prepareFoodClientEnvironment') {
+    doLast {
+        if (!foodRuntime) throw new GradleException('Food client fixture requires -PfoodRuntime=true.')
+        def directory = layout.buildDirectory.dir('food-client-test-world').get().asFile
+        directory.mkdirs()
+        delete new File(directory, 'food-evidence')
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:6\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+    }
+}
+tasks.named('runFoodClientSmoke').configure { dependsOn prepareFoodClientEnvironment }
 
 def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') {
     group = 'verification'

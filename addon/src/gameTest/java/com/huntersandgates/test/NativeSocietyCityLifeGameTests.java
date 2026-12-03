@@ -636,6 +636,11 @@ public final class NativeSocietyCityLifeGameTests {
                 var point=fixture.workshop.entrance().relative(Direction.SOUTH,3);
                 fixture.level.setBlock(point.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
                 fixture.level.setBlock(point,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(point.above(),Blocks.AIR.defaultBlockState(),3);
+                var anvil=point.relative(Direction.EAST,1);var farther=point.relative(Direction.SOUTH,2);
+                fixture.level.setBlock(anvil.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(farther.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(anvil,Blocks.ANVIL.defaultBlockState(),3);
+                fixture.level.setBlock(farther,Blocks.CHIPPED_ANVIL.defaultBlockState(),3);
                 smithBody=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(fixture.level);
                 smithBody.setNoAi(true);smithBody.setNoGravity(true);smithBody.setPos(Vec3.atBottomCenterOf(point));
                 com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(smith,smithBody,fixture.level.getGameTime());
@@ -654,17 +659,177 @@ public final class NativeSocietyCityLifeGameTests {
                 var active=com.huntersandgates.citylife.ForgePresentation.class.getDeclaredField("ACTIVE");active.setAccessible(true);
                 var sequences=(Map<?,?>)active.get(null);
                 helper.assertTrue(sequences.containsKey(smithBody),"Completed production schedules visible work for the original loaded blacksmith");
+                var sequence=sequences.get(smithBody);var anvilField=sequence.getClass().getDeclaredField("anvil");anvilField.setAccessible(true);
+                helper.assertTrue(anvil.equals(anvilField.get(sequence)),"Native production selects the nearest real loaded anvil inside its workshop");
+                var beforeHand=smithBody.getMainHandItem().copy();var beforePosition=smithBody.position();
                 com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
-                helper.assertTrue(sequences.containsKey(smithBody),"A native swing and sound/particle presentation leave a bounded continuation");
+                helper.assertTrue(sequences.containsKey(smithBody)&&ItemStack.matches(beforeHand,smithBody.getMainHandItem())
+                        &&smithBody.position().equals(beforePosition)&&fixture.level.getBlockState(anvil).is(Blocks.ANVIL),
+                        "Native workstation swing preserves original equipment, position and anvil");
+                fixture.level.setBlock(anvil,Blocks.AIR.defaultBlockState(),3);
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(!sequences.containsKey(smithBody),"Removing the selected anvil cancels its remaining presentation");
+                // Re-enter the presentation boundary only, without another
+                // production/payment decision; check fallback station selection.
+                com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);
+                helper.assertTrue(sequences.containsKey(smithBody)&&farther.equals(anvilField.get(sequences.get(smithBody))),
+                        "A fresh presentation uses the remaining reachable real anvil");
                 smithBody.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()));
                 com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
                 helper.assertTrue(!sequences.containsKey(smithBody),"Leaving the actual workshop cancels remaining visual swings");
+                // Native local approach control: a six-block, genuinely supported
+                // corridor and a single distant anvil. No production or wallet mutation.
+                fixture.level.setBlock(farther,Blocks.AIR.defaultBlockState(),3);
+                for(int x=-1;x<=7;x++)for(int z=-1;z<=1;z++){
+                    var stand=point.offset(x,0,z);
+                    fixture.level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    fixture.level.setBlock(stand,Blocks.AIR.defaultBlockState(),3);
+                    fixture.level.setBlock(stand.above(),Blocks.AIR.defaultBlockState(),3);
+                }
+                var distant=point.relative(Direction.EAST,6);
+                fixture.level.setBlock(distant,Blocks.ANVIL.defaultBlockState(),3);
+                smithBody.setPos(Vec3.atBottomCenterOf(point));smithBody.setNoAi(false);
+                smithBody.setOnGround(true);smithBody.getNavigation().stop();
+                var positionBeforeApproach=smithBody.position();
+                var handBeforeApproach=smithBody.getMainHandItem().copy();
+                var ledgerBeforeApproach=ledger.toTag();
+                com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);
+                var approaching=sequences.get(smithBody);
+                helper.assertTrue(approaching!=null&&distant.equals(anvilField.get(approaching))
+                        &&smithBody.getNavigation().getPath()!=null&&smithBody.getNavigation().getPath().canReach()
+                        &&smithBody.position().equals(positionBeforeApproach),
+                        "An idle native blacksmith requests an actual reachable local path rather than teleporting to the distant anvil");
+                var approachField=approaching.getClass().getDeclaredField("approach");approachField.setAccessible(true);
+                helper.assertTrue(approachField.get(approaching)==smithBody.getNavigation().getPath(),
+                        "The workstation approach owns only its exact native navigation path");
+                fixture.level.setBlock(distant,Blocks.AIR.defaultBlockState(),3);
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(!sequences.containsKey(smithBody)&&smithBody.getNavigation().isDone()
+                        &&smithBody.position().equals(positionBeforeApproach)
+                        &&ItemStack.matches(handBeforeApproach,smithBody.getMainHandItem())&&ledger.toTag().equals(ledgerBeforeApproach),
+                        "Removing the distant anvil cancels just its own navigation without moving the actor or replaying production");
+                fixture.level.setBlock(distant,Blocks.ANVIL.defaultBlockState(),3);
+                var navigation=smithBody.getNavigation();
+                var unrelated=navigation.createPath(point.relative(Direction.EAST,3),0);
+                helper.assertTrue(unrelated!=null&&unrelated.canReach()&&navigation.moveTo(unrelated,.8)
+                        &&navigation.getPath()==unrelated&&!navigation.isDone(),
+                        "An independent native goal has its own reachable path");
+                com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);
+                helper.assertTrue(!sequences.containsKey(smithBody)&&navigation.getPath()==unrelated&&!navigation.isDone(),
+                        "Completed crafting presentation yields to a pre-existing unrelated native goal");
+                navigation.stop();
+                com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);
+                var ownedApproach=sequences.get(smithBody);
+                helper.assertTrue(ownedApproach!=null&&approachField.get(ownedApproach)==navigation.getPath(),
+                        "Idle smith can request the local workstation path again");
+                var replacement=navigation.createPath(point.relative(Direction.EAST,3),0);
+                helper.assertTrue(replacement!=null&&replacement.canReach()&&navigation.moveTo(replacement,.8)
+                        &&replacement!=approachField.get(ownedApproach)&&navigation.getPath()==replacement&&!navigation.isDone(),
+                        "An independent goal replaces the exact workstation path");
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(!sequences.containsKey(smithBody)&&navigation.getPath()==replacement&&!navigation.isDone()
+                        &&smithBody.position().equals(positionBeforeApproach)
+                        &&ItemStack.matches(handBeforeApproach,smithBody.getMainHandItem())&&ledger.toTag().equals(ledgerBeforeApproach),
+                        "Forge interruption preserves the replacement route and exact original economic state");
+                navigation.stop();smithBody.setNoAi(true);
                 var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
                 helper.assertTrue(restored.hg$getServices().cityLife().property(workshop).owner().id().equals(worker.id())
                         &&restored.hg$getServices().cityLife().business(workshop).stock().equals(business.stock())
                         &&restored.hg$getServices().commerce().lots().stream().filter(l->l.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.FIXED_PRICE).count()==2,
                         "Private deed, remaining finite supply and original products survive native save/load");
             }finally{if(smithBody!=null)smithBody.discard();fixture.data.allHunterProfiles().remove(smith);}
+        }helper.succeed();
+    }
+
+    /** Test-scoped day checkpoints on the native clock and saved commerce queue.
+     * No direct production-method calls, no global clock changes outside this synchronous fixture,
+     * and no claim that six real elapsed society days or ordinary commuting were rendered. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void fundedWorkshopProductionUsesOneCommittedDecisionPerDayAcrossReload(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var server=fixture.level.getServer();var data=fixture.data;
+            var clock=HunterSocietySavedData.class.getDeclaredField("simulationCycle");clock.setAccessible(true);
+            long originalCycle=clock.getLong(data);
+            var smith=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,"Daily workshop smith","E","Fighter");
+            smith.level=1;smith.potential=50;smith.awakeningPower=100;smith.powerCeiling=500;smith.marketGold=1000;smith.markIndependent();
+            com.nexshey.huntersociety.hunter.HunterProgressionRules.recalculatePower(smith);data.putHunterProfile(smith);
+            var owner=com.huntersandgates.society.commerce.CommerceState.Owner.hunter(smith.hunterId);
+            var ledgerClass=com.huntersandgates.society.commerce.CommerceState.class;
+            var queueField=ledgerClass.getDeclaredField("pendingHunters");queueField.setAccessible(true);
+            var dayField=ledgerClass.getDeclaredField("pendingCycle");dayField.setAccessible(true);
+            var cursorField=ledgerClass.getDeclaredField("hunterCursor");cursorField.setAccessible(true);
+            try{
+                var initial=SocietyServices.state(server);
+                long start=Math.max(1,originalCycle);
+                clock.setLong(data,start);
+                initial.life().enroll(smith.hunterId,com.huntersandgates.society.life.LifeState.Career.BLACKSMITH,
+                        com.huntersandgates.society.life.LifeState.Specialty.FRONTLINE,"Daily native work",false,25,false,start,0,0);
+                initial.life().observe(smith.hunterId,start,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.WORKING);
+                String workshop=fixture.workshop.id();
+                var worker=fixture.state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT
+                        &&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                helper.assertTrue(fixture.state.employ(worker.id(),workshop),"Use an existing eligible workshop employee");
+                var location=CityLifeState.Civilian.class.getDeclaredField("location");location.setAccessible(true);location.set(worker,workshop);
+                var routine=CityLifeState.Civilian.class.getDeclaredField("routine");routine.setAccessible(true);routine.set(worker,CityLifeState.Routine.WORKING);
+                helper.assertTrue(fixture.state.restock(workshop,start),"Initial paid shipment supplies finite workshop stock");
+                long conserved=fixture.state.totalGold()+smith.marketGold;
+                int reputation=smith.professionalReputation;
+                long[] expectedGold={984,982,982,958,954,954};
+                int[] expectedIron={6,6,6,3,3,3},expectedSticks={8,7,7,7,5,5};
+                int[] expectedProducts={0,0,1,1,1,2};
+                for(int day=0;day<6;day++){
+                    long cycle=start+day;clock.setLong(data,cycle);
+                    var services=SocietyServices.state(server);var ledger=services.commerce();
+                    @SuppressWarnings("unchecked") var queue=(List<UUID>)queueField.get(ledger);
+                    // Scope the existing native queue to this one disposable specialist.
+                    // Do not let unrelated native world profiles trade during the fixture.
+                    queue.clear();queue.add(smith.hunterId);dayField.setLong(ledger,cycle);cursorField.setInt(ledger,0);
+                    com.huntersandgates.society.commerce.CommerceService.advance(server,data,ledger,cycle,1);
+                    var stock=services.cityLife().business(workshop).stock();
+                    long productCount=ledger.lots().stream().filter(l->owner.equals(l.owner)&&!l.stack.isEmpty())
+                            .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack))
+                            .filter(s->s.is(Items.IRON_SWORD)||s.is(Items.IRON_PICKAXE)).count();
+                    helper.assertTrue(ledger.pendingActors()==0&&smith.marketGold==expectedGold[day]
+                            &&stock.get(CityLifeState.Good.IRON_INGOT)==expectedIron[day]
+                            &&stock.get(CityLifeState.Good.STICK)==expectedSticks[day]
+                            &&productCount==expectedProducts[day]&&services.cityLife().totalGold()+smith.marketGold==conserved,
+                            "Day "+day+" commits exactly one funded procurement or production decision");
+                    // Native save/load of the actual extension envelope, including the spent queue cursor.
+                    var saved=load(data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
+                    var restored=((SocietyServicesCarrier)(Object)saved).hg$getServices();
+                    helper.assertTrue(restored!=null&&restored.commerce().pendingActors()==0
+                            &&restored.commerce().toTag().equals(ledger.toTag())
+                            &&CityLifeCodec.encode(restored.cityLife()).equals(CityLifeCodec.encode(services.cityLife()))
+                            &&saved.getHunterProfile(smith.hunterId)!=null
+                            &&saved.getHunterProfile(smith.hunterId).marketGold==smith.marketGold,
+                            "Day "+day+" reload retains exact inputs, products, company and original wallet");
+                    fixture.carrier.hg$setServices(restored);
+                    // Snapshot each exact original item and owner separately from the
+                    // ordinary maintenance/status cursor, which is allowed to advance.
+                    var beforeLots=restored.commerce().lots().stream().collect(java.util.stream.Collectors.toMap(
+                            lot->lot.id,lot->Map.entry(lot.owner,lot.stack.copy())));
+                    String cityBefore=CityLifeCodec.encode(restored.cityLife());
+                    long beforeGold=smith.marketGold;int beforeReputation=smith.professionalReputation;
+                    com.huntersandgates.society.commerce.CommerceService.advance(server,data,restored.commerce(),cycle,1);
+                    // Lot inspection may advance the ordinary maintenance cursor or expire a listing,
+                    // but it cannot replay a purchase or create another product on this day.
+                    helper.assertTrue(restored.commerce().pendingActors()==0&&smith.marketGold==beforeGold
+                            &&smith.professionalReputation==beforeReputation
+                            &&CityLifeCodec.encode(restored.cityLife()).equals(cityBefore)
+                            &&restored.commerce().payments().isEmpty()
+                            &&restored.commerce().lots().stream().collect(java.util.stream.Collectors.toMap(
+                                lot->lot.id,lot->Map.entry(lot.owner,lot.stack.copy()))).equals(beforeLots),
+                            "Day "+day+" completed cursor does not permit repeat workshop production after reload");
+                }
+                var finalServices=SocietyServices.state(server);
+                var products=finalServices.commerce().lots().stream().filter(l->owner.equals(l.owner)&&!l.stack.isEmpty())
+                        .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack)).toList();
+                helper.assertTrue(products.size()==2&&products.stream().anyMatch(s->s.is(Items.IRON_SWORD))
+                        &&products.stream().anyMatch(s->s.is(Items.IRON_PICKAXE))
+                        &&smith.professionalReputation==Math.min(100,reputation+2)
+                        &&finalServices.cityLife().totalGold()+smith.marketGold==conserved,
+                        "Six native day checkpoints retain both exact recipe products and two completed work rewards");
+            }finally{clock.setLong(data,originalCycle);data.allHunterProfiles().remove(smith);}
         }helper.succeed();
     }
 

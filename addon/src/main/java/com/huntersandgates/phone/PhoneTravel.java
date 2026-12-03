@@ -19,6 +19,8 @@ public final class PhoneTravel {
         public boolean paidVehicle(){return this==BUY_VEHICLE||this==BUY_USED_VEHICLE||this==SELL_VEHICLE||this==RENT_VEHICLE||this==REPAIR_VEHICLE;}
         public boolean scheduledBooking(){return this==BOOK||this==BOOK_TRANSFER;}
         public boolean requiresConfirmation(){return scheduledBooking()||this==BOOK_CHARTER||vehicleAction()||aircraftAction()||guestAction();}
+        /** Mirrors the access-quote invalidations after the native vehicle/air service request. */
+        public boolean invalidatesAccessQuotes(){return vehicleAction()||aircraftAction()||guestAction();}
     }
     public record Row(String title,String detail,long fare,long departure,long arrival,Action action){
         public Row{
@@ -39,6 +41,7 @@ public final class PhoneTravel {
                     ||token!=null&&rows.stream().noneMatch(r->r.action()!=Action.NONE))
                 throw new IllegalArgumentException("Invalid travel snapshot");
         }
+        public View expired(String reason){return new View(available,rows,null,PhoneInbox.clean(reason,MAX_DETAIL));}
     }
     private PhoneTravel(){}
     public static View unavailable(String message){return new View(false,List.of(),null,PhoneInbox.clean(message,MAX_DETAIL));}

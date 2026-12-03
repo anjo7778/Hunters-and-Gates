@@ -277,3 +277,34 @@ no synthetic completion. The original task/ticket must remain present; the
 original builder still must run exactly once with all FULL chunks and its
 native ticket, create real geometry, settle the save codec, and release its
 own ticket. These corrections still require fresh complete native evidence.
+
+
+## First complete native travel run and bounded evidence correction
+
+The isolated original `35a8fef` client completed all travel, owned-aircraft,
+actual same-world reopen and final native shutdown in approximately 65 minutes:
+1,376 action checks and 58 original framebuffers. It used the supported 8 GiB
+client resource setting, the original 20 TPS target and the approved 75/78-minute
+fixture/process budgets. All tracked source and resolved launch inputs remained
+unchanged. This is **not full acceptance**: its original independent verifier
+rejected two report/fixture conditions.
+
+The common report envelope still capped this expanded complete fixture at 1,000
+actions. The declared `modern_complete` fixture now has a finite 1,536-action
+envelope and must retain exactly the approved 4,500,000 ms budget. Ordinary
+reports retain their original 1,000-action bound; the separate coastal verifier
+is unchanged. Negative controls reject overflow, missing native prerequisites,
+and absent, mistyped or changed fixture budgets. Pixel, source, native payment,
+identity, movement, fuel, arrival and reopen predicates remain in force.
+
+The original road gallery also reported 29 explicit endpoint requests but only
+23 distinct chunks. The fixture now skips a footprint request already issued by
+that fixture. The strict equality check is unchanged; a fresh actual run must
+prove unique endpoint requests without route-corridor preloading. No original
+report, native value or image is relabeled or edited to manufacture a pass.
+
+The separate ordinary red-gate return failure retains its exact success
+conditions and limits, with bounded field values added to its assertion for
+future diagnosis. The original 505-case ordinary failure and 600/399 passing
+modern native profiles remain separate receipts. Fresh combined-source gates,
+release publication and installed-pack activation are still pending.

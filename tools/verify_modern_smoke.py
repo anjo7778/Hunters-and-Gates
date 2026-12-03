@@ -77,7 +77,16 @@ def validate(result, expected_source, expected_seed, expected_country_size=1024)
     recorded = datetime.fromisoformat(result.get("recorded_at", "").replace("Z", "+00:00"))
     require(recorded.tzinfo is not None, "The evidence timestamp must include its timezone.")
     checks = result.get("checks")
-    require(type(checks) is list and len(checks) <= 1000
+    # The complete paid/public/private/reopen fixture contains 1,376 finite
+    # action receipts. Keep a separate bounded envelope for that declared
+    # 75-minute fixture; ordinary metadata and coastal checks keep their limits.
+    complete = result.get("fixture") == "modern_complete"
+    if complete:
+        require(type(result.get("fixture_total_limit_millis")) is int
+                and result["fixture_total_limit_millis"] == 4_500_000,
+                "Complete modern evidence needs the approved 75-minute fixture budget.")
+    check_limit = 1536 if complete else 1000
+    require(type(checks) is list and len(checks) <= check_limit
             and all(type(check) is str and len(check) <= 256 for check in checks), "Completed checks must be bounded.")
     required = (*CHECKS, *("verify actual completed " + kind for kind in KINDS),
                 *(name + " screenshot captured" for name in IMAGES))

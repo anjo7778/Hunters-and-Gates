@@ -7,7 +7,12 @@
     "CreateWorldScreenMixin",
     "NativeHubThemeMixin",
     "MedicalPatientRendererMixin",
-    "MedicalPatientModelMixin"
+    "MedicalPatientModelMixin",
+    "LocalAvatarSkinMixin",
+    "EpicBodyContourMixin",
+    "EpicAppearanceModelMixin",
+    "CameraPositionInvoker",
+    "CameraClearanceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

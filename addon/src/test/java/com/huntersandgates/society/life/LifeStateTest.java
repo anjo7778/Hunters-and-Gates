@@ -96,6 +96,29 @@ class LifeStateTest {
         assertEquals(List.of(id(1)), loaded.candidateMentors(0, Specialty.FRONTLINE));
     }
 
+    @Test void immersionCareersArePersistedAdultEmploymentNotRaidingOrPowerGrants() {
+        LifeState state = people(1);
+        long cycle = 1;
+        for (Career career : Career.values()) {
+            if (!career.immersionProfession()) continue;
+            assertFalse(career.combat());
+            assertFalse(career.specialist());
+            assertTrue(state.changeCareer(id(1), career, cycle++));
+            state = LifeState.fromJson(state.toJson());
+            assertEquals(career, state.person(id(1)).career());
+            assertEquals(1, state.people().size());
+            assertEquals(0, state.person(id(1)).observedTraining());
+            assertEquals(0, state.person(id(1)).observedRaids());
+        }
+        assertTrue(state.changeCareer(id(1), Career.HUNTER, cycle));
+        state.enroll(id(2), Career.CIVILIAN, Specialty.GENERAL, "Learn", false, 15, false, 0, 0, 0);
+        assertFalse(state.changeCareer(id(2), Career.POLICE_OFFICER, 1));
+        assertFalse(state.changeCareer(id(2), Career.GATE_MINER, 1));
+        LifeState current = state;
+        assertThrows(IllegalArgumentException.class, () -> current.enroll(id(3),
+                Career.SOLDIER, Specialty.GENERAL, "Learn", false, 15, false, 0, 0, 0));
+    }
+
     @Test void changedCareerIsReversibleWithoutChangingNativeIdentityOrMasteryCounters() {
         LifeState state = people(1);
         assertTrue(state.changeCareer(id(1), Career.BLACKSMITH, 1));

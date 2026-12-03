@@ -153,7 +153,8 @@ final class NpcWorkshopSupply {
                     continue;
                 }
                 if((lot.status!=LotStatus.AUCTION&&lot.status!=LotStatus.FIXED_PRICE)||lot.owner.equals(owner)
-                        ||lot.uniqueAegis||lot.equipped||lot.workshopFor!=null||lot.refining!=null||lot.refiningFor!=null
+                        ||lot.uniqueAegis||lot.dutyArmament||lot.dungeonMaterialSource!=null||!lot.pressShop.isEmpty()
+                        ||lot.equipped||lot.workshopFor!=null||lot.refining!=null||lot.refiningFor!=null
                         ||!lot.accessorySlot.isEmpty()||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null
                         ||cycle<lot.openedCycle||cycle>=lot.endsCycle||lot.stockCountry<0){rejectedCustody++;continue;}
                 var item=decode(server,lot);if(!WorkshopSupplyCatalog.plain(item)){rejectedPlain++;continue;}

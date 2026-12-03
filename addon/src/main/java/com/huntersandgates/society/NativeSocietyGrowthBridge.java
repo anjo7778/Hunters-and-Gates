@@ -243,7 +243,8 @@ public final class NativeSocietyGrowthBridge {
             }
             if (mayGrow(profile)
                     && profile.isOperationallyIdle()) {
-                var evaluated = state.reassess(Math.max(0, data.getSimulationCycle()));
+                var evaluated = state.routineReassess(Math.max(0, data.getSimulationCycle()),
+                        com.huntersandgates.immersion.NativeManaSignals.prefersLowProfile(profile));
                 if (!evaluated.equals(state)) {
                     state = evaluated;
                     carrier(profile).hg$setGrowth(state);

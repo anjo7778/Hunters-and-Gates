@@ -208,7 +208,10 @@ public final class InfrastructurePlan {
         Set<FacilityKind> essential=EnumSet.of(FacilityKind.RAIL_STATION,FacilityKind.APARTMENT,FacilityKind.HOSPITAL,
                 FacilityKind.BUS_TERMINAL,FacilityKind.TRAINING_CENTER,FacilityKind.ASSOCIATION,
                 FacilityKind.SUPERMARKET,FacilityKind.POLICE,FacilityKind.FIRE_STATION);
-        for(int pass=0;pass<2;pass++)for(var site:ordered){
+        // The final pass reserves optional immersion annexes only after every
+        // original essential and optional site has had its normal reservation.
+        for(int pass=0;pass<3;pass++)for(var site:ordered){
+            if(pass==2&&!Objects.equals(airportHubs.get(site.countryId()),site.cityId()))continue;
             var decision=terrain.decisions().stream().filter(d->d.countryId()==site.countryId()&&d.cityId()==site.cityId()).findFirst().orElseThrow();
             if(!decision.admitted())continue;
             SiteKey key=new SiteKey(site.countryId(),site.cityId());int grade=initialCityGrade(decision);
@@ -219,10 +222,12 @@ public final class InfrastructurePlan {
             List<CitySitePlan.Site> nearbyCities=cities.sites().stream().filter(c->c.minChunkX()*16<=right&&c.maxChunkX()*16+15>=left&&c.minChunkZ()*16<=bottom&&c.maxChunkZ()*16+15>=top).toList();
             List<RoadSegment> nearbyRoads=roadSegments.stream().filter(r->r.intersects(left,top,right,bottom,16)).toList();
             Map<String,List<Candidate>> candidateCache=new HashMap<>();
-            List<FacilityKind> desired=desired(site.capital(),Objects.equals(airportHubs.get(site.countryId()),site.cityId()));Map<FacilityKind,Integer> count=new EnumMap<>(FacilityKind.class);
+            List<FacilityKind> desired=pass==2?List.of(FacilityKind.MILITARY_BASE,FacilityKind.RESOURCE_DEPOT)
+                    :desired(site.capital(),Objects.equals(airportHubs.get(site.countryId()),site.cityId()));
+            Map<FacilityKind,Integer> count=new EnumMap<>(FacilityKind.class);
             for(FacilityKind kind:desired){
                 int ordinal=count.merge(kind,1,Integer::sum)-1;
-                if(essential.contains(kind)!=(pass==0))continue;
+                if(pass<2&&essential.contains(kind)!=(pass==0))continue;
                 Facility found=place(seed,site,nations.get(site.countryId()),key,grade,kind,ordinal,nearby,nearbyCities,nearbyRoads,candidateCache);
                 if(found==null)omitted.add(new Omission(key,kind,"no_reserved_site"));else{placed.add(found);nearby.add(found);}
             }
@@ -325,6 +330,13 @@ public final class InfrastructurePlan {
             for(int floor=kind==FacilityKind.PENTHOUSE?kind.floors()-2:0;floor<Math.max(1,kind.floors());floor++){
                 result.add(new Room("residence",f.minX+3,y+floor*5+1,f.minZ+3,f.maxX-3,y+floor*5+4,f.maxZ-3));
             }
+        }else if(kind==FacilityKind.MILITARY_BASE){
+            result.add(new Room("briefing",f.minX+4,y+1,f.minZ+12,f.minX+18,y+4,f.minZ+22));
+            result.add(new Room("equipment_storage",f.minX+20,y+1,f.minZ+12,f.maxX-3,y+4,f.maxZ-3));
+            result.add(new Room("barracks",f.minX+3,y+6,f.minZ+12,f.maxX-3,y+9,f.maxZ-3));
+        }else if(kind==FacilityKind.RESOURCE_DEPOT){
+            result.add(new Room("sorting",f.minX+4,y+1,f.minZ+12,f.minX+18,y+4,f.maxZ-3));
+            result.add(new Room("dispatch",f.minX+20,y+1,f.minZ+12,f.maxX-3,y+4,f.maxZ-3));
         }else if(kind==FacilityKind.HOSPITAL||kind==FacilityKind.CLINIC)result.add(new Room("recovery",f.minX+3,y+1,f.minZ+12,f.maxX-3,y+4,f.maxZ-3));
         else if(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.METRO_STATION)result.add(new Room("platform",f.minX+2,y+13,f.minZ+depthHalf(f),f.maxX-2,y+18,f.maxZ-2));
         else if(kind==FacilityKind.AIRPORT){

@@ -40,7 +40,8 @@ final class NpcRefining {
     private static boolean available(Lot lot,Owner owner,int region){
         return lot.status==LotStatus.STORED&&lot.owner.equals(owner)&&!lot.uniqueAegis&&!lot.equipped&&lot.accessorySlot.isEmpty()
             &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null
-            &&(lot.stockCountry<0||lot.stockCountry==region);
+            &&(lot.stockCountry<0||lot.stockCountry==region)
+            &&!lot.dutyArmament&&lot.dungeonMaterialSource==null&&lot.pressShop.isEmpty();
     }
     private static boolean qualifiedRaw(MinecraftServer server,SocietyHunterProfile profile,ItemStack stack){
         var metal=metal(stack);

@@ -11,5 +11,6 @@ public final class PowerSounds {
     public static final DeferredHolder<SoundEvent,SoundEvent> FIRE=SOUNDS.register("gaster_fire",()->SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"gaster_fire")));
     public static final DeferredHolder<SoundEvent,SoundEvent> AMBULANCE_SIREN=SOUNDS.register("ambulance_siren",
             ()->SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"ambulance_siren")));
+    public static final DeferredHolder<SoundEvent,SoundEvent> GATE_WARNING=SOUNDS.register("gate_warning",()->SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"gate_warning")));
     private PowerSounds(){}
 }

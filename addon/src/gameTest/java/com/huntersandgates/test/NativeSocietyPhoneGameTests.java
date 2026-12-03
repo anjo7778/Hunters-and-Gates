@@ -392,6 +392,22 @@ public final class NativeSocietyPhoneGameTests {
             }
             helper.assertTrue(count==1&&PhoneCredentialService.inspect(owner.player,PhoneCredentials.Kind.HUNTER_LICENSE,card).startsWith("Verified:"),
                     "Issued card verifies against current civic license");
+            helper.assertTrue(com.huntersandgates.immersion.ImmersionItems.HUNTER_LICENSE.get()==PhoneItems.HUNTER_LICENSE.get()
+                &&owner.player.getUUID().equals(com.huntersandgates.immersion.HunterLicenseCard.holder(card)),
+                "Association and phone resolve the same actual registered card and holder");
+            var legacy=card.copy();var legacyTag=new net.minecraft.nbt.CompoundTag();
+            legacyTag.putUUID("huntersgates_license_holder",owner.player.getUUID());
+            legacy.set(DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(legacyTag));
+            helper.assertTrue(owner.player.getUUID().equals(com.huntersandgates.immersion.HunterLicenseCard.holder(legacy))
+                &&PhoneCredentialService.inspect(owner.player,PhoneCredentials.Kind.HUNTER_LICENSE,legacy).startsWith("Verified:"),
+                "Original legacy card remains a native identity selector, never a new licence grant");
+            var conflicting=card.copy();var bad=conflicting.getOrDefault(DataComponents.CUSTOM_DATA,
+                net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+            bad.putUUID("huntersgates_license_holder",other.player.getUUID());
+            conflicting.set(DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(bad));
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseCard.holder(conflicting)==null
+                &&!PhoneCredentialService.inspect(owner.player,PhoneCredentials.Kind.HUNTER_LICENSE,conflicting).startsWith("Verified:"),
+                "Ambiguous original/new holder metadata cannot authenticate");
             helper.assertTrue(!PhoneCredentialService.inspect(other.player,PhoneCredentials.Kind.HUNTER_LICENSE,card).startsWith("Verified:"),
                     "A copied or stolen card cannot authenticate another holder");
             helper.assertTrue(!PhoneCredentialService.issue(owner.player,request).credentials().available(),"Issuance token is single-use");

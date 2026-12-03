@@ -2,6 +2,9 @@ package com.huntersandgates.society;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.society.commerce.CommerceService;
+import com.huntersandgates.society.commerce.DutyArmamentService;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -37,6 +40,7 @@ public final class SocietyCommerceEvents {
             CommerceService.entityTick(event.getEntity());
             if(event.getEntity() instanceof net.solocraft.entity.HunterEntity hunter)
                 com.huntersandgates.society.commerce.WorkshopScheduler.offer(hunter);
+            DutyArmamentService.tick(event.getEntity());
         }
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -49,8 +53,20 @@ public final class SocietyCommerceEvents {
             com.huntersandgates.society.commerce.WorkshopPresentation.stopped(event.getServer());
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void joined(EntityJoinLevelEvent event){
+        if(!event.getLevel().isClientSide()&&ModList.get().isLoaded("hunter_society"))
+            DutyArmamentService.discardStaleView(event.getEntity());
+    }
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void leaving(EntityLeaveLevelEvent event){
+        if(!event.getLevel().isClientSide()&&ModList.get().isLoaded("hunter_society"))
+            DutyArmamentService.release(event.getEntity());
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {
-        if (!event.getEntity().level().isClientSide() && ModList.get().isLoaded("hunter_society"))
+        if (!event.getEntity().level().isClientSide() && ModList.get().isLoaded("hunter_society")){
+            DutyArmamentService.release(event.getEntity());
             CommerceService.recordDeath(event.getEntity());
+        }
     }
 }

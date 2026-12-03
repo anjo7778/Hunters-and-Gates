@@ -603,5 +603,11 @@
   "item.huntersgates.voidsteel_voidcaster_tension_frame": "Voidsteel Voidcaster Tension Frame",
   "item.huntersgates.primordium_horizonbow": "Primordium Horizonbow",
   "item.huntersgates.primordium_horizonbow_tension_core": "Primordium Horizonbow Tension Core",
-  "item.huntersgates.primordium_horizonbow_tension_frame": "Primordium Horizonbow Tension Frame"
+  "item.huntersgates.primordium_horizonbow_tension_frame": "Primordium Horizonbow Tension Frame",
+  "item.huntersgates.gate_scanner": "Gate Mana Scanner",
+  "item.huntersgates.slumber_elixir": "Slumber Elixir",
+  "item.huntersgates.advanced_gate_scanner": "Advanced Gate Mana Scanner",
+  "subtitles.huntersgates.gate_warning": "Gate-break emergency siren",
+  "key.huntersgates.appearance": "Open Appearance",
+  "key.categories.huntersgates": "Hunters & Gates"
 }

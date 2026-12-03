@@ -91,7 +91,8 @@ public final class NpcArtifactUse {
     }
     private static boolean stored(Lot lot,Owner owner){
         return lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&!lot.equipped
-            &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null&&!lot.stack.isEmpty();
+            &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null&&!lot.stack.isEmpty()
+            &&!lot.dutyArmament&&lot.dungeonMaterialSource==null&&lot.pressShop.isEmpty();
     }
     private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
     private static NpcDefinition supported(ItemStack stack){

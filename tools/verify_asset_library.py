@@ -16,6 +16,17 @@ MODERN_SOURCE = "Hunters & Gates original modern transport"
 MODERN_PATHS = {PREFIX + "assets/huntersgates/automobile_models/frame/" + name + ".json"
                 for name in ("city_car", "city_taxi", "city_bus", "ambulance", "delivery_van", "freight_truck")}
 MODERN_PATHS.add(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
+IMMERSION_SOURCE = "Hunters & Gates original immersion props"
+IMMERSION_PATHS = {PREFIX + "assets/huntersgates/models/item/hunter_license.json",
+                   PREFIX + "assets/huntersgates/lang/en_us.json",
+                   PREFIX + "assets/huntersgates/textures/item/hunter_license.png",
+                   PREFIX + "assets/huntersgates/models/item/gate_scanner.json",
+                   PREFIX + "assets/huntersgates/textures/item/gate_scanner.png",
+                   PREFIX + "assets/huntersgates/models/item/slumber_elixir.json",
+                   PREFIX + "assets/huntersgates/textures/item/slumber_elixir.png",
+                   PREFIX + "assets/huntersgates/models/item/advanced_gate_scanner.json",
+                   PREFIX + "assets/huntersgates/textures/item/advanced_gate_scanner.png",
+                   PREFIX + "assets/huntersgates/sounds/emergency/gate_warning.ogg"}
 MODERN_PATHS.add(PREFIX + "assets/huntersgates/sounds/medical/ambulance_siren.ogg")
 PHONE_SOURCE = "Hunters & Gates original smartphone resources"
 PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
@@ -23,8 +34,8 @@ PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
                PREFIX + "assets/huntersgates/textures/item/device_palette.png"}
 PHONE_PATHS.update(PREFIX + "assets/huntersgates/models/item/" + name + ".json"
                    for name in ("hunter_license", "passport", "bank_card", "vehicle_key", "smartwatch", "hunter_scanner", "gate_detector"))
-PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, PHONE_SOURCE: PHONE_PATHS}
-NOTICES = {PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt", "Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt"}
+PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, PHONE_SOURCE: PHONE_PATHS, IMMERSION_SOURCE: IMMERSION_PATHS}
+NOTICES = {IMMERSION_SOURCE: "Immersion-Original.txt", PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt", "Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt"}
 
 
 def verify(root=ROOT, jar=None):
@@ -68,12 +79,15 @@ def verify(root=ROOT, jar=None):
             raise ValueError("Asset integrity mismatch: " + path)
         if path.startswith(PREFIX):
             packaged[path.removeprefix(PREFIX)] = data
-        notice = NOTICES[item["source"]]
-        source_notice = root / "asset-library/licenses" / notice
-        packed_notice = root / PREFIX / "META-INF/licenses" / notice
-        if not source_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
-            raise ValueError("License notice must be retained verbatim in the addon")
-        packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
+        notices = [NOTICES[item["source"]]]
+        if path == PREFIX + "assets/huntersgates/lang/en_us.json":
+            notices.extend(["Appearance-Original.txt", "Immersion-Original.txt", "Smartphone-Original.txt"])
+        for notice in notices:
+            source_notice = root / "asset-library/licenses" / notice
+            packed_notice = root / PREFIX / "META-INF/licenses" / notice
+            if not source_notice.is_file() or not packed_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
+                raise ValueError("License notice must be retained verbatim in the addon")
+            packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
     # Explicitly reviewed Phase 6 accessory and weapon-family definitions.
     # Do not derive this allowlist from the manifest being validated.
     additional_phase6_models = {

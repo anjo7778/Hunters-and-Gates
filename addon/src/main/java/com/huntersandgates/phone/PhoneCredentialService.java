@@ -158,6 +158,8 @@ public final class PhoneCredentialService {
             for(int i=0;i<inventory.getContainerSize();i++){
                 var stack=inventory.getItem(i);
                 if(!stack.is(credential))continue;
+                if(kind==PhoneCredentials.Kind.HUNTER_LICENSE
+                        &&viewer.getUUID().equals(com.huntersandgates.immersion.HunterLicenseCard.holder(stack))){already=true;break;}
                 var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
                 if(tag.getInt("credential_schema")==1&&tag.hasUUID("holder")&&viewer.getUUID().equals(tag.getUUID("holder"))
                         &&current.target().equals(tag.getString("credential_target"))){already=true;break;}
@@ -217,6 +219,14 @@ public final class PhoneCredentialService {
     }
     public static String inspect(ServerPlayer viewer,PhoneCredentials.Kind kind,ItemStack stack){
         CountryServer.requireThread(viewer.getServer());
+        if(kind==PhoneCredentials.Kind.HUNTER_LICENSE){
+            if(!viewer.getUUID().equals(com.huntersandgates.immersion.HunterLicenseCard.holder(stack)))
+                return "Invalid, unissued or foreign credential.";
+            var nativeState=SocietyServices.state(viewer.server);
+            var license=nativeState==null?null:resolve(viewer,nativeState,kind,"license");
+            return license!=null&&license.row().issueable()?"Verified: "+license.row().title()+" · "+license.row().detail()
+                    :"Credential is no longer current or authorized.";
+        }
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
         if(tag.getInt("credential_schema")!=1||!tag.hasUUID("holder")||!PhoneCredentials.holderMatches(viewer.getUUID(),tag.getUUID("holder")))
             return "Invalid, unissued or foreign credential.";

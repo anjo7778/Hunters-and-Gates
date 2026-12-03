@@ -331,7 +331,7 @@ public final class TransportState {
         if(vehicle==null||vehicle.owner.kind!=ActorKind.PUBLIC)return false;
         List<Trip> occupants=passengers(vehicleId);if(occupants.size()!=1)return false;
         Trip shipment=occupants.getFirst();Route route=routes.get(shipment.currentRoute());
-        if(shipment.purpose!=Purpose.FREIGHT||shipment.actor.kind!=ActorKind.PLAYER||shipment.cargo.isBlank()
+        if(shipment.purpose!=Purpose.FREIGHT||(shipment.actor.kind!=ActorKind.PLAYER&&shipment.actor.kind!=ActorKind.GUILD)||shipment.cargo.isBlank()
                 ||route==null||route.mode!=Mode.FREIGHT_ROAD||!shipment.id.equals(vehicle.trip))return false;
         return interruptPhysicalTrips(vehicle,occupants,cycle,vehicle.garage,VehicleStatus.PARKED,nativeData);
     }

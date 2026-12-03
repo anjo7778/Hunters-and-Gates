@@ -37,6 +37,33 @@ final class CityLifeStateTest {
         assertFalse(state.payWork(person.id(),5));assertFalse(state.payWork(person.id(),4));assertEquals(total,state.totalGold());
         var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertFalse(restored.payWork(person.id(),5));assertEquals(total,restored.totalGold());
     }
+    @Test void printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths(){
+        var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0";
+        state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");
+        long before=state.totalGold();
+        assertEquals(-1,state.pressSupplyQuote(shop,Good.PRESS_PAPER,false,false));
+        assertTrue(state.restock(shop,10));assertTrue(state.restock(restaurant,10));
+        assertEquals(before,state.totalGold());assertFalse(state.restock(shop,10));
+        assertTrue(state.business(restaurant).stock().keySet().stream().noneMatch(Good::pressSupply));
+        var stock=state.business(shop).stock();
+        long cost=state.pressSupplyQuote(shop,Good.PRESS_BOOK,false,false);
+        assertEquals(8,cost);
+        assertFalse(state.commitPressSupply(shop,Good.PRESS_BOOK,false,false,cost+1));
+        assertTrue(state.commitPressSupply(shop,Good.PRESS_BOOK,false,false,cost));
+        assertEquals(before+cost,state.totalGold());
+        assertEquals(cost,state.externalInflow());
+        assertEquals(stock.get(Good.PRESS_BOOK)-1,state.business(shop).stock().get(Good.PRESS_BOOK));
+        assertEquals(stock.get(Good.PRESS_INK)-1,state.business(shop).stock().get(Good.PRESS_INK));
+        long publicBefore=state.publicBalance(0),cityBefore=state.totalGold();
+        long display=state.pressSupplyQuote(shop,Good.PRESS_MAP,true,true);
+        assertEquals(16,display);
+        assertTrue(state.commitPressSupply(shop,Good.PRESS_MAP,true,true,display));
+        assertEquals(cityBefore,state.totalGold());assertEquals(publicBefore-display,state.publicBalance(0));
+        assertEquals(stock.get(Good.PRESS_FRAME)-1,state.business(shop).stock().get(Good.PRESS_FRAME));
+        assertEquals(-1,state.pressSupplyQuote(restaurant,Good.PRESS_MAP,true,true));
+        assertEquals(-1,state.pressSupplyQuote(shop,Good.BREAD,false,false));
+        assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
+    }
     @Test void realConsumerPurchasePaysBusinessOncePerDay(){
         var state=populated();var person=state.civilians().iterator().next();long total=state.totalGold();long buyer=person.gold();
         long business=state.business("f/0/0/shop/0").cash();
@@ -187,6 +214,24 @@ final class CityLifeStateTest {
         var badGeneration=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
         badGeneration.getAsJsonArray("parcels").get(0).getAsJsonObject().getAsJsonObject("recovery").addProperty("generation",0);
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(badGeneration.toString()));
+    }
+    @Test void guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership(){
+        var state=populated();String origin="f/0/0/shop/0",destination="f/0/0/resource_depot/0";
+        state.registerFacility(destination,"RESOURCE_DEPOT",0,0,"Resource depot");
+        UUID guild=UUID.randomUUID();var parcel=new Parcel(UUID.randomUUID(),guild,guild,origin,destination,"{id:original,count:7}",3);
+        parcel.guildCrystalRank=3;parcel.trip=UUID.randomUUID();state.parcels.put(parcel.id(),parcel);
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state)).parcel(parcel.id());
+        assertTrue(restored.guildOwned());assertEquals(3,restored.guildCrystalRank().intValue());
+        assertEquals(guild,restored.sender());assertEquals(guild,restored.recipient());assertEquals(parcel.item,restored.item);
+        var foreign=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        foreign.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("recipient",UUID.randomUUID().toString());
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(foreign.toString()));
+        var wrongDepot=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        wrongDepot.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("destination","f/0/0/hospital/0");
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(wrongDepot.toString()));
+        var badRank=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        badRank.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("guildCrystalRank",10);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(badRank.toString()));
     }
     @Test void emptyLegacyMigrationIsAnExactStableEmptyState(){
         var state=new CityLifeState();var recovered=CityLifeCodec.decode(CityLifeCodec.encode(state));

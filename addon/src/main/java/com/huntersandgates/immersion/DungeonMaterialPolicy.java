@@ -13,6 +13,13 @@ public final class DungeonMaterialPolicy {
         return Double.isFinite(squaredDistance)&&squaredDistance>=0
                 &&range>0&&range<=SEARCH_RANGE&&squaredDistance<=(long)range*range;
     }
+    public static final int ORE_WORK_REQUIRED=200;
+    /** Five units per actual tick, plus one per native Haste level (capped at the two reviewed levels).
+     * No effect on drop count. Invalid or unobserved work intervals receive no credit. */
+    public static int miningWorkUnits(int ticks,int amplifier){
+        if(ticks<1||ticks>10)return 0;
+        return ticks*(5+Math.max(0,Math.min(2,amplifier+1)));
+    }
     public static boolean validPathSize(int nodes){return nodes>0&&nodes<=MAX_PATH_NODES;}
     public static boolean expired(long started,long now){
         return started<0||now<started||now-started>=MAX_PATH_TICKS;

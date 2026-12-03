@@ -1,7 +1,9 @@
 # Hunters & Gates — Solo Leveling–inspired world expansions
 
-**Status:** Approved future planning scope. This branch records the agreed design;
-it does not implement, activate, or release these expansions.
+**Status:** Approved future scope; implementation has started on this branch.
+Public Hunter recognition is the first development slice. See
+[implementation status and verification](WORLD_EXPANSIONS_IMPLEMENTATION.md).
+The remaining expansion scope is not implemented by that first slice.
 
 **Planning branch:** `planning/solo-leveling-world-expansions`
 
@@ -24,9 +26,9 @@ Audit and extend existing work before creating a new implementation.
 
 ## Development boundaries
 
-- Keep this planning work separate from current implementation and release
-  branches. This initial change adds documentation only. It does not merge
-  gameplay, edit managed pack pins, install dependencies, or migrate saves.
+- Keep this expansion work on its dedicated branch. Its initial commit recorded
+  the plan; subsequent development adds separately verified features. Managed
+  pack activation and integration with other development lanes remain separate.
 - Use the existing native SLR/SLHS identity, progression, world configuration,
   economy, ownership, raid, and persistence authorities. Extend their contracts
   instead of creating competing systems.
@@ -535,6 +537,7 @@ Rumors and incomplete observations retain their provenance and uncertainty.
 - [ ] Follow the existing [release procedure](RELEASING.md) for later runtime
   delivery, including compatible pack verification and supported rollback.
 
-The current planning branch completes the preservation and organization of the
-agreed expansion scope. Runtime implementation and integration remain future
-work, coordinated with the existing development lanes.
+This branch preserves the complete agreed scope and now hosts incremental
+implementation. Track each delivered slice and its actual evidence in the
+[implementation status](WORLD_EXPANSIONS_IMPLEMENTATION.md); unchecked expansion
+requirements remain open until their own acceptance criteria are met.

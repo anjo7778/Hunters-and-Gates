@@ -138,8 +138,8 @@ class LifeStateTest {
 
     @Test void malformedOrFutureDataIsRejectedInsteadOfSilentlyRerolled() {
         LifeState state = people(1); var json = JsonParser.parseString(state.toJson()).getAsJsonObject();
-        json.addProperty("schema", 3); assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(json.toString()));
-        json.addProperty("schema", 2); json.addProperty("autonomousCareers", "true");
+        json.addProperty("schema", 4); assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(json.toString()));
+        json.addProperty("schema", 3); json.addProperty("autonomousCareers", "true");
         assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(json.toString()));
         var duplicate = JsonParser.parseString(state.toJson()).getAsJsonObject();
         duplicate.getAsJsonArray("people").add(duplicate.getAsJsonArray("people").get(0).deepCopy());
@@ -149,21 +149,21 @@ class LifeStateTest {
     }
 
     @Test void allLogicalCapacityFitsTheCodecBudgetWithoutAllocatingAHugeWorld() {
-        assertEquals(445_431_808L, maximumValidJsonBytes());
+        assertEquals(446_480_512L, maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes() < MAX_JSON_BYTES,
                 "All biographies, full histories, stream checkpoints, academies, lineage and work queues fit together");
         JsonObject person = JsonParser.parseString(people(1).toJson()).getAsJsonObject().getAsJsonArray("people").get(0).getAsJsonObject();
         person.addProperty("ambition", "漢".repeat(80)); person.addProperty("career", "NATIVE_STAFF");
         person.addProperty("specialty", "PROTECTION"); person.addProperty("routine", "NATIVE_ACTIVITY");
         for (String field : List.of("enrolledCycle", "lastCycle", "observedTraining", "nativeTrainingCycle", "observedRaids",
-                "lessonCycle", "supportCycle", "lastWorkCycle", "partnershipCycle")) person.addProperty(field, Long.MAX_VALUE);
+                "lessonCycle", "supportCycle", "lastWorkCycle", "partnershipCycle", "lastPublicRecognitionTick")) person.addProperty(field, Long.MAX_VALUE);
         for (String field : List.of("lessons", "workDays")) person.addProperty(field, Integer.MAX_VALUE);
         person.addProperty("adultAgeAtEnrollment", 100); person.addProperty("country", 63);
         for (String field : List.of("mentor", "partner", "predecessor", "successor")) person.addProperty(field, id(2).toString());
         var conversations = new JsonObject();
         for (int i = 0; i < 16; i++) conversations.addProperty(id(i + 100).toString(), Long.MAX_VALUE);
         person.add("playerConversations", conversations); person.add("memories", new JsonArray());
-        assertTrue(person.toString().getBytes(StandardCharsets.UTF_8).length <= 2_560, "Biography scalar reserve includes every optional reference");
+        assertTrue(person.toString().getBytes(StandardCharsets.UTF_8).length <= 2_624, "Biography scalar reserve includes every optional reference and recognition checkpoint");
         var memory = new JsonObject(); memory.addProperty("cycle", Long.MAX_VALUE); memory.addProperty("kind", "K".repeat(32));
         memory.addProperty("other", id(2).toString()); memory.addProperty("text", "漢".repeat(180)); memory.addProperty("publicRecord", false);
         assertTrue(memory.toString().getBytes(StandardCharsets.UTF_8).length + 1 <= 736, "Full Unicode narrative plus metadata fits one memory allowance");

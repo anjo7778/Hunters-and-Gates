@@ -28,6 +28,8 @@ public final class LifeState {
     public static final int MAX_ACADEMIES = 64;
     public static final int MAX_PUPILS = 4;
     public static final int MAX_JSON_BYTES = 512 * 1024 * 1024;
+    public static final long GLOBAL_RECOGNITION_COOLDOWN_TICKS = 600;
+    public static final long OBSERVER_RECOGNITION_COOLDOWN_TICKS = 12_000;
     private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().create();
 
     public enum Career {
@@ -68,6 +70,7 @@ public final class LifeState {
         private int lessons;
         private int workDays;
         private long lastWorkCycle = -1;
+        private long lastPublicRecognitionTick = -1;
         private boolean active = true;
         private boolean dead;
         private Routine routine = Routine.AVAILABLE;
@@ -111,6 +114,7 @@ public final class LifeState {
         public List<Memory> memories() { return List.copyOf(memories); }
         /** Read-only checkpoint of an accepted in-person conversation. */
         public long lastConversationWith(UUID player) { return playerConversations.getOrDefault(player, -1L); }
+        public long lastPublicRecognitionTick() { return lastPublicRecognitionTick; }
     }
     private static final class Relationship {
         UUID first; UUID second; int trust; int affection; int rivalry; int interactions;
@@ -151,22 +155,70 @@ public final class LifeState {
     private int untrackedPopulation;
     private boolean autonomousCareers = true;
     private boolean relationshipsEnabled = true;
+    private boolean publicRecognitionEnabled;
+    private long lastPublicRecognitionTick = -1;
 
     public LifeState() {}
     /** Conservative UTF-8 bound for every simultaneously valid logical record; never allocates a maximum-sized save. */
     public static long maximumValidJsonBytes() {
         // Printable narrative text uses at most 3 UTF-8 bytes per UTF-16 character; metadata is ASCII.
-        // 2,560 bytes cover all biography scalar fields and all sixteen player-conversation checkpoints.
-        long biographies = (long) MAX_PEOPLE * (2_560 + MAX_MEMORIES * 736L);
+        // 2,624 bytes cover all biography scalar fields, recognition timing and all sixteen conversation checkpoints.
+        long biographies = (long) MAX_PEOPLE * (2_624 + MAX_MEMORIES * 736L);
         long bonds = (long) MAX_RELATIONSHIPS * (256 + 12 * (96 + 32L));
         // A historical instructor may appear in every academy; do not assume each name is listed once.
         long schools = (long) MAX_ACADEMIES * (512 + MAX_PEOPLE * 40L);
         long lineage = (long) FamilyState.MAX_DEPENDENTS * 2_048;
         long work = ((long) MAX_PEOPLE + FamilyState.MAX_DEPENDENTS) * 40;
         long playerCourses = (long) PlayerAcademyProgress.MAX_STUDENTS * 2_048;
-        return biographies + bonds + schools + lineage + work + playerCourses + 65_536;
+        return biographies + bonds + schools + lineage + work + playerCourses + 65_664;
     }
     public long changes() { return changes + families.changes(); }
+    public boolean publicRecognitionEnabled() { return publicRecognitionEnabled; }
+    public long lastPublicRecognitionTick() { return lastPublicRecognitionTick; }
+
+    /** Policy authority is enforced by the server adapter; toggling preserves every cooldown. */
+    public boolean setPublicRecognitionEnabled(boolean enabled) {
+        if (publicRecognitionEnabled == enabled) return false;
+        publicRecognitionEnabled = enabled;
+        changes++;
+        return true;
+    }
+
+    /**
+     * Bounded recognition timing only. The native adapter must separately establish a real,
+     * available nearby observer and a currently disclosed eligible public subject.
+     * The singleplayer-first global limit prevents a crowd from flooding the player with greetings.
+     */
+    public boolean canRecognize(UUID observer, UUID subject, long gameTick) {
+        if (!publicRecognitionEnabled || observer == null || subject == null || observer.equals(subject)
+                || gameTick < 0) return false;
+        Person person = people.get(observer);
+        return person != null && person.active && !person.dead
+                && recognitionCooldownElapsed(gameTick, lastPublicRecognitionTick, GLOBAL_RECOGNITION_COOLDOWN_TICKS)
+                && recognitionCooldownElapsed(gameTick, person.lastPublicRecognitionTick, OBSERVER_RECOGNITION_COOLDOWN_TICKS);
+    }
+
+    /** Records an actual encounter without awarding opinion, relationships, achievements or native resources. */
+    public boolean recordPublicRecognition(UUID observer, UUID subject, long gameTick,
+                                           long simulationCycle, String publicDescription) {
+        if (!canRecognize(observer, subject, gameTick)) return false;
+        Person person = people.get(observer);
+        if (simulationCycle < person.enrolledCycle || simulationCycle < person.lastCycle) return false;
+        // Validate before either checkpoint changes; an invalid description cannot consume a cooldown.
+        String description = limited(publicDescription, 180);
+        if (description.isBlank()) throw new IllegalArgumentException("Empty recognition description");
+        remember(person, simulationCycle, "PUBLIC_RECOGNITION", subject, description, false);
+        person.lastPublicRecognitionTick = gameTick;
+        lastPublicRecognitionTick = gameTick;
+        changes++;
+        return true;
+    }
+
+    private static boolean recognitionCooldownElapsed(long now, long previous, long duration) {
+        // Comparing first avoids overflow and refuses replay when the saved clock is ahead of the caller.
+        return previous == -1 || now >= previous && now - previous >= duration;
+    }
+
     public FamilyState families() { return families; }
     public int ageYears(UUID id, long cycle) {
         FamilyState.Dependent child = families.dependent(id);
@@ -508,8 +560,10 @@ public final class LifeState {
     }
 
     public String toJson() {
-        JsonObject root = new JsonObject(); root.addProperty("schema", 2);
+        JsonObject root = new JsonObject(); root.addProperty("schema", 3);
         root.addProperty("autonomousCareers", autonomousCareers); root.addProperty("relationshipsEnabled", relationshipsEnabled);
+        root.addProperty("publicRecognitionEnabled", publicRecognitionEnabled);
+        root.addProperty("lastPublicRecognitionTick", lastPublicRecognitionTick);
         root.addProperty("workCycle", workCycle); root.addProperty("completedCycle", completedCycle); root.addProperty("cursor", cursor);
         root.addProperty("establishedCycle", establishedCycle);
         root.addProperty("untrackedPopulation", untrackedPopulation);
@@ -535,10 +589,16 @@ public final class LifeState {
     public static LifeState fromJson(String json) {
         if (json == null || json.getBytes(StandardCharsets.UTF_8).length > MAX_JSON_BYTES) throw new IllegalArgumentException("Life checkpoint too large");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        long schema=number(root,"schema",1,2);
+        long schema=number(root,"schema",1,3);
         if(schema==1&&root.has("playerAcademies"))throw new IllegalArgumentException("Academy records require life schema 2");
+        if (schema < 3 && (root.has("publicRecognitionEnabled") || root.has("lastPublicRecognitionTick")))
+            throw new IllegalArgumentException("Recognition records require life schema 3");
         LifeState state = new LifeState();
         state.autonomousCareers = bool(root, "autonomousCareers"); state.relationshipsEnabled = bool(root, "relationshipsEnabled");
+        if (schema >= 3) {
+            state.publicRecognitionEnabled = bool(root, "publicRecognitionEnabled");
+            state.lastPublicRecognitionTick = number(root, "lastPublicRecognitionTick", -1, Long.MAX_VALUE);
+        }
         state.workCycle = number(root, "workCycle", -1, Long.MAX_VALUE); state.completedCycle = number(root, "completedCycle", -1, state.workCycle);
         state.establishedCycle = number(root, "establishedCycle", -1, Long.MAX_VALUE);
         state.untrackedPopulation = (int) number(root, "untrackedPopulation", 0, Integer.MAX_VALUE);
@@ -560,6 +620,11 @@ public final class LifeState {
             person.supportCycle = number(p, "supportCycle", -1, Long.MAX_VALUE);
             person.lessons = (int) number(p, "lessons", 0, Integer.MAX_VALUE); person.workDays = (int) number(p, "workDays", 0, Integer.MAX_VALUE);
             person.lastWorkCycle = number(p, "lastWorkCycle", -1, Long.MAX_VALUE);
+            if (schema >= 3) {
+                person.lastPublicRecognitionTick = number(p, "lastPublicRecognitionTick", -1, state.lastPublicRecognitionTick);
+            } else if (p.has("lastPublicRecognitionTick")) {
+                throw new IllegalArgumentException("Recognition records require life schema 3");
+            }
             person.active = bool(p, "active"); person.dead = bool(p, "dead");
             if (person.active && person.dead) throw new IllegalArgumentException("Dead active biography");
             if (person.romanceOptIn && (person.canonical || person.adultAgeAtEnrollment < 18)) throw new IllegalArgumentException("Invalid romance policy");
@@ -602,7 +667,7 @@ public final class LifeState {
             }
             if (state.academies.put(country, academy) != null) throw new IllegalArgumentException("Duplicate academy");
         }
-        if(schema==2)for(JsonElement item:array(root,"playerAcademies",PlayerAcademyProgress.MAX_STUDENTS)){
+        if(schema>=2)for(JsonElement item:array(root,"playerAcademies",PlayerAcademyProgress.MAX_STUDENTS)){
             JsonObject row=item.getAsJsonObject();UUID id=uuid(row,"id",false);
             var certificates=new ArrayList<PlayerAcademyProgress.Certificate>();
             for(JsonElement entry:array(row,"certificates",PlayerAcademyProgress.Course.values().length)){

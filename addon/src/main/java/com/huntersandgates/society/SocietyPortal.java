@@ -203,6 +203,13 @@ public final class SocietyPortal {
         }
         if (!CountryServer.canEdit(viewer)) return new Outcome(false, "Only this world's owner may change society policies.");
         if (revision(viewer, state) == Long.MAX_VALUE) return new Outcome(false, "Society policy revision is exhausted; existing records are retained.");
+        if (verb.equals("public_recognition_toggle")) {
+            if (request.page() != Page.SETTINGS) return new Outcome(false, "Use the public recognition policy.");
+            boolean enabled = !state.life().publicRecognitionEnabled();
+            boolean changed = com.huntersandgates.society.recognition.PublicRecognitionService.configure(viewer, enabled);
+            return new Outcome(changed, changed ? "Public Hunter recognition " + (enabled ? "enabled." : "paused.")
+                    : "Public recognition policy could not be changed.");
+        }
         if (verb.equals("competitions_toggle")) {
             state.civic().competitions(state.civic().revision(), !state.civic().competitions().enabled()); data.setDirty();
             return new Outcome(true, "Voluntary raid challenge policy updated.");
@@ -625,6 +632,11 @@ public final class SocietyPortal {
     private static void settingsRows(ServerPlayer viewer, SocietyServicesState state, boolean edit, SocietyDirectory.Projection result) {
         result.section(Section.SIMULATION);
         result.addAll(TournamentService.policyRows(viewer));
+        result.add(row("public_recognition", "Public Hunter recognition", List.of(
+                "Nearby greetings: " + on(state.life().publicRecognitionEnabled()),
+                "Idle Hunters recognize disclosed rescues, discoveries, Gate clears, and competition results.",
+                "Concealed identities stay private. Greetings are limited and memories survive saving."), edit ? List.of(
+                action("public_recognition_toggle", "Toggle recognition", "Enable or pause nearby recognition of public achievements.")) : List.of()));
         result.add(row("life", "Hunter lives", List.of("Autonomous new career choices: " + on(state.life().autonomousCareers()),
                 "Relationships and memories: " + on(state.life().relationshipsEnabled())), edit ? List.of(
                 action("careers_toggle", "Toggle careers", "Existing career decisions are retained."),

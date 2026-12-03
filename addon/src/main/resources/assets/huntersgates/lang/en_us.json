@@ -18,5 +18,13 @@
   "message.huntersgates.soul_control_inputs": "Soul Control inputs \u00b7 Release: %s",
   "key.huntersgates.appearance": "Open Appearance",
   "key.categories.huntersgates": "Hunters & Gates",
-  "item.huntersgates.smartphone": "Smartphone"
+  "item.huntersgates.smartphone": "Smartphone",
+  "message.huntersgates.recognition.rescue": "%s: You're %s, aren't you? I read about your rescue work. Thank you for bringing people home.",
+  "message.huntersgates.recognition.competition": "%s: %s! I saw your result in the raid circuit. Congratulations.",
+  "message.huntersgates.recognition.exploration": "%s: You're %s? I've been following your published discoveries.",
+  "message.huntersgates.recognition.raids": "%s: %s, right? Your Gate clear record has been making the rounds.",
+  "message.huntersgates.recognition.enabled": "Public Hunter recognition is enabled. Nearby idle Hunters can acknowledge your disclosed achievements.",
+  "message.huntersgates.recognition.disabled": "Public Hunter recognition is paused. Enable it in Hunter Society > Policies > Public Hunter recognition.",
+  "message.huntersgates.recognition.unavailable": "Society records are unavailable; recognition remains paused.",
+  "message.huntersgates.recognition.owner_only": "Only this world's owner can change the public recognition policy."
 }

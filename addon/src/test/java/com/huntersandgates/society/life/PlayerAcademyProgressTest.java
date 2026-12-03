@@ -54,6 +54,7 @@ final class PlayerAcademyProgressTest {
         assertEquals(Profile.EMPTY,restored.playerAcademy(UUID.randomUUID()));
         var legacy=com.google.gson.JsonParser.parseString(new LifeState().toJson()).getAsJsonObject();
         legacy.addProperty("schema",1);legacy.remove("playerAcademies");
+        legacy.remove("publicRecognitionEnabled");legacy.remove("lastPublicRecognitionTick");
         assertEquals(Profile.EMPTY,LifeState.fromJson(legacy.toString()).playerAcademy(player));
         var corrupt=com.google.gson.JsonParser.parseString(state.toJson()).getAsJsonObject();
         corrupt.getAsJsonArray("playerAcademies").add(corrupt.getAsJsonArray("playerAcademies").get(0).deepCopy());

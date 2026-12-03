@@ -51,6 +51,7 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(AppearanceCommands.class);
         if (ModList.get().isLoaded("hunter_society")) {
             NeoForge.EVENT_BUS.register(com.huntersandgates.command.GateCommands.class);
+            NeoForge.EVENT_BUS.register(com.huntersandgates.command.RecognitionCommands.class);
         }
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.NpcPowerProfiles.class);

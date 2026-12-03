@@ -44,6 +44,7 @@ public final class SocietyServices {
         LifeService.advance(server, data, state.life(), cycle, DOMAIN_BUDGET);
         CivicService.advance(server, data, state.civic(), cycle, DOMAIN_BUDGET);
         CommerceService.advance(server, data, state.commerce(), cycle, DOMAIN_BUDGET);
+        com.huntersandgates.society.recognition.PublicRecognitionService.advance(server, data, state);
         if (lifeBefore != state.life().changes() || civicBefore != state.civic().changes()
                 || commerceBefore != state.commerce().changes()) data.setDirty();
     }

@@ -1,0 +1,160 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java
+index 79c2b841a..86e7d17c5 100644
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java
+@@ -11,6 +11,7 @@ import com.nexshey.huntersociety.presence.HunterPresenceManager;
+ import java.util.*;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.gametest.framework.GameTest;
++import net.minecraft.gametest.framework.GameTestAssertException;
+ import net.minecraft.gametest.framework.GameTestHelper;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.server.MinecraftServer;
+@@ -336,7 +337,13 @@ public final class NativeSocietyTimberGameTests {
+         try{
+             for(int y=0;y<3;y++)level.setBlock(root.above(y),Blocks.OAK_LOG.defaultBlockState(),3);
+             var grant=TimberService.commission(owner,body,root);
++            try{
+             helper.assertTrue(grant.ok(),"Post-destroy hand replacement has its own explicit native owner grant: "+grant.message());
++            }catch(GameTestAssertException failure){
++                try{observePostControlFailure("hand_replacement_grant",grant,failure,fixture,body,worker,root,initial,services);}
++                catch(Throwable ignored){/* Preserve the original assertion even if observation itself fails. */}
++                throw failure;
++            }
+             var job=state.timber().job(grant.job());var cell=job.next();var tool=body.getMainHandItem().copy();
+             int lotsBefore=state.lots().size();boolean[] swapped={false};
+             var replacement=new ItemStack(Items.IRON_PICKAXE);
+@@ -361,7 +368,13 @@ public final class NativeSocietyTimberGameTests {
+             body.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+             for(int y=0;y<3;y++)level.setBlock(root.above(y),Blocks.OAK_LOG.defaultBlockState(),3);
+             var nextGrant=TimberService.commission(owner,body,root);
++            try{
+             helper.assertTrue(nextGrant.ok(),"Post-destroy authority replacement has its own explicit native owner grant: "+nextGrant.message());
++            }catch(GameTestAssertException failure){
++                try{observePostControlFailure("authority_replacement_grant",nextGrant,failure,fixture,body,worker,root,initial,services);}
++                catch(Throwable ignored){/* Preserve the original assertion even if observation itself fails. */}
++                throw failure;
++            }
+             var nextJob=state.timber().job(nextGrant.job());var nextCell=nextJob.next();var nextTool=body.getMainHandItem().copy();
+             var load=NativeSocietyCityLifeGameTests.class.getDeclaredMethod("load",CompoundTag.class,net.minecraft.core.HolderLookup.Provider.class);load.setAccessible(true);
+             var restored=(SocietyServicesCarrier)(Object)load.invoke(null,fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+@@ -383,4 +396,119 @@ public final class NativeSocietyTimberGameTests {
+             helper.assertTrue(TimberService.cancel(owner,nextJob.id()).ok(),"The last callback control revokes its remaining source permission");
+         }finally{carrier.hg$setServices(services);body.setPos(initial);body.setDeltaMovement(Vec3.ZERO);body.setOnGround(true);}
+     }
++
++    /** Diagnostic only: called after an unchanged native assertion throws, before its existing finally.
++     * Read existing fields/caches only; never rerun eligibility, initialize services, query terrain,
++     * evaluate a goal/lease, alter navigation, or call the lazy-expiring damage-source getter. */
++    private static void observePostControlFailure(String stage,TimberService.Result grant,GameTestAssertException failure,
++            NativeSocietyCityLifeGameTests.Fixture fixture,HunterEntity body,SocietyHunterProfile worker,
++            BlockPos root,Vec3 initial,Object expectedServices){
++        var facts=new LinkedHashMap<String,Object>();
++        try{
++            var level=fixture.level;var server=level.getServer();long now=level.getGameTime();
++            facts.put("stage",stage);facts.put("originalFailure",failure.getMessage());facts.put("failureIdentity",identity(failure));
++            facts.put("grantOk",grant.ok());facts.put("grantMessage",grant.message());facts.put("grantJob",grant.job());
++            facts.put("worldTick",now);facts.put("bodyTicks",body.tickCount);facts.put("body",identity(body));
++            facts.put("bodyUuid",body.getUUID());facts.put("bodyPosition",body.position());facts.put("initialPosition",initial);
++            facts.put("root",root);facts.put("bodyLevelIsFixture",body.level()==level);facts.put("serverThread",server.isSameThread());
++            facts.put("dimension",body.level().dimension().location().toString());
++            var navigation=body.getNavigation();var path=navigation.getPath();
++            facts.put("navigation",identity(navigation));facts.put("navigationDone",navigation.isDone());facts.put("path",identity(path));
++            if(path!=null){facts.put("pathTarget",path.getTarget());facts.put("pathNodes",path.getNodeCount());
++                facts.put("pathNextNode",path.getNextNodeIndex());facts.put("pathDone",path.isDone());facts.put("pathCanReach",path.canReach());}
++            var goals=new ArrayList<Map<String,Object>>();int scanned=0;
++            for(var wrapped:body.goalSelector.getAvailableGoals()){
++                if(scanned++>=32)break;
++                if(wrapped.isRunning())goals.add(Map.of("priority",wrapped.getPriority(),"goal",identity(wrapped.getGoal())));
++            }
++            facts.put("runningGoals",goals);facts.put("availableGoalCount",body.goalSelector.getAvailableGoals().size());
++            facts.put("goalScanLimit",32);facts.put("alive",body.isAlive());facts.put("removed",body.isRemoved());
++            facts.put("noAi",body.isNoAi());facts.put("target",identity(body.getTarget()));facts.put("ground",body.onGround());
++            facts.put("passenger",body.isPassenger());facts.put("onFire",body.isOnFire());facts.put("inWater",body.isInWater());
++            facts.put("health",body.getHealth());facts.put("hurtTime",body.hurtTime);
++            Object damage=field(net.minecraft.world.entity.LivingEntity.class,body,"lastDamageSource");
++            long damageStamp=(Long)field(net.minecraft.world.entity.LivingEntity.class,body,"lastDamageStamp");
++            facts.put("rawDamageSource",identity(damage));facts.put("rawDamageStamp",damageStamp);
++            facts.put("damageWouldBeNonNull",damage!=null&&now-damageStamp<=40);
++            var tag=(CompoundTag)field(net.minecraft.world.entity.Entity.class,body,"persistentData");
++            facts.put("persistentTagPresent",tag!=null);
++            facts.put("nativeProfileId",tag==null?null:tag.getString("hs_profile_id"));
++            facts.put("managedPresence",tag!=null&&tag.getBoolean("hs_managed_presence"));
++            facts.put("raidHelper",tag!=null&&tag.getBoolean("hs_raid_helper"));
++            facts.put("supportHelper",tag!=null&&tag.getBoolean("hs_support_helper"));
++            facts.put("summoner",tag==null?null:tag.getString("huntersgates_summoner"));
++            var marker=tag==null?null:tag.getCompound("huntersgates_tournament_limit");
++            facts.put("tournamentSchema",marker==null?null:marker.getInt("schema"));
++            facts.put("tournamentHasMatch",marker!=null&&marker.hasUUID("match"));
++            facts.put("tournamentCap",marker==null?null:marker.getString("cap"));
++            var carrier=(SocietyServicesCarrier)(Object)fixture.data;var services=carrier.hg$getServices();
++            facts.put("nativeData",identity(fixture.data));facts.put("services",identity(services));
++            facts.put("servicesSameAsControlEntry",services==expectedServices);facts.put("servicesQuarantined",carrier.hg$getQuarantinedServices()!=null);
++            facts.put("worker",identity(worker));facts.put("hunterId",worker.hunterId);facts.put("presenceEntityId",worker.presenceEntityId);
++            var profiles=(Map<?,?>)field(fixture.data.getClass(),fixture.data,"hunterProfiles");
++            facts.put("profileRegisteredById",profiles.get(worker.hunterId)==worker);
++            facts.put("canonical",worker.canonical);facts.put("status",worker.status);facts.put("retirementRequested",worker.retirementRequested);
++            facts.put("injuryDays",worker.injuryDaysRemaining);facts.put("operationalState",worker.operationalState);
++            facts.put("operationallyIdle",worker.isOperationallyIdle());facts.put("independentActivity",worker.hasIndependentWorldActivity());
++            facts.put("publicReservation",worker.hasActivePublicContractReservation(now));
++            facts.put("publicOwner",worker.publicContractOwnerId);facts.put("publicGate",worker.publicContractGateId);
++            facts.put("publicUntil",worker.publicContractReservedUntilTick);
++            if(services!=null){
++                var person=services.life().person(worker.hunterId);var journey=services.cityLife().hunterJourney(worker.hunterId);
++                facts.put("personPresent",person!=null);
++                if(person!=null){facts.put("personActive",person.active());facts.put("personDead",person.dead());
++                    facts.put("personCareer",person.career());facts.put("personCountry",person.country());}
++                facts.put("journeyPresent",journey!=null);
++                if(journey!=null){facts.put("journeyStage",journey.stage());facts.put("journeyTerminal",journey.terminal());}
++                var contracts=(Map<?,?>)field(CommerceState.class,services.commerce(),"contracts");boolean security=false;int scannedContracts=0;
++                for(var value:contracts.values()){
++                    if(scannedContracts++>=64)break;var contract=(Contract)value;
++                    security|=contract.kind==ContractKind.SECURITY&&contract.status==ContractStatus.ACTIVE&&Objects.equals(worker.hunterId,contract.specialist);
++                }
++                facts.put("securityReservedInScan",security);facts.put("contractCount",contracts.size());facts.put("contractScanLimit",64);
++            }
++            var countries=(CountrySavedData)cache(CountryServer.class,"ACTIVE").get(server);
++            facts.put("countryCachePresent",countries!=null);facts.put("countryHealthy",countries!=null&&countries.healthy());
++            if(countries!=null&&countries.healthy()){
++                var citizen=countries.state().citizen(worker.hunterId);facts.put("citizenPresent",citizen!=null);
++                facts.put("citizenResidence",citizen==null?null:citizen.residence());
++                facts.put("bodyCountry",countries.state().countryAt(body.getX(),body.getZ()));
++            }
++            var power=com.huntersandgates.platform.PowerOperations.class;
++            var control=cache(power,"CONTROLS").get(body);var states=(List<?>)cache(power,"STATES").get(body);
++            facts.put("powerControl",identity(control));
++            if(control!=null){facts.put("powerControlMode",field(control.getClass(),control,"mode"));
++                facts.put("powerControlUntil",field(control.getClass(),control,"until"));}
++            var powerStates=new ArrayList<Map<String,Object>>();
++            if(states!=null)for(var state:states.subList(0,Math.min(4,states.size()))){
++                var spec=(com.huntersandgates.platform.PowerCatalog.Step)field(state.getClass(),state,"spec");
++                powerStates.add(Map.of("id",field(state.getClass(),state,"id"),"type",spec.type(),
++                        "until",field(state.getClass(),state,"until"),"sameLevel",field(state.getClass(),state,"level")==level));
++            }
++            facts.put("powerStates",powerStates);facts.put("powerStateCount",states==null?0:states.size());
++            facts.put("powerLeaseReevaluation","not performed");
++            var tournament=com.huntersandgates.tournament.TournamentService.class;
++            facts.put("tournamentSpectator",cache(tournament,"SPECTATORS").containsKey(body));
++            facts.put("tournamentRecovery",cache(tournament,"RECOVERY").containsKey(body));
++            var bouts=(Map<?,?>)cache(tournament,"BOUTS").get(server);boolean participant=false;int boutsScanned=0;
++            if(bouts!=null)for(var bout:bouts.values()){
++                if(boutsScanned++>=64)break;
++                participant|=field(bout.getClass(),bout,"first")==body||field(bout.getClass(),bout,"second")==body;
++            }
++            facts.put("tournamentDirectParticipant",participant);facts.put("tournamentBoutCount",bouts==null?0:bouts.size());
++            facts.put("tournamentBoutScanLimit",64);facts.put("tournamentSavedData",identity(cache(tournament,"DATA").get(server)));
++            facts.put("worldOrOwnerLookups","not performed");
++            facts.put("eligibilityReevaluation","not performed; cached guard fields only, no lease, arena, owner, or world-identity reevaluation");
++        }catch(Throwable observerFailure){facts.put("observerError",observerFailure.getClass().getName()+": "+observerFailure.getMessage());}
++        try{com.mojang.logging.LogUtils.getLogger().error("HG_TIMBER_POST_CONTROL_FAILURE {}",facts);}
++        catch(Throwable ignored){/* Observation must never replace the unchanged assertion failure. */}
++    }
++
++    private static Object field(Class<?> owner,Object target,String name)throws ReflectiveOperationException{
++        var field=owner.getDeclaredField(name);field.setAccessible(true);return field.get(target);
++    }
++    private static Map<?,?> cache(Class<?> owner,String name)throws ReflectiveOperationException{
++        return (Map<?,?>)field(owner,null,name);
++    }
++    private static String identity(Object value){return value==null?"null":value.getClass().getName()+"@"+Integer.toHexString(System.identityHashCode(value));}
+ }

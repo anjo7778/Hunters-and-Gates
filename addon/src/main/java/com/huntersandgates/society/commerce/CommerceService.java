@@ -166,8 +166,12 @@ public final class CommerceService {
      * exact-lot boundary; the existing auction/fixed-price escrow owns payment. */
     static boolean purchaseWorkshopSupply(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                           SocietyHunterProfile worker,WorkshopSupplySelection.Offer offer,ItemStack expected,long cycle){
+        return purchaseWorkshopSupplyResult(server,data,state,worker,offer,expected,cycle).ok();
+    }
+    static Result purchaseWorkshopSupplyResult(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                          SocietyHunterProfile worker,WorkshopSupplySelection.Offer offer,ItemStack expected,long cycle){
         if(!server.isSameThread()||cycle!=data.getSimulationCycle()||!canWork(server,worker)||!canRepair(server,worker)
-                ||offer==null||!WorkshopSupplyCatalog.plain(expected))return false;
+                ||offer==null||!WorkshopSupplyCatalog.plain(expected))return fail("Worker, cycle or original input unavailable.");
         var services=SocietyServices.state(server);var owner=Owner.hunter(worker.hunterId);var lot=state.lot(offer.lot());
         if(services==null||services.commerce()!=state||SocietyServices.nativeData(server)!=data
                 ||data.getHunterProfile(worker.hunterId)!=worker||lot==null||lot.owner.equals(owner)
@@ -176,18 +180,18 @@ public final class CommerceService {
                 ||cycle<lot.openedCycle||cycle>=lot.endsCycle
                 ||(lot.status!=LotStatus.AUCTION&&lot.status!=LotStatus.FIXED_PRICE)
                 ||state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)
-                    ||l.status==LotStatus.IN_TRANSIT&&owner.equals(l.owner)))return false;
+                    ||l.status==LotStatus.IN_TRANSIT&&owner.equals(l.owner)))return fail("Exact lot custody or outstanding purchase prevents procurement.");
         var actual=decode(lot.stack,server);
         if(!ItemStack.matches(expected,actual)||!WorkshopSupplyCatalog.plain(actual)
-                ||!offer.item().equals(WorkshopSupplyCatalog.id(actual))||offer.count()!=actual.getCount())return false;
+                ||!offer.item().equals(WorkshopSupplyCatalog.id(actual))||offer.count()!=actual.getCount())return fail("Original input no longer matches the selected offer.");
         int region=RegionalFreightService.residence(server,owner);
         var route=RegionalFreightService.checkBid(server,lot,owner);
-        if(region<0||!route.allowed()||!route.regional()||offer.local()!=(lot.stockCountry==region))return false;
+        if(region<0||!route.allowed()||!route.regional()||offer.local()!=(lot.stockCountry==region))return fail("Exact regional supply route changed.");
         long price=lot.status==LotStatus.FIXED_PRICE?lot.reserve:CommerceRules.nextBid(lot.reserve,lot.bid);
         long value=regionalMarketValue(server,data,state,owner,actual,cycle);
-        if(price!=offer.price()||price<1||value<1||price>CommerceRules.npcBidLimit(worker.marketGold,value,worker.greed))return false;
-        return lot.status==LotStatus.FIXED_PRICE?placeFixedPurchase(server,data,state,lot,owner,price,cycle,null).ok()
-            :placeBid(server,data,state,lot,owner,price,cycle,null).ok();
+        if(price!=offer.price()||price<1||value<1||price>CommerceRules.npcBidLimit(worker.marketGold,value,worker.greed))return fail("Native quote or wallet budget changed.");
+        return lot.status==LotStatus.FIXED_PRICE?placeFixedPurchase(server,data,state,lot,owner,price,cycle,null)
+            :placeBid(server,data,state,lot,owner,price,cycle,null);
     }
     private static Result placeFixedPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              Lot lot,Owner buyer,long expected,long cycle,ServerPlayer present){

@@ -1317,10 +1317,34 @@ public final class NativeSocietyCommerceGameTests {
                 hunter.setInvulnerable(false);
                 hunter.setAbsorptionAmount(0F);
                 float beforeHit=hunter.getHealth();
-                boolean accepted=hunter.hurt(foe.damageSources().mobAttack(foe),10000);
+                // Existing NativeSocietyKineticGameTests uses 2048 to exercise
+                // the real Fighter non-reaction branch, not a synthetic damage event.
+                // Keep native defensive checks intact; seed this fixture only at the actual boundary.
+                var bus=net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+                boolean[] incoming={false};boolean[] cancelled={false};float[] pre={-1F};
+                java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> seed=e->{
+                    if(e.getEntity()==hunter&&e.getSource().getEntity()==foe){incoming[0]=true;hunter.level().random.setSeed(2048);}
+                };
+                java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> observe=e->{
+                    if(e.getEntity()==hunter&&e.getSource().getEntity()==foe)cancelled[0]=e.isCanceled();
+                };
+                java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> lethal=e->{
+                    if(e.getEntity()==hunter&&e.getSource().getEntity()==foe)pre[0]=e.getNewDamage();
+                };
+                bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,true,
+                    net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class,seed);
+                bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,true,
+                    net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class,observe);
+                bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,
+                    net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre.class,lethal);
+                boolean accepted;
+                try{accepted=hunter.hurt(foe.damageSources().mobAttack(foe),10000);}
+                finally{bus.unregister(seed);bus.unregister(observe);bus.unregister(lethal);}
                 boolean stillArmed=com.huntersandgates.equipment.SoulAnchorWard.armedNative(hunter);
-                helper.assertTrue(hunter.isAlive()&&hunter.getHealth()>=1&&!stillArmed,
+                helper.assertTrue(incoming[0]&&!cancelled[0]&&pre[0]>=beforeHit
+                        &&hunter.isAlive()&&hunter.getHealth()>=1&&!stillArmed,
                     "Native eligible fatal hit spends the single ward before death: accepted="+accepted
+                        +", incoming="+incoming[0]+", cancelled="+cancelled[0]+", finalBeforeWard="+pre[0]
                         +", before="+beforeHit+", after="+hunter.getHealth()+", stillArmed="+stillArmed
                         +", alive="+hunter.isAlive());
                 helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),

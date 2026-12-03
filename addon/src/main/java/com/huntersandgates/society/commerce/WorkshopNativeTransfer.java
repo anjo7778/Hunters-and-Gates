@@ -160,17 +160,42 @@ final class WorkshopNativeTransfer {
             var recovered=pattern.isEmpty()?ItemStack.EMPTY:handler.extractReserved(state,job,transfer.patternSlot());
             if(!ItemStack.matches(recovered,pattern)||!empty(handler))return quarantine(level,state,job);
             var receipt=new WorkshopCollection.Capture(job.id(),encode(level,actual),encode(level,recovered),level.getGameTime());
-            if(!WorkshopCollection.capture(state,job,receipt))return quarantine(level,state,job);
-            SocietyServices.changed(server);
-            // A captured receipt is unavailable stock. Even if a chunk
-            // checkpoint fails, settlement will recheck actual empty machines.
-            return WorkshopSaveCheckpoint.machines(level,station,WorkshopMachineCustody.pylon(level,job))
-                &&WorkshopSaveCheckpoint.society(level,state);
+            if(!WorkshopMachineCustody.recordCapture(level,state,job,receipt))return quarantine(level,state,job);
+            // First persist the actual extraction receipt and empty machine
+            // together; an interrupted society capture can then be recovered
+            // without recreating output from a recipe or unlocking originals.
+            if(!WorkshopSaveCheckpoint.machines(level,station,WorkshopMachineCustody.pylon(level,job)))return false;
+            if(!WorkshopCollection.capture(state,job,receipt))return false;
+            return WorkshopSaveCheckpoint.society(level,state);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){
             var current=state.workshopTransfers.get(job.id());
             if(current!=null&&current.phase()==WorkshopTransfers.Phase.COLLECTING)return quarantine(level,state,job);
             return false;
         }
+    }
+    /**
+     * Recover only a complete, actual machine-side extraction receipt.
+     * A missing/partial/foreign receipt, occupied inventory, incorrect mana
+     * or an unverified checkpoint never permits an extraction retry or refund.
+     */
+    static boolean recoverCapture(ServerLevel level,WorkshopReservations.Job job){
+        if(level==null||job==null||!level.getServer().isSameThread())return false;
+        var services=SocietyServices.state(level.getServer());if(services==null)return false;
+        var state=services.commerce();var transfer=state.workshopTransfers.get(job.id());
+        if(transfer==null||transfer.phase()!=WorkshopTransfers.Phase.COLLECTING
+                ||!WorkshopReservations.currentOriginals(state,job)||!WorkshopMachineCustody.marked(level,job)
+                ||!NativeWorkshopIsolation.isolated(level,job.station(),job.pylon(),0))return false;
+        var receipt=WorkshopMachineCustody.captured(level,job);
+        if(!WorkshopCollection.matches(transfer,receipt)||level.getGameTime()<receipt.collectedAt())return false;
+        var station=WorkshopMachineCustody.anvil(level,job);var source=WorkshopMachineCustody.pylon(level,job);
+        try{
+            var handler=inventory(station);
+            if(!layout(station,handler,transfer)||!empty(handler)
+                    ||transfer.initialMana()-integer(source,"storedMana")!=transfer.manaCost()
+                    ||!WorkshopSaveCheckpoint.machines(level,station,source)
+                    ||!WorkshopCollection.capture(state,job,receipt))return false;
+            return WorkshopSaveCheckpoint.society(level,state);
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
     }
     /**
      * Candidate settlement, deliberately not scheduled. Ordered checkpoints gate all physical writes.
@@ -183,7 +208,8 @@ final class WorkshopNativeTransfer {
         var state=services.commerce();var transfer=state.workshopTransfers.get(job.id());
         var captured=state.workshopCaptures.get(job.id());
         if(transfer==null||transfer.phase()!=WorkshopTransfers.Phase.CAPTURED||captured==null
-                ||level.getGameTime()<captured.collectedAt()||!WorkshopMachineCustody.marked(level,job)
+                ||level.getGameTime()<captured.collectedAt()||!captured.equals(WorkshopMachineCustody.captured(level,job))
+                ||!WorkshopMachineCustody.marked(level,job)
                 ||!WorkshopReservations.currentOriginals(state,job)
                 ||!NativeWorkshopIsolation.isolated(level,job.station(),job.pylon(),0))return false;
         var station=WorkshopMachineCustody.anvil(level,job);var pylon=WorkshopMachineCustody.pylon(level,job);

@@ -2125,6 +2125,55 @@ justify it.
   authority; it does not transfer predicted injuries or simulate physical
   combat. No main merge, publication or Test Studio activation.
 
+## Fifty-ninth slice: native Hunter settlement/forecast comparison receipts
+
+- At the existing native guild resolveNpcRaid recordRaidProfiles call and
+  independent resolveLiveRaids finishRaid call (descriptors checked against
+  pinned inventory 46946445578), capture only the last already-observed
+  forecast from a still-owned, due, unobserved occupation. Require exact
+  native gate, current token, frozen roster, physical evidence, rank, due
+  tick, forecast codec and withdrawal metadata. No advancement at settlement,
+  invented final turn, new success roll, injury, resource deduction or reward.
+- Require the actual native settlement participant collection to match the
+  forecast's complete unique roster. Snapshot each existing registered
+  profile's raid/win/loss counters; call the original transaction exactly
+  once, unchanged, then compare only if every native counter changes by
+  exactly one consistent committed outcome and the existing native debrief
+  ledger contains the corresponding latest receipt. The capture is single
+  use, bound to the same service instance and native cycle. A partial,
+  replayed, untrusted or missing native commit cannot annotate any member.
+- Extend the existing 64-byte-per-Hunter debrief format, version 2 uses
+  previously reserved bytes for the last forecast phase, observed turn count,
+  modeled condition and modeled fatigue. Version 1 stays byte-for-byte
+  canonical without comparisons; total cap stays 1,048,588 bytes at 16,384
+  Hunters. New actual outcomes replace old comparisons; previous native
+  recovery and outcome logic is unchanged. The current-guild private
+  debrief view displays explicitly modeled phase and turns, not private
+  raw condition/fatigue or a certified actual clear.
+- Executed Java 21 against exact committed helper blob
+  `2c37146fb9e7886aef7486a7d32b0a39b8edf7c4` and prior ExpeditionProgress,
+  ForecastTechnique, ForecastTriage blobs: 10,000 randomized settlement
+  scenarios, 256,247 Hunter rows, 1,261,376 assertions, 20,000 codec
+  round trips, 30,000 malformed checkpoint rejections and full 16,384
+  row capacity. Verified legacy bytes with an independent old-format
+  encoder, atomic invalid batches, native rest invariance, replay refusal
+  and replacement by a later actual outcome. Added JUnit and a controlled
+  real native guild resolver GameTest with actual native admission,
+  observed forecast, due argument, exact counter commit and matching
+  comparison. Native compilation, positive independent settlement,
+  actual live-world observation and full gameplay remain unverified.
+- Actual checkpoint 52 run 46999489018 passed 480/480 full-pack and
+  282/282 absent-Society tests; checkpoint 53 run 47001066218 passed
+  481/481 and 282/282. Both still report the older commerce annotation
+  collector issue; its correction in slice 54 and pinned dungeon content
+  audit remain queued. Do not interpret these earlier runs as proof of
+  later features.
+- This compares actual Hunter counter outcomes; it does not certify
+  completed guild treasury/mining settlement, nor replace native success
+  or casualty decisions with a generic forecast. Actual reviewed
+  dungeon-content simulation and authoritative physical handoff/rescue
+  remain open. No main merge, publication or activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

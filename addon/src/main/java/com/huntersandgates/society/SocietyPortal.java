@@ -332,6 +332,7 @@ public final class SocietyPortal {
                     result.add(row("debrief-"+debrief.hunter(),"Raid debrief · "+safe(debrief.name(),120),List.of(
                             display(debrief.outcome())+" · native threat "+debrief.threat()+" · day "+debrief.cycle(),
                             "Recorded condition: "+display(debrief.condition()),
+                            debrief.forecastSummary(),
                             debrief.resting()?"Rest preferred through day "+(debrief.restUntil()-1)
                                     :"No additional tactical rest restriction",
                             "Current guild roster only; observed native result, not a second settlement."),List.of()));

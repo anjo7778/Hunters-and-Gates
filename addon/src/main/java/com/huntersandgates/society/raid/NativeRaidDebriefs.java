@@ -15,7 +15,13 @@ public final class NativeRaidDebriefs {
     private NativeRaidDebriefs() {}
     public record Before(UUID hunter, UUID guild, Counters counters) {}
     public record View(UUID hunter, String name, long cycle, int threat, Outcome outcome, Condition condition,
-                       long restUntil, boolean resting) {}
+                       long restUntil, boolean resting, Forecast forecast) {
+        public String forecastSummary(){
+            if(forecast==null)return "No matched encounter forecast.";
+            return "Modeled encounter: "+forecast.phase().name().toLowerCase(Locale.ROOT).replace('_',' ')
+                    +" ("+forecast.turns()+" observed turns); not an actual clear.";
+        }
+    }
 
     static SocietyServicesState owner(HunterSocietySavedData data) {
         if (!NativeTacticalReadiness.enabled(ServerLifecycleHooks.getCurrentServer(),data)) return null;
@@ -78,7 +84,7 @@ public final class NativeRaidDebriefs {
             if(profile==null||record==null||!guild.id.equals(profile.slrGuildId)||!guild.id.equals(record.guild())
                     ||registration!=null&&registration.concealed())continue;
             result.add(new View(member.id,profile.name,record.cycle(),record.threat(),record.outcome(),record.condition(),
-                    record.restUntil(),resting(data,profile)));
+                    record.restUntil(),resting(data,profile),record.forecast()));
         }
         return result.stream().sorted(Comparator.comparingLong(View::cycle).reversed().thenComparing(View::hunter)).limit(12).toList();
     }

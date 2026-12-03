@@ -537,6 +537,88 @@ public final class NativeSocietyEncounterGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    @SuppressWarnings("unchecked")
+    public static void nativeGuildSettlementAnnotatesOnlyActualRecordedHunterOutcomes(GameTestHelper helper)throws Exception{
+        try(var f=fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            services.autonomousTactics(true);
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            var level=helper.getLevel();
+            var gate=SololevelingModEntities.PORTAL_1.get().create(level);
+            helper.assertTrue(gate!=null,"Actual native portal is available");
+            var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
+            gate.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);gate.setNoGravity(true);
+            if(gate instanceof net.minecraft.world.entity.Mob mob)mob.setNoAi(true);
+            helper.assertTrue(level.addFreshEntity(gate),"Actual native portal is loaded");
+            try{
+                f.guild.level=10;
+                int rank=DungeonExpansionCompatibility.gateRank(gate);
+                String label=new String[]{"E","D","C","B","A","S"}[Math.clamp(rank,1,6)-1];
+                for(String role:new String[]{"Fighter","Tanker","Mage","Ranger","Assassin","Healer","Fighter","Tanker"}){
+                    var p=f.add(label,role,Math.max(100,HunterProgressionRules.gateTeamPower(rank)/2),30);
+                    p.discipline=80;p.reliability=80;
+                }
+                var isolated=new GuildSavedData();
+                var field=GuildSavedData.class.getDeclaredField("guilds");field.setAccessible(true);
+                ((java.util.Map<UUID,GuildData>)field.get(isolated)).put(f.guild.id,f.guild);
+                var runtime=com.nexshey.huntersociety.gate.GateWorldRuntime.class;
+                var start=runtime.getDeclaredMethod("tryStartNpcRaid",net.minecraft.server.level.ServerLevel.class,
+                        net.minecraft.world.entity.Entity.class,GuildSavedData.class,HunterSocietySavedData.class,long.class,Random.class);
+                start.setAccessible(true);
+                helper.assertTrue((Boolean)start.invoke(null,level,gate,isolated,f.society,level.getGameTime(),new Random(316)),
+                        "The actual paid native start creates the exact occupied roster");
+                var tags=gate.getPersistentData();
+                long due=tags.getLong("hs_live_npc_raid_due");
+                var ids=List.copyOf(com.nexshey.huntersociety.gate.GateEntryManager.occupiedHunterIds(gate));
+                var envelope=tags.getCompound("huntersgates_guild_raid_forecast");
+                helper.assertTrue(envelope.contains("state",net.minecraft.nbt.Tag.TAG_BYTE_ARRAY),
+                        "A long enough genuinely admitted gate has a forecast, not an invented result");
+                var initial=com.huntersandgates.society.raid.ExpeditionProgress.load(envelope.getByteArray("state"));
+                long observedAt=initial.tick()+initial.plan().cadence();
+                com.huntersandgates.society.raid.NativeAbstractGuildRaid.observeForecast(level,gate,isolated,f.society,observedAt,false);
+                var forecast=com.huntersandgates.society.raid.ExpeditionProgress.load(envelope.getByteArray("state"));
+                helper.assertTrue(forecast.turn()==1&&com.huntersandgates.society.raid.NativeAbstractGuildRaid.settlementForecast(
+                                level,gate,isolated,f.society,rank,due-1,false)==null
+                                &&com.huntersandgates.society.raid.NativeAbstractGuildRaid.settlementForecast(
+                                level,gate,isolated,f.society,rank,due,true)==null,
+                        "A not-due or physically observed gate cannot supply a forecast settlement receipt");
+                var verified=com.huntersandgates.society.raid.NativeAbstractGuildRaid.settlementForecast(level,gate,isolated,f.society,rank,due,false);
+                helper.assertTrue(forecast.equals(verified),"The exact due occupation supplies its last observed forecast");
+                var mismatched=new ArrayList<>(ids);mismatched.set(0,UUID.randomUUID());
+                helper.assertTrue(com.huntersandgates.society.raid.NativeForecastSettlement.begin(f.society,verified,mismatched,rank)==null,
+                        "The native transaction cannot substitute another Hunter for a forecast member");
+                var before=new java.util.HashMap<UUID,Long>();
+                for(UUID id:ids)before.put(id,f.society.getHunterProfile(id).raids);
+                helper.assertTrue(services.raidDebriefs().size()==0,"A forecast itself records no native outcome");
+                var resolve=runtime.getDeclaredMethod("resolveNpcRaid",net.minecraft.server.level.ServerLevel.class,
+                        net.minecraft.world.entity.Entity.class,GuildSavedData.class,HunterSocietySavedData.class,long.class);
+                resolve.setAccessible(true);
+                // Controlled due argument drives the real native resolver; no success or loss is forced.
+                resolve.invoke(null,level,gate,isolated,f.society,due);
+                for(var member:forecast.members()){
+                    var p=f.society.getHunterProfile(member.id());var receipt=services.raidDebriefs().last(member.id());
+                    helper.assertTrue(p!=null&&p.raids==before.get(member.id())+1&&receipt!=null
+                                    &&receipt.raidCounter()==p.raids&&receipt.forecast()!=null
+                                    &&receipt.forecast().equals(com.huntersandgates.society.raid.RaidDebriefLedger.Forecast.from(forecast,member)),
+                            "Only the actual native counter commit annotates its matched forecast for each occupied Hunter");
+                }
+                byte[] evidence=services.raidDebriefs().encode();
+                helper.assertTrue(java.util.Arrays.equals(evidence,
+                                com.huntersandgates.society.raid.RaidDebriefLedger.decode(evidence).encode()),
+                        "Matched forecast and actual native debrief survive the persisted ledger codec");
+            }finally{
+                com.nexshey.huntersociety.gate.GateWorldRuntime.clearGateRuntime(gate);
+                com.nexshey.huntersociety.gate.GateEntryManager.clearRaidOccupancy(gate);
+                net.solocraft.guild.GuildGateHelper.clearReservation(gate);
+                gate.discard();owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void independentAbstractScopeCannotAdoptEmptyOrObservedGate(GameTestHelper helper){
         try(var f=fixture(helper)){

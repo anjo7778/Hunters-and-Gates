@@ -1223,7 +1223,7 @@ public final class CommerceService {
             return fail("The lot has no valid ordinary market appraisal.");
         if(lot.dungeonMaterialSource!=null&&bidder.kind()!=Kind.PLAYER
                 &&!eligibleIndustrialBid(server,data,state,lot,bidder,amount,cycle))
-            return fail("Only an available native engineer with a matching workshop recipe and budget can buy this material.");
+            return fail("Only an eligible specialist with a matching native recipe and budget can buy this material.");
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
@@ -1536,8 +1536,14 @@ public final class CommerceService {
         if(profile==null||amount>IndustrialMaterialWork.budget(profile.marketGold))return false;
         if(state.lots.values().stream().anyMatch(other->other!=lot&&other.dungeonMaterialSource!=null
                 &&other.status!=LotStatus.CLAIMED&&(buyer.equals(other.owner)||buyer.equals(other.bidder))))return false;
+        ItemStack original=decode(lot.stack,server);
+        if(NpcRefining.isRecoveredRaw(original)){
+            int country=RegionalFreightService.residence(server,buyer);
+            return country>=0&&lot.stockCountry>=0&&cycle==data.getSimulationCycle()
+                &&NpcRefining.wantsRecoveredRaw(server,data,state,profile,original);
+        }
         if(!IndustrialMaterialWork.available(server,data,profile,cycle))return false;
-        return !IndustrialMaterialWork.plan(server,decode(lot.stack,server)).isEmpty();
+        return !IndustrialMaterialWork.plan(server,original).isEmpty();
     }
 
     /** After real auction settlement, one work receipt transforms the original source lot in place.
@@ -1549,7 +1555,15 @@ public final class CommerceService {
         ItemStack original=decode(lot.stack,server);
         if(original.isEmpty())return;
         if(!lot.materialProcessed){
-            if(IndustrialMaterialWork.available(server,data,hunter,cycle)){
+            if(NpcRefining.isRecoveredRaw(original)){
+                int country=RegionalFreightService.residence(server,lot.owner);
+                if(country>=0&&NpcRefining.wantsRecoveredRaw(server,data,state,hunter,original)
+                        &&state.handoffRecoveredOre(lot,country,cycle)){
+                    data.setDirty();return;
+                }
+                // If specialist, route or recipe changed after purchase, preserve the
+                // original lot; ordinary player resale remains possible after holding.
+            }else if(IndustrialMaterialWork.available(server,data,hunter,cycle)){
                 ItemStack output=IndustrialMaterialWork.plan(server,original);
                 if(!output.isEmpty()){
                     CompoundTag exact=encode(output,server);
@@ -1579,7 +1593,9 @@ public final class CommerceService {
                 ||lot.endsCycle>0&&(cycle<lot.endsCycle||cycle-lot.endsCycle<2))return;
         ItemStack stack=decode(lot.stack,server);
         if(!com.huntersandgates.immersion.NativeDungeonMaterialWork.material(stack))return;
-        startAuction(lot,nativeValue(stack,data),3,cycle);state.changed();
+        long reserve=NpcRefining.isRecoveredRaw(stack)?marketValue(stack,data):nativeValue(stack,data);
+        if(reserve<1)return;
+        startAuction(lot,reserve,3,cycle);state.changed();
     }
 
     private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle,RegionalAuctionMarket market) {

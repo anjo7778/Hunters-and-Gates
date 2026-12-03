@@ -72,6 +72,7 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_raid_suites_are_required_and_unchecked_annotation_is_counted(self):
         self.assertEqual(evidence.SOCIETY_TESTS["encounters"], "NativeSocietyEncounterGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["raid_combat"], "NativeSocietyCombatGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["gate_break_response"], "NativeSocietyMonsterGateGameTests")
         path = self.sources / (evidence.SOCIETY_TESTS["encounters"] + ".java")
         path.write_text(path.read_text().removesuffix("}") +
                         '@GameTest(template="empty") @SuppressWarnings("unchecked") public static void newRaidRegression(GameTestHelper helper) {}\n}')

@@ -212,10 +212,23 @@ public final class NativeSocietyMonsterGateGameTests {
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void nativeSsResponsePoolsLawfulGuildsAndKeepsNativeOutcomes(GameTestHelper helper) {
         traceFailures(helper);
-        withRegionalTerrain(helper, () -> nativeSsResponseAfterLoaded(helper));
+        withRegionalTerrain(helper, () -> nativeSsResponseAfterLoaded(helper,false));
     }
-    private static void nativeSsResponseAfterLoaded(GameTestHelper helper) {
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void nativeTacticalSsResponseKeepsLawfulAnchorsAndSingleNativeSettlement(GameTestHelper helper) {
+        traceFailures(helper);
+        withRegionalTerrain(helper, () -> nativeSsResponseAfterLoaded(helper,true));
+    }
+
+    private static void nativeSsResponseAfterLoaded(GameTestHelper helper,boolean tactical) {
         try (var f = new Fixture(helper,true)) {
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            services.autonomousTactics(tactical);
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
             var countries = CountryServer.data(f.server).state(); int origin = countries.countryAt(f.origin.getX(),f.origin.getZ());
             helper.assertTrue(origin >= 0 && countries.config().countryCount() >= 3, "Three native regional policies are available");
             int aid = (origin+1)%countries.config().countryCount(), closed = (origin+2)%countries.config().countryCount();
@@ -264,6 +277,7 @@ public final class NativeSocietyMonsterGateGameTests {
                             && f.hunters.stream().map(SocietyHunterProfile::save).toList().equals(nativeResults)
                             && records.size()==1 && "SUCCESS".equals(records.getFirst().outcome),
                     "A reconstructed native incident restores its already observed resolution and normal release lifecycle without redispatch, duplicate operations or a second reward");
+            }finally{owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);}
         }
         helper.succeed();
     }

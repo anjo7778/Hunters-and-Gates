@@ -2077,6 +2077,16 @@ justify it.
   authoritative withdrawal/extraction, handoff and final integration.
   No main merge, publication or Test Studio activation.
 
+### Native response acceptance extension
+
+- Retain the existing SS+ actual native response/closed-border/identity/
+  native settlement/reload regression with tactics explicitly off and
+  run the same native fixture with tactics explicitly enabled as a new
+  required GameTest. Add the existing native gate-break response suite
+  to exact release evidence collection. Source inventory recognizes all
+  6 annotated methods in that class including the new case; this is
+  not a passed native test. Native integration acceptance remains queued.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

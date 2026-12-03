@@ -68,13 +68,23 @@ final class WorkshopCityFurnishing {
         var context=new DirectionalPlaceContext(level,pos,Direction.NORTH,item,Direction.UP);
         return block.place(context).consumesAction()&&level.getBlockState(pos).is(block.getBlock());
     }
+    /** Procurement never installs anything or trusts a metadata-only facility. */
+    static boolean installed(ServerLevel level,CommerceState state,NpcWorkshopAdmission.Bay bay){
+        try{
+            var planned=receipt(bay);var site=state.workshopFurnishings.get(planned.facility());
+            return site!=null&&site.complete()&&same(site,planned)&&physical(level,site)
+                &&NpcWorkshopAdmission.CityAccess.proof(level,bay,site.station(),false)
+                &&NpcWorkshopAdmission.CityAccess.proof(level,bay,site.pylon(),false)
+                &&NpcWorkshopAdmission.CityAccess.proof(level,bay,site.pylon().above(),false);
+        }catch(RuntimeException|LinkageError unavailable){return false;}
+    }
     /** A receipt prevents automatic reinstallation after destruction or partial failure. */
     static boolean readyOrInstall(ServerLevel level,CommerceState state,NpcWorkshopAdmission.Bay bay){
         if(!ModList.get().isLoaded("slrforge")||level==null||!level.getServer().isSameThread())return false;
         var planned=receipt(bay);var prior=state.workshopFurnishings.get(planned.facility());
         if(prior!=null){
             if(!same(prior,planned)||!physical(level,prior))return false;
-            if(prior.complete())return true;
+            if(prior.complete())return installed(level,state,bay);
             var a=WorkshopMachineCustody.anvil(level,prior.station());var p=WorkshopMachineCustody.pylon(level,prior.pylon());
             if(!NativeWorkshopIsolation.isolated(level,prior.station(),prior.pylon(),0)
                     ||!WorkshopSaveCheckpoint.machines(level,a,p))return false;

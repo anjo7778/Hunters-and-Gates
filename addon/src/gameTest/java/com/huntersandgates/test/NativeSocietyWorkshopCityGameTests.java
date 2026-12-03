@@ -141,6 +141,50 @@ public final class NativeSocietyWorkshopCityGameTests {
             for(int slot=0;slot<inv.getSlots();slot++)helper.assertTrue(inv.getStackInSlot(slot).isEmpty(),"No free original manufacturing stock");
             helper.assertTrue((Boolean)ready.invoke(null,level,commerce,bay)&&level.getBlockEntity(station)==anvil
                 &&level.getBlockEntity(pylon)==power,"Repeated installation does not replace original machines");
+            // Real seller-held material, pattern and fuel enter the existing
+            // native escrow. The procurement decision must not buy the first
+            // ingredient until the complete reviewed route is available.
+            try(var seller=TestHunters.unawakened(helper)){
+                var customer=seller.player;
+                countries.enroll(customer.getUUID(),true,"Test supplier",capital.x(),capital.z(),true,null,cycle);
+                var supply=Class.forName("com.huntersandgates.society.commerce.NpcWorkshopSupply");
+                var purchase=supply.getDeclaredMethod("tryPurchase",MinecraftServer.class,com.nexshey.huntersociety.data.HunterSocietySavedData.class,
+                    CommerceState.class,SocietyHunterProfile.class,
+                    com.huntersandgates.society.commerce.RegionalAuctionMarket.class,long.class);
+                purchase.setAccessible(true);
+                var stock=NativeForgePowerGameTests.stack(helper,"huntersgates:argentite_ingot").copyWithCount(2);
+                customer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,stock.copy());
+                var offered=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(customer,data,commerce,1,3);
+                helper.assertTrue(offered.ok()&&customer.getMainHandItem().isEmpty(),"Real supplier escrows original ingot stack: "+offered.message());
+                String key="huntersgates.experimentalNativeWorkshops";String old=System.getProperty(key);
+                try{
+                    System.setProperty(key,"true");
+                    long wallet=smith.marketGold;
+                    helper.assertTrue(!(Boolean)purchase.invoke(null,server,data,commerce,smith,
+                            com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle)
+                            &&smith.marketGold==wallet&&commerce.lot(offered.id()).status==CommerceState.LotStatus.FIXED_PRICE,
+                        "Incomplete route cannot spend the native worker's money");
+                    for(String item:List.of("slrforge:sword_blade_pattern","sololeveling:mana_crystal_s")){
+                        var actual=NativeForgePowerGameTests.stack(helper,item);
+                        customer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,actual);
+                        var listing=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(customer,data,commerce,1,3);
+                        helper.assertTrue(listing.ok()&&customer.getMainHandItem().isEmpty(),"Real exact donor supply in funded market: "+listing.message());
+                    }
+                    helper.assertTrue((Boolean)purchase.invoke(null,server,data,commerce,smith,
+                        com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle),
+                        "Assigned native workshop specialist selects an actual complete affordable supply route");
+                    var purchased=commerce.lot(offered.id());
+                    helper.assertTrue(smith.marketGold==wallet-1&&purchased.owner.equals(CommerceState.Owner.hunter(smith.hunterId))
+                            &&purchased.status==CommerceState.LotStatus.STORED&&purchased.stockCountry==0
+                            &&net.minecraft.world.item.ItemStack.matches(stock,
+                                net.minecraft.world.item.ItemStack.parseOptional(level.registryAccess(),purchased.stack))
+                            &&commerce.payments().stream().anyMatch(p->p.owner.equals(CommerceState.Owner.player(customer.getUUID()))&&p.amount==1),
+                        "One exact local original stack, one real native gold debit, one seller payable");
+                    helper.assertTrue(commerce.lots().stream().filter(l->l.status==CommerceState.LotStatus.FIXED_PRICE).count()==2
+                            &&NativeForgePowerGameTests.integer(power,"storedMana")==0,
+                        "One decision buys only one real lot and never mints or transfers mana");
+                }finally{if(old==null)System.clearProperty(key);else System.setProperty(key,old);}
+            }
             var recovered=CommerceState.fromTag(commerce.toTag());
             helper.assertTrue(recovered.toTag().equals(commerce.toTag()),"Exact one-time furnishing receipt survives serialization");
             level.setBlock(station,Blocks.AIR.defaultBlockState(),3);

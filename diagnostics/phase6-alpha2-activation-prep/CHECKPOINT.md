@@ -1,3 +1,19 @@
+# Activation preparation reconciled to active alpha.1
+
+At this checkpoint main is `c5a29912ba7190cb4eb03986d059df53b72979d3`.
+PR #198 changes only the two active definitions to the published alpha.1 pin.
+The baseline copies and incomplete draft now retain those exact active bytes;
+the ten CF records, six overrides and delivery helper hashes remain unchanged.
+The actual alpha.2 release pin is still unavailable. No incomplete definition
+has been applied, installed or qualified. The finalizer still refuses stale
+baseline bytes and requires the real published alpha.2 JAR/hash/size.
+
+The earlier recovery record below is historical. Its frozen alpha.7 baseline,
+README and provenance are preserved in parent `4809ae39`; this new checkpoint
+updates them deliberately after the independently read main activation.
+
+## Earlier recovery record
+
 # Incomplete activation preparation recovery checkpoint
 
 This directory preserves an offline preparation snapshot after the local

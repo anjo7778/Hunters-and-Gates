@@ -84,11 +84,11 @@ def main():
     lock = json.loads((HERE / "incomplete/pack.lock.incomplete.json").read_text())
     pins = {entry["projectID"]: entry for entry in json.loads((HERE / "dependency-pins.json").read_text())}
     require(manifest["files"][:10] == old_manifest["files"] and lock["mods"][:10] == old_lock["mods"],
-            "An original alpha.7 CurseForge record changed.")
+            "An original active CurseForge record changed.")
     require(lock["overrides"] == old_lock["overrides"] and len(lock["overrides"]) == 6,
             "The original override records changed.")
     require(lock["first_party"] == old_lock["first_party"],
-            "The incomplete draft must retain the untouched alpha.7 first-party pin.")
+            "The incomplete draft must retain the untouched active first-party pin.")
     require(lock["schema"] == 3 and manifest["version"] == VERSION, "Invalid prepared target version.")
     require(lock["mods"][10:] == [pins[p] for p in (269024, 266707, 309927)],
             "Prepared CurseForge additions differ from the reviewed records.")

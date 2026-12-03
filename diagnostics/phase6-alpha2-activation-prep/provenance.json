@@ -1,9 +1,9 @@
 {
   "status": "INCOMPLETE_NOT_FOR_INSTALL_OR_COMMIT",
-  "active_pack": "0.5.0-alpha.7",
+  "active_pack": "0.6.0-alpha.1",
   "intended_pack": "0.6.0-alpha.2",
-  "active_main_commit": "e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28",
-  "first_party_alpha7_retained": true,
+  "active_main_commit": "c5a29912ba7190cb4eb03986d059df53b72979d3",
+  "first_party_alpha7_retained": false,
   "alpha2_release_pin_available": false,
   "planned_installed_archive_count": 16,
   "preserved_cf_records": 10,
@@ -34,8 +34,8 @@
     "overrides/config/hunter_society/skin_library.json": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
   },
   "baseline_files": {
-    "manifest.json": "f158e94039db5760f35e090a3fcb3c992be51aceeb2f7885162e1d5a41c34da6",
-    "pack.lock.json": "ad97896ecf0ca80105663d1eef5209c4c4a3400122f60b53d061802fe65c68a9"
+    "manifest.json": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f",
+    "pack.lock.json": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
   },
   "studio_delivery_commit": "597ce243ebad10f3e7d4a1bfc654cb1532f4e937",
   "delivery_code_sha256": {
@@ -43,5 +43,8 @@
     "patch_automobility.py": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b"
   },
   "release_acceptance": false,
-  "activation_acceptance": false
+  "activation_acceptance": false,
+  "first_party_alpha1_retained": true,
+  "reconciled_from_preparation_commit": "4809ae39e9b6a9d8835d8b7fbc6500a818ee91e4",
+  "baseline_change": "PR198 activated published alpha1; exact ten CF and six override bytes remain unchanged; no alpha2 pin exists"
 }

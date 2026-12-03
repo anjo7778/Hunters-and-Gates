@@ -1,0 +1,11 @@
+{
+  "scope": "Incomplete preparation baseline reconciliation; no installed pack, source release, alpha2 bytes or acceptance claimed",
+  "active_main": "c5a29912ba7190cb4eb03986d059df53b72979d3",
+  "active_pack": "0.6.0-alpha.1",
+  "preserved_cf_records": 10,
+  "preserved_overrides": 6,
+  "delivery_helpers_equal_reviewed_studio": true,
+  "alpha2_release_pin_available": false,
+  "planned_archive_count": 16,
+  "main_files_changed": false
+}

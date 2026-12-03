@@ -4,12 +4,12 @@ This isolated directory is not a usable or accepted pack candidate. Do not commi
 or apply `runtime-additions.INCOMPLETE.patch`, rename the incomplete JSON files
 into a launcher definition, install them, or dispatch delivery/native tests now.
 The alpha.2 first-party release pin is deliberately absent: the draft preserves
-the exact alpha.7 first-party record until a real published alpha.2 JAR exists.
+the exact alpha.1 first-party record until a real published alpha.2 JAR exists.
 
 ## Frozen preparation
 
-- Active definition: main `e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28`, pack
-  `0.5.0-alpha.7`, Minecraft `1.21.1`, NeoForge `21.1.259`.
+- Active definition: main `c5a29912ba7190cb4eb03986d059df53b72979d3`, pack
+  `0.6.0-alpha.1`, Minecraft `1.21.1`, NeoForge `21.1.259`.
 - Preserve all ten original CurseForge records, in their original order, and all
   six override records and files exactly. `base/` contains those original bytes.
 - Add CF Lost Cities `269024/9730707`, MTR `266707/8371973`, and Curios
@@ -26,7 +26,7 @@ the exact alpha.7 first-party record until a real published alpha.2 JAR exists.
 
 `incomplete/manifest.incomplete.json` has the intended alpha.2 pack version.
 `incomplete/pack.lock.incomplete.json` has schema 3 and the added runtimes but
-still has the untouched alpha.7 addon pin. Neither file has a launcher-recognized
+still has the untouched alpha.1 addon pin. Neither file has a launcher-recognized
 filename. The preview patch is **incomplete** for the same reason.
 
 ## Finalize only after actual publication
@@ -41,7 +41,7 @@ filename. The preview patch is **incomplete** for the same reason.
    https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.6.0-alpha.2/huntersgates-0.6.0-alpha.2.jar
 
 3. Refresh a separate checkout from current main. Its active manifest, lock and
-   six overrides must still match the frozen alpha.7 definition. If they differ,
+   six overrides must still match the frozen alpha.1 definition. If they differ,
    reconcile the current definition before finalizing; do not apply stale pins.
 4. Fill the following arguments from the actual published release. These are
    placeholder argument names, not guessed release values. The helper performs

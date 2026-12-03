@@ -3,6 +3,7 @@ package com.huntersandgates.society.commerce;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesStorage;
 import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
+import com.huntersandgates.society.mixin.WorkshopChunkMapInvoker;
 import com.mojang.logging.LogUtils;
 import java.nio.channels.FileChannel;
 import java.nio.file.Files;
@@ -44,7 +45,8 @@ final class WorkshopSaveCheckpoint {
             // Do not rely on creating a new directory entry mid-transaction.
             if(!Files.isRegularFile(path))return false;
             var expected=state.toTag();
-            data.setDirty();storage.save();
+            data.setDirty();data.save(path.toFile(),level.registryAccess());
+            if(data.isDirty())return false;
             try(var channel=FileChannel.open(path,StandardOpenOption.WRITE)){channel.force(true);}
             var disk=NbtIo.readCompressed(path,NbtAccounter.create(READ_BUDGET));
             boolean matches=matchesCommerce(disk,expected)&&expected.equals(state.toTag());
@@ -78,7 +80,16 @@ final class WorkshopSaveCheckpoint {
             // Flush native chunk writes, then read the actual saved chunk
             // through its own I/O worker, not the live block entity.
             var cache=level.getChunkSource();
-            cache.save(true);cache.chunkMap.flushWorker();
+            var writer=(WorkshopChunkMapInvoker)(Object)cache.chunkMap;
+            var chunks=new LinkedHashSet<ChunkPos>();
+            for(var pos:expected.keySet())chunks.add(new ChunkPos(pos));
+            for(var chunk:chunks){
+                var loaded=cache.getChunkNow(chunk.x,chunk.z);
+                if(loaded==null)return false;
+                loaded.setUnsaved(true);
+                if(!writer.huntersgates$saveWorkshopChunk(loaded)){loaded.setUnsaved(true);return false;}
+            }
+            cache.chunkMap.flushWorker();
             var disk=new HashMap<ChunkPos,CompoundTag>();
             for(var entry:expected.entrySet()){
                 var chunk=new ChunkPos(entry.getKey());

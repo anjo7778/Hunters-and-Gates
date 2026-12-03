@@ -84,6 +84,17 @@ public final class NativeAbstractIndependentRaid {
     private static boolean validLevel(ServerLevel level,Entity gate){
         return level!=null&&gate!=null&&gate.level()==level&&!gate.isRemoved()&&level.getServer().isSameThread();
     }
+    /** Read only the forecast still owned by this exact unobserved native settlement. */
+    public static ExpeditionProgress.State settlementForecast(ServerLevel level,Entity gate,HunterSocietySavedData data,
+            UUID group,int rank,long now,boolean observed){
+        if(!validLevel(level,gate)||observed||group==null||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return null;
+        var current=capture(level,gate,data);
+        if(current==null||rank!=current.rank()||now<current.due()||!group.equals(current.token().getUUID("group"))
+                ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return null;
+        return NativeRaidForecast.settlementState(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),current.members(),
+                current.due(),current.rank(),false,FORECAST_INTERVAL,now);
+    }
+
     private static void revoke(Entity gate){
         var scope=SCOPE.get();
         if(scope!=null&&scope.level==gate.level())scope.evidence.invalidate(gate);

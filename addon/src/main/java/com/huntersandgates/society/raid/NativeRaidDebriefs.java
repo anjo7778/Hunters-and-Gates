@@ -17,11 +17,11 @@ public final class NativeRaidDebriefs {
     public record View(UUID hunter, String name, long cycle, int threat, Outcome outcome, Condition condition,
                        long restUntil, boolean resting) {}
 
-    private static SocietyServicesState owner(HunterSocietySavedData data) {
+    static SocietyServicesState owner(HunterSocietySavedData data) {
         if (!NativeTacticalReadiness.enabled(ServerLifecycleHooks.getCurrentServer(),data)) return null;
         return ((SocietyServicesCarrier)(Object)data).hg$getServices();
     }
-    private static Counters counters(SocietyHunterProfile profile) {
+    static Counters counters(SocietyHunterProfile profile) {
         if (profile == null || profile.raids < 0 || profile.wins < 0 || profile.losses < 0) return null;
         return new Counters(profile.raids,profile.wins,profile.losses);
     }

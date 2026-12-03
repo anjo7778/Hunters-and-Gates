@@ -1,6 +1,7 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.raid.NativeAbstractIndependentRaid;
+import com.huntersandgates.society.raid.NativeForecastSettlement;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -72,6 +73,20 @@ public abstract class AbstractIndependentRaidPressureMixin {
             NativeAbstractIndependentRaid.observeForecast(level,gate,HunterSocietySavedData.get(level.getServer().overworld()),
                     level.getGameTime(),hasActiveObservers(gate));
         }
+    }
+
+    // Only the unobserved native resolver's finishRaid call, not completeObservedRaid.
+    @WrapOperation(method="resolveLiveRaids(Lnet/minecraft/server/level/ServerLevel;"
+            +"Lcom/nexshey/huntersociety/data/HunterSocietySavedData;JLjava/util/Random;)Z",
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/hunter/IndependentHunterWorldRuntime;finishRaid("
+                    +"Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Ljava/util/UUID;ILjava/util/List;"
+                    +"Lcom/nexshey/huntersociety/data/HunterSocietySavedData;ZLjava/util/Random;)V"),require=1)
+    private static void hg$compareIndependentSettlement(ServerLevel level,Entity gate,UUID group,int rank,List<UUID> participants,
+            HunterSocietySavedData data,boolean success,Random random,Operation<Void> original,@Local(argsOnly=true) long now){
+        var state=NativeAbstractIndependentRaid.settlementForecast(level,gate,data,group,rank,now,hasActiveObservers(gate));
+        var before=NativeForecastSettlement.begin(data,state,participants,rank);
+        original.call(level,gate,group,rank,participants,data,success,random);
+        NativeForecastSettlement.committed(data,before,success);
     }
 
     @WrapOperation(method="resolveLiveRaids(Lnet/minecraft/server/level/ServerLevel;"

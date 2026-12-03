@@ -89,6 +89,17 @@ public final class NativeAbstractGuildRaid {
         return roster==null?nativeRequirement:AbstractRaidPressure.assess(roster,nativeRequirement,current.red()).adjustedRequirement();
     }
 
+    /** Read only the forecast still owned by this exact unobserved native settlement. */
+    public static ExpeditionProgress.State settlementForecast(ServerLevel level,Entity gate,GuildSavedData guilds,
+            HunterSocietySavedData data,int rank,long now,boolean observed){
+        if(!validLevel(level,gate)||observed||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return null;
+        var current=capture(level,gate,guilds,data);
+        if(current==null||rank!=current.rank()||now<current.due()
+                ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return null;
+        return NativeRaidForecast.settlementState(level,gate,NativeRaidForecast.GUILD,current.token(),roster(level,current),
+                current.due(),current.rank(),current.red(),FORECAST_INTERVAL,now);
+    }
+
     private static void revoke(Entity gate){
         var scope=SCOPE.get();if(scope!=null)scope.invalidate(gate);
         gate.getPersistentData().remove(TOKEN);

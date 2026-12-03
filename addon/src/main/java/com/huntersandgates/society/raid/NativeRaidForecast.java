@@ -53,6 +53,24 @@ final class NativeRaidForecast {
         }
     }
 
+    /** Do not advance or settle at this boundary; retain only the last valid observed state. */
+    static ExpeditionProgress.State settlementState(ServerLevel level,Entity gate,String key,CompoundTag token,
+            List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,long now){
+        if(roster==null||now<due||!level.getServer().isSameThread()||!tracked(gate,key))return null;
+        var tags=gate.getPersistentData();
+        if(!tags.contains(key,Tag.TAG_COMPOUND))return null;
+        var envelope=tags.getCompound(key);int schema=envelope.getInt("schema");
+        if(!envelope.contains("schema",Tag.TAG_INT)||(schema!=1&&schema!=2)
+                ||!envelope.contains("occupation",Tag.TAG_COMPOUND)||!token.equals(envelope.getCompound("occupation"))
+                ||!envelope.contains("state",Tag.TAG_BYTE_ARRAY))return null;
+        try{
+            var state=ExpeditionProgress.load(envelope.getByteArray("state"));
+            if(state.turn()<1||state.tick()>now||!RaidEncounterForecast.matches(state,gate.getUUID(),level.getSeed(),due,rank,red,interval,roster)
+                    ||schema==2&&!validWithdrawalMetadata(envelope,state))return null;
+            return state;
+        }catch(IllegalArgumentException invalid){return null;}
+    }
+
     static void observe(ServerLevel level,Entity gate,String key,CompoundTag token,
             List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,long now){
         if(!tracked(gate,key)||!level.getServer().isSameThread())return;

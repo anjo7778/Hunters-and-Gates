@@ -1,6 +1,7 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.raid.NativeAbstractGuildRaid;
+import com.huntersandgates.society.raid.NativeForecastSettlement;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -59,6 +60,21 @@ public abstract class AbstractGuildRaidPressureMixin {
             NativeAbstractGuildRaid.observeForecast(level,gate,GuildSavedData.get(level.getServer().overworld()),
                     HunterSocietySavedData.get(level.getServer().overworld()),level.getGameTime(),hasActiveObservers(gate));
         }
+    }
+
+    // Inventory 46946445578 identifies the exact existing native Hunter settlement call.
+    @WrapOperation(method="resolveNpcRaid(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;"
+            +"Lnet/solocraft/guild/GuildSavedData;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;J)V",
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/hunter/HunterLifeSimulation;recordRaidProfiles("
+                    +"Ljava/lang/Iterable;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;IZLjava/util/Random;Z)V"),require=1)
+    private static void hg$compareGuildSettlement(Iterable<UUID> participants,HunterSocietySavedData data,
+            int rank,boolean success,Random random,boolean mayInjure,Operation<Void> original,
+            @Local(argsOnly=true) ServerLevel level,@Local(argsOnly=true) Entity gate,
+            @Local(argsOnly=true) GuildSavedData guilds,@Local(argsOnly=true) long now){
+        var state=NativeAbstractGuildRaid.settlementForecast(level,gate,guilds,data,rank,now,hasActiveObservers(gate));
+        var before=NativeForecastSettlement.begin(data,state,participants,rank);
+        original.call(participants,data,rank,success,random,mayInjure);
+        NativeForecastSettlement.committed(data,before,success);
     }
 
     @WrapOperation(method="resolveNpcRaid(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;"

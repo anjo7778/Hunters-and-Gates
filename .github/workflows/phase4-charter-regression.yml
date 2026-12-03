@@ -45,3 +45,11 @@ jobs:
             addon/build/gametest-world/logs/
           if-no-files-found: error
           retention-days: 7
+
+  # Focused iteration only: do not rerun the ten passing acceptance jobs.
+  # Final publication still uses the complete default powers workflow.
+  failed-full-journey:
+    needs: charter-expiry
+    uses: ./.github/workflows/modern-world.yml
+    with:
+      journeys_only: true

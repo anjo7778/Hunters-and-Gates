@@ -85,9 +85,10 @@ public final class WorkshopScheduler {
         return switch(transfer.phase()){
             case LOADED -> WorkshopNativeTransfer.observe(level,job)==WorkshopNativeTransfer.Observation.READY
                 &&WorkshopNativeTransfer.collect(level,job);
-            case COLLECTING -> WorkshopNativeTransfer.recoverCapture(level,job);
+            case COLLECTING -> WorkshopNativeTransfer.recoverCapture(level,job)||WorkshopNativeTransfer.collect(level,job);
             case CAPTURED -> WorkshopNativeTransfer.settleCaptured(level,job,cycle);
-            case INTENT,QUARANTINED -> false;
+            case INTENT -> WorkshopNativeTransfer.recoverIntent(level,job);
+            case QUARANTINED -> false;
         };
     }
     private static boolean start(ServerLevel level,CommerceState state,HunterEntity actor){

@@ -456,6 +456,13 @@ public final class NativeSocietyGateLifecycleGameTests {
                         "The real gate entry creates exactly one native instance");
                 helper.assertTrue(com.huntersandgates.immersion.NativeDungeonMaterialWork.guildForInstance(dungeon,instanceId)==null,
                         "A real player-participating native dungeon cannot grant autonomous guild material collection");
+                boolean originalSystem = hunter.state().Player;
+                hunter.state().Player = true; // Controlled fixture unlock only, not a production grant.
+                try {
+                    helper.assertTrue(!com.huntersandgates.endgame.PrivateSystemArchive.observe(hunter.player)
+                        &&com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(hunter.player).orElseThrow().isEmpty(),
+                        "Actual active native instance is not yet a System clear");
+                } finally { hunter.state().Player = originalSystem; }
                 for (var encounter : instance.encounters()) {
                     for (var marker : encounter.markers()) force(marker.position());
                     encounter.triggerBounds().ifPresent(bounds -> force(center(bounds)));
@@ -513,6 +520,31 @@ public final class NativeSocietyGateLifecycleGameTests {
                 List<Portal12Entity> portals = exits();
                 if (portals.isEmpty()) return false;
                 helper.assertTrue(portals.size() == 1, "Native completion creates exactly one scoped actual return portal");
+                // Native gameplay above, not a completion setter, owns the actual clear.
+                // Unlock only the fixture's native System capability for the archive acceptance.
+                boolean originalSystem = hunter.state().Player;
+                try {
+                    hunter.state().Player = false;
+                    helper.assertTrue(com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(hunter.player).isEmpty()
+                        &&!com.huntersandgates.endgame.PrivateSystemArchive.observe(hunter.player),
+                        "Locked native System cannot view or create private entries");
+                    hunter.state().Player = true;
+                    var entryBefore = com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(hunter.player).orElseThrow();
+                    com.huntersandgates.endgame.PrivateSystemArchive.observe(hunter.player);
+                    var archive = com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(hunter.player).orElseThrow();
+                    helper.assertTrue(archive.size()==1&&archive.getFirst().instance().equals(instanceId)
+                            &&archive.getFirst().dungeon().equals(DUNGEON.toString())
+                            &&archive.getFirst().completedBosses()>0
+                            &&(entryBefore.isEmpty()||entryBefore.equals(archive))
+                            &&!com.huntersandgates.endgame.PrivateSystemArchive.observe(hunter.player),
+                        "Actual native clear recorded once; no repeated achievement");
+                    try(var outsider=TestHunters.awakened(helper)){
+                        outsider.state().Player=true;
+                        helper.assertTrue(com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(outsider.player)
+                                .orElseThrow().isEmpty(),
+                            "An unrelated native System owner cannot read the other participant's archive");
+                    }
+                } finally {hunter.state().Player=originalSystem;}
                 hunter.player.setPos(portals.getFirst().position());
                 portals.getFirst().mobInteract(hunter.player, InteractionHand.MAIN_HAND);
                 stage = 3;

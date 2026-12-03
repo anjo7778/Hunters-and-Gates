@@ -260,6 +260,32 @@ public final class CommerceState {
         return source!=null&&!materialRecovered(source)&&materialSourceCount()<MAX_MATERIAL_SOURCES;
     }
     /** Compact claimed lots into source-only receipts rather than erase their replay boundary. */
+    /** Convert one fully settled, local original material lot into ordinary paid
+     * warehouse custody. The source receipt is retained in the same saved owner,
+     * without a second live stack or an additional warehouse slot.
+     * Caller must verify the actual reviewed raw metal and specialist eligibility. */
+    boolean handoffRecoveredOre(Lot original,int country,long cycle){
+        if(original==null||country<0||cycle<0||lots.get(original.id)!=original
+                ||original.dungeonMaterialSource==null||original.materialProcessed
+                ||!original.id.equals(materialLotId(original.dungeonMaterialSource))
+                ||original.owner.kind()!=Kind.HUNTER||original.status!=LotStatus.STORED
+                ||original.stack.isEmpty()||original.stockCountry!=country
+                ||original.bids<=0||original.ownedSinceCycle<=original.createdCycle
+                ||original.endsCycle<=0||cycle<=original.endsCycle||cycle<original.ownedSinceCycle
+                ||original.equipped||original.bidder!=null||original.bid!=0||original.regionalBid
+                ||original.freight!=null||original.uniqueAegis||original.dutyArmament||!original.pressShop.isEmpty()
+                ||!original.accessorySlot.isEmpty()||!original.armorSlot.isEmpty()||original.armorViewEntity!=null
+                ||original.refining!=null||original.refiningFor!=null||original.workshopFor!=null)return false;
+        UUID source=original.dungeonMaterialSource;
+        if(retiredMaterialSources.contains(source)||retiredMaterialSources.size()>=MAX_MATERIAL_SOURCES)return false;
+        UUID id=UUID.nameUUIDFromBytes(("recovered-ore-input:"+source).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        if(lots.containsKey(id)||id.equals(original.id))return false;
+        var destination=new Lot(id,original.owner,original.stack,original.title,original.createdCycle);
+        destination.ownedSinceCycle=original.ownedSinceCycle;destination.stockCountry=country;
+        destination.lastActionCycle=cycle;
+        retiredMaterialSources.add(source);lots.remove(original.id);lots.put(id,destination);
+        changed();return true;
+    }
     boolean pruneClaimedLots(){
         boolean changed=false;
         var iterator=lots.values().iterator();

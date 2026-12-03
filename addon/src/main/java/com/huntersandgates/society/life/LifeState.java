@@ -109,6 +109,8 @@ public final class LifeState {
         public UUID predecessor() { return predecessor; }
         public UUID successor() { return successor; }
         public List<Memory> memories() { return List.copyOf(memories); }
+        /** Read-only checkpoint of an accepted in-person conversation. */
+        public long lastConversationWith(UUID player) { return playerConversations.getOrDefault(player, -1L); }
     }
     private static final class Relationship {
         UUID first; UUID second; int trust; int affection; int rivalry; int interactions;

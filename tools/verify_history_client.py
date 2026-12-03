@@ -11,6 +11,8 @@ FRAMES = {
     "history_archive_second": (1, "ALL"),
     "history_archive_hunters": (0, "HUNTERS"),
     "history_archive_rejoined": (0, "ALL"),
+    "history_archive_phone_first": (0, "ALL"),
+    "history_archive_phone_rejoined": (0, "ALL"),
 }
 FLAGS = ("initially_absent", "owner_command", "private_excluded", "native_incident_archived",
          "scout_accept_command", "scout_real_survey", "save_rejoin_verified")
@@ -24,6 +26,12 @@ CHECKS = {
     "calling News page receives its acknowledged action reply",
     "history publications and private objective survive actual world reopen",
     "rejoined client receives retained public archive",
+    "open World History from actual phone first",
+    "phone receives authoritative archive first",
+    "close archive to original phone first",
+    "open World History from actual phone rejoined",
+    "phone receives authoritative archive rejoined",
+    "close archive to original phone rejoined",
 }
 
 
@@ -60,10 +68,11 @@ def verify(evidence=EVIDENCE, expected=None):
                 or not 6 <= cells <= 48 or not 2 <= rows <= 6 or not 2 <= columns <= 8
                 or cells > rows * columns or cells < max(rows, columns)):
             raise ValueError("Missing spatial archive framebuffer contrast: " + name)
-    first, second, filtered, rejoined = (frames[name] for name in FRAMES)
+    first, second, filtered, rejoined, phone_first, phone_rejoined = (frames[name] for name in FRAMES)
     if (first["total"] != first["ceiling"] or first["total"] != second["total"]
             or first["ceiling"] != second["ceiling"] or first["ceiling"] != filtered["ceiling"]
-            or rejoined["total"] < first["total"]):
+            or rejoined["total"] < first["total"] or phone_first["total"] < first["total"]
+            or phone_rejoined["total"] < phone_first["total"]):
         raise ValueError("Archive paging changed its prefix or lost public records on reopen.")
     return history
 

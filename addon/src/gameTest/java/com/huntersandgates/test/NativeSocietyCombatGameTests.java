@@ -208,8 +208,12 @@ public final class NativeSocietyCombatGameTests {
             target.setTarget(hunter);
             var before=f.profile().save();
             var threat=NativeSocietyPowerBridge.observeCurrentThreat(hunter);
-            helper.assertTrue(threat.armor()==20&&threat.attackPercent()==50&&!threat.rangedCapable()
-                            &&threat.targetingHunter()&&before.equals(f.profile().save()),
+            var measured=com.huntersandgates.society.raid.ObservedRaidThreat.capture(
+                    armor.getValue(),attack.getValue(),hunter.getMaxHealth(),false,true);
+            helper.assertTrue(threat.armor()==measured.armor()&&threat.attackPercent()==measured.attackPercent()
+                            &&!threat.rangedCapable()&&threat.targetingHunter()
+                            &&threat.boss().equals(com.huntersandgates.society.raid.ObservedBossActivity.UNKNOWN)
+                            &&before.equals(f.profile().save()),
                     "Visible hostile observation reads native armor, attack attribute and target without changing the Hunter");
             var situation=new com.huntersandgates.society.raid.TacticalActionPriority.Situation(100,100,0,4,1,false,threat);
             var protection=new com.huntersandgates.society.raid.TacticalActionPriority.Action(8,false,false,false,true,false,false,false);

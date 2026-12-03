@@ -2305,6 +2305,53 @@ justify it.
   At initial inspection checkpoint 54–61 native runs remained queued.
   No main merge, publication or Test Studio activation.
 
+## Sixty-third slice: actual CI correction and bounded native boss activity
+
+- Checkpoint 56 run 47003860201 reached the native build but failed
+  compileTestJava: TacticalDecisionRulesTest declared risk twice in the
+  same method. Corrected the inner variable name without removing or
+  relaxing assertions. Compiled the exact corrected test and committed
+  pure dependencies with Java 21; all three existing test methods
+  executed under a local minimal assertion adapter, 803,524 assertions
+  passed. This is standalone execution, not Gradle/JUnit/Minecraft CI.
+  Tested corrected test blob `9289fb9c258aa293abffb5eeb91994e038cf47ac`.
+- The same run completed the full pinned raid-content inventory despite
+  the failed test build. Retrieved artifact 15675557872 and inspected
+  raid-content-audit.txt (SHA-256
+  `acddff847a0961f9825bef8852170d58f72197c4e51e7922fdce92e354e96115`).
+  Locked SLHS 1.0.11, SLR 1.3.3 and SLR Dungeon Expansion 0.34.1-beta
+  hashes were present. Native BossArrival.fighting references
+  DungeonBossEntity.phase(), state(), PHASE_TRANSITION,
+  abilityController() and AbilityController.isBusy(). SLR exposes
+  ProceduralGateRunSavedData.run(String), an authoritative roster and
+  native return/exit decisions; expansion RedGateRuntime references
+  SoloCraftCompat.getDungeonInstanceId(Entity). These are symbol evidence,
+  not yet proof of the complete instance membership or evacuation contract.
+- Introduced a cached optional public-accessor observer for the exact
+  native boss class hierarchy and reviewed method descriptors. No hard
+  dependency on the optional expansion or private reflection. Missing,
+  invalid or throwing accessors remain unknown. On the existing visible
+  current hostile path, focused close/ranged bosses in a native phase
+  transition add 20 defensive priority; a busy ability adds 10 otherwise.
+  These are provisional preference weights, not inferred damage windows,
+  invulnerability, forced attacks, phase transitions or new animations.
+  Native targeting, cost, cooldown, health and settlement owners remain
+  unchanged. Ordinary targets and unaffordable actions remain unchanged.
+- Java 21 standalone synthetic public-accessor and tactical tests passed
+  200,406 checks (400 phase/state/busy combinations, six fallback cases
+  and 100,000 randomized situations compared against the previous score
+  and unknown fallback), with 4,138 defensive priority increases.
+  Tested ObservedBossActivity `75bfd76e9e67a6a29a7f2bd0b868cc9379a8a3a1`,
+  NativeBossObservation `ff1911b5da30ae9e47afe759b3a81b8cf84898a9`,
+  ObservedRaidThreat `2ddefb42c307d29a093a77cb876855393957ef1c`.
+  Added JUnit and extended real Husk fallback regression. Native boss
+  accessor availability and actual transformed gameplay still need CI;
+  the synthetic fixture is not the expansion JAR.
+- Require focused native boss and procedural-run view classes in the
+  next pinned audit, retaining bounded symbolic reports and hash checks.
+  The audit has not yet executed with the new required classes.
+  No main merge, publication, or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

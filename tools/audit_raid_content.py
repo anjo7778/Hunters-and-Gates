@@ -20,12 +20,21 @@ REQUIRED = {
         "com.nexshey.huntersociety.gate.GateWorldRuntime",
         "com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime",
     ),
-    1003429: ("net.solocraft.guild.GuildGateHelper",),
-    1679201: (),
+    1003429: (
+        "net.solocraft.guild.GuildGateHelper",
+        "net.solocraft.dungeon.ProceduralGateRunSavedData",
+        "net.solocraft.dungeon.ProceduralGateRunSavedData$RunView",
+    ),
+    1679201: (
+        "fr.saruki.slrdungeons.entity.boss.DungeonBossEntity",
+        "fr.saruki.slrdungeons.entity.ai.MobState",
+        "fr.saruki.slrdungeons.combat.ability.AbilityController",
+        "fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat",
+    ),
 }
 NAME = re.compile(r"gate|portal|dungeon|instance|session|mobpool|encounter|room|boss|spawn|layout", re.I)
 FOCUS = re.compile(r"definition|registry|manager|service|data|runtime|session|instance|pool|descriptor|compat", re.I)
-EDGE = re.compile(r"gate|portal|dungeon|instance|session|mobpool|encounter|room|boss|spawn|layout|dimension|enemy|monster|participant|observ|raid|reservation|resourcekey|resourcelocation", re.I)
+EDGE = re.compile(r"gate|portal|dungeon|instance|session|mobpool|encounter|room|boss|spawn|layout|dimension|enemy|monster|participant|observ|raid|reservation|resourcekey|resourcelocation|phase|abilitycontroller|mobstate|isbusy", re.I)
 METHOD = re.compile(r"^  \S.*\([^;]*\).*;\s*$")
 REFERENCE = re.compile(r"// (?:Method|InterfaceMethod|Field) (\S+)$")
 MAX_OPTIONAL_CLASSES = 24

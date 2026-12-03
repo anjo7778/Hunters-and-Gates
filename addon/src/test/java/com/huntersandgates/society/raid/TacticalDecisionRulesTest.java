@@ -24,8 +24,8 @@ class TacticalDecisionRulesTest {
                 var baseline=assess(squad,threshold(rank),Context.UNKNOWN);
                 var worst=baseline.risk();
                 for(var context:Context.values()){
-                    var risk=assess(squad,threshold(rank),context).risk();
-                    if(risk.ordinal()>worst.ordinal())worst=risk;
+                    var scenarioRisk=assess(squad,threshold(rank),context).risk();
+                    if(scenarioRisk.ordinal()>worst.ordinal())worst=scenarioRisk;
                 }
                 assertEquals(baseline.ready()==1&&worst.ordinal()<Risk.CRITICAL.ordinal(),approveSelected(squad,threshold(rank)));
             }

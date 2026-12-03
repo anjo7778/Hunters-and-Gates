@@ -348,7 +348,8 @@ public final class NativeSocietyPowerBridge {
                 attack==null?Double.NaN:attack.getValue(),hunter.getMaxHealth(),
                 target instanceof net.minecraft.world.entity.monster.RangedAttackMob,
                 target instanceof net.minecraft.world.entity.Mob mob&&mob.getTarget()==hunter)
-                .withNativeThreat(com.nexshey.huntersociety.compat.DungeonExpansionCompatibility.mobThreatMultiplier(target));
+                .withNativeThreat(com.nexshey.huntersociety.compat.DungeonExpansionCompatibility.mobThreatMultiplier(target))
+                .withBossActivity(com.huntersandgates.society.raid.NativeBossObservation.observe(target));
     }
 
     private static int healthPercent(LivingEntity entity){

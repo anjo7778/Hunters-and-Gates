@@ -1,12 +1,16 @@
 package com.huntersandgates.society.raid;
 
 /** Read-only signals about a currently visible hostile. Attributes are not guaranteed damage or boss mechanics. */
-public record ObservedRaidThreat(int armor, int attackPercent, boolean rangedCapable, boolean targetingHunter, int nativeThreatPercent) {
+public record ObservedRaidThreat(int armor, int attackPercent, boolean rangedCapable, boolean targetingHunter, int nativeThreatPercent, ObservedBossActivity boss) {
+    public ObservedRaidThreat(int armor,int attackPercent,boolean rangedCapable,boolean targetingHunter,int nativeThreatPercent){
+        this(armor,attackPercent,rangedCapable,targetingHunter,nativeThreatPercent,ObservedBossActivity.UNKNOWN);
+    }
     public ObservedRaidThreat(int armor,int attackPercent,boolean rangedCapable,boolean targetingHunter){
         this(armor,attackPercent,rangedCapable,targetingHunter,100);
     }
     public static final ObservedRaidThreat UNKNOWN = new ObservedRaidThreat(-1,-1,false,false);
     public ObservedRaidThreat {
+        java.util.Objects.requireNonNull(boss);
         if(armor < -1 || armor > 100 || attackPercent < -1 || attackPercent > 1000 || nativeThreatPercent < 100 || nativeThreatPercent > 189)
             throw new IllegalArgumentException("Invalid observed threat");
     }
@@ -26,7 +30,11 @@ public record ObservedRaidThreat(int armor, int attackPercent, boolean rangedCap
         return Double.isFinite(factor)&&factor>=1&&factor<=1.8900000001?(int)Math.round(100*factor):100;
     }
     public ObservedRaidThreat withNativeThreat(double factor){
-        return new ObservedRaidThreat(armor,attackPercent,rangedCapable,targetingHunter,nativeThreatPercent(factor));
+        return new ObservedRaidThreat(armor,attackPercent,rangedCapable,targetingHunter,nativeThreatPercent(factor),boss);
+    }
+
+    public ObservedRaidThreat withBossActivity(ObservedBossActivity activity){
+        return new ObservedRaidThreat(armor,attackPercent,rangedCapable,targetingHunter,nativeThreatPercent,activity);
     }
 
     /** Only modest additive priorities; native target, effect, cooldown and payment checks still own casting. */
@@ -40,7 +48,7 @@ public record ObservedRaidThreat(int armor, int attackPercent, boolean rangedCap
         }
         // Native expansion tier/rank threat factor is an additional warning, not damage.
         if(targetingHunter && (s.distanceBlocks() <= 6 || rangedCapable) && a.protection())
-            bonus += (nativeThreatPercent-100)/5;
+            bonus += (nativeThreatPercent-100)/5+boss.protectionBonus();
         // Control can provide another tactical option against a durable opponent, but
         // this is a preference, not an assertion of vulnerability or armor penetration.
         if(armor >= 15 && a.control() && s.distanceBlocks() <= 6) bonus += 10;

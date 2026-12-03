@@ -76,16 +76,19 @@ public final class SansRemoteCueClientProbe {
         // transform. Require actual settled world frames, with no remote head
         // or paid cue prerequisite before the native payment.
         host.await("actual observer world frames settle at "+distance,()->f.observerSettled(distance));
-        host.serverAwait("the original remote hostile is alive, loaded, ticking and observed at "+distance,player->f.targetReady());
         host.armFrameCapture("probe_sans_gaster_constellation_remote_"+distance+"_warning",ID,()->f.ready(distance,tracked,false),()->{
             f.warningCaptured.add(distance);f.warningFrames.put(distance,FamilyRenderAudit.frame());return f.details("remote_charge_warning_"+distance,tracked);
         });
         host.armFrameCapture("probe_sans_gaster_constellation_remote_"+distance+"_firing",ID,()->f.ready(distance,tracked,true),()->{
             f.firingCaptured.add(distance);return f.details("remote_paid_firing_"+distance,tracked);
         });
-        host.serverAwait("real native volley cadence and action state are ready at "+distance,player->f.source!=null&&!f.source.isRemoved()
-                &&f.source.controllerAge()>=f.lastVolley+45&&SansCombatStates.safeExit(f.owner));
-        host.serverAction("commit one real paid Titan volley at "+distance,player->f.volley(player,distance));
+        host.serverAwait("commit one real paid Titan volley with current native cadence and exact target at "+distance,player->{
+            if(f.source==null||f.source.isRemoved()||f.source.controllerAge()<f.lastVolley+45
+                    ||!SansCombatStates.safeExit(f.owner)||!f.targetReady())return false;
+            // Native target acquisition and payment share this server task, so
+            // an earlier readiness observation cannot credit a different target.
+            f.volley(player,distance);return true;
+        });
         host.serverAwait("the actual newly paid node generations are published at "+distance,player->f.publishIdentity(distance));
         host.await("actual remote warning framebuffer saved at "+distance,()->f.warningCaptured.contains(distance));
         host.await("actual remote firing framebuffer saved at "+distance,()->f.firingCaptured.contains(distance));
@@ -122,7 +125,10 @@ public final class SansRemoteCueClientProbe {
             observer=viewer;
             require(viewSynchronized(viewer,VIEW_CHUNKS),"Remote fixture uses actual synchronized native view settings");
             returned=viewer.position();yaw=viewer.getYRot();pitch=viewer.getXRot();gravity=viewer.isNoGravity();priorTeam=viewer.getTeam();
-            PowerCombat.clear(viewer);origin=viewer.position().add(0,0,8);viewer.setNoGravity(true);
+            // Existing client journeys retain live Society actors in the shared
+            // arena. Translate this entire disposable corridor beyond their
+            // acquisition range without changing any relative test geometry.
+            PowerCombat.clear(viewer);origin=viewer.position().add(0,0,1024+8);viewer.setNoGravity(true);
             var level=viewer.serverLevel();var base=BlockPos.containing(origin);
             // Explicit disposable fixture loading only. Production cue/placement
             // code never generates or force-loads any chunk.
@@ -242,11 +248,14 @@ public final class SansRemoteCueClientProbe {
             currentVolley=null;int start=source.controllerAge();
             var slots=java.util.stream.IntStream.range(0,3).map(i->(volleySerial*3+i)%12).boxed().toList();
             lastAdmission=admissionState();
-            double before=HunterMana.current(owner);require(source.volley(owner),
+            double before=HunterMana.current(owner);
+            var admitted=SansBlasterProfiles.aimed(owner,Math.min(512,SansBlasterProfiles.generalRange(owner)));
+            require(admitted==target,"Native acquisition must select the original remote hostile at payment; admission="+lastAdmission);
+            require(source.volley(owner),
                     "Original native source admitted its observed hostile target and charged volley; admission="+lastAdmission);
             volleyPaid=before-HunterMana.current(owner);lastVolley=source.controllerAge();
             require(volleyPaid==SansBlasterProfiles.weightedPrice((int)Math.ceil(HunterMana.maximum(owner)*.02),2.75),"Original exact three-Titan weighted volley payment");
-            pendingVolley=new PaidVolley(distance,++volleySerial,start,target.getUUID(),slots,volleyPaid,lastAdmission);
+            pendingVolley=new PaidVolley(distance,++volleySerial,start,admitted.getUUID(),slots,volleyPaid,lastAdmission);
         }
         /** Runs only as a server task. Match the new paid slots against a real
          * published frame and its exact publish-time controller age. */

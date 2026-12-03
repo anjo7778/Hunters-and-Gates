@@ -40,6 +40,15 @@ public final class SocietyCommerceEvents {
         }
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void workshopPresentation(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event){
+        if(ModList.get().isLoaded("hunter_society")&&ModList.get().isLoaded("slrforge"))
+            com.huntersandgates.society.commerce.WorkshopPresentation.tick(event.getServer());
+    }
+    @SubscribeEvent public static void stopWorkshopPresentation(net.neoforged.neoforge.event.server.ServerStoppingEvent event){
+        if(ModList.get().isLoaded("hunter_society"))
+            com.huntersandgates.society.commerce.WorkshopPresentation.stopped(event.getServer());
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {
         if (!event.getEntity().level().isClientSide() && ModList.get().isLoaded("hunter_society"))
             CommerceService.recordDeath(event.getEntity());

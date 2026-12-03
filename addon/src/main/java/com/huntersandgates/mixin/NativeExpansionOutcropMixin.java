@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value=DatapackDungeonGateHandler.class,remap=false)
 public abstract class NativeExpansionOutcropMixin {
@@ -49,6 +50,37 @@ public abstract class NativeExpansionOutcropMixin {
                     tokens.containsKey(player.getUUID()),player.getPersistentData().getString("slr_dungeon_instance"),
                     player.getPersistentData().hasUUID("hs_active_gate"));
         }
+    }
+
+    /** Trace the exact pinned native prepared-entrant predicate. Its return
+     * remains entirely native: no entry-token, capability or gate mutation. */
+    @Inject(method="lambda$currentPreparedEntrants$5(Ljava/util/Map;Ljava/lang/String;Lnet/minecraft/server/level/ServerPlayer;)Z",
+        at=@At("RETURN"),remap=false,require=1)
+    private static void huntersgates$tracePrepared(Map<UUID,Long> tokens,String gateKey,ServerPlayer player,
+                                                   CallbackInfoReturnable<Boolean> callback){
+        if(!Boolean.getBoolean("huntersgates.clientSmoke")||player.getServer()==null
+                ||!"hunters-gates-client-smoke".equals(player.getServer().getWorldData().getLevelName()))return;
+        var variables=player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
+        var persistent=player.getPersistentData();
+        LogUtils.getLogger().info("HG_PHASE6_NATIVE_PREPARED accepted={} tokenPresent={} nativeCapabilityPresent={} tagMatches={} procedural={} instancePresent={}",
+            callback.getReturnValue(),tokens.containsKey(player.getUUID()),
+            variables.isPresent(),gateKey.equals(persistent.getString("dungeon_tag")),
+            persistent.getBoolean("slr_procedural_dungeon"),!persistent.getString("slr_dungeon_instance").isBlank());
+    }
+    @WrapOperation(method="lambda$currentPreparedEntrants$5(Ljava/util/Map;Ljava/lang/String;Lnet/minecraft/server/level/ServerPlayer;)Z",
+        at=@At(value="INVOKE",target="Lnet/solocraft/util/PlayerEntryGenerationGuard;isCurrent(Lnet/minecraft/server/level/ServerPlayer;J)Z",remap=false),remap=false,require=1)
+    private static boolean huntersgates$traceGenerationToken(ServerPlayer player,long token,Operation<Boolean> original){
+        boolean current=original.call(player,token);
+        if(Boolean.getBoolean("huntersgates.clientSmoke")&&player.getServer()!=null
+                &&"hunters-gates-client-smoke".equals(player.getServer().getWorldData().getLevelName()))
+            LogUtils.getLogger().info("HG_PHASE6_NATIVE_GENERATION_TOKEN current={}",current);
+        return current;
+    }
+    @Inject(method="failEntrants(Ljava/util/List;Ljava/lang/String;)V",at=@At("HEAD"),remap=false,require=1)
+    private static void huntersgates$traceFailure(List<ServerPlayer> entrants,String reason,CallbackInfo callback){
+        if(Boolean.getBoolean("huntersgates.clientSmoke")&&entrants.stream().anyMatch(player->player.getServer()!=null
+                &&"hunters-gates-client-smoke".equals(player.getServer().getWorldData().getLevelName())))
+            LogUtils.getLogger().info("HG_PHASE6_NATIVE_ENTRY_FAILURE entrants={} reason={}",entrants.size(),reason);
     }
 
     @WrapOperation(method="lambda$teleportEntrants$3(Lnet/solocraft/entity/DatapackGateEntity;Ljava/util/List;Ljava/util/Map;Lnet/minecraft/resources/ResourceLocation;Lnet/solocraft/dungeon/ProceduralDungeonRank;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)V",

@@ -2219,7 +2219,8 @@ public final class NativeSocietyCommerceGameTests {
             var settle=lifecycle.getDeclaredMethod("settleCaptured",net.minecraft.server.level.ServerLevel.class,jobType,long.class);
             var reopen=lifecycle.getDeclaredMethod("reopen",net.minecraft.server.level.ServerLevel.class,UUID.class);
             var observe=lifecycle.getDeclaredMethod("observe",net.minecraft.server.level.ServerLevel.class,jobType);
-            for(var method:List.of(begin,collect,settle,reopen,observe))method.setAccessible(true);
+            var cue=lifecycle.getDeclaredMethod("presentation",net.minecraft.server.level.ServerLevel.class,jobType);
+            for(var method:List.of(begin,collect,settle,reopen,observe,cue))method.setAccessible(true);
             var services=f.carrier.hg$getServices();
             var active=new SocietyServicesState(services.life(),reservation,services.civic(),services.policyRevision());
             var plan=com.huntersandgates.equipment.NativeStationWorkPlan.plan(level,recipe,List.of(stock),pattern).orElseThrow();
@@ -2235,6 +2236,7 @@ public final class NativeSocietyCommerceGameTests {
                         helper.assertTrue(!f.data.isDirty(),"Initial native Society file saved");
                         helper.assertTrue((Boolean)begin.invoke(null,level,job,plan),"Exact native staging and both persisted checkpoint readbacks");
                         helper.assertTrue(!(Boolean)begin.invoke(null,level,job,plan),"Staging cannot repeat");
+                        assertWorkshopCue(helper,cue,job,reservation,anvil,power,"SHAPE");
                     }catch(Exception failure){cleanup.run();helper.assertTrue(false,"Native staging checkpoint: "+failure);}
                 })
                 .thenWaitUntil(()->{
@@ -2244,7 +2246,9 @@ public final class NativeSocietyCommerceGameTests {
                 })
                 .thenExecute(()->{
                     try{
+                        assertWorkshopCue(helper,cue,job,reservation,anvil,power,"INSPECT");
                         helper.assertTrue((Boolean)collect.invoke(null,level,job),"Capture actual native output and reusable pattern to persisted receipt");
+                        assertWorkshopCue(helper,cue,job,reservation,anvil,power,"COLLECT");
                         helper.assertTrue(!(Boolean)collect.invoke(null,level,job),"Cannot collect actual output twice");
                         var key=new com.huntersandgates.society.commerce.IndustrialKnowledge.Key(1,0,stage.recipe(),stage.output());
                         helper.assertTrue(reservation.productionEvidence(key).isEmpty(),"No credit before settlement");
@@ -2283,6 +2287,7 @@ public final class NativeSocietyCommerceGameTests {
                                 NativeForgePowerGameTests.stack(helper,stage.output()))
                             &&reloaded.productionEvidence(key).orElseThrow().completedOrders()==1,
                             "One actual finished product and one production event after reopening");
+                        assertWorkshopCue(helper,cue,job,reloaded,anvil,power,null);
                         helper.assertTrue(!com.huntersandgates.society.commerce.WorkshopAccess.denies(level,station,false),
                             "Settled native workstation is reusable");
                     }catch(Exception failure){helper.assertTrue(false,"Native collection/reopen checkpoint: "+failure);}
@@ -2333,7 +2338,8 @@ public final class NativeSocietyCommerceGameTests {
             var lifecycle=Class.forName("com.huntersandgates.society.commerce.WorkshopFuelTransfer");
             var begin=lifecycle.getDeclaredMethod("beginPhysical",net.minecraft.server.level.ServerLevel.class,CommerceState.class,chargeType);
             var advance=lifecycle.getDeclaredMethod("advance",net.minecraft.server.level.ServerLevel.class,chargeType);
-            begin.setAccessible(true);advance.setAccessible(true);
+            var cue=lifecycle.getDeclaredMethod("presentation",net.minecraft.server.level.ServerLevel.class,chargeType);
+            begin.setAccessible(true);advance.setAccessible(true);cue.setAccessible(true);
             var field=CommerceState.class.getDeclaredField("workshopFuel");field.setAccessible(true);
             var cached=NativeForgePowerGameTests.stationInventory(source);
             f.data.setDirty();level.getDataStorage().save();
@@ -2353,10 +2359,12 @@ public final class NativeSocietyCommerceGameTests {
             var map=(java.util.Map<UUID,Object>)field.get(restored);
             helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),
                 "Recover the positive insertion witness without inserting a second crystal");
+            assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"LOAD_CRYSTAL");
             helper.startSequence().thenIdle(25).thenExecute(()->{
                 try{
                     int charged=NativeForgePowerGameTests.integer(source,"storedMana");
                     helper.assertTrue(charged>0&&cached.getStackInSlot(0).isEmpty(),"Ordinary native ticks absorb the original crystal");
+                    assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"CHARGED");
                     helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
                     var remaining=restored.lot(lot.id);
                     helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
@@ -2365,6 +2373,7 @@ public final class NativeSocietyCommerceGameTests {
                     f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
                     var receipt=((java.util.Map<UUID,Object>)field.get(reloaded)).get(id);
                     helper.assertTrue((Boolean)advance.invoke(null,level,receipt),"Reopen the actual empty charged Pylon after verified settled save");
+                    assertWorkshopCue(helper,cue,receipt,reloaded,level.getBlockEntity(station),source,null);
                     helper.assertTrue(!(Boolean)advance.invoke(null,level,receipt)
                         &&reloaded.lot(lot.id).status==CommerceState.LotStatus.STORED
                         &&reloaded.lot(lot.id).stack.getInt("count")==1
@@ -2375,6 +2384,21 @@ public final class NativeSocietyCommerceGameTests {
                 finally{cleanup.run();}
             }).thenSucceed();
         }catch(Exception|AssertionError failure){cleanup.run();throw failure;}
+    }
+
+    /** Observe the real machine's cue without changing either serialized
+     * owner. This is server-side evidence, not a rendered animation capture. */
+    private static void assertWorkshopCue(GameTestHelper helper,java.lang.reflect.Method cue,Object subject,
+                                          CommerceState state,net.minecraft.world.level.block.entity.BlockEntity anvil,
+                                          net.minecraft.world.level.block.entity.BlockEntity pylon,String expected)throws Exception{
+        var level=helper.getLevel();var before=state.toTag();long changes=state.changes();
+        var a=anvil.saveWithFullMetadata(level.registryAccess());var p=pylon.saveWithFullMetadata(level.registryAccess());
+        Object result=cue.invoke(null,level,subject);
+        helper.assertTrue(java.util.Objects.equals(expected,result==null?null:result.toString()),
+            "Actual native evidence chooses workshop motion "+expected+"; observed "+result);
+        helper.assertTrue(before.equals(state.toTag())&&changes==state.changes()
+                &&a.equals(anvil.saveWithFullMetadata(level.registryAccess()))&&p.equals(pylon.saveWithFullMetadata(level.registryAccess())),
+            "Presentation observation never changes original stock, native mana, controller NBT or transaction state");
     }
 
     private static final class Fixture implements AutoCloseable {

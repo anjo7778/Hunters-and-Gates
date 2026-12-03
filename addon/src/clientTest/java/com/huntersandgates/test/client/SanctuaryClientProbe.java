@@ -65,7 +65,10 @@ final class SanctuaryClientProbe {
     private static ServerPlayer disconnectedPlayer;
     private static Vec3 insidePosition;
     private SanctuaryClientProbe(){}
-    static Map<String,Object> evidence(){return Map.copyOf(EVIDENCE);}
+    static Map<String,Object> evidence(){
+        var result=new java.util.LinkedHashMap<String,Object>(EVIDENCE);
+        result.put("inside_rejoin_observation",SanctuaryRejoinObserver.evidence());return Map.copyOf(result);
+    }
     private static void check(boolean condition,String reason){if(!condition)throw new IllegalStateException(reason);}
     private static void disposable(ServerPlayer p){
         check(p.getServer()!=null&&p.getServer().isSameThread()&&Boolean.getBoolean("huntersgates.clientSmoke")
@@ -350,6 +353,7 @@ final class SanctuaryClientProbe {
             "A live passive native lease must exist inside the owned sanctuary at actual disconnect");
         insideCheckpoint=p.getData(PrivateSanctuary.RETURN).copy();insidePosition=p.position();disconnectedPlayer=p;
         check(p.getData(PrivateSystemVault.DATA).equals(vaultSaved),"Original vault custody remains unchanged before inside save");
+        SanctuaryRejoinObserver.arm(p,plot,insideCheckpoint,insidePosition);
         EVIDENCE.put("inside_disconnect",true);scene="";
     }
     static void disconnected(){

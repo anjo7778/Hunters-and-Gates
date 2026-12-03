@@ -1,0 +1,17 @@
+name: Phase 6 sanctuary rejoin observation
+
+on:
+  push:
+    branches:
+      - diagnostic/phase6-sanctuary-rejoin-20261203
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-sanctuary-rejoin-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  original-rendered-client:
+    uses: ./.github/workflows/client.yml

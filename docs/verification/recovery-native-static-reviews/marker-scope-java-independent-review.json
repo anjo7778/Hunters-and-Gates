@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "reviewer": "original_acceptance_watch",
+  "status": "approved_static_java_delta",
+  "scope": "Only the Java eligibility correction; Currency separately owns Python helper/controls review and root the whole component.",
+  "files": [
+    {
+      "scope": "normal",
+      "base": {
+        "bytes": 215864,
+        "git_blob": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+        "sha256": "6fe7b7ffaafea06b5769b39b8242f741bd665396ed92a37df1289cbbcc7bf68e"
+      },
+      "proposed": {
+        "bytes": 216108,
+        "git_blob": "35b56d46219af71522126dd272dac7201dea5858",
+        "sha256": "1673951851f83c9da3fcec05e516fa97be3e97698bb988168916c18d0ab9d89e"
+      },
+      "actual_working_file_matches": "/workspace/scratch/d0d3d098e659/integration-work/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "operations": 2,
+      "full_file_forward_reverse_exact": true,
+      "all_other_bytes_unchanged": true
+    },
+    {
+      "scope": "focused",
+      "base": {
+        "bytes": 215748,
+        "git_blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+        "sha256": "fcc85472e91e5aa9581c847b88fb3a9f19b764f0c02411af5fbe593f3c69f74c"
+      },
+      "proposed": {
+        "bytes": 215992,
+        "git_blob": "97ebe2e5784be4bee5f023b0e2b334be0e5586de",
+        "sha256": "8362878ff6f84ead65e591448115b96a118b708a349c6ba91f37bbc501bb58b4"
+      },
+      "actual_working_file_matches": "/workspace/scratch/d0d3d098e659/focused-components/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "operations": 2,
+      "full_file_forward_reverse_exact": true,
+      "all_other_bytes_unchanged": true
+    }
+  ],
+  "evidence": {
+    "original_source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "raw_entrant_blob": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+    "authenticated_binding_blob": "3f9f44e9449a250168a7219d355d1c724cdeab2a",
+    "observed_boundary": "First and last of3092 aggregate ineligible observations reject original_marker_outside_lair for the same original hallway runtime spawn, although its actual current body is inside the original lair and every preceding recorded guard is true."
+  },
+  "confirmed": [
+    "Exactly one executable conditional is removed: the original spawn marker location must no longer be inside the boss room.",
+    "Actual original instance equality, original encounter existence and exactly one actual matching original marker remain mandatory.",
+    "Healthy native spawn observer scope and original runtime-tag or genuinely observed native caster-child proof remain unchanged.",
+    "Post-boss phase, original single boss death/drop, original resumed-party status and all original boss/BOSS-tier exclusions remain unchanged.",
+    "Only the original finder's current, alive, exact loaded object in the same dungeon, entity-ticking, inside the original lair and natively hostile may qualify.",
+    "The actual origin marker location is still evaluated and recorded by the unchanged boolean expression and facts field; no metadata is rewritten to true.",
+    "Full-file forward and reverse comparison proves all other Java bytes unchanged, including native AI, target handling, attack/damage, pickup cadence/authority, custody, inventory, clock and navigation budgets.",
+    "Normal checkout-specific source labels and focused labels remain exactly their respective frozen baselines.",
+    "Focused and normal entrantTarget methods are byte-identical after this same narrow correction."
+  ],
+  "limitations": [
+    "No new Java API or declaration is introduced; this review does not claim compilation or native execution.",
+    "The change addresses the observed fixture refusal. It is not proof that either original native provider will complete on the new source.",
+    "Original6cef failures and read-only audit success remain distinct; final two-provider and28-gate acceptance still required."
+  ],
+  "source_edits_by_reviewer": false,
+  "native_runs_by_reviewer": 0
+}

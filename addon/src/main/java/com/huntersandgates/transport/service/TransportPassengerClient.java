@@ -10,24 +10,33 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class TransportPassengerClient {
+    private static final NativeMountRevocation REJECTIONS=new NativeMountRevocation();
     private TransportPassengerClient(){}
+    public static boolean mountBlocked(long id){return REJECTIONS.blocks(id,System.nanoTime());}
+    public static void reset(){REJECTIONS.reset();}
+    private static void leave(long id,boolean rejected){
+        boolean matching=org.mtr.client.VehicleRidingMovement.isRiding(id);
+        boolean unmounted=org.mtr.client.VehicleRidingMovement.isRiding(0);
+        // An old rejection may not clear another current native passenger.
+        if(!matching&&!unmounted)return;
+        if(rejected)REJECTIONS.reject(id,System.nanoTime());
+        if(matching)MtrClientRidingAccessor.huntersgates$stopRiding();
+        if(org.mtr.client.VehicleRidingMovement.isRiding(0)){
+            // stopRiding clears IDs, but its end-of-tick position replay is
+            // independent. Remove only this now-unmounted native replay.
+            org.mtr.MTRClient.scheduleMovePlayer(null);
+        }
+    }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){
         if(ModList.get().isLoaded("mtr"))TransportNativeClockNetwork.receiver(NativeTransportClientClock::receive);
-        if(ModList.get().isLoaded("mtr"))TransportPassengerNetwork.receiver(id->{
-            if(org.mtr.client.VehicleRidingMovement.isRiding(id)){
-                MtrClientRidingAccessor.huntersgates$stopRiding();
-            }
-            // Native isRiding compares the supplied ID; zero is its unmounted
-            // state. Also clear a replay if native code already dismounted,
-            // while leaving a different current passenger vehicle alone.
-            if(org.mtr.client.VehicleRidingMovement.isRiding(0)){
-                // Native movement also queues an absolute-position replay at
-                // client-tick end. Its stopRiding clears only the riding IDs;
-                // replaying the old cabin position after the server's exit
-                // teleport would pull this passenger off the platform again.
-                // The pinned native scheduler accepts null as its empty slot.
-                org.mtr.MTRClient.scheduleMovePlayer(null);
-            }
-        });
+        if(ModList.get().isLoaded("mtr")){
+            TransportPassengerNetwork.receiver(id->leave(id,false));
+            TransportPassengerNetwork.rejectionReceiver((packet,connection)->{
+                var mc=net.minecraft.client.Minecraft.getInstance();
+                if(mc.player!=null&&mc.level!=null&&mc.getConnection()!=null
+                        &&mc.getConnection().getConnection()==connection
+                        &&mc.level.dimension().location().equals(packet.dimension()))leave(packet.vehicle(),true);
+            });
+        }
     }
 }

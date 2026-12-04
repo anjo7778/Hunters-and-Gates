@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "kind": "root_original_6cef_ubuntu_log_authentication",
+  "source": {
+    "commit": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "parent": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+    "branch": "diagnostic/food-credits-npc-detour-native-cadence-20261204",
+    "workflow_path": ".github/workflows/food-credits-native-diagnostic.yml",
+    "workflow_blob": "5c726ad37712dddab4bac89747872b3c001822fd",
+    "fixture_blob": "8649392c2bfa904eaf32580fb385b7fd478b5adf"
+  },
+  "run": 47374094694,
+  "job": {
+    "id": 145184463411,
+    "name": "npc-aegis-original (ubuntu-latest)",
+    "head_sha": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-12-04T16:58:18Z",
+    "completed_at": "2026-12-04T17:02:54Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T16:58:19Z",
+        "completed_at": "2026-12-04T16:58:21Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T16:58:21Z",
+        "completed_at": "2026-12-04T16:58:26Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T16:58:26Z",
+        "completed_at": "2026-12-04T16:58:26Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-04T16:58:26Z",
+        "completed_at": "2026-12-04T16:58:27Z"
+      },
+      {
+        "name": "Require the exact pushed source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-04T16:58:27Z",
+        "completed_at": "2026-12-04T16:58:27Z"
+      },
+      {
+        "name": "Verify strict NPC evidence schema regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-04T16:58:27Z",
+        "completed_at": "2026-12-04T16:58:27Z"
+      },
+      {
+        "name": "Verify bounded supported ground-route evidence regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-04T16:58:27Z",
+        "completed_at": "2026-12-04T16:58:27Z"
+      },
+      {
+        "name": "Verify bounded original entrant-approach evidence regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-04T16:58:27Z",
+        "completed_at": "2026-12-04T16:58:27Z"
+      },
+      {
+        "name": "Verify bounded original entrant-detour evidence regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-04T16:58:27Z",
+        "completed_at": "2026-12-04T16:58:27Z"
+      },
+      {
+        "name": "Verify actual native entrant-cadence evidence controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-04T16:58:27Z",
+        "completed_at": "2026-12-04T16:58:27Z"
+      },
+      {
+        "name": "Prepare verified native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-04T16:58:27Z",
+        "completed_at": "2026-12-04T16:58:36Z"
+      },
+      {
+        "name": "Run only the original fresh-world NPC acquisition",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 12,
+        "started_at": "2026-12-04T16:58:36Z",
+        "completed_at": "2026-12-04T17:02:45Z"
+      },
+      {
+        "name": "Require the original single NPC acquisition and custody receipts",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 13,
+        "started_at": "2026-12-04T17:02:45Z",
+        "completed_at": "2026-12-04T17:02:45Z"
+      },
+      {
+        "name": "Require original-world supported ground-route evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-04T17:02:45Z",
+        "completed_at": "2026-12-04T17:02:45Z"
+      },
+      {
+        "name": "Require original-world entrant approach diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-04T17:02:45Z",
+        "completed_at": "2026-12-04T17:02:45Z"
+      },
+      {
+        "name": "Require original-world supported entrant-detour evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-04T17:02:45Z",
+        "completed_at": "2026-12-04T17:02:45Z"
+      },
+      {
+        "name": "Require bounded original target health and native damage observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-04T17:02:45Z",
+        "completed_at": "2026-12-04T17:02:45Z"
+      },
+      {
+        "name": "Require and retain exact original companion restoration observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-04T17:02:45Z",
+        "completed_at": "2026-12-04T17:02:45Z"
+      },
+      {
+        "name": "Require and retain original native spawn provenance",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-04T17:02:45Z",
+        "completed_at": "2026-12-04T17:02:45Z"
+      },
+      {
+        "name": "Require and retain bounded original entrant combat observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-04T17:02:45Z",
+        "completed_at": "2026-12-04T17:02:46Z"
+      },
+      {
+        "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-04T17:02:46Z",
+        "completed_at": "2026-12-04T17:02:46Z"
+      },
+      {
+        "name": "Retain exact source, compiled bytes, cached pins and guarded upstream identity",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-04T17:02:46Z",
+        "completed_at": "2026-12-04T17:02:47Z"
+      },
+      {
+        "name": "Upload bounded NPC diagnostic evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-04T17:02:47Z",
+        "completed_at": "2026-12-04T17:02:49Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 44,
+        "started_at": "2026-12-04T17:02:49Z",
+        "completed_at": "2026-12-04T17:02:49Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 45,
+        "started_at": "2026-12-04T17:02:49Z",
+        "completed_at": "2026-12-04T17:02:49Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 46,
+        "started_at": "2026-12-04T17:02:49Z",
+        "completed_at": "2026-12-04T17:02:49Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 47,
+        "started_at": "2026-12-04T17:02:49Z",
+        "completed_at": "2026-12-04T17:02:49Z"
+      }
+    ]
+  },
+  "log": {
+    "sha256": "0927c652d42381fbb5d91d39744a12fedd8ff55ac654ec6e9afd5bf8ec1c929d",
+    "bytes": 658423
+  },
+  "record_blob": "674d9509b64923f85027ed47a14be990aad2810a",
+  "unique_full_records_verified": [
+    "HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY",
+    "HG_NPC_ORIGINAL_COMPANIONS_RESUMED",
+    "HG_NPC_ALTAR_NAVIGATION_OBSERVATION",
+    "HG_NPC_ALTAR_GROUND_ROUTE_OBSERVATION",
+    "HG_NPC_ENTRANT_APPROACH_OBSERVATION",
+    "HG_NPC_ENTRANT_DETOUR_OBSERVATION",
+    "HG_NPC_CORE_COLLECTION_OBSERVATION"
+  ],
+  "actual_custody_snapshots_verified": 6,
+  "all_raw_hashes_verified": true,
+  "exact_failure_line_verified": true,
+  "unit_counts": [
+    {
+      "count": 20,
+      "seconds": "0.102"
+    },
+    {
+      "count": 17,
+      "seconds": "0.014"
+    },
+    {
+      "count": 6,
+      "seconds": "0.009"
+    },
+    {
+      "count": 8,
+      "seconds": "0.008"
+    },
+    {
+      "count": 8,
+      "seconds": "0.001"
+    }
+  ],
+  "entrant_scalar": {
+    "attempts": 182,
+    "actual_native_post_hits": 98,
+    "actual_damage": 18127.386626839638,
+    "errors": 0,
+    "source": "original HG_NPC_ENTRANT_COMBAT_OBSERVATION scalar line",
+    "full_receipt_not_yet_decoded": true
+  },
+  "spawn_scalar": {
+    "attempts": 20,
+    "inserted": 20,
+    "original_false_returns": 0,
+    "throws": 0,
+    "healthy": true,
+    "full_receipt_not_yet_decoded": true
+  },
+  "artifact": {
+    "id": 15864044726,
+    "bytes": 664636,
+    "official_digest": "sha256:9febea1104fe47af278418d9b2e2741a3d6f753db1c669f349dfeff56e4441e9",
+    "actual_upload_digest_matched": true
+  },
+  "native_result": "failure",
+  "zip_replay": false,
+  "limits": [
+    "No original archive decode, NBT or compiled-byte replay is claimed here; the official ZIP digest/size and original upload match.",
+    "Core target aggregates are capped at16, with43untracked target observations and3430omitted raw damage events; last-alive summaries atdifferenttimes are not a final mob census.",
+    "Other-source Postdamage includes the entrant's real damage and must not be added to it as a separate independent amount.",
+    "This provider executed fully and was not canceled. Both6cef original provider outcomes are failures; no acceptance carries to the coordinate proposal.",
+    "No source, native bounds, attack predicates or gameplay state has been changed by this authentication."
+  ]
+}

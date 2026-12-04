@@ -225,5 +225,10 @@ jobs:
             addon/build/modern-native-evidence/full-treasury-npc-damage-trace.json
             addon/build/modern-native-evidence/without-society-treasury-npc-damage-trace.json
             addon/build/modern-native-evidence/other-treasury-npc-damage-trace.json
+            addon/build/modern-native-evidence/*-arsenal-cast-observation.json
+            addon/build/modern-native-evidence/*-treasury-npc-rain-observation.json
+            addon/build/modern-native-evidence/*-osteoforge-mastery-observation.json
+            addon/build/modern-native-evidence/*-first-trial-arsenal-observation.json
+            addon/build/modern-native-evidence/gametest-food-world-airplane-route-observation.json
           if-no-files-found: warn
           retention-days: 14

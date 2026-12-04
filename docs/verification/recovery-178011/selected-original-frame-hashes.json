@@ -1,0 +1,47 @@
+[
+  {
+    "name": "return_train_leg1_boarded",
+    "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/return_train_leg1_boarded.png",
+    "size_in_bytes": 231364,
+    "sha256": "dd6d0a0ad97763cbe522f926b40155764807abf82e68ff3be46396749fe51204",
+    "width": 1280,
+    "height": 720,
+    "world_frame": 23369
+  },
+  {
+    "name": "return_train_leg1_moving",
+    "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/return_train_leg1_moving.png",
+    "size_in_bytes": 342036,
+    "sha256": "2a6d711d526b45ce31a0868d51605f9d8f6618d237af01885049268a9eb73390",
+    "width": 1280,
+    "height": 720,
+    "world_frame": 23507
+  },
+  {
+    "name": "return_train_leg1_arrival",
+    "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/return_train_leg1_arrival.png",
+    "size_in_bytes": 333242,
+    "sha256": "1ea7b8ec1eba0145e28482f06abf1c3fabc89c33064216b5dbf1d335a39d3447",
+    "width": 1280,
+    "height": 720,
+    "world_frame": 24808
+  },
+  {
+    "name": "reopened_property",
+    "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/reopened_property.png",
+    "size_in_bytes": 75546,
+    "sha256": "cfa4b5a6c997f77e8fdb58c2b677beac81edaf77131d2398314f22711dcbda9f",
+    "width": 1280,
+    "height": 720,
+    "world_frame": 69946
+  },
+  {
+    "name": "vehicle_reopened_city_bus",
+    "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/vehicle_reopened_city_bus.png",
+    "size_in_bytes": 611784,
+    "sha256": "e6911f39192578b4f40cab4f7d2c499fd00844239b8770d5906c121a62377483",
+    "width": 1280,
+    "height": 720,
+    "world_frame": 69746
+  }
+]

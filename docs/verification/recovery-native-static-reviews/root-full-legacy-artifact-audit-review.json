@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "root_read_only_full_legacy_artifact_audit_static_review",
+  "base_tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+  "tree": "6f3a54f0c856bebb8277f11893d25af482e2ea50",
+  "entries_before": 5902,
+  "entries_after": 5903,
+  "changes": [
+    {
+      "path": ".github/workflows/food-credits-full-legacy-air-artifact-audit.yml",
+      "sha": "67144a4eedd678b8f5453e43d46879f44cfdb7dd"
+    }
+  ],
+  "original_reader": {
+    "git_blob": "f4b02a24bc6ea1e1486073d47fb4c5eed9621e0b",
+    "sha256": "e5816bffd4719220b40db8a711fb6949e1781c80a2579aab6e162ff134162904",
+    "bytes": 1132
+  },
+  "workflow": "67144a4eedd678b8f5453e43d46879f44cfdb7dd",
+  "python": "feee06d4e98ec2b49b44b061d15e9df314167488",
+  "job_minutes": 8,
+  "artifact_bytes": 432081,
+  "artifact_sha256": "a8260617a85ba7c9d7cbbf899a7027c7ac35012279d6661e956f811ab45bb56a",
+  "limits": {
+    "archive": 33554432,
+    "expanded": 33554432,
+    "entries": 128,
+    "summary": 65536,
+    "original_observations": 65536
+  },
+  "native_execution_performed": false,
+  "original_native_and_wallet_outputs_reused": true,
+  "failed_observer_reader_only_replayed": true,
+  "original_failed_job_preserved": true,
+  "decision": "approved_for_one_read_only_retained_artifact_audit",
+  "independent_review": "currency_pack_wiring approved exact workflow/Python/tree and frozen1132B reader; durable record follows"
+}

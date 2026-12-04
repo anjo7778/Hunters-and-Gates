@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "independent_marker_scope_component_tree_comparison",
+  "observed_at": "2026-12-04T18:05:31Z",
+  "comparisons": [
+    {
+      "label": "normal",
+      "base_tree": "44da677a3a5f00f2f25d05bd50b44f789cb9a57f",
+      "candidate_tree": "cb2f8e8f26af732562481e549fe1d25ca5720c2b",
+      "base_non_tree_paths": 5970,
+      "candidate_non_tree_paths": 5970,
+      "changes": [
+        {
+          "path": ".github/workflows/phase6-workshop-preflight.yml",
+          "before": {
+            "sha": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "a468a3cf0e6b5312adbae7e262f1e637b9575ee3",
+            "mode": "100644",
+            "type": "blob"
+          }
+        },
+        {
+          "path": ".github/workflows/powers.yml",
+          "before": {
+            "sha": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "bd1259e5923a590308853004a9dc48a02e197f9e",
+            "mode": "100644",
+            "type": "blob"
+          }
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "before": {
+            "sha": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "35b56d46219af71522126dd272dac7201dea5858",
+            "mode": "100644",
+            "type": "blob"
+          }
+        },
+        {
+          "path": "tests/test_npc_aegis_evidence.py",
+          "before": {
+            "sha": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4",
+            "mode": "100644",
+            "type": "blob"
+          }
+        },
+        {
+          "path": "tools/verify_npc_aegis_acquisition.py",
+          "before": {
+            "sha": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "532161c1befca742a83ae02de5db23774f4c7c0f",
+            "mode": "100644",
+            "type": "blob"
+          }
+        }
+      ]
+    },
+    {
+      "label": "focused",
+      "base_tree": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+      "candidate_tree": "64cea3813b80f2ae492c37a3825ffa7c401d803f",
+      "base_non_tree_paths": 5782,
+      "candidate_non_tree_paths": 5782,
+      "changes": [
+        {
+          "path": ".github/workflows/food-credits-native-diagnostic.yml",
+          "before": {
+            "sha": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "ad35814cdf1fc11d7c70db28dd39678578f089f0",
+            "mode": "100644",
+            "type": "blob"
+          }
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "before": {
+            "sha": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "97ebe2e5784be4bee5f023b0e2b334be0e5586de",
+            "mode": "100644",
+            "type": "blob"
+          }
+        },
+        {
+          "path": "tests/test_npc_aegis_evidence.py",
+          "before": {
+            "sha": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4",
+            "mode": "100644",
+            "type": "blob"
+          }
+        },
+        {
+          "path": "tools/verify_npc_aegis_acquisition.py",
+          "before": {
+            "sha": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+            "mode": "100644",
+            "type": "blob"
+          },
+          "after": {
+            "sha": "532161c1befca742a83ae02de5db23774f4c7c0f",
+            "mode": "100644",
+            "type": "blob"
+          }
+        }
+      ]
+    }
+  ]
+}

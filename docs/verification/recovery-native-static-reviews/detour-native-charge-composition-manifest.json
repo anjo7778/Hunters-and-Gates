@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "kind": "combined-supported-entrant-detour-native-charge-source",
+  "base_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "base_tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "proposal_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+  "published_by_parent_after_review": {
+    "commit": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "parent": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+    "branch": "diagnostic/food-credits-npc-detour-native-cadence-20261204",
+    "workflow_run": 47374094694,
+    "attempt": 1,
+    "windows_job": 145184462982,
+    "ubuntu_job": 145184463411,
+    "initial_observation": "Both original jobs queued at 2026-12-04T16:17:18Z; no current native outcome."
+  },
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "key": "npc_charge_detour_combined_java",
+      "sha": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+      "utf8_bytes": 215830,
+      "sha256": "fc2a6bf92308fae9108969835536f4a9dada971583140d9de9ba67bc37c98368",
+      "added": 249,
+      "removed": 8
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "key": "npc_charge_review_observer",
+      "sha": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "c654acfeff5b916cdaa72019fe03983ff93dddc2",
+      "utf8_bytes": 11646,
+      "sha256": "7f846fbacb84a64f74e284399eee55a1f0ff256e3a7694f4eb61f7a38d83136e",
+      "added": 32,
+      "removed": 5
+    },
+    {
+      "path": "tools/verify_npc_entrant_detour.py",
+      "key": "npc_aa2_detour_validator",
+      "sha": "d1478d3ec695fc31e88e198464722f66a19ea8e1",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "utf8_bytes": 19318,
+      "sha256": "504bc68caf28808587bc45a1aafa03f2ec288e5f9998381d52faa55413afe889",
+      "added": 327,
+      "removed": 0
+    },
+    {
+      "path": "tests/test_npc_entrant_detour.py",
+      "key": "npc_aa2_detour_tests",
+      "sha": "56e6cb0c045b7500c559f540989ba0ad69977e62",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "utf8_bytes": 11103,
+      "sha256": "cd6442e5281aaf5423cdd463b8b2b0a207fc40feafd658f7181e953d9319dbda",
+      "added": 184,
+      "removed": 0
+    },
+    {
+      "path": "tools/verify_npc_entrant_cadence.py",
+      "key": "npc_charge_review_validator",
+      "sha": "c0ea149caf6eef0b269036a6e5102d95c5ab2a37",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "utf8_bytes": 5827,
+      "sha256": "36971772cc8e93883dc9f5d7ace310cffc7301c2318760b85a8676dbe7db54d1",
+      "added": 102,
+      "removed": 0
+    },
+    {
+      "path": "tests/test_npc_entrant_cadence.py",
+      "key": "npc_charge_review_tests",
+      "sha": "1cea68908a9ed4ee28e972185e4a9150feaff66a",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "utf8_bytes": 5042,
+      "sha256": "bba2210c9bd358b8ee4d8d69b07485ad48ef5e49b6364b86027b41de12c82162",
+      "added": 110,
+      "removed": 0
+    },
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "key": "npc_charge_review_workflow",
+      "sha": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+      "utf8_bytes": 35822,
+      "sha256": "b089f24042b613b7f80c36fa8ff80df5ca4108daaf2b71e999b690169ad45bf2",
+      "added": 17,
+      "removed": 5
+    }
+  ],
+  "patch": {
+    "git_blob": "32889b0e67547a373d9955a7d3651ec120cb6a66",
+    "utf8_bytes": 113153,
+    "sha256": "cfbab75591f3d5e8342b4857949874af03d1a4c8f8db590f02f5f33133fe9cbd"
+  },
+  "tree_verification": {
+    "git_blob": "33e6d31b32c99397f5497fa62dff82b2f46b8b81",
+    "utf8_bytes": 4686,
+    "sha256": "9d7033e3efa813a809f54c4db9834ffcd2cc769dcddacf683ea0df68085280a1"
+  },
+  "independent_static_review": {
+    "git_blob": "81ae0b727627b67eae0fd1bf5165c9d6c32e2ca2",
+    "utf8_bytes": 14405,
+    "sha256": "dfb4c66d117ec55ada40dff200d91d0623eff993e1036165bf2abd5a02208f09"
+  },
+  "approved_components": {
+    "detour_manifest": "5e1ab34ab24e2f25b2ba12174749b8b67b57bf3a",
+    "detour_tree": "0a5f2b89b0f06d68553cca825cea90431b42dea5",
+    "detour_independent_review": "bc40ba0da12b36ed182b28d05fcaafab085dd669",
+    "cadence_java_operations": "cb22a827e96f2692be8f2a7157d0bc0351086d1e",
+    "cadence_workflow_operations": "5242b5df54f3476d6c3a9020dd148e2ea3d718a3"
+  },
+  "scope": {
+    "authority": "The original single NPC acquisition, actual NPC-only original boss kill, original finder/core ownership, native collection/return and strict custody receipts remain authoritative.",
+    "detour": "Only the existing direct approach scan's actual null allows bounded, supported original-player movement around the unchanged core exclusion. Original direct target/current/provenance/reach/LOS and attack path remains decisive.",
+    "cadence": "The previous added 20-tick fixture throttle is explicitly replaced by actual finite full native charge plus a strictly later actual game tick. No fixed attack delay or native damage success is inferred.",
+    "bounds": {
+      "original_custody_ticks": 4000,
+      "original_boss_combat_ticks": 10000,
+      "original_fixture_ticket_limit": 16,
+      "original_player_move_limit": 4,
+      "detour_horizontal_segment_limit": "sqrt(2) metres, same-height supported endpoints",
+      "detour_support_windows": 16,
+      "detour_downward_segment_limit": 1,
+      "detour_nodes": 1024,
+      "detour_edges": 8192,
+      "detour_waypoints": 128,
+      "detour_planning_cadence_ticks": 20,
+      "entrant_receipt_bytes": 32768,
+      "entrant_retained_rows": 16,
+      "detour_receipt_bytes": 16384,
+      "job_timeout_minutes": 30
+    },
+    "native_command": ":runNpcAegisAcquisitionGameTest",
+    "profile_flags": [
+      "fullPackRuntime=true",
+      "cityRuntime=true",
+      "transportRuntime=true"
+    ],
+    "providers": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "old_controls": [
+      20,
+      17,
+      6
+    ],
+    "new_detour_controls": 8,
+    "new_cadence_controls": 8,
+    "expected_total_controls": 59
+  },
+  "verification": {
+    "full_non_tree_comparison": true,
+    "base_non_tree_entries": 5776,
+    "final_non_tree_entries": 5780,
+    "modified": 3,
+    "added": 4,
+    "removals": 0,
+    "unexpected_paths": 0,
+    "java_component_orders_commute": true,
+    "workflow_five_operations_reverse_exact": true,
+    "decoded_cadence_seven_operations_reverse_exact": true,
+    "native_command_and_strict_step_byte_identical": true,
+    "existing_detour_step_blocks_identical": 19,
+    "existing_detour_step_blocks_total": 21,
+    "changed_existing_steps": [
+      "Bounded original entrant combat observations: declared cadence policy only",
+      "Source manifest: two new cadence tool/test paths"
+    ],
+    "one_added_step": "Eight native cadence controls",
+    "java_compile": false,
+    "python_execution": false,
+    "native_execution": false
+  },
+  "historical_failure_scope": {
+    "ubuntu": "Original aa2 direct-path/core-prism refusal with successful supported falling; no historical unsupported-position writer is attributed.",
+    "windows": "Original aa2 recurring native Summon insertion ancestry and existing 20-tick fixture throttle are observed. The new full-charge policy has no predicted pass or damage guarantee.",
+    "records": [
+      "7c2bae8afe5886c3b33bbded4d5c650de17d8394",
+      "1f144a2ce12423192e5a316a0bfa791e193dee57",
+      "0ad0befe1c389c83d79e5b28b7c96cdf68060a37",
+      "3e96fd3c94cf54fb77d77f3eac26c4eb3ab789db"
+    ]
+  },
+  "normal_composition_note": "Focused source remains GITHUB_SHA-exact on push. Root separately owns the already reviewed EXACT_SOURCE-first substitutions for normal workshop checkout labels and the normal three-job wiring; they are not silently included in this focused tree."
+}

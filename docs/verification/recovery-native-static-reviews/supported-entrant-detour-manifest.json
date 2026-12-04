@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "review-only-supported-entrant-detour-proposal",
+  "base_commit": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "base_tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "proposal_tree": "0a5f2b89b0f06d68553cca825cea90431b42dea5",
+  "patch": "58ebd8d66ce6538fa15611fbddc65eb60e444e61",
+  "tree_verification": "545d6226de747c2a5af35f4e0e5b055a759d9053",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "sha": "4ea10d1e30d2cb8c554fc6645f3f2154e85ee1ff",
+      "utf8_bytes": 215309,
+      "sha256": "1400e3c4b36cbe066e551e3804dab6f4ad100b580e7147e136b98e5d7404b98a",
+      "base_blob": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+      "added": 236,
+      "removed": 3
+    },
+    {
+      "path": "tools/verify_npc_entrant_detour.py",
+      "sha": "d1478d3ec695fc31e88e198464722f66a19ea8e1",
+      "utf8_bytes": 19318,
+      "sha256": "504bc68caf28808587bc45a1aafa03f2ec288e5f9998381d52faa55413afe889",
+      "base_blob": null,
+      "added": 327,
+      "removed": 0
+    },
+    {
+      "path": "tests/test_npc_entrant_detour.py",
+      "sha": "56e6cb0c045b7500c559f540989ba0ad69977e62",
+      "utf8_bytes": 11103,
+      "sha256": "cd6442e5281aaf5423cdd463b8b2b0a207fc40feafd658f7181e953d9319dbda",
+      "base_blob": null,
+      "added": 184,
+      "removed": 0
+    },
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "sha": "46501b2dc067d3c82a77a2d23e6249e11edaaceb",
+      "utf8_bytes": 35300,
+      "sha256": "1b19e6eda82e31f27142cabef35a14aa1702ef8d4a73dde5606ad787c64dd3f7",
+      "base_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+      "added": 14,
+      "removed": 4
+    }
+  ],
+  "evidence": {
+    "run": 47365386916,
+    "ubuntu": {
+      "job": 145153684765,
+      "artifact": 15855129694,
+      "corrected_log_evidence": "7c2bae8afe5886c3b33bbded4d5c650de17d8394",
+      "finding": "397/402 actual direct approach calls returned no candidate;6543 actual full-sweep false results were original horizontal core exclusion. This follows successful3/3 actual supported falls."
+    },
+    "windows": {
+      "job": 145153684426,
+      "artifact": 15857630381,
+      "corrected_log_evidence": "1f144a2ce12423192e5a316a0bfa791e193dee57",
+      "finding": "17/17 actual direct approach calls selected;200/200 entrant native hits. No detour is claimed to solve this distinct saturated-combat custody failure."
+    }
+  },
+  "correction_scope": [
+    "Only an actual null from the unchanged24-candidate direct scan permits fallback planning.",
+    "Reuse existing native collision support enumeration and GroundSupport/GroundSearch/GroundNode/GroundFallRecovery data; hard1024nodes/8192edges+probes/128waypoints, plans>=20ticks apart.",
+    "Only same-height supported horizontal edges<=sqrt2m are executed, through the original<=4m player-only mover. Every actual endpoint and entire segment sweep still satisfies unchanged core, room, readiness, collision and pickable guards.",
+    "Unsupported starts use a separately witnessed finite actual landing, at most16 original1m support windows and16 downward segments, each<=1m. Every remaining segment and actual landing revalidate before movement; pending fall blocks later phase0 actions.",
+    "Exact original finder target is rechecked for horizontal movement; original NPC object, position, motion, target and AI are preserved. No target clearing, stat/item/resource/health/damage/clock/timeout changes.",
+    "New positions only restore ordinary navigation. Original native canInteractWithEntity, hasLineOfSight, current original nonboss target/provenance, full attack cooldown and>=20tick attack cadence still decide actual Player.attack.",
+    "New diagnostic-only16KiB receipt is separate from original32KiB route and16KiB approach records; EXACT_SOURCE then GITHUB_SHA then local, canonical original fresh-world.marker plus sibling direct-scan null-count binding."
+  ],
+  "unchanged_gates": {
+    "old_python_controls": [
+      20,
+      17,
+      6
+    ],
+    "native_task": ":runNpcAegisAcquisitionGameTest",
+    "profile": "fullPackRuntime=true;cityRuntime=true;transportRuntime=true",
+    "providers": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "job_timeout_minutes": 30,
+    "custody_tick_bound": 4000,
+    "boss_combat_tick_bound": 10000,
+    "original_strict_custody_verifier": true,
+    "original_fixture_ticket_limit": 16,
+    "original_player_step_limit": 4,
+    "original_private_admission_negative_controls": true
+  },
+  "new_validation": {
+    "file": "npc-entrant-detour-observation.json",
+    "newline_inclusive_bytes": 16384,
+    "cli": "python -B tools/verify_npc_entrant_detour.py addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json --expected-source <exact-head> --require-complete",
+    "tests": "python -B -m unittest discover -s tests -p test_npc_entrant_detour.py",
+    "new_methods": 8,
+    "negative_contracts": [
+      "Both clear endpoints cannot excuse a swept core-exclusion crossing.",
+      "Movement cannot grant native attack authority, move NPC or swap current horizontal target.",
+      "Completed steps need actual overlapping support; vertical recovery cannot rise, skip a segment or invent a landing.",
+      "Search budgets, actual direct-null prerequisite and original cadence are bounded.",
+      "Pending recovery cannot pass complete-custody diagnostic gate.",
+      "Source, original world marker and sibling null-return count must match.",
+      "Newline-inclusive16KiB and regular nonsymlink file bounds apply."
+    ]
+  },
+  "static_review": {
+    "java_source_normalization": true,
+    "protected_methods": 17,
+    "python_lexical_balance": true,
+    "java_compile": false,
+    "python_tests_executed": false,
+    "native_run": false,
+    "refs_or_commits_changed": false,
+    "independent_review": {
+      "status": "approved",
+      "git_blob": "bc40ba0da12b36ed182b28d05fcaafab085dd669",
+      "utf8_bytes": 13137,
+      "sha256": "a92f69ae6757cbd2e27e546cf7625fc4c5b2eafd43bc25e4e65101aa8d6b4af7",
+      "scope": "exact four-file detour proposal only; excludes separate Windows native-charge policy"
+    }
+  },
+  "limits": [
+    "The proposal addresses observed Ubuntu direct-path/core-prism refusal; it does not attribute the historical unsupported-position writer.",
+    "Same-height horizontal routing is intentionally narrower than a general terrain navigator. It may still fail where no valid supported route exists.",
+    "No native acceptance or future pass is asserted. The original4000 custody bound and every authoritative original receipt remain required.",
+    "All original failed sources and corrected evidence records remain preserved; the current integration source is unchanged."
+  ],
+  "supersedes_manifest": "6d73411210bdccee9a5eae800620fac9df2f2db0"
+}

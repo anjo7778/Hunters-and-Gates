@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "root_original_full_legacy_retained_audit_authentication",
+  "workflow_source": "d6191a7a705047e8360d999f41b66833c9b6ac95",
+  "inspected_source": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+  "run": 47375053253,
+  "job": 145187828036,
+  "original_decoded_log": {
+    "sha256": "2b925fe3afd9e481875d144b81e7658b76581d7df9c3da0c736ee1ee7bd85256",
+    "bytes": 121648
+  },
+  "actual_audit_record": {
+    "blob": "c3893a1e16f63783715112d37f7848178efff247",
+    "sha256": "315bfbf03ea83f5283d5ec88ba8a1faa7b7c7a1389c88f7500af33b681b39895",
+    "bytes": 17769
+  },
+  "actual_air_log_serialization": {
+    "blob": "bbedf026901c171e3020178db7d9423e23ba177f",
+    "sha256": "badae6e02ef5baa5445b6449c37196f18aafaed5e30a6cf7ccd12ef8cbc0c778",
+    "bytes": 36221,
+    "byte_equal_to_original_raw_file": false
+  },
+  "original_air_raw_file": {
+    "bytes": 36223,
+    "sha256": "4dab2bcaeee9a874b47c1e54045074b03bc2e47175ce0a6d967e10ec78e1cf2c"
+  },
+  "original_native_cases": 1122,
+  "original_native_issues": 0,
+  "original_strict_wallet_passed": true,
+  "failed_observer_result": "Missing bounded original Arsenal cast observation.",
+  "original_overall_job_failure_preserved": true,
+  "root_local_zip_replay": false,
+  "official_artifact": {
+    "id": 15862551598,
+    "name": "retained-full-legacy-air-audit-deaaea7-47375053253",
+    "size_in_bytes": 465595,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15862551598",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15862551598/zip",
+    "expired": false,
+    "created_at": "2026-12-04T16:41:26Z",
+    "expires_at": "2026-12-18T16:41:25Z",
+    "updated_at": "2026-12-04T16:41:26Z",
+    "digest": "sha256:32a65a5cf8015f045e99b2ed7407d83d68f85af2e5343f1e2cef36a89b05bf0b",
+    "workflow_run": {
+      "id": 47375053253,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-full-legacy-air-artifact-audit-20261204",
+      "head_sha": "d6191a7a705047e8360d999f41b66833c9b6ac95"
+    }
+  },
+  "actual_upload_digest_present": true
+}

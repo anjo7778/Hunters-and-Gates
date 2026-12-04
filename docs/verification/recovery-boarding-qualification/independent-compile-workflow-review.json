@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "independent_boarding_compile_only_workflow_review",
+  "decision": "approved",
+  "workflow_blob": "f2c87d62235fd26ec820daafa3ba69a7a66672a5",
+  "workflow_sha256": "0fd6a880b2f0e321779b500f2761ddf0ba08ca7e2ab2bc3d17965e8bd1ccea48",
+  "tree": "e77486c2c87dff204ea3e48e9ab86d5a9c629bf7",
+  "checks": [
+    "Isolated exact branch push trigger, contents:read only, pinned actions, exact github.sha checkout and clean tracked-source checks.",
+    "Original journey prelaunch Gradle command is byte-identical, with the same 8-minute compile step and 15-minute outer job. Targets compile/process/prepare resources and provider JAR; no Minecraft run task was added.",
+    "All twelve existing synthetic reader controls must execute without failure, error, skip or expected failure.",
+    "The available-dependency and provider APIs match exact source; compiled ten top-level client classes and prepared mixin JSON are independently read and hashed, and original clean pinned upstream is required.",
+    "Retention contains four at-most64KiB JSON records and one at-most2MiB scrubbed compiler tail. Actual step outcomes and missing outputs remain visible.",
+    "Scope explicitly excludes native runtime Mixin application, network behavior and full source acceptance."
+  ],
+  "blockers": [],
+  "limits": {
+    "static_review_only": true,
+    "python_execution": false,
+    "gradle_execution": false,
+    "workflow_dispatch": false
+  }
+}

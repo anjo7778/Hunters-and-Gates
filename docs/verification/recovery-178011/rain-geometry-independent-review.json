@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "reviewer": "currency_acceptance_watch",
+  "status": "approved_for_coherent_full_legacy_qualification_no_runtime_claim",
+  "base_commit": "144d9335d152a938d8c1fbe82a306f029887f500",
+  "base_tree": "ef20120389de58ae6bf19773878c7c7fa59004c5",
+  "patch_sha256": "979a6fde43775a24a013e7fe6406b7f887ba57b7ef0d7280571e0293d4cf55a7",
+  "proposal_blob": "5eec87324e8dcf12b38d7c91c2e8e9415c853e66",
+  "proposal_sha256": "c0fcdcf0c86be3cb8a000cc45fc863547524f9d18008b58dae8d5be31d7371a8",
+  "independent_findings": [
+    "Authenticated both complete base/proposal file hashes and Git blobs; reversing only the NPC beforeCast selector restores every base byte.",
+    "Authored ability and generated catalog agree: volley/rain, 64 nodes, 30 charge ticks, 220 duration ticks, 24m range, 1.2 speed, damage9. Production TreasuryController and FormationLayout hashes match the supplied primary-source records.",
+    "Original controller aims each flight at the actual target bounding-box center in full3D, uses loaded/collision and segment/body intersection predicates, and calls the original native hit. No downward-only qualification exists in this code.",
+    "Existing guarded placement raises the same noGravity target by6m once before capture/cast, requiring original room containment, full body above initial melee reach, authored3D range, loaded/ticking collision clearance, exact target identity, native eligibility and LOS.",
+    "Only NPC authority and NPC Rain select that unchanged placement; player Rain remains unchanged. The original85tick observation, paid cast and confirmed controller-hit plus target-health-loss assertion are unchanged.",
+    "Rain observer lifecycle/bounds and all authority behavior remain byte-identical outside the one-line selector."
+  ],
+  "limitations": [
+    "Rain apertures are actorY+5.9 through+6.6 while the elevated Husk center is slightly above them: this NPC case qualifies airborne-target projectile behavior, potentially upward trajectories, not independently downward-only ground-target visuals. The original player Rain ground case remains.",
+    "The guard establishes initial separation, not a frozen actor or a guarantee against all later native melee; actual observer facts must qualify later damage.",
+    "This review does not explain historical2dffc zero-hit failure, and144d passing trace does not establish its cause.",
+    "No source edits, compile, tests or native execution were performed for this review; qualification belongs to the proposed coherent full legacy run."
+  ],
+  "blockers": []
+}

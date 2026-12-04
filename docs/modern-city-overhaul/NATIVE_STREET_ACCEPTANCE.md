@@ -57,6 +57,17 @@ rejects it. Original sidewalks must fail both the provider material predicate
 and the bound physical road query. No marking or sidewalk is constructed for
 these controls, and their positions and observations must survive the restart.
 
+On an original asphalt column from the measured route, the fixture separately
+reads CityWorld's unshifted lot level, the already cached native terrain-site
+verdict and its actual nonzero shift. The provider hint must equal the native
+lot level plus that shift. The receipt also preserves the native context level,
+site level, center and reach. This check never calls a site planner to manufacture
+the missing cache entry. It measures the original asphalt collision shape and
+requires its physical top to equal both the production column observation and
+the shared route height. The provider hint remains the anchor of the unchanged
+four-block search window; it is not treated as the physical top. These original
+metadata and physical measurements must remain identical after real restart.
+
 The original Roads asphalt must support the shared `RoadVehicleRoute.Path` and
 current native vehicle clearance. An actual chest above the road, removed
 asphalt and a changed off-center sixteenth-height layer must each invalidate the

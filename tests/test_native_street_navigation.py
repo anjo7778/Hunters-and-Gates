@@ -34,7 +34,13 @@ class NativeStreetReceiptTests(unittest.TestCase):
                           "marking": {"block": "minecraft:quartz_block", "position": [8, 69, 8],
                                       "surface16": 1120, "bound_reason": "CLEAR", "unbound_reason": "OBSTRUCTED"},
                           "sidewalk": {"block": "minecraft:stone_slab", "position": [0, 70, 0],
-                                       "bound_reason": "NO_PAVEMENT"}}}
+                                       "bound_reason": "NO_PAVEMENT"}},
+                      "native_elevation": {
+                          "native_base_level": 64, "native_context_level": 64,
+                          "site_level": 69, "site_center": [8, 8], "site_reach": 256,
+                          "native_shift": 5, "provider_street_level": 69,
+                          "position": [8, 69, 8], "block": "roads:asphalt", "layers": 16,
+                          "surface16": 1120, "bound_reason": "CLEAR"}}
             stop = {**identity, "binding_file_sha256": "1" * 64, "level_file_sha256": "2" * 64}
             reports.extend((record, stop))
         reports[0]["movement"] = {"ticks": 300, "travelled": 56, "progress": 58, "maximum_step": .4,
@@ -44,6 +50,10 @@ class NativeStreetReceiptTests(unittest.TestCase):
 
     def test_complete_receipt_pair_has_all_original_checks(self):
         manifest, reports, source = self.fixtures()
+        # The native hint anchors a bounded search; the actual collision top is
+        # measured independently and is not assumed to equal that hint.
+        self.assertNotEqual(reports[0]["native_elevation"]["provider_street_level"],
+                            reports[0]["native_elevation"]["surface16"] / 16)
         self.assertEqual([], proof.validate(manifest, *reports, source))
 
     def test_any_missing_physical_check_blocks_acceptance(self):
@@ -96,9 +106,50 @@ class NativeStreetReceiptTests(unittest.TestCase):
                 reports[index]["surface_controls"][control][field] = value
             self.assertTrue(proof.validate(manifest, *reports, source), (control, field))
 
+    def test_untranslated_native_base_and_missing_shift_cannot_qualify(self):
+        for change in ({"provider_street_level": 64}, {"native_base_level": 69},
+                       {"native_context_level": 63}, {"site_level": 70},
+                       {"native_shift": True},
+                       {"native_shift": 0, "site_level": 64, "provider_street_level": 64}):
+            manifest, reports, source = self.fixtures()
+            for index in (0, 2):
+                reports[index]["native_elevation"].update(change)
+            self.assertIn("Provider road hint lacks the actual nonzero native terrain-site translation",
+                          proof.validate(manifest, *reports, source), change)
+
+    def test_native_elevation_requires_original_loaded_pavement_and_known_site(self):
+        for field, value in (("position", [2048, 69, 2048]), ("position", [8, "69", 8]),
+                             ("site_center", [10000, 10000]), ("site_center", None),
+                             ("site_reach", -1), ("site_reach", True)):
+            manifest, reports, source = self.fixtures()
+            for index in (0, 2):
+                reports[index]["native_elevation"][field] = value
+            self.assertIn("Native elevation lacks its original loaded road column and influencing cached site",
+                          proof.validate(manifest, *reports, source), field)
+
+    def test_native_height_cannot_be_inferred_from_hint_or_forged_material(self):
+        for field, value in (("surface16", 69 * 16), ("surface16", 1121),
+                             ("surface16", True), ("layers", 0), ("layers", 17),
+                             ("position", [8, 74, 8]), ("block", "minecraft:stone_slab"),
+                             ("bound_reason", "NO_PAVEMENT")):
+            manifest, reports, source = self.fixtures()
+            for index in (0, 2):
+                reports[index]["native_elevation"][field] = value
+            self.assertIn("Native elevation lacks an independently measured original physical road surface",
+                          proof.validate(manifest, *reports, source), field)
+
+    def test_self_consistent_but_changed_native_elevation_cannot_supply_reopen(self):
+        manifest, reports, source = self.fixtures()
+        reports[2]["native_elevation"].update({"site_level": 70, "native_shift": 6,
+                                               "provider_street_level": 70,
+                                               "position": [8, 70, 8], "surface16": 1136})
+        self.assertIn("Original native base, site shift, provider hint or physical surface changed across restart",
+                      proof.validate(manifest, *reports, source))
+
     def test_failed_or_malformed_evidence_never_qualifies(self):
         for field, value in (("status", "failed"), ("checks", [{}]), ("binding", []),
                              ("route", []), ("movement", []), ("surface_controls", []),
+                             ("native_elevation", []), ("native_elevation", {}),
                              ("error", "native failure")):
             manifest, reports, source = self.fixtures()
             reports[0][field] = value

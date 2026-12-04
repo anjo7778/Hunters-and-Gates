@@ -1,6 +1,7 @@
 """Negative controls for the evidence gate, not simulated native recovery passes."""
 from copy import deepcopy
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -8,6 +9,26 @@ import unittest
 SPEC = importlib.util.spec_from_file_location("verify_workshop_restart", Path(__file__).resolve().parents[1] / "tools/verify_workshop_restart.py")
 gate = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gate)
+
+
+def prepared_manifest(profile):
+    """Complete checker input only; these hashes are not native run evidence."""
+    sources={f"addon/src/manifest-fixture/Source{index}.java":"a"*64 for index in range(100)}
+    sources.update({"addon/src/manifest-fixture/"+name:"b"*64 for name in (
+        "NativeSocietyWorkshopRestartGameTests.java", "WorkshopRestartServer.java", "WorkshopRestartProbe.java",
+        "WorkshopRestartCheckpointMixin.java", "WorkshopScheduler.java", "WorkshopSaveCheckpoint.java", "AtomicSocietySave.java")})
+    prefix="addon/build/classes/java/gameTest-"+profile+"/com/huntersandgates/test/"
+    compiled={prefix+f"ManifestFixture{index}.class":"c"*64 for index in range(100)}
+    compiled[prefix+"NativeSocietyWorkshopRestartGameTests.class"]="d"*64
+    names=["SLR1.3.3.jar","SLHS-1.0.11.jar",*(f"manifest-fixture-{index}.jar" for index in range(8))]
+    folders="huntersgates%%fixture-main;huntersgates_test%%"+prefix
+    return {"schema":1,"runtime_profile":profile,"source_files":sources,"compiled_files":compiled,
+            "runtime_mods":[{"name":name,"sha256":"e"*64} for name in names],
+            "launch":{"main_class":"net.neoforged.devlaunch.Main",
+                      "classpath":["fixture-runtime/"+name for name in names],
+                      "jvm_provider_arguments":["-Dfml.modFolders="+folders],"mod_classes":folders,
+                      "argument_files_sha256":{"addon/build/fixture-vm.txt":"f"*64,
+                                               "addon/build/fixture-program.txt":"1"*64}}}
 
 
 def pair(cut="staged_witness"):
@@ -46,6 +67,33 @@ def pair(cut="staged_witness"):
 
 
 class WorkshopRestartEvidenceTest(unittest.TestCase):
+    def test_current_exact_legacy_manifest_passes_all_prelaunch_shape_checks(self):
+        with tempfile.TemporaryDirectory() as name:
+            path=Path(name)/"prepared-source.json"
+            path.write_text(json.dumps(prepared_manifest("pack-cities-transport-society-legacy-city-provider-no-tacz")))
+            result=gate.verify_manifest(path)
+            self.assertEqual((result["source_files"],result["compiled_files"],result["native_jars"]),(107,101,10))
+
+    def test_old_or_other_runtime_profiles_cannot_substitute_for_native_restart(self):
+        with tempfile.TemporaryDirectory() as name:
+            path=Path(name)/"prepared-source.json"
+            for profile in (
+                "pack-cities-transport-society-no-tacz",
+                "pack-cities-transport-society-city-provider-preview-no-tacz",
+                "pack-cities-transport-society-city-provider-preview-tellus-terrain-no-tacz",
+                "pack-cities-transport-society-legacy-city-provider-tellus-terrain-no-tacz",
+                "pack-cities-transport-society-legacy-city-provider-currency-candidate-no-tacz",
+                "pack-cities-transport-society-legacy-city-provider-tacz",
+                "pack-cities-transport-no-society-legacy-city-provider-no-tacz",
+                "pack-no-cities-transport-society-legacy-city-provider-no-tacz",
+                "pack-cities-no-transport-society-legacy-city-provider-no-tacz",
+                "minimal-cities-transport-society-legacy-city-provider-no-tacz",
+            ):
+                with self.subTest(profile=profile):
+                    path.write_text(json.dumps(prepared_manifest(profile)))
+                    with self.assertRaisesRegex(ValueError,"Wrong compiled native restart profile"):
+                        gate.verify_manifest(path)
+
     def test_all_six_distinct_expected_outcomes_are_required(self):
         for cut in gate.CUTS:
             with self.subTest(cut=cut):

@@ -19,7 +19,9 @@ blocked. No completion, release or activation is asserted by this checkpoint.
 The isolated system candidate now includes the exact destruction source
 `c0f6bb774800a52933dbfd9d45f1d100bf6057ae` and Phase 8 regional telemetry source
 `f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d` on the shared stability/provider base
-`100bd62f18ad650cd474b25cd9f9e380058ffe05`. Their original histories and evidence
+`3f21dbbada4a03840bbec493eda03eeef606fbb9`. This is the published commit for
+the exact tree originally checked locally as `100bd62f18ad650cd474b25cd9f9e380058ffe05`.
+Their original histories and evidence
 remain source-specific. Existing pack pins and the candidate version remain
 unchanged. This record is not native combined acceptance, release or activation.
 Read `docs/SYSTEM_INTEGRATION_STABILITY.md` for the remaining gates.

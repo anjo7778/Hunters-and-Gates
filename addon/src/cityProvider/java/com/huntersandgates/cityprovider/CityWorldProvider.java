@@ -120,16 +120,49 @@ public final class CityWorldProvider implements CityGenerationProvider {
     }
     @Override public Optional<Lot> peekLot(ServerLevel level,ChunkPos chunk){
         if(!supports(level))return Optional.empty();
-        return CityWorldAPI.lotAtIfPlanned(level,chunk.getMiddleBlockPosition(64)).map(lot->snapshot(level,lot));
+        var planned=CityWorldAPI.lotAtIfPlanned(level,chunk.getMiddleBlockPosition(64));
+        if(planned.isEmpty())return Optional.empty();
+        // lotAtIfPlanned has already obtained this per-world native context.
+        var context=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level);
+        return planned.flatMap(lot->snapshot(context,snapshotPrefix(level),lot));
     }
     @Override public CompletableFuture<Optional<Lot>> planLot(ServerLevel level,ChunkPos chunk){
         if(!supports(level))return CompletableFuture.completedFuture(Optional.empty());
-        return CityWorldAPI.lotAtAsync(level,chunk.getMiddleBlockPosition(64)).thenApply(lot->lot.map(value->snapshot(level,value)));
+        var context=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level);
+        String prefix=snapshotPrefix(level);
+        // The continuation reads only the native concurrent metadata cache and
+        // captured identity; it never accesses live chunks from a planner thread.
+        return CityWorldAPI.lotAtAsync(level,chunk.getMiddleBlockPosition(64)).thenApply(lot->lot.flatMap(value->snapshot(context,prefix,value)));
     }
-    private Lot snapshot(ServerLevel level,LotInfo nativeLot){
-        var c=nativeLot.chunk();String identity=id()+"/"+level.dimension().location()+"/"+level.getSeed()+"/lot/"+c.x+"/"+c.z;
+    private String snapshotPrefix(ServerLevel level){return id()+"/"+level.dimension().location()+"/"+level.getSeed();}
+    private Optional<Lot> snapshot(CityWorldGenerator context,String prefix,LotInfo nativeLot){
+        var c=nativeLot.chunk();
+        int streetLevel=nativeLot.streetLevel();
+        if(context.vanillaLand){
+            var sites=context.citySites;
+            if(sites==null)return Optional.empty();
+            int x=c.getMiddleBlockX(),z=c.getMiddleBlockZ();
+            // Pinned LotInfo reports the unshifted generator level. Native
+            // terrain generation and decoration instead use CitySites.shift.
+            // knownVerdictAt is a ConcurrentHashMap lookup, unlike siteAt or
+            // influencing, which may plan terrain or join pending work.
+            var verdict=sites.knownVerdictAt(x,z);
+            if(verdict==null)return Optional.empty();
+            var site=verdict.site();
+            if(site!=null){
+                // Match the native influencing(chunkX,chunkZ) selection using
+                // its cached verdict and reach, without invoking its planner.
+                long dx=(long)x-site.centreX(),dz=(long)z-site.centreZ(),reach=(long)site.reach()+12;
+                if(dx*dx+dz*dz<=reach*reach){
+                    long shifted=(long)streetLevel+sites.shift(site);
+                    if(shifted< -64||shifted>319)return Optional.empty();
+                    streetLevel=(int)shifted;
+                }
+            }
+        }
+        String identity=prefix+"/lot/"+c.x+"/"+c.z;
         // District identity follows the native ten-chunk platmap, including negative coordinates.
-        String district=id()+"/"+level.dimension().location()+"/"+level.getSeed()+"/district/"+Math.floorDiv(c.x,10)+"/"+Math.floorDiv(c.z,10);
-        return new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),nativeLot.streetLevel(),nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName()));
+        String district=prefix+"/district/"+Math.floorDiv(c.x,10)+"/"+Math.floorDiv(c.z,10);
+        return Optional.of(new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),streetLevel,nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName())));
     }
 }

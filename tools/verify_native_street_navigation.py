@@ -19,7 +19,7 @@ SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 COMMON = {"cold_query_no_chunk_load", "live_pavement_and_headroom_denial",
           "exact_surface_change_denial", "wrong_provider_denied",
-          "native_markings_allowed_sidewalks_denied"}
+          "native_markings_allowed_sidewalks_denied", "native_shifted_road_elevation"}
 REQUIRED = {
     "fresh": COMMON | {"admitted_cityworld_overworld", "native_route_discovered",
                        "native_vehicle_continuous_motion"},
@@ -198,6 +198,35 @@ def validate(manifest: dict, fresh: dict, fresh_stop: dict, reopen: dict, reopen
     if (not isinstance(chunks, list) or not 1 <= len(chunks) <= 49 or chunks != reopen.get("loaded_chunks")
             or any(not isinstance(c, list) or len(c) != 2 or any(type(n) is not int for n in c) for c in chunks)):
         errors.append("The native fixture chunk bound or identity changed")
+    elevation = fresh.get("native_elevation", {})
+    if not isinstance(elevation, dict):
+        elevation = {}
+    if elevation != reopen.get("native_elevation"):
+        errors.append("Original native base, site shift, provider hint or physical surface changed across restart")
+    level_fields = ("native_base_level", "native_context_level", "site_level", "provider_street_level")
+    valid_levels = all(type(elevation.get(field)) is int and -64 <= elevation[field] <= 319 for field in level_fields)
+    if (not valid_levels or type(elevation.get("native_shift")) is not int or elevation["native_shift"] == 0
+            or elevation["site_level"] - elevation["native_context_level"] != elevation["native_shift"]
+            or elevation["native_base_level"] + elevation["native_shift"] != elevation["provider_street_level"]):
+        errors.append("Provider road hint lacks the actual nonzero native terrain-site translation")
+    position = elevation.get("position", [])
+    site_center = elevation.get("site_center", [])
+    valid_position = isinstance(position, list) and len(position) == 3 and all(type(value) is int for value in position)
+    valid_site = (isinstance(site_center, list) and len(site_center) == 2
+                  and all(type(value) is int for value in site_center)
+                  and type(elevation.get("site_reach")) is int and elevation["site_reach"] >= 0)
+    if (not valid_position or not valid_site or not isinstance(chunks, list)
+            or [position[0] // 16, position[2] // 16] not in chunks
+            or ((position[0] // 16 * 16 + 8 - site_center[0]) ** 2
+                + (position[2] // 16 * 16 + 8 - site_center[1]) ** 2 > (elevation["site_reach"] + 12) ** 2)):
+        errors.append("Native elevation lacks its original loaded road column and influencing cached site")
+    if (elevation.get("block") != "roads:asphalt" or elevation.get("bound_reason") != "CLEAR"
+            or type(elevation.get("layers")) is not int or not 1 <= elevation["layers"] <= 16
+            or type(elevation.get("surface16")) is not int or not -1024 <= elevation["surface16"] <= 5120
+            or not valid_position or not valid_levels
+            or abs(position[1] - elevation["provider_street_level"]) > 4
+            or elevation["surface16"] != position[1] * 16 + elevation["layers"]):
+        errors.append("Native elevation lacks an independently measured original physical road surface")
     route = fresh.get("route", {})
     if not isinstance(route, dict):
         route = {}

@@ -77,11 +77,14 @@ public final class CityProviderNativeProbe {
                 pending=CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(city,BlockPos.ZERO,entry->entry.isRoad()&&entry.naturePercent()<.6,512,1,30_000L));phase=2;report("running",null);
             }else if(phase==2){
                 @SuppressWarnings("unchecked") var found=(List<LotInfo>)pending.join();require(!found.isEmpty(),"The bounded native plan must contain an urban road");
-                var lot=found.getFirst();var chunk=lot.chunk();long before=System.nanoTime();city.getChunk(chunk.x,chunk.z,ChunkStatus.FULL,true);
+                var lot=found.getFirst();var chunk=lot.chunk();
+                var snapshot=provider.peekLot(city,chunk).orElseThrow();
+                require(snapshot.road()&&snapshot.nativeType().equals(lot.lotClass()),"Provider snapshot must describe the actual native road");
+                long before=System.nanoTime();city.getChunk(chunk.x,chunk.z,ChunkStatus.FULL,true);
                 int paved=0,clear=0;Map<String,Integer> materials=new TreeMap<>();
                 for(int z=chunk.getMinBlockZ();z<=chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX();x<=chunk.getMaxBlockX();x++){
                     boolean pavement=false,walkable=false;
-                    for(int y=lot.streetLevel()-3;y<=lot.streetLevel()+4;y++){
+                    for(int y=snapshot.streetLevel()-3;y<=snapshot.streetLevel()+4;y++){
                         var pos=new BlockPos(x,y,z);var state=city.getBlockState(pos);var id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
                         boolean made=id.equals("roads:asphalt")||id.contains("concrete")||id.contains("terracotta")||id.contains("quartz")||id.equals("minecraft:white_wool");
                         if(made){materials.merge(id,1,Integer::sum);pavement=true;}
@@ -91,8 +94,8 @@ public final class CityProviderNativeProbe {
                 }
                 require(paved>=32&&clear>=32,"Native FULL road lacks physical paving/clearance: paved="+paved+", clear="+clear+", materials="+materials);
                 require(materials.getOrDefault("roads:asphalt",0)>=32,"The selected city palette must physically generate native Roads asphalt");
-                var snapshot=provider.peekLot(city,chunk).orElseThrow();require(snapshot.road()&&snapshot.nativeType().equals(lot.lotClass()),"Provider snapshot must describe the actual native road");
-                CHECKS.add(Map.of("name","native_full_road_blocks_and_clearance","chunk",List.of(chunk.x,chunk.z),"paved_columns",paved,"clear_columns",clear,"materials",materials,"generation_wall_ms",(System.nanoTime()-before)/1_000_000));
+                require(provider.peekLot(city,chunk).orElseThrow().equals(snapshot),"Generated terrain must retain its original translated native metadata");
+                CHECKS.add(Map.of("name","native_full_road_blocks_and_clearance","chunk",List.of(chunk.x,chunk.z),"native_base_street_level",lot.streetLevel(),"street_level",snapshot.streetLevel(),"paved_columns",paved,"clear_columns",clear,"materials",materials,"generation_wall_ms",(System.nanoTime()-before)/1_000_000));
                 finish(null);
             }
         }catch(Throwable failure){finish(failure);}

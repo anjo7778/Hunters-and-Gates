@@ -55,6 +55,15 @@ receipts. A same-process saved-data round trip is not sufficient for this gate.
 The original 30-minute Linux preflight, 40-minute Windows qualification and
 45-minute restart job bounds are unchanged.
 
+The restart producer and verifier require the current explicit
+`pack-cities-transport-society-legacy-city-provider-no-tacz` compilation profile.
+God acquisition and its delegated NPC source checks likewise require the explicit
+legacy provider token in their original city/transport combinations. The older
+profile without a provider token, native provider preview, terrain, currency,
+TaCZ and Society-absent profiles cannot supply these receipts. Historical
+evidence keeps its original source and profile; it is not relabeled as current
+acceptance.
+
 ## Receipt reconciliation and remaining release work
 
 `tools/integration_receipts.py` requires successful powers and compatibility

@@ -6,9 +6,14 @@ not qualify the combined source for release or managed-pack activation.
 
 | Role | Exact source |
 | --- | --- |
-| Shared system stability/provider base | `100bd62f18ad650cd474b25cd9f9e380058ffe05` |
+| Shared system stability/provider base | `3f21dbbada4a03840bbec493eda03eeef606fbb9` |
 | Destruction, PR #202 | `c0f6bb774800a52933dbfd9d45f1d100bf6057ae` |
 | Phase 8 regional simulation baseline, PR #195 | `f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d` |
+
+The published shared base has the same tree as the original local reconciliation
+`100bd62f18ad650cd474b25cd9f9e380058ffe05`. Recreating its commit through the
+authenticated Git API changed the commit identity, not its source tree. Earlier
+local verification records retain the exact identities they actually tested.
 
 ## Reconciled behavior
 

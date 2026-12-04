@@ -28,6 +28,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
+import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
@@ -62,6 +63,7 @@ public final class NativeStreetNavigationProof {
     private final List<List<Point>> searches=new ArrayList<>();
     private final Map<String,Object> movement=new LinkedHashMap<>();
     private final Map<String,Object> surfaceControls=new LinkedHashMap<>();
+    private final Map<String,Object> nativeElevation=new LinkedHashMap<>();
     private MinecraftServer server;
     private ServerLevel level;
     private CityGenerationProvider provider;
@@ -209,6 +211,7 @@ public final class NativeStreetNavigationProof {
         var floor=BlockPos.containing(sample.x(),sample.y()-1e-7,sample.z());var top=floor.above();
         var original=level.getBlockState(floor);var above=level.getBlockState(top);
         require(BuiltInRegistries.BLOCK.getKey(original.getBlock()).toString().equals("roads:asphalt")&&above.isAir(),"Measured road must consist of original generated Roads asphalt and air");
+        verifyNativeElevation(floor,sample.y());
         require(AutomobilityAdapter.clearObservedRoad(level,route,position,2.5,3),"Original road has no live clearance");
         try {
             level.setBlock(top,Blocks.CHEST.defaultBlockState(),2);
@@ -235,6 +238,48 @@ public final class NativeStreetNavigationProof {
         var wrong=new ArrayList<>(route.references());wrong.set(wrong.size()-2,wrong.get(wrong.size()-2).replace(route.nativeProviderFingerprint(),"f".repeat(64)));
         require(NativeRoadNavigation.restore(level,wrong).isEmpty(),"Another provider binding cannot restore this road");
         checks.add("exact_surface_change_denial");checks.add("wrong_provider_denied");
+    }
+    private void verifyNativeElevation(BlockPos pavement,double routeSurface) {
+        var chunkPos=new ChunkPos(pavement);
+        require(chunks.contains(chunkPos),"Native elevation control must stay inside the original loaded fixture");
+        var chunk=level.getChunkSource().getChunkNow(chunkPos.x,chunkPos.z);
+        require(chunk!=null,"Native elevation control cannot load another chunk");
+        var context=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level);
+        require(context.vanillaLand&&context.citySites!=null,"The elevation regression requires actual native terrain sites");
+        var raw=CityWorldAPI.lotAtIfPlanned(level,chunkPos.getMiddleBlockPosition(64)).orElseThrow();
+        var sites=context.citySites;
+        // Read the verdict already established by genuine world generation.
+        // siteAt/influencing can plan terrain and are deliberately not used.
+        var verdict=sites.knownVerdictAt(chunkPos.getMiddleBlockX(),chunkPos.getMiddleBlockZ());
+        require(verdict!=null&&verdict.site()!=null,"The original generated road lacks a known native site verdict");
+        var site=verdict.site();int shift=sites.shift(site);
+        long dx=(long)chunkPos.getMiddleBlockX()-site.centreX(),dz=(long)chunkPos.getMiddleBlockZ()-site.centreZ();
+        long reach=(long)site.reach()+12;
+        require(dx*dx+dz*dz<=reach*reach,"The cached native site does not influence the original road chunk");
+        var translated=provider.peekLot(level,chunkPos).orElseThrow();
+        var state=chunk.getBlockState(pavement);var boxes=state.getCollisionShape(chunk,pavement).toAabbs();
+        require(isAsphalt(state)&&boxes.size()==1,"Elevation must be measured from an original native Roads surface");
+        var box=boxes.getFirst();int layers=(int)Math.round(box.maxY*16);
+        require(box.minX==0&&box.minY==0&&box.minZ==0&&box.maxX==1&&box.maxZ==1
+                &&layers>0&&layers<=16&&Math.abs(box.maxY-layers/16.0)<1e-7,"Original pavement has no exact flat collision surface");
+        int physicalSurface=pavement.getY()*16+layers;
+        var column=NativeProviderStreetObservation.observeColumns(level,binding,
+                List.of(new NativeStreetStrip.Point(pavement.getX(),pavement.getZ()))).orElseThrow().getFirst();
+        nativeElevation.put("native_base_level",raw.streetLevel());nativeElevation.put("native_context_level",context.streetLevel);
+        nativeElevation.put("site_level",site.level());nativeElevation.put("site_center",List.of(site.centreX(),site.centreZ()));
+        nativeElevation.put("site_reach",site.reach());nativeElevation.put("native_shift",shift);
+        nativeElevation.put("provider_street_level",translated.streetLevel());nativeElevation.put("position",List.of(pavement.getX(),pavement.getY(),pavement.getZ()));
+        nativeElevation.put("block","roads:asphalt");nativeElevation.put("layers",layers);
+        nativeElevation.put("surface16",physicalSurface);nativeElevation.put("bound_reason",column.reason().name());
+        require(raw.isRoad()&&translated.road()&&shift!=0
+                &&site.level()-context.streetLevel==shift
+                &&raw.streetLevel()+shift==translated.streetLevel(),"Provider hint must translate the original native base by its actual nonzero site shift");
+        require(Math.abs((long)pavement.getY()-translated.streetLevel())<=4
+                &&column.reason()==NativeStreetStrip.Reason.CLEAR&&column.surface16()==physicalSurface
+                &&Math.abs(routeSurface-physicalSurface/16.0)<1e-7,"Independent physical pavement, bound observation and shared route height must agree");
+        if(prior!=null)require(JSON.toJsonTree(nativeElevation).equals(prior.get("native_elevation")),
+                "Original native base, site shift, provider hint or measured road surface changed after real save/reopen");
+        checks.add("native_shifted_road_elevation");
     }
     private void verifyOriginalMarkingsAndSidewalks() {
         var materials=provider.streetSurfaceMaterials(level);
@@ -342,6 +387,7 @@ public final class NativeStreetNavigationProof {
             record.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);record.put("checks",List.copyOf(checks));record.put("loaded_chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());
             if(binding!=null)record.put("binding",bindingData());if(route!=null)record.put("route",routeData());if(!movement.isEmpty())record.put("movement",movement);
             if(!surfaceControls.isEmpty())record.put("surface_controls",surfaceControls);
+            if(!nativeElevation.isEmpty())record.put("native_elevation",nativeElevation);
             if(failure!=null)record.put("error",failure.toString());
             Files.writeString(directory.resolve("city-road-"+phase+".json"),JSON.toJson(record));
         } catch(Exception error) {throw new IllegalStateException("Cannot retain native street evidence",error);}

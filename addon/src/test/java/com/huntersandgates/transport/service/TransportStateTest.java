@@ -100,6 +100,53 @@ final class TransportStateTest {
                 Purpose.COMMUTE,List.of(open.route("a")),0,""));
         assertTrue(open.trips().isEmpty());
     }
+    @Test void publicPassengerIdentityNeverSubstitutesForServiceReadiness(){
+        var s=state();var route=s.route("a");
+        assertTrue(TransportState.hasPublicPassengerIdentity(route));
+        assertTrue(TransportState.publicPassengerRoute(route));
+        for(var status:List.of(ServiceStatus.PLANNED,ServiceStatus.PROVISIONED,
+                ServiceStatus.INCOMPLETE,ServiceStatus.CLOSED,ServiceStatus.FAILED)){
+            var unavailable=route.withStatus(status,"proof");
+            assertTrue(TransportState.hasPublicPassengerIdentity(unavailable));
+            assertFalse(TransportState.publicPassengerRoute(unavailable));
+        }
+        s.closeRoad("cell/0/0",true);
+        assertTrue(TransportState.hasPublicPassengerIdentity(route));
+        assertFalse(s.available(route));
+        assertFalse(s.canBook(ACTOR,List.of(route),0));
+        assertTrue(s.itinerary("home","station",0,100,Set.of(Mode.BUS),TransportState::publicPassengerRoute,1).isEmpty());
+        for(String id:List.of("rescue/free","charter/12/private","owned/private","ownedwalk/private"))
+            assertFalse(TransportState.hasPublicPassengerIdentity(new Route(id,"home","station",Mode.TAXI,0,
+                    100,5,2,1,ServiceStatus.READY,"proof",List.of())));
+        assertFalse(TransportState.hasPublicPassengerIdentity(new Route("freight/a","home","station",
+                Mode.FREIGHT_ROAD,0,100,5,2,1,ServiceStatus.READY,"proof",List.of())));
+        assertFalse(TransportState.hasPublicPassengerIdentity(null));
+    }
+
+    @Test void trustedFundedRefundRetentionUsesExistingBoundedClaimLedger(){
+        var s=state();
+        assertFalse(s.canRetainRefund(null,1));
+        assertFalse(s.canRetainRefund(ACTOR,0));
+        assertFalse(s.retainRefund(ACTOR,-1));
+        assertFalse(s.retainRefund(ACTOR,TransportState.MAX_MONEY+1));
+        long revision=s.changes();
+        assertTrue(s.canRetainRefund(ACTOR,TransportState.MAX_MONEY));
+        assertTrue(s.retainRefund(ACTOR,TransportState.MAX_MONEY));
+        assertEquals(revision+1,s.changes());
+        assertFalse(s.retainRefund(ACTOR,1));
+        assertEquals(TransportState.MAX_MONEY,s.refund(ACTOR));
+        assertFalse(s.claimRefund(ACTOR,1));
+        assertTrue(s.claimRefund(ACTOR,TransportState.MAX_MONEY));
+        assertFalse(s.claimRefund(ACTOR,TransportState.MAX_MONEY));
+        assertEquals(0,s.refund(ACTOR));assertEquals(0,s.revenue(0));assertTrue(s.trips().isEmpty());
+        s.changes=Long.MAX_VALUE-2;
+        assertTrue(s.retainRefund(ACTOR,7));
+        assertFalse(s.retainRefund(ACTOR,1));
+        assertEquals(7,s.refund(ACTOR));assertTrue(s.canClaimRefund(ACTOR,7));
+        assertTrue(s.claimRefund(ACTOR,7));assertEquals(Long.MAX_VALUE,s.changes());
+        assertFalse(s.canRetainRefund(ACTOR,1));assertFalse(s.canClaimRefund(ACTOR,7));
+    }
+
     @Test void registeredPassengerPlannerExcludesPrivateSubsidiesAndHonorsExactTransferBounds(){
         var s=new TransportState();
         var first=new Route("road/public-a","home","station",Mode.TAXI,0,120,5,15,1,ServiceStatus.READY,"proof",List.of());

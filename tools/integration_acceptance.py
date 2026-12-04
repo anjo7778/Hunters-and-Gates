@@ -16,7 +16,8 @@ import sys
 from integration_preflight import checked, tree_errors
 
 SHA = re.compile(r"[a-f0-9]{40}")
-REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "city-smoke", "modern-smoke", "native-city-smoke"}
+REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "city-smoke", "modern-smoke",
+                   "native-city-smoke", "workshop-preflight", "workshop-restart"}
 REQUIRED = {
     "build-and-test": (
         "Require deterministic family source and generated catalogues",
@@ -113,6 +114,38 @@ REQUIRED = {
         "Reopen the same stopped native world and restore exact route references",
         "Independently verify exact-source native street navigation and restart",
     ),
+    "workshop-preflight / exact-workshop-preflight": (
+        "Verify exact checkout and diagnostic test gate",
+        "Prepare verified native dependencies",
+        "Compile exact combined source, unit and native fixture classes",
+        "Execute ordinary unit tests",
+        "Acquire the original God boss discovery through its actual fresh native instance",
+        "Independently require the single authentic acquisition and disk receipts",
+        "Acquire the NPC-first Aegis in its own fresh native world",
+        "Independently require the single NPC acquisition and original custody receipts",
+        "Run required workshop and known failing native regressions in a disposable world",
+        "Independently require every diagnostic test exactly once",
+        "Audit pinned callback and machine control flow",
+    ),
+    "workshop-preflight / windows-workshop-qualification": (
+        "Require Windows and the exact candidate source",
+        "Prepare hash-verified pinned native dependencies",
+        "Compile exact combined production and fixture classes",
+        "Exercise real Windows file locks, failed saves and separate-JVM restart",
+        "Acquire the NPC-first Aegis in its own fresh Windows native world",
+        "Independently require the single Windows NPC acquisition and original custody receipts",
+        "Execute every required native workshop case including ordinary scheduler ticks",
+        "Require complete exact-source Windows and native evidence without skips",
+    ),
+    **{
+        f"workshop-restart / native-process-restart ({runner}, {provider})": (
+            "Verify exact source and negative evidence controls",
+            "Fetch hash-verified original native runtime",
+            "Compile and prepare the normal dedicated native launcher",
+            "Interrupt and reopen all six actual native custody boundaries",
+            "Independently require every original process and provider receipt",
+        ) for runner, provider in (("ubuntu-latest", "Linux"), ("windows-latest", "Windows"))
+    },
 }
 NON_TEST_JOBS = {"integration-acceptance", "publish-prerelease"}
 COMPATIBILITY_REQUIRED = {

@@ -29,7 +29,12 @@ class NativeStreetReceiptTests(unittest.TestCase):
                         "run_id": run_id, "process_id": index + 1,
                         "session": f"12345678-1234-1234-1234-12345678901{index}"}
             record = {**identity, "binding": copy.deepcopy(binding), "route": copy.deepcopy(route),
-                      "checks": sorted(proof.REQUIRED[phase]), "loaded_chunks": [[0, 0], [1, 0]]}
+                      "checks": sorted(proof.REQUIRED[phase]), "loaded_chunks": [[0, 0], [1, 0]],
+                      "surface_controls": {
+                          "marking": {"block": "minecraft:quartz_block", "position": [8, 69, 8],
+                                      "surface16": 1120, "bound_reason": "CLEAR", "unbound_reason": "OBSTRUCTED"},
+                          "sidewalk": {"block": "minecraft:stone_slab", "position": [0, 70, 0],
+                                       "bound_reason": "NO_PAVEMENT"}}}
             stop = {**identity, "binding_file_sha256": "1" * 64, "level_file_sha256": "2" * 64}
             reports.extend((record, stop))
         reports[0]["movement"] = {"ticks": 300, "travelled": 56, "progress": 58, "maximum_step": .4,
@@ -78,9 +83,23 @@ class NativeStreetReceiptTests(unittest.TestCase):
             reports[0]["movement"][field] = value
             self.assertTrue(proof.validate(manifest, *reports, source), field)
 
+    def test_native_markings_cannot_admit_sidewalks_or_unbound_materials(self):
+        for control, field, value in (("marking", "block", "roads:asphalt"),
+                                       ("marking", "unbound_reason", "CLEAR"),
+                                       ("marking", "unbound_reason", "UNLOADED"),
+                                       ("marking", "surface16", 1121),
+                                       ("marking", "position", 12),
+                                       ("sidewalk", "bound_reason", "CLEAR"),
+                                       ("sidewalk", "position", [0, "70", 0])):
+            manifest, reports, source = self.fixtures()
+            for index in (0, 2):
+                reports[index]["surface_controls"][control][field] = value
+            self.assertTrue(proof.validate(manifest, *reports, source), (control, field))
+
     def test_failed_or_malformed_evidence_never_qualifies(self):
         for field, value in (("status", "failed"), ("checks", [{}]), ("binding", []),
-                             ("route", []), ("movement", []), ("error", "native failure")):
+                             ("route", []), ("movement", []), ("surface_controls", []),
+                             ("error", "native failure")):
             manifest, reports, source = self.fixtures()
             reports[0][field] = value
             self.assertTrue(proof.validate(manifest, *reports, source), field)

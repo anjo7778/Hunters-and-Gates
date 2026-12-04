@@ -11,11 +11,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import static com.huntersandgates.transport.roads.NativeStreetStrip.*;
@@ -107,6 +109,8 @@ public final class NativeProviderStreetObservation {
         if(!provider.supports(level))return Optional.empty();
         exact.requireSame(new CityProviderBinding(provider.id().toString(),provider.version(),level.getSeed(),
                 level.dimension().location().toString(),provider.configurationHash(level)));
+        var materials=provider.streetSurfaceMaterials(level);
+        if(materials==null)return Optional.empty();
         Map<ChunkPos,Optional<CityGenerationProvider.Lot>> lots=new HashMap<>();
         Reader reader=(x,z)->{
             var pos=new ChunkPos(x>>4,z>>4);
@@ -115,7 +119,7 @@ public final class NativeProviderStreetObservation {
             var lot=lots.computeIfAbsent(pos,key->provider.peekLot(level,key)).orElse(null);
             if(lot==null||!pos.equals(lot.chunk()))return Column.unavailable(Reason.UNPLANNED);
             if(!lot.road())return Column.unavailable(Reason.NOT_ROAD);
-            return inspectColumn(chunk,x,z,lot.streetLevel());
+            return inspectColumn(chunk,x,z,lot.streetLevel(),materials);
         };
         return Optional.of(new BoundReader(exact,reader));
     }
@@ -123,13 +127,22 @@ public final class NativeProviderStreetObservation {
     /** A conservative asphalt-only column observation. No neighbor chunk requests, block edits,
      * route registration, construction attachment, permission or live entity checks. */
     public static Column inspectColumn(ChunkAccess chunk,int x,int z,int streetLevel) {
+        return inspectColumn(chunk,x,z,streetLevel,
+                state->ASPHALT.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock())));
+    }
+
+    /** A caller-selected material policy does not bypass any physical check.
+     * Production callers obtain it from the exact admitted native provider and
+     * apply it only inside that provider's already planned, loaded road lots. */
+    public static Column inspectColumn(ChunkAccess chunk,int x,int z,int streetLevel,
+                                       Predicate<BlockState> materials) {
         if(chunk==null||chunk.getPos().x!=(x>>4)||chunk.getPos().z!=(z>>4)
                 ||chunk.getPersistedStatus().isBefore(ChunkStatus.FULL))return Column.unavailable(Reason.UNLOADED);
-        if(streetLevel< -64||streetLevel>319)return Column.unavailable(Reason.UNSUPPORTED);
+        if(materials==null||streetLevel< -64||streetLevel>319)return Column.unavailable(Reason.UNSUPPORTED);
         int lower=Math.max(chunk.getMinBuildHeight()+1,streetLevel-4),upper=Math.min(chunk.getMaxBuildHeight()-1,streetLevel+4);
         for(int y=upper;y>=lower;y--){
             var pos=new BlockPos(x,y,z);var state=chunk.getBlockState(pos);
-            if(!ASPHALT.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock())))continue;
+            if(!materials.test(state))continue;
             if(!state.getFluidState().isEmpty()||state.hasBlockEntity())return Column.unavailable(Reason.UNSUPPORTED);
             var boxes=state.getCollisionShape(chunk,pos).toAabbs();
             if(boxes.size()!=1)return Column.unavailable(Reason.UNSUPPORTED);

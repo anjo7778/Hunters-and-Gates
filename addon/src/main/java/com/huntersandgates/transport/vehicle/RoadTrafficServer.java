@@ -795,7 +795,9 @@ public final class RoadTrafficServer {
         return path.sample(Math.min(finalTarget, progress + 10), 2);
     }
     private static boolean loadedAhead(ServerLevel level, BlockPos from, BlockPos to) {
-        if (Math.abs((long)from.getX()-to.getX()) > 128 || Math.abs((long)from.getZ()-to.getZ()) > 128)
+        if (Math.abs((long)from.getX()) > 29_999_984 || Math.abs((long)from.getZ()) > 29_999_984
+                || Math.abs((long)to.getX()) > 29_999_984 || Math.abs((long)to.getZ()) > 29_999_984
+                || Math.abs((long)from.getX()-to.getX()) > 128 || Math.abs((long)from.getZ()-to.getZ()) > 128)
             return false;
         for (int x = Math.floorDiv(Math.min(from.getX(), to.getX()) - 4, 16); x <= Math.floorDiv(Math.max(from.getX(), to.getX()) + 4, 16); x++)
             for (int z = Math.floorDiv(Math.min(from.getZ(), to.getZ()) - 4, 16); z <= Math.floorDiv(Math.max(from.getZ(), to.getZ()) + 4, 16); z++) if (!level.hasChunk(x, z)) return false;

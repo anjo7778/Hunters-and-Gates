@@ -7,8 +7,12 @@ import com.google.gson.JsonObject;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Predicate;
+import me.daddychurchill.CityWorld.CityWorldGenerator;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
 import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
@@ -16,6 +20,9 @@ import me.daddychurchill.CityWorld.worldgen.CityWorldSettingsData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.neoforged.fml.common.Mod;
 
@@ -47,6 +54,42 @@ public final class CityWorldProvider implements CityGenerationProvider {
         String resolved=CityWorldSettingsData.CODEC.encodeStart(JsonOps.INSTANCE,generator.resolvedSettings()).getOrThrow().toString();
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((encoded+"\n"+resolved).getBytes(StandardCharsets.UTF_8)));}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
+    }
+    @Override public Predicate<BlockState> streetSurfaceMaterials(ServerLevel level){
+        if(!supports(level))return state->false;
+        var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+        var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var encoded=ChunkGenerator.CODEC.encodeStart(ops,generator).getOrThrow().getAsJsonObject();
+        var style=encoded.has("style")?Optional.of(encoded.get("style").getAsString()):Optional.<String>empty();
+        // This binding fingerprints the modern street tags. Other styles keep
+        // the SPI's conservative material policy until their palettes are bound.
+        if(CityWorldGenerator.parseStyle(style)!=CityWorldGenerator.WorldStyle.MODERN)
+            return CityGenerationProvider.super.streetSurfaceMaterials(level);
+        Set<Block> surface=palette("palette/modern/street/surface");
+        if(surface.isEmpty())return CityGenerationProvider.super.streetSurfaceMaterials(level);
+        Set<Block> lines=palette("palette/modern/street/lines");
+        if(lines.isEmpty()&&palette("palette/street/lines").isEmpty()){
+            // Pinned RoadLot uses MaterialProvider road entry 1 (QUARTZ_BLOCK)
+            // when both native lines tags are empty. This is original generated
+            // marking material, never permission to accept arbitrary quartz.
+            lines.add(Blocks.QUARTZ_BLOCK);
+        }
+        // Unscoped palette overrides are not in this adapter's saved identity,
+        // so they cannot widen the accepted materials. The actual sidewalk
+        // palette always wins exclusions, including overlapping tag members.
+        Set<Block> sidewalk=palette("palette/modern/street/sidewalk");
+        if(sidewalk.isEmpty())sidewalk=palette("palette/street/sidewalk");
+        if(sidewalk.isEmpty())sidewalk.add(Blocks.STONE_SLAB);
+        surface.addAll(lines);surface.removeAll(sidewalk);
+        Set<Block> accepted=Set.copyOf(surface);
+        return state->state!=null&&accepted.contains(state.getBlock());
+    }
+    private static Set<Block> palette(String path){
+        var key=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                ResourceLocation.fromNamespaceAndPath("cityworld",path));
+        Set<Block> blocks=new HashSet<>();
+        for(var holder:net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTagOrEmpty(key))blocks.add(holder.value());
+        return blocks;
     }
     @Override public Optional<Origin> countryOrigin(ServerLevel level){
         if(!supports(level))return Optional.empty();

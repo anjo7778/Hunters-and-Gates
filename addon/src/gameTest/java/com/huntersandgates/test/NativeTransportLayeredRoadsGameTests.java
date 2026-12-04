@@ -76,6 +76,52 @@ public final class NativeTransportLayeredRoadsGameTests {
     @GameTest(template="empty",timeoutTicks=8000,batch="huntersgates_layered_roads_blocked_npc")
     public static void layeredRoadsNativeVillagerCannotCrossARealBlockedRoadThenResumes(GameTestHelper h)throws Exception{walk(h,945152,true);}
 
+    /** Physical kernel controls only; provider admission and original generated
+     * markings are exercised separately by NativeStreetNavigationProof. */
+    @GameTest(template="empty",timeoutTicks=100,batch="huntersgates_layered_roads_materials")
+    public static void selectedStreetMarkingsKeepTheOriginalPhysicalDenials(GameTestHelper h){
+        var level=h.getLevel();var floor=h.absolutePos(new BlockPos(1,2,1));
+        var chunk=level.getChunkSource().getChunkNow(floor.getX()>>4,floor.getZ()>>4);
+        h.assertTrue(chunk!=null,"Physical controls use the already loaded native test chunk");
+        Map<BlockPos,BlockState> original=new LinkedHashMap<>();
+        java.util.function.Predicate<BlockState> markings=state->state.is(Blocks.QUARTZ_BLOCK);
+        java.util.function.Supplier<NativeStreetStrip.Column> inspect=()->NativeProviderStreetObservation.inspectColumn(
+                chunk,floor.getX(),floor.getZ(),floor.getY(),markings);
+        try{
+            for(int dy=-5;dy<=4+RoadConstructionPlan.CLEARANCE;dy++){
+                var at=floor.offset(0,dy,0);original.put(at,level.getBlockState(at));level.setBlock(at,Blocks.AIR.defaultBlockState(),2);
+            }
+            level.setBlock(floor.below(),Blocks.STONE.defaultBlockState(),2);
+            level.setBlock(floor,Blocks.QUARTZ_BLOCK.defaultBlockState(),2);
+            h.assertTrue(inspect.get().reason()==NativeStreetStrip.Reason.CLEAR
+                    &&inspect.get().surface16()==(floor.getY()+1)*16,
+                    "An explicitly selected original full-block marking retains its actual collision height");
+            h.assertTrue(NativeProviderStreetObservation.inspectColumn(chunk,floor.getX(),floor.getZ(),floor.getY()).reason()
+                    !=NativeStreetStrip.Reason.CLEAR,"The legacy material API remains asphalt-only");
+            level.setBlock(floor,Blocks.STONE_SLAB.defaultBlockState(),2);
+            h.assertTrue(inspect.get().reason()==NativeStreetStrip.Reason.NO_PAVEMENT,
+                    "A nonselected native sidewalk slab cannot become pavement through the wider API");
+            level.setBlock(floor,Blocks.QUARTZ_BLOCK.defaultBlockState(),2);
+            level.setBlock(floor.above(),Blocks.CHEST.defaultBlockState(),2);
+            h.assertTrue(inspect.get().reason()==NativeStreetStrip.Reason.OBSTRUCTED
+                    &&level.getBlockState(floor.above()).is(Blocks.CHEST),"Selected markings still deny and preserve inventory headroom obstructions");
+            level.setBlock(floor.above(),Blocks.AIR.defaultBlockState(),2);
+            level.setBlock(floor.below(),Blocks.AIR.defaultBlockState(),2);
+            h.assertTrue(inspect.get().reason()==NativeStreetStrip.Reason.UNSUPPORTED,"Selected markings still require actual solid support");
+            level.setBlock(floor.below(),Blocks.STONE.defaultBlockState(),2);
+            var topSlab=Blocks.STONE_SLAB.defaultBlockState().setValue(
+                    net.minecraft.world.level.block.state.properties.BlockStateProperties.SLAB_TYPE,
+                    net.minecraft.world.level.block.state.properties.SlabType.TOP);
+            for(var state:List.of(topSlab,Blocks.CHEST.defaultBlockState(),Blocks.WATER.defaultBlockState())){
+                level.setBlock(floor,state,2);
+                h.assertTrue(NativeProviderStreetObservation.inspectColumn(chunk,floor.getX(),floor.getZ(),floor.getY(),
+                        candidate->candidate.is(state.getBlock())).reason()==NativeStreetStrip.Reason.UNSUPPORTED,
+                        "Even a selected material cannot bypass bottom-supported shape, inventory or fluid checks");
+            }
+        }finally{original.forEach((at,state)->level.setBlock(at,state,2));}
+        h.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=100,batch="huntersgates_layered_roads_damage")
     public static void layeredRoadsActualPavementDamageAndInventoryObstaclesStillBlockTraffic(GameTestHelper h)throws Exception{
         var scene=new Scene(h,946176,false);try{

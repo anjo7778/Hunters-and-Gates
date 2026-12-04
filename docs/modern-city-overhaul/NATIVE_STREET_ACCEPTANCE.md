@@ -50,6 +50,13 @@ unchanged. It searches at most 96 endpoint pairs for an actual generated road
 at least 48 blocks long, using the existing seven-column corridor limit. Missing
 or unsuitable generated streets fail the component; no replacement road is built.
 
+The fixture also reads original generated quartz crosswalk markings and stone
+slab sidewalks within those same loaded road lots. The exact bound provider must
+accept a physically clear marking, while the unbound asphalt-only reader still
+rejects it. Original sidewalks must fail both the provider material predicate
+and the bound physical road query. No marking or sidewalk is constructed for
+these controls, and their positions and observations must survive the restart.
+
 The original Roads asphalt must support the shared `RoadVehicleRoute.Path` and
 current native vehicle clearance. An actual chest above the road, removed
 asphalt and a changed off-center sixteenth-height layer must each invalidate the

@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 COMMON = {"cold_query_no_chunk_load", "live_pavement_and_headroom_denial",
-          "exact_surface_change_denial", "wrong_provider_denied"}
+          "exact_surface_change_denial", "wrong_provider_denied",
+          "native_markings_allowed_sidewalks_denied"}
 REQUIRED = {
     "fresh": COMMON | {"admitted_cityworld_overworld", "native_route_discovered",
                        "native_vehicle_continuous_motion"},
@@ -171,6 +172,28 @@ def validate(manifest: dict, fresh: dict, fresh_stop: dict, reopen: dict, reopen
         errors.append("The actual saved Overworld provider identity changed or is absent")
     if fresh_stop.get("binding_file_sha256") != reopen_stop.get("binding_file_sha256"):
         errors.append("Saved provider checkpoint bytes changed across native restart")
+    controls = fresh.get("surface_controls", {})
+    if not isinstance(controls, dict):
+        controls = {}
+    if controls != reopen.get("surface_controls"):
+        errors.append("Original generated marking/sidewalk observations changed across native restart")
+    denied = {"NO_PAVEMENT", "UNSUPPORTED", "OBSTRUCTED"}
+    for field, block in (("marking", "minecraft:quartz_block"), ("sidewalk", "minecraft:stone_slab")):
+        observed = controls.get(field, {})
+        if not isinstance(observed, dict):
+            observed = {}
+        position = observed.get("position", [])
+        valid_position = isinstance(position, list) and len(position) == 3 and all(type(value) is int for value in position)
+        if observed.get("block") != block or not valid_position:
+            errors.append(f"Missing original generated material control: {field}")
+        if field == "marking":
+            if (observed.get("bound_reason") != "CLEAR" or observed.get("unbound_reason") not in denied
+                    or type(observed.get("surface16")) is not int
+                    or not valid_position
+                    or observed.get("surface16") != (position[1] + 1) * 16):
+                errors.append("Original native marking was not physically allowed only under its provider")
+        elif observed.get("bound_reason") not in denied:
+            errors.append("Original native sidewalk was not denied as road pavement")
     chunks = fresh.get("loaded_chunks", [])
     if (not isinstance(chunks, list) or not 1 <= len(chunks) <= 49 or chunks != reopen.get("loaded_chunks")
             or any(not isinstance(c, list) or len(c) != 2 or any(type(n) is not int for n in c) for c in chunks)):

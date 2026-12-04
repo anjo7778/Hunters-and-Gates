@@ -9,6 +9,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from integration_acceptance import COMPATIBILITY_REQUIRED, REQUIRED, REQUIRED_GROUPS, validate_jobs, checkout_identity
 
 HEAD = "a" * 40
+WORKSHOP_LEAVES = {
+    "workshop-preflight / exact-workshop-preflight",
+    "workshop-preflight / windows-workshop-qualification",
+    "workshop-restart / native-process-restart (ubuntu-latest, Linux)",
+    "workshop-restart / native-process-restart (windows-latest, Windows)",
+}
 
 
 def fixture():
@@ -81,6 +87,33 @@ class AcceptanceTests(unittest.TestCase):
                       if job["name"] == "native-city-smoke / native-regressions (absent)")
         native["steps"][-1]["conclusion"] = "skipped"
         self.assertTrue(self.check(pages, needs))
+
+    def test_prior_nineteen_leaf_receipt_cannot_omit_windows_and_native_restart(self):
+        self.assertEqual(len(REQUIRED), 23)
+        self.assertEqual(len(REQUIRED_GROUPS), 8)
+        self.assertTrue(WORKSHOP_LEAVES.issubset(REQUIRED))
+        pages, needs = fixture()
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"] if job["name"] not in WORKSHOP_LEAVES]
+        pages[0]["total_count"] = len(pages[0]["jobs"])
+        self.assertEqual(pages[0]["total_count"], 19)
+        needs.pop("workshop-preflight")
+        needs.pop("workshop-restart")
+        self.assertTrue(self.check(pages, needs))
+
+    def test_each_original_windows_and_restart_step_must_execute_on_the_same_attempt(self):
+        for name in WORKSHOP_LEAVES:
+            for omitted in REQUIRED[name]:
+                with self.subTest(leaf=name, step=omitted):
+                    pages, needs = fixture()
+                    job = next(job for job in pages[0]["jobs"] if job["name"] == name)
+                    next(step for step in job["steps"] if step["name"] == omitted)["conclusion"] = "skipped"
+                    self.assertTrue(self.check(pages, needs))
+            for field, value in (("head_sha", "b" * 40), ("run_id", 43), ("run_attempt", 2),
+                                 ("conclusion", "cancelled")):
+                with self.subTest(leaf=name, field=field):
+                    pages, needs = fixture()
+                    next(job for job in pages[0]["jobs"] if job["name"] == name)[field] = value
+                    self.assertTrue(self.check(pages, needs))
 
     def test_compatibility_requires_its_own_successful_native_server_evidence(self):
         def check(pages, needs):

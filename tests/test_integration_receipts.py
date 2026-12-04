@@ -38,6 +38,16 @@ class ReceiptPairTests(unittest.TestCase):
         powers["tree"] = compatibility["tree"] = "e" * 40
         self.assertTrue(validate_pair(powers, compatibility, identity))
 
+    def test_old_powers_inventory_and_head_only_windows_cannot_certify_the_merge(self):
+        powers, compatibility, identity = fixture()
+        powers["required_jobs"] = [job for job in powers["required_jobs"]
+                                  if not job.startswith(("workshop-preflight / ", "workshop-restart / "))]
+        self.assertEqual(len(powers["required_jobs"]), 19)
+        self.assertTrue(validate_pair(powers, compatibility, identity))
+        powers, compatibility, identity = fixture()
+        powers["checkout"] = identity["head"]
+        self.assertTrue(validate_pair(powers, compatibility, identity))
+
     def test_wrong_scope_failure_missing_jobs_or_invalid_run(self):
         powers, compatibility, identity = fixture()
         for field, value in (("scope", powers["scope"]), ("schema", True),

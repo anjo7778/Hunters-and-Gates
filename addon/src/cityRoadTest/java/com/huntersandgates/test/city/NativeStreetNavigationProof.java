@@ -61,6 +61,7 @@ public final class NativeStreetNavigationProof {
     private final List<ChunkPos> chunks=new ArrayList<>(),ownedTickets=new ArrayList<>();
     private final List<List<Point>> searches=new ArrayList<>();
     private final Map<String,Object> movement=new LinkedHashMap<>();
+    private final Map<String,Object> surfaceControls=new LinkedHashMap<>();
     private MinecraftServer server;
     private ServerLevel level;
     private CityGenerationProvider provider;
@@ -183,19 +184,28 @@ public final class NativeStreetNavigationProof {
             centers.add(new Point(chunk.getMinBlockX()+8,chunk.getMinBlockZ()+8));
             centers.add(new Point(chunk.getMinBlockX()+7,chunk.getMinBlockZ()+7));
         }
+        var straight=new ArrayList<List<Point>>();var turning=new ArrayList<List<Point>>();
         for(var a:centers)for(var b:centers) {
             int distance=Math.abs(a.x()-b.x())+Math.abs(a.z()-b.z());
-            if(distance>=48&&distance<=80)searches.add(List.of(a,b));
+            if(distance>=48&&distance<=80)(a.x()==b.x()||a.z()==b.z()?straight:turning).add(List.of(a,b));
         }
-        searches.sort(Comparator.<List<Point>>comparingInt(pair->pair.getFirst().x()!=pair.getLast().x()
-                &&pair.getFirst().z()!=pair.getLast().z()?0:1).thenComparingInt(pair->Math.abs(pair.getFirst().x()-pair.getLast().x())+Math.abs(pair.getFirst().z()-pair.getLast().z())));
-        if(searches.size()>MAX_SEARCHES)searches.subList(MAX_SEARCHES,searches.size()).clear();
+        var byDistance=Comparator.<List<Point>>comparingInt(pair->Math.abs(pair.getFirst().x()-pair.getLast().x())+Math.abs(pair.getFirst().z()-pair.getLast().z()));
+        straight.sort(byDistance);turning.sort(byDistance);
+        // A native intersection can have non-asphalt markings. Keep actual
+        // straight-road candidates in the same finite budget so untraversable
+        // turns cannot consume every discovery attempt before a valid street.
+        for(int index=0;searches.size()<MAX_SEARCHES&&(index<straight.size()||index<turning.size());index++) {
+            if(index<straight.size())searches.add(straight.get(index));
+            if(searches.size()<MAX_SEARCHES&&index<turning.size())searches.add(turning.get(index));
+        }
         require(!searches.isEmpty(),"Native generated district has no bounded road endpoints");stage=3;
     }
     private void verifyRoad() {
         require(route.nativeObserved()&&route.nativeHalfWidth()==3&&NativeRoadNavigation.matchesProvider(level,route),"Shared path does not retain the admitted provider");
         require(route.references().equals(NativeRoadNavigation.restore(level,route.references()).orElseThrow().references()),"Current route does not exactly reconstruct");
-        var sample=route.sample(route.distance()/2.0,0);var position=new Vec3(sample.x(),sample.y(),sample.z());
+        verifyOriginalMarkingsAndSidewalks();
+        double testDistance=originalAsphaltSection();
+        var sample=route.sample(testDistance,0);var position=new Vec3(sample.x(),sample.y(),sample.z());
         var floor=BlockPos.containing(sample.x(),sample.y()-1e-7,sample.z());var top=floor.above();
         var original=level.getBlockState(floor);var above=level.getBlockState(top);
         require(BuiltInRegistries.BLOCK.getKey(original.getBlock()).toString().equals("roads:asphalt")&&above.isAir(),"Measured road must consist of original generated Roads asphalt and air");
@@ -212,7 +222,7 @@ public final class NativeStreetNavigationProof {
         require(AutomobilityAdapter.clearObservedRoad(level,route,position,2.5,3)
                 &&NativeRoadNavigation.restore(level,route.references()).isPresent(),"Only original physical restoration restores clearance");
         checks.add("live_pavement_and_headroom_denial");
-        var off=route.sample(route.distance()/2.0,2);var changed=BlockPos.containing(off.x(),off.y()-1e-7,off.z());
+        var off=route.sample(testDistance,2);var changed=BlockPos.containing(off.x(),off.y()-1e-7,off.z());
         var before=level.getBlockState(changed);var property=before.getBlock().getStateDefinition().getProperty("layers");
         require(property instanceof IntegerProperty,"The actual Roads surface must expose its native layer state");
         var layers=(IntegerProperty)property;int value=before.getValue(layers);
@@ -225,6 +235,64 @@ public final class NativeStreetNavigationProof {
         var wrong=new ArrayList<>(route.references());wrong.set(wrong.size()-2,wrong.get(wrong.size()-2).replace(route.nativeProviderFingerprint(),"f".repeat(64)));
         require(NativeRoadNavigation.restore(level,wrong).isEmpty(),"Another provider binding cannot restore this road");
         checks.add("exact_surface_change_denial");checks.add("wrong_provider_denied");
+    }
+    private void verifyOriginalMarkingsAndSidewalks() {
+        var materials=provider.streetSurfaceMaterials(level);
+        // These are the pinned native modern-palette fallbacks. Read original
+        // generated columns in the already bounded fixture, never construct a
+        // marking or sidewalk to stand in for provider generation.
+        for(var chunkPos:chunks) {
+            var lot=provider.peekLot(level,chunkPos).orElse(null);
+            if(lot==null||!lot.road())continue;
+            var chunk=level.getChunkSource().getChunkNow(chunkPos.x,chunkPos.z);
+            require(chunk!=null,"Material controls cannot load additional native chunks");
+            int lower=Math.max(chunk.getMinBuildHeight(),lot.streetLevel()-4);
+            int upper=Math.min(chunk.getMaxBuildHeight()-1,lot.streetLevel()+4);
+            for(int localZ=0;localZ<16;localZ++)for(int localX=0;localX<16;localX++) {
+                int x=chunkPos.getMinBlockX()+localX,z=chunkPos.getMinBlockZ()+localZ;
+                boolean interior=localX>=3&&localX<13&&localZ>=3&&localZ<13;
+                for(int y=upper;y>=lower;y--) {
+                    var position=new BlockPos(x,y,z);var state=chunk.getBlockState(position);
+                    if(!surfaceControls.containsKey("marking")&&interior&&state.is(Blocks.QUARTZ_BLOCK)) {
+                        var column=NativeProviderStreetObservation.observeColumns(level,binding,
+                                List.of(new NativeStreetStrip.Point(x,z))).orElseThrow().getFirst();
+                        if(column.reason()!=NativeStreetStrip.Reason.CLEAR||column.surface16()!=(y+1)*16)continue;
+                        require(materials.test(state),"The bound native line palette rejected an original generated marking");
+                        var unbound=NativeProviderStreetObservation.inspectColumn(chunk,x,z,lot.streetLevel());
+                        require(unbound.reason()!=NativeStreetStrip.Reason.CLEAR,"Unbound asphalt inspection must not acquire the native marking exception");
+                        surfaceControls.put("marking",Map.of("block","minecraft:quartz_block","position",List.of(x,y,z),
+                                "surface16",column.surface16(),"bound_reason",column.reason().name(),"unbound_reason",unbound.reason().name()));
+                    }
+                    if(!surfaceControls.containsKey("sidewalk")&&!interior&&y>=lot.streetLevel()&&state.is(Blocks.STONE_SLAB)) {
+                        require(!materials.test(state),"The provider's original sidewalk cannot become a road surface");
+                        var column=NativeProviderStreetObservation.observeColumns(level,binding,
+                                List.of(new NativeStreetStrip.Point(x,z))).orElseThrow().getFirst();
+                        require(column.reason()!=NativeStreetStrip.Reason.CLEAR,"An original generated sidewalk cannot acquire native road clearance");
+                        surfaceControls.put("sidewalk",Map.of("block","minecraft:stone_slab","position",List.of(x,y,z),
+                                "bound_reason",column.reason().name()));
+                    }
+                    if(surfaceControls.size()==2) {checks.add("native_markings_allowed_sidewalks_denied");return;}
+                }
+            }
+        }
+        throw new IllegalStateException("The bounded native district did not provide original clear markings and denied sidewalks for material controls");
+    }
+    private double originalAsphaltSection() {
+        // Original native crosswalk markings may occur at the route midpoint.
+        // Exercise layer damage on real asphalt from this measured route,
+        // without replacing a marking or adding pavement to make a test pass.
+        for(int distance=2;distance<=route.distance()-2;distance++) {
+            var center=route.sample(distance,0);var off=route.sample(distance,2);
+            var floor=BlockPos.containing(center.x(),center.y()-1e-7,center.z());
+            var side=BlockPos.containing(off.x(),off.y()-1e-7,off.z());
+            if(!floor.equals(side)&&isAsphalt(level.getBlockState(floor))&&isAsphalt(level.getBlockState(side))
+                    &&level.getBlockState(floor.above()).isAir()
+                    &&AutomobilityAdapter.clearObservedRoad(level,route,new Vec3(center.x(),center.y(),center.z()),2.5,3))return distance;
+        }
+        throw new IllegalStateException("The actual observed road has no original asphalt section for center and off-center physical controls");
+    }
+    private static boolean isAsphalt(net.minecraft.world.level.block.state.BlockState state) {
+        return BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals("roads:asphalt");
     }
     private void drive() {
         require(++driveTicks<MAX_DRIVE_TICKS,"Native automobile did not finish the generated route within the original handling tick bound");
@@ -273,6 +341,7 @@ public final class NativeStreetNavigationProof {
             record.put("run_id",runId);record.put("session",session);record.put("process_id",ProcessHandle.current().pid());record.put("recorded_utc",Instant.now().toString());
             record.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);record.put("checks",List.copyOf(checks));record.put("loaded_chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());
             if(binding!=null)record.put("binding",bindingData());if(route!=null)record.put("route",routeData());if(!movement.isEmpty())record.put("movement",movement);
+            if(!surfaceControls.isEmpty())record.put("surface_controls",surfaceControls);
             if(failure!=null)record.put("error",failure.toString());
             Files.writeString(directory.resolve("city-road-"+phase+".json"),JSON.toJson(record));
         } catch(Exception error) {throw new IllegalStateException("Cannot retain native street evidence",error);}

@@ -1,4 +1,20 @@
-# System integration source reconciliation — development candidate
+# System integration — combined development candidate
+
+Current work continues on `integration/system-stability-completion-20261204`.
+The shared stability and CityWorld provider sources are reconciled, including
+bounded native street discovery, exact path reconstruction, current physical
+clearance and preservation of pending native vehicle bodies. The receipt-clock
+fix preserves steady rendered eye cues when native world time is corrected.
+The existing destruction and regional telemetry owners are also integrated.
+
+Read `docs/SYSTEM_INTEGRATION_STABILITY.md` for the current scope and
+`docs/modern-city-overhaul/NATIVE_STREET_ACCEPTANCE.md` for the genuine dedicated
+server fresh/reopen proof. All required original native, rendered, optional-mod
+absence, Windows and independent compatibility checks remain mandatory on the
+final exact source. A missing commissioned native facility plan is explicitly
+blocked. No completion, release or activation is asserted by this checkpoint.
+
+## Reconciled source owners
 
 The isolated system candidate now includes the exact destruction source
 `c0f6bb774800a52933dbfd9d45f1d100bf6057ae` and Phase 8 regional telemetry source

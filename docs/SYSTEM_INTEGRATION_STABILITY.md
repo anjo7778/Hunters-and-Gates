@@ -1,4 +1,49 @@
-# System integration and stability — INT-01 foundation
+# System integration and stability
+
+## Combined development candidate — December 4, 2026
+
+The current isolated branch combines the original shared stability work from
+PR #216 (`1d7f261c6824a8ae10ff0dca259e0690da5f9cf8`) and native city-provider
+work from PR #217 (`5b6323ef2747ee55f9d0df3cb460fd41ba063348`). It also reconciles
+the existing destruction and Phase 8 regional telemetry owners described in
+`SYSTEM_PHASE8_DESTRUCTION_RECONCILIATION.md`. These are source integrations;
+their historical test results do not qualify this combined candidate.
+
+The transport owner now has one shared path abstraction for legacy roads and
+bounded, loaded-only native street observations. Native references bind the
+exact admitted generator, measured full-width pavement, corner geometry and
+heights. Reopening a route reobserves those same references. Live obstruction,
+provider drift, absent chunks and changed pavement deny movement. A valid saved
+vehicle that rejoins before remote evidence is available remains the same
+halted body in the existing traffic view, with bounded fair retries and its
+original authoritative ticket, escrow and cargo. No second transport ledger,
+chunk-loading scheduler or road construction owner was introduced.
+
+The production provider supplies a conservative street material predicate;
+the reviewed modern CityWorld policy admits its bound surface and markings
+while excluding sidewalk materials. Every accepted column still needs its
+original collision shape, dry support and clear headroom. Markings are not
+inferred from arbitrary blocks outside an admitted native road lot.
+
+Native facilities remain an explicit integration boundary. A generated lot's
+type and street height do not establish a usable door, complete building,
+property permission or commissioning receipt. Paid native routes therefore
+still require real endpoints from the existing infrastructure owner. The
+integration report identifies a missing native facility plan as blocked;
+provider admission or road-component success cannot make it healthy.
+
+The powers acceptance gate now requires twenty-three exact-source execution leaves,
+including the native city present/absent, rendered, geographic-terrain and
+two-process street proof jobs, plus the original Linux/Windows workshop and
+native process-restart gates. `SYSTEM_INTEGRATION_ACCEPTANCE.md` records the
+complete current inventory. The independent compatibility receipt and all
+remaining feature, migration, delivery and release gates remain required.
+`modern-city-overhaul/NATIVE_STREET_ACCEPTANCE.md` documents the new road proof,
+its physical controls, source freeze and limits. Current native/rendered
+acceptance must come from receipts for the final reviewed tree; this document
+does not claim those runs passed or authorize publication or activation.
+
+## Historical INT-01 foundation
 
 This is an additive source candidate, not a runtime release. Start from the reviewed
 main snapshot `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`. Do not replace active pack pins, publish, activate,

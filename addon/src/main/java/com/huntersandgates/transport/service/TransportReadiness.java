@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.integration.WorldInfrastructureRegistry;
+import com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.TransportState.Route;
@@ -36,6 +37,12 @@ public final class TransportReadiness {
         return new Providers(road, RoadConstructionServer.planFor(level).isPresent(),
                 nativeProvider, nativeProvider && RailInfrastructureServer.nativeReady(level),
                 nativeProvider ? RailInfrastructureServer.status(level) : "Native MTR provider absent");
+    }
+
+    public static NativeNetwork nativeNetworkState(ServerLevel level) {
+        CountryServer.requireThread(level.getServer());
+        return ModList.get().isLoaded("mtr") ? RailInfrastructureServer.networkState(level)
+                : NativeNetwork.PROVIDER_ABSENT;
     }
 
     /**

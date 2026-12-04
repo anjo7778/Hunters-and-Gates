@@ -295,3 +295,28 @@ domains, duplicate samples, independent sessions, overflow and minimum queue
 progress. Actual workload measurements, cross-domain budget admission,
 loaded/offscreen transition verification, larger population testing and native
 performance regressions remain mandatory before introducing adaptive limits.
+
+## INT-10 — consolidated read-only integration diagnostics
+
+`/hgintegration report` and `/hgintegration report issues` combine the published
+country/city/infrastructure identity checks, provider gates, physical-road
+publication, explicit native network state, fixed modern save-recovery markers,
+and completed integration-work samples into eight stable diagnostic codes.
+Missing optional providers in inactive worlds are not failures. Native network
+preparation, failure and ready are separate owner observations. Missing
+performance evidence is unobserved, not zero-cost or successful. A blocked
+finding takes precedence over warnings; the highest successful summary is
+NO_BLOCKERS_OBSERVED, never full pack acceptance. The original detail commands
+are preserved. `/hgintegration mods` displays actual loader-reported internal
+versions for the known runtime IDs; it is not a byte/hash lock audit.
+
+The center is operator-only, on-demand, bounded, and read-only. It never loads
+or creates a Society save, generates a chunk, registers a route, edits settings,
+or repairs data. It does not open files for decoding; recovery checks only
+inspect fixed paths. Existing save owners remain responsible for validation.
+A native-client graphical screen, client keybind conflict reporting, remaining
+private/freight/medical route inspection, other save-owner diagnostics and
+complete native verification remain open. The initial implementation is a
+chat-command report, not an implemented graphical dashboard. Unit fixtures
+cover absent optional providers, missing active dependencies, native preparing
+vs failed states, save recovery precedence and absent performance evidence.

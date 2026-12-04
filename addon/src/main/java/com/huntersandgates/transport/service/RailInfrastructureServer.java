@@ -72,6 +72,15 @@ public final class RailInfrastructureServer {
     public static boolean reservesChunk(ServerLevel level,int x,int z){return planFor(level).map(p->p.reservesChunk(x,z)).orElse(false);}
     public static String status(ServerLevel level){Active a=ACTIVE.get(level);return a==null?"No modern rail network":!a.failure.isBlank()?a.failure:a.ready?"Native routes and depots generated":a.pending?"Native registration in progress":"Preparing automatic rail service";}
     public static boolean nativeReady(ServerLevel level){Active a=ACTIVE.get(level);return a!=null&&a.ready&&a.failure.isEmpty();}
+    /** Structured observation from this owner, without string parsing or native registration. */
+    public static com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork networkState(ServerLevel level){
+        CountryServer.requireThread(level.getServer());
+        var a=ACTIVE.get(level);
+        if(a==null)return com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork.NOT_PUBLISHED;
+        if(!a.failure.isEmpty())return com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork.FAILED;
+        return a.ready?com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork.READY
+                :com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork.PREPARING;
+    }
     public static boolean matchesPassengerRoute(ServerLevel level,TransportState.Route route){
         CountryServer.requireThread(level.getServer());
         var active=ACTIVE.get(level);

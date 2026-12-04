@@ -170,6 +170,13 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         double groundMaxSegment,groundMaxRise,groundMaxDrop,groundMaxFinderDisplacement;
         boolean groundRecoveryRequired,altarGroundLogged;
         GroundRecoveryObservation groundRecoveryObservation;
+        static final int ALTAR_FALL_WINDOWS=16,ALTAR_FALL_SEGMENTS=16;
+        GroundFallRecovery altarFallRecovery;
+        int groundFallSearches,groundFallQueries,groundFallMaxQueries,groundFallStarted,groundFallCompleted,groundFallInvalidations,groundFallMoves;
+        long lastGroundFallSearch=Long.MIN_VALUE,lastGroundFallMove=Long.MIN_VALUE,minimumGroundFallSearch=Long.MAX_VALUE,minimumGroundFallMove=Long.MAX_VALUE;
+        double groundFallMaximumSegment,groundFallMaximumDistance;
+        java.util.Map<String,Object> firstGroundFallSearch=java.util.Map.of(),lastGroundFallSearch=java.util.Map.of();
+        java.util.Map<String,Object> firstGroundFallSegment=java.util.Map.of(),lastGroundFallSegment=java.util.Map.of();
         java.util.Map<String,Object> firstGroundRecoveryRejection=java.util.Map.of(),lastGroundRecoveryRejection=java.util.Map.of();
         int groundRecoveryAttempts,groundRecoveryRejections,groundRecoveryObservationErrors;
         static final int GROUND_RECOVERY_SAMPLE_LIMIT=2,GROUND_RECOVERY_FACE_LIMIT=8,GROUND_RECOVERY_BYTES=6144;
@@ -181,6 +188,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             int supportQueries,descentCandidates;boolean blockQueryUsed;
         }
         record GroundSupport(Vec3 point,net.minecraft.world.phys.AABB shape){}
+        static final class GroundFallRecovery {
+            final int id,search;final Vec3 start,landing;final List<Vec3> segments;
+            int next;
+            GroundFallRecovery(int id,int search,Vec3 start,Vec3 landing,List<Vec3> segments){
+                this.id=id;this.search=search;this.start=start;this.landing=landing;this.segments=List.copyOf(segments);
+            }
+            Vec3 expected(){return next==0?start:segments.get(next-1);}
+        }
         record GroundNode(GroundSupport support,GroundNode parent,int length){}
         static final class GroundSearch {
             int nodes,expanded,edges,probes,faces,blocked;
@@ -828,13 +843,15 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             groundInvalidations++;altarGroundTransition=null;altarGroundPath.clear();groundRecoveryRequired=true;altarGroundWait(reason,now);
         }
         boolean recoverAltarGroundStart(long now,String kind)throws Exception{
-            beginGroundRecoveryObservation(now,kind);
+            beginGroundRecoveryObservation(now,altarFallRecovery==null?kind:"pending_supported_fall");
             try{
+                if(altarFallRecovery!=null){advanceAltarGroundFall(now);return false;}
                 var from=hunter.player.position();
                 if(altarGroundSupport(from)!=null&&clearAltarPlayerPoint(altarGroundBox(from),null)){groundRecoveryRequired=false;return true;}
                 // A listener-teleported test player is not assumed to settle through gravity.
                 // This is an explicit, downward-only, collision-qualified projection.
-                for(var support:altarGroundSupports(from.x,from.z,from.y-1,from.y,null)){
+                var nearby=altarGroundSupports(from.x,from.z,from.y-1,from.y,null);
+                for(var support:nearby){
                     var to=support.point();double descent=from.y-to.y;
                     if(descent<=ALTAR_SUPPORT_EPS||descent>1+ALTAR_SUPPORT_EPS){
                         observeGroundRecoveryDescent(to,descent,"original_downward_limit_refused");continue;
@@ -846,9 +863,109 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         hunter.player.maxUpStep(),List.of(to),kind);
                     advanceAltarGroundTransition(now);return false;
                 }
+                // The original one-metre query may be empty above an actual deeper floor.
+                // Search separate one-metre windows; never turn a blocked nearby landing
+                // into permission to move through it or widen an individual down step.
+                if(nearby.isEmpty()&&prepareAltarGroundFall(from,now)){advanceAltarGroundFall(now);return false;}
                 groundRecoveryRequired=true;altarGroundWait("no_clear_supported_descent_within_one_metre",now);
                 retainGroundRecoveryRejection();return false;
             }finally{groundRecoveryObservation=null;}
+        }
+        boolean prepareAltarGroundFall(Vec3 from,long now){
+            if(lastGroundFallSearch!=Long.MIN_VALUE&&now-lastGroundFallSearch<20)return false;
+            if(lastGroundFallSearch!=Long.MIN_VALUE)minimumGroundFallSearch=Math.min(minimumGroundFallSearch,now-lastGroundFallSearch);
+            lastGroundFallSearch=now;groundFallSearches++;
+            // Window one is the already evaluated, empty original query above.
+            int queries=1;GroundSupport landing=null;double upper=from.y-1;
+            while(queries<ALTAR_FALL_WINDOWS&&upper>lair.bounds().min().getY()){
+                double lower=Math.max(lair.bounds().min().getY(),upper-1);
+                var supports=altarGroundSupports(from.x,from.z,lower,upper,null);queries++;
+                if(!supports.isEmpty()){landing=supports.getFirst();break;}
+                upper=lower;
+            }
+            groundFallQueries+=queries;groundFallMaxQueries=Math.max(groundFallMaxQueries,queries);
+            var facts=new LinkedHashMap<String,Object>();facts.put("search",groundFallSearches);
+            facts.put("game_time",now);facts.put("combat_elapsed_ticks",now-stageTick);facts.put("from",coordinates(from));
+            facts.put("player_bounds",boxCoordinates(hunter.player.getBoundingBox()));
+            facts.put("support_windows",queries);facts.put("window_height",1);facts.put("room_min_y",lair.bounds().min().getY());
+            String result="no_landing";var segments=new ArrayList<Vec3>();
+            if(landing!=null){
+                var to=landing.point();double descent=from.y-to.y;
+                if(descent>1+ALTAR_SUPPORT_EPS&&descent<=ALTAR_FALL_SEGMENTS+ALTAR_SUPPORT_EPS){
+                    for(int index=1;index<=ALTAR_FALL_SEGMENTS;index++){
+                        double nextY=from.y-index;if(nextY-to.y<=ALTAR_SUPPORT_EPS)nextY=to.y;
+                        var next=new Vec3(from.x,nextY,from.z);segments.add(next);
+                        if(next.y==to.y)break;
+                    }
+                    if(!segments.isEmpty()&&segments.getLast().equals(to)){
+                        result="landing_found";facts.put("landing",coordinates(to));facts.put("landing_support",boxCoordinates(landing.shape()));
+                        facts.put("segments",segments.size());
+                        altarFallRecovery=new GroundFallRecovery(++groundFallStarted,groundFallSearches,from,to,segments);
+                        groundRecoveryRequired=true;altarGroundPath.clear();
+                        groundFallMaximumDistance=Math.max(groundFallMaximumDistance,descent);
+                    }
+                }
+                if(!result.equals("landing_found"))result="landing_outside_finite_segments";
+            }
+            facts.put("result",result);if(firstGroundFallSearch.isEmpty())firstGroundFallSearch=facts;lastGroundFallSearch=facts;
+            return altarFallRecovery!=null;
+        }
+        void advanceAltarGroundFall(long now)throws Exception{
+            var fall=altarFallRecovery;if(fall==null||lastNavigationTick==now)return;
+            var from=hunter.player.position();var landing=altarGroundSupport(fall.landing);
+            boolean exact=from.distanceToSqr(fall.expected())<=ALTAR_SUPPORT_EPS*ALTAR_SUPPORT_EPS;
+            if(groundRecoveryObservation!=null)try{
+                groundRecoveryObservation.facts.put("pending_fall",java.util.Map.of(
+                    "fall",fall.id,"segment",fall.next+1,"segments",fall.segments.size(),"expected",coordinates(fall.expected()),
+                    "actual",coordinates(from),"position_matches",exact,"landing",coordinates(fall.landing),
+                    "actual_landing_observed",landing!=null,"landing_support",landing==null?List.of():boxCoordinates(landing.shape())));
+            }catch(Exception failure){groundRecoveryObservationErrors++;}
+            if(!exact||landing==null){
+                groundFallInvalidations++;altarFallRecovery=null;groundRecoveryRequired=true;
+                altarGroundWait("pending_fall_position_or_actual_landing_changed",now);retainGroundRecoveryRejection("pending_fall_position_or_actual_landing_changed");return;
+            }
+            Vec3 previous=from;
+            for(int index=fall.next;index<fall.segments.size();index++){
+                var next=fall.segments.get(index);double descent=previous.y-next.y;
+                helper.assertTrue(previous.x==next.x&&previous.z==next.z&&descent>0&&descent<=1+ALTAR_SUPPORT_EPS,
+                    "Pending recovery fall remains purely downward in original one-metre segments");
+                if(!clearAltarGroundSegment(previous,next)){
+                    observeGroundRecoveryDescent(next,descent,"pending_fall_original_sweep_refused");
+                    altarGroundWait("pending_fall_original_sweep_refused",now);retainGroundRecoveryRejection("pending_fall_original_sweep_refused");return;
+                }
+                previous=next;
+            }
+            var next=fall.segments.get(fall.next);var beforeBounds=hunter.player.getBoundingBox();
+            var npcPosition=raidBody.position();var npcMotion=raidBody.getDeltaMovement();var npcTarget=raidBody.getTarget();boolean npcNoAi=raidBody.isNoAi();
+            boolean fromSupported=altarGroundSupport(from)!=null;moveWithinOriginalParty(next,false);var after=hunter.player.position();
+            if(after.equals(from)){altarGroundWait("pending_fall_original_navigation_wait",now);retainGroundRecoveryRejection("pending_fall_original_navigation_wait");return;}
+            helper.assertTrue(after.distanceToSqr(next)<=ALTAR_SUPPORT_EPS*ALTAR_SUPPORT_EPS&&after.x==from.x&&after.z==from.z
+                    &&from.y-after.y>0&&from.y-after.y<=1+ALTAR_SUPPORT_EPS,
+                "Recovery falls through exactly one validated downward segment using the original player-only mover");
+            helper.assertTrue(raidBody.position().equals(npcPosition)&&raidBody.getDeltaMovement().equals(npcMotion)
+                    &&raidBody.getTarget()==npcTarget&&raidBody.isNoAi()==npcNoAi,
+                "Recovery falling does not move, retarget, stop or change the original NPC");
+            boolean complete=fall.next+1==fall.segments.size();boolean supported=altarGroundSupport(after)!=null;
+            helper.assertTrue(!complete||supported&&after.distanceToSqr(fall.landing)<=ALTAR_SUPPORT_EPS*ALTAR_SUPPORT_EPS,
+                "Recovery falling completes only at its actual native collision-supported landing");
+            if(lastGroundFallMove!=Long.MIN_VALUE){
+                helper.assertTrue(now>lastGroundFallMove,"Recovery falling executes at most one segment per tick");
+                minimumGroundFallMove=Math.min(minimumGroundFallMove,now-lastGroundFallMove);
+            }
+            helper.assertTrue(lastGroundMoveTick==Long.MIN_VALUE||now>lastGroundMoveTick,
+                "Recovery falling does not share a turn with a standing route segment");
+            lastGroundFallMove=now;groundFallMoves++;double distance=after.distanceTo(from);
+            groundFallMaximumSegment=Math.max(groundFallMaximumSegment,distance);
+            var row=new LinkedHashMap<String,Object>();row.put("sequence",groundFallMoves);row.put("fall",fall.id);row.put("search",fall.search);
+            row.put("segment",fall.next+1);row.put("segments",fall.segments.size());row.put("complete",complete);
+            row.put("game_time",now);row.put("combat_elapsed_ticks",now-stageTick);
+            row.put("start",coordinates(fall.start));row.put("landing",coordinates(fall.landing));row.put("landing_support",boxCoordinates(landing.shape()));
+            row.put("from",coordinates(from));row.put("to",coordinates(after));row.put("player_bounds_before",boxCoordinates(beforeBounds));
+            row.put("from_supported",fromSupported);row.put("to_supported",supported);row.put("displacement",distance);
+            row.put("remaining_original_sweeps_revalidated",true);row.put("actual_landing_revalidated",true);
+            row.put("npc_displacement",raidBody.position().distanceTo(npcPosition));row.put("npc_motion_target_ai_unchanged",true);row.put("ticket_count",tickets.size());
+            if(firstGroundFallSegment.isEmpty())firstGroundFallSegment=row;lastGroundFallSegment=row;
+            if(complete){groundFallCompleted++;altarFallRecovery=null;groundRecoveryRequired=false;}else fall.next++;
         }
         void advanceAltarGroundTransition(long now)throws Exception{
             var step=altarGroundTransition;if(step==null||lastNavigationTick==now)return;
@@ -996,10 +1113,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         void retainGroundRecoverySample(List<java.util.Map<String,Object>> rows,java.util.Map<String,Object> facts){
             if(rows.size()==GROUND_RECOVERY_SAMPLE_LIMIT)rows.remove(1);rows.add(facts);
         }
-        void retainGroundRecoveryRejection(){
+        void retainGroundRecoveryRejection(){retainGroundRecoveryRejection("no_clear_supported_descent_within_one_metre");}
+        void retainGroundRecoveryRejection(String outcome){
             groundRecoveryRejections++;var row=groundRecoveryObservation;if(row==null)return;
             try{
-                row.facts.put("rejection",groundRecoveryRejections);row.facts.put("outcome","no_clear_supported_descent_within_one_metre");
+                row.facts.put("rejection",groundRecoveryRejections);row.facts.put("outcome",outcome);
                 row.facts.put("original_guard_counts",row.guards);row.facts.put("first_original_false_guard",row.firstFailure);
                 row.facts.put("last_original_false_guard",row.lastFailure);row.facts.put("support_queries",row.supportQueries);
                 row.facts.put("support_samples",row.supports);row.facts.put("support_queries_omitted",row.supportQueries-row.supports.size());
@@ -1045,6 +1163,16 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 facts.put("maximum_rise",groundMaxRise);facts.put("maximum_drop",groundMaxDrop);facts.put("maximum_finder_displacement",groundMaxFinderDisplacement);
                 facts.put("first_plan",firstGroundPlan);facts.put("last_plan",lastGroundPlan);facts.put("last_wait",lastGroundWait);
                 facts.put("pending_transition",altarGroundTransition!=null);facts.put("recovery_required",groundRecoveryRequired);
+                var falling=new LinkedHashMap<String,Object>();
+                falling.put("caps",java.util.Map.of("support_windows",ALTAR_FALL_WINDOWS,"segments_per_landing",ALTAR_FALL_SEGMENTS,"downward_segment",1,"search_ticks",20,"rows",2));
+                falling.put("searches",groundFallSearches);falling.put("support_windows",groundFallQueries);falling.put("maximum_support_windows",groundFallMaxQueries);
+                falling.put("started",groundFallStarted);falling.put("completed",groundFallCompleted);falling.put("invalidations",groundFallInvalidations);
+                falling.put("pending",altarFallRecovery!=null);falling.put("moves",groundFallMoves);
+                falling.put("minimum_search_interval",groundFallSearches<2?0:minimumGroundFallSearch);
+                falling.put("minimum_move_interval",groundFallMoves<2?0:minimumGroundFallMove);
+                falling.put("maximum_segment",groundFallMaximumSegment);falling.put("maximum_descent",groundFallMaximumDistance);
+                falling.put("first_search",firstGroundFallSearch);falling.put("last_search",lastGroundFallSearch);
+                falling.put("first_segment",firstGroundFallSegment);falling.put("last_segment",lastGroundFallSegment);facts.put("vertical_recovery",falling);
                 facts.put("recovery_attempts",groundRecoveryAttempts);facts.put("recovery_rejections",groundRecoveryRejections);
                 facts.put("recovery_observation_errors",groundRecoveryObservationErrors);
                 facts.put("recovery_observation_caps",java.util.Map.of("samples",GROUND_RECOVERY_SAMPLE_LIMIT,
@@ -1193,7 +1321,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 ordinaryMeleeRefused=true;return;
             }
             if(altarGroundTransition!=null){advanceAltarGroundTransition(now);return;}
-            if(groundRecoveryRequired){recoverAltarGroundStart(now,"recovery_projection");return;}
+            if(altarFallRecovery!=null||groundRecoveryRequired){recoverAltarGroundStart(now,"recovery_projection");return;}
             if(!DivineAltars.isOpen(god)){
                 if(now%2!=0)return;
                 var altars=originalLiveAltars(god);var choice=altarApproach(god,altars);
@@ -1621,7 +1749,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }finally{if(!companionsResumed)for(var body:companions)body.setNoAi(true);}
         }
         @Override boolean afterDrops(long now)throws Exception{
-            helper.assertTrue(altarGroundTransition==null&&!groundRecoveryRequired,
+            helper.assertTrue(altarGroundTransition==null&&altarFallRecovery==null&&!groundRecoveryRequired,
                 "The original boss custody starts without an unfinished ground navigation transition");
             if(custodyDiagnosticStarted<0)custodyDiagnosticStarted=System.nanoTime();
             if(now-stageTick>=4000)custodySnapshot(now,true);

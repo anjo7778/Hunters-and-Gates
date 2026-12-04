@@ -5,9 +5,18 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.verify_npc_altar_ground_route import CAPS, LIMIT, POLICY, verify_file, verify_receipt
+from tools.verify_npc_altar_ground_route import CAPS, FALL_CAPS, LIMIT, POLICY, verify_file, verify_receipt
 
 SOURCE = "a" * 40
+
+
+
+def empty_vertical_recovery():
+    return dict(caps=copy.deepcopy(FALL_CAPS), searches=0, support_windows=0,
+        maximum_support_windows=0, started=0, completed=0, invalidations=0, pending=False,
+        moves=0, minimum_search_interval=0, minimum_move_interval=0,
+        maximum_segment=0, maximum_descent=0, first_search={}, last_search={},
+        first_segment={}, last_segment={})
 
 
 def empty_receipt():
@@ -24,7 +33,7 @@ def empty_receipt():
         maximum_nodes=0, maximum_edges=0, maximum_neighbor_support_probes=0, maximum_waypoints=0,
         maximum_segment=0, maximum_rise=0, maximum_drop=0, maximum_finder_displacement=0,
         first_plan={}, last_plan={}, last_wait={}, pending_transition=False, recovery_required=False,
-        segments=[], omitted_segments=0)
+        segments=[], omitted_segments=0, vertical_recovery=empty_vertical_recovery())
 
 
 def risen_receipt():
@@ -67,7 +76,93 @@ def projection_receipt():
     return row
 
 
+
+def falling_receipt():
+    row = empty_receipt()
+    search = dict(search=1, game_time=100, combat_elapsed_ticks=100,
+        **{"from": [.5, 2.5, .5]}, player_bounds=[.2, 2.5, .2, .8, 4.3, .8],
+        support_windows=2, window_height=1, room_min_y=0, result="landing_found",
+        landing=[.5, 1, .5], landing_support=[0, 0, 0, 1, 1, 1], segments=2)
+    first = dict(sequence=1, fall=1, search=1, segment=1, segments=2, complete=False,
+        game_time=100, combat_elapsed_ticks=100, start=[.5, 2.5, .5], landing=[.5, 1, .5],
+        landing_support=[0, 0, 0, 1, 1, 1], **{"from": [.5, 2.5, .5], "to": [.5, 1.5, .5]},
+        player_bounds_before=[.2, 2.5, .2, .8, 4.3, .8], from_supported=False, to_supported=False,
+        displacement=1, remaining_original_sweeps_revalidated=True, actual_landing_revalidated=True,
+        npc_displacement=0, npc_motion_target_ai_unchanged=True, ticket_count=10)
+    last = copy.deepcopy(first)
+    last.update(sequence=2, segment=2, complete=True, game_time=101, combat_elapsed_ticks=101,
+        **{"from": [.5, 1.5, .5], "to": [.5, 1, .5]}, player_bounds_before=[.2, 1.5, .2, .8, 3.3, .8],
+        to_supported=True, displacement=.5)
+    row["vertical_recovery"].update(searches=1, support_windows=2, maximum_support_windows=2,
+        started=1, completed=1, moves=2, minimum_move_interval=1, maximum_segment=1, maximum_descent=1.5,
+        first_search=search, last_search=copy.deepcopy(search), first_segment=first, last_segment=last)
+    return row
+
+
 class GroundRouteEvidenceTest(unittest.TestCase):
+
+    def test_bounded_falling_preserves_actual_landing_and_pending_state(self):
+        row = falling_receipt()
+        verify_receipt(row, SOURCE)
+        row["stage"] = 5
+        verify_receipt(row, SOURCE, require_complete=True)
+        pending = copy.deepcopy(row)
+        pending["recovery_required"] = True
+        falling = pending["vertical_recovery"]
+        falling.update(completed=0, pending=True, moves=1, minimum_move_interval=0,
+                       last_segment=copy.deepcopy(falling["first_segment"]))
+        verify_receipt(pending, SOURCE)
+        with self.assertRaisesRegex(ValueError, "pending recovery fall"):
+            verify_receipt(pending, SOURCE, require_complete=True)
+
+    def test_falling_cannot_rise_move_sideways_skip_or_exceed_one_metre(self):
+        for axis, value in ((0, 1.0), (1, 3.0), (1, 1.0), (2, 1.0)):
+            row = falling_receipt()
+            row["vertical_recovery"]["first_segment"]["to"][axis] = value
+            with self.subTest(axis=axis, value=value), self.assertRaises(ValueError):
+                verify_receipt(row, SOURCE)
+        row = falling_receipt()
+        row["vertical_recovery"]["first_segment"]["displacement"] = 1.01
+        with self.assertRaises(ValueError):
+            verify_receipt(row, SOURCE)
+
+    def test_falling_requires_actual_landing_and_unchanged_native_guards(self):
+        for key, value in (("to_supported", False), ("remaining_original_sweeps_revalidated", False),
+                           ("actual_landing_revalidated", False), ("npc_displacement", .01),
+                           ("npc_motion_target_ai_unchanged", False), ("ticket_count", 17)):
+            row = falling_receipt()
+            row["vertical_recovery"]["last_segment"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_receipt(row, SOURCE)
+        row = falling_receipt()
+        row["vertical_recovery"]["last_segment"]["landing_support"][4] = .75
+        with self.assertRaises(ValueError):
+            verify_receipt(row, SOURCE)
+
+    def test_falling_window_and_pending_counters_cannot_widen_original_limits(self):
+        for key, value in (("maximum_support_windows", 17), ("support_windows", 1),
+                           ("moves", 3), ("completed", 0), ("pending", True),
+                           ("minimum_move_interval", 0)):
+            row = falling_receipt()
+            row["vertical_recovery"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_receipt(row, SOURCE)
+        for section, key, value in (("caps", "downward_segment", 2),
+                                    ("first_search", "window_height", 2),
+                                    ("last_segment", "combat_elapsed_ticks", 10_000)):
+            row = falling_receipt()
+            row["vertical_recovery"][section][key] = value
+            with self.subTest(section=section, key=key), self.assertRaises(ValueError):
+                verify_receipt(row, SOURCE)
+
+    def test_falling_cannot_replace_the_original_captured_landing(self):
+        row = falling_receipt()
+        row["vertical_recovery"]["maximum_descent"] = 1.75
+        row["vertical_recovery"]["first_segment"]["landing"][1] = .75
+        row["vertical_recovery"]["first_segment"]["landing_support"][4] = .75
+        with self.assertRaisesRegex(ValueError, "retained actual landing search"):
+            verify_receipt(row, SOURCE)
+
     def test_valid_zero_activity_and_pending_native_step(self):
         verify_receipt(empty_receipt(), SOURCE)
         row = risen_receipt()

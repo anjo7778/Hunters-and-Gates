@@ -1,9 +1,9 @@
 # Focused original NPC acquisition on Linux and Windows; no complete-source acceptance is implied.
-name: Food and Credits original NPC recovery and approach observations
+name: Food and Credits original NPC supported falling recovery
 'on':
   push:
     branches:
-    - diagnostic/food-credits-npc-recovery-approach-20261204
+    - diagnostic/food-credits-npc-supported-fall-20261204
 permissions:
   contents: read
 concurrency:

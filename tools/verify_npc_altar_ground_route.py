@@ -66,6 +66,153 @@ def support(shape, point, box):
             "Standing endpoint lacks a returned overlapping native collision top")
 
 
+
+FALL_CAPS = dict(support_windows=16, segments_per_landing=16, downward_segment=1,
+                 search_ticks=20, rows=2)
+
+
+def actual_player_box(value, position):
+    box = vector(value, 6)
+    require(all(box[i] < box[i + 3] for i in range(3)) and abs(box[1] - position[1]) <= EPS
+            and abs((box[0] + box[3]) / 2 - position[0]) <= EPS
+            and abs((box[2] + box[5]) / 2 - position[2]) <= EPS, "Invalid recovery player body")
+    return box
+
+
+def in_original_room(point, box, before, low, high):
+    translated = shifted_box(box, before, point)
+    require(all(low[i] - EPS <= translated[i] and translated[i + 3] <= high[i] + 1 + EPS for i in range(3)),
+            "Recovery falling leaves the original room")
+
+
+def verify_vertical_recovery(row, low, high, require_complete):
+    falling = row.get("vertical_recovery")
+    require(type(falling) is dict and falling.get("caps") == FALL_CAPS
+            and all(type(x) is int for x in falling["caps"].values()), "Missing or changed recovery-fall caps")
+    searches = integer(falling, "searches", 0, 500)
+    queries = integer(falling, "support_windows", searches, searches * 16)
+    maximum_queries = integer(falling, "maximum_support_windows", 0, 16)
+    started = integer(falling, "started", 0, searches)
+    moves = integer(falling, "moves", 0, 9_999)
+    completed = integer(falling, "completed", 0, min(started, moves))
+    invalidations = integer(falling, "invalidations", 0, started)
+    pending = falling.get("pending")
+    require(type(pending) is bool and started == completed + invalidations + int(pending),
+            "Lost or invented pending recovery fall")
+    require(moves <= 16 * started and moves + row["moves"] <= 9_999,
+            "Recovery-fall segments exceed the unchanged native clock")
+    require(not pending or (row["recovery_required"] and not row["pending_transition"]),
+            "Pending recovery fall bypasses the original recovery gate")
+    if require_complete:
+        require(not pending, "Acquisition leaves a pending recovery fall")
+    search_interval = integer(falling, "minimum_search_interval", 0, 9_999)
+    move_interval = integer(falling, "minimum_move_interval", 0, 9_999)
+    require((search_interval == 0 if searches < 2 else search_interval >= 20)
+            and (move_interval == 0 if moves < 2 else move_interval >= 1),
+            "Recovery search/movement cadence changed")
+    maximum_segment = number(falling, "maximum_segment", 0, 1 + EPS)
+    maximum_descent = number(falling, "maximum_descent", 0, 16 + EPS)
+    require((maximum_queries == queries == 0 if searches == 0 else 1 <= maximum_queries <= queries)
+            and (maximum_descent == 0 if started == 0 else maximum_descent > 1 + EPS),
+            "Invented recovery search or landing")
+    first, last = falling.get("first_search"), falling.get("last_search")
+    require(type(first) is dict and type(last) is dict, "Missing bounded recovery searches")
+    if searches == 0:
+        require(first == last == {}, "Invented recovery search samples")
+    else:
+        for item, index in ((first, 1), (last, searches)):
+            integer(item, "search", index, index)
+            integer(item, "game_time", 0, 2**63 - 1)
+            integer(item, "combat_elapsed_ticks", 0, 9_999)
+            windows = integer(item, "support_windows", 1, maximum_queries)
+            require(item.get("window_height") == 1 and item.get("room_min_y") == low[1],
+                    "Support query window or original floor changed")
+            start = vector(item.get("from"))
+            box = actual_player_box(item.get("player_bounds"), start)
+            in_original_room(start, box, start, low, high)
+            result = item.get("result")
+            require(result in {"no_landing", "landing_found", "landing_outside_finite_segments"},
+                    "Unknown actual recovery search result")
+            if result == "landing_found":
+                landing = vector(item.get("landing"))
+                descent = start[1] - landing[1]
+                require(close([start[0], start[2]], [landing[0], landing[2]])
+                        and 1 + EPS < descent <= maximum_descent + EPS,
+                        "Recovery landing is not an actual deeper vertical floor")
+                count = integer(item, "segments", 2, 16)
+                require(count == math.ceil(descent - EPS) and windows == count,
+                        "Recovery support windows or finite downward segments are inconsistent")
+                in_original_room(landing, box, start, low, high)
+                support(item.get("landing_support"), landing, shifted_box(box, start, landing))
+            else:
+                require("landing" not in item and "landing_support" not in item and "segments" not in item,
+                        "Failed recovery search invented a landing")
+        require(first == last if searches == 1 else last["game_time"] - first["game_time"] >= 20 * (searches - 1),
+                "Bounded recovery search times contradict cadence")
+    search_samples = {item["search"]: item for item in (first, last)} if searches else {}
+    first, last = falling.get("first_segment"), falling.get("last_segment")
+    require(type(first) is dict and type(last) is dict, "Missing bounded recovery segments")
+    if moves == 0:
+        require(first == last == {} and maximum_segment == 0, "Invented recovery movement")
+        return
+    require(first.get("sequence") == 1 and last.get("sequence") == moves, "Recovery first/latest segment lost")
+    for item in (first, last):
+        integer(item, "sequence", 1, moves)
+        integer(item, "fall", 1, started)
+        integer(item, "search", 1, searches)
+        integer(item, "game_time", 0, 2**63 - 1)
+        integer(item, "combat_elapsed_ticks", 0, 9_999)
+        start, landing = vector(item.get("start")), vector(item.get("landing"))
+        before, after = vector(item.get("from")), vector(item.get("to"))
+        box = actual_player_box(item.get("player_bounds_before"), before)
+        descent = start[1] - landing[1]
+        require(close([start[0], start[2]], [landing[0], landing[2]])
+                and 1 + EPS < descent <= maximum_descent + EPS, "Recovery landing changed")
+        total = integer(item, "segments", 2, 16)
+        ordinal = integer(item, "segment", 1, total)
+        require(total == math.ceil(descent - EPS), "Recovery segment count exceeds its finite landing")
+        original_search = search_samples.get(item["search"])
+        if original_search is not None:
+            require(original_search.get("result") == "landing_found"
+                    and close(start, original_search["from"]) and close(landing, original_search["landing"])
+                    and total == original_search["segments"], "Recovery move changed its retained actual landing search")
+        expected_before = start if ordinal == 1 else [start[0], start[1] - ordinal + 1, start[2]]
+        expected_after = landing if ordinal == total else [start[0], start[1] - ordinal, start[2]]
+        require(close(before, expected_before) and close(after, expected_after),
+                "Recovery segment skipped, rose or moved horizontally")
+        complete = item.get("complete")
+        require(type(complete) is bool and complete == (ordinal == total)
+                and item.get("from_supported") is False and type(item.get("to_supported")) is bool
+                and item["to_supported"] == complete, "Recovery completed without its actual supported landing")
+        support(item.get("landing_support"), landing, shifted_box(box, before, landing))
+        require(item.get("remaining_original_sweeps_revalidated") is True
+                and item.get("actual_landing_revalidated") is True,
+                "Recovery bypassed actual collision/readiness/landing revalidation")
+        require(item.get("npc_displacement") == 0 and item.get("npc_motion_target_ai_unchanged") is True,
+                "Recovery falling altered the original NPC")
+        integer(item, "ticket_count", 1, 16)
+        actual = distance(before, after)
+        require(EPS < actual <= 1 + EPS and actual <= maximum_segment + EPS
+                and abs(number(item, "displacement", 0, 1 + EPS) - actual) <= EPS,
+                "Recovery displacement exceeds the original one-metre down step")
+        for point in (start, landing, before, after):
+            in_original_room(point, box, before, low, high)
+    require(first == last if moves == 1 else last["game_time"] - first["game_time"] >= moves - 1,
+            "Recovery movement time/order is inconsistent")
+    samples = {item["sequence"]: item for item in (first, last)}
+    require(sum(int(item["complete"]) for item in samples.values()) <= completed
+            and not (pending and last["fall"] == started and last["complete"]),
+            "Recovery completion accounting contradicts actual retained segments")
+    if first["fall"] == last["fall"]:
+        require(close(first["start"], last["start"]) and close(first["landing"], last["landing"])
+                and first["segments"] == last["segments"]
+                and last["segment"] - first["segment"] == moves - 1,
+                "Pending recovery landing/sequence was silently replaced")
+    else:
+        require(last["fall"] > first["fall"] and last["search"] >= first["search"],
+                "Recovery falls are out of order")
+
+
 def verify_receipt(row, source_sha, require_complete=False):
     require(type(row) is dict and type(row.get("schema")) is int and row["schema"] == 1 and row.get("policy") == POLICY,
             "Unknown ground-route evidence schema/policy")
@@ -99,6 +246,8 @@ def verify_receipt(row, source_sha, require_complete=False):
     require(moves <= 2 * (completed + invalidations + int(pending)), "Unbounded transition segments")
     if require_complete:
         require(stage == 5, "Original post-boss custody stage was not reached")
+    verify_vertical_recovery(row, low, high, require_complete)
+    if require_complete:
         require(not pending and not recovery, "Acquisition leaves an unfinished navigation transition")
     replan = integer(row, "minimum_replan_interval", 0, 9_999)
     interval = integer(row, "minimum_move_interval", 0, 9_999)

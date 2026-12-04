@@ -96,9 +96,10 @@ Verification recorded on 2026-12-03 (America/Toronto):
 | Rendered client acceptance | Pending |
 
 The [local model evidence](evidence/world-expansions/public-recognition/local-model-check.json)
-records the exact 18 source blobs, dependency hashes and test counts. These
-Java sources match commit `1c9afe80eadb152f697bca655dfb426989db2fc9` and are
-unchanged by the following localization and automatic-scan test corrections.
+records the exact 18 source blobs, dependency hashes and test counts for the
+initial implementation at `1c9afe80eadb152f697bca655dfb426989db2fc9`. Those
+results precede the later crowd-selection and native-fixture changes; the
+table above identifies the source commits covered by subsequent CI runs.
 The [original JUnit output](evidence/world-expansions/public-recognition/model-results.txt)
 is retained alongside that receipt.
 
@@ -131,10 +132,10 @@ still requires a passing native rerun.
 
 The initial local environment disconnected during Gradle setup. After recovery,
 lightweight checks used isolated outputs and existing dependencies read-only.
-They establish the results above, but do not substitute for the full Gradle
-build, Minecraft transformations or actual native GameTest execution. Native
-save/load tests exercise serialization and restored services; they do not
-claim a whole-process restart.
+Those local compilation checks do not substitute for the full Gradle build,
+Minecraft transformations or native GameTest execution subsequently recorded
+by CI. Native save/load tests exercise serialization and restored services;
+they do not claim a whole-process restart.
 
 ## Remaining scope and limitations
 

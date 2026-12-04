@@ -446,7 +446,9 @@ public final class NativeSocietyFactionEvolutionGameTests {
         }
         GuildData guild(SocietyHunterProfile leader, List<SocietyHunterProfile> members) {
             var nativeGuilds = GuildSavedData.get(server.overworld());
-            var guild = nativeGuilds.createGuild("Existing faction fixture guild", UUID.randomUUID(), leader.name);
+            String name = "HG Faction " + leader.hunterId.toString().substring(24);
+            var guild = nativeGuilds.createGuild(name, UUID.randomUUID(), leader.name);
+            if (guild == null) throw new AssertionError("Native guild creation refused " + name + " for " + leader.hunterId);
             guilds.add(guild);
             data.putProfile(new SocietyGuildProfile(guild.id, "hg_faction_test_" + guild.id, GuildStrategy.BALANCED, 1000, 90));
             countries.registerGuild(guild.id, homeCountry);

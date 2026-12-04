@@ -49,7 +49,7 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     }
     public void beforeCast(Context context){
         if(mode(context.ability()).equals("cover"))coverAlly(context,64).setPos(context.actor().position().add(1,0,0));
-        if(context.npc()&&context.ability().id().equals("gate_of_babylon_authority")){
+        if(context.npc()&&Set.of("gate_of_babylon_authority","gate_of_babylon_treasury_rain").contains(context.ability().id())){
             var actor=context.actor();var target=context.target();var helper=context.helper();var level=helper.getLevel();
             // Keep this already suspended controlled body above ordinary native
             // melee while the same live NPC demonstrates real projected damage.

@@ -5,7 +5,7 @@ configuration defaults to `preserve`: unmarked existing worlds keep native Gold,
 and marked worlds keep their saved authority. New native world creation offers
 Credits by default, selecting the actual bank when installed and built-in Credits
 otherwise. Classic Gold remains selectable. Installing the mod alone never
-switches an existing world. The inactive alpha.3 delivery candidate includes the
+switches an existing world. The inactive alpha.4 delivery candidate includes the
 reviewed artifact; active delivery requires its own exact-source release and
 installed-pack gates. See [the integration record](PHASE419_PHASE4_INTEGRATION.md).
 

@@ -94,6 +94,7 @@ jobs:
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'npc-core-collection-observation.json': 'npc-core-collection-observation.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
               'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
               'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
@@ -106,10 +107,11 @@ jobs:
               if not path.is_file() or path.is_symlink():
                   unavailable[name] = 'missing_or_linked'
                   continue
+              limit = 64 * 1024 if name == 'npc-core-collection-observation.json' else 8 * 1024 * 1024
               with path.open('rb') as stream:
-                  data = stream.read(8 * 1024 * 1024 + 1)
-              if len(data) > 8 * 1024 * 1024:
-                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  data = stream.read(limit + 1)
+              if len(data) > limit:
+                  unavailable[name] = f'exceeds_{limit}_byte_diagnostic_bound'
                   continue
               target = output / name
               target.parent.mkdir(parents=True, exist_ok=True)
@@ -248,6 +250,7 @@ jobs:
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'npc-core-collection-observation.json': 'npc-core-collection-observation.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
               'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
               'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
@@ -260,10 +263,11 @@ jobs:
               if not path.is_file() or path.is_symlink():
                   unavailable[name] = 'missing_or_linked'
                   continue
+              limit = 64 * 1024 if name == 'npc-core-collection-observation.json' else 8 * 1024 * 1024
               with path.open('rb') as stream:
-                  data = stream.read(8 * 1024 * 1024 + 1)
-              if len(data) > 8 * 1024 * 1024:
-                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  data = stream.read(limit + 1)
+              if len(data) > limit:
+                  unavailable[name] = f'exceeds_{limit}_byte_diagnostic_bound'
                   continue
               target = output / name
               target.parent.mkdir(parents=True, exist_ok=True)

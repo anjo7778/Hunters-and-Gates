@@ -1,4 +1,4 @@
-# Food and Credits integration — alpha.3 candidate
+# Food and Credits integration — alpha.4 candidate
 
 The active task in this integration branch is to finish the authorized food and
 Credits expansion while preserving existing worlds and the latest accepted source.
@@ -11,15 +11,28 @@ Phase 4 `0eaeff5456563bf853feda9d4f492ae1a74ffce8`, isolated food source
 Existing worlds retain their saved monetary authority, fractional Gold and pending
 payments. New worlds offer Credits and Classic Gold. All accepted Phase 6 equipment,
 workshop, phone and native regression gates remain required alongside food and
-Credits. The inactive alpha.3 definition now includes the exact accepted Curios
+Credits. The inactive alpha.4 definition now includes the exact accepted Curios
 pin: thirteen CurseForge archives, twelve external runtimes and one addon.
 
-The preceding run on `7fd9ed69`/`841ede9a` has source-specific passing food,
+The earlier run on `7fd9ed69`/`841ede9a` has source-specific passing food,
 old-world currency, city and ferry evidence. It predates the new main merge and
 cannot qualify this successor. Require a fresh complete combined run.
-Alpha.2 publication is already underway from the accepted main tree; preserve
-its current-main equality guard before advancing main for alpha.3. Published
-Sans alpha.1 and the user's installed instance remain unchanged.
+The combined candidate uses `0.6.0-alpha.4` because the independent Phase 4
+draft in PR #52 plans alpha.3. Historical alpha.3 source and diagnostic receipts
+retain their original identities. The new version needs all 28 required source
+checks; a focused diagnostic does not qualify the complete candidate.
+
+The recorded alpha.2 attempts ended failed with their publishers skipped; a
+successful alpha.2 release is not a prerequisite. Re-read main, release refs,
+tags and live publisher state before advancing main or publishing, preserving
+any live publisher's current-main equality guard. The active published pack
+remains Sans alpha.1. The user's PC synchronization state is not observed.
+
+At activation, freeze the authenticated public definition, accepted source,
+publication evidence, runtime/tool hashes and actual activation PR/checks links.
+Final deployment and merge facts belong in that PR's factual body and retained
+checks; no extra receipt-only Git merge is required. User-PC synchronization
+remains separate from repository delivery.
 
 ## Preserved upstream handoffs
 

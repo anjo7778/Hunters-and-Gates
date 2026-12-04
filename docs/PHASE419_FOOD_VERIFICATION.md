@@ -1,7 +1,7 @@
 # Combined candidate status
 
 The historical isolated receipts below belong to their named source commits.
-The current alpha.3 integration preserves the latest Phase 4 source and adds
+The current alpha.4 integration preserves the latest Phase 4 source and adds
 legacy-wallet compatibility, real bank/service profiles and native new-world
 selection evidence. Consult [the integration record](PHASE419_PHASE4_INTEGRATION.md)
 for current scope; no old passing report certifies the combined head.

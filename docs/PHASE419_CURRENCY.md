@@ -82,7 +82,7 @@ exception restores the native storage checkpoint; failed restoration is an error
 Production templates under `addon/currency-config/` disable minting, melting,
 configured drops, starting gifts, interest and automatic conversions. They do not
 force a backend or migrate a save. Their use and the reviewed food dependencies
-are staged in the inactive alpha.3 delivery candidate until release acceptance.
+are staged in the inactive alpha.4 delivery candidate until release acceptance.
 
 ## Configuration and persistence
 

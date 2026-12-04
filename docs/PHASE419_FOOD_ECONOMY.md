@@ -1,7 +1,7 @@
 # Phase 4.19 — autonomous food economy
 
 This feature originated on `feature/phase419-food-economy-isolated` and is now
-included in the combined Phase 4 / Credits candidate `0.6.0-alpha.3`. The
+included in the combined Phase 4 / Credits candidate `0.6.0-alpha.4`. The
 [integration record](PHASE419_PHASE4_INTEGRATION.md) distinguishes current source
 verification from publication and active-pack delivery. Food districts still
 require explicit commissioning; this update does not silently build over an
@@ -302,7 +302,7 @@ backend across rejoin. See [`PHASE419_CURRENCY.md`](PHASE419_CURRENCY.md).
 
 ## Integration and delivery
 
-Integration is authorized and underway in the alpha.3 candidate. Its source and
+Integration is authorized and underway in the alpha.4 candidate. Its source and
 pack templates include the current Phase 4 baseline, preserved legacy money and
 reviewed food/currency dependencies. Publication and actual Test Studio activation
 follow the combined-runtime and installed-pack gates described in

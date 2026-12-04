@@ -1,5 +1,6 @@
 name: Phase4 native readiness and asynchronous endpoint diagnostics
 on:
+  workflow_dispatch:
   push:
     branches: ['diagnostic/phase4-native-readiness']
 permissions:

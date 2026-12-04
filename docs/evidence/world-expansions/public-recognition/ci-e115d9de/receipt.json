@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "commit": "e115d9de5419a862f92b7700124b5fa9e1126eba",
+  "run_id": 47234669190,
+  "job_id": 144710489452,
+  "artifact_id": 15789396676,
+  "archive_sha256": "fee2ab03f9b7c0e013e3b72e42a81d0b2dd008e334d1be9070dcda52516f00b7",
+  "source": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47234669190/artifacts/15789396676",
+  "overall": "failure",
+  "unit_passed": 59,
+  "native_executed": 33,
+  "native_passed": 32,
+  "native_failed": 1,
+  "without_society_passed": 8,
+  "failure": "physicalpresenceavailabilityandsightgaterecognition: An actual combat target takes precedence over ambient recognition",
+  "diagnosis": "The neutral player was not an accepted hostile target under native Hunter Society rules. Corrected fixture creates a real Husk, asserts actual target acceptance, and retains the recognition rejection assertion."
+}

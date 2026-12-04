@@ -208,10 +208,22 @@ public final class NativeSocietyRecognitionGameTests {
             helper.assertTrue(PublicRecognitionService.recognize(player.player, body).isEmpty(),
                     "An injured native Hunter is unavailable for ambient recognition");
             observer.injuryDaysRemaining = 0;
-            body.setTarget(player.player);
-            helper.assertTrue(PublicRecognitionService.recognize(player.player, body).isEmpty(),
-                    "An actual combat target takes precedence over ambient recognition");
-            body.setTarget(null);
+            var hostile = net.minecraft.world.entity.EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(hostile != null, "The native hostile target factory is available");
+            try {
+                hostile.setPos(body.getX(), body.getY(), body.getZ() + 2);
+                hostile.setNoGravity(true);
+                hostile.setNoAi(true);
+                helper.assertTrue(helper.getLevel().addFreshEntity(hostile), "The hostile target enters the real test level");
+                body.setTarget(hostile);
+                helper.assertTrue(body.getTarget() == hostile,
+                        "Native hostility rules accept the real monster as this Hunter's combat target");
+                helper.assertTrue(PublicRecognitionService.recognize(player.player, body).isEmpty(),
+                        "An actual combat target takes precedence over ambient recognition");
+            } finally {
+                hostile.discard();
+                body.setTarget(null);
+            }
 
             BlockPos near = helper.absolutePos(new BlockPos(4, 1, 1));
             body.setPos(near.getX() + 16.5, near.getY(), near.getZ() + 0.5);

@@ -85,13 +85,14 @@ Verification recorded on 2026-12-03 (America/Toronto):
 
 | Check | Observed result |
 |---|---|
-| Original five model classes | 50 passed locally and in the full Gradle CI build at `65cf50c6` |
-| Crowd selector model | 9 passed with actual JUnit Jupiter; source hashes recorded below |
-| Limited direct compilation against pinned native APIs and cached addon classes | Updated streaming recognition service, selector, login fixture and all nine native recognition tests compile |
+| Six selected model classes, including the crowd selector | 59 passed in full Gradle CI at `e115d9de` |
+| Limited direct compilation against pinned native APIs and cached addon classes | Corrected hostile-target fixture and all nine native recognition tests compile |
 | Deterministic family output and licensed asset verification | Passed; exact new localization keys, hashes and original notices recorded |
 | Existing asset verification regression tests | 7 passed |
-| Full Gradle build and addon JAR before crowd rotation | Passed at `65cf50c6` |
-| Current crowd rotation build, 33 native tests and 8 Society-absent tests | Pending the dedicated GitHub Actions runner |
+| Full Gradle build and addon JAR with crowd rotation | Passed at `e115d9de` |
+| Native recognition/life/civic/services tests at `e115d9de` | 33 executed: 32 passed, one combat-availability fixture assertion failed |
+| Society-absent native protocol checks at `e115d9de` | 8 passed, exact selected coverage |
+| Corrected combat-availability fixture | Full native rerun pending; not counted as passed |
 | Rendered client acceptance | Pending |
 
 The [local model evidence](evidence/world-expansions/public-recognition/local-model-check.json)
@@ -115,6 +116,18 @@ collector on a native codec-configuration task. The fixture now handles those
 two explicit native control-task types while preserving all gameplay packets,
 teleport acknowledgements and rejection of every other unexpected object.
 That failed native run is not counted as gameplay acceptance.
+
+[The crowd-rotation CI run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47234669190)
+then passed the full build, 59 JUnit tests and all eight Society-absent checks.
+It completed all 33 selected native tests: 32 passed, including both automatic
+recognition scans and the 33-Hunter crowd regression. The sole failure was the
+combat-availability fixture: native hostility rules rejected a neutral player
+as an attack target, so the test had not established an actual combat state.
+The corrected fixture uses a real hostile Husk, explicitly verifies native
+target acceptance, and retains the original recognition-rejection assertion.
+The [saved CI receipt and reports](evidence/world-expansions/public-recognition/ci-e115d9de/receipt.json)
+preserve that overall failure and its exact source identity; the correction
+still requires a passing native rerun.
 
 The initial local environment disconnected during Gradle setup. After recovery,
 lightweight checks used isolated outputs and existing dependencies read-only.

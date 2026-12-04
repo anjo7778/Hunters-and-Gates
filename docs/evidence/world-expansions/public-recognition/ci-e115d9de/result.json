@@ -1,0 +1,78 @@
+{
+  "diagnostics": {
+    "native": {
+      "errors": [],
+      "files": [
+        {
+          "artifact": "native-latest.log",
+          "portion": "tail",
+          "read_bytes": 65379,
+          "retained_bytes": 65171,
+          "source": "addon/build/gametest-world/logs/latest.log",
+          "source_bytes": 65379,
+          "truncated": false
+        }
+      ]
+    },
+    "without_society": {
+      "errors": [],
+      "files": [
+        {
+          "artifact": "without_society-latest.log",
+          "portion": "tail",
+          "read_bytes": 57735,
+          "retained_bytes": 57657,
+          "source": "addon/build/gametest-without-society/logs/latest.log",
+          "source_bytes": 57735,
+          "truncated": false
+        }
+      ]
+    }
+  },
+  "error": "Native verification failed: native",
+  "native_tests": {
+    "native": {
+      "error": "Failed, errored or skipped tests: gametest-results.xml",
+      "status": "fail",
+      "step": "failure"
+    },
+    "without_society": {
+      "methods": [
+        "boundedcommercecardtypesroundtrip",
+        "boundedsocietypagespreservefullactionexplanations",
+        "malformedsocietychoicesfailbeforeservermutation",
+        "malformedtournamentlimitsfailbeforeclientmutation",
+        "missingnativesocietyproducessafereadonlyportal",
+        "oversizedliveterrainisrejectedbeforeallocation",
+        "tournamentlimitleaseusesboundedclientonlycodec",
+        "tournamentpagepreserveslegacyidsandauthenticatedchoices"
+      ],
+      "passed": 8,
+      "status": "pass",
+      "step": "success"
+    }
+  },
+  "schema": 1,
+  "scope": "Selected recognition, life, civic, service-storage and optional-Society checks only",
+  "source": {
+    "commit": "e115d9de5419a862f92b7700124b5fa9e1126eba",
+    "ref": "refs/heads/planning/solo-leveling-world-expansions",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "run_attempt": "1",
+    "run_id": "47234669190"
+  },
+  "status": "fail",
+  "steps": {
+    "native": "failure",
+    "unit": "success",
+    "without_society": "success"
+  },
+  "unit_tests": {
+    "com.huntersandgates.society.civic.CivicStateTest": 23,
+    "com.huntersandgates.society.life.LifeStateTest": 12,
+    "com.huntersandgates.society.life.PlayerAcademyProgressTest": 3,
+    "com.huntersandgates.society.life.PublicRecognitionStateTest": 8,
+    "com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest": 9,
+    "com.huntersandgates.society.recognition.PublicRecognitionRulesTest": 4
+  }
+}

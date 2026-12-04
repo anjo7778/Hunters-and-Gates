@@ -3,8 +3,7 @@ package com.huntersandgates.transport;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.worldgen.WorldCityServer;
-import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
-import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;
+import com.huntersandgates.worldgen.CityStreetProviders;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
 import java.util.Map;
@@ -66,7 +65,7 @@ public final class RoadNetworkServer {
         NOTICES.remove(level);
         var geometry = WorldCityServer.planFor(level);
         // Avoid even resolving optional native classes when that runtime is absent.
-        if (geometry.isEmpty() || !LostCitiesIntegration.available()) return;
+        if (geometry.isEmpty() || !CityStreetProviders.available()) return;
         var countries = CountryServer.data(level.getServer());
         if (!countries.healthy()) {
             pause(level, "Saved country data could not be read. Road planning is paused.");
@@ -84,16 +83,14 @@ public final class RoadNetworkServer {
             return;
         }
         try {
-            String dimension = level.dimension().location().toString();
-            String profile = LostCitiesIntegration.selectedProfile(level);
-            String nativeFingerprint = LostCitiesRoadCandidates.policyFingerprint(dimension, profile);
+            var provider = CityStreetProviders.selected(level);
+            String nativeFingerprint = provider.policyFingerprint();
             var terrain = WorldCityServer.terrainFor(level).orElse(null);
             RoadNetworkPlan plan;
             Diagnostics diagnostics;
             if (saved == null) {
-                var hints = LostCitiesRoadCandidates.candidates(level.getSeed(), dimension, profile, geometry.get(), terrain);
-                if (!nativeFingerprint.equals(hints.nativeStreetFingerprint()))
-                    throw new IllegalStateException("Native street policy changed during road initialization");
+                var hints = provider.anchorHints(level.getSeed(), geometry.get(), terrain);
+                hints.requirePolicy(nativeFingerprint);
                 plan = RoadNetworkPlan.create(level.getSeed(), countries.state().countries(), geometry.get(), terrain, hints.anchors());
                 // The actual fresh-city survey is one-shot provenance. An unset
                 // initialized flag alone cannot authorize a legacy world's future construction.

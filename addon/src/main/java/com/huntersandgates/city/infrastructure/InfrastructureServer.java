@@ -4,6 +4,7 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.worldgen.WorldCityServer;
+import com.huntersandgates.worldgen.CityStreetProviders;
 import com.mojang.serialization.Codec;
 import java.nio.file.Files;
 import java.util.Map;
@@ -43,8 +44,7 @@ public final class InfrastructureServer {
         var terrain=WorldCityServer.terrainFor(level).orElseThrow(()->new IllegalStateException("Saved city admission is unavailable"));
         var roads=RoadNetworkServer.planFor(level).orElseThrow(()->new IllegalStateException("Road plan is unavailable"));
         var countries=CountryServer.data(level.getServer());if(!countries.healthy())throw new IllegalStateException("Country records are unavailable");
-        var streets=com.huntersandgates.transport.roads.LostCitiesStreetReservations.create(level.getSeed(),level.dimension().location().toString(),
-                com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.PROFILE,cities,terrain,roads);
+        var streets=CityStreetProviders.owned(level).localStreets(level.getSeed(),cities,terrain,roads);
         var factory=new SavedData.Factory<InfrastructureSavedData>(InfrastructureSavedData::unreadableFile,InfrastructureSavedData::load,null);
         InfrastructureSavedData saved=level.getDataStorage().get(factory,InfrastructureSavedData.NAME);
         boolean exists=Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(InfrastructureSavedData.NAME+".dat"));

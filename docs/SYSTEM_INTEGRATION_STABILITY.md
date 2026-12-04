@@ -97,3 +97,24 @@ connected paths before scheduling paid vehicle/freight travel, preserve
 existing saves, and then run original full physical journeys. Never create
 synthetic success tickets, teleport passengers, or claim an abstract route is
 a traversable native route.
+
+## INT-02 / INT-04 — city street provider seam
+
+The initial implementation routes `RoadNetworkServer`, `InfrastructureServer`
+and `RoadConstructionServer` through the provider-neutral `CityStreetProvider`
+contract. `CityStreetProviders` selects the reviewed Lost Cities adapter only
+when its original exact-version readiness gate succeeds. The owned vs selected
+profile distinction, native policy digest, original sampling, country IDs,
+road/facility save formats, and construction completion checks are retained.
+No new runtime or fallback is activated; no physical route is inferred from
+planning hints. Unit fixtures exercise immutable bounded hints, exact-policy
+rejection, and an alternate pure provider feeding the existing road planner.
+Native present/absent, generated terrain, road/facility save-reopen and complete
+rendered travel acceptance remain required on the combined source.
+
+Remaining provider coupling includes WorldCityServer's actual generation and
+profile binding, ModernWorldServer activation, feature protection, native street
+materialization and the creation UI. A second production generator needs its
+own reviewed adapter, frozen saved policy and physical-generation verification;
+this seam alone does not make existing worlds portable. Do not alter the saved
+fingerprint to admit an incompatible generator. INT-02 and INT-04 are partial.

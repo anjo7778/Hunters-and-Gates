@@ -78,3 +78,41 @@ The workflow uploads the inventory alongside receipts and cancels superseded
 runs for this feature branch. All eleven catalog pins were compared to their
 CurseForge file listings; that confirms published metadata only, not downloaded
 bytes or native runtime behavior.
+
+## Regional selection core — source only
+
+`RegionalVehicleSelector` is a pure Java selection component for **new**
+road registrations. Its logical model ID must be assigned by the reviewed
+catalog; its native key must be the unambiguous fully qualified provider
+identity. The caller supplies the exact active-stack fingerprint, reviewed
+native models, authoritative country traffic side and road dimensions,
+allowed packs and currently available stock. It rejects missing or stale
+qualification, duplicate logical/native IDs, wrong service role, untested
+traffic side, inadequate cargo/seats/clearance/grade, and manual-only models
+for NPC trips. It returns empty when no candidate qualifies; it neither
+manufactures stock nor selects an unsafe substitute.
+
+For eligible new cars, regional suppliers receive a configurable-in-future
+3:1 per-model preference over allowed imports; this is not a guarantee of a
+particular regional market share. Selection is seed-stable for a request
+with the same inventory and world/country identity, independent of registry
+iteration order. It does not reserve stock or mutate saved vehicles.
+
+The Phase 4/7 preview at `0b1f990af7616cc0db4b759edea52dc1aba89431`
+shows the real integration boundaries: `TransportState` owns vehicle and trip
+records, `TransportService.OFFERS` holds the six existing role offers,
+`VehicleOwnershipService` owns transactions, `RoadTrafficServer` directly
+handles Automobility entities, and `PhoneVehicleService` reads that same
+ownership and native runtime. Integrate an optional MTS provider through
+these owners rather than adding a second garage, trip or payment ledger.
+The current country view has no explicit traffic-side field; obtain it
+from the approved country policy expansion, never infer it from country
+names. Preserve existing model IDs and saved registrations; choose new
+models only at the authoritative purchase/provisioning boundary and
+revalidate stock and price before commit. The static inventory report is
+not an approved native model registry.
+
+Seven Java regression tests cover this isolated component. The native
+MTS provider, approved registry import, country policy binding, actual
+NPC steering, ownership/stock transaction integration and native tests
+remain outstanding. No existing backend or managed pack is modified.

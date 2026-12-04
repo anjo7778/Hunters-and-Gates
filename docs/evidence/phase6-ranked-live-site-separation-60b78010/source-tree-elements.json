@@ -1,0 +1,14 @@
+[
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6acf8c9fcae664b90078bcd3ff3923443964ae63"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+  }
+]

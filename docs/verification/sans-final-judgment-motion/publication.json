@@ -1,0 +1,26 @@
+{
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/sans-final-judgment-motion",
+  "previous_published_head": "54f69c0c1af70921b44a67cc7634e2ab329732ae",
+  "method": "Authenticated GitHub object API; each published source tree was required to equal the corresponding tested local tree. Commit metadata differs; source files and evidence bytes do not.",
+  "commits": [
+    {
+      "local_commit": "5566202eacb7152216b9b5a84ca3ee486d77def2",
+      "published_commit": "ee169990fa8360daede391c397b8c9e77e95fd65",
+      "tree": "93bc9f203440056d77ad48b64e27038c8c453371",
+      "raw_local_commit": "tree 93bc9f203440056d77ad48b64e27038c8c453371\nparent 54f69c0c1af70921b44a67cc7634e2ab329732ae\nauthor Codex <codex@openai.com> 1796342890 -0500\ncommitter Codex <codex@openai.com> 1796342890 -0500\n\nRecord passing Final Judgment native and unit validation\n"
+    },
+    {
+      "local_commit": "89dafe25efeebed406a508ae4a17e8bea526150f",
+      "published_commit": "7e75e5f76af63f689b75cf6d6baecdf218d6dd57",
+      "tree": "32fb0394084e43997fac3a33ed1265e6fa27b233",
+      "raw_local_commit": "tree 32fb0394084e43997fac3a33ed1265e6fa27b233\nparent 5566202eacb7152216b9b5a84ca3ee486d77def2\nauthor Codex <codex@openai.com> 1796343377 -0500\ncommitter Codex <codex@openai.com> 1796343377 -0500\n\nFrame actual Final Judgment caster poses for visual review\n"
+    },
+    {
+      "local_commit": "aab79814342e55cbae76d823f0816863d2ec63b6",
+      "published_commit": "35318177c3d07f7243ad37c2d7a415997ce8ceed",
+      "tree": "abad85c783f96421bc5fee7fdc62b668d317be9b",
+      "raw_local_commit": "tree abad85c783f96421bc5fee7fdc62b668d317be9b\nparent 89dafe25efeebed406a508ae4a17e8bea526150f\nauthor Codex <codex@openai.com> 1796343678 -0500\ncommitter Codex <codex@openai.com> 1796343678 -0500\n\nPreserve verified Final Judgment rendered evidence\n"
+    }
+  ]
+}

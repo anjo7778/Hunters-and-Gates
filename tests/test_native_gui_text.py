@@ -108,7 +108,7 @@ def appearance_fixture(scale=2, *, omit=(), blurred=()):
     return _png(canvas, scale), {"gui_width": width, "gui_height": height, "gui_scale": scale}
 
 
-def diagnostic_fixture(scale=2, *, omit=(), blurred=()):
+def diagnostic_fixture(scale=2, *, omit=(), blurred=(), body_shift=0, fragmented_prefix=False, thin_physical=False):
     """Synthetic diagnostic geometry exercises rejection; it is not a native screenshot."""
     width, height = 960 // scale, 540 // scale
     canvas = [[(32, 40, 50, 255)] * width for _ in range(height)]
@@ -118,6 +118,13 @@ def diagnostic_fixture(scale=2, *, omit=(), blurred=()):
              "body_0": (left + 10, 108, (232, 199, 128)), "body_1": (left + 10, 119, (176, 192, 208)),
              "body_3": (left + 10, 141, (168, 217, 178))}
     for name, (x, y, color) in bands.items():
+        if name.startswith("body_"):
+            x += body_shift
+            if fragmented_prefix:
+                # A synthetic curved prefix has separated opaque fragments;
+                # the next complete letter starts twelve logical pixels later.
+                for dy in (0, 2, 4): canvas[y + dy][x + 1] = (*color, 255)
+                x += 12
         if name not in omit: _draw(canvas, x, y, color)
         if name in blurred: _blur(canvas, x, y)
     _draw(canvas, left + 8, 65, (231, 241, 250))
@@ -125,6 +132,14 @@ def diagnostic_fixture(scale=2, *, omit=(), blurred=()):
     row = dict(gui_width=width, gui_height=height, gui_scale=scale,
                body_bounds=[left + 10, 108, panel_width - 20, height - 148],
                visible_text_lines=4, text_pitch=11, line_colors=[0xFFE8C780, 0xFFB0C0D0, 0, 0xFFA8D9B2])
+    if thin_physical:
+        if scale != 2: raise ValueError("Thin physical fixture requires scale 2")
+        # One physical-pixel stroke must not disappear through logical-pixel
+        # averaging. These synthetic glyphs exercise the sampling algorithm;
+        # they are not native screenshot evidence.
+        physical = [[c for pixel in line for c in (pixel, (32, 40, 50, 255))]
+                    for line in canvas for _ in range(2)]
+        return _png(physical), row
     return _png(canvas, scale), row
 
 
@@ -147,6 +162,23 @@ class NativeGuiTextTests(unittest.TestCase):
                            ("body_bounds", [18, 65, 444, 122]), ("line_colors", [0xFF202832] * 4)):
             row = dict(original); row[key] = value
             with self.subTest(key=key), self.assertRaises(ValueError): verify_diagnostic_pixels(data, row)
+
+    def test_civic_font_uses_original_physical_strokes_and_fragmented_prefix(self):
+        for scale, options in ((1, {"fragmented_prefix": True}), (2, {"thin_physical": True})):
+            with self.subTest(scale=scale, options=options):
+                metrics = verify_diagnostic_pixels(*diagnostic_fixture(scale, **options))
+                self.assertEqual(5, len(metrics))
+                self.assertGreaterEqual(metrics["body_0"]["anchor_stroke_pixels"], 3 * scale)
+                self.assertEqual(scale, metrics["body_0"]["measurement_scale"])
+
+    def test_civic_body_cannot_move_away_from_its_real_line_origin(self):
+        for scale in (1, 2):
+            with self.subTest(scale=scale), self.assertRaisesRegex(ValueError, "original line origin"):
+                verify_diagnostic_pixels(*diagnostic_fixture(scale, body_shift=20))
+
+    def test_civic_fragmented_prefix_cannot_replace_the_missing_body_text(self):
+        with self.assertRaisesRegex(ValueError, "lacks readable foreground glyphs"):
+            verify_diagnostic_pixels(*diagnostic_fixture(1, fragmented_prefix=True, omit={"body_0"}))
 
     def test_clear_rgb_and_rgba_text_at_both_native_scales(self):
         for scale in (1, 2):

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "scope": "Isolated ordinary-input proposal after original fa2 client/server riding acknowledgement failure. No compile/native run.",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base_source": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+  "shared_pr_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "base": {
+    "bytes": 104448,
+    "sha256": "26eb0ee24516445b760ce111bc53884511698507b4496109f56783cf89b5d724",
+    "git_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c"
+  },
+  "candidate": {
+    "bytes": 111735,
+    "sha256": "f8cecd965da685e6c8ad6bbc8c2ccae7f37f89324e2722d98cae8ddb0d30122e",
+    "git_blob": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9"
+  },
+  "patch": {
+    "bytes": 8605,
+    "sha256": "5562fc661beb6c42aa58fb2fb8aca7d6a9eca1ad69367582c620cccfdcc2929a",
+    "git_blob": "ccc746c80dd12551768f9017ced95ae3f82be591"
+  },
+  "all_original_bytes_reconstructed_by_removing_three_inserted_blocks": true,
+  "unchanged": [
+    "nativeWait and all frozen clocks/budgets",
+    "original authoritative riding acceptance",
+    "selected-door geometry/itinerary predicates",
+    "all AIR/BOAT code",
+    "original support recovery/path logic",
+    "original no-door height rejection"
+  ],
+  "new_bounds": {
+    "native_cars": 32,
+    "native_floors": 32,
+    "ordinary_forward_requests_per_leg": 32,
+    "derived_target_distance_blocks": 0.5,
+    "retained_event_phases": 5
+  },
+  "observation_limits": [
+    "The original fa2 receipts did not sample native packet sends or the private position-update timer.",
+    "Original all1082 authoritative reads were empty; client movement/position alone is not server admission.",
+    "A changed cached native-relative position is logged as movement, not as proof a packet was sent.",
+    "Only the unchanged actual simulator isRiding check can complete boarding."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "run": "6c19e2e7-bc7d-4e8a-86ab-9c4bdefa0473",
+  "cut": "released_markers",
+  "stage": "resume",
+  "pid": 2520,
+  "process_started": "2026-12-04T05:55:16.637Z",
+  "started": "2026-12-04T05:55:45.630159900Z",
+  "provider": "sun.nio.fs.WindowsFileSystemProvider",
+  "file_store": "NTFS",
+  "os": "Windows Server 2025",
+  "java": "21.0.13.1",
+  "world": "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\build\\workshop-restart\\runs\\5960357d-8411-4156-9ab5-110688b22312\\released_markers\\native-world",
+  "boot_time": 21,
+  "native_seed": 606,
+  "checkpoint_observations": [
+    {
+      "nanos": 542836200,
+      "tick": 42,
+      "success": true,
+      "owner": "society"
+    },
+    {
+      "nanos": 17557500,
+      "tick": 42,
+      "success": true,
+      "owner": "machines"
+    },
+    {
+      "nanos": 5166400,
+      "tick": 42,
+      "success": true,
+      "owner": "machines"
+    },
+    {
+      "nanos": 317278900,
+      "tick": 42,
+      "success": true,
+      "owner": "society"
+    }
+  ],
+  "same_native_world": true,
+  "exact_native_owners_loaded": true,
+  "exact_controller_checkpoint_loaded": true,
+  "supplier_playerdata_loaded": true,
+  "supplier_observer_loaded": true,
+  "baseline_time": 21,
+  "interruption_time": 1321,
+  "resume_owner_sha256": {
+    "level.dat": "445443b5910617dc3560d683aff3e38dc06451d1b6e9bdfd3b96f0220d641375",
+    "data/hunter_society.dat": "9663170efb25c59b7da66fd20d0195edae734705ab81d9a2e3eb9a86ee7f05d3",
+    "data/huntersgates_countries.dat": "890abcbbb466444a0521d54439c3d41ec981ac693658243a868df3bd70d22ac5",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/b7514ca7-90a1-483c-9f10-6ac825f86320.dat": "1cbecd30ca1a73ba2bbf5cbefca86e1e7e01738145253223fbc16a01b825de32",
+    "region/r.1367.1367.mca": "a4d3ad5b08999344987838bcf959869f7ccf6e5b95c2cae52901b8bbc8ff15bb",
+    "entities/r.1367.1367.mca": "f43addd8145a762c9936d326285dd695cf7b49f1a388e8de4ee5513f940c62dc"
+  },
+  "level_dat_startup": {
+    "original_last_played": 1796363702782,
+    "original_sha256": "ca464da2b9ea1951118bc4ac7caa5ae5a03505d656483784ce6cd264edb452cd",
+    "native_data_unchanged": true,
+    "loaded_last_played": 1796363740771,
+    "loaded_sha256": "445443b5910617dc3560d683aff3e38dc06451d1b6e9bdfd3b96f0220d641375"
+  },
+  "original_body_loaded": true,
+  "original_body": "d155deb8-5720-4c9e-b1d8-9f488b71a12a",
+  "status": "passed",
+  "outcome": "completed_exactly_once",
+  "finished_tick": 1621,
+  "observed_resume_ticks": 1579,
+  "no_replay_ticks": 300,
+  "original_hunter": "e2f6e5c7-bfa4-437f-8ab1-4cf810ba1b83",
+  "original_supplier": "b7514ca7-90a1-483c-9f10-6ac825f86320",
+  "original_job": "cf5f6a0c-065b-43b2-9518-4bd48f83eea8",
+  "original_lots": [
+    "e31cc35c-036f-485c-b73c-3d578bbb92a1",
+    "2d7aa9b2-ccf3-4e80-8097-9e62b30f25c5",
+    "0b65e428-74c6-4946-93f0-00cf1ac75807"
+  ],
+  "hunter_gold": 997,
+  "supplier_gold": 503,
+  "combat_xp": 0,
+  "production_count": 1,
+  "peak_mana": 320,
+  "recipe_mana": 50,
+  "remaining_mana": 270,
+  "verified_pre_shutdown_owner_sha256": {
+    "level.dat": "626eeaa5142f2bdae51f988a8bed5fb7c6a6a8415b878c8ac8e165decc9373c5",
+    "data/hunter_society.dat": "16e033e9f37ddd185b6a010d4f937c60fa67fecef3936d21cbc3e2b19e571846",
+    "data/huntersgates_countries.dat": "d1d9b3254988c1d442d8ca64636714af4f592b1f4f726e7f9ed1f2a84e57b16e",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/b7514ca7-90a1-483c-9f10-6ac825f86320.dat": "1cbecd30ca1a73ba2bbf5cbefca86e1e7e01738145253223fbc16a01b825de32",
+    "region/r.1367.1367.mca": "f745f53c93228b31123ded945e4b996e569fa80a1f57fea753e51eb2cd6e8ab2",
+    "entities/r.1367.1367.mca": "272a797e5461eef97445cc15daa794dfffef473afe134a1898207a63517ce729"
+  },
+  "result_nbt_sha256": "a01195879a8eedbc7c105f991f25c260a429db921364645b4891ad626f974cf8",
+  "reported_at": "2026-12-04T05:56:03.824492Z"
+}

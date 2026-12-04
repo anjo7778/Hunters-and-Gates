@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_original_job_wrapper_review",
+  "base_source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "canonical_workflow": {
+    "bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "workflow": {
+    "bytes": 2188,
+    "sha256": "2b4286681cf9d744c6100c1a70ff0f4317609235d8bd3c6b874942f84a5b5dc9",
+    "git_blob": "84c68d9121988abd4b7817f5796ffc8260d87304"
+  },
+  "canonical_job": {
+    "bytes": 1936,
+    "sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded",
+    "git_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766"
+  },
+  "finding": "No material issue found",
+  "exact_original_body_occurrences_in_canonical": 1,
+  "allowed_job_delta": [],
+  "unchanged": [
+    "Every original step and command",
+    "Every timeout, assertion and case selection",
+    "Action pins, permissions and always-run original collectors",
+    "No publisher or additional native job"
+  ],
+  "validation": {
+    "yaml_parsed": true,
+    "bash_syntax_blocks": 5,
+    "embedded_python_AST": 0
+  },
+  "limitations": [
+    "Static workflow verification only; source patches and final commit/tree/launch reviewed separately.",
+    "No native execution or acceptance claim."
+  ],
+  "concurrency": {
+    "group": "phase6-rail-rider-input-${{ github.ref }}",
+    "cancel_in_progress": false
+  }
+}

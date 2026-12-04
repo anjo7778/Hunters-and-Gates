@@ -1,0 +1,242 @@
+{
+  "status": "PASS",
+  "seed": 3,
+  "source_commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "check_count": 467,
+  "comparison": {
+    "representatives_equal": true,
+    "matched_chunks": 98,
+    "generation_policy_equal": true,
+    "all_block_hashes_equal": true,
+    "geometry_equal": true,
+    "manifest_equal": true,
+    "all_native_metadata_equal": true,
+    "native_event_sets_complete": true,
+    "feature_pipeline_equal": true,
+    "explicit_full_requests": 196,
+    "native_site_order_reversed": true,
+    "worlds_distinct": true,
+    "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+    "request_order_reversed": true,
+    "all_block_counts_equal": true,
+    "profile_equal": true,
+    "survey_equal": true
+  },
+  "worlds": [
+    {
+      "label": "forward",
+      "folder": "hunters-gates-city-audit-3-forward",
+      "seed": 3,
+      "chunk_count": 98
+    },
+    {
+      "label": "reverse",
+      "folder": "hunters-gates-city-audit-3-reverse",
+      "seed": 3,
+      "chunk_count": 98
+    }
+  ],
+  "screenshots": {
+    "reverse_regional_2": {
+      "survey_fingerprint": "3163002f97b7d7926573cb2245cda03da7275396dcb90d33461f7a1bd6dcea86",
+      "seed": 3,
+      "geometry_fingerprint": "e99d50789c1187a06c17005d275fde741a59a732654e73f893bbf24e4022af4b",
+      "city_id": 7,
+      "width": 960,
+      "observer_aim": [
+        -146.30994,
+        32.439793
+      ],
+      "observer_position": [
+        -2734.4,
+        141,
+        -54.4
+      ],
+      "world_label": "reverse",
+      "sha256": "8520d1906d387f39dbc47965081969e290ea727efe3ce3ba103800aac1682ed0",
+      "world_frame": 5307,
+      "height": 540,
+      "filename": "reverse_regional_2.png",
+      "building_sample": {
+        "sha256": "5b0bfb09296b5b3938e4f3bd7b5b063a38b7725211b8c933e2473cfa00df5306",
+        "chunk_z": -10,
+        "chunk_x": -172
+      },
+      "hud_hidden": true,
+      "viewpoint": "test-only spectator after the complete ordered generation and full-height scan phase",
+      "sampled_colors": 1029,
+      "country_id": 0,
+      "world_folder": "hunters-gates-city-audit-3-reverse",
+      "camera_type": "FIRST_PERSON",
+      "street_sample": {
+        "sha256": "b3d5737a3468c222e140b1ae4582c87d61ef78b2b6423bb6ca1405c763477076",
+        "chunk_z": -10,
+        "chunk_x": -166
+      }
+    },
+    "reverse_regional_1": {
+      "survey_fingerprint": "3163002f97b7d7926573cb2245cda03da7275396dcb90d33461f7a1bd6dcea86",
+      "seed": 3,
+      "geometry_fingerprint": "e99d50789c1187a06c17005d275fde741a59a732654e73f893bbf24e4022af4b",
+      "city_id": 5,
+      "width": 960,
+      "observer_aim": [
+        -146.30994,
+        32.439793
+      ],
+      "observer_position": [
+        5.600000000000001,
+        135,
+        -2529.4
+      ],
+      "world_label": "reverse",
+      "sha256": "c22d237c925ea658603e434b7bba2ec3826267cde453c980a321d7e9d6e5cf9f",
+      "world_frame": 5192,
+      "height": 540,
+      "filename": "reverse_regional_1.png",
+      "building_sample": {
+        "sha256": "9561e26b4f624af6d261bdbb2eb788c13b5201afaee8a7099bfe0d2f0dc4374e",
+        "chunk_z": -165,
+        "chunk_x": 0
+      },
+      "hud_hidden": true,
+      "viewpoint": "test-only spectator after the complete ordered generation and full-height scan phase",
+      "sampled_colors": 1012,
+      "country_id": 0,
+      "world_folder": "hunters-gates-city-audit-3-reverse",
+      "camera_type": "FIRST_PERSON",
+      "street_sample": {
+        "sha256": "90169b956cd2eff2fed1f345bc515fadf414ae92885c780a24a57eb28c2a89dc",
+        "chunk_z": -165,
+        "chunk_x": 4
+      }
+    },
+    "reverse_creation": {
+      "screen": "huntersgates_countries",
+      "viewpoint": "actual applied country creation screen",
+      "world_label": "reverse",
+      "sha256": "0a68060b9091b3a89bb74213fd3e534ee0a1304f31d9ca0faf8b73de7bab8127",
+      "height": 540,
+      "filename": "reverse_creation.png",
+      "width": 960,
+      "world_frame": 2524,
+      "creation": true,
+      "world_folder": "hunters-gates-city-audit-3-reverse",
+      "configuration": {
+        "regional_cities": 8,
+        "country_size": 8192,
+        "country_count": 1
+      },
+      "sampled_colors": 109,
+      "result_status": "draft_applied",
+      "physical_cities": true,
+      "seed": 3,
+      "page": "CREATION"
+    },
+    "forward_regional_2": {
+      "survey_fingerprint": "3163002f97b7d7926573cb2245cda03da7275396dcb90d33461f7a1bd6dcea86",
+      "seed": 3,
+      "geometry_fingerprint": "e99d50789c1187a06c17005d275fde741a59a732654e73f893bbf24e4022af4b",
+      "city_id": 7,
+      "width": 960,
+      "observer_aim": [
+        -146.30994,
+        32.439793
+      ],
+      "observer_position": [
+        -2734.4,
+        141,
+        -54.4
+      ],
+      "world_label": "forward",
+      "sha256": "f90fc35b99e3072a1e297e77b943f392e098acdea947e1e59f5e8dae9aae8247",
+      "world_frame": 2524,
+      "height": 540,
+      "filename": "forward_regional_2.png",
+      "building_sample": {
+        "sha256": "5b0bfb09296b5b3938e4f3bd7b5b063a38b7725211b8c933e2473cfa00df5306",
+        "chunk_z": -10,
+        "chunk_x": -172
+      },
+      "hud_hidden": true,
+      "viewpoint": "test-only spectator after the complete ordered generation and full-height scan phase",
+      "sampled_colors": 937,
+      "country_id": 0,
+      "world_folder": "hunters-gates-city-audit-3-forward",
+      "camera_type": "FIRST_PERSON",
+      "street_sample": {
+        "sha256": "b3d5737a3468c222e140b1ae4582c87d61ef78b2b6423bb6ca1405c763477076",
+        "chunk_z": -10,
+        "chunk_x": -166
+      }
+    },
+    "forward_regional_1": {
+      "survey_fingerprint": "3163002f97b7d7926573cb2245cda03da7275396dcb90d33461f7a1bd6dcea86",
+      "seed": 3,
+      "geometry_fingerprint": "e99d50789c1187a06c17005d275fde741a59a732654e73f893bbf24e4022af4b",
+      "city_id": 5,
+      "width": 960,
+      "observer_aim": [
+        -146.30994,
+        32.439793
+      ],
+      "observer_position": [
+        5.600000000000001,
+        135,
+        -2529.4
+      ],
+      "world_label": "forward",
+      "sha256": "c822a91d960a79656dc4502074231b7ab100118abb0049184461c18e934f3114",
+      "world_frame": 2396,
+      "height": 540,
+      "filename": "forward_regional_1.png",
+      "building_sample": {
+        "sha256": "9561e26b4f624af6d261bdbb2eb788c13b5201afaee8a7099bfe0d2f0dc4374e",
+        "chunk_z": -165,
+        "chunk_x": 0
+      },
+      "hud_hidden": true,
+      "viewpoint": "test-only spectator after the complete ordered generation and full-height scan phase",
+      "sampled_colors": 967,
+      "country_id": 0,
+      "world_folder": "hunters-gates-city-audit-3-forward",
+      "camera_type": "FIRST_PERSON",
+      "street_sample": {
+        "sha256": "90169b956cd2eff2fed1f345bc515fadf414ae92885c780a24a57eb28c2a89dc",
+        "chunk_z": -165,
+        "chunk_x": 4
+      }
+    },
+    "forward_creation": {
+      "screen": "huntersgates_countries",
+      "viewpoint": "actual applied country creation screen",
+      "world_label": "forward",
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "height": 540,
+      "filename": "forward_creation.png",
+      "width": 960,
+      "world_frame": 0,
+      "creation": true,
+      "world_folder": "hunters-gates-city-audit-3-forward",
+      "configuration": {
+        "regional_cities": 8,
+        "country_size": 8192,
+        "country_count": 1
+      },
+      "sampled_colors": 105,
+      "result_status": "draft_applied",
+      "physical_cities": true,
+      "seed": 3,
+      "page": "CREATION"
+    }
+  },
+  "limits": {
+    "fixture": "two independent fresh normal-noise worlds; actual creation/Apply; spectator stays at spawn until ordered generation and all comparison scans finish; no fixture block writes",
+    "input": "synthetic real native-screen clicks/edits and test-only spectator positioning",
+    "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+    "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+    "human_visual_acceptance": "not_claimed",
+    "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof",
+    "transport_acceptance": "not_tested"
+  }
+}

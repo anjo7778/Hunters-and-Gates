@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "actual_windows_published_pack_delivery_review",
+  "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "previous_source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pr": 206,
+  "run_id": 47274969180,
+  "job_id": 144846393270,
+  "job_conclusion": "success",
+  "workflow": ".github/workflows/delivery-smoke.yml",
+  "workflow_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+  "actual_checkout_ids_observed_in_original_log": true,
+  "actual_pass_checkpoints": [
+    "Install exact previous published pack",
+    "Update to exact candidate; preserve world, controls, runtime settings and other instance",
+    "Rollback restores previous published JARs and ownership",
+    "Resync candidate after rollback",
+    "Missing addon blocks launch verification and is repaired"
+  ],
+  "original_decoded_job_log": {
+    "git_blob": "c76ad065aa0b8896db5c7274b34419f1a1be92cd",
+    "sha256": "ad810fc1e6c21725921aa46e8d8d656b1204e0c608f8a0ed19359398ff58fb3e",
+    "bytes": 48990
+  },
+  "source_bindings": [
+    {
+      "path": "tools/packlib.py",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "bytes": 36561,
+      "hosted_logged_sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56"
+    },
+    {
+      "path": "tools/patch_automobility.py",
+      "git_blob": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44",
+      "bytes": 2059,
+      "hosted_logged_sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b",
+      "sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b"
+    },
+    {
+      "path": "pack.lock.json",
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+      "bytes": 5864,
+      "hosted_logged_sha256": null,
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
+    },
+    {
+      "path": "manifest.json",
+      "git_blob": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+      "bytes": 1236,
+      "hosted_logged_sha256": null,
+      "sha256": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f"
+    }
+  ],
+  "active_first_party": [
+    {
+      "name": "Hunters & Gates powers",
+      "repository": "anjo7778/Hunters-and-Gates",
+      "modId": "huntersgates",
+      "version": "0.6.0-alpha.1",
+      "tag": "huntersgates-v0.6.0-alpha.1",
+      "filename": "huntersgates-0.6.0-alpha.1.jar",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.6.0-alpha.1/huntersgates-0.6.0-alpha.1.jar",
+      "size": 16887087,
+      "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+      "side": "both"
+    }
+  ],
+  "artifact_policy": {
+    "original_workflow_has_no_artifact_upload": true,
+    "terminal_artifact_list_count": 0
+  },
+  "scope": "Actual original Windows delivery job with fresh temporary managed roots, published pack bytes, preserved unmanaged markers, rollback and missing-addon refusal/repair.",
+  "limits": [
+    "This executes the current active 0.6.0-alpha.1 pack definition; it does not activate or verify any future alpha.2 release.",
+    "No Minecraft gameplay or native Java runtime is part of this delivery-only job.",
+    "The exact five PASS outputs and source/helper hashes were independently checked in the original hosted decoded log; no local replay or fabricated output.",
+    "No old-source result is promoted."
+  ]
+}

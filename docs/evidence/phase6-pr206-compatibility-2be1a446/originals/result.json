@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "status": "pass",
+  "stages": {
+    "manifest": "pass",
+    "mod_downloads": "pass",
+    "loader_install": "pass",
+    "startup": "pass",
+    "tick_save_shutdown": "pass"
+  },
+  "client_gameplay": "not_tested",
+  "note": "Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.",
+  "commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "mods": [
+    {
+      "name": "GeckoLib",
+      "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+      "mod_ids": [
+        "geckolib"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Solo Leveling: Reawakening [SLR]",
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "mod_ids": [
+        "sololeveling"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "SLR | Solo Leveling: System",
+      "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+      "mod_ids": [
+        "sls"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "SLR: Forgeworks",
+      "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+      "mod_ids": [
+        "slrforge"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "[SLR] Dungeon Expansion",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "mod_ids": [
+        "slrdungeons"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "SLR | Solo Leveling: Hunter Society",
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "mod_ids": [
+        "hunter_society"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Epic Fight",
+      "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+      "mod_ids": [
+        "epicfight"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Weapons of Miracles",
+      "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+      "mod_ids": [
+        "wom"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "ParCool",
+      "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+      "mod_ids": [
+        "parcool"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Epic ParCool",
+      "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+      "mod_ids": [
+        "epicparcool"
+      ],
+      "side": "both"
+    },
+    {
+      "name": "Hunters & Gates powers",
+      "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+      "mod_ids": [
+        "huntersgates"
+      ],
+      "side": "both"
+    }
+  ],
+  "elapsed_seconds": 79.81
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scope": "Independent static review of minimal native boss lifetime observation extension",
+  "base_commit": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "prior_source": {
+    "git_blob": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8",
+    "size_bytes": 61854,
+    "sha256": "dd1812014ee1011165a4c9e6393803e09c9b7691fb4e08c144c9bdc22cd4e431"
+  },
+  "candidate_source": {
+    "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+    "size_bytes": 65742,
+    "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48"
+  },
+  "follow_on_patch": {
+    "git_blob": "7bea7ee588f2199c5a88dc9deb9ec33979b80fc9",
+    "size_bytes": 5347,
+    "sha256": "3a234c61bd88d1cf5837bb585f5585742bf547914b36b5c14bcae70244121127"
+  },
+  "exact_byte_checks": {
+    "all_three_hunks_applied_in_memory_to_prior_and_reproduced_candidate": true,
+    "inserted_lines": 48,
+    "original_guard_finally_and_message_bytes_unchanged": 1118,
+    "all_outside_patch_bytes_preserved": true
+  },
+  "review": [
+    "New per-fixture IdentityHashMap stores at most eight actual LivingEntity references, each with first-observed loadedFromDisk and the already-computed spawnExact stack flag. No replacement, object registration or acceptance criterion is introduced.",
+    "Only the existing filtered EntityJoinLevelEvent listener records those two immutable scalars; original observer filtering, stack detection, original-set admission and finite original-set assertion are unchanged. Additional runtime reads are bounded to event.loadedFromDisk and map state.",
+    "The exact pinned NeoForge public getter is boolean EntityJoinLevelEvent.loadedFromDisk(); it returns a stored final field. The snapshot explicitly labels these events as occurring before native UUID admission, rather than committed registration.",
+    "Only the existing failed-guard snapshot traverses the original at-most-eight held references, reading UUID/reference equality, current removal/tick/pose/health/provenance and cached first-join facts. It performs no level/entity lookup, chunk request, clock read, authority call, movement or native mutation.",
+    "The original eight-part short-circuit guard is still evaluated once, and its exact assertion/message remains in finally. Diagnostic failures cannot convert a refusal into success. The passing path does not read or emit the failure snapshot.",
+    "Existing 8192-character payload and512-character line caps, pretty logging and unavailable fallback remain unchanged. Overflow/unavailable cache flags and empty missing-record objects are explicit. Actual output completeness must be checked after execution.",
+    "Fixture-owned maps die with the existing fixture; no additional event listener, global state, retention owner or cleanup path was added."
+  ],
+  "api_binding": {
+    "source_archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "member": "net/neoforged/neoforge/event/entity/EntityJoinLevelEvent.java",
+    "size_bytes": 2150,
+    "sha256": "63f3a66ce430bc4ca49ae03190733f95baad7387a85c5417450d9947acca929f",
+    "getter": "public boolean loadedFromDisk()"
+  },
+  "related_reviews": {
+    "original_failure": "f5ffb45424a2d849c2326b6300ff1dd71a0cde00",
+    "native_lifetime_source_analysis": "e15dab2ded95592169efc9bbb5cabf6ccdae9eac",
+    "exact_branch_only_windows_wrapper": "2ec867ff2ee20c3f6932f20c210e1921eee70f45"
+  },
+  "verdict": "No material static source/API/guard-interference issue found for this observation-only diagnostic.",
+  "limits": [
+    "No Java compilation, JVM, GameTest, native acquisition or complete workflow acceptance is claimed.",
+    "Original6ffd establishes only that the selected reference is absent from the passive original identity set; no actual unload/reload or replacement cause is established until new original runtime facts exist.",
+    "This review authorizes no source/ref mutation or rerun; root owns launch and integration."
+  ]
+}

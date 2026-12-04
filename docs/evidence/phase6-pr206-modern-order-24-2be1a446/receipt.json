@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "independent_current_source_modern_generation_order",
+  "reviewed_at_utc": "2026-12-04 07:23:58 UTC",
+  "source": {
+    "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "actual_test_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "ordered_test_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    ]
+  },
+  "run_id": 47274969211,
+  "job_id": 144846976956,
+  "artifact_id": 15818020262,
+  "job_conclusion": "success",
+  "original_archive": {
+    "seed": 24,
+    "artifact_id": 15818020262,
+    "bytes": 288989,
+    "sha256": "c0d5dcdcff1bc2ac8706e6951443a79289c5a534693c94961286535c98c957eb",
+    "git_blob": "9aedf2a76a80e5baf40760454e3296dbb9201033",
+    "members": 7,
+    "all_crcs_verified": true,
+    "original_bytes_uploaded": true
+  },
+  "original_log": {
+    "bytes": 901839,
+    "git_blob": "76f0278d3643996a0d1b830ec12993dd91dfdd81",
+    "sha256": "b4e103634648f788e71f25db1d4c935a4780ec9fc59534a697d5a40d340f0cc7",
+    "log_fetch_count": 1
+  },
+  "independent_verifier": {
+    "api": "compare_modern_generation_order.read and compare",
+    "expected_seed": 24,
+    "expected_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "verdict": "PASS",
+    "verifier": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+    "source_files_verified": 22,
+    "entire_original_comparison_reproduced_byte_for_byte": true,
+    "first_setup_attempt": "Import stopped at missing exact modern-infrastructure asset before evidence validation; restored the exact frozen source asset, then unchanged APIs passed."
+  },
+  "actual_result": {
+    "seed": 24,
+    "status": "passed",
+    "source_commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "independent_worlds": [
+      "hunters-gates-modern-smoke-order-24-forward",
+      "hunters-gates-modern-smoke-order-24-reverse"
+    ],
+    "compared_chunks": 226,
+    "full_height_blocks_per_world": 22216704,
+    "differences": 0,
+    "slowest_full_request_millis": {
+      "forward": 68576.836288,
+      "reverse": 58343.064681
+    },
+    "entire_original_comparison_reproduced_byte_for_byte": true,
+    "original_comparison_sha256": "cdf7c5568f9933d52d49ddbf7de67563c5b4ea5c2267d5cfda17448e4c5cd140",
+    "verifier_git_blob": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+    "new_native_execution": false
+  },
+  "hosted_per_world": {
+    "checks": 122,
+    "screenshots": 1,
+    "native_pass_markers": 2
+  },
+  "assistant_image_review": "No manual image inspection claimed; both original creation images are preserved and hash-bound inside original.zip.",
+  "limits": [
+    "Only the declared compared chunks and native feature/cost fingerprints under the two recorded orders are covered; no every-scheduler or every-world claim.",
+    "Slowest FULL-request durations are observations from these original runs, not a general performance guarantee.",
+    "This generation leaf does not prove paid passenger travel, ownership, NPC custody, full native-modern suite, release publication or alpha.2 activation.",
+    "No local JVM, Gradle, Minecraft or javap execution; replay is Python validation of retained originals only."
+  ]
+}

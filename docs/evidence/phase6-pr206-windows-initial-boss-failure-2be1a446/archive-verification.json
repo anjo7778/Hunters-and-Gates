@@ -1,0 +1,122 @@
+{
+  "artifact_id": 15813087429,
+  "bytes": 298367,
+  "sha256": "793550099538b47f66bf451603804cf3a1927c583b63292d318925784d184144",
+  "git_blob": "37528497d4258d986c987ecc4f4137c9d6447baf",
+  "member_count": 10,
+  "members": [
+    {
+      "member": "gametest-results.xml",
+      "bytes": 6537,
+      "sha256": "2159ff0b5e7c80a2eed4e204d19adc8c9bd6bc034c8d131c5627d4dcdcedc905",
+      "git_blob": "65f71d448acf95ca38c45dc88b729fc8d96d55d9",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/diagnostics.json",
+      "bytes": 1179,
+      "sha256": "614868d410fea5c43c8015c1b4f9c6487496b816108cd952665e2da8f0cfda59",
+      "git_blob": "fa9854dceb85dee0ee4de2fdd383c2e1ce196720",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "29c680619b319b2d21bbdeb4aa147c54f7830d5ea195ddf724c1295a0029943d",
+      "git_blob": "8a561ce9e570a053df577b15e7bed0b1fb45be25",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "bytes": 75512,
+      "sha256": "bb2d25c06926c2d1700fe7215f78c23c71df9c66ad44162b7422a2569ced8fbc",
+      "git_blob": "60eaadbc83e8f69837868361d0b4eb1fda208f86",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/native.xml",
+      "bytes": 417,
+      "sha256": "24ad68d393020dbd46aec8655ac5db341273ffe99ad7f9cac0dd42df17ca10ca",
+      "git_blob": "19e32001f4fefde4620fe183288860a260099fc0",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/source-manifest.json",
+      "bytes": 1056226,
+      "sha256": "0a080284f27118e74af008006041e84bd9ac6265244801123aceb89725fb881a",
+      "git_blob": "15f172fa18b9c69eb5161c4a7915215c81f29d95",
+      "crc_verified": true
+    },
+    {
+      "member": "qualification.json",
+      "bytes": 5048,
+      "sha256": "420ea8764a7d0df42c09d9152481d45f796b84186859ffed880450ed5553abc0",
+      "git_blob": "8b04524bd9a51a75a32ac9dad70294e5a5a3df95",
+      "crc_verified": true
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "bytes": 1633,
+      "sha256": "670fb7ec0b2d062fcec42d91d519c40515f06d0c81dec2150313a6f0a323c3a8",
+      "git_blob": "9a6822c4d04e498b92f1657e56e6cae209e82d18",
+      "crc_verified": true
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "bytes": 814,
+      "sha256": "2f5e59b1f6c21804774798bc86c348eb5085606fc5d327638a8dc2813fd05fb7",
+      "git_blob": "2ac02d9521ee9f4807637350b61f39aaaee69b78",
+      "crc_verified": true
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "bytes": 800,
+      "sha256": "4f675bb4dbcf8cf6c32c05e37829097747e019dd11748d56153e70d6e8a4b0aa",
+      "git_blob": "9aebfa891f4053c4a283591443fe699ab2b3cecd",
+      "crc_verified": true
+    }
+  ],
+  "xml": [
+    {
+      "member": "gametest-results.xml",
+      "records": 55,
+      "unique_pairs": 55,
+      "bad": []
+    },
+    {
+      "member": "npc-aegis-acquisition/native.xml",
+      "records": 1,
+      "unique_pairs": 1,
+      "bad": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:npc_aegis_native_acquisition",
+          "time": "8.509",
+          "kind": "failure",
+          "message": "(-4211343, -60, 7511088) The untouched native spawn carries its original instance/encounter/marker provenance and full health",
+          "text": null
+        }
+      ]
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "records": 4,
+      "unique_pairs": 4,
+      "bad": []
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "records": 3,
+      "unique_pairs": 3,
+      "bad": []
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "records": 2,
+      "unique_pairs": 2,
+      "bad": []
+    }
+  ],
+  "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "job_conclusion": "failure"
+}

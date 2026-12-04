@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "groups": [
+    {
+      "name": "city23",
+      "files": [
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ce9b600e765a0d970253e646cd0de4a9aebe8617",
+          "bytes": 1580,
+          "sha256": "fd0d709734c9eceb29a49f2d114aaf78204d2c2823dc292ec50638df6012453a"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/archive-verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ced9252f9daa7b3482404b5c49c1dc68c9b8510",
+          "bytes": 1705,
+          "sha256": "4d4dcb888856ae510475e840c42805ad2e350e38eca60ddf6648ad1a69c1140c"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/independent-replay.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "282006d2d47bdf9abe69cff8cfd6815b73329e04",
+          "bytes": 8645,
+          "sha256": "fd3f4211a763b1b324405b5bf8ceb3d4400adbb19d4fee55f116faa11952ea5f"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/source-binding.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a72a4903b8ae37a14208ef9c1454f3ad7fdc748",
+          "bytes": 7250,
+          "sha256": "c019fa0a5bbdbf5746547e10e88a2ced399af30314b344f56b13aec8609cb9f4"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/artifact-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f2567cf8cbb99ba556efb9a576ce0416308fc7d9",
+          "bytes": 821,
+          "sha256": "aef8df18dfbbc73bf49ace1ed7f2dce9ef3ab9ac3b2cf662a9185c6a86fcfc9d"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/job-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a1c90de38805c1f3fa9deecafe31cfc7497865db",
+          "bytes": 2576,
+          "sha256": "64e168d8c3211c50461164db682fa36b96ac0b55e3736c81dc9c4e0c20fa5bd8"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "04458bd5adffe09379135ce83e3f7beb0fed9928",
+          "bytes": 2651,
+          "sha256": "182f85ef913af800a78f899bff9f7fae6a6be8c22b672a3923b19b872de02943"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/originals/generation-diagnostics.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "704a8dab2a9af398d483e8717780300a2227b7d8",
+          "bytes": 34712,
+          "sha256": "ea9bfd796ed750d56d58b9c0e4a6507def1e5a6291eef9219be8ad6dba11fdcb"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/original.zip",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dfff1d5bf25c66fd1c79d959bc5e78a14bff843c",
+          "bytes": 2626415,
+          "sha256": "10cd31b44a5b3fda5e3d98f983df37e9f72d9656af0a3da5a3bb98d53cc77e6c"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-23-2be1a446/original-job-log.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1f8246e237676c86972c6f9b0e65f120032d4864",
+          "bytes": 748653,
+          "sha256": "799198d99d6555d954a2c9180aeb45c8817849b53880a47a3778a7577a30be22"
+        }
+      ],
+      "receipt": "04458bd5adffe09379135ce83e3f7beb0fed9928"
+    },
+    {
+      "name": "disabled",
+      "files": [
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "65d934ac90cc4517c1cf129cd035737934a498e1",
+          "bytes": 1108,
+          "sha256": "3250fc384f065944c8cb81ac87379837fa9b922fdd70381a9a5de6bafcb78275"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/artifact-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b16f39e32603db133a83bb43d5feca2716779c63",
+          "bytes": 833,
+          "sha256": "da4d6bc7305e33073c8afca647db8c8260e780b10be8b388014f57ca32599739"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/archive-verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "61cfd41f85aa841b10e4bbb7b6b3505b56255179",
+          "bytes": 969,
+          "sha256": "e0e7c1fff98322ed42e0e2fc78cf235cda6cf581a44fc16476e4cf07bbe6aa1f"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/independent-replay.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "01b8859935bb50915e4b6f6b3d4c3925cb41e55f",
+          "bytes": 1125,
+          "sha256": "260dc2b4c2a9a758728e3d8a90d838b1a99195826cbfac78d97618b211579c08"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cfdbc62022e1a1857f5ae6733968c29b9fe1cb46",
+          "bytes": 3408,
+          "sha256": "7f72ffd45417b07806b28b9b3605d13e3503b899c10a6be55a6cba506b23c871"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/originals/comparison.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc804cb94003f80d20fadd69f32377fe57c51f4c",
+          "bytes": 74078,
+          "sha256": "ac19da748ff4436cc169c58f401bfe2b38444b6c29c65f423d7d30d88745c70c"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/original-checkout-and-verdict.log",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a7cb79244dce01ff9259fe1bd39dec8a362e578e",
+          "bytes": 1415,
+          "sha256": "df44eaa25637f651ebaa38e9e972f689150d4050b61225acdb2c3db759e907bb"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/original.zip",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e73a819f718bc878d36897caccdaa5b6271ad2ef",
+          "bytes": 59758,
+          "sha256": "bff8c737b73077e6df451a38fa0389c66ffcd2aacc4022274fbfd1f97856f7f0"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-disabled-control-2be1a446/original-job-log.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "54e290da89ab4b2aaf9e67d5344f1454bd2771ca",
+          "bytes": 267872,
+          "sha256": "4e24af9cceebbf8b6feed691a73b0c3e8f6a17883c6e645533f1915fb2e186e7"
+        }
+      ],
+      "receipt": "cfdbc62022e1a1857f5ae6733968c29b9fe1cb46"
+    },
+    {
+      "name": "city3",
+      "files": [
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9af09783f22b4acb19771c45cf868c6065b0ee54",
+          "bytes": 1266,
+          "sha256": "4552c44ed647dc12e8eca357779cbaf576e4fb00c10abe2f1987f9926b00df5a"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/archive-verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e5e6e68f2b5a5c71b6e5df12b53bf284378848e2",
+          "bytes": 1631,
+          "sha256": "0eda62ae7ea3f6d2e3dfb8b4a24dc2809cc4e46a35d1dd96f239a6dc4f009b8e"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/independent-replay.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "561bb301d263cdef26d98d5dfc17d5377376096a",
+          "bytes": 8478,
+          "sha256": "d8d12af7671b41bea0da8e511b2907cf00da3b692e801beecce9b6d9c3e319eb"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/source-binding.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a72a4903b8ae37a14208ef9c1454f3ad7fdc748",
+          "bytes": 7250,
+          "sha256": "c019fa0a5bbdbf5746547e10e88a2ced399af30314b344f56b13aec8609cb9f4"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/artifact-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3758cec0aef28cdc22f9142475c5f9926df056c0",
+          "bytes": 820,
+          "sha256": "702835200fb93450da0b6be70cf63b8c61f30f589caf5b67fefa66010564463d"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/job-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "41590fc5dc15760ecfa708a42f714e28ac8729ec",
+          "bytes": 2575,
+          "sha256": "1df3414e837b148cecfdb757857e388ebe6b96f7b4746b328404e16f4f30c1af"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eaac9ac66c52911452044e5cdff3de213005e528",
+          "bytes": 3715,
+          "sha256": "6889f12a8eb5fbfa6b5ebd03a5dcb3e43e02bcd3639dde107e52a2b735e57e97"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/originals/generation-diagnostics.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2c38f8ec133dd2d3a498036575572e46a7e5ff45",
+          "bytes": 9639,
+          "sha256": "5965cd67ec670202039ac4e9720c7e5bdb8ea2fb8028e6abaa01b33fd2212f59"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/original.zip",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26aeedf6c7a1fc4b77d25a689c17b6b4b412e0c0",
+          "bytes": 2574285,
+          "sha256": "f9723ed7bd98c4777994324c124ca6163803e8c6171582e817434773da434034"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-city-order-3-2be1a446/original-job-log.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5e19af361be8f57403de2e3324b57fba98510442",
+          "bytes": 747671,
+          "sha256": "292730e99f8d38932c63090c43ac7e3c61a5413f28dc64ef51aa24c183657f4c"
+        }
+      ],
+      "receipt": "eaac9ac66c52911452044e5cdff3de213005e528"
+    },
+    {
+      "name": "modern24",
+      "files": [
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7271786c7f3d2bca619ccd673988e66d2497fd18",
+          "bytes": 1310,
+          "sha256": "728b015a2a34cfd1a74e4eb300e0b347dd8038f8076dc1b1fc62d029caf2d3ac"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/artifact-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4bbc61b726335cde99eb09341d185ecb18cae279",
+          "bytes": 822,
+          "sha256": "e52902a07f1a54cffa10f76bd4c6cfac1b48fa3506a24d91d8e3f7bd15bf4db5"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/job-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "336bc60abe1d69abac9c7c1a38ee0f8e9ff6b445",
+          "bytes": 2644,
+          "sha256": "6dc171e4ee6f3c869d4cac6ddd7e4535bec7e8eb5009ec7627f588f2699e7f80"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/archive-verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7d0d56ccd7a7d62b69a90252a36924e92cbfa0d8",
+          "bytes": 1574,
+          "sha256": "6fc8e62bac8a77d352f21d0fdb52f235f9cd4a48335cf331a67a84a860389a41"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/independent-replay.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2699fbb23b32d5966bbf1eae07ab08ae39c670fa",
+          "bytes": 684,
+          "sha256": "143159972ff51d5895fb5489ba3b61654b54f0dccc65cd97160d7ee942d26d47"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/source-binding.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "db2b2e53495d473fcd2f03a74dea8bc4426cc19f",
+          "bytes": 7615,
+          "sha256": "37bdfc5e71aa8de5e61394dc3b08c5e93e50c3236ba28ce4db545e6385acac8a"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "38eadac27744eaa65a6308185149da9ece1eb4b6",
+          "bytes": 3235,
+          "sha256": "72f03d62f37c2a38a980ab68762d5662d84680f91ba8fa17e9a974bf3f407804"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/originals/comparison.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d72ac778a5e2f525a07dbae3857dd39a68440cd4",
+          "bytes": 4515,
+          "sha256": "cdf7c5568f9933d52d49ddbf7de67563c5b4ea5c2267d5cfda17448e4c5cd140"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/original.zip",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9aedf2a76a80e5baf40760454e3296dbb9201033",
+          "bytes": 288989,
+          "sha256": "c0d5dcdcff1bc2ac8706e6951443a79289c5a534693c94961286535c98c957eb"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-24-2be1a446/original-job-log.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "76f0278d3643996a0d1b830ec12993dd91dfdd81",
+          "bytes": 901839,
+          "sha256": "b4e103634648f788e71f25db1d4c935a4780ec9fc59534a697d5a40d340f0cc7"
+        }
+      ],
+      "receipt": "38eadac27744eaa65a6308185149da9ece1eb4b6"
+    },
+    {
+      "name": "modern29",
+      "files": [
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2e5e070183317913d0991ca4099a64b74b3c1198",
+          "bytes": 1310,
+          "sha256": "d6ae8be6d407c8918f71ec5a2f45a422f60d8184472ceebff710d646dc0945fb"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/artifact-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "80f3b6f7cd810c405d811a52e9cc178d8c87fb5b",
+          "bytes": 822,
+          "sha256": "b0854d23ef1224b1724a254a56a9c8a75da306732c907d9df436f5bc2c9719df"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/job-api.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b91fbff51e9a3588168bf5e05520ef096c2841bd",
+          "bytes": 2644,
+          "sha256": "d1c88dc8021c1d188bb1cb195ea0e53806e347c190d46e58c8a2ffa32842deb9"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/archive-verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "421ca1c11cf1aa3138276e292d26739ec076acf2",
+          "bytes": 1574,
+          "sha256": "774a011ba0b3497f25d9cc3220a45d8334b564204c79bdc8f7a72cb7407d1b61"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/independent-replay.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ccc098a78fbec8a45a727b14f4eb8997ca500309",
+          "bytes": 684,
+          "sha256": "b2e332ba09f513982ef15c051152e02cd9a75c4f1c44c540af680bad2e1bedb4"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/source-binding.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "db2b2e53495d473fcd2f03a74dea8bc4426cc19f",
+          "bytes": 7615,
+          "sha256": "37bdfc5e71aa8de5e61394dc3b08c5e93e50c3236ba28ce4db545e6385acac8a"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/receipt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1224813dcafef2dd6974cc4abbfe7e52ac0cb250",
+          "bytes": 3235,
+          "sha256": "419d30a06c2467281ec333c4c41903c4c25f42f40b73d1b24c9088a13f8f8f75"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/originals/comparison.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03efe8fe040b826f54ca7cb1c6d843bd6472500b",
+          "bytes": 4516,
+          "sha256": "8796ee5284f055bccf97ded8b5d761e9788e4d2b1013381352061afe4b33f6c7"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/original.zip",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "85e4911d14a98fc0c57fcd186e67fa693128f100",
+          "bytes": 291741,
+          "sha256": "540b57d0534973c08854136b5ba6b341a9ac08cc4acc8c9536c5debd5d56beb3"
+        },
+        {
+          "path": "docs/evidence/phase6-pr206-modern-order-29-2be1a446/original-job-log.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9a4fd0d382afc65a5b0cf60601eecffbc78aee4",
+          "bytes": 930873,
+          "sha256": "19dfc2ffa7148348843a4fd1a189a528d27c6412f0c7e6b33e8e655a945d6439"
+        }
+      ],
+      "receipt": "1224813dcafef2dd6974cc4abbfe7e52ac0cb250"
+    }
+  ],
+  "file_count": 49,
+  "bytes": 9661145,
+  "all_blobs_uploaded": true,
+  "limits": "Original source-specific generation leaves and city-disabled control only. Disabled control explicitly not city acceptance. Other failures remain blockers; no local native execution or release/activation."
+}

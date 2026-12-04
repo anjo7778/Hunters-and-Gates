@@ -1,0 +1,6 @@
+2026-12-04T06:07:34.2965208Z HEAD is now at cb7bf5c Merge 2be1a446c9cba652d411e6a87cf6c07633cb7bcd into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-04T06:07:34.3052692Z cb7bf5cd543d3da0e149a0a61858338d87b807ba
+2026-12-04T06:07:46.8236436Z   LC_SHA256: eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4
+2026-12-04T06:09:49.5906984Z [06:09:49] [main/WARN] [minecraft/GameTestRegistry]: HG_DIAGNOSTIC_ONLY: 1 of 1011 native tests selected by currencyCandidateReadOnlyNeverChangesNativeWallet; this is not a full acceptance run
+2026-12-04T06:09:55.5920141Z [06:09:55] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+2026-12-04T06:09:57.0907549Z BUILD SUCCESSFUL in 2m 9s

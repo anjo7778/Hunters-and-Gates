@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "independent_original_windows_initial_boss_guard_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "artifact_id": 15813087429,
+  "originals": {
+    "full_decoded_job_log": {
+      "git_blob": "4470f461c17d39bd3df09aa47a697a7404edb974",
+      "bytes": 496330,
+      "sha256": "8b08a4ae8d958cba81a2e667ba8267c6b0aaf9854c21de1c6a6ac8b3f5d1ef9d"
+    },
+    "native_xml": {
+      "git_blob": "19e32001f4fefde4620fe183288860a260099fc0",
+      "bytes": 417,
+      "sha256": "24ad68d393020dbd46aec8655ac5db341273ffe99ad7f9cac0dd42df17ca10ca"
+    },
+    "source_manifest": {
+      "git_blob": "15f172fa18b9c69eb5161c4a7915215c81f29d95",
+      "bytes": 1056226,
+      "sha256": "0a080284f27118e74af008006041e84bd9ac6265244801123aceb89725fb881a"
+    },
+    "ownership": "CI peer retrieved and retained the original archive and full log once. This reviewer read/hash-verified those existing original files without repeating retrieval."
+  },
+  "exact_source": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "bytes": 56894,
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "bytes": 85115,
+      "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632"
+    }
+  ],
+  "binding": "Both local source files independently rehashed to the exact final2be tree leaves and the original hosted source-manifest SHA256 values.",
+  "original_case": {
+    "classname": "huntersgates:empty",
+    "name": "huntersgates:npc_aegis_native_acquisition",
+    "time_seconds": "8.509",
+    "failure": "The untouched native spawn carries its original instance/encounter/marker provenance and full health",
+    "stack_location": "NativeSocietyGodAcquisitionGameTests$Fixture.tick:447"
+  },
+  "established_boundary": [
+    "The original stack reaches the stage3 assertion at447 after the same-callback registered-survival-entrant guard.",
+    "Earlier stage3 guards already established encounter activation, exactly one tracked native mob, a nonnull body from the original dungeon's entity lookup, and a LivingEntity of the exact authored BOSS type.",
+    "The fixture assigns that loaded body to its boss field at445, then evaluates the original short-circuit conjunction at447-452.",
+    "The eight conjunction constituents are: originalNativeBosses identity-set membership; runtime-spawn boolean; matching instance tag; matching encounter tag; matching marker tag; actual boss block position inside the original lair; alive; exact health==maxHealth.",
+    "The original failure proves the conjunction false, but does not identify its first false constituent. Later constituents may not have been evaluated because the expression short-circuits."
+  ],
+  "original_observations": [
+    {
+      "line": 1559,
+      "utc": "2026-12-04T05:44:25.4522233Z",
+      "summary": "Last progress row is stage2; generated=true, active=true, instance present; fixture boss=none; attacks/hits/damage/attackEvents/incomingEvents and altarStrikes0;8helpers; original raidBody health615.3761, removed=null, nativeBodyLoaded=true."
+    },
+    {
+      "line": 1562,
+      "utc": "2026-12-04T05:44:26.3539626Z",
+      "summary": "Actual unloaded-admission controls pass with the same original gate/body/instance IDs, loaded=false, forced=false, removal=UNLOADED_TO_CHUNK."
+    },
+    {
+      "line": 1563,
+      "utc": "2026-12-04T05:44:27.9518433Z",
+      "summary": "HG_NATIVE_FAILURE for this exact case, followed by the unchanged assertion text and line447 stack. There is no intervening post-assignment boss scalar snapshot."
+    }
+  ],
+  "counter_limit": {
+    "source": "status at705-713; incoming/damage listeners at321-334; boss assignment at445",
+    "conclusion": "The stage2 zero attack/hit/damage counters do not prove that the native boss was untouched or at full health. Those listeners require event.entity==the fixture boss field (and additional actor/type filters), while that field is still null until445. The literal boss=none describes the unassigned fixture field, not absence of a native boss.",
+    "spawn_observer": "The passive join listener at305-315 records the actual body object into an identity set only when the call stack includes native DungeonMobLevelAdapter.spawnExact. Its membership/count and the live body's provenance/position/health are not emitted by the original failure."
+  },
+  "not_reached": [
+    "Initial health baseline assignments at454 and the no-reward assertion at455.",
+    "Stage4 controlled fight, real boss death/drops, or post-discovery phase0.",
+    "The newly reviewed native-exit portal query and cached query bounds in NPC6eee."
+  ],
+  "conclusion": "The exact failed constituent and cause cannot be established without a new observation. No boss state, actor identity, authority, geometry, motion, health, timing or guard relaxation is justified by these originals.",
+  "proposed_observation_scope": "Root subsequently authorized only a bounded failure-only scalar snapshot after freezing the unchanged original conjunction, retaining the same original assertion/message. The concrete candidate is not covered by this original-failure review and requires a separate exact-byte review.",
+  "limits": [
+    "Read-only source/original review; no source/ref/index change, new native run or retry.",
+    "No inference of premature damage, lost provenance, departed lair, unobserved spawn or native replacement.",
+    "The source manifest's compiled-class hashes are original hosted fields; compiled class bytes are not present in this reviewed evidence and were not independently recompiled.",
+    "The separate55 native/provider9 passing records do not override this one failed acquisition or qualify a release."
+  ]
+}

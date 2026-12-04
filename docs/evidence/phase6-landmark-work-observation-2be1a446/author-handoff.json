@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "scope": "Reviewed failure-only native landmark work observation; no local Java compilation or native acceptance",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "files": [
+    {
+      "path": "/dev/shm/phase6-landmark-work-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "bytes": 30661,
+      "sha": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "/dev/shm/phase6-landmark-work-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "bytes": 10115,
+      "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+    },
+    {
+      "path": "/dev/shm/phase6-landmark-work-observation/candidate.patch",
+      "bytes": 23848,
+      "sha": "a1c5c3cd1a583f228c8f9aaf04b3b0a33025e17a"
+    },
+    {
+      "path": "/dev/shm/phase6-landmark-work-observation/source-manifest.json",
+      "bytes": 1728,
+      "sha": "44ff15b1f091c192da412fb0b509b06fd3d27cc3"
+    }
+  ],
+  "source_tree_elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+    }
+  ],
+  "pinned_scheduler_review": "40d433c2a36508fad768ef294797a60502381932",
+  "pinned_source_inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+  "independent_review": "92a44af3333b33cab6917c3f573f14da2c7f7af0",
+  "preserved": {
+    "observation_bound": 2300,
+    "test_timeout": 2400,
+    "sequence_ticks": 2301,
+    "output_bytes": 131072,
+    "original_failure_frozen_and_asserted_in_finally": true,
+    "no_work_driving_calls": true,
+    "no_native_state_writes": true
+  },
+  "new_read_bounds": {
+    "held_cells": 25,
+    "scheduled_layer_futures_per_task": 64,
+    "center_existing_cache_cells": 1024,
+    "dependency_examples": 16,
+    "queue_processors": 8,
+    "queue_priority_levels": 64,
+    "thread_enumeration_capacity": 256,
+    "actual_pool_workers": 16,
+    "frames_per_worker": 12
+  },
+  "interpretation": [
+    "One passive timestamp follows the original admission call; elapsed time is observational only.",
+    "All task, dependency, queue, pool and thread inspection occurs after the original failure condition is frozen.",
+    "Immediate before/after differences concern progress during diagnostic overhead, not pre-failure throughput or eventual success.",
+    "Racing snapshots, omitted entries, unavailable fields and the existing byte-cap omission remain explicit; a quiet snapshot cannot prove permanent deadlock."
+  ],
+  "refs_or_index_changed": false
+}

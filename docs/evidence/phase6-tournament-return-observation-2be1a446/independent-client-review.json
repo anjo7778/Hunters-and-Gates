@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "review": "Independent read-only tournament failure observer review",
+  "base": {
+    "bytes": 11686,
+    "sha256": "4250f11a08bae649641cb8bc5bf7c535c978a80a8c996a6cd2b5149531997a68",
+    "git_blob": "5604edc51cb8c88284a4fe013ff510f08da09fe7"
+  },
+  "candidate": {
+    "bytes": 18450,
+    "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+    "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+  },
+  "patch": {
+    "bytes": 8535,
+    "sha256": "8c7384c8d6e5b1c814db4ca810dbb1b240955ffc469340a1517fa56673995568",
+    "git_blob": "b553e771cb752c0bcfab6e243c7476a387ba6ea9"
+  },
+  "exact_reversal_to_base": true,
+  "guard_order_and_original_message_preserved": true,
+  "unchanged_passing_path": "Original five-part expression evaluated once; no observer call, I/O, held-field snapshot or world lookup on success.",
+  "failure_preservation": "Original frozen false boolean asserted in finally even if the observer throws; reporting cannot turn failure into success.",
+  "observation_scope": "Only held actor/destination/witness fields, existing tags and queue membership; no chunk/entity lookup, load/ticket/task, motion or clock read.",
+  "bounds": {
+    "test_ticks": 100,
+    "delay_ticks": 1,
+    "witness_rows": 2,
+    "file_bytes": 8192,
+    "line_characters": 512
+  },
+  "limits": [
+    "Snapshot values are post-predicate and not atomic.",
+    "Destination support/loaded/collision/liquid and earlier drain position remain unmeasured.",
+    "No compilation, JVM or native execution performed."
+  ],
+  "conclusion": "No material static launch blocker. Exact source, guard/finally, public APIs and unchanged collector checked; no compile/native acceptance claim.",
+  "api_review": "Exact cb7 EntityDepartureCleanup Owner enum and both pending overloads are public; pending performs existing identity-map/owner membership reads only.",
+  "collector_review": "Exact cb7 modern-world.yml uploads the whole existing addon/build/modern-native-evidence directory with always(); both permitted profile filenames are retained there."
+}

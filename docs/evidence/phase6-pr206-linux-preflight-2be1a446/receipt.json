@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "independent_current_source_linux_preflight_originals",
+  "recorded_utc": "2026-12-04T06:03:35.812288+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969158,
+  "job_id": 144846949647,
+  "job_conclusion": "success",
+  "artifact_id": 15813696204,
+  "original_zip": {
+    "bytes": 2522517,
+    "sha256": "e2b823fa5ce3e3864b0968ea570c17f9ee8c7a71534c51f96bd24e8363dadb01",
+    "git_blob": "40effbd9157404813d5b902852cf31d7568f1e92"
+  },
+  "all_original_member_crcs_verified": 25,
+  "separately_extracted_original_mapping": [
+    {
+      "archive_member": "donor-callback-metadata.json",
+      "preserved_path": "originals/donor-callback-metadata.json"
+    },
+    {
+      "archive_member": "god-acquisition/evidence.json",
+      "preserved_path": "originals/god-acquisition/evidence.json"
+    },
+    {
+      "archive_member": "god-acquisition/fresh-world.marker",
+      "preserved_path": "originals/god-acquisition/fresh-world.marker"
+    },
+    {
+      "archive_member": "god-acquisition/native-data/god-acquired-inventory.nbt",
+      "preserved_path": "originals/god-acquisition/native-data/god-acquired-inventory.nbt"
+    },
+    {
+      "archive_member": "god-acquisition/native-data/huntersgates_exceptional_crystals.dat",
+      "preserved_path": "originals/god-acquisition/native-data/huntersgates_exceptional_crystals.dat"
+    },
+    {
+      "archive_member": "god-acquisition/native-data/huntersgates_exceptional_treasure.dat",
+      "preserved_path": "originals/god-acquisition/native-data/huntersgates_exceptional_treasure.dat"
+    },
+    {
+      "archive_member": "god-acquisition/native-data/huntersgates_gate_deposits.dat",
+      "preserved_path": "originals/god-acquisition/native-data/huntersgates_gate_deposits.dat"
+    },
+    {
+      "archive_member": "god-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "preserved_path": "originals/god-acquisition/native-data/huntersgates_unique_aegis.dat"
+    },
+    {
+      "archive_member": "god-acquisition/native.xml",
+      "preserved_path": "originals/god-acquisition/native.xml"
+    },
+    {
+      "archive_member": "god-acquisition/result.json",
+      "preserved_path": "originals/god-acquisition/result.json"
+    },
+    {
+      "archive_member": "god-acquisition/source-manifest.json",
+      "preserved_path": "originals/god-acquisition/source-manifest.json"
+    },
+    {
+      "archive_member": "native.xml",
+      "preserved_path": "originals/native.xml"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/diagnostics.json",
+      "preserved_path": "originals/npc-aegis-acquisition/diagnostics.json"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/evidence.json",
+      "preserved_path": "originals/npc-aegis-acquisition/evidence.json"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/fresh-world.marker",
+      "preserved_path": "originals/npc-aegis-acquisition/fresh-world.marker"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "preserved_path": "originals/npc-aegis-acquisition/latest.scrubbed.log.txt"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "preserved_path": "originals/npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+      "preserved_path": "originals/npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+      "preserved_path": "originals/npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+      "preserved_path": "originals/npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat",
+      "preserved_path": "originals/npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/native.xml",
+      "preserved_path": "originals/npc-aegis-acquisition/native.xml"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/result.json",
+      "preserved_path": "originals/npc-aegis-acquisition/result.json"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/source-manifest.json",
+      "preserved_path": "originals/npc-aegis-acquisition/source-manifest.json"
+    },
+    {
+      "archive_member": "result.json",
+      "preserved_path": "originals/result.json"
+    }
+  ],
+  "all_original_bytes_preserved_in_zip": true,
+  "independent_replay": {
+    "bytes": 19389,
+    "sha256": "b338a4edc9289385a4dc30720396b3a28cbc3565cfe082dac108a9c83e4822c6",
+    "git_blob": "04c13b3d1019c6b7faa1fa94e0c1cb0f8ed9ebd7"
+  },
+  "canonical_class_and_runtime_jar_bytes_reinspected": false,
+  "no_native_rerun_performed": true,
+  "source_specific_leaf_evidence_only": true,
+  "combined_or_release_acceptance": false,
+  "original_outcomes": {
+    "workshop_passes": 55,
+    "genuine_God_passes": 1,
+    "genuine_NPC_passes": 1,
+    "zero_native_failures_errors_skips": true,
+    "all_source_files_verified": {
+      "God": 2959,
+      "NPC": 2960
+    },
+    "hosted_compiled_manifest_entries_per_acquisition": 3238,
+    "actual_NPC_elapsed_ticks": 2975,
+    "actual_native_return_injury_recovery_cycles": 7,
+    "actual_melee_or_altar_unavailable_recovery_observations": 0
+  }
+}

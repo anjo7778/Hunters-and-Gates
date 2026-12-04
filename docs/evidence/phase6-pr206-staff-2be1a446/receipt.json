@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "staff",
+  "pr_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tested_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "run_id": 47274969211,
+  "job_id": 144846977066,
+  "job_conclusion": "success",
+  "scope": "Source-specific original evidence review; not combined acceptance or release authorization",
+  "preserves_other_failed_jobs": true,
+  "artifact": {
+    "id": 15813119354,
+    "name": "wukong-native-staff-diagnostics",
+    "size_in_bytes": 6811252,
+    "digest": "sha256:3e600f3dcfef11c65753c7e5e2d1f8a3ef8147da5db3ccdaf614905caaa5b6e4",
+    "created_at": "2026-12-04T06:00:41Z",
+    "expires_at": "2026-12-11T06:00:34Z"
+  },
+  "original_zip": {
+    "bytes": 6811252,
+    "sha256": "3e600f3dcfef11c65753c7e5e2d1f8a3ef8147da5db3ccdaf614905caaa5b6e4",
+    "git_blob": "d6e136fb14a9f21352a20199a2d5442d6bfe20fd",
+    "member_count": 36
+  },
+  "all_original_member_crcs_verified": true,
+  "native_xml_cases": 5,
+  "native_xml_bad": 0,
+  "unchanged_client_verifier": {
+    "source_commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "stances": 4,
+    "original_combos": 21,
+    "screenshots": 29,
+    "native_focus_earned": 4.0,
+    "scope": "original native staff client/server acceptance; no Sans provider admission"
+  },
+  "runtime_archive_metadata": {
+    "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+    "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+    "mod_id": "wukong",
+    "group": "com.p1nero.wukong",
+    "artifact": "wukong-native-staff",
+    "version": "1.0.0-neoforge-staff-port.1",
+    "source_repository": "https://github.com/genkiproject/WukongCompact",
+    "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+    "sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+    "size": 5685075,
+    "classes": 77,
+    "assets": 284,
+    "repaired_assets": 1,
+    "license": "LGPL-2.1-only",
+    "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+    "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+  },
+  "corresponding_sources_archive_metadata": {
+    "path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+    "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+    "version": "1.0.0-neoforge-staff-port.1",
+    "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+    "sha256": "46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a",
+    "size": 5651042,
+    "java_sources": 61,
+    "rebuild_files": 11,
+    "provider_sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+    "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+    "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+  },
+  "runtime_and_corresponding_source_jar_bodies_reinspected": false,
+  "all_29_original_png_bytes_decoded_and_verified": true,
+  "manual_visual_signoff": false
+}

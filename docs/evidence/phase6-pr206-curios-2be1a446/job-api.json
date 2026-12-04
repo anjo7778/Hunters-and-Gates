@@ -1,0 +1,28 @@
+{
+  "id": 144846392859,
+  "name": "audit",
+  "status": "completed",
+  "conclusion": "success",
+  "run_id": 47274969198,
+  "logs_url": null,
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Inspect official Curios 9.5.1 without executing it",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    }
+  ]
+}

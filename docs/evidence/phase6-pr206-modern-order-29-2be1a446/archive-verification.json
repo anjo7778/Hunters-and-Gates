@@ -1,0 +1,45 @@
+{
+  "seed": 29,
+  "artifact_id": 15817531509,
+  "bytes": 291741,
+  "sha256": "540b57d0534973c08854136b5ba6b341a9ac08cc4acc8c9536c5debd5d56beb3",
+  "git_blob": "85e4911d14a98fc0c57fcd186e67fa693128f100",
+  "members": [
+    {
+      "name": "modern-order-29-forward/modern-evidence/creation.png",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a"
+    },
+    {
+      "name": "modern-order-29-forward/modern-evidence/diagnostic-latest.log.txt",
+      "bytes": 262084,
+      "sha256": "edc3c3432033cee6ff3ec7314d9e6fe15f41bf4cce23a8bb38412a8e9980b9c0"
+    },
+    {
+      "name": "modern-order-29-forward/modern-evidence/result.json",
+      "bytes": 501409,
+      "sha256": "921c301a06f7e75f7ecd102ed8a9ec32c2b0d9f250dc652e869305465694a62a"
+    },
+    {
+      "name": "modern-order-29-reverse/modern-evidence/creation.png",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a"
+    },
+    {
+      "name": "modern-order-29-reverse/modern-evidence/diagnostic-latest.log.txt",
+      "bytes": 262054,
+      "sha256": "61f398d5910dbc1c6222fdbcb0986824180fb4d03098e1b19da4d6758674988b"
+    },
+    {
+      "name": "modern-order-29-reverse/modern-evidence/result.json",
+      "bytes": 501411,
+      "sha256": "47e4569a8e1f45b9fa1bd6a484aa72ce4a7df1710b3a74741522246bb2bcc26d"
+    },
+    {
+      "name": "modern-order-29-comparison.json",
+      "bytes": 4516,
+      "sha256": "8796ee5284f055bccf97ded8b5d761e9788e4d2b1013381352061afe4b33f6c7"
+    }
+  ],
+  "all_crcs_verified": true
+}

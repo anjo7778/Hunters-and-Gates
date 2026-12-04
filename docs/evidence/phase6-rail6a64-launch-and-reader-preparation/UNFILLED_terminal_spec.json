@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": null,
+  "source_tree": null,
+  "source_branch": "diagnostic/phase6-rail-terminal-20261204",
+  "source_workflow": ".github/workflows/phase6-rail-terminal-diagnostic.yml",
+  "run_id": null,
+  "run_attempt": null,
+  "job_id": null,
+  "job_name": "rendered-journeys",
+  "job_conclusion": null,
+  "artifact_id": null,
+  "artifact_name": null,
+  "artifact_bytes": null,
+  "artifact_sha256": null,
+  "expected_seed": 24,
+  "expected_country_size": 1024
+}

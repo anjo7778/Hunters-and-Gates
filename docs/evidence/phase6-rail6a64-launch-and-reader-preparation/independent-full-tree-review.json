@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "independent_final_diagnostic_tree_review",
+  "status": "CLEAR_IN_EXACT_COMPOSITION_SCOPE",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "reviewer": "merge_native_systems",
+  "observed_at_utc": "2026-12-04 12:08:25 UTC",
+  "candidate": {
+    "commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+    "ordered_parents": [
+      "29ce7e33090949240800878d9f37411b203d1fcd"
+    ],
+    "branch_proposed": "diagnostic/phase6-rail-terminal-20261204"
+  },
+  "base": {
+    "commit": "29ce7e33090949240800878d9f37411b203d1fcd",
+    "tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+    "leaves": 5946
+  },
+  "inputs": {
+    "prepared_plan_blob": "8590830c9158428d19cfaf03f104cd4b565f3668",
+    "prepared_plan_bytes": 982242,
+    "source_peer_blob": "8d05d0d436f2591ca85ab6130343fd0091cd7d62",
+    "source_preservation_blob": "46f3d68f384c217e4bdd182f624ebafb73a82bee",
+    "inventory_and_composition_proof_blob": "147087c408e6ba3063e81e02bb41541ae732d78b",
+    "inventory_and_composition_proof_bytes": 2626
+  },
+  "performed": [
+    "Freshly fetched both commit objects and both complete recursive Git trees through the GitHub connector. Both recursive responses explicitly report truncated=false. Candidate has the exact sole parent and tree shown above.",
+    "Independently reencoded every tree object from mode/name/raw SHA bytes using Git byte ordering and SHA1, including 685 base and 689 candidate objects with their root trees. The SHA1 implementation passed abc and empty Git-blob reference vectors. Every computed directory hash matched its API tree identity.",
+    "Rehashed the complete prepared plan as a Git blob; compared every one of 5,998 proposed leaf path/mode/type/SHA tuples with the actual candidate. Derived the actual delta independently and matched all 53 declared elements, with no extra changes, deletion or path collision.",
+    "Exactly 5,945 prior leaves remain byte-identical by Git blob identity; one clientTest source is replaced; 52 new leaves comprise one standalone diagnostic workflow and 51 evidence documents. All 2,653 production leaves and all 21 existing workflows remain exact.",
+    "Rehashed the reviewed source, baseline and three-hunk patch again. Strict full-file forward and reverse application reproduces final53eb and original90d exactly. The sole changed source matches the separately completed native source peer.",
+    "Rehashed both workflow blobs and compared every line. Only the display name and exact push branch differ from the parent wrapper. The complete permissions and job suffix is byte-identical, including native command, setup pins, source-bound strict verifier, collectors and artifact.",
+    "Compared all one author source, eight author evidence, 23 original29ce failure-bundle and three prior-native-analysis map entries to their exact candidate leaves.",
+    "Read the launch/source/failure README documents and both source manifests. All four relative Markdown links in these documents resolve to retained candidate leaves. Source map and launch manifest bind final53eb/9230 and explicitly retain unlaunched observation-only status."
+  ],
+  "scope": {
+    "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "old_source_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+    "new_source_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+    "patch_blob": "9230192913b5c5e724f45d781478de7a64ba3882",
+    "new_workflow_path": ".github/workflows/phase6-rail-terminal-diagnostic.yml",
+    "new_workflow_blob": "27693e2f706d4dac03edb0ca23622b0a589d49da",
+    "prior_workflow_blob": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511",
+    "rail_flag": "JAVA_TOOL_OPTIONS=-Dhuntersgates.railProtocolObservation=true remains confined to the same original native exercise step; no global override or production behavior flag is added.",
+    "bounds": "Original90-minute job,78-minute command,75-minute fixture and240000ms step watchdog remain unchanged. Existing25 samples/10-second diagnostic cadence and4096-character added-observation caps are retained.",
+    "api": "The separately retained source peer explicitly distinguishes public native declarations preserved before the executor outage from actually uploaded full member files. ChunkResult.orElse is additionally bound to rehashed outside-package source already compiled/executed in29ce; no invented new descriptor or compilation claim."
+  },
+  "reporting_limits": [
+    "The original29ce failure, skipped hosted strict stage and independently rejected original report remain explicit. Missing protocol/guide output is not presented as zero actual calls.",
+    "Original and derived evidence are labeled separately. Compact Git evidence explicitly excludes the original ZIP and PNG bodies, retaining their exact artifact/member custody manifests rather than claiming those bodies are present here.",
+    "The new observer has no native result yet and is not a movement repair, final source qualification, release, activation or completion. Baseline60b remains19 successful and2 failed mandatory jobs.",
+    "This is a remote source/tree review. No local filesystem, YAML parser, JVM, Gradle, game, native run, or new artifact/log retrieval was used. Original archives were not re-downloaded or revalidated during this composition check.",
+    "No source, index, ref, workflow run, publication or activation was changed. Root owns any branch creation and subsequent actual-source acceptance."
+  ],
+  "material_issues": []
+}

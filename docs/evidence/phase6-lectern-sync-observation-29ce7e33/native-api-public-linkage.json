@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "external_package_public_api_linkage",
+  "candidate": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+  "supplements": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f",
+  "source": {
+    "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureCoordinator.java",
+    "size_bytes": 28748,
+    "sha256": "ec7d024faedd601b046115a1a756a3c252905fc74646313a54489f5c8dd3f157",
+    "git_blob": "fba8235b6a08e132bd035dbcd149c05fe9dc9af7",
+    "remote_blob_retrieved_and_rehashed": true
+  },
+  "package_line": "package com.huntersandgates.city.infrastructure;",
+  "import_line": "import net.minecraft.server.level.ChunkResult;",
+  "excerpts": [
+    {
+      "start_line": 173,
+      "text": "    private void terrainReady(Call call,int x,int z,ChunkResult<ChunkAccess> result,Throwable error){\n        requireMain();if(call.finished)return;\n        if(error!=null){fail(call,error);return;}\n        try{\n            var chunk=result==null?null:result.orElse(null);\n            if(chunk==null||chunk.getPos().x!=x||chunk.getPos().z!=z||chunk.getPersistedStatus().isBefore(ChunkStatus.CARVERS))\n                throw new IllegalStateException(\"Native original terrain did not complete at \"+x+\",\"+z);\n            ModernTerrainBaseline.required(chunk);"
+    },
+    {
+      "start_line": 200,
+      "text": "    private void dependencyReady(Call call,int x,int z,ChunkResult<ChunkAccess> result,Throwable error){\n        requireMain();if(call.finished)return;\n        if(error!=null){fail(call,error);return;}\n        var chunk=result==null?null:result.orElse(null);\n        if(chunk==null||chunk.getPos().x!=x||chunk.getPos().z!=z||chunk.getPersistedStatus().isBefore(ChunkStatus.FEATURES)){\n            fail(call,new IllegalStateException(\"Native lower-phase FEATURES prerequisite did not complete at \"+x+\",\"+z));return;\n        }"
+    }
+  ],
+  "conclusion": "Existing production code outside net.minecraft.server.level calls ChunkResult<ChunkAccess>.orElse(null). This establishes the required external-package API usage in unchanged compiled/executed source, rather than relying on the same-package ChunkHolder example alone.",
+  "source_binding": "The exact production leaf is unchanged in 60b and the complete reviewed29ce tree. This observer adds no dependency/pin/classpath changes.",
+  "limits": [
+    "No new compilation/native execution.",
+    "No claim that ChunkResult.java itself was re-read after executor loss.",
+    "The complete native-member hashes in b8d remain pre-outage computed identities, not remotely available full-member blobs."
+  ]
+}

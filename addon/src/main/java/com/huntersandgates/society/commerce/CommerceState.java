@@ -304,6 +304,12 @@ public final class CommerceState {
         return changed;
     }
     public long changes() { return changes; }
+    /** Read-only admission check for bounded native fast-forward; no inventory or transfer reconciliation. */
+    public boolean hasUnsettledNativeCustody() {
+        return !workshopJobs.isEmpty() || !workshopTransfers.isEmpty() || !workshopCaptures.isEmpty()
+                || !workshopFuel.isEmpty() || !activatingArtifacts.isEmpty()
+                || lots.values().stream().anyMatch(lot -> lot.refining != null || lot.refiningFor != null || lot.workshopFor != null);
+    }
     public List<Lot> lots() { return List.copyOf(lots.values()); }
     public List<Order> orders() { return List.copyOf(orders.values()); }
     public List<Contract> contracts() { return List.copyOf(contracts.values()); }

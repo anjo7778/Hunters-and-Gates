@@ -48,6 +48,19 @@ public final class SocietyPowerAccess {
     public static Optional<PowerMastery> effectiveMastery(HunterEntity hunter,String family){return loaded()?NativeSocietyPowerBridge.effectiveMastery(hunter,family):Optional.empty();}
     public static Optional<PowerMastery> maximumMastery(HunterEntity hunter,String family){return loaded()?NativeSocietyPowerBridge.maximumMastery(hunter,family):Optional.empty();}
     public static boolean updatePortfolio(HunterEntity hunter,long revision,com.huntersandgates.progression.PowerPortfolio value){return loaded()&&NativeSocietyPowerBridge.updatePortfolio(hunter,revision,value);}
+    public static boolean canUseAuthority(HunterEntity hunter, PowerCatalog.Ability ability) {
+        return loaded() && NativeNpcAuthorityBridge.canUse(hunter, ability);
+    }
+    public static boolean permitsAuthorityStep(HunterEntity hunter, PowerCatalog.Ability ability, PowerCatalog.Step step) {
+        return ability == null || !ability.tier().equals("authority") || loaded() && NativeNpcAuthorityBridge.permitsStep(hunter, ability, step);
+    }
+    public static java.util.List<com.huntersandgates.progression.MasteryChallenge> withAuthorityTrials(HunterEntity hunter,
+            String family, java.util.List<com.huntersandgates.progression.MasteryChallenge> base) {
+        return loaded() ? NativeNpcAuthorityBridge.withTrials(hunter, family, base) : base;
+    }
+    public static void finishAuthorityTrials(HunterEntity hunter, String family) {
+        if (loaded()) NativeNpcAuthorityBridge.finishTrials(hunter, family);
+    }
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
         return loaded() && NativeSocietyPowerBridge.canUseAbility(hunter, ability);
     }

@@ -214,6 +214,19 @@ public final class NativeCastCommits {
                 &&r.paymentKind()==PaymentKind.PLAYER_MANA&&r.paidAmount()>0&&!r.borrowed()&&r.level()==actor.level()
                 &&now>=r.tick()&&now-r.tick()<=1200&&PowerCombat.isCurrentSession(actor,r.castSession()));
     }
+    /** Exact completed native mana/fatigue payment for an existing source; never authorizes a new cast. */
+    public static boolean paidLease(LivingEntity actor,PowerEngine.StepLease lease){
+        if(!owningThread(actor)||lease==null||lease.nativeCastIdentity()==null||!lease.valid(actor))return false;
+        var proofs=PAID_PROOFS.get(actor);if(proofs==null)return false;
+        var expected=actor instanceof ServerPlayer?PaymentKind.PLAYER_MANA:PaymentKind.MANAGED_FATIGUE;
+        var currentHolder=holder(actor);if(currentHolder==null)return false;
+        long now=actor.level().getGameTime();
+        return proofs.stream().anyMatch(r->r.eventId().equals(lease.nativeCastIdentity())&&r.actorId().equals(actor.getUUID())
+                &&r.abilityId().equals(lease.abilityId())&&r.ability()==PowerCatalog.get().abilities().get(lease.abilityId())
+                &&r.catalogueFingerprint().equals(PowerCatalog.fingerprint())&&Objects.equals(r.holder(),currentHolder)
+                &&r.paymentKind()==expected&&r.paidAmount()>0&&!r.borrowed()&&r.level()==actor.level()
+                &&now>=r.tick()&&now-r.tick()<=1200&&PowerCombat.isCurrentSession(actor,r.castSession()));
+    }
     /** A root funded execution never obtains an effect permission, even after its controller activates. */
     public static BooleanSupplier effectPermission(LivingEntity actor,String id,PowerCatalog.Step step){
         var ability=PowerCombat.operationAbility(id);
@@ -445,7 +458,10 @@ public final class NativeCastCommits {
         // Audience was fixed at native entry, before even the useful execution.
         // Neither damage callbacks nor deferred work can arm a retroactive witness.
         var receipt=new Receipt(frame);
-        if(frame.payment==PaymentKind.PLAYER_MANA&&frame.paid>0){
+        boolean managedProof=frame.payment==PaymentKind.MANAGED_FATIGUE
+                &&com.huntersandgates.evolution.EvolutionPolicyServer.supernaturalEnabled(frame.level.getServer())
+                &&(PAID_PROOFS.containsKey(frame.actor)||PAID_PROOFS.keySet().stream().filter(a->!(a instanceof ServerPlayer)).count()<256);
+        if((frame.payment==PaymentKind.PLAYER_MANA||managedProof)&&frame.paid>0){
             var proofs=PAID_PROOFS.computeIfAbsent(frame.actor,k->new ArrayDeque<>());
             proofs.removeIf(r->r.level()!=frame.level||frame.level.getGameTime()-r.tick()>1200);
             while(proofs.size()>=32)proofs.removeFirst();proofs.addLast(receipt);
@@ -457,6 +473,18 @@ public final class NativeCastCommits {
         for(var deferred:frame.deferred)if(valid(frame)&&deferred.lease().valid(frame.actor))notify(deferred.action(),receipt);
     }
     private static void notify(Consumer<Receipt> action,Receipt receipt){try{action.accept(receipt);}catch(RuntimeException error){LOG.log(System.Logger.Level.ERROR,"Native cast observer failed after commit",error);}}
-    @SubscribeEvent public static void tick(ServerTickEvent.Post event){var watches=WATCHES.get(event.getServer());if(watches!=null)watches.removeIf(w->!w.live());}
+    @SubscribeEvent public static void tick(ServerTickEvent.Post event){
+        var watches=WATCHES.get(event.getServer());if(watches!=null)watches.removeIf(w->!w.live());
+        if(event.getServer().getTickCount()%20!=0)return;
+        PAID_PROOFS.entrySet().removeIf(entry->{
+            var actor=entry.getKey();if(actor.getServer()!=event.getServer())return false;
+            if(actor.isRemoved()||!actor.isAlive())return true;
+            long now=actor.level().getGameTime();
+            entry.getValue().removeIf(r->r.level()!=actor.level()||now<r.tick()||now-r.tick()>1200
+                    ||!PowerCombat.isCurrentSession(actor,r.castSession()));
+            return entry.getValue().isEmpty()||!(actor instanceof ServerPlayer)
+                    &&!com.huntersandgates.evolution.EvolutionPolicyServer.supernaturalEnabled(event.getServer());
+        });
+    }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){WATCHES.remove(event.getServer());PAID_PROOFS.clear();CALLS.remove();DEPTH.remove();}
 }

@@ -27,6 +27,30 @@ is still a design snapshot; it is never silently imported into a live world.
 | Calendar compatibility | Monotonic ecology anchor preserves old dates on activation and disabling; physical gameTime is not rescaled | Combined clock/ecology cases |
 | Offline/story boundary | No wall-clock catch-up or absent-time chapter completion; unsupported skips reject the operation | Optional resumable skip/offline modes remain |
 
+## Second source checkpoint
+
+The following additions extend the same native owners. They remain opt-in and
+are subject to the separate native and rendered acceptance gates below.
+
+| Component | Implemented behavior | Acceptance boundary |
+| --- | --- | --- |
+| NPC Authority source | A genuine eligible native God encounter can issue an original, family-bound fragment to its real managed NPC participant | Separate fresh-world discovery, pickup and attunement journey; seeded fragments cannot substitute for this test |
+| Fragment custody | The original drop enters the existing NPC commerce escrow, returns with its owner and is consumed by attunement | Copied drops, missing original participant membership, and replayed events are rejected |
+| Earned NPC Authority | Authored post-Transcendent family trials certify Partial Authority; Complete requires a later distinct fragment and additional trials | All 15 eligible families retain individual trial definitions; Sans and ineligible families retain their restrictions |
+| Policy changes | Independent Partial and Complete options suspend access without erasing earned records | Old schema-1 options migrate with the new flags disabled; corrupt archives remain read-only |
+| Power clashes | Real opposing compatible paid projectiles conserve their remaining damage budgets at an actual simultaneous contact | Target order, direction, alliances, payment, session validity and enabled policy are checked |
+| Domains and pressure | Existing Fire/Ice territories contest only their overlaps; paid expert techniques apply bounded pressure to aware hostile actors | Existing resource, targeting, status and cleanup owners remain authoritative |
+| Last Reserve | A reinforcement specialist can pay for a temporary limit break after recent actual enemy injury, followed by recovery | Rejected/self/training damage does not create the trigger; failed payment does not complete the technique |
+| Manual waiting | The integrated owner can request at most 105 simulation minutes or the next daylight boundary in 20-tick native sprint bursts | The native manager and interruption components have dedicated fixtures; full quiet-world waiting still needs an integrated-world acceptance run |
+| Wait protection | Combat, physical travel, unsettled item custody, emergencies, and protected live or saved-player objectives prevent or interrupt waiting | Saved-player audits have explicit size/count limits; unreadable or changed records stop admission rather than being skipped |
+| Wait recovery | Receipts retain observed native ticks; cancellation, ownership changes and server restart stop the request | No synthetic XP/loot or automatic replay after restart; ordinary tick rate remains unchanged |
+
+The genuine fragment-source receipt deliberately reports **earned Authority:
+NONE**. It proves discovery, custody and attunement. Separate native component
+cases exercise final real casts and later certification, with their pre-existing
+mastery and source backlog disclosed as controlled prerequisites. Neither proof
+is relabeled as an end-to-end unassisted Complete Authority journey.
+
 The original native level field remains bounded where its consumers require it.
 Canonical continued level and XP live inline in that same saved profile; actual
 combat carries strength beyond the original physical limits. A higher number is
@@ -36,10 +60,19 @@ not gain a System from adopting continued growth.
 ## Controls
 
 `/hunterevolution status` and `/hunterclock status` report current choices.
-Owner/admin controls independently enable or disable `npcs`, `monsters` and
-`factions` under `/hunterevolution`. Clock controls are `/hunterclock enable`,
+Owner/admin controls independently enable or disable `npcs`, `monsters`,
+`factions`, `combat`, `partial_authority` and `complete_authority` under
+`/hunterevolution`. Complete Authority also requires the Partial option.
+Clock controls are `/hunterclock enable`,
 `/hunterclock disable` and `/hunterclock durations <daylight> <night> <sunrise>
 <sunset>`, in whole minutes. Editing durations does not enable the clock.
+
+Manual waits are `/hunterclock wait <minutes>` (1–105), `/hunterclock morning`,
+`/hunterclock cancel` and `/hunterclock waitstatus`. Admission requires the
+integrated owner alone with LAN sharing closed and the protection audit clear.
+The command explains the specific reason when a current activity prevents
+waiting. A request runs actual native ticks and can be interrupted; it does not
+set the date directly. Server restart preserves its receipt and interrupts it.
 
 The selected values **60, 35, 5, 5** total **105 minutes** at nominal 20 TPS.
 Completed simulation ticks determine duration. Combat, cooldowns and physical
@@ -66,13 +99,13 @@ that depends on it.
 | ME-02 / ME-03 | Existing ecology/crises calendar-integrated; expanded realms and all difficulty presets remain |
 | RS-01 / RS-02 | Motive-aware crime/guild decisions implemented; all proposed archetypes/political structures remain |
 | RS-03 / RS-04 | Native criminal rival encounter and original evidence consequences integrated; broader wars/coups/prison breaks/divine conflicts remain |
-| SE-01 / SE-02 | Expansion combat/techniques in implementation; existing family mechanics are reused |
+| SE-01 / SE-02 | Paid clash, pressure, contested Fire/Ice domains and Last Reserve implemented; full native/rendered acceptance and broader technique variations remain |
 | LE-01 / PD-01 | Existing exceptional encounters/sanctuary preserved; expanded legendary journeys and dimensions remain |
 | EQ-01 / DG-01 | Existing artifact/dungeon owners preserved; expanded histories and dungeon rules remain |
 | LS-01 / AV-01 | Existing lifestyle/presentation preserved; full expansion additions and rendering remain |
-| BG-01 | Continued general progression implemented; earned Authority/Ascension/higher-dimensional routes remain |
+| BG-01 | Continued general progression and selective fragment/trial NPC Authority implemented; God qualification, Ascension and higher-dimensional routes remain |
 | LT-01 | Solar clock and ecology continuity implemented; seasons/holidays/annual events/time zones and full schedules remain |
-| LT-02 | Offline disabled and unsupported operations guarded; supported resumable skips/offline processing remain |
+| LT-02 | Bounded actual-native manual wait and cancellation implemented; integrated whole-route acceptance, other skip activities and optional offline processing remain |
 | HS-01 / WS-01 | Original identities/history/budgeted ecology preserved; complete cross-domain long-time processing remains |
 
 ## Verification
@@ -87,6 +120,19 @@ focused JUnit run passed **132 cases**, with no failures or skips. Later native
 clock-rate, dossier and physical-faction additions passed a second combined
 compilation and **144 focused JUnit cases** with no failures or skips. Four
 independent evidence-verifier negative-control tests also passed.
+
+The initial second-checkpoint build passed source/GameTest compilation and
+**167 focused JUnit cases**, with no failures or skips. The new fragment's model
+and text passed **739 asset records** and **13 asset-verifier regression cases**.
+The separate genuine-source verifier has four passing rejection-control tests.
+The final combined second-checkpoint compilation passed with **190 focused JUnit
+cases**, zero failures, zero errors and zero skipped cases. This includes the
+Authority, saved-player protection and sprint-controller unit suites, and all
+new native fixture classes compile against the pinned full runtime. The native
+Minecraft journeys still require execution; compilation is not their verdict.
+The local build profile is `pack-no-cities-no-transport-society-no-tacz`:
+the original pinned combat/Society providers are included, while rendered city
+and physical transport integration require their separate expanded-runtime runs.
 
 A local full-profile native process completed the monster evolution case:
 real navigation/attacks, rejected cancelled death, one confirmed kill, exact XP

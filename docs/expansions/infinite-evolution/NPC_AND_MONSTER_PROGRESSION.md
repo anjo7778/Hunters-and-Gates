@@ -2,12 +2,13 @@
 
 ## Status and authority
 
-This is an **accepted future design**, recorded on
-`planning/infinite-evolution-living-time`. It does not implement uncapped levels,
-NPC Systems, monster evolution, or the new world preset. The source inspected for
-this design is main commit `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`.
-Current runtime limits and saved-world settings remain effective until their
-implementations and versioned migrations pass acceptance.
+This is the **accepted design and implementation contract** on the isolated
+`planning/infinite-evolution-living-time` branch. The original design audited
+main commit `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`; implementation work now
+extends that baseline on this branch. Source present here is not a merge,
+release, or world activation. Existing worlds keep their settings. The continued
+NPC growth, NPC Partial Authority and NPC Complete Authority switches are each
+explicitly off until the world owner adopts the respective option.
 
 The [expansion overview](../../INFINITE_EVOLUTION_EXPANSION.md) owns the complete
 feature inventory and delivery status. [defaults.json](defaults.json) records
@@ -15,7 +16,8 @@ intended **new-world** defaults, not a deployed Minecraft configuration.
 [Living Time and History](LIVING_TIME_AND_HISTORY.md) defines calendar,
 offline-progression, story, and time-skip contracts. Existing worlds preserve
 their settings until an explicit compatible migration; installing this design
-does not reconfigure them.
+does not reconfigure them. The intended new-world preset is separate from the
+safe current implementation defaults.
 
 The accepted direction removes the permanent X ceiling for eligible NPCs and
 allows progression beyond God classification. It also permits monsters to keep
@@ -24,10 +26,101 @@ opportunities; the player's level is never an input that silently raises its
 strength. The player can become the strongest, and another actor can surpass the
 player. Neither outcome is guaranteed.
 
-## 1. Current implementation and the policy being replaced
+### Implemented branch scope and proof boundaries
 
-The existing implementation is more specific than the earlier conversation's
-general promise of unlimited levels:
+The branch has a real native continuation adapter, not only a level display.
+`EvolutionProgress` stores exact level, XP and fractional learning progress inside
+the existing native growth record. `NativeSocietyGrowthBridge` intercepts the
+original native `awardXp` transaction for explicitly migrated profiles only.
+Native scheduled training and raid producers increment their original activity
+counters before that callback; those counters prevent replay. Enrollment awards
+no historical XP. Pausing growth consumes new source checkpoints and preserves
+already earned continuation, so re-enabling cannot bank the paused activity.
+
+The pinned Hunter Society curve continues as `100 + 35L + 2L²` XP for the next
+level, evaluated using exact integer arithmetic and a bounded search. The initial
+learning efficiency is the native `0.85 + potential / 250` formula, frozen as an
+exact permille value. Legacy hidden rank potential is not a continued level cap.
+Native level/XP fields remain compatibility projections; the level field stops
+at 100 while the canonical continuation keeps advancing. Player SLR progression
+has **not** been replaced or proven numerically identical to this NPC curve.
+
+Primitive native strength projections remain finite. A single shared native
+damage-event adapter compares the attacker output and defender durability
+relative to their real physical projections; it compensates for the inspected
+native HP/attack limits without replacing hit detection, armor, dodge, death or
+reward ownership. Equal extreme strengths cancel before conversion to floating
+point. This is not literal arbitrary-precision native health. The current
+supported save envelope bounds canonical level and XP to 12,000 bits and rejects
+oversized decimal records; the codec accepts at most 4,096 digits per field.
+An unsupported record is preserved through the existing quarantine mechanism,
+not wrapped or reset. This is an explicit technical envelope, not a balanced
+terminal level or a claim of mathematically unlimited machine storage.
+
+The actual Society owner dossier shows continued level, remaining XP, earned
+levels since migration, learning efficiency and current strength, separately
+from registered Hunter rank. Packet fields are bounded; scientific notation is
+presentation only. Public/visitor views do not gain those private measurements.
+The native human-rank enum still ends at X. Numeric continuation does not create
+an official God rank, God combat qualification, an NPC System or family Ascension.
+
+The optional Authority path now has production source and custody adapters:
+
+- Only the original witnessed native God encounter's real NPC death/drop path
+  can issue a fragment. The receipt binds native instance, encounter, marker,
+  stable Hunter, family and original physical drop. An arbitrary boss tag,
+  copied stack, replacement ground entity or off-screen raid counter is not a
+  discovery source.
+- The original native NPC collects the physical item into its existing commerce
+  escrow. The returning canonical home presence consumes that one item for a
+  pending attunement. Possession or consumption alone grants no ability.
+- Full authored family mastery is required; a grandfathered level-derived
+  Transcendent checkpoint is insufficient. New useful outcomes after attunement
+  complete two family trials through the same existing portfolio/evidence owner.
+  Training, temporary targets, repeated target/encounter pairs and canceled hits
+  cannot substitute for those outcomes.
+- The first earned stage permits the existing Authority technique's primary
+  operator. Complete requires its independent policy switch, an additional
+  later fragment from another native instance, a second consumed item and later
+  Complete trials; it also permits the existing accompanying ward. These are the
+  current authored operators, not a claim that every future bespoke family
+  Authority kit or Ascension has been implemented.
+- Provenance, custody and grants extend the existing world-power saved owner and
+  revision. Schema 1 remains the legacy format when the archive is empty; an
+  Authority archive uses schema 2. Downgrades, future archives, malformed owner
+  types and inconsistent cross-record provenance preserve the original data and
+  pause that owner. Normal save/load round trips are distinct from crash recovery
+  across the separate native item and world-policy files.
+- All 15 eligible non-Sans families have authored trial definitions. Family
+  availability, restricted opt-in, worldwide uniqueness, reservation and the
+  existing Restricted/Balanced/Unrestricted mastery selector still apply.
+  Disabling a permission suspends its effects and retains earned history and
+  paid cooldowns. Neither Authority switch changes existing worlds automatically.
+
+Authority component fixtures deliberately seed their earlier mastery, source
+and trial backlog. They exercise actual original escrow consumption, real final
+native casts, canceled hits, one native resource payment, qualification commits,
+permission changes and codec quarantine. The separate optional
+`npc_authority_native_acquisition` fixture traverses actual native party entry,
+God encounter death/drops, original NPC pickup, return and attunement; its
+disclosed controlled prerequisite is prior Gravity mastery. It expects
+**Authority NONE, later trials pending**, not a fabricated full journey. Its
+fresh-world/source-manifest verifier does not certify disk reopen or trial
+completion. Test source and successful compilation are not passing native-run
+evidence; the expansion overview and verification artifacts own those results.
+
+Rare NPC Systems, authored God qualification, family Ascension, evolving talents,
+and the full set of future monster ecologies remain separate work. The existing
+monster continuation adapter uses stable native ecology identities, finite
+resources and actual objective receipts; the root overview tracks its current
+implementation and verification rather than treating all modes below as done.
+
+## 1. Audited baseline and the policy being replaced
+
+The original main implementation was more specific than the earlier
+conversation's general promise of unlimited levels. This table describes that
+audited baseline and the accepted changes; the branch scope above identifies
+which integration now exists:
 
 | Existing source or contract | Current behavior | Required future change |
 | --- | --- | --- |
@@ -471,9 +564,11 @@ Before enabling this expansion in an existing world:
 
 ## 15. Acceptance checklist
 
-These are implementation gates, **not tests reported as passing by this design
-commit**. Unit/domain tests, native integration, save/reopen, rendered behavior,
-and performance measurements each prove different things.
+These remain full-expansion acceptance gates, **not a claim that every item is
+passing because its source or a focused test exists**. Unit/domain tests, native
+integration, save/reopen, rendered behavior, and performance measurements each
+prove different things. See the branch scope and verification artifacts for
+the narrower checks actually completed.
 
 ### Identity, growth, and native ownership
 
@@ -543,7 +638,8 @@ and performance measurements each prove different things.
 - [ ] Offline-default, manual-skip, calendar, and protected-campaign behavior pass
   the sibling Living Time acceptance gates before integrated activation.
 
-Main remains bounded by its existing implementation until these changes are
-implemented, migrated, and verified. This design supplies the accepted future
-direction and its integration requirements; it does not certify a playable
-uncapped world.
+Main remains bounded by its existing implementation until reviewed changes are
+merged and explicitly adopted. This isolated branch includes real optional
+native adapters and their proofs while preserving the full accepted design;
+it does not certify that every future progression feature is finished or enable
+them in a user's world merely by existing.

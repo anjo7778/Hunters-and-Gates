@@ -52,6 +52,11 @@ public final class EvolutionPolicyServer {
     public static boolean npcGrowthEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_GROWTH); }
     public static boolean monsterGrowthEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.MONSTER_GROWTH); }
     public static boolean factionsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.FACTIONS); }
+    public static boolean supernaturalEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.SUPERNATURAL_COMBAT); }
+    public static boolean npcPartialAuthorityEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_PARTIAL_AUTHORITY); }
+    public static boolean npcCompleteAuthorityEnabled(MinecraftServer server) {
+        return npcPartialAuthorityEnabled(server) && enabled(server, EvolutionPolicy.Feature.NPC_COMPLETE_AUTHORITY);
+    }
 
     public static boolean owner(CommandSourceStack source) {
         if (source.getEntity() instanceof ServerPlayer player)
@@ -78,7 +83,11 @@ public final class EvolutionPolicyServer {
         var root = Commands.literal("hunterevolution").executes(ctx -> status(ctx.getSource()));
         root.then(Commands.literal("status").executes(ctx -> status(ctx.getSource())));
         for (var feature : EvolutionPolicy.Feature.values()) {
-            String name = switch (feature) { case NPC_GROWTH -> "npcs"; case MONSTER_GROWTH -> "monsters"; case FACTIONS -> "factions"; };
+            String name = switch (feature) {
+                case NPC_GROWTH -> "npcs"; case MONSTER_GROWTH -> "monsters"; case FACTIONS -> "factions";
+                case SUPERNATURAL_COMBAT -> "combat"; case NPC_PARTIAL_AUTHORITY -> "partial_authority";
+                case NPC_COMPLETE_AUTHORITY -> "complete_authority";
+            };
             root.then(Commands.literal(name).requires(EvolutionPolicyServer::owner)
                     .then(Commands.literal("enable").executes(ctx -> change(ctx.getSource(), feature, true)))
                     .then(Commands.literal("disable").executes(ctx -> change(ctx.getSource(), feature, false))));
@@ -93,6 +102,9 @@ public final class EvolutionPolicyServer {
         var policy = view.policy();
         source.sendSuccess(() -> Component.literal("Evolution: NPC growth " + state(policy.npcGrowth())
                 + ", monster growth " + state(policy.monsterGrowth()) + ", factions " + state(policy.factions())
+                + ", supernatural combat " + state(policy.supernaturalCombat())
+                + ", NPC Partial Authority " + state(policy.npcPartialAuthority())
+                + ", NPC Complete Authority " + state(policy.npcPartialAuthority() && policy.npcCompleteAuthority())
                 + ". Offline progression is disabled."), false);
         return 1;
     }

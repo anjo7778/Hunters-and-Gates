@@ -6,8 +6,12 @@ on:
     paths:
       - 'addon/**'
       - 'powers/**'
+      - 'asset-library/**'
+      - 'tools/verify_asset_library.py'
       - 'tools/verify_infinite_evolution.py'
+      - 'tools/verify_npc_authority_acquisition.py'
       - 'tests/test_infinite_evolution_evidence.py'
+      - 'tests/test_npc_authority_acquisition_evidence.py'
       - '.github/workflows/infinite-evolution.yml'
   workflow_dispatch:
 
@@ -40,7 +44,9 @@ jobs:
       - name: Check evidence rejection controls and deterministic family sources
         run: |
           python -m unittest discover -s tests -p test_infinite_evolution_evidence.py -v
+          python -m unittest discover -s tests -p test_npc_authority_acquisition_evidence.py -v
           python tools/family_content.py generate --check
+          python tools/verify_asset_library.py
       - name: Obtain the existing hash-pinned runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Compile and verify affected units in the original full pack profile
@@ -54,6 +60,8 @@ jobs:
           --tests '*TimeSkipGuard*' --tests '*Faction*' --tests '*MonsterSociety*'
           --tests '*EliteObjectives*' --tests '*MonsterCampaign*'
           --tests '*MonsterCapacity*' --tests '*MonsterDisasters*'
+          --tests '*Authority*' --tests '*Supernatural*' --tests '*ManualWait*'
+          --tests '*NativeSprintLease*' --tests '*StoryTimeProtection*' --tests '*SavedPlayerTimeProtection*'
           :compileGameTestJava
       - name: Execute native expansion cases in a disposable world
         working-directory: addon
@@ -61,7 +69,7 @@ jobs:
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
           '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
           -PfullPackRuntime=true
-          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip'
+          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects'
           :runGameTestServer
       - name: Require every named case at this exact commit
         run: python tools/verify_infinite_evolution.py --source "$EXACT_SOURCE"
@@ -76,3 +84,47 @@ jobs:
             addon/build/test-results/test/
             addon/build/gametest-world/gametest-results.xml
             addon/build/gametest-world/logs/latest.log
+
+  npc-authority-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Obtain the existing hash-pinned runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run the original boss discovery, fragment pickup and attunement journey
+        working-directory: addon
+        run: >-
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
+          '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
+          -PfullPackRuntime=true :runNpcAuthorityAcquisitionGameTest
+      - name: Require original source and custody evidence at this commit
+        run: >-
+          python tools/verify_npc_authority_acquisition.py --source "$EXACT_SOURCE"
+          --output test-results/infinite-evolution/npc-authority-source
+      - name: Retain native evidence without publishing a modpack
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: infinite-evolution-authority-source-${{ github.sha }}
+          if-no-files-found: warn
+          path: |
+            test-results/infinite-evolution/npc-authority-source/
+            addon/build/gametest-npc-authority-acquisition/gametest-results.xml
+            addon/build/gametest-npc-authority-acquisition/npc-authority-acquisition-evidence.json
+            addon/build/gametest-npc-authority-acquisition/npc-authority-acquisition-source.json
+            addon/build/gametest-npc-authority-acquisition/fresh-world.marker
+            addon/build/gametest-npc-authority-acquisition/logs/latest.log

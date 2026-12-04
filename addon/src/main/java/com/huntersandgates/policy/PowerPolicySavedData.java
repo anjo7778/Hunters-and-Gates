@@ -16,6 +16,7 @@ public final class PowerPolicySavedData extends SavedData {
     static final int SCHEMA = 1;
     private PowerPolicy policy;
     private final PowerOwnership ownership = new PowerOwnership();
+    private AuthorityLedger authorities = new AuthorityLedger();
     private long revision;
     private boolean legacyUniqueBlocked;
     private CompoundTag quarantined;
@@ -32,6 +33,10 @@ public final class PowerPolicySavedData extends SavedData {
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public boolean legacyUniqueBlocked() { return legacyUniqueBlocked; }
     PowerOwnership ownership() { return ownership; }
+    AuthorityLedger authorities() { return authorities; }
+    /** Authority/custody transactions share the exact existing policy revision and dirty owner. */
+    void authorityChanged() { writable(); changed(); }
+    boolean authorityWritable() { return healthy() && revision < Long.MAX_VALUE; }
 
     void changePolicy(PowerPolicy next) {
         writable();
@@ -75,7 +80,9 @@ public final class PowerPolicySavedData extends SavedData {
     public static PowerPolicySavedData load(CompoundTag saved, HolderLookup.Provider registries) {
         try {
             require(saved, "schema", Tag.TAG_INT);
-            if (saved.getInt("schema") != SCHEMA) throw new IllegalArgumentException("Unknown world policy schema");
+            int schema = saved.getInt("schema");
+            if (schema != SCHEMA && schema != 2) throw new IllegalArgumentException("Unknown world policy schema");
+            if (schema == SCHEMA && saved.contains("authorities")) throw new IllegalArgumentException("Authority archive cannot be downgraded");
             require(saved, "revision", Tag.TAG_LONG);
             require(saved, "legacy_unique_blocked", Tag.TAG_BYTE);
             require(saved, "policy_json", Tag.TAG_STRING);
@@ -101,6 +108,10 @@ public final class PowerPolicySavedData extends SavedData {
                     if (!result.ownership.observe(holder, family.getAsString())) throw new IllegalArgumentException("Duplicate saved family");
                 }
             }
+            if (schema == 2) {
+                require(saved, "authorities", Tag.TAG_COMPOUND);
+                result.authorities = AuthorityLedgerNbt.read(saved.getCompound("authorities"));
+            }
             result.setDirty(false);
             // Reconcile while the original tag is available to the quarantine path.
             // A saturated revision or catalog overflow must preserve that original tag.
@@ -125,7 +136,8 @@ public final class PowerPolicySavedData extends SavedData {
     @Override public CompoundTag save(CompoundTag saved, HolderLookup.Provider registries) {
         if (quarantined != null) return quarantined.copy();
         if (unreadableFile) throw new IllegalStateException("Do not overwrite an unreadable policy file");
-        saved.putInt("schema", SCHEMA);
+        saved.putInt("schema", authorities.empty() ? SCHEMA : 2);
+        if (authorities.empty()) saved.remove("authorities"); else saved.put("authorities", AuthorityLedgerNbt.write(authorities));
         saved.putLong("revision", revision);
         saved.putBoolean("legacy_unique_blocked", legacyUniqueBlocked);
         saved.putString("policy_json", PowerPolicyCodec.write(policy));

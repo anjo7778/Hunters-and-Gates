@@ -1,6 +1,7 @@
 package com.huntersandgates.platform;
 
 import com.huntersandgates.entity.PowerEffectEntity;
+import com.huntersandgates.evolution.combat.SupernaturalCombatRuntime;
 import com.huntersandgates.families.sans.SansAdvancedTechniqueRules;
 import com.huntersandgates.power.NativeCastCommits;
 import net.solocraft.api.HunterMana;
@@ -52,7 +53,7 @@ public final class PowerRuntime {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;
         final List<LivingEntity> summons;final PowerEffectEntity effect;final PowerEngine.StepLease lease;
         final List<DebuffLease> debuffs;
-        String damageType="";int repeatedHits;
+        String damageType="";int repeatedHits;boolean announced;
         Active(String id,PowerCatalog.Step spec,long until,ServerLevel level,List<LivingEntity> summons,
                PowerEffectEntity effect,PowerEngine.StepLease lease,List<DebuffLease> debuffs){
             this.id=id;this.spec=spec;this.until=until;this.level=level;this.summons=summons;this.effect=effect;
@@ -83,6 +84,27 @@ public final class PowerRuntime {
     }
     public static int activeCount(){return ACTIVE.values().stream().mapToInt(List::size).sum();}
     public static int activeCount(LivingEntity actor){return ACTIVE.getOrDefault(actor,List.of()).size();}
+    /** Observation of the original timed owner, not a second duration or domain registry. */
+    public static boolean ownsTimedLease(LivingEntity actor,PowerEngine.StepLease lease){
+        if(actor==null||lease==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease&&valid(actor,state,level.getGameTime()));
+    }
+    public record DomainView(LivingEntity actor,PowerEngine.StepLease lease,double radius) {}
+    /** The fixed runtime cap bounds the scan; crowded overlaps fail closed instead of arbitrarily choosing a winner. */
+    public static List<DomainView> domainsNear(LivingEntity actor){
+        if(actor==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return List.of();
+        var found=new ArrayList<DomainView>();
+        for(var entry:ACTIVE.entrySet()){
+            var source=entry.getKey();if(source.level()!=level||source==actor)continue;
+            for(var state:entry.getValue())if(state.spec.type()==PowerCatalog.Operator.DOMAIN&&valid(source,state,level.getGameTime())){
+                double radius=state.spec.number("radius",5);
+                if(source.distanceToSqr(actor)>(radius+16)*(radius+16))continue;
+                found.add(new DomainView(source,state.lease,radius));
+                if(found.size()>16)return List.of();
+            }
+        }
+        found.sort(Comparator.comparing(view->view.actor().getUUID()));return List.copyOf(found);
+    }
     /** Read-only view of real live owned summon leases; untrusted tags alone never establish ownership. */
     public static List<LivingEntity> liveOwnedSummons(LivingEntity actor){
         if(actor==null||!actor.isAlive()||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return List.of();
@@ -101,8 +123,12 @@ public final class PowerRuntime {
         var spec=lease.step();
         boolean extension=spec.type()==PowerCatalog.Operator.EXTENSION;
         if(extension&&!com.huntersandgates.platform.extensions.FamilyModules.permitsStatus(actor,target,effect,lease))return false;
-        boolean ownedDomain=spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("ash");
-        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain&&!extension
+        boolean pressure=SupernaturalCombatRuntime.pressure(lease.abilityId());
+        if(pressure&&!SupernaturalCombatRuntime.pressureTarget(actor,target,lease))return false;
+        boolean recovery=SupernaturalCombatRuntime.limitBreak(lease.abilityId());
+        if(recovery&&(actor!=target||!SupernaturalCombatRuntime.ownsRecovery(actor,lease)))return false;
+        boolean ownedDomain=spec.type()==PowerCatalog.Operator.DOMAIN&&(spec.text("mode","").equals("ash")||pressure);
+        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain&&!extension&&!recovery
                 &&!com.huntersandgates.tournament.TournamentSuppression.limited(actor))return target.addEffect(effect,actor);
         String effectId=BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString();
         boolean explicit=effectId.equals(spec.text("effect",""))&&effect.getAmplifier()<=spec.integer("amplifier",0);
@@ -154,6 +180,8 @@ public final class PowerRuntime {
                 ||!status.effect.contributed||target.getEffect(status.effect.owned.getEffect())!=status.effect.carrier)return false;
         if(status.lease.step().type()==PowerCatalog.Operator.EXTENSION)
             return com.huntersandgates.platform.extensions.FamilyModules.permitsStatus(actor,target,status.admitted,status.lease);
+        if(SupernaturalCombatRuntime.pressure(status.lease.abilityId()))return SupernaturalCombatRuntime.pressureTarget(actor,target,status.lease);
+        if(SupernaturalCombatRuntime.limitBreak(status.lease.abilityId()))return SupernaturalCombatRuntime.ownsRecovery(actor,status.lease);
         return status.lease.step().type()!=PowerCatalog.Operator.DOMAIN||target.distanceToSqr(actor)<=Math.pow(status.lease.step().number("radius",5),2);
     }
     private static boolean settleStatus(LivingEntity actor,OwnedStatus status){
@@ -176,6 +204,16 @@ public final class PowerRuntime {
     }
     public static boolean activate(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(!admitted(actor,id,spec))return false;
+        if(SupernaturalCombatRuntime.pressure(id)){
+            if(spec.type()!=PowerCatalog.Operator.DOMAIN)return false;
+            var lease=PowerEngine.lease(actor,id,spec);
+            if(lease==null||!canStartTimed(actor,id)||!SupernaturalCombatRuntime.canStartPressure(actor,lease))return false;
+            return NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(SupernaturalCombatRuntime.paid(actor,lease)&&SupernaturalCombatRuntime.canStartPressure(actor,lease)
+                        &&timedWithLease(actor,id,spec,new ArrayList<>(),List.of(),lease))
+                    committedTechnique(actor,lease);
+            });
+        }
         if(SansAdvancedTechniqueRules.DOMINION.equals(id)){
             if(!(actor instanceof ServerPlayer)||spec.type()!=PowerCatalog.Operator.DOMAIN||HunterMana.isFree(actor))return false;
             var lease=PowerEngine.lease(actor,id,spec);
@@ -235,16 +273,41 @@ public final class PowerRuntime {
     }
     public static boolean buff(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(spec==null||(spec.type()!=PowerCatalog.Operator.BUFF&&spec.type()!=PowerCatalog.Operator.TRANSFORMATION))return false;
+        if(SupernaturalCombatRuntime.limitBreak(id)){
+            if(!admitted(actor,id,spec))return false;
+            var opportunity=SupernaturalCombatRuntime.breakOpportunity(actor);var lease=PowerEngine.lease(actor,id,spec);
+            if(opportunity==null||lease==null||!canStartTimed(actor,id))return false;
+            return NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(SupernaturalCombatRuntime.consumeBreak(actor,opportunity,lease,receipt)
+                        &&timedWithLease(actor,id,spec,new ArrayList<>(),List.of(),lease)){
+                    applyBuffAttributes(actor,id,spec,lease);SupernaturalCombatRuntime.breakStarted(actor,lease);
+                    committedTechnique(actor,lease);
+                }
+            });
+        }
         if(!timed(actor,id,spec,new ArrayList<>()))return false;
+        var lease=ACTIVE.get(actor).stream().filter(state->state.id.equals(id)).findFirst().orElseThrow().lease;
+        applyBuffAttributes(actor,id,spec,lease);return true;
+    }
+    private static void applyBuffAttributes(LivingEntity actor,String id,PowerCatalog.Step spec,PowerEngine.StepLease lease){
         ResourceLocation key=ResourceLocation.fromNamespaceAndPath("huntersgates",id);
         for(var entry:Map.of(Attributes.MOVEMENT_SPEED,spec.number("movement_speed",0),Attributes.ATTACK_DAMAGE,spec.number("attack_damage",0),Attributes.SCALE,spec.type()==PowerCatalog.Operator.TRANSFORMATION?spec.number("scale",spec.number("radius",1))-1:0,Attributes.ARMOR,spec.number("armor",0),Attributes.ATTACK_SPEED,spec.number("attack_speed",0),Attributes.KNOCKBACK_RESISTANCE,spec.number("knockback_resistance",0)).entrySet()){
             var attribute=actor.getAttribute(entry.getKey());if(attribute!=null){attribute.removeModifier(key);if(entry.getValue()!=0)attribute.addTransientModifier(new AttributeModifier(key,entry.getValue(),entry.getKey()==Attributes.ARMOR||entry.getKey()==Attributes.KNOCKBACK_RESISTANCE?AttributeModifier.Operation.ADD_VALUE:AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}
         }
-        var lease=ACTIVE.get(actor).stream().filter(state->state.id.equals(id)).findFirst().orElseThrow().lease;
         if(spec.integer("slow_falling",0)>0)applyStatus(actor,actor,new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING,spec.integer("duration_ticks",160)),lease);
         if(spec.integer("resistance",0)>0)applyStatus(actor,actor,new MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,spec.integer("duration_ticks",160),Math.min(3,spec.integer("resistance",1)-1)),lease);
         com.huntersandgates.tournament.TournamentSuppression.maintain(actor);
-        return true;
+    }
+    private static void committedTechnique(LivingEntity actor,PowerEngine.StepLease lease){
+        if(!SupernaturalCombatRuntime.paid(actor,lease))return;
+        var state=ACTIVE.getOrDefault(actor,List.of()).stream().filter(s->s.lease==lease&&valid(actor,s,actor.level().getGameTime())).findFirst().orElse(null);
+        if(state==null||state.announced)return;
+        state.announced=true;
+        var ability=PowerCatalog.get().abilities().get(lease.abilityId());
+        FamilySounds.cast(actor,ability.family());
+        if(!lease.valid(actor))return;
+        com.huntersandgates.platform.extensions.FamilyModules.afterExecution(actor,ability);
+        if(lease.valid(actor))com.huntersandgates.citylife.TrainingService.executed(actor,ability);
     }
     private static boolean debuff(LivingEntity actor,String id,PowerCatalog.Step spec){
         var targets=targets(actor,spec.number("range",12));if(targets.isEmpty())return false;
@@ -277,7 +340,9 @@ public final class PowerRuntime {
         for(var target:targets(actor,radius).stream().limit(spec.integer("target_limit",8)).toList()){
             if(target.position().distanceToSqr(origin)>radius*radius)continue;
             if(spec.text("mode","").equals("cone")&&target.position().subtract(actor.position()).normalize().dot(PowerTargets.aim(actor))<.2)continue;
-            if(spec.number("damage",3)>0&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",3)),spec,lease))hits++;
+            double output=spec.type()==PowerCatalog.Operator.DOMAIN?SupernaturalCombatRuntime.domainFraction(actor,target,lease):1;
+            if(output<=0)continue;
+            if(spec.number("damage",3)>0&&PowerTargets.hit(actor,target,(float)(PowerEngine.damage(actor,spec.number("damage",3))*output),spec,lease))hits++;
             String mode=spec.text("mode","");
             if(Set.of("root","stasis","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.min(spec.integer("duration_ticks",100),Math.max(25,spec.integer("pulse_ticks",20)+5)),lease);
             if(spec.number("damage",3)<=0&&!spec.text("effect","").isBlank()||mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec,lease);

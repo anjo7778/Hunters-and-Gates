@@ -258,6 +258,10 @@ public final class NativeAegisDiscovery {
             ||!mob.isDeadOrDying()||!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
         if(approved.npc()==null){if(!(killer instanceof ServerPlayer player)||!UniqueAegisService.survival(player))return;}
         else if(!(killer instanceof HunterEntity hunter)||!approved.npc().equals(npcParty(hunter,approved.instance())))return;
+        if(approved.npc()!=null&&killer instanceof HunterEntity hunter)
+            NativeAuthorityDiscovery.nativeNpcDrop(event,hunter,approved.finder(),
+                    new com.huntersandgates.policy.AuthorityLedger.Source(approved.instance(),approved.encounter(),approved.marker(),
+                            level.getServer().overworld().getGameTime()));
         var discovery=UniqueAegisLedger.get(level.getServer()).discover(approved.finder(),approved.instance(),
             approved.encounter(),approved.marker()).orElse(null);
         if(discovery!=null){
@@ -313,7 +317,10 @@ public final class NativeAegisDiscovery {
     @SubscribeEvent public static void npcTick(EntityTickEvent.Post event){
         if(event.getEntity() instanceof HunterEntity hunter&&!hunter.level().isClientSide&&hunter.tickCount%20==0
                 &&ModList.get().isLoaded("hunter_society"))
+        {
             com.huntersandgates.society.commerce.NpcAegisEscrow.tick(hunter);
+            com.huntersandgates.society.commerce.NpcAuthorityEscrow.tick(hunter);
+        }
     }
     static ItemStack core(UniqueAegisLedger.Discovery discovery){
         var stack=new ItemStack(ArtifactContent.AEGIS_CORE.get());

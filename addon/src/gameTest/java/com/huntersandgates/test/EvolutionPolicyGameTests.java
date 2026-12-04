@@ -33,6 +33,13 @@ public final class EvolutionPolicyGameTests {
         helper.assertTrue(restored.healthy() && restored.policy().equals(data.policy())
                         && restored.save(new CompoundTag(), registries).equals(original),
                 "Native compressed persistence retains the exact per-world choice and revision");
+        var legacy = original.copy(); legacy.putInt("schema",1);
+        legacy.remove("supernatural_combat"); legacy.remove("npc_partial_authority"); legacy.remove("npc_complete_authority");
+        var migrated = EvolutionPolicyData.load(legacy,registries);
+        helper.assertTrue(migrated.healthy() && migrated.policy().npcGrowth() && migrated.policy().factions()
+                        && !migrated.policy().supernaturalCombat() && !migrated.policy().npcPartialAuthority()
+                        && !migrated.policy().npcCompleteAuthority(),
+                "Earlier adopted worlds keep their choices without silently gaining advanced combat or Authority");
         var invalid = original.copy(); invalid.putInt("schema", 99); invalid.putString("future", "preserve");
         var quarantined = EvolutionPolicyData.load(invalid, registries);
         helper.assertTrue(!quarantined.healthy() && !quarantined.isDirty()

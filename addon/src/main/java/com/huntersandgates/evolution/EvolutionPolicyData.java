@@ -30,11 +30,14 @@ public final class EvolutionPolicyData extends SavedData {
     public static EvolutionPolicyData unreadable() { return new EvolutionPolicyData(null, null, true); }
     public static EvolutionPolicyData load(CompoundTag root, HolderLookup.Provider registries) {
         try {
-            if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") != 1
+            if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") < 1 || root.getInt("schema") > 2
                     || !root.contains("revision", Tag.TAG_LONG))
                 throw new IllegalArgumentException("Unsupported evolution policy schema");
             EvolutionPolicy policy = new EvolutionPolicy(root.getLong("revision"), flag(root, "npc_growth"),
-                    flag(root, "monster_growth"), flag(root, "factions"));
+                    flag(root, "monster_growth"), flag(root, "factions"),
+                    root.getInt("schema") >= 2 && flag(root,"supernatural_combat"),
+                    root.getInt("schema") >= 2 && flag(root,"npc_partial_authority"),
+                    root.getInt("schema") >= 2 && flag(root,"npc_complete_authority"));
             return new EvolutionPolicyData(policy, null, false);
         } catch (RuntimeException invalid) {
             LogUtils.getLogger().error("Hunters & Gates preserved invalid evolution policy: {}", invalid.getMessage());
@@ -49,8 +52,12 @@ public final class EvolutionPolicyData extends SavedData {
     @Override public CompoundTag save(CompoundTag root, HolderLookup.Provider registries) {
         if (quarantined != null) return quarantined.copy();
         EvolutionPolicy value = policy();
-        root.putInt("schema", 1); root.putLong("revision", value.revision());
+        root.putInt("schema", 2); root.putLong("revision", value.revision());
         root.putBoolean("npc_growth", value.npcGrowth()); root.putBoolean("monster_growth", value.monsterGrowth());
-        root.putBoolean("factions", value.factions()); return root;
+        root.putBoolean("factions", value.factions());
+        root.putBoolean("supernatural_combat",value.supernaturalCombat());
+        root.putBoolean("npc_partial_authority",value.npcPartialAuthority());
+        root.putBoolean("npc_complete_authority",value.npcCompleteAuthority());
+        return root;
     }
 }

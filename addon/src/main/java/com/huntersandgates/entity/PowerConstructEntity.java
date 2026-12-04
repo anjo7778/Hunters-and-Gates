@@ -8,6 +8,8 @@ import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.families.sans.SansBlasterProfiles;
 import com.huntersandgates.families.sans.SansBlasterPlacement;
 import com.huntersandgates.power.NativeCastCommits;
+import com.huntersandgates.evolution.combat.SupernaturalCombatRules;
+import com.huntersandgates.evolution.combat.SupernaturalCombatRuntime;
 import java.util.Comparator;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -77,6 +79,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private int formationCount=3,pierce=1;
     private String formationMode="";
     private final java.util.Set<UUID> struck=new java.util.HashSet<>();
+    private final java.util.Set<UUID> clashed=new java.util.HashSet<>();
+    private long processedTick=Long.MIN_VALUE,trajectoryTick=Long.MIN_VALUE;
+    private Vec3 trajectoryStart=Vec3.ZERO,trajectoryEnd=Vec3.ZERO;
 
     public PowerConstructEntity(EntityType<? extends PowerConstructEntity> type, Level level) {
         super(type, level);
@@ -293,6 +298,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     @Override public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel level)) return;
+        processedTick=level.getGameTime();
         if(profiled&&level.getEntity(ownerId) instanceof LivingEntity pendingOwner&&lease.profilePending(pendingOwner))return;
         age++;
         entityData.set(AGE,age);
@@ -358,6 +364,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
         Vec3 start = position();
         Vec3 fullEnd = start.add(getDeltaMovement());
         Vec3 end = PowerCombat.blockedEnd(level, this, start, fullEnd);
+        trajectoryTick=level.getGameTime();trajectoryStart=start;trajectoryEnd=end;
+        clashProjectiles(level,player,start,end);
+        if(isRemoved())return;
         java.util.List<LivingEntity> hits = level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(.4),
                         target -> NativeHunterAccess.isValidTarget(player, target)
                                 && !struck.contains(target.getUUID())
@@ -377,6 +386,90 @@ public final class PowerConstructEntity extends Entity implements software.berni
         if (end.distanceToSqr(fullEnd) > .0001) { discard(); return; }
         if (age % 2 == 0) level.sendParticles(kind()==SPELL?com.huntersandgates.platform.FamilyParticles.ambient(family()):kind() == SWORD ? ParticleTypes.ENCHANT : ParticleTypes.END_ROD,
                 getX(), getY(), getZ(), kind()==SPELL?3:1, .04, .04, .04, .01);
+    }
+
+    /** Read-only remaining native impact; clashes spend this actual field, never an invented damage pool. */
+    public float remainingImpact(){return damage;}
+    public int clashCount(){return clashed.size();}
+    private boolean clashEligible(LivingEntity actor){
+        return !isRemoved()&&isAddedToLevel()&&(kind()==SPELL||kind()==SWORD&&flying())&&age<=lifetime
+                &&specification!=null&&lease!=null&&clashed.size()<16
+                &&Float.isFinite(damage)&&damage>0&&damage<=1024
+                &&getDeltaMovement().lengthSqr()>1e-9&&getDeltaMovement().lengthSqr()<=16
+                &&SupernaturalCombatRules.clashCompatible(familyId,familyId)
+                &&PowerCombat.isCurrentSession(actor,castSession)&&SupernaturalCombatRuntime.paid(actor,lease);
+    }
+    private record Contact(PowerConstructEntity other,LivingEntity actor,Vec3 start,Vec3 end,double time) {}
+    private void clashProjectiles(ServerLevel level,LivingEntity actor,Vec3 start,Vec3 end){
+        if(!clashEligible(actor))return;
+        var nearby=level.getEntitiesOfClass(PowerConstructEntity.class,new AABB(start,end).inflate(4.6),other->other!=this&&!other.isRemoved());
+        // Query only loaded entities and decline crowded ambiguity before any mutation.
+        if(nearby.size()>32)return;
+        var contacts=new java.util.ArrayList<Contact>();
+        Vec3 travel=end.subtract(start);long now=level.getGameTime();
+        for(var other:nearby){
+            if(other.ownerId==null||clashed.contains(other.getUUID())||other.clashed.contains(getUUID())||ownerId.equals(other.ownerId)
+                    ||!(level.getEntity(other.ownerId) instanceof LivingEntity opponent)||!other.clashEligible(opponent)
+                    ||!SupernaturalCombatRules.clashCompatible(familyId,other.familyId)
+                    ||lease.nativeCastIdentity().equals(other.lease.nativeCastIdentity())
+                    ||!NativeHunterAccess.isValidTarget(actor,opponent)||!NativeHunterAccess.isValidTarget(opponent,actor)
+                    ||com.huntersandgates.platform.PowerTargets.ally(actor,opponent)
+                    ||other.processedTick==now&&other.trajectoryTick!=now
+                    ||other.processedTick!=now&&other.age>=other.lifetime)continue;
+            Vec3 otherStart=other.trajectoryTick==now?other.trajectoryStart:other.position();
+            Vec3 otherEnd=other.trajectoryTick==now?other.trajectoryEnd
+                    :PowerCombat.blockedEnd(level,other,otherStart,otherStart.add(other.getDeltaMovement()));
+            Vec3 opposing=otherEnd.subtract(otherStart);
+            if(travel.normalize().dot(opposing.normalize())>-.5)continue;
+            Vec3 relative=start.subtract(otherStart),velocity=travel.subtract(opposing);
+            var contact=SupernaturalCombatRules.contact(relative.x,relative.y,relative.z,velocity.x,velocity.y,velocity.z,.55);
+            if(contact.isEmpty())continue;
+            double at=contact.getAsDouble();
+            if(nativeVictimBefore(level,actor,start,end,at)||other.nativeVictimBefore(level,opponent,otherStart,otherEnd,at))continue;
+            contacts.add(new Contact(other,opponent,otherStart,otherEnd,at));
+        }
+        contacts.sort(Comparator.comparingDouble(Contact::time).thenComparing(contact->contact.other().getUUID()));
+        int resolved=0;
+        for(var contact:contacts){
+            var other=contact.other();var opponent=contact.actor();
+            if(resolved>=4||!clashEligible(actor))break;
+            if(!other.clashEligible(opponent)||clashed.contains(other.getUUID())||other.clashed.contains(getUUID())
+                    ||!NativeHunterAccess.isValidTarget(actor,opponent)||!NativeHunterAccess.isValidTarget(opponent,actor)
+                    ||com.huntersandgates.platform.PowerTargets.ally(actor,opponent))continue;
+            var result=SupernaturalCombatRules.clash(familyId,other.familyId,damage,other.damage);
+            if(result.isEmpty())continue;
+            var spent=result.get();
+            // Reserve both peers before presentation/native knockback callbacks can reenter.
+            clashed.add(other.getUUID());other.clashed.add(getUUID());
+            damage=spent.firstRemaining();other.damage=spent.secondRemaining();resolved++;
+            Vec3 point=start.lerp(end,contact.time()).lerp(contact.start().lerp(contact.end(),contact.time()),.5);
+            level.sendParticles(ParticleTypes.FLASH,point.x,point.y,point.z,1,0,0,0,0);
+            level.sendParticles(ParticleTypes.CRIT,point.x,point.y,point.z,10,.3,.3,.3,.08);
+            level.playSound(null,point.x,point.y,point.z,SoundEvents.GENERIC_EXPLODE,SoundSource.PLAYERS,.4f,1.6f);
+            clashImpulse(level,actor,opponent,point,spent.shockImpulse(),other);
+            if(other.damage<=0)other.discard();
+            if(damage<=0){discard();break;}
+        }
+    }
+    private boolean nativeVictimBefore(ServerLevel level,LivingEntity actor,Vec3 start,Vec3 end,double contact){
+        double length=start.distanceToSqr(end);
+        if(length<1e-9)return true;
+        return level.getEntitiesOfClass(LivingEntity.class,new AABB(start,end).inflate(.4),target->
+                !struck.contains(target.getUUID())&&NativeHunterAccess.isValidTarget(actor,target)&&clearLineTo(level,start,target))
+                .stream().anyMatch(target->target.getBoundingBox().inflate(.18).clip(start,end)
+                    .map(point->start.distanceToSqr(point)<length*contact*contact).orElse(false));
+    }
+    private void clashImpulse(ServerLevel level,LivingEntity actor,LivingEntity opponent,Vec3 point,double impulse,PowerConstructEntity other){
+        var targets=level.getEntitiesOfClass(LivingEntity.class,new AABB(point,point).inflate(2.5),target->
+                target.isAlive()&&NativeHunterAccess.isValidTarget(actor,target)&&NativeHunterAccess.isValidTarget(opponent,target)
+                &&!com.huntersandgates.platform.PowerTargets.ally(actor,target)&&!com.huntersandgates.platform.PowerTargets.ally(opponent,target)
+                &&clearLineTo(level,point,target)).stream().sorted(Comparator.comparingDouble(target->target.position().distanceToSqr(point))).limit(8).toList();
+        double share=impulse/Math.max(1,targets.size());
+        for(var target:targets){
+            if(!SupernaturalCombatRuntime.paid(actor,lease)||!SupernaturalCombatRuntime.paid(opponent,other.lease))break;
+            double x=point.x-target.getX(),z=point.z-target.getZ();
+            if(x*x+z*z>1e-8)target.knockback(share,x,z);
+        }
     }
 
     private void tickCorridorProjectile(ServerLevel level,LivingEntity player){

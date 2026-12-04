@@ -5,7 +5,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.solocraft.network.SololevelingModVariables;
 
-/** Individual mastery unlocks techniques; legacy Authority retains its native System/level gate. */
+/** Individual mastery unlocks techniques; NPC Authority additionally requires authentic attunement and authored trials. */
 public final class PowerEvolution {
     public static final int AUTHORITY_NATIVE_LEVEL=100;
     private PowerEvolution() {}
@@ -23,6 +23,7 @@ public final class PowerEvolution {
     }
     public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
         if(ability==null)return false;
+        if(!com.huntersandgates.evolution.combat.SupernaturalCombatRuntime.techniqueAllowed(actor,ability))return false;
         if(com.huntersandgates.families.sans.SansRoadmapRules.contains(ability.id()))return actor instanceof ServerPlayer player
                 &&com.huntersandgates.families.sans.SansRoadmapRules.eligible(player,ability);
         if(ability.family().equals("sans")&&com.huntersandgates.families.sans.SansTechniqueRules.playerOnly(ability.id()))
@@ -36,6 +37,8 @@ public final class PowerEvolution {
         if(!ability.tier().equals("authority"))return ability.tier().equals("awakening")
                 ||com.huntersandgates.progression.PowerProgression.effective(actor,ability.family()).ordinal()>=ability.requiredMastery().ordinal()
                 ||com.huntersandgates.progression.PowerProgression.legacyAbility(actor,ability.id());
+        if(actor instanceof net.solocraft.entity.HunterEntity hunter)
+            return com.huntersandgates.society.SocietyPowerAccess.canUseAuthority(hunter,ability);
         if(!(actor instanceof ServerPlayer player)||!NativeHunterAccess.isSystemPlayer(player))return false;
         var state=player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
         return state!=null&&state.isPresent()&&Double.isFinite(state.get().Level)&&state.get().Level>=AUTHORITY_NATIVE_LEVEL;

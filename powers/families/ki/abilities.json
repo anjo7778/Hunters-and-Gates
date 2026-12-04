@@ -72,6 +72,31 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "ki_presence",
+      "family": "ki",
+      "name": "Hunter Ki Pressure",
+      "summary": "Ki Pressure \u2014 Ki",
+      "detail": "Optional supernatural combat: spend real native mana or managed fatigue to project six seconds of controlled pressure. Only visible, aware, actively hostile opponents with a substantial physical disadvantage receive owned Weakness I. Resolve and nearby allies resist it; leaving range or ending the source removes its contribution.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pressure",
+          "radius": 6,
+          "damage": 0,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 6,
+          "effect": "minecraft:weakness",
+          "amplifier": 0
+        }
+      ]
     }
   ]
 }

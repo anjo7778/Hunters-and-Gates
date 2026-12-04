@@ -262,6 +262,15 @@ neoForge {
             systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_aegis_native_acquisition$'
             gameDirectory = layout.buildDirectory.dir('gametest-npc-aegis-acquisition').get().asFile
         }
+        npcAuthorityAcquisitionGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.npcAuthorityAcquisition', 'true'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_authority_native_acquisition$'
+            gameDirectory = layout.buildDirectory.dir('gametest-npc-authority-acquisition').get().asFile
+        }
         workshopRestart {
             // Normal dedicated Main reopens saved level.dat. GameTestServer
             // creates new PrimaryLevelData and cannot prove process recovery.
@@ -621,6 +630,68 @@ def prepareNpcAegisAcquisitionEnvironment = tasks.register('prepareNpcAegisAcqui
 
 tasks.named('runNpcAegisAcquisitionGameTest').configure {
     dependsOn prepareNpcAegisAcquisitionEnvironment
+}
+
+def prepareNpcAuthorityAcquisitionEnvironment = tasks.register('prepareNpcAuthorityAcquisitionEnvironment') {
+    group = 'verification'
+    description = 'Creates a fresh disposable native NPC Authority acquisition world with exact-source evidence.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+    doLast {
+        if (!fullPackRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Genuine NPC Authority acquisition requires the pinned full pack with Hunter Society and no optional candidate runtime.')
+        def directory = layout.buildDirectory.dir('gametest-npc-authority-acquisition').get().asFile
+        // The complete native drop and custody route consumes a unique source.
+        // Only this task-owned disposable test directory may be recreated.
+        delete directory
+        directory.mkdirs()
+        def freshWorldRun = UUID.randomUUID().toString()
+        new File(directory, 'fresh-world.marker').text = freshWorldRun + '\n'
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes fresh NPC Authority acquisition directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        def repository = file('..').toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> files ->
+            def result = new TreeMap<String, String>()
+            files.findAll { it.isFile() }.each { source ->
+                def absolute = source.toPath().toAbsolutePath().normalize()
+                if (!absolute.startsWith(repository)) throw new GradleException('NPC Authority evidence source escapes the repository.')
+                def name = repository.relativize(absolute).toString().replace(File.separatorChar, '/' as char)
+                def digest = MessageDigest.getInstance('SHA-256')
+                source.withInputStream { stream ->
+                    byte[] buffer = new byte[65536]
+                    int count
+                    while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+                }
+                result.put(name, digest.digest().encodeHex().toString())
+            }
+            result
+        }
+        def sources = new ArrayList<File>(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json')])
+        def compiled = new ArrayList<File>(fileTree(sourceSets.main.java.destinationDirectory.get().asFile)
+                .matching { include '**/*.class' }.files)
+        compiled.addAll(fileTree(sourceSets.gameTest.java.destinationDirectory.get().asFile)
+                .matching { include '**/*.class' }.files)
+        if (compiled.isEmpty()) throw new GradleException('NPC Authority acquisition has no actual compiled classes.')
+        def manifest = [schema: 1, fresh_world_run: freshWorldRun, runtime_profile: gameTestProfile,
+                        source_files: hashes(sources), compiled_files: hashes(compiled)]
+        new File(directory, 'npc-authority-acquisition-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
+}
+
+tasks.named('runNpcAuthorityAcquisitionGameTest').configure {
+    dependsOn prepareNpcAuthorityAcquisitionEnvironment
 }
 
 tasks.register('prepareWorkshopRestartEnvironment') {

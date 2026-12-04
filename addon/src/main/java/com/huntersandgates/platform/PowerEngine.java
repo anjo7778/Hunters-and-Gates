@@ -126,7 +126,9 @@ public final class PowerEngine {
             var ability=abilityId==null?null:PowerCatalog.get().abilities().get(abilityId);
             return identity(actor)&&blasters.eligible(actor)&&refinement.eligible(actor)&&PowerCombat.eligible(actor,family)&&PowerCombat.canUseAbility(actor,abilityId)
                     &&(borrowedDefinition.isBlank()||borrowAllowed(actor,borrowedDefinition,abilityId))
-                    &&(ability==null||PowerEvolution.canUse(actor,ability));
+                    &&(ability==null||PowerEvolution.canUse(actor,ability))
+                    &&(!(actor instanceof net.solocraft.entity.HunterEntity hunter)
+                        ||SocietyPowerAccess.permitsAuthorityStep(hunter,ability,step));
         }
         public boolean valid(LivingEntity actor){return planningValid(actor)&&funding.getAsBoolean();}
         public boolean validAtDeath(LivingEntity actor){
@@ -162,16 +164,21 @@ public final class PowerEngine {
             for(var step:ability.steps()){
                 if(!PowerCombat.eligible(caster,family)||!PowerCombat.canUseAbility(caster,ability.id()))break;
                 String operationId=index++==0?ability.id():ability.id()+"_"+index;
+                if(caster instanceof net.solocraft.entity.HunterEntity hunter
+                        &&!SocietyPowerAccess.permitsAuthorityStep(hunter,ability,step))continue;
                 if(pendingDash&&step.type()==PowerCatalog.Operator.AREA_ATTACK){changed|=PowerOperations.afterDash(caster,operationId,step);continue;}
                 boolean performed=executeStep(caster,family,operationId,step);changed|=performed;
                 if(performed&&step.type()==PowerCatalog.Operator.DASH)pendingDash=true;
             }
             boolean funded=com.huntersandgates.platform.extensions.FamilyModules.requiresFunding(ability);
-            if(changed&&!funded&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
-            if(changed&&!funded)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
+            boolean committedLater=funded
+                    ||com.huntersandgates.evolution.combat.SupernaturalCombatRuntime.pressure(ability.id())
+                    ||com.huntersandgates.evolution.combat.SupernaturalCombatRuntime.limitBreak(ability.id());
+            if(changed&&!committedLater&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
+            if(changed&&!committedLater)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
             // Funded/profile plans are inert until their native commit; that owner
             // records their laboratory result only after the original payment succeeds.
-            if(changed&&!funded&&!NativeCastCommits.pendingProfile(caster,ability.id()).getAsBoolean())
+            if(changed&&!committedLater&&!NativeCastCommits.pendingProfile(caster,ability.id()).getAsBoolean())
                 com.huntersandgates.citylife.TrainingService.executed(caster,ability);
             return changed;
         }finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}

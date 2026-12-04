@@ -129,7 +129,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         });
     }
 
-    static final class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
+    static class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
         static final int CHECKPOINT_FILE_LIMIT=8*1024*1024;
         static final long CHECKPOINT_NBT_BUDGET=64L*1024*1024;
         static final int MAX_NATIVE_RETURN_RECOVERY_DAYS=7;

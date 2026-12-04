@@ -141,6 +141,8 @@ public final class PowerMasteryEvents {
         if(previous!=null&&!previous.ability().equals(ability.id())&&now>=previous.tick()&&now-previous.tick()<=80)tactics.add(Tactic.COMBINATION);
         var evidence=new MasteryEvidence(UUID.randomUUID(),encounter.id,target.getUUID(),ability.id(),kind,now,Math.min(1_000_000,magnitude),hostile,false,false,tactics);
         var challenges=PowerMasteryCatalog.challenges(ability.family());
+        if(actor instanceof net.solocraft.entity.HunterEntity hunter)
+            challenges=com.huntersandgates.society.SocietyPowerAccess.withAuthorityTrials(hunter,ability.family(),challenges);
         // Optional Sans branch certifications use the same real, filtered outcomes
         // and durable progression owner, and cannot advance ordinary Master.
         if(actor instanceof net.minecraft.server.level.ServerPlayer player&&ability.family().equals("sans")
@@ -149,6 +151,8 @@ public final class PowerMasteryEvents {
             challenges=com.huntersandgates.families.sans.SansBranchMastery.withCertificates(progress,challenges);
         }
         PowerProgression.observe(actor,ability.family(),challenges,evidence);
+        if(actor instanceof net.solocraft.entity.HunterEntity hunter)
+            com.huntersandgates.society.SocietyPowerAccess.finishAuthorityTrials(hunter,ability.family());
         encounter.lastUseful=now;
     }
     private static Encounter encounter(LivingEntity actor){

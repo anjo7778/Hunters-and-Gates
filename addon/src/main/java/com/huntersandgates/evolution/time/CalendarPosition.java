@@ -76,6 +76,18 @@ public record CalendarPosition(long solarDay, CalendarPhase phase,
         return (int) (((nativeDayTime() % SOLAR_UNITS_PER_DAY + 6_000) % SOLAR_UNITS_PER_DAY) * 60 / 1_000);
     }
 
+    /** Native simulation quanta to the next occurrence of a phase; at most one fractional quantum past it. */
+    public long ticksUntilNext(CalendarPhase target, LivingTimeSettings settings) {
+        Objects.requireNonNull(target); Objects.requireNonNull(settings);
+        BigInteger ticks = denominator.subtract(numerator).multiply(BigInteger.valueOf(settings.durationTicks(phase)));
+        CalendarPhase current = phase.next();
+        while (current != target) {
+            ticks = ticks.add(denominator.multiply(BigInteger.valueOf(settings.durationTicks(current))));
+            current = current.next();
+        }
+        return ticks.add(denominator).subtract(BigInteger.ONE).divide(denominator).longValueExact();
+    }
+
     public CalendarPosition advance(long completedTicks, LivingTimeSettings settings) {
         Objects.requireNonNull(settings, "settings");
         if (completedTicks < 0) throw new IllegalArgumentException("Negative calendar advance");

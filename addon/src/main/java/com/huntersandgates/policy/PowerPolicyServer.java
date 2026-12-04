@@ -183,6 +183,74 @@ public final class PowerPolicyServer {
         requireThread(server);return java.util.Set.copyOf(data(server).ownership().families(holder));
     }
 
+    /** Existing availability, reservation and uniqueness remain authoritative for new Authority grants. */
+    public static boolean mayEarnNpcAuthority(MinecraftServer server, PowerHolder holder, String family, boolean complete) {
+        if (server == null || !server.isSameThread() || holder == null
+                || holder.kind() != PowerHolder.Kind.NATIVE_HUNTER || "sans".equals(family)
+                || !com.huntersandgates.evolution.EvolutionPolicyServer.npcPartialAuthorityEnabled(server)
+                || complete && !com.huntersandgates.evolution.EvolutionPolicyServer.npcCompleteAuthorityEnabled(server)) return false;
+        var definition = PowerCatalog.get().families().get(family);
+        var saved = data(server);
+        return definition != null && definition.authorityEligible() && definition.enabled() && definition.npcUse()
+                && saved.healthy() && saved.ownership().families(holder).contains(family)
+                && allowed(server, saved, holder, family);
+    }
+
+    public static Optional<AuthorityLedger.Fragment> authorityFragment(MinecraftServer server, UUID identity) {
+        requireThread(server); var saved = data(server);
+        return saved.healthy() ? saved.authorities().fragment(identity) : Optional.empty();
+    }
+
+    public static Optional<AuthorityLedger.Grant> authorityGrant(MinecraftServer server, AuthorityLedger.Key owner) {
+        requireThread(server); var saved = data(server);
+        return saved.healthy() ? saved.authorities().grant(owner) : Optional.empty();
+    }
+
+    public static boolean authoritySourceAvailable(MinecraftServer server, UUID instance) {
+        requireThread(server); var saved = data(server);
+        return saved.authorityWritable() && saved.authorities().sourceAvailable(instance);
+    }
+
+    /** Trusted original native boss-room death/drop observer only; no command or packet calls this issuance boundary. */
+    public static Optional<AuthorityLedger.Fragment> discoverAuthorityFragment(MinecraftServer server,
+            AuthorityLedger.Key owner, AuthorityLedger.Source source, UUID originalDrop) {
+        requireThread(server); var saved = data(server);
+        if (!saved.authorityWritable() || !mayEarnNpcAuthority(server, owner.holder(), owner.family(), false)) return Optional.empty();
+        var next = saved.authorities().discover(owner, source, originalDrop);
+        if (next.isPresent()) saved.authorityChanged(); return next;
+    }
+
+    /** Caller authenticates and moves the one actual original ground item into the existing native escrow. */
+    public static Optional<AuthorityLedger.Fragment> storeAuthorityFragment(MinecraftServer server, AuthorityLedger.Fragment expected) {
+        requireThread(server); var saved = data(server);
+        if (!saved.authorityWritable() || expected == null
+                || !mayEarnNpcAuthority(server, expected.owner().holder(), expected.owner().family(), false)) return Optional.empty();
+        var next = saved.authorities().store(expected);
+        if (next.isPresent()) saved.authorityChanged(); return next;
+    }
+
+    /** Original stored item and real family mastery must be validated by the NPC custody adapter first. */
+    public static Optional<AuthorityLedger.Grant> attuneAuthorityFragment(MinecraftServer server,
+            AuthorityLedger.Fragment expected, long tick) {
+        requireThread(server); var saved = data(server);
+        if (!saved.authorityWritable() || expected == null || tick < 0 || tick == Long.MAX_VALUE
+                || !mayEarnNpcAuthority(server, expected.owner().holder(), expected.owner().family(), false)) return Optional.empty();
+        boolean complete = mayEarnNpcAuthority(server, expected.owner().holder(), expected.owner().family(), true);
+        var next = saved.authorities().attune(expected, tick, complete);
+        if (next.isPresent()) saved.authorityChanged(); return next;
+    }
+
+    /** Certification consumes authored post-attunement trial receipts, never native level or a client claim. */
+    public static Optional<AuthorityLedger.Grant> certifyNpcAuthority(MinecraftServer server,
+            AuthorityLedger.Grant expected, AuthorityLedger.Stage stage, long tick) {
+        requireThread(server); var saved = data(server);
+        if (!saved.authorityWritable() || expected == null
+                || !mayEarnNpcAuthority(server, expected.owner().holder(), expected.owner().family(), stage == AuthorityLedger.Stage.COMPLETE))
+            return Optional.empty();
+        var next = saved.authorities().certify(expected, stage, tick);
+        if (next.isPresent()) saved.authorityChanged(); return next;
+    }
+
     /** Additional acquisition keeps every existing claim; all ordinary restrictions still apply. */
     public static Optional<String> tryAcquireAdditional(MinecraftServer server,PowerHolder holder,String family){
         requireThread(server);var saved=data(server);

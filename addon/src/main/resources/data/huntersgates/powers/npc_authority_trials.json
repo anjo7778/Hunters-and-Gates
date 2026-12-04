@@ -1,0 +1,1243 @@
+{
+  "schema": 1,
+  "families": {
+    "adaptation": {
+      "partial": [
+        {
+          "id": "authority_adaptation_partial_control",
+          "name": "Adaptation Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Adaptive Carapace across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "guard"
+          ],
+          "abilities": [
+            "adaptation_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_adaptation_partial_balance",
+          "name": "Adaptation Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Adaptive Recovery across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "heal"
+          ],
+          "abilities": [
+            "adaptation_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_adaptation_complete_control",
+          "name": "Adaptation Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Adaptation Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "guard"
+          ],
+          "abilities": [
+            "adaptation_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_adaptation_complete_balance",
+          "name": "Adaptation Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Adaptive Recovery across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "heal"
+          ],
+          "abilities": [
+            "adaptation_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "vector_manipulation": {
+      "partial": [
+        {
+          "id": "authority_vector_manipulation_partial_control",
+          "name": "Vector Manipulation Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Vector Reversal across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "intercept"
+          ],
+          "abilities": [
+            "vector_manipulation_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_vector_manipulation_partial_balance",
+          "name": "Vector Manipulation Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Vector Impulse across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit"
+          ],
+          "abilities": [
+            "vector_manipulation_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_vector_manipulation_complete_control",
+          "name": "Vector Manipulation Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Vector Manipulation Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "intercept"
+          ],
+          "abilities": [
+            "vector_manipulation_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_vector_manipulation_complete_balance",
+          "name": "Vector Manipulation Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Vector Impulse across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit"
+          ],
+          "abilities": [
+            "vector_manipulation_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "creation": {
+      "partial": [
+        {
+          "id": "authority_creation_partial_control",
+          "name": "Creation Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Guardian Fabrication across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "summon_assist"
+          ],
+          "abilities": [
+            "creation_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_creation_partial_balance",
+          "name": "Creation Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Mend Matter across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "repair"
+          ],
+          "abilities": [
+            "creation_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_creation_complete_control",
+          "name": "Creation Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Creation Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "summon_assist"
+          ],
+          "abilities": [
+            "creation_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_creation_complete_balance",
+          "name": "Creation Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Mend Matter across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "repair"
+          ],
+          "abilities": [
+            "creation_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "destruction": {
+      "partial": [
+        {
+          "id": "authority_destruction_partial_control",
+          "name": "Destruction Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Erasure Ray across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "beam"
+          ],
+          "abilities": [
+            "destruction_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_destruction_partial_balance",
+          "name": "Destruction Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Annihilation Pulse across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit"
+          ],
+          "abilities": [
+            "destruction_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_destruction_complete_control",
+          "name": "Destruction Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Destruction Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "beam"
+          ],
+          "abilities": [
+            "destruction_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_destruction_complete_balance",
+          "name": "Destruction Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Annihilation Pulse across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit"
+          ],
+          "abilities": [
+            "destruction_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "divine_energy": {
+      "partial": [
+        {
+          "id": "authority_divine_energy_partial_control",
+          "name": "Divine Energy Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Sanctified Ray across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "beam"
+          ],
+          "abilities": [
+            "divine_energy_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_divine_energy_partial_balance",
+          "name": "Divine Energy Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Divine Grace across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "heal"
+          ],
+          "abilities": [
+            "divine_energy_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_divine_energy_complete_control",
+          "name": "Divine Energy Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Divine Energy Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "beam"
+          ],
+          "abilities": [
+            "divine_energy_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_divine_energy_complete_balance",
+          "name": "Divine Energy Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Divine Grace across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "heal"
+          ],
+          "abilities": [
+            "divine_energy_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "dimensional_manipulation": {
+      "partial": [
+        {
+          "id": "authority_dimensional_manipulation_partial_control",
+          "name": "Dimensional Manipulation Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Rift Lattice across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "beam"
+          ],
+          "abilities": [
+            "dimensional_manipulation_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_dimensional_manipulation_partial_balance",
+          "name": "Dimensional Manipulation Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Folded Refuge across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "guard"
+          ],
+          "abilities": [
+            "dimensional_manipulation_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_dimensional_manipulation_complete_control",
+          "name": "Dimensional Manipulation Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Dimensional Manipulation Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "beam"
+          ],
+          "abilities": [
+            "dimensional_manipulation_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_dimensional_manipulation_complete_balance",
+          "name": "Dimensional Manipulation Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Folded Refuge across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "guard"
+          ],
+          "abilities": [
+            "dimensional_manipulation_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "gravity": {
+      "partial": [
+        {
+          "id": "authority_gravity_partial_control",
+          "name": "Gravity Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Gravitic Well across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "domain"
+          ],
+          "abilities": [
+            "gravity_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_gravity_partial_balance",
+          "name": "Gravity Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Repulsion across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit"
+          ],
+          "abilities": [
+            "gravity_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_gravity_complete_control",
+          "name": "Gravity Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Gravity Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "domain"
+          ],
+          "abilities": [
+            "gravity_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_gravity_complete_balance",
+          "name": "Gravity Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Repulsion across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit"
+          ],
+          "abilities": [
+            "gravity_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "limitless": {
+      "partial": [
+        {
+          "id": "authority_limitless_partial_control",
+          "name": "Limitless Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Infinity Veil across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "intercept"
+          ],
+          "abilities": [
+            "limitless_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_limitless_partial_balance",
+          "name": "Limitless Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Convergence across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "domain"
+          ],
+          "abilities": [
+            "limitless_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_limitless_complete_control",
+          "name": "Limitless Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Limitless Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "intercept"
+          ],
+          "abilities": [
+            "limitless_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_limitless_complete_balance",
+          "name": "Limitless Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Convergence across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "domain"
+          ],
+          "abilities": [
+            "limitless_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "probability": {
+      "partial": [
+        {
+          "id": "authority_probability_partial_control",
+          "name": "Probability Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Fortune Ward across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "guard"
+          ],
+          "abilities": [
+            "probability_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_probability_partial_balance",
+          "name": "Probability Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Misfortune Field across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "domain"
+          ],
+          "abilities": [
+            "probability_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_probability_complete_control",
+          "name": "Probability Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Probability Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "guard"
+          ],
+          "abilities": [
+            "probability_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_probability_complete_balance",
+          "name": "Probability Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Misfortune Field across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "domain"
+          ],
+          "abilities": [
+            "probability_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "reality": {
+      "partial": [
+        {
+          "id": "authority_reality_partial_control",
+          "name": "Reality Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Rule of Stillness across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "domain"
+          ],
+          "abilities": [
+            "reality_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_reality_partial_balance",
+          "name": "Reality Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Restorative Rewrite across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "heal"
+          ],
+          "abilities": [
+            "reality_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_reality_complete_control",
+          "name": "Reality Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Reality Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "domain"
+          ],
+          "abilities": [
+            "reality_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_reality_complete_balance",
+          "name": "Reality Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Restorative Rewrite across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "heal"
+          ],
+          "abilities": [
+            "reality_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "time": {
+      "partial": [
+        {
+          "id": "authority_time_partial_control",
+          "name": "Time Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Temporal Lock across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "time_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_time_partial_balance",
+          "name": "Time Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Borrowed Moment across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit"
+          ],
+          "abilities": [
+            "time_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_time_complete_control",
+          "name": "Time Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Time Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "time_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_time_complete_balance",
+          "name": "Time Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Borrowed Moment across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit"
+          ],
+          "abilities": [
+            "time_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "ability_theft": {
+      "partial": [
+        {
+          "id": "authority_ability_theft_partial_control",
+          "name": "Ability Theft Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Seize Technique across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "ability_theft_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_ability_theft_partial_balance",
+          "name": "Ability Theft Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Stolen Echo across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit",
+            "beam",
+            "chain"
+          ],
+          "abilities": [
+            "ability_theft_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_ability_theft_complete_control",
+          "name": "Ability Theft Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Ability Theft Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "ability_theft_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_ability_theft_complete_balance",
+          "name": "Ability Theft Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Stolen Echo across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit",
+            "beam",
+            "chain"
+          ],
+          "abilities": [
+            "ability_theft_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "partial": [
+        {
+          "id": "authority_copy_partial_control",
+          "name": "Copy Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Observe Technique across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "copy_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_copy_partial_balance",
+          "name": "Copy Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Replay Technique across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit",
+            "beam",
+            "chain"
+          ],
+          "abilities": [
+            "copy_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_copy_complete_control",
+          "name": "Copy Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Copy Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "copy_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_copy_complete_balance",
+          "name": "Copy Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Replay Technique across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "hit",
+            "beam",
+            "chain"
+          ],
+          "abilities": [
+            "copy_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "necromancy": {
+      "partial": [
+        {
+          "id": "authority_necromancy_partial_control",
+          "name": "Necromancy Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Skeletal Retainer across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "summon_assist"
+          ],
+          "abilities": [
+            "necromancy_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_necromancy_partial_balance",
+          "name": "Necromancy Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Grave Grasp across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "necromancy_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_necromancy_complete_control",
+          "name": "Necromancy Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Necromancy Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "summon_assist"
+          ],
+          "abilities": [
+            "necromancy_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_necromancy_complete_balance",
+          "name": "Necromancy Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Grave Grasp across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "necromancy_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    },
+    "soul_manipulation": {
+      "partial": [
+        {
+          "id": "authority_soul_manipulation_partial_control",
+          "name": "Soul Manipulation Partial Expression",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Soul Tether across 6 targets and 6 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "soul_manipulation_1"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_soul_manipulation_partial_balance",
+          "name": "Soul Manipulation Partial Restraint",
+          "objective": "After consuming the authentic partial attunement fragment, achieve 12 useful outcomes with Hunter Soul Ward across 6 targets and 6 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "guard"
+          ],
+          "abilities": [
+            "soul_manipulation_2"
+          ],
+          "outcomes": 12,
+          "targets": 6,
+          "encounters": 6,
+          "minimum_interval": 240,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ],
+      "complete": [
+        {
+          "id": "authority_soul_manipulation_complete_control",
+          "name": "Soul Manipulation Complete Expression",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Soul Manipulation Authority across 10 targets and 10 encounters. Act under real hostile pressure.",
+          "kinds": [
+            "control"
+          ],
+          "abilities": [
+            "soul_manipulation_authority"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "under_pressure"
+          ]
+        },
+        {
+          "id": "authority_soul_manipulation_complete_balance",
+          "name": "Soul Manipulation Complete Restraint",
+          "objective": "After consuming the authentic complete attunement fragment, achieve 24 useful outcomes with Hunter Soul Ward across 10 targets and 10 encounters. Combine it with a different owned family technique.",
+          "kinds": [
+            "guard"
+          ],
+          "abilities": [
+            "soul_manipulation_2"
+          ],
+          "outcomes": 24,
+          "targets": 10,
+          "encounters": 10,
+          "minimum_interval": 300,
+          "minimum_magnitude": 0.5,
+          "tactics": [
+            "combination"
+          ]
+        }
+      ]
+    }
+  }
+}

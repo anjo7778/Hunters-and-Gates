@@ -52,8 +52,8 @@
       "id": "soul_manipulation_authority",
       "family": "soul_manipulation",
       "name": "Hunter Soul Manipulation Authority",
-      "summary": "God-class expression of Soul Manipulation.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "summary": "Authority expression of Soul Manipulation.",
+      "detail": "Players earn this technique through the existing native System route. Eligible NPCs require the world's optional Authority policy, an authentic fragment attunement and completed family trials. Partial permits its primary expression; Complete also permits its accompanying ward. Authority does not grant God rank or Ascension.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
@@ -76,6 +76,31 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "soul_manipulation_presence",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Pressure",
+      "summary": "Soul Pressure \u2014 Soul Manipulation",
+      "detail": "Optional supernatural combat: spend real native mana or managed fatigue to project six seconds of controlled pressure. Only visible, aware, actively hostile opponents with a substantial physical disadvantage receive owned Weakness I. Resolve and nearby allies resist it; leaving range or ending the source removes its contribution.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pressure",
+          "radius": 6,
+          "damage": 0,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 6,
+          "effect": "minecraft:weakness",
+          "amplifier": 0
+        }
+      ]
     }
   ]
 }

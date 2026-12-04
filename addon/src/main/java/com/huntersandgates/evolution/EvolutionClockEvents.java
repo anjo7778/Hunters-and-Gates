@@ -3,17 +3,20 @@ package com.huntersandgates.evolution;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.evolution.time.LivingTimeServer;
 import com.huntersandgates.evolution.time.LivingTimeSettings;
+import com.huntersandgates.evolution.time.ManualWaitServer;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.Locale;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /** Keeps the solar checkpoint inside the native level tick, before autosave. */
@@ -22,18 +25,34 @@ public final class EvolutionClockEvents {
     private EvolutionClockEvents() {}
 
     @SubscribeEvent public static void before(LevelTickEvent.Pre event) {
-        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD)
+        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
             LivingTimeServer.beforeTick(level.getServer());
+            ManualWaitServer.beforeTick(level.getServer());
+        }
     }
     @SubscribeEvent public static void after(LevelTickEvent.Post event) {
-        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD)
+        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
             LivingTimeServer.afterTick(level.getServer());
+            ManualWaitServer.afterTick(level.getServer());
+        }
     }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { LivingTimeServer.stop(event.getServer()); }
+    @SubscribeEvent public static void stopping(ServerStoppingEvent event) { ManualWaitServer.stopping(event.getServer()); }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
+        ManualWaitServer.stop(event.getServer()); LivingTimeServer.stop(event.getServer());
+    }
 
     @SubscribeEvent public static void commands(RegisterCommandsEvent event) {
         var root = Commands.literal("hunterclock").executes(ctx -> status(ctx.getSource()));
         root.then(Commands.literal("status").executes(ctx -> status(ctx.getSource())));
+        root.then(Commands.literal("waitstatus").executes(ctx -> waitStatus(ctx.getSource())));
+        root.then(Commands.literal("wait").requires(EvolutionClockEvents::mayWait)
+                .then(Commands.argument("minutes", IntegerArgumentType.integer(1,105))
+                .executes(ctx -> waitResult(ctx.getSource(), ManualWaitServer.start(ctx.getSource().getPlayerOrException(),
+                        IntegerArgumentType.getInteger(ctx,"minutes"))))));
+        root.then(Commands.literal("morning").requires(EvolutionClockEvents::mayWait)
+                .executes(ctx -> waitResult(ctx.getSource(), ManualWaitServer.untilMorning(ctx.getSource().getPlayerOrException()))));
+        root.then(Commands.literal("cancel").requires(EvolutionClockEvents::mayWait)
+                .executes(ctx -> waitResult(ctx.getSource(), ManualWaitServer.cancel(ctx.getSource().getPlayerOrException()))));
         root.then(Commands.literal("enable").requires(LivingTimeServer::canEdit)
                 .executes(ctx -> enabled(ctx.getSource(), true)));
         root.then(Commands.literal("disable").requires(LivingTimeServer::canEdit)
@@ -52,6 +71,19 @@ public final class EvolutionClockEvents {
     }
     private static IntegerArgumentType minutes() {
         return IntegerArgumentType.integer(LivingTimeSettings.MIN_PHASE_MINUTES, LivingTimeSettings.MAX_PHASE_MINUTES);
+    }
+    private static boolean mayWait(CommandSourceStack source) {
+        return source.getEntity() instanceof ServerPlayer && !source.getServer().isDedicatedServer()
+                && LivingTimeServer.canEdit(source);
+    }
+    private static int waitResult(CommandSourceStack source, ManualWaitServer.Result result) {
+        if (!result.accepted()) { source.sendFailure(Component.literal(result.message())); return 0; }
+        source.sendSuccess(() -> Component.literal(result.message()),false); return 1;
+    }
+    private static int waitStatus(CommandSourceStack source) {
+        var current=ManualWaitServer.status(source.getServer());
+        if (!current.healthy()) { source.sendFailure(Component.literal(current.notice())); return 0; }
+        source.sendSuccess(() -> Component.literal(current.notice()),false); return 1;
     }
     private static int enabled(CommandSourceStack source, boolean enabled) {
         var current = LivingTimeServer.status(source.getServer());

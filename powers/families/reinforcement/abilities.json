@@ -71,6 +71,55 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "reinforcement_presence",
+      "family": "reinforcement",
+      "name": "Hunter Battle Presence",
+      "summary": "Battle Presence \u2014 Reinforcement",
+      "detail": "Optional supernatural combat: spend real native mana or managed fatigue to project six seconds of controlled pressure. Only visible, aware, actively hostile opponents with a substantial physical disadvantage receive owned Weakness I. Resolve and nearby allies resist it; leaving range or ending the source removes its contribution.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pressure",
+          "radius": 6,
+          "damage": 0,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 6,
+          "effect": "minecraft:weakness",
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "reinforcement_limit_break",
+      "family": "reinforcement",
+      "name": "Hunter Last Reserve",
+      "summary": "Last Reserve \u2014 Reinforcement",
+      "detail": "Optional supernatural combat: an Expert who lost at least one fifth of maximum health to real enemy hits within five seconds and remains at or below thirty percent health may spend native resources for four seconds of reinforcement. Four seconds of owned Weakness II follow; a two-minute native cooldown and the consumed injury opportunity prevent repeated activation.",
+      "color": "RED",
+      "cost": "HIGH",
+      "cooldown_ticks": 2400,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "buff",
+          "mode": "limit_break",
+          "duration_ticks": 80,
+          "attack_damage": 0.4,
+          "attack_speed": 0.2,
+          "movement_speed": 0.1,
+          "effect": "minecraft:weakness",
+          "amplifier": 1
+        }
+      ]
     }
   ]
 }

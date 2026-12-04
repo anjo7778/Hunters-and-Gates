@@ -626,5 +626,8 @@
   "key.huntersgates.soul_right": "Move Soul Right",
   "key.huntersgates.soul_up": "Move Soul Up",
   "key.huntersgates.soul_down": "Move Soul Down",
-  "message.huntersgates.soul_control_inputs": "Soul Control inputs · Release: %s"
+  "message.huntersgates.soul_control_inputs": "Soul Control inputs · Release: %s",
+  "item.huntersgates.authority_fragment": "Unbound Authority Fragment",
+  "item.huntersgates.authority_fragment.named": "%s Authority Fragment",
+  "item.huntersgates.authority_fragment.desc": "Bound to its original Hunter. Transcendent mastery, attunement and later family trials are required; possession grants no rank or System."
 }

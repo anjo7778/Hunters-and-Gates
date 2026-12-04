@@ -93,7 +93,7 @@ public final class LivingTimeServer {
             try { point = CalendarPosition.fromNativeDayTime(server.overworld().getDayTime()); }
             catch (IllegalArgumentException ignored) { /* Explicit unavailable projection below. */ }
             return new Snapshot(true, false, false, 0, LivingTimeSettings.defaults(), null, point,
-                    LivingTimeState.PauseReason.NONE, "Living Time is disabled. Selected durations are 60/35/5/5 minutes; enabling starts a new calendar epoch. Schedule, offline, and manual-skip adapters are pending.");
+                    LivingTimeState.PauseReason.NONE, "Living Time is disabled. Selected durations are 60/35/5/5 minutes; enabling starts a new calendar epoch and permits protected native wait requests. Offline advancement is disabled.");
         }
         if (!data.healthy(server.overworld().getSeed()))
             return new Snapshot(false, false, true, -1, LivingTimeSettings.defaults(), null, null,
@@ -102,7 +102,7 @@ public final class LivingTimeServer {
         boolean paused = state.pauseReason() != LivingTimeState.PauseReason.NONE;
         String notice = paused ? "Living Time paused: " + state.pauseReason()
                 + ". Inspect native time; disable then explicitly enable to establish a new epoch. No missing time or world outcomes were applied."
-                : state.settings().enabled() ? "Solar clock active. Native combat and vehicle ticks are unchanged. Calendar schedule integration remains partial; offline progression and manual skips are not yet integrated."
+                : state.settings().enabled() ? "Solar clock active. Native combat and vehicle ticks are unchanged. Protected native waits are available through the owner commands; calendar schedule integration remains partial and offline advancement is disabled."
                 : "Living Time disabled; native solar progression remains active. Offline progression and manual catch-up are not applied.";
         CalendarPosition displayed = state.position();
         if (!state.settings().enabled()) {
@@ -169,7 +169,7 @@ public final class LivingTimeServer {
             TICKS.remove(server);
             if (settings.enabled()) installNativeRate(server, next); else releaseNativeRate(server, previous);
             synchronize(server);
-            return new Result("applied", settings.enabled() ? "Living Time enabled for this world. Only the solar clock is currently integrated."
+            return new Result("applied", settings.enabled() ? "Living Time enabled for this world with the selected solar durations. Native gameplay ticks are unchanged."
                     : "Living Time disabled for this world.", status(server));
         } catch (IllegalArgumentException | IllegalStateException | ArithmeticException invalid) {
             return new Result("invalid", invalid.getMessage(), status(server));

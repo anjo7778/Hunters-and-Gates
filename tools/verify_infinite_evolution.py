@@ -27,25 +27,44 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "ownerCommandsDriveRealSlowNativeTicksAndRestoreThePriorProvider",
     "evolvingExceptionalIndividualEarnsOnlyCommittedNativeVictoryAndRetainsIt",
     "boundedCommerceCardTypesRoundTrip",
+    "nativeAuthorityRequiresOwnedFragmentAndLaterRealOutcomes",
+    "nativeAuthorityPolicyChangesRevokeOnlyConditionalSteps",
+    "authorityArchiveRoundTripsAndQuarantinesMalformedGrants",
+    "optionalPressureRequiresPaymentAwarenessAndStrengthAndReleasesOnlyItsStatuses",
+    "lastReserveUsesRealEnemyInjuryThenPaidBoostAndCostlyNativeRecovery",
+    "paidOpposingProjectilesClashAndRealOpposingDomainsContestOnlyTheirOverlap",
+    "originalManagedDecisionProvesFatigueAndCannotReuseAPaymentAfterSessionCleanup",
+    "twentyActualNativeSprintTicksKeepNormalRateAndFinishTheirOwnController",
+    "nativeReplacementRevokesTheOldLeaseEvenForAnIdenticalBurstSize",
+    "nativeWaitRejectsANonOwnerWithoutCreatingProgressOrStartingSprint",
 ))
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
     "EvolutionCombatMathTest", "EvolutionPresentationTest", "MonsterEvolutionTest",
     "FactionDecisionRulesTest", "CalendarPositionTest", "LivingTimeStateTest",
     "LivingTimeSavedDataTest", "EcologyDayAnchorTest", "TimeSkipGuardTest",
+    "AuthorityLedgerTest", "NpcAuthorityTrialsTest", "SupernaturalCombatRulesTest",
+    "ManualWaitSavedDataTest", "ManualWaitStateTest", "NativeSprintLeaseTest",
+    "SavedPlayerTimeProtectionTest", "StoryTimeProtectionTest",
 ))
 
 
 def cases(path: Path) -> list[ET.Element]:
     if not path.is_file() or path.stat().st_size > 16_000_000:
         raise ValueError(f"Missing or oversized test report: {path}")
-    root = ET.parse(path).getroot()
+    raw=path.read_bytes()
+    if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+        raise ValueError(f"Unexpected XML declarations in {path}")
+    root = ET.fromstring(raw)
     result = list(root.iter("testcase"))
     if not result:
         raise ValueError(f"No executed cases in {path}")
     for case in result:
-        if any(case.find(kind) is not None for kind in ("failure", "error", "skipped")):
+        if case.get("status", "run") not in {"run", "pass", "passed"} or any(case.find(kind) is not None for kind in ("failure", "error", "skipped")):
             raise ValueError(f"Unsuccessful test: {case.get('name')} in {path}")
+    for suite in root.iter("testsuite"):
+        if any(suite.get(field, "0") != "0" for field in ("failures", "errors", "skipped", "disabled")):
+            raise ValueError(f"Unsuccessful suite in {path}")
     return result
 
 
@@ -87,7 +106,10 @@ def main() -> None:
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if actual != args.source:
         raise ValueError("Verification checkout differs from the requested source")
-    subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", "addon/src", "powers", "tools/verify_infinite_evolution.py"], check=True)
+    source_paths=("addon", "powers", "tools", "tests", ".github/workflows", "asset-library", "pack.lock.json", "manifest.json", "overrides")
+    subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", *source_paths], check=True)
+    if subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "--", *source_paths],text=True).strip():
+        raise ValueError("Verification checkout contains untracked source or acceptance inputs")
     native_count = verify_native(args.native)
     unit_count = verify_unit(args.unit)
     receipt = {

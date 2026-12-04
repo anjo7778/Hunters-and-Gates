@@ -40,6 +40,11 @@ OSTEOFORGE_KEYS = {
 
 PHASE6_LANGUAGE_KEYS = "asset-library/phase6-localization-keys.json"
 PHASE6_LANGUAGE_KEYS_SHA256 = "e4ad271b551a521802715e12530667608f84086df5425f7c22063ffe4eeb1ff2"
+EVOLUTION_LANGUAGE_KEYS = {
+    "item.huntersgates.authority_fragment",
+    "item.huntersgates.authority_fragment.named",
+    "item.huntersgates.authority_fragment.desc",
+}
 
 
 def verify_osteoforge_language(root):
@@ -52,6 +57,7 @@ def verify_osteoforge_language(root):
         checked_hash(declared, PHASE6_LANGUAGE_KEYS_SHA256,
                      "Phase 6 localization key catalog integrity mismatch")
         expected.update(json.loads(declared)["keys"])
+        expected.update(EVOLUTION_LANGUAGE_KEYS)
     if len(data) > (65536 if has_phase6 else 2048):
         raise ValueError("Oversized Osteoforge localization")
 
@@ -303,6 +309,7 @@ def verify(root=ROOT, jar=None):
     # Do not derive this allowlist from the manifest being validated.
     additional_phase6_models = {
         'models/item/' + name + '.json' for name in '''
+        authority_fragment
         nightglass_charm
         nightglass_charm_focus
         eclipse_lens

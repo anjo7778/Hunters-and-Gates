@@ -8,7 +8,7 @@
       "objective": "Use Hunter Temporal Lock for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
       "unlocks": "intermediate",
       "kinds": [
-        "domain"
+        "control"
       ],
       "abilities": [
         "time_1"
@@ -46,7 +46,7 @@
       "objective": "Use Hunter Temporal Lock for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
       "unlocks": "expert",
       "kinds": [
-        "domain"
+        "control"
       ],
       "abilities": [
         "time_1"
@@ -88,7 +88,7 @@
       "objective": "Use Hunter Temporal Lock for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
       "unlocks": "transcendent",
       "kinds": [
-        "domain"
+        "control"
       ],
       "abilities": [
         "time_1"

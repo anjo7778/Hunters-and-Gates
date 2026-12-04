@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import packlib
+import mts_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "profiles" / "global-automotive" / "catalog.json"
@@ -79,12 +80,14 @@ def build(source, output, cohort="all", fetch=packlib.download):
         raise packlib.PackError("Automotive candidate conflicts with a base mod.")
     receipt = {"schema": 1, "cohort": cohort, "status": "downloaded_not_qualified",
                "source": str(source), "packs": []}
+    inventories = []
     for row in rows:
         url = cdn_url(row)
         data = fetch(url)
         if (not isinstance(data, bytes) or not 0 < len(data) <= packlib.MAX_FILE
                 or not zipfile.is_zipfile(io.BytesIO(data))):
             raise packlib.PackError("Invalid automotive JAR: " + row["id"])
+        inventories.append(mts_inventory.inventory(data, row["id"]))
         mod = {k: row[k] for k in ("name", "projectID", "fileID", "filename", "side", "source")}
         mod.update(url=url, sha256=packlib.digest(data), size=len(data))
         lock["mods"].append(mod)
@@ -100,6 +103,7 @@ def build(source, output, cohort="all", fetch=packlib.download):
         packlib.write_json(candidate / "pack.lock.json", lock)
         packlib.validate(candidate)
         packlib.write_json(candidate / "automotive-receipt.json", receipt)
+        packlib.write_json(candidate / "mts-inventory.json", mts_inventory.summarize(inventories))
         if output.exists() or output.is_symlink():
             raise packlib.PackError("Output appeared during preparation.")
         candidate.rename(output)

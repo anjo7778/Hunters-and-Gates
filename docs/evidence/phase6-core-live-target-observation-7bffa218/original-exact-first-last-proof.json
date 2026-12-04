@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "kind": "root_current_CORE_original_artifact_recovery",
+  "status": "native_failure_preserved",
+  "source": {
+    "event_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "executed": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "run_id": 47375370702,
+    "job_id": 145188923181,
+    "artifact_id": 15863950227
+  },
+  "original_native_log_retrieval": "failed_once_transport_closed_no_retry",
+  "helper": {
+    "commit": "56ce116db8d35e6485253dcd63aad7bc720c42ee",
+    "run_id": 47383762936,
+    "job_id": 145218502961,
+    "conclusion": "success",
+    "original_log": "0df11ff01f04d75b46ab3db9f859344f5f5f2976",
+    "log_receipt": "a79f455a715c92f9f7c6d1452a3a062f5f05c3e8"
+  },
+  "original_zip": {
+    "bytes": 819935,
+    "sha256": "55d836010d25f48705c431c4d65ca91bd83df551a9bcd58a4d796543678447ba",
+    "git_blob": "442f4251b52d935bac0aa2d2a9f5d662d218fc61",
+    "actual_saved_git_blob": "442f4251b52d935bac0aa2d2a9f5d662d218fc61",
+    "original_download_count": 1
+  },
+  "context": {
+    "bytes": 57121,
+    "sha256": "554a3f79a4c1a2c3d0e2aa7cb7df74e5c0088fa3a87e75697b78979b2ca5f7f9",
+    "git_blob": "8ad3277998e63109290a5f227aa36b47035ffb5a"
+  },
+  "inspection": {
+    "bytes": 255480,
+    "sha256": "54180b1fd3728180d71e94957f7e1b6220a511a23d596d679d03bc5da8014485",
+    "git_blob": "35691c4a84ec922fc38ef0d97739034aa2319544"
+  },
+  "literal_records": [
+    {
+      "marker": "HG_NPC_CORE_COLLECTION",
+      "original_log_member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "original_log_identity": {
+        "bytes": 146404,
+        "sha256": "b21cbac01bafc379000154c42f55bae734a572b667e636a05ffdf96a7cc9d574",
+        "git_blob": "95a7a3d790627c1967731b12f53ec6f22b95211e"
+      },
+      "original_json_byte_interval": [
+        133627,
+        138782
+      ],
+      "json": {
+        "bytes": 5155,
+        "sha256": "0501244421aef439c2fd531cd2931a941d24bb93f7ae5027462cc3551477cc02",
+        "git_blob": "ece911eb1ebe9ae1bc229290e6b01418964cb513"
+      },
+      "context": {
+        "bytes": 9381,
+        "sha256": "6e6e7809ab112b8f8bc1b194d5fd7637940bb8d9407ce2ead270cf3e51821a2f",
+        "git_blob": "cda092fee0a4c866827c154019c19d690fad47eb"
+      }
+    },
+    {
+      "marker": "HG_NPC_PHASE0_TERMINAL",
+      "original_log_member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "original_log_identity": {
+        "bytes": 146404,
+        "sha256": "b21cbac01bafc379000154c42f55bae734a572b667e636a05ffdf96a7cc9d574",
+        "git_blob": "95a7a3d790627c1967731b12f53ec6f22b95211e"
+      },
+      "original_json_byte_interval": [
+        138931,
+        140882
+      ],
+      "json": {
+        "bytes": 1951,
+        "sha256": "c0f16dd8bf09472e6f1481322553b4cbf2fb91dac0589436f66cc276f421350d",
+        "git_blob": "4a3ffadf5d67a912ec5021d4f733b11cf5827d41"
+      },
+      "context": {
+        "bytes": 6195,
+        "sha256": "724f0ceed83bc4939802658afb9be0291e433fdca2d06c6a8ad0cf7dafb0a650",
+        "git_blob": "ff29f9245919ec3641754177e59b8c9b08aae1fc"
+      }
+    }
+  ],
+  "observations": {
+    "original_boss_defeated": true,
+    "original_stage": 5,
+    "npc_phase": 0,
+    "original_post_discovery_native_tick_bound": 4000,
+    "bound_reached": true,
+    "wait_branch": "missing_core_lot",
+    "wait_observations": 3999,
+    "portal_query_evaluations_in_retained_waits": 0,
+    "captured_collection_tick_calls": 200,
+    "uncaptured_calls": 0,
+    "observation_errors": 0,
+    "observed_collection_method_returns": 0,
+    "first_and_last_call_last_recorded_native_call": "tick.target_alive",
+    "first_and_last_target_alive": true,
+    "first_and_last_original_body_drop_identity_alive_loaded": true,
+    "first_and_last_prior_party_owner_profile_identity_predicates": true,
+    "first_and_last_actual_and_fixture_lot_after": false,
+    "first_and_last_geometry_scope": "This failure had zero unavailable altar geometry; do not attribute the Linux or Windows failure here."
+  },
+  "limits": [
+    "Only first and last native call operand maps were retained; the200-call count does not establish every middle call's operands.",
+    "Original target UUID is scrubbed and target type/reference relation/assignment origin was not recorded; cause beyond the observed alive-target gate is still unknown.",
+    "The original NPC native XML failed and its strict acquisition receipt remains rejected/incomplete; missing custody outputs and skipped absence/package remain failures or missing.",
+    "Reader success only validates existing original byte/source evidence. No new native acceptance or compiled .class reinspection."
+  ],
+  "scope": "Exact portable headers/completion, byte lengths/SHA256/Git identities checked locally in V8; original JSON also independently sliced from exact literal-context byte intervals and rehashed. No original endpoint requested again."
+}

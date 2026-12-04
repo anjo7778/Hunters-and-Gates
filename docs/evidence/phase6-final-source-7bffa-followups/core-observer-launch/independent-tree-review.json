@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "independent_unlaunched_npc_target_diagnostic_complete_tree_peer",
+  "reviewer": "phase6_ci_audit",
+  "decision": "clear",
+  "candidate": {
+    "commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+    "tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+    "ordered_parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ]
+  },
+  "plan": {
+    "git_blob": "9ac13d2aa7516ad387db1da76f3a8249346f8844",
+    "bytes": 1640148,
+    "sha256": "31537b78b9174ba95ae5042853136707a1dd83cdd7c442d777dcabb607469c27"
+  },
+  "proof": {
+    "git_blob": "21349c4446c2a97cbb0193c9fbface917ed8f60f",
+    "bytes": 9551,
+    "sha256": "66eb2a198229470009f4a93e08c63d5ae842127cf443b5878a81b7c2a1d49210"
+  },
+  "checker": {
+    "git_blob": "25031d09c0a6bd691ac9cd0046707e59b5aa026e",
+    "bytes": 7167,
+    "sha256": "1fdb40636a6e7a49f43f662e20a76748e05763cfda1c5b104b005a150cc6eb92"
+  },
+  "source_peer": {
+    "git_blob": "87898acdd7cc08c7a07a50a3258c97f4904558fa",
+    "bytes": 5556,
+    "sha256": "a5380751a0d1a6423cf2377948fb212663394b9c5eff6984f589d94674bc04d0"
+  },
+  "findings": [
+    "Fresh actual commit and both recursive Git tree APIs bind the exact sole 7bffa parent. Both trees are complete and nontruncated. Every one of 941 directories in each tree was independently re-encoded with native Git mode/name/order/raw-object semantics and SHA-1, reproducing the baseline eb938 and candidate 24cee roots.",
+    "All 7502 candidate leaf tuples and all 941 directory identities equal the frozen plan. Exactly 7495 baseline leaves remain unchanged, five reviewed GameTest leaves are replaced and two leaves are added: the sixth observer source and one diagnostic workflow. There are no removals or unrelated changes.",
+    "All 2653 production leaves, all 19 canonical workflows, all 124 clientTest leaves, and every one of the frozen 50 canonical source/import/asset inputs remain byte-identical. RenderedModernTransitJourneys remains 11acf67e99fc799ce3a67b1ddc10859eefd2dac5.",
+    "The complete filled workflow 477bb14d reverses byte-for-byte to reviewed pending c10e819b by replacing its sole SPEC JSON expression. Only ready=false/null becomes ready=true and the exact six reviewed source identities. Each Git blob, byte length and SHA256 matches the final source manifest and actual tree.",
+    "The original Ubuntu no-cities/no-transport full-pack preparation, one fresh NPC command, unchanged strict verifier, collector, timeouts, permissions and action pins are preserved by that exact whole-workflow reversal. The optional setter flag stays confined to the already-reviewed runtime-step environment.",
+    "This candidate remains an isolated diagnostic. The existing final21 source failures remain failures; this static peer grants neither native success nor source qualification."
+  ],
+  "boundaries": {
+    "original_requests": 0,
+    "local_jvm": false,
+    "native_runtime": false,
+    "refs_or_runs_created": false,
+    "root_owns_launch": true
+  },
+  "source_semantics_limit": "The separate final source peer covers once-only native calls and bounded passive scope. Actual compilation and Mixin/runtime application remain unmeasured until the root-authorized hosted run."
+}

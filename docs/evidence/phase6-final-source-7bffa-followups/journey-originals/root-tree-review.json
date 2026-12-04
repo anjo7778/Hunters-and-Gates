@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "root_original_journey_reader_full_tree_review",
+  "observed_at": "2026-12-04 18:31:17 UTC",
+  "candidate_commit": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+  "tree": "736c355bb4b9c5160e69e5cc4a61214b8ed0eda8",
+  "ordered_parents": [
+    "a4ddbb22b94804cec30a58550c6896834d661e34"
+  ],
+  "plan": "dcca4340e09f225cc1fb47842a7b2603dd733545",
+  "counts": {
+    "before": 7500,
+    "after": 7501,
+    "additions": 1,
+    "replacements": 0,
+    "deletions": 0,
+    "directories": 941
+  },
+  "all7500_base_leaf_tuples_preserved": true,
+  "complete_recursive_API": true,
+  "every_directory_hash_and_root_reencoded": true,
+  "one_workflow_addition": {
+    "path": ".github/workflows/phase6-7bffa-journey-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "10226585d1bf7352f9ef70ea114eb194656717cf"
+  },
+  "production_and_canonical_workflows_and_all_source_verifiers_and_frozen50_unchanged": true,
+  "source_review": "f0b966a6b7617a7ec4df9e4dc60ab7c1f49119b2",
+  "original_zip_not_requested": true,
+  "original_log_not_requested": true,
+  "unlaunched": true,
+  "native_acceptance": false
+}

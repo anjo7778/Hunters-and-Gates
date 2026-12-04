@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "root_passive_core_target_source_review",
+  "observed_at": "2026-12-04 18:09:01 UTC",
+  "verdict": "clear_for_exact_source_fill_and_full_tree_review",
+  "manifest": "4bb806526548afddbbf8515cf765cb6bb27ada0d",
+  "patch": "2e4556539589da80010618c0b8d85255ff3c3611",
+  "source_map": "68e82c381b7e392a2013e78c49e110497407ad0a",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "base_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "size_bytes": 21231,
+      "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+      "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f",
+      "hunks": 7,
+      "forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "base_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "size_bytes": 8327,
+      "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+      "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d",
+      "hunks": 1,
+      "forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "size_bytes": 85608,
+      "sha256": "1bc1de45d55038e5af7741cbddbc3e34be1b813e3cc47eb54cf9d7c2c71a74cf",
+      "git_blob": "3be7c2e0cb1d043172108e4653b4a1449a0cce55",
+      "hunks": 1,
+      "forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "base_blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "size_bytes": 1109,
+      "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23",
+      "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934",
+      "hunks": 1,
+      "forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "base_blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "size_bytes": 376,
+      "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb",
+      "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a",
+      "hunks": 1,
+      "forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "base_blob": null,
+      "size_bytes": 1017,
+      "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103",
+      "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+      "hunks": 1,
+      "forward_reverse_exact": true
+    }
+  ],
+  "full_patch_reconstructed_exactly": true,
+  "hunks": 12,
+  "source_scope": "Six GameTest sources only; five replacements and one addition",
+  "review": [
+    "Only held original boss/player/helper references are supplied at the existing arm site; original target clear and all fixture logic remain exact.",
+    "The existing getTarget return is retained; the same actual isAlive operation executes once before the same boolean is returned. No authoritative predicate is repeated.",
+    "The opt-in Mob setter wrapper forwards its actual receiver/argument once, records bounded caller facts, and preserves exceptions. A normally returned setter is explicitly not proof of accepted target assignment.",
+    "First live target details use passive held-object identity/type/position/removal facts, no NBT initialization, world query, authority query or selection.",
+    "Sixteen held helper references, first32 nonnull stack requests, eight frames per stack,128 characters per frame, one first live record, separate4096-byte/512-character-line bound, and explicit unavailable markers.",
+    "The existing NPC property and additional setter-only property preserve absence isolation. No Gradle, production, verifier, canonical workflow, custody, movement, reach, deadline, or actor change."
+  ],
+  "client_peer": "f4fec5aed535bd5122acf419a2732c610429145c",
+  "runtime_status": "not_run",
+  "does_not_identify_original_target": true,
+  "native_acceptance": false
+}

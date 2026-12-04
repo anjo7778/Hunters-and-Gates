@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "author_windows_original_npc_lair_wrapper_review",
+  "status": "static_copy_clear_pending_independent_wrapper_peer_and_actual_source_binding",
+  "workflow": {
+    "git_blob": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473",
+    "bytes": 12973,
+    "sha256": "60500395e22efbc9ba5c1e2c5b6b0e2d75acf7bb46caa73c536d79856eff945c"
+  },
+  "binding": {
+    "git_blob": "b92a669f244649f10486ea99800d0f4e2782b94a",
+    "bytes": 5405,
+    "sha256": "63e8494338fe36b02d8669696f7e3b951a95749c4529dc57301a5b87ac8d74b7"
+  },
+  "contract": {
+    "git_blob": "b672cca8f090f5f72235d53a55d4ac25aecc71ce",
+    "bytes": 11304,
+    "sha256": "3718c9fd3c96aae8a79807a1aaa8a305d024acf9cd1cf5726052e7d6323201f6"
+  },
+  "byte_proof": {
+    "git_blob": "860705ea628223ac9afe9ddb9eae8003561f78f5",
+    "bytes": 6155,
+    "sha256": "f1dac82cc4fb0afb7972a50e02d185a11e8365bae4ed71cb202f51dd7fc2c557"
+  },
+  "canonical_workflow": {
+    "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+    "bytes": 17435,
+    "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4"
+  },
+  "source_map": {
+    "git_blob": "1b238caba20b9e0addabb7c8043ced8dc90d75ce",
+    "bytes": 1037,
+    "sha256": "0cf786142ac0e54dc1cf97ad4621975ca20b636a9ced1ee59123790eac6a14f8"
+  },
+  "source_handoff": {
+    "git_blob": "db733d4aa083e5ec7f7f974b94fbda05dd9f82f4",
+    "bytes": 4630,
+    "sha256": "800201f89fd54a34e9d3c422d9007f510912390db76008f9f1997f5a0d90efb3"
+  },
+  "root_source_peer": {
+    "git_blob": "210e8d7740705b4baa4ddaa3539490cbbe72c00a",
+    "bytes": 2226,
+    "sha256": "bde863b55ad641b9a3f55d78e02b4b15367fa28078a5bea191ef0ce024853eaa"
+  },
+  "windows_line_ending_policy": {
+    "path": ".gitattributes",
+    "identity": {
+      "git_blob": "6f48faded8606b27ed53e47217d4cce1b0d2aad8",
+      "bytes": 752,
+      "sha256": "e960216875c34c79e81c8c8a8ae4ea168966b8502b0b88109f3911e23a4d658f"
+    },
+    "rule": "* text=auto eol=lf",
+    "finding": "The reviewed Java/resources, Python, Gradle and workflow paths use LF checkout. Raw-byte Git/SHA256 source binding is therefore not based on an unproved Windows CRLF assumption; original evidence paths separately remain -text."
+  },
+  "findings": [
+    {
+      "topic": "Changed source",
+      "finding": "All five source-map entries were fetched and independently rehashed. Final God c548 and the other four exact GameTest files match source map1b238 and root proof210e. No target-observer source is included, and original NPC7276 is outside the five changes."
+    },
+    {
+      "topic": "Original Windows profile",
+      "finding": "Exact canonical Windows runner,40-minute cap,pwsh and JAVA_TOOL_OPTIONS remain. Both compile and native commands keep fullPackRuntime=true,cityRuntime=true,transportRuntime=true,max-workers=4 and original1536MiB Gradle JVM setting. This is the original Windows profile, distinct from the no-cities/no-transport CORE diagnostic."
+    },
+    {
+      "topic": "Single original task",
+      "finding": "Required checkout/setup, real-Windows/source/negative-controls gate, dependency download and exact compile step are retained. The original fresh NPC command and compile-success/always condition are byte-identical. Provider-unit execution,55-case workshop gameplay and aggregate Windows qualification are omitted because they are not this task's preparation."
+    },
+    {
+      "topic": "Activation",
+      "finding": "The exact new source plugin130ab uses the already-authored godAcquisition or npcAegisAcquisition property; the unchanged NPC task provides the latter. No new target setter observer property, global runtime option or fixture input is introduced."
+    },
+    {
+      "topic": "Exact copying",
+      "finding": "Ten selected original steps retain their order. Eight complete blocks, including original Windows/source checks, compilation, native invocation, strict verifier and 3,782-byte collector, were compared directly. The actual collector identity is recorded in the byte proof; checkout reverses its PR-head→push-SHA ref, upload reverses only name and7→90day retention. One independent pending source-binding step gives11 steps."
+    },
+    {
+      "topic": "Pending source",
+      "finding": "The binding step deliberately fails ready=false. Its reviewed_correction_sources is null until root fills exactly the five already-reviewed identities. Runtime also requires HEAD==GITHUB_SHA==EXACT_SOURCE, records the tree, checks clean tracked bytes and six unchanged canonical sources. Actual commit/tree/parent/run/job/artifact fields remain null."
+    },
+    {
+      "topic": "Original evidence and failure",
+      "finding": "The exact original strict CLI and bounded NPC collector remain always(). Native/strict failures remain failures. Nine original receipt paths retain8MiB/member,2MiB scrubbed tail and1024-character line bounds with original omission/missing markers. Separate source-binding metadata has native_acceptance=false."
+    },
+    {
+      "topic": "Scope",
+      "finding": "This measures compilation and original NPC behavior after the reviewed bounded same-lair retention correction. It neither establishes repair efficacy in advance nor replaces Windows/full21 qualification. The distinct CORE live-target and Linux combat/altar failures are not attributed or repaired by this wrapper."
+    }
+  ],
+  "verified_static": {
+    "selected_original_steps": 10,
+    "byte_identical_selected_steps": 8,
+    "plumbing_only_steps": 2,
+    "added_binding_steps": 1,
+    "total_steps": 11,
+    "original_NPC_invocations": 1,
+    "source_files": 5,
+    "new_target_observer_flags": 0,
+    "refs_or_runs": 0,
+    "original_endpoint_requests": 0
+  },
+  "limitations": [
+    "No YAML/Python/PowerShell/JVM/native execution during preparation.",
+    "Root must fill the source guard and independently verify the exact actual candidate tree and source-only delta before launch.",
+    "Observed correction efficacy and original retained boss/custody outcomes remain unknown until a hosted changed-source result exists."
+  ]
+}

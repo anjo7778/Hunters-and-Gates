@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "final_prepared_CORE_first_live_target_observation_handoff",
+  "base_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "final_source_map": "68e82c381b7e392a2013e78c49e110497407ad0a",
+  "final_source_files": 6,
+  "final_manifest": "4bb806526548afddbbf8515cf765cb6bb27ada0d",
+  "final_patch": "2e4556539589da80010618c0b8d85255ff3c3611",
+  "final_helper": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f",
+  "evidence_map": "c7de5148ea984e5cf7e9da42f827e9ad0f6f41db",
+  "evidence_files": 14,
+  "evidence_prefix": "docs/evidence/phase6-core-live-target-observation-7bffa218",
+  "readme": "68b940f4faef385d97cd9d96cf94be6fe7d8d04d",
+  "source_reviews": {
+    "client": "f4fec5aed535bd5122acf419a2732c610429145c",
+    "client_full_patch": "68c868cbd9004bd68749fde4cb10dfd8e37adfbc",
+    "ci": "87898acdd7cc08c7a07a50a3258c97f4904558fa",
+    "ci_full_patch": "600d20886f274a8d0c155a077cfec5a796e18427"
+  },
+  "author_proofs": {
+    "full12_hunk_preservation": "7b3a65c003c3ee2852472c11a3f920a5a04a035a",
+    "checker": "e195210458c852fcafbefa4c99721c9b5e272f0c",
+    "actual_call_API_scope": "f053a23daabeac245a6715d92440307408bf1b4a",
+    "output_bound_control": "f2883e7106f44ea2fea15eb93cc56d669ad0d1bb"
+  },
+  "original_failure": {
+    "context": "8ad3277998e63109290a5f227aa36b47035ffb5a",
+    "report": "35691c4a84ec922fc38ef0d97739034aa2319544",
+    "source_diagnosis": "7c84e9c5b23add822a236d29261ed708727f397d",
+    "exact_first_last_maps": "2b20360dbff5ad511a163ddb732955571f009ce3",
+    "scope": "Only retained first/last actual target_alive returns, not all200 maps; target identity and assignment origin remain unobserved."
+  },
+  "wrapper_coordination": {
+    "owner": "phase6_ci_audit/root",
+    "profile": "Original fullPackRuntime-only fresh NPC command and unchanged strict verifier/collector",
+    "setter_property": "huntersgates.npcCoreTargetAssignments",
+    "forwarding": "Runtime-step JAVA_TOOL_OPTIONS=-Dhuntersgates.npcCoreTargetAssignments=true",
+    "build_gradle_change": false,
+    "required_readback_markers": [
+      "HG_NPC_CORE_LIVE_TARGET",
+      "HG_NPC_CORE_LIVE_TARGET_UNAVAILABLE",
+      "HG_NPC_CORE_COLLECTION"
+    ]
+  },
+  "interpretation": [
+    "Original native getter/alive operations, setter result/exception behavior and all actor/custody/timing/geometry requirements remain unchanged.",
+    "First actually reached live-target snapshot within original first256 calls persists through existing pass/failure finish; a pre-arm failure has no target snapshot.",
+    "Latest captured nonnull setter attempt follows completion order, can predate null/uncaptured calls, and is not proof of accepted assignment or semantic ownership.",
+    "Unknown NBT provenance, omitted helper references, capture errors, unavailable records and bounds remain explicit.",
+    "This observer is separate from final Windows retention source c548; no source/runtime cure or qualification claim."
+  ],
+  "status": {
+    "source_frozen": true,
+    "independent_static_peers_clear": true,
+    "root_composed_tree_review_pending": true,
+    "hosted_compile_or_native_execution_by_author": false,
+    "ref_or_launch_action_by_author": false,
+    "original_log_or_archive_request_by_author": false
+  }
+}

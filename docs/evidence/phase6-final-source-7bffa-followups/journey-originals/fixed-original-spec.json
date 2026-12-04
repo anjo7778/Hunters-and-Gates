@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "event_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pull_request": 206,
+  "source_event": "pull_request",
+  "source_branch": "integration/phase6-native-closeout-20261204",
+  "source_workflow": ".github/workflows/powers.yml",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "run_conclusion": "failure",
+  "job_id": 145188924073,
+  "job_name": "modern-smoke / rendered-journeys",
+  "job_conclusion": "failure",
+  "artifact_id": 15872616582,
+  "artifact_name": "huntersgates-modern-journeys-a4ddbb22b94804cec30a58550c6896834d661e34",
+  "artifact_bytes": 14331764,
+  "artifact_sha256": "aa9c2036b80fd3abd507ce15cbe2c2950bb5a3603423ca2a2af2530e76c7fe40",
+  "expected_seed": 24,
+  "expected_country_size": 1024,
+  "helper_branch": "diagnostic/phase6-7bffa-journey-originals-20261204",
+  "original_full_job_log": {
+    "git_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92",
+    "bytes": 5308220,
+    "sha256": "54e8dd373efa3031f14f14b117022a82ea1c999744ad573c9cb8972e8da4fcbb",
+    "scope": "Already retrieved exactly once by the client evidence owner; declared provenance only. This inspector never requests that log."
+  }
+}

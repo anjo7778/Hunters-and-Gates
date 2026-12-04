@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_fixed_final_journey_original_custody_reader_author_review",
+  "status": "frozen_for_independent_source_and_tree_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "script": {
+    "git_blob": "c79061effdd3ae34aa8d8bfec74bc8789cda593a",
+    "bytes": 25052,
+    "sha256": "e3aac930c4fcc9044daaed4e48a6738d65254d260ace3fec67133f06bf235962"
+  },
+  "workflow": {
+    "git_blob": "10226585d1bf7352f9ef70ea114eb194656717cf",
+    "bytes": 32652,
+    "sha256": "dc4e638315f5452654da69e954e1b715641fd82d2c53de968b43888a9229b6fc"
+  },
+  "spec": {
+    "git_blob": "f1303617698fdf12720cfc931f5d2a47dceea9bc",
+    "bytes": 1395,
+    "sha256": "b996b8e24dbfa1c17c785bae5aa371f29c5448c88f5b6427c9bc28af75cd8ee3"
+  },
+  "derivation": {
+    "git_blob": "9afdfafd9c43c6de1240a50ad8868ad38a75368d",
+    "bytes": 31775,
+    "sha256": "cbf5e27ee283907fb7962de1b01f25d768b1ece1da56df812e918607b6b0c2e9"
+  },
+  "baseline_workflow": {
+    "git_blob": "567681f42f2a3fe55699fd41f90b39c70ce0d311",
+    "bytes": 28770,
+    "sha256": "65a732e70ada759796c2edf76df697ded4da530fdad0ca0cb2273171d87acbbb"
+  },
+  "actual_metadata": {
+    "run": {
+      "git_blob": "9bdcfe678f39b461ef13a48983b2ed1ec4b8bcf7",
+      "bytes": 15910,
+      "sha256": "453f1779cc2c6c7a22f4ff77e8b01fcffc2774f94ee2ce0822e2f498c17e320c"
+    },
+    "jobs": {
+      "git_blob": "b8ff0b4401fa1e6f1deb84120fe414a6a5167e40",
+      "bytes": 73755,
+      "sha256": "02ec93511b265132aa48e161a9beff1f07a08a7cd16f0a89201300ed9638899c"
+    },
+    "artifacts": {
+      "git_blob": "909076f9ce7e78bc415fc48ac76bf508129c5bea",
+      "bytes": 16195,
+      "sha256": "8edcc9eaa0aa5bf8cce1e4badd4fb1bddd4b1b6d0ac3717c68734ac6f028349a"
+    },
+    "tested_merge": {
+      "git_blob": "1fff5f39caaedc6065deb8cc70934b190686d4e3",
+      "bytes": 2906,
+      "sha256": "aee96b09a742e1207d8211937895371ffcfb81a38455d9af92ef18008beb15d4"
+    },
+    "prior_artifact_metadata": {
+      "git_blob": "e628a47cfa4afe211c7d82fdc2758f1db2e6b5e6",
+      "bytes": 13411,
+      "sha256": "3ade520721258a8b118f96509596041269cefab0a68d9d698387268a16596ba4"
+    }
+  },
+  "intended_helper": {
+    "parent": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "branch": "diagnostic/phase6-7bffa-journey-originals-20261204",
+    "path": ".github/workflows/phase6-7bffa-journey-originals.yml",
+    "actual_commit": null,
+    "actual_tree": null,
+    "actual_run_id": null,
+    "actual_job_id": null,
+    "root_owns_launch_and_once_only_original_transfer": true
+  },
+  "fixed_original": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "checkout": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "ordered_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "run": 47375370702,
+    "attempt": 1,
+    "job": 145188924073,
+    "job_conclusion": "failure",
+    "artifact": {
+      "id": 15872616582,
+      "name": "huntersgates-modern-journeys-a4ddbb22b94804cec30a58550c6896834d661e34",
+      "bytes": 14331764,
+      "sha256": "aa9c2036b80fd3abd507ce15cbe2c2950bb5a3603423ca2a2af2530e76c7fe40"
+    },
+    "already_saved_full_log": {
+      "git_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92",
+      "bytes": 5308220,
+      "sha256": "54e8dd373efa3031f14f14b117022a82ea1c999744ad573c9cb8972e8da4fcbb",
+      "scope": "Already retrieved exactly once by the client evidence owner; declared provenance only. This inspector never requests that log."
+    }
+  },
+  "unchanged_routines": [
+    {
+      "name": "require",
+      "git_blob": "450d3602f84fe6c6b30b15e66f8c23d185a6dcd8",
+      "bytes": 95,
+      "sha256": "7d2f0d20b575db3e8d166918186abe23645bc48f818655e61771683f1d74455e"
+    },
+    {
+      "name": "unique",
+      "git_blob": "faa105092cb7fca2b5713a8807bec0b4834b9380",
+      "bytes": 168,
+      "sha256": "d3b6cfbfbdf708df9aa7fa9fa120062e3c13858465401912ddd60965b0db86b6"
+    },
+    {
+      "name": "invalid_constant",
+      "git_blob": "7a8637187d168fd26da048b01688ab57cda1be01",
+      "bytes": 79,
+      "sha256": "711a933299912f6ecc5499ccbc8d644bccbd2d7e656505d350e7de1c70635d24"
+    },
+    {
+      "name": "decode",
+      "git_blob": "4ee78932e8e0b53324b53acb2c26d759a08344f0",
+      "bytes": 104,
+      "sha256": "16967f82114ccd1ed729b4cdcb699b8296fb0f55afc41f87c60a9c3339a6dde6"
+    },
+    {
+      "name": "identity",
+      "git_blob": "daeb099d3214f2f24cac7bd4932b5cddb2549b8f",
+      "bytes": 193,
+      "sha256": "07557cb7fb4ea3d7cba269ce7c40bd427bcba7eccc5be6bff7a34372f435b6bf"
+    },
+    {
+      "name": "write_json",
+      "git_blob": "54f040f75f16bd6972dee251c216df0c745f75a8",
+      "bytes": 152,
+      "sha256": "4ab05ad97aef5e20fa65d42ec76b2fbdeebc31d29ce13ee8c8f5190a62c66e8a"
+    },
+    {
+      "name": "read_bounded",
+      "git_blob": "261c32430c05904493dd9cdfe159e3321eca41ea",
+      "bytes": 291,
+      "sha256": "6b19f6d849118c9c9bc68b7fa0cc57cc0c1fb178eeae9f8738c1eb58202430aa"
+    },
+    {
+      "name": "NoRedirect",
+      "git_blob": "944de86b91bd61c699a980ba73a190dc2ae1e2f5",
+      "bytes": 152,
+      "sha256": "071f26f8db5514d7f95b2e3a897a315577b1597fa0cb65069a1e852550d44a47"
+    },
+    {
+      "name": "api",
+      "git_blob": "d0f28cf2de35429d716fe6ea5bf2c8df893d945a",
+      "bytes": 517,
+      "sha256": "0e1b625c06b36744bd71d56c70436e70b60a9a484c7fb5c6a98f97ebe87c5e59"
+    },
+    {
+      "name": "git",
+      "git_blob": "d68dcf5ffb01f3a5e110da6a5836436f37460884",
+      "bytes": 161,
+      "sha256": "d883599438991d8b08059253938f3c8c317e16b5d3668de701567fda3a37dfdd"
+    },
+    {
+      "name": "download_original",
+      "git_blob": "dd73c60d5101e84d35767cdc82dd1f36480eb9f1",
+      "bytes": 2132,
+      "sha256": "45fbcbb9d75b286ea76182b1b1cfa12541fc96b602be9bfbc9f567b12b5082ae"
+    },
+    {
+      "name": "export_frames",
+      "git_blob": "23eb6d022b9116e631d33c97a7318e74ba8f687b",
+      "bytes": 1156,
+      "sha256": "6b3d74ecda103f8406b9e7d9598c5df59130889e28b4498b799cd9b9df0adcc8"
+    }
+  ],
+  "canonical_collector_report_sources": [
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+    }
+  ],
+  "checks": {
+    "full_script_reverse": true,
+    "full_workflow_reverse": true,
+    "embedded_script_exact": true,
+    "embedded_spec_exact": true,
+    "script_changed_spans": 10,
+    "workflow_non_script_spans": 8
+  },
+  "observations": [
+    "Exactly one fixed artifact download is called, using the reviewed API-token-only request followed by a new unauthenticated fixed-storage request with onward redirects disabled. Exact API size and SHA256 are required before archive inspection. No retry loop exists.",
+    "The helper binds actual pull_request head7bffa separately from tested mergea4dd, verifies ordered merge parents86b/7bffa and equal head/merge tree, checks the actual reusable job name and root powers workflow, and requires the helper's sole parent to be the tested merge.",
+    "The baseline's exact CRC/member/expanded/size bounds remain 512 members,16MiB per member,512MiB expanded and128MiB compressed. The preexisting canonical-path check now uses the separately reviewed one-optional-directory-slash expression, rejecting normalization of repeated trailing slash. Original filename/NUL, traversal, duplicate, symlink, encryption and compression checks remain.",
+    "Every original member is read through EOF for CRC and independent byte/hash identity. The complete ZIP remains OUT/original.zip under always-upload90-day custody. Selected original bytes match the all-member manifest; every extracted member and the whole ZIP are rehashed after inspection, and the exact source checkout is clean before and after.",
+    "No verifier or collector is executed. The replay function and subprocess.run are absent. The only subprocess helper invokes read-only git commands. Original failure and skipped strict step are preserved in the receipt; inspection completion grants no acceptance.",
+    "Original result.json is emitted verbatim up to2,000,000 bytes, watchdog text up to128KiB and complete collector up to8MiB as deterministic lossless gzip. All are additionally retained in the full ZIP; any missing or over-bound item has an explicit receipt and full known member identity.",
+    "Complete runtime_cost, memory and native_waits values are copied from the original parsed result without sampling, with explicit JSON pointers and original-report identity. Their1MiB derivative bound is separate from unchanged raw result bytes. Missing keys remain explicitly absent rather than zero observations.",
+    "Original collector excerpts retain exact line bytes, line numbers, byte ranges and hashes with the existing finite first/last limits; only the Can't keep up marker is added. Original full collector context remains in gzip and the ZIP.",
+    "The byte-identical framed exporter keeps BEGIN/END identity checks and4MiB aggregate payload cap; omitted files are explicitly framed. Base64 transport is larger than payload, roughly5.34MiB before framing at the cap. Raw PNG/ZIP bodies are not portable frames.",
+    "PNG members receive archive CRC/hash checks only. No image decoding, visual acceptance, fresh gameplay fact, inferred garbage-collection cause, fixture, timer or source correction is created."
+  ],
+  "limits": {
+    "python_or_yaml_execution": false,
+    "original_zip_download_performed": false,
+    "original_log_request_performed": false,
+    "native_execution": false,
+    "ref_or_launch_action": false,
+    "full_zip_custody_on_inspection_failure": "Any downloaded original/partial bytes and receipts remain under the always-upload path; incomplete inspection is not reported as successful custody validation."
+  }
+}

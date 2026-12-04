@@ -1,0 +1,53 @@
+{
+  "source_selection": "627e983fd449df8e074ee666049c7fc85f94e16e",
+  "original_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92",
+  "rows": 29,
+  "wall_seconds": 720.021,
+  "server_ticks": 1986,
+  "native_seconds": 99.3,
+  "mean_ticks_per_wall_second": 2.758252884290875,
+  "held_player_vehicle_ticket_continuity": true,
+  "low_tick_long_wall_intervals": [
+    {
+      "lines": [
+        10083,
+        10084
+      ],
+      "wall_seconds": 38.913,
+      "server_ticks": 2,
+      "native_millis": 100
+    },
+    {
+      "lines": [
+        10099,
+        10100
+      ],
+      "wall_seconds": 36.541,
+      "server_ticks": 1,
+      "native_millis": 50
+    },
+    {
+      "lines": [
+        10148,
+        10149
+      ],
+      "wall_seconds": 63.181,
+      "server_ticks": 3,
+      "native_millis": 150
+    },
+    {
+      "lines": [
+        10157,
+        10158
+      ],
+      "wall_seconds": 25.213,
+      "server_ticks": 1,
+      "native_millis": 50
+    }
+  ],
+  "last_travelled_metres": 7106.500058660778,
+  "last_railProgress": 7162.609870666832,
+  "last_stopping_point": 9158.323008447553,
+  "cause": "not_identified_by_these_movement_records",
+  "strict_acceptance": false
+}

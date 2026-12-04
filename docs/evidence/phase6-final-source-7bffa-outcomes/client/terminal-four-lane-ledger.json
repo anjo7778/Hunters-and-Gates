@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "ALL_FOUR_ASSIGNED_LANES_TERMINAL; source not qualified",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "registration_ledger": "b55655c2f3e64ad31afdd513880b588e5118dc87",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "metadata_observed_at": "2026-12-04 18:06:41 UTC",
+  "terminal_jobs_api": {
+    "size_bytes": 52388,
+    "sha256": "ee163d4633074704f8f12a939e3ff5efc0b0dfb0c2c7ff87bc14e68b3ed454d9",
+    "git_blob": "6410e091d467bf1f893f01c7674fc2427adf5387"
+  },
+  "lanes": {
+    "client": {
+      "job_id": 145188923844,
+      "job_name": "client-smoke / rendered-client",
+      "status": "completed",
+      "conclusion": "success",
+      "original_endpoint_requests": 1,
+      "intent_blob": "db9d9c54508e326c0c1e80ac76856bc402b9b9b4",
+      "original_log": {
+        "state": "present",
+        "git_blob": "8c46d6bb0ce6af8f277335fa755d1641934bed4b",
+        "bytes": 2343503,
+        "sha256": "9e184d628b81f69038b20f98547656a167a2d56c184ebe86dc539a4de9f5200f",
+        "retrieval_receipt_blob": "78909e27defcbdba182949213be32613ffb8b304"
+      },
+      "observed_checkout_log_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "checkout_scope": "Exact original checkout line137 in581a7d55; no ZIP replay claimed."
+    },
+    "city": {
+      "job_id": 145188923747,
+      "job_name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success",
+      "original_endpoint_requests": 1,
+      "intent_blob": "822537c50fdf8d2a60df8a3741ec43ee7c4c0b48",
+      "original_log": {
+        "state": "retrieval_failed",
+        "retrieval_receipt_blob": "014614e4720adb780df193dad73ff00ecb7aea59"
+      },
+      "observed_checkout_log_sha": null,
+      "checkout_scope": "Original log retrieval failed once; no checkout-log evidence or retry claimed."
+    },
+    "journey": {
+      "job_id": 145188924073,
+      "job_name": "modern-smoke / rendered-journeys",
+      "status": "completed",
+      "conclusion": "failure",
+      "original_endpoint_requests": 1,
+      "intent_blob": "d223c6e7384e8c49e45a50fc836dfa27248d7082",
+      "original_log": {
+        "state": "present",
+        "git_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92",
+        "bytes": 5308220,
+        "sha256": "54e8dd373efa3031f14f14b117022a82ea1c999744ad573c9cb8972e8da4fcbb",
+        "retrieval_receipt_blob": "12e71527a402872db0706f195314fe3b5ebee0de"
+      },
+      "observed_checkout_log_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "checkout_scope": "Exact original line137 in literal excerptsb656fdac; original full log upload/rehash verified, separate large Git readback unavailable as recorded in custody receipt."
+    },
+    "ferry": {
+      "job_id": 145188923753,
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "success",
+      "original_endpoint_requests": 1,
+      "intent_blob": "9372dab1be1f8a7ae5fe0ec16df04babcc425df1",
+      "original_log": {
+        "state": "present",
+        "git_blob": "c265364b878ff9301af07e2778644656335c4c9d",
+        "bytes": 996396,
+        "sha256": "1e37065de6c6130ef3777555d8a85e906b787dc42a3ca626cedd87e304b9fc48",
+        "retrieval_receipt_blob": "41bd57cc76929a26b976253832fc4d88ff93a5c9"
+      },
+      "observed_checkout_log_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "checkout_scope": "Exact original checkout and strict source lines in508a753f"
+    }
+  },
+  "counts": {
+    "terminal_jobs": 4,
+    "successful_jobs": 3,
+    "failed_jobs": 1,
+    "original_log_endpoint_requests": 4,
+    "present_original_logs": 3,
+    "retrieval_failures": 1,
+    "retries": 0,
+    "zip_requests": 0
+  },
+  "hosted_acceptance_scope": {
+    "client": "Actual original runtime marker5687checks/653screenshots and all three original strict steps succeeded; custody78909e27 and excerpt581a7d55.",
+    "ferry": "Actual original runtime179checks/9screenshots and strict two-journey/seed70/clock-pause verification succeeded; custody41bd57cc and excerpt508a753f.",
+    "city": "Hosted job/strict step success by actual terminal API only here; original log Transport closed and was not retried. No independent raw artifact interpretation by this agent.",
+    "journey": "Original runtime failed total deadline at passenger_flight leg1 native movement checkpoint7168m; strict skipped, collection/upload successful."
+  },
+  "global_source_posture": {
+    "status": "FAILED",
+    "reference_provided_by_root": "c6e189a521a12ee24ec4ebb07de0d00f8f7add12",
+    "root_reported_at": "2026-12-04T18:12:00Z",
+    "root_reported_total_success": 17,
+    "root_reported_total_failure": 4,
+    "root_reported_all21_original_logs_present": 18,
+    "root_reported_all21_original_log_retrieval_failures": 3,
+    "scope": "Global counts are root's independently retained current API/custody assessment; this peer ledger directly owns only the four lanes above."
+  },
+  "current_artifact_metadata_api": {
+    "size_bytes": 13411,
+    "sha256": "3ade520721258a8b118f96509596041269cefab0a68d9d698387268a16596ba4",
+    "git_blob": "e628a47cfa4afe211c7d82fdc2758f1db2e6b5e6"
+  },
+  "independent_original_zip_replay": false,
+  "manual_original_image_review": false,
+  "whole_source_release_or_activation_claim": false,
+  "prior_ledger_retained_unchanged": "e5f5424d40dd784b6b1d0582e0a64683c51dd3f3",
+  "pending": "No original log requests remain for these four lanes. Root owns the single fixed journey artifact read; actual AIR blocking-work diagnosis awaits its original watchdog/result."
+}

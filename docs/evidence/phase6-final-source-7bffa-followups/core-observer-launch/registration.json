@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "isolated_core_target_observation_run_registration",
+  "observed_at": "2026-12-04 18:24:09 UTC",
+  "source_commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+  "tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "event": "push",
+  "run_id": 47396223775,
+  "attempt": 1,
+  "job_id": 145262329976,
+  "job_name": "original-npc-acquisition",
+  "status_at_registration": "queued",
+  "launch_intent": "aa8d6b175162fbffbbc11f1d0205e1366db8cfcb",
+  "original_full_job_log_owner": "/root",
+  "original_log_requests_at_registration": 0,
+  "original_ZIP_requests_at_registration": 0,
+  "passive_observation_only": true,
+  "full_phase6_qualification": false
+}

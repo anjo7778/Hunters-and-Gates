@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "root_full_recursive_candidate_verification",
+  "observed_at": "2026-12-04 18:10:09 UTC",
+  "plan": "cfaef82f35641ad39c70c29d0918d57dd8e4f638",
+  "candidate_commit": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+  "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "unlaunched": true,
+  "recursive_truncated": false,
+  "all_leaf_tuples_exact": true,
+  "all_directory_hashes_independently_rebuilt": true,
+  "root_hash_exact": true,
+  "counts": {
+    "before": 7500,
+    "after": 7504,
+    "additions": 4,
+    "replacements": 2,
+    "deletions": 0,
+    "directories": 941
+  },
+  "delta": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    {
+      "path": ".github/workflows/phase6-windows-lair-retention.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c06cc96a1213abd4767066023a6982969190d1f2"
+    }
+  ],
+  "canonical50_unchanged": true,
+  "protected_production_leaves": 2653,
+  "canonical_workflows_preserved": 19,
+  "scope": "Only the listed test source correction/observation and one isolated workflow differ; all other leaf tuples unchanged. No source qualification or prior failure repair inferred."
+}

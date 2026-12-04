@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "verdict": "CLEAR on exact actor/reference/lifecycle and original-call preservation scope; hosted compilation and new native outcome remain pending.",
+  "manifest": {
+    "size_bytes": 3906,
+    "sha256": "a13c83884a8c0175888a408e4ea75ecd7309e11784f7c1e87e964fef4014a3e6",
+    "git_blob": "4bb806526548afddbbf8515cf765cb6bb27ada0d"
+  },
+  "patch": {
+    "size_bytes": 19598,
+    "sha256": "711210c7a75c22c1c7f787a830bcf330ae7d57506f67cf3f0ac13c5746cd7e0e",
+    "git_blob": "2e4556539589da80010618c0b8d85255ff3c3611"
+  },
+  "helper": {
+    "size_bytes": 21231,
+    "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+    "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+  },
+  "independent_reconstruction": {
+    "size_bytes": 6149,
+    "sha256": "8b562b3f091239508c48c75d4d4fe16b7d8c675fd57278aee34670a618355922",
+    "git_blob": "68c868cbd9004bd68749fde4cb10dfd8e37adfbc"
+  },
+  "author_api_scope_receipt": {
+    "size_bytes": 10922,
+    "sha256": "ce1fd637887329a1d8046478c2dfd162f903483014f06e1de1c0ee4275e65d01",
+    "git_blob": "f053a23daabeac245a6715d92440307408bf1b4a"
+  },
+  "findings": [
+    {
+      "scope": "exact source scope",
+      "detail": "All five baseline files bind actual7bffa/a4dd tree identities; the sixth is a new test-only Mob setter mixin. All12 hunks independently apply and reverse byte-for-byte. Entire NPC fixture reconstruction requires removing only the added already-held boss/player/helper arguments at the existing arm site. Original target clearing, movement, negative controls, authority/custody assertions and deadlines are unchanged."
+    },
+    {
+      "scope": "existing target guard",
+      "detail": "The complete escrow mixin is recovered by replacing only the diagnostic call after original.call(target). The actual isAlive receiver is forwarded once, its original boolean is returned unchanged, and a thrown original call bypasses observation as before. Existing target_alive fact remains; no target/isAlive requery is introduced. The actual getTarget return is retained only in its existing active Call."
+    },
+    {
+      "scope": "first live capture",
+      "detail": "Only the first true actual target-alive return outside nested owner observation can create the separate record, within the original first256 escrow calls. Its reference is compared with the last observed getTarget return and already-held original boss/player/body/helper objects. Target type/class/UUID/tick/position/removal are passive post-return held-object facts; no world/authority/NBT lookup, clock or mutation is added."
+    },
+    {
+      "scope": "bounded reference context",
+      "detail": "The actual fixture passes its existing IdentityHashMap-backed helper set. Capture copies at most16 object references and records omitted count. Failed context copy is explicitly unavailable. Helper index-1 only means absent from that retained subset; it cannot disprove membership among omitted helpers. Unknown NBT provenance is explicit and no getPersistentData/save call exists."
+    },
+    {
+      "scope": "setter semantics",
+      "detail": "Optional @WrapMethod supplies the actual Mob receiver and exact original argument, calls original once, and observes its normal/exception result in finally. All observations require the exact armed body object and arming thread. Cancellable production hooks may return normally without accepting a value, so the record correctly labels a setter attempt and never re-reads accepted state."
+    },
+    {
+      "scope": "setter retention",
+      "detail": "At most32 nonnull calls request a current-thread StackWalker sample, each capped to8 frames/128 characters. Null calls are count-only. Only the latest captured nonnull token is retained; uncaptured/null intervening calls can make that token older, which is explicit. The first live capture converts it to immutable values and clears the retained token; close also releases added actor/helper/token references."
+    },
+    {
+      "scope": "termination and output",
+      "detail": "The separate4KiB/512-character-line first-live marker is emitted through existing finish on either pass or fail. Its errors and oversized payload produce explicit unavailable markers. The original8KiB collection marker and existing finish/finally/close control remain intact; added reporting cannot replace native result or original failure. No asynchronous callback or new reporting cadence is added."
+    },
+    {
+      "scope": "optional profile",
+      "detail": "Existing NPC property gates the original config; only the new setter mixin additionally requires npcCoreTargetAssignments. Unchanged requiredMods=[hunter_society] and the new NativeSociety*GameTests filename preserve the existing absence runtime/compile boundary. No Gradle/TOML/production/workflow/verifier source is changed by this six-file patch."
+    },
+    {
+      "scope": "API evidence boundary",
+      "detail": "Rehashed f053 API receipt binds existing actual escrow call shapes and embeds the exact already-present production Mob setTarget injection5b648e23. The quoted retained native invocation descriptor is consistent with the new method signature. This review does not claim a new vanilla class decode, transformed-method inspection, Mixin application or compilation."
+    }
+  ],
+  "limits": [
+    "This is a static source/byte preservation review, not native acceptance or diagnosis of the original unknown target.",
+    "The first captured true predicate and last captured setter attempt do not reconstruct every assignment or prove accepted ownership.",
+    "Finite stack work may perturb observation; bounded counts, omission/error fields and actual original outcomes must govern interpretation.",
+    "The original Windows unload/reload and Linux altar geometry failures remain distinct and are not repaired by this observer."
+  ]
+}

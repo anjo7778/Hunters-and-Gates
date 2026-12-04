@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "kind": "static_npc_wrapper_author_byte_proof",
+  "workflow": {
+    "git_blob": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f",
+    "bytes": 11239,
+    "sha256": "25f4f7bd6044d4735fd06fb03dbd9bda99dfe1bbeb0fae7619b32d5dd4e27192"
+  },
+  "guard": {
+    "git_blob": "1c52961b964337344f86021296e9ded4333c3448",
+    "bytes": 4128,
+    "sha256": "61bafd2fa313c514aba7f5c23256160f8721d896b919725d42cd41506b8ee320"
+  },
+  "contract_ready": false,
+  "canonical_inputs": {
+    ".github/workflows/powers.yml": {
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb"
+    },
+    "addon/build.gradle": {
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"
+    },
+    "tools/verify_npc_aegis_acquisition.py": {
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94"
+    },
+    "tools/verify_god_acquisition.py": {
+      "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "bytes": 15558,
+      "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"
+    },
+    "tools/fetch_addon_dependencies.py": {
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549",
+      "bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf"
+    },
+    "tools/compatibility.py": {
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d"
+    }
+  },
+  "selected_steps_total": 13,
+  "selected_steps_byte_identical": 10,
+  "selected_steps_plumbing_only": 3,
+  "added_binding_step": 1,
+  "total_steps": 14,
+  "exact_selected_steps": [
+    {
+      "canonical_index": 1,
+      "name": "- uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6",
+      "identity": {
+        "git_blob": "aba2e782e2c27557baaa4314b3c5eeb549bd5ecb",
+        "bytes": 128,
+        "sha256": "386be9743c064e683a5c46f8c94c9f3362e1512ae1144e2033a97780b8e59384"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 3,
+      "name": "- uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5",
+      "identity": {
+        "git_blob": "42879fc9b78226f7304847c92c8f66ac3ef60538",
+        "bytes": 154,
+        "sha256": "f08059aacb05f5fbfd308876e53a7311f6a23a89aae75a43ea6cc6928b173304"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 6,
+      "name": "- name: Require deterministic family source and generated catalogues",
+      "identity": {
+        "git_blob": "c18662114740a0a757f97d6f648a328941d89d52",
+        "bytes": 136,
+        "sha256": "4a9afd4599bd9ee8fa178d67d480b87537fdca56352b85a8a26a84c5f1c69e37"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 8,
+      "name": "- name: Verify NPC acquisition evidence negative controls",
+      "identity": {
+        "git_blob": "7a906e3bc1d24d93afbd97407922223855c35c37",
+        "bytes": 147,
+        "sha256": "c912179365766ee24c9e86df6091b5a81f7ee452c0b2178e9341964d79ea079a"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 9,
+      "name": "- name: Prepare verified native dependencies",
+      "identity": {
+        "git_blob": "26dcc4df3f351b0acf9227370bd35a92a0720799",
+        "bytes": 117,
+        "sha256": "198824dc61116a783596fbfb164f73e16083d2df02f4f304d2744dbb32a60459"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 10,
+      "name": "- name: Audit exact native gate and Forgeworks resource contracts",
+      "identity": {
+        "git_blob": "d83b8b02f9e0b3252a237476496c4de3715eb338",
+        "bytes": 131,
+        "sha256": "8c5e275d01edd93e509612fd15369617e9c065bc45b115b160df90c273865388"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 11,
+      "name": "- name: Verify asset permissions, source hashes and required notices",
+      "identity": {
+        "git_blob": "5fb22cc4f1d7179c9669aa33cfd051139125986f",
+        "bytes": 125,
+        "sha256": "db964e84fa9103edb0e25711525bb241eefc055feb43fcafd62679cc2d0a0884"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 12,
+      "name": "- name: Build addon and run unit tests",
+      "identity": {
+        "git_blob": "45cdc6f38e390fbc8ade6a0733fade57ad76f549",
+        "bytes": 161,
+        "sha256": "0530a2865687b7700984dcd010443d777bcb0a6588f84e3c68823163b30b7c44"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 17,
+      "name": "- name: Require exactly one genuine NPC acquisition and original custody receipts",
+      "identity": {
+        "git_blob": "6e8d1e557713c8cb9b7fe6f0aa68a37b44af6542",
+        "bytes": 247,
+        "sha256": "40372b0a47283c55372fd5cffab8d8f869ede9133d82534c147cf62b01dc168f"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 18,
+      "name": "- name: Retain bounded original NPC acquisition receipts and scrubbed failure log",
+      "identity": {
+        "git_blob": "dbd7585f7c9e058c643ccac7848481b0df41f930",
+        "bytes": 3774,
+        "sha256": "bf573dc964d9c102a6281620ff3dc5d76c9863d7b4978de2a293adf63e788add"
+      },
+      "byte_identical": true
+    }
+  ],
+  "checkout_full_reversal": true,
+  "upload_full_three_line_reversal": true,
+  "canonical_native_command_count": 1,
+  "full_native_gameTestServer_invocations": 0,
+  "god_native_invocations": 0,
+  "absence_native_invocations": 0,
+  "publisher_or_content_write_permissions": false,
+  "original_job_30_minute_limit": true,
+  "strict_always_and_original_collector_exact": true,
+  "actual_context_git_sha_verified": true,
+  "tests_executed": [],
+  "limitations": [
+    "Static string extraction/comparison only; no Python/YAML/JVM/native execution.",
+    "Pending source guard cannot pass until root inserts the exact reviewed observer source identities and ready=true.",
+    "Runtime actor/target identity remains unknown until the new passive source is reviewed, launched once, and its actual evidence is read."
+  ],
+  "native_runtime_env_full_reversal": true,
+  "native_observer_property": "-Dhuntersgates.npcCoreTargetAssignments=true",
+  "property_only_occurs_in_original_npc_step": true,
+  "source_observer_pending_review": true
+}

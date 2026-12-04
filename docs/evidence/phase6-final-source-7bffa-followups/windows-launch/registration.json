@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "isolated_windows_correction_run_registration",
+  "observed_at": "2026-12-04 18:17:02 UTC",
+  "source_commit": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+  "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "event": "push",
+  "run_id": 47395394951,
+  "attempt": 1,
+  "job_id": 145259458288,
+  "job_name": "windows-npc-lair-retention",
+  "status_at_registration": "queued",
+  "launch_intent": "22b7f94d0421787fd36d61a37629f686079d232e",
+  "original_full_job_log_owner": "/root",
+  "original_log_requests_at_registration": 0,
+  "original_ZIP_requests_at_registration": 0,
+  "isolated_correction_check": true,
+  "full_phase6_qualification": false
+}

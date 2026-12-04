@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "independent_unlaunched_windows_retention_full_tree_and_fill_review",
+  "verdict": "CLEAR for the exact prepared candidate; root retains ref/launch ownership.",
+  "candidate": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+  "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "full_plan": "cfaef82f35641ad39c70c29d0918d57dd8e4f638",
+  "checker": "b77f1c2379d444b82d36cf796da74543ebdf131a",
+  "proof": "12cd494bb1323d318c5333e6e68c2ffc5220b263",
+  "hash_tree_utility": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "fresh_api_reads": [
+    {
+      "kind": "candidate_commit",
+      "size_bytes": 1214,
+      "sha256": "e21f413fa4ac605367b1364b2788e15805d4fed98a95a2f9b3f2919b27dd0ac8",
+      "git_blob": "1f16ab180b4897a1a5318e2b5ac50881e67289d1"
+    },
+    {
+      "kind": "candidate_recursive_tree",
+      "size_bytes": 2420848,
+      "sha256": "17dc37a558a11e7852d5f251ce43d7e2b58c3525de9e63b0a0f7b73f0e1022b3",
+      "git_blob": "ca8f37dfd85e57bdd6b90b4763d0053076c4c571"
+    },
+    {
+      "kind": "base_commit",
+      "size_bytes": 1230,
+      "sha256": "ed6aae8993302206fdab50b8a27d745a0236839f600ba664643a3dd0cae3e419",
+      "git_blob": "9c4428448bcb70b227e258ed1e59b72569bc5e0c"
+    },
+    {
+      "kind": "base_recursive_tree",
+      "size_bytes": 2419641,
+      "sha256": "055944fda00b1ca36dd3cd29ed97b7d062f65d9e1d5125ba4337fce16ee23cec",
+      "git_blob": "64656c2ec58998a9954c854eebe3c5e82b89f1b7"
+    }
+  ],
+  "counts": {
+    "base": 7500,
+    "candidate": 7504,
+    "preserved": 7498,
+    "additions": 4,
+    "replacements": 2,
+    "deletions": 0,
+    "directories": 941
+  },
+  "exact_source_map": "1b238caba20b9e0addabb7c8043ced8dc90d75ce",
+  "source_reviews": {
+    "root": "210e8d7740705b4baa4ddaa3539490cbbe72c00a",
+    "client": "0e049b263359bb18fc5904e345259d09c38fe69c"
+  },
+  "wrapper_review": "95e1ab0a06386cfcf1ff0101c79c20c02d5d8068",
+  "wrapper_fill": {
+    "template": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473",
+    "filled": "c06cc96a1213abd4767066023a6982969190d1f2",
+    "only_change": "One SPEC assignment line: ready=true and the exact five reviewed source byte/hash entries; all other workflow text reverses to the reviewed template."
+  },
+  "protected": {
+    "production_paths": 2653,
+    "existing_workflows": 19,
+    "frozen_reader_inventory": 50,
+    "reader_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+    "literal_name": "CANONICAL",
+    "journey_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+    "all_exact": true
+  },
+  "scope": [
+    "All candidate/base recursive APIs were complete, with every leaf tuple compared and every directory object/root independently reencoded.",
+    "Five exact reviewed GameTest source paths are the sole source delta; one isolated Windows wrapper is the sole workflow addition. No production, canonical workflow, verifier, dependency or rendered-journey change.",
+    "The wrapper contains no CORE target-assignment observation opt-in and carries only the separate earlier-retention correction.",
+    "The source correction preserves the actual original boss-reference guard; runtime efficacy and compilation remain pending. Current7bffa original failures remain failures.",
+    "No ref, branch, run, original log/archive or local Java/JVM action was performed."
+  ]
+}

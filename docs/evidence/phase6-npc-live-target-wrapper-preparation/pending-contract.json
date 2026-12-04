@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_original_npc_live_target_diagnostic_contract",
+  "ready": false,
+  "state": "pending_passive_target_observer_review_and_root_full_tree_binding",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "workflow_path": ".github/workflows/phase6-npc-target-observation.yml",
+  "branch": "diagnostic/phase6-npc-target-observation-20261204",
+  "workflow": {
+    "git_blob": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f",
+    "bytes": 11239,
+    "sha256": "25f4f7bd6044d4735fd06fb03dbd9bda99dfe1bbeb0fae7619b32d5dd4e27192"
+  },
+  "source_binding_guard": {
+    "git_blob": "1c52961b964337344f86021296e9ded4333c3448",
+    "bytes": 4128,
+    "sha256": "61bafd2fa313c514aba7f5c23256160f8721d896b919725d42cd41506b8ee320"
+  },
+  "planned_source_baseline": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "scope": "Derivation only; root will bind the reviewed actual diagnostic commit and parent before launch."
+  },
+  "future": {
+    "source_commit": null,
+    "source_tree": null,
+    "ordered_parents": null,
+    "reviewed_observer_sources": null,
+    "observer_review_blob": null,
+    "full_tree_review_blob": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "artifact_id": null,
+    "artifact_size": null,
+    "artifact_sha256": null,
+    "original_job_conclusion": null
+  },
+  "runtime_binding": {
+    "checkout": "${{ github.sha }}",
+    "head_must_equal_GITHUB_SHA": true,
+    "tree": "git rev-parse HEAD^{tree}",
+    "tracked_source_clean_before_preparation": true,
+    "canonical_source_hashes_checked": {
+      ".github/workflows/powers.yml": {
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb"
+      },
+      "addon/build.gradle": {
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"
+      },
+      "tools/verify_npc_aegis_acquisition.py": {
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+        "bytes": 24023,
+        "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94"
+      },
+      "tools/verify_god_acquisition.py": {
+        "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+        "bytes": 15558,
+        "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"
+      },
+      "tools/fetch_addon_dependencies.py": {
+        "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549",
+        "bytes": 3247,
+        "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf"
+      },
+      "tools/compatibility.py": {
+        "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+        "bytes": 7475,
+        "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d"
+      }
+    },
+    "observer_sources_schema": {
+      "map_key": "Canonical path under addon/src/gameTest/, addon/src/nativeTestSupport/ or addon/src/testSupport/.",
+      "value": {
+        "git_blob": "lowercase Git blob SHA-1",
+        "bytes": "exact file byte length",
+        "sha256": "lowercase SHA-256"
+      }
+    },
+    "observer_source_count_cap": 16,
+    "pending_guard": {
+      "ready": false,
+      "reviewed_observer_sources": null
+    },
+    "pending_guard_fails_before_build_and_native": true,
+    "why_actual_commit_not_embedded": "A workflow cannot embed its own immutable commit hash. Root binds the actual full tree before branch creation; checkout and the unchanged strict CLI use the same triggering github.sha. The runtime guard independently verifies HEAD, records its tree and verifies exact canonical/observer blobs."
+  },
+  "native": {
+    "runs_on": "ubuntu-latest",
+    "job_timeout_minutes": 30,
+    "build_command": "./gradlew --no-daemon -PfullPackRuntime=true :build",
+    "native_command": "./gradlew --no-daemon -PfullPackRuntime=true :runNpcAegisAcquisitionGameTest",
+    "native_invocations": 1,
+    "working_directory": "addon",
+    "original_native_if": "always() && steps.build.outcome == 'success'",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "runtime_profile_source_lines": [
+      36,
+      76,
+      77,
+      78,
+      99,
+      106,
+      107,
+      108,
+      109,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "compile_only_optional_dependencies": "Same canonical dependencies may be fetched/compiled; cities and transport runtime groups stay disabled by the original default selectors.",
+    "fresh_world_task": "prepareNpcAegisAcquisitionEnvironment",
+    "fresh_world_directory": "addon/build/gametest-npc-aegis-acquisition",
+    "fresh_world_preparation_source_lines": [
+      561,
+      624
+    ],
+    "task_filter": "^huntersgates:npc_aegis_native_acquisition$",
+    "inherited_runtime_isolation": "verifyGameTestRuntimeIsolation",
+    "runtime_isolation_source_lines": [
+      1069,
+      1120
+    ],
+    "fresh_source_and_compiled_manifests_preserved": true,
+    "native_guards_or_actor_inputs_modified_by_wrapper": false,
+    "retry_or_matrix_or_extra_gameplay_variant": false,
+    "runtime_step_environment": {
+      "JAVA_TOOL_OPTIONS": "-Dhuntersgates.npcCoreTargetAssignments=true"
+    },
+    "observer_activation_scope": "Only the original NPC runtime step; dedicated passive setter observation property. Original npcAegisAcquisition task property remains provided by unchanged build.gradle."
+  },
+  "verification": {
+    "verifier": {
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94"
+    },
+    "shared_acquisition_library": {
+      "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "bytes": 15558,
+      "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"
+    },
+    "canonical_command": "python tools/verify_npc_aegis_acquisition.py --source \"${{ github.sha }}\" --output test-results/powers/npc-aegis-acquisition",
+    "if": "always()",
+    "source_root_and_compiled_byte_checks": "Unchanged hosted CLI; no API(None) artifact replay substitutes for the native result.",
+    "failure_semantics": "A failed native task or failed strict CLI remains a failed diagnostic job. No continue-on-error, fallback pass, retry, or altered acceptance expression."
+  },
+  "retention": {
+    "collector": "Exact canonical powers.yml Retain bounded original NPC acquisition receipts and scrubbed failure log block",
+    "collector_identity": {
+      "git_blob": "dbd7585f7c9e058c643ccac7848481b0df41f930",
+      "bytes": 3774,
+      "sha256": "bf573dc964d9c102a6281620ff3dc5d76c9863d7b4978de2a293adf63e788add"
+    },
+    "collector_if": "always()",
+    "original_receipt_count": 9,
+    "original_receipt_per_file_cap_bytes": 8388608,
+    "original_log_tail_cap_bytes": 2097152,
+    "original_log_line_cap_characters": 1024,
+    "original_collector_scrub_and_unavailable_markers_unchanged": true,
+    "original_strict_result_path": "test-results/powers/npc-aegis-acquisition/result.json",
+    "diagnostic_metadata_path": "test-results/powers/npc-target-source-binding.json",
+    "artifact_name": "phase6-npc-target-observation-${{ github.sha }}",
+    "artifact_path": "test-results/powers/",
+    "artifact_retention_days": 90,
+    "upload_if": "always()",
+    "no_original_log_or_artifact_endpoint_requests": true
+  },
+  "derivation": {
+    "canonical_powers": {
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb"
+    },
+    "canonical_gradle": {
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"
+    },
+    "selected_canonical_step_indices": [
+      0,
+      1,
+      3,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      23
+    ],
+    "byte_identical_selected_steps": [
+      {
+        "canonical_index": 1,
+        "name": "- uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6",
+        "identity": {
+          "git_blob": "aba2e782e2c27557baaa4314b3c5eeb549bd5ecb",
+          "bytes": 128,
+          "sha256": "386be9743c064e683a5c46f8c94c9f3362e1512ae1144e2033a97780b8e59384"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 3,
+        "name": "- uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5",
+        "identity": {
+          "git_blob": "42879fc9b78226f7304847c92c8f66ac3ef60538",
+          "bytes": 154,
+          "sha256": "f08059aacb05f5fbfd308876e53a7311f6a23a89aae75a43ea6cc6928b173304"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 6,
+        "name": "- name: Require deterministic family source and generated catalogues",
+        "identity": {
+          "git_blob": "c18662114740a0a757f97d6f648a328941d89d52",
+          "bytes": 136,
+          "sha256": "4a9afd4599bd9ee8fa178d67d480b87537fdca56352b85a8a26a84c5f1c69e37"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 8,
+        "name": "- name: Verify NPC acquisition evidence negative controls",
+        "identity": {
+          "git_blob": "7a906e3bc1d24d93afbd97407922223855c35c37",
+          "bytes": 147,
+          "sha256": "c912179365766ee24c9e86df6091b5a81f7ee452c0b2178e9341964d79ea079a"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 9,
+        "name": "- name: Prepare verified native dependencies",
+        "identity": {
+          "git_blob": "26dcc4df3f351b0acf9227370bd35a92a0720799",
+          "bytes": 117,
+          "sha256": "198824dc61116a783596fbfb164f73e16083d2df02f4f304d2744dbb32a60459"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 10,
+        "name": "- name: Audit exact native gate and Forgeworks resource contracts",
+        "identity": {
+          "git_blob": "d83b8b02f9e0b3252a237476496c4de3715eb338",
+          "bytes": 131,
+          "sha256": "8c5e275d01edd93e509612fd15369617e9c065bc45b115b160df90c273865388"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 11,
+        "name": "- name: Verify asset permissions, source hashes and required notices",
+        "identity": {
+          "git_blob": "5fb22cc4f1d7179c9669aa33cfd051139125986f",
+          "bytes": 125,
+          "sha256": "db964e84fa9103edb0e25711525bb241eefc055feb43fcafd62679cc2d0a0884"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 12,
+        "name": "- name: Build addon and run unit tests",
+        "identity": {
+          "git_blob": "45cdc6f38e390fbc8ade6a0733fade57ad76f549",
+          "bytes": 161,
+          "sha256": "0530a2865687b7700984dcd010443d777bcb0a6588f84e3c68823163b30b7c44"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 17,
+        "name": "- name: Require exactly one genuine NPC acquisition and original custody receipts",
+        "identity": {
+          "git_blob": "6e8d1e557713c8cb9b7fe6f0aa68a37b44af6542",
+          "bytes": 247,
+          "sha256": "40372b0a47283c55372fd5cffab8d8f869ede9133d82534c147cf62b01dc168f"
+        },
+        "byte_identical": true
+      },
+      {
+        "canonical_index": 18,
+        "name": "- name: Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "identity": {
+          "git_blob": "dbd7585f7c9e058c643ccac7848481b0df41f930",
+          "bytes": 3774,
+          "sha256": "bf573dc964d9c102a6281620ff3dc5d76c9863d7b4978de2a293adf63e788add"
+        },
+        "byte_identical": true
+      }
+    ],
+    "checkout_only_addition": "ref: ${{ github.sha }}",
+    "upload_only_changes": [
+      "step display name",
+      "artifact diagnostic name",
+      "retention-days 7 to 90"
+    ],
+    "added_source_binding_step_only": false,
+    "omitted_nonpreparation_tasks": [
+      "ordinary full native suite",
+      "separate God acquisition task and its strict receipt",
+      "Society-absent native suite",
+      "full-suite results collector",
+      "release package and publisher"
+    ],
+    "omitted_unrelated_preflight_checks": [
+      "full Python pack regression suite",
+      "release-branch validation",
+      "power-lane PR ownership/generation plumbing"
+    ],
+    "preserved_preparation": [
+      "exact checkout/setup action pins",
+      "deterministic family source check",
+      "NPC evidence negative controls",
+      "full-pack dependency preparation",
+      "native resource audit",
+      "asset permission/hash/notice verification",
+      "original :build and runtime-isolation dependencies"
+    ],
+    "native_step_only_change": "Add runtime-step JAVA_TOOL_OPTIONS=-Dhuntersgates.npcCoreTargetAssignments=true; removing those two env lines restores the entire exact original NPC step.",
+    "additional_noncanonical_step": "One source-binding step, pending ready=false/null observer map."
+  },
+  "original_failure_context": {
+    "root_proof": {
+      "git_blob": "2b20360dbff5ad511a163ddb732955571f009ce3",
+      "bytes": 4888,
+      "sha256": "ce4ca4a1888e2ce4e14b21ab3fda4e879f46cfc8e9aff9fff715262bfe343d2e"
+    },
+    "original_context": {
+      "git_blob": "8ad3277998e63109290a5f227aa36b47035ffb5a",
+      "bytes": 57121,
+      "sha256": "554a3f79a4c1a2c3d0e2aa7cb7df74e5c0088fa3a87e75697b78979b2ca5f7f9"
+    },
+    "original_run": 47375370702,
+    "original_job": 145188923181,
+    "event_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "actual_observed_boundary": "Stage 5, missing core lot, first and last captured actual tick.target_alive returns true; no original target identity/assignment-origin inference.",
+    "actual_collection_tick_calls": 200,
+    "middle_operands_not_established_from_first_last": true,
+    "original_cause_unknown_beyond_live_target_gate": true
+  },
+  "scope": {
+    "unlaunched": true,
+    "source_observer_not_yet_reviewed_or_filled": true,
+    "local_JVM": false,
+    "hosted_native_execution_by_this_preparation": false,
+    "original_endpoint_requests": 0,
+    "refs_changed": false,
+    "current_7bffa_failures_preserved": true,
+    "current_journey_untouched": true,
+    "root_owns_full_tree_ref_launch_and_log": true
+  },
+  "supersedes_unlaunched_workflow": {
+    "git_blob": "de002e5220f529c06e83f650358702021d22b99d",
+    "bytes": 11152,
+    "sha256": "a551e873ffa3e6b2b08b05457232be1e38b59561fca87917bb50267f33fb322f"
+  }
+}

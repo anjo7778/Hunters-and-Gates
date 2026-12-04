@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "kind": "windows_original_npc_lair_wrapper_byte_preservation",
+  "workflow": {
+    "git_blob": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473",
+    "bytes": 12973,
+    "sha256": "60500395e22efbc9ba5c1e2c5b6b0e2d75acf7bb46caa73c536d79856eff945c"
+  },
+  "binding": {
+    "git_blob": "b92a669f244649f10486ea99800d0f4e2782b94a",
+    "bytes": 5405,
+    "sha256": "63e8494338fe36b02d8669696f7e3b951a95749c4529dc57301a5b87ac8d74b7"
+  },
+  "canonical": {
+    "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+    "bytes": 17435,
+    "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4"
+  },
+  "source_elements": {
+    "git_blob": "1b238caba20b9e0addabb7c8043ced8dc90d75ce",
+    "bytes": 1037,
+    "sha256": "0cf786142ac0e54dc1cf97ad4621975ca20b636a9ced1ee59123790eac6a14f8"
+  },
+  "reviewed_five_sources": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "bytes": 75821,
+      "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java": {
+      "git_blob": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+      "bytes": 2015,
+      "sha256": "c7dd9993475c2af7ad9ffbf00b285cf55fd5cfe609a65e2b86e3763581b2b490"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java": {
+      "git_blob": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+      "bytes": 1038,
+      "sha256": "503f9ce46a06b9290c1463f943f8d539869e6453393e348029a5652b9fc43ba0"
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json": {
+      "git_blob": "f296cc31dd381707500a6f7abd2eaefb2ab124ca",
+      "bytes": 323,
+      "sha256": "85f701bb0841356d82ac49aef82253e7a9cbd7483caff0f3a93691adfe0dded2"
+    },
+    "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212",
+      "bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0"
+    }
+  },
+  "selected_canonical_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    12
+  ],
+  "original_selected_steps": 10,
+  "byte_identical_steps": 8,
+  "plumbing_only_steps": 2,
+  "added_source_binding_steps": 1,
+  "total_steps": 11,
+  "exact_steps": [
+    {
+      "canonical_index": 1,
+      "first_line": "      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "identity": {
+        "git_blob": "6821ac67df336193356d00f8a239804080ef4827",
+        "bytes": 123,
+        "sha256": "ff9cc0500b32980d204a5f44a3447b552ee27513c4738272911baf98947234a5"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 2,
+      "first_line": "      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "identity": {
+        "git_blob": "582b0646ad0ae5df6eaae567b626bd224883681f",
+        "bytes": 149,
+        "sha256": "22377c5c5ac722261de0e4d0952b64174c098178cb253d2cdc16c6b3b99780f6"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 3,
+      "first_line": "      - name: Require Windows and the exact candidate source",
+      "identity": {
+        "git_blob": "9630047d07d04a99ffb4df5ed0c91722dc497049",
+        "bytes": 580,
+        "sha256": "54377786ae05b9900e42ec1b8796c8739ba329faa2f11afea36e8620720bf4ca"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 4,
+      "first_line": "      - name: Prepare hash-verified pinned native dependencies",
+      "identity": {
+        "git_blob": "6fe484426e2953400df3f7255dfb59e8d7f57da2",
+        "bytes": 129,
+        "sha256": "faf4a9dc47f8c91e8a87935e4d41da694c5a9ee06304cc7ce18b1b19cbbb2f4d"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 5,
+      "first_line": "      - name: Compile exact combined production and fixture classes",
+      "identity": {
+        "git_blob": "eff8eac30e755f5d36b8b2fe1999a26680d33798",
+        "bytes": 379,
+        "sha256": "669738936d9d4b0667a53bdf13969424a55c794bd3eded91fe702bb833940425"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 7,
+      "first_line": "      - name: Acquire the NPC-first Aegis in its own fresh Windows native world",
+      "identity": {
+        "git_blob": "da9f842e3ff8cf0a576f5b972db34bc30961dad5",
+        "bytes": 391,
+        "sha256": "f713255a77cb35b8c559d565051eafd2345b7ece3dd8098ee98f9b839982ee2f"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 8,
+      "first_line": "      - name: Independently require the single Windows NPC acquisition and original custody receipts",
+      "identity": {
+        "git_blob": "1b63a8828fde7f4e7cbb0e280a15cd328f5058a7",
+        "bytes": 291,
+        "sha256": "7c2611923b55b1abe6ea7013d9623c0e300323a917bc2afa3a3411e7fcf2011d"
+      },
+      "byte_identical": true
+    },
+    {
+      "canonical_index": 9,
+      "first_line": "      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log",
+      "identity": {
+        "git_blob": "1769c5fc209f029358e82bde18d6629ece09e116",
+        "bytes": 3782,
+        "sha256": "c730473904701bbf55887f8194fc775fe3e95c67c8dbe02df204c04d6302f250"
+      },
+      "byte_identical": true
+    }
+  ],
+  "checkout_ref_only_reversal": true,
+  "upload_name_retention_only_reversal": true,
+  "original_header_environment_and_defaults": "EXACT_SOURCE is the triggering push SHA instead of original PR head. Windows runner, timeout40, original JAVA_TOOL_OPTIONS and pwsh defaults are exact.",
+  "original_npc_command_and_if": true,
+  "original_compile_command": true,
+  "original_strict_and_collector": true,
+  "npc_invocations": 1,
+  "extra_native_tasks": 0,
+  "new_target_observer_property": false,
+  "pending_ready": false,
+  "pending_source_map": null,
+  "local_or_hosted_execution": false,
+  "original_requests": 0,
+  "scope": "Static byte copying/comparison only; final source/tree/launch and observed efficacy remain pending."
+}

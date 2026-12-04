@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "kind": "independent_static_core_target_source_and_patch_proof",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_manifest": {
+    "git_blob": "4bb806526548afddbbf8515cf765cb6bb27ada0d",
+    "bytes": 3906,
+    "sha256": "a13c83884a8c0175888a408e4ea75ecd7309e11784f7c1e87e964fef4014a3e6"
+  },
+  "patch": {
+    "git_blob": "2e4556539589da80010618c0b8d85255ff3c3611",
+    "bytes": 19598,
+    "sha256": "711210c7a75c22c1c7f787a830bcf330ae7d57506f67cf3f0ac13c5746cd7e0e"
+  },
+  "base": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "test_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "checker": {
+    "git_blob": "e66d688c516cd5c4cc7822f8c604bf4c96afb999",
+    "bytes": 2719,
+    "sha256": "dba0ccce4d05c9d82e3be2db294379cd3f2838de80f6f8c1c5c1c8755426c3fb"
+  },
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "baseline": {
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+        "bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5"
+      },
+      "candidate": {
+        "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f",
+        "bytes": 21231,
+        "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "baseline": {
+        "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+        "bytes": 8330,
+        "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003"
+      },
+      "candidate": {
+        "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d",
+        "bytes": 8327,
+        "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "baseline": {
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+        "bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664"
+      },
+      "candidate": {
+        "git_blob": "3be7c2e0cb1d043172108e4653b4a1449a0cce55",
+        "bytes": 85608,
+        "sha256": "1bc1de45d55038e5af7741cbddbc3e34be1b813e3cc47eb54cf9d7c2c71a74cf"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "baseline": {
+        "git_blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+        "bytes": 937,
+        "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61"
+      },
+      "candidate": {
+        "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934",
+        "bytes": 1109,
+        "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "baseline": {
+        "git_blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+        "bytes": 329,
+        "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239"
+      },
+      "candidate": {
+        "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a",
+        "bytes": 376,
+        "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "baseline": null,
+      "candidate": {
+        "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+        "bytes": 1017,
+        "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103"
+      }
+    }
+  ],
+  "strict_patch_results": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "hunks": 7,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "source_call_checks": {
+    "new_setter_original_calls": 1,
+    "exact_setter_descriptor": true,
+    "exact_original_argument": true,
+    "finally_observation": true,
+    "escrow_entire_source_restored_by_one_observer_substitution": true,
+    "new_passive_method_region_forbidden_calls": [],
+    "existing_getter_target": true,
+    "existing_alive_target": true,
+    "held_helpers_declaration": [
+      "        final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());"
+    ]
+  },
+  "primary_inputs": [
+    {
+      "role": "production-target-injection",
+      "git_blob": "5b648e23f02218fa2fbb1be0575c425a0c5d8075",
+      "bytes": 950,
+      "sha256": "297e3675e7bde8836203740e61c563f2ab4952463d44b02aef1989bb966d068c"
+    },
+    {
+      "role": "native-disassembly",
+      "git_blob": "97d6733bb69f61d2c75b58269259cf5f9f05c878",
+      "bytes": 191123,
+      "sha256": "465abd30a908d88b00499cfb0f850b72f1cbc7169d5d52d20e236c69ca5905fb"
+    },
+    {
+      "role": "production-escrow",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9"
+    },
+    {
+      "role": "base-toml",
+      "git_blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "bytes": 908,
+      "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1"
+    }
+  ],
+  "method": "Exact Git blob and UTF-8 SHA256 recomputation of the fetched bytes; independent strict 12-hunk application and reversal with full-file equality; read-only source/retained-disassembly review. No synthetic behavior model.",
+  "execution_limits": {
+    "java_compilation": false,
+    "mixin_application": false,
+    "jvm": false,
+    "native_runtime": false,
+    "new_original_log_or_artifact_request": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "{\"ref\":\"refs/heads/diagnostic/phase6-npc-target-observation-20261204\",\"node_id\":\"REF_kwDOWB8r6NoAPHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtbnBjLXRhcmdldC1vYnNlcnZhdGlvbi0yMDI2MTIwNA\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-npc-target-observation-20261204\",\"object\":{\"sha\":\"ef1936e438d178fd8e7787fd3e21266b1796fedd\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ef1936e438d178fd8e7787fd3e21266b1796fedd\"}}",
+    "title": "phase6-npc-target-observation-20261204",
+    "modified_date": null,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-npc-target-observation-20261204",
+    "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-npc-target-observation-20261204",
+    "display_title": "phase6-npc-target-observation-20261204",
+    "structuredContent": {
+      "title": "phase6-npc-target-observation-20261204",
+      "content": "{\"ref\":\"refs/heads/diagnostic/phase6-npc-target-observation-20261204\",\"node_id\":\"REF_kwDOWB8r6NoAPHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtbnBjLXRhcmdldC1vYnNlcnZhdGlvbi0yMDI2MTIwNA\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-npc-target-observation-20261204\",\"object\":{\"sha\":\"ef1936e438d178fd8e7787fd3e21266b1796fedd\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ef1936e438d178fd8e7787fd3e21266b1796fedd\"}}",
+      "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-npc-target-observation-20261204"
+    }
+  },
+  "isError": false
+}

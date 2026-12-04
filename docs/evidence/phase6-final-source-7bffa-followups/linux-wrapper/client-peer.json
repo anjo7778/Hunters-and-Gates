@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "Independent static original Linux NPC altar-observation wrapper peer",
+  "decision": "CLEAR_PENDING_REVIEWED_OBSERVER_SOURCE_AND_EXACT_TREE_FILL",
+  "workflow": {
+    "size_bytes": 11322,
+    "sha256": "9ea0069841b6991e78f36b44bc9f188a94538213b9c553e0a88fe4c2efe6211d",
+    "git_blob": "ecf5a49eec83deaff965457ae6e9c39c73cf8788"
+  },
+  "contract": {
+    "size_bytes": 4620,
+    "sha256": "0d76ac86d1ba2f66a867d1e096b93e8a74b86369aca3001afbb2bf21c188e6a4",
+    "git_blob": "54b57f2ac79eb4f9c2b423df6395deb67b3c0642"
+  },
+  "binding": {
+    "size_bytes": 4205,
+    "sha256": "f16e7e9200a15bdb9333fdf640d9b054f774c076fb7808624139e79260f981d7",
+    "git_blob": "e990bba68d6f22536511db0ca115f73c37f80613"
+  },
+  "exact_byte_proof": {
+    "size_bytes": 11660,
+    "sha256": "4b778f97810dae764eed909266e6566fcd7f95b1beb00781e7b20d94f29aab0b",
+    "git_blob": "1c2d540724dbdcf9bcffd938376c3f4b9207eddd"
+  },
+  "baseline": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "canonical_workflow": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+    "job": "exact-workshop-preflight"
+  },
+  "findings": [
+    "Exactly ten original selected step blocks [0,1,2,3,4,5,9,10,11,15] remain in order; seven complete blocks are byte-identical. Checkout changes only ref; NPC runtime block changes only the dedicated JAVA_TOOL_OPTIONS property; upload changes only diagnostic name and 90-day retention. All three reverse exactly.",
+    "Original Ubuntu30-minute header, fullPack+city+transport preparation/compile, one fresh native NPC command, strict always-condition and 3,784-byte collector are unchanged. The original artifact if-no-files-found:warn remains exact. There is no God, unit, workshop regression, or provider execution claim.",
+    "The additional source-binding step embeds exactly the independent e990 Python. Relative to reviewed1c529, precisely four lines change: canonical workflow identity; pending-source message; exact HEAD==GITHUB_SHA==EXACT_SOURCE binding; diagnostic receipt path. All other binding code is byte-identical.",
+    "Every six-file canonical bytes/SHA256/Git identity is independently checked against retained exact source. Embedded SPEC/CANONICAL agree with the contract. ready=false, null observer map and all null future source/tree/parent/run/job/artifact fields remain fail-closed.",
+    "The only new runtime property is huntersgates.npcAltarPlacementObservations=true on the original NPC invocation. Genuine-NPC activation, optional-dependency gating, actual observation code and exact source composition remain separate pending source-review obligations.",
+    "The pending template cannot produce native acceptance: source binding failure blocks the default-success compile/native chain; strict/collector/upload retain their original failure-retention conditions. Metadata binding is explicitly not native acceptance."
+  ],
+  "limits": [
+    "Static V8 exact-byte/source review only; no Python/YAML/native execution, original log or ZIP request, source/ref change, or launch.",
+    "This selected original Linux NPC diagnostic is not all-21 qualification and establishes no altar repair. No actor, room/reach, geometry, damage, deadline or native guard is altered by the reviewed wrapper."
+  ]
+}

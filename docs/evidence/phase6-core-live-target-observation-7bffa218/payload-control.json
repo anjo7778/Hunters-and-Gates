@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "bounded_V8_pretty_JSON_control",
+  "positive": {
+    "bytes": 3657,
+    "longest_line": 156,
+    "accepted": true
+  },
+  "negative_unicode_byte_size": {
+    "bytes": 4639,
+    "longest_line": 107,
+    "accepted": false
+  },
+  "negative_single_line": {
+    "bytes": 529,
+    "longest_line": 525,
+    "accepted": false
+  },
+  "sample": {
+    "schema": 1,
+    "status": "diagnostic_only",
+    "trigger": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "snapshot_scope": "First reached actual live-target predicate within first256 escrow calls; retained on success or failure",
+    "setter_scope": "Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment",
+    "captured": true,
+    "capture_attempted": true,
+    "setter_observer_enabled": true,
+    "target_observation_errors": 9999999999,
+    "setter_calls": 9999999999,
+    "null_setter_calls": 9999999999,
+    "setter_stack_requests": 32,
+    "uncaptured_setters": 9999999999,
+    "stack_frame_scope": "First8 frames after observer, each at most128 characters; may omit deeper callers",
+    "snapshot": {
+      "native_phase": "collect",
+      "captured_call": 256,
+      "body_tick_at_call_entry": 2147483647,
+      "actual_target_alive_return": true,
+      "same_as_last_getTarget_return": true,
+      "target_uuid": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+      "target_type": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "target_java_class": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "target_tick": 2147483647,
+      "target_position": [
+        1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        "nonfinite"
+      ],
+      "target_removed": false,
+      "target_removal_reason": "UNLOADED_TO_CHUNK",
+      "original_context_captured": true,
+      "same_as_original_boss": false,
+      "same_as_original_player": false,
+      "same_as_watched_body": false,
+      "original_helper_reference_index": 15,
+      "held_helper_reference_count": 16,
+      "held_helper_references_omitted": 2147483647,
+      "target_nbt_provenance": "unavailable: no noninitializing existing-field accessor bound",
+      "last_captured_setter": {
+        "observed": true,
+        "sequence": 9999999999,
+        "body_tick_at_entry": 2147483647,
+        "argument_uuid_at_entry": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+        "argument_same_as_actual_target": true,
+        "returned_normally": true,
+        "caller_frames": [
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        ],
+        "scope": "Last captured nonnull setter attempt; no accepted-state requery; first32 stack requests only"
+      },
+      "setter_calls_at_snapshot": 9999999999,
+      "setter_stack_requests_at_snapshot": 32,
+      "uncaptured_setters_at_snapshot": 9999999999
+    }
+  },
+  "scope": "V8 pretty-JSON conservative bounded ASCII field example, not Java/Gson execution or universal bound. Native serialization remains guarded by4096-byte/512-character limits.",
+  "limits": "Not Java/Gson execution or a universal serialized-size proof. The actual Java guard refuses oversized UTF-8 output or lines and emits an explicit unavailable marker; original gameplay/custody failure remains unchanged."
+}

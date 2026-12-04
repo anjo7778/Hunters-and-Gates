@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.mixin",
+  "plugin": "com.huntersandgates.test.mixin.NativeCoreObservationPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["NativeCoreEscrowObservationMixin", "NativeCoreAuthorityObservationMixin", "NativeSocietyCoreTargetObservationGameTests"],
+  "injectors": {"defaultRequire": 1}
+}

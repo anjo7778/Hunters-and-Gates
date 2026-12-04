@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "reviewed_unlaunched_windows_lair_retention_wrapper_evidence_map",
+  "ready": false,
+  "prefix": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/",
+  "files_count": 8,
+  "total_bytes": 53461,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/pending-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473",
+      "bytes": 12973,
+      "sha256": "60500395e22efbc9ba5c1e2c5b6b0e2d75acf7bb46caa73c536d79856eff945c"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/bind_reviewed_source.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b92a669f244649f10486ea99800d0f4e2782b94a",
+      "bytes": 5405,
+      "sha256": "63e8494338fe36b02d8669696f7e3b951a95749c4529dc57301a5b87ac8d74b7"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b672cca8f090f5f72235d53a55d4ac25aecc71ce",
+      "bytes": 11304,
+      "sha256": "3718c9fd3c96aae8a79807a1aaa8a305d024acf9cd1cf5726052e7d6323201f6"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/author-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "860705ea628223ac9afe9ddb9eae8003561f78f5",
+      "bytes": 6155,
+      "sha256": "f1dac82cc4fb0afb7972a50e02d185a11e8365bae4ed71cb202f51dd7fc2c557"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3da8b70d154a90609a48c5a1519e7fafd9c5361a",
+      "bytes": 6040,
+      "sha256": "880be02f47a0ee8100d52349ea7432a9de7912379e578aa4135f716996db5cd8"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5214658c06d2fafbb2bd90cabda76a316e7414f",
+      "bytes": 2380,
+      "sha256": "c01d5a5119c511b947d477729e75e11bb1212b09d71dc4f5245c33ec7671e654"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/client-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c26d7297d0008f0e694a3477754ea2cc4d0450f0",
+      "bytes": 3381,
+      "sha256": "27e9dffe6367297f3b45b2cc922c713b5e5cabab20059049afe91b89edb4df54"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/client-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6ff548e1548b7e2cde41f1b04f96a29f2bc93ee",
+      "bytes": 5823,
+      "sha256": "3544914c528eed00ec32cff066748054262f329898a38afba562ef203ec44bae"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/pending-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/bind_reviewed_source.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b92a669f244649f10486ea99800d0f4e2782b94a"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b672cca8f090f5f72235d53a55d4ac25aecc71ce"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/author-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "860705ea628223ac9afe9ddb9eae8003561f78f5"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3da8b70d154a90609a48c5a1519e7fafd9c5361a"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5214658c06d2fafbb2bd90cabda76a316e7414f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/client-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c26d7297d0008f0e694a3477754ea2cc4d0450f0"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-wrapper-preparation/client-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6ff548e1548b7e2cde41f1b04f96a29f2bc93ee"
+    }
+  ],
+  "proposed_workflow": {
+    "path": ".github/workflows/phase6-windows-lair-retention.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473"
+  },
+  "planned_source_baseline": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "reviewed_five_source_map": {
+    "git_blob": "1b238caba20b9e0addabb7c8043ced8dc90d75ce",
+    "bytes": 1037,
+    "sha256": "0cf786142ac0e54dc1cf97ad4621975ca20b636a9ced1ee59123790eac6a14f8"
+  },
+  "actual_source_commit": null,
+  "actual_source_tree": null,
+  "actual_run_id": null,
+  "actual_job_id": null,
+  "independent_wrapper_peer": {
+    "git_blob": "c26d7297d0008f0e694a3477754ea2cc4d0450f0",
+    "bytes": 3381,
+    "sha256": "27e9dffe6367297f3b45b2cc922c713b5e5cabab20059049afe91b89edb4df54"
+  },
+  "root_owns_tree_and_launch": true
+}

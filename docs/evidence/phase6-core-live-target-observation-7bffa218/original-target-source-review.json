@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "current_CORE_native_target_refusal_source_review",
+  "status": "observed_refusal_branch_established_target_identity_unobserved",
+  "source": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "run": 47375370702,
+    "job": 145188923181,
+    "attempt": 1
+  },
+  "originals": {
+    "context": "8ad3277998e63109290a5f227aa36b47035ffb5a",
+    "report": "35691c4a84ec922fc38ef0d97739034aa2319544",
+    "root_exact_first_last_proof": "2b20360dbff5ad511a163ddb732955571f009ce3",
+    "original_log_retrieval": "e48986c65bafc3fc15fe4fda143e4100fd8a0954"
+  },
+  "observed": {
+    "failure_stage": 5,
+    "npc_phase": 0,
+    "unchanged_bound": 4000,
+    "missing_core_wait_observations": 3999,
+    "native_escrow_calls": 200,
+    "first_body_tick": 2600,
+    "last_body_tick": 6580,
+    "collection_returns": 0,
+    "uncaptured_calls": 0,
+    "observer_errors": 0,
+    "first_and_last_only": {
+      "original_loaded_body_and_drop": true,
+      "profile": "ACTIVE/RAIDING",
+      "body_alive_and_AI_enabled": true,
+      "recorded_party_owner_identity_and_eligibility": true,
+      "drop_count": 1,
+      "selected_drop_original_reference": true,
+      "last_recorded_call": "tick.target_alive",
+      "target_alive": true,
+      "returned_normally": true,
+      "commerce_same_as_fixture": true,
+      "actual_and_fixture_lot_after": false
+    },
+    "unobserved": [
+      "All individual middle call operand maps; only first and last are retained.",
+      "Target's exact type, original reference relation, native tags and assigning caller.",
+      "Distance, line-of-sight, pickup-delay or collectCore result for the two retained calls: the actual live-target return occurs before those evaluations."
+    ]
+  },
+  "source_bindings": {
+    "escrow": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+    "discovery": "5417125541833abf18c2217062576a75a232580b",
+    "npc": "72762d42e0120b09d013023c5249879dd668b4c2",
+    "god": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+    "observer": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+    "escrow_observer_mixin": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+    "combat_mixin": "c895e128a62aae3bf1e45d5e7819ad87ac9d5f60",
+    "target_retention_mixin": "5b648e23f02218fa2fbb1be0575c425a0c5d8075",
+    "threat_mixin": "c79a74a2324e14a1215f834750f918ad2c32988c",
+    "power_bridge": "db5cb3b25629527816038154d3864d89ebf800ed",
+    "artifact_use": "84ae4b1914de25ba6f035fa05d6de26073e4267e",
+    "pack_lock": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+  },
+  "native_binding": {
+    "prior_primary_inspection": "6aab775d28ed3dffcc10f9294f506c2dcfee6041",
+    "actual_current_lock_matches": {
+      "filename": "SLHS-1.0.11.jar",
+      "size": 2664252,
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd"
+    },
+    "class": "0106f0ccc6f41760973019e541542b95b98145ce",
+    "complete_disassembly": "97d6733bb69f61d2c75b58269259cf5f9f05c878",
+    "scope": "Existing pinned class/disassembly reused and exact disassembly bytes rehashed; no new native binary download, Java execution or per-opcode re-decode claimed."
+  },
+  "source_facts": [
+    {
+      "source": "NpcAegisEscrow.tick",
+      "lines": [
+        81,
+        107
+      ],
+      "fact": "After the actual authority/profile/ownership/query operations, line100 returns for drops.size()!=1 or a nonnull live target. Only afterward does it evaluate distance/LOS, navigate, or call collectCore. The two retained actual maps reach the live-target predicate and then return."
+    },
+    {
+      "source": "NativeAegisDiscovery.npcTick",
+      "lines": [
+        313,
+        316
+      ],
+      "fact": "The original EntityTickEvent.Post listener invokes escrow only on server-side HunterEntity body.tickCount%20==0 with Society loaded. The observed first/last body ticks span exactly199 intervals of20; this arithmetic does not restore omitted maps."
+    },
+    {
+      "source": "NPC fixture afterDrops",
+      "lines": [
+        690,
+        696
+      ],
+      "fact": "Immediately after arming, and on each phase0 fixture callback, the unchanged fixture already calls raidBody.setTarget(null), then its original teleport to the drop, then waits for the commerce lot. A new target-clear would not diagnose native retargeting and is not proposed."
+    },
+    {
+      "source": "NPC fight",
+      "lines": [
+        576,
+        607
+      ],
+      "fact": "The original fixture makes real native doHurtTarget calls after native/geometry checks. It does not assign boss as the HunterEntity target in this block."
+    },
+    {
+      "source": "God stage4 and stage5",
+      "lines": [
+        481,
+        488
+      ],
+      "fact": "The original transition to post-discovery happens after !boss.isAlive and verifyDeathAndDrops. The successful original drop/ownership path is retained. It does not inventory every other live native encounter actor."
+    },
+    {
+      "source": "HunterCombatAIManager.tickEntity",
+      "bytecode_offsets": [
+        93,
+        188
+      ],
+      "fact": "Reads current target; clears it when dead, a Society combatant, nonhostile or undetectable. If absent it may call senseConcealedThreat, then adoptTeamTarget. These are conditional source mechanisms; their actual returns for the failed CORE call are not recorded."
+    },
+    {
+      "source": "HunterCombatAIManager.adoptTeamTarget",
+      "bytecode_offsets": [
+        0,
+        90
+      ],
+      "fact": "Iterates held team allies, skips self, and may assign a teammate's actual live target only after native hostility and detectability checks. No such checks will be re-run by the diagnostic."
+    },
+    {
+      "source": "HunterCombatAIManager.sameTeam",
+      "bytecode_offsets": [
+        0,
+        132
+      ],
+      "fact": "Uses same object, equal nonblank presence group, equal nonblank guild, or equal native party-owner UUID metadata. This source policy does not prove that the captured unknown target was an ally or hostile."
+    },
+    {
+      "source": "TournamentHunterTargetMixin / TournamentThreatMixin",
+      "fact": "Existing production can retain only a sanctioned tournament opponent or override tournament hostility. No current record establishes a tournament target, and no new tournament/authority query is justified."
+    }
+  ],
+  "proposal": {
+    "behavior_fix_supported": false,
+    "needed_observation": "First actual live-target receiver and exact already-held original-reference relations, plus separately opted-in bounded setTarget argument/caller observations. Preserve results/exceptions, actors, current target clears, native AI, geometry and4000-tick bound.",
+    "provenance_limit": "No preserved Entity.getPersistentData body establishes noninitializing behavior for an unknown target. Current target NBT provenance stays explicitly unavailable; expected fixture identifiers are not substituted for actual target tags.",
+    "retention": "First reached live-target snapshot is retained for existing finish/close reporting even if acquisition later succeeds. Missing/failed capture remains explicit."
+  },
+  "actions": {
+    "original_log_requests": 0,
+    "original_zip_requests": 0,
+    "native_JVM": false,
+    "source_ref_changes": false,
+    "source_correction_not_yet_authored": true
+  }
+}

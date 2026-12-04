@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "kind": "Current final-source journey original-log boundary and progression analysis",
+  "status": "ACTUAL_FAILURE; specific blocking-work cause and correction pending original watchdog/report",
+  "source": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "size_bytes": 124586,
+        "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+        "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+        "size_bytes": 15231,
+        "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+        "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+      }
+    ]
+  },
+  "original_log": {
+    "size_bytes": 5308220,
+    "sha256": "54e8dd373efa3031f14f14b117022a82ea1c999744ad573c9cb8972e8da4fcbb",
+    "git_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92"
+  },
+  "custody_receipt": {
+    "size_bytes": 4468,
+    "sha256": "ccddb5ba47e1853a96636a938c3120c9c20667fb136078b1532d4c9ed25cf1fd",
+    "git_blob": "12e71527a402872db0706f195314fe3b5ebee0de"
+  },
+  "literal_selections": {
+    "terminal": {
+      "size_bytes": 12040,
+      "sha256": "131683ccedfccdef1f40624be0f87e58b2f19b0288fc87dbf7577cc4483acf1d",
+      "git_blob": "b656fdac213862c16beedf6ac19cdd1a51d317ac"
+    },
+    "all_air_movement": {
+      "size_bytes": 143531,
+      "sha256": "ed62d6f6705f8d18f6181a398c1bd083bb91127f3977589929a4f5736eadc53b",
+      "git_blob": "627e983fd449df8e074ee666049c7fc85f94e16e"
+    },
+    "all_step_fresh_opening_lag": {
+      "size_bytes": 285675,
+      "sha256": "666022211de9eeb541f593b3c5f6a80e1d3f0483e315445024ceded8397c9c1e",
+      "git_blob": "a55d66532a77a020e97f6d17c4e43189509e38b5"
+    }
+  },
+  "first_terminal_boundary": {
+    "line": 10165,
+    "timestamp": "2026-12-04T18:05:54.3929859Z",
+    "reason": "modern-smoke total deadline",
+    "step": "passenger_flight leg 1 native movement checkpoint 7168m",
+    "native_runtime": "failure",
+    "unchanged_strict_verifier": "skipped",
+    "collector": "success",
+    "artifact_upload": "success"
+  },
+  "unchanged_bounds": {
+    "total_fixture_millis": 4500000,
+    "ordinary_step_millis": 240000,
+    "external_command_minutes": 78,
+    "job_minutes": 90,
+    "checkpoint_count": 32,
+    "checkpoint_metres": 256,
+    "explicit_endpoint_request_bound": 1024,
+    "endpoint_drain_iterations_per_poll": 4,
+    "endpoint_pending_owned_tickets": 1,
+    "route_chunk_preload_during_journey": "explicitly prohibited by existing source"
+  },
+  "air_observations": {
+    "count": 29,
+    "parse_failures": 0,
+    "first": {
+      "original_line": 9906,
+      "recorded_at": "2026-12-04T17:53:41.680379348Z",
+      "server_tick": 68583,
+      "native_millis": 1796406611330,
+      "position": [
+        -835.278322217637,
+        75,
+        -81.69145098186954
+      ]
+    },
+    "last": {
+      "original_line": 10164,
+      "recorded_at": "2026-12-04T18:05:41.701923224Z",
+      "server_tick": 70569,
+      "native_millis": 1796406710630,
+      "position": [
+        2226.964953911635,
+        387,
+        -175.62825037226727
+      ],
+      "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "player_alive": true,
+      "health": 20,
+      "ticket": "ee4b34c7-2784-4600-abd2-a87496244b5b",
+      "ticket_materialized": true,
+      "ticket_status": "TRAVELLING",
+      "ticket_vehicle": "d3300c11-37a0-389e-8e60-e7c0f2ac257d",
+      "native_vehicle": "-59930699698124566",
+      "native_riding": true,
+      "native_state": {
+        "next_route": "-6821857069838878450",
+        "next_platform": "-8952682402186489423",
+        "moving": true,
+        "manual": false,
+        "door_multiplier": -1,
+        "departure_index": 4,
+        "path_sections": 50,
+        "native_serialized_state": {
+          "sidingDepartureTime": 600000,
+          "nextStoppingIndexAto": 24,
+          "nextStoppingIndexManual": 24,
+          "speed": 0.08333333333333333,
+          "railProgress": 7162.609870666832,
+          "elapsedDwellTime": 50
+        },
+        "on_route": true,
+        "stopping_point": 9158.323008447553,
+        "head": [
+          2229.819013524059,
+          384,
+          -170.89334786188113
+        ],
+        "current_route": "-6821857069838878450",
+        "siding": "995155647150314681",
+        "current_platform": "6769435366037795850",
+        "speed_target": 0.08333333333333333,
+        "stop_index": 0,
+        "reversed": false,
+        "vehicle": "-59930699698124566"
+      },
+      "native_passenger_records": [
+        {
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "car": 0,
+          "on_vehicle": true,
+          "on_gangway": false,
+          "relative_position": [
+            2.1914509818695365,
+            3,
+            -13.812452896193463
+          ]
+        }
+      ],
+      "travelled_metres": 7106.500058660778
+    },
+    "first_to_last": {
+      "wall_nanos": "720021543876",
+      "server_ticks": 1986,
+      "native_millis": 99300,
+      "mean_ticks_per_wall_second": 2.7582508008149587
+    },
+    "largest_wall_sample_intervals": [
+      {
+        "from_line": 10103,
+        "to_line": 10106,
+        "wall_nanos": "63970855877",
+        "server_ticks": 99,
+        "native_millis": 4950
+      },
+      {
+        "from_line": 10148,
+        "to_line": 10149,
+        "wall_nanos": "63181825883",
+        "server_ticks": 3,
+        "native_millis": 150
+      },
+      {
+        "from_line": 10093,
+        "to_line": 10096,
+        "wall_nanos": "54560788293",
+        "server_ticks": 84,
+        "native_millis": 4200
+      },
+      {
+        "from_line": 10084,
+        "to_line": 10087,
+        "wall_nanos": "45220859871",
+        "server_ticks": 138,
+        "native_millis": 6900
+      },
+      {
+        "from_line": 10110,
+        "to_line": 10113,
+        "wall_nanos": "43828942939",
+        "server_ticks": 73,
+        "native_millis": 3650
+      },
+      {
+        "from_line": 10158,
+        "to_line": 10161,
+        "wall_nanos": "41406517010",
+        "server_ticks": 79,
+        "native_millis": 3950
+      },
+      {
+        "from_line": 10083,
+        "to_line": 10084,
+        "wall_nanos": "38913074896",
+        "server_ticks": 2,
+        "native_millis": 100
+      }
+    ],
+    "observation_to_log_delay": {
+      "minimum_nanos": "23555253",
+      "maximum_nanos": "162024873",
+      "scope": "Recorded timestamp is written inside the bounded server observation before subsequent native reads. This interval bounds that observation plus log emission for these samples; it does not measure broader report serialization, earlier queued work, or a complete tick."
+    }
+  },
+  "observed_fresh_opening_branch": [
+    {
+      "line": 7078,
+      "timestamp": "2026-12-04T17:29:14.5943627Z",
+      "phase": "supported_goal_prepared",
+      "client_tick": 39359,
+      "exact_vehicle": "-4694414626200612428",
+      "goal": [
+        285.5,
+        85,
+        -191.5
+      ],
+      "positive_closure_observed": false,
+      "observed_door_multiplier": null,
+      "posture": {
+        "velocity": [
+          -0.006757360818091992,
+          -0.0784000015258789,
+          0.008062472813827009
+        ],
+        "forward_key": false,
+        "shift_down": false,
+        "jump_key": false,
+        "position": [
+          285.5041505157624,
+          85,
+          -191.50745725698704
+        ],
+        "crouching": false,
+        "client_tick": 39359,
+        "on_ground": true,
+        "crouch_key": true
+      }
+    },
+    {
+      "line": 7079,
+      "timestamp": "2026-12-04T17:29:14.6930354Z",
+      "phase": "actual_crouched_hold",
+      "client_tick": 39361,
+      "exact_vehicle": "-4694414626200612428",
+      "goal": [
+        285.5,
+        85,
+        -191.5
+      ],
+      "positive_closure_observed": false,
+      "observed_door_multiplier": null,
+      "posture": {
+        "velocity": [
+          -0.002014477845620075,
+          -0.0784000015258789,
+          0.002403552703724744
+        ],
+        "forward_key": false,
+        "shift_down": true,
+        "jump_key": false,
+        "position": [
+          285.49370363550906,
+          85,
+          -191.49499267350555
+        ],
+        "crouching": true,
+        "client_tick": 39361,
+        "on_ground": true,
+        "crouch_key": true
+      }
+    },
+    {
+      "line": 7082,
+      "timestamp": "2026-12-04T17:29:15.2930254Z",
+      "phase": "positive_same_vehicle_closure",
+      "client_tick": 39374,
+      "exact_vehicle": "-4694414626200612428",
+      "goal": [
+        285.5,
+        85,
+        -191.5
+      ],
+      "positive_closure_observed": true,
+      "observed_door_multiplier": -1,
+      "posture": {
+        "velocity": [
+          0,
+          -0.0784000015258789,
+          0
+        ],
+        "forward_key": false,
+        "shift_down": true,
+        "jump_key": false,
+        "position": [
+          285.49370363550906,
+          85,
+          -191.49499267350555
+        ],
+        "crouching": true,
+        "client_tick": 39374,
+        "on_ground": true,
+        "crouch_key": true
+      }
+    },
+    {
+      "line": 8397,
+      "timestamp": "2026-12-04T17:49:11.8933404Z",
+      "phase": "fresh_same_door_revalidated",
+      "client_tick": 63304,
+      "exact_vehicle": "-4694414626200612428",
+      "goal": [
+        285.5,
+        85,
+        -191.5
+      ],
+      "positive_closure_observed": true,
+      "observed_door_multiplier": null,
+      "posture": {
+        "velocity": [
+          0,
+          -0.0784000015258789,
+          0
+        ],
+        "forward_key": false,
+        "shift_down": true,
+        "jump_key": false,
+        "position": [
+          285.49370363550906,
+          85,
+          -191.49499267350555
+        ],
+        "crouching": true,
+        "client_tick": 63304,
+        "on_ground": true,
+        "crouch_key": true
+      }
+    }
+  ],
+  "subsequent_progress": [
+    {
+      "line": 8577,
+      "timestamp": "2026-12-04T17:49:14.9935789Z",
+      "step": "verify authenticated native boarding for metro_transfer leg 1"
+    },
+    {
+      "line": 9616,
+      "timestamp": "2026-12-04T17:51:36.3969882Z",
+      "step": "verify completed metro_transfer itinerary"
+    },
+    {
+      "line": 9764,
+      "timestamp": "2026-12-04T17:51:55.2960014Z",
+      "step": "verify completed passenger_flight endpoints"
+    },
+    {
+      "line": 9900,
+      "timestamp": "2026-12-04T17:53:40.7926098Z",
+      "step": "verify authenticated native boarding for passenger_flight leg 1"
+    }
+  ],
+  "source_interpretation": [
+    "The final observed failure is the original total watchdog, not an observed native identity/pose/damage/boarding assertion failure. The first terminal marker is followed by the original JVM exit124 and Gradle task failure.",
+    "The actual selected original aircraft progresses only99.3 native seconds over720.021543876 wall seconds across these samples. Some later intervals advance only one or three server ticks. Therefore narrative checkpoint overhead alone cannot explain the observed native-clock slowdown.",
+    "The last observed exact passenger/ticket/fleet remain alive, materialized, travelling, natively riding, and moving. No native arrival, paid charter, or final save/rejoin completion is claimed.",
+    "observePassenger retains all original native identity/pose/continuity assertions. It defers incoherent or same-tick AIR positions without crediting their distance; no forged checkpoint is inferred from a raw movement-diagnostic row, which is emitted before that acceptance decision.",
+    "The existing observeMovementState cadence is10s; it retains a bounded ring, native fleet<=32 and actual rider list<=8. It reads destination block/collision data only behind existing loaded-neighborhood checks. No route preloading or native motion is added by the reviewed observer.",
+    "The real fresh-opening branch observed supported goal, actual crouched hold, positive closure of the selected body, and a later same-door reopening. Subsequent authenticated boarding and completed Metro itinerary show this branch progressed on this source. This does not qualify the entire source or cure later AIR slowdown."
+  ],
+  "missing_discriminators": [
+    "Actual original watchdog thread dump and last completed result.runtime_cost/memory, to distinguish active-tick work from scheduler/GC/render/report/resource delays.",
+    "Canonical optional slow-tick/protocol flags were not enabled by the original workflow; no unrecorded sampler trace is inferred.",
+    "No specific AIR production/controller correction is supported by these log facts alone. Geometry, clocks, bounds, native actors and acceptance conditions remain unchanged."
+  ],
+  "actions": {
+    "original_endpoint_requests": 1,
+    "zip_requests": 0,
+    "reruns": 0,
+    "ref_mutations": 0,
+    "native_execution": 0
+  }
+}

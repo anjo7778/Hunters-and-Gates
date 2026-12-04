@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "kind": "pinned_native_altar_class_inspection",
+  "status": "static_recovery_complete",
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "helper_commit": "2401cce4e9bb85a6d71089531f6370f630c2f0b2",
+  "provenance_map": "ec7bdaefff41eb443a7ac109e5fdbf8964c91120",
+  "fixed_jar": {
+    "name": "[SLR] Dungeon Expansion",
+    "projectID": 1679201,
+    "fileID": 9144852,
+    "filename": "slrdungeons-0.34.1-beta.jar",
+    "url": "https://edge.forgecdn.net/files/9144/852/slrdungeons-0.34.1-beta.jar",
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "size": 89310737,
+    "side": "both",
+    "source": "https://www.curseforge.com/minecraft/mc-mods/solocraft-dungeon-expansion"
+  },
+  "fixed_classes": [
+    {
+      "member": "fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+      "owner": "fr.saruki.slrdungeons.dungeon.DivineAltars",
+      "expected": {
+        "bytes": 37775,
+        "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+        "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c"
+      },
+      "required_descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;"
+    },
+    {
+      "member": "fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+      "owner": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity",
+      "expected": null,
+      "scope": "Actual complete class identity must be computed from this verified original JAR; no expected hash is invented."
+    }
+  ],
+  "limits": {
+    "jar_bytes": 134217728,
+    "central_entries": 65536,
+    "class_bytes": 2097152,
+    "javap_output_bytes": 4194304,
+    "javap_seconds": 90,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 131072
+  },
+  "classes": [
+    {
+      "member": "fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+      "owner": "fr.saruki.slrdungeons.dungeon.DivineAltars",
+      "expected_identity": {
+        "bytes": 37775,
+        "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+        "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c"
+      },
+      "status": "original_class_verified",
+      "complete": true,
+      "identity": {
+        "bytes": 37775,
+        "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+        "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c"
+      },
+      "crc32": 645781976,
+      "crc_verified": true,
+      "original_class_complete": true,
+      "major_version": 65,
+      "retained_path": "classes/fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+      "disassembly": {
+        "retained_path": "fr.saruki.slrdungeons.dungeon.DivineAltars.javap.txt",
+        "bytes": 330046,
+        "sha256": "53f0985f0e25b31b5e642d0b1237a8544a8367c5265da8bab857b41ac17b7134",
+        "git_blob": "53e17ea9ede882195c786ab4b63d11bf99b2b91f",
+        "return_code": 0,
+        "timed_out": false,
+        "complete": true,
+        "output_limit_bytes": 4194304,
+        "invocation": [
+          "/usr/lib/jvm/temurin-21-jdk-amd64/bin/javap",
+          "-J-Xmx256m",
+          "-J-Dfile.encoding=UTF-8",
+          "-p",
+          "-c",
+          "-s",
+          "-constants",
+          "-sysinfo",
+          "-v",
+          "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/native-altar-class-inspection/classes/fr/saruki/slrdungeons/dungeon/DivineAltars.class"
+        ],
+        "target_class_executed": false,
+        "required_findSpot_descriptor_present": true,
+        "findSpot_declaration_present": true,
+        "complete_required_recovery": true
+      }
+    },
+    {
+      "member": "fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+      "owner": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity",
+      "expected_identity": null,
+      "status": "original_class_verified",
+      "complete": true,
+      "identity": {
+        "bytes": 36869,
+        "sha256": "aaa855e8f50b082de52bbe5d8730d5408911159bd512df87965915d5efc50a6f",
+        "git_blob": "d17d57fe1c0e110064457f22645edc133219e3e9"
+      },
+      "crc32": 2603816093,
+      "crc_verified": true,
+      "original_class_complete": true,
+      "major_version": 65,
+      "retained_path": "classes/fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+      "disassembly": {
+        "retained_path": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity.javap.txt",
+        "bytes": 311068,
+        "sha256": "07b87d6cf53120c43f813698c27c9782c3974d07ae9be6645a014d064adbe65a",
+        "git_blob": "c48795b91ae36dc307f2dc1285c16fb3746b7f61",
+        "return_code": 0,
+        "timed_out": false,
+        "complete": true,
+        "output_limit_bytes": 4194304,
+        "invocation": [
+          "/usr/lib/jvm/temurin-21-jdk-amd64/bin/javap",
+          "-J-Xmx256m",
+          "-J-Dfile.encoding=UTF-8",
+          "-p",
+          "-c",
+          "-s",
+          "-constants",
+          "-sysinfo",
+          "-v",
+          "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/native-altar-class-inspection/classes/fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class"
+        ],
+        "target_class_executed": false
+      }
+    }
+  ],
+  "portable_files": [
+    {
+      "path": "classes/fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+      "kind": "original_class",
+      "bytes": 37775,
+      "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+      "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c",
+      "complete": true,
+      "state": "emitted"
+    },
+    {
+      "path": "fr.saruki.slrdungeons.dungeon.DivineAltars.javap.txt",
+      "kind": "derived_javap",
+      "bytes": 330046,
+      "sha256": "53f0985f0e25b31b5e642d0b1237a8544a8367c5265da8bab857b41ac17b7134",
+      "git_blob": "53e17ea9ede882195c786ab4b63d11bf99b2b91f",
+      "complete": true,
+      "state": "emitted"
+    },
+    {
+      "path": "classes/fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+      "kind": "original_class",
+      "bytes": 36869,
+      "sha256": "aaa855e8f50b082de52bbe5d8730d5408911159bd512df87965915d5efc50a6f",
+      "git_blob": "d17d57fe1c0e110064457f22645edc133219e3e9",
+      "complete": true,
+      "state": "emitted"
+    },
+    {
+      "path": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity.javap.txt",
+      "kind": "derived_javap",
+      "bytes": 311068,
+      "sha256": "07b87d6cf53120c43f813698c27c9782c3974d07ae9be6645a014d064adbe65a",
+      "git_blob": "c48795b91ae36dc307f2dc1285c16fb3746b7f61",
+      "complete": true,
+      "state": "emitted"
+    }
+  ],
+  "native_acceptance_granted": false,
+  "local_jvm_used": false,
+  "native_gameplay_run": false,
+  "original_actions_log_or_zip_requested": false,
+  "scope": "Exact pinned primary bytecode and hosted JDK21 static disassembly only. No behavior-model test, execution of the target classes, original failure attribution or native acceptance.",
+  "source_binding_verified": true,
+  "original_jar": {
+    "bytes": 89310737,
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "git_blob": "8572687f5d1dc85bb80a50c0fbc40f087d88b2f3",
+    "retained_path": "inputs/slrdungeons-0.34.1-beta.jar",
+    "verified_against_source_lock": true
+  },
+  "jar_central_directory": {
+    "bytes": 813842,
+    "sha256": "bbf6f83f09eb520380100b3b33d79eb459805e38bc78061ef830fc41d688b6f5",
+    "git_blob": "ed733c4dde609abfed31c02f338398897f58aa1b",
+    "entries": 5307,
+    "scope": "Central-directory metadata only; CRC and bytes are independently read for selected classes only."
+  },
+  "javap": {
+    "version": "21.0.13.1",
+    "version_output": {
+      "bytes": 10,
+      "sha256": "2be719bb2366f23a74f04bf4b84d29300986ddf110c74dfbb566fea69bcd586d",
+      "git_blob": "3cd4eb74e8c74d5714310f366c8c53193e51737a"
+    },
+    "source": "Canonical setup-java action with Temurin21; this is a disassembler, not target-class execution."
+  },
+  "post_read_original_jar_unchanged": true
+}

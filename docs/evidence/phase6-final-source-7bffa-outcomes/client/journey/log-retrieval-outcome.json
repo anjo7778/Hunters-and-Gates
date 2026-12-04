@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "kind": "one_original_actions_job_log_retrieval_outcome",
+  "lane": "journey",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "job_id": 145188924073,
+  "job_name": "modern-smoke / rendered-journeys",
+  "actual_event_head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "expected_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "expected_checkout_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "intent": {
+    "size_bytes": 5269,
+    "sha256": "6118116a1f5b279ad6f7cc086c584352d28fe929bfac3a57961586c49f0631ba",
+    "git_blob": "d223c6e7384e8c49e45a50fc836dfa27248d7082"
+  },
+  "terminal_jobs_api": {
+    "size_bytes": 52388,
+    "sha256": "ee163d4633074704f8f12a939e3ff5efc0b0dfb0c2c7ff87bc14e68b3ed454d9",
+    "git_blob": "6410e091d467bf1f893f01c7674fc2427adf5387"
+  },
+  "endpoint_tool": "github_fetch_workflow_job_logs",
+  "request_at_utc": "2026-12-04 18:07:22 UTC",
+  "endpoint_requests": 1,
+  "retries": 0,
+  "state": "present",
+  "decoded_log_field": "structuredContent.content",
+  "original_log": {
+    "size_bytes": 5308220,
+    "sha256": "54e8dd373efa3031f14f14b117022a82ea1c999744ad573c9cb8972e8da4fcbb",
+    "git_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92"
+  },
+  "leading_codepoint": 65279,
+  "character_length": 5308060,
+  "utf8_bytes_preserved_without_normalization": true,
+  "git_upload_returned_expected_sha": true,
+  "git_readback_exact": false,
+  "git_readback_limit": "One separate immutable Git readback returned no decoded structuredContent.content field; no readback equality is claimed. Original endpoint was not retried; the exact retained string was rehashed independently after upload.",
+  "actual_checkout_proof": {
+    "sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "original_line": 137,
+    "literal_excerpts": {
+      "size_bytes": 12040,
+      "sha256": "131683ccedfccdef1f40624be0f87e58b2f19b0288fc87dbf7577cc4483acf1d",
+      "git_blob": "b656fdac213862c16beedf6ac19cdd1a51d317ac"
+    }
+  },
+  "first_runtime_terminal_boundary": {
+    "original_line": 10165,
+    "timestamp": "2026-12-04T18:05:54.3929859Z",
+    "marker": "HUNTERS_GATES_CITY_WATCHDOG_FAILED",
+    "reason": "modern-smoke total deadline",
+    "step": "passenger_flight leg 1 native movement checkpoint 7168m"
+  },
+  "terminal_job": {
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-12-04T16:47:26Z",
+    "completed_at": "2026-12-04T18:06:02Z",
+    "steps": [
+      {
+        "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 7,
+        "started_at": "2026-12-04T16:48:32Z",
+        "completed_at": "2026-12-04T18:05:55Z"
+      },
+      {
+        "name": "Independently verify original frames, every paid leg and native reload evidence",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-04T18:05:55Z",
+        "completed_at": "2026-12-04T18:05:55Z"
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-04T18:05:55Z",
+        "completed_at": "2026-12-04T18:05:55Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-04T18:05:55Z",
+        "completed_at": "2026-12-04T18:05:58Z"
+      }
+    ]
+  },
+  "literal_excerpts": {
+    "size_bytes": 12040,
+    "sha256": "131683ccedfccdef1f40624be0f87e58b2f19b0288fc87dbf7577cc4483acf1d",
+    "git_blob": "b656fdac213862c16beedf6ac19cdd1a51d317ac"
+  },
+  "artifact_metadata_api": {
+    "size_bytes": 13411,
+    "sha256": "3ade520721258a8b118f96509596041269cefab0a68d9d698387268a16596ba4",
+    "git_blob": "e628a47cfa4afe211c7d82fdc2758f1db2e6b5e6"
+  },
+  "artifact": {
+    "id": 15872616582,
+    "name": "huntersgates-modern-journeys-a4ddbb22b94804cec30a58550c6896834d661e34",
+    "bytes": 14331764,
+    "sha256": "aa9c2036b80fd3abd507ce15cbe2c2950bb5a3603423ca2a2af2530e76c7fe40"
+  },
+  "scope": "One original terminal Actions log retrieved and preserved. Artifact metadata only, zero ZIP requests. Native7 failure, strict8 skipped, collector9/upload10 successful. This source is not qualified."
+}

@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "{\"ref\":\"refs/heads/diagnostic/phase6-windows-lair-retention-20261204\",\"node_id\":\"REF_kwDOWB8r6NoAPHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtd2luZG93cy1sYWlyLXJldGVudGlvbi0yMDI2MTIwNA\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-windows-lair-retention-20261204\",\"object\":{\"sha\":\"3b57cfdccd01494fa69d46bc200b4dfaf1a92c15\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3b57cfdccd01494fa69d46bc200b4dfaf1a92c15\"}}",
+    "title": "phase6-windows-lair-retention-20261204",
+    "modified_date": null,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-windows-lair-retention-20261204",
+    "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-windows-lair-retention-20261204",
+    "display_title": "phase6-windows-lair-retention-20261204",
+    "structuredContent": {
+      "title": "phase6-windows-lair-retention-20261204",
+      "content": "{\"ref\":\"refs/heads/diagnostic/phase6-windows-lair-retention-20261204\",\"node_id\":\"REF_kwDOWB8r6NoAPHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtd2luZG93cy1sYWlyLXJldGVudGlvbi0yMDI2MTIwNA\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-windows-lair-retention-20261204\",\"object\":{\"sha\":\"3b57cfdccd01494fa69d46bc200b4dfaf1a92c15\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3b57cfdccd01494fa69d46bc200b4dfaf1a92c15\"}}",
+      "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-windows-lair-retention-20261204"
+    }
+  },
+  "isError": false
+}

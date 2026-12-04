@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "literal_original_journey_log_selections",
+  "original": {
+    "size_bytes": 5308220,
+    "sha256": "54e8dd373efa3031f14f14b117022a82ea1c999744ad573c9cb8972e8da4fcbb",
+    "git_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92"
+  },
+  "offsets": "Zero-based UTF-8 byte offsets in exact unmodified decoded original; line numbers one-based, original line terminators retained.",
+  "line_count": 10258,
+  "spans": [
+    {
+      "label": "executed_reusable_workflow",
+      "first_line": 35,
+      "last_line": 35,
+      "byte_start": 2375,
+      "byte_end_exclusive": 2535,
+      "text": "2026-12-04T16:47:30.4948256Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/modern-world.yml@refs/pull/206/merge (a4ddbb22b94804cec30a58550c6896834d661e34)\n"
+    },
+    {
+      "label": "actual_checkout",
+      "first_line": 134,
+      "last_line": 137,
+      "byte_start": 10695,
+      "byte_end_exclusive": 11022,
+      "text": "2026-12-04T16:47:52.4528448Z HEAD is now at a4ddbb2 Merge 7bffa218beb0731a061711d7f33fb78bca28f635 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T16:47:52.4567460Z ##[endgroup]\n2026-12-04T16:47:52.4610491Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T16:47:52.4629490Z a4ddbb22b94804cec30a58550c6896834d661e34\n"
+    },
+    {
+      "label": "original_runtime_command_bound",
+      "first_line": 464,
+      "last_line": 465,
+      "byte_start": 41471,
+      "byte_end_exclusive": 42173,
+      "text": "2026-12-04T16:48:32.0022641Z ##[group]Run timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke\n2026-12-04T16:48:32.0024189Z \u001b[36;1mtimeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke\u001b[0m\n"
+    },
+    {
+      "label": "last_movement_and_watchdog_failure",
+      "first_line": 10162,
+      "last_line": 10165,
+      "byte_start": 5295461,
+      "byte_end_exclusive": 5300477,
+      "text": "2026-12-04T18:05:35.0956807Z [18:05:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6912m checkpoint\n2026-12-04T18:05:35.1014934Z [18:05:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 7168m\n2026-12-04T18:05:41.7954645Z [18:05:41] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":3.0690381018714157,\"passenger_head_distance_squared\":39.56495805413063,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":3091669.662580884,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[2226.1267969320947,387.0,-178.58062022517979],\"ticket_route\":\"mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0\",\"allowed_step\":20,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":7106.500058660778,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":7162.609870666832,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[2229.819013524059,384.0,-170.89334786188113],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:05:41.701923224Z\",\"player_health\":20.0,\"ticket\":\"ee4b34c7-2784-4600-abd2-a87496244b5b\",\"server_position\":[2226.964953911635,387.0,-175.62825037226727],\"leg\":1,\"player_uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"player_alive\":true,\"server_tick\":70569,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[281.21380682326816,84.99997620159363,-0.5],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[2229.819013524059,384.0,-170.89334786188113],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":1,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[2229.8187605686826,384.0,-170.8943153398282],\"second_tilt\":0.0,\"second_position\":[2229.4362699736257,384.0,-172.3436938424785],\"first_tilt\":0.0},{\"first_position\":[2226.5721683121365,384.0,-182.4450566849015],\"second_tilt\":0.0,\"second_position\":[2225.9900869787616,384.0,-184.35847482010468],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"d3300c11-37a0-389e-8e60-e7c0f2ac257d\",\"native_riding\":true,\"observation\":29,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70568,\"native_millis\":1796406710630,\"transport_cycle\":3528,\"native_vehicle_present\":true}\n2026-12-04T18:05:54.3929859Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke total deadline; step=passenger_flight leg 1 native movement checkpoint 7168m; diagnostic=diagnostic-watchdog-modern-smoke.txt\n"
+    },
+    {
+      "label": "original_runtime_nonzero_failure",
+      "first_line": 10168,
+      "last_line": 10191,
+      "byte_start": 5300537,
+      "byte_end_exclusive": 5302372,
+      "text": "2026-12-04T18:05:54.9940314Z FAILURE: Build failed with an exception.\n2026-12-04T18:05:54.9944971Z \n2026-12-04T18:05:54.9945407Z > Task :runModernClientSmoke FAILED\n2026-12-04T18:05:54.9956396Z * What went wrong:\n2026-12-04T18:05:54.9956585Z \n2026-12-04T18:05:54.9976686Z Execution failed for task ':runModernClientSmoke'.\n2026-12-04T18:05:54.9977596Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html\n2026-12-04T18:05:54.9998268Z > Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 124\n2026-12-04T18:05:54.9999118Z \n2026-12-04T18:05:54.9999328Z \n2026-12-04T18:05:54.9999630Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.\n2026-12-04T18:05:55.0000349Z * Try:\n2026-12-04T18:05:55.0000464Z \n2026-12-04T18:05:55.0000729Z > Run with --stacktrace option to get the stack trace.\n2026-12-04T18:05:55.0001395Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n2026-12-04T18:05:55.0002172Z > Run with --info or --debug option to get more log output.\n2026-12-04T18:05:55.0002433Z \n2026-12-04T18:05:55.0002704Z > Run with --scan to generate a Build Scan (powered by Develocity).\n2026-12-04T18:05:55.0003488Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n2026-12-04T18:05:55.0004273Z > Get more help at https://help.gradle.org.\n2026-12-04T18:05:55.0004600Z 17 actionable tasks: 17 executed\n2026-12-04T18:05:55.0004877Z \n2026-12-04T18:05:55.0005031Z BUILD FAILED in 1h 17m 20s\n2026-12-04T18:05:55.2394711Z ##[error]Process completed with exit code 1.\n"
+    },
+    {
+      "label": "bounded_collector_started_after_failure",
+      "first_line": 10192,
+      "last_line": 10195,
+      "byte_start": 5302372,
+      "byte_end_exclusive": 5302647,
+      "text": "2026-12-04T18:05:55.2463483Z ##[group]Run python tools/verify_modern_smoke.py --collect-only\n2026-12-04T18:05:55.2463860Z \u001b[36;1mpython tools/verify_modern_smoke.py --collect-only\u001b[0m\n2026-12-04T18:05:55.2551501Z shell: /usr/bin/bash -e {0}\n2026-12-04T18:05:55.2551730Z env:\n"
+    },
+    {
+      "label": "artifact_count_and_upload_identity",
+      "first_line": 10230,
+      "last_line": 10241,
+      "byte_start": 5305196,
+      "byte_end_exclusive": 5306357,
+      "text": "2026-12-04T18:05:55.6880052Z With the provided path, there will be 48 files uploaded\n2026-12-04T18:05:55.6883603Z Artifact name is valid!\n2026-12-04T18:05:55.6884138Z Root directory input is valid!\n2026-12-04T18:05:56.4082526Z Beginning upload of artifact content to blob storage\n2026-12-04T18:05:57.8812865Z Uploaded bytes 8388608\n2026-12-04T18:05:58.1847904Z Uploaded bytes 14331764\n2026-12-04T18:05:58.2769365Z Finished uploading artifact content to blob storage!\n2026-12-04T18:05:58.2770076Z SHA256 digest of uploaded artifact zip is aa9c2036b80fd3abd507ce15cbe2c2950bb5a3603423ca2a2af2530e76c7fe40\n2026-12-04T18:05:58.2770800Z Finalizing artifact upload\n2026-12-04T18:05:58.9090665Z Artifact huntersgates-modern-journeys-a4ddbb22b94804cec30a58550c6896834d661e34.zip successfully finalized. Artifact ID 15872616582\n2026-12-04T18:05:58.9091694Z Artifact huntersgates-modern-journeys-a4ddbb22b94804cec30a58550c6896834d661e34 has been successfully uploaded! Final size is 14331764 bytes. Artifact ID is 15872616582\n2026-12-04T18:05:58.9092602Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/artifacts/15872616582\n"
+    }
+  ],
+  "limits": [
+    "The complete original log was preserved before deriving these literal selections.",
+    "Native runtime failed at its original total-deadline watchdog. The original strict step was skipped; no strict/native acceptance, ZIP replay, image review, or unique slowdown cause is claimed."
+  ]
+}

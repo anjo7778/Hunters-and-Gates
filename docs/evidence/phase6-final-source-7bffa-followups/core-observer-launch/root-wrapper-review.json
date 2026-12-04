@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "root_pending_original_NPC_diagnostic_wrapper_review",
+  "status": "clear_unfilled_unlaunched_pending_observer_source",
+  "workflow": {
+    "size_bytes": 11239,
+    "sha256": "25f4f7bd6044d4735fd06fb03dbd9bda99dfe1bbeb0fae7619b32d5dd4e27192",
+    "git_blob": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f"
+  },
+  "binding": {
+    "size_bytes": 4128,
+    "sha256": "61bafd2fa313c514aba7f5c23256160f8721d896b919725d42cd41506b8ee320",
+    "git_blob": "1c52961b964337344f86021296e9ded4333c3448"
+  },
+  "canonical_workflow": {
+    "size_bytes": 12714,
+    "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+    "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+  },
+  "copied_whole_steps": [
+    {
+      "name": "uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6",
+      "size_bytes": 128,
+      "sha256": "386be9743c064e683a5c46f8c94c9f3362e1512ae1144e2033a97780b8e59384",
+      "git_blob": "aba2e782e2c27557baaa4314b3c5eeb549bd5ecb",
+      "exact": true
+    },
+    {
+      "name": "uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5",
+      "size_bytes": 154,
+      "sha256": "f08059aacb05f5fbfd308876e53a7311f6a23a89aae75a43ea6cc6928b173304",
+      "git_blob": "42879fc9b78226f7304847c92c8f66ac3ef60538",
+      "exact": true
+    },
+    {
+      "name": "name: Require deterministic family source and generated catalogues",
+      "size_bytes": 136,
+      "sha256": "4a9afd4599bd9ee8fa178d67d480b87537fdca56352b85a8a26a84c5f1c69e37",
+      "git_blob": "c18662114740a0a757f97d6f648a328941d89d52",
+      "exact": true
+    },
+    {
+      "name": "name: Verify NPC acquisition evidence negative controls",
+      "size_bytes": 147,
+      "sha256": "c912179365766ee24c9e86df6091b5a81f7ee452c0b2178e9341964d79ea079a",
+      "git_blob": "7a906e3bc1d24d93afbd97407922223855c35c37",
+      "exact": true
+    },
+    {
+      "name": "name: Prepare verified native dependencies",
+      "size_bytes": 117,
+      "sha256": "198824dc61116a783596fbfb164f73e16083d2df02f4f304d2744dbb32a60459",
+      "git_blob": "26dcc4df3f351b0acf9227370bd35a92a0720799",
+      "exact": true
+    },
+    {
+      "name": "name: Audit exact native gate and Forgeworks resource contracts",
+      "size_bytes": 131,
+      "sha256": "8c5e275d01edd93e509612fd15369617e9c065bc45b115b160df90c273865388",
+      "git_blob": "d83b8b02f9e0b3252a237476496c4de3715eb338",
+      "exact": true
+    },
+    {
+      "name": "name: Verify asset permissions, source hashes and required notices",
+      "size_bytes": 125,
+      "sha256": "db964e84fa9103edb0e25711525bb241eefc055feb43fcafd62679cc2d0a0884",
+      "git_blob": "5fb22cc4f1d7179c9669aa33cfd051139125986f",
+      "exact": true
+    },
+    {
+      "name": "name: Build addon and run unit tests",
+      "size_bytes": 161,
+      "sha256": "0530a2865687b7700984dcd010443d777bcb0a6588f84e3c68823163b30b7c44",
+      "git_blob": "45cdc6f38e390fbc8ade6a0733fade57ad76f549",
+      "exact": true
+    },
+    {
+      "name": "name: Require exactly one genuine NPC acquisition and original custody receipts",
+      "size_bytes": 247,
+      "sha256": "40372b0a47283c55372fd5cffab8d8f869ede9133d82534c147cf62b01dc168f",
+      "git_blob": "6e8d1e557713c8cb9b7fe6f0aa68a37b44af6542",
+      "exact": true
+    },
+    {
+      "name": "name: Retain bounded original NPC acquisition receipts and scrubbed failure log",
+      "size_bytes": 3774,
+      "sha256": "bf573dc964d9c102a6281620ff3dc5d76c9863d7b4978de2a293adf63e788add",
+      "git_blob": "dbd7585f7c9e058c643ccac7848481b0df41f930",
+      "exact": true
+    }
+  ],
+  "checkout_ref_only_reversal_exact": true,
+  "native_runtime_observer_env_only_reversal_exact": true,
+  "upload_name_and_retention_only_reversal_exact": true,
+  "embedded_binding_python_exact": true,
+  "review": "Read complete wrapper and contract. Exact original Ubuntu 30-minute preparation/build/NPC command/profile, strict CLI and bounded collector retained. New source binding remains ready=false/null; original guard inputs are not changed. Dedicated target-assignment observer property is confined to one native runtime step and is not a gameplay/acceptance control. Failed native or strict check remains a failed job. No existing original log or ZIP endpoint is called.",
+  "required_before_launch": [
+    "Independent final passive observer source and API review",
+    "Exact filled test-only blob map with canonical inputs preserved",
+    "Complete candidate tree and sole-parent root/peer verification",
+    "Fresh absent diagnostic branch creation"
+  ],
+  "independent_peer": "44b1f21521966ef3bbc5a71cdd52df5dfae86c40",
+  "future_native_result": null
+}

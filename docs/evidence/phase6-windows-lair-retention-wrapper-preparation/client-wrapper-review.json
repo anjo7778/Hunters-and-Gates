@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "review_kind": "Independent static Windows lair-retention efficacy wrapper peer",
+  "decision": "CLEAR_FOR_ROOT_SOURCE_AND_TREE_BINDING; not runtime qualification",
+  "workflow": {
+    "size_bytes": 12973,
+    "sha256": "60500395e22efbc9ba5c1e2c5b6b0e2d75acf7bb46caa73c536d79856eff945c",
+    "git_blob": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473"
+  },
+  "contract": {
+    "size_bytes": 11304,
+    "sha256": "3718c9fd3c96aae8a79807a1aaa8a305d024acf9cd1cf5726052e7d6323201f6",
+    "git_blob": "b672cca8f090f5f72235d53a55d4ac25aecc71ce"
+  },
+  "binding_python": {
+    "size_bytes": 5405,
+    "sha256": "63e8494338fe36b02d8669696f7e3b951a95749c4529dc57301a5b87ac8d74b7",
+    "git_blob": "b92a669f244649f10486ea99800d0f4e2782b94a"
+  },
+  "exact_byte_proof": {
+    "size_bytes": 5823,
+    "sha256": "3544914c528eed00ec32cff066748054262f329898a38afba562ef203ec44bae",
+    "git_blob": "c6ff548e1548b7e2cde41f1b04f96a29f2bc93ee"
+  },
+  "baseline": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "canonical_preflight": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+    "reviewed_five_source_map": "1b238caba20b9e0addabb7c8043ced8dc90d75ce",
+    "final_God_source": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+  },
+  "findings": [
+    "The ten selected original Windows step blocks are preserved: eight byte-identical; checkout differs only by exact pushed-source ref; artifact upload differs only by diagnostic name and 90-day retention. Each reversal matches its original complete step bytes.",
+    "The original job header reverses with only job name, exact diagnostic push guard, and EXACT_SOURCE substitutions. Windows runner, PowerShell default, original Java options, and 40-minute job bound remain exact.",
+    "Original dependency/source/negative-control/compile/NPC/strict/collector blocks remain exact. There is one original NPC task, fullPack/city/transport profile, and the original 3,782-byte bounded collector; no provider or 55-case task is claimed.",
+    "The only new step is the fail-closed source binding. Embedded Python and SPEC/CANONICAL/CORRECTION objects match their independent blobs/contract exactly. All six canonical inputs and all five reviewed source identities were independently rehashed against actual retained bytes.",
+    "The frozen template is ready=false with null actual future source/run/job fields. It requires actual HEAD==GITHUB_SHA==EXACT_SOURCE, actual clean tracked tree, exact canonical files, and precisely the five reviewed correction paths/identities before native execution. Root must fill and verify actual source/tree before launch.",
+    "No npcCoreTargetAssignments or other new runtime property appears. The wrapper isolates the reviewed early-lair retention source and does not conflate Linux altar or CORE live-target failures.",
+    "Original failure behavior remains: strict verifier and collection/upload retain their original always conditions; source/native failures are not converted into success. Diagnostic output/source metadata is not proof of native acceptance."
+  ],
+  "limits": [
+    "Static V8 byte/source comparison only. No local Python/YAML/Windows/native execution, original log request, artifact download, source/ref mutation, or launch was performed.",
+    "This is the selected Windows NPC efficacy scope, not the complete Windows preflight or all-21 Phase 6 qualification."
+  ]
+}

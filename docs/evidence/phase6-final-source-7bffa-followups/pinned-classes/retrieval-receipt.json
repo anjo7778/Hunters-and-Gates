@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "one_original_log_retrieval_receipt",
+  "observed_at": "2026-12-04 18:06:31 UTC",
+  "owner": "/root",
+  "run_id": 47387041240,
+  "job_id": 145230029245,
+  "attempt": 1,
+  "request_count": 1,
+  "retrieval": "complete_string_saved_verbatim",
+  "original_log": {
+    "size_bytes": 1243266,
+    "sha256": "ce19ebf409f38d84cc924c8abef11c54be0fbc0651669cf63264b73cd41810c0",
+    "git_blob": "7e265a79ce53a3da7690762eed95c5e6bbeb0ed4"
+  },
+  "request_intent": "b23bb6868117a95d1458ab58ad9d84321b8d20af",
+  "terminal_metadata": "80ec937c7476507003f6aa95de9e754ca06408e3",
+  "no_retry": true,
+  "no_native_acceptance_claim": true
+}

@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "verdict": "clear on complete tree/ordered-parent/fill scope",
+  "candidate": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+  "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "base_leaves": 7500,
+  "leaves": 7504,
+  "base_directories": 941,
+  "directories": 941,
+  "preserved": 7498,
+  "replacements": 2,
+  "additions": 4,
+  "deletions": 0,
+  "all_expected_leaf_tuples": true,
+  "all_actual_and_planned_directory_hashes": true,
+  "production_unchanged": 2653,
+  "existing_workflows_unchanged": 19,
+  "canonical50": [
+    {
+      "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990"
+    },
+    {
+      "path": "asset-library/modern-infrastructure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75c643b7df40b615f3bde767f6e37416012a708c"
+    },
+    {
+      "path": "tools/city_physical_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    {
+      "path": "tools/city_terrain_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d64307545e026ccadd3f8447386feb908b08dc5f"
+    },
+    {
+      "path": "tools/compatibility.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    {
+      "path": "tools/family_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66226773f280865247c120dda8bdcb38a4597a50"
+    },
+    {
+      "path": "tools/osteoforge_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20ba2196b6931670e65df645adf9232bb70dd273"
+    },
+    {
+      "path": "tools/packlib.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    {
+      "path": "tools/road_topology_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    {
+      "path": "tools/sans_eye_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b9aab9d68e4367d657715aa98258a7c897e14fc"
+    },
+    {
+      "path": "tools/sans_menu_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45bb3744269127f0517af377707b243361112851"
+    },
+    {
+      "path": "tools/sans_remote_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ab6fa7310ebcc5f14c842a8d7d654b3fb87316d"
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40fb6021ba433f97c29dd382cd51f7abc89f46cd"
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d61809042fc5c2762b2742131d8af5ed7139bae0"
+    },
+    {
+      "path": "tools/verify_interface_journeys.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    {
+      "path": "tools/verify_modern_costs.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b253f5566f5430c1e420af0ce7f981704d30422"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_native_clock_pause.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696"
+    },
+    {
+      "path": "tools/verify_native_gui_text.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e85d86a8438e99fbe24b75762243267533d0aa6"
+    },
+    {
+      "path": "tools/verify_native_timetable.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e"
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "824b3582ca784a42cccb338f97566e90632f6764"
+    },
+    {
+      "path": "tools/verify_phase2_controls.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16989c92a47464b8a6b01f94e5165014bfe17f46"
+    },
+    {
+      "path": "tools/verify_phase2_render_budget.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b94e01141befd499fc5af465eb5d3e657381cdaf"
+    },
+    {
+      "path": "tools/verify_tournament_enrollment.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "124576414498e24cf13942f2387e35ca65e62f61"
+    },
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d60ee61124a1914326b87b836acc55a21f88d374"
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    },
+    {
+      "path": ".github/workflows/city-client.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25074473744e00f55d64fafc54136238db8408f6"
+    },
+    {
+      "path": "tools/compare_city_order_control.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9"
+    },
+    {
+      "path": "tools/compare_modern_generation_order.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": ".github/workflows/wukong-staff-port.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+    },
+    {
+      "path": "addon/shader-test.lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d84e38a310878e372e0ea4a1b5555ab507baf0b6"
+    },
+    {
+      "path": "tools/verify_god_acquisition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "405dbc355ed605e84317968eeff733f3a09c7e4b"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_preflight.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa833cdff410db72f37397105ffa53f116e2cdb9"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_windows.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff071835fe65d190c18e6490257e317d37f07ed7"
+    },
+    {
+      "path": "tools/verify_workshop_restart.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5580aff33a5d73cbf289020b4b8f8822c59c5d07"
+    },
+    {
+      "path": "tools/verify_wukong_staff_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97dcd7033cb3a204ab54d03a7cf81399a55648a1"
+    }
+  ],
+  "journey": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+    }
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/phase6-windows-lair-retention.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c06cc96a1213abd4767066023a6982969190d1f2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+    }
+  ],
+  "filled_workflow": {
+    "size_bytes": 14138,
+    "sha256": "95cd9747861ed4a19b7225bfb7a1b97d49642e3da8c7808af9944bff4e2ced1e",
+    "git_blob": "c06cc96a1213abd4767066023a6982969190d1f2"
+  },
+  "template": {
+    "size_bytes": 12973,
+    "sha256": "60500395e22efbc9ba5c1e2c5b6b0e2d75acf7bb46caa73c536d79856eff945c",
+    "git_blob": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473"
+  },
+  "only_spec_line_filled": true,
+  "filled_source_bytes_all_match": true,
+  "no_core_target_observer_property": true,
+  "scope": "Static remote API/tree/Git reencoding and exact source/spec reversal only. No branch/ref/run/native/Java action or efficacy/qualification claim."
+}

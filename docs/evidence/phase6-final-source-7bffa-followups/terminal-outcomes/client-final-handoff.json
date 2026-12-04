@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "additive_final_journey_original_custody_and_terminal_four_lane_handoff",
+  "source_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "job_id": 145188924073,
+  "tree_elements": {
+    "size_bytes": 2123,
+    "sha256": "7e77f78629e3304cc5d93db5cf8863141db021380fd6e0210e4cc17996233b3f",
+    "git_blob": "800eeb6d495b44c0714fe2c961d03e9b38c48f76"
+  },
+  "file_count": 10,
+  "total_bytes": 5844240,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/log-retrieval-intent.json",
+      "size_bytes": 5269,
+      "sha256": "6118116a1f5b279ad6f7cc086c584352d28fe929bfac3a57961586c49f0631ba",
+      "git_blob": "d223c6e7384e8c49e45a50fc836dfa27248d7082"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/terminal-jobs-api.json",
+      "size_bytes": 52388,
+      "sha256": "ee163d4633074704f8f12a939e3ff5efc0b0dfb0c2c7ff87bc14e68b3ed454d9",
+      "git_blob": "6410e091d467bf1f893f01c7674fc2427adf5387"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/original-job.log.txt",
+      "size_bytes": 5308220,
+      "sha256": "54e8dd373efa3031f14f14b117022a82ea1c999744ad573c9cb8972e8da4fcbb",
+      "git_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/log-retrieval-outcome.json",
+      "size_bytes": 4468,
+      "sha256": "ccddb5ba47e1853a96636a938c3120c9c20667fb136078b1532d4c9ed25cf1fd",
+      "git_blob": "12e71527a402872db0706f195314fe3b5ebee0de"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/original-terminal-excerpts.json",
+      "size_bytes": 12040,
+      "sha256": "131683ccedfccdef1f40624be0f87e58b2f19b0288fc87dbf7577cc4483acf1d",
+      "git_blob": "b656fdac213862c16beedf6ac19cdd1a51d317ac"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/artifact-metadata-api.json",
+      "size_bytes": 13411,
+      "sha256": "3ade520721258a8b118f96509596041269cefab0a68d9d698387268a16596ba4",
+      "git_blob": "e628a47cfa4afe211c7d82fdc2758f1db2e6b5e6"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/original-air-movement-rows.json",
+      "size_bytes": 143531,
+      "sha256": "ed62d6f6705f8d18f6181a398c1bd083bb91127f3977589929a4f5736eadc53b",
+      "git_blob": "627e983fd449df8e074ee666049c7fc85f94e16e"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/original-step-and-fresh-opening-rows.json",
+      "size_bytes": 285675,
+      "sha256": "666022211de9eeb541f593b3c5f6a80e1d3f0483e315445024ceded8397c9c1e",
+      "git_blob": "a55d66532a77a020e97f6d17c4e43189509e38b5"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/log-boundary-analysis.json",
+      "size_bytes": 13478,
+      "sha256": "6f7cc2d38856af02044cf9f8cb63e10d453bc39a05a9086d2775017dd7adc752",
+      "git_blob": "843ac44f27d8b65abbb98790b14a4329e2135cd1"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/terminal-four-lane-ledger.json",
+      "size_bytes": 5760,
+      "sha256": "df20549888380b1df956709bcb430331e5510283df593c03f839706f16ba9a69",
+      "git_blob": "0d145537323d3c5e77fb5eaf033e07fe39557c92"
+    }
+  ],
+  "original_log": {
+    "state": "present",
+    "git_blob": "bf31661cfc5ae65da3d185f2aa13e85900d10f92",
+    "bytes": 5308220,
+    "sha256": "54e8dd373efa3031f14f14b117022a82ea1c999744ad573c9cb8972e8da4fcbb",
+    "retrieval_receipt_blob": "12e71527a402872db0706f195314fe3b5ebee0de"
+  },
+  "limits": [
+    "Additions only under docs/evidence; prior client/city/ferry and interim ledgers remain unchanged.",
+    "Full journey log contains the exact original decoded UTF-8 response including leading BOM. One endpoint call, zero retries, exact upload SHA and raw-string rehash verified; separate large Git readback unavailable, as explicitly retained.",
+    "No original ZIP request, independent strict replay, PNG inspection, source/ref mutation, native rerun or timer/geometry change.",
+    "Original runtime failure and skipped strict gate retained. AIR actual slowdown is measured, but precise blocking work remains unproved pending root's fixed original reader."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "author_pending_original_npc_target_wrapper_review",
+  "status": "static_copy_clear_pending_passive_observer_and_root_source_binding",
+  "workflow": {
+    "git_blob": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f",
+    "bytes": 11239,
+    "sha256": "25f4f7bd6044d4735fd06fb03dbd9bda99dfe1bbeb0fae7619b32d5dd4e27192"
+  },
+  "contract": {
+    "git_blob": "bc0dc7862a543eac8d388586d1c86ba4b1c93d35",
+    "bytes": 14758,
+    "sha256": "8b40f9ea60c27158bbbc4e2d9b0d1af856eefbdcd73ef6931eebc9380b2682d8"
+  },
+  "binding_python": {
+    "git_blob": "1c52961b964337344f86021296e9ded4333c3448",
+    "bytes": 4128,
+    "sha256": "61bafd2fa313c514aba7f5c23256160f8721d896b919725d42cd41506b8ee320"
+  },
+  "byte_proof": {
+    "git_blob": "7ce18a3906eb243ae4f96e8684e886e98a86c20d",
+    "bytes": 6505,
+    "sha256": "749cfc3d1efce4bd4282a36687572a7aac032f1cf895c3bc12dccb60619b1ac8"
+  },
+  "basis": {
+    "powers": {
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb"
+    },
+    "gradle": {
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"
+    },
+    "failed_original_proof": {
+      "git_blob": "2b20360dbff5ad511a163ddb732955571f009ce3",
+      "bytes": 4888,
+      "sha256": "ce4ca4a1888e2ce4e14b21ab3fda4e879f46cfc8e9aff9fff715262bfe343d2e"
+    },
+    "failed_original_context": {
+      "git_blob": "8ad3277998e63109290a5f227aa36b47035ffb5a",
+      "bytes": 57121,
+      "sha256": "554a3f79a4c1a2c3d0e2aa7cb7df74e5c0088fa3a87e75697b78979b2ca5f7f9"
+    }
+  },
+  "findings": [
+    {
+      "topic": "Original failure",
+      "finding": "The exact current CORE original reached stage 5 and then its 4,000-tick missing-core-lot bound. The retained first and last collection tick operand maps stop at an alive target. The 200 actual tick count does not establish every middle target or identify the retained target's type/reference/assignment origin."
+    },
+    {
+      "topic": "Native scope",
+      "finding": "The wrapper uses the same Ubuntu runner, 30-minute job cap and one original :runNpcAegisAcquisitionGameTest invocation. The dedicated task itself supplies the exact namespace/filter and fresh disposable directory; no custom gameplay filter, repeated run, loop, fixture timer or geometry alteration is added."
+    },
+    {
+      "topic": "Runtime profile",
+      "finding": "Only fullPackRuntime=true is passed. Exact unchanged Gradle defaults keep cities and transport false and Hunter Society present, yielding pack-no-cities-no-transport-society-no-tacz. Canonical full dependency preparation may fetch optional compile APIs; their presence on disk is distinct from the selected runtime."
+    },
+    {
+      "topic": "Preparation",
+      "finding": "Original setup action pins, family generated-source check, NPC verifier negative controls, verified full-pack dependencies, resource audit, asset verification and :build are retained. The original build and NPC task both depend on exact GameTest runtime isolation. Separate full native, God, Society-absence, package/publisher and unrelated whole-pack Python regression commands are omitted from this one-task diagnostic."
+    },
+    {
+      "topic": "Exact copy",
+      "finding": "Of 13 selected canonical steps, 10 are byte-identical. Three plumbing-only step changes reverse exactly: checkout adds github.sha ref; NPC runtime adds only the requested JAVA_TOOL_OPTIONS passive observer property; upload changes display/name/retention 7 to90 days. The new binding step is separate, giving14 total."
+    },
+    {
+      "topic": "Pending source",
+      "finding": "The embedded binding spec is ready=false with null reviewed_observer_sources and therefore fails before build/native execution. The external contract leaves actual commit/tree/parent/run/job/artifact and observer peer fields null. After review, only root fills the exact test-only map, verifies the complete source tree, and creates the diagnostic branch."
+    },
+    {
+      "topic": "Source identity",
+      "finding": "The binding step verifies tracked source is clean, HEAD equals exact triggering GITHUB_SHA, records the tree, and recomputes Git blob/SHA256/length for six frozen canonical inputs and each reviewed test-only observer source. No self-referential future commit hash is invented inside its own workflow."
+    },
+    {
+      "topic": "Activation",
+      "finding": "The new huntersgates.npcCoreTargetAssignments=true property exists only in the original NPC runtime step's JAVA_TOOL_OPTIONS, allowing normal inherited Java fork options. It is not added to :build, global environment, Gradle source, other workflows or production activation. Actual observer semantics remain pending the native source peer."
+    },
+    {
+      "topic": "Strict outcomes",
+      "finding": "The unchanged verifier command uses the exact triggering github.sha and original output path with always(). It performs its original hosted source/class and saved-custody checks. Neither native failure nor strict failure is caught, relabeled or made optional; inspection metadata never grants native acceptance."
+    },
+    {
+      "topic": "Original evidence",
+      "finding": "The entire original nine-file NPC collector is byte-identical, including8MiB/file bounds,2MiB scrubbed tail and1,024-character line omission. Missing/capped originals remain explicit. The target observer's eventual payload compatibility with these existing bounds must be confirmed by its source review; the wrapper does not claim target identity in advance."
+    },
+    {
+      "topic": "Delivery and permissions",
+      "finding": "One branch-only push job, contents:read, persist-credentials:false and cancel-in-progress:false; always-upload output retains original strict receipts/collector files plus a distinct pre-native source-binding receipt for90days. No content/ref/release writes or original Actions log/ZIP endpoint requests are made by this preparation."
+    }
+  ],
+  "verification_performed": [
+    "Fetched exact immutable current source/proof/context bytes remotely and recomputed Git SHA1 plus SHA256.",
+    "Extracted13 original CORE step blocks and compared complete selected blocks in memory.",
+    "Reversed checkout, runtime environment and upload changes to recover complete original blocks.",
+    "Confirmed exactly one original NPC command, no full native/God/absence invocation and the original strict/collector blocks."
+  ],
+  "verification_not_performed": [
+    "No Python/YAML parser execution.",
+    "No local JVM, Gradle, javap or Minecraft.",
+    "No hosted native execution, original log/ZIP request, ref or branch creation.",
+    "No passive observer source or future diagnostic result acceptance."
+  ]
+}

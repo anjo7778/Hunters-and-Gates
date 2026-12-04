@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "atomic_absent_branch_launch_intent",
+  "observed_at": "2026-12-04 18:13:21 UTC",
+  "owner": "/root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-lair-retention-20261204",
+  "candidate_commit": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+  "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "full_plan": "cfaef82f35641ad39c70c29d0918d57dd8e4f638",
+  "root_tree_review": "0ef3dad77b5151af7a2c59428e62a414d40a83ad",
+  "independent_tree_review": "dc2c31e0f47d0eed4ec86ec3cb91122867503251",
+  "wrapper_content_peer": "c26d7297d0008f0e694a3477754ea2cc4d0450f0",
+  "source_review": "210e8d7740705b4baa4ddaa3539490cbbe72c00a",
+  "fresh_branch_absence": "404/NOT_FOUND",
+  "expected_existing_ref": null,
+  "operation": "create_branch atomically; no existing source/main/release ref changes",
+  "native_invocations": 1,
+  "original_full_log_owner": "/root",
+  "prior_log_requests": 0,
+  "native_acceptance": false
+}

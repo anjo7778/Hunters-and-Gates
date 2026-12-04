@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "atomic_absent_branch_launch_intent",
+  "observed_at": "2026-12-04 18:17:55 UTC",
+  "owner": "/root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-npc-target-observation-20261204",
+  "candidate_commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+  "tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "full_plan": "9ac13d2aa7516ad387db1da76f3a8249346f8844",
+  "root_tree_review": "c5e23f7e3ca220e20089928f6c10e7224e88e183",
+  "independent_tree_review": "e19205066e708bb84c512477142a1b98a86dce2a",
+  "source_reviews": [
+    "0457f899055025de09741323ea2792ea52a081df",
+    "f4fec5aed535bd5122acf419a2732c610429145c",
+    "87898acdd7cc08c7a07a50a3258c97f4904558fa"
+  ],
+  "wrapper_reviews": [
+    "6f12e9a014cd444383b9964b7da725c51bdfa3c0",
+    "44b1f21521966ef3bbc5a71cdd52df5dfae86c40"
+  ],
+  "fresh_branch_absence": "404/NOT_FOUND",
+  "expected_existing_ref": null,
+  "operation": "create_branch atomically; no existing source/main/release ref changes",
+  "native_invocations": 1,
+  "original_full_log_owner": "/root",
+  "prior_log_requests": 0,
+  "native_acceptance": false,
+  "scope": "Same original Ubuntu NPC fixture with bounded passive target/caller observation; no Windows retention correction."
+}

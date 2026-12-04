@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "root_exact_windows_efficacy_wrapper_review",
+  "observed_at": "2026-12-04 18:09:01 UTC",
+  "verdict": "clear_for_exact_source_fill_and_full_tree_review",
+  "workflow": {
+    "size_bytes": 12973,
+    "sha256": "60500395e22efbc9ba5c1e2c5b6b0e2d75acf7bb46caa73c536d79856eff945c",
+    "git_blob": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473"
+  },
+  "contract": "b672cca8f090f5f72235d53a55d4ac25aecc71ce",
+  "binding": "b92a669f244649f10486ea99800d0f4e2782b94a",
+  "source_map": "1b238caba20b9e0addabb7c8043ced8dc90d75ce",
+  "correction_root_review": "210e8d7740705b4baa4ddaa3539490cbbe72c00a",
+  "exact_steps": [
+    {
+      "original_index": 1,
+      "diagnostic_index": 1,
+      "size_bytes": 123,
+      "sha256": "ff9cc0500b32980d204a5f44a3447b552ee27513c4738272911baf98947234a5",
+      "git_blob": "6821ac67df336193356d00f8a239804080ef4827"
+    },
+    {
+      "original_index": 2,
+      "diagnostic_index": 2,
+      "size_bytes": 149,
+      "sha256": "22377c5c5ac722261de0e4d0952b64174c098178cb253d2cdc16c6b3b99780f6",
+      "git_blob": "582b0646ad0ae5df6eaae567b626bd224883681f"
+    },
+    {
+      "original_index": 3,
+      "diagnostic_index": 4,
+      "size_bytes": 580,
+      "sha256": "54377786ae05b9900e42ec1b8796c8739ba329faa2f11afea36e8620720bf4ca",
+      "git_blob": "9630047d07d04a99ffb4df5ed0c91722dc497049"
+    },
+    {
+      "original_index": 4,
+      "diagnostic_index": 5,
+      "size_bytes": 129,
+      "sha256": "faf4a9dc47f8c91e8a87935e4d41da694c5a9ee06304cc7ce18b1b19cbbb2f4d",
+      "git_blob": "6fe484426e2953400df3f7255dfb59e8d7f57da2"
+    },
+    {
+      "original_index": 5,
+      "diagnostic_index": 6,
+      "size_bytes": 379,
+      "sha256": "669738936d9d4b0667a53bdf13969424a55c794bd3eded91fe702bb833940425",
+      "git_blob": "eff8eac30e755f5d36b8b2fe1999a26680d33798"
+    },
+    {
+      "original_index": 7,
+      "diagnostic_index": 7,
+      "size_bytes": 391,
+      "sha256": "f713255a77cb35b8c559d565051eafd2345b7ece3dd8098ee98f9b839982ee2f",
+      "git_blob": "da9f842e3ff8cf0a576f5b972db34bc30961dad5"
+    },
+    {
+      "original_index": 8,
+      "diagnostic_index": 8,
+      "size_bytes": 291,
+      "sha256": "7c2611923b55b1abe6ea7013d9623c0e300323a917bc2afa3a3411e7fcf2011d",
+      "git_blob": "1b63a8828fde7f4e7cbb0e280a15cd328f5058a7"
+    },
+    {
+      "original_index": 9,
+      "diagnostic_index": 9,
+      "size_bytes": 3782,
+      "sha256": "c730473904701bbf55887f8194fc775fe3e95c67c8dbe02df204c04d6302f250",
+      "git_blob": "1769c5fc209f029358e82bde18d6629ece09e116"
+    }
+  ],
+  "whole_original_steps": 8,
+  "checkout_ref_and_upload_name_retention_only_reversals": true,
+  "embedded_binding_exact": true,
+  "runner": "windows-latest",
+  "job_minutes": 40,
+  "shell": "pwsh",
+  "native_invocations": 1,
+  "native_profile": "fullPackRuntime+cityRuntime+transportRuntime",
+  "native_compilation_and_fresh_task_and_strict_and_collector_preserved": true,
+  "no_target_observer_property": true,
+  "no_weakened_guard_or_timeout": true,
+  "source_binding_pending": true,
+  "native_efficacy_unmeasured": true
+}

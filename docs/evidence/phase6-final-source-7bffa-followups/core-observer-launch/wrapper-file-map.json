@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "pending_original_npc_diagnostic_wrapper_evidence_map",
+  "ready": false,
+  "prefix": "docs/evidence/phase6-npc-live-target-wrapper-preparation/",
+  "files_count": 8,
+  "total_bytes": 59758,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/pending-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f",
+      "bytes": 11239,
+      "sha256": "25f4f7bd6044d4735fd06fb03dbd9bda99dfe1bbeb0fae7619b32d5dd4e27192"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/bind_reviewed_source.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c52961b964337344f86021296e9ded4333c3448",
+      "bytes": 4128,
+      "sha256": "61bafd2fa313c514aba7f5c23256160f8721d896b919725d42cd41506b8ee320"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc0dc7862a543eac8d388586d1c86ba4b1c93d35",
+      "bytes": 14758,
+      "sha256": "8b40f9ea60c27158bbbc4e2d9b0d1af856eefbdcd73ef6931eebc9380b2682d8"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/author-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ce18a3906eb243ae4f96e8684e886e98a86c20d",
+      "bytes": 6505,
+      "sha256": "749cfc3d1efce4bd4282a36687572a7aac032f1cf895c3bc12dccb60619b1ac8"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c482de3079887cb4555f65b21dcd70ab058280a1",
+      "bytes": 6880,
+      "sha256": "293406dc6fe601f61523def65928a0b8aaf0fa93a641c6096a31c7adf15ec244"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1edd454d0e67bc2f967fbebbe322d6960037fe1b",
+      "bytes": 2757,
+      "sha256": "aab6335033915e463000e091bb34b947ae5eefee004c5b23678800a1c2507152"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/client-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44b1f21521966ef3bbc5a71cdd52df5dfae86c40",
+      "bytes": 4816,
+      "sha256": "03f92484fceddacb631cc90f060142d8dbe819f7a6d2f82aacd89e89729dbdc0"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/client-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b06d5ea8428961f6764810c899a7062dc90bea8",
+      "bytes": 8675,
+      "sha256": "e976281376e85a234368df6ad4079fa5ee16c48c731243bffdcd721e8ae6bb98"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/pending-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/bind_reviewed_source.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c52961b964337344f86021296e9ded4333c3448"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc0dc7862a543eac8d388586d1c86ba4b1c93d35"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/author-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ce18a3906eb243ae4f96e8684e886e98a86c20d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c482de3079887cb4555f65b21dcd70ab058280a1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1edd454d0e67bc2f967fbebbe322d6960037fe1b"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/client-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44b1f21521966ef3bbc5a71cdd52df5dfae86c40"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-live-target-wrapper-preparation/client-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b06d5ea8428961f6764810c899a7062dc90bea8"
+    }
+  ],
+  "proposed_workflow_element": {
+    "path": ".github/workflows/phase6-npc-target-observation.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f",
+    "state": "Unlaunched and fail-closed. Root must fill reviewed observer source hashes and ready flag, then review the resulting workflow/full tree before branch creation."
+  },
+  "actual_source_commit": null,
+  "actual_source_tree": null,
+  "actual_source_parent": null,
+  "actual_run_id": null,
+  "actual_job_id": null,
+  "root_owns_launch_and_original_log": true,
+  "prior_six_file_map": {
+    "git_blob": "8871021e980a088e2994a5b91eba5b31b65bf71f",
+    "bytes": 3965,
+    "sha256": "4b7643d062db688fe52a23e231abccd058388d27d6f07848070d8f4e5b9507ce"
+  },
+  "all_prior_tuples_preserved": true,
+  "independent_workflow_peer": {
+    "git_blob": "44b1f21521966ef3bbc5a71cdd52df5dfae86c40",
+    "bytes": 4816,
+    "sha256": "03f92484fceddacb631cc90f060142d8dbe819f7a6d2f82aacd89e89729dbdc0"
+  },
+  "independent_byte_proof": {
+    "git_blob": "7b06d5ea8428961f6764810c899a7062dc90bea8",
+    "bytes": 8675,
+    "sha256": "e976281376e85a234368df6ad4079fa5ee16c48c731243bffdcd721e8ae6bb98"
+  },
+  "static_status": "Wrapper peer clear; passive observer source, filled guard and actual full-tree/launch bindings remain pending."
+}

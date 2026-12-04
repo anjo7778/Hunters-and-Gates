@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_windows_original_lair_retention_efficacy_contract",
+  "ready": false,
+  "state": "reviewed_five_file_correction_pending_actual_source_tree_and_launch_binding",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "workflow_path": ".github/workflows/phase6-windows-lair-retention.yml",
+  "branch": "diagnostic/phase6-windows-lair-retention-20261204",
+  "workflow": {
+    "git_blob": "cd766c7a26fe95fd54a1cebd3d5560619f1c9473",
+    "bytes": 12973,
+    "sha256": "60500395e22efbc9ba5c1e2c5b6b0e2d75acf7bb46caa73c536d79856eff945c"
+  },
+  "binding_python": {
+    "git_blob": "b92a669f244649f10486ea99800d0f4e2782b94a",
+    "bytes": 5405,
+    "sha256": "63e8494338fe36b02d8669696f7e3b951a95749c4529dc57301a5b87ac8d74b7"
+  },
+  "baseline": {
+    "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "reviewed_correction": {
+    "source_map": {
+      "git_blob": "1b238caba20b9e0addabb7c8043ced8dc90d75ce",
+      "bytes": 1037,
+      "sha256": "0cf786142ac0e54dc1cf97ad4621975ca20b636a9ced1ee59123790eac6a14f8"
+    },
+    "author_handoff": {
+      "git_blob": "db733d4aa083e5ec7f7f974b94fbda05dd9f82f4",
+      "bytes": 4630,
+      "sha256": "800201f89fd54a34e9d3c422d9007f510912390db76008f9f1997f5a0d90efb3"
+    },
+    "root_review": {
+      "git_blob": "210e8d7740705b4baa4ddaa3539490cbbe72c00a",
+      "bytes": 2226,
+      "sha256": "bde863b55ad641b9a3f55d78e02b4b15367fa28078a5bea191ef0ce024853eaa"
+    },
+    "sources": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+        "bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java": {
+        "git_blob": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+        "bytes": 2015,
+        "sha256": "c7dd9993475c2af7ad9ffbf00b285cf55fd5cfe609a65e2b86e3763581b2b490"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java": {
+        "git_blob": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+        "bytes": 1038,
+        "sha256": "503f9ce46a06b9290c1463f943f8d539869e6453393e348029a5652b9fc43ba0"
+      },
+      "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json": {
+        "git_blob": "f296cc31dd381707500a6f7abd2eaefb2ab124ca",
+        "bytes": 323,
+        "sha256": "85f701bb0841356d82ac49aef82253e7a9cbd7483caff0f3a93691adfe0dded2"
+      },
+      "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212",
+        "bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0"
+      }
+    },
+    "source_files": 5,
+    "existing_replacements": 2,
+    "new_source_files": 3,
+    "unchanged_npc_source": "72762d42e0120b09d013023c5249879dd668b4c2",
+    "operation": "At the existing first-party successful generation callback TAIL, one exact live fixture pins only the same original authored lair via unchanged force/map/16 cap, then the original native callback returns unchanged. Later native room resolution and original body guard remain mandatory.",
+    "efficacy_unmeasured": true
+  },
+  "future": {
+    "source_commit": null,
+    "source_tree": null,
+    "ordered_parents": null,
+    "filled_binding_source": null,
+    "full_tree_review": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "original_job_conclusion": null,
+    "artifact_id": null,
+    "artifact_size": null,
+    "artifact_sha256": null
+  },
+  "pending_runtime_guard": {
+    "ready": false,
+    "reviewed_correction_sources": null
+  },
+  "runtime_binding": {
+    "trigger": "one exact diagnostic branch push",
+    "checkout": "${{ github.sha }}",
+    "EXACT_SOURCE": "${{ github.sha }}",
+    "require_HEAD_equals_GITHUB_SHA_and_EXACT_SOURCE": true,
+    "tracked_source_clean_before_preparation": true,
+    "source_tree_recorded_from_git": true,
+    "canonical_hashes": {
+      ".github/workflows/phase6-workshop-preflight.yml": {
+        "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+        "bytes": 17435,
+        "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4"
+      },
+      "addon/build.gradle": {
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"
+      },
+      "tools/verify_npc_aegis_acquisition.py": {
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+        "bytes": 24023,
+        "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94"
+      },
+      "tools/verify_god_acquisition.py": {
+        "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+        "bytes": 15558,
+        "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"
+      },
+      "tools/fetch_addon_dependencies.py": {
+        "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549",
+        "bytes": 3247,
+        "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf"
+      },
+      "tools/compatibility.py": {
+        "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+        "bytes": 7475,
+        "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d"
+      }
+    },
+    "correction_map_must_equal_exact_reviewed_five_sources": true,
+    "source_metadata_path": "test-results/phase6-windows/npc-lair-source-binding.json",
+    "source_metadata_is_not_native_acceptance": true,
+    "actual_commit_not_embedded_in_its_own_workflow": "Root binds the resulting immutable full tree before branch creation; the runtime requires the exact triggering commit and unchanged strict CLI uses that same source."
+  },
+  "original_windows": {
+    "runs_on": "windows-latest",
+    "timeout_minutes": 40,
+    "default_shell": "pwsh",
+    "JAVA_TOOL_OPTIONS": "-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m",
+    "native_profile": "pack-cities-transport-society-no-tacz",
+    "compile_step_identity": {
+      "git_blob": "eff8eac30e755f5d36b8b2fe1999a26680d33798",
+      "bytes": 379,
+      "sha256": "669738936d9d4b0667a53bdf13969424a55c794bd3eded91fe702bb833940425"
+    },
+    "compile_command": ".\\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :assemble :compileTestJava :compileGameTestJava :compileClientTestJava",
+    "native_command": ".\\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest",
+    "native_if": "always() && steps.compile.outcome == 'success'",
+    "native_working_directory": "addon",
+    "native_invocations": 1,
+    "original_fresh_world_task": "prepareNpcAegisAcquisitionEnvironment",
+    "original_fresh_directory": "addon/build/gametest-npc-aegis-acquisition",
+    "original_source_and_compiled_manifests": true,
+    "original_actor_body_guard_timer_geometry_and_custody_requirements": true,
+    "new_target_observer_property": false,
+    "new_fixture_inputs": false,
+    "retries_or_extra_gameplay_variants": 0
+  },
+  "strict": {
+    "source": "tools/verify_npc_aegis_acquisition.py",
+    "identity": {
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94"
+    },
+    "command": "python tools/verify_npc_aegis_acquisition.py --source \"$env:EXACT_SOURCE\" --output test-results/phase6-windows/npc-aegis-acquisition",
+    "original_step_byte_identical": true,
+    "if": "always()",
+    "failure_semantics": "Native failure and strict refusal remain job failure; no continue-on-error, catches, fake pass, gate replacement or replay substitute."
+  },
+  "retention": {
+    "original_collector_byte_identical": true,
+    "collector_identity": {
+      "git_blob": "1769c5fc209f029358e82bde18d6629ece09e116",
+      "bytes": 3782,
+      "sha256": "c730473904701bbf55887f8194fc775fe3e95c67c8dbe02df204c04d6302f250"
+    },
+    "original_receipt_files": 9,
+    "original_per_file_bound": 8388608,
+    "original_log_tail_bound": 2097152,
+    "original_log_line_limit_characters": 1024,
+    "omissions_and_unavailable_markers_unchanged": true,
+    "artifact_name": "phase6-windows-lair-retention-${{ env.EXACT_SOURCE }}",
+    "artifact_path": "test-results/phase6-windows/",
+    "artifact_retention_days": 90,
+    "upload_if": "always()",
+    "if_no_files_found": "error",
+    "original_result_path": "test-results/phase6-windows/npc-aegis-acquisition/result.json"
+  },
+  "derivation": {
+    "canonical_workflow": {
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4"
+    },
+    "canonical_job": "windows-workshop-qualification",
+    "selected_step_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      12
+    ],
+    "selected_original_steps": 10,
+    "whole_byte_identical_steps": 8,
+    "plumbing_only_steps": 2,
+    "added_pending_source_binding_step": 1,
+    "total_steps": 11,
+    "checkout_change": "Explicit PR event head ref becomes exact triggering push github.sha; same checkout action and persist-credentials:false.",
+    "job_env_change": "EXACT_SOURCE follows that same triggering github.sha; original Java options remain byte-identical.",
+    "upload_changes": [
+      "diagnostic artifact name",
+      "retention-days 7 to 90"
+    ],
+    "header_changes": [
+      "dedicated workflow and job name",
+      "exact branch-only push trigger/job guard",
+      "noncanceling branch-scoped concurrency"
+    ],
+    "omitted_nonrequired_tasks": [
+      "Windows provider file-lock/separate-JVM unit execution (original index6)",
+      "55-case native workshop task (original index10)",
+      "aggregate Windows workshop qualification verifier (original index11)"
+    ],
+    "no_other_native_task": true
+  },
+  "observed_original_basis": {
+    "windows_job": 145188921449,
+    "original_full_log": "24345160e05a3e76a04f154a456ba42daf66d861",
+    "original_guard_payload": "89beae326210fd217f56b578a8958dd416f0f228",
+    "literal_context": "5f524882d69a874477089cfa6a72f77d40aaf3ab",
+    "source_review": "ad8925de6858b588a5441a8b6c4677edadbf210a",
+    "scope": "Observed original unload/reload prompted the reviewed earlier bounded same-lair retention correction. A new hosted run must establish compilation and actual original-body behavior; no repair sufficiency is assumed."
+  },
+  "scope": {
+    "unlaunched": true,
+    "source_binding_pending": true,
+    "changed_source_efficacy_only": true,
+    "full_phase6_or_Windows_qualification_substitute": false,
+    "does_not_claim_CORE_or_Linux_failure_repair": true,
+    "local_JVM": false,
+    "original_log_or_ZIP_requests": 0,
+    "source_or_ref_actions": false,
+    "root_owns_full_tree_launch_and_log": true,
+    "current_journey_untouched": true
+  }
+}

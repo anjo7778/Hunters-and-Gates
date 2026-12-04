@@ -1,0 +1,62 @@
+[
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/log-retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d223c6e7384e8c49e45a50fc836dfa27248d7082"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6410e091d467bf1f893f01c7674fc2427adf5387"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bf31661cfc5ae65da3d185f2aa13e85900d10f92"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/log-retrieval-outcome.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "12e71527a402872db0706f195314fe3b5ebee0de"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/original-terminal-excerpts.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b656fdac213862c16beedf6ac19cdd1a51d317ac"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/artifact-metadata-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e628a47cfa4afe211c7d82fdc2758f1db2e6b5e6"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/original-air-movement-rows.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "627e983fd449df8e074ee666049c7fc85f94e16e"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/original-step-and-fresh-opening-rows.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a55d66532a77a020e97f6d17c4e43189509e38b5"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/journey/log-boundary-analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "843ac44f27d8b65abbb98790b14a4329e2135cd1"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/terminal-four-lane-ledger.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0d145537323d3c5e77fb5eaf033e07fe39557c92"
+  }
+]

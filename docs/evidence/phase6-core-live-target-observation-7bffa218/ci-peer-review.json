@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "independent_core_first_live_target_observer_call_abi_gating_peer",
+  "reviewer": "phase6_ci_audit",
+  "reviewed_at_utc": "2026-12-04 18:14:11 UTC",
+  "decision": "clear_for_static_source_scope",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_manifest": {
+    "git_blob": "4bb806526548afddbbf8515cf765cb6bb27ada0d",
+    "bytes": 3906,
+    "sha256": "a13c83884a8c0175888a408e4ea75ecd7309e11784f7c1e87e964fef4014a3e6"
+  },
+  "patch": {
+    "git_blob": "2e4556539589da80010618c0b8d85255ff3c3611",
+    "bytes": 19598,
+    "sha256": "711210c7a75c22c1c7f787a830bcf330ae7d57506f67cf3f0ac13c5746cd7e0e"
+  },
+  "independent_proof": {
+    "git_blob": "600d20886f274a8d0c155a077cfec5a796e18427",
+    "bytes": 6913,
+    "sha256": "4bc7293092e4410ae3f69b1b7a31d09044454a7ba60b1ecd8508f544a1f1e773"
+  },
+  "checker": {
+    "git_blob": "e66d688c516cd5c4cc7822f8c604bf4c96afb999",
+    "bytes": 2719,
+    "sha256": "dba0ccce4d05c9d82e3be2db294379cd3f2838de80f6f8c1c5c1c8755426c3fb"
+  },
+  "final_helper": {
+    "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f",
+    "bytes": 21231,
+    "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588"
+  },
+  "findings": [
+    "All six candidate files and five nonempty baselines were fetched and independently hashed. All 12 strict patch hunks apply and reverse exactly, reproducing every complete candidate and baseline byte without fuzz.",
+    "The existing target getter wrapper and original native call remain unchanged. The helper retains the actual returned object. The existing isAlive wrapper still invokes its original operation once and returns the identical primitive; only the observation notification changes. Reversing that notification reproduces the entire original escrow mixin.",
+    "The new Mob.setTarget(Lnet/minecraft/world/entity/LivingEntity;)V WrapMethod invokes original.call(target) exactly once and records normal-return state in finally. Observation failures are isolated, and original native exceptions/results/arguments remain unchanged. No post-call target getter is introduced.",
+    "Pinned retained native disassembly 97d6733b contains explicit Mob.setTarget:(LivingEntity;)V calls; existing production TournamentHunterTargetMixin 5b648e23 targets Mob.setTarget. This confirms the static descriptor relationship, not actual application of this new Mixin. The production injection can cancel a null request, so a normal original return does not prove the requested target became current.",
+    "The existing genuine-NPC property remains required for all these observers. Only the new setter mixin additionally requires huntersgates.npcCoreTargetAssignments. The existing TOML requiredMods hunter_society is unchanged, and the new NativeSociety*GameTests filename matches the existing withoutSociety source exclusion. Runtime-step JAVA_TOOL_OPTIONS is the reviewed delivery path; no Gradle property forwarding assumption or build change is added.",
+    "The fixture only passes its already-held boss, original player and identity-backed native helper set to the existing arm point after negative controls. Original following target clearing, teleport, identity/custody guards, actors, timing and world operations remain byte-exact.",
+    "The new passive helper region adds no getTarget, isAlive, getPersistentData, setTarget, teleport, chunk/entity search, native authority predicate or world-driving call. First-live target facts are frozen only from an actually observed true isAlive result in the existing scoped escrow call.",
+    "Bounds remain explicit: first 256 escrow calls, 16 held helper references, at most 32 nonnull assignment stack requests of eight frames/128 characters, one retained assignment token and one first-live record. Runtime output refuses a live-target payload above 4096 UTF-8 bytes or 512 characters per line; existing collection output stays 8192/512.",
+    "Close retains its original control flow and clears new boss/player/helper/token references. The live-target record contains frozen facts, not a later entity lookup. The original body and execution-thread scope remain exact."
+  ],
+  "interpretation_limits": [
+    "The retained assignment token describes an attempted argument and observed normal return, not accepted current target. Null setter calls are counted without stack capture. The last captured token can predate later null or uncaptured requests; completion order need not equal invocation-entry order under nesting.",
+    "The original helper set is identity-backed; copied helper indexes identify retained reference-list positions, not stable universal actor indexes.",
+    "Missing/capped records or HG_NPC_CORE_LIVE_TARGET_UNAVAILABLE do not prove absence of target changes. Any later fixed readback selector must include HG_NPC_CORE_LIVE_TARGET alongside the unchanged HG_NPC_CORE_COLLECTION marker.",
+    "This peer is source/retained-bytecode review and exact patch verification only. It performs no Java compile, local JVM, Mixin application, native gameplay, original endpoint request or source/ref mutation, and establishes no actual CORE target identity or cause."
+  ],
+  "related_independent_peer": {
+    "client_source_lifecycle": "f4fec5aed535bd5122acf419a2732c610429145c",
+    "client_full_patch_proof": "68c868cbd9004bd68749fde4cb10dfd8e37adfbc"
+  },
+  "remaining_gate": "Root must independently review the composed source/tree and any concrete launch. Actual compilation, injection and native behavior remain hosted-runtime questions.",
+  "source_acceptance": false
+}

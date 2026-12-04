@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "kind": "independent_exact_tree_and_filled_workflow_proof",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "checker": {
+    "git_blob": "25031d09c0a6bd691ac9cd0046707e59b5aa026e",
+    "bytes": 7167,
+    "sha256": "1fdb40636a6e7a49f43f662e20a76748e05763cfda1c5b104b005a150cc6eb92"
+  },
+  "inputs": {
+    "plan": {
+      "git_blob": "9ac13d2aa7516ad387db1da76f3a8249346f8844",
+      "bytes": 1640148,
+      "sha256": "31537b78b9174ba95ae5042853136707a1dd83cdd7c442d777dcabb607469c27"
+    },
+    "source_map": {
+      "git_blob": "68e82c381b7e392a2013e78c49e110497407ad0a",
+      "bytes": 1275,
+      "sha256": "655df9c94531078f16c5a84363b3f4a2fda846edff54a5767ddff3b6e2271e85"
+    },
+    "candidate_commit_api": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ef1936e438d178fd8e7787fd3e21266b1796fedd",
+    "candidate_recursive_tree_api": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/24cee2b0fb63d25cf418a615b953276cc30f6423?recursive=1",
+    "baseline_commit_api": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/7bffa218beb0731a061711d7f33fb78bca28f635",
+    "baseline_recursive_tree_api": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/eb93802788290244bbd828dc177cac9c4586bbc6?recursive=1",
+    "pending_workflow": {
+      "git_blob": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f",
+      "bytes": 11239,
+      "sha256": "25f4f7bd6044d4735fd06fb03dbd9bda99dfe1bbeb0fae7619b32d5dd4e27192"
+    },
+    "filled_workflow": {
+      "git_blob": "477bb14de6f919096d8949ce32dd34a17d287553",
+      "bytes": 12670,
+      "sha256": "d7b9a71daa6f55d835a0344f94186d5787010d5c4f20fea48fad5cbcb2adcbe7"
+    },
+    "source_manifest": {
+      "git_blob": "4bb806526548afddbbf8515cf765cb6bb27ada0d",
+      "bytes": 3906,
+      "sha256": "a13c83884a8c0175888a408e4ea75ecd7309e11784f7c1e87e964fef4014a3e6"
+    },
+    "canonical50_source": {
+      "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "bytes": 78372,
+      "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39"
+    }
+  },
+  "result": {
+    "base": {
+      "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+      "leaves": 7500,
+      "directories_reconstructed": 941
+    },
+    "candidate": {
+      "commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+      "tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+      "ordered_parents": [
+        "7bffa218beb0731a061711d7f33fb78bca28f635"
+      ],
+      "leaves": 7502,
+      "directories_reconstructed": 941
+    },
+    "delta": {
+      "preserved": 7495,
+      "additions": [
+        {
+          "path": ".github/workflows/phase6-npc-target-observation.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "477bb14de6f919096d8949ce32dd34a17d287553"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+        }
+      ],
+      "replacements": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3be7c2e0cb1d043172108e4653b4a1449a0cce55"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+        }
+      ],
+      "removals": []
+    },
+    "preservation": {
+      "production_leaves": 2653,
+      "canonical_workflows": 19,
+      "client_test_leaves": 124,
+      "canonical_source_import_asset_files": 50,
+      "all_true": true
+    },
+    "filled_workflow": {
+      "git_blob": "477bb14de6f919096d8949ce32dd34a17d287553",
+      "ready": true,
+      "reviewed_sources": 6,
+      "whole_pending_workflow_reproduced_by_spec_reversal": true
+    },
+    "journey": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+    }
+  },
+  "canonical50": {
+    "addon/src/main/resources/data/huntersgates/powers/catalog.json": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990",
+    "asset-library/modern-infrastructure.json": "75c643b7df40b615f3bde767f6e37416012a708c",
+    "tools/city_physical_evidence.py": "f51b52aa8844fe98021234ae5847cd07f6daae34",
+    "tools/city_terrain_evidence.py": "d64307545e026ccadd3f8447386feb908b08dc5f",
+    "tools/compatibility.py": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+    "tools/family_evidence.py": "66226773f280865247c120dda8bdcb38a4597a50",
+    "tools/osteoforge_evidence.py": "20ba2196b6931670e65df645adf9232bb70dd273",
+    "tools/packlib.py": "30975695503c6c91a8e39ff98be6fd88c225478c",
+    "tools/road_topology_evidence.py": "2f3cc1d0162e079346355be223f3875e120194d2",
+    "tools/sans_eye_evidence.py": "0b9aab9d68e4367d657715aa98258a7c897e14fc",
+    "tools/sans_menu_evidence.py": "45bb3744269127f0517af377707b243361112851",
+    "tools/sans_remote_evidence.py": "7ab6fa7310ebcc5f14c842a8d7d654b3fb87316d",
+    "tools/verify_air_timetable.py": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+    "tools/verify_city_smoke.py": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+    "tools/verify_city_terrain_audit.py": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+    "tools/verify_client_smoke.py": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+    "tools/verify_history_client.py": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+    "tools/verify_interface_journeys.py": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed",
+    "tools/verify_modern_costs.py": "6b253f5566f5430c1e420af0ce7f981704d30422",
+    "tools/verify_modern_ferry.py": "a75ed2c14028cc387798c2728211822ee15dbff2",
+    "tools/verify_modern_journeys.py": "1f477cf9b994b527462edb7785f4c31883420d8d",
+    "tools/verify_modern_smoke.py": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+    "tools/verify_native_clock_pause.py": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696",
+    "tools/verify_native_gui_text.py": "3e85d86a8438e99fbe24b75762243267533d0aa6",
+    "tools/verify_native_timetable.py": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e",
+    "tools/verify_phase2_appearance.py": "824b3582ca784a42cccb338f97566e90632f6764",
+    "tools/verify_phase2_controls.py": "16989c92a47464b8a6b01f94e5165014bfe17f46",
+    "tools/verify_phase2_render_budget.py": "b94e01141befd499fc5af465eb5d3e657381cdaf",
+    "tools/verify_tournament_enrollment.py": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631",
+    ".github/workflows/currency-candidate.yml": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+    ".github/workflows/history-rules.yml": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+    ".github/workflows/delivery-smoke.yml": "124576414498e24cf13942f2387e35ca65e62f61",
+    ".github/workflows/compatibility.yml": "d60ee61124a1914326b87b836acc55a21f88d374",
+    ".github/workflows/curios-dependency-audit.yml": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+    ".github/workflows/city-client.yml": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+    ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+    ".github/workflows/phase6-workshop-preflight.yml": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+    ".github/workflows/phase6-workshop-restart.yml": "25074473744e00f55d64fafc54136238db8408f6",
+    "tools/compare_city_order_control.py": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9",
+    "tools/compare_modern_generation_order.py": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+    ".github/workflows/client.yml": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+    ".github/workflows/wukong-staff-port.yml": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+    "addon/shader-test.lock.json": "d84e38a310878e372e0ea4a1b5555ab507baf0b6",
+    "tools/verify_god_acquisition.py": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+    "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+    "tools/verify_phase6_workshop_preflight.py": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+    "tools/verify_phase6_workshop_windows.py": "ff071835fe65d190c18e6490257e317d37f07ed7",
+    "tools/verify_workshop_restart.py": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+    "tools/verify_wukong_staff_client.py": "97dcd7033cb3a204ab54d03a7cf81399a55648a1"
+  },
+  "scope": "Pure V8 checks against freshly retrieved complete nontruncated API trees and immutable source blobs. No local execution, original log/ZIP request, native launch or ref action."
+}

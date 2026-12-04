@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "root_fixed_original_journey_reader_complete_review",
+  "observed_at": "2026-12-04 18:29:20 UTC",
+  "script": {
+    "size_bytes": 25052,
+    "sha256": "e3aac930c4fcc9044daaed4e48a6738d65254d260ace3fec67133f06bf235962",
+    "git_blob": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+  },
+  "workflow": {
+    "size_bytes": 32652,
+    "sha256": "dc4e638315f5452654da69e954e1b715641fd82d2c53de968b43888a9229b6fc",
+    "git_blob": "10226585d1bf7352f9ef70ea114eb194656717cf"
+  },
+  "spec": {
+    "size_bytes": 1395,
+    "sha256": "b996b8e24dbfa1c17c785bae5aa371f29c5448c88f5b6427c9bc28af75cd8ee3",
+    "git_blob": "f1303617698fdf12720cfc931f5d2a47dceea9bc"
+  },
+  "baseline_workflow": {
+    "git_blob": "567681f42f2a3fe55699fd41f90b39c70ce0d311",
+    "bytes": 28770,
+    "sha256": "65a732e70ada759796c2edf76df697ded4da530fdad0ca0cb2273171d87acbbb"
+  },
+  "exact_script_forward_and_indexed_reverse": true,
+  "exact_whole_workflow_derivation": true,
+  "embedded_script_and_spec_exact": true,
+  "unchanged_function_identities": [
+    {
+      "name": "require",
+      "size_bytes": 94,
+      "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+      "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+    },
+    {
+      "name": "unique",
+      "size_bytes": 167,
+      "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+      "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+    },
+    {
+      "name": "invalid_constant",
+      "size_bytes": 78,
+      "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+      "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+    },
+    {
+      "name": "decode",
+      "size_bytes": 231,
+      "sha256": "178b1117e8e4c348a92a11b711c07c1f94ddba79e47f3de00710609726c6efa6",
+      "git_blob": "034dc5a65cef51c253a47d4355f4ecd075636f3a"
+    },
+    {
+      "name": "identity",
+      "size_bytes": 192,
+      "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+      "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+    },
+    {
+      "name": "write_json",
+      "size_bytes": 151,
+      "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+      "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+    },
+    {
+      "name": "read_bounded",
+      "size_bytes": 290,
+      "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+      "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+    },
+    {
+      "name": "api",
+      "size_bytes": 516,
+      "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+      "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+    },
+    {
+      "name": "git",
+      "size_bytes": 160,
+      "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+      "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+    },
+    {
+      "name": "download_original",
+      "size_bytes": 2131,
+      "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+      "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+    },
+    {
+      "name": "export_frames",
+      "size_bytes": 1155,
+      "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+      "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+    }
+  ],
+  "scope": [
+    "Frozen original PR event-head7bffa and actual test-mergea4dd with sameeb938 tree and orderedparents86b/7b are checked against original run/job/artifact and immutable commits.",
+    "Exactly one original ZIP request, authenticated API redirect followed once by an unauthenticated storage request; original full job log is never requested.",
+    "All archive members bounded/pathchecked/CRCchecked/hashed, original ZIP and extracted bytes rehashed after inspection, complete original ZIP always retained90days.",
+    "Raw original watchdog128KiB, raw original report2,000,000bytes, lossless original collector gzip from at most8MiB; selected complete runtime_cost/memory/native_waits values explicitly derived and bounded1MiB.",
+    "Original report bytes are authority; derived summaries/sections cannot establish unrecorded cause or acceptance. Missing/capped/aggregate omissions remain explicit.",
+    "No verifier/native/JVM/Gradle execution, fixture collection, screenshot decoding, runtime retry, source modification, release or ref write in helper.",
+    "Portable frames remain exact1024-characterbase64 BEGIN/END with perpayload original/transport byte hashes and4MiBaggregate limit. Root requires completed frame markers and exact original/helper/source identities when decoding."
+  ],
+  "ready_for_unlaunched_full_tree": true,
+  "original_requests_so_far": 0,
+  "native_acceptance": false
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "verdict": "CLEAR for the frozen UNLAUNCHED wrapper/contract; passive source and actual future tree binding remain pending.",
+  "workflow": {
+    "size_bytes": 11239,
+    "sha256": "25f4f7bd6044d4735fd06fb03dbd9bda99dfe1bbeb0fae7619b32d5dd4e27192",
+    "git_blob": "c10e819bd3112f9a9bfc3dce157ba0ac6e6d9c2f"
+  },
+  "binding": {
+    "size_bytes": 4128,
+    "sha256": "61bafd2fa313c514aba7f5c23256160f8721d896b919725d42cd41506b8ee320",
+    "git_blob": "1c52961b964337344f86021296e9ded4333c3448"
+  },
+  "contract": {
+    "size_bytes": 14758,
+    "sha256": "8b40f9ea60c27158bbbc4e2d9b0d1af856eefbdcd73ef6931eebc9380b2682d8",
+    "git_blob": "bc0dc7862a543eac8d388586d1c86ba4b1c93d35"
+  },
+  "independent_byte_proof": {
+    "size_bytes": 8675,
+    "sha256": "e976281376e85a234368df6ad4079fa5ee16c48c731243bffdcd721e8ae6bb98",
+    "git_blob": "7b06d5ea8428961f6764810c899a7062dc90bea8"
+  },
+  "canonical_powers": {
+    "size_bytes": 12714,
+    "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+    "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+  },
+  "canonical_gradle": {
+    "size_bytes": 71260,
+    "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+    "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+  },
+  "findings": [
+    {
+      "scope": "selected original steps",
+      "detail": "All thirteen selected original steps are present in their original order. Ten whole step blocks are byte-identical. Checkout reverses by removing only exact github.sha ref; NPC reverses by removing only its two runtime env lines; upload reverses only display name/artifact name/90day retention. The canonical block's blank inter-job separator is distinguished from its unchanged upload body."
+    },
+    {
+      "scope": "source binding",
+      "detail": "Embedded Python exactly matches1c529 and pending/canonical JSON exactly matches the contract. All six canonical size/SHA256/Git identities are independently recomputed and match the actual a4dd source tree. Runtime requires HEAD==GITHUB_SHA, a valid recorded tree and clean tracked source, then exact canonical and one-to-sixteen reviewed test-only files. It makes no source or authority changes and labels its output as binding only."
+    },
+    {
+      "scope": "unlaunched status",
+      "detail": "SPEC ready=false and reviewed_observer_sources=null fail before preparation/build/native. Every actual future source/tree/parent/run/job/artifact/result field in the external contract remains null. The final root complete-tree proof and reviewed observer map must be supplied before launch; this review does not authorize invented future identities."
+    },
+    {
+      "scope": "original native and failure behavior",
+      "detail": "One original :runNpcAegisAcquisitionGameTest invocation follows the required original preparation and :build. Original Ubuntu30-minute job, native working directory/command/always-with-build-success guard and strict CLI with always() are retained. Native task failure or strict refusal remains job failure; no retry, alternative gameplay profile, God/full/absence suite or publisher is inserted."
+    },
+    {
+      "scope": "runtime property",
+      "detail": "The new npcCoreTargetAssignments=true property occurs only in the original NPC runtime step's JAVA_TOOL_OPTIONS. Existing Gradle NPC property/filter, fresh-world preparation/source/compiled manifests and runtime-isolation dependencies remain in unchanged e417 source. Passive source semantics/ABI and activation are a separate pending review."
+    },
+    {
+      "scope": "custody",
+      "detail": "Exact3774-byte original NPC collector remains unchanged: nine original receipt paths, per-file8MiB, scrubbed2MiB log tail and1024-character line bound with omissions/unavailable status. Original strict result and new source-binding metadata share test-results/powers/. Always upload uses the same pinned action/path/warn policy with diagnostic name and90days. No Actions log/ZIP/public-asset request is present."
+    },
+    {
+      "scope": "permissions and execution",
+      "detail": "One isolated exact push branch/job guard, contents:read, noncanceling branch concurrency, pinned checkout/Python/Java/upload actions and persist-credentials:false. No source/ref/write action. Pending binding failure skips build/native while strict/collector/upload remain always and cannot convert the job to success."
+    }
+  ],
+  "limits": [
+    "Static V8 source and byte-preservation review only; no YAML/Python/Java/native execution.",
+    "Actual target identity, setter origin, collection outcome and newly observed facts remain unknown until a separately reviewed source is launched and retained.",
+    "Existing current7bffa failures and its running original journey are untouched."
+  ]
+}

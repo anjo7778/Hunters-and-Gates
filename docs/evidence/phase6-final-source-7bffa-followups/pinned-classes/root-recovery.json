@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "kind": "root_pinned_native_class_complete_recovery",
+  "observed_at": "2026-12-04 18:11:34 UTC",
+  "helper_run": 47387041240,
+  "helper_job": 145230029245,
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "helper_commit": "2401cce4e9bb85a6d71089531f6370f630c2f0b2",
+  "source_plan": "e6b05f5f4ee77fc0ec6a3181bd7825fe9104af8f",
+  "original_log": {
+    "size_bytes": 1243266,
+    "sha256": "ce19ebf409f38d84cc924c8abef11c54be0fbc0651669cf63264b73cd41810c0",
+    "git_blob": "7e265a79ce53a3da7690762eed95c5e6bbeb0ed4",
+    "request_count": 1,
+    "leading_BOM_preserved": true,
+    "git_readback_exact": true,
+    "request_intent": "b23bb6868117a95d1458ab58ad9d84321b8d20af",
+    "retrieval_receipt": "427578316c1af129586634a9ae019de6153319f7"
+  },
+  "portable_protocol": {
+    "anchored_timestamp_normalization_only": true,
+    "exact_ordered_paths": true,
+    "exact_unique_header_and_global_complete": true,
+    "exact_sequential_768_character_chunks": true,
+    "strict_base64_and_utf8": true,
+    "source_helper_and_JAR_bound": true,
+    "decoded_bytes_sha256_git_blob_each_verified": true,
+    "aggregate_under_4MiB": true,
+    "omissions": []
+  },
+  "files": [
+    {
+      "path": "inspection.json",
+      "kind": "derived_receipt",
+      "bytes": 8055,
+      "sha256": "6cdc37854b1c58982d1c2882da5a425a7b7f232b87822fc3e8d49ff19e6de5ad",
+      "git_blob": "4ccb872ce2ac26c946e73feb5f8c7ec4c5dab3c8"
+    },
+    {
+      "path": "classes/fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+      "kind": "original_class",
+      "bytes": 37775,
+      "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+      "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c"
+    },
+    {
+      "path": "fr.saruki.slrdungeons.dungeon.DivineAltars.javap.txt",
+      "kind": "derived_javap",
+      "bytes": 330046,
+      "sha256": "53f0985f0e25b31b5e642d0b1237a8544a8367c5265da8bab857b41ac17b7134",
+      "git_blob": "53e17ea9ede882195c786ab4b63d11bf99b2b91f"
+    },
+    {
+      "path": "classes/fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+      "kind": "original_class",
+      "bytes": 36869,
+      "sha256": "aaa855e8f50b082de52bbe5d8730d5408911159bd512df87965915d5efc50a6f",
+      "git_blob": "d17d57fe1c0e110064457f22645edc133219e3e9"
+    },
+    {
+      "path": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity.javap.txt",
+      "kind": "derived_javap",
+      "bytes": 311068,
+      "sha256": "07b87d6cf53120c43f813698c27c9782c3974d07ae9be6645a014d064adbe65a",
+      "git_blob": "c48795b91ae36dc307f2dc1285c16fb3746b7f61"
+    }
+  ],
+  "inspection_blob": "4ccb872ce2ac26c946e73feb5f8c7ec4c5dab3c8",
+  "static_report_status": "static_recovery_complete",
+  "original_JAR": {
+    "bytes": 89310737,
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "git_blob": "8572687f5d1dc85bb80a50c0fbc40f087d88b2f3",
+    "retained_path": "inputs/slrdungeons-0.34.1-beta.jar",
+    "verified_against_source_lock": true,
+    "post_read_unchanged": true
+  },
+  "class_CRC_and_complete_disassembly_verified": true,
+  "artifact": {
+    "id": 15871216609,
+    "name": "phase6-native-altar-class-inspection-2401cce4e9bb85a6d71089531f6370f630c2f0b2",
+    "size_in_bytes": 88785029,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15871216609",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15871216609/zip",
+    "expired": false,
+    "created_at": "2026-12-04T17:59:51Z",
+    "expires_at": "2027-03-04T17:26:34Z",
+    "updated_at": "2026-12-04T17:59:51Z",
+    "digest": "sha256:0701428a5efd845b88e7f31829bd42e91ad2e0d222f03578e9e26a9f5ecf2639",
+    "workflow_run": {
+      "id": 47387041240,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-native-altar-class-inspection-20261204",
+      "head_sha": "2401cce4e9bb85a6d71089531f6370f630c2f0b2"
+    }
+  },
+  "helper_artifact_downloads": 0,
+  "local_JVM": false,
+  "native_acceptance": false,
+  "scope": "Recovered original pinned class bytes and complete hosted static disassembly only; no inference of original failure trajectory or passing native gameplay."
+}

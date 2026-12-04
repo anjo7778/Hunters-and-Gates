@@ -39,7 +39,7 @@ final class NativeWeaponFundsObservation {
         this.profile = profile;
         this.item = item;
         this.role = role;
-        this.enabled = item.equals("argentite_mace") && role.equals("Tanker");
+        this.enabled = (item.equals("argentite_mace") || item.equals("primordium_worldsplitter")) && role.equals("Tanker");
         this.selected = fixture.state;
     }
 

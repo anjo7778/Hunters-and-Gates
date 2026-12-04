@@ -423,3 +423,24 @@ retention. The new branch needs its own compilation, unit tests and native
 verification. Physical paid journey, freight, medical, save/reopen and
 actual Food/Credits transaction integration remain required. Do not treat
 successful earlier candidate tests as evidence for this changed tree.
+
+## Native freight recovery regression — exact-source diagnostic
+
+Core PR #210's native-modern job 145200677750 (run 47378713996) failed
+`crashednativefreightretainsexactparceluntiltimedrecoveryandreturnsonlyattheactualgarage`.
+The original entity was retired, the carrier ticket was cancelled, and the
+parcel retained the exact incident/vehicle/generation attachment. The vehicle
+remained RECOVERING at the unchanged 2700-tick fixture guard. The previous
+tournament-return failure did not recur in this job. The reported ticket
+lastCycle is not the tow's saved last/elapsed/duration; the evidence does not
+establish whether the tow's route, readiness, scheduler or fixture time is
+responsible. Do not classify the timeout as a successful recovery.
+
+This follow-up is stacked on the frozen PR #212 head. It adds read-only,
+failure-only recovery evidence (saved clock, exact identity, restored route,
+construction and facility readiness, blocking cells, original entity presence),
+records actual admission timing, and checks that the paid tow begins at zero
+elapsed time and reaches its entire quoted duration before the existing exact
+cargo claim. No production behavior, world-clock speed, queue limits, cargo or
+payment owners, deadline, or original assertion is altered. Native compilation
+and exact-candidate CI remain required. The underlying regression is not yet fixed.

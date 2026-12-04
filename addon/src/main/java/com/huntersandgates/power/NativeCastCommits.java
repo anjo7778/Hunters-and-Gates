@@ -430,10 +430,6 @@ public final class NativeCastCommits {
             com.huntersandgates.citylife.TrainingService.executed(frame.actor,frame.ability);
             deliver(frame);
             if(frame.profileCommitted)for(var allocation:frame.profileAllocations)if(allocation.lease.valid(frame.actor)&&!allocation.entity.isRemoved())allocation.committed.run();
-            // Staging an inert funded/profile body is not a laboratory experiment.
-            // The exact original actor/ability records it once, only after paid commit.
-            if(valid(frame)&&(frame.profileCommitted||frame.funded&&frame.funding!=null&&frame.funding.active()))
-                com.huntersandgates.citylife.TrainingService.executed(frame.actor,frame.ability);
             // Funded plans produce no cast cosmetics before payment. Commit
             // observers still run first, before any optional feedback callback.
             if(frame.funded&&valid(frame)&&frame.funding!=null&&frame.funding.active()){

@@ -309,6 +309,52 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void laboratoryCannotRecordOrdinaryCastWhenActualNativePaymentFails(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            fixture.buildArena();actor.state().golds=1_000;actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));fixture.level.addNewPlayer(actor.player);
+            com.huntersandgates.power.PowerProfiles.assignForTest(actor.player,com.huntersandgates.power.PowerFamily.SANS);
+            net.solocraft.util.CooldownManager.set(actor.player,"mana_refresh",12000);
+            actor.state().MP=net.solocraft.api.HunterMana.maximum(actor.player);
+            String id="bone_barrage";
+            var sources=new ArrayList<com.huntersandgates.entity.PowerConstructEntity>();
+            try{
+                helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"The ordinary native cast opens a real contained laboratory session");
+                fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
+                helper.assertTrue(TrainingService.active(actor.player)&&net.solocraft.api.HunterMana.current(actor.player)>0
+                        &&!net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id),"The original laboratory actor begins with native mana and no ability cooldown");
+                java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> listener=event->{
+                    if(event.getEntity() instanceof com.huntersandgates.entity.PowerConstructEntity source
+                            &&source.ownedBy(actor.player)&&id.equals(source.abilityId())){
+                        sources.add(source);
+                        if(sources.size()==1){
+                            int remaining=(int)net.solocraft.api.HunterMana.current(actor.player);
+                            helper.assertTrue(remaining>0&&net.solocraft.api.HunterMana.spend(actor.player,remaining),
+                                    "The actual construct join spends the real native reserve before the original ability payment");
+                        }
+                    }
+                };
+                net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,listener);
+                try{
+                    net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,com.huntersandgates.power.PowerAbilities.byId(id).name());
+                }finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(listener);}
+                helper.assertTrue(!sources.isEmpty(),"The actual ordinary native cast reaches original construct admission");
+                helper.assertTrue(net.solocraft.api.HunterMana.current(actor.player)==0
+                        &&!net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id),
+                        "Failed original native payment retains the external spend and grants no ability cooldown");
+                // Ordinary effects can be admitted before payment. Their existing
+                // laboratory cleanup remains separate from the paid report gate.
+                helper.assertTrue(TrainingService.stop(actor.player,true,"Ordinary native payment failure observed").ok(),"The original laboratory session stops through its production cleanup");
+                var report=fixture.state.reports().stream().filter(r->r.actor().equals(actor.player.getUUID())&&r.scenario()==CityLifeState.Equipment.LABORATORY).findFirst().orElseThrow();
+                helper.assertTrue(!report.reason().contains(id),"An ordinary ability whose actual native payment failed cannot enter the laboratory report");
+                helper.assertTrue(sources.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),"Stopping the laboratory removes every original attempted construct");
+            }finally{
+                try{if(TrainingService.active(actor.player))TrainingService.stop(actor.player,false,"Ordinary native payment fixture cleanup");}
+                finally{sources.forEach(net.minecraft.world.entity.Entity::discard);}
+            }
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void laboratoryRecordsFundedSansOnlyAfterActualNativePayment(GameTestHelper helper)throws Exception{
         fundedLaboratoryExperiment(helper,false);helper.succeed();
     }

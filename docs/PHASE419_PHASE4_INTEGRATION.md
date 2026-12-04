@@ -51,7 +51,7 @@ The complete behavior, configuration and payment contract are in
 ## Reconciled Phase 4 behavior
 
 Current main's Sans combat and native staff provider remain included. The latest
-Phase 4 training commit notification runs only after a funded native commit;
+Phase 4 training commit notification runs only after a successful native paid commit;
 deferred combat cleanup remains scoped to the retired session. Both original
 native and rendered assertion inventories are retained. Existing rendered
 fixtures explicitly select legacy currency when they create their disposable
@@ -188,6 +188,31 @@ tickets. The 240-poll, 260-test-tick and 35-minute workflow limits and every
 gameplay assertion remain unchanged; pending-chunk diagnostics identify any
 remaining loading or ticking failure. This correction requires fresh combined
 native/rendered acceptance; the earlier partial success is not a release pass.
+
+### Phase 4 training commit reconciliation
+
+Read-only comparison with the later, still-unaccepted Phase 4 candidate
+`38c860df285979206fb953d67541f03864ba1b80` identified two obsolete laboratory
+notifications retained during reconciliation with accepted main. Ordinary
+`PowerEngine.execute` could record an experiment before the native registry's
+final payment and cooldown checks. A later funded/profile notification repeated
+the existing authoritative notification. The report stores ability IDs in a set;
+this finding does not establish duplicate monetary rewards.
+
+The integration adopts only those two exact removals. Its single remaining
+`TrainingService.executed` call is inside the original successful native commit
+predicate, after useful execution, actual payment and cooldown qualification.
+The existing real paid ordinary cast and funded success/failure controls remain.
+A new ordinary-cast negative control spends the real mana reserve from an owned
+construct's actual admission callback, then requires no cast cooldown and no
+laboratory report credit for the unpaid ability. Session shutdown must still
+remove the admitted effects through the original cleanup path.
+
+This narrow correction retains the current readiness limits, AIR clock and
+retirement assertions, all Credits adapters, and the charter's pre-debit revision
+guard. It does not import the sibling draft's alternate fixture timing policy.
+The corrected source and added native control require fresh complete acceptance;
+the preceding source's checks are historical evidence only.
 
 ### Historical local observations before the preceding hosted run
 

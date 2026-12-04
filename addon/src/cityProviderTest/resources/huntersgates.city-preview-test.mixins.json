@@ -4,7 +4,8 @@
   "package": "com.huntersandgates.test.city.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "IsolatedPreviewMouseMixin"
+    "IsolatedPreviewMouseMixin",
+    "ChunkMapShutdownTraceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

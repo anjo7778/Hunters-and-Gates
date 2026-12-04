@@ -55,6 +55,7 @@ public final class CityProviderPreview {
     private int stage, worldFrames, captureAfter;
     private long stepStart=started;
     private String phase="native title screen", capture;
+    private String lastScreen="";
     private boolean finished;
     private CompletableFuture<?> operation;
     private BlockPos city;
@@ -62,6 +63,7 @@ public final class CityProviderPreview {
     private String folder;
     private CityProviderBinding initialBinding;
     private Object firstServer;
+    private String initialLotId;
     private Map<String,Integer> furniture=Map.of();
     private volatile Throwable asynchronousFailure;
 
@@ -81,6 +83,9 @@ public final class CityProviderPreview {
     private void tick(ClientTickEvent.Post event){
         if(finished)return;
         try {
+            String screenClass=mc.screen==null?"none":mc.screen.getClass().getName();
+            if(!lastScreen.equals(screenClass)){lastScreen=screenClass;LogUtils.getLogger().info("HG CITY PREVIEW screen {}",screenClass);}
+            if(dismissKnownTutorial())return;
             if(asynchronousFailure!=null)throw new IllegalStateException("Native server observation failed",asynchronousFailure);
             if(System.nanoTime()-started>900_000_000_000L||System.nanoTime()-stepStart>240_000_000_000L)
                 throw new IllegalStateException("Preview deadline: "+phase);
@@ -92,7 +97,7 @@ public final class CityProviderPreview {
             if(stage>=12&&mc.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen){
                 click(Component.translatable("selectWorld.backupJoinSkipButton").getString());return;
             }
-            if(stage==0&&mc.screen instanceof TitleScreen){
+            if(stage==0&&mc.screen instanceof TitleScreen&&mc.getOverlay()==null){
                 mc.getWindow().setTitle("HG CityWorld furnished-city TEST â€” separate disposable world");
                 CreateWorldScreen.openFresh(mc,new TitleScreen());next("select native finite-city preset");
             }else if(stage==1&&mc.screen instanceof CreateWorldScreen screen){
@@ -146,6 +151,7 @@ public final class CityProviderPreview {
                     var lot=lots.getFirst();var level=player().serverLevel();
                     if(CityWorldAPI.lotAtIfPlanned(level,lot.chunk().getMiddleBlockPosition(lot.streetLevel())).isEmpty())
                         throw new IllegalStateException("Generated lot lost its native plan");
+                    initialLotId=CityGenerationProviders.forWorld(level).orElseThrow().peekLot(level,lot.chunk()).orElseThrow().id();
                 });next("final native metadata consistency");
             }else if(stage==11&&operation.isDone()){
                 operation.join();firstServer=mc.getSingleplayerServer();
@@ -155,6 +161,12 @@ public final class CityProviderPreview {
                 next("rejoin exact saved city world");
             }else if(stage==13&&joined()){
                 if(firstServer==mc.getSingleplayerServer())throw new IllegalStateException("Rejoin did not create a fresh native server");
+                var level=mc.getSingleplayerServer().overworld();
+                operation=CityGenerationProviders.forWorld(level).orElseThrow().planLot(level,lots.getFirst().chunk());
+                next("rebuild exact native lot metadata off thread after reopen");
+            }else if(stage==14&&operation.isDone()){
+                @SuppressWarnings("unchecked") var restored=(java.util.Optional<com.huntersandgates.worldgen.provider.CityGenerationProvider.Lot>)operation.join();
+                if(restored.isEmpty()||!restored.orElseThrow().id().equals(initialLotId))throw new IllegalStateException("Saved native lot identity changed after reopen");
                 operation=onServer(()->{
                     var level=player().serverLevel();
                     initialBinding.requireSame(CityProviderServer.bindingFor(level).orElseThrow());
@@ -165,15 +177,32 @@ public final class CityProviderPreview {
                     positionAtResidence(lots.getFirst());
                     checks.add(Map.of("step","same-provider real disk-save and fresh native server rejoin","binding",initialBinding.toString(),"lot",nativeLot.orElseThrow().id(),"checkpoint",file.getFileName().toString()));
                 });next("verify actual reopened provider and furniture");
-            }else if(stage==14&&operation.isDone()){
+            }else if(stage==15&&operation.isDone()){
                 operation.join();finished=true;report("PREVIEW_COMPLETE",null);
                 mc.getWindow().setTitle("HG furnished-city PREVIEW complete â€” visual review, not full acceptance");
                 if(!Boolean.getBoolean("huntersgates.cityPreviewKeepOpen"))mc.stop();
             }
         }catch(Throwable error){
-            finished=true;report("FAILED",error);LogUtils.getLogger().error("HG city preview failed",error);
+            finished=true;
+            try(NativeImage failure=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+                Files.createDirectories(output);failure.writeToFile(output.resolve("failure.png"));
+            }catch(Exception captureFailure){error.addSuppressed(captureFailure);}
+            report("FAILED",error);LogUtils.getLogger().error("HG city preview failed",error);
             if(!Boolean.getBoolean("huntersgates.cityPreviewKeepOpen"))mc.stop();
         }
+    }
+    private boolean dismissKnownTutorial(){
+        String name=mc.screen==null?"":mc.screen.getClass().getName();
+        boolean society=name.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen");
+        boolean system=name.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");
+        if(!society&&!system)return false;
+        // Existing pinned full-client fixture: session-only native LATER, never disable prompts.
+        var screen=mc.screen;int width=Math.min(society?560:590,screen.width-36),height=Math.min(society?300:318,screen.height-36);
+        int left=(screen.width-width)/2,top=(screen.height-height)/2,bw=(width-44-16)/3;
+        if(!screen.mouseClicked(left+14+bw+8+bw/2.0,top+height-29,0)||mc.screen==screen)
+            throw new IllegalStateException("Pinned tutorial Later handler failed: "+name);
+        checks.add(Map.of("step","postponed known native tutorial in disposable session","screen",name));
+        return true;
     }
     private ServerPlayer player(){
         return mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());
@@ -225,7 +254,7 @@ public final class CityProviderPreview {
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
             data.put("schema",2);data.put("status",status);data.put("scope","GENERATOR PREVIEW ONLY â€” not integrated Tellus/Phase4/NPC/transport/save-rejoin acceptance");
             data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
-            data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
+            data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
             Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
         }catch(Exception failed){LogUtils.getLogger().error("Cannot record city preview evidence",failed);}
     }

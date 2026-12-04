@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "kind": "Independent static pinned MTR protocol and exact older3f observation review",
+  "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+  "current60b_source_untouched": true,
+  "local_jvm_or_native_execution": false,
+  "new_tests_reruns_or_refs": false,
+  "originals": {
+    "full_log": {
+      "size_bytes": 2603500,
+      "sha256": "fe74f327c0f4ba4511284ff314866b588e3c956b2b07b9888420f328d9d9420f",
+      "git_blob": "6e9ba0487c187252b04587bc4a19082a822a9ffb"
+    },
+    "result": {
+      "size": 758430,
+      "sha256": "e6ae06c660205da53f450ca1995888c2be6cfcae517d032b36b3e74f8ff03b60"
+    },
+    "all_nine_derived_controller_events_reproduced_from_complete_original_log": true,
+    "last_failed_metro_server_riding_observation": {
+      "server_tick": 38593,
+      "riding_native_vehicle": "",
+      "wall_elapsed_millis": 252188,
+      "native_millis": 1796373955324
+    }
+  },
+  "client_emission_facts": [
+    {
+      "method": "VehicleRidingMovement.startRiding",
+      "offsets": "104-117",
+      "fact": "Valid nonzero native client entry sets its rider IDs/pose; this method does not immediately emit a nonzero boarding update."
+    },
+    {
+      "method": "VehicleRidingMovement.movePlayer(JJI...)",
+      "offsets": "179-208",
+      "fact": "Only when the original timer is zero and actual transformed input dx or dz is nonzero, the existing method assigns System.currentTimeMillis()+1000L."
+    },
+    {
+      "method": "VehicleRidingMovement.tick",
+      "offsets": "224-289",
+      "fact": "A positive expired timer is one native sendUpdate(false) condition; driver-key/control transitions are separate send conditions. No exact invocation/field/timer value is retained in the3f originals."
+    },
+    {
+      "method": "VehicleRidingMovement.sendUpdate(Z)",
+      "offsets": "0-110",
+      "fact": "A zero rider ID returns without a packet. Otherwise it builds the original update and calls RegistryClient.sendPacketToServer, then clears the timer. This is scheduling, not proof of delivery or admission."
+    },
+    {
+      "method": "all methods in pinned VehicleRidingMovement",
+      "fact": "Exactly two bytecode writes to sendPositionUpdateTime exist: movePlayer sets the deadline and sendUpdate clears it. The fixture stopWalking does not reset it."
+    },
+    {
+      "method": "RenderedModernTransitJourneys.continueRailRiderInput",
+      "fact": "The fixture marks inputDone at its first observed nonzero native-relative motion with abs(actual zza)>.5, stops further ordinary keys, and still requires actual server-rider equality. This completion condition can precede the native1000ms deadline; stopping keys does not itself cancel the pending native timer."
+    }
+  ],
+  "dispatch_and_admission": [
+    "RegistryClient serializes packet class/content. PacketBufferSender.send creates bounded payload segments and schedules the original send consumer; RegistryClient.lambda$sendPacketToServer$6 invokes NeoForge PacketDistributor.sendToServer(CustomPacketC2S,...). Calling sendPacketToServer therefore is distinct from executing the eventual transport dispatch consumer.",
+    "RegistryServer.lambda$setupPackets$10 passes actual incoming bytes/player to PacketBufferReceiver; lambda$setupPackets$9 reconstructs the registered packet and calls its runServer. These are distinct delivery/handler boundaries.",
+    "Before native PacketRequestResponseBase.runServer dispatch, the existing MtrPassengerPacketMixin HEAD calls MtrTicketGuard.allowPacket exactly once and cancels on false.",
+    "For an unmaterialized managed paid trip, the actual first-party guard checks identity, passenger-only fields, current service/ticket/route/destination, departure eligibility, travel border, readiness, distance, actual current origin, open doors and exact current/next itinerary. It then materializes the ticket. This guard must not be called again by diagnostics.",
+    "MtrTicketGuard.reject can queue native exit and sends TransportPassengerNetwork.disembark plus a displayClientMessage reason. Exact source has multiple different rejecting predicates; none is selected by the original3f observations.",
+    "After allowed native dispatch, MTR.sendMessageC2S enqueues the operation into the dimension simulator. Simulator processes it in its tick queue; UpdateVehicleRidingEntities resolves the siding, Siding resolves the exact body, and server Vehicle.updateRidingEntities records Simulator.ride for a nonnegative ridingCar (or stopRiding for a negative one). This lower layer has no duplicated paid-door admission check.",
+    "TransportPassengerNetwork client Exit handler calls the existing LongConsumer. Its TransportPassengerClient callback invokes native stopRiding only for the matching current native body, and clears the original queued move replay only if already unmounted."
+  ],
+  "loss_boundaries": [
+    "Native tick can stopRiding if original render-refresh cooldown reaches5, accumulated shift ticks reach30, or the local player is a vanilla passenger. Native movePlayer can also dismount when its actual floor/gangway checks fail. A first-party server disembark can invoke the same native clear. None of these actual predicates/calls is recorded for the failed3f boundary.",
+    "The first original selected-none row at client38594 is after the client-riding branch was no longer taken; the exact leg ID remains6697249955939074074. The later height failure is not merely a stale server poll while the same native client riding branch stays true.",
+    "The fixture nativeWait polls rail/metro server state at2,000,000,000ns intervals. Successful comparator receipt delays of46/47 client ticks are observation cadence, not measured packet latency.",
+    "The original log contains none of the exact MtrTicketGuard denial strings. displayClientMessage is an overlay and the last of36 original frames predates Metro entry, so absence of logged text or a frame cannot establish absence of rejection."
+  ],
+  "observed_chronology": {
+    "events": [
+      {
+        "line": 4439,
+        "timestamp": "2026-12-04T08:38:29.9538494Z",
+        "journey": "international_train",
+        "phase": "client_riding_unacknowledged",
+        "client_tick": 19907,
+        "native_vehicle": "-533835837308470191",
+        "input_requests": 0,
+        "actual_forward_input": 0,
+        "local": [
+          1.2485352244931578,
+          1,
+          -0.5632329438610153
+        ],
+        "server_riding": ""
+      },
+      {
+        "line": 4493,
+        "timestamp": "2026-12-04T08:38:32.3516999Z",
+        "journey": "international_train",
+        "phase": "server_riding_acknowledged",
+        "client_tick": 19954,
+        "native_vehicle": "-533835837308470191",
+        "input_requests": 0,
+        "actual_forward_input": 0,
+        "local": [],
+        "server_riding": "-533835837308470191"
+      },
+      {
+        "line": 5689,
+        "timestamp": "2026-12-04T08:48:31.7530371Z",
+        "journey": "return_train",
+        "phase": "client_riding_unacknowledged",
+        "client_tick": 31943,
+        "native_vehicle": "6697249955939074074",
+        "input_requests": 0,
+        "actual_forward_input": 0,
+        "local": [
+          1.065625011920929,
+          1,
+          -0.8009165681177048
+        ],
+        "server_riding": ""
+      },
+      {
+        "line": 5743,
+        "timestamp": "2026-12-04T08:48:31.7631547Z",
+        "journey": "return_train",
+        "phase": "ordinary_native_rider_input_requested",
+        "client_tick": 31943,
+        "native_vehicle": "6697249955939074074",
+        "input_requests": 1,
+        "actual_forward_input": 0,
+        "local": [
+          1.065625011920929,
+          1,
+          -0.8009165681177048
+        ],
+        "server_riding": ""
+      },
+      {
+        "line": 5801,
+        "timestamp": "2026-12-04T08:48:31.9538675Z",
+        "journey": "return_train",
+        "phase": "native_relative_motion_observed",
+        "client_tick": 31946,
+        "native_vehicle": "6697249955939074074",
+        "input_requests": 3,
+        "actual_forward_input": 0.98,
+        "local": [
+          0.7936139090571253,
+          1,
+          -0.6867719275602262
+        ],
+        "server_riding": ""
+      },
+      {
+        "line": 5855,
+        "timestamp": "2026-12-04T08:48:34.2517417Z",
+        "journey": "return_train",
+        "phase": "server_riding_acknowledged",
+        "client_tick": 31992,
+        "native_vehicle": "6697249955939074074",
+        "input_requests": 3,
+        "actual_forward_input": 0,
+        "local": [],
+        "server_riding": "6697249955939074074"
+      },
+      {
+        "line": 6738,
+        "timestamp": "2026-12-04T08:54:11.3550591Z",
+        "journey": "metro_transfer",
+        "phase": "client_riding_unacknowledged",
+        "client_tick": 38571,
+        "native_vehicle": "6697249955939074074",
+        "input_requests": 0,
+        "actual_forward_input": 0,
+        "local": [
+          1.371397501438537,
+          1,
+          -0.699999988079071
+        ],
+        "server_riding": ""
+      },
+      {
+        "line": 6792,
+        "timestamp": "2026-12-04T08:54:11.4517378Z",
+        "journey": "metro_transfer",
+        "phase": "ordinary_native_rider_input_requested",
+        "client_tick": 38572,
+        "native_vehicle": "6697249955939074074",
+        "input_requests": 1,
+        "actual_forward_input": 0,
+        "local": [
+          0.824999988079071,
+          1,
+          -0.699999988079071
+        ],
+        "server_riding": ""
+      },
+      {
+        "line": 6850,
+        "timestamp": "2026-12-04T08:54:11.5528352Z",
+        "journey": "metro_transfer",
+        "phase": "native_relative_motion_observed",
+        "client_tick": 38576,
+        "native_vehicle": "6697249955939074074",
+        "input_requests": 4,
+        "actual_forward_input": 0.98,
+        "local": [
+          0.6022613575031919,
+          1,
+          -0.4772827052045798
+        ],
+        "server_riding": ""
+      }
+    ],
+    "first_subsequent_metro_no_door": {
+      "line": 6904,
+      "timestamp": "2026-12-04T08:54:12.5548418Z",
+      "client_tick": 38594,
+      "seconds_after_observed_motion": 1.0020066,
+      "selected": "none",
+      "native_doors": -1,
+      "native_moving": true
+    },
+    "height_failure": {
+      "line": 6907,
+      "timestamp": "2026-12-04T08:54:12.8562055Z",
+      "trigger_client_tick": 38598,
+      "later_receipt_client_tick": 38601,
+      "seconds_after_observed_motion": 1.3033703
+    }
+  },
+  "conclusion": "No emission, delivery, guard return/reason, simulator update or disembark event was observed in the retained3f boundary. The timer/door/loss ordering is a concrete missing observation; no specific late-door rejection, packet loss, timer failure or repair is established. Earlier3f remains FAILED; ongoing60b qualification is independent."
+}

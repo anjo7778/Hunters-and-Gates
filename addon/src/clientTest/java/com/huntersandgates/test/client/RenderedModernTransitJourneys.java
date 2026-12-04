@@ -462,6 +462,11 @@ public final class RenderedModernTransitJourneys {
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
+        if(RailPassengerProtocolObservation.enabled()){
+            int selectedCar=leg.door.get("car") instanceof Number value?value.intValue():-1;
+            RailPassengerProtocolObservation.select(rail,mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,
+                    leg.vehicle,selectedCar,leg.nativeModel);
+        }
         if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=boundedNativeWait(ride);
@@ -581,6 +586,8 @@ public final class RenderedModernTransitJourneys {
             // input can enter that body; native admission still decides boarding.
             leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
             leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
+            if(RailPassengerProtocolObservation.enabled())RailPassengerProtocolObservation.select(true,mc.player,
+                    ride.ticket,ride.name,ride.legs.indexOf(leg)+1,selected.vehicle,selected.car,selected.model);
             if(!guideRailApproach(ride,leg,selected))return false;
             setRailWaitingCrouch(false);
             // Let the genuine input/posture update release crouch before the

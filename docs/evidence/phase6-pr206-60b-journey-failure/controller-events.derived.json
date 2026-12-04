@@ -1,0 +1,677 @@
+{
+  "schema": 1,
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "original_log": {
+    "size_bytes": 2536048,
+    "sha256": "42b1cc6f0a60923d20878318a9329a2bed98d5ff58e679986b63dcdcbd18cca8",
+    "git_blob": "c2c5832907b49a6afc4cc10d64c2a8b55e575260"
+  },
+  "scope": "Derived exact parsed complete original observation records; not replacement evidence.",
+  "records": [
+    {
+      "line": 4366,
+      "last_line": 4419,
+      "timestamp": "2026-12-04T09:14:46.7331883Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "client_riding_unacknowledged",
+        "journey": "international_train",
+        "ticket": "59f41d16-5a7b-44ab-961e-e8677d548211",
+        "native_vehicle": "2458439732412204015",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            -774.125,
+            85.05,
+            -433
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            -774.3069243895991,
+            85,
+            -433.3503062964993
+          ],
+          "crouching": false,
+          "client_tick": 17060,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 0,
+        "actual_forward_input": 0,
+        "native_relative_position": [
+          1.1930756104009106,
+          1,
+          -0.512583772879168
+        ],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 4420,
+      "last_line": 4477,
+      "timestamp": "2026-12-04T09:14:46.7423587Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "ordinary_native_rider_input_requested",
+        "journey": "international_train",
+        "ticket": "59f41d16-5a7b-44ab-961e-e8677d548211",
+        "native_vehicle": "2458439732412204015",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            -774.125,
+            85.05,
+            -433
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": true,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            -774.3069243895991,
+            85,
+            -433.3503062964993
+          ],
+          "crouching": false,
+          "client_tick": 17060,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 1,
+        "actual_forward_input": 0,
+        "native_relative_position": [
+          1.1930756104009106,
+          1,
+          -0.512583772879168
+        ],
+        "native_floor_target": [
+          0.8248999880790711,
+          1,
+          -0.512583772879168
+        ],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 4478,
+      "last_line": 4531,
+      "timestamp": "2026-12-04T09:14:46.8307253Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "native_relative_motion_observed",
+        "journey": "international_train",
+        "ticket": "59f41d16-5a7b-44ab-961e-e8677d548211",
+        "native_vehicle": "2458439732412204015",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            -774.125,
+            85.05,
+            -433
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            -774.8069243895991,
+            85,
+            -433.3503062964993
+          ],
+          "crouching": false,
+          "client_tick": 17064,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 4,
+        "actual_forward_input": 0.98,
+        "native_relative_position": [
+          0.9730756115930035,
+          1,
+          -0.512583772879168
+        ],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 4532,
+      "last_line": 4581,
+      "timestamp": "2026-12-04T09:14:47.8308214Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "server_riding_acknowledged",
+        "journey": "international_train",
+        "ticket": "59f41d16-5a7b-44ab-961e-e8677d548211",
+        "native_vehicle": "2458439732412204015",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            -774.125,
+            85.05,
+            -433
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            -775.0219243782742,
+            85,
+            -433.3503062964993
+          ],
+          "crouching": false,
+          "client_tick": 17082,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 4,
+        "actual_forward_input": 0,
+        "native_relative_position": [],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": "2458439732412204015"
+      }
+    },
+    {
+      "line": 5725,
+      "last_line": 5778,
+      "timestamp": "2026-12-04T09:24:48.5311826Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "client_riding_unacknowledged",
+        "journey": "return_train",
+        "ticket": "c556348c-1ceb-44ca-88cb-161c96dfeee1",
+        "native_vehicle": "-2080213948246004479",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            424.875,
+            85.05,
+            -129
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            424.70229319709466,
+            85,
+            -129.33255702869818
+          ],
+          "crouching": false,
+          "client_tick": 29096,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 0,
+        "actual_forward_input": 0,
+        "native_relative_position": [
+          1.2022931970946438,
+          1,
+          -0.6314260486909502
+        ],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 5779,
+      "last_line": 5836,
+      "timestamp": "2026-12-04T09:24:48.5408535Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "ordinary_native_rider_input_requested",
+        "journey": "return_train",
+        "ticket": "c556348c-1ceb-44ca-88cb-161c96dfeee1",
+        "native_vehicle": "-2080213948246004479",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            424.875,
+            85.05,
+            -129
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": true,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            424.70229319709466,
+            85,
+            -129.33255702869818
+          ],
+          "crouching": false,
+          "client_tick": 29096,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 1,
+        "actual_forward_input": 0,
+        "native_relative_position": [
+          1.2022931970946438,
+          1,
+          -0.6314260486909502
+        ],
+        "native_floor_target": [
+          0.8248999880790711,
+          1,
+          -0.6314260486909502
+        ],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 5837,
+      "last_line": 5890,
+      "timestamp": "2026-12-04T09:24:48.6309510Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "native_relative_motion_observed",
+        "journey": "return_train",
+        "ticket": "c556348c-1ceb-44ca-88cb-161c96dfeee1",
+        "native_vehicle": "-2080213948246004479",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            424.875,
+            85.05,
+            -129
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            424.1622932054393,
+            85,
+            -129.2761309680863
+          ],
+          "crouching": false,
+          "client_tick": 29100,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 4,
+        "actual_forward_input": 0.98,
+        "native_relative_position": [
+          0.9472932018630154,
+          1,
+          -0.574999988079071
+        ],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 5891,
+      "last_line": 5940,
+      "timestamp": "2026-12-04T09:24:51.4332099Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "server_riding_acknowledged",
+        "journey": "return_train",
+        "ticket": "c556348c-1ceb-44ca-88cb-161c96dfeee1",
+        "native_vehicle": "-2080213948246004479",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            424.875,
+            85.05,
+            -129
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            423.9422932066314,
+            85,
+            -129.2761309680863
+          ],
+          "crouching": false,
+          "client_tick": 29155,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 4,
+        "actual_forward_input": 0,
+        "native_relative_position": [],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": "-2080213948246004479"
+      }
+    },
+    {
+      "line": 6943,
+      "last_line": 6996,
+      "timestamp": "2026-12-04T09:30:16.3307137Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "client_riding_unacknowledged",
+        "journey": "metro_transfer",
+        "ticket": "cabb3cfc-eec7-441e-9459-0fa945a39a1d",
+        "native_vehicle": "-2080213948246004479",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            286.34036575686974,
+            85,
+            -193.5069709164148
+          ],
+          "crouching": false,
+          "client_tick": 35651,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 0,
+        "actual_forward_input": 0,
+        "native_relative_position": [
+          1.159634243130271,
+          1,
+          0.6495515127674596
+        ],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 6997,
+      "last_line": 7054,
+      "timestamp": "2026-12-04T09:30:16.3339602Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "ordinary_native_rider_input_requested",
+        "journey": "metro_transfer",
+        "ticket": "cabb3cfc-eec7-441e-9459-0fa945a39a1d",
+        "native_vehicle": "-2080213948246004479",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": true,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            286.34036575686974,
+            85,
+            -193.5069709164148
+          ],
+          "crouching": false,
+          "client_tick": 35651,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 1,
+        "actual_forward_input": 0,
+        "native_relative_position": [
+          1.159634243130271,
+          1,
+          0.6495515127674596
+        ],
+        "native_floor_target": [
+          0.8248999880790711,
+          1,
+          0.6495515127674596
+        ],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 7055,
+      "last_line": 7108,
+      "timestamp": "2026-12-04T09:30:16.4307989Z",
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "event": {
+        "phase": "native_relative_motion_observed",
+        "journey": "metro_transfer",
+        "ticket": "cabb3cfc-eec7-441e-9459-0fa945a39a1d",
+        "native_vehicle": "-2080213948246004479",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "native_model": "light_rail_3r_rht",
+          "car": 0,
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ]
+        },
+        "client_posture": {
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "forward_key": false,
+          "shift_down": false,
+          "jump_key": false,
+          "position": [
+            286.8550000041723,
+            85,
+            -193.5069709164148
+          ],
+          "crouching": false,
+          "client_tick": 35654,
+          "on_ground": false,
+          "crouch_key": false
+        },
+        "ordinary_input_requests": 3,
+        "actual_forward_input": 0.98,
+        "native_relative_position": [
+          0.824999988079071,
+          1,
+          0.6495515127674596
+        ],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": ""
+      }
+    }
+  ]
+}

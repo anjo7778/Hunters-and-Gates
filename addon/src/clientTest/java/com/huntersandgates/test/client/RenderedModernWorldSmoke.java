@@ -577,6 +577,8 @@ public final class RenderedModernWorldSmoke {
                 "gc_collections",collections,"gc_millis",collectionMillis,"step",step==null?"startup":step.name));
     }
     private void report(String status,String error){try{
+        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&("passed".equals(status)||"failed".equals(status))
+                ?RailPassengerProtocolObservation.finishAndSnapshot():Map.of();
         Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
@@ -587,6 +589,7 @@ public final class RenderedModernWorldSmoke {
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
+        if(!railProtocol.isEmpty())evidence.put("native_rail_protocol_observation",railProtocol);
         if(!observerProtection.snapshot().isEmpty())evidence.put("observer_protection",observerProtection.snapshot());
         evidence.put("scope",orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);

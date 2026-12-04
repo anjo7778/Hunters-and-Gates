@@ -38,9 +38,12 @@ def source_errors(read):
         properties = read("addon/gradle.properties")
         for key, expected in (("minecraft_version", pack["minecraft"]),
                               ("neo_version", pack["neoforge"])):
-            # Require the repository's explicit, unambiguous key=value form.
-            values = re.findall(r"^[ \t]*" + key + r"[ \t]*=[ \t]*([^\r\n]*?)[ \t]*$", properties, re.MULTILINE)
-            if values != [expected]:
+            # Reject duplicate assignments, including alternate Java property
+            # separators, rather than accepting one canonical line beside them.
+            definitions = re.findall(r"^[ \t]*" + key + r"(?=[ \t:=]|\r?$)[^\r\n]*", properties, re.MULTILINE)
+            if len(definitions) != 1 or not re.fullmatch(
+                    r"[ \t]*" + key + r"[ \t]*=[ \t]*" + re.escape(expected) + r"[ \t]*",
+                    definitions[0]):
                 errors.append(f"Gradle {key} missing, ambiguous or disagrees with pack")
         installed = {}
         filenames = {}

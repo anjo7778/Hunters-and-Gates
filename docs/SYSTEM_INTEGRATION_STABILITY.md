@@ -512,3 +512,30 @@ travel; it restores the same view and retains all original closure, custody,
 charge, collection and deadline assertions. Hosted native compilation and
 execution are still required. The earlier freight timeout's actual cause
 is not established by this source defect or these isolated controls.
+
+## Integration preflight — production and development metadata
+
+The PR #216 source registers HunterCombatResourceObservationMixin twice:
+once in the rendered-client SLS configuration and once in its Society
+configuration. Both have the same optional/defaultRequire policy; the class
+is a @Pseudo observer of Hunter Society's native combat manager. Retain its
+single Society registration and all other observers. Do not change the class,
+optional-mod guards, gameplay or required test assertions.
+
+Extend the preflight to all three existing resource roots (main, gameTest,
+clientTest), with a shared configuration/class identity set and dependency
+identity checks. Strict JSON parsing rejects duplicate decoded keys, including
+nested injector options and escaped aliases, in mixin configurations, both
+locks and the launcher manifest. This closes a static detection gap relevant
+to the previously observed Phase 7 registration conflicts.
+
+Local validation: retrieved baseline Python files matched the original Git
+blob hashes. Twelve fixture-based contract/rehearsal tests passed (including
+three new test methods). The original exact SLS/Society JSON pair was rejected
+by the updated checker, and the corrected pair passed in an otherwise valid
+synthetic source fixture. The full-checkout test and native/rendered gameplay
+were not run locally because the repository and runtime dependencies could
+not be cloned. Staged on a separate branch without starting a new full
+workflow while earlier candidates are queued; require fresh exact-tree CI
+before merging or activating. This metadata correction does not resolve the
+freight timeout or certify the whole pack.

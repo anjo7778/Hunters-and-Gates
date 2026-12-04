@@ -16,21 +16,34 @@ import tomllib
 PIN_FIELDS = ("filename", "url", "sha256", "size", "side", "fileID",
               "runtimeGroup", "sourceArtifact", "compatibilityPatch")
 RES = "addon/src/main/resources/"
+RESOURCE_ROOTS = (RES, "addon/src/gameTest/resources/", "addon/src/clientTest/resources/")
 SHA = re.compile(r"[0-9a-f]{40}")
+
+
+def strict_json(read, path):
+    """Reject duplicate decoded keys at every nesting level, including escaped aliases."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON key: {path}: {key}")
+            result[key] = value
+        return result
+    return json.loads(read(path), object_pairs_hook=unique)
 
 
 def source_errors(read):
     """read(path) returns text; fail closed for missing/invalid inputs."""
     errors = []
     try:
-        pack = json.loads(read("pack.lock.json"))
-        addon = json.loads(read("addon/dependencies.lock.json"))
+        pack = strict_json(read, "pack.lock.json")
+        addon = strict_json(read, "addon/dependencies.lock.json")
         if pack["minecraft"] != addon["minecraft"]:
             errors.append("Minecraft version disagreement between locks")
         # The Gradle runtime and installed launcher must agree with the pack,
         # not merely with the shared mod JAR identities. Inspect these same
         # files through read() so merge rehearsal also catches version drift.
-        manifest = json.loads(read("manifest.json"))["minecraft"]
+        manifest = strict_json(read, "manifest.json")["minecraft"]
         if manifest["version"] != pack["minecraft"]:
             errors.append("Minecraft version disagreement between manifest and pack")
         if manifest["modLoaders"] != [{"id": "neoforge-" + pack["neoforge"], "primary": True}]:
@@ -70,34 +83,36 @@ def source_errors(read):
                 filenames[key] = project
                 if not re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]) or type(pin["size"]) is not int or pin["size"] <= 0:
                     errors.append(f"project {project}: invalid artifact identity")
-        metadata = tomllib.loads(read(RES + "META-INF/neoforge.mods.toml"))
         configs = set()
         classes = set()
-        for entry in metadata.get("mixins", []):
-            name = entry["config"]
-            if not re.fullmatch(r"[A-Za-z0-9_.-]+\.json", name):
-                errors.append(f"invalid mixin config path: {name}")
-                continue
-            if name in configs:
-                errors.append(f"duplicate mixin config: {name}")
-                continue
-            configs.add(name)
-            cfg = json.loads(read(RES + name))
-            for side in ("mixins", "client", "server"):
-                for cls in cfg.get(side, []):
-                    fqcn = cfg["package"] + "." + cls
-                    if fqcn in classes:
-                        errors.append(f"duplicate mixin class: {fqcn}")
-                    classes.add(fqcn)
-        if not configs:
-            errors.append("no declared mixin configurations")
         deps = set()
-        for owner, entries in metadata.get("dependencies", {}).items():
-            for dep in entries:
-                key = (owner, dep["modId"])
-                if key in deps:
-                    errors.append(f"duplicate NeoForge dependency: {owner}/{key[1]}")
-                deps.add(key)
+        for root in RESOURCE_ROOTS:
+            metadata = tomllib.loads(read(root + "META-INF/neoforge.mods.toml"))
+            entries = metadata.get("mixins", [])
+            if not entries:
+                errors.append(f"no declared mixin configurations: {root}")
+            for entry in entries:
+                name = entry["config"]
+                if not re.fullmatch(r"[A-Za-z0-9_.-]+\.json", name):
+                    errors.append(f"invalid mixin config path: {name}")
+                    continue
+                if name in configs:
+                    errors.append(f"duplicate mixin config: {name}")
+                    continue
+                configs.add(name)
+                cfg = strict_json(read, root + name)
+                for side in ("mixins", "client", "server"):
+                    for cls in cfg.get(side, []):
+                        fqcn = cfg["package"] + "." + cls
+                        if fqcn in classes:
+                            errors.append(f"duplicate mixin class: {fqcn}")
+                        classes.add(fqcn)
+            for owner, entries in metadata.get("dependencies", {}).items():
+                for dep in entries:
+                    key = (owner, dep["modId"])
+                    if key in deps:
+                        errors.append(f"duplicate NeoForge dependency: {owner}/{key[1]}")
+                    deps.add(key)
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         errors.append(f"invalid or missing integration input: {exc}")
     return sorted(set(errors))

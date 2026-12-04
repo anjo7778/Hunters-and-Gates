@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from integration_preflight import RES, rehearse, source_errors
+from integration_preflight import RES, RESOURCE_ROOTS, rehearse, source_errors
 
 
 def fixture():
@@ -22,6 +22,10 @@ def fixture():
         "addon/dependencies.lock.json": json.dumps({"minecraft": "1.21.1", "mods": [pin]}),
         RES + "META-INF/neoforge.mods.toml": '[[mixins]]\nconfig="hg.mixins.json"\n',
         RES + "hg.mixins.json": json.dumps({"package": "hg", "mixins": ["One"]}),
+        RESOURCE_ROOTS[1] + "META-INF/neoforge.mods.toml": '[[mixins]]\nconfig="game.mixins.json"\n',
+        RESOURCE_ROOTS[1] + "game.mixins.json": json.dumps({"package": "hg.game", "mixins": ["One"]}),
+        RESOURCE_ROOTS[2] + "META-INF/neoforge.mods.toml": '[[mixins]]\nconfig="client.mixins.json"\n',
+        RESOURCE_ROOTS[2] + "client.mixins.json": json.dumps({"package": "hg.client", "client": ["One"]}),
         "shared.txt": "base\n",
     }
 
@@ -76,6 +80,40 @@ class ContractTests(unittest.TestCase):
         self.assertIn("duplicate mixin config: hg.mixins.json", errors)
         self.assertIn("duplicate mixin class: hg.One", errors)
         self.assertIn("duplicate NeoForge dependency: hg/native", errors)
+
+    def test_duplicate_json_keys_including_nested_and_escaped_aliases(self):
+        for path, content, key in (
+            (RES + "hg.mixins.json", '{"package":"hg","mixins":["One"],"injectors":{"defaultRequire":1,"defaultRequire":0}}', "defaultRequire"),
+            (RESOURCE_ROOTS[1] + "game.mixins.json", '{"package":"hg.game","mixins":[],"mixins":["One"]}', "mixins"),
+            (RESOURCE_ROOTS[2] + "client.mixins.json", r'{"package":"hg.client","client":[],"clie\u006et":["One"]}', "client"),
+        ):
+            with self.subTest(path=path):
+                f = fixture()
+                f[path] = content
+                self.assertIn(f"invalid or missing integration input: duplicate JSON key: {path}: {key}", source_errors(f.__getitem__))
+        for path, key in (("pack.lock.json", "minecraft"), ("addon/dependencies.lock.json", "mods"), ("manifest.json", "minecraft")):
+            with self.subTest(path=path):
+                f = fixture()
+                f[path] = '{"' + key + '":null,' + f[path][1:]
+                self.assertIn(f"invalid or missing integration input: duplicate JSON key: {path}: {key}", source_errors(f.__getitem__))
+
+    def test_duplicate_dev_mixin_config_and_class(self):
+        f = fixture()
+        game, client = RESOURCE_ROOTS[1:]
+        f[game + "META-INF/neoforge.mods.toml"] *= 2
+        f[client + "META-INF/neoforge.mods.toml"] += '[[mixins]]\nconfig="extra.mixins.json"\n'
+        f[client + "extra.mixins.json"] = f[client + "client.mixins.json"]
+        errors = source_errors(f.__getitem__)
+        self.assertIn("duplicate mixin config: game.mixins.json", errors)
+        self.assertIn("duplicate mixin class: hg.client.One", errors)
+
+    def test_cross_profile_collision_and_missing_dev_metadata(self):
+        f = fixture()
+        client = RESOURCE_ROOTS[2]
+        f[client + "client.mixins.json"] = f[RES + "hg.mixins.json"]
+        self.assertIn("duplicate mixin class: hg.One", source_errors(f.__getitem__))
+        del f[client + "META-INF/neoforge.mods.toml"]
+        self.assertTrue(source_errors(f.__getitem__))
 
     def test_missing_input_fails_closed(self):
         f = fixture()

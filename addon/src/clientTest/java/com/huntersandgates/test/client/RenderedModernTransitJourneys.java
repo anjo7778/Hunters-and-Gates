@@ -219,9 +219,11 @@ public final class RenderedModernTransitJourneys {
     private void append(Ride ride,Ride reverse){
         expectedJourneys++;
         h.serverAction("select normally generated "+ride.name+" stops",p->select(p,ride,reverse));
-        // Every mode uses the existing bounded endpoint owner. The public
-        // server-thread getChunkFuture API managed-blocks ordinary world ticks.
-        h.serverAwait("explore only "+ride.name+" endpoint footprints",this::explore);
+        // Ferry preparation retains its original one native FULL request per
+        // server poll; other modes use the existing asynchronous endpoint owner.
+        // Both paths retain the same exact footprints, request and watchdog bounds.
+        h.serverAwait("explore only "+ride.name+" endpoint footprints",
+                ride.filter.equals("FERRY")?this::exploreFerry:this::explore);
         h.serverAwait("verify completed "+ride.name+" endpoints",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));
         ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" tickets");
         ui.uiAction("filter actual "+ride.name+" departures",a->a.verb().equals("travel_mode")&&a.value().equals(ride.filter));

@@ -35,3 +35,7 @@ config="huntersgates.judgment-tests.mixins.json"
 [[mixins]]
 config="huntersgates.game_test.npc_core_observation.mixins.json"
 requiredMods=["hunter_society"]
+
+[[mixins]]
+config="huntersgates.game_test.npc_altar_placement_observation.mixins.json"
+requiredMods=["hunter_society", "slrdungeons"]

@@ -169,6 +169,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         Mob threat;
         CommerceState commerce;
         NativeCoreCollectionObservation.Watch coreCollectionWatch;
+        NativeSocietyAltarPlacementObservationGameTests.Watch altarPlacementWatch;
         Lot frame,core,alternative;
         UUID originalDrop;
         long openingCycle,framePaid,npcGoldBeforeBid,usedAt,readyAt,uniqueRevision;
@@ -195,6 +196,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         @Override ResourceKey<DamageType> attackType(){return DamageTypes.MOB_ATTACK;}
         @Override boolean nativeAttackFrame(StackWalker.StackFrame frame){
             return frame.getClassName().equals(Mob.class.getName())&&frame.getMethodName().equals("doHurtTarget");
+        }
+        @Override void observe(){
+            super.observe();
+            altarPlacementWatch=NativeSocietyAltarPlacementObservationGameTests.arm(this);
         }
         @Override void beforeEntry(){
             commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
@@ -582,7 +587,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(!approachForNpcMelee(true))return;
                 helper.assertTrue(GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
                     "The actual native God protection is still closed at the original refused NPC attack");
-                raidBody.doHurtTarget(boss);npcRefusals++;
+                var altarAttack=NativeSocietyAltarPlacementObservationGameTests.beforeAttack(altarPlacementWatch,raidBody,boss,now);
+                boolean altarAttackReturned=false,altarAttackResult=false;
+                try{
+                    altarAttackResult=raidBody.doHurtTarget(boss);altarAttackReturned=true;
+                }finally{
+                    NativeSocietyAltarPlacementObservationGameTests.afterAttack(altarAttack,altarAttackReturned,altarAttackResult);
+                }
+                npcRefusals++;
                 helper.assertTrue(boss.getHealth()==initialBossHealth&&nativeHits==0
                     &&dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
                     "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
@@ -604,7 +616,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(!approachForNpcMelee(false))return;
             helper.assertTrue(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
-            lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
+            lastAttack=now;attacks++;
+            var altarAttack=NativeSocietyAltarPlacementObservationGameTests.beforeAttack(altarPlacementWatch,raidBody,boss,now);
+            boolean altarAttackReturned=false,altarAttackResult=false;
+            try{
+                altarAttackResult=raidBody.doHurtTarget(boss);altarAttackReturned=true;
+            }finally{
+                NativeSocietyAltarPlacementObservationGameTests.afterAttack(altarAttack,altarAttackReturned,altarAttackResult);
+            }
         }
         void observePhase0Wait(Phase0Wait wait,long now,ItemEntity drop,int portalCount){
             // Cache only an already-evaluated false-return branch. These scalar
@@ -1018,6 +1037,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            NativeSocietyAltarPlacementObservationGameTests.finish(altarPlacementWatch);
             NativeCoreCollectionObservation.finish(coreCollectionWatch,"fixture_close");
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);

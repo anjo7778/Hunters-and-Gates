@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.mixin",
+  "plugin": "com.huntersandgates.test.mixin.NativeAltarPlacementObservationPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NativeSocietyDivineAltarObservationGameTests"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

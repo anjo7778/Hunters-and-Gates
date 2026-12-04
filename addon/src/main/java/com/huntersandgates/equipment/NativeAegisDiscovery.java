@@ -276,7 +276,7 @@ public final class NativeAegisDiscovery {
         // This is independent of whether the one world-unique core already exists.
         // Even a NONE outcome is permanently recorded for the native instance.
         var receipt=ExceptionalCrystalLedger.get(level.getServer()).discover(approved.instance(),approved.seed(),
-            approved.finder(),approved.encounter(),approved.marker()).orElse(null);
+            approved.finder(),approved.encounter(),approved.marker(),divineProof(event,approved,killer,level)).orElse(null);
         if(receipt!=null){
             var crystal=switch(receipt.outcome()){
                 case NONE -> ItemStack.EMPTY;
@@ -294,6 +294,30 @@ public final class NativeAegisDiscovery {
             if(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key))
                 addDrop(event,level,mob,new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key)));
         }
+    }
+    /** Same original admitted NPC and same source receipt; no additional death observer or item grant. */
+    private static com.huntersandgates.evolution.divine.DivineProgression.Proof divineProof(
+            LivingDropsEvent event, Pending approved, LivingEntity killer, ServerLevel level) {
+        var server=level.getServer();
+        if(event.isCanceled()||approved.npc()==null||!(killer instanceof HunterEntity hunter)
+            ||!com.huntersandgates.evolution.EvolutionPolicyServer.npcDivineEnabled(server)
+            ||!com.huntersandgates.society.NativeSocietyPowerBridge.eligible(hunter)
+            ||!com.huntersandgates.society.NativeSocietyPowerBridge.identity(hunter).filter(approved.finder()::equals).isPresent())return null;
+        var portfolio=com.huntersandgates.society.NativeSocietyPowerBridge.portfolio(hunter).orElse(null);
+        if(portfolio==null)return null;
+        String family=portfolio.primary();
+        var holder=com.huntersandgates.policy.PowerHolder.nativeHunter(approved.finder());
+        if(!com.huntersandgates.policy.PowerPolicyServer.mayEarnNpcDivine(server,holder,family))return null;
+        var progress=portfolio.families().get(family);
+        var required=com.huntersandgates.progression.PowerMasteryCatalog.challenges(family);
+        if(progress==null||required.isEmpty()||progress.earned()!=com.huntersandgates.policy.PowerMastery.TRANSCENDENT
+            ||com.huntersandgates.society.NativeSocietyPowerBridge.effectiveMastery(hunter,family).orElse(null)
+                !=com.huntersandgates.policy.PowerMastery.TRANSCENDENT
+            ||required.stream().anyMatch(challenge->!progress.completed().contains(challenge.id())))return null;
+        boolean gravityComplete=family.equals("gravity")
+            &&com.huntersandgates.society.NativeNpcAuthorityBridge.activeStage(hunter,family)
+                ==com.huntersandgates.policy.AuthorityLedger.Stage.COMPLETE;
+        return new com.huntersandgates.evolution.divine.DivineProgression.Proof(family,server.overworld().getGameTime(),gravityComplete);
     }
     private static ItemEntity addDrop(LivingDropsEvent event,ServerLevel level,LivingEntity mob,ItemStack stack){
         var drop=new ItemEntity(level,mob.getX(),mob.getY()+.2,mob.getZ(),stack);

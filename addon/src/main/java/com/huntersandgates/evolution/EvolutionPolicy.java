@@ -4,12 +4,18 @@ import java.util.Objects;
 
 /** Saved, explicit adoption of independently verified expansion components. */
 public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
-                              boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority) {
-    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY }
+                              boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
+                              boolean npcDivineProgression) {
+    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_DIVINE_PROGRESSION }
 
     /** Earlier saves and callers never acquire new options during migration. */
     public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions) {
-        this(revision,npcGrowth,monsterGrowth,factions,false,false,false);
+        this(revision,npcGrowth,monsterGrowth,factions,false,false,false,false);
+    }
+
+    public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
+                           boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority) {
+        this(revision,npcGrowth,monsterGrowth,factions,supernaturalCombat,npcPartialAuthority,npcCompleteAuthority,false);
     }
 
     public EvolutionPolicy {
@@ -26,6 +32,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
             case SUPERNATURAL_COMBAT -> supernaturalCombat;
             case NPC_PARTIAL_AUTHORITY -> npcPartialAuthority;
             case NPC_COMPLETE_AUTHORITY -> npcCompleteAuthority;
+            case NPC_DIVINE_PROGRESSION -> npcDivineProgression;
         };
     }
 
@@ -40,6 +47,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
                 feature == Feature.FACTIONS ? enabled : factions,
                 feature == Feature.SUPERNATURAL_COMBAT ? enabled : supernaturalCombat,
                 feature == Feature.NPC_PARTIAL_AUTHORITY ? enabled : npcPartialAuthority,
-                feature == Feature.NPC_COMPLETE_AUTHORITY ? enabled : npcCompleteAuthority);
+                feature == Feature.NPC_COMPLETE_AUTHORITY ? enabled : npcCompleteAuthority,
+                feature == Feature.NPC_DIVINE_PROGRESSION ? enabled : npcDivineProgression);
     }
 }

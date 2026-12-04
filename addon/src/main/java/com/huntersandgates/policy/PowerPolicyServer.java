@@ -183,6 +183,17 @@ public final class PowerPolicyServer {
         requireThread(server);return java.util.Set.copyOf(data(server).ownership().families(holder));
     }
 
+    /** A new divine certificate is not an existing-family grandfathering exception. */
+    public static boolean mayEarnNpcDivine(MinecraftServer server, PowerHolder holder, String family) {
+        if (server == null || !server.isSameThread() || holder == null || family == null
+                || holder.kind() != PowerHolder.Kind.NATIVE_HUNTER || "sans".equals(family)
+                || !com.huntersandgates.evolution.EvolutionPolicyServer.npcDivineEnabled(server)) return false;
+        var definition = PowerCatalog.get().families().get(family);
+        var saved = data(server);
+        return definition != null && definition.enabled() && definition.npcUse() && saved.healthy()
+                && saved.ownership().families(holder).contains(family) && allowed(server, saved, holder, family);
+    }
+
     /** Existing availability, reservation and uniqueness remain authoritative for new Authority grants. */
     public static boolean mayEarnNpcAuthority(MinecraftServer server, PowerHolder holder, String family, boolean complete) {
         if (server == null || !server.isSameThread() || holder == null

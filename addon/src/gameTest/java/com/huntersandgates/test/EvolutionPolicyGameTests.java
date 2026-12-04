@@ -38,8 +38,15 @@ public final class EvolutionPolicyGameTests {
         var migrated = EvolutionPolicyData.load(legacy,registries);
         helper.assertTrue(migrated.healthy() && migrated.policy().npcGrowth() && migrated.policy().factions()
                         && !migrated.policy().supernaturalCombat() && !migrated.policy().npcPartialAuthority()
-                        && !migrated.policy().npcCompleteAuthority(),
+                        && !migrated.policy().npcCompleteAuthority() && !migrated.policy().npcDivineProgression(),
                 "Earlier adopted worlds keep their choices without silently gaining advanced combat or Authority");
+        data.change(data.policy().revision(), EvolutionPolicy.Feature.NPC_DIVINE_PROGRESSION, true);
+        var divine = data.save(new CompoundTag(), registries);
+        helper.assertTrue(divine.getInt("schema") == 3 && EvolutionPolicyData.load(divine, registries).policy().npcDivineProgression()
+                        && !restored.policy().npcDivineProgression(),
+                "Only explicit new opt-in permits divine milestones; old schema stays disabled");
+        var downgraded = divine.copy(); downgraded.putInt("schema", 2);
+        helper.assertTrue(!EvolutionPolicyData.load(downgraded, registries).healthy(), "A divine policy cannot be silently downgraded");
         var invalid = original.copy(); invalid.putInt("schema", 99); invalid.putString("future", "preserve");
         var quarantined = EvolutionPolicyData.load(invalid, registries);
         helper.assertTrue(!quarantined.healthy() && !quarantined.isDirty()

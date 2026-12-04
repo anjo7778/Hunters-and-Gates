@@ -58,6 +58,10 @@ public final class EvolutionPolicyServer {
         return npcPartialAuthorityEnabled(server) && enabled(server, EvolutionPolicy.Feature.NPC_COMPLETE_AUTHORITY);
     }
 
+    public static boolean npcDivineEnabled(MinecraftServer server) {
+        return enabled(server, EvolutionPolicy.Feature.NPC_DIVINE_PROGRESSION);
+    }
+
     public static boolean owner(CommandSourceStack source) {
         if (source.getEntity() instanceof ServerPlayer player)
             return CountryServer.canEdit(player) || source.getServer().isDedicatedServer() && source.hasPermission(2);
@@ -87,12 +91,34 @@ public final class EvolutionPolicyServer {
                 case NPC_GROWTH -> "npcs"; case MONSTER_GROWTH -> "monsters"; case FACTIONS -> "factions";
                 case SUPERNATURAL_COMBAT -> "combat"; case NPC_PARTIAL_AUTHORITY -> "partial_authority";
                 case NPC_COMPLETE_AUTHORITY -> "complete_authority";
+                case NPC_DIVINE_PROGRESSION -> "divine";
             };
             root.then(Commands.literal(name).requires(EvolutionPolicyServer::owner)
                     .then(Commands.literal("enable").executes(ctx -> change(ctx.getSource(), feature, true)))
                     .then(Commands.literal("disable").executes(ctx -> change(ctx.getSource(), feature, false))));
         }
+        root.then(Commands.literal("divine_progress").requires(EvolutionPolicyServer::owner)
+                .then(Commands.argument("hunter", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .executes(ctx -> divineStatus(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx,"hunter")))));
         event.getDispatcher().register(root);
+    }
+    private static int divineStatus(CommandSourceStack source, String identity) {
+        try {
+            var hunter = java.util.UUID.fromString(identity);
+            if (!hunter.toString().equals(identity)) throw new IllegalArgumentException("Use a canonical Hunter UUID");
+            var server = source.getServer();
+            var ledger = com.huntersandgates.equipment.ExceptionalCrystalLedger.get(server);
+            if (!ledger.healthy()) throw new IllegalStateException("Exceptional discovery records need recovery.");
+            var earned = ledger.divineProgress(hunter);
+            source.sendSuccess(() -> Component.literal("Recorded NPC divine milestones: " + earned.stage()
+                    + " | distinct eligible victories " + earned.victories()
+                    + " | post-Ascension victories " + earned.postAscensionVictories()
+                    + " | future earning " + state(npcDivineEnabled(server))
+                    + " | native rank and combat permissions unchanged."), false);
+            return 1;
+        } catch (IllegalArgumentException | IllegalStateException invalid) {
+            source.sendFailure(Component.literal(invalid.getMessage())); return 0;
+        }
     }
     private static int status(CommandSourceStack source) {
         View view = snapshot(source.getServer());
@@ -105,6 +131,7 @@ public final class EvolutionPolicyServer {
                 + ", supernatural combat " + state(policy.supernaturalCombat())
                 + ", NPC Partial Authority " + state(policy.npcPartialAuthority())
                 + ", NPC Complete Authority " + state(policy.npcPartialAuthority() && policy.npcCompleteAuthority())
+                + ", NPC divine milestones " + state(policy.npcDivineProgression())
                 + ". Offline progression is disabled."), false);
         return 1;
     }

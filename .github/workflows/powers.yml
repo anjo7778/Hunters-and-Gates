@@ -61,7 +61,8 @@ permissions:
 
 concurrency:
   group: hunter-powers-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') }}
+  # Retain the original complete travel run while PR52's corrected successor waits.
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') && github.head_ref != 'feature/phase4-final-acceptance' }}
 
 jobs:
   native-staff:

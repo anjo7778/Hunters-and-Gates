@@ -191,6 +191,11 @@ public final class NativeSocietyGodAcquisitionGameTests {
         final List<Runnable> cleanup = new ArrayList<>();
         final List<ItemEntity> originalDrops = new ArrayList<>();
         final Set<LivingEntity> originalNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        final Set<LivingEntity> reloadedNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        int nativeBossJoinObservations;
+        int nativeKeepAliveResponses;
+        final java.util.Queue<Long> nativeKeepAliveChallenges = new java.util.concurrent.ConcurrentLinkedQueue<>();
+        io.netty.channel.ChannelOutboundHandler nativeKeepAliveObserver;
         NativeSocietyGateRightsGameTests.Fixture civic;
         TestHunters hunter;
         Connection connection;
@@ -247,6 +252,21 @@ public final class NativeSocietyGodAcquisitionGameTests {
             }
             home.addNewPlayer(hunter.player);
             connection = hunter.player.connection.getConnection();
+            nativeKeepAliveObserver = new io.netty.channel.ChannelOutboundHandlerAdapter() {
+                @Override public void write(io.netty.channel.ChannelHandlerContext context, Object message,
+                        io.netty.channel.ChannelPromise promise) throws Exception {
+                    if (message instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket challenge) {
+                        if (nativeKeepAliveChallenges.size() >= 2) throw new IllegalStateException("Native keepalive challenge queue exceeds its finite bound");
+                        nativeKeepAliveChallenges.add(challenge.getId());
+                    }
+                    // A passive fixture observer: preserve all original packets
+                    // and protocol-configuration messages in their native order.
+                    context.write(message, promise);
+                }
+            };
+            helper.assertTrue(connection.channel().pipeline().get("hg_phase4_native_keepalive") == null,
+                    "The exact fixture transport owns its sole keepalive observer");
+            connection.channel().pipeline().addLast("hg_phase4_native_keepalive", nativeKeepAliveObserver);
             connection.setupInboundProtocol(GameProtocols.SERVERBOUND_TEMPLATE.bind(
                     RegistryFriendlyByteBuf.decorator(server.registryAccess(), hunter.player.connection.getConnectionType())),
                     hunter.player.connection);
@@ -312,6 +332,27 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     helper.assertTrue(originalNativeBosses.size() < 8, "The passive original-boss observer is finite");
                     originalNativeBosses.add(body);
                 }
+                // A genuine original may be natively saved/unloaded before the
+                // controlled party reaches its room. Trust only an actual disk
+                // join with a prior private native-factory witness, exact UUID,
+                // type and persistent instance/encounter/marker lineage.
+                boolean originalReload=event.loadedFromDisk()&&java.util.stream.Stream.concat(
+                        originalNativeBosses.stream(),reloadedNativeBosses.stream()).anyMatch(prior->
+                    prior!=body&&prior.isRemoved()&&prior.getRemovalReason()==net.minecraft.world.entity.Entity.RemovalReason.UNLOADED_TO_CHUNK
+                    &&prior.getUUID().equals(body.getUUID())&&prior.getType()==body.getType()
+                    &&prior.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                    &&body.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                    &&java.util.List.of(DungeonMobLevelAdapter.INSTANCE_TAG,DungeonMobLevelAdapter.ENCOUNTER_TAG,DungeonMobLevelAdapter.MARKER_TAG)
+                        .stream().allMatch(key->!prior.getPersistentData().getString(key).isBlank()
+                            &&prior.getPersistentData().getString(key).equals(body.getPersistentData().getString(key))));
+                if(originalReload){
+                    helper.assertTrue(reloadedNativeBosses.size()<8,"The native boss reload witness is finite");
+                    reloadedNativeBosses.add(body);
+                }
+                if(++nativeBossJoinObservations<=16)LogUtils.getLogger().info(
+                    "HG_NATIVE_GOD_JOIN_ORIGIN uuid={} object={} originalFactory={} loadedFromDisk={} originalReload={} ticks={} originalObjects={} reloadObjects={} frames={}",
+                    body.getUUID(),System.identityHashCode(body),originalSpawn,event.loadedFromDisk(),originalReload,body.tickCount,
+                    originalNativeBosses.size(),reloadedNativeBosses.size(),StackWalker.getInstance().walk(frames->frames.limit(16).map(Object::toString).toList()));
             };
             attackListener = event -> {
                 if (event.getEntity() == hunter.player && event.getTarget() == boss) {
@@ -356,6 +397,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
         }
 
         boolean tick() throws Exception {
+            // This transport has no LocalPlayer. Answer only the actual native
+            // outbound challenge with its exact ID, just as that client would.
+            // Do not reset keepalive fields, clocks or the connection check.
+            Long nativeChallenge;
+            while ((nativeChallenge = nativeKeepAliveChallenges.poll()) != null) {
+                helper.assertTrue(++nativeKeepAliveResponses <= 32, "Native keepalive responses stay bounded within the original acquisition wall limit");
+                hunter.player.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(nativeChallenge));
+                LogUtils.getLogger().info("HG_NATIVE_TEST_KEEPALIVE_RESPONSE count={}",nativeKeepAliveResponses);
+            }
             helper.assertTrue(hunter.player.isAlive() && !hunter.player.isRemoved()
                             && server.getPlayerList().getPlayer(hunter.player.getUUID()) == hunter.player
                             && connection.isConnected(), "The exact registered survival entrant remains connected: " + status());
@@ -439,13 +489,24 @@ public final class NativeSocietyGodAcquisitionGameTests {
                         "The original native God mob pool spawns That Which Made Them");
                 boss = (LivingEntity) body;
                 var tag = boss.getPersistentData();
-                helper.assertTrue(originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                boolean witnessedOriginal=originalNativeBosses.contains(boss)||reloadedNativeBosses.contains(boss);
+                String nativeInitial="original="+originalNativeBosses.contains(boss)
+                    +" nativeReload="+reloadedNativeBosses.contains(boss)+" originalObjects="+originalNativeBosses.size()
+                    +" priorSameUuid="+originalNativeBosses.stream().anyMatch(prior->prior.getUUID().equals(boss.getUUID()))
+                    +" runtime="+tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                    +" instance="+tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
+                    +" encounter="+tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
+                    +" marker="+tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
+                    +" inside="+lair.bounds().contains(boss.blockPosition())+" alive="+boss.isAlive()
+                    +" hp="+boss.getHealth()+" max="+boss.getMaxHealth()+" position="+boss.position()+" ticks="+boss.tickCount;
+                LogUtils.getLogger().info("HG_NATIVE_GOD_INITIAL_STATE {}",nativeInitial);
+                helper.assertTrue(witnessedOriginal && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
                                 && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
                                 && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
                                 && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
                                 && lair.bounds().contains(boss.blockPosition()) && boss.isAlive()
                                 && boss.getHealth() == boss.getMaxHealth(),
-                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health");
+                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health: "+nativeInitial);
                 initialBossHealth = boss.getHealth(); initialBossMaxHealth = boss.getMaxHealth();
                 helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
                                 && ExceptionalCrystalLedger.get(server).available(instance.id())
@@ -676,7 +737,9 @@ public final class NativeSocietyGodAcquisitionGameTests {
             row.put("boss", boss.getStringUUID()); row.put("boss_type", BOSS.toString());
             row.put("boss_initial_health", initialBossHealth); row.put("boss_initial_max_health", initialBossMaxHealth);
             row.put("boss_health_unmodified", true); row.put("boss_ai_unmodified", true); row.put("native_player_attacks", attacks);
-            row.put("original_native_spawn_observed", originalNativeBosses.contains(boss));
+            row.put("original_native_spawn_observed", originalNativeBosses.contains(boss) || reloadedNativeBosses.contains(boss));
+            row.put("original_native_body_reloaded", reloadedNativeBosses.contains(boss));
+            row.put("native_keepalive_responses", nativeKeepAliveResponses);
             row.put("native_damage_hits", nativeHits); row.put("native_damage", damage); row.put("native_attack_attribute", lastAttackAttribute);
             row.put("native_attack_events", attackEvents); row.put("native_attack_cancellations", canceledAttacks);
             row.put("native_incoming_events", incomingEvents); row.put("native_incoming_cancellations", canceledIncoming);
@@ -761,6 +824,11 @@ public final class NativeSocietyGodAcquisitionGameTests {
             if (incomingListener != null) NeoForge.EVENT_BUS.unregister(incomingListener);
             if (spawnListener != null) NeoForge.EVENT_BUS.unregister(spawnListener);
             if (connection != null) server.getConnection().getConnections().remove(connection);
+            clean(failures, () -> {
+                if (connection != null && connection.channel().pipeline().get("hg_phase4_native_keepalive") == nativeKeepAliveObserver)
+                    connection.channel().pipeline().remove(nativeKeepAliveObserver);
+                nativeKeepAliveChallenges.clear();
+            });
             clean(failures, () -> { if (civic != null) civic.close(); });
             clean(failures, () -> {
                 if (instance != null) {

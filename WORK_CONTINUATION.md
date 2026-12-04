@@ -1,3 +1,32 @@
+# Current Phase 4 target: 0.6.0-alpha.3
+
+Alpha.2 is already reserved for the independent Phase 6 release qualification at
+6dbf81451f1718f97d61b16cbbeba03a386e5f7d. Preserve that branch/tag and published
+bytes. Phase 4 uses the next unused immutable version, alpha.3. The new inactive
+release draft remains incomplete until actual public addon bytes are verified.
+No current pack definition, user world or installed runtime was changed by this
+version reservation. Final combined-source acceptance remains mandatory.
+
+The earlier candidate records below describe their named sources and versions.
+
+# Phase 4 final integration - candidate, not published
+
+Phase 4 remains the active completion task. PR #52 is not merged or accepted.
+The previous candidate at 0eaeff54 retained the current published Sans alpha.1.
+Its native run failed three asynchronous fixture-readiness cases, and coastal
+endpoint preparation exceeded its unchanged 240-second step. The original
+reports remain preserved; passing components do not override these failures.
+
+Main advanced to 86bfb683 by merging Phase 6 during this acceptance attempt.
+The isolated integration preserves that work, the original native/payment and
+travel safety assertions, and the approved 75/78/90-minute complete journey
+bounds. The two readiness/endpoint component corrections require actual
+combined-source native/rendered acceptance. No alpha.2 publication, pack pin
+replacement or Test Studio activation is authorized by an incomplete test.
+
+The Phase 6 and earlier records below describe their named source checkpoints.
+They remain evidence and are not the acceptance receipt for this integration.
+
 # Phase 6 continuation — candidate, not released
 
 ## Current Phase 6 acceptance checkpoint

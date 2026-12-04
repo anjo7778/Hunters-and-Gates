@@ -219,8 +219,9 @@ public final class RenderedModernTransitJourneys {
     private void append(Ride ride,Ride reverse){
         expectedJourneys++;
         h.serverAction("select normally generated "+ride.name+" stops",p->select(p,ride,reverse));
-        h.serverAwait("explore only "+ride.name+" endpoint footprints",
-                p->ride.filter.equals("FERRY")?exploreFerry(p):explore(p));
+        // Keep the original ferry's one native FULL request per server poll;
+        // other modes retain the asynchronous bounded endpoint owner.
+        h.serverAwait("explore only "+ride.name+" endpoint footprints",ride.filter.equals("FERRY")?this::exploreFerry:this::explore);
         h.serverAwait("verify completed "+ride.name+" endpoints",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));
         ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" tickets");
         ui.uiAction("filter actual "+ride.name+" departures",a->a.verb().equals("travel_mode")&&a.value().equals(ride.filter));
@@ -262,11 +263,52 @@ public final class RenderedModernTransitJourneys {
         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
         h.serverAction("approach the generated "+ride.name+" origin platform",p->{
             require(!inJourney,"Fixture cannot relocate a passenger during a journey");var stop=ride.legs.getFirst().origin;
-            viewpoint=Vec3.atBottomCenterOf(stop.boarding());p.setGameMode(GameType.SURVIVAL);
+            // A native parked/departing AIR body can overlap the stair-top pad.
+            // Start this disposable observer at the existing ground-level stair
+            // foot, then let supported walking and actual open doors decide entry.
+            // This setup occurs before the journey; no actor is relocated aboard.
+            if (ride.charter) {
+                // Buying requires the original terminal. Its actual open-door
+                // window is already running when the customer leaves that UI.
+                // Set up this independent journey on the existing landward
+                // platform, three blocks back from the boarding point, rather
+                // than at the stair foot 26 blocks from the actual doorway.
+                // This is outside the aircraft: boarding still requires normal
+                // forward input, the native platform check and a real open door.
+                var feet=stop.boarding().north(3);var position=Vec3.atBottomCenterOf(feet);
+                require(p.serverLevel().hasChunkAt(feet)
+                                &&p.serverLevel().getBlockState(feet.below()).getBlock() instanceof org.mtr.block.PlatformHelper
+                                &&p.serverLevel().noCollision(new AABB(position.add(-.3,0,-.3),position.add(.3,1.8,.3))),
+                        "The original charter has no loaded clear landward platform standoff");
+                viewpoint=position;
+                h.receipt(ride.name+"_air_waiting_pose",Map.of("setup_only",true,"standoff",point(viewpoint),
+                        "boarding_pad",point(Vec3.atBottomCenterOf(stop.boarding())),"landward_offset_blocks",3,
+                        "support","mtr:platform","boarding_requires_native_open_door",true));
+            } else if (airMode(ride)) {
+                var facility = stop.facility();var bounds = facility.footprint();
+                int direction = Long.signum(stop.entrance().getX()-stop.inside().getX());
+                var waiting = new ArrayList<BlockPos>();
+                for (int door : new int[]{38,66}) {
+                    int localX = direction>0?door:bounds.width()-1-door;
+                    var feet = new BlockPos(bounds.minX()+localX,facility.groundY()+1,bounds.minZ()+36);
+                    var position = Vec3.atBottomCenterOf(feet);
+                    if (p.serverLevel().hasChunkAt(feet)
+                            && p.serverLevel().getBlockState(feet.below()).is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE)
+                            && p.serverLevel().noCollision(new AABB(position.add(-.3,0,-.3),position.add(.3,1.8,.3)))) waiting.add(feet);
+                }
+                require(!waiting.isEmpty(),"The actual airport has no loaded clear original stair foot");
+                waiting.sort(Comparator.comparingDouble(v->v.distSqr(stop.boarding())));
+                viewpoint=Vec3.atBottomCenterOf(waiting.getFirst());
+                h.receipt(ride.name+"_air_waiting_pose",Map.of("setup_only",true,"stairs",point(viewpoint),
+                        "boarding_pad",point(Vec3.atBottomCenterOf(stop.boarding())),"support","minecraft:smooth_stone"));
+            } else viewpoint=Vec3.atBottomCenterOf(stop.boarding());
+            p.setGameMode(GameType.SURVIVAL);
             require(p.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),"Actual origin platform is obstructed");
             p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
         });
         h.waitFor(ride.name+" actual platform synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<4);
+        if(ride.charter)h.action("verify charter standoff is not already aboard the reserved native aircraft",()->
+                require(!VehicleRidingMovement.isRiding(ride.charterAircraft),"Charter fixture setup must stay outside the native aircraft"));
         for(int index=0;index<ride.expectedLegs;index++)appendLeg(ride,index);
         h.serverAction("verify completed "+ride.name+" itinerary",p->{
             var trip=TransportService.trip(p.server,ride.ticket);require(trip!=null&&trip.status()==Status.ARRIVED,"Native passenger did not arrive");
@@ -498,7 +540,7 @@ public final class RenderedModernTransitJourneys {
                                 "below_target",mc.level.getBlockState(BlockPos.containing(target).below()).toString()));
                         if(!platform)continue;
                         counts[5]++;
-                        if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2)doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
+                        if(distance<=64*64&&(airMode(ride)||Math.abs(target.y-mc.player.getY())<=2))doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
                     }
                 });
             }
@@ -508,6 +550,9 @@ public final class RenderedModernTransitJourneys {
             leg.diagnosticAt=now;leg.diagnosticSamples++;
             Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("sample",leg.diagnosticSamples);
             facts.put("client_tick",mc.level.getGameTime());facts.put("player",point(mc.player.position()));
+            facts.put("client_health",mc.player.getHealth());facts.put("client_velocity",point(mc.player.getDeltaMovement()));
+            facts.put("client_native_riding",MinecraftClientData.getInstance().vehicles.stream().limit(64)
+                    .filter(body->VehicleRidingMovement.isRiding(body.getId())).map(body->Long.toString(body.getId())).toList());
             facts.put("origin_platform",Long.toString(leg.originPlatform));facts.put("destination_platform",Long.toString(leg.destinationPlatform));
             facts.put("route",Long.toString(leg.nativeRoute));facts.put("counts",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]));
             facts.put("counts_order",List.of("visible_vehicles","at_origin","matching_itinerary","open_stopped_fleet","native_door_boxes","platform_valid_boxes"));
@@ -819,6 +864,13 @@ public final class RenderedModernTransitJourneys {
             var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;
             leg.nativePending=server.submit(()->{
                 var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native surface passenger left during wait");
+                if(ride.charter&&ride.ticket!=null){
+                    var booking=TransportService.trip(player.server,ride.ticket);
+                    require(booking!=null&&!booking.terminal()&&booking.actor().id().equals(playerId)
+                                    &&PrivateAirService.charteredAircraft(TransportService.state(player.server).route(booking.currentRoute()))==ride.charterAircraft,
+                            "The original paid charter is unavailable during boarding: ticket="+ride.ticket+", status="+(booking==null?"missing":booking.status())
+                                    +", native_aircraft="+ride.charterAircraft+", current_gold="+PlayerGuildFunds.balance(player));
+                }
                 if(airMode(ride)){
                     if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
                     return leg.airWaitObserver.read(player,requested);

@@ -1,5 +1,7 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.transport.service.NativePlatformArrival;
+
 import com.huntersandgates.transport.service.MtrNativeAdapter;
 import com.huntersandgates.transport.service.NativePlatformArrival;
 import java.util.*;

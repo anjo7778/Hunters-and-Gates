@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source_commit": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+  "source_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+  "workflow_run": 46929313473,
+  "job_id": 143633088464,
+  "artifact_id": 15631713769,
+  "artifact_name": "huntersgates-test-results-e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+  "job_conclusion": "success",
+  "python_tests": 320,
+  "licensed_asset_records": 45,
+  "society_native_expected": 76,
+  "society_native_passed": 76,
+  "isolated_holders": {
+    "pack-no-cities-no-transport-society": 60,
+    "pack-no-cities-no-transport-no-society": 30
+  },
+  "scope": "Core build-and-test lane only. Its profile excludes city and transport. This report does not accept native-modern, rendered journeys, release, or activation.",
+  "core_native": {
+    "tests": 486,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "core_without_society": {
+    "tests": 310,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "java_unit": {
+    "tests": 385,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "originals": {
+    "original.zip": {
+      "bytes": 131241,
+      "sha256": "2bb953a7f50def5133ae3789599c6e17a0c049abc9cd151f5a5594b005e463c3"
+    },
+    "authenticated-job-143633088464.log": {
+      "bytes": 769311,
+      "sha256": "853cbeb6ab54ff0db9d182c8812724b2167e798f08fa169ce62267b2a611bb25"
+    }
+  },
+  "independently_rechecked": {
+    "archive_all_entries_match_retained_extraction": true,
+    "xml_aggregates_match_original_audit": true
+  }
+}

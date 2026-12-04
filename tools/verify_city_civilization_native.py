@@ -7,6 +7,7 @@ def verify(result:Path,world:Path,source:str,reopen=False):
     data=json.loads(result.read_text(encoding='utf-8'))
     if data.get('schema')!=1 or data.get('status')!='passed' or data.get('mode')!=('reopen' if reopen else 'fresh') or data.get('source')!=source:
         raise ValueError('Missing, failed or stale native country/city evidence')
+    if data.get('native_stop_completed') is not True:raise ValueError('No observed successful native server drain/save completion')
     if data.get('native_version')!='7.3.1+hg.civilization.1':raise ValueError('Wrong source-built native city provider')
     if type(data.get('elapsed_ms')) is not int or not 0<data['elapsed_ms']<=600_000:raise ValueError('Native city proof exceeded its real bound')
     for key in ['geometry','survey','configuration','physical_sha256']:

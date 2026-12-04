@@ -5,7 +5,7 @@ SPEC=importlib.util.spec_from_file_location('city_civilization_verifier',Path(__
 class NativeCityEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name);self.world=self.root/'world';(self.world/'data').mkdir(parents=True);(self.world/'level.dat').write_bytes(b'parser fixture only')
-        self.result=self.root/'result.json';self.data=dict(schema=1,status='passed',mode='fresh',source='a'*40,native_version='7.3.1+hg.civilization.1',elapsed_ms=1234,geometry='1'*64,survey='2'*64,configuration='3'*64,physical_sha256='4'*64)
+        self.result=self.root/'result.json';self.data=dict(schema=1,status='passed',mode='fresh',source='a'*40,native_stop_completed=True,native_version='7.3.1+hg.civilization.1',elapsed_ms=1234,geometry='1'*64,survey='2'*64,configuration='3'*64,physical_sha256='4'*64)
         for name in MODULE.OWNERS:
             (self.world/'data'/f'{name}.dat').write_bytes(name.encode());self.data[name+'_sha256']=hashlib.sha256(name.encode()).hexdigest()
         self.data['checks']=[dict(name='hg_saved_sites_bound_before_native_planning',logical_sites=32,admitted_sites=4,loaded_chunks=0,native_platmaps=0,geometry='1'*64,survey='2'*64),dict(name='actual_detached_native_terrain_survey',coordinates=100,native_height_calls=200),dict(name='actual_saved_native_checkpoint_and_provider',schema=4,provider='huntersgates:country-aligned-cityworld/v1/native-7.3.1+hg.civilization.1',configuration='3'*64)]
@@ -23,6 +23,9 @@ class NativeCityEvidenceTests(unittest.TestCase):
             old=self.data[key];self.data[key]=value
             with self.assertRaises(ValueError):self.verify()
             self.data[key]=old
+    def test_finally_or_pending_stop_is_not_successful_native_shutdown(self):
+        self.data['native_stop_completed']=False
+        with self.assertRaises(ValueError):self.verify()
     def test_duplicate_actual_chunks_cannot_substitute_for_nine_adjacent_chunks(self):
         self.data['checks'][4]['chunk']=self.data['checks'][3]['chunk']
         with self.assertRaises(ValueError):self.verify()

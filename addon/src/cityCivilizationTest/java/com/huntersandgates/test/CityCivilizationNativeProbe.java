@@ -163,13 +163,21 @@ public final class CityCivilizationNativeProbe {
     private static void finish(MinecraftServer server,Throwable error){
         if(finished)return;finished=true;
         try{
-            var data=new java.util.LinkedHashMap<String,Object>();data.put("schema",1);data.put("status",error==null?"passed":"failed");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",source());
+            var data=new java.util.LinkedHashMap<String,Object>();data.put("schema",1);data.put("status",error==null?"awaiting_native_stop":"failed");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",source());
             data.put("native_version",net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion().toString());data.put("geometry",geometry);data.put("survey",survey);data.put("configuration",configuration);data.put("physical_sha256",physical);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);data.put("checks",CHECKS);
             if(error!=null){data.put("error",error.toString());error.printStackTrace();}
-            if(error==null)for(String owner:new String[]{WorldCitySavedData.NAME,CityProviderServer.CHECKPOINT,com.huntersandgates.country.CountrySavedData.NAME}){
-                var file=server.getWorldPath(LevelResource.ROOT).resolve("data/"+owner+".dat");
-                data.put(owner+"_sha256",java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
-            }
+            if(error==null)NativeStopEvidence.observe(server,()->{
+                try{
+                    net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+                    for(String owner:new String[]{WorldCitySavedData.NAME,CityProviderServer.CHECKPOINT,com.huntersandgates.country.CountrySavedData.NAME}){
+                        var file=server.getWorldPath(LevelResource.ROOT).resolve("data/"+owner+".dat");
+                        data.put(owner+"_sha256",java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
+                    }
+                    data.put("native_stop_completed",true);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);data.put("status","passed");
+                }catch(Throwable failed){data.put("status","failed");data.put("error",failed.toString());}
+                try{Files.writeString(FMLPaths.GAMEDIR.get().resolve(REOPEN?"city-civilization-reopen-result.json":"city-civilization-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));}
+                catch(Exception failed){failed.printStackTrace();}
+            });
             Files.writeString(FMLPaths.GAMEDIR.get().resolve(REOPEN?"city-civilization-reopen-result.json":"city-civilization-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
         }catch(Exception writing){writing.printStackTrace();}finally{server.halt(false);}
     }

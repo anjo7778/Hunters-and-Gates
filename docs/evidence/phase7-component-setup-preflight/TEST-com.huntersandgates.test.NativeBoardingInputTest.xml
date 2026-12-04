@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.test.NativeBoardingInputTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T03:18:37.982Z" hostname="e432000c7302" time="0.037">
+  <properties/>
+  <testcase name="missingNarrowDisconnectedOrNonfiniteFloorCannotSupplyInputGeometry()" classname="com.huntersandgates.test.NativeBoardingInputTest" time="0.016"/>
+  <testcase name="nativeWorldMotionCannotMasqueradeAsLocalInput()" classname="com.huntersandgates.test.NativeBoardingInputTest" time="0.003"/>
+  <testcase name="bothOriginalDoorSidesPointIntoTheirOriginalCabinFloor()" classname="com.huntersandgates.test.NativeBoardingInputTest" time="0.013"/>
+  <testcase name="alreadyScheduledNativeUpdateNeedsNoNewInput()" classname="com.huntersandgates.test.NativeBoardingInputTest" time="0.0"/>
+  <testcase name="inputBoundsReleaseWithoutInventingAnEarlierBoardingDeadline()" classname="com.huntersandgates.test.NativeBoardingInputTest" time="0.0"/>
+  <testcase name="oneNativeSchedulingWitnessStopsInputWithoutTreatingItAsServerAdmission()" classname="com.huntersandgates.test.NativeBoardingInputTest" time="0.0"/>
+  <testcase name="bodyOrCarDiscontinuityFailsClosedBeforeAnyNewTarget()" classname="com.huntersandgates.test.NativeBoardingInputTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

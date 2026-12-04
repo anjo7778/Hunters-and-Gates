@@ -34,6 +34,8 @@ jobs:
           java-version: '21'
       - name: Install native display and software OpenGL
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Verify bounded placement evidence controls
+        run: python -m unittest discover -s tests -p test_native_boarding_component.py
       - name: Freeze exact diagnostic source and original launch profile
         run: python tools/verify_native_boarding_component.py prepare --expected-source "$GITHUB_SHA"
       - name: Prepare all hash-pinned native dependencies
@@ -58,3 +60,6 @@ jobs:
           path: addon/build/native-boarding-component-diagnostic/
           if-no-files-found: error
           retention-days: 14
+          # The declared frozen-source inventory includes source/.github/.
+          # This dedicated evidence directory contains only explicitly retained inputs.
+          include-hidden-files: true

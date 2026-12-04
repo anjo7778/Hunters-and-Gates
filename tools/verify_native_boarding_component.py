@@ -44,6 +44,7 @@ EXPECTED_MODS = {
 }
 SOURCE_PATHS = (
     ".github/workflows/phase7-native-boarding-component-diagnostic.yml",
+    "tests/test_native_boarding_component.py",
     "tools/verify_native_boarding_component.py", "tools/verify_city_smoke.py",
     "tools/verify_client_smoke.py", "tools/fetch_addon_dependencies.py", "tools/packlib.py",
     "pack.lock.json", "addon/dependencies.lock.json", "addon/build.gradle",
@@ -312,6 +313,89 @@ def payload(event):
     return {k: v for k, v in event.items() if k not in {"kind", "sequence", "recorded_at"}}
 
 
+def validate_placement_preflight(setup):
+    """Require bounded native chunk-index coverage before endpoint mutation."""
+    preflight = mapping(setup.get("placement_preflight"), "Original placement preflight")
+    require(type(preflight.get("schema")) is int and preflight["schema"] == 1,
+            "Placement preflight schema changed.")
+    require(type(preflight.get("candidate_limit")) is int and preflight["candidate_limit"] == 3,
+            "Placement search must retain its exact three-pair bound.")
+    selected = integer(preflight.get("candidate_index"), 0, 2, "Selected original placement candidate")
+
+    def exact_vector(value, expected, label):
+        require(type(value) is list and len(value) == len(expected)
+                and all(type(x) is int for x in value) and value == expected,
+                label + " differs from the fixed production-template placement.")
+
+    exact_vector(preflight.get("candidate_origin_base"), [1231000, 72, 1231000], "Candidate base")
+    exact_vector(preflight.get("candidate_stride"), [4096, 0, 4096], "Candidate stride")
+    exact_vector(preflight.get("destination_offset"), [1472, 0, 320], "Destination offset")
+    require(type(preflight.get("copy_min_y")) is int and preflight["copy_min_y"] == 64,
+            "Original endpoint copy volume changed.")
+    chosen = mapping(preflight.get("chosen_coordinates"), "Chosen original placement coordinates")
+    coordinates = {}
+    for role, dx, dz in (("origin", 0, 0), ("destination", 1472, 320)):
+        coordinates[role] = [1231000 + selected * 4096 + dx, 72, 1231000 + selected * 4096 + dz]
+        exact_vector(chosen.get(role), coordinates[role], "Chosen " + role)
+    endpoints = preflight.get("checked_endpoints")
+    require(type(endpoints) is list and len(endpoints) == 2
+            and [mapping(x, "Checked endpoint").get("role") for x in endpoints] == ["origin", "destination"],
+            "Both distinct original endpoint volumes must be checked before construction.")
+    for endpoint in endpoints:
+        role = endpoint["role"]
+        x, _, z = coordinates[role]
+        require(endpoint.get("facility_id") == setup.get(role), "Preflight changed an original endpoint identity.")
+        exact_vector(endpoint.get("footprint"), [x, z, x + 191, z + 95], "Checked " + role + " footprint")
+        for field, expected in (("min_y", 64), ("max_y", 119), ("checked_chunks", 91),
+                                ("volume_positions", 1032192), ("conflicting_original_block_entities", 0)):
+            require(type(endpoint.get(field)) is int and endpoint[field] == expected,
+                    "Incomplete or conflicting original endpoint coverage: " + field)
+    require(type(preflight.get("checked_chunks")) is int and preflight["checked_chunks"] == 182,
+            "Placement preflight omitted an original endpoint chunk.")
+    owned = integer(preflight.get("owned_forced_chunks"), 1, 182, "Selected placement's owned forced chunks")
+    require(type(setup.get("endpoint_chunks")) is int and setup["endpoint_chunks"] == owned,
+            "Constructed endpoint chunks differ from the retained placement ownership.")
+    rejected = preflight.get("rejected_candidates")
+    require(type(rejected) is list and len(rejected) == selected,
+            "Placement search skipped or omitted a rejected fixed candidate.")
+    requested = 182
+    for index, value in enumerate(rejected):
+        rejection = mapping(value, "Original placement rejection")
+        require(type(rejection.get("candidate_index")) is int and rejection["candidate_index"] == index,
+                "Placement rejection order changed.")
+        role = rejection.get("role")
+        require(role in {"origin", "destination"}, "Rejected placement has no original endpoint role.")
+        dx, dz = (0, 0) if role == "origin" else (1472, 320)
+        x, z = 1231000 + index * 4096 + dx, 1231000 + index * 4096 + dz
+        at = rejection.get("position")
+        require(type(at) is list and len(at) == 3 and all(type(n) is int for n in at)
+                and x <= at[0] <= x + 191 and 64 <= at[1] <= 119 and z <= at[2] <= z + 95,
+                "Rejected block entity is outside the original copy volume.")
+        kind = rejection.get("block_entity_type")
+        require(type(kind) is str and 0 < len(kind) <= 256 and all(c.isprintable() for c in kind),
+                "Original block-entity conflict type is absent or unbounded.")
+        phase = rejection.get("phase")
+        require(phase in {"load", "full_pair_rescan"}, "Original conflict observation phase is absent.")
+        if phase == "full_pair_rescan":
+            checked = integer(rejection.get("checked_chunks"), 182, 182, "Fully loaded rejected pair")
+        else:
+            checked = integer(rejection.get("checked_chunks"), 1 if role == "origin" else 92,
+                              91 if role == "origin" else 182, "Rejected candidate's inspected chunks")
+        requested += checked
+        acquired = integer(rejection.get("acquired_forced_chunks"), 0, checked, "Rejected candidate's acquired chunks")
+        require(type(rejection.get("released_forced_chunks")) is int
+                and rejection["released_forced_chunks"] == acquired
+                and type(rejection.get("remaining_owned_forced_chunks")) is int
+                and rejection["remaining_owned_forced_chunks"] == 0,
+                "Rejected placement retained or changed its owned chunk tickets.")
+    require(type(preflight.get("total_full_chunks_requested")) is int
+            and preflight["total_full_chunks_requested"] == requested and requested <= 546,
+            "Explicit endpoint chunk requests exceed or differ from the fixed placement search.")
+    integer(preflight.get("elapsed_millis"), 0, 240000, "Placement time within the original setup-step bound")
+    return {"placement_candidate": selected, "preflight_endpoint_chunks": 182,
+            "rejected_placement_candidates": len(rejected)}
+
+
 def validate_result(result, events, evidence, expected_source):
     require(result.get("schema") == 1 and result.get("status") == "passed" and result.get("source_commit") == expected_source,
             "Original result is not a passing record from the exact source.")
@@ -330,6 +414,7 @@ def validate_result(result, events, evidence, expected_source):
     require(setup.get("link") == "mtr/native_rendered_boarding_component", "Unexpected native component link.")
     require(setup.get("origin") != setup.get("destination") and setup.get("dimension") == "minecraft:overworld",
             "Component endpoints/dimension changed.")
+    placement_facts = validate_placement_preflight(setup)
     for key in ("infrastructure_fingerprint", "native_plan_fingerprint"):
         digest(setup.get(key), "Component " + key)
     integer(setup.get("endpoint_chunks"), 1, 512, "Constructed endpoint chunks")
@@ -437,7 +522,7 @@ def validate_result(result, events, evidence, expected_source):
                 and checks.count(name + " screenshot captured") == 1, "Required original component capture is missing or substituted: " + name)
         image_facts.append({"name": name, "sha256": capture["sha256"], "width": capture["width"], "height": capture["height"]})
     require(not result.get("reload") and "private_charter_journey" not in result["journeys"], "A boarding-only diagnostic must not claim complete flight or reload acceptance.")
-    return {"native_event_count": len(events), "before_zero_input_calls": len(zeros), "after_native_input_arms": len(arms),
+    return {**placement_facts, "native_event_count": len(events), "before_zero_input_calls": len(zeros), "after_native_input_arms": len(arms),
             "after_original_boarding_packets": len(packets), "after_allowed_materialized_guards": len(guards),
             "player": player, "ticket": ticket, "vehicle": vehicle, "paid": 500, "captures": image_facts,
             "full_phase7_acceptance": False, "flight_arrival_owned_aircraft_reopen_acceptance": False,

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "scope": "Isolated component setup and evidence retention; no native boarding result claimed",
+  "parent_source": "3f77ccbfa906473a411ee4fd82e4f5fe3e82c369",
+  "original_run": 47249060404,
+  "original_run_outcome": "failed during endpoint construction before any native boarding movement",
+  "original_artifact": 15801609785,
+  "original_artifact_sha256": "b35a6b89de58bf64b7e17b42064dcf9fb3392f5abbce5a84cd9c7fb8aa01c23e",
+  "changes": {
+    "placement_candidates": 3,
+    "altitude_y": 72,
+    "candidate_stride": [
+      4096,
+      0,
+      4096
+    ],
+    "destination_offset": [
+      1472,
+      0,
+      320
+    ],
+    "selected_endpoint_full_chunks": 182,
+    "maximum_explicit_endpoint_full_requests": 546,
+    "preflight_checks": "Both volumes, live and pending block-entity positions, complete pair rescan before fixture mutations",
+    "copy_time_no_overwrite_guard": "preserved, now records exact position and type",
+    "rejected_candidate_ownership": "release only newly acquired forced flags; no fixture block writes or owner installation",
+    "artifact_hidden_files": "retain declared source/.github workflow inside dedicated evidence directory"
+  },
+  "validation": {
+    "main_and_client_compile": "passed",
+    "java_pulse_tests": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python_placement_tests": {
+      "tests": 10,
+      "failures": 0
+    },
+    "initial_compile": "Main passed; client found overloaded BlockPos::getY comparator inference ambiguity. Corrected explicit typed lambdas; complete retry passed."
+  },
+  "bounds_unchanged": {
+    "fixture_minutes": 15,
+    "process_minutes": 18,
+    "ci_minutes": 30,
+    "step_seconds": 240
+  },
+  "source_files": {
+    ".github/workflows/phase7-native-boarding-component-diagnostic.yml": {
+      "sha256": "b832a100e9148ee16a2aea692608a79edf688117e28e83ff092152c5874accf9",
+      "bytes": 2865
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingAirFixture.java": {
+      "sha256": "5eaf8e0e44d376543b1f48b532e4e2c202ee3e61c7fb6d8f75ed99e3b3000d86",
+      "bytes": 22845
+    },
+    "tools/verify_native_boarding_component.py": {
+      "sha256": "2e5e396000daf899f9eba55b7985ae291f22b955944eb7132a209e2217392f54",
+      "bytes": 44174
+    },
+    "tests/test_native_boarding_component.py": {
+      "sha256": "6adb69f048c5887848807e5c52d3a87dee2751effd4b275971775f02cef5a6a4",
+      "bytes": 7772
+    }
+  },
+  "remaining": "Hosted native repetition; preflight runtime and any subsequent guard must still satisfy existing bounds. No missing-packet cause or boarding fix accepted from the first run."
+}

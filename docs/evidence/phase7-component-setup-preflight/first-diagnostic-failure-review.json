@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "scope": "Failed isolated native boarding diagnostic; no boarding proof or full Phase 7 acceptance.",
+  "run": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "id": 47249060404,
+    "job_id": 144759754719,
+    "status": "completed",
+    "conclusion": "failure",
+    "updated_at_utc": "2026-12-04T02:58:39Z",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47249060404",
+    "source_commit": "3f77ccbfa906473a411ee4fd82e4f5fe3e82c369",
+    "source_tree": "682dcc5f58561edee24f3e8b09a93409e7cf0c79",
+    "branch": "diagnostic/phase7-boarding-handshake-20261204"
+  },
+  "artifact": {
+    "id": 15801609785,
+    "bytes": 347187,
+    "sha256": "b35a6b89de58bf64b7e17b42064dcf9fb3392f5abbce5a84cd9c7fb8aa01c23e",
+    "original_zip": "/tmp/phase7-boarding-component-47249060404/artifact-15801609785.zip",
+    "original_extraction": "/tmp/phase7-boarding-component-47249060404/retained",
+    "downloaded_bytes_match_actions_digest": true,
+    "pristine_archive_modified": false
+  },
+  "observed_failure": {
+    "original_result_status": "failed",
+    "current_step": "build the isolated production-template airport component",
+    "wrapper_error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native boarding component setup failed",
+    "root_cause": "java.lang.IllegalStateException: Component cannot overwrite a pre-existing block entity",
+    "fixture_site": "NativeBoardingAirFixture.build:117; constructor:88",
+    "source_blob": "13cf5bd5f7f0b191bfe6fb086b72bfad1385b41d",
+    "exact_conflicting_position": null,
+    "exact_conflicting_type": null,
+    "position_type_limit": "Original guard did not log the position or type; neither can be inferred reliably from this artifact.",
+    "verifier_error": "Original result is not a passing record from the exact source.",
+    "verifier_interpretation": "Correctly rejects a failed original result. The process exit code zero is not native fixture success."
+  },
+  "native_evidence": {
+    "checks": 23,
+    "native_move_calls": 0,
+    "outcome": "pending",
+    "setup": {},
+    "before": {},
+    "after": {},
+    "events": [
+      {
+        "restored_service_owner": true,
+        "kind": "cleanup",
+        "recorded_at": "2026-12-04T02:58:22.004711712Z",
+        "original_blocks_restored": true,
+        "restored_infrastructure_owner": true,
+        "sequence": 1,
+        "restored_rail_owner": true,
+        "remaining_owned_forced_chunks": 0,
+        "closed": true,
+        "native_removal_completed": true,
+        "successful": true
+      }
+    ],
+    "stdout_latest_event_sequences_identical": true,
+    "cleanup": {
+      "closed": true,
+      "successful": true,
+      "remaining_owned_forced_chunks": 0,
+      "restored_service_owner": true,
+      "restored_infrastructure_owner": true,
+      "original_blocks_restored": true,
+      "native_removal_completed": true,
+      "restored_rail_owner": true
+    },
+    "screenshots": [
+      "creation"
+    ],
+    "boarding_or_paid_ticket_frames_present": false,
+    "result_sha256": "a41d6340738500db9b39eb723e0211dbfd0d0862b8c8efedd548ec0132038faf",
+    "creation_frame_sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+    "conclusion": "Setup never reached paid binding, original mount/control, movement scheduling, packet admission, or authoritative boarding; the zero-input hypothesis remains unproven by this run."
+  },
+  "source_retention": {
+    "declared_files": 32,
+    "present_files": 31,
+    "present_files_match_declared_sha256_and_github_blob_at_source": 31,
+    "remote_source_paths_resolved": 32,
+    "missing_files": [
+      ".github/workflows/phase7-native-boarding-component-diagnostic.yml"
+    ],
+    "declared_seal_records": 53,
+    "present_valid_seal_records": 52,
+    "missing_seal_records": [
+      "source/.github/workflows/phase7-native-boarding-component-diagnostic.yml"
+    ],
+    "mismatched_present_records": 0,
+    "upload_include_hidden_files": false,
+    "upload_flag_log_utc": "2026-12-04T02:58:34.4364897Z",
+    "cause": "The source/.github frozen workflow was omitted by upload-artifact with include-hidden-files:false. Pre-upload collection_errors=[] does not verify post-upload retention.",
+    "complete_frozen_source_retention": false,
+    "remote_only_workflow_blob": "21eb74460b81f278a90f5205cd76d5c8c8636c7a"
+  },
+  "original_log_integrity": [
+    {
+      "path": "dependencies-stdout.log.gz",
+      "compressed_sha256": "27271bf28e4c96da8b4fe4eab743f628381ee2e764ef56c0110d6b3731726549",
+      "original_bytes": 1581,
+      "original_sha256": "5f382b41da54fb7ba34c0a7618a8e7f7b1e58e4952b8115359f19c92b9d68ff7",
+      "integrity": "verified"
+    },
+    {
+      "path": "compile-stdout.log.gz",
+      "compressed_sha256": "2b364d68edc583f55db99ff17bcbcf641b590d1ad9af8d148cd35561d0ae0118",
+      "original_bytes": 16125,
+      "original_sha256": "0a985addb7d27ac3f1ca7e5e9dc157591d11d806f05b473016c737a509a7522c",
+      "integrity": "verified"
+    },
+    {
+      "path": "native-stdout.log.gz",
+      "compressed_sha256": "008090c485e32c66ae5e6249807ba6a6876902b7615ca608512cd8840281aad9",
+      "original_bytes": 302267,
+      "original_sha256": "3fd175a1415bc5f1c619ce587907fc4b275a5aaeac8bccd676a7b1b71a34e494",
+      "integrity": "verified"
+    },
+    {
+      "path": "native-latest.log.gz",
+      "compressed_sha256": "5a4259e80b4dc6eeef69282ae6503c19941ce0c9886c3f4dff582ff24818b3e3",
+      "original_bytes": 298957,
+      "original_sha256": "2042dc2c1016f9826161dc4607ace02d17b7428357d4ae631d81ed53837ff10b",
+      "integrity": "verified"
+    }
+  ],
+  "original_copy_integrity": {
+    "declared": 7,
+    "verified": 7,
+    "collection_errors": []
+  },
+  "execution": {
+    "dependencies_exit": 0,
+    "compile_exit": 0,
+    "native_exit": 0,
+    "native_started_utc": "2026-12-04T02:52:43.472188+00:00",
+    "native_finished_utc": "2026-12-04T02:58:34.088635+00:00",
+    "native_argv": [
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=30s",
+      "18m",
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "./gradlew",
+      "--no-daemon",
+      "--max-workers=2",
+      "-Dorg.gradle.jvmargs=-Xmx1536m",
+      "-Dorg.gradle.parallel=false",
+      "-PmodernClientHeapMiB=8192",
+      "-PfullPackRuntime=true",
+      "-PcityRuntime=true",
+      "-PtransportRuntime=true",
+      "-PmodernSeed=24",
+      "-I",
+      "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/native-boarding-component-diagnostic/diagnostic-init.gradle",
+      "runModernClientSmoke"
+    ],
+    "working_directory": "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon",
+    "total_fixture_limit_millis": 900000,
+    "step_limit_millis": 240000,
+    "setup_started_log_utc": "2026-12-04T02:55:03.745Z",
+    "cleanup_completed_utc": "2026-12-04T02:58:22.004711712Z",
+    "setup_through_cleanup_elapsed_seconds": 198.259711712,
+    "timing_limit": "This measures partial construction, generation and cleanup in the failing run, not preflight latency or a successful setup benchmark."
+  },
+  "proposed_repair_scope": [
+    "Bounded fixed-site original-BE preflight of both endpoint volumes, retained copy-time protection, exact position/type diagnostics, owned-ticket release for rejected candidates.",
+    "Retain hidden frozen source files in the uploaded artifact and validate the complete downloaded archive."
+  ],
+  "acceptance_boundary": {
+    "diagnostic_only": true,
+    "production_admission_change": false,
+    "boarding_proven": false,
+    "flight_arrival_reopen_proven": false,
+    "full_acceptance": false,
+    "separate_combined_pr204_head": "c5d1f2570e7fc3a600eecbee4bfc64af79aaef7c"
+  }
+}

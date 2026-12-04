@@ -17,11 +17,13 @@ import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.combat.HunterThreatRules;
 import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.nexshey.huntersociety.hunter.IndependentHunterPopulation;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import fr.saruki.slrdungeons.config.SlrGameRules;
+import fr.saruki.slrdungeons.api.MobTier;
 import fr.saruki.slrdungeons.dungeon.DivineAltars;
 import fr.saruki.slrdungeons.entity.mob.DungeonMobEntity;
 import fr.saruki.slrdungeons.progress.GodDominion;
@@ -77,6 +79,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.entity.Portal12Entity;
+import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
 import static com.huntersandgates.society.commerce.CommerceState.*;
 
 /**
@@ -184,6 +187,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         String custodyWait="not_observed",custodyLoggedWait="",custodyNavigationWait="not_observed";
         ItemEntity custodyObservedDrop;
         NpcCoreCollectionObservation coreCollectionObservation;
+        NpcEntrantCombatObservation entrantCombatObservation;
+        long lastEntrantAttack=-1;
         List<Portal12Entity> custodyPortalSample=List.of();
         net.minecraft.world.phys.AABB custodyPortalQueryBounds;
         Vec3 custodyNavigationNext;
@@ -683,6 +688,116 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "Actual player pickup stays horizontally clear while the exact original native body and combat target remain unchanged");
             playerCoreClearancePrepared=true;
         }
+        record EntrantTargetCheck(boolean eligible,java.util.Map<String,Object> facts){}
+        EntrantTargetCheck entrantTarget(LivingEntity target){
+            var tag=target.getPersistentData();String nativeInstance=tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG);
+            String nativeEncounter=tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG);
+            boolean runtimeSpawn=tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG);
+            var trackedEncounter=instance.encounter(nativeEncounter).orElse(null);
+            boolean tracked=trackedEncounter!=null&&trackedEncounter.trackedMobs().contains(target.getUUID());
+            boolean originalInstance=instance.id().toString().equals(nativeInstance);
+            boolean postBoss=stage==5&&afterPhase==0&&realDeaths==1&&realDrops==1&&boss.isDeadOrDying()&&companionsResumed;
+            boolean nonboss=target instanceof DungeonMobEntity nativeMob&&nativeMob.tier()!=MobTier.BOSS
+                &&target!=boss&&!originalNativeBosses.contains(target);
+            boolean current=raidBody.getTarget()==target,alive=target.isAlive()&&!target.isRemoved();
+            boolean loaded=target.level()==dungeon&&dungeon.getEntity(target.getUUID())==target;
+            boolean ready=dungeon.areEntitiesLoaded(target.chunkPosition().toLong())&&dungeon.isPositionEntityTicking(target.blockPosition());
+            boolean sameLair=lair.bounds().contains(target.blockPosition());
+            boolean hostile=HunterThreatRules.isHostile(raidBody,target)&&!hunter.player.isAlliedTo(target)&&target.isAttackable();
+            String reason=!postBoss?"not_original_post_boss_phase":!nonboss?"not_native_nonboss":!current?"not_current_finder_target":
+                !alive?"not_live_target":!loaded?"not_exact_loaded_target":!ready?"target_not_ticking":!sameLair?"outside_original_lair":
+                !hostile?"not_native_hostile":!runtimeSpawn?"no_native_runtime_spawn":!originalInstance?"wrong_or_absent_native_instance":
+                !tracked?"not_original_encounter_tracked_uuid":"eligible";
+            var facts=new LinkedHashMap<String,Object>();facts.put("eligible",reason.equals("eligible"));facts.put("reason",reason);
+            facts.put("target",target.getStringUUID());facts.put("type",target.getType().toString());facts.put("position",coordinates(target.position()));
+            facts.put("tier",target instanceof DungeonMobEntity mob?mob.tier().name():"not_dungeon_mob");
+            facts.put("native_instance",nativeInstance);facts.put("native_encounter",nativeEncounter);
+            facts.put("native_marker",tag.getString(DungeonMobLevelAdapter.MARKER_TAG));facts.put("native_runtime_spawn",runtimeSpawn);
+            facts.put("native_ability_add",tag.getBoolean("slrdungeons_ability_add"));facts.put("instance_matches",originalInstance);
+            facts.put("encounter_present",trackedEncounter!=null);facts.put("tracked_membership_evaluated",trackedEncounter!=null);
+            facts.put("tracked_original_uuid",tracked);facts.put("post_boss",postBoss);facts.put("nonboss",nonboss);
+            facts.put("current_finder_target",current);facts.put("alive",alive);facts.put("exact_loaded",loaded);
+            facts.put("entity_ticking",ready);facts.put("same_lair",sameLair);facts.put("native_hostile",hostile);
+            return new EntrantTargetCheck(reason.equals("eligible"),facts);
+        }
+        boolean clearEntrantVolume(net.minecraft.world.phys.AABB volume,ItemEntity drop){
+            var min=BlockPos.containing(volume.minX,volume.minY,volume.minZ);
+            var max=BlockPos.containing(Math.nextDown(volume.maxX),Math.nextDown(volume.maxY),Math.nextDown(volume.maxZ));
+            if(!lair.bounds().contains(min)||!lair.bounds().contains(max)
+                    ||!horizontallyClearOfOriginalCore(volume,drop.getBoundingBox()))return false;
+            for(int x=min.getX()>>4;x<=max.getX()>>4;x++)for(int z=min.getZ()>>4;z<=max.getZ()>>4;z++)
+                if(!dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z))
+                        ||!dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4)))return false;
+            return dungeon.noCollision(hunter.player,volume);
+        }
+        Vec3 entrantApproach(LivingEntity target,ItemEntity drop){
+            var before=hunter.player.position();var bounds=target.getBoundingBox();
+            double radius=Math.max(bounds.getXsize(),bounds.getZsize())*.5+hunter.player.getBbWidth()*.5+.5;
+            double range=hunter.player.entityInteractionRange();var candidates=new ArrayList<Vec3>();
+            for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
+                    new Vec3(radius,0,0),new Vec3(-radius,0,0),new Vec3(0,0,radius),new Vec3(0,0,-radius),
+                    new Vec3(radius,0,radius),new Vec3(-radius,0,radius),new Vec3(radius,0,-radius),new Vec3(-radius,0,-radius))){
+                var candidate=target.position().add(offset).add(0,height,0);var delta=candidate.subtract(before);
+                var eye=candidate.add(0,hunter.player.getEyeHeight(),0);
+                if(bounds.distanceToSqr(eye)>=range*range||!clearEntrantVolume(hunter.player.getBoundingBox().move(delta),drop)
+                        ||!clearEntrantVolume(hunter.player.getBoundingBox().expandTowards(delta),drop))continue;
+                var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(eye,target.getEyePosition(),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,hunter.player));
+                if(sight.getType()==net.minecraft.world.phys.HitResult.Type.MISS)candidates.add(candidate);
+            }
+            return candidates.stream().min(java.util.Comparator.comparingDouble(value->value.distanceToSqr(before))).orElse(null);
+        }
+        void assistOriginalNonbossCombat(LivingEntity target,ItemEntity drop,long now)throws Exception{
+            // This is the already-qualified entrant's ordinary public-party role after
+            // the sole NPC boss kill. It is not evidence of a player-free autonomous raid.
+            var guard=entrantTarget(target);
+            if(!guard.eligible()){entrantCombatObservation.ineligible(guard.facts());return;}
+            if(drop.isRemoved()||!drop.isAlive()){
+                entrantCombatObservation.waiting("no_eligible_original_finder_target");return;
+            }
+            if(!hunter.player.canInteractWithEntity(target,0)||!hunter.player.hasLineOfSight(target)
+                    ||!clearEntrantVolume(hunter.player.getBoundingBox(),drop)){
+                var candidate=entrantApproach(target,drop);
+                if(candidate==null){entrantCombatObservation.waiting("no_safe_player_approach");return;}
+                if(lastNavigationTick==now){entrantCombatObservation.waiting("original_one_step_per_tick");return;}
+                var before=hunter.player.position();var delta=candidate.subtract(before);double distance=delta.length();
+                if(distance<.001){entrantCombatObservation.waiting("native_reach_or_sight_unavailable");return;}
+                var step=delta.scale(Math.min(4,distance)/distance);var next=before.add(step);
+                // Check the actual bounded next step and its entire swept pickup/collision
+                // volume as well as the destination; an admissible endpoint is not enough.
+                helper.assertTrue(clearEntrantVolume(hunter.player.getBoundingBox().move(step),drop)
+                        &&clearEntrantVolume(hunter.player.getBoundingBox().expandTowards(step),drop)
+                        &&clearEntrantVolume(hunter.player.getBoundingBox().move(delta),drop),
+                    "Ordinary entrant assistance advances only through ready collision-free lair space horizontally clear of the original core");
+                var bodyPosition=raidBody.position();var bodyMotion=raidBody.getDeltaMovement();var bodyTarget=raidBody.getTarget();
+                boolean bodyNoAi=raidBody.isNoAi();moveWithinOriginalParty(candidate,false);
+                if(hunter.player.position().equals(before)){entrantCombatObservation.waiting("original_navigation_wait");return;}
+                helper.assertTrue(hunter.player.position().distanceToSqr(next)<1.0E-10
+                        &&hunter.player.position().distanceToSqr(before)<=16.000001
+                        &&clearEntrantVolume(hunter.player.getBoundingBox(),drop)
+                        &&raidBody.position().equals(bodyPosition)&&raidBody.getDeltaMovement().equals(bodyMotion)
+                        &&raidBody.getTarget()==bodyTarget&&raidBody.isNoAi()==bodyNoAi,
+                    "The actual at-most-four-metre player-only step preserves original NPC movement, target, AI and core clearance");
+                entrantCombatObservation.moved(hunter.player.position().distanceTo(before));
+            }
+            guard=entrantTarget(target);
+            if(!guard.eligible()){entrantCombatObservation.ineligible(guard.facts());return;}
+            if(!hunter.player.canInteractWithEntity(target,0)||!hunter.player.hasLineOfSight(target)
+                    ||!clearEntrantVolume(hunter.player.getBoundingBox(),drop)){
+                entrantCombatObservation.waiting("native_attack_geometry_not_ready");return;
+            }
+            if(hunter.player.getAttackStrengthScale(.5F)<1||lastEntrantAttack>=0&&now-lastEntrantAttack<20){
+                entrantCombatObservation.waiting("original_attack_cooldown");return;
+            }
+            helper.assertTrue(hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
+                    &&hunter.player.getMainHandItem().is(ArtifactContent.GUARDIAN_PENDANT.get())
+                    &&ItemStack.matches(prerequisiteFrame,hunter.player.getOffhandItem()),
+                "Post-boss assistance uses only the entrant's existing pendant and prerequisite frame without taking the original core");
+            entrantCombatObservation.begin(target,now-stageTick,lastEntrantAttack<0?-1:now-lastEntrantAttack,
+                guard.facts(),horizontallyClearOfOriginalCore(hunter.player.getBoundingBox(),drop.getBoundingBox()));
+            lastEntrantAttack=now;
+            try{hunter.player.attack(target);}finally{entrantCombatObservation.end();}
+        }
         boolean originalPublicPartyPresent(HunterEntity body,OriginalHelper original){
             var expected=original.party();var active=hunter.player.getPersistentData();var tags=body.getPersistentData();
             var helpers=active.getList("hs_active_gate_helpers",Tag.TAG_COMPOUND);
@@ -801,12 +916,19 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
                     resumeOriginalCompanions(drop);
                     coreCollectionObservation=NpcCoreCollectionObservation.watch(raidBody,drop,finder());
+                    var observation=new LinkedHashMap<String,Object>();observation.put("fresh_world_run",runId.toString());
+                    observation.put("player",hunter.player.getStringUUID());observation.put("finder",finder().toString());
+                    observation.put("finder_body",raidBody.getStringUUID());observation.put("original_boss",boss.getStringUUID());
+                    observation.put("original_drop",originalDrop.toString());observation.put("instance",instance.id().toString());
+                    observation.put("stage",stage);observation.put("original_deaths",realDeaths);observation.put("original_drops",realDrops);
+                    observation.put("custody_tick_bound",4000);entrantCombatObservation=NpcEntrantCombatObservation.watch(hunter.player,observation);
                 }
                 core=commerce.lot(originalDrop);
                 if(core==null){
                     keepPlayerClearOfOriginalCore(drop);
                     var nativeTarget=raidBody.getTarget();
                     boolean nativeCombatActive=nativeTarget!=null&&nativeTarget.isAlive();
+                    if(nativeCombatActive)assistOriginalNonbossCombat(nativeTarget,drop,now);
                     // The original collector refuses live combat. Let its unchanged native AI
                     // finish that combat instead of clearing the target and undoing its chase.
                     if(!nativeCombatActive&&!drop.isRemoved()&&drop.isAlive()){
@@ -819,6 +941,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
                     &&!UniqueAegisLedger.get(server).issued(),
                     "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
+                entrantCombatObservation.close();
                 if(corePickupTick==0)corePickupTick=home.getGameTime();
                 custodyPortalQueryBounds=hunter.player.getBoundingBox().inflate(192);
                 var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,custodyPortalQueryBounds,
@@ -1224,6 +1347,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            if(entrantCombatObservation!=null)entrantCombatObservation.close();
             if(coreCollectionObservation!=null)coreCollectionObservation.close();
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);

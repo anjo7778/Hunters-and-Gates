@@ -1,9 +1,9 @@
 # Focused original NPC acquisition on Linux and Windows; no complete-source acceptance is implied.
-name: Food and Credits original NPC public-party restoration diagnostic
+name: Food and Credits original NPC entrant assistance diagnostic
 'on':
   push:
     branches:
-    - diagnostic/food-credits-npc-public-party-20261204
+    - diagnostic/food-credits-npc-entrant-20261204
 permissions:
   contents: read
 concurrency:
@@ -172,6 +172,87 @@ jobs:
             'source_commit': os.environ['EXACT_SOURCE'], 'bytes': len(raw),
             'sha256': hashlib.sha256(raw).hexdigest(), 'resumed_originals': 6, 'excluded_originals': 1,
             'original_private_admissions': 3, 'still_revoked_private_admissions': 3,
+        }, indent=2) + '\n')
+    - name: Require and retain bounded original entrant combat observations
+      if: always()
+      shell: python {0}
+      run: |
+        import hashlib, json, math, os, uuid
+        from pathlib import Path
+        run = Path('addon/build/gametest-npc-aegis-acquisition')
+        path = run / 'npc-entrant-combat-observation.json'
+        assert path.is_file() and not path.is_symlink(), 'Original entrant observation is missing or linked'
+        with path.open('rb') as stream:
+            raw = stream.read(32769)
+        assert len(raw) <= 32768, 'Entrant observation exceeds its 32 KiB bound'
+        output = Path(os.environ['DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        (output / path.name).write_bytes(raw)
+        data = json.loads(raw)
+        assert data['schema'] == 1 and data['scope'] == 'original_native_entrant_post_boss_assistance'
+        assert data['source_commit'] == os.environ['EXACT_SOURCE']
+        assert data['full_acceptance'] is False and data['autonomous_npc_raid_claim'] is False
+        assert data['fresh_world_run'] == (run / 'fresh-world.marker').read_text().strip()
+        assert data['byte_limit'] == 32768 and data['row_limit'] == 16 and data['minimum_attack_cadence'] == 20
+        assert data['custody_tick_bound'] == 4000 and data['stage'] == 5
+        assert data['original_deaths'] == 1 and data['original_drops'] == 1 and data['observation_errors'] == 0
+        for key in ('fresh_world_run', 'player', 'finder', 'finder_body', 'original_boss', 'original_drop', 'instance'):
+            uuid.UUID(data[key])
+        assert len({data[k] for k in ('player', 'finder_body', 'original_boss', 'original_drop')}) == 4
+        attempts = data['attempts']
+        assert isinstance(attempts, int) and 0 <= attempts <= 200
+        interval = data['minimum_observed_attack_interval']
+        assert (attempts <= 1 and interval == -1) or (attempts > 1 and interval >= 20)
+        for key in ('native_player_attack_post_events', 'player_incoming_events', 'player_incoming_cancelled_observed',
+                    'player_damage_post_events', 'player_only_steps', 'ineligible_current_target_observations'):
+            assert isinstance(data[key], int) and data[key] >= 0
+        assert data['player_incoming_cancelled_observed'] <= data['player_incoming_events']
+        for key in ('native_player_attack_damage', 'player_damage', 'maximum_player_only_step'):
+            assert math.isfinite(data[key]) and data[key] >= 0
+        assert data['maximum_player_only_step'] <= 4.000001
+        rows = data['rows']
+        assert isinstance(rows, list) and len(rows) <= min(attempts, 16)
+        assert attempts == 0 or rows
+        assert data['rows_omitted_by_cap'] == attempts - len(rows) and data['file_rows_dropped'] >= 0
+        previous = None
+        for row in rows:
+            uuid.UUID(row['target'])
+            assert row['target'] not in (data['original_boss'], data['finder_body'], data['player'])
+            assert 0 <= row['custody_elapsed_ticks'] < 4000
+            assert row['ticks_since_previous_attempt'] == -1 or row['ticks_since_previous_attempt'] >= 20
+            assert previous is None or row['game_time'] - previous >= 20
+            previous = row['game_time']
+            assert row['core_horizontal_clear'] is True and row['native_reach'] is True and row['line_of_sight'] is True
+            guard = row['native_target_guard']
+            assert guard['eligible'] is True and guard['reason'] == 'eligible' and guard['target'] == row['target']
+            assert guard['tier'] != 'BOSS' and guard['native_instance'] == data['instance'] and guard['native_encounter']
+            for key in ('native_runtime_spawn', 'instance_matches', 'encounter_present', 'tracked_membership_evaluated',
+                        'tracked_original_uuid', 'post_boss', 'nonboss', 'current_finder_target', 'alive',
+                        'exact_loaded', 'entity_ticking', 'same_lair', 'native_hostile'):
+                assert guard[key] is True
+            before = row['player_before']
+            assert before['creative'] is False and before['spectator'] is False and before['attack_strength'] >= 1
+            assert before['main_hand']['item'] == 'huntersgates:guardian_pendant' and before['main_hand']['count'] == 1
+            assert before['off_hand']['item'] == 'huntersgates:aegis_frame' and before['off_hand']['count'] == 1
+            for key in ('attack_damage', 'attack_speed', 'interaction_range', 'health'):
+                assert math.isfinite(before[key]) and before[key] > 0
+            assert row['native_player_attack_post_events'] >= 0
+            assert math.isfinite(row['native_player_attack_damage']) and row['native_player_attack_damage'] >= 0
+        for key in ('first_ineligible_current_target', 'last_ineligible_current_target'):
+            rejected = data.get(key)
+            assert (rejected is None) == (data['ineligible_current_target_observations'] == 0)
+            if rejected is not None:
+                uuid.UUID(rejected['target'])
+                assert rejected['eligible'] is False and rejected['reason'] != 'eligible'
+                assert all(k in rejected for k in ('native_instance', 'native_encounter', 'native_marker',
+                                                  'native_ability_add', 'tracked_membership_evaluated', 'tracked_original_uuid',
+                                                  'type', 'tier', 'position'))
+        (output / 'entrant-combat-validation.json').write_text(json.dumps({
+            'scope': 'original_native_entrant_post_boss_assistance', 'status': 'complete', 'full_acceptance': False,
+            'source_commit': os.environ['EXACT_SOURCE'], 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+            'attempts': attempts, 'native_player_attack_post_events': data['native_player_attack_post_events'],
+            'native_player_attack_damage': data['native_player_attack_damage'],
+            'zero_attempts_permitted': True, 'original_acquisition_verifier_remains_authoritative': True,
         }, indent=2) + '\n')
     - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
       if: always()

@@ -11,58 +11,12 @@ concurrency:
   group: phase4-residence-readiness-${{ github.ref }}
   cancel-in-progress: true
 
+# This task-owned diagnostic predates the reviewed residence correction.
+# Supersede its queued run without scheduling another diagnostic or changing
+# any official integration, publication, or required acceptance workflow.
 jobs:
-  unchanged-full-native-profile:
+  retired-diagnostic:
+    if: ${{ false }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Prepare the exact original full city and transport runtime
-        run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Run the unchanged full native profile with read-only residence observations
-        working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test runGameTestServer
-      - name: Preserve exact source, unchanged limits and bounded native diagnostics
-        if: always()
-        shell: python
-        run: |
-          from pathlib import Path
-          import hashlib, json, os, shutil, sys
-          sys.path.insert(0, 'tools')
-          from compatibility import scrub
-          out = Path('test-results/residence-readiness')
-          out.mkdir(parents=True, exist_ok=True)
-          source = Path('addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java')
-          (out/'source.json').write_text(json.dumps({
-              'source_commit': os.environ['GITHUB_SHA'],
-              'base_integration_commit': 'cab50a7d1701bd9b66dcbe31d7b3b6d642a348f6',
-              'fixture_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
-              'scope': 'Diagnostic observations only; not replacement acceptance',
-              'residence_readiness_poll_limit': 240,
-              'residence_test_timeout_ticks': 260,
-              'workflow_timeout_minutes': 35,
-          }, indent=2)+'\n')
-          world = Path('addon/build/gametest-world')
-          result = world/'gametest-results.xml'
-          if result.is_file():
-              shutil.copyfile(result, out/'full-native.xml')
-          for folder, pattern in [('logs', '*.log'), ('crash-reports', 'crash-*.txt')]:
-              for path in sorted((world/folder).glob(pattern)):
-                  if path.stat().st_size <= 16*1024*1024:
-                      (out/(folder+'-'+path.name)).write_text(scrub(path.read_text(errors='replace')))
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        if: always()
-        with:
-          name: residence-readiness-diagnostic-${{ github.sha }}
-          path: test-results/residence-readiness/
-          if-no-files-found: error
-          retention-days: 14
+      - run: echo 'Retired; current combined acceptance is run 47238036956.'

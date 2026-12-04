@@ -48,6 +48,7 @@ public final class CityProviderNativeProbe {
     private static net.minecraft.world.phys.Vec3 walkStart;
     private static BlockPos walkGoal,landingGoal;
     private static net.minecraft.world.phys.Vec3 landingArrival;
+    private static boolean landingOnGround;
     private static int walkLeg,walkCursor,lastWalkInputTick;
     private static List<BlockPos> walkRoute=List.of();
     private static List<BlockPos> walkCandidates;
@@ -135,10 +136,10 @@ public final class CityProviderNativeProbe {
                 }
                 require(walker!=null&&walker.isAlive()&&!walker.isNoAi(),"Native building walker must remain alive with ordinary AI");
                 require(walkTicks<=400,"Directed native villager did not reach the upper home within 400 real server ticks: "+walker.position()+" goal="+walkGoal+" actorTicks="+walker.tickCount+" trace="+walkTrace);
-                if(walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkGoal))<2.25&&walker.getY()>=walkGoal.getY()-.1){
-                    if(walkLeg==0){landingArrival=walker.position();startRoomPath();walkLeg=1;report("running",null);return;}
+                if(walker.onGround()&&walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkGoal))<2.25&&walker.getY()>=walkGoal.getY()-.1){
+                    if(walkLeg==0){landingArrival=walker.position();landingOnGround=walker.onGround();startRoomPath();walkLeg=1;report("running",null);return;}
                     require(walker.tickCount>=10&&walker.position().distanceToSqr(walkStart)>=25,"Actual native body movement/ticks are required");
-                    CHECKS.add(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
+                    CHECKS.add(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"landing_on_ground",landingOnGround,"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
                     clearArchitectureWalk();
                     if(++architectureVariant<ARCHITECTURE.size()){
                         pending=findOriginalArchitecture();phase=3;report("running",null);
@@ -252,7 +253,7 @@ public final class CityProviderNativeProbe {
             observation.put("native_room_path",pathNodes(path));observation.put("goal",List.of(goal.getX(),goal.getY(),goal.getZ()));CHECKS.add(Map.copyOf(observation));
             return;
         }
-        throw new IllegalStateException("Actual upstairs landing has no native route to an upper room: "+walker.position());
+        throw new IllegalStateException("Actual upstairs landing has no native route to an upper room: "+walker.position()+" onGround="+walker.onGround()+" velocity="+walker.getDeltaMovement()+" trace="+walkTrace);
     }
     private static boolean clearStanding(BlockPos at){
         return city.getBlockState(at).isAir()&&city.getBlockState(at.above()).isAir()&&!city.getBlockState(at.below()).getCollisionShape(city,at.below()).isEmpty();

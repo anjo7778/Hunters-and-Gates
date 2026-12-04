@@ -52,7 +52,7 @@ def verify_architecture(checks):
                 or building.get("native_path_end")!=building["goal"]):
             raise ValueError("Native path endpoint is not the actual upstairs goal")
         walk=records["native_villager_enters_and_reaches_upper_home_"+name]
-        if (walk.get("no_ai") is not False or type(walk.get("server_ticks")) is not int or not 1<=walk["server_ticks"]<=400
+        if (walk.get("no_ai") is not False or walk.get("landing_on_ground") is not True or type(walk.get("server_ticks")) is not int or not 1<=walk["server_ticks"]<=400
                 or type(walk.get("actor_ticks")) is not int or not 10<=walk["actor_ticks"]<=1000):
             raise ValueError("Native walker did not tick with ordinary AI")
         for field in ("start","end","goal"):

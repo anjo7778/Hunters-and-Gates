@@ -17,7 +17,7 @@ class CityArchitectureEvidenceTests(unittest.TestCase):
         room=[[7,69,0],[8,69,1],[9,69,2],[10,69,3],[10,69,4],[10,69,5],[10,69,6],[10,69,7],[10,69,8],[10,69,9],[10,69,10]]
         for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01"):
             checks+=[{"name":"native_original_building_blocks_and_access_path_"+name,"schematic":name,"materials":{"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":12,"minecraft:barrel":6},"native_path_nodes":len(initial)+len(room),"native_initial_path":initial,"native_room_path":room,"landing_goal":[7,69,0],"goal":[10,69,10],"native_path_end":[10,69,10]},
-                     {"name":"native_villager_enters_and_reaches_upper_home_"+name,"server_ticks":100,"actor_ticks":98,"no_ai":False,"landing_arrival":[7.5,69,.5],"start":[0.5,64,0.5],"end":[10.5,69,10.5],"goal":[10,69,10]}]
+                     {"name":"native_villager_enters_and_reaches_upper_home_"+name,"server_ticks":100,"actor_ticks":98,"no_ai":False,"landing_on_ground":True,"landing_arrival":[7.5,69,.5],"start":[0.5,64,0.5],"end":[10.5,69,10.5],"goal":[10,69,10]}]
         return {"schema":1,"status":"passed","source":"expected","checks":checks}
     def verify(self,data,architecture=True):
         self.path.write_text(json.dumps(data),encoding="utf-8")
@@ -35,7 +35,7 @@ class CityArchitectureEvidenceTests(unittest.TestCase):
             data=self.sample();data[key]=value
             with self.assertRaises(ValueError):self.verify(data)
     def test_disabled_ai_still_body_or_no_upstairs_arrival_cannot_pass(self):
-        for key,value in (("no_ai",True),("actor_ticks",0),("end",[.5,64,.5]),("end",[10.5,66,10.5])):
+        for key,value in (("no_ai",True),("landing_on_ground",False),("actor_ticks",0),("end",[.5,64,.5]),("end",[10.5,66,10.5])):
             data=self.sample();data["checks"][5][key]=value
             with self.assertRaises(ValueError):self.verify(data)
     def test_donor_building_or_missing_stairs_cannot_substitute(self):

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "derived_observation_compile_fix_manifest",
+  "source_commit": "558a3998d492c184bb54294fd359381613b45ebf",
+  "source_tree": "247dd3da6f42d54901723038f2c44564151690e6",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+  "base": {
+    "size_bytes": 237778,
+    "sha256": "7e755d3b99be0b3497deae56f3425ce6e415f0077b5f5ef4f14fceedbfbc6f86",
+    "git_blob": "742265b20c6f4b854cda7e1b372ec8278ad0d656"
+  },
+  "candidate": {
+    "size_bytes": 237675,
+    "sha256": "b7b5dfce7b8bdcf6c37820959926d8f68532839c1c5672a4acd746c685cee849",
+    "git_blob": "5c09bf57d660875c0d702573c232d19e635ede5b"
+  },
+  "patch": {
+    "size_bytes": 939,
+    "sha256": "2efc0d379c73819387a645b2ca11dd771471c847600b56f4889b03a36e738ad7",
+    "git_blob": "a9aade943a394eee2b5634ed112f0792874ee958"
+  },
+  "delta": "Remove exactly the one optional workshop_for observation line. No reflection or production visibility change.",
+  "preserved": [
+    "all remaining observation fields and bounds",
+    "conditional INSERTED/SETTLED advancement",
+    "all original native custody, charge, count, reload, release and no-reburn assertions",
+    "25-tick wait and 160-tick test bound"
+  ],
+  "static_checks": {
+    "fetched_base_git_blob_matched": true,
+    "only_one_exact_line_removed": true,
+    "all_other_utf8_bytes_unchanged": true
+  },
+  "execution": {
+    "local_executor": false,
+    "javac": false,
+    "native_tests": false,
+    "ref_changes": false
+  },
+  "production_declaration": {
+    "path": "addon/src/main/java/com/huntersandgates/society/commerce/CommerceState.java",
+    "size_bytes": 52088,
+    "sha256": "b037233e84cc4392ed45271f28177869fc33a14b40eda1376e9251640257616c",
+    "git_blob": "7fa82164cf2da3005e9e7d5e2c1fde059fe6cba4",
+    "line": 81,
+    "declaration": "UUID workshopFor;",
+    "public_getter": false
+  },
+  "actual_uploaded_objects": [
+    {
+      "name": "candidate-java",
+      "git_blob": "5c09bf57d660875c0d702573c232d19e635ede5b",
+      "uploaded": true
+    },
+    {
+      "name": "one-line-fix.patch",
+      "git_blob": "a9aade943a394eee2b5634ed112f0792874ee958",
+      "uploaded": true
+    },
+    {
+      "name": "hosted-job.original.log.txt",
+      "git_blob": "bc9a42d3299e8516ce6e361746fd5d75cc8c9072",
+      "uploaded": true
+    },
+    {
+      "name": "compile-failure.original-excerpt.log.txt",
+      "git_blob": "c2d0a1acc7c679c7d92511b8bd33506f7a062c73",
+      "uploaded": true
+    }
+  ]
+}

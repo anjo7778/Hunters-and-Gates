@@ -24,3 +24,11 @@ The exact branch `diagnostic/phase6-postmerge-native-20261204` triggers three jo
 All original native tick, wall-time, resource, identity, custody, movement and geometry bounds remain unchanged. The city and modern full-native stdout wrappers preserve command failure with pipefail. Their always-run collector retains bounded scrubbed original stdout and actual XML; it never grants acceptance. It scans at most128MiB, retains at most four fuel contexts totalling64KiB and a2MiB tail, omits overlong lines before scrubbing, and enforces final encoded bounds. Missing or truncated observations remain explicit.
 
 Static source review, YAML/Python parsing and shell syntax checks are not native execution. No local JVM, Gradle, Minecraft or javap is used for this candidate. Exact immutable source fingerprints and independent review references are in `manifest.json`.
+
+## Corrected instrumentation after the original compiler rejection
+
+The first diagnostic revision `558a3998d492c184bb54294fd359381613b45ebf` failed its city prerequisite at `:compileGameTestJava`: the new optional `workshop_for` log field accessed a package-private member. No native city case ran. The [exact original failure records](../../docs/evidence/phase6-diagnostic-city-558a3998/README.md) retain the full decoded job log, compiler excerpt, artifact API metadata and source correction. The original ZIP's API digest is recorded separately from an independent byte/CRC verification, which is pending executor recovery.
+
+This revision removes exactly that 103-byte logging line. Phase, receipt start, lot status/count and all original assertions remain intact. It adds no reflection and does not change production visibility. The [independent correction review](reviews/fuel_compile_correction.json) explicitly records the missed static-accessibility check.
+
+Only this exact diagnostic branch's concurrency setting now cancels a superseded diagnostic revision. This prevents the two remaining queued jobs from executing the known uncompilable source after its failure is preserved. The corrected source still requires all three ordinary diagnostic jobs, and original failures/cancellations are not native passes. The normal main and release workflows retain their existing settings.

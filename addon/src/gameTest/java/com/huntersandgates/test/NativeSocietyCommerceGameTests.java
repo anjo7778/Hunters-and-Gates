@@ -2737,7 +2737,6 @@ public final class NativeSocietyCommerceGameTests {
                 row.addProperty("lot_status",lot.status.name());
                 row.addProperty("count_is_int",lot.stack.contains("count",Tag.TAG_INT));
                 row.addProperty("count",lot.stack.getInt("count"));
-                row.addProperty("workshop_for",lot.workshopFor==null?null:lot.workshopFor.toString());
             }
             String snapshot=new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row);
             if(snapshot.length()<=4096)System.out.println("HG_NATIVE_FUEL_PRE_ADVANCE\n"+snapshot);

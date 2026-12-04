@@ -1,0 +1,51 @@
+2026-12-04T02:30:28.0669153Z > Task :processResources
+2026-12-04T02:30:28.0672280Z > Task :classes
+2026-12-04T02:30:30.7631713Z 
+2026-12-04T02:30:30.7638771Z > Task :compileGameTestJava
+2026-12-04T02:30:30.7643921Z ##[error]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java:2740: error: workshopFor is not public in Lot; cannot be accessed from outside package
+2026-12-04T02:30:30.7646167Z                 row.addProperty("workshop_for",lot.workshopFor==null?null:lot.workshopFor.toString());
+2026-12-04T02:30:30.7646825Z                                                   ^
+2026-12-04T02:30:30.7648770Z ##[error]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java:2740: error: workshopFor is not public in Lot; cannot be accessed from outside package
+2026-12-04T02:30:30.7650562Z                 row.addProperty("workshop_for",lot.workshopFor==null?null:lot.workshopFor.toString());
+2026-12-04T02:30:30.7651257Z                                                                              ^
+2026-12-04T02:30:31.5648218Z Note: Some input files use or override a deprecated API.
+2026-12-04T02:30:31.5698342Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-04T02:30:31.5699784Z Note: /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java uses unchecked or unsafe operations.
+2026-12-04T02:30:31.5700898Z Note: Recompile with -Xlint:unchecked for details.
+2026-12-04T02:30:31.5701334Z 2 errors
+2026-12-04T02:30:31.6664175Z 
+2026-12-04T02:30:31.6698457Z > Task :compileGameTestJava FAILED
+2026-12-04T02:30:31.6698919Z 
+2026-12-04T02:30:31.6699818Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html
+2026-12-04T02:30:31.6700628Z 
+2026-12-04T02:30:31.6700914Z FAILURE: Build failed with an exception.
+2026-12-04T02:30:31.6701234Z 
+2026-12-04T02:30:31.6701455Z * What went wrong:
+2026-12-04T02:30:31.6701822Z Execution failed for task ':compileGameTestJava'.
+2026-12-04T02:30:31.6702276Z > Compilation failed; see the compiler output below.
+2026-12-04T02:30:31.6702725Z   Note: Recompile with -Xlint:deprecation for details.
+2026-12-04T02:30:31.6703594Z   Note: /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java uses unchecked or unsafe operations.
+2026-12-04T02:30:31.6706124Z ##[error]  /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java:2740: error: workshopFor is not public in Lot; cannot be accessed from outside package
+2026-12-04T02:30:31.6708096Z                   row.addProperty("workshop_for",lot.workshopFor==null?null:lot.workshopFor.toString());
+2026-12-04T02:30:31.6708656Z                                                     ^
+2026-12-04T02:30:31.6710091Z ##[error]  /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java:2740: error: workshopFor is not public in Lot; cannot be accessed from outside package
+2026-12-04T02:30:31.6711638Z                   row.addProperty("workshop_for",lot.workshopFor==null?null:lot.workshopFor.toString());
+2026-12-04T02:30:31.6712216Z                                                                                ^
+2026-12-04T02:30:31.6712685Z   Note: Recompile with -Xlint:unchecked for details.
+2026-12-04T02:30:31.6713154Z   Note: Some input files use or override a deprecated API.
+2026-12-04T02:30:31.6713585Z   2 errors
+2026-12-04T02:30:31.6713834Z 
+2026-12-04T02:30:31.6714043Z * Try:
+2026-12-04T02:30:31.6714733Z > Check your code and dependencies to fix the compilation error(s)
+2026-12-04T02:30:31.6715298Z > Run with --scan to generate a Build Scan (powered by Develocity).
+2026-12-04T02:30:31.6715840Z 
+2026-12-04T02:30:31.6716217Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-04T02:30:31.6716664Z 
+2026-12-04T02:30:31.6717325Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-04T02:30:31.6717942Z 
+2026-12-04T02:30:31.6718526Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-04T02:30:31.6719185Z 
+2026-12-04T02:30:31.6719417Z BUILD FAILED in 1m 44s
+2026-12-04T02:30:31.6719783Z 7 actionable tasks: 7 executed
+2026-12-04T02:30:31.9404028Z ##[error]Process completed with exit code 1.
+2026-12-04T02:30:31.9455710Z ##[group]Run python diagnostics/phase6-postmerge/collect_context.py --profile city --stdout "$RUNNER_TEMP/phase6-city-full.original.log" --output test-results/phase6-diagnostic-city

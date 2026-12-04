@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "independent_postmerge_compile_correction_review_v1",
+  "status": "static_exact_byte_review_clear_corrected_native_execution_pending",
+  "original_commit": "558a3998d492c184bb54294fd359381613b45ebf",
+  "original_run": 47250239310,
+  "original_city_job": 144763803984,
+  "original_source": "742265b20c6f4b854cda7e1b372ec8278ad0d656",
+  "corrected_source": "5c09bf57d660875c0d702573c232d19e635ede5b",
+  "correction_patch": "a9aade943a394eee2b5634ed112f0792874ee958",
+  "exact_change": "Remove only the103-byte optional workshop_for observation line. Candidate equals original after that exact deletion; no other byte changes.",
+  "declaration_evidence": {
+    "blob": "7fa82164cf2da3005e9e7d5e2c1fde059fe6cba4",
+    "class": "CommerceState.Lot",
+    "field": "UUID workshopFor;",
+    "access": "package-private"
+  },
+  "original_log": {
+    "blob": "bc9a42d3299e8516ce6e361746fd5d75cc8c9072",
+    "bytes": 72179,
+    "findings": [
+      "Two javac errors at NativeSocietyCommerceGameTests.java:2740: workshopFor is not public in Lot",
+      "Task :compileGameTestJava FAILED",
+      "No native city case or fuel observation executed"
+    ]
+  },
+  "preserved": [
+    "All native custody, one-burn, count, held-status and reload assertions",
+    "Phase, started, status, count, item-type and clock observations",
+    "Existing conditional SETTLED-or-INSERTED advancement",
+    "25-tick wait,160-tick test budget and all workflow commands/timeouts",
+    "Production visibility and behavior unchanged; no new reflection"
+  ],
+  "review_correction": "Earlier static fuel reviews3247c685/c7faeb09 missed this Java accessibility violation. They do not establish compilation or native acceptance; this review records the actual failure and clears only the precise source correction.",
+  "proposed_workflow_cancel_change": {
+    "bytes": 17484,
+    "git_blob": "2453e563ebfe48fa096f80c74cfa4bfe6c5e8ed4",
+    "original_blob": "c8c16ca5055850b0411d1e6e28299dba3b2b8574",
+    "scope": "Only cancel-in-progress:false to true in the exact diagnostic-only branch workflow; all other bytes unchanged.",
+    "reason": "After original city failure is durably retained, a superseding push may cancel known uncompilable queued jobs. All3newjobs remain required and normal release/main workflows are untouched.",
+    "review_status": "Exact expected bytes computed independently; root must match actual committed workflow to this blob."
+  },
+  "validation": {
+    "git_hashes": "Original source, corrected source, patch, original hosted log and original workflow independently rehashed from fetched UTF-8 using SHA1 with empty/abc/Git-hello vectors checked",
+    "local_executor": "unavailable; no local attempt",
+    "jvm_or_native_execution": false
+  },
+  "limitations": [
+    "Original native fuel cause remains unproved",
+    "Old558 component statuses remain compile-failed or cancelled, never a native pass",
+    "Corrected compilation and all three native diagnostic outcomes remain required"
+  ]
+}

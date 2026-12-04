@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "serialized_original_connector_artifact_metadata",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47250239310,
+  "job_id": 144763803984,
+  "response": {
+    "artifacts": [
+      {
+        "id": 15803130997,
+        "name": "phase6-diagnostic-city-558a3998d492c184bb54294fd359381613b45ebf",
+        "size_in_bytes": 5098,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15803130997",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15803130997/zip",
+        "expired": false,
+        "created_at": "2026-12-04T02:30:33Z",
+        "expires_at": "2026-12-18T02:30:32Z",
+        "updated_at": "2026-12-04T02:30:33Z",
+        "digest": "sha256:0da205decf876197299a02894e0241b42c874fc5b576ed9bbe323e96a41aaf5c",
+        "workflow_run": {
+          "id": 47250239310,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-postmerge-native-20261204",
+          "head_sha": "558a3998d492c184bb54294fd359381613b45ebf"
+        }
+      }
+    ]
+  },
+  "limit": "API and hosted-upload digest only; the ZIP was not independently downloaded or CRC-checked while the executor was unavailable."
+}

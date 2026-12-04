@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "derived_original_failure_review",
+  "status": "COMPILE_FAILURE_NO_NATIVE_EXECUTION",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47250239310,
+  "job_id": 144763803984,
+  "job_name": "diagnostic-city",
+  "source_commit": "558a3998d492c184bb54294fd359381613b45ebf",
+  "source_tree": "247dd3da6f42d54901723038f2c44564151690e6",
+  "parent_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "checkout_observed": {
+    "lines": [
+      103,
+      109,
+      121
+    ],
+    "sha": "558a3998d492c184bb54294fd359381613b45ebf"
+  },
+  "original_task": ":compileGameTestJava",
+  "native_command_step": "Run the complete original city native prerequisite",
+  "compiler_failure": {
+    "first_log_timestamp": "2026-12-04T02:30:30.7643921Z",
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+    "line": 2740,
+    "diagnostic": "workshopFor is not public in Lot; cannot be accessed from outside package",
+    "source_dereferences": 2,
+    "native_cases_run": 0,
+    "fuel_phase_observed": false
+  },
+  "original_log": {
+    "size_bytes": 72179,
+    "sha256": "596d5443ef79f97afdaee403657e16f725ec4194d69d56fad44cf7a2c3ec3722",
+    "git_blob": "bc9a42d3299e8516ce6e361746fd5d75cc8c9072",
+    "line_count": 670,
+    "characters": 72097,
+    "encoding": "UTF-8 re-encoding of exact connector-decoded original job log"
+  },
+  "original_excerpt": {
+    "size_bytes": 5050,
+    "sha256": "434de31ee311f73229737fa3d56f2bc25bcaf3d0c596fa8652a20355d2a93024",
+    "git_blob": "c2d0a1acc7c679c7d92511b8bd33506f7a062c73",
+    "first_line_1_based": 558,
+    "last_line_1_based": 608
+  },
+  "artifact": {
+    "id": 15803130997,
+    "name": "phase6-diagnostic-city-558a3998d492c184bb54294fd359381613b45ebf",
+    "size_in_bytes": 5098,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15803130997",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15803130997/zip",
+    "expired": false,
+    "created_at": "2026-12-04T02:30:33Z",
+    "expires_at": "2026-12-18T02:30:32Z",
+    "updated_at": "2026-12-04T02:30:33Z",
+    "digest": "sha256:0da205decf876197299a02894e0241b42c874fc5b576ed9bbe323e96a41aaf5c",
+    "workflow_run": {
+      "id": 47250239310,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-postmerge-native-20261204",
+      "head_sha": "558a3998d492c184bb54294fd359381613b45ebf"
+    },
+    "independently_downloaded": false,
+    "independently_hashed": false,
+    "crc_checked": false,
+    "hosted_upload_digest_matches_api": true
+  },
+  "review_correction": "Prior static reviews missed package-private Java field accessibility; this hosted compiler failure is the decisive observation.",
+  "proposal": {
+    "candidate_git_blob": "5c09bf57d660875c0d702573c232d19e635ede5b",
+    "patch_git_blob": "a9aade943a394eee2b5634ed112f0792874ee958",
+    "scope": "One optional diagnostic line removed; no assertion or production change.",
+    "review_status": "Static candidate; no compile/native acceptance claimed."
+  },
+  "limitations": [
+    "No native fuel state, phase, lot count or settlement path was executed or observed in this CITY job.",
+    "No scheduler-race cause can be inferred from this compile failure.",
+    "Artifact metadata is retained for later original byte/CRC inspection after executor recovery.",
+    "This diagnostic is separate from rendered acceptance and cannot qualify publication."
+  ]
+}

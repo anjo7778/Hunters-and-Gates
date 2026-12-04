@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-diagnostic-city-558a3998",
+  "source_commit": "558a3998d492c184bb54294fd359381613b45ebf",
+  "run_id": 47250239310,
+  "job_id": 144763803984,
+  "status": "compile_failure_no_native_execution",
+  "files": [
+    {
+      "name": "hosted-job.original.log.txt",
+      "size_bytes": 72179,
+      "sha256": "596d5443ef79f97afdaee403657e16f725ec4194d69d56fad44cf7a2c3ec3722",
+      "git_blob": "bc9a42d3299e8516ce6e361746fd5d75cc8c9072"
+    },
+    {
+      "name": "compile-failure.original-excerpt.log.txt",
+      "size_bytes": 5050,
+      "sha256": "434de31ee311f73229737fa3d56f2bc25bcaf3d0c596fa8652a20355d2a93024",
+      "git_blob": "c2d0a1acc7c679c7d92511b8bd33506f7a062c73"
+    },
+    {
+      "name": "artifact-api-metadata.json",
+      "size_bytes": 1291,
+      "sha256": "ebd404d4427a66d24bf3a9feabdb15665885354ab655cc4a496593422f8d1426",
+      "git_blob": "c291843985c060e36a8b281b3d3657b214779b13"
+    },
+    {
+      "name": "source-fix.patch",
+      "size_bytes": 939,
+      "sha256": "2efc0d379c73819387a645b2ca11dd771471c847600b56f4889b03a36e738ad7",
+      "git_blob": "a9aade943a394eee2b5634ed112f0792874ee958"
+    },
+    {
+      "name": "fix-manifest.json",
+      "size_bytes": 2479,
+      "sha256": "d0d6e062cf2dc00ce38ca737c9165748a400cee81e757b5cb0b1837ff0b9630a",
+      "git_blob": "406a7632551b29504807d109ca35e0f0c744ae2d"
+    },
+    {
+      "name": "review.json",
+      "size_bytes": 3545,
+      "sha256": "fc22fecf5c87cd2e8368ed698f3e0ba619532e7818d40a671b960de7efd6bf37",
+      "git_blob": "744a37a4c8e8df13806790ee11deec827d3730a3"
+    },
+    {
+      "name": "README.md",
+      "size_bytes": 1208,
+      "sha256": "3f9d0ef0ffcd895906e92fb6ea006988f8143cdb81ee2e172c7f5191ef3b5b92",
+      "git_blob": "cca57306ae237ee6205d221d7a207647a118ad8d"
+    }
+  ]
+}

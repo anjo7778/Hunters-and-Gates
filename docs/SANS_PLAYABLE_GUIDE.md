@@ -1,5 +1,7 @@
 # Playing Sans
 
+> **This development branch is Sans V2 and is not activated in Test Studio.** Use [the V2 controls and gameplay guide](SANS_V2_GAMEPLAY.md) for its ten powers, saved presets, earned evolution and migration. The V1 installation instructions, 69-entry catalogue and Colossus controls below are historical and do not describe V2 acceptance.
+
 Sans uses the pack's native awakening, learned skills, mana, cooldowns and skill
 slots. The expanded source contains 69 ability entries: the existing 47 entries
 and 22 additions. This development branch adds the earned Authority/God route

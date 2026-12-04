@@ -26,6 +26,20 @@ import net.solocraft.api.HunterMana;
 /** Owner-only readout. All buttons use existing native commands; this channel never mutates gameplay. */
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class SansMenuNetwork {
+    public record Controls(int blasterQuantity,String formation,String firing,String targeting,boolean authored,
+                           int boneQuantity,double boneSize,String boneTrajectory,String boneTargeting,boolean valid,int soulTargets,boolean sustained,
+                           int formations,int firingModes,int targetingModes){
+        public Controls {
+            if(blasterQuantity<0||blasterQuantity>24||boneQuantity<0||boneQuantity>16||!Double.isFinite(boneSize)||boneSize<.5||boneSize>2||soulTargets<1||soulTargets>4||formations<0||formations>4095||firingModes<0||firingModes>255||targetingModes<0||targetingModes>15
+                    ||SansV2BlasterMatrix.parse(SansV2BlasterMatrix.Formation.class,formation).isEmpty()
+                    ||SansV2BlasterMatrix.parse(SansV2BlasterMatrix.Firing.class,firing).isEmpty()
+                    ||SansV2BlasterMatrix.parse(SansV2BlasterMatrix.Targeting.class,targeting).isEmpty()
+                    ||SansV2BlasterMatrix.parse(SansV2BoneProfiles.Trajectory.class,boneTrajectory).isEmpty()
+                    ||SansV2BlasterMatrix.parse(SansV2BoneProfiles.Targeting.class,boneTargeting).isEmpty())throw new IllegalArgumentException("Unbounded V2 controls");
+        }
+        static Controls decode(RegistryFriendlyByteBuf b){return new Controls(b.readVarInt(),b.readUtf(32),b.readUtf(32),b.readUtf(32),b.readBoolean(),b.readVarInt(),b.readDouble(),b.readUtf(32),b.readUtf(32),b.readBoolean(),b.readVarInt(),b.readBoolean(),b.readVarInt(),b.readVarInt(),b.readVarInt());}
+        void encode(RegistryFriendlyByteBuf b){b.writeVarInt(blasterQuantity);b.writeUtf(formation,32);b.writeUtf(firing,32);b.writeUtf(targeting,32);b.writeBoolean(authored);b.writeVarInt(boneQuantity);b.writeDouble(boneSize);b.writeUtf(boneTrajectory,32);b.writeUtf(boneTargeting,32);b.writeBoolean(valid);b.writeVarInt(soulTargets);b.writeBoolean(sustained);b.writeVarInt(formations);b.writeVarInt(firingModes);b.writeVarInt(targetingModes);}
+    }
     public record Ability(String id,String name,boolean learned,int mana,int cooldown,int slots,String lock){
         public Ability {
             if(id==null||id.length()>128||name==null||name.length()>128||lock==null||lock.length()>2048
@@ -34,17 +48,17 @@ public final class SansMenuNetwork {
     }
     public record State(boolean open,UUID owner,ResourceLocation world,long tick,int mana,int maximum,int level,String mastery,
                         int reserve,int automation,int availableVariants,String variant,String placement,boolean extended,int selectedProfiles,int availableProfiles,
-                        int certificates,String progression,List<Ability> abilities) implements CustomPacketPayload {
+                        int certificates,String progression,List<Ability> abilities,Controls controls) implements CustomPacketPayload {
         public State {
             if(owner==null||world==null||mana<0||maximum<0||level<0||reserve<0||reserve>90||automation<0||automation>63
                     ||availableVariants<0||availableVariants>15||mastery==null||mastery.length()>64||variant==null||variant.length()>32||placement==null||placement.length()>32
                     ||selectedProfiles<0||selectedProfiles>127||availableProfiles<0||availableProfiles>127||certificates<0||certificates>63
-                    ||progression==null||progression.length()>2048||abilities==null||abilities.size()>96)
+                    ||progression==null||progression.length()>2048||abilities==null||abilities.size()>96||controls==null)
                 throw new IllegalArgumentException("Unbounded Sans menu");
             abilities=List.copyOf(abilities);
             if(abilities.stream().map(Ability::id).distinct().count()!=abilities.size())throw new IllegalArgumentException("Duplicate ability readout");
         }
-        public static final Type<State> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_menu_state"));
+        public static final Type<State> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_menu_state_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf,State> CODEC=new StreamCodec<>(){
             public State decode(RegistryFriendlyByteBuf b){
                 boolean open=b.readBoolean();UUID owner=b.readUUID();var world=b.readResourceLocation();long tick=b.readLong();
@@ -54,7 +68,7 @@ public final class SansMenuNetwork {
                 int count=b.readVarInt();if(count<0||count>96)throw new IllegalArgumentException("Too many Sans abilities");
                 var abilities=new ArrayList<Ability>(count);
                 for(int i=0;i<count;i++)abilities.add(new Ability(b.readUtf(128),b.readUtf(128),b.readBoolean(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readUtf(2048)));
-                return new State(open,owner,world,tick,mana,maximum,level,mastery,reserve,automation,variants,variant,placement,extended,selected,available,certificates,progression,abilities);
+                return new State(open,owner,world,tick,mana,maximum,level,mastery,reserve,automation,variants,variant,placement,extended,selected,available,certificates,progression,abilities,Controls.decode(b));
             }
             public void encode(RegistryFriendlyByteBuf b,State s){
                 b.writeBoolean(s.open);b.writeUUID(s.owner);b.writeResourceLocation(s.world);b.writeLong(s.tick);
@@ -64,6 +78,7 @@ public final class SansMenuNetwork {
                 b.writeVarInt(s.abilities.size());for(var a:s.abilities){
                     b.writeUtf(a.id,128);b.writeUtf(a.name,128);b.writeBoolean(a.learned);b.writeVarInt(a.mana);b.writeVarInt(a.cooldown);b.writeVarInt(a.slots);b.writeUtf(a.lock,2048);
                 }
+                s.controls.encode(b);
             }
         };
         public Type<State> type(){return TYPE;}
@@ -75,7 +90,10 @@ public final class SansMenuNetwork {
     public static State snapshot(ServerPlayer p,boolean open){
         if(p==null||!p.server.isSameThread()||!PowerCombat.eligible(p,PowerFamily.SANS))throw new IllegalArgumentException("Owned native Sans required");
         var abilities=new ArrayList<Ability>();
-        for(var a:PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans")).sorted(Comparator.comparing(PowerCatalog.Ability::name)).toList()){
+        for(var a:PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans")&&SansV2Powers.visible(a.id()))
+                .sorted(Comparator.<PowerCatalog.Ability>comparingInt(a->SansV2Powers.parent(a.id()).map(Enum::ordinal).orElse(99))
+                    .thenComparingInt(a->SansV2Powers.parent(a.id()).filter(power->SansV2Loadouts.selected(p,power).equals(a.id())).isPresent()?0:1)
+                    .thenComparing(PowerCatalog.Ability::name)).toList()){
             boolean learned=NativeHunterAccess.hasLearned(p,a.name());int slots=0;
             for(int i=1;i<=16;i++)if(a.name().equals(NativeHunterAccess.equipped(p,i)))slots|=1<<(i-1);
             abilities.add(new Ability(a.id(),a.name(),learned,NativeCastCommits.previewPlayerMana(p,a),
@@ -95,10 +113,19 @@ public final class SansMenuNetwork {
         if(progress.isBlank())progress="Ready for the separate Transcendence trial.";
         progress+=" "+(SansQualification.trueAuthority(p)?"True Authority earned.":authorityLock(p));
         progress+=" "+(SansQualification.godQualified(p)?"God of Judgment earned.":godLock(p));
+        progress+=" "+SansV2Evolution.status(p);
+        var matrix=SansV2BlasterMatrix.preferences(p);var bone=SansV2BoneProfiles.snapshot(p,PowerCatalog.get().abilities().get("bone_barrage"));
+        var saved=p.hasData(SansV2Loadouts.DATA)?p.getData(SansV2Loadouts.DATA).getCompound("bones"):new net.minecraft.nbt.CompoundTag();
+        int formations=0,firingModes=0,targetingModes=0;
+        for(var f:SansV2BlasterMatrix.Formation.values())if(new SansV2BlasterMatrix.Settings(f,matrix.firing(),matrix.targeting(),true,true).eligible(p))formations|=1<<f.ordinal();
+        for(var f:SansV2BlasterMatrix.Firing.values())if(new SansV2BlasterMatrix.Settings(matrix.formation(),f,matrix.targeting(),true,true).eligible(p))firingModes|=1<<f.ordinal();
+        for(var t:SansV2BlasterMatrix.Targeting.values())if(new SansV2BlasterMatrix.Settings(matrix.formation(),matrix.firing(),t,true,true).eligible(p))targetingModes|=1<<t.ordinal();
+        var controls=new Controls(Math.clamp(SansBlasterProfiles.settingsSnapshot(p).getInt("quantity"),0,24),matrix.formation().name(),matrix.firing().name(),matrix.targeting().name(),!matrix.active(),
+                Math.clamp(saved.getInt("quantity"),0,16),bone.size(),bone.trajectory().name(),bone.targeting().name(),matrix.valid()&&bone.valid(),SansV2Loadouts.soulTargets(p),SansV2Restoration.selected(p),formations,firingModes,targetingModes);
         return new State(open,p.getUUID(),p.level().dimension().location(),p.level().getGameTime(),amount(HunterMana.current(p)),amount(HunterMana.maximum(p)),
                 NativeHunterAccess.level(p),PowerProgression.earned(p,"sans").displayName(),SansAutomaticControls.reserve(p),automation,variants,
                 quote.profile(0).id(),SansBlasterPlacement.snapshot(p).mode().id(),quote.extended(),selected,available,Math.max(0,Math.min(63,SansQualification.branchMask(p))),
-                progress.length()>2048?progress.substring(0,2048):progress,abilities);
+                progress.length()>2048?progress.substring(0,2048):progress,abilities,controls);
     }
     private static String lock(ServerPlayer p,PowerCatalog.Ability a,boolean learned){
         if(SansRoadmapRules.requiresGodQualification(a.id())&&!SansQualification.godQualified(p))return godLock(p);
@@ -150,7 +177,7 @@ public final class SansMenuNetwork {
     }
     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
     public static final class Network {
-        @SubscribeEvent public static void register(RegisterPayloadHandlersEvent event){event.registrar("sans-menu-1").optional().playToClient(State.TYPE,State.CODEC,
+        @SubscribeEvent public static void register(RegisterPayloadHandlersEvent event){event.registrar("sans-menu-2").optional().playToClient(State.TYPE,State.CODEC,
                 (state,context)->context.enqueueWork(()->receiver.accept(state)));}
     }
 }

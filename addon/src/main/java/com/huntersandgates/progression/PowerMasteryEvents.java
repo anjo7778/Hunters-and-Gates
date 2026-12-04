@@ -162,6 +162,7 @@ public final class PowerMasteryEvents {
             // The separately started post-Authority quest consumes this same
             // native, useful, farm-filtered evidence; historical certificates do not count.
             com.huntersandgates.families.sans.SansGodQualification.observe(player,evidence);
+            com.huntersandgates.families.sans.SansV2Evolution.observe(player,evidence);
         }
         PowerProgression.observe(actor,ability.family(),challenges,evidence);
         encounter.lastUseful=now;

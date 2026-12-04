@@ -22,17 +22,17 @@ public final class SansBonePanel extends PathfinderMob implements BoundedFamilyC
     private static final EntityDataAccessor<CompoundTag> SHAPE=SynchedEntityData.defineId(SansBonePanel.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<String> PALETTE=SynchedEntityData.defineId(SansBonePanel.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> SOLID=SynchedEntityData.defineId(SansBonePanel.class,EntityDataSerializers.BOOLEAN);
-    private SansBoneStructureController source;private ServerPlayer owner;private long buildAt,endAt;
+    private SansBoneStructureController source;private LivingEntity owner;private long buildAt,endAt;
     public SansBonePanel(EntityType<? extends SansBonePanel> type,Level level){super(type,level);setNoAi(true);setNoGravity(true);setPersistenceRequired();setCanPickUpLoot(false);}
     public static AttributeSupplier.Builder attributes(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,20).add(Attributes.MOVEMENT_SPEED,0).add(Attributes.KNOCKBACK_RESISTANCE,1);}
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(SHAPE,new CompoundTag());builder.define(PALETTE,SansAppearance.CLASSIC.encode());builder.define(SOLID,false);}
-    boolean bind(SansBoneStructureController controller,ServerPlayer actor,Vec3 center,SansBoneStructureLayout.Panel shape,float health,int build,int duration){
+    boolean bind(SansBoneStructureController controller,LivingEntity actor,Vec3 center,SansBoneStructureLayout.Panel shape,float health,int build,int duration){
         if(source!=null||controller==null||!controller.ownedBy(actor)||!controller.fundedActive()||!controller.leaseValid()
                 ||!Float.isFinite(health)||health<=0||!PowerRuntime.markTemporarySummon(actor,this))return false;
         source=controller;owner=actor;setPos(center.add(shape.x(),shape.y(),shape.z()));
         var data=new CompoundTag();data.putDouble("width",shape.width());data.putDouble("height",shape.height());data.putDouble("depth",shape.depth());
         data.putString("ability",controller.sourceAbility());buildAt=level().getGameTime()+build;endAt=level().getGameTime()+duration;
-        data.putLong("build_at",buildAt);data.putLong("end_at",endAt);entityData.set(SHAPE,data);entityData.set(PALETTE,AppearanceProfiles.saved(actor).encode());
+        data.putLong("build_at",buildAt);data.putLong("end_at",endAt);entityData.set(SHAPE,data);entityData.set(PALETTE,AppearanceProfiles.snapshotForCast(actor).encode());
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);setHealth(health);updateBox();return true;
     }
     public CompoundTag shape(){return entityData.get(SHAPE).copy();}

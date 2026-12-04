@@ -1,5 +1,7 @@
 # Sans: Osteoforge (Bone Arsenal)
 
+> **Sans V2 development:** Osteoforge remains one power using the original paid custody, Agony, reviewed JinGuBang and Moonless systems from merged PR #165. V2 does not replace their melee clips. New magic presentation is coordinated in [the animation contract](SANS_V2_ANIMATION_CONTRACT.md); its proposed exports remain separate from verified runtime integration. See [V2 controls](SANS_V2_GAMEPLAY.md).
+
 This document preserves the original source investigation and equipment
 contract. Its foundation-stage status statements below are historical. Current
 controls and provider behavior are in [Playing Sans](SANS_PLAYABLE_GUIDE.md#osteoforge-controls);

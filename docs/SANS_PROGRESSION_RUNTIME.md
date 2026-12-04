@@ -1,5 +1,7 @@
 # Sans progression runtime
 
+> **V2 branch:** Colossus requirements are replaced by earned personal combat, with completed legacy certificates preserved. Post-God evolution is separately earned. See [Sans V2 gameplay](SANS_V2_GAMEPLAY.md). Existing Authority/God claims and native job/resource owners remain authoritative.
+
 This is the current runtime guide for the implemented progression and route adapters. `SANS_NATIVE_PROGRESSION_FOUNDATION.md`, `SANS_NATIVE_SOUL_WARDEN.md`, and `SANS_BRANCH_CERTIFICATES.md` record earlier implementation checkpoints; their statements that selection, the sixth certificate, or stage modifiers were unavailable are superseded here. The complete intended design remains `SANS_FINAL_DESIGN.md`.
 
 ## Native jobs and earned progression

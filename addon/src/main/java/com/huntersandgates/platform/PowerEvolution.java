@@ -23,6 +23,7 @@ public final class PowerEvolution {
     }
     public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
         if(ability==null)return false;
+        if(ability.family().equals("sans")&&com.huntersandgates.families.sans.SansV2Powers.retired(ability.id()))return false;
         if(com.huntersandgates.families.sans.SansRoadmapRules.contains(ability.id()))return actor instanceof ServerPlayer player
                 &&com.huntersandgates.families.sans.SansRoadmapRules.eligible(player,ability);
         if(ability.family().equals("sans")&&com.huntersandgates.families.sans.SansTechniqueRules.playerOnly(ability.id()))

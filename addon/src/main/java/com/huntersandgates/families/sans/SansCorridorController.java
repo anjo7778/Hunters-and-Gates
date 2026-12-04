@@ -148,8 +148,7 @@ public final class SansCorridorController extends LeasedFamilyController {
         if(retained==null||!traveler.isAlive()||traveler.isRemoved()||traveler.isSpectator()||traveler.isPassenger()||traveler.isVehicle()
                 ||traveler.getBbWidth()>=4||traveler.getBbHeight()>4||traveler.level()!=level())return false;
         var owner=(ServerPlayer)retained.actor();
-        return traveler==owner||traveler instanceof ServerPlayer player&&consenting(player)&&PowerTargets.ally(owner,player)
-                ||traveler instanceof ColossusBody body&&body.trialOwnedBy(owner);
+        return traveler==owner||traveler instanceof ServerPlayer player&&consenting(player)&&PowerTargets.ally(owner,player);
     }
     private boolean travel(LivingEntity traveler,SansCorridorGeometry.Endpoint entrance,SansCorridorGeometry.Endpoint exit,Vec3 point){
         if(!active()||!allowedTraveler(traveler)||PowerOperations.externalMotionBlocked(traveler)
@@ -160,7 +159,7 @@ public final class SansCorridorController extends LeasedFamilyController {
                 ||ParCoolTraversalBridge.isActionLocked(player)||SansShadowExchangeAccess.restricted(player)))return false;
         Vec3 center=SansCorridorGeometry.exitPoint(point,entrance,exit).add(exit.normal().scale(traveler.getBbWidth()/2+.15));
         Vec3 destination=center.add(0,-traveler.getBbHeight()/2,0);
-        if(!PowerTargets.standable(traveler,destination)||traveler instanceof ColossusBody body&&!body.corridorReady((ServerPlayer)retained.actor(),destination))return false;
+        if(!PowerTargets.standable(traveler,destination))return false;
         if(!permitTravel(retained,traveler,destination))return false;
         Vec3 from=traveler.position();relocate(traveler,destination);LAST_TRAVEL.put(traveler,level().getGameTime());
         if(traveler==retained.actor())com.huntersandgates.progression.PowerMasteryEvents.teleported(traveler,from,destination,retained.lease());

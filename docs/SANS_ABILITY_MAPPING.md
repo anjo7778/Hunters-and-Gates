@@ -1,5 +1,7 @@
 # Sans ability identity and progression mapping
 
+> **Sans V2:** Native IDs below remain compatibility technique identities. The player interface now groups retained techniques into ten powers through `SansV2Powers`; Colossus, Soul Drain and standalone Causality Lock are retired. See [V2 mapping and migration](SANS_V2_GAMEPLAY.md). Historical V1 counts and acquisition requirements below do not override V2.
+
 **Design decision record; no runtime registration, migration, balance, or release claim.**
 
 For the implementation's player controls and current qualification boundaries,

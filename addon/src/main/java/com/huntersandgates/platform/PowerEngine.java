@@ -65,9 +65,11 @@ public final class PowerEngine {
         private final String abilityId,borrowedDefinition;
         private final PowerFamily family;
         private final PowerCatalog.Step step;
+        private final double sansRefinement;
         private final java.util.function.BooleanSupplier scope;
         private final java.util.function.BooleanSupplier funding;
         private final com.huntersandgates.families.sans.SansBlasterProfiles.Quote blasters;
+        private final com.huntersandgates.families.sans.SansV2BoneProfiles.Quote bones;
         private final com.huntersandgates.families.sans.SansSustainedProfiles.Quote refinement;
         private final java.util.function.BooleanSupplier pendingProfile;
         private final java.util.function.BooleanSupplier retainedProfilePayment;
@@ -75,7 +77,9 @@ public final class PowerEngine {
             owner=actor.getUUID();level=(ServerLevel)actor.level();session=PowerCombat.castSession(actor);
             nativeHunterId=actor instanceof net.solocraft.entity.HunterEntity hunter?SocietyPowerAccess.identity(hunter).orElse(null):null;
             this.abilityId=abilityId;this.family=family;this.step=step;
+            sansRefinement=NativeCastCommits.sansRefinement(actor,abilityId);
             blasters=NativeCastCommits.blasterQuote(actor,abilityId);
+            bones=NativeCastCommits.boneQuote(actor,abilityId);
             refinement=NativeCastCommits.refinementQuote(actor,abilityId);
             pendingProfile=NativeCastCommits.pendingProfile(actor,abilityId);
             retainedProfilePayment=NativeCastCommits.retainedProfilePermission(actor,abilityId);
@@ -87,16 +91,16 @@ public final class PowerEngine {
         private StepLease(StepLease source,java.util.function.BooleanSupplier guard){
             owner=source.owner;session=source.session;nativeHunterId=source.nativeHunterId;level=source.level;
             nativeCastIdentity=source.nativeCastIdentity;
-            blasters=source.blasters;refinement=source.refinement;pendingProfile=source.pendingProfile;retainedProfilePayment=source.retainedProfilePayment;
-            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
+            blasters=source.blasters;bones=source.bones;refinement=source.refinement;pendingProfile=source.pendingProfile;retainedProfilePayment=source.retainedProfilePayment;
+            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;sansRefinement=source.sansRefinement;
             var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
             funding=source.funding;
         }
         private StepLease(StepLease source,java.util.function.BooleanSupplier guard,NativeCastCommits.Funding token){
             owner=source.owner;session=source.session;nativeHunterId=source.nativeHunterId;level=source.level;
             nativeCastIdentity=source.nativeCastIdentity;
-            blasters=source.blasters;refinement=source.refinement;pendingProfile=source.pendingProfile;retainedProfilePayment=source.retainedProfilePayment;
-            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
+            blasters=source.blasters;bones=source.bones;refinement=source.refinement;pendingProfile=source.pendingProfile;retainedProfilePayment=source.retainedProfilePayment;
+            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;sansRefinement=source.sansRefinement;
             var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
             funding=token::active;
         }
@@ -112,7 +116,9 @@ public final class PowerEngine {
         /** Exact native invocation observation; not a paid effect permission or a grant token. */
         public UUID nativeCastIdentity(){return nativeCastIdentity;}
         public PowerCatalog.Step step(){return step;}
+        public double sansRefinement(){return sansRefinement;}
         public com.huntersandgates.families.sans.SansBlasterProfiles.Quote blasters(){return blasters;}
+        public com.huntersandgates.families.sans.SansV2BoneProfiles.Quote bones(){return bones;}
         public com.huntersandgates.families.sans.SansSustainedProfiles.Quote refinement(){return refinement;}
         public boolean livePaidProfileSource(LivingEntity actor){return identity(actor)&&refinement.active()&&retainedProfilePayment.getAsBoolean();}
         public boolean profilePending(LivingEntity actor){return identity(actor)&&pendingProfile.getAsBoolean();}
@@ -124,7 +130,7 @@ public final class PowerEngine {
         /** Read-only admission authorization; never accepted by effect/mutation owners. */
         public boolean planningValid(LivingEntity actor){
             var ability=abilityId==null?null:PowerCatalog.get().abilities().get(abilityId);
-            return identity(actor)&&blasters.eligible(actor)&&refinement.eligible(actor)&&PowerCombat.eligible(actor,family)&&PowerCombat.canUseAbility(actor,abilityId)
+            return identity(actor)&&bones.eligible(actor)&&blasters.eligible(actor)&&refinement.eligible(actor)&&PowerCombat.eligible(actor,family)&&PowerCombat.canUseAbility(actor,abilityId)
                     &&(borrowedDefinition.isBlank()||borrowAllowed(actor,borrowedDefinition,abilityId))
                     &&(ability==null||PowerEvolution.canUse(actor,ability));
         }
@@ -168,7 +174,7 @@ public final class PowerEngine {
             }
             boolean funded=com.huntersandgates.platform.extensions.FamilyModules.requiresFunding(ability);
             if(changed&&!funded&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
-            if(changed&&!funded)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
+            if(changed&&!funded&&!NativeCastCommits.pendingProfile(caster,ability.id()).getAsBoolean())com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
             // Funded/profile plans are inert until their native commit; that owner
             // records their laboratory result only after the original payment succeeds.
             if(changed&&!funded&&!NativeCastCommits.pendingProfile(caster,ability.id()).getAsBoolean())
@@ -226,12 +232,18 @@ public final class PowerEngine {
                     yield com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity.activate(actor,abilityId,step);
                 if(aim.lengthSqr()<.001)yield false;
                 int count=step.integer("count",1);
+                var boneQuote=NativeCastCommits.boneQuote(actor,abilityId);
+                if(step.type()==PowerCatalog.Operator.PROJECTILE&&boneQuote.supported()){
+                    if(!boneQuote.eligible(actor))yield false;count=boneQuote.quantity();
+                    aim=boneQuote.aim(actor,aim,step.number("speed",1.1));
+                }
+                if(boneQuote.supported()&&!PowerCombat.constructBudget(actor,count))yield false;
                 int kind=step.type()==PowerCatalog.Operator.PROJECTILE?(family==PowerFamily.SANS||step.text("visual","").equals("sans_bone")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL):PowerConstructEntity.SWORD;
                 double selfCost=step.number("self_cost",0);if(selfCost>0&&actor.getHealth()<=selfCost+1)yield false;
                 boolean spawned=false;
                 for(int i=0;i<count;i++){
                     Vec3 direction=aim.yRot((float)((i-(count-1)/2.0)*step.number("spread",0)));
-                    var construct=PowerConstructEntity.create(actor,family,abilityId,kind,actor.getEyePosition(),direction,damage(actor,step.number("damage",3)),i).configure(step);
+                    var construct=PowerConstructEntity.create(actor,family,abilityId,kind,actor.getEyePosition(),direction,(float)(damage(actor,step.number("damage",3))*boneQuote.damageShare()),i).configure(step);
                     if(!construct.isRemoved()&&level.addFreshEntity(construct))spawned=true;
                     else construct.discard();
                 }
@@ -243,7 +255,7 @@ public final class PowerEngine {
             case FIELD_ACTION -> com.huntersandgates.families.fire.PowerFieldEntity.action(actor,abilityId,step);
             case BEAM -> {
                 if(aim.lengthSqr()<.001)yield false;
-                if(step.integer("node_count",0)>0)yield com.huntersandgates.entity.PowerFormationEntity.spawn(actor,abilityId,step);
+                if(step.integer("node_count",0)>0||NativeCastCommits.blasterQuote(actor,abilityId).matrix().active())yield com.huntersandgates.entity.PowerFormationEntity.spawn(actor,abilityId,step);
                 Vec3 side=new Vec3(-aim.z,0,aim.x).normalize().scale(.7);
                 Vec3 origin=actor.getEyePosition().add(side).add(0,.35,0);
                 if(PowerCombat.blockedEnd(level,actor,actor.getEyePosition(),origin).distanceToSqr(origin)>.001)origin=actor.getEyePosition();

@@ -73,6 +73,10 @@ public final class NativeSocietyPopulationGameTests {
                     if (!fixture.arenaReady()) {
                         if (fixture.age() >= PREPARATION_TIMEOUT)
                             helper.assertTrue(false, fixture.preparationDiagnostic());
+                        // GameTestServer omits the ordinary 50ms frame wait. Entity-file IO is still asynchronous:
+                        // yield one native frame during preparation only, before any cohort actor or measurement.
+                        // The real loaded/ticking predicates and the original 2000-tick deadline remain unchanged.
+                        java.util.concurrent.locks.LockSupport.parkNanos(50_000_000L);
                         return;
                     }
                     fixture.populate();

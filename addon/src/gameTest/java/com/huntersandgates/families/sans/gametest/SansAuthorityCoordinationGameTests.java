@@ -40,12 +40,12 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
  * continuous admission are real. The tested room begins with an empty proof;
  * its witnesses, clocks, resources and health are never written by this test.
  * Authored opponents are staged without AI so exact native casts, guards,
- * Colossus damage/upkeep and guardian deaths are independently reproducible. */
+ * personal paid combat and guardian deaths are independently reproducible. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansAuthorityCoordinationGameTests {
     private static final org.slf4j.Logger LOGGER=org.slf4j.LoggerFactory.getLogger(SansAuthorityCoordinationGameTests.class);
     @GameTest(template="formation_arena",batch="sans_authority_coordination_native",setupTicks=4,timeoutTicks=2200)
-    public static void authorityCoordinationCompletesWithActualPaidBranchesNativeGuardsAndSingleColossus(GameTestHelper h){
+    public static void authorityCoordinationCompletesWithActualPaidBranchesNativeGuardsAndPersonalCombat(GameTestHelper h){
         new Room(h).start();
     }
 
@@ -83,7 +83,7 @@ public final class SansAuthorityCoordinationGameTests {
                 var patch=EpicFightCapabilities.getServerPlayerPatch(p);patch.toEpicFightMode(false);
                 patch.getSkill(SkillSlots.GUARD).setSkill(EpicFightSkills.GUARD.get());patch.setStamina(patch.getMaxStamina());
                 PowerProfiles.ensureAwakening(p);
-                for(String id:List.of("sans_bone_lance","sans_soul_impact","sans_gaster_colossus"))
+                for(String id:List.of("sans_bone_lance","sans_soul_impact","gaster_blaster"))
                     NativeHunterAccess.learn(p,PowerCatalog.get().abilities().get(id).name());
                 // Initial fixture balance only; all measured payments use the native resource owner.
                 state.Mana=HunterMana.maximum(p);state.MP=state.Mana;state.syncPlayerVariables(p);
@@ -100,7 +100,7 @@ public final class SansAuthorityCoordinationGameTests {
                         "The existing Session.start creates the actual Coordination geometry and first wave");
                 measuredProof=proof();
                 for(var kind:JudgmentTrialRules.Kind.values())h.assertTrue(proofCount(kind)==0,"No tested-room witness is seeded: "+kind);
-                for(String counter:List.of("combatTicks","rootCount","branchCount","colossusSeconds"))
+                for(String counter:List.of("combatTicks","rootCount","branchCount","personalSeconds"))
                     h.assertTrue(readCounter(counter)==0,"No tested-room counter is seeded: "+counter);
                 h.assertTrue(!SansQualification.trueAuthority(p)&&!SansAuthorityProgression.hasClaimedAuthority(p),
                         "Synthetic prior rooms never certify or claim Authority");
@@ -125,7 +125,7 @@ public final class SansAuthorityCoordinationGameTests {
                     "The tested proof is never replaced before the production checkpoint transition");
             maxOutcomes=Math.max(maxOutcomes,proofCount(JudgmentTrialRules.Kind.ROOT_OUTCOME));
             maxBranches=Math.max(maxBranches,readCounter("branchCount"));maxGuards=Math.max(maxGuards,session().guards());
-            maxPaidSeconds=Math.max(maxPaidSeconds,readCounter("colossusSeconds"));
+            maxPaidSeconds=Math.max(maxPaidSeconds,readCounter("personalSeconds"));
             var mobs=session().enemies().values().stream().filter(Mob::isAlive).toList();stage(mobs);
             if(mobs.isEmpty()||!p.serverLevel().isPositionEntityTicking(p.blockPosition())
                     ||mobs.stream().anyMatch(m->m.tickCount==0||!p.serverLevel().isPositionEntityTicking(m.blockPosition())))return;
@@ -154,35 +154,15 @@ public final class SansAuthorityCoordinationGameTests {
                 var target=mobs.getFirst();line(target,5);
                 cast(casts==0?"sans_bone_lance":"sans_soul_impact",target);casts++;return;
             }
-            if(!colossusDismissed){
-                var anchors=p.serverLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,p.getBoundingBox().inflate(40),a->a.ownedBy(p)&&!a.isRemoved());
-                if(anchors.isEmpty()){
-                    h.assertTrue(!colossusConfigured,"The same funded Colossus must survive until its required upkeep is complete");
-                    if(now-castAt>=40&&castReady()){
-                        command("huntercolossus repair false");command("huntercolossus reconstruct false");command("huntercolossus beam disabled");
-                        cast("sans_gaster_colossus",mobs.getFirst());
-                    }
-                    return;
-                }
-                h.assertTrue(anchors.size()==1,"One real paid Colossus source is sufficient for the room");
-                var bodies=p.serverLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(40),
-                        b->b.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString())&&!b.isRemoved());
-                if(bodies.isEmpty())return;
-                h.assertTrue(bodies.size()==1,"One actual Colossus body, without a replacement or extra slot");
-                var body=bodies.getFirst();bodyIdentities.add(body.getUUID());
-                h.assertTrue(bodyIdentities.size()==1,"All Colossus evidence belongs to the same body");
-                if(body.visualFrame().getString("phase").equals("assemble"))return;
-                if(!colossusConfigured){command("huntercolossus guard");colossusConfigured=true;}
-                var frame=body.visualFrame();var facing=new Vec3(frame.getDouble("look_x"),0,frame.getDouble("look_z")).normalize();
-                if(facing.lengthSqr()<.1)facing=new Vec3(0,0,1);
-                for(int i=0;i<mobs.size();i++)mobs.get(i).setPos(body.position().add(facing.scale(3.7)).add((i%2)*1.2,0,(i/2)*1.2));
-                if(maxPaidSeconds>=20&&maxOutcomes>=6&&maxBranches>=3){
-                    LOGGER.info("SANS_AUTHORITY_COORDINATION_NATIVE funded source objectives complete: {}, mana={}",lastStatus,HunterMana.current(p));
-                    command("huntercolossus dismiss");colossusDismissed=true;
-                    h.assertTrue(body.isRemoved(),"Owner dismissal retires the actually funded source after its objectives");
-                }
-                return;
+            if(maxPaidSeconds<20||maxOutcomes<6||maxBranches<3){
+                if(now-castAt<25||!castReady())return;
+                var target=mobs.get(casts%mobs.size());line(target,5);
+                String id=List.of("sans_bone_lance","sans_soul_impact","gaster_blaster").get(casts%3);
+                if(net.solocraft.api.AbilityCooldowns.isOnCooldown(p,"huntersgates",id))return;
+                cast(id,target);casts++;return;
             }
+            h.assertTrue(p.serverLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,p.getBoundingBox().inflate(40)).isEmpty()
+                    &&p.serverLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(40)).isEmpty(),"Personal Coordination creates no owned summon or recurring summon lease");
             if(now-attackAt>=12){attackAt=now;var target=mobs.getFirst();line(target,1.8);p.attack(target);}
         }
 
@@ -190,13 +170,13 @@ public final class SansAuthorityCoordinationGameTests {
             var saved=JudgmentTrialStore.read(p).orElseThrow();
             h.assertTrue(saved.activeTrial()==JudgmentTrialProgress.Trial.AUTHORITY&&attempt.equals(saved.attempt())&&saved.chambers()==3,
                     "Only the real completed Coordination room advances the same continuous attempt to its boss");
-            h.assertTrue(maxOutcomes>=6&&maxBranches>=3&&maxGuards>=2&&guardHits>=2&&maxPaidSeconds>=20&&bodyIdentities.size()==1,
-                    "Actual branch outcomes, native defenses and one funded Colossus satisfy every Coordination objective");
+            h.assertTrue(maxOutcomes>=6&&maxBranches>=3&&maxGuards>=2&&guardHits>=2&&maxPaidSeconds>=20,
+                    "Actual paid branch outcomes, native defenses and recent personal-combat seconds satisfy every Coordination objective");
             h.assertTrue(p.level().getGameTime()-started>=1200&&guardians.size()==7&&guardians.stream().noneMatch(Mob::isAlive),
                     "Sixty ordinary combat seconds and both authored waves finish through real guardian deaths");
-            double minimum=ColossusSkillRules.summonCost(HunterMana.maximum(p))+20L*ColossusCombatController.cost(HunterMana.maximum(p),1);
+            double minimum=casts;
             h.assertTrue(HunterMana.current(p)>0&&openingMana-HunterMana.current(p)>=minimum,
-                    "One starting native balance funds summon and at least twenty upkeep payments, without a refill");
+                    "One starting native balance funds every measured personal cast without a refill");
             h.assertTrue(saved.certificateMask()==certificates&&!SansQualification.trueAuthority(p)&&!SansAuthorityProgression.hasClaimedAuthority(p),
                     "The actual room checkpoint grants neither the final certificate nor its world claim");
             JudgmentHallTestAccess.leave(p,false);f.acknowledgeNativeTeleports();

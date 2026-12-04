@@ -19,9 +19,9 @@ public final class SansRoadmapRules {
             entry("sans_soul_overdrive",85),entry("sans_spatial_prison",95),entry("sans_dimensional_shortcut",95),
             entry("sans_battle_trance",98),entry("sans_causality_lock",100),entry("sans_gaster_constellation",100),
             entry("sans_absolute_dominion",100),entry("sans_final_judgment",100),entry("sans_infinite_corridor",100),
-            entry("sans_gaster_armageddon",100));
+            entry("sans_gaster_armageddon",100),entry("sans_last_corridor",100));
     private static final Set<String> AUTHORITY=Set.of("sans_absolute_dominion","sans_final_judgment","sans_infinite_corridor");
-    private static final Set<String> TRANSCENDENT=Set.of("sans_causality_lock","sans_gaster_constellation");
+    private static final Set<String> TRANSCENDENT=Set.of("sans_causality_lock","sans_gaster_constellation","sans_last_corridor");
     private SansRoadmapRules(){}
     public static boolean contains(String id){return id!=null&&LEVELS.containsKey(id);}
     public static int level(String id){return LEVELS.getOrDefault(id,1);}

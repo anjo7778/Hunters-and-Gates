@@ -140,7 +140,7 @@ public final class CivicService {
     private static void observeHunter(MinecraftServer server, HunterSocietySavedData nativeData, CivicState state,
                                       CountryState countries, SocietyHunterProfile profile, long cycle) {
         if (countries.citizen(profile.hunterId) == null) {
-            long before = countries.changes(); NativeSocietyCountryBridge.reconcile(server, countries, profile, cycle);
+            long before = countries.changes(); NativeSocietyCountryBridge.reconcileScheduled(server, countries, profile, cycle);
             if (countries.changes() != before) CountryServer.data(server).setDirty();
         }
         var citizen = countries.citizen(profile.hunterId); if (citizen == null) return;

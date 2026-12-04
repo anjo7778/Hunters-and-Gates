@@ -143,6 +143,9 @@ public final class RoadFurnitureGameTests {
                 }
                 if(!level.isPositionEntityTicking(vehicle)||!level.areEntitiesLoaded(position.toLong())){
                     if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket");
+                    // Only asynchronous preparation yields an ordinary native frame. Keep the original readiness,
+                    // 4000-tick deadline and both complete cold/live signal-cycle assertions; never force a ready flag.
+                    java.util.concurrent.locks.LockSupport.parkNanos(50_000_000L);
                     return;
                 }
                 phase[0]=2;liveTicks[0]++;RoadFurnitureServer.tick(level);

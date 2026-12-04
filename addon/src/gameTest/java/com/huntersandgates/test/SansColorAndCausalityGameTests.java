@@ -57,23 +57,16 @@ public final class SansColorAndCausalityGameTests {
         }h.succeed();
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=120)
-    public static void qualifiedCausalityPurchasesOneToldRecallAndCannotReplay(GameTestHelper h){
+    public static void sansV2RetiredCausalityCannotMarkRecallOrDisplaceEvenAfterQualification(GameTestHelper h){
         try(var f=prepare(h,PowerMastery.TRANSCENDENT)){
             var target=FormationGameTests.enemy(h);try{
-                target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
-                var ability=PowerCatalog.get().abilities().get("sans_causality_lock");double before=HunterMana.current(f.player);
-                h.assertTrue(!PowerEvolution.canUse(f.player,ability),"Old Transcendent alone does not authorize the new root");
-                HunterAbilityRegistry.cast(f.player,ability.name());h.assertTrue(HunterMana.current(f.player)==before,"Incomplete qualification cannot charge a mark");
-                SansQualificationFixture.newTranscendent(f.player);h.assertTrue(PowerEvolution.canUse(f.player,ability),"Explicit fixture certificates and trial qualify without granting a native job");
-                HunterAbilityRegistry.cast(f.player,ability.name());int price=(int)Math.ceil(HunterMana.maximum(f.player)*.05);
-                h.assertTrue(HunterMana.current(f.player)==before-price,"Native mark costs exactly5%");
-                var sources=h.getLevel().getEntitiesOfClass(SansSpatialController.class,f.player.getBoundingBox().inflate(24),s->s.ownedBy(f.player));
-                h.assertTrue(sources.size()==1,"One paid mark controller");var source=sources.getFirst();source.tick();Vec3 mark=target.position();
-                target.setPos(mark.add(3,0,0));Vec3 displaced=target.position();
-                h.assertTrue(source.recall(f.player)&&HunterMana.current(f.player)==before-2*price&&!source.recall(f.player),"One additional exact5% commits one recall, never another attempt");
-                for(int i=0;i<11;i++)source.tick();h.assertTrue(target.position().equals(displaced),"The complete0.6-second recall tell precedes displacement");
-                source.tick();h.assertTrue(target.position().distanceToSqr(mark)<.001&&source.isRemoved(),"Actual opposed target returns to the saved safe position once");
-                h.assertTrue(AbilityCooldowns.isOnCooldown(f.player,"huntersgates",ability.id()),"Original25-second native mark cooldown remains active");
+                var ability=PowerCatalog.get().abilities().get("sans_causality_lock");com.huntersandgates.integration.NativeHunterAccess.learn(f.player,ability.name());
+                double before=HunterMana.current(f.player);Vec3 at=target.position();SansQualificationFixture.newTranscendent(f.player);
+                h.assertTrue(!PowerEvolution.canUse(f.player,ability),"Earned qualification never overrides an explicitly retired standalone skill");
+                HunterAbilityRegistry.cast(f.player,ability.name());target.setPos(at.add(3,0,0));Vec3 displaced=target.position();
+                h.assertTrue(HunterMana.current(f.player)==before&&!AbilityCooldowns.isOnCooldown(f.player,"huntersgates",ability.id())
+                        &&h.getLevel().getEntitiesOfClass(SansSpatialController.class,f.player.getBoundingBox().inflate(24),s->s.ownedBy(f.player)).isEmpty()
+                        &&target.position().equals(displaced),"No payment, hidden mark/controller, recall or position rewrite survives retirement");
             }finally{target.discard();PowerCombat.clear(f.player);}
         }h.succeed();
     }

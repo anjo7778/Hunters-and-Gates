@@ -23,7 +23,7 @@ public final class SansGasterRegistration {
         public boolean fundedControllerAdmission(){return true;}
         public boolean sustainedController(){return mode==SansGasterController.Mode.CONSTELLATION;}
         public double nativeManaPercent(PowerCatalog.Step step){return mode==SansGasterController.Mode.CONSTELLATION?10:30;}
-        public Set<String> controls(){return mode==SansGasterController.Mode.FINAL?Set.of("interrupt"):Set.of();}
+        public Set<String> controls(){return mode==SansGasterController.Mode.FINAL||mode==SansGasterController.Mode.ARMAGEDDON?Set.of("interrupt"):Set.of();}
         public Map<String,FamilyModule.SpendRule> nativeSpends(){return switch(mode){
             case CONSTELLATION->Map.of("upkeep",new FamilyModule.SpendRule(.5,20),"volley",new FamilyModule.SpendRule(2,40));
             case ARMAGEDDON->Map.of("upkeep",new FamilyModule.SpendRule(2,20));

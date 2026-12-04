@@ -46,6 +46,7 @@ public final class NewControlAdmission {
         var resistance=target.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
         if(execution.family().equals("sans")&&execution.actor() instanceof net.minecraft.server.level.ServerPlayer p
                 &&com.huntersandgates.families.sans.SansQualification.newTranscendent(p))requested=(int)Math.ceil(requested*1.2);
+        if(execution.family().equals("sans"))requested=com.huntersandgates.families.sans.SansV2Scaling.soulStrength(requested,execution.lease().sansRefinement());
         return HISTORY.computeIfAbsent(target,k->new ControlWindow()).quote(execution.level().getGameTime(),requested,
                 com.huntersandgates.families.sans.SansSoulRefinements.resistance(target,resistance==null?0:resistance.getValue()),PowerOperations.externalMotionBlocked(target));
     }

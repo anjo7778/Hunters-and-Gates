@@ -50,7 +50,7 @@ public final class SansNativePassives {
         return com.huntersandgates.tournament.TournamentSuppression.limitManaMaximum(actor,Double.isFinite(result)?result:original);
     }
     public static double manaRegenBonus(ServerPlayer p) {
-        return Math.min(.5, SansPassiveRules.stage(p).regeneration()
+        return Math.min(.5, SansV2Scaling.recovery(SansV2Evolution.refinement(p))+SansPassiveRules.stage(p).regeneration()
                 +(SansPassiveRules.qualified(p,15,PowerMastery.BEGINNER)?.10:0));
     }
     public static float healthRegen(LivingEntity actor,float nativeAmount) {

@@ -47,7 +47,7 @@ public enum SansCastGesture {
                  "sans_blastermination"->FLICK;
             case "sans_bone_spikes","sans_bone_wall","sans_bone_prison","sans_bone_wave","sans_bone_armor","sans_blue_bones",
                  "sans_bone_storm","sans_autonomous_bone_manipulation","sans_blue_soul","sans_gravity_reversal","sans_soul_immobilization",
-                 "sans_judgment_domain","sans_absolute_judgment","sans_authority","sans_skeletal_reconstruction","sans_soul_dominion","sans_skeletal_cataclysm","sans_osteoforge"->RAISE;
+                 "sans_judgment_domain","sans_last_corridor","sans_absolute_judgment","sans_authority","sans_skeletal_reconstruction","sans_soul_dominion","sans_skeletal_cataclysm","sans_osteoforge"->RAISE;
             case "sans_soul_slam"->SLAM;
             default->NONE;
         };

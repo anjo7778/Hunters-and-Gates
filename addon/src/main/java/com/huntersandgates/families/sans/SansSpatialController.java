@@ -78,7 +78,7 @@ public final class SansSpatialController extends LeasedFamilyController {
         Vec3 toward=e.actor().position().subtract(target.position()).multiply(1,0,1);
         if(toward.lengthSqr()<.001)return null;
         toward=toward.normalize();Vec3 side=new Vec3(-toward.z,0,toward.x);
-        for(double distance:new double[]{3,4,2})for(double lateral:new double[]{0,.75,-.75})for(int dy:new int[]{0,1,-1}){
+        for(double distance:new double[]{SansV2Scaling.spatialStop(e.lease().sansRefinement()),4,2})for(double lateral:new double[]{0,.75,-.75})for(int dy:new int[]{0,1,-1}){
             Vec3 candidate=target.position().add(toward.scale(distance)).add(side.scale(lateral)).add(0,dy,0);
             double stop=candidate.distanceTo(target.position());
             if(stop<2||stop>4.01||candidate.distanceToSqr(e.actor().position())>24*24)continue;

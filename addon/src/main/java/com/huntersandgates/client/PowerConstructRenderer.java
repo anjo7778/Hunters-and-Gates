@@ -33,6 +33,7 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
             Vec3 muzzleOffset=entity.muzzlePosition().subtract(entity.position());
             pose.translate(muzzleOffset.x,muzzleOffset.y,muzzleOffset.z);
             pose.pushPose();
+            if(entity.kind()==PowerConstructEntity.BONE){float scale=entity.boneScale();pose.scale(scale,scale,scale);}
             if(entity.kind()==PowerConstructEntity.BLASTER){
                 // Fx's mouth locator is 6.5 model pixels above its origin.
                 // Keep that mouth on the authoritative beam ray, at a readable scale.

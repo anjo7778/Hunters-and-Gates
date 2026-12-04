@@ -232,6 +232,7 @@ public final class JudgmentHall {
         final Set<Integer> visitedSeals=new HashSet<>();
         final Map<BlockPos,BlockState> cageBlocks=new LinkedHashMap<>();
         long start,lastTick=-1,lastGuard=-100,lastMelee=-100;
+        long lastPersonalOutcome=-100,lastPersonalSecond=-100;
         JudgmentTrialEvidence evidence;
         net.minecraft.world.level.ChunkPos roomTicket;
         int checkpoint,boneEvasions,formationOutcomes,weaponSwitches,heals,addWaves;
@@ -260,7 +261,7 @@ public final class JudgmentHall {
                     :purpose==Purpose.FRAGMENT?SansQualification.newTranscendent(owner)&&SansAuthorityProgression.mayEarnFragment(owner)
                     :purpose==Purpose.CLAIM_RECOVERY?SansAuthorityProgression.mayRecoverClaim(owner,proof.trial())
                     :JudgmentTrialStore.ready(owner,proof.trial()))&&owner.level()==level&&!transitioning
-                    &&(!owner.isPassenger()||advanced()&&owner.getVehicle() instanceof ColossusBody body&&body.trialOwnedBy(owner))
+                    &&!owner.isPassenger()
                     &&inside(chamber.ordinal(),owner.getX(),owner.getY(),owner.getZ())
                     &&level.players().stream().allMatch(p->p==owner);
         }
@@ -274,14 +275,14 @@ public final class JudgmentHall {
             case ENDURANCE -> "Endurance: "+Math.min(90,proof.combatTicks()/20)+"/90 combat seconds; "+clearedWaves+"/3 waves.";
             case SPACE -> "Space: "+visitedSeals.size()+"/4 seals; "+evasions+"/4 paid evasions"+(advanced()?"; "+guards+"/2 real defenses.":".");
             case SOUL -> "Soul: "+killed.size()+"/3 guardians; "+soulTargets.size()+"/3 paid outcomes"+(advanced()?"; "+proof.count(Kind.CHANNEL_INTERRUPT)+"/1 interrupted channel.":".");
-            case BLASTERS -> "Blasters: "+formationOutcomes+"/3 formation outcomes; single Colossus "+proof.colossusSeconds()+"/20 combat seconds and "+proof.count(Kind.COLOSSUS_OUTCOME)+"/3 hits; clear room.";
+            case BLASTERS -> "Blasters: "+formationOutcomes+"/3 formation outcomes; personal combat "+proof.personalSeconds()+"/20 seconds and "+proof.count(Kind.PERSONAL_OUTCOME)+"/6 outcomes across 3 targets; clear room.";
             case OSTEOFORGE -> "Osteoforge: spear "+proof.formHits("spear")+"/2, staff "+proof.formHits("staff")+"/2, eclipse "+proof.formHits("eclipse")+"/2; "+guards+"/2 defenses; "+weaponSwitches+"/2 safe transitions.";
             case VITALITY -> "Vitality: "+proof.combatTicks()/20+"/60 combat seconds; "+clearedWaves+"/2 waves; "+heals+"/2 paid hostile-wound heals (5% max HP each).";
             case RESTRAINT -> "Restraint: "+proof.combatTicks()/20+"/60 combat seconds; "+killed.size()+"/4 guardians; "+proof.branchCount()+"/2 attack branches; "+sanctuaries+"/2 sanctuary intervals.";
             case RESISTANCE -> "Resistance: "+proof.combatTicks()/20+"/60 combat seconds; "+soulTargets.size()+"/3 non-displacement soul outcomes; "+killed.size()+"/3 guardians"
                     +(ascension()?"; "+evasions+"/3 paid safe evasions; "+heals+"/2 paid wound heals.":"; "+proof.count(Kind.ROOT_OUTCOME)+"/3 other-branch damage outcomes.");
-            case COORDINATION -> "Coordination: "+proof.combatTicks()/20+"/60 combat seconds; "+proof.count(Kind.ROOT_OUTCOME)+"/6 useful outcomes across "+proof.branchCount()+"/3 branches; "+guards+"/2 defenses; funded Colossus "+proof.colossusSeconds()+"/20 seconds; "+clearedWaves+"/2 waves.";
-            case COMMAND -> "Command: "+proof.combatTicks()/20+"/60 combat seconds; "+melee+"/3 native weapon outcomes; "+formationOutcomes+"/3 formation outcomes; "+proof.count(Kind.COLOSSUS_OUTCOME)+"/3 single Colossus outcomes; "+clearedWaves+"/3 waves.";
+            case COORDINATION -> "Coordination: "+proof.combatTicks()/20+"/60 combat seconds; "+proof.count(Kind.ROOT_OUTCOME)+"/6 useful outcomes across "+proof.branchCount()+"/3 branches; "+guards+"/2 defenses; personal combat "+proof.personalSeconds()+"/20 seconds; "+clearedWaves+"/2 waves.";
+            case COMMAND -> "Command: "+proof.combatTicks()/20+"/60 combat seconds; "+melee+"/3 native weapon outcomes; "+formationOutcomes+"/3 formation outcomes; "+proof.count(Kind.PERSONAL_OUTCOME)+"/6 personal outcomes across 3 targets; "+clearedWaves+"/3 waves.";
             case COLOSSUS -> "Judgment Colossus: phase "+phase+"/3"+(proof.trial()==Trial.TRANSCENDENCE?"; "+proof.combatTicks()/20+"/120 combat seconds; useful paid roots "+proof.rootCount()+"/4; branches "+proof.branchCount()+"/3."
                     :ascension()?"; "+proof.combatTicks()/20+"/60 combat seconds; whole-attempt advanced roots "+proof.attemptRootCount()+"/3 across "+proof.attemptBranchCount()+"/2 branches; "+Math.max(0,(12000-(level.getGameTime()-attemptStarted))/20)+" seconds remain.":".");
         };}
@@ -300,6 +301,7 @@ public final class JudgmentHall {
             if(owner.level()!=level)return false;
             owner.setDeltaMovement(Vec3.ZERO);owner.fallDistance=0;
             start=level.getGameTime();lastTick=-1;lastGuard=lastMelee=-100;melee=guards=wave=clearedWaves=evasions=0;
+            lastPersonalOutcome=lastPersonalSecond=-100;
             phase=1;bossActions=attackCount=elapsed=0;strike=attackAt=sweepStart=cageUntil=-1;recoverAt=start+30;nextHazard=start+20;
             sweepBase=null;sweepHit=false;eruptionAt=-1;eruptionRings.clear();eruptionIndex=0;
             phaseOneBeam=phaseOnePhysical=phaseTwoCage=phaseThreeSweep=phaseThreeRings=false;
@@ -397,6 +399,7 @@ public final class JudgmentHall {
             String ability=value.ability();UUID target=value.target();
             boolean useful=value.kind()==JudgmentTrialEvidence.Kind.DAMAGE||value.kind()==JudgmentTrialEvidence.Kind.CONTROL;
             if(sanctuary&&useful){sanctuaryViolated=true;return;}
+            if(useful)personal(value.event(),ability,target);
             if(ascension())attemptRoot(value.event(),ability,target);
             if(chamber==Chamber.BONES&&useful&&BONES.contains(ability)
                     &&witness(Kind.PAID_TECHNIQUE,value.event(),ability,target))paidBones.add(ability);
@@ -436,6 +439,12 @@ public final class JudgmentHall {
         }
         void rootOutcome(UUID event,String ability,UUID target){
             String kind=branch(ability);if(kind!=null)witness(Kind.ROOT_OUTCOME,event,ability+":"+kind,target);
+        }
+        void personal(UUID event,String ability,UUID target){
+            if(!(chamber==Chamber.BLASTERS||chamber==Chamber.COORDINATION||chamber==Chamber.COMMAND)||target==null||!enemies.containsKey(target))return;
+            String kind=branch(ability);
+            if(kind!=null&&Set.of("bone","soul","spatial","osteoforge").contains(kind)
+                    &&witness(Kind.PERSONAL_OUTCOME,event,kind,target))lastPersonalOutcome=level.getGameTime();
         }
         void attemptRoot(UUID event,String ability,UUID target){
             var cast=PowerCatalog.get().abilities().get(ability);String kind=branch(ability);
@@ -498,6 +507,9 @@ public final class JudgmentHall {
                 finish(this,true);return;
             }
             if(elapsed<Integer.MAX_VALUE)elapsed++;
+            if((chamber==Chamber.BLASTERS||chamber==Chamber.COORDINATION)&&lastPersonalOutcome>=start
+                    &&now-lastPersonalOutcome<=40&&now-lastPersonalSecond>=20&&enemies.values().stream().anyMatch(Mob::isAlive)
+                    &&witness(Kind.PERSONAL_SECOND,owner.getUUID(),"recent_personal_outcome"))lastPersonalSecond=now;
             switch(chamber){
                 case BONES -> {boneWave(now);if(allDead()){tell("Complete the useful bone objectives before clearing this room.");finish(this,true);return;}}
                 case ARSENAL,OSTEOFORGE -> {duelist(now);if(allDead()){tell("Complete the native weapon and defense objectives before the duel ends.");finish(this,true);return;}}
@@ -553,8 +565,8 @@ public final class JudgmentHall {
                 case RESTRAINT -> noDamageHealth&&proof.branchCount()<2;
                 case RESISTANCE -> alive.stream().anyMatch(m->m.getHealth()<=1.0001f&&!soulTargets.contains(m.getUUID()))
                         ||authority()&&noDamageHealth&&proof.count(Kind.ROOT_OUTCOME)<3;
-                case COMMAND -> wave==3&&noDamageHealth&&(melee<3||formationOutcomes<3||proof.count(Kind.COLOSSUS_OUTCOME)<3);
-                case COORDINATION -> wave==2&&noDamageHealth&&colossusSource==null;
+                case COMMAND -> wave==3&&noDamageHealth&&(melee<3||formationOutcomes<3||proof.count(Kind.PERSONAL_OUTCOME)<6);
+                case COORDINATION -> wave==2&&noDamageHealth&&proof.personalSeconds()<20;
                 default -> false;
             };
         }
@@ -836,6 +848,7 @@ public final class JudgmentHall {
         }
         if(kind==MasteryEvidence.Kind.HIT){
             UUID event=UUID.randomUUID();
+            s.personal(event,"sans_osteoforge",target.getUUID());
             if(s.chamber==Chamber.COLOSSUS&&s.advanced()||s.chamber==Chamber.COORDINATION||s.chamber==Chamber.RESTRAINT||s.chamber==Chamber.RESISTANCE&&s.authority())
                 s.rootOutcome(event,"sans_osteoforge",target.getUUID());
             if(s.ascension())s.attemptRoot(event,"sans_osteoforge",target.getUUID());
@@ -865,8 +878,7 @@ public final class JudgmentHall {
     private static boolean ownerDamage(Session s,net.minecraft.world.damagesource.DamageSource source){
         if(source.getEntity()!=s.owner)return false;
         var direct=source.getDirectEntity();
-        return direct==null||!direct.getPersistentData().contains("huntersgates_summoner")
-                ||s.advanced()&&direct instanceof ColossusBody body&&body.trialOwnedBy(s.owner);
+        return direct==null||!direct.getPersistentData().contains("huntersgates_summoner");
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void incoming(LivingIncomingDamageEvent e){
         var victim=e.getEntity();if(!hall(victim.level()))return;var s=session(victim);

@@ -33,19 +33,40 @@ final class SansMenuClientProbe {
         host.action("open production Sans controls with the owner command",()->Minecraft.getInstance().player.connection.sendCommand("huntersans menu"));
         host.await("actual owner menu packet opens its production screen",()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT
                 &&screen().observedState().owner().equals(Minecraft.getInstance().player.getUUID()));
-        host.action("assert the native server supplied the full loadout",()->host.check(screen().observedState().abilities().size()==69,
-                "The production Loadout page received all 69 original and new native roots"));
+        host.action("assert the native server supplied only retained V2 techniques",()->{
+            var abilities=screen().observedState().abilities();
+            host.check(abilities.size()==67&&abilities.stream().noneMatch(a->com.huntersandgates.families.sans.SansV2Powers.retired(a.id())),
+                    "The production Loadout retains all 67 V2 techniques and excludes the three retired identities");
+            host.check(abilities.stream().map(a->com.huntersandgates.families.sans.SansV2Powers.parent(a.id()).orElseThrow()).distinct().count()==10,
+                    "Every retained technique belongs to exactly the ten player-facing powers");
+        });
         capture(host,SansControlScreen.Page.LOADOUT);
         page(host,SansControlScreen.Page.BLASTERS,"Blasters");
         host.action("assert the production Judgment button retains native qualification",()->host.check(screen().children().stream()
                 .filter(Button.class::isInstance).map(Button.class::cast).anyMatch(button->button.getMessage().getString().contains("Judgment")&&!button.active),
                 "The actual unavailable Judgment variant widget is disabled"));
         capture(host,SansControlScreen.Page.BLASTERS);
-        page(host,SansControlScreen.Page.COLOSSUS,"Colossus");
+        host.action("open independent V2 formation and firing controls",()->click("Formation / firing"));
+        host.await("server-derived V2 configuration widgets are visible",()->screen()!=null&&screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .anyMatch(b->b.getMessage().getString().startsWith("Formation: ")));
+        host.captureScreen(PREFIX+"blaster_matrix",ID,()->screen()!=null&&screen().page()==SansControlScreen.Page.BLASTERS,()->{
+            var c=screen().observedState().controls();return Map.of("actual_server_packet",true,"formation",c.formation(),"firing",c.firing(),"targeting",c.targeting(),"quantity",c.blasterQuantity(),"earned_formations",c.formations());
+        });
+        host.action("choose one skull through the real V2 quantity widget",()->click("Quantity +"));
+        host.await("actual native command refresh confirms the one-skull setting",()->screen()!=null&&screen().observedState().controls().blasterQuantity()==1);
+        host.action("restore authored quantity through the real V2 widget",()->click("Quantity −"));
+        host.await("actual native command confirms authored quantity",()->screen()!=null&&screen().observedState().controls().blasterQuantity()==0);
+        page(host,SansControlScreen.Page.LOADOUT,"Loadout");
+        host.action("choose the real Bone Manipulation power",()->click(com.huntersandgates.families.sans.SansV2Powers.BONE_MANIPULATION.title()));
+        host.action("open the actual Bone profile controls",()->click("Options"));
+        host.captureScreen(PREFIX+"bone_profiles",ID,()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT,()->{
+            var c=screen().observedState().controls();return Map.of("actual_server_packet",true,"quantity",c.boneQuantity(),"size",c.boneSize(),"trajectory",c.boneTrajectory(),"targeting",c.boneTargeting(),"valid",c.valid());
+        });
+        page(host,SansControlScreen.Page.REFINEMENTS,"Refinements");
         host.action("assert original-root refinements are visible as real controls",()->host.check(screen().children().stream()
                 .filter(Button.class::isInstance).map(Button.class::cast).anyMatch(button->button.getMessage().getString().startsWith("Armor:")),
                 "The production screen exposes the separately earned original-root profiles"));
-        capture(host,SansControlScreen.Page.COLOSSUS);
+        capture(host,SansControlScreen.Page.REFINEMENTS);
         page(host,SansControlScreen.Page.PROGRESSION,"Progression");
         host.action("assert the actual earned Authority and Ascension prerequisites are visible",()->{
             var state=screen().observedState();

@@ -34,6 +34,8 @@ public final class SansSoulController extends LeasedFamilyController {
     private com.huntersandgates.power.NativeCastCommits.Subscription casts;
     private float startHealth,oldFlyingSpeed,appliedFlyingSpeed;private boolean flightOwned,oldFlying;
     private int lastImpulse=-15;private double displaced,damageBudget,linkRange;private PowerEffectEntity link;
+    private final java.util.List<UUID> parallel=new java.util.ArrayList<>();private final java.util.List<PowerEffectEntity> parallelLinks=new java.util.ArrayList<>();
+    private boolean parallelPaid;
     public SansSoulController(EntityType<? extends SansSoulController> type,Level level){super(type,level);}
     public SansSoulController(EntityType<? extends SansSoulController> type,Level level,Mode mode){this(type,level);this.mode=mode;}
     @Override protected void defineFamilyData(SynchedEntityData.Builder builder){}
@@ -47,6 +49,12 @@ public final class SansSoulController extends LeasedFamilyController {
         linkRange=mode==Mode.MARIONETTE?marionetteRange(player):16;
         if(mode==Mode.LEVITATION)return !player.mayFly()&&!player.isNoGravity()&&!PowerOperations.externalMotionBlocked(player)&&supported(player);
         var target=PowerTargets.aimed(player,linkRange);if(target==null)return false;targetId=target.getUUID();
+        if(mode==Mode.MARIONETTE){
+            int requested=SansV2Loadouts.soulTargets(player);
+            if(requested>1&&!SansV2Loadouts.parallelSoulQualified(player))return false;
+            for(var candidate:PowerTargets.hostiles(player,linkRange,16))if(parallel.size()<requested-1&&!candidate.getUUID().equals(targetId)
+                    &&target(e,candidate.getUUID())!=null)parallel.add(candidate.getUUID());
+        }
         if(mode==Mode.DRAIN){var source=PowerCatalog.get().abilities().get("sans_soul_impact");
             if(source==null||source.steps().size()!=1)return false;damageBudget=PowerEngine.damage(player,source.steps().getFirst().number("damage",0));}
         return target(e)!=null;
@@ -56,7 +64,10 @@ public final class SansSoulController extends LeasedFamilyController {
                 ?e.actor() instanceof ServerPlayer p&&!p.mayFly()&&!p.isNoGravity()&&supported(p):target(e)!=null);
     }
     private LivingEntity target(FamilyExecution e){
-        var entity=targetId==null?null:e.level().getEntity(targetId);
+        return target(e,targetId);
+    }
+    private LivingEntity target(FamilyExecution e,UUID id){
+        var entity=id==null?null:e.level().getEntity(id);
         double range=mode==Mode.MARIONETTE?Math.min(linkRange,marionetteRange((ServerPlayer)e.actor())):16;
         return entity instanceof LivingEntity victim&&victim.isAlive()&&!victim.isRemoved()&&!victim.isPassenger()
                 &&victim.level()==e.level()&&e.actor().distanceToSqr(victim)<=range*range
@@ -99,6 +110,10 @@ public final class SansSoulController extends LeasedFamilyController {
             return;
         }
         var victim=target(e);if(victim==null){discard();return;}
+        if(mode==Mode.MARIONETTE&&!parallel.isEmpty()&&(age==1||age%20==1)){
+            if(!SansV2Loadouts.parallelSoulQualified((ServerPlayer)e.actor())||!e.spend("parallel",SansAutomaticControls.reserve((ServerPlayer)e.actor()))){discard();return;}
+            parallelPaid=true;
+        }
         if(mode==Mode.DRAIN&&age==1){
             casts=com.huntersandgates.power.NativeCastCommits.observe((ServerPlayer)e.actor(),70,this::leaseValid,
                     receipt->{if(!receipt.abilityId().equals(sourceAbility()))discard();}).orElse(null);
@@ -108,6 +123,11 @@ public final class SansSoulController extends LeasedFamilyController {
                 ||e.actor().swinging||e.actor().isUsingItem())){discard();return;}
         if(mode==Mode.MARIONETTE&&age>1&&age%20==1&&!e.spend("upkeep",SansAutomaticControls.reserve((ServerPlayer)e.actor()))){discard();return;}
         if(age==1||age%5==0){if(link!=null)link.discard();link=e.effect(PowerEffectEntity.TETHER,e.actor().getEyePosition(),victim.getEyePosition(),.22f,6);}
+        if(mode==Mode.MARIONETTE&&(age==1||age%5==0)){
+            parallelLinks.forEach(PowerEffectEntity::discard);parallelLinks.clear();
+            parallel.removeIf(id->target(e,id)==null);
+            for(var id:parallel){var t=target(e,id);var cue=e.effect(PowerEffectEntity.TETHER,e.actor().getEyePosition(),t.getEyePosition(),.18f,6);if(cue!=null)parallelLinks.add(cue);}
+        }
         if(mode==Mode.DRAIN&&age%10==0){
             // One same-caster Soul Impact is the total source budget, including native scaling; not six separately scaled impacts.
             e.hitAndRefund(victim,e.step().number("damage",0)/6.0,damageBudget);
@@ -115,14 +135,20 @@ public final class SansSoulController extends LeasedFamilyController {
     }
     public boolean impulse(ServerPlayer owner,Impulse intent){
         if(mode!=Mode.MARIONETTE||retained==null||!ownedBy(owner)||!fundedActive()||!leaseValid()
-                ||controllerAge()-lastImpulse<15||displaced>=12)return false;
+                ||controllerAge()-lastImpulse<15||displaced>=SansV2Scaling.parallelDisplacement(retained.lease().sansRefinement())||!parallel.isEmpty()&&!parallelPaid)return false;
         var target=target(retained);if(target==null||com.huntersandgates.platform.extensions.NewControlAdmission.freedomTicks(target)<15)return false;
         Vec3 forward=capturedView;
         Vec3 direction=switch(intent){case PUSH->forward;case PULL->forward.scale(-1);case LEFT->new Vec3(forward.z,0,-forward.x);
             case RIGHT->new Vec3(-forward.z,0,forward.x);case UP->new Vec3(0,1,0);case DOWN->new Vec3(0,-1,0);};
-        double length=Math.min(3,12-displaced);Vec3 before=target.position();lastImpulse=controllerAge();
-        if(!retained.moveTarget(target,direction.scale(length),15))return false;
-        displaced+=Math.min(length,before.distanceTo(target.position()));return true;
+        double length=Math.min(3,(SansV2Scaling.parallelDisplacement(retained.lease().sansRefinement())-displaced)/(1+parallel.size()));lastImpulse=controllerAge();boolean moved=false;
+        var selected=new java.util.ArrayList<LivingEntity>();selected.add(target);
+        for(var id:parallel){var t=target(retained,id);if(t!=null)selected.add(t);}
+        for(var t:selected){Vec3 before=t.position();
+            if(com.huntersandgates.platform.extensions.NewControlAdmission.freedomTicks(t)>=15&&retained.moveTarget(t,direction.scale(length),15)){
+                displaced+=Math.min(length,before.distanceTo(t.position()));moved=true;
+            }
+        }
+        return moved;
     }
     private static Vec3 horizontalView(ServerPlayer owner){
         double yaw=Math.toRadians(owner.getYRot());return new Vec3(-Math.sin(yaw),0,Math.cos(yaw));
@@ -135,6 +161,7 @@ public final class SansSoulController extends LeasedFamilyController {
     public Mode mode(){return mode;}
     @Override protected void cleanup(FamilyExecution e){
         if(link!=null)link.discard();
+        parallelLinks.forEach(PowerEffectEntity::discard);parallelLinks.clear();parallel.clear();
         if(casts!=null){casts.close();casts=null;}
         if(flightOwned&&e.actor() instanceof ServerPlayer owner){
             var attribute=owner.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);

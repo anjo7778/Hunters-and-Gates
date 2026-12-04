@@ -35,18 +35,18 @@ final class JudgmentHigherTrialRulesTest {
 
     @Test void ascensionKeepsThreeAdvancedRootsAcrossRoomsAndDoesNotDemandFourInFinale(){
         var r=new Run(Trial.ASCENSION,0);
-        UUID first=r.emit(Kind.ATTEMPT_ROOT,"sans_gaster_colossus:blaster");
+        UUID first=r.emit(Kind.ATTEMPT_ROOT,"sans_gaster_constellation:blaster");
         r.emit(Kind.ATTEMPT_ROOT,"sans_bone_storm:bone");
         for(int i=0;i<3;i++)r.emit(Kind.MELEE_HIT,"native_melee");
         for(int i=0;i<3;i++)r.emit(Kind.FORMATION_OUTCOME,"gaster_wall");
-        var body=UUID.randomUUID();for(int i=0;i<3;i++)r.emit(Kind.COLOSSUS_OUTCOME,body.toString());
+        for(int i=0;i<6;i++)r.emit(Kind.PERSONAL_OUTCOME,"bone");
         r.combat(1200);
         for(int i=1;i<=3;i++)r.emit(Kind.WAVE_CLEAR,"wave_"+i);
         assertTrue(r.proof.advancedFrom(0));r.next();
         assertEquals(Chamber.RESISTANCE,r.proof.chamber());
         assertEquals(2,r.proof.attemptRootCount());assertEquals(2,r.proof.attemptBranchCount());
-        assertFalse(r.proof.accept(new Witness(r.owner,r.id,Chamber.RESISTANCE,Kind.ATTEMPT_ROOT,first,r.tick+21,"sans_soul_drain:soul")),"Replayed source cannot become another root in a later room");
-        r.emit(Kind.ATTEMPT_ROOT,"sans_soul_drain:soul");
+        assertFalse(r.proof.accept(new Witness(r.owner,r.id,Chamber.RESISTANCE,Kind.ATTEMPT_ROOT,first,r.tick+21,"sans_soul_crush:soul")),"Replayed source cannot become another root in a later room");
+        r.emit(Kind.ATTEMPT_ROOT,"sans_soul_crush:soul");
         for(int i=0;i<3;i++)r.emit(Kind.SOUL_OUTCOME,"sans_soul_impact");
         for(int i=0;i<3;i++)r.emit(Kind.SAFE_EVASION,"shortcut");
         for(int i=0;i<2;i++)r.emit(Kind.WOUND_HEAL,"sans_soul_restoration");
@@ -64,7 +64,7 @@ final class JudgmentHigherTrialRulesTest {
         r.emit(Kind.ATTEMPT_ROOT,"sans_bone_storm:bone");r.emit(Kind.ATTEMPT_ROOT,"sans_bone_fortress:bone");
         r.emit(Kind.ATTEMPT_ROOT,"sans_bone_cage:bone");
         assertFalse(r.proof.complete(),"Three roots from only one branch are insufficient");
-        r.emit(Kind.ATTEMPT_ROOT,"sans_gaster_colossus:blaster");assertTrue(r.proof.complete());
+        r.emit(Kind.ATTEMPT_ROOT,"sans_gaster_constellation:blaster");assertTrue(r.proof.complete());
     }
 
     @Test void authorityResistanceAndAscensionResistanceHaveDistinctRequirements(){
@@ -96,7 +96,7 @@ final class JudgmentHigherTrialRulesTest {
     @Test void completionRetainsTheActualFinalWitnessTimeForDeadlineSettlement(){
         var r=new Run(Trial.ASCENSION,2);
         r.emit(Kind.ATTEMPT_ROOT,"sans_bone_storm:bone");r.emit(Kind.ATTEMPT_ROOT,"sans_blaster_wall:blaster");
-        r.emit(Kind.ATTEMPT_ROOT,"sans_gaster_colossus:blaster");r.combat(1200);
+        r.emit(Kind.ATTEMPT_ROOT,"sans_gaster_constellation:blaster");r.combat(1200);
         assertEquals(-1,r.proof.completedAt());
         r.tick=11915;r.boss();
         assertEquals(11999,r.proof.completedAt());

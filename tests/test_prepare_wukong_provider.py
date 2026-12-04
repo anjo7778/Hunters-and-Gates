@@ -24,7 +24,7 @@ class PreparationTests(unittest.TestCase):
         def generate(command, **kwargs):
             target = Path(command[-1])
             target.mkdir()
-            (target / "Staff.java").write_text("generated source\n")
+            (target / "Staff.java").write_text("generated source\n", newline="\n")
 
         with patch.object(provider, "git", side_effect=[provider.SOURCE, ""]), \
                 patch.object(provider.shutil, "which", return_value="node"), \

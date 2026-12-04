@@ -379,6 +379,13 @@
         "role": "mobility",
         "status": "registered_pending_full_family_acceptance",
         "registered_id": "sans_infinite_corridor"
+      },
+      {
+        "name": "Last Corridor",
+        "mastery": "transcendent",
+        "role": "paid active maintained battlefield territory",
+        "status": "registered_pending_full_family_acceptance",
+        "registered_id": "sans_last_corridor"
       }
     ],
     "weaknesses_and_limits": "Warm-up, occlusion, mana reserves and simultaneous node budgets matter; stationary victims evade blue-bone damage; dodges require a loaded collision-safe destination.",
@@ -456,7 +463,8 @@
       "sans_final_judgment",
       "sans_gaster_armageddon",
       "sans_dimensional_shortcut",
-      "sans_infinite_corridor"
+      "sans_infinite_corridor",
+      "sans_last_corridor"
     ],
     "authority_eligible": true,
     "fusion_paths": [
@@ -470,6 +478,12 @@
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
       "npc_complete": "disabled by default; never grants System or bypasses X"
     },
-    "asset_plan": "Retain licensed MIT FxUndertale skull/bone meshes, jaw/charge/fire animations and sounds, the saved ten-channel palette and shared beam/charge effects. The 24-wall has native/rendered evidence; the full intended moveset does not."
+    "asset_plan": "Retain licensed MIT FxUndertale skull/bone meshes, jaw/charge/fire animations and sounds, the saved ten-channel palette and shared beam/charge effects. The 24-wall has native/rendered evidence; the full intended moveset does not.",
+    "v2_retired_ids": [
+      "sans_gaster_colossus",
+      "sans_soul_drain",
+      "sans_causality_lock"
+    ],
+    "v2_player_facing_power_count": 10
   }
 }

@@ -12,6 +12,8 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+from compatibility import scrub
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = Path("addon/build/recognition-evidence")
 NATIVE_SOURCE = Path("addon/src/gameTest/java/com/huntersandgates/test")
@@ -32,6 +34,9 @@ NATIVE_CLASSES = {
     "without_society": ("SocietyWireGameTests",),
 }
 REPORT_LIMIT = 4 * 1024 * 1024
+DIAGNOSTIC_LIMIT = 256 * 1024
+DIAGNOSTIC_FILES_PER_LANE = 2
+NATIVE_WORLDS = (("native", "gametest-world"), ("without_society", "gametest-without-society"))
 JAVA_COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
 GAME_METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
 
@@ -119,6 +124,46 @@ def read_report(path: Path, copy_name: str) -> list[ET.Element]:
     return cases
 
 
+def collect_diagnostics(folder: Path) -> dict:
+    """Retain at most one log tail and one crash-report head per native lane."""
+    diagnostics = {}
+    for lane, world in NATIVE_WORLDS:
+        result = {"files": [], "errors": []}
+        diagnostics[lane] = result
+        directory = ROOT / "addon/build" / world
+        try:
+            crash = max((path for path in (directory / "crash-reports").glob("*.txt") if path.is_file()),
+                        key=lambda path: (path.stat().st_mtime_ns, path.name), default=None)
+            candidates = [("latest.log", directory / "logs/latest.log", True)]
+            if crash is not None:
+                candidates.append(("crash.txt", crash, False))
+        except OSError as error:
+            result["errors"].append(scrub(str(error))[:2000])
+            candidates = [("latest.log", directory / "logs/latest.log", True)]
+        for name, path, tail in candidates[:DIAGNOSTIC_FILES_PER_LANE]:
+            try:
+                if not path.is_file():
+                    continue
+                with path.open("rb") as stream:
+                    size = os.fstat(stream.fileno()).st_size
+                    if tail:
+                        stream.seek(max(0, size - DIAGNOSTIC_LIMIT))
+                    data = stream.read(DIAGNOSTIC_LIMIT)
+                scrubbed = scrub(data.decode("utf-8", errors="replace")).encode("utf-8")
+                retained = scrubbed[:DIAGNOSTIC_LIMIT].decode("utf-8", errors="ignore").encode("utf-8")
+                target = folder / (lane + "-" + name)
+                target.write_bytes(retained)
+                result["files"].append({
+                    "source": str(path.relative_to(ROOT)), "artifact": target.name,
+                    "portion": "tail" if tail else "head", "source_bytes": size,
+                    "read_bytes": len(data), "retained_bytes": len(retained),
+                    "truncated": size > len(data) or len(scrubbed) > len(retained),
+                })
+            except OSError as error:
+                result["errors"].append(scrub(str(error))[:2000])
+    return diagnostics
+
+
 def verify() -> int:
     folder = ROOT / EVIDENCE
     folder.mkdir(parents=True, exist_ok=True)
@@ -131,6 +176,7 @@ def verify() -> int:
                   for name in ("unit", "native", "without_society")},
     }
     try:
+        summary["diagnostics"] = collect_diagnostics(folder)
         summary["source"] = source_identity()
         recorded = json.loads((folder / "selection.json").read_text(encoding="utf-8"))
         expected = {"schema": 1, "source": summary["source"], **selection()}
@@ -149,16 +195,25 @@ def verify() -> int:
             units[cls] = len(cases)
         summary["unit_tests"] = units
         native = {}
-        for lane, world in (("native", "gametest-world"), ("without_society", "gametest-without-society")):
-            path = ROOT / "addon/build" / world / "gametest-results.xml"
-            cases = read_report(path, lane + ".xml")
-            require(all(case.get("classname", "").startswith("huntersgates:") for case in cases),
-                    "Unexpected native namespace: " + lane)
-            names = [case.get("name", "") for case in cases]
-            require(Counter(names) == Counter(expected["native_methods"][lane]),
-                    "Native results must match every selected method exactly once: " + lane)
-            native[lane] = {"passed": len(cases), "methods": sorted(names)}
+        for lane, world in NATIVE_WORLDS:
+            result = {"status": "fail", "step": summary["steps"][lane]}
+            native[lane] = result
+            try:
+                path = ROOT / "addon/build" / world / "gametest-results.xml"
+                cases = read_report(path, lane + ".xml")
+                require(all(case.get("classname", "").startswith("huntersgates:") for case in cases),
+                        "Unexpected native namespace: " + lane)
+                names = [case.get("name", "") for case in cases]
+                require(Counter(names) == Counter(expected["native_methods"][lane]),
+                        "Native results must match every selected method exactly once: " + lane)
+                result.update({"passed": len(cases), "methods": sorted(names)})
+                require(result["step"] == "success", "Selected Gradle step did not succeed: " + lane)
+                result["status"] = "pass"
+            except Exception as error:
+                result["error"] = str(error)[:2000]
         summary["native_tests"] = native
+        failed = [lane for lane, result in native.items() if result["status"] != "pass"]
+        require(not failed, "Native verification failed: " + ", ".join(failed))
         require(all(outcome == "success" for outcome in summary["steps"].values()),
                 "Every selected Gradle step must finish successfully")
         summary["status"] = "pass"

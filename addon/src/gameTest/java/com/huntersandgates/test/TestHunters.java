@@ -97,6 +97,13 @@ final class TestHunters implements AutoCloseable {
         var sent=new ArrayList<Packet<?>>();
         Object next;
         while((next=channel.readOutbound())!=null){
+            // Real login writes codec-configuration tasks as well as packets. This mock retains
+            // Packet objects instead of encoding bytes, so there is no byte pipeline to reconfigure.
+            if(next instanceof net.minecraft.network.UnconfiguredPipelineHandler.InboundConfigurationTask
+                    ||next instanceof net.minecraft.network.UnconfiguredPipelineHandler.OutboundConfigurationTask){
+                io.netty.util.ReferenceCountUtil.release(next);
+                continue;
+            }
             if(!(next instanceof Packet<?> packet))throw new AssertionError("Unexpected mock transport output: "+next.getClass());
             sent.add(packet);
         }

@@ -5,14 +5,34 @@ The shared stability and CityWorld provider sources are reconciled, including
 bounded native street discovery, exact path reconstruction, current physical
 clearance and preservation of pending native vehicle bodies. The receipt-clock
 fix preserves steady rendered eye cues when native world time is corrected.
-The existing destruction and regional telemetry owners are also integrated.
+The original Living Time owner, destruction journal and regional telemetry
+owners are also integrated. Destruction restrictions release only after the
+original funded repair and physical restoration agree.
+
+The city/transport pilot now includes explicit owner commissioning of actual
+CityWorld `ParkingLot` endpoints. An immutable native variant in the existing
+infrastructure owner records separate pedestrian service points, measured
+connectors and original road berths. It uses the original CityLife public
+property/bootstrap and existing paid taxi, parcel, ticket, escrow and native
+vehicle owners. Native freight cannot arrive through abstract elapsed time.
+This pilot does not create or claim completed buildings, other city facilities,
+NPC services, private storage, rail, air or water endpoint contracts.
+
+`/hgintegration ui` opens the native read-only diagnostic view. It reports
+published owner health, transport counts, checkpoint file observations, clock
+domains, measured performance, provider versions and local binding conflicts.
+Paging, filtering, refresh and the native key editor preserve existing state.
+See `docs/SYSTEM_DIAGNOSTICS_UI.md` for the exact observation boundaries.
 
 Read `docs/SYSTEM_INTEGRATION_STABILITY.md` for the current scope and
-`docs/modern-city-overhaul/NATIVE_STREET_ACCEPTANCE.md` for the genuine dedicated
-server fresh/reopen proof. All required original native, rendered, optional-mod
+`docs/modern-city-overhaul/NATIVE_STREET_ACCEPTANCE.md` and
+`docs/modern-city-overhaul/NATIVE_PARKING_ACCEPTANCE.md` for the dedicated-server
+street and paid endpoint proofs. All required original native, rendered, optional-mod
 absence, Windows and independent compatibility checks remain mandatory on the
-final exact source. A missing commissioned native facility plan is explicitly
-blocked. No completion, release or activation is asserted by this checkpoint.
+final exact source. A missing or incompatible commissioned native facility plan
+is explicitly blocked. Component passes on earlier source trees and incomplete
+local rendered attempts do not qualify the final candidate. No completion,
+release or activation is asserted by this checkpoint.
 
 ## Reconciled source owners
 

@@ -27,10 +27,35 @@ inferred from arbitrary blocks outside an admitted native road lot.
 
 Native facilities remain an explicit integration boundary. A generated lot's
 type and street height do not establish a usable door, complete building,
-property permission or commissioning receipt. Paid native routes therefore
-still require real endpoints from the existing infrastructure owner. The
-integration report identifies a missing native facility plan as blocked;
-provider admission or road-component success cannot make it healthy.
+property permission or commissioning receipt. The bounded city/transport pilot
+now admits actual `ParkingLot` endpoints through an explicit owner command and
+an immutable native variant of the existing infrastructure checkpoint. It
+measures the service point, public pedestrian connector and distinct original
+road berth. Original CityLife public property and one-time country bootstrap,
+taxi tickets, parcel custody, escrow and native vehicle identities remain
+authoritative. Unsupported endpoint capabilities remain unavailable. The
+integration report identifies a missing or incompatible commissioned native
+facility plan as blocked; provider admission or road-component success cannot
+make it healthy. See `modern-city-overhaul/NATIVE_PARKING_ACCEPTANCE.md` for the
+actual commissioning, paid travel, owner recovery and cold-clock proof contract.
+
+The original Living Time owner now publishes the shared calendar projection.
+Its opt-in 60/35/5/5-minute settings change the solar display while native
+elapsed time, transport deadlines and payment timing retain their original
+clock. The destruction journal projects its own transport restrictions and
+authenticated history through existing owners; repair requires the original
+funding and restored physical evidence. Neither integration creates a second
+calendar, wallet, journal or scheduler.
+
+The native diagnostic screen at `/hgintegration ui` displays only bounded
+published observations and file metadata. It includes health, transport,
+saved-state paths, clock domains, completed performance samples, exact provider
+versions and local key conflicts, with paging, filtering and correlated refresh.
+It does not load missing owners, decode or repair checkpoints, request chunks,
+or change key bindings. Its original rendered proof exercises the actual native
+command, network reply, widgets and connection replacement. The new pixel
+measurement retains Inter font strokes at their original framebuffer resolution;
+existing bitmap-font screen checks remain unchanged.
 
 The powers acceptance gate now requires twenty-three exact-source execution leaves,
 including the native city present/absent, rendered, geographic-terrain and
@@ -38,8 +63,10 @@ two-process street proof jobs, plus the original Linux/Windows workshop and
 native process-restart gates. `SYSTEM_INTEGRATION_ACCEPTANCE.md` records the
 complete current inventory. The independent compatibility receipt and all
 remaining feature, migration, delivery and release gates remain required.
-`modern-city-overhaul/NATIVE_STREET_ACCEPTANCE.md` documents the new road proof,
-its physical controls, source freeze and limits. Current native/rendered
+`modern-city-overhaul/NATIVE_STREET_ACCEPTANCE.md` documents the road proof,
+its physical controls, source freeze and limits. Paid parking adds required
+steps inside the same native-street execution leaf. The original job inventory,
+assertions and time limits remain unchanged. Current native/rendered
 acceptance must come from receipts for the final reviewed tree; this document
 does not claim those runs passed or authorize publication or activation.
 

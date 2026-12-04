@@ -29,15 +29,23 @@ attempt. Existing original evidence verifiers remain mandatory.
 | --- | ---: | --- |
 | `build-and-test` | 1 | Build, complete ordinary native tests, authentic God and NPC Aegis acquisitions, optional Society absence, packaging |
 | `native-staff` | 1 | Native staff registries, control/combat behavior and original rendered evidence |
-| `client-smoke` | 1 | Original rendered client, appearance and history checks |
+| `client-smoke` | 1 | Original rendered client, appearance and history checks, plus actual diagnostics command/widgets/refresh/rejoin and original text pixels |
 | `city-smoke` | 4 | Actual city save/rejoin, two generation orders and city-disabled controls |
 | `modern-smoke` | 5 | Full native transport, rendered paid journeys, coastal ferry and two independent modern orders |
-| `native-city-smoke` | 7 | Provider present/absent, two rendered seeds, geographic native/rendered proofs and two-process native street navigation |
+| `native-city-smoke` | 7 | Provider present/absent, two rendered seeds, geographic native/rendered proofs, native street navigation and paid parking owner/custody recovery |
 | `workshop-preflight` | 2 | Original Linux workshop diagnostic plus actual Windows native/save qualification |
 | `workshop-restart` | 2 | All six original custody boundaries across separate native JVMs on Linux and Windows |
 
 The strict inventory is defined by `tools/integration_acceptance.py`; the powers
 workflow's acceptance job waits for all eight groups.
+
+The native-street leaf retains its original road execution and verification
+steps, then requires the separate paid parking proof and independent verifier.
+Its original 35-minute job bound is unchanged. A road-only success cannot
+qualify the new endpoint integration. The parking proof retains actual native
+owner files, exact source/classes/runtime, paid taxi and parcel identities,
+commissioning interruption recovery and original Living Time continuity.
+See `modern-city-overhaul/NATIVE_PARKING_ACCEPTANCE.md` for its complete contract.
 
 ## Original Windows and restart gates
 

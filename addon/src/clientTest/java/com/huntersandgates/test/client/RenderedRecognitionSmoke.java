@@ -80,9 +80,10 @@ public final class RenderedRecognitionSmoke {
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final long started = System.nanoTime();
+    private final CityFixtureWatchdog watchdog;
     private final List<String> commands = new ArrayList<>();
     private Step current;
-    private long stepStarted;
+    private long watchdogStep;
     private int tick, worldFrames, renderedFrames, lastGuiStepFrame = -1;
     private int captureAfter;
     private boolean finished, inTick, creating, reopening;
@@ -97,6 +98,9 @@ public final class RenderedRecognitionSmoke {
         require(Boolean.getBoolean("huntersgates.recognitionClientSmoke") && Set.of("initial", "reopen").contains(stage),
                 "Select the isolated recognition client profile and an exact stage");
         require(source.matches("[0-9a-f]{40}"), "Recognition evidence requires an exact source commit");
+        watchdog = new CityFixtureWatchdog(stage.equals("initial")
+                ? CityFixtureWatchdog.Fixture.RECOGNITION_INITIAL : CityFixtureWatchdog.Fixture.RECOGNITION_REOPEN,
+                output, started, stage.equals("initial") ? 660_000_000_000L : 420_000_000_000L, STEP_LIMIT);
         if (stage.equals("reopen")) loadCheckpoint();
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -150,6 +154,8 @@ public final class RenderedRecognitionSmoke {
         waitFor("actual singleplayer owner joined", this::joined);
         action("retain connected client identity", () -> { playerId = mc.player.getUUID(); creating = false; });
         serverAwait("native society ready", NativeRecognitionClientProbe::ready);
+        serverAction("prepare disposable recognition site", probe::prepareSite);
+        serverAwait("recognition site entity sections ready", probe::siteReady);
         serverAction("prepare native public achievement and canonical witness", probe::prepare);
         commandChange("enable", true);
         commandChange("disable", false);
@@ -302,7 +308,7 @@ public final class RenderedRecognitionSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
-        if (finished || captureName == null || renderedFrames < captureAfter || worldFrames == 0) return;
+        if (finished || !watchdog.active() || captureName == null || renderedFrames < captureAfter || worldFrames == 0) return;
         try {
             if (capturePolicy != null) {
                 require(societyReady(SocietyView.Page.SETTINGS) && recognitionEnabled() == capturePolicy,
@@ -388,13 +394,10 @@ public final class RenderedRecognitionSmoke {
     }
 
     private void tick(ClientTickEvent.Post event) {
-        if (finished || inTick) return;
+        if (finished || !watchdog.active() || inTick) return;
         inTick = true;
         try {
             tick++;
-            long now = System.nanoTime();
-            require(now - started < (stage.equals("initial") ? 660_000_000_000L : 420_000_000_000L), "Recognition client stage exceeded its total deadline");
-            if (current != null) require(now - stepStarted < STEP_LIMIT, "Recognition client step timed out: " + current.name());
             if (creating && mc.screen instanceof ConfirmScreen screen
                     && (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
                     || screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {
@@ -410,12 +413,16 @@ public final class RenderedRecognitionSmoke {
                 if (mc.screen != null && renderedFrames == lastGuiStepFrame) return;
                 current = steps.poll();
                 if (current == null) {
+                    if (!watchdog.finish()) return;
                     finished = true; report("passed", null);
                     LOG.info("HUNTERS_GATES_RECOGNITION_CLIENT_PASSED {}: {} checks", stage, passed.size()); mc.stop(); return;
                 }
-                stepStarted = now; LOG.info("Recognition client {}: {}", stage, current.name()); report("running", null); current.begin().run();
+                watchdogStep = watchdog.beginStep(current.name(), System.nanoTime());
+                if (watchdogStep < 0) return;
+                LOG.info("Recognition client {}: {}", stage, current.name()); report("running", null); current.begin().run();
             }
             if (current.done().getAsBoolean()) {
+                if (!watchdog.completeStep(watchdogStep)) return;
                 require(!passed.contains(current.name()), "Duplicate acceptance check name: " + current.name());
                 passed.add(current.name()); current = null;
                 if (mc.screen != null) lastGuiStepFrame = renderedFrames;
@@ -438,9 +445,21 @@ public final class RenderedRecognitionSmoke {
     }
 
     private void fail(Throwable error) {
-        if (finished) return;
+        if (finished || !watchdog.active()) return;
         finished = true; LOG.error("HUNTERS_GATES_RECOGNITION_CLIENT_FAILED {} at {}", stage, current == null ? "startup" : current.name(), error);
-        report("failed", error.toString()); mc.stop();
+        report("failed", error.toString());
+        // Keep the independent deadline alive while native chunk work drains. A
+        // blocked disconnect cannot be bounded by this render-thread callback.
+        if (watchdog.beginStep("failed recognition fixture shutdown", System.nanoTime()) < 0) return;
+        try {
+            if (mc.level != null) mc.level.disconnect();
+            mc.disconnect(new TitleScreen());
+        } catch (Throwable shutdown) {
+            LOG.error("Recognition failure cleanup also failed", shutdown);
+        } finally {
+            if (mc.getSingleplayerServer() == null) watchdog.finish();
+            mc.stop();
+        }
     }
 
     private void report(String status, String error) {
@@ -457,7 +476,7 @@ public final class RenderedRecognitionSmoke {
             result.put("performance", stage.equals("initial") ? performance.evidence() : Map.of());
             result.put("first_process_id", firstProcessId); result.put("error", error);
             if (current != null) result.put("current_step", current.name());
-            Files.writeString(output.resolve(stage + ".json"), JSON.toJson(result), StandardCharsets.UTF_8);
+            watchdog.publishReport(JSON.toJson(result));
         } catch (Exception writing) { LOG.error("Cannot write recognition evidence", writing); }
     }
 

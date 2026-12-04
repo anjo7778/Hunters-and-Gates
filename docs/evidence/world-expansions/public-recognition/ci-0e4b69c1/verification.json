@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "source_commit": "0e4b69c1c015e800bbbb9560349d5edaa2593be2",
+  "scope": "public Hunter recognition integrated-client acceptance",
+  "error": "Missing, linked or oversized recognition report: reopen.json"
+}

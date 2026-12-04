@@ -38,6 +38,7 @@ CAPTURES = {
 CHECKS = {
     "initial": (
         "actual singleplayer owner joined", "native society ready",
+        "prepare disposable recognition site", "recognition site entity sections ready",
         "prepare native public achievement and canonical witness",
         "command enable changes actual owner policy", "command disable changes actual owner policy",
         "recognition_policy_off screenshot saved", "GUI first enable changes actual owner policy",

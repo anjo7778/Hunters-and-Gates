@@ -1,0 +1,112 @@
+{
+  "diagnostics": {
+    "native": {
+      "errors": [],
+      "files": [
+        {
+          "artifact": "native-latest.log",
+          "portion": "tail",
+          "read_bytes": 65228,
+          "retained_bytes": 65020,
+          "source": "addon/build/gametest-world/logs/latest.log",
+          "source_bytes": 65228,
+          "truncated": false
+        }
+      ]
+    },
+    "without_society": {
+      "errors": [],
+      "files": [
+        {
+          "artifact": "without_society-latest.log",
+          "portion": "tail",
+          "read_bytes": 57734,
+          "retained_bytes": 57656,
+          "source": "addon/build/gametest-without-society/logs/latest.log",
+          "source_bytes": 57734,
+          "truncated": false
+        }
+      ]
+    }
+  },
+  "native_tests": {
+    "native": {
+      "methods": [
+        "academydirectoryhonorsaninstructorscurrentconcealment",
+        "academypanelusesnativeresidenceandrejectsforeignassignment",
+        "academypaysnativeinstructorandawardsonlyoneearnedsession",
+        "academyusescurrentresidencebeforechargingoracceptingamentor",
+        "actualnativereportedincidentcreatesonecasewithoutasecondpenalty",
+        "actualtheftconservesnativewalletsandwitnessesandsurvivessave",
+        "articlearchivepreservesactualpublicationandanonymousname",
+        "automaticscanfindsloggedinpublichunteronce",
+        "automaticscanreachesdisclosedhunterbeyondtwofullcandidatepages",
+        "futureandcorruptserviceextensionssurvivenativesave",
+        "genuinenativeraidandsolocountersfeedpublicnewsandleaderboards",
+        "hiddenunknownandrankonlyprofilescannotberecognized",
+        "investigationbountypaysactualofficerworkandunusedescrowrefundsonce",
+        "legacynativesavedoesnotinventservicesduringread",
+        "licenseblocksrealnativeentrybeforepaymentandpreservesindependentreturn",
+        "nativepublicclearsproduceonegreetingwithoutrewards",
+        "nativetrainingrecordsstudentsandcannotbetoppedupbyacademy",
+        "nativewalletandlargesocialcheckpointsavetogether",
+        "noncombatcareergatesrealnativecontractsandpreservesidentity",
+        "nonownercannotenablerecognitionthroughguiordirectservice",
+        "optinandglobalcooldownsurviveactualnativesaveload",
+        "paidintelligenceusesnativemoneyandneverdiscloseshiddenrecords",
+        "personalacademycoursesrequireactualnewnativeclearsandretaincertificates",
+        "physicalpresenceavailabilityandsightgaterecognition",
+        "quarantinednativesocietydatacannotbereplacedbyrecognition",
+        "realnearbyofficialcanacceptbribeandactualwitnessesexposeit",
+        "repeatedsupportedcrimessanctionactualguildwithoutreplacingitsowner",
+        "samecyclefundedworkcannotberefundedandpaystheactualinvestigator",
+        "sharedraidmemorycomesfromactualnativeparticipants",
+        "unawakenedregistrationcannotcreateorupgradeanativehunterlicense",
+        "undisclosedeventsandinactivelicensesdonotproducefame",
+        "voluntaryraidcompetitionusesactualnativeactivitieswithoutaddingrewards",
+        "witnessedrivalrycandeclinetherealnativeindependentparty"
+      ],
+      "passed": 33,
+      "status": "pass",
+      "step": "success"
+    },
+    "without_society": {
+      "methods": [
+        "boundedcommercecardtypesroundtrip",
+        "boundedsocietypagespreservefullactionexplanations",
+        "malformedsocietychoicesfailbeforeservermutation",
+        "malformedtournamentlimitsfailbeforeclientmutation",
+        "missingnativesocietyproducessafereadonlyportal",
+        "oversizedliveterrainisrejectedbeforeallocation",
+        "tournamentlimitleaseusesboundedclientonlycodec",
+        "tournamentpagepreserveslegacyidsandauthenticatedchoices"
+      ],
+      "passed": 8,
+      "status": "pass",
+      "step": "success"
+    }
+  },
+  "schema": 1,
+  "scope": "Selected recognition, life, civic, service-storage and optional-Society checks only",
+  "source": {
+    "commit": "0e4b69c1c015e800bbbb9560349d5edaa2593be2",
+    "ref": "refs/heads/planning/solo-leveling-world-expansions",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "run_attempt": "1",
+    "run_id": "47438497971"
+  },
+  "status": "pass",
+  "steps": {
+    "native": "success",
+    "unit": "success",
+    "without_society": "success"
+  },
+  "unit_tests": {
+    "com.huntersandgates.society.civic.CivicStateTest": 23,
+    "com.huntersandgates.society.life.LifeStateTest": 12,
+    "com.huntersandgates.society.life.PlayerAcademyProgressTest": 3,
+    "com.huntersandgates.society.life.PublicRecognitionStateTest": 8,
+    "com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest": 9,
+    "com.huntersandgates.society.recognition.PublicRecognitionRulesTest": 4
+  }
+}

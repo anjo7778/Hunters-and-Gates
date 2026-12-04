@@ -27,10 +27,16 @@ import java.util.concurrent.locks.LockSupport;
  */
 final class CityFixtureWatchdog implements AutoCloseable {
     enum Fixture {
-        SMOKE("huntersgates.citySmoke", "city-smoke"), AUDIT("huntersgates.cityAudit", "city-audit");
+        SMOKE("huntersgates.citySmoke", "city-smoke"), AUDIT("huntersgates.cityAudit", "city-audit"),
+        RECOGNITION_INITIAL("huntersgates.recognitionClientSmoke", "recognition-initial", "initial.json"),
+        RECOGNITION_REOPEN("huntersgates.recognitionClientSmoke", "recognition-reopen", "reopen.json");
         final String property;
         final String label;
-        Fixture(String property, String label) { this.property = property; this.label = label; }
+        final String reportFile;
+        Fixture(String property, String label) { this(property, label, "result.json"); }
+        Fixture(String property, String label, String reportFile) {
+            this.property = property; this.label = label; this.reportFile = reportFile;
+        }
     }
 
     private static final int MAX_THREAD_CANDIDATES = 512;
@@ -80,7 +86,7 @@ final class CityFixtureWatchdog implements AutoCloseable {
     void publishReport(String json) throws IOException {
         synchronized (reportLock) {
             if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;
-            writeAtomically(output.resolve("result.json"), json);
+            writeAtomically(output.resolve(fixture.reportFile), json);
             latestReport = json;
         }
     }
@@ -116,6 +122,8 @@ final class CityFixtureWatchdog implements AutoCloseable {
                 failed.addProperty("status", "failed");
                 failed.addProperty("recorded_at", Instant.now().toString());
                 failed.addProperty("current_step", timeout.step());
+                if (failed.has("error") && !failed.get("error").isJsonNull())
+                    failed.add("prior_error", failed.get("error").deepCopy());
                 failed.addProperty("error", "Disposable city fixture watchdog: " + timeout.reason() + " deadline exceeded");
                 JsonObject details = new JsonObject();
                 details.addProperty("reason", timeout.reason());
@@ -127,7 +135,7 @@ final class CityFixtureWatchdog implements AutoCloseable {
                 details.addProperty("diagnostic_file", diagnostic);
                 details.addProperty("evidence_scope", "last completed report; no post-timeout world queries");
                 failed.add("watchdog", details);
-                writeAtomically(output.resolve("result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));
+                writeAtomically(output.resolve(fixture.reportFile), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));
             }
         } catch (Throwable error) {
             // Class names only: throwable messages can contain unrelated paths.

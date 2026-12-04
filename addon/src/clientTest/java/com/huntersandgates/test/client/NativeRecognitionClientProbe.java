@@ -112,8 +112,8 @@ public final class NativeRecognitionClientProbe {
         return true;
     }
 
-    /** Owns only the disposable fixture. It does not enable recognition or invoke its encounter service. */
-    public void prepare(ServerPlayer player) {
+    /** Move the real owner first; native entity sections must finish loading before any witness is created. */
+    public void prepareSite(ServerPlayer player) {
         require(playerId == null && ready(player) && CountryServer.canEdit(player),
                 "Recognition fixture requires the actual fresh integrated owner after native bootstrap");
         require(player.level().dimension().equals(Level.OVERWORLD) && player.isAlive()
@@ -152,7 +152,29 @@ public final class NativeRecognitionClientProbe {
             level.setBlockAndUpdate(pad.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState());
         player.connection.teleport(position.x, position.y, position.z, 0, 0);
         player.setNoGravity(true); player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+    }
 
+    /** Read-only polling of the actual destination; no forced tickets, synthetic ticks, or presence repair. */
+    public boolean siteReady(ServerPlayer player) {
+        actor(player);
+        require(position != null && primary == null && owned.isEmpty(), "Wait for the site before preparing observers");
+        if (player.position().distanceToSqr(position) >= 0.01) return false;
+        int minX = Math.floorDiv((int) Math.floor(position.x) - 20, 16);
+        int maxX = Math.floorDiv((int) Math.floor(position.x) + 20, 16);
+        int minZ = Math.floorDiv((int) Math.floor(position.z) - 20, 16);
+        int maxZ = Math.floorDiv((int) Math.floor(position.z) + 20, 16);
+        for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++)
+            if (!player.serverLevel().isPositionEntityTicking(new BlockPos(x * 16, 81, z * 16))) return false;
+        return true;
+    }
+
+    /** Owns only the disposable fixture. It does not enable recognition or invoke its encounter service. */
+    public void prepare(ServerPlayer player) {
+        require(siteReady(player), "The real destination entity sections must be ticking before witness creation");
+        var services = services(player);
+        var registration = services.civic().registration(playerId);
+        require(registration != null && registration.player() && registration.country() == country,
+                "Prepared owner registration must survive site loading");
         long beforeNative = nativeClears(player), beforeCivic = registration.raids();
         require(beforeNative == 0 && beforeCivic == 0, "Fresh owner must have no seeded clear history");
         for (int i = 0; i < 25; i++) RankerCareerManager.recordGateClear(player, UUID.randomUUID(), 1, false, true);
@@ -215,8 +237,16 @@ public final class NativeRecognitionClientProbe {
             hunter.setDeltaMovement(Vec3.ZERO);
             HunterPresenceManager.syncIdentity(profile, hunter, player.serverLevel().getGameTime());
             require(player.serverLevel().addFreshEntity(hunter), "Native witness could not enter the real level");
-            require(canonical(player, observer) != null && !profile.isAvailable(),
-                    "Witness must be a real canonical native presence excluded from combat scheduling");
+            require(canonical(player, observer) != null,
+                    "Witness must be a real loaded canonical native presence: loaded="
+                            + (player.serverLevel().getEntity(observer.entityId()) == hunter)
+                            + ", alive=" + hunter.isAlive() + ", removed=" + hunter.isRemoved()
+                            + ", profile_matches=" + (HunterPresenceManager.profileFor(data, hunter) == profile)
+                            + ", presence_matches=" + observer.entityId().equals(profile.presenceEntityId)
+                            + ", managed=" + HunterPresenceManager.isSocietyCombatant(hunter));
+            require(services.life().person(profile.hunterId).career() == LifeState.Career.ASSOCIATION,
+                    "Witness biography must retain its actual noncombat Association career");
+            require(!profile.isAvailable(), "Native combat scheduling must exclude the noncombat Association witness");
             countries.setDirty(); SocietyServices.changed(player.server);
             return observer;
         } catch (RuntimeException failure) {

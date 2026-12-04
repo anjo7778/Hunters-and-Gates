@@ -1,0 +1,112 @@
+{
+  "artifacts": {
+    "client": {
+      "archive_bytes": 24665,
+      "archive_sha256": "2e5caa63f11b2aa2fd1fad41af0f9842a34a861bfc3c332733bd2614b6cc9255",
+      "id": 15897333583,
+      "name": "huntersgates-recognition-client-0e4b69c1c015e800bbbb9560349d5edaa2593be2-1"
+    },
+    "native": {
+      "archive_bytes": 28554,
+      "archive_sha256": "37216edfb462947541db1f512eb8f09fbaedc9c2e9316b34453c9dc7252e726d",
+      "id": 15897407322,
+      "name": "huntersgates-recognition-0e4b69c1c015e800bbbb9560349d5edaa2593be2-1"
+    }
+  },
+  "branch": "planning/solo-leveling-world-expansions",
+  "client": {
+    "checkpoint_written": false,
+    "completed_creation_and_world_entry_checks": 17,
+    "conclusion": "failure",
+    "error": "Witness must be a real canonical native presence excluded from combat scheduling",
+    "failed_step": "prepare native public achievement and canonical witness",
+    "failure_shutdown": "Client stopped and server began saving worlds; the process remained alive until the outer 12-minute timeout. No completed world-save or reopen acceptance is claimed.",
+    "first_launch_exit_code": 124,
+    "initial_report_recorded_at": "2026-12-04T22:47:33.973294411Z",
+    "job_id": 145409757877,
+    "performance_cases": 0,
+    "rendered_acceptance": "not established",
+    "reopen": "skipped",
+    "screenshots": 0,
+    "verifier_rejection_tests_passed": 12
+  },
+  "commit": "0e4b69c1c015e800bbbb9560349d5edaa2593be2",
+  "limits": [
+    "The 100 focused regression checks passed; the overall workflow failed its client job.",
+    "The failed client reached a real world, but owner controls, a greeting, crowd measurements and cold reopening were not reached.",
+    "This receipt does not establish integration with other development branches or activate a managed release."
+  ],
+  "native": {
+    "conclusion": "success",
+    "duplicates": 0,
+    "errored": 0,
+    "extra": 0,
+    "failed": 0,
+    "independent_source_and_xml_audit": "passed",
+    "job_id": 145409758138,
+    "missing": 0,
+    "native_passed": 33,
+    "skipped": 0,
+    "unit_passed": 59,
+    "without_society_passed": 8
+  },
+  "overall": "failure",
+  "retained_reports": {
+    "initial.json": {
+      "bytes": 1550,
+      "sha256": "94b98cf1c75af7c1010157aaf35706852400a3ddc119019179a9aa1a9b76fa4f"
+    },
+    "native.xml": {
+      "bytes": 4119,
+      "sha256": "3b6764bdf8e06403587fc8473df3aabff3d8129e31b9903cea7fef0ec64de90a"
+    },
+    "result.json": {
+      "bytes": 4694,
+      "sha256": "d5ee30bc6c536ecb05dec1fe4696ae442c395258bf3752f96f1af6eba0dac8df"
+    },
+    "selection.json": {
+      "bytes": 3429,
+      "sha256": "4651651e083c24dd614fd8cb1ad015e3c170988316ce9af78a53edf717f121cc"
+    },
+    "unit-com.huntersandgates.society.civic.CivicStateTest.xml": {
+      "bytes": 4165,
+      "sha256": "dc4e0c7ba563255a38bd8e0bcb51ce9a2e68cf615b6acfe4f1ec226b7fcc7d92"
+    },
+    "unit-com.huntersandgates.society.life.LifeStateTest.xml": {
+      "bytes": 2215,
+      "sha256": "42f5d8baf25444f8d9a7ccfed2aaf4657980f3d4bcad8078e5bdb7bf3cd8b65e"
+    },
+    "unit-com.huntersandgates.society.life.PlayerAcademyProgressTest.xml": {
+      "bytes": 833,
+      "sha256": "2c1fa90ffb04c152147b4eb0082de152966c80600fc45f0aeb4af9876c7f5a6a"
+    },
+    "unit-com.huntersandgates.society.life.PublicRecognitionStateTest.xml": {
+      "bytes": 1698,
+      "sha256": "714b3e0f98bb69bafbec3d451c3f5943c3b919046ea07323209bf3222baaeea2"
+    },
+    "unit-com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest.xml": {
+      "bytes": 1995,
+      "sha256": "8f3730b8e33e4f195f813a401e1bbdff1240d27478c51d19658d2294a87de570"
+    },
+    "unit-com.huntersandgates.society.recognition.PublicRecognitionRulesTest.xml": {
+      "bytes": 1042,
+      "sha256": "b8f446e3bc23b17a1befec026bd234dc3e3aaa88cc30ac8afe03622bbbde830f"
+    },
+    "verification.json": {
+      "bytes": 247,
+      "sha256": "8b6ec4797c4dd27fcb01712f031a165c04326378f37fbfea7fffda8886cdcab2"
+    },
+    "without_society.xml": {
+      "bytes": 1025,
+      "sha256": "b30f28a45a1535b3fcdb04607073b93ee80a7abe6f24f0597223158ae8de8617"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47438497971,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47438497971",
+  "schema": 1,
+  "scope": "Focused public recognition regression and attempted integrated-client acceptance",
+  "tree": "4f7ec4001a7c1f9da329b96efcbd747b31141dab",
+  "verification_timezone": "America/Toronto",
+  "verified_on": "2026-12-04"
+}

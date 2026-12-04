@@ -18,8 +18,8 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Real player-list lifecycles and disk state. Prior awakening is a disclosed fixture, not an earned journey. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansV2LifecycleGameTests {
-    private static TestHunters owner(GameTestHelper h){
-        var f=TestHunters.opposing(h);f.observeNativePresences();f.acknowledgeNativeTeleports();var p=f.player;
+    private static TestHunters owner(GameTestHelper h)throws Exception{
+        var f=TestHunters.opposing(h);f.observeNativePresences();var p=f.player;SanctuaryRecoveryControls.acknowledgeTravel(h,p);
         var feet=h.absolutePos(new BlockPos(8,2,8));p.setPos(feet.getX()+.5,feet.getY(),feet.getZ()+.5);p.setNoGravity(true);
         f.state().Level=f.state().prevLevel=100;f.state().Intelligence=100;PowerProfiles.assignForTest(p,PowerFamily.SANS);PowerProfiles.ensureAwakening(p);
         f.state().MP=HunterMana.maximum(p);SansV2Loadouts.migrate(p);
@@ -45,7 +45,7 @@ public final class SansV2LifecycleGameTests {
         }finally{if(replacement!=null){replacement.server.getPlayerList().remove(replacement);replacement.discard();}f.close();}
     }
     @GameTest(template="formation_arena",batch="sans_v2_lifecycle",setupTicks=4,timeoutTicks=80)
-    public static void sansV2ActualLogoutAndDiskReconnectPreserveStateWithoutResumingPaidSources(GameTestHelper h){
+    public static void sansV2ActualLogoutAndDiskReconnectPreserveStateWithoutResumingPaidSources(GameTestHelper h)throws Exception{
         var f=owner(h);var p=f.player;var profile=p.getGameProfile();var saved=p.getData(SansV2Loadouts.DATA).copy();
         p.getInventory().setItem(4,new ItemStack(Items.DIAMOND,3));cast(h,p);double paid=HunterMana.current(p);
         f.close();

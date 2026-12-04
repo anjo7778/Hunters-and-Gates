@@ -177,6 +177,11 @@ public final class NativeCastCommits {
         var frame=current();return frame!=null&&frame.actor==actor&&frame.ability.id().equals(id)&&frame.open&&valid(frame)
                 ?frame.blasters:SansBlasterProfiles.local(actor,PowerCombat.operationAbility(id));
     }
+    /** Immutable real native invocation snapshot; internal/replayed operations receive no refinement authority. */
+    public static double sansRefinement(LivingEntity actor,String id){
+        var frame=current();return frame!=null&&frame.actor==actor&&frame.ability.id().equals(id)&&frame.open&&valid(frame)
+                ?frame.sansRefinement:0;
+    }
     public static SansV2BoneProfiles.Quote boneQuote(LivingEntity actor,String id){
         var frame=current();return frame!=null&&frame.actor==actor&&frame.ability.id().equals(id)&&frame.open&&valid(frame)
                 ?frame.bones:SansV2BoneProfiles.local(actor,PowerCombat.operationAbility(id));

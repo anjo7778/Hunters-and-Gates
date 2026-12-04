@@ -57,7 +57,7 @@ public final class SansGasterController extends LeasedFamilyController {
         if(mode==null||!(e.actor() instanceof ServerPlayer p)||!SansCombatStates.safeExit(p)||mode==Mode.FINAL&&!SansNativeEvade.ready(p))return false;
         if(e.level().getEntitiesOfClass(SansGasterController.class,p.getBoundingBox().inflate(512),s->s.ownedBy(p)&&s.mode==mode&&!s.isRemoved()).size()>0)return false;
         retained=e;profiles=e.lease().blasters();if(profiles==null||profiles.size()!=mode.nodes||!profiles.eligible(p))return false;
-        director=new SansBlasterPlacement.Director(getUUID(),profiles.placement());
+        director=new SansBlasterPlacement.Director(getUUID(),profiles.placement(),profiles.refinement());
         setPos(p.position());entityData.set(APPEARANCE,AppearanceProfiles.snapshotForCast(p).encode());entityData.set(OWNER,Optional.of(p.getUUID()));
         startHealth=p.getHealth()+p.getAbsorptionAmount();startPosition=p.position();
         if(mode!=Mode.CONSTELLATION){var target=SansBlasterProfiles.aimed(p,acquisition());if(target==null)return false;targetId=target.getUUID();}
@@ -117,9 +117,9 @@ public final class SansGasterController extends LeasedFamilyController {
         var owner=(ServerPlayer)e.actor();var victim=mode==Mode.CONSTELLATION?null:target(e,targetId);
         if(mode!=Mode.CONSTELLATION&&victim==null){discard();return;}
         if(age==1){
-            if(mode==Mode.FINAL)judgmentWeight=SansV2FinisherRules.effectiveness(
-                    com.huntersandgates.platform.PowerOperations.karmicOutcomes(owner,victim),SansSoulRefinements.stacks(victim),
-                    victim.getHealth(),victim.getMaxHealth());
+            if(mode==Mode.FINAL){int karma=com.huntersandgates.platform.PowerOperations.karmicOutcomes(owner,victim);
+                judgmentWeight=SansV2Scaling.karmicEffectiveness(SansV2FinisherRules.effectiveness(
+                    karma,SansSoulRefinements.stacks(victim),victim.getHealth(),victim.getMaxHealth()),karma,e.lease().sansRefinement());}
             if(mode!=Mode.CONSTELLATION){packageExposure=e.claimBlasterExposure("entry",java.util.stream.IntStream.range(0,mode.nodes).toArray());if(packageExposure==null){discard();return;}}
             if(mode==Mode.FINAL&&!SansNativeEvade.beginJudgmentCommitment(owner,getUUID(),()->!isRemoved()&&leaseValid())){discard();return;}
             if(mode==Mode.FINAL)e.controlNew(victim,"interrupt",12);
@@ -199,7 +199,8 @@ public final class SansGasterController extends LeasedFamilyController {
         for(var allocation:groups.entrySet())for(var entry:allocation.getValue().entrySet()){
             if(!com.huntersandgates.formation.FormationCombatBudget.mayHit(e.actor(),entry.getKey().getUUID()))continue;
             double fraction=entry.getValue().stream().mapToDouble(s->s.fraction).sum()*(mode==Mode.FINAL?judgmentWeight:1);
-            if(mode==Mode.ARMAGEDDON)fraction*=.8+.2*Math.min(8,com.huntersandgates.platform.PowerOperations.karmicOutcomes(e.actor(),entry.getKey()))/8.0;
+            if(mode==Mode.ARMAGEDDON){int karma=com.huntersandgates.platform.PowerOperations.karmicOutcomes(e.actor(),entry.getKey());
+                fraction*=SansV2Scaling.karmicEffectiveness(.8+.2*Math.min(8,karma)/8.0,karma,e.lease().sansRefinement());}
             int[] indices=entry.getValue().stream().mapToInt(s->s.index).toArray();
             double[] weights=entry.getValue().stream().mapToDouble(s->s.fraction).toArray();
             final double admittedFraction=Math.min(1,fraction);

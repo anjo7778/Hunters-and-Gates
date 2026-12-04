@@ -100,7 +100,8 @@ public final class SansSpatialFieldController extends LeasedFamilyController {
                 boolean beam=clear&&target.getBoundingBox().inflate(.18).clip(a.origin(),end).isPresent();
                 boolean bone=boneClear&&new AABB(a.bone().subtract(.45,0,.45),a.bone().add(.45,2,.45)).intersects(target.getBoundingBox());
                 double share=(beam?.6:0)+(bone?.4:0);
-                share*=.85+.15*Math.min(8,PowerOperations.karmicOutcomes(e.actor(),target))/8.0;
+                int karma=PowerOperations.karmicOutcomes(e.actor(),target);
+                share*=SansV2Scaling.karmicEffectiveness(.85+.15*Math.min(8,karma)/8.0,karma,e.lease().sansRefinement());
                 if(share>0&&e.hitExposure(a.budget(),target,share)&&bone)e.moveTarget(target,new Vec3(0,-.6,0),4);
             }
         }

@@ -32,7 +32,7 @@ public final class SansV2BoneProfiles {
             if(!valid||actor==null||!actor.getUUID().equals(owner))return false;if(!modified())return true;
             if(!(actor instanceof ServerPlayer p)||!SansV2Loadouts.usable(p,ability))return false;
             int mastery=PowerProgression.earned(p,"sans").ordinal();
-            return quantity<=capacity(mastery)&&size<=1+mastery*.2&&size>=.5
+            return quantity<=SansV2Scaling.controlCapacity(capacity(mastery),SansV2Evolution.refinement(p),16)&&size<=1+mastery*.2&&size>=.5
                     &&(trajectory!=Trajectory.ARCED||mastery>=1)&&(trajectory!=Trajectory.PREDICTIVE||mastery>=2);
         }
         public Vec3 aim(LivingEntity actor,Vec3 manual,double speed){

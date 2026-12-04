@@ -58,7 +58,7 @@ their captured composition, costs, range and timing.
 
 There are four saved preset slots and four optional quick-load bindings. Presets
 include selected techniques, variant/mixes, quantity, independent blaster matrix,
-bone projectile profiles, placement mode, reserve and
+bone projectile profiles, sustained recovery intent, soul target count, placement mode, reserve and
 independent bone/blaster offense permissions. Loading does not cast, pay, refund
 or reset a clock. A stale advanced entitlement rejects the preset before mutation.
 An unearned baseline stays locked. The actual manually marked placement point
@@ -74,8 +74,10 @@ prioritizes observed wounded targets; it never grants an instant kill. Rapid
 fire staggers releases four ticks apart. Charged and delayed modes lengthen the
 native warning; charged pays a bounded premium for up to15%extra finite beam
 damage. The existing variant price ceiling limits both its price and bonus.
-They preserve the source's finite per-victim damage windows rather than adding
-unbounded repeat attacks. Balance and all384 rendered combinations remain acceptance work.
+Each actual victim has a bounded aggregate ledger for the source's original
+damage windows, including every staggered skull. Increasing quantity cannot copy
+that paid package into additional windows. Balance and all384 rendered
+combinations remain acceptance work.
 
 The offensive Dome uses the learned Formation damage/payment owner and also
 requires learned Dome geometry. The original zero-damage defensive Dome keeps
@@ -217,14 +219,33 @@ rules; earlier certificates and training outcomes do not complete a new cycle.
 Each stage requires fresh evidence. No rewards, ranks or resources are minted.
 
 Full finite native level values feed logarithmic refinement without the integer
-milestone reader's truncation. Native cooldown recovery, compatible blaster
-efficiency/charge/precision, construct durability and bounded regeneration use
-stable diminishing returns. Existing higher-mastery ranges, autonomous combat,
-resistance and spatial refinements remain independently earned. Numerical bounds
-on stored journal size and loaded entity work are safety budgets, not native
-level caps. No mathematical infinity or zero-tick/zero-cost attack is admitted.
-The remaining broader post-God tuning axes are acceptance work, not assumed
-implemented because a scaling helper exists.
+milestone reader's truncation. The earned divine tier and later fresh refinement
+cycles contribute separately. The runtime hooks are:
+
+| Axis | Bounded runtime effect |
+|---|---|
+| Manifestation speed | Compatible skull charge shortens, retaining at least four warning ticks |
+| Precision | Captured skull tracking can turn faster; manual aim remains manual |
+| Effective range | Compatible ordinary and extended skull ranges grow within the1024-block loaded trace bound |
+| Simultaneous control | Earned bone projectile quantity capacity grows toward16; it never grants another technique |
+| Mana efficiency | Compatible native skull quotes become more efficient, with an integer positive payment |
+| Cooldown recovery | The native cooldown write shortens toward a positive tick |
+| Soul strength | Requested control grows before unchanged immunity, native resistance, freedom and rolling-control admission |
+| Construct durability | The original physical bone panel's finite health grows |
+| Parallel combat | A paid Marionette group's total displacement work grows from12 toward24 blocks; each impulse stays at most3 blocks and each target keeps resistance and freedom checks |
+| Spatial manipulation | Pursuit chooses a more precise frontline stop within the same loaded collision and three-candidate distance search |
+| Regeneration | Native passive recovery gains a bounded contribution within its existing total cap |
+| Karmic effectiveness | Actual same-owner Karma can improve Final Judgment, Armageddon and Last Corridor effectiveness inside the same finite paid package |
+| Adaptive targeting | A captured placement director weights corroborated observed velocity more strongly, retaining the same eight-candidate/four-tick work allowance |
+
+Native invocation leases capture refinement once; editing preferences or native
+level later does not resize an admitted attack or strengthen its source. Entity,
+target, range and simulation ceilings stay separate from abstract growth.
+Existing mastery, advanced profile entitlements and spatial permissions remain
+independently earned. Numerical bounds on stored journals and loaded work are
+safety budgets, not native level caps. No mathematical infinity or zero-tick/
+zero-cost attack is admitted. Natural earned post-God journeys and the balance
+of every higher-level technique/profile still require acceptance playthroughs.
 
 ## Acceptance status
 

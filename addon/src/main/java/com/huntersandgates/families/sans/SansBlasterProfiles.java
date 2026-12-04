@@ -60,6 +60,7 @@ public final class SansBlasterProfiles {
         public boolean modified(){return supported&&(matrix.active()||profiles.size()!=nodeCount(PowerCatalog.get().abilities().get(ability))||refinement>0||extended||placement.mode()!=SansBlasterPlacement.Mode.PERSONAL||profiles.stream().anyMatch(p->p!=Profile.STANDARD));}
         public SansV2BlasterMatrix.Settings matrix(){return matrix;}
         public SansBlasterPlacement.Settings placement(){return placement;}
+        public double refinement(){return refinement;}
         public double range(LivingEntity actor,int index){return eligible(actor)?ranges.get(index):0;}
         public double maximumRange(LivingEntity actor){return eligible(actor)?ranges.stream().mapToDouble(Double::doubleValue).max().orElse(0):0;}
         public double priceMultiplier(){return profiles.stream().mapToDouble(p->p.price).average().orElseThrow();}
@@ -137,18 +138,16 @@ public final class SansBlasterProfiles {
     }
     public static double generalRange(LivingEntity actor){
         if(!(actor instanceof ServerPlayer player)||!PowerProgression.owns(player,"sans"))return 24;
-        if(SansQualification.godQualified(player))return 512;
-        if(SansQualification.trueAuthority(player))return 256;
-        if(SansQualification.newTranscendent(player))return 192;
-        return switch(PowerProgression.earned(player,"sans")){
+        double earned=SansQualification.godQualified(player)?512:SansQualification.trueAuthority(player)?256:SansQualification.newTranscendent(player)?192:switch(PowerProgression.earned(player,"sans")){
             case BEGINNER->32;case INTERMEDIATE->48;case ADVANCED->64;case EXPERT->96;case MASTER,TRANSCENDENT->128;
         };
+        return SansV2Scaling.reach(earned, SansV2Evolution.refinement(player),1024);
     }
     public static double variantRange(LivingEntity actor,Profile profile){
         return available(actor,profile)?scaleRange(generalRange(actor),profile):0;
     }
     private static double scaleRange(double ordinary,Profile profile){
-        return switch(profile){case STANDARD->ordinary;case PHANTOM->Math.min(256,ordinary);case TITAN->ordinary*2;case JUDGMENT->ordinary*1.5;};
+        return Math.min(1024,switch(profile){case STANDARD->ordinary;case PHANTOM->Math.min(256,ordinary);case TITAN->ordinary*2;case JUDGMENT->ordinary*1.5;});
     }
     /** Non-native/internal callers receive the original Standard/local behavior, with no saved preference access. */
     public static Quote local(LivingEntity actor,PowerCatalog.Ability ability){
@@ -174,9 +173,10 @@ public final class SansBlasterProfiles {
             var parsed=parseMix(mix);if(parsed.size()==count)profiles=new ArrayList<>(parsed);
         }
         boolean cosmetic=ability.id().equals("sans_final_judgment");boolean extended=!cosmetic&&(preferences.getBoolean("extended")||NEW_FORMATIONS.contains(ability.id()));
-        var ranges=new ArrayList<Double>();for(int i=0;i<count;i++)ranges.add(extended?Math.max(1,variantRange(actor,profiles.get(i))):fallback.ranges.get(i));
+        double growth=cosmetic?0:SansV2Evolution.refinement(player);
+        var ranges=new ArrayList<Double>();for(int i=0;i<count;i++)ranges.add(extended?Math.max(1,variantRange(actor,profiles.get(i))):SansV2Scaling.reach(fallback.ranges.get(i),growth,1024));
         return new Quote(actor.getUUID(),ability.id(),profiles,ranges,extended,cosmetic,true,
-                cosmetic?SansBlasterPlacement.Settings.PERSONAL:SansBlasterPlacement.snapshot(player),cosmetic?0:SansV2Evolution.refinement(player),
+                cosmetic?SansBlasterPlacement.Settings.PERSONAL:SansBlasterPlacement.snapshot(player),growth,
                 refinement.active()?SansV2BlasterMatrix.NONE:SansV2BlasterMatrix.snapshot(player,ability));
     }
     public static List<Profile> parseMix(String value){

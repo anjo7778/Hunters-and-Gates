@@ -61,6 +61,24 @@ final class SansV2Test {
         assertEquals(0, SansV2FinisherRules.effectiveness(8,3,0,100));
         assertEquals(0, SansV2FinisherRules.effectiveness(8,3,10,Double.POSITIVE_INFINITY));
     }
+    @Test void refinementImprovesControlRangeSpatialAndKarmaWithinUnchangedSimulationBounds(){
+        double lastRange=32,lastBudget=12,lastKarma=.7,lastAdapt=.5;int lastCapacity=3,lastStrength=15;
+        for(double level:new double[]{100,1000,10000,1000000,1e100,Double.MAX_VALUE}){
+            double r=SansV2Scaling.refinement(level,0,0),range=SansV2Scaling.reach(32,r,1024),budget=SansV2Scaling.parallelDisplacement(r);
+            int capacity=SansV2Scaling.controlCapacity(3,r,16),strength=SansV2Scaling.soulStrength(15,r);
+            double karma=SansV2Scaling.karmicEffectiveness(.7,4,r),adapt=SansV2Scaling.observedVelocityWeight(r);
+            assertTrue(range>=lastRange&&range<=1024);assertTrue(budget>=lastBudget&&budget<=24);
+            assertTrue(capacity>=lastCapacity&&capacity<=16);assertTrue(strength>=lastStrength&&strength<=19);
+            assertTrue(karma>=lastKarma&&karma<=1);assertEquals(.7, SansV2Scaling.karmicEffectiveness(.7,0,r));
+            assertTrue(adapt>=lastAdapt&&adapt<=.85);assertTrue(SansV2Scaling.spatialStop(r)>=2.25&&SansV2Scaling.spatialStop(r)<=3);
+            lastRange=range;lastBudget=budget;lastCapacity=capacity;lastStrength=strength;lastKarma=karma;lastAdapt=adapt;
+        }
+        assertTrue(lastRange>32&&lastBudget>12&&lastCapacity>3&&lastStrength>15&&lastKarma>.7&&lastAdapt>.5);
+        assertEquals(1024, SansV2Scaling.reach(1024,lastRange,1024));
+        assertThrows(IllegalArgumentException.class,()->SansV2Scaling.reach(20,1,10));
+        assertThrows(IllegalArgumentException.class,()->SansV2Scaling.controlCapacity(1,1,129));
+        assertThrows(IllegalArgumentException.class,()->SansV2Scaling.karmicEffectiveness(1.1,8,1));
+    }
     @Test void completedLegacyCertificateIsPreservedButPartialSummonEvidenceIsNotNewPersonalCombat(){
         var done=new HashSet<String>();for(var c:SansBranchMastery.certificates())if(c.branch()==SansBranchMastery.Branch.BLASTER)done.add(c.challenge().id());
         done.remove("sans_cert_blaster_personal");done.add("sans_cert_blaster_colossus");

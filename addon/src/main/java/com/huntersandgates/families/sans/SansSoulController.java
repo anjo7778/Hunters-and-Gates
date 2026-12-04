@@ -135,12 +135,12 @@ public final class SansSoulController extends LeasedFamilyController {
     }
     public boolean impulse(ServerPlayer owner,Impulse intent){
         if(mode!=Mode.MARIONETTE||retained==null||!ownedBy(owner)||!fundedActive()||!leaseValid()
-                ||controllerAge()-lastImpulse<15||displaced>=12||!parallel.isEmpty()&&!parallelPaid)return false;
+                ||controllerAge()-lastImpulse<15||displaced>=SansV2Scaling.parallelDisplacement(retained.lease().sansRefinement())||!parallel.isEmpty()&&!parallelPaid)return false;
         var target=target(retained);if(target==null||com.huntersandgates.platform.extensions.NewControlAdmission.freedomTicks(target)<15)return false;
         Vec3 forward=capturedView;
         Vec3 direction=switch(intent){case PUSH->forward;case PULL->forward.scale(-1);case LEFT->new Vec3(forward.z,0,-forward.x);
             case RIGHT->new Vec3(-forward.z,0,forward.x);case UP->new Vec3(0,1,0);case DOWN->new Vec3(0,-1,0);};
-        double length=Math.min(3,(12-displaced)/(1+parallel.size()));lastImpulse=controllerAge();boolean moved=false;
+        double length=Math.min(3,(SansV2Scaling.parallelDisplacement(retained.lease().sansRefinement())-displaced)/(1+parallel.size()));lastImpulse=controllerAge();boolean moved=false;
         var selected=new java.util.ArrayList<LivingEntity>();selected.add(target);
         for(var id:parallel){var t=target(retained,id);if(t!=null)selected.add(t);}
         for(var t:selected){Vec3 before=t.position();

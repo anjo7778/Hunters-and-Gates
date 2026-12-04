@@ -42,7 +42,7 @@ public final class SansBlasterPlacement {
      * and therefore one planning allowance, rather than one allowance per skull. */
     public static Director forQuote(SansBlasterProfiles.Quote quote,UUID nativeSource){
         if(quote==null||nativeSource==null)throw new IllegalArgumentException("A placement needs its exact native cast");
-        return CAST_DIRECTORS.computeIfAbsent(quote,value->new Director(nativeSource,value.placement()));
+        return CAST_DIRECTORS.computeIfAbsent(quote,value->new Director(nativeSource,value.placement(),value.refinement()));
     }
 
     public static Settings snapshot(LivingEntity actor){
@@ -114,13 +114,18 @@ public final class SansBlasterPlacement {
 
     public static final class Director {
         private final Settings settings;private final int phase;
+        private final double observedWeight;
         private UUID ownerId;private ResourceLocation dimension;
         private UUID observedTarget;private long nextPlan=Long.MIN_VALUE,observedTick=Long.MIN_VALUE;
         private Vec3 observedPosition,velocity=Vec3.ZERO;private Candidate chosen;
         private int candidates;
         public Director(UUID source,Settings settings){
+            this(source,settings,0);
+        }
+        public Director(UUID source,Settings settings,double refinement){
             if(source==null||settings==null)throw new IllegalArgumentException("A placement director needs its source and immutable settings");
             this.settings=settings;phase=Math.floorMod(source.hashCode(),4);
+            observedWeight=SansV2Scaling.observedVelocityWeight(refinement);
         }
         public Settings settings(){return settings;}
         public int candidatesLastUpdate(){return candidates;}
@@ -186,7 +191,7 @@ public final class SansBlasterPlacement {
             if(target.getUUID().equals(observedTarget)&&observedPosition!=null&&now>observedTick){
                 Vec3 measured=target.position().subtract(observedPosition).scale(1.0/(now-observedTick));
                 if(actual.lengthSqr()>.0001&&measured.lengthSqr()<4&&actual.dot(measured)>0)
-                    actual=actual.add(measured).scale(.5);
+                    actual=actual.scale(1-observedWeight).add(measured.scale(observedWeight));
             }
             velocity=finite(actual)&&actual.lengthSqr()<=4?actual:Vec3.ZERO;
             observedTarget=target.getUUID();observedPosition=target.position();observedTick=now;

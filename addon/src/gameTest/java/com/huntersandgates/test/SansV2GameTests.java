@@ -15,6 +15,35 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Real native survival fixtures; prior mastery is seeded and is not claimed as earned gameplay. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansV2GameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=50)
+    public static void sansV2NativeRefinementAtLevel100KeepsOnePositivePaidCast(GameTestHelper h){refinement(h,100);}
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=50)
+    public static void sansV2NativeRefinementAtLevel1000KeepsOnePositivePaidCast(GameTestHelper h){refinement(h,1000);}
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=50)
+    public static void sansV2NativeRefinementAtLevel10000KeepsOnePositivePaidCast(GameTestHelper h){refinement(h,10000);}
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=50)
+    public static void sansV2NativeRefinementAtLevel1000000KeepsOnePositivePaidCast(GameTestHelper h){refinement(h,1000000);}
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=50)
+    public static void sansV2NativeRefinementAboveLongRangeKeepsOnePositivePaidCast(GameTestHelper h){refinement(h,1e100);}
+    private static void refinement(GameTestHelper h,double level){
+        try(var f=FormationGameTests.prepare(h,PowerMastery.MASTER)){
+            var p=f.player;f.state().Level=f.state().prevLevel=level;PowerProfiles.ensureAwakening(p);SansV2Loadouts.migrate(p);
+            double r=SansV2Evolution.refinement(p);var a=PowerCatalog.get().abilities().get("sans_blaster_wall");
+            var quote=SansBlasterProfiles.snapshot(p,a);double range=quote.maximumRange(p);int charge=quote.chargeTicks(0,a.steps().getFirst().integer("charge_ticks",20));
+            h.assertTrue(NativeHunterAccess.refinementLevel(p)==level&&Double.isFinite(r)&&r>=0&&quote.eligible(p),"Full finite native levels survive beyond integer and long readers without granting mastery or God");
+            h.assertTrue(range>=a.steps().getFirst().number("range",24)&&range<=1024&&charge>=4&&charge<=a.steps().getFirst().integer("charge_ticks",20),"Real quote captures bounded range and manifestation refinement");
+            f.state().MP=HunterMana.maximum(p);double before=HunterMana.current(p);int price=NativeCastCommits.previewPlayerMana(p,a);
+            HunterAbilityRegistry.cast(p,a.name());
+            var sources=h.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,p.getBoundingBox().inflate(32),s->s.ownedBy(p));
+            h.assertTrue(price>0&&HunterMana.current(p)==before-price&&sources.size()==1&&sources.getFirst().renderAdmitted(),"Exactly one real positive native payment admits the high-level cast");
+            int remaining=AbilityCooldowns.remainingTicks(p,"huntersgates",a.id());
+            h.assertTrue(remaining>=1&&remaining<=a.cooldown()&&!SansQualification.trueAuthority(p)&&!SansQualification.godQualified(p),"Recovery remains positive and level cannot grant Authority, God or divine tiers");
+            f.state().Level=f.state().prevLevel=100;
+            h.assertTrue(quote.maximumRange(p)==range&&quote.chargeTicks(0,a.steps().getFirst().integer("charge_ticks",20))==charge,"Admitted geometry and timing remain captured when native level changes");
+            h.assertTrue(!SansV2Evolution.start(p)&&!SansV2Evolution.claim(p),"Large levels never bypass fresh post-God progression");
+            PowerCombat.clear(p);h.assertTrue(sources.getFirst().isRemoved()&&HunterMana.current(p)==before-price,"Cleanup never refunds or duplicates the paid admission");
+        }h.succeed();
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=240)
     public static void sansV2RapidTwentyFourNodeFormationCannotCopyItsOriginalPerVictimPackage(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var p=f.player;var target=FormationGameTests.enemy(h);

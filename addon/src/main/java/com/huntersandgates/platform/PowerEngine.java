@@ -65,6 +65,7 @@ public final class PowerEngine {
         private final String abilityId,borrowedDefinition;
         private final PowerFamily family;
         private final PowerCatalog.Step step;
+        private final double sansRefinement;
         private final java.util.function.BooleanSupplier scope;
         private final java.util.function.BooleanSupplier funding;
         private final com.huntersandgates.families.sans.SansBlasterProfiles.Quote blasters;
@@ -76,6 +77,7 @@ public final class PowerEngine {
             owner=actor.getUUID();level=(ServerLevel)actor.level();session=PowerCombat.castSession(actor);
             nativeHunterId=actor instanceof net.solocraft.entity.HunterEntity hunter?SocietyPowerAccess.identity(hunter).orElse(null):null;
             this.abilityId=abilityId;this.family=family;this.step=step;
+            sansRefinement=NativeCastCommits.sansRefinement(actor,abilityId);
             blasters=NativeCastCommits.blasterQuote(actor,abilityId);
             bones=NativeCastCommits.boneQuote(actor,abilityId);
             refinement=NativeCastCommits.refinementQuote(actor,abilityId);
@@ -90,7 +92,7 @@ public final class PowerEngine {
             owner=source.owner;session=source.session;nativeHunterId=source.nativeHunterId;level=source.level;
             nativeCastIdentity=source.nativeCastIdentity;
             blasters=source.blasters;bones=source.bones;refinement=source.refinement;pendingProfile=source.pendingProfile;retainedProfilePayment=source.retainedProfilePayment;
-            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
+            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;sansRefinement=source.sansRefinement;
             var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
             funding=source.funding;
         }
@@ -98,7 +100,7 @@ public final class PowerEngine {
             owner=source.owner;session=source.session;nativeHunterId=source.nativeHunterId;level=source.level;
             nativeCastIdentity=source.nativeCastIdentity;
             blasters=source.blasters;bones=source.bones;refinement=source.refinement;pendingProfile=source.pendingProfile;retainedProfilePayment=source.retainedProfilePayment;
-            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
+            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;sansRefinement=source.sansRefinement;
             var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
             funding=token::active;
         }
@@ -114,6 +116,7 @@ public final class PowerEngine {
         /** Exact native invocation observation; not a paid effect permission or a grant token. */
         public UUID nativeCastIdentity(){return nativeCastIdentity;}
         public PowerCatalog.Step step(){return step;}
+        public double sansRefinement(){return sansRefinement;}
         public com.huntersandgates.families.sans.SansBlasterProfiles.Quote blasters(){return blasters;}
         public com.huntersandgates.families.sans.SansV2BoneProfiles.Quote bones(){return bones;}
         public com.huntersandgates.families.sans.SansSustainedProfiles.Quote refinement(){return refinement;}

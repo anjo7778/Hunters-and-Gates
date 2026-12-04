@@ -1,15 +1,20 @@
-# Phase 4 — final combined acceptance and delivery
+# Phase 4 - combined acceptance and delivery
 
-Current continuation, December 3, 2026: finish Phase 4.1–4.18 through the reviewed
+Current continuation, December 3, 2026: finish Phase 4.1-4.18 through the reviewed
 source merge, immutable publication and separate installed-pack activation.
-The previous Phase 4 source passed all eleven gates, including the complete
-1,376-check/58-capture travel journey. Current main's Sans alpha.1 implementation,
-activation and final guide are preserved. The combined Phase 4 candidate is
-alpha.2, with 648 JVM and seven affected native checks passing locally; its fresh
-combined CI and actual new-pack delivery remain required. See
-[the integration scope](docs/PHASE4_MAIN_AFC_INTEGRATION.md). The historical
-handoffs below describe superseded checkpoints, not the next action. The six
-paused power workers remain paused.
+The previous Phase 4 source passed all eleven gates, including its complete
+1,376-check/58-capture journey. The first combination with current Sans passed
+ten of twelve jobs; its native return assertion and taxi checkpoint failed.
+The return fixture now remains inside its arena and has an actual obstructed-return
+negative plus fresh safe positive: eight affected native cases pass, with three
+registered affected cases passing without Society. The unchanged-physics focused
+bus/taxi replay passes 363 checks and 21 captures. These are component results;
+the updated combined twelve-job gate and actual new-pack delivery remain required.
+See [the follow-up evidence](docs/PHASE4_A24D_FAILURE_FOLLOWUP.md) and
+[the integration scope](docs/PHASE4_MAIN_AFC_INTEGRATION.md).
+The historical handoffs below describe superseded checkpoints, not the next action.
+Current main's immutable Sans alpha.1, active pack pins and guide are preserved.
+The six paused power workers remain paused.
 
 ## Current delivery: Sans 0.6.0-alpha.1
 

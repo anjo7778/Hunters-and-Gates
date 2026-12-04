@@ -1,0 +1,68 @@
+name: MTS exact engine API inspection
+on:
+  push:
+    branches: [feature/global-automotive-traffic]
+    paths:
+      - 'tools/mts_api_report.py'
+      - 'tools/test_mts_api_report.py'
+      - '.github/workflows/mts-engine-inspection.yml'
+      - 'profiles/global-automotive/catalog.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mts-engine-inspection-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  engine-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify static API report helper
+        run: python -m unittest discover -s tools -p test_mts_api_report.py -v
+      - name: Acquire only exact MTS engine and inspect public signatures
+        working-directory: tools
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import tempfile
+          import packlib
+          import mts_api_report
+          from stage_global_automotive import CATALOG, cdn_url
+
+          catalog = packlib.read_json(CATALOG)
+          rows = [r for r in catalog["packs"] if r["id"] == "mts"]
+          if len(rows) != 1:
+              raise ValueError("Missing or ambiguous MTS engine reference")
+          row = rows[0]
+          if (row["projectID"], row["fileID"], row["version"]) != (286703, 7926606, "24.0.0"):
+              raise ValueError("New MTS engine requires explicit inspection review")
+          data = packlib.download(cdn_url(row))
+          sha = packlib.digest(data)
+          with tempfile.TemporaryDirectory(prefix="hg-mts-acquire-") as temp:
+              jar = Path(temp) / "engine.jar"
+              jar.write_bytes(data)
+              report = mts_api_report.inspect(jar, sha)
+          report.update({"projectID": row["projectID"], "fileID": row["fileID"],
+                         "version": row["version"], "commit": os.environ["GITHUB_SHA"],
+                         "acquisition_status": "first_download_not_approved"})
+          output = Path(os.environ["RUNNER_TEMP"]) / "mts-engine-api.json"
+          output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Retain public API signatures only
+        uses: actions/upload-artifact@v4
+        with:
+          name: mts-exact-engine-api
+          path: ${{ runner.temp }}/mts-engine-api.json
+          if-no-files-found: error
+          retention-days: 7

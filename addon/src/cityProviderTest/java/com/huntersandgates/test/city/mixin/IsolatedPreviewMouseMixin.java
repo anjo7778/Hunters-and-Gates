@@ -1,4 +1,6 @@
-package com.huntersandgates.test.city;
+package com.huntersandgates.test.city.mixin;
+
+import com.huntersandgates.test.city.OffscreenInputGuard;
 
 import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Mixin;

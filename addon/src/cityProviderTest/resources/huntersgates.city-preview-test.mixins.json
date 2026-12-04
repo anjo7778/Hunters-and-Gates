@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.huntersandgates.test.city",
+  "package": "com.huntersandgates.test.city.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
     "IsolatedPreviewMouseMixin"

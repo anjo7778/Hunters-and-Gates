@@ -2,6 +2,7 @@ package com.huntersandgates.transport.roads;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
+import com.huntersandgates.transport.service.RoadLaneGeometry;
 import com.huntersandgates.worldgen.provider.CityGenerationProvider;
 import com.huntersandgates.worldgen.provider.CityProviderBinding;
 import com.huntersandgates.worldgen.provider.CityProviderServer;
@@ -28,6 +29,11 @@ public final class NativeProviderStreetObservation {
     public record CorridorObservation(CityProviderBinding provider, List<Point> corners,
                                       int halfWidth, NativeStreetCorridor.Result evidence) {
         public CorridorObservation { corners=List.copyOf(corners); }
+        /** Uses the same lane geometry as native service vehicles. Snapshot heights are not
+         * live clearance, endpoint admission, permission or a construction receipt. */
+        public Optional<RoadLaneGeometry.ObservedPath> laneSampler(){
+            return RoadLaneGeometry.observed(evidence,halfWidth);
+        }
     }
     private record BoundReader(CityProviderBinding binding, Reader reader) {}
 

@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "status": "unqualified_candidate",
+  "activation": "disabled",
+  "preserve_existing_transport": true,
+  "packs": [
+    {
+      "id": "mts",
+      "name": "Immersive Vehicles",
+      "version": "24.0.0",
+      "projectID": 286703,
+      "fileID": 7926606,
+      "filename": "Immersive Vehicles-1.21.1-24.0.0.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transport-simulator/files/7926606",
+      "requires": [],
+      "tier": "foundation",
+      "side": "both"
+    },
+    {
+      "id": "ocp",
+      "name": "Official Content Pack",
+      "version": "V29",
+      "projectID": 292217,
+      "fileID": 7933734,
+      "filename": "MTS Official Pack-1.21.1-V29.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/transport-simulator-official-vehicle-set/files/7933734",
+      "requires": [
+        "mts"
+      ],
+      "tier": "foundation",
+      "side": "both"
+    },
+    {
+      "id": "oamp",
+      "name": "Official Automobile Pack",
+      "version": "V3",
+      "projectID": 1387229,
+      "fileID": 7933542,
+      "filename": "OAmP-1.21.1-V3.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/mts-iv-official-automobile-pack/files/7933542",
+      "requires": [
+        "mts",
+        "ocp"
+      ],
+      "tier": "civilian",
+      "side": "both"
+    },
+    {
+      "id": "unu_parts",
+      "name": "UNU Parts Pack",
+      "version": "6.8.0",
+      "projectID": 302390,
+      "fileID": 9566973,
+      "filename": "UNU-Parts-Pack-MTS-1.21.1-24.0.0-6.8.0.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/unu-parts-pack/files/9566973",
+      "requires": [
+        "mts"
+      ],
+      "tier": "foundation",
+      "side": "both"
+    },
+    {
+      "id": "unu_civil",
+      "name": "UNU Civilian Vehicles",
+      "version": "6.8.0",
+      "projectID": 292897,
+      "fileID": 9566974,
+      "filename": "UNU-Civilian-Pack-MTS-1.21.1-24.0.0-6.8.0.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/unu-civilian-pack-for-mts/files/9566974",
+      "requires": [
+        "mts",
+        "unu_parts"
+      ],
+      "tier": "civilian",
+      "side": "both"
+    },
+    {
+      "id": "trin_parts",
+      "name": "Trin Parts Pack",
+      "version": "2.29.0",
+      "projectID": 309911,
+      "fileID": 9183293,
+      "filename": "Trin Parts Pack-1.20.1-2.29.0.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/trin-part-pack/files/9183293",
+      "requires": [
+        "mts"
+      ],
+      "tier": "foundation",
+      "side": "both"
+    },
+    {
+      "id": "trin_civil",
+      "name": "Trin Civil Pack V4",
+      "version": "4.5.0",
+      "projectID": 305830,
+      "fileID": 7890609,
+      "filename": "Trin Civil Pack-1.20.1-4.5.0.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/immersive-vehicles-trin-civil-pack/files/7890609",
+      "requires": [
+        "mts",
+        "trin_parts"
+      ],
+      "tier": "civilian",
+      "side": "both"
+    },
+    {
+      "id": "gtcraft",
+      "name": "GT CRAFT",
+      "version": "2.1.2",
+      "projectID": 952948,
+      "fileID": 9194450,
+      "filename": "gtcraft-2.1.2.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/gt-craft-iv-mts/files/9194450",
+      "requires": [
+        "mts",
+        "ocp"
+      ],
+      "tier": "sport",
+      "side": "both"
+    },
+    {
+      "id": "blue_seoul",
+      "name": "Blue Seoul Vehicles",
+      "version": "6.0",
+      "projectID": 978100,
+      "fileID": 7934963,
+      "filename": "blueseoul_narae_v6.0_1.21.1.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/blue-seoul-vehicles/files/7934963",
+      "requires": [
+        "mts"
+      ],
+      "tier": "regional",
+      "side": "both"
+    },
+    {
+      "id": "hyper",
+      "name": "HYPER Motors",
+      "version": "1.0.1",
+      "projectID": 1848397,
+      "fileID": 9984450,
+      "filename": "hyper-motors-1.0.1.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/hyper-motors/files/9984450",
+      "requires": [
+        "mts",
+        "ocp"
+      ],
+      "tier": "experimental",
+      "side": "both"
+    },
+    {
+      "id": "rage",
+      "name": "R.A.G.E",
+      "version": "3.0 Beta 2",
+      "projectID": 583103,
+      "fileID": 8639886,
+      "filename": "R.A.G.E 3.0_beta2_1.16.5-26.1.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/immersive-vehicles-blocky-rage/files/8639886",
+      "requires": [
+        "mts",
+        "ocp"
+      ],
+      "tier": "experimental",
+      "side": "both"
+    }
+  ],
+  "regions": {
+    "default": {
+      "traffic_side": "right",
+      "catalog": [
+        "oamp",
+        "unu_civil",
+        "trin_civil",
+        "gtcraft",
+        "hyper",
+        "rage"
+      ],
+      "weights": {
+        "ordinary": 55,
+        "suv_pickup": 20,
+        "commercial": 12,
+        "public_transport": 7,
+        "luxury": 5,
+        "supercar": 1
+      }
+    },
+    "north_america": {
+      "traffic_side": "right",
+      "preferred": [
+        "unu_civil",
+        "trin_civil",
+        "oamp"
+      ]
+    },
+    "western_europe": {
+      "traffic_side": "right",
+      "preferred": [
+        "oamp",
+        "hyper",
+        "rage",
+        "trin_civil"
+      ]
+    },
+    "united_kingdom": {
+      "traffic_side": "left",
+      "preferred": [
+        "oamp",
+        "trin_civil",
+        "hyper"
+      ]
+    },
+    "japan": {
+      "traffic_side": "left",
+      "preferred": [
+        "gtcraft",
+        "oamp",
+        "hyper"
+      ]
+    },
+    "south_korea": {
+      "traffic_side": "right",
+      "preferred": [
+        "blue_seoul",
+        "oamp",
+        "unu_civil"
+      ]
+    },
+    "other_countries": {
+      "traffic_side": "country_policy",
+      "preferred": [
+        "oamp",
+        "unu_civil",
+        "trin_civil",
+        "hyper"
+      ]
+    }
+  },
+  "notes": [
+    "Regional preferences are proposals, not verified individual vehicle inventories.",
+    "Country governance owns traffic side. Regional catalog is a fallback only.",
+    "All packs require actual byte hashes, content registry and gameplay verification before activation."
+  ]
+}

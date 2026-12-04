@@ -477,7 +477,10 @@ public final class CampaignQuestGameTests {
             var state = fixture.state(); var centre = center(state); var actor = actualActor(id);
             int[][] waypoints = state.chapter() == 4 ? BREACH_WALK : WALK;
             var destination = new Vec3(centre.getX() + waypoints[waypoint][0] + .5, 65, centre.getZ() + waypoints[waypoint][1] + .5);
-            move(destination.x, destination.y, destination.z);
+            var lead = playerLead(actor, destination, centre);
+            helper.assertTrue(actor.position().distanceToSqr(lead) < 8 * 8,
+                    "The controlled player cannot abandon an escort outside its native leash: " + navigationDetails(actor));
+            move(lead.x, lead.y, lead.z);
             fixture.after(10, () -> {
                 var actual = actualActor(id);
                 helper.assertTrue(fixture.state().actors().stream().allMatch(QuestProgress.Actor::living), "A missing or dead companion is never replaced to satisfy this survivor journey");
@@ -488,10 +491,66 @@ public final class CampaignQuestGameTests {
                 }
                 if (elapsed >= 600) helper.assertTrue(false, "Actual " + actual.getDisplayName().getString()
                         + " navigation did not reach extraction: at=" + actual.position() + ", goal=" + destination
+                        + ", playerLead=" + lead + ", playerDistance=" + actual.distanceTo(fixture.player())
                         + ", waypoint=" + waypoint + ", chapter=" + fixture.state().chapter() + ", " + navigationDetails(actual));
                 int next = actual.position().distanceToSqr(destination) < 12 && waypoint + 1 < waypoints.length ? waypoint + 1 : waypoint;
                 walk(id, participant, next, elapsed + 10);
             });
+        }
+        Vec3 playerLead(Mob actor, Vec3 destination, BlockPos centre) {
+            var level = fixture.player().serverLevel();
+            var start = new BlockPos(actor.getBlockX(), 65, actor.getBlockZ());
+            var goal = BlockPos.containing(destination);
+            var pending = new java.util.ArrayDeque<BlockPos>();
+            var previous = new java.util.HashMap<BlockPos, BlockPos>();
+            pending.add(start); previous.put(start, start);
+            // Read only this room's 43x43 interior. Native Villager activity may
+            // move Ivo before his turn; the controlled player must lead from his
+            // actual body instead of jumping from the conversation to a distant
+            // authored waypoint outside the unchanged 18-block escort leash.
+            while (!pending.isEmpty() && previous.size() <= 43 * 43) {
+                var at = pending.removeFirst();
+                if (at.equals(goal)) break;
+                for (Direction direction : Direction.Plane.HORIZONTAL) {
+                    var next = at.relative(direction);
+                    if (Math.abs(next.getX() - centre.getX()) > 21 || Math.abs(next.getZ() - centre.getZ()) > 21
+                            || previous.containsKey(next) || !safeLeadCell(actor, next)) continue;
+                    previous.put(next, at); pending.addLast(next);
+                }
+            }
+            helper.assertTrue(previous.containsKey(goal), "No safe loaded player lead reaches the authored escort waypoint: actor="
+                    + actor.position() + ",goal=" + destination + ",searched=" + previous.size()
+                    + ",chapter=" + fixture.state().chapter() + ",dimension=" + level.dimension().location() + "," + navigationDetails(actor));
+            var path = new java.util.ArrayList<BlockPos>();
+            for (var at = goal; !at.equals(start); at = previous.get(at)) path.add(at);
+            java.util.Collections.reverse(path);
+            if (path.isEmpty()) {
+                helper.assertTrue(safeLeadCell(actor, goal), "The final player lead must have real clear footing");
+                return destination;
+            }
+            int dx = path.getFirst().getX() - start.getX(), dz = path.getFirst().getZ() - start.getZ();
+            Vec3 lead = null; var last = start;
+            // At most six adjacent, straight, clear cells: no shortcut across a
+            // corner or cover. Only the player's test input changes. The actor
+            // keeps its original Brain, navigation and ordinary rescue checks.
+            for (int i = 0; i < Math.min(6, path.size()); i++) {
+                var at = path.get(i);
+                if (at.getX() - last.getX() != dx || at.getZ() - last.getZ() != dz) break;
+                var candidate = Vec3.atBottomCenterOf(at);
+                if (actor.position().distanceToSqr(candidate) >= 8 * 8) break;
+                lead = candidate; last = at;
+            }
+            helper.assertTrue(lead != null, "No bounded clear player lead remains within the native escort leash: actor="
+                    + actor.position() + ",goal=" + destination + "," + navigationDetails(actor));
+            return lead;
+        }
+        boolean safeLeadCell(Mob actor, BlockPos at) {
+            var player = fixture.player(); var level = player.serverLevel();
+            if (level.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null
+                    || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) return false;
+            var position = Vec3.atBottomCenterOf(at);
+            return !level.getBlockCollisions(actor, actor.getBoundingBox().move(position.subtract(actor.position()))).iterator().hasNext()
+                    && !level.getBlockCollisions(player, player.getBoundingBox().move(position.subtract(player.position()))).iterator().hasNext();
         }
         String navigationDetails(Mob mob) {
             var path = mob.getNavigation().getPath(); var nodes = new java.util.ArrayList<String>();
@@ -568,17 +627,65 @@ public final class CampaignQuestGameTests {
                 action("LEAVE"); helper.assertTrue(raw.equals(fixture.player().getData(CampaignQuestService.PROGRESS)), "Leaving an ending changes no campaign evidence");
                 fixture.after(5, () -> {
                     action("ENTER");
-                    fixture.after(25, () -> {
-                        helper.assertTrue(raw.equals(fixture.player().getData(CampaignQuestService.PROGRESS))
-                                && fixture.state().slot() == completed.slot() && fixture.state().run().id().equals(completed.run().id()),
-                                "Visit aftermath retains the exact ending, original attempt, actor ledger and owned room");
-                        assertActors(); aftermath();
-                        helper.assertTrue(fixture.player().getData(com.huntersandgates.power.PowerProfiles.FAMILY).equals("1:sans")
-                                && NativeHunterAccess.isSystemPlayer(fixture.player()), "The expedition preserves the pre-existing family and supplied native System context");
-                        fixture.after(5, () -> { action("LEAVE"); fixture.close(); helper.succeed(); });
-                    });
+                    awaitAftermath(completed, raw, fixture.player().tickCount, 0);
                 });
             });
+        }
+        void awaitAftermath(QuestProgress completed, String raw, int enteredPlayerTick, int waited) {
+            fixture.after(1, () -> {
+                int elapsed = waited + 1;
+                var player = fixture.player(); var observed = fixture.state(); var level = player.serverLevel();
+                helper.assertTrue(level.dimension().equals(CampaignQuestService.DIMENSION)
+                                && observed.phase() == QuestProgress.Phase.ENDED
+                                && raw.equals(player.getData(CampaignQuestService.PROGRESS))
+                                && observed.slot() == completed.slot() && observed.run().id().equals(completed.run().id())
+                                && observed.actors().equals(completed.actors()),
+                        "Visit aftermath retains the exact ending, original attempt, actor ledger and owned room: "
+                                + aftermathDiagnostics(observed, elapsed, enteredPlayerTick));
+                boolean present = true;
+                for (var person : observed.actors()) {
+                    helper.assertTrue(person.living() && person.id().equals(actors.get(person.role())),
+                            "Aftermath cannot replace a survivor or hide a recorded loss");
+                    var entity = level.getEntity(person.id());
+                    if (entity == null) { present = false; continue; }
+                    helper.assertTrue(entity instanceof Mob && entity.isAlive(),
+                            "A returned original actor must remain alive: " + aftermathDiagnostics(observed, elapsed, enteredPlayerTick));
+                    helper.assertTrue(NativeNpcVoices.profile(entity).filter(profile -> profile.equals(voices.get(person.id()))).isPresent(),
+                            "A returned original actor must retain the same native voice binding");
+                }
+                // Production allows eight 10-tick passes for asynchronous entity
+                // loading. Observe its first settled pass as well; never spawn,
+                // heal or move a missing companion to satisfy this assertion.
+                if (present && elapsed >= 90 && player.tickCount - enteredPlayerTick >= 90) {
+                    assertActors(); aftermath();
+                    helper.assertTrue(player.getData(com.huntersandgates.power.PowerProfiles.FAMILY).equals("1:sans")
+                            && NativeHunterAccess.isSystemPlayer(player), "The expedition preserves the pre-existing family and supplied native System context");
+                    fixture.after(5, () -> { action("LEAVE"); fixture.close(); helper.succeed(); });
+                    return;
+                }
+                helper.assertTrue(elapsed < 120, "Original aftermath entities did not settle within 120 actual ticks: "
+                        + aftermathDiagnostics(observed, elapsed, enteredPlayerTick));
+                awaitAftermath(completed, raw, enteredPlayerTick, elapsed);
+            });
+        }
+        String aftermathDiagnostics(QuestProgress state, int elapsed, int enteredPlayerTick) {
+            var player = fixture.player(); var level = player.serverLevel(); var centre = center(state);
+            var chunks = new java.util.ArrayList<String>();
+            for (int x = (centre.getX() - 22) >> 4; x <= (centre.getX() + 22) >> 4; x++)
+                for (int z = (centre.getZ() - 22) >> 4; z <= (centre.getZ() + 22) >> 4; z++) {
+                    var at = new BlockPos(x * 16 + 8, 65, z * 16 + 8);
+                    chunks.add(x + ":" + z + "[loaded=" + (level.getChunkSource().getChunkNow(x, z) != null)
+                            + ",entityTicking=" + level.isPositionEntityTicking(at) + "]");
+                }
+            var people = state.actors().stream().map(person -> {
+                var entity = level.getEntity(person.id());
+                return person.role() + ":" + person.id() + ":" + person.status() + "=" + (entity == null ? "not loaded"
+                        : entity.getType() + "[alive=" + entity.isAlive() + ",removed=" + entity.getRemovalReason()
+                        + ",position=" + entity.position() + ",entityTicking=" + level.isPositionEntityTicking(entity.blockPosition()) + "]");
+            }).toList();
+            return "phase=" + state.phase() + ",chapter=" + state.chapter() + ",slot=" + state.slot()
+                    + ",dimension=" + level.dimension().location() + ",waited=" + elapsed
+                    + ",nativePlayerTicks=" + (player.tickCount - enteredPlayerTick) + ",actors=" + people + ",chunks=" + chunks;
         }
         void aftermath() {
             var state = fixture.state(); var centre = center(state); var level = fixture.player().serverLevel();

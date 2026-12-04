@@ -35,6 +35,38 @@ SCREENSHOTS = {
     "campaign_resumed": ("world", None, "huntersgates:story_realm"),
 }
 JOURNAL_ACTIONS = ("Start journal", "Later", "Revisit lead", "Follow lead", "Cautious", "Pause journal", "Resume")
+
+# Exact authored input sequence from the rendered fixture. Native creation warnings
+# are separate from these controls, and optional tutorial input has its own receipt.
+STORY_INPUT_ACTIONS = (
+    ("StoryScreen", "Start journal"),
+    ("StoryScreen", "Later"),
+    ("StoryScreen", "Revisit lead"),
+    ("StoryScreen", "Follow lead"),
+    ("StoryScreen", "Cautious"),
+    ("StoryScreen", "Pause journal"),
+    ("StoryScreen", "Resume"),
+    ("StoryScreen", "Dialogue"),
+    ("StoryScreen", "Audio: on"),
+    ("StoryScreen", "Replay line"),
+    ("StoryScreen", "Audio: off"),
+    ("StoryScreen", "Replay line"),
+    ("StoryScreen", "Next line"),
+    ("StoryScreen", "Earlier line"),
+    ("StoryScreen", "Watch scene"),
+    ("StorySceneScreen", "Auto: on"),
+    ("StoryScreen", "Watch scene"),
+    ("StoryScreen", "Campaign"),
+    ("StoryScreen", "Begin campaign"),
+    ("StoryScreen", "Enter expedition"),
+    ("StoryScreen", "Campaign"),
+    ("StoryScreen", "Leave expedition"),
+    ("StoryScreen", "Campaign"),
+    ("StoryScreen", "Resume expedition"),
+    ("StoryScreen", "Campaign"),
+    ("StoryScreen", "Leave expedition"),
+)
+
 WELCOME_STEP = "settle native welcome prompts through actual Later controls"
 REQUIRED_CHECKS = (
     "create actual story fixture world",
@@ -116,6 +148,38 @@ def invalid_constant(value):
 def true_fields(value, fields, context):
     for field in fields:
         require(value.get(field) is True, context + " did not prove " + field)
+
+
+
+def verify_clicks(value):
+    """Require the real creation input and every authored control on its exact screen."""
+    require(type(value) is list and len(value) <= 150, "Missing bounded real mouse-handler input.")
+    actions = []
+    for entry in value:
+        click = mapping(entry, "Actual native screen input")
+        require(set(click) == {"label", "screen", "screen_width", "screen_height", "bounds"},
+                "Native input has missing or unexpected fields.")
+        require(type(click["label"]) is str and 0 < len(click["label"]) <= 128
+                and type(click["screen"]) is str and 0 < len(click["screen"]) <= 64,
+                "Native input lacks a bounded control and screen identity.")
+        width = integer(click["screen_width"], 200, 2048, "Clicked screen width")
+        height = integer(click["screen_height"], 120, 1080, "Clicked screen height")
+        bounds = click["bounds"]
+        require(type(bounds) is list and len(bounds) == 4 and all(type(v) is int for v in bounds),
+                "Click lacks native bounds.")
+        x, y, w, h = bounds
+        require(0 <= x < x + w <= width and 0 <= y < y + h <= height,
+                "A click targeted an invisible widget.")
+        actions.append((click["screen"], click["label"]))
+    require(actions and actions[0] == ("CreateWorldScreen", "Create New World"),
+            "Missing actual native Create World input before the story controls.")
+    first_story = 1
+    # The producer may acknowledge native experimental/deprecated creation warnings
+    # before login. They cannot replace or inflate the required story-control sequence.
+    while first_story < len(actions) and actions[first_story] == ("ConfirmScreen", "Yes"):
+        first_story += 1
+    require(tuple(actions[first_story:]) == STORY_INPUT_ACTIONS,
+            "Story input must contain each authored screen/control in its exact order, without missing or extra actions.")
 
 
 def verify_welcome(value, camera, checks):
@@ -238,19 +302,7 @@ def verify(evidence=EVIDENCE, expected=None):
         before = integer(entry.get("before_revision"), 0, 2**63 - 1, "Previous server revision")
         integer(entry.get("after_revision"), before + 1, 2**63 - 1, "Updated server revision")
         require(entry.get("channel") == ("campaign" if entry.get("label") == "Begin campaign" else "journal"), "Wrong reply authority.")
-    clicks = result.get("clicks")
-    require(type(clicks) is list and 30 <= len(clicks) <= 150, "Missing bounded real mouse-handler input.")
-    for click in clicks:
-        width = integer(click.get("screen_width"), 200, 2048, "Clicked screen width")
-        height = integer(click.get("screen_height"), 120, 1080, "Clicked screen height")
-        bounds = click.get("bounds")
-        require(type(bounds) is list and len(bounds) == 4 and all(type(value) is int for value in bounds), "Click lacks native bounds.")
-        x, y, w, h = bounds
-        require(0 <= x < x + w <= width and 0 <= y < y + h <= height, "A click targeted an invisible widget.")
-    click_labels = [click.get("label") for click in clicks]
-    for label in (*JOURNAL_ACTIONS, "Audio: on", "Audio: off", "Replay line", "Next line", "Earlier line", "Watch scene",
-                  "Campaign", "Begin campaign", "Enter expedition", "Resume expedition", "Leave expedition"):
-        require(label in click_labels, "Missing real screen input: " + label)
+    verify_clicks(result.get("clicks"))
 
     audio = mapping(result.get("audio"), "Audio")
     true_fields(audio, ("mute_keeps_full_text", "enable_does_not_autoplay", "recorded_finished", "completion_was_not_cancelled",

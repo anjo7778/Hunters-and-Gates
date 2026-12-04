@@ -33,6 +33,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -93,6 +94,7 @@ public final class RenderedEraFoundingSmoke {
     private volatile Vec3 viewpoint;
     private volatile FacilityView facilityView;
     private volatile List<ViewCandidate> viewCandidates = List.of();
+    private volatile Map<String, Object> serverViewDiagnostic = Map.of();
     private Map<String, Object> drawnView = Map.of(), viewDiagnostic = Map.of();
     private int drawnFrame = -1;
     private int meshPassFrame = -1;
@@ -340,14 +342,20 @@ public final class RenderedEraFoundingSmoke {
     private void planView(ServerPlayer player, FacilityKind kind) {
         observed = facilities.get(kind); var b = observed.footprint(); var face = observed.facing();
         int span = face.getAxis() == net.minecraft.core.Direction.Axis.Z ? b.width() : b.depth();
-        double distance = Math.max(24, span * .9), height = kind.floors() * 5;
+        double distance = Math.max(24, span * .9); int height = kind.floors() * 5;
         Vec3 entrance = Vec3.atCenterOf(observed.entrance());
         var candidates = new ArrayList<ViewCandidate>();
-        // Six finite, collision-checked views. Higher views are considered only if the lower
-        // view is obstructed by the actual unchanged terrain, vegetation or another structure.
+        // Retain the six elevated views, then try six street-height/lateral views.
+        // All twelve remain inside the same already bounded footprint/view corridor.
         for (int rise : List.of(6, 14, 22)) for (double offset : List.of(distance, distance - 8)) {
             Vec3 feet = new Vec3(entrance.x + face.getStepX() * offset,
                     observed.groundY() + height + rise, entrance.z + face.getStepZ() * offset);
+            candidates.add(new ViewCandidate(feet, feet.add(0, player.getEyeHeight(), 0)));
+        }
+        for (double lateral : List.of(-span / 4.0, 0.0, span / 4.0)) for (double offset : List.of(distance, distance - 8)) {
+            Vec3 feet = new Vec3(entrance.x + face.getStepX() * offset + (face.getAxis() == Direction.Axis.Z ? lateral : 0),
+                    observed.groundY() + Math.max(2, height / 2),
+                    entrance.z + face.getStepZ() * offset + (face.getAxis() == Direction.Axis.X ? lateral : 0));
             candidates.add(new ViewCandidate(feet, feet.add(0, player.getEyeHeight(), 0)));
         }
         viewCandidates = List.copyOf(candidates); exploration.clear();
@@ -372,8 +380,16 @@ public final class RenderedEraFoundingSmoke {
             check(state.is(Blocks.WHITE_CONCRETE), "Actual facade witness differs from the generated civilian wall: " + pos);
             samples.add(new ViewBlock(pos, state));
         }
-        var candidate = viewCandidates.stream().filter(v -> clearView(player, v, targetBlock, samples)).findFirst()
-                .orElseThrow(() -> new IllegalStateException("No safe unmodified entrance-side view of " + f.id()));
+        ViewCandidate candidate = null;
+        var candidateChecks = new ArrayList<Map<String, Object>>();
+        for (var proposed : viewCandidates) {
+            var inspection = inspectView(player, proposed, face, targetBlock, samples);
+            candidateChecks.add(inspection.diagnostic());
+            if (inspection.clear()) { candidate = proposed; break; }
+        }
+        serverViewDiagnostic = Map.of("facility", f.id(), "dimension", player.serverLevel().dimension().location().toString(),
+                "facing", face.name(), "candidate_checks", List.copyOf(candidateChecks), "selected", candidate != null);
+        check(candidate != null, "No safe unmodified entrance-side view of " + f.id());
         var facade = new AABB(face.getAxis() == net.minecraft.core.Direction.Axis.X ? frontX : b.minX() + 2,
                 f.groundY() + 1, face.getAxis() == net.minecraft.core.Direction.Axis.Z ? frontZ : b.minZ() + 2,
                 face.getAxis() == net.minecraft.core.Direction.Axis.X ? frontX + 1 : b.maxX() - 1,
@@ -389,7 +405,7 @@ public final class RenderedEraFoundingSmoke {
         Vec3 look = target.subtract(candidate.eye());
         float yaw = (float) Math.toDegrees(Math.atan2(-look.x, look.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(look.y, look.horizontalDistance()));
-        facilityView = new FacilityView(f.id(), candidate.feet(), candidate.eye(), targetBlock, yaw, pitch,
+        facilityView = new FacilityView(f.id(), candidate.feet(), candidate.eye(), face, targetBlock, yaw, pitch,
                 List.copyOf(samples), List.copyOf(sections), List.copyOf(chunks), facade);
         observed = f; viewpoint = candidate.feet();
         player.setGameMode(GameType.SPECTATOR);
@@ -408,15 +424,43 @@ public final class RenderedEraFoundingSmoke {
                 result.add(new ChunkPos(x, z));
     }
 
-    private static boolean clearView(ServerPlayer player, ViewCandidate candidate, BlockPos target, List<ViewBlock> samples) {
+    private static ViewInspection inspectView(ServerPlayer player, ViewCandidate candidate, Direction facing,
+                                              BlockPos target, List<ViewBlock> samples) {
         var level = player.serverLevel(); var feet = candidate.feet();
-        if (!level.noCollision(new AABB(feet.x - .3, feet.y, feet.z - .3, feet.x + .3, feet.y + 1.8, feet.z + .3))
-                || !level.getFluidState(BlockPos.containing(candidate.eye())).isEmpty()) return false;
-        for (BlockPos pos : java.util.stream.Stream.concat(java.util.stream.Stream.of(target), samples.stream().map(ViewBlock::pos)).toList()) {
-            var hit = level.clip(new ClipContext(candidate.eye(), Vec3.atCenterOf(pos), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-            if (hit.getType() != HitResult.Type.BLOCK || !hit.getBlockPos().equals(pos)) return false;
+        var body = new AABB(feet.x - .3, feet.y, feet.z - .3, feet.x + .3, feet.y + 1.8, feet.z + .3);
+        boolean bodyClear = level.noCollision(body), dryEye = level.getFluidState(BlockPos.containing(candidate.eye())).isEmpty();
+        var diagnostic = new LinkedHashMap<String, Object>();
+        diagnostic.put("feet", coordinates(feet)); diagnostic.put("eye", coordinates(candidate.eye()));
+        diagnostic.put("body_clear", bodyClear); diagnostic.put("dry_eye", dryEye);
+        if (!bodyClear) {
+            var blocks = new ArrayList<List<Double>>();
+            for (var shape : level.getBlockCollisions(null, body)) {
+                if (!shape.isEmpty()) blocks.add(coordinates(shape.bounds()));
+                if (blocks.size() == 8) break;
+            }
+            diagnostic.put("block_collision_bounds", List.copyOf(blocks));
+            diagnostic.put("entity_collision_bounds", level.getEntityCollisions(null, body).stream()
+                    .filter(shape -> !shape.isEmpty()).limit(8).map(shape -> coordinates(shape.bounds())).toList());
         }
-        return true;
+        boolean clear = bodyClear && dryEye;
+        var rays = new ArrayList<Map<String, Object>>();
+        for (BlockPos pos : java.util.stream.Stream.concat(java.util.stream.Stream.of(target), samples.stream().map(ViewBlock::pos)).toList()) {
+            var endpoint = facadePoint(pos, facing);
+            var hit = level.clip(new ClipContext(candidate.eye(), endpoint, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+            boolean reached = hit.getType() == HitResult.Type.BLOCK && hit.getBlockPos().equals(pos) && hit.getDirection() == facing;
+            rays.add(Map.of("witness", coordinates(pos), "endpoint", coordinates(endpoint), "hit_type", hit.getType().name(),
+                    "hit_block", coordinates(hit.getBlockPos()), "hit_state", level.getBlockState(hit.getBlockPos()).toString(),
+                    "hit_point", coordinates(hit.getLocation()), "hit_face", hit.getDirection().name(), "reached", reached));
+            clear &= reached;
+        }
+        diagnostic.put("rays", List.copyOf(rays)); diagnostic.put("clear", clear);
+        return new ViewInspection(clear, Map.copyOf(diagnostic));
+    }
+
+    private static Vec3 facadePoint(BlockPos pos, Direction facing) {
+        // Observe the exposed face, not a point buried halfway inside a continuous wall.
+        // A tiny inward inset lets the ordinary native collision ray hit that exact block.
+        return Vec3.atCenterOf(pos).add(facing.getStepX() * .499, 0, facing.getStepZ() * .499);
     }
 
     private boolean clientViewReady() {
@@ -476,11 +520,13 @@ public final class RenderedEraFoundingSmoke {
     private record MeshCompletion(WeakReference<Object> task, WeakReference<SectionRenderDispatcher.CompiledSection> mesh,
                                   BlockPos origin, long sequence) {}
     private record ViewCandidate(Vec3 feet, Vec3 eye) {}
+    private record ViewInspection(boolean clear, Map<String, Object> diagnostic) {}
     private record ViewBlock(BlockPos pos, BlockState state) {}
-    private record FacilityView(String facility, Vec3 feet, Vec3 eye, BlockPos target, float yaw, float pitch,
+    private record FacilityView(String facility, Vec3 feet, Vec3 eye, Direction facing, BlockPos target, float yaw, float pitch,
                                List<ViewBlock> samples, List<BlockPos> sections, List<ChunkPos> chunks, AABB facade) {}
     private static List<Integer> coordinates(BlockPos p) { return List.of(p.getX(), p.getY(), p.getZ()); }
     private static List<Double> coordinates(Vec3 p) { return List.of(p.x, p.y, p.z); }
+    private static List<Double> coordinates(AABB b) { return List.of(b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ); }
     private boolean joined() { return mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null; }
     private boolean societyScreen() { return mc.screen != null && mc.screen.getClass().getName().equals("com.huntersandgates.client.settings.SocietyCreationScreen"); }
     private String eraButton() { return "Starting era: " + switch (era) {
@@ -560,14 +606,19 @@ public final class RenderedEraFoundingSmoke {
             }
             var sampleRows = new ArrayList<Map<String, Object>>();
             for (var sample : view.samples()) {
-                var hit = mc.level.clip(new ClipContext(position, Vec3.atCenterOf(sample.pos()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
+                var endpoint = facadePoint(sample.pos(), view.facing());
+                var hit = mc.level.clip(new ClipContext(position, endpoint, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
                 if (hit.getType() != HitResult.Type.BLOCK || !hit.getBlockPos().equals(sample.pos())
+                        || hit.getDirection() != view.facing()
                         || !event.getFrustum().isVisible(new AABB(sample.pos()))) {
                     viewDiagnostic = Map.of("reason", "actual_client_facade_witness_obstructed", "frame", frames + 1,
-                            "sample", coordinates(sample.pos())); return;
+                            "sample", coordinates(sample.pos()), "endpoint", coordinates(endpoint),
+                            "hit_block", coordinates(hit.getBlockPos()), "hit_point", coordinates(hit.getLocation()),
+                            "hit_state", mc.level.getBlockState(hit.getBlockPos()).toString(), "hit_face", hit.getDirection().name()); return;
                 }
                 sampleRows.add(Map.of("position", coordinates(sample.pos()), "block", BuiltInRegistries.BLOCK.getKey(sample.state().getBlock()).toString(),
-                        "client_matches", true, "unobstructed", true, "in_frustum", true));
+                        "client_matches", true, "unobstructed", true, "in_frustum", true,
+                        "ray_target", coordinates(endpoint), "hit_point", coordinates(hit.getLocation()), "hit_face", hit.getDirection().name()));
             }
             // Read-only access to the pinned vanilla render list. AFTER_SOLID_BLOCKS is fired
             // immediately after this list's nonempty solid buffers have been drawn. Each mesh
@@ -729,6 +780,7 @@ public final class RenderedEraFoundingSmoke {
             result.put("checks", List.copyOf(passed)); result.put("clicks", List.copyOf(clicks)); result.put("screenshots", Map.copyOf(screenshots));
             result.put("capture_diagnostic", captureDiagnostic);
             result.put("view_diagnostic", viewDiagnostic);
+            result.put("server_view_diagnostic", serverViewDiagnostic);
             result.put("fresh_load", probe.freshLoad); result.put("initial_native", probe.initial); result.put("ready_native", probe.ready);
             result.put("native_institutions", probe.institutions);
             result.put("actual_disk", probe.disk); result.put("loaded_before_ticks", probe.reloaded); result.put("live_reload", probe.liveReload);

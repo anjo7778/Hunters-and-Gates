@@ -182,6 +182,9 @@ def verify_facility_view(shot, facility, context):
     require(type(view.get("solid_render_frame")) is int and view["solid_render_frame"] == shot.get("frame")
             and type(view.get("solid_world_frame")) is int and view["solid_world_frame"] == shot.get("world_frame"),
             "Facility render receipt does not belong to the captured frame.")
+    require(type(view.get("previous_completed_solid_frame")) is int
+            and 0 < view["previous_completed_solid_frame"] == shot["frame"] - 1,
+            "Facility receipt lacks the preceding actual completed-mesh solid pass.")
     eye = vector(view.get("camera_position"), 3, context + " actual camera")
     expected_eye = vector(view.get("expected_eye"), 3, context + " observer eye")
     feet = vector(view.get("observer_feet"), 3, context + " observer feet")
@@ -192,6 +195,11 @@ def verify_facility_view(shot, facility, context):
     distance = max(24, (width if dz else depth) * .9)
     candidates = [(entrance_x + .5 + dx * offset, ground + height + rise, entrance_z + .5 + dz * offset)
                   for rise in (6, 14, 22) for offset in (distance, distance - 8)]
+    span = width if dz else depth
+    candidates += [(entrance_x + .5 + dx * offset + (lateral if dz else 0),
+                    ground + max(2, height // 2),
+                    entrance_z + .5 + dz * offset + (lateral if dx else 0))
+                   for lateral in (-span / 4, 0, span / 4) for offset in (distance, distance - 8)]
     require(any(sum((a - b) ** 2 for a, b in zip(feet, candidate)) < .0001 for candidate in candidates)
             and abs(expected_eye[0] - feet[0]) < .001 and abs(expected_eye[2] - feet[2]) < .001
             and 1 <= expected_eye[1] - feet[1] <= 2
@@ -226,9 +234,25 @@ def verify_facility_view(shot, facility, context):
     positions = []
     for sample in samples:
         sample = mapping(sample, context + " facade witness")
-        positions.append(vector(sample.get("position"), 3, context + " facade block", integral=True))
+        position = vector(sample.get("position"), 3, context + " facade block", integral=True)
+        positions.append(position)
         require(sample.get("block") == "minecraft:white_concrete" and all(sample.get(k) is True
                 for k in ("client_matches", "unobstructed", "in_frustum")), "Actual facade block is missing, obscured or offscreen.")
+        # The native ray must reach the exposed face of this exact wall block.
+        # A block-center endpoint can falsely hit an upper neighbor at steep angles.
+        endpoint = vector(sample.get("ray_target"), 3, context + " exposed-face ray target")
+        expected_endpoint = (position[0] + .5 + dx * .499, position[1] + .5, position[2] + .5 + dz * .499)
+        require(sum((a - b) ** 2 for a, b in zip(endpoint, expected_endpoint)) <= 1e-12,
+                "Facade visibility ray does not target the actual outward face.")
+        hit = vector(sample.get("hit_point"), 3, context + " actual native face hit")
+        axis, normal = (0, dx) if dx else (2, dz)
+        plane = position[axis] + (1 if normal > 0 else 0)
+        fraction = (plane - eye[axis]) / (endpoint[axis] - eye[axis])
+        intersection = tuple(a + fraction * (b - a) for a, b in zip(eye, endpoint))
+        require(sample.get("hit_face") == facing and 0 < fraction < 1
+                and sum((a - b) ** 2 for a, b in zip(hit, intersection)) <= 1e-6
+                and all(p - 1e-6 <= v <= p + 1 + 1e-6 for p, v in zip(position, hit)),
+                "Native visibility ray did not hit this exact outward facade face.")
     require(len(set(positions)) == 4 and set(positions) == expected_samples, "Facade witness positions differ from the actual building.")
     sections = view.get("target_sections")
     require(type(sections) is list and 1 <= len(sections) <= 16, "Missing actual target-section draw observations.")

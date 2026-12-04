@@ -59,6 +59,8 @@ public final class OsteoforgeCombatGameTests {
         int spearStack;
         boolean closed;
         String requestedCombat="";
+        float requestedTargetHealth=Float.NaN,requestedActorHealth=Float.NaN;
+        String requestedHitReceipt="not observed";
         Trial(GameTestHelper h){this(h,false);}
         Trial(GameTestHelper h,boolean counterProof){this(h,counterProof,false);}
         Trial(GameTestHelper h,boolean counterProof,boolean shortcutProof){this.h=h;this.counterProof=counterProof;this.shortcutProof=shortcutProof;
@@ -132,6 +134,8 @@ public final class OsteoforgeCombatGameTests {
             h.assertTrue(previous.distanceToSqr(p.position())<.000001,
                     "Native collider history must settle before an independently staged strike: previous="+previous+", current="+p.position());
             var combo=patch.getSkill(SkillSlots.COMBO_ATTACKS);
+            requestedTargetHealth=target.getHealth();requestedActorHealth=p.getHealth();
+            requestedHitReceipt=hitReceipt(index,target);
             h.assertTrue(combo!=null&&combo.hasSkill()&&combo.requestCasting(patch,new CompoundTag()),
                     "Original native combo request must be accepted for "+form);
             requestedCombat="animation="+patch.getServerAnimator().animationPlayer.getRealAnimation()+", owner="+p.position()
@@ -145,7 +149,8 @@ public final class OsteoforgeCombatGameTests {
             if(target.getHealth()==1000||!OsteoforgeNativeSwitchWindow.ready(p)){
                 h.assertTrue(elapsed<85,"Native "+source.form()+" combo must actually hit and finish; health="+target.getHealth()
                         +"; request "+requestedCombat+"; now owner="+p.position()+", target="+target.position()+", velocity="+p.getDeltaMovement()
-                        +", grounded="+p.onGround()+", animation="+EpicFightCapabilities.getServerPlayerPatch(p).getServerAnimator().animationPlayer.getRealAnimation());
+                        +", grounded="+p.onGround()+", animation="+EpicFightCapabilities.getServerPlayerPatch(p).getServerAnimator().animationPlayer.getRealAnimation()
+                        +(elapsed<85?"":failureDetails(index,target,elapsed)));
                 later(2,()->observe(index,target,elapsed+2));return;
             }
             var form=OsteoforgeNativeForms.Form.values()[index];
@@ -164,6 +169,66 @@ public final class OsteoforgeCombatGameTests {
                 if(shortcutProof){shortcut(target);return;}
             }
             cycleAfterAttack(index,target);
+        }
+        /** Failure-only observation; never completes an animation, repairs custody,
+         * restores a resource, retries a strike or substitutes for its native hit. */
+        String failureDetails(int index,LivingEntity target,int elapsed){
+            try{
+                var p=fixture.player;var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+                var state=patch==null?null:patch.getEntityState();
+                String ready="serverThread="+(p.getServer()!=null&&p.getServer().isSameThread())
+                        +",alive="+p.isAlive()+",removed="+p.isRemoved()+",spectator="+p.isSpectator()
+                        +",swinging="+p.swinging+",usingItem="+p.isUsingItem()+",passenger="+p.isPassenger()
+                        +",sansEligible="+PowerCombat.eligible(p,com.huntersandgates.power.PowerFamily.SANS)
+                        +",epicfight="+net.neoforged.fml.ModList.get().isLoaded("epicfight")
+                        +",wom="+net.neoforged.fml.ModList.get().isLoaded("wom")
+                        +",nativeFallback="+OsteoforgeNativeForms.completeNativeFallback()
+                        +",patch="+(patch==null?"absent":"vanilla="+patch.isVanillaMode()+",stunned="+patch.isStunned()
+                        +",holding="+patch.isHoldingAny())
+                        +",entityState="+(state==null?"absent":"switchItem="+state.canSwitchHoldingItem()
+                        +",attacking="+state.attacking()+",inaction="+state.inaction()+",hurt="+state.hurt()
+                        +",knockDown="+state.knockDown()+",useSkill="+state.canUseSkill());
+                var hand=p.getMainHandItem();
+                String custody="absent";
+                if(p.hasData(OsteoforgeEquipmentEscrow.STATE)){
+                    var raw=p.getData(OsteoforgeEquipmentEscrow.STATE);
+                    custody="schema="+raw.getInt("schema")+",phase="+raw.getString("phase")
+                            +",ownerMatch="+(raw.hasUUID("owner")&&raw.getUUID("owner").equals(p.getUUID()))
+                            +",sourceMatch="+(raw.hasUUID("source")&&source!=null&&raw.getUUID("source").equals(source.getUUID()))
+                            +",originalSlot="+raw.getInt("original_slot")+",returnSlot="+raw.getInt("return_slot");
+                }
+                String held=OsteoforgeManifestation.request(hand).map(request->"ownerMatch="+request.owner().equals(p.getUUID())
+                        +",sourceMatch="+(source!=null&&request.source().equals(source.getUUID()))
+                        +",generation="+request.generation()+",form="+request.form()).orElse("unmarked or unrecognized");
+                String controller=source==null?"absent":"removed="+source.isRemoved()+",reason="+source.getRemovalReason()
+                        +",currentOwner="+(OsteoforgeManifestation.current(p).orElse(null)==source)
+                        +",sameLevel="+(source.level()==p.level())+",manifested="+source.manifested()
+                        +",funded="+source.fundedActive()+",lease="+source.leaseValid()
+                        +",generation="+source.generation()+",form="+source.form()+",age="+source.controllerAge();
+                String details="; failure observation {formIndex="+index+",expectedForm="+OsteoforgeNativeForms.Form.values()[index]
+                        +",waited="+elapsed+",target="+target.getUUID()+",preRequestHealth="+requestedTargetHealth
+                        +",failedHealth="+target.getHealth()+",nativeHitBefore=["+requestedHitReceipt+"]"
+                        +",nativeHitNow=["+hitReceipt(index,target)+"],readiness=["+ready+"]"
+                        +",preRequestActorHealth="+requestedActorHealth+",failedActorHealth="+p.getHealth()+"/"+p.getMaxHealth()+",food="+p.getFoodData().getFoodLevel()
+                        +",playerTick="+p.tickCount+",selectedSlot="+p.getInventory().selected
+                        +",inventoryMenu="+(p.containerMenu==p.inventoryMenu)
+                        +",heldItem="+net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(hand.getItem())
+                        +",heldCount="+hand.getCount()+",heldDamage="+hand.getDamageValue()+",heldIdentity=["+held+"]"
+                        +",custody=["+custody+"],controller=["+controller+"]}";
+                return details.length()<=4096?details:details.substring(0,4096)+" [diagnostic bound]";
+            }catch(RuntimeException failure){
+                return "; failure observation unavailable: "+failure.getClass().getSimpleName();
+            }
+        }
+        String hitReceipt(int index,LivingEntity target){
+            var progress=PowerProgression.get(fixture.player);
+            if(progress.isEmpty())return "progress absent";
+            var family=progress.get().families().get("sans");
+            if(family==null)return "Sans progress absent";
+            String goal="sans_cert_osteoforge_"+OsteoforgeNativeForms.Form.values()[index].name().toLowerCase(Locale.ROOT);
+            var receipt=family.evidence().get(goal);
+            return receipt==null?goal+":absent":goal+":outcomes="+receipt.outcomes()
+                    +",targetCount="+receipt.targets().size()+",matchesTarget="+receipt.targets().contains(target.getUUID());
         }
         void shortcut(LivingEntity target){
             var p=fixture.player;var origin=p.position();var identity=OsteoforgeManifestation.request(p.getMainHandItem()).orElseThrow();

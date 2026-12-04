@@ -567,6 +567,9 @@ fresh combined flight/Phase4 release gates already pass.
 
 PR52 head `27b62e8` passed all eleven required source gates, including the full
 1,376-check/58-capture journey at tested merge `4ef3e846`. Main then gained the
-completed Sans source and published alpha.1. The current combined candidate is
-alpha.2; its fresh gates, public release and installed-pack activation remain
-pending. See [the exact integration scope](PHASE4_MAIN_AFC_INTEGRATION.md).
+completed Sans source and published alpha.1. That earlier reconciliation targeted
+alpha.2. Main subsequently advanced to `86bfb683`, and the independent Phase 6
+release branch owns alpha.2. Phase 4 now targets **0.6.0-alpha.3** and preserves
+that independent work. Its exact combined-source gates, public release and
+installed-pack activation remain pending. See
+[the integration history and current boundary](PHASE4_MAIN_AFC_INTEGRATION.md).

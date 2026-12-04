@@ -99,11 +99,17 @@ public final class EntityDepartureGameTests {
             f.visibility(Visibility.TICKING);
             h.runAfterDelay(1, () -> {
                 try {
-                    h.assertTrue(f.actor.position().distanceToSqr(destination) < .001
-                                    && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
-                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
-                                    && witnesses.stream().noneMatch(Entity::isRemoved),
-                            "Safe departure restores only the owned return, grants no health and preserves other section occupants");
+                    double distanceSquared = f.actor.position().distanceToSqr(destination);
+                    boolean retainedReturn = f.actor.getPersistentData().contains("huntersgates:tournament_return");
+                    boolean pending = EntityDepartureCleanup.pending(f.actor);
+                    float observedHealth = f.actor.getHealth();
+                    long removedWitnesses = witnesses.stream().filter(Entity::isRemoved).count();
+                    h.assertTrue(distanceSquared < .001 && !retainedReturn && !pending
+                                    && observedHealth <= health && removedWitnesses == 0,
+                            "Safe departure restores only the owned return, grants no health and preserves other section occupants"
+                                    + "; distanceSquared=" + distanceSquared + ", retainedReturn=" + retainedReturn
+                                    + ", pending=" + pending + ", health=" + observedHealth + "/" + health
+                                    + ", removedWitnesses=" + removedWitnesses);
                     f.actor.getPersistentData().put("huntersgates:tournament_return", saved.copy());
                     TournamentService.departed(f.actor);
                     h.assertTrue(!f.actor.getPersistentData().contains("huntersgates:tournament_return"),

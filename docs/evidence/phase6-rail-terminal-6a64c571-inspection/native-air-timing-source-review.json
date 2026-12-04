@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "kind": "phase6_6a64_original_air_timing_source_review",
+  "disposition": "Observed native/server slowdown; producer not identified; no behavior correction justified by these records.",
+  "source": {
+    "commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+    "run": 47331688003,
+    "job": 145036654707,
+    "source_hashes": [
+      {
+        "store": "rail_key_journey",
+        "bytes": 116878,
+        "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+        "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f"
+      },
+      {
+        "store": "rail6a64_world_source",
+        "bytes": 56287,
+        "git_blob": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+        "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df"
+      },
+      {
+        "store": "rail6a64_runtime_probe",
+        "bytes": 14559,
+        "git_blob": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b",
+        "sha256": "7485276e789cd9d14752c3e71d240827612cf1e9f8d27cd3daa0e6d5d50ef21e"
+      }
+    ]
+  },
+  "custody": {
+    "original_job_log": {
+      "git_blob": "4d8a24a9fc47046920536afcd4a950e2e255c01d",
+      "bytes": 4575104,
+      "sha256": "7f7908d605c53ebef5fdb4281d765aedd9d942b381c25714c48ff373e0fecdf3",
+      "owner": "CI fetched once; root retains original; this reviewer saved-blob full-read attempt returned Transport closed before bytes, with no retry."
+    },
+    "independently_rehashed_inputs": [
+      {
+        "git_blob": "314f186493cb587d7deaee54af3364613dd7f6f3",
+        "bytes": 711093,
+        "sha256": "79f96cdaf17715d6a49672d79bd58bba225c8141b8be4ebee55cfc9aa7104dbd",
+        "scope": "1459 literal original lines with original numbers; AIR rows independently JSON-parsed."
+      },
+      {
+        "git_blob": "7e0adef9e957ea519a8a51e3d0ccdf4017664634",
+        "bytes": 322393,
+        "sha256": "165d83e5b55e303f7c43a9efa2c7037f0a1c2389ae42ea9542e662b8930064a6",
+        "scope": "28 complete original approach/rider blocks; reparsed from literal continuation lines."
+      },
+      {
+        "git_blob": "4b5f05c8f705bd8bd4efb41d96e404a0e2080728",
+        "bytes": 98031,
+        "sha256": "17225a7dc7c1c0ae81258d2c33e5f4e218a3e933d93c15a7e4db4a37f2f2ddc5",
+        "scope": "Root-derived current report metadata/runtime/memory/native-wait selection, bound to original report ff22."
+      }
+    ],
+    "original_report": {
+      "git_blob": "ff22eda561861e46d97062f4cc4788d52ce4aabc",
+      "bytes": 1246627,
+      "sha256": "2d638f33f7a5941d0faf0ed90a400d78af0de63be6f1bdc4dbe7fe271b0a4958",
+      "scope": "Root independently verified recovered original bytes; this reviewer read the smaller bound selection, not a second full report."
+    }
+  },
+  "outcome": {
+    "command_started": "2026-12-04T12:10:26.4241640Z",
+    "external_exit": "2026-12-04T13:28:26.7787077Z",
+    "exit_code": 124,
+    "original_command_limit_minutes": 78,
+    "status": "running",
+    "current_step": "passenger_flight leg 1 native movement checkpoint 2560m",
+    "error": null,
+    "recorded_at": "2026-12-04T13:28:22.528921746Z",
+    "interpretation": "External command timeout with last report still running. No terminal protocol snapshot exists because that original producer emitted it only on normal passed/failed report."
+  },
+  "measured_air": {
+    "rows": 18,
+    "first_line": 9314,
+    "last_line": 9521,
+    "first_recorded_at": "2026-12-04T13:18:43.886535474Z",
+    "last_recorded_at": "2026-12-04T13:28:16.139072325Z",
+    "elapsed_wall_ns": "572252536851",
+    "ticks": 914,
+    "native_millis": 45700,
+    "all_native_delta_equals_50ms_per_server_tick": true,
+    "vehicles": [
+      "-2992919708605039343"
+    ],
+    "tickets": [
+      "2cb92e04-6c18-4d07-b4a9-91749a712e03"
+    ],
+    "all_riding_travelling_body_present": true,
+    "logged_emit_delay_ms": {
+      "min": 35.928553,
+      "max": 129.698175
+    }
+  },
+  "adjacent_native_observation_intervals": [
+    {
+      "from_line": 9314,
+      "to_line": 9482,
+      "ticks": 199,
+      "native_millis": 9950,
+      "wall_ns": "10041480585",
+      "wall_seconds": 10.041480585
+    },
+    {
+      "from_line": 9482,
+      "to_line": 9485,
+      "ticks": 127,
+      "native_millis": 6350,
+      "wall_ns": "16037693609",
+      "wall_seconds": 16.037693609
+    },
+    {
+      "from_line": 9485,
+      "to_line": 9488,
+      "ticks": 135,
+      "native_millis": 6750,
+      "wall_ns": "62139843081",
+      "wall_seconds": 62.139843081
+    },
+    {
+      "from_line": 9488,
+      "to_line": 9489,
+      "ticks": 2,
+      "native_millis": 100,
+      "wall_ns": "31504890762",
+      "wall_seconds": 31.504890762
+    },
+    {
+      "from_line": 9489,
+      "to_line": 9490,
+      "ticks": 15,
+      "native_millis": 750,
+      "wall_ns": "10035803151",
+      "wall_seconds": 10.035803151
+    },
+    {
+      "from_line": 9490,
+      "to_line": 9491,
+      "ticks": 73,
+      "native_millis": 3650,
+      "wall_ns": "53213846154",
+      "wall_seconds": 53.213846154
+    },
+    {
+      "from_line": 9491,
+      "to_line": 9492,
+      "ticks": 2,
+      "native_millis": 100,
+      "wall_ns": "25950173109",
+      "wall_seconds": 25.950173109
+    },
+    {
+      "from_line": 9492,
+      "to_line": 9498,
+      "ticks": 54,
+      "native_millis": 2700,
+      "wall_ns": "27146721774",
+      "wall_seconds": 27.146721774
+    },
+    {
+      "from_line": 9498,
+      "to_line": 9501,
+      "ticks": 2,
+      "native_millis": 100,
+      "wall_ns": "13663781431",
+      "wall_seconds": 13.663781431
+    },
+    {
+      "from_line": 9501,
+      "to_line": 9504,
+      "ticks": 79,
+      "native_millis": 3950,
+      "wall_ns": "32185283506",
+      "wall_seconds": 32.185283506
+    },
+    {
+      "from_line": 9504,
+      "to_line": 9507,
+      "ticks": 99,
+      "native_millis": 4950,
+      "wall_ns": "66365570578",
+      "wall_seconds": 66.365570578
+    },
+    {
+      "from_line": 9507,
+      "to_line": 9508,
+      "ticks": 1,
+      "native_millis": 50,
+      "wall_ns": "39749089938",
+      "wall_seconds": 39.749089938
+    },
+    {
+      "from_line": 9508,
+      "to_line": 9511,
+      "ticks": 1,
+      "native_millis": 50,
+      "wall_ns": "60774140522",
+      "wall_seconds": 60.774140522
+    },
+    {
+      "from_line": 9511,
+      "to_line": 9514,
+      "ticks": 28,
+      "native_millis": 1400,
+      "wall_ns": "14232276373",
+      "wall_seconds": 14.232276373
+    },
+    {
+      "from_line": 9514,
+      "to_line": 9516,
+      "ticks": 18,
+      "native_millis": 900,
+      "wall_ns": "19460665953",
+      "wall_seconds": 19.460665953
+    },
+    {
+      "from_line": 9516,
+      "to_line": 9517,
+      "ticks": 66,
+      "native_millis": 3300,
+      "wall_ns": "38470181027",
+      "wall_seconds": 38.470181027
+    },
+    {
+      "from_line": 9517,
+      "to_line": 9521,
+      "ticks": 13,
+      "native_millis": 650,
+      "wall_ns": "51281095298",
+      "wall_seconds": 51.281095298
+    }
+  ],
+  "compact_original_air_rows": [
+    {
+      "original_line": 9314,
+      "outer_log_time": "2026-12-04T13:18:43.9661417Z",
+      "recorded_at": "2026-12-04T13:18:43.886535474Z",
+      "server_tick": 63612,
+      "native_millis": 1796389810207,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 0
+    },
+    {
+      "original_line": 9482,
+      "outer_log_time": "2026-12-04T13:18:53.9687521Z",
+      "recorded_at": "2026-12-04T13:18:53.928016059Z",
+      "server_tick": 63811,
+      "native_millis": 1796389820157,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 51.084678102289224
+    },
+    {
+      "original_line": 9485,
+      "outer_log_time": "2026-12-04T13:19:10.0615291Z",
+      "recorded_at": "2026-12-04T13:19:09.965709668Z",
+      "server_tick": 63938,
+      "native_millis": 1796389826507,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 242.9433505314201
+    },
+    {
+      "original_line": 9488,
+      "outer_log_time": "2026-12-04T13:20:12.1607845Z",
+      "recorded_at": "2026-12-04T13:20:12.105552749Z",
+      "server_tick": 64073,
+      "native_millis": 1796389833257,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 258.6379075191313
+    },
+    {
+      "original_line": 9489,
+      "outer_log_time": "2026-12-04T13:20:43.6626801Z",
+      "recorded_at": "2026-12-04T13:20:43.610443511Z",
+      "server_tick": 64075,
+      "native_millis": 1796389833357,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 258.6379075191313
+    },
+    {
+      "original_line": 9490,
+      "outer_log_time": "2026-12-04T13:20:53.7595887Z",
+      "recorded_at": "2026-12-04T13:20:53.646246662Z",
+      "server_tick": 64090,
+      "native_millis": 1796389834107,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 258.6379075191313
+    },
+    {
+      "original_line": 9491,
+      "outer_log_time": "2026-12-04T13:21:46.9596572Z",
+      "recorded_at": "2026-12-04T13:21:46.860092816Z",
+      "server_tick": 64163,
+      "native_millis": 1796389837757,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 258.6379075191313
+    },
+    {
+      "original_line": 9492,
+      "outer_log_time": "2026-12-04T13:22:12.8628256Z",
+      "recorded_at": "2026-12-04T13:22:12.810265925Z",
+      "server_tick": 64165,
+      "native_millis": 1796389837857,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 258.6379075191313
+    },
+    {
+      "original_line": 9498,
+      "outer_log_time": "2026-12-04T13:22:40.0641624Z",
+      "recorded_at": "2026-12-04T13:22:39.956987699Z",
+      "server_tick": 64219,
+      "native_millis": 1796389840557,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 1095.565233686652
+    },
+    {
+      "original_line": 9501,
+      "outer_log_time": "2026-12-04T13:22:53.6699164Z",
+      "recorded_at": "2026-12-04T13:22:53.620769130Z",
+      "server_tick": 64221,
+      "native_millis": 1796389840657,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 1307.3349839029968
+    },
+    {
+      "original_line": 9504,
+      "outer_log_time": "2026-12-04T13:23:25.8604159Z",
+      "recorded_at": "2026-12-04T13:23:25.806052636Z",
+      "server_tick": 64300,
+      "native_millis": 1796389844607,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 1340.4239923375694
+    },
+    {
+      "original_line": 9507,
+      "outer_log_time": "2026-12-04T13:24:32.2619124Z",
+      "recorded_at": "2026-12-04T13:24:32.171623214Z",
+      "server_tick": 64399,
+      "native_millis": 1796389849557,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 1653.7181716000464
+    },
+    {
+      "original_line": 9508,
+      "outer_log_time": "2026-12-04T13:25:11.9599924Z",
+      "recorded_at": "2026-12-04T13:25:11.920713152Z",
+      "server_tick": 64400,
+      "native_millis": 1796389849607,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 1653.7181716000464
+    },
+    {
+      "original_line": 9511,
+      "outer_log_time": "2026-12-04T13:26:12.7611862Z",
+      "recorded_at": "2026-12-04T13:26:12.694853674Z",
+      "server_tick": 64401,
+      "native_millis": 1796389849657,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 2027.7205938676689
+    },
+    {
+      "original_line": 9514,
+      "outer_log_time": "2026-12-04T13:26:26.9630586Z",
+      "recorded_at": "2026-12-04T13:26:26.927130047Z",
+      "server_tick": 64429,
+      "native_millis": 1796389851057,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 2105.6598220744436
+    },
+    {
+      "original_line": 9516,
+      "outer_log_time": "2026-12-04T13:26:46.4679156Z",
+      "recorded_at": "2026-12-04T13:26:46.387796Z",
+      "server_tick": 64447,
+      "native_millis": 1796389851957,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 2221.544166960301
+    },
+    {
+      "original_line": 9517,
+      "outer_log_time": "2026-12-04T13:27:24.9658725Z",
+      "recorded_at": "2026-12-04T13:27:24.857977027Z",
+      "server_tick": 64513,
+      "native_millis": 1796389855257,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 2224.390631043235
+    },
+    {
+      "original_line": 9521,
+      "outer_log_time": "2026-12-04T13:28:16.2687705Z",
+      "recorded_at": "2026-12-04T13:28:16.139072325Z",
+      "server_tick": 64526,
+      "native_millis": 1796389855907,
+      "native_vehicle": "-2992919708605039343",
+      "ticket": "2cb92e04-6c18-4d07-b4a9-91749a712e03",
+      "ticket_status": "TRAVELLING",
+      "native_riding": true,
+      "native_body_present": true,
+      "travelled_metres_cached_before_sample": 2499.0888762361988
+    }
+  ],
+  "original_completed_geometry_steps": {
+    "count": 9,
+    "total_seconds": 0.886,
+    "min_seconds": 0.003,
+    "max_seconds": 0.196,
+    "lines": [
+      9486,
+      9493,
+      9495,
+      9499,
+      9502,
+      9505,
+      9509,
+      9512,
+      9518
+    ],
+    "scope": "Nine step-start to next-step-start intervals, based on millisecond Date.parse arithmetic; these are not isolated method CPU times."
+  },
+  "root_supplied_exact_warning_rows": [
+    {
+      "line": 9484,
+      "text": "2026-12-04T13:19:02.7610162Z [13:19:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3632ms or 72 ticks behind"
+    },
+    {
+      "line": 9497,
+      "text": "2026-12-04T13:22:14.1580520Z [13:22:14] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 176441ms or 3528 ticks behind"
+    },
+    {
+      "line": 9519,
+      "text": "2026-12-04T13:27:25.3580867Z [13:27:25] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 296229ms or 5924 ticks behind"
+    }
+  ],
+  "runtime_scope": {
+    "journeys_server_ticks": 62415,
+    "journeys_sum_nanos": "980469973860",
+    "journeys_max_nanos": "140668288000",
+    "transport_sum_nanos": "3025053050",
+    "transport_max_nanos": "8069421",
+    "transport_budget_violations": 0,
+    "observer_errors": 0,
+    "loaded_chunk_holder_high_water": 6004,
+    "limits": "The maximum active tick and aggregates span all JOURNEYS; no timestamp/stack binds that maximum specifically to AIR. TransportService.advance timing covers its own context, not all native MTR/world/chunk processing. Visible holders are not all FULL/ticking chunks."
+  },
+  "exact_source_findings": [
+    "serverAwait holds one original pending server.submit condition, returns while incomplete and consumes its original result; no added multi-second sleep or timer was found.",
+    "AIR nativeWait polling ends after actual authoritative boarding; the report retains 18 boarding progress rows and about85.5s boarding wall time, before the slow moving portion.",
+    "The movement observer uses a >=10s diagnostic cadence; the cadence is not a world wait. Each recorded_at precedes native reads. Actual log-emission delay for these18 rows is35.929–129.698ms, much smaller than observed inter-tick gaps.",
+    "NativePassengerObservation retains original delayed-position/same-native-tick deferrals, body identity, ownership, rider, distance and timing guards. Two sparse deferred log rows do not count every deferral.",
+    "The original final report remained responsive enough to retain running AIR state. Separate client producer review bce352ec0babb4143f1c7a3f2c9591430c45e000 found finite reporting and no supported serialization cause."
+  ],
+  "conclusion": [
+    "For one original ticket/body,914 server ticks and45700 native milliseconds advanced over572.252536851 seconds of recorded wall time. Every adjacent original AIR pair preserves nativeMillisDelta=50*serverTickDelta.",
+    "A concrete interval advances one server tick over60.774140522s; these actual server/native clocks establish slowdown independently of outer narrator timing.",
+    "No retained stack or method-owner interval identifies the cause of long ticks. Aggregate GC and transport costs do not establish a causal fix. No prior AIR producer/worker attribution is transferred.",
+    "Source/UI terminal transient differences and long rail waits remain separately reviewed; their observations do not justify altering AIR/native geometry, actors, guards, deadlines or clock pacing.",
+    "Next authorized work is a bounded, explicitly diagnostic active-tick stack sampler, with no production behavior correction claimed."
+  ],
+  "actions": {
+    "original_retrievals": 0,
+    "native_or_java_executions": 0,
+    "source_mutations": 0,
+    "refs_mutated": 0,
+    "acceptance_claim": false
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-run-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e87d292d5937cbe34e2ef024d28de16243f3514b"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2340b09f2cb1454941983d71bbbd2ffaf6c55337"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-artifacts-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a07b809f1628496db6dc1d710f3f6b5343031e57"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4d8a24a9fc47046920536afcd4a950e2e255c01d"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/preliminary-log-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "49b87cbf212b594564df179701daaf7732ef711a"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/literal-log-selection.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "314f186493cb587d7deaee54af3364613dd7f6f3"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/original-request-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f93ee480029deb8893b183943a2aab5e5b1a29a4"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8fdf6f31679f3c558bcd7560e97354f81c288719"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/complete-multiline-controller-blocks.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e0adef9e957ea519a8a51e3d0ccdf4017664634"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/return-metro-original-selection.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "203ff43f7b14a23713a02e63510bea4f33b87930"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/return-metro-timing-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e924b0241068e29343cc15201e10d15e2feca8d"
+  }
+]

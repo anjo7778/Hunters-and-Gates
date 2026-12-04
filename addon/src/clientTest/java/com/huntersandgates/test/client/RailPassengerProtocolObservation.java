@@ -374,7 +374,60 @@ public final class RailPassengerProtocolObservation {
     private static void error(){try{synchronized(LOCK){observerErrors++;}}catch(Throwable ignored){}}
     public static void unavailable(){error();}
 
-    /** Called only for passed/failed publication; running/step reports never serialize this observer. */
+    /** Nonterminal copy for the existing 15-second report cadence; no observer state is changed.
+     * Only retained scalar/value data is copied under LOCK. JSON encoding happens after release. */
+    public static Map<String,Object> currentSnapshot(){
+        if(!ENABLED)return Map.of();
+        try{
+            Map<String,Object> out;
+            synchronized(LOCK){
+                if(closed)return Map.of("schema",1,"kind","bounded_original_rail_protocol_observation_v1",
+                        "snapshot_kind","current_retained_nonterminal_state","observation_closed",true,
+                        "observer_snapshot_unavailable",true);
+                List<Map<String,Object>> contexts=new ArrayList<>();
+                for(Context context:CONTEXTS){
+                    Map<String,Object> row=new LinkedHashMap<>();row.put("id",context.id);row.put("player",context.player);
+                    row.put("session",context.session.id);row.put("actual_client_object_identity",context.session.clientIdentity);
+                    row.put("first_actual_server_object_identity",context.session.serverIdentity);
+                    row.put("ticket",context.ticket);row.put("journey",context.journey);row.put("leg",context.leg);
+                    row.put("selected_vehicle",Long.toString(context.selectedVehicle));row.put("selected_car",context.selectedCar);
+                    row.put("selected_model",context.model);contexts.add(row);
+                }
+                out=new LinkedHashMap<>();out.put("schema",1);
+                out.put("kind","bounded_original_rail_protocol_observation_v1");out.put("contexts",contexts);
+                out.put("contexts_total",contextsCreated);out.put("contexts_dropped",contextsDropped);
+                out.put("context_limit",CONTEXT_LIMIT);out.put("calls_total",callsCreated);
+                out.put("sessions_total",sessionsCreated);out.put("different_server_object_calls_omitted",differentServerActors);
+                out.put("server_reference_scope","First actual ServerPlayer argument matching the armed client UUID; subsequent observations require that same object. This is not another authority validation.");
+                out.put("already_zero_native_calls_omitted",zeroNativeNoops);out.put("observation_closed",false);
+                out.put("events_total",eventsObserved);out.put("events_dropped",eventsDropped);
+                out.put("first_limit",FIRST_LIMIT);out.put("last_limit",LAST_LIMIT);out.put("observer_errors",observerErrors);
+                out.put("first_events",List.copyOf(FIRST));out.put("last_events",List.copyOf(LAST));
+                out.put("guide_context_limit",GUIDE_CONTEXT_LIMIT);out.put("guide_contexts_dropped",guideContextsDropped);
+                out.put("guide_first_limit",GUIDE_FIRST_LIMIT);out.put("guide_last_limit",GUIDE_LAST_LIMIT);
+                out.put("guide_plan_node_limit",GUIDE_PATH_LIMIT);out.put("guide_observations",guideSnapshots());
+                out.put("guide_scope","Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.");
+                out.put("admission_operand_limit",OPERAND_LIMIT);
+                out.put("output_bytes_limit",OUTPUT_BYTES);
+                out.put("scope","Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.");
+                out.put("limits","Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.");
+                out.put("snapshot_kind","current_retained_nonterminal_state");
+                out.put("snapshot_is_terminal",false);
+                out.put("snapshot_captured_nanos",Long.toString(System.nanoTime()));
+                out.put("snapshot_scope","Retained observer buffers at snapshot_captured_nanos; reused by step reports until the next existing 15-second memory/report point. Row times remain their original observations. This is not a new native/world query or a terminal closure.");
+            }
+            byte[] encoded=new GsonBuilder().serializeNulls().setPrettyPrinting().create()
+                    .toJson(Map.of("native_rail_protocol_observation",out)).getBytes(StandardCharsets.UTF_8);
+            if(encoded.length>OUTPUT_BYTES)return Map.of("schema",1,"kind","bounded_original_rail_protocol_observation_v1",
+                    "snapshot_kind","current_retained_nonterminal_state","snapshot_captured_nanos",out.get("snapshot_captured_nanos"),
+                    "observation_closed",false,"output_cap_exceeded",true,"attempted_bytes",encoded.length,
+                    "output_bytes_limit",OUTPUT_BYTES,"events_total",out.get("events_total"),"observer_errors",out.get("observer_errors"));
+            return Map.copyOf(out);
+        }catch(Throwable ignored){return Map.of("schema",1,"kind","bounded_original_rail_protocol_observation_v1",
+                "snapshot_kind","current_retained_nonterminal_state","observer_snapshot_unavailable",true);}
+    }
+
+    /** Called only for passed/failed publication; closes observation and releases original actor references. */
     public static Map<String,Object> finishAndSnapshot(){
         if(!ENABLED)return Map.of();
         try{

@@ -295,3 +295,59 @@ domains, duplicate samples, independent sessions, overflow and minimum queue
 progress. Actual workload measurements, cross-domain budget admission,
 loaded/offscreen transition verification, larger population testing and native
 performance regressions remain mandatory before introducing adaptive limits.
+
+## INT-10 — consolidated read-only integration diagnostics
+
+`/hgintegration report` and `/hgintegration report issues` combine the published
+country/city/infrastructure identity checks, provider gates, physical-road
+publication, explicit native network state, fixed modern save-recovery markers,
+and completed integration-work samples into eight stable diagnostic codes.
+Missing optional providers in inactive worlds are not failures. Native network
+preparation, failure and ready are separate owner observations. Missing
+performance evidence is unobserved, not zero-cost or successful. A blocked
+finding takes precedence over warnings; the highest successful summary is
+NO_BLOCKERS_OBSERVED, never full pack acceptance. The original detail commands
+are preserved. `/hgintegration mods` displays actual loader-reported internal
+versions for the known runtime IDs; it is not a byte/hash lock audit.
+
+The center is operator-only, on-demand, bounded, and read-only. It never loads
+or creates a Society save, generates a chunk, registers a route, edits settings,
+or repairs data. It does not open files for decoding; recovery checks only
+inspect fixed paths. Existing save owners remain responsible for validation.
+A native-client graphical screen, client keybind conflict reporting, remaining
+private/freight/medical route inspection, other save-owner diagnostics and
+complete native verification remain open. The initial implementation is a
+chat-command report, not an implemented graphical dashboard. Unit fixtures
+cover absent optional providers, missing active dependencies, native preparing
+vs failed states, save recovery precedence and absent performance evidence.
+
+## INT-11 — exact-checkout acceptance gate
+
+The powers workflow now has a non-publishing `integration-acceptance` job for
+system-stability PRs. It runs after all five original acceptance groups,
+checks their required twelve native/rendered/build execution leaves (including
+both city and modern seed pairs), and requires critical original steps rather
+than accepting a green parent over skipped work. It checks the complete job
+inventory for the current run and attempt, PR head identity, and the actual
+checkout commit/tree and ordered event parents. Any missing, failed, skipped,
+wrong-attempt, stale-head or unknown test leaf blocks its receipt. Partial
+reruns are intentionally not combined with older attempts. The job uses
+read-only permissions and uploads a scoped JSON receipt; no release or main
+branch protection settings change. Existing evidence verifiers remain the
+source of actual native evidence. The gate trusts the existing reviewed jobs'
+default checkout behavior; the API job head field alone is not the merge SHA.
+It does not certify independent compatibility or delivery runs, future feature
+specific workflows, or a replacement city provider. Those are separate
+required acceptance gates before a final integrated release.
+
+### Current native blocker
+
+PR #208 run 47370282937 failed `nativetournamentreturnmovesonlyaftersectiontraversal`
+in both build-and-test's optional-Society-absent profile (job 145171183109)
+and native-modern (job 145171183148). The ordinary native System suite passed
+in the same build job. Logs report the combined safe-departure assertion;
+the exact failed predicate is not yet established. Add failure-only values
+for distance, retained return, pending cleanup, health and removed witnesses
+without changing the original one-tick assertion or tolerance. Root cause and
+native retest remain open. Do not waive this regression or infer that a
+successful compatibility run proves combined gameplay acceptance.

@@ -166,7 +166,15 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDropsEvent.class, fragmentObserver);
         }
         @Override boolean afterDrops(long now) throws Exception {
-            helper.assertTrue(now-stageTick < 2400, "Original fragment pickup and return stay within the bounded native journey");
+            helper.assertTrue(now-stageTick < 2400, "Original fragment pickup and return stay within the bounded native journey: phase="
+                    +authorityPhase+", controls="+controlsDone+", pickup="+pickupObserved+", return="+returnObserved
+                    +", bodyAlive="+(raidBody!=null&&raidBody.isAlive())+", bodyRemoved="+(raidBody==null?"none":raidBody.getRemovalReason())
+                    +", dropRemoved="+(fragmentDrop!=null&&fragmentDrop.isRemoved())
+                    +", distance="+(fragmentDrop==null||raidBody==null?-1:raidBody.distanceToSqr(fragmentDrop))
+                    +", lot="+(fragmentLot==null?"none":fragmentLot.status)+", homeBody="+(homeBody!=null)
+                    +", playerDimension="+hunter.player.level().dimension().location()
+                    +", activeGate="+hunter.player.getPersistentData().hasUUID("hs_active_gate")
+                    +", attuned="+(discovered!=null&&PowerPolicyServer.authorityGrant(server,discovered.owner()).isPresent()));
             helper.assertTrue(fragmentDrop != null && discovered != null && originalGateUnloaded,
                     "The fragment originates in the witnessed original God encounter even after its remote source gate unloads");
             if (authorityPhase == 0) {

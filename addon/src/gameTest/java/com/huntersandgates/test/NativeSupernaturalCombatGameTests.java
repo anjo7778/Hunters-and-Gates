@@ -179,13 +179,13 @@ public final class NativeSupernaturalCombatGameTests {
                 first.acknowledgeNativeTeleports();second.acknowledgeNativeTeleports();
                 h.runAfterDelay(65,()->{try{
                     h.assertTrue(NativeHunterAccess.isValidTarget(first.player,second.player)&&NativeHunterAccess.isValidTarget(second.player,first.player),"Real logged-in opposing Hunters pass actual native PvP protection after spawn grace");
-                    firstWatch=NativeCastCommits.observe(first.player,190,firstReceipts::add).orElseThrow();
-                    secondWatch=NativeCastCommits.observe(second.player,190,secondReceipts::add).orElseThrow();beginScenario();
+                    beginScenario();
                 }catch(RuntimeException|Error error){close();throw error;}});
             }catch(RuntimeException|Error error){close();throw error;}
         }
         void beginScenario(){
             reset();scope.enabled(scenario!=1);
+            observeCurrentSession();
             if(scenario==3)second.player.setYRot(0);
             if(scenario==4){first.state().party="hg_clash_allies";second.state().party="hg_clash_allies";}
             if(scenario==5)earlierVictim=hostile(h,first.player,8,8,1000);
@@ -231,10 +231,25 @@ public final class NativeSupernaturalCombatGameTests {
             first.state().MP=HunterMana.maximum(first.player);second.state().MP=HunterMana.maximum(second.player);
             AbilityCooldowns.clear(first.player,"huntersgates","fire_1");AbilityCooldowns.clear(second.player,"huntersgates","ice_1");
         }
+        void observeCurrentSession(){
+            // reset() retires the old native session, including its observers.
+            // Arm before the next real cast, not after receiving a payment.
+            if(firstWatch!=null)firstWatch.close();
+            if(secondWatch!=null)secondWatch.close();
+            firstWatch=NativeCastCommits.observe(first.player,190,firstReceipts::add).orElseThrow();
+            secondWatch=NativeCastCommits.observe(second.player,190,secondReceipts::add).orElseThrow();
+        }
         void domains(){
             reset();scope.enabled(true);place(h,first.player,5,8);place(h,second.player,11,8);
+            observeCurrentSession();
+            int beforeFirst=firstReceipts.size(),beforeSecond=secondReceipts.size();
+            double manaFirst=HunterMana.current(first.player),manaSecond=HunterMana.current(second.player);
             overlap=hostile(h,first.player,8,8,1000);outside=hostile(h,first.player,2,8,1000);
             cast(first,"fire_2");cast(second,"ice_2");
+            h.assertTrue(firstReceipts.size()==beforeFirst+1&&secondReceipts.size()==beforeSecond+1
+                    &&HunterMana.current(first.player)==manaFirst-firstReceipts.getLast().paidAmount()
+                    &&HunterMana.current(second.player)==manaSecond-secondReceipts.getLast().paidAmount(),
+                    "Both domain sources record their own exact native payments in the new session");
             var fire=PowerRuntime.domainsNear(second.player).stream().filter(d->d.actor()==first.player).findFirst().orElseThrow().lease();
             var ice=PowerRuntime.domainsNear(first.player).stream().filter(d->d.actor()==second.player).findFirst().orElseThrow().lease();
             h.assertTrue(NativeCastCommits.paidLease(first.player,fire)&&NativeCastCommits.paidLease(second.player,ice),"Both overlapping domains belong to actual separate native paid commits");

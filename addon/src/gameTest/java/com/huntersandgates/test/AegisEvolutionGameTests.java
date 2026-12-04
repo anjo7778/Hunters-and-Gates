@@ -48,6 +48,9 @@ public final class AegisEvolutionGameTests {
                 };
                 helper.assertTrue(UniqueAegisService.awakenNpc(actor,finder,inputs,allowed)==ArtifactActivation.Result.ACTIVATED,
                     "Existing unique service consumes controlled originals");
+                try { EvolutionOwnerCommands.assertConsoleDenied(helper,"hunteraegisevolution enable"); }
+                catch(com.mojang.brigadier.exceptions.CommandSyntaxException invalid){throw new AssertionError(invalid);}
+                helper.assertTrue(!ledger.evolutionEnabled(),"Rejected console cannot alter the isolated artifact policy");
                 command(helper,"hunteraegisevolution enable");
                 var access=new ArtifactActivation.Access(){
                     public ItemStack read(){return actor.getMainHandItem();}
@@ -105,8 +108,7 @@ public final class AegisEvolutionGameTests {
     }
     private static void command(GameTestHelper helper,String text){
         try{
-            var server=helper.getLevel().getServer();
-            helper.assertTrue(server.getCommands().getDispatcher().execute(text,server.createCommandSourceStack().withPermission(4))==1,"Owner command: "+text);
+            EvolutionOwnerCommands.execute(helper,text);
         }catch(com.mojang.brigadier.exceptions.CommandSyntaxException invalid){throw new AssertionError(invalid);}
     }
 }

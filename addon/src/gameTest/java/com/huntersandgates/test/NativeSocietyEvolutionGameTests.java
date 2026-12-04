@@ -131,16 +131,22 @@ public final class NativeSocietyEvolutionGameTests {
                 HunterPresenceManager.syncIdentity(fixture.profile(), hunter, level.getGameTime());
                 target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200);
                 target.setHealth(target.getMaxHealth());
+                hunter.setTarget(target); target.setTarget(hunter);
+                helper.assertTrue(hunter.getTarget()==target&&target.getTarget()==hunter,
+                        "Both controlled bodies are actual native hostile opponents before measuring health damage");
                 helper.assertTrue(!com.huntersandgates.integration.NativeHunterAccess.isSystemPlayer(hunter),
                         "Continued NPC growth grants no player System access");
                 helper.assertTrue(NativeEvolutionCombatResolver.resolve(hunter).outputLog2() == 0
                                 && NativeEvolutionCombatResolver.resolve(hunter).durabilityLog2() == 0,
                         "Migration itself grants no combat multiplier");
                 float baselineOutput = hit(target, level.damageSources().mobAttack(hunter), 10);
+                float baselineAbsorption=hunter.getAbsorptionAmount();
                 float baselineIncoming = hit(hunter, level.damageSources().mobAttack(target), 100);
                 helper.assertTrue(baselineIncoming > 0, "The unscaled native incoming hit must actually land before comparing durability: "
                         + "invulnerable="+hunter.isInvulnerable()+", health="+hunter.getHealth()+", armor="+hunter.getAttributeValue(Attributes.ARMOR)
-                        + ", actorTarget="+hunter.getTarget()+", sourceTarget="+target.getTarget()+", attackAge="+hunter.tickCount);
+                        + ", actorTarget="+hunter.getTarget()+", sourceTarget="+target.getTarget()+", attackAge="+hunter.tickCount
+                        + ", absorptionBefore="+baselineAbsorption+", absorptionAfter="+hunter.getAbsorptionAmount()
+                        + ", blocking="+hunter.isBlocking()+", effects="+hunter.getActiveEffects());
                 double nativeAttack = hunter.getAttributeValue(Attributes.ATTACK_DAMAGE);
                 float nativeHealth = hunter.getMaxHealth();
 
@@ -150,6 +156,8 @@ public final class NativeSocietyEvolutionGameTests {
                 helper.assertTrue(hunter.getAttributeValue(Attributes.ATTACK_DAMAGE) == nativeAttack
                                 && hunter.getMaxHealth() == nativeHealth,
                         "The strong fixture reaches the same native physical attribute clamps before and after growth");
+                hunter.setTarget(target);target.setTarget(hunter);
+                helper.assertTrue(hunter.getTarget()==target&&target.getTarget()==hunter,"Native synchronization retains the same hostile combat setup");
                 float evolvedOutput = hit(target, level.damageSources().mobAttack(hunter), 10);
                 float evolvedIncoming = hit(hunter, level.damageSources().mobAttack(target), 100);
                 helper.assertTrue(baselineOutput > 0 && evolvedOutput > baselineOutput * 1.5F

@@ -2,7 +2,7 @@ name: Infinite Evolution isolated verification
 
 on:
   push:
-    branches: ['planning/infinite-evolution-living-time', 'feature/infinite-evolution-offline-journal', 'feature/infinite-evolution-divine', 'feature/infinite-evolution-native-system']
+    branches: ['planning/infinite-evolution-living-time', 'feature/infinite-evolution-offline-journal', 'feature/infinite-evolution-divine', 'feature/infinite-evolution-native-system', 'planning/infinite-evolution-native-stabilization']
     paths:
       - 'addon/**'
       - 'powers/**'

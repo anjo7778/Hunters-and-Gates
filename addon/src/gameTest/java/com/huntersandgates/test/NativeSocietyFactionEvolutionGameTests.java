@@ -261,15 +261,23 @@ public final class NativeSocietyFactionEvolutionGameTests {
             var victim = f.hunter("Existing rival guild Hunter", 100, false);
             var witness = f.hunter("First actual nearby witness", 100, false);
             var otherWitness = f.hunter("Second actual nearby witness", 100, false);
+            // A stronger registered criminal can plausibly kill a healthy weaker rival.
+            // Do not create a 1-HP defender whose native retreat invalidates the fight.
+            leader.rank="S";leader.level=100;leader.awakeningPower=900_000;leader.powerCeiling=1_200_000;
+            HunterProgressionRules.recalculatePower(leader);
+            f.civic.observe(leader.hunterId,false,leader.name,f.homeCountry,"S",CivicState.LicenseStatus.ACTIVE,f.cycle);
             var criminalGuild = f.guild(leader, List.of(leader, accomplice));
             var victimGuild = f.guild(victim, List.of(victim, witness, otherWitness));
             var actor = f.body(leader, 2); var target = f.body(victim, 3.5);
             f.body(witness, 7); f.body(otherWitness, 9);
             f.feud(leader, accomplice, victim);
             f.enabled(true); f.civic.configure(f.civic.revision(), 3, f.civic.law(f.homeCountry));
-            // A vulnerable existing combatant makes the observed native death
-            // deterministic without injecting a hit, a kill, or a death event.
-            target.setHealth(1);
+            // Both combatants begin healthy. Actual native decisions and damage,
+            // not a direct injected hit or artificially near-dead victim, must settle this conflict.
+            actor.setHealth(actor.getMaxHealth());target.setHealth(target.getMaxHealth());
+            helper.assertTrue(actor.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
+                    >target.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE),
+                    "The original native stats represent a stronger aggressor and weaker healthy rival");
             f.damageObserver = event -> {
                 if (event.getEntity() == target && event.getSource().getEntity() == actor && event.getNewDamage() > 0)
                     f.observedNativeDamage = true;

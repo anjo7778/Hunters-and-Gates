@@ -56,7 +56,8 @@ public final class NativeNpcSystemGameTests {
             boolean denied=false;
             try{server.getCommands().getDispatcher().execute("hunternpcsystem enable",source.withPermission(0));}
             catch(com.mojang.brigadier.exceptions.CommandSyntaxException expected){denied=true;}
-            helper.assertTrue(denied&&!NativeNpcSystemSettings.snapshot(server).policy().enabled(),"Nonowner cannot enable NPC Systems");
+            EvolutionOwnerCommands.assertConsoleDenied(helper,"hunternpcsystem enable");
+            helper.assertTrue(denied&&!NativeNpcSystemSettings.snapshot(server).policy().enabled(),"Neither a nonowner nor the non-dedicated console can enable NPC Systems");
             command(helper,"hunternpcsystem enable");
             helper.assertTrue(system(ordinary).hg$getNpcSystem()==null,"Enabling cannot retrofit the existing identity");
             var restoredOrdinary=SocietyHunterProfile.load(ordinary.save());
@@ -175,8 +176,7 @@ public final class NativeNpcSystemGameTests {
         HunterProgressionRules.recalculatePower(p);return p;
     }
     private static void command(GameTestHelper h,String text)throws com.mojang.brigadier.exceptions.CommandSyntaxException{
-        var server=h.getLevel().getServer();
-        h.assertTrue(server.getCommands().getDispatcher().execute(text,server.createCommandSourceStack().withPermission(4))==1,"Owner command succeeds: "+text);
+        EvolutionOwnerCommands.execute(h,text);
     }
     private static void setGrowth(MinecraftServer server,boolean enabled){
         var before=EvolutionPolicyServer.snapshot(server);

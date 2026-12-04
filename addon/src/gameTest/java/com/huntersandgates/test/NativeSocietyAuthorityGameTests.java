@@ -165,11 +165,13 @@ public final class NativeSocietyAuthorityGameTests {
                                         && !first.fragment.source().instance().equals(second[0].fragment.source().instance())
                                         && NativeNpcAuthorityBridge.activeStage(fixture.hunter, "gravity") == AuthorityLedger.Stage.COMPLETE,
                                 "A separate real useful outcome after the second attunement earns Complete Authority once");
-                        helper.assertTrue(fixture.profile.level == 100 && fixture.profile.rank.equals("S")
+                        helper.assertTrue(fixture.profile.level == 100 && fixture.profile.xp == 0 && fixture.profile.rank.equals("S")
                                         && fixture.initialGrowth.equals(fixture.carrier.hg$getGrowth())
                                         && !NativeHunterAccess.isSystemPlayer(fixture.hunter)
                                         && fixture.carrier.hg$getPowers().earnedMastery() == PowerMastery.TRANSCENDENT,
-                                "Authority leaves ordinary NPC identity, native XP/rank, growth and mastery ownership intact");
+                                "Authority leaves ordinary NPC identity, native XP/rank, growth and mastery ownership intact: level="
+                                        +fixture.profile.level+", xp="+fixture.profile.xp+", rank="+fixture.profile.rank
+                                        +", before="+fixture.initialGrowth+", after="+fixture.carrier.hg$getGrowth());
                         fixture.close(); helper.succeed();
                     }
                 } catch (Throwable failure) { fixture.close(); throw unchecked(failure); }
@@ -260,7 +262,7 @@ public final class NativeSocietyAuthorityGameTests {
         final GameTestHelper helper; final MinecraftServer server; final HunterSocietySavedData data;
         final SocietyHunterProfile profile; final NativeGrowthCarrier carrier; final NativeGrowthState initialGrowth;
         final HunterEntity hunter; final CommerceState commerce; final AuthorityLedger.Key owner;
-        final PowerPolicy previousPolicy; final boolean previousPartial, previousComplete;
+        final PowerPolicy previousPolicy; final boolean previousPartial, previousComplete, previousGrowth;
         final List<UUID> lots = new ArrayList<>(); final Vec3 origin;
         LivingEntity target; TestHunters observer; boolean closed;
 
@@ -269,14 +271,17 @@ public final class NativeSocietyAuthorityGameTests {
             previousPolicy = PowerPolicyServer.policy(server);
             previousPartial = EvolutionPolicyServer.npcPartialAuthorityEnabled(server);
             previousComplete = EvolutionPolicyServer.npcCompleteAuthorityEnabled(server);
+            previousGrowth = EvolutionPolicyServer.npcGrowthEnabled(server);
+            // Independent Authority acceptance must not adopt continued NPC XP as a side effect.
+            flag(EvolutionPolicy.Feature.NPC_GROWTH, false);
             flag(EvolutionPolicy.Feature.NPC_PARTIAL_AUTHORITY, true);
             flag(EvolutionPolicy.Feature.NPC_COMPLETE_AUTHORITY, false);
             data = HunterSocietySavedData.get(server.overworld()); commerce = SocietyServices.state(server).commerce();
             profile = new SocietyHunterProfile(UUID.randomUUID(), null, "HG disposable Authority hunter", "S", "Mage");
-            profile.status = HunterLifeStatus.ACTIVE; profile.level = 100; profile.potential = 100;
+            profile.status = HunterLifeStatus.ACTIVE; profile.level = 100; profile.xp = 0; profile.potential = 100;
             profile.awakeningPower = 100; profile.powerCeiling = 200; profile.power = 100;
             carrier = (NativeGrowthCarrier) (Object) profile;
-            initialGrowth = NativeGrowthState.enroll(profile.hunterId, NpcGrowthProfile.HumanRank.X, 100, 200, 100, 0, 0, 0, 0);
+            initialGrowth = NativeGrowthState.enroll(profile.hunterId, NpcGrowthProfile.HumanRank.X, 100, 200, 100, 0, 0, 0, Math.max(0,data.getSimulationCycle()));
             carrier.hg$setGrowth(initialGrowth);
             Set<String> milestones = PowerMasteryCatalog.challenges("gravity").stream().map(c -> c.id()).collect(Collectors.toSet());
             var portfolio = PowerPortfolio.EMPTY.acquire("gravity").progress("gravity",
@@ -405,6 +410,7 @@ public final class NativeSocietyAuthorityGameTests {
             PowerPolicyServer.update(server, PowerPolicyServer.revision(server), previousPolicy);
             flag(EvolutionPolicy.Feature.NPC_PARTIAL_AUTHORITY, previousPartial);
             flag(EvolutionPolicy.Feature.NPC_COMPLETE_AUTHORITY, previousComplete);
+            flag(EvolutionPolicy.Feature.NPC_GROWTH, previousGrowth);
         }
     }
     private static void closeWithTest(GameTestHelper helper, Fixture fixture) {

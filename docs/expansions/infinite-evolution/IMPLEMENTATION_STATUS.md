@@ -148,3 +148,11 @@ with the exact source commit. The workflow performs no merge, release or install
 
 No installed-world migration or rendered gameplay acceptance is claimed. Read
 the exact workflow receipt before treating source integration as verified play.
+
+## Recovery checkpoint — native failures retained
+
+Hosted run [47273010154](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47273010154) on `fba9dd3` failed: 22/27 combined native cases passed; five failed. The separate original boss-to-fragment acquisition also failed at the unchanged original-spawn provenance/full-health assertion. The first run and intermediate cancellation are not successes. Raw artifacts 15814905977 and 15816696264 retain the respective original logs.
+
+The new source restores real-capital placement and normal presence prerequisites in the disposable fixtures, preserves their original timeouts and all native result assertions, and narrowly recognizes the observed vanilla mock pipeline transition callback without inventing teleport acknowledgements. The physical growth and boss-spawn failures now report their constituent facts. These are candidate corrections/observations; fresh CI must determine their effectiveness. No production damage or boss-health behavior was changed to pass a test.
+
+A read-only `/hunterclock calendar` projects the current civil day into version 1 (365-day years, ordinary non-leap month lengths, day zero = Year 1 January 1 Monday, northern seasonal reference). This is a newly selected implementation convention, not a claim of real historical dates, national seasons or weather; no old event dates or economy cycles are rewritten. Added calendar unit cases are selected by the existing `*Calendar*` filter. Annual tournament scheduling and other calendar consumers still require their owners' adapters. Offline replay, rare NPC Systems, God/Ascension and the remaining expansion are still pending at this published checkpoint. No unpublished local snapshot has been recovered or counted as source acceptance.

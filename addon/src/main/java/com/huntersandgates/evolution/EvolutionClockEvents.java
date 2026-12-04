@@ -2,6 +2,7 @@ package com.huntersandgates.evolution;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.evolution.time.LivingTimeServer;
+import com.huntersandgates.evolution.time.CivilCalendar;
 import com.huntersandgates.evolution.time.LivingTimeSettings;
 import com.huntersandgates.evolution.time.ManualWaitServer;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -44,6 +45,7 @@ public final class EvolutionClockEvents {
     @SubscribeEvent public static void commands(RegisterCommandsEvent event) {
         var root = Commands.literal("hunterclock").executes(ctx -> status(ctx.getSource()));
         root.then(Commands.literal("status").executes(ctx -> status(ctx.getSource())));
+        root.then(Commands.literal("calendar").executes(ctx -> calendar(ctx.getSource())));
         root.then(Commands.literal("waitstatus").executes(ctx -> waitStatus(ctx.getSource())));
         root.then(Commands.literal("wait").requires(EvolutionClockEvents::mayWait)
                 .then(Commands.argument("minutes", IntegerArgumentType.integer(1,105))
@@ -95,6 +97,20 @@ public final class EvolutionClockEvents {
             source.sendFailure(Component.literal(result.message())); return 0;
         }
         return status(source);
+    }
+    private static int calendar(CommandSourceStack source) {
+        var current = LivingTimeServer.status(source.getServer());
+        if (!current.healthy() || current.paused() || current.position() == null) {
+            source.sendFailure(Component.literal(current.notice())); return 0;
+        }
+        var point = current.position();
+        var date = CivilCalendar.fromCivilDay(point.civilDay());
+        String time = String.format(Locale.ROOT, "%02d:%02d", point.civilMinute() / 60, point.civilMinute() % 60);
+        source.sendSuccess(() -> Component.literal("Civil calendar v" + CivilCalendar.VERSION + " | Year " + date.year()
+                + " | " + date.weekday() + ", " + date.month() + " " + date.dayOfMonth() + " | " + time
+                + " | Northern seasonal reference: " + date.northernReferenceSeason()
+                + " | World civil day " + (point.civilDay() + 1) + " (display only; not a historical era)"), false);
+        return 1;
     }
     private static int status(CommandSourceStack source) {
         var current = LivingTimeServer.status(source.getServer());

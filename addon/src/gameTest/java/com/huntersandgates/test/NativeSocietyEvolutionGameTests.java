@@ -118,12 +118,16 @@ public final class NativeSocietyEvolutionGameTests {
             helper.assertTrue(hunter != null && target != null && arrow != null, "Real native combat actors exist");
             try {
                 hunter.setNoAi(true); target.setNoAi(true);
+                hunter.setPersistenceRequired(); target.setPersistenceRequired();
                 hunter.setPos(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1, 1, 1)));
                 target.setPos(hunter.position().add(1, 0, 0));
                 hunter.getPersistentData().putBoolean(HunterPresenceManager.TAG_MANAGED, true);
                 hunter.getPersistentData().putString(HunterPresenceManager.TAG_PROFILE_ID, fixture.profile().hunterId.toString());
-                level.addFreshEntity(hunter); level.addFreshEntity(target);
-                fixture.profile().presenceEntityId = hunter.getUUID();
+                fixture.profile().presenceAnchored = true; fixture.profile().presenceAmbient = false;
+                fixture.profile().presenceEntityId = hunter.getUUID(); fixture.profile().presenceExpiresTick = 0;
+                fixture.profile().presenceX = hunter.getX(); fixture.profile().presenceY = hunter.getY(); fixture.profile().presenceZ = hunter.getZ();
+                fixture.profile().presenceLastSeenTick = level.getGameTime();
+                helper.assertTrue(level.addFreshEntity(hunter) && level.addFreshEntity(target), "Both original native combat bodies join the level");
                 HunterPresenceManager.syncIdentity(fixture.profile(), hunter, level.getGameTime());
                 target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200);
                 target.setHealth(target.getMaxHealth());
@@ -147,7 +151,10 @@ public final class NativeSocietyEvolutionGameTests {
                 float evolvedIncoming = hit(hunter, level.damageSources().mobAttack(target), 100);
                 helper.assertTrue(baselineOutput > 0 && evolvedOutput > baselineOutput * 1.5F
                                 && evolvedIncoming > 0 && evolvedIncoming < baselineIncoming * .8F,
-                        "Actual completed native hits show stronger output and durability beyond the physical clamps");
+                        "Actual completed native hits show stronger output and durability beyond the physical clamps: baselineOut=" + baselineOutput
+                                + ", evolvedOut=" + evolvedOutput + ", baselineIn=" + baselineIncoming + ", evolvedIn=" + evolvedIncoming
+                                + ", level=" + carrier(fixture.profile()).hg$getGrowth().evolution().progress().level()
+                                + ", power=" + fixture.profile().power + ", scale=" + NativeEvolutionCombatResolver.resolve(hunter));
 
                 arrow.setOwner(hunter);
                 float projectileOutput = hit(target, level.damageSources().arrow(arrow, hunter), 10);

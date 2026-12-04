@@ -56,6 +56,23 @@ import net.solocraft.init.SololevelingModEntities;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyFactionEvolutionGameTests {
     private static final String BATCH = "huntersgates_faction_evolution";
+    private static final String PHYSICAL_GUARDS = "huntersgates_faction_physical_guards";
+    private static final String PHYSICAL_KILLING = "huntersgates_faction_native_killing";
+
+    // Reuse the already audited finite capital preparation and restoration.
+    @net.minecraft.gametest.framework.BeforeBatch(batch = PHYSICAL_GUARDS)
+    public static void prepareGuards(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
+    @net.minecraft.gametest.framework.AfterBatch(batch = PHYSICAL_GUARDS)
+    public static void restoreGuards(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
+    @net.minecraft.gametest.framework.BeforeBatch(batch = PHYSICAL_KILLING)
+    public static void prepareKilling(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
+    @net.minecraft.gametest.framework.AfterBatch(batch = PHYSICAL_KILLING)
+    public static void restoreKilling(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
+
+    private static void whenCapitalReady(GameTestHelper helper, Runnable test) {
+        if (NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel())) test.run();
+        else helper.runAfterDelay(1, () -> whenCapitalReady(helper, test));
+    }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
     public static void independentOptInAndExistingCrimePolicyAreBothRequired(GameTestHelper helper) {
@@ -158,8 +175,11 @@ public final class NativeSocietyFactionEvolutionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_faction_physical_guards", timeoutTicks = 100)
+    @GameTest(template = "empty", batch = PHYSICAL_GUARDS, timeoutTicks = 100)
     public static void exactPhysicalPairRetainsNativeProtectionAndCancelledHitsHaveNoEvidence(GameTestHelper helper) {
+        whenCapitalReady(helper, () -> physicalGuards(helper));
+    }
+    private static void physicalGuards(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper, true)) {
             var villain = f.hunter("Existing hostile Hunter", 100, true);
             var accomplice = f.hunter("Existing offscreen associate", 100, true);
@@ -223,8 +243,11 @@ public final class NativeSocietyFactionEvolutionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_faction_native_killing", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = PHYSICAL_KILLING, timeoutTicks = 600)
     public static void existingCriminalGuildLeaderCanKillARealRivalThroughNativeAiAndDeath(GameTestHelper helper) {
+        whenCapitalReady(helper, () -> physicalKilling(helper));
+    }
+    private static void physicalKilling(GameTestHelper helper) {
         Fixture f = new Fixture(helper, true);
         helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
             @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo test) {}
@@ -319,6 +342,7 @@ public final class NativeSocietyFactionEvolutionGameTests {
         final ServerLevel level;
         final GameTestHelper helper;
         final int homeCountry;
+        final BlockPos origin;
         final boolean physical;
         final HunterSocietySavedData data;
         final SocietyServicesCarrier carrier;
@@ -356,8 +380,9 @@ public final class NativeSocietyFactionEvolutionGameTests {
                 var policyField = EvolutionPolicyServer.class.getDeclaredField("ACTIVE"); policyField.setAccessible(true);
                 policyCache = (Map<MinecraftServer, EvolutionPolicyData>) policyField.get(null);
             } catch (ReflectiveOperationException failure) { throw new AssertionError("Pinned fixture ownership seam changed", failure); }
-            countries = new CountryState(56, new CountryConfig(2, 4096, 1));
-            BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+            countries = new CountryState(56, physical ? new CountryConfig(1, 65_536, 0) : new CountryConfig(2, 4096, 1));
+            var capital = countries.country(0).cities().getFirst();
+            origin = physical ? new BlockPos(capital.x(), level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, capital.x(), capital.z()), capital.z()) : helper.absolutePos(BlockPos.ZERO);
             homeCountry = physical ? countries.countryAt(origin.getX() + 2, origin.getZ() + 2) : 0;
             if (homeCountry < 0) throw new AssertionError("The loaded fixture must be inside its actual country");
             countryCache.put(server, new CountrySavedData(countries));
@@ -367,7 +392,7 @@ public final class NativeSocietyFactionEvolutionGameTests {
             previous = carrier.hg$getServices(); quarantine = carrier.hg$getQuarantinedServices();
             carrier.hg$setServices(new SocietyServicesState()); carrier.hg$setQuarantinedServices(null);
             civic = SocietyServices.state(server).civic(); cycle = Math.max(0, data.getSimulationCycle());
-            civic.ensureCountry(0); civic.ensureCountry(1);
+            civic.ensureCountry(0); if (!physical) civic.ensureCountry(1);
             SocietyServices.state(server).life().settings(false, true);
             if (physical) {
                 observer = TestHunters.awakened(helper); observer.observeNativePresences();
@@ -389,7 +414,6 @@ public final class NativeSocietyFactionEvolutionGameTests {
             profile.discipline = 30; profile.bravery = 65; profile.loyalty = 50; profile.markIndependent();
             HunterProgressionRules.recalculatePower(profile); data.putHunterProfile(profile); hunters.add(profile);
             var city = countries.country(homeCountry).cities().getFirst();
-            BlockPos origin = helper.absolutePos(BlockPos.ZERO);
             countries.enroll(id, false, "", physical ? origin.getX() + 2 : city.x(), physical ? origin.getZ() + 2 : city.z(), true, null, cycle);
             civic.observe(id, false, name, homeCountry, "E", CivicState.LicenseStatus.ACTIVE, cycle);
             var life = SocietyServices.state(server).life();
@@ -400,9 +424,8 @@ public final class NativeSocietyFactionEvolutionGameTests {
         HunterEntity body(SocietyHunterProfile profile, double x) {
             var entity = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);
             if (entity == null) throw new AssertionError("Pinned native Hunter entity is absent");
-            BlockPos origin = helper.absolutePos(BlockPos.ZERO);
             entity.setPos(origin.getX() + x, origin.getY() + 2, origin.getZ() + 2);
-            entity.setNoGravity(true); entity.setNoAi(false);
+            entity.setNoGravity(true); entity.setNoAi(false); entity.setPersistenceRequired();
             profile.presenceAnchored = true; profile.presenceAmbient = false; profile.presenceGroupId = UUID.randomUUID();
             profile.presenceEntityId = entity.getUUID(); profile.presenceExpiresTick = 0;
             profile.presenceX = entity.getX(); profile.presenceY = entity.getY(); profile.presenceZ = entity.getZ();

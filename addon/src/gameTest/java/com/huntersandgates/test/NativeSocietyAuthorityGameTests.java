@@ -262,7 +262,7 @@ public final class NativeSocietyAuthorityGameTests {
         final HunterEntity hunter; final CommerceState commerce; final AuthorityLedger.Key owner;
         final PowerPolicy previousPolicy; final boolean previousPartial, previousComplete;
         final List<UUID> lots = new ArrayList<>(); final Vec3 origin;
-        LivingEntity target; boolean closed;
+        LivingEntity target; TestHunters observer; boolean closed;
 
         Fixture(GameTestHelper helper) {
             this.helper = helper; server = helper.getLevel().getServer();
@@ -288,13 +288,23 @@ public final class NativeSocietyAuthorityGameTests {
             hunter = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             if (hunter == null) throw new AssertionError("Missing native Hunter");
             var point = helper.absolutePos(new BlockPos(2, 2, 2)); origin = new Vec3(point.getX() + .5, point.getY(), point.getZ() + .5);
-            hunter.setPos(origin); hunter.setNoGravity(true); hunter.setInvulnerable(true);
+            hunter.setPos(origin); hunter.setNoGravity(true); hunter.setInvulnerable(true); hunter.setPersistenceRequired();
             hunter.getPersistentData().putBoolean(HunterPresenceManager.TAG_MANAGED, true);
             hunter.getPersistentData().putString(HunterPresenceManager.TAG_PROFILE_ID, profile.hunterId.toString());
             hunter.getPersistentData().putDouble("int", 100);
             HunterCombatAIManager.applyProfile(hunter, profile);
             hunter.getEntityData().set(HunterEntity.DATA_Rank, "S"); hunter.getEntityData().set(HunterEntity.DATA_HunterClass, "Mage");
-            profile.presenceEntityId = hunter.getUUID(); helper.getLevel().addFreshEntity(hunter); holdNativeDecisions();
+            profile.presenceAnchored = true; profile.presenceAmbient = false;
+            profile.presenceEntityId = hunter.getUUID(); profile.presenceExpiresTick = 0;
+            profile.presenceX = hunter.getX(); profile.presenceY = hunter.getY(); profile.presenceZ = hunter.getZ();
+            profile.presenceLastSeenTick = now();
+            helper.assertTrue(helper.getLevel().addFreshEntity(hunter), "The original trial Hunter joins the native level");
+            holdNativeDecisions();
+            // Like the existing native Society combat fixture, use a registered
+            // nearby observer so normal presence management retains this body.
+            observer = TestHunters.awakened(helper); observer.observeNativePresences();
+            observer.player.connection.teleport(origin.x, origin.y, origin.z - 3, 0, 0);
+            observer.player.setNoGravity(true);
             helper.assertTrue(NativeNpcAuthorityBridge.key(hunter, "gravity").equals(owner),
                     "The actual native profile, world claim and authored mastery authorize only this family's optional route");
         }
@@ -314,11 +324,16 @@ public final class NativeSocietyAuthorityGameTests {
         void target() {
             if (target == null) {
                 target = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 2, 2)); target.setNoGravity(true);
+                if (target instanceof net.minecraft.world.entity.Mob mob) mob.setPersistenceRequired();
                 target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1_024); target.setHealth(1_024);
             }
             hunter.setTarget(target); holdNativeDecisions();
             helper.assertTrue(NativeHunterAccess.isValidTarget(hunter, target) && PowerCombat.hasLoadedLineOfSight(hunter, target),
-                    "The controlled encounter retains actual native hostility and visibility");
+                    "The controlled encounter retains actual native hostility and visibility: actorAlive=" + hunter.isAlive()
+                            + ", actorRemoved=" + hunter.getRemovalReason() + ", targetAlive=" + target.isAlive()
+                            + ", targetRemoved=" + target.getRemovalReason() + ", sameLevel=" + (hunter.level() == target.level())
+                            + ", hostile=" + NativeHunterAccess.isValidTarget(hunter, target)
+                            + ", lineOfSight=" + PowerCombat.hasLoadedLineOfSight(hunter, target));
         }
         void cast(String id) {
             target.invulnerableTime = 0;
@@ -385,6 +400,7 @@ public final class NativeSocietyAuthorityGameTests {
         @Override public void close() {
             if (closed) return; closed = true;
             PowerCombat.clear(hunter); hunter.discard(); if (target != null) target.discard();
+            if (observer != null) observer.close();
             lots.forEach(lotMap()::remove); data.allHunterProfiles().remove(profile); data.setDirty();
             PowerPolicyServer.update(server, PowerPolicyServer.revision(server), previousPolicy);
             flag(EvolutionPolicy.Feature.NPC_PARTIAL_AUTHORITY, previousPartial);

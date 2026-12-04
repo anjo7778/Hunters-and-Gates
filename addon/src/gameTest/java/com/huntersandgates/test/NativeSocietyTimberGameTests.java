@@ -12,6 +12,9 @@ import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -53,8 +56,21 @@ public final class NativeSocietyTimberGameTests {
 
     @SuppressWarnings("unchecked")
     private static void collectorWalksChopsAndListsFiniteOriginalOak(GameTestHelper helper,boolean exerciseBusyPostControl)throws Exception{
+        collectorWalksChopsAndListsFiniteOriginalOak(helper,exerciseBusyPostControl,()->{});
+    }
+
+    /** The additional diagnostic may require its own witnesses before this
+     * unchanged harvest/replay scenario can report success. */
+    @SuppressWarnings("unchecked")
+    static void collectorWalksChopsAndListsFiniteOriginalOak(GameTestHelper helper,boolean exerciseBusyPostControl,Runnable beforeSuccess)throws Exception{
         var cleanup=new ArrayList<Runnable>();boolean[] closed={false},armed={false};
         Runnable close=()->{if(closed[0])return;closed[0]=true;for(int i=cleanup.size()-1;i>=0;i--)cleanup.get(i).run();};
+        helper.testInfo.addListener(new GameTestListener(){
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){close.run();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){close.run();}
+            @Override public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){close.run();}
+        });
         try{
             var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true);cleanup.add(fixture::close);
             var level=fixture.level;var server=level.getServer();var data=fixture.data;
@@ -251,6 +267,7 @@ public final class NativeSocietyTimberGameTests {
                             "The blacksmith pays the existing real wallet and the supplier receives one funded payable for the same harvested original");
                     if(exerciseBusyPostControl)busyPostControlNavigation(helper,fixture,observer.player,body,p,root,origin);
                     postDestroyControls(helper,fixture,observer.player,body,p,root,axeId[0]);
+                    beforeSuccess.run();
                     close.run();helper.succeed();
                 }catch(Exception failure){close.run();throw new RuntimeException(failure);}catch(Error failure){close.run();throw failure;}
             });armed[0]=true;

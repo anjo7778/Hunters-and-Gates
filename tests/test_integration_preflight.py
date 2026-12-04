@@ -56,7 +56,9 @@ class ContractTests(unittest.TestCase):
 
     def test_missing_or_duplicate_runtime_property_blocks(self):
         for properties in ("minecraft_version=1.21.1\n",
-                           "minecraft_version=1.21.1\nneo_version=21.1.259\nneo_version=21.1.259\n"):
+                           "minecraft_version=1.21.1\nneo_version=21.1.259\nneo_version=21.1.259\n",
+                           "minecraft_version=1.21.1\nneo_version=21.1.259\nneo_version:21.1.258\n",
+                           "minecraft_version=1.21.1\nneo_version=21.1.259\nneo_version 21.1.258\n"):
             with self.subTest(properties=properties):
                 f = fixture()
                 f["addon/gradle.properties"] = properties

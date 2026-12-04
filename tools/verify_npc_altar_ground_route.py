@@ -53,6 +53,23 @@ def distance(a, b):
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
 
 
+def standing_column_edge(start, end):
+    """Match the actual centered NpcGroundColumns.neighbors proposal.
+
+    The first step may align a fractional start to the current cell center,
+    or reach an adjacent center. Every endpoint must be a real center and
+    every physical horizontal segment remains bounded by sqrt(2). Collision,
+    native support and original actor/step guards are checked independently.
+    """
+    for i in (0, 2):
+        if end[i] - math.floor(end[i]) != .5:
+            return False
+        if abs(math.floor(end[i]) - math.floor(start[i])) > 1:
+            return False
+    horizontal = math.hypot(end[0] - start[0], end[2] - start[2])
+    return .001 + EPS <= horizontal <= math.sqrt(2) + EPS
+
+
 def shifted_box(box, start, end):
     return [box[i] + end[i % 3] - start[i % 3] for i in range(6)]
 
@@ -343,11 +360,9 @@ def verify_receipt(row, source_sha, require_complete=False):
             points = [end]
         else:
             require(kind == "standing_edge", "Unknown segment kind")
-            offsets = [abs(end[i] - start[i]) for i in (0, 2)]
-            require(any(value > EPS for value in offsets)
-                    and all(value <= EPS or abs(value - 1) <= EPS for value in offsets)
+            require(standing_column_edge(start, end)
                     and -1 - EPS <= rise <= min(actual_step, captured_step) + EPS,
-                    "Standing transition exceeds native step/drop or eight-neighbour bounds")
+                    "Standing transition exceeds native step/drop or centered eight-neighbour bounds")
             support(item.get("start_support"), start, shifted_box(box, before, start))
             if rise > EPS:
                 points = [[start[0], end[1], start[2]], end]

@@ -1,0 +1,478 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-04T02:13:52.019430+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/201",
+  "source_commit": "a2dcbfe57025a5c52b9469aef58b3a371ed273ec",
+  "source_tree": "76be3ebe79824c197cd6a7f2d87288504de45530",
+  "workflow": {
+    "run_id": 47244141766,
+    "event": "push",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47244141766",
+    "client_job_id": 144742989918,
+    "client_job_conclusion": "success",
+    "client_job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47244141766/job/144742989918",
+    "entire_workflow_conclusion": "not_claimed_by_this_client_receipt"
+  },
+  "artifact": {
+    "id": 15794333339,
+    "name": "huntersgates-rendered-client-a2dcbfe57025a5c52b9469aef58b3a371ed273ec",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47244141766/artifacts/15794333339",
+    "archive_sha256": "f123bd7cb64860cc1f311f74312a23ba4501a409422a386d051c67ffaa735b4f",
+    "archive_bytes": 113361786,
+    "archive_digest_verified": true,
+    "expires_at_utc": "2026-12-11T01:54:40Z",
+    "full_manifest": "artifact-manifest.json",
+    "retained_screenshots": [
+      {
+        "key": "probe_sans_absolute_dominion_earned_active",
+        "family": "authority",
+        "path": "probe_sans_absolute_dominion_earned_active.png",
+        "bytes": 193352,
+        "sha256": "ccbf81f8c41898863252e13c242c3f9b0bc389900b881286bc4dd9f776ad5afd",
+        "width": 960,
+        "height": 540,
+        "world_frame": 11669
+      },
+      {
+        "key": "probe_sans_final_judgment_earned_command_left",
+        "family": "authority",
+        "path": "probe_sans_final_judgment_earned_command_left.png",
+        "bytes": 115627,
+        "sha256": "2ae7fad96acd5b3dab1421159a7386c564b358563f481e7e3d0c8cbb0f1adbeb",
+        "width": 960,
+        "height": 540,
+        "world_frame": 11769
+      },
+      {
+        "key": "probe_sans_final_judgment_earned_bones",
+        "family": "authority",
+        "path": "probe_sans_final_judgment_earned_bones.png",
+        "bytes": 116339,
+        "sha256": "7c17d1a1a148692dcb7f7c3f61b60029c1ca4b2893a7bafe01c627ca5d895b00",
+        "width": 960,
+        "height": 540,
+        "world_frame": 11785
+      },
+      {
+        "key": "probe_sans_final_judgment_earned_command_right",
+        "family": "authority",
+        "path": "probe_sans_final_judgment_earned_command_right.png",
+        "bytes": 117156,
+        "sha256": "8aca50bb94ac34166e804862121cba1695c5a4224fda4fb345e717f1e1ed02a2",
+        "width": 960,
+        "height": 540,
+        "world_frame": 11796
+      },
+      {
+        "key": "probe_sans_final_judgment_earned_command_up",
+        "family": "authority",
+        "path": "probe_sans_final_judgment_earned_command_up.png",
+        "bytes": 116579,
+        "sha256": "0568276e5bf28da130615339561ce7ea2a4dd583e422b51a86d50496c7e178e2",
+        "width": 960,
+        "height": 540,
+        "world_frame": 11824
+      },
+      {
+        "key": "probe_sans_final_judgment_earned_command_down",
+        "family": "authority",
+        "path": "probe_sans_final_judgment_earned_command_down.png",
+        "bytes": 115138,
+        "sha256": "8209cf502c24db7402c05e8419c0c5b520eebd6df7676c7b979963cce004800a",
+        "width": 960,
+        "height": 540,
+        "world_frame": 11854
+      },
+      {
+        "key": "probe_sans_final_judgment_earned_firing",
+        "family": "authority",
+        "path": "probe_sans_final_judgment_earned_firing.png",
+        "bytes": 193703,
+        "sha256": "41a000c0986ac115518266b21bd0d269537ea895ff6edd365fcd2bd6b6efac11",
+        "width": 960,
+        "height": 540,
+        "world_frame": 11972
+      },
+      {
+        "key": "probe_sans_infinite_corridor_earned_apertures",
+        "family": "authority",
+        "path": "probe_sans_infinite_corridor_earned_apertures.png",
+        "bytes": 197309,
+        "sha256": "6127733c46696b1a633904fbc70a791a170ab0ffce4e51ad792cd5ef105a8b12",
+        "width": 960,
+        "height": 540,
+        "world_frame": 12096
+      },
+      {
+        "key": "probe_sans_gaster_armageddon_earned_warning",
+        "family": "authority",
+        "path": "probe_sans_gaster_armageddon_earned_warning.png",
+        "bytes": 195060,
+        "sha256": "0d220e65f7e4413ef3443f5489243176d139f326daa6b00bc2770c8a1b6bc39c",
+        "width": 960,
+        "height": 540,
+        "world_frame": 12511
+      },
+      {
+        "key": "probe_sans_gaster_armageddon_earned_firing",
+        "family": "authority",
+        "path": "probe_sans_gaster_armageddon_earned_firing.png",
+        "bytes": 198973,
+        "sha256": "6a03a5e37658388e9498e10bad2d2d666e27834761499c53137cc0b6722590f4",
+        "width": 960,
+        "height": 540,
+        "world_frame": 12547
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_clear_grounded",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_clear_grounded.png",
+        "bytes": 126281,
+        "sha256": "336fc74bfc5b74b64964ffdf22aa8a86a98963dbe8b18032de31ab3d3cf244c1",
+        "width": 960,
+        "height": 540,
+        "world_frame": 12891
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_clear_lift",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_clear_lift.png",
+        "bytes": 122578,
+        "sha256": "30492356d3c22d72a7af0872898c99d68b525708ae6b8f3e71332f2d569e9613",
+        "width": 960,
+        "height": 540,
+        "world_frame": 12908
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_clear_landed",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_clear_landed.png",
+        "bytes": 126263,
+        "sha256": "266ea840ccb714ed7a99ba968a197e8b620f6bab540a50ab0cd19c28491e744c",
+        "width": 960,
+        "height": 540,
+        "world_frame": 12927
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_clear_left",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_clear_left.png",
+        "bytes": 130576,
+        "sha256": "f79e9030e1d3319995048fbd99a30756d8e33de65c41c3b3f192b90c2b964f88",
+        "width": 960,
+        "height": 540,
+        "world_frame": 12959
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_clear_impact",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_clear_impact.png",
+        "bytes": 130171,
+        "sha256": "de7dd5497bf65b4320ce971fb32c3a6ac7a70f858a3001f5d1574ea486c135fd",
+        "width": 960,
+        "height": 540,
+        "world_frame": 12960
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_clear_cleanup",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_clear_cleanup.png",
+        "bytes": 123354,
+        "sha256": "dd023cda3d079a48ee903c980932d50cea37e0b260cbab0bd16b4e50ecfd50cd",
+        "width": 960,
+        "height": 540,
+        "world_frame": 13254
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_ceiling_grounded",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_ceiling_grounded.png",
+        "bytes": 138685,
+        "sha256": "da224b796b21a402207075df89916d87fe8dadb1387b9ac45a28e54942370393",
+        "width": 960,
+        "height": 540,
+        "world_frame": 13303
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_ceiling_lift",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_ceiling_lift.png",
+        "bytes": 137249,
+        "sha256": "efa1fe5a571ee76c995c28399d68148bec55740742eb768303ece703d24fb6af",
+        "width": 960,
+        "height": 540,
+        "world_frame": 13321
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_ceiling_landed",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_ceiling_landed.png",
+        "bytes": 139058,
+        "sha256": "7d7aafe8a642208f39a20f19c5af2e91463048f29093fb2f442ff1ba04c089c3",
+        "width": 960,
+        "height": 540,
+        "world_frame": 13335
+      },
+      {
+        "key": "probe_sans_final_judgment_mobile_ceiling_cleanup",
+        "family": "mobile_victim",
+        "path": "probe_sans_final_judgment_mobile_ceiling_cleanup.png",
+        "bytes": 138826,
+        "sha256": "dbcae58018c5cd466e0f68122bd2a3d8e3203dd74ba3dfff377dbb006b6ca923",
+        "width": 960,
+        "height": 540,
+        "world_frame": 13352
+      }
+    ]
+  },
+  "original_report": {
+    "path": "result.json.gz",
+    "sha256": "c968fd4ea31fc5dd42a014195f9e29233120e3fcf907680275fd8dec7964d09f",
+    "bytes": 184957,
+    "uncompressed_sha256": "52a164938ac13b0029350910aa0485f63b0b6da3d0e49b42b20537b5655b5598",
+    "uncompressed_bytes": 2035630
+  },
+  "original_client_job_log": {
+    "path": "client-job.log.gz",
+    "sha256": "c42fcc6bf3207d793c2f5832adb1df4f651197dc1c6acfdb23f5ac8c52b52bec",
+    "bytes": 199961,
+    "uncompressed_sha256": "2dab9ce8e3b2a08d6b84fb560e59d1f2a8a165d2f12665a865934ceb46caa8d1",
+    "uncompressed_bytes": 1889279
+  },
+  "independent_validation": {
+    "status": "passed",
+    "exit_code": 0,
+    "shader_mode": "baseline",
+    "entrypoint": "tools/verify_client_smoke.py::verify(complete_artifact_directory, expected=source_commit)",
+    "includes_unchanged_authority_validator": true,
+    "includes_mobile_victim_validator": true,
+    "validator_sources": [
+      {
+        "path": "tools/verify_client_smoke.py",
+        "sha256": "3c899a748166b79dc421a7cde26d770a665040e7903d23f586ab389582dbd0d8"
+      },
+      {
+        "path": "tools/sans_authority_evidence.py",
+        "sha256": "a9d1e6780da666ff50c5884978c354ca72bdbce414912916f0addab45ca3e8dd"
+      },
+      {
+        "path": "tools/sans_victim_motion_evidence.py",
+        "sha256": "d1c1b9b99ccc104634895b024fa2b54a3f98968d98a8ad600ca8067087cb1445"
+      }
+    ],
+    "verification_scope": "full",
+    "result_status": "passed",
+    "checks": 5578,
+    "screenshots": 650,
+    "rendered_frames": 26033,
+    "world_frames": 25756,
+    "authority_roots": [
+      "sans_absolute_dominion",
+      "sans_final_judgment",
+      "sans_gaster_armageddon",
+      "sans_infinite_corridor"
+    ],
+    "required_authority_frames": 10,
+    "required_mobile_victim_frames": 10,
+    "client_log_pass_lines": [
+      "2026-12-04T01:54:27.6251487Z [01:54:27] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_PASSED: 5578 checks, 650 screenshots",
+      "2026-12-04T01:54:28.0276114Z BUILD SUCCESSFUL in 17m 24s",
+      "2026-12-04T01:54:28.5744212Z Rendered client passed 5578 steps; 322 abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence."
+    ]
+  },
+  "mobile_cases": {
+    "clear": {
+      "sample_count": 242,
+      "first_age": 0,
+      "last_age": 241,
+      "actual_opening_rise": 2.4000000000000057,
+      "fall": {
+        "adjusted_distance": 0.0,
+        "landing_tick": 10291,
+        "landing_age": 22,
+        "health_after": 1000.0,
+        "credit_retired": true,
+        "landing_position": [
+          2048.5,
+          81.0,
+          12.0
+        ],
+        "multiplier_after": 1.0,
+        "raw_distance": 2.1095526218414307,
+        "canceled_before": false,
+        "health_before": 1000.0,
+        "multiplier_before": 1.0,
+        "event_tick": 10291,
+        "canceled_after": false
+      },
+      "impact": {
+        "owner_uuid": "9f92e0e2-e230-4391-b653-ccf1506ddd32",
+        "target_uuid": "baef7673-0e71-42f4-9cb8-14cc9b2b34cc",
+        "health_after": 996.67,
+        "damage": 3.3300002,
+        "age": 49,
+        "source_uuid": "0bac18cb-781c-48a1-af66-2281d9192783",
+        "health_before": 1000.0,
+        "bone_touches": true
+      },
+      "payment": {
+        "maximum_mana": 13750.0,
+        "mana_before": 13750.0,
+        "cooldown_retained": true,
+        "mana_after_cleanup": 9625.0,
+        "commits": 1,
+        "mana_after_opening": 9625.0,
+        "paid": 4125.0,
+        "cooldown_opening": 2400
+      },
+      "native_claim": {
+        "count_after_claim": 1,
+        "observer_claims_preserved": true,
+        "limit_after_cleanup": 1,
+        "count_before": 0,
+        "other_claims_preserved": true,
+        "count_after_cleanup": 0,
+        "limit_before": 1,
+        "limit_after_claim": 1
+      },
+      "cleanup": {
+        "no_ai_restored": true,
+        "client_source_removed": true,
+        "view_restored": true,
+        "target_removed": true,
+        "client_actors_removed": true,
+        "owner_removed": true,
+        "retirement": "natural",
+        "source_removed": true,
+        "fall_allowance_retired": true,
+        "observed_ticks": 11,
+        "owner_profile_removed": true,
+        "observer_state_preserved": true,
+        "terrain_restored": true,
+        "no_gravity_restored": true,
+        "native_control_released": true,
+        "retired_age": 241
+      },
+      "qualification_fixture": {
+        "setup": "synthetic_prior_mastery_and_room_witnesses",
+        "native_authority": true,
+        "real_fragment_consumed": true
+      },
+      "body_fixture": {
+        "entity_type": "minecraft:husk",
+        "no_ai": false,
+        "voluntary_motion": "native_goals_removed_and_speed_zero",
+        "knockback_resistance": 0.0,
+        "no_gravity": false
+      },
+      "actual_first_left_displacement": 4.7999999999999545
+    },
+    "ceiling": {
+      "sample_count": 31,
+      "first_age": 0,
+      "last_age": 30,
+      "actual_opening_rise": 1.029926757812504,
+      "fall": {
+        "adjusted_distance": 0.0,
+        "landing_tick": 10576,
+        "landing_age": 19,
+        "health_after": 1000.0,
+        "credit_retired": true,
+        "landing_position": [
+          2304.5,
+          81.0,
+          12.0
+        ],
+        "multiplier_after": 1.0,
+        "raw_distance": 0.7684761881828308,
+        "canceled_before": false,
+        "health_before": 1000.0,
+        "multiplier_before": 1.0,
+        "event_tick": 10576,
+        "canceled_after": false
+      },
+      "impact": {},
+      "payment": {
+        "maximum_mana": 13750.0,
+        "mana_before": 13750.0,
+        "cooldown_retained": true,
+        "mana_after_cleanup": 9625.0,
+        "commits": 1,
+        "mana_after_opening": 9625.0,
+        "paid": 4125.0,
+        "cooldown_opening": 2400
+      },
+      "native_claim": {
+        "count_after_claim": 1,
+        "observer_claims_preserved": true,
+        "limit_after_cleanup": 1,
+        "count_before": 0,
+        "other_claims_preserved": true,
+        "count_after_cleanup": 0,
+        "limit_before": 1,
+        "limit_after_claim": 1
+      },
+      "cleanup": {
+        "no_ai_restored": true,
+        "client_source_removed": true,
+        "view_restored": true,
+        "target_removed": true,
+        "client_actors_removed": true,
+        "owner_removed": true,
+        "retirement": "after_ceiling_landing",
+        "source_removed": true,
+        "fall_allowance_retired": true,
+        "observed_ticks": 12,
+        "owner_profile_removed": true,
+        "observer_state_preserved": true,
+        "terrain_restored": true,
+        "no_gravity_restored": true,
+        "native_control_released": true,
+        "retired_age": 30
+      },
+      "qualification_fixture": {
+        "setup": "synthetic_prior_mastery_and_room_witnesses",
+        "native_authority": true,
+        "real_fragment_consumed": true
+      },
+      "body_fixture": {
+        "entity_type": "minecraft:husk",
+        "no_ai": false,
+        "voluntary_motion": "native_goals_removed_and_speed_zero",
+        "knockback_resistance": 0.0,
+        "no_gravity": false
+      },
+      "ceiling_bottom": 84.0,
+      "target_height": 1.95
+    }
+  },
+  "visual_review": {
+    "status": "completed",
+    "reviewer_type": "assistant",
+    "frames_reviewed": 10,
+    "human_visual_acceptance": "not_claimed",
+    "notes": {
+      "probe_sans_final_judgment_mobile_clear_grounded.png": "Actual Husk body is readable and supported on the stone floor.",
+      "probe_sans_final_judgment_mobile_clear_lift.png": "Actual body is visibly elevated above its floor shadow; no visible body clipping.",
+      "probe_sans_final_judgment_mobile_clear_landed.png": "Actual body has returned to the floor with a contact shadow; no visible hover.",
+      "probe_sans_final_judgment_mobile_clear_left.png": "Actual body is laterally displaced from its original position under the unchanged camera.",
+      "probe_sans_final_judgment_mobile_clear_impact.png": "Actual body shows the native hurt reaction and visible hit effects; attributed damage is established by the native receipt.",
+      "probe_sans_final_judgment_mobile_clear_cleanup.png": "Body is grounded farther from its initial position; no bone or beam remains visible. A red outline and sparse red flecks remain; their ownership is not identified by the PNG or receipt.",
+      "probe_sans_final_judgment_mobile_ceiling_grounded.png": "Actual grounded body and the roof underside are readable, with space above the head.",
+      "probe_sans_final_judgment_mobile_ceiling_lift.png": "Actual body rises beneath the roof and remains below its underside without visible penetration.",
+      "probe_sans_final_judgment_mobile_ceiling_landed.png": "Body returns to the floor beneath the unchanged roof, without visible hover or penetration.",
+      "probe_sans_final_judgment_mobile_ceiling_cleanup.png": "Body remains grounded beneath the roof; no controller construct is visible."
+    },
+    "scope": "Ten actual mobile-victim screenshots reviewed. The native HUD remains visible without hiding the victim or relevant collision surfaces. This does not claim manual review of all 650 frames or removal of every visible effect."
+  },
+  "scope_limits": [
+    "Acceptance is tied to source A2 and its exact tree; newer Authority/Phase 6 merged-source checks are separate.",
+    "The retained 20 screenshots and complete compressed report can replay targeted Sans receipt/frame checks. Full-client filesystem validation requires the complete original 650-image artifact.",
+    "Earlier qualification prerequisites are synthetic and disclosed; this is not a natural player progression playthrough.",
+    "Native Epic Fight/hurt reactions are retained; bespoke victim clips and complete Motion Lab visual parity are not claimed.",
+    "The six authored commands remain resistance-limited opportunities, not a guarantee of six full-strength throws.",
+    "Baseline matching-client acceptance only; mixed-version and experimental shader acceptance are not claimed.",
+    "This receipt does not assert a merged PR, installed release, or a completed newer-base integration workflow."
+  ]
+}

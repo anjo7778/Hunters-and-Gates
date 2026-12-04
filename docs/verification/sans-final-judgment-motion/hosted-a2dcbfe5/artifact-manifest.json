@@ -1,0 +1,4190 @@
+{
+  "archive_sha256": "f123bd7cb64860cc1f311f74312a23ba4501a409422a386d051c67ffaa735b4f",
+  "archive_bytes": 113361786,
+  "entry_count": 697,
+  "uncompressed_bytes": 123203837,
+  "entries": [
+    {
+      "path": "active_fire_controlled_firestorm.png",
+      "bytes": 279480,
+      "zip_crc32": "6b7241b3",
+      "sha256": "fa09c8d0e1e91b5de18720a983b6281e4f98af87162ecb5bb320ab89292fe023"
+    },
+    {
+      "path": "active_fire_firebreak.png",
+      "bytes": 252677,
+      "zip_crc32": "a2471b2d",
+      "sha256": "2c63cc76137224fc0f5e136bc5b14b3d3d52fa5fb28526df3d323e3977f71e2f"
+    },
+    {
+      "path": "active_fire_crown_of_embers.png",
+      "bytes": 288188,
+      "zip_crc32": "f73bd7ba",
+      "sha256": "4177bb09472fd376c59f6c44ff59da4c0e8a21bf0cf481bb7178c1c79b583afb"
+    },
+    {
+      "path": "active_fire_flame_pillar.png",
+      "bytes": 249011,
+      "zip_crc32": "8785878f",
+      "sha256": "f69374e147dc6849207fb3f9e10839a71c6ca79f6099cc0bad5311231e7027fd"
+    },
+    {
+      "path": "active_fire_primordial_flame.png",
+      "bytes": 293066,
+      "zip_crc32": "d86e99b4",
+      "sha256": "cd5f6d4e5b2b3948bad348a392a2b324baaa01d1f9ffc2c37fa16755001881a0"
+    },
+    {
+      "path": "appearance_studio.png",
+      "bytes": 73814,
+      "zip_crc32": "ceeade7f",
+      "sha256": "90ed166612e3dfec55637fbb50c98bbba84c039770bb9ae157cbd61b8ce60778"
+    },
+    {
+      "path": "arc_lightning.png",
+      "bytes": 121717,
+      "zip_crc32": "a18c2773",
+      "sha256": "1e1f13be091f97b6578768d85ff74b57eccb67e5d3eb1b19c21d88b235052b0d"
+    },
+    {
+      "path": "bone_barrage.png",
+      "bytes": 187557,
+      "zip_crc32": "5426e0e6",
+      "sha256": "6dbdf32d9d99cca1b445bdb20337dcdd9709bf327933e28cf2bc5964ddf2829f"
+    },
+    {
+      "path": "city_interior_active.png",
+      "bytes": 540164,
+      "zip_crc32": "4692d8e3",
+      "sha256": "308a871613e7359f2a8fbb0936dc11016e1ef6e9d076cf8c1a1d2880306e4f6c"
+    },
+    {
+      "path": "city_interior_vanilla.png",
+      "bytes": 363472,
+      "zip_crc32": "e80bda59",
+      "sha256": "45922651ced11cd1943077be47b80f1ab588de397510234367feafeb8513687f"
+    },
+    {
+      "path": "city_packs_active.png",
+      "bytes": 338656,
+      "zip_crc32": "5e52149c",
+      "sha256": "edd363fbea1e460d72f0ea1f0b0d193bcd77ca3de5d39cc5f5dca04857940364"
+    },
+    {
+      "path": "city_packs_restored.png",
+      "bytes": 243003,
+      "zip_crc32": "8f83bc3b",
+      "sha256": "008f538b46f0b1fe639805b245af7ab31cc6ccf53f6c1ded1f4805a9359c89be"
+    },
+    {
+      "path": "city_vanilla.png",
+      "bytes": 195575,
+      "zip_crc32": "fca70f31",
+      "sha256": "8f4a67d8d82a5e4e11dcf5ef5d304d209d40129a308c053164d20b97ec5dc871"
+    },
+    {
+      "path": "countries_cities.png",
+      "bytes": 74337,
+      "zip_crc32": "341cf6ed",
+      "sha256": "5475e98bbc5e7bf917431752c4b33074d9fa0826077a141f4396b71cab2f8692"
+    },
+    {
+      "path": "countries_conflict.png",
+      "bytes": 75072,
+      "zip_crc32": "914de3b6",
+      "sha256": "7e95999bcd4c9e12fb68aa9e99f9dd12154df564132e0f8ea7c808e4665eb389"
+    },
+    {
+      "path": "countries_creation.png",
+      "bytes": 62339,
+      "zip_crc32": "30865ea1",
+      "sha256": "9a558270ff1a68474b4bf6e826220089e6c069e1e9034faf3af5b52cca5fbc09"
+    },
+    {
+      "path": "countries_overview.png",
+      "bytes": 67987,
+      "zip_crc32": "0b829aad",
+      "sha256": "cfb347a1ce4537e349297d32309a397e67b3e84c0dcc2b9c0350eb1c3a6e5a1c"
+    },
+    {
+      "path": "countries_overview_wide.png",
+      "bytes": 74217,
+      "zip_crc32": "b0a516f8",
+      "sha256": "93ad0a0f41424f8a4a171a35b7c02603d04ea739f6fc038c248519eea53abe70"
+    },
+    {
+      "path": "countries_rankings.png",
+      "bytes": 67520,
+      "zip_crc32": "83597820",
+      "sha256": "2532ad9728b5ab8b8ae7648fd0a06cb35c42bb4ea401f31fd3c8313f2e738c25"
+    },
+    {
+      "path": "countries_policy.png",
+      "bytes": 73866,
+      "zip_crc32": "c52f82a9",
+      "sha256": "85c18033b3450eb7dd9c1742d85db449f58d8d4feb5b3c1b4a220a4d865bc1dd"
+    },
+    {
+      "path": "countries_registered_rankings.png",
+      "bytes": 62559,
+      "zip_crc32": "5c48e254",
+      "sha256": "9fac5efb11ecffd3cab29e723d5f3f3fb265d23ed6e815d27cf05d905a025c47"
+    },
+    {
+      "path": "countries_relations.png",
+      "bytes": 65925,
+      "zip_crc32": "6cae1db9",
+      "sha256": "722f18c8af890a31ef3e82155b3b685290ab5ddc3442139c73a113295a6f0712"
+    },
+    {
+      "path": "diagnostic-latest.log.txt",
+      "bytes": 262054,
+      "zip_crc32": "cf536902",
+      "sha256": "4ba0f0c897a2d100adde0c140871da5c4225efdaf950bae271ecbd9db64df2bd"
+    },
+    {
+      "path": "dungeon_celestial_active.png",
+      "bytes": 490716,
+      "zip_crc32": "9ff3a63c",
+      "sha256": "8c65b981556b3114d180e050fad951361e7001254ac43697b3fb9e388dfa9e52"
+    },
+    {
+      "path": "dungeon_corrupted_active.png",
+      "bytes": 464015,
+      "zip_crc32": "ed381c86",
+      "sha256": "594d7b479b7dc5db23b9ad0f37ceb52cdd34bfa7f4fbaf5fd6570fd2ed6ec4ec"
+    },
+    {
+      "path": "dungeon_demon_active.png",
+      "bytes": 506336,
+      "zip_crc32": "93173e02",
+      "sha256": "512b737697d6731ae3f46159806e582d28ffac9c77ba8ff07deb8449d1eb95ab"
+    },
+    {
+      "path": "dungeon_forest_active.png",
+      "bytes": 439914,
+      "zip_crc32": "2a056dce",
+      "sha256": "9a920c74d3597cf35a596d5f66cb62cea6b360b08313cfbc99a2e291a9e785ed"
+    },
+    {
+      "path": "dungeon_omega_vanilla.png",
+      "bytes": 219772,
+      "zip_crc32": "7218b541",
+      "sha256": "a599bedb9272515baf3c71e98c6fa54282cc2e3079ac67351a9fd190ebdfbdb7"
+    },
+    {
+      "path": "dungeon_volcanic_active.png",
+      "bytes": 468890,
+      "zip_crc32": "c43c8229",
+      "sha256": "debab86efa6bc07f25d7108059eea952c0c307c4e3ce976cb3a9c678b20466e2"
+    },
+    {
+      "path": "epicfight_art_active.png",
+      "bytes": 31836,
+      "zip_crc32": "b58fd48a",
+      "sha256": "5ff51abc521121f2504cb7f7dbd641367170c9dc23721b260ec82e2b4bc59dcc"
+    },
+    {
+      "path": "dungeon_omega_active.png",
+      "bytes": 453888,
+      "zip_crc32": "d2a999bf",
+      "sha256": "bb39c714c8e5a95fbd2550e34830806bdcfb9a6c9500521b4a8c7bf7b78f83ec"
+    },
+    {
+      "path": "epicfight_art_original.png",
+      "bytes": 27199,
+      "zip_crc32": "22672ea7",
+      "sha256": "ea130479df24e0c14c6253876a6ee35133e75efe390a423bc8f8df7c82b68b8d"
+    },
+    {
+      "path": "equipment_gallery_cinematic.png",
+      "bytes": 87863,
+      "zip_crc32": "303570a7",
+      "sha256": "b04e23791253b95036a3ccd4aa110cf167da026d932756bae8fc5b8954ea8c64"
+    },
+    {
+      "path": "equipment_gallery_low.png",
+      "bytes": 79198,
+      "zip_crc32": "9bdb9eff",
+      "sha256": "c0769390377a79306fd23759bc281cc4dd412a9552c8654670f86ba7ca2ca7f7"
+    },
+    {
+      "path": "equipment_preview_fire.png",
+      "bytes": 62362,
+      "zip_crc32": "c8d4d1a7",
+      "sha256": "edbe127acfab267c2e98aaba7454eb79f0922fe8eb4c655fa8135dd44f1bdcbd"
+    },
+    {
+      "path": "equipment_preview_shadow.png",
+      "bytes": 62808,
+      "zip_crc32": "84aeec4a",
+      "sha256": "6174c91e89a2463329ccc67306e2c5c788de32a6f4139e7d89ba524510170478"
+    },
+    {
+      "path": "equipment_uv_sweep.png",
+      "bytes": 79305,
+      "zip_crc32": "75dd406c",
+      "sha256": "dc4f7b53b9ad7102d989fd8b5bda3451df764393cfb7328cdde0014043ebac97"
+    },
+    {
+      "path": "family_ability_theft_1.png",
+      "bytes": 192594,
+      "zip_crc32": "6d44ba3c",
+      "sha256": "565ee72d0ff569fa907d34098cec0af5a5d8ad491b1c2971730471b3b111ed76"
+    },
+    {
+      "path": "family_ability_theft_2.png",
+      "bytes": 194208,
+      "zip_crc32": "70bb1c8e",
+      "sha256": "4579c9dcfa5ddbf3282b38b9a8291e527eee978256475c07c7fe1925b60d6919"
+    },
+    {
+      "path": "family_ability_theft_authority.png",
+      "bytes": 211200,
+      "zip_crc32": "b5f0329d",
+      "sha256": "01420e3125a059be620b6b1f85278e3f64e99ca7dbd9a275142e007c74a11d4f"
+    },
+    {
+      "path": "family_absorption_1.png",
+      "bytes": 211419,
+      "zip_crc32": "157dcbe5",
+      "sha256": "b55a6b7f3aa7fecc18cd32d204a1a808444cf7f789a6acd9969cbba38ca4e7e7"
+    },
+    {
+      "path": "family_absorption_2.png",
+      "bytes": 196291,
+      "zip_crc32": "30300967",
+      "sha256": "067a8dfe8438a57d3a1c68609d88c0fefda615d6ab778849a86cbcfb2e632bce"
+    },
+    {
+      "path": "family_absorption_authority.png",
+      "bytes": 214088,
+      "zip_crc32": "84bab5bb",
+      "sha256": "4c46ffe8bfd938bcba323f26a6c91b2f121d6c3f6c68af1058819f4f578eec23"
+    },
+    {
+      "path": "family_adaptation_2.png",
+      "bytes": 207995,
+      "zip_crc32": "e89ccdcd",
+      "sha256": "929c0da11a83b3236f7dadbe67985a9e0fedfb99d75179903659a8837dea6513"
+    },
+    {
+      "path": "family_adaptation_1.png",
+      "bytes": 208573,
+      "zip_crc32": "b22885c6",
+      "sha256": "07240c32bd4c836ee2329ce4afacd0afec6fe3aa0c3fd42e159cf6f6f586c60b"
+    },
+    {
+      "path": "family_adaptation_authority.png",
+      "bytes": 204181,
+      "zip_crc32": "e7a2fe19",
+      "sha256": "2fd5afffdd212d3702152e7e510bf70cb2272867b5f3fdbe64844bf467e08310"
+    },
+    {
+      "path": "family_angel_1.png",
+      "bytes": 197720,
+      "zip_crc32": "afd08cfd",
+      "sha256": "535cbf08810f974ebdd3d3c2977854c75fc60f62170d7b778cb43fd36c357367"
+    },
+    {
+      "path": "family_angel_authority.png",
+      "bytes": 210873,
+      "zip_crc32": "d704ae9b",
+      "sha256": "303575fe9226e8873b07efc569efb20c7a3bb10dc8617501171edc5ddcfab28d"
+    },
+    {
+      "path": "family_angel_2.png",
+      "bytes": 204149,
+      "zip_crc32": "8f0c49f9",
+      "sha256": "00e3b70039a5f7941f6c94f00d3b4b0d6052b2adeb3e921c03f68592c7d37aab"
+    },
+    {
+      "path": "family_arsenal_blade_guard.png",
+      "bytes": 242575,
+      "zip_crc32": "2638ec3a",
+      "sha256": "a45f1374730f47f9262327cf63fad475ddf2d7c6f31d83f6b6781508098af064"
+    },
+    {
+      "path": "family_arsenal_blade_step.png",
+      "bytes": 212408,
+      "zip_crc32": "6441ae33",
+      "sha256": "9ffc290561286a7afb151f19c5fc083c8bfe8829dc0d5ec057681349b276251f"
+    },
+    {
+      "path": "family_arsenal_citadel.png",
+      "bytes": 249650,
+      "zip_crc32": "a7fb0002",
+      "sha256": "11ad44ff620626cfd448066666ed89b09bfc817aca1f1b13010052cc489bb65f"
+    },
+    {
+      "path": "family_arsenal_escort_blades.png",
+      "bytes": 242933,
+      "zip_crc32": "2a50494e",
+      "sha256": "71f49e5e35d674ef5e0fa34dc01616a7be00fbd1579cae2ea77ea88b55adb021"
+    },
+    {
+      "path": "family_arsenal_guard.png",
+      "bytes": 236132,
+      "zip_crc32": "c93c54c9",
+      "sha256": "0f3a1ca3b10f4d0f35f9dc22af06b6d0a7bd4f0163ae46d9ced710f06703fc5d"
+    },
+    {
+      "path": "family_arsenal_infinite_blade_dominion.png",
+      "bytes": 242277,
+      "zip_crc32": "69706bd4",
+      "sha256": "da180c4f61e23dab8f0487a54d5abcf306f01994c5de4f81f24dfd4c065f46e2"
+    },
+    {
+      "path": "family_arsenal_parrying_constellation.png",
+      "bytes": 240845,
+      "zip_crc32": "6a6fe75d",
+      "sha256": "fddfe215d7bfb157635ba937966dcba2f2110fde7e61b7833930efda28559295"
+    },
+    {
+      "path": "family_arsenal_guided_volley.png",
+      "bytes": 243675,
+      "zip_crc32": "62e074b3",
+      "sha256": "5a466b2e27ae985661244900d9fb1afe540502877f248bb5cb14f997aba23dc0"
+    },
+    {
+      "path": "family_arsenal_pinning_lances.png",
+      "bytes": 241481,
+      "zip_crc32": "5d1f657e",
+      "sha256": "4232ced6bbd33b9668799c06fcb5ca757819578bb0439677903dd2587f914bb4"
+    },
+    {
+      "path": "family_arsenal_recall.png",
+      "bytes": 203660,
+      "zip_crc32": "2d3ccbd7",
+      "sha256": "153e2ddb0b11a37f14e3f31e95c91ead470167e77093bd0e95fe5b70fb4b486f"
+    },
+    {
+      "path": "family_arsenal_skyfall.png",
+      "bytes": 248119,
+      "zip_crc32": "5f47e819",
+      "sha256": "cc48e1d0d4fb156ab07644b78d2d7f9aa6894f16138f13ec19b69e90deb90b68"
+    },
+    {
+      "path": "family_arsenal_thousandfold_phalanx.png",
+      "bytes": 250068,
+      "zip_crc32": "76c69053",
+      "sha256": "b5d96689735edd38bd491ef0202fe7a11b749d95a116655fab5cb89fbe76b062"
+    },
+    {
+      "path": "family_barriers_1.png",
+      "bytes": 209668,
+      "zip_crc32": "18bb0cde",
+      "sha256": "6d57b50103ae5434b3e3f4f985b9c8149a7e76706dcd270c4e51fd19522c9900"
+    },
+    {
+      "path": "family_barriers_2.png",
+      "bytes": 224022,
+      "zip_crc32": "26d5958c",
+      "sha256": "0581c8ed423969f7eef1a978520fb788a5c5baa901d25fbdfa91191a3db5339a"
+    },
+    {
+      "path": "family_barriers_authority.png",
+      "bytes": 208137,
+      "zip_crc32": "6bc1c69c",
+      "sha256": "f0040f5d3dbec6d76e71fe037bb60762884ac2b7308460d11a347fafb5becd68"
+    },
+    {
+      "path": "family_beast_summoning_1.png",
+      "bytes": 214605,
+      "zip_crc32": "cbd96945",
+      "sha256": "cc28509c78547960fb756f51bccc1c64f67a7e4dc8782f52c7cc2c2ee2122be8"
+    },
+    {
+      "path": "family_beast_summoning_2.png",
+      "bytes": 213978,
+      "zip_crc32": "d5fffb30",
+      "sha256": "76bad81b5368cfd0c7a55a5fcff912aecd7982e802f2dce2e9cd8ca52acab007"
+    },
+    {
+      "path": "family_beast_summoning_authority.png",
+      "bytes": 227417,
+      "zip_crc32": "d531cc06",
+      "sha256": "5aaf543b9b72497efd4701247e26073b9d85a0c7b94dde153b66aba3d21d9e02"
+    },
+    {
+      "path": "family_beast_transformation_1.png",
+      "bytes": 196819,
+      "zip_crc32": "17beed13",
+      "sha256": "54f277d3fe640751834a84aa4b0b43790aefdfe367297159aafcfcb18d63a8de"
+    },
+    {
+      "path": "family_beast_transformation_2.png",
+      "bytes": 202661,
+      "zip_crc32": "8cb6a98d",
+      "sha256": "8a10ef5374700914605e8a984ed4d00abf36345f48c4b279984a81902b45c76f"
+    },
+    {
+      "path": "family_beast_transformation_authority.png",
+      "bytes": 211286,
+      "zip_crc32": "7481110d",
+      "sha256": "135fd3007c10f1dfbad3b6933cc135e3a1d5104a212e4f178515a2c6ac58d2fb"
+    },
+    {
+      "path": "family_bloodcraft_1.png",
+      "bytes": 156557,
+      "zip_crc32": "dfbc600c",
+      "sha256": "146de493e65bb5d2073b17b17c9440b87a7f73104a3fbcadfb10c4ef11c9be3d"
+    },
+    {
+      "path": "family_bloodcraft_2.png",
+      "bytes": 195232,
+      "zip_crc32": "75bd821c",
+      "sha256": "cbadf0940a32302eed730528b9588ccee53cb1b19e8dbcfb6cbd903c289ebdd4"
+    },
+    {
+      "path": "family_bloodcraft_authority.png",
+      "bytes": 172797,
+      "zip_crc32": "5aeb3a3e",
+      "sha256": "ca6bea4d742fa350337512f6448b41234442af4d2864995cec10ba030c7949e3"
+    },
+    {
+      "path": "family_chakra_1.png",
+      "bytes": 199214,
+      "zip_crc32": "6beee00b",
+      "sha256": "ac4d9f78ff2fd678ff400c855dd179ffd16732f1fcb8340c807dbb5360c5fc52"
+    },
+    {
+      "path": "family_chakra_2.png",
+      "bytes": 156104,
+      "zip_crc32": "57e87531",
+      "sha256": "592a90ec6db6dac0536837822ac1d35d9c71bc13f7694a97ec87c08b28128653"
+    },
+    {
+      "path": "family_chakra_authority.png",
+      "bytes": 213590,
+      "zip_crc32": "3dee5226",
+      "sha256": "38d17b4e1c1d8521bf133c0fcad01f9ec6e99a73fa582cc4906aee735de7a7c1"
+    },
+    {
+      "path": "family_copy_1.png",
+      "bytes": 193545,
+      "zip_crc32": "56df2a8b",
+      "sha256": "0261e76962da0f1f0ad25aede786758857f5bdedbde99eb94a174411dc67bd71"
+    },
+    {
+      "path": "family_copy_2.png",
+      "bytes": 195149,
+      "zip_crc32": "38690805",
+      "sha256": "a81382210d34c6063ed51549007eed8244e524da1acf11197f6accc17b66f797"
+    },
+    {
+      "path": "family_copy_authority.png",
+      "bytes": 209848,
+      "zip_crc32": "af6ca20e",
+      "sha256": "d49d8726713cce3d2699f0a92a3fd1b451f3a5fe1a8bb3e00663e27c20738088"
+    },
+    {
+      "path": "family_creation_1.png",
+      "bytes": 221243,
+      "zip_crc32": "091908b5",
+      "sha256": "8f800678785fc1c01f06dcdd22bf5c2ae526c8a9754aa03a8f6b8f26d732f3dd"
+    },
+    {
+      "path": "family_creation_2.png",
+      "bytes": 223517,
+      "zip_crc32": "176aeee0",
+      "sha256": "16f65309d2f22ff0cb716866effcf307c1e8c367cfc769c4ba30c9b910a60d82"
+    },
+    {
+      "path": "family_creation_authority.png",
+      "bytes": 226848,
+      "zip_crc32": "5c7e9669",
+      "sha256": "3367150d3a32af7149e749e69d821eeb00214384daf68779ff0b497c264f9ff2"
+    },
+    {
+      "path": "family_crystal_1.png",
+      "bytes": 152679,
+      "zip_crc32": "856dba21",
+      "sha256": "9991d0d11b4f42448fc3e616a26108ded340aa149e6d925b35607ce6c4efcac3"
+    },
+    {
+      "path": "family_crystal_2.png",
+      "bytes": 212795,
+      "zip_crc32": "71faf297",
+      "sha256": "aab2fc5ab6c7fa0ae9566ce813d4d8e8dbc2af19ab815ead508ddb5954d55763"
+    },
+    {
+      "path": "family_crystal_authority.png",
+      "bytes": 179274,
+      "zip_crc32": "7617d7e6",
+      "sha256": "c3d55140197f99d80177884f65d3d30448af569ea5d05e1639d6ae4f47ca4a6b"
+    },
+    {
+      "path": "family_cursed_energy_1.png",
+      "bytes": 204484,
+      "zip_crc32": "70799c19",
+      "sha256": "667baca3e5ce842b589c5b5f37657c91f526dd0fe3a7757a1178b43821e0c84a"
+    },
+    {
+      "path": "family_cursed_energy_2.png",
+      "bytes": 223494,
+      "zip_crc32": "1d85f653",
+      "sha256": "8f09eed88cf4713cae58772050a0f6663a7c0d97d41e09064a3dae916f46a5d1"
+    },
+    {
+      "path": "family_cursed_energy_authority.png",
+      "bytes": 222646,
+      "zip_crc32": "6206fbc3",
+      "sha256": "40914909f4061d08b3fea84dcf86caf3f0375391c1be991089f3913dd9a29154"
+    },
+    {
+      "path": "family_darkness_1.png",
+      "bytes": 195343,
+      "zip_crc32": "ae6387d6",
+      "sha256": "02428ffbb59aa0d9f0fc743a7349a1c9a2f2d2ee184298783e25b86413326296"
+    },
+    {
+      "path": "family_darkness_2.png",
+      "bytes": 245959,
+      "zip_crc32": "9288253a",
+      "sha256": "214aff5109080584d3729275da81eb15488fe8557ee881d94133381596d78b4d"
+    },
+    {
+      "path": "family_darkness_authority.png",
+      "bytes": 212201,
+      "zip_crc32": "900e4c20",
+      "sha256": "a92a8e07b788032a475d949bd2f4dbf7f5552e83a683023191e31d054d36cb6f"
+    },
+    {
+      "path": "family_destruction_1.png",
+      "bytes": 199901,
+      "zip_crc32": "c804c8cb",
+      "sha256": "70e702b552f5b1c1b182819a3934b5b71a35b8e64a70d017107c899213215a75"
+    },
+    {
+      "path": "family_destruction_2.png",
+      "bytes": 213286,
+      "zip_crc32": "3cce6050",
+      "sha256": "2dba1ced8e0760ebcd9329a83175968c4c3ecc64e3b059d2c380903ef656f1de"
+    },
+    {
+      "path": "family_destruction_authority.png",
+      "bytes": 217145,
+      "zip_crc32": "d97feb37",
+      "sha256": "ae69e032de485f34c1e0268256be89c8e6e805eb8dd35b39649839e2574b66b2"
+    },
+    {
+      "path": "family_devil_2.png",
+      "bytes": 204213,
+      "zip_crc32": "b232a756",
+      "sha256": "8c772f99159a4ba1263375e4b50feb64aa70724354e9e8d885b3df357f40c937"
+    },
+    {
+      "path": "family_devil_1.png",
+      "bytes": 204004,
+      "zip_crc32": "3d1bc914",
+      "sha256": "049cce6f15d71b5780ffbb0e2c6cfd00c44953a939d7ef4739ff00d9244dc17e"
+    },
+    {
+      "path": "family_devil_authority.png",
+      "bytes": 214869,
+      "zip_crc32": "a12a5c6d",
+      "sha256": "a97019dc142fa6a7f67e99dd3d3136b23c4af30f52f4b6a676ef06606dea0b53"
+    },
+    {
+      "path": "family_dimensional_manipulation_1.png",
+      "bytes": 205163,
+      "zip_crc32": "226e7f10",
+      "sha256": "5f49003c395df58d9c5e6e4c8e951db90ededac1690d79c2714aa27cd46c5fb9"
+    },
+    {
+      "path": "family_dimensional_manipulation_2.png",
+      "bytes": 200080,
+      "zip_crc32": "9b6ff064",
+      "sha256": "12097ced7aaabbf757020d70d7d82e46ee2e2e0f48f3838eed50cd418ff57c49"
+    },
+    {
+      "path": "family_dimensional_manipulation_authority.png",
+      "bytes": 231528,
+      "zip_crc32": "e974aac9",
+      "sha256": "70abe15d7004136061a49b87624d70a6d6048e0bfc6e66d5c70be59a925e4e70"
+    },
+    {
+      "path": "family_divine_energy_1.png",
+      "bytes": 201332,
+      "zip_crc32": "3c81a9bf",
+      "sha256": "6cde028815a0f6db5d686579682d1b15ec29e30a9d6d609eebfbf65f62fc1827"
+    },
+    {
+      "path": "family_divine_energy_2.png",
+      "bytes": 224706,
+      "zip_crc32": "206599ef",
+      "sha256": "423960e238eb4f42e9b780f3ed931382b89a864a2e60be306aa3c4bcc5fce914"
+    },
+    {
+      "path": "family_divine_energy_authority.png",
+      "bytes": 218860,
+      "zip_crc32": "4a5a7b72",
+      "sha256": "4edd9201052978d4cef722a58b21d4ecd6e3a551bbcb906885be81bd4eb8ac14"
+    },
+    {
+      "path": "family_dragon_1.png",
+      "bytes": 199779,
+      "zip_crc32": "4f6b039d",
+      "sha256": "95f09781acc7357d53affe843fdadfdcfd4cf9726dbd78b958b5b7e84aab4a58"
+    },
+    {
+      "path": "family_dragon_2.png",
+      "bytes": 203804,
+      "zip_crc32": "40175fae",
+      "sha256": "91a62778db49ddb3aae75d21d1ccde2fe82b73667d1988848490b28d06a129a3"
+    },
+    {
+      "path": "family_dragon_authority.png",
+      "bytes": 215550,
+      "zip_crc32": "ae1c2e79",
+      "sha256": "7a3817f4f80e888e615b2f7fcf8f91b0107f6e8e1cad2a6ad3a98e3e1f327089"
+    },
+    {
+      "path": "family_earth_2.png",
+      "bytes": 211807,
+      "zip_crc32": "837b6ecb",
+      "sha256": "5b360851b887a056b2b7c3108243861c145322c26f04239f9364e44fc3d58559"
+    },
+    {
+      "path": "family_earth_authority.png",
+      "bytes": 175885,
+      "zip_crc32": "7382a9b0",
+      "sha256": "9773a804169f839b51f51ba0a609b4c826569eeecdbe83f2e795283671e6d29b"
+    },
+    {
+      "path": "family_earth_1.png",
+      "bytes": 153834,
+      "zip_crc32": "e3014d70",
+      "sha256": "9695663114a74ce09b1b5127f5e3b01f6b932c82ed743c4f8f3300a955920c48"
+    },
+    {
+      "path": "family_earth_fault_line.png",
+      "bytes": 240955,
+      "zip_crc32": "40f1f0f8",
+      "sha256": "acc729bdb46fd13b0895c301b641726c064c6e7e4dbe063b05543eecea39d8b2"
+    },
+    {
+      "path": "family_earth_terraced_battlefield.png",
+      "bytes": 243857,
+      "zip_crc32": "a64456e6",
+      "sha256": "940571f5a1668f1521e6b84bddb317bb90831839c569b3c045644c7c99f90bf7"
+    },
+    {
+      "path": "family_elemental_body_1.png",
+      "bytes": 214179,
+      "zip_crc32": "439cb899",
+      "sha256": "bc7b3db185d2e4d9c90250b14db397d178e4ff848905294fef30db56291d0c33"
+    },
+    {
+      "path": "family_elemental_body_2.png",
+      "bytes": 198417,
+      "zip_crc32": "310c98f4",
+      "sha256": "506405e63354589483e165c7d917a811937bc52a1966947321134dd7c728e5f5"
+    },
+    {
+      "path": "family_elemental_body_authority.png",
+      "bytes": 229886,
+      "zip_crc32": "0162550e",
+      "sha256": "373f0b00c33acdcbdbb87cb0ec7fb380863cc3a764d644b4a4f7889189036260"
+    },
+    {
+      "path": "family_fire_1.png",
+      "bytes": 156492,
+      "zip_crc32": "8bc95e02",
+      "sha256": "288e7a2edeabac195f06d38437521ea94964f1cd79050bfb1ca1b406e2d03de8"
+    },
+    {
+      "path": "family_fire_2.png",
+      "bytes": 229355,
+      "zip_crc32": "e47f45ba",
+      "sha256": "3d3959e0528c4d366b33f0d8bdf8d09acce21ab3784a9701b4ff99b0fe6edc9f"
+    },
+    {
+      "path": "family_fire_ash_veil.png",
+      "bytes": 583948,
+      "zip_crc32": "635bb012",
+      "sha256": "e65206d19268d5d2c35408e9e38ce5d40809143697ca94fbce24408420c66a9e"
+    },
+    {
+      "path": "family_fire_authority.png",
+      "bytes": 177399,
+      "zip_crc32": "22ffa9f6",
+      "sha256": "de27a929ee646c8a97f612daffc1de7d8551bc39739d0519c77b1409ea4f6ea9"
+    },
+    {
+      "path": "family_fire_backdraft_counter.png",
+      "bytes": 212286,
+      "zip_crc32": "78c896a0",
+      "sha256": "550938de7f46275ff73213ae15948a2335a3a9daa8d67bccec0b2a18b4315114"
+    },
+    {
+      "path": "family_fire_controlled_firestorm.png",
+      "bytes": 250368,
+      "zip_crc32": "25cf7729",
+      "sha256": "e6f1a6523771b32448c419af97e0c55107ba6a408d3a65ad17242d7abd255033"
+    },
+    {
+      "path": "family_fire_crown_of_embers.png",
+      "bytes": 257386,
+      "zip_crc32": "94f6ed61",
+      "sha256": "6fc9e70cbf2ce5eaf6611b758c2d370412f585963c7aea8d2420c29b9ca34677"
+    },
+    {
+      "path": "family_fire_firebreak.png",
+      "bytes": 246878,
+      "zip_crc32": "ff01b1b1",
+      "sha256": "c91ba3405a282933df2bef1f6cdb72d4328824a045a4938e214802ca945d3ace"
+    },
+    {
+      "path": "family_fire_flame_jet.png",
+      "bytes": 203497,
+      "zip_crc32": "9832aa9c",
+      "sha256": "61bd0f634d6818b75c4e25ec7289664f479aece11dcdcee803241c7a45e26443"
+    },
+    {
+      "path": "family_fire_flame_pillar.png",
+      "bytes": 241615,
+      "zip_crc32": "d089a3f1",
+      "sha256": "d2319e96ee2f57e1f57c72a6ff2bddc7ab2dc7d489daf66fa603200c01f429c5"
+    },
+    {
+      "path": "family_fire_kindled_mark.png",
+      "bytes": 197120,
+      "zip_crc32": "9d27be9a",
+      "sha256": "a5a46bc82a19a05f55bdc341cf1a16e3774a8dee5da6f8cc612c78318c8fbb5b"
+    },
+    {
+      "path": "family_fire_primordial_flame.png",
+      "bytes": 258219,
+      "zip_crc32": "adaaf75e",
+      "sha256": "7230e9596e948c445f1e08dfe2752cac70e4ead0dd6bc3d00f5b4f6362ee8ba0"
+    },
+    {
+      "path": "family_fire_warmth_transfer.png",
+      "bytes": 324857,
+      "zip_crc32": "edf66599",
+      "sha256": "7efda28094c1a5b935b7716713f3f47abd4bb2d7379ddf567a78a5ac8d6520a8"
+    },
+    {
+      "path": "family_gate_of_babylon_1.png",
+      "bytes": 239477,
+      "zip_crc32": "e82ff0cd",
+      "sha256": "238b760e582136fb3e35b5cb04955d464c6ce952d01bf90f7429ca7e79fc9cf6"
+    },
+    {
+      "path": "family_gate_of_babylon_2.png",
+      "bytes": 210280,
+      "zip_crc32": "067cb7b2",
+      "sha256": "13ed694d7384540f237457d6808d92d089f5a29b70cffff86a9c910025ca6ec8"
+    },
+    {
+      "path": "family_gate_of_babylon_authority.png",
+      "bytes": 244947,
+      "zip_crc32": "e2738e7e",
+      "sha256": "d097d064776667acb4193e600494e30a31ff317b5ba0f846d9788ec7a44f8f9a"
+    },
+    {
+      "path": "family_gate_of_babylon_crossfire_treasury.png",
+      "bytes": 239840,
+      "zip_crc32": "64c884f0",
+      "sha256": "0a23393435dd5fa2464f05f3d7b4a9857a748d7f3ada345731e35df6b2de2c49"
+    },
+    {
+      "path": "family_gate_of_babylon_golden_shutter.png",
+      "bytes": 237654,
+      "zip_crc32": "5bc9aff1",
+      "sha256": "2edb36161fa22c78229b44f0714d7db43e87c568c3b5539e6d11638c784eefb9"
+    },
+    {
+      "path": "family_gate_of_babylon_returned_armament.png",
+      "bytes": 239841,
+      "zip_crc32": "0f47b415",
+      "sha256": "a944dc47c4c7878a5bfc7ec4997c36ed8938f3afa1e594a84a247a112bf68dcc"
+    },
+    {
+      "path": "family_gate_of_babylon_kings_procession.png",
+      "bytes": 251546,
+      "zip_crc32": "28f6e638",
+      "sha256": "24d21c116e3bd7d808949e8b95ab5ceb4a874505f8dea76fa5194a776363f50a"
+    },
+    {
+      "path": "family_gate_of_babylon_royal_cover.png",
+      "bytes": 241413,
+      "zip_crc32": "7850570c",
+      "sha256": "c0e3428fc7694fe62ed6a98c341777a76ac7a1d7d433b392d265d62e5f1956a5"
+    },
+    {
+      "path": "family_gate_of_babylon_royal_treasury_dominion.png",
+      "bytes": 241613,
+      "zip_crc32": "f00300cd",
+      "sha256": "4900388b8bd1ba52e99d4f14db0bc458d0806e4410eca7d2ef8dba8f0782d63b"
+    },
+    {
+      "path": "family_gate_of_babylon_treasury_catalogue.png",
+      "bytes": 240172,
+      "zip_crc32": "cc8f1607",
+      "sha256": "2970dd244b06d2b99850a7c734901883c6084d5bbe4b632b1fa00d621b8ccceb"
+    },
+    {
+      "path": "family_gate_of_babylon_treasury_rain.png",
+      "bytes": 246755,
+      "zip_crc32": "d9d0498d",
+      "sha256": "80b433806452be766b897b259b539da93677f8aba9e86bc31816912f3a1d9d18"
+    },
+    {
+      "path": "family_gate_of_babylon_vault_rampart.png",
+      "bytes": 242651,
+      "zip_crc32": "b252ebf8",
+      "sha256": "e5aecf992a6da1e04111057c3cac6850da99190ce9713260797d23b82e5c3e44"
+    },
+    {
+      "path": "family_gate_of_babylon_weapon_gate_net.png",
+      "bytes": 240453,
+      "zip_crc32": "8d08c735",
+      "sha256": "b5a80cf8c3942e178b513218d7fdb1a771e7093cf6c218a2648c6b3490d400c0"
+    },
+    {
+      "path": "family_gravity_1.png",
+      "bytes": 238161,
+      "zip_crc32": "6879c29a",
+      "sha256": "45ffdbcebb7aecc03dbc27e4cb26df6108558aab06adeb092aab16d67487b70b"
+    },
+    {
+      "path": "family_gravity_2.png",
+      "bytes": 201798,
+      "zip_crc32": "ca615083",
+      "sha256": "e2cb301c93e2424c461c85c959c0f0fc92aadf92701688bbb1edc367e25d6654"
+    },
+    {
+      "path": "family_gravity_authority.png",
+      "bytes": 256756,
+      "zip_crc32": "20c2513a",
+      "sha256": "edfb3469561a94a5e39b44b5993b862ae084626c1209686494e9ee61b9283fb1"
+    },
+    {
+      "path": "family_healing_1.png",
+      "bytes": 197846,
+      "zip_crc32": "5990c3e3",
+      "sha256": "b40aeec689f0c933a0d2907dfda8931bb36b7ff5a953f6f77f274515d33468bd"
+    },
+    {
+      "path": "family_healing_authority.png",
+      "bytes": 216983,
+      "zip_crc32": "ebdb02ec",
+      "sha256": "e2d649bd4bfca18b940654b8bdbe9d8de9109dcd9e9d1b67ff8c2f37ec465536"
+    },
+    {
+      "path": "family_healing_2.png",
+      "bytes": 223973,
+      "zip_crc32": "88b46f4e",
+      "sha256": "e045a91d10276df2a69ed41535fc424dcc4ad597ec110db38d1ffb2a7a87b752"
+    },
+    {
+      "path": "family_ice_1.png",
+      "bytes": 152206,
+      "zip_crc32": "c178e8de",
+      "sha256": "369d8b2a7e327e1f5cd03f35fa9ee5029b96c662439e84a76782b8c3c1ecfa21"
+    },
+    {
+      "path": "family_ice_2.png",
+      "bytes": 216659,
+      "zip_crc32": "53730435",
+      "sha256": "49721e9fe08aec29a6007a31ddcec6fe20155380d635773a4ce584dd7d53c4c7"
+    },
+    {
+      "path": "family_ice_authority.png",
+      "bytes": 173561,
+      "zip_crc32": "64fe8187",
+      "sha256": "46aaaeea3b7d2dcb510a1c343045812d8a9660e0f46c394cb0f4730ddabb348f"
+    },
+    {
+      "path": "family_illusions_1.png",
+      "bytes": 201312,
+      "zip_crc32": "32db797d",
+      "sha256": "deaecf59076cebff916cf78d46d4ddad286c9dbe66033cb660b16f508e6ed555"
+    },
+    {
+      "path": "family_illusions_2.png",
+      "bytes": 195421,
+      "zip_crc32": "df126d97",
+      "sha256": "330443a65a50ad65d3f3063c0d226d75a4d1724953c158a27128fc2cebe0977e"
+    },
+    {
+      "path": "family_illusions_authority.png",
+      "bytes": 211744,
+      "zip_crc32": "fbcc1bd8",
+      "sha256": "cef431973c4ad8f4b4a30a23df1a576fa28d21deaf1c068f9e900b892d199863"
+    },
+    {
+      "path": "family_intangibility_1.png",
+      "bytes": 215865,
+      "zip_crc32": "93d7b5ff",
+      "sha256": "75ad1a0848759bba2843eb53519f4174256d7bc57207efb2f6e14a132eca5978"
+    },
+    {
+      "path": "family_intangibility_2.png",
+      "bytes": 258886,
+      "zip_crc32": "b1ec376e",
+      "sha256": "6197a93c8b7355474e6ff9712c0c5bcf0828cd63c9acd8048a7c1955d4f87ec8"
+    },
+    {
+      "path": "family_ki_1.png",
+      "bytes": 155439,
+      "zip_crc32": "5cb6fe20",
+      "sha256": "832476dd5dca277bab2257ef9c03a1e254f271f486af7bd4cb962208a3ca4505"
+    },
+    {
+      "path": "family_intangibility_authority.png",
+      "bytes": 230801,
+      "zip_crc32": "050429ef",
+      "sha256": "2072d746954d7d7f165c1a9db4c54574dc9931a69b03d01da853ae5df6c27199"
+    },
+    {
+      "path": "family_ki_2.png",
+      "bytes": 208085,
+      "zip_crc32": "a4361787",
+      "sha256": "e559b9c5b5ae2d13bdd7ee5126c9b0e677b4ff1f757a54f17ff2d0987a761402"
+    },
+    {
+      "path": "family_ki_authority.png",
+      "bytes": 175552,
+      "zip_crc32": "8c2cc2cf",
+      "sha256": "4f5ec4252275bb0b63bd9c9061d73340ed398d573ceb04e1c0f33b043525b2a5"
+    },
+    {
+      "path": "family_kinetic_authority.png",
+      "bytes": 212278,
+      "zip_crc32": "dd684b2c",
+      "sha256": "f9ace70f28bc2150f9ed63662cbbca6e4e00fcac1a6f691443eef2f5eef915e2"
+    },
+    {
+      "path": "family_kinetic_brace.png",
+      "bytes": 237061,
+      "zip_crc32": "2b6adaee",
+      "sha256": "67052dbbde80a8d73bb3aa94f6c02102cb119157c7d9d80ade1153251b86ef22"
+    },
+    {
+      "path": "family_lava_1.png",
+      "bytes": 156709,
+      "zip_crc32": "511e7397",
+      "sha256": "c62803430d8a4c74c928cf9c8f8e96a299823f92e5908e6db9692cc205559947"
+    },
+    {
+      "path": "family_lava_2.png",
+      "bytes": 242814,
+      "zip_crc32": "9ef60352",
+      "sha256": "557ffa3fb96710bc026d80b0ab72a048f9f5388d9ab0816ed7afdcb27281f30f"
+    },
+    {
+      "path": "family_lava_authority.png",
+      "bytes": 175421,
+      "zip_crc32": "f6355ede",
+      "sha256": "ad3da81380c1aa8972f3fa0ae2d658b10f52854620bf1fcf9dc757d59173736f"
+    },
+    {
+      "path": "family_light_1.png",
+      "bytes": 157672,
+      "zip_crc32": "ab6f02f4",
+      "sha256": "02cab67243aa260941fb07d31612be89f34740cc082db724d3ce5a17b7f56031"
+    },
+    {
+      "path": "family_light_2.png",
+      "bytes": 199635,
+      "zip_crc32": "27baa37b",
+      "sha256": "cd8645a4b6e9d757138ec9bd015a0bb1428027b1fb71ca2432d6f86c29b57486"
+    },
+    {
+      "path": "family_light_authority.png",
+      "bytes": 168703,
+      "zip_crc32": "8f12773d",
+      "sha256": "a5ce17a7bd92b384d2e223d2a6c5686be734ee6b85b382a1785b557292c753b2"
+    },
+    {
+      "path": "family_lightning_authority.png",
+      "bytes": 226296,
+      "zip_crc32": "91e05333",
+      "sha256": "0e037467f6282cdfe57cf51a1a5d53007639be1f6d652d6be17dfcfd9a1bd036"
+    },
+    {
+      "path": "family_limitless_1.png",
+      "bytes": 203003,
+      "zip_crc32": "456c7196",
+      "sha256": "76cfbf4271492490e6d0e5572c04dd6fb9903a263bb0beebb3c42673e1a81830"
+    },
+    {
+      "path": "family_limitless_2.png",
+      "bytes": 265492,
+      "zip_crc32": "c692776d",
+      "sha256": "bf0e00cc7f8947384e232d178dd7a6ce17e443e3ad475e0b1c2172cd686b7cd7"
+    },
+    {
+      "path": "family_limitless_authority.png",
+      "bytes": 224316,
+      "zip_crc32": "2858979c",
+      "sha256": "d99556d7c00f174c7df3701eb58fbbd9f37942eab619c260003075dfeafe04b2"
+    },
+    {
+      "path": "family_magnetism_1.png",
+      "bytes": 196541,
+      "zip_crc32": "04da632a",
+      "sha256": "9da9fe30415bde02a63e3639137d3c9d2057eec3d65b2b107531dcebd7cf14a6"
+    },
+    {
+      "path": "family_magnetism_2.png",
+      "bytes": 155263,
+      "zip_crc32": "e4d0d319",
+      "sha256": "a45e133b1de6f8f896815a587c5f19d8d0e167f31214d2d13173f6e212ad2c2c"
+    },
+    {
+      "path": "family_magnetism_authority.png",
+      "bytes": 214019,
+      "zip_crc32": "e86e0441",
+      "sha256": "746e857290157ac20fc62e7ec30449a1246d1e7929d4dd9d20ca8eb416c10768"
+    },
+    {
+      "path": "family_mind_manipulation_1.png",
+      "bytes": 194004,
+      "zip_crc32": "24b7d3a9",
+      "sha256": "e7f006a4b22f715cf004576fce891d67cf5fe41491e35267b6304aebe6ae3a93"
+    },
+    {
+      "path": "family_mind_manipulation_2.png",
+      "bytes": 194635,
+      "zip_crc32": "d3feea91",
+      "sha256": "253de4fecf4ad9a68e30d20bfc4f19512698b43741284bc79a7cd9c19862aa8b"
+    },
+    {
+      "path": "family_mind_manipulation_authority.png",
+      "bytes": 212533,
+      "zip_crc32": "5da944a3",
+      "sha256": "a28b793394fed3461ad81eaa80d4375ae592cfdb2cc21a63636c5e4c8efa049b"
+    },
+    {
+      "path": "family_nature_2.png",
+      "bytes": 212520,
+      "zip_crc32": "f6ef101e",
+      "sha256": "58c6b5ac6c5a0f7e54d9176f164e1eba0e3f35219288275a6be0f129429cc00e"
+    },
+    {
+      "path": "family_nature_1.png",
+      "bytes": 151784,
+      "zip_crc32": "820b26dd",
+      "sha256": "b1f60afc14a81fd7938adf546d913693c6d88e27d8b1d147eda62017c1ef73d4"
+    },
+    {
+      "path": "family_nature_authority.png",
+      "bytes": 171458,
+      "zip_crc32": "54fb6beb",
+      "sha256": "77c9938fc31dfacdaba99720273d9e668f55cb05e887f8f3ea9d033860c44cad"
+    },
+    {
+      "path": "family_necromancy_1.png",
+      "bytes": 222465,
+      "zip_crc32": "93c18f36",
+      "sha256": "d278c6da1316d240169631c8b090eeb984ecb7f30b7d89ea5da2f362dd9c3472"
+    },
+    {
+      "path": "family_necromancy_2.png",
+      "bytes": 198370,
+      "zip_crc32": "47c7a1a1",
+      "sha256": "4c82f8d8a15d12ab8cf283b135ffb1cd8577f39306ace4129b2855cd752463ce"
+    },
+    {
+      "path": "family_nen_1.png",
+      "bytes": 203862,
+      "zip_crc32": "2f0eaab2",
+      "sha256": "96e8f5372dfd7a16972aefaafedff9bc62be7566e7c2e55543e79c367a33fa6a"
+    },
+    {
+      "path": "family_necromancy_authority.png",
+      "bytes": 229384,
+      "zip_crc32": "5ac10c12",
+      "sha256": "4f760e0ee287624f449a7b10b23e2ee0fc81bd8c1684760f27a1ded92ba189aa"
+    },
+    {
+      "path": "family_nen_2.png",
+      "bytes": 198003,
+      "zip_crc32": "1b377592",
+      "sha256": "81b362f8364615892006de7d0428c42d3c68ab28a5df272f09fbb8d02b53cfec"
+    },
+    {
+      "path": "family_nen_authority.png",
+      "bytes": 191219,
+      "zip_crc32": "9d855a43",
+      "sha256": "53c911e064cfe3d73374893f275fe1a1f4343c2676834fd23374c8185566a036"
+    },
+    {
+      "path": "family_nullification_2.png",
+      "bytes": 249050,
+      "zip_crc32": "5e3d71df",
+      "sha256": "58f7afae23a5f2d6cbeb64706964b9736642c11df6bdcc25808f90ba7e8bcde4"
+    },
+    {
+      "path": "family_nullification_1.png",
+      "bytes": 224777,
+      "zip_crc32": "827b7018",
+      "sha256": "4b4acdd3188a6745db6a95cb671bf1ff1d9a1b5bc022ff4d3877502c13241bc7"
+    },
+    {
+      "path": "family_nullification_authority.png",
+      "bytes": 209848,
+      "zip_crc32": "c3c9c1a7",
+      "sha256": "6a7487197b59ef6a1c92b4cb01d8c2aa0c7ed20380c962a282a266c5e900f966"
+    },
+    {
+      "path": "family_phoenix_1.png",
+      "bytes": 202956,
+      "zip_crc32": "2a73972c",
+      "sha256": "66c839c001b39c99e03da7faa4275704f41c5a1e03e2f07cac46527caeb16321"
+    },
+    {
+      "path": "family_phoenix_2.png",
+      "bytes": 203062,
+      "zip_crc32": "79e900a3",
+      "sha256": "31e491d0fc27148370c4467be042c6663cfd0583edfa1ab459a2f67ea26df441"
+    },
+    {
+      "path": "family_phoenix_authority.png",
+      "bytes": 216086,
+      "zip_crc32": "b611c225",
+      "sha256": "e23b81bb25a301c4fb75b6951cdc9e8216fa7f0c4e433c3f80d6eb51a84dbdf3"
+    },
+    {
+      "path": "family_plasma_1.png",
+      "bytes": 202465,
+      "zip_crc32": "8d1b69a9",
+      "sha256": "db22e29233513216fb4d7761bfe8da434c3f10096a8689c5279e11c40896409b"
+    },
+    {
+      "path": "family_plasma_2.png",
+      "bytes": 203227,
+      "zip_crc32": "3eaee364",
+      "sha256": "c385d03de0c3a2994699246218d4ce44890cc85105cc3247f30760b3285847fe"
+    },
+    {
+      "path": "family_plasma_authority.png",
+      "bytes": 221536,
+      "zip_crc32": "af26878f",
+      "sha256": "4d180cb41984438df293db403d14e1a0763b13e49347c1d63313808d1199a457"
+    },
+    {
+      "path": "family_poison_1.png",
+      "bytes": 154904,
+      "zip_crc32": "ed63acbf",
+      "sha256": "e0114c26123f084a799d41170615a126ba06214712f4e92c8198e8e73ec823ba"
+    },
+    {
+      "path": "family_poison_2.png",
+      "bytes": 249387,
+      "zip_crc32": "047b012e",
+      "sha256": "2f68a160bdbaa8a9b8b3906b4cdc64e05ab49fefd8047c07ca5e51a7920868ac"
+    },
+    {
+      "path": "family_poison_authority.png",
+      "bytes": 169575,
+      "zip_crc32": "d1612a97",
+      "sha256": "cb2fe64458d33e075b55de52149016eb9e4644bab8c6e97c57b0ce0741a742df"
+    },
+    {
+      "path": "family_portals_1.png",
+      "bytes": 197267,
+      "zip_crc32": "37a48b0a",
+      "sha256": "2e6d22cb8a02acc89eecd092b7d9d08f7b41e3d2377781c59e9e91df43d64de9"
+    },
+    {
+      "path": "family_portals_authority.png",
+      "bytes": 216593,
+      "zip_crc32": "e4c20186",
+      "sha256": "a0f2bbf1814a05804292ce73d7b0dd0410e992b13f2068370445026a302d42cf"
+    },
+    {
+      "path": "family_predator_1.png",
+      "bytes": 194284,
+      "zip_crc32": "64c96848",
+      "sha256": "1eb20e2974c68f52c2f90cc150201fd4f6a33d1f304be11588e15d16c77a49d0"
+    },
+    {
+      "path": "family_predator_2.png",
+      "bytes": 200478,
+      "zip_crc32": "bea6e553",
+      "sha256": "f0166eb81a6b4edbd2fe187249352912e7ee8cec0c36496209df5c4e044ba269"
+    },
+    {
+      "path": "family_portals_2.png",
+      "bytes": 208989,
+      "zip_crc32": "b6ac5b6b",
+      "sha256": "641b5f636c043505140001b9f1a0cf4c21c9f4770b4513a18183a04efa80f59e"
+    },
+    {
+      "path": "family_predator_authority.png",
+      "bytes": 215017,
+      "zip_crc32": "c3a928cc",
+      "sha256": "1774ea72520d33747982ea388f478aebbaf3a32b1e38851b195be0ad2230bad0"
+    },
+    {
+      "path": "family_probability_1.png",
+      "bytes": 200021,
+      "zip_crc32": "7d81af6d",
+      "sha256": "f5d284a487458fa125861a157d3a0e6b582555e8e37524285efc54c3e23b8901"
+    },
+    {
+      "path": "family_probability_authority.png",
+      "bytes": 218149,
+      "zip_crc32": "337c98fc",
+      "sha256": "62f2c038c1be530f1885db298f80143aeb18de4a705f9e4224fcb034a8a367af"
+    },
+    {
+      "path": "family_probability_2.png",
+      "bytes": 216555,
+      "zip_crc32": "f47752ab",
+      "sha256": "5c55b6daf409b4d1d3f3c658dfbb144e7e44439d7ad4795d2a87a50c1c169dae"
+    },
+    {
+      "path": "family_puppet_master_2.png",
+      "bytes": 197954,
+      "zip_crc32": "76d27bcd",
+      "sha256": "03b6ad7856ca9522e5568bfd8f30d110276678d5048043a6b05c6cd5fdf58ed0"
+    },
+    {
+      "path": "family_puppet_master_1.png",
+      "bytes": 211633,
+      "zip_crc32": "f3418464",
+      "sha256": "b742d99af52e5101a5cf719b040c6d0962dd47c39e2dea8ded3599fa6119aaf4"
+    },
+    {
+      "path": "family_puppet_master_authority.png",
+      "bytes": 220474,
+      "zip_crc32": "ac2a2c01",
+      "sha256": "01864434ed7df84e08d2d21e1ceaf4ee3acbb100ea0519dc57f390b2aed2d19b"
+    },
+    {
+      "path": "family_purification_1.png",
+      "bytes": 236828,
+      "zip_crc32": "acbbd1f5",
+      "sha256": "ab6c4ee3dd57e5257be3d1863f3307550358d3cec25c3139c593a97c7839666e"
+    },
+    {
+      "path": "family_purification_2.png",
+      "bytes": 295636,
+      "zip_crc32": "c1705596",
+      "sha256": "64029e0114e0e35e9c226ac013060f99258b8ceed56c09666f9c3ff4d7e08831"
+    },
+    {
+      "path": "family_purification_authority.png",
+      "bytes": 210364,
+      "zip_crc32": "72c18385",
+      "sha256": "a573e08f4122c297884ace1fa96aea9a86949d3350f41fb8f9585d8490c2f631"
+    },
+    {
+      "path": "family_reality_1.png",
+      "bytes": 223450,
+      "zip_crc32": "4cf99ab7",
+      "sha256": "5366c8ce8efabe3dfd7f0bb1accb1bf5f7b0d9d68e951e2f1225cd741be9ca96"
+    },
+    {
+      "path": "family_reality_2.png",
+      "bytes": 209283,
+      "zip_crc32": "317ac2ad",
+      "sha256": "c33242b4f22877637d3e3f4a18b4e1ebff5ef14ffe868fc95fac281d33e20a96"
+    },
+    {
+      "path": "family_reality_authority.png",
+      "bytes": 238973,
+      "zip_crc32": "fd61f637",
+      "sha256": "651ed0544aa230f1b90b10747ed104d789fee61896461da7f3d12de7902b2418"
+    },
+    {
+      "path": "family_reflection_2.png",
+      "bytes": 199638,
+      "zip_crc32": "04b92708",
+      "sha256": "9e070acfc4001899b909fe5ca385e611fc3b97854712d00e2a194c0c1cbb83e7"
+    },
+    {
+      "path": "family_reflection_authority.png",
+      "bytes": 200577,
+      "zip_crc32": "515d9686",
+      "sha256": "e81f84175e3c42c05ecf6bf7b079738135da629da0d6597fd87a2bce43c8d935"
+    },
+    {
+      "path": "family_reflection_1.png",
+      "bytes": 207706,
+      "zip_crc32": "ded06eb2",
+      "sha256": "27340a5702a7ca12d703a1d9eabe4530b602947da548630479d8a4e903c26c7a"
+    },
+    {
+      "path": "family_regeneration_1.png",
+      "bytes": 225538,
+      "zip_crc32": "f41980e8",
+      "sha256": "02750a4738068fa17539759879693e4bfb508778a93f846da1eb44b155bf4c8a"
+    },
+    {
+      "path": "family_regeneration_2.png",
+      "bytes": 198261,
+      "zip_crc32": "6052e71a",
+      "sha256": "10f539a2148a1a6df7b55d4a3565ba1af4f640afd2df461cfed197aa5928ba10"
+    },
+    {
+      "path": "family_regeneration_authority.png",
+      "bytes": 234239,
+      "zip_crc32": "14ce6d17",
+      "sha256": "596d895eded8b1a4705c4198a733611e6b9cfb74b4c77eb169c2e1a8ba108669"
+    },
+    {
+      "path": "family_reinforcement_1.png",
+      "bytes": 204736,
+      "zip_crc32": "64ca5ca5",
+      "sha256": "377ea6016fb1c2750e765045eda109faa13b978d7f0ee07dc2024ef8bfb2305b"
+    },
+    {
+      "path": "family_reinforcement_2.png",
+      "bytes": 211616,
+      "zip_crc32": "116156ba",
+      "sha256": "90d1d1e7291ba0eb95ff38964cba9338539a78791853c53451cf8cb966d22d26"
+    },
+    {
+      "path": "family_reinforcement_authority.png",
+      "bytes": 215530,
+      "zip_crc32": "4945d25a",
+      "sha256": "5e8004dbb8ebd93963d657def15e6ef722444078ec79fc301cc480074d4da627"
+    },
+    {
+      "path": "family_saiyan_1.png",
+      "bytes": 224952,
+      "zip_crc32": "81aeb3ce",
+      "sha256": "47a8994dd9755711549728f533502116c2abd437fcdf5f7de2d3297ec7a4ab7d"
+    },
+    {
+      "path": "family_saiyan_2.png",
+      "bytes": 207639,
+      "zip_crc32": "0a34c777",
+      "sha256": "63079df5db80ad642899678b08f04f0086ae900205b4652358e2217705980d5a"
+    },
+    {
+      "path": "family_saiyan_authority.png",
+      "bytes": 236604,
+      "zip_crc32": "dfdb99b2",
+      "sha256": "c5e09d420eca37e45c8f67570f7a2d443ef829f68e046e4288ba8e8aa9dc9c2c"
+    },
+    {
+      "path": "family_sans_absolute_judgment.png",
+      "bytes": 222431,
+      "zip_crc32": "f79f2881",
+      "sha256": "447cdf92bed4a41cb0b4d77bc8f007ae5675d843e4ffb0b4791e6f6ae0204111"
+    },
+    {
+      "path": "family_sans_authority.png",
+      "bytes": 265833,
+      "zip_crc32": "fd1dd2ea",
+      "sha256": "5364c1652c397a301c6b7042e880f0eea0d8739f92bc14441a4179bf97c6b458"
+    },
+    {
+      "path": "family_sans_autonomous_bone_manipulation.png",
+      "bytes": 174378,
+      "zip_crc32": "afdcde30",
+      "sha256": "fe6722ea67e5ee670b9a97f78e67c2e8ff6f4cb5f034f68b6d1b768b5d60d4ab"
+    },
+    {
+      "path": "family_sans_battle_trance.png",
+      "bytes": 197588,
+      "zip_crc32": "43d77dca",
+      "sha256": "89964b589f42c34f157e9227d18fa846552ccdd8827d6f442e3941423ae0cfca"
+    },
+    {
+      "path": "family_sans_blaster_barrage.png",
+      "bytes": 251478,
+      "zip_crc32": "8759dd57",
+      "sha256": "dcb7cf066d60c609c84256cb03efc6a67722d5444e85464ae036212036695f38"
+    },
+    {
+      "path": "family_sans_blaster_dome.png",
+      "bytes": 265796,
+      "zip_crc32": "a3d95af4",
+      "sha256": "d9dc5940ef6d43b7e6a7cfcb000640f41cc5d19492dd9fa6fcdffe0188c10cee"
+    },
+    {
+      "path": "family_sans_blaster_formation.png",
+      "bytes": 256263,
+      "zip_crc32": "9c47df37",
+      "sha256": "89d56cafa5f91b9f7f8f5cd33570b3e0540d35e6b8dd3c7c4d674646044f4d07"
+    },
+    {
+      "path": "family_sans_blaster_shield.png",
+      "bytes": 248917,
+      "zip_crc32": "a6f68a45",
+      "sha256": "912be3135bceca1c67059430b7ecce8298f42b53bec7289848ce03ac6b977757"
+    },
+    {
+      "path": "family_sans_blaster_tunnel.png",
+      "bytes": 272607,
+      "zip_crc32": "3c8f12f0",
+      "sha256": "f113659bd0625a19b15034e69b9c7dbd34cffd90c0fd2afd964c54af7af698a5"
+    },
+    {
+      "path": "family_sans_blaster_wall.png",
+      "bytes": 271549,
+      "zip_crc32": "9ee97b55",
+      "sha256": "7bac3967ca11dbff229d9606ec8433569701f31e53d743bb81a4d99fb86949bf"
+    },
+    {
+      "path": "family_sans_blastermination.png",
+      "bytes": 254821,
+      "zip_crc32": "409cac11",
+      "sha256": "884c6e4e80a25a5d68f3fd4308e77ce02bebe52a574a61f6a7736ba9239cae84"
+    },
+    {
+      "path": "family_sans_blue_bones.png",
+      "bytes": 175752,
+      "zip_crc32": "8cd955ff",
+      "sha256": "6fe5539d8e59dbb5e8b1508a2e9abd8d2c73efa29494b601c0caed27abc95892"
+    },
+    {
+      "path": "family_sans_blue_soul.png",
+      "bytes": 194500,
+      "zip_crc32": "07aa9fa8",
+      "sha256": "9dfadb51ddb5e786cfe7148e4c5225e8d1dc3323e03cf9f03a6b5e1d59364b2d"
+    },
+    {
+      "path": "family_sans_bone_armor.png",
+      "bytes": 176258,
+      "zip_crc32": "e4230021",
+      "sha256": "5bee175b24ba54de894256975c4a39974aa36519d42484c43b93b512c021f0d6"
+    },
+    {
+      "path": "family_sans_bone_cage.png",
+      "bytes": 198748,
+      "zip_crc32": "817dcfa0",
+      "sha256": "22b2e8ee551d63d3e3c8b22eb74758b34e9a9d5d1eacf0aa6f5b52ef4a08dd23"
+    },
+    {
+      "path": "family_sans_bone_fortress.png",
+      "bytes": 193430,
+      "zip_crc32": "88a28594",
+      "sha256": "5eedfe32a418497b592a8bdc9d3dc4f9b5aeeff11b9bc0304c13f4981ac80a75"
+    },
+    {
+      "path": "family_sans_bone_lance.png",
+      "bytes": 157661,
+      "zip_crc32": "95ba0a5e",
+      "sha256": "26eb1766c1a8d766f6fcf199a5a0614b88c7b7e5a011238ef9120b209ebdcf5f"
+    },
+    {
+      "path": "family_sans_bone_platform.png",
+      "bytes": 201787,
+      "zip_crc32": "b4b8e3d1",
+      "sha256": "9dc9bd0f741ece633ff11b6982035562db81a88b61e702f005996ddc8f2dad16"
+    },
+    {
+      "path": "family_sans_bone_prison.png",
+      "bytes": 176337,
+      "zip_crc32": "ea6bef7a",
+      "sha256": "25e164b3194a1367a0150fb3c6fff23fd4b04f68874337aeeba8be584d1e63be"
+    },
+    {
+      "path": "family_sans_bone_spikes.png",
+      "bytes": 175255,
+      "zip_crc32": "3c6c6b27",
+      "sha256": "d795f2d0774f30e36e1de1eb50fb507bb39bd87fee344b6bfcfa19f6511369a2"
+    },
+    {
+      "path": "family_sans_bone_storm.png",
+      "bytes": 177505,
+      "zip_crc32": "3ecab6dd",
+      "sha256": "e49ec629ce45f8ba8f7b16ef78885d20c8fbf17b76fc9e5dc5fbcda7bb2a679c"
+    },
+    {
+      "path": "family_sans_bone_vortex.png",
+      "bytes": 186321,
+      "zip_crc32": "dc1ee42e",
+      "sha256": "3d2cc08e4dd864672245f11e4d743f7d51a13b21e2ab774ed55c88ff9681436f"
+    },
+    {
+      "path": "family_sans_bone_wall.png",
+      "bytes": 176435,
+      "zip_crc32": "f5515437",
+      "sha256": "94f4bc8d2e53ad5a3e73b3d1f2193d64cc650cb0123ea43378749d055112088f"
+    },
+    {
+      "path": "family_sans_bone_wave.png",
+      "bytes": 178330,
+      "zip_crc32": "6b016a8c",
+      "sha256": "899e175ac1ea770dbe36f0fbb9f0a53ae0fcf44186aa402f62bae9d808475423"
+    },
+    {
+      "path": "family_sans_causality_lock.png",
+      "bytes": 205528,
+      "zip_crc32": "b7f87d0a",
+      "sha256": "7d0abed337434de2caac547f723314b20c8aea8baebe93d7df252ca67d6bfcea"
+    },
+    {
+      "path": "family_sans_chain_shortcut.png",
+      "bytes": 199515,
+      "zip_crc32": "b99a1073",
+      "sha256": "b10c8ce6f429b625098d64c38599ba75c7b0252febdcbfc3f85ec471ab448b42"
+    },
+    {
+      "path": "family_sans_concentrated_judgment.png",
+      "bytes": 250260,
+      "zip_crc32": "403c5fdd",
+      "sha256": "2694210a4c21a688d216bd9ec06a8ce4f42381babd1208e0a0dad6d825a96cb3"
+    },
+    {
+      "path": "family_sans_counter_blaster.png",
+      "bytes": 244864,
+      "zip_crc32": "50072c0d",
+      "sha256": "3a4c43d899ea561dac0191e80c2c7ea91163570d8bdf22b9650a2866a2c74c47"
+    },
+    {
+      "path": "family_sans_crossfire.png",
+      "bytes": 245319,
+      "zip_crc32": "65ea8e75",
+      "sha256": "9531af28e9e7371a187fc0a474a22bfbc4a9107930c7714ed2ca5951682eba89"
+    },
+    {
+      "path": "family_sans_emergency_shortcut.png",
+      "bytes": 201324,
+      "zip_crc32": "81ea9c05",
+      "sha256": "007962bf76ab2b1e684766a3b60150cd47f3a763426a8a941bda6c43fabc2a7f"
+    },
+    {
+      "path": "family_sans_gaster_colossus.png",
+      "bytes": 192038,
+      "zip_crc32": "4fb8f08f",
+      "sha256": "38d3f3085a00a780b93590cf82c6c0a974a3bbd8bb8fa64de67c445cf73474a9"
+    },
+    {
+      "path": "family_sans_gaster_constellation.png",
+      "bytes": 246840,
+      "zip_crc32": "f9811c92",
+      "sha256": "bc69e12a2d620a4f8e2764b395496f92305857511928bb76e160ef94071b735a"
+    },
+    {
+      "path": "family_sans_gravity_reversal.png",
+      "bytes": 198528,
+      "zip_crc32": "8f868917",
+      "sha256": "a883c12b4e723751a36199028effeb3347bf055b87917c21c42d716e06bd5e4c"
+    },
+    {
+      "path": "family_sans_instinctive_dodge.png",
+      "bytes": 201086,
+      "zip_crc32": "136fd348",
+      "sha256": "323de023eddcc6989f1a9fa67fa2b0b1e57b5985fc87179f10bb0bd278611e52"
+    },
+    {
+      "path": "family_sans_judgment_domain.png",
+      "bytes": 203267,
+      "zip_crc32": "0f252afe",
+      "sha256": "8a1ae57d317665c5ed1f73835c754bae54249b608be73e89ef64693b39e66970"
+    },
+    {
+      "path": "family_sans_judgment_rain.png",
+      "bytes": 268327,
+      "zip_crc32": "a591eabb",
+      "sha256": "af8f7feb507a1db17e68a1887bae84f8aa123730164c78c408af1406500fcf90"
+    },
+    {
+      "path": "family_sans_karmic_retribution.png",
+      "bytes": 195805,
+      "zip_crc32": "4612ef7f",
+      "sha256": "da46d1b48a5f11e54c85fd1466b9820202e5eb3bbe77aed4b4a69f8fcb5a2852"
+    },
+    {
+      "path": "family_sans_orange_bones.png",
+      "bytes": 198578,
+      "zip_crc32": "7f774a52",
+      "sha256": "118dd3ed877810402e9a4e36ebb459dd5aadd4af3b5b47e0c27d7cb8327df434"
+    },
+    {
+      "path": "family_sans_osteoforge.png",
+      "bytes": 198411,
+      "zip_crc32": "b4a35d5c",
+      "sha256": "de2f520a00197af56ab372be10170b20b4375cf45d29f48233d490ab6487f5bd"
+    },
+    {
+      "path": "family_sans_orbital_blasters.png",
+      "bytes": 251230,
+      "zip_crc32": "5e79538f",
+      "sha256": "c0bc380e490515d2405af4fc597031ed2f631ddbea58c337482cc5175763d636"
+    },
+    {
+      "path": "family_sans_phantom_step.png",
+      "bytes": 217292,
+      "zip_crc32": "3e349b29",
+      "sha256": "4500b847774c1979f58484119c9f9ebad48a3c365c1c9818c3bcec53cb73911a"
+    },
+    {
+      "path": "family_sans_quad_blasters.png",
+      "bytes": 245404,
+      "zip_crc32": "3cde7416",
+      "sha256": "36e3cb190705137500b21061b78b9ed47fbce8fa493f34691edee317fcc2b51d"
+    },
+    {
+      "path": "family_sans_shortcut_anchor.png",
+      "bytes": 213492,
+      "zip_crc32": "d0a2dcf0",
+      "sha256": "f8348ca0fdb6631a5300a81476566124b18cf35939e85df594b3ed31c7ec7595"
+    },
+    {
+      "path": "family_sans_skeletal_cataclysm.png",
+      "bytes": 181234,
+      "zip_crc32": "1906a478",
+      "sha256": "c403031a49f15c41ef0adb07bb117523f31a55f758250a50c3cc0357333efc40"
+    },
+    {
+      "path": "family_sans_skeletal_reconstruction.png",
+      "bytes": 219242,
+      "zip_crc32": "9038163a",
+      "sha256": "cbbe5b365dca13121f81028267d7d8f8419a61beda9be0911cb6ff1707c19089"
+    },
+    {
+      "path": "family_sans_soul_crush.png",
+      "bytes": 206493,
+      "zip_crc32": "a0e36bee",
+      "sha256": "736a9a3c112b5f4b23f9556856ad178161de0bfd1fa3c7bcb4dfaf6328c54375"
+    },
+    {
+      "path": "family_sans_soul_dominion.png",
+      "bytes": 208888,
+      "zip_crc32": "0b28335a",
+      "sha256": "21984fdc5392e1d55929346951dab7299b67a2b7a879b266d822fe93bac8ca5b"
+    },
+    {
+      "path": "family_sans_soul_drain.png",
+      "bytes": 200405,
+      "zip_crc32": "1a683948",
+      "sha256": "c3911b58c231ad345b8b0bc93a7e27c37b14be793b4c7c3942803c0717aae723"
+    },
+    {
+      "path": "family_sans_soul_grip.png",
+      "bytes": 201448,
+      "zip_crc32": "c852bcfb",
+      "sha256": "32c436ad753abe4e7468cc8934c616d13f9558c5fae4a64c885ad4f1a910561c"
+    },
+    {
+      "path": "family_sans_soul_impact.png",
+      "bytes": 204881,
+      "zip_crc32": "4d70f74f",
+      "sha256": "133e4d1ffa6275abed3fafdca06639a188697e4298117f343fe07abe9024bb6e"
+    },
+    {
+      "path": "family_sans_soul_immobilization.png",
+      "bytes": 195585,
+      "zip_crc32": "f44b470d",
+      "sha256": "6ff382f6b1992f580795afd893f97518ad8ee11faa01d0819cff8f955578c7f2"
+    },
+    {
+      "path": "family_sans_soul_levitation.png",
+      "bytes": 268573,
+      "zip_crc32": "f9702a2b",
+      "sha256": "718c918f517ae2eb53feb58938d5461fbe49919b12a67f2c1a186d1fa2c058e4"
+    },
+    {
+      "path": "family_sans_soul_marionette.png",
+      "bytes": 201023,
+      "zip_crc32": "06ff4a67",
+      "sha256": "902cfbff139b25b4a08fe2f133899092438f7327a6817ae64f2917ac11d85695"
+    },
+    {
+      "path": "family_sans_soul_overdrive.png",
+      "bytes": 203852,
+      "zip_crc32": "efb78532",
+      "sha256": "5cf0ffbe0a2b99b46893af8f46afde1aa62cb4517ceeb5cae6e32d393d4e2831"
+    },
+    {
+      "path": "family_sans_soul_restoration.png",
+      "bytes": 204190,
+      "zip_crc32": "cea8355c",
+      "sha256": "7989046eacc0b4a9c1145b676190702266f161eead30a5634872395b02fbf096"
+    },
+    {
+      "path": "family_sans_soul_slam.png",
+      "bytes": 198206,
+      "zip_crc32": "0c40271d",
+      "sha256": "1e2d061d550617a1d2e4c3b6becec0c6dee5fbffff46bd602cbc8307d26191e2"
+    },
+    {
+      "path": "family_sans_spatial_exchange.png",
+      "bytes": 210444,
+      "zip_crc32": "e1475f48",
+      "sha256": "ecfef47f5b6a37d39b1d18762502e99a920c9d7df50ae292d7c6b63582394ee5"
+    },
+    {
+      "path": "family_sans_spatial_prison.png",
+      "bytes": 204291,
+      "zip_crc32": "f24ae990",
+      "sha256": "f068eeb92b1bdff05aa782f592a79ac1f485407ef3b7cf8592a8f61c7e44752c"
+    },
+    {
+      "path": "family_sans_spatial_pursuit.png",
+      "bytes": 209463,
+      "zip_crc32": "d8ed61f2",
+      "sha256": "03f01483f573faec08536970c4820bb930d2e76a9952f5c898067e8ef188e840"
+    },
+    {
+      "path": "family_sans_tracking_blasters.png",
+      "bytes": 244138,
+      "zip_crc32": "81114396",
+      "sha256": "460e1841dc0cdc6748a1b15449446e6e5fc1a9b5cf96b629c3f068beeea17a4b"
+    },
+    {
+      "path": "family_sans_twin_blasters.png",
+      "bytes": 244748,
+      "zip_crc32": "8a60efbc",
+      "sha256": "10f8bd183bd4c983bc189ccb34f7fdca53aae68941d0379c553d9f6c6f1ea2a4"
+    },
+    {
+      "path": "family_sealing_1.png",
+      "bytes": 193496,
+      "zip_crc32": "969e42cd",
+      "sha256": "4a417a42d1bd2339e5c4ae1fc767a0d6d1c1892deb78bdbd92763caec55f5ff1"
+    },
+    {
+      "path": "family_sealing_2.png",
+      "bytes": 194320,
+      "zip_crc32": "0dbfdc29",
+      "sha256": "4dc8743e47d0e3c52ed4244f65124c79e6943573a5c710209ca1ae3ec288a316"
+    },
+    {
+      "path": "family_sealing_authority.png",
+      "bytes": 211909,
+      "zip_crc32": "157681b9",
+      "sha256": "a7d718c948b7721e3204438fe3b549945f43f2c87110307042e9b9a0248ee9f9"
+    },
+    {
+      "path": "family_shrine_1.png",
+      "bytes": 204467,
+      "zip_crc32": "fd2eb4f9",
+      "sha256": "62df8d51ee7cecc395aabd16c18b83874810aa4514b96a0e420b605323f424f6"
+    },
+    {
+      "path": "family_shrine_2.png",
+      "bytes": 214528,
+      "zip_crc32": "c72f4727",
+      "sha256": "c60eb36fef620d8a4cacc70c4e45dfc366052e1d1cf866fdba4c325893b9f21e"
+    },
+    {
+      "path": "family_shrine_authority.png",
+      "bytes": 219079,
+      "zip_crc32": "f67a100b",
+      "sha256": "607c7c1d5c8a146f5730ce516d7bf101291c20ed626c5faa47ab7f0a67b9f285"
+    },
+    {
+      "path": "family_soul_manipulation_1.png",
+      "bytes": 193872,
+      "zip_crc32": "062a3b53",
+      "sha256": "a7337d459ffd0333222ecadf1ba018fd17007e4402126b89c55de0dd0fbdaa75"
+    },
+    {
+      "path": "family_soul_manipulation_2.png",
+      "bytes": 212425,
+      "zip_crc32": "feb4081a",
+      "sha256": "d9ce491c86044f6172952d3a0a26262fbd32f6dcaa06df6882fa672be83c7306"
+    },
+    {
+      "path": "family_soul_manipulation_authority.png",
+      "bytes": 219312,
+      "zip_crc32": "fe0acf2b",
+      "sha256": "0712f8a0527637bdc5224d6f82765c13ed7b47f68c18420bb8e5c287b94bca04"
+    },
+    {
+      "path": "family_spirit_arsenal_authority.png",
+      "bytes": 211820,
+      "zip_crc32": "6ce440c3",
+      "sha256": "9b7f174c2476df1b30cdd1cf37d5ea8a4fd3f992aa2e027dc62a94f5fea634d0"
+    },
+    {
+      "path": "family_spirit_contract_1.png",
+      "bytes": 205786,
+      "zip_crc32": "59d354de",
+      "sha256": "839b3d94ade3b1e00094cab40d68029ca5b8624b6ea124bb27a20af496a692dc"
+    },
+    {
+      "path": "family_spirit_contract_2.png",
+      "bytes": 211931,
+      "zip_crc32": "0a2af654",
+      "sha256": "b2b6575b2978012598d7fe961a27cb1b9ac20c95e201729021275b3e7a95468a"
+    },
+    {
+      "path": "family_spirit_contract_authority.png",
+      "bytes": 218267,
+      "zip_crc32": "04390fb6",
+      "sha256": "b206317ab721c6c05dedb1a53968a3ad108dc46dd4e3b6b1084ba4c4a2e2ec7d"
+    },
+    {
+      "path": "family_super_speed_1.png",
+      "bytes": 205748,
+      "zip_crc32": "75890367",
+      "sha256": "ee84923e202ae00936dad9b31ad4e39ea91d2168838e0fcba70f0562d973e929"
+    },
+    {
+      "path": "family_super_speed_2.png",
+      "bytes": 208396,
+      "zip_crc32": "43532556",
+      "sha256": "b9d493f3c92e33d3d757f0bf4792ec451bf51648320e4c0fd196c32f46724ea3"
+    },
+    {
+      "path": "family_super_strength_1.png",
+      "bytes": 199426,
+      "zip_crc32": "c41b1e30",
+      "sha256": "1d3b7a5878983267c7945b0229a0153109d2d92e0ff5423077ddcb4906841ea7"
+    },
+    {
+      "path": "family_super_speed_authority.png",
+      "bytes": 219474,
+      "zip_crc32": "b20637de",
+      "sha256": "dc966e5856239fddab93f9f83e6281f27eb17ca0c179b9b462a0478db6340cd1"
+    },
+    {
+      "path": "family_super_strength_2.png",
+      "bytes": 212751,
+      "zip_crc32": "7f1509ca",
+      "sha256": "3bbb556a366ad9f961c25314af92feea27587feacdc20559cc166b4cd36395f0"
+    },
+    {
+      "path": "family_super_strength_authority.png",
+      "bytes": 217539,
+      "zip_crc32": "f9508468",
+      "sha256": "7a833ec4785fe5f9ed5f3bc69c350694d2291f5bdf4d0791185174d1fa84fa0c"
+    },
+    {
+      "path": "family_telekinesis_2.png",
+      "bytes": 195367,
+      "zip_crc32": "ac9117fe",
+      "sha256": "567a85a4f501dcbf35cbe9c5089db61e78508d68a314cb78d07d8bfd77b756bd"
+    },
+    {
+      "path": "family_telekinesis_1.png",
+      "bytes": 194704,
+      "zip_crc32": "cdf9824e",
+      "sha256": "21c0df9fc113b2526f24bb1cc2ef1d461bc8b262371aced6e0e5942a3ccc37af"
+    },
+    {
+      "path": "family_telekinesis_authority.png",
+      "bytes": 213875,
+      "zip_crc32": "afbc8286",
+      "sha256": "a9ff244acf1dbc74e9f3f3208f97c5844bc8d4cb21be137a6f0c6a88a942a7bc"
+    },
+    {
+      "path": "family_telepathy_1.png",
+      "bytes": 208641,
+      "zip_crc32": "61b8a5a0",
+      "sha256": "2ca7acbd58a2b2dbe68235a7e8c8860a044cd2b41c0cedb55701d80439470908"
+    },
+    {
+      "path": "family_telepathy_2.png",
+      "bytes": 195843,
+      "zip_crc32": "12cbc984",
+      "sha256": "f65932cb07c53e76a2a8c0766a7513f8f245f91d2a034d7c47374d28cd10e4e3"
+    },
+    {
+      "path": "family_telepathy_authority.png",
+      "bytes": 221187,
+      "zip_crc32": "53b24382",
+      "sha256": "dc90af71200e555796ac799aaeeeeabf1f8104952db9261164c50c83f68a09c6"
+    },
+    {
+      "path": "family_teleportation_1.png",
+      "bytes": 224854,
+      "zip_crc32": "68ef34ed",
+      "sha256": "ca3c4e19583abf51e5611f45ccc0156a241e446398b8c5d20ed37065ecf71a32"
+    },
+    {
+      "path": "family_teleportation_2.png",
+      "bytes": 202335,
+      "zip_crc32": "e75f4b55",
+      "sha256": "f076af398af09bdff7e18cf49f31faaec6e1388ad0237b9aaab94ac7ea1589d1"
+    },
+    {
+      "path": "family_ten_shadows_1.png",
+      "bytes": 221586,
+      "zip_crc32": "ab49a9f7",
+      "sha256": "8d74248c182a661c23e544c9b22acfed258b336ea120183b738720f7b7b4ecfe"
+    },
+    {
+      "path": "family_teleportation_authority.png",
+      "bytes": 235868,
+      "zip_crc32": "6312a5fa",
+      "sha256": "03972063094ccec27ff42baa55bcf08db199061a6c7df333663c7d827186acfc"
+    },
+    {
+      "path": "family_ten_shadows_2.png",
+      "bytes": 217950,
+      "zip_crc32": "723134cc",
+      "sha256": "bc2fbbef6432edde63f820c363712def9b80d303357aa3d18fd13994cb778a7e"
+    },
+    {
+      "path": "family_ten_shadows_authority.png",
+      "bytes": 233692,
+      "zip_crc32": "bed6234b",
+      "sha256": "f0ffdc913d0480e635a198c6fa33b392c47897df480f59d38617d1d27fade2df"
+    },
+    {
+      "path": "family_ten_shadows_round_deer.png",
+      "bytes": 227919,
+      "zip_crc32": "f7c83858",
+      "sha256": "a8f7f217a5ef7bc1fcdcab1547c80f0b1e8481bd07a7b4de31961aab72441c82"
+    },
+    {
+      "path": "family_time_1.png",
+      "bytes": 265420,
+      "zip_crc32": "5457d915",
+      "sha256": "3f9b9ce97e37f3c45e2b4c4a30022d9d1d70c37acafaf98591c9f45a6fc057d7"
+    },
+    {
+      "path": "family_time_2.png",
+      "bytes": 221246,
+      "zip_crc32": "2fafca24",
+      "sha256": "9cf8ed98af0e0e95915426a51d53b7ef0279f9f624dd1ad8cd87cdda971c7f5e"
+    },
+    {
+      "path": "family_time_authority.png",
+      "bytes": 279870,
+      "zip_crc32": "b83bc1d7",
+      "sha256": "3e488bc55239bc4341622d8d6c7af0eec9b0bfa5e317976f36df39393c83b339"
+    },
+    {
+      "path": "family_titan_1.png",
+      "bytes": 224803,
+      "zip_crc32": "c7829aa5",
+      "sha256": "13fb71bf3a7d7c78a76e4d107ce891d0d9da4bdf1c4619f87055395da75f5376"
+    },
+    {
+      "path": "family_titan_2.png",
+      "bytes": 212528,
+      "zip_crc32": "70d3594f",
+      "sha256": "efff234858b75d0c934480013379679f14fff1612be30119606946a0e6a663b1"
+    },
+    {
+      "path": "family_titan_authority.png",
+      "bytes": 228144,
+      "zip_crc32": "0378d013",
+      "sha256": "3636e4f74f8ec8ef617f5fc58e97a043e2a0b0e63b4c886e725de8580bec0e6b"
+    },
+    {
+      "path": "family_ultra_instinct_1.png",
+      "bytes": 197781,
+      "zip_crc32": "970e3fda",
+      "sha256": "e7b02e524a1ddff1fe08f8a1b289bae36c2dcfaa6bb69939649df61baa48583d"
+    },
+    {
+      "path": "family_ultra_instinct_2.png",
+      "bytes": 217028,
+      "zip_crc32": "8e11e1cb",
+      "sha256": "549300f5a49e420c42d748122999f4f29085d9b0acc92d7a1d8d5ea4c9988b22"
+    },
+    {
+      "path": "family_ultra_instinct_authority.png",
+      "bytes": 212034,
+      "zip_crc32": "bd05f822",
+      "sha256": "bfa86e45098087ff76f8cee311397d84a6b67b372b2612740959569798ec27aa"
+    },
+    {
+      "path": "family_vector_manipulation_1.png",
+      "bytes": 196317,
+      "zip_crc32": "6b786245",
+      "sha256": "8f580489cbbf900572e687aa546e425ae50bed45f18b5e6698fd923e7fc197db"
+    },
+    {
+      "path": "family_vector_manipulation_2.png",
+      "bytes": 197146,
+      "zip_crc32": "e56b06dc",
+      "sha256": "4e0f18b2f82fa4b8ca6b5b89b72db63cca31490b3d1c11c534b5a0fb7350ca6b"
+    },
+    {
+      "path": "family_vector_manipulation_authority.png",
+      "bytes": 209953,
+      "zip_crc32": "e449ca6e",
+      "sha256": "dd6cbf28106faee1208aef38def0bf31263f614c694f085afb4eba9548f5b60d"
+    },
+    {
+      "path": "family_water_1.png",
+      "bytes": 194345,
+      "zip_crc32": "d93ec4e1",
+      "sha256": "987203b3cc2168b9ff710a19b03f90cd74c066ea15034b30e61d01bc13547f62"
+    },
+    {
+      "path": "family_water_authority.png",
+      "bytes": 219983,
+      "zip_crc32": "e8e91293",
+      "sha256": "0550e08c016ff4a0554b23c2bdda0672f90fd8cb83b690300c76c0f32ac83248"
+    },
+    {
+      "path": "family_water_2.png",
+      "bytes": 199387,
+      "zip_crc32": "c0bde1c8",
+      "sha256": "0f4164fad4f8f36b7101852dbde757b96e13ebc2d18aea2fb7e020d152d8b934"
+    },
+    {
+      "path": "family_weapon_morphing_1.png",
+      "bytes": 203875,
+      "zip_crc32": "15658ae5",
+      "sha256": "6643ba6b147462a9cd3d596eeba81f6efec00d4908639684d78bfeaf632704df"
+    },
+    {
+      "path": "family_weapon_morphing_2.png",
+      "bytes": 201872,
+      "zip_crc32": "0bd6cf15",
+      "sha256": "11d5d2b5b4a314a1448df6426fcd96766596811ada8a75e3ae29fa10004b734f"
+    },
+    {
+      "path": "family_weapon_morphing_authority.png",
+      "bytes": 214491,
+      "zip_crc32": "199127f0",
+      "sha256": "ac7dcfc14af27e7fcb06253a0ac2ee0a9c05c9ac2ee3cedc154796c5e2ded009"
+    },
+    {
+      "path": "family_weapon_projection_1.png",
+      "bytes": 194476,
+      "zip_crc32": "ec327b96",
+      "sha256": "23a6e40c45ce657ef71f3fadbc93bb24ee82fd40c7f953b0b06fbc3e42cc0137"
+    },
+    {
+      "path": "family_weapon_projection_2.png",
+      "bytes": 208779,
+      "zip_crc32": "f8242366",
+      "sha256": "719e07afa04c206b94811a4be8f62469c17be9d9649982e4a7a935e9526dce2e"
+    },
+    {
+      "path": "family_weapon_projection_authority.png",
+      "bytes": 206744,
+      "zip_crc32": "69b59411",
+      "sha256": "36e313d90a0b7d3159eaddb4a8b27a5f25fbe861e39649328aeb5e50ddb6266a"
+    },
+    {
+      "path": "family_weather_1.png",
+      "bytes": 244677,
+      "zip_crc32": "b1bc8443",
+      "sha256": "550a4ad91e20088c3f003add12fb02599502609f9f359ec5cc0dcf91bde1d70d"
+    },
+    {
+      "path": "family_weather_2.png",
+      "bytes": 211840,
+      "zip_crc32": "cd659980",
+      "sha256": "5760c41b6144c9ce8634ddc02aa30274d89191a46efe1949b2d34d905c92cb4e"
+    },
+    {
+      "path": "family_weather_authority.png",
+      "bytes": 262624,
+      "zip_crc32": "83c5d70e",
+      "sha256": "33c44aba686b0026f166dd3f32b83869e468d51b18b4cd5ed1d579ae397ab0e6"
+    },
+    {
+      "path": "family_wind_1.png",
+      "bytes": 154158,
+      "zip_crc32": "505abf46",
+      "sha256": "e10d51b30e29185816750ca7fd8c81f92822cf81c5b51fc0d97d7fdff04d8033"
+    },
+    {
+      "path": "family_wind_authority.png",
+      "bytes": 169590,
+      "zip_crc32": "a4c1ff9e",
+      "sha256": "7272d92bd2ab7f26905b82f392ff5f13bfd772255fe2cffe04313e7c3e0abc55"
+    },
+    {
+      "path": "firing_angel_2.png",
+      "bytes": 204997,
+      "zip_crc32": "c7c3e2bd",
+      "sha256": "dafb2b7131f02d29b3d7389297201c72929e44cbb5358c0eff1b3c5180bc45ad"
+    },
+    {
+      "path": "family_wind_2.png",
+      "bytes": 206386,
+      "zip_crc32": "2444c5a5",
+      "sha256": "8d2ea6f92ee382b61282a5447a4c1ea64dbec0c83ce641e1b96bafa60d10613a"
+    },
+    {
+      "path": "firing_destruction_1.png",
+      "bytes": 200673,
+      "zip_crc32": "a98bb22d",
+      "sha256": "1f0aed3eb18520df90f0e47af839c2362e9c8dd92385a86b2bd8f97d201d20ad"
+    },
+    {
+      "path": "firing_destruction_authority.png",
+      "bytes": 218566,
+      "zip_crc32": "8f79e130",
+      "sha256": "c1cdb2fa100c9f6446d9a3f852b3d7c0730afd2cf490811410f644dd7b77fe56"
+    },
+    {
+      "path": "firing_dimensional_manipulation_1.png",
+      "bytes": 205758,
+      "zip_crc32": "d5194255",
+      "sha256": "f6e0a73f5d9855ac443519bd580916a397beae8f5a5b3bc9d34055e0a43bd7eb"
+    },
+    {
+      "path": "firing_dimensional_manipulation_authority.png",
+      "bytes": 231744,
+      "zip_crc32": "0ed80a5d",
+      "sha256": "29b8de9bf21537aaeb9e4da711ae3352afefb84c2c2d0e0046fd70c55eb38ad8"
+    },
+    {
+      "path": "firing_divine_energy_1.png",
+      "bytes": 202521,
+      "zip_crc32": "c4478ed4",
+      "sha256": "d2d38dd98d00fe6db133d50fc568e31872a41fe65297a530cf810f48865fbb8c"
+    },
+    {
+      "path": "firing_divine_energy_authority.png",
+      "bytes": 218995,
+      "zip_crc32": "a03789fa",
+      "sha256": "27c42f05082b778cbb796d788cb95731dbfeb3103a0c74c8f1a98251ac0a1752"
+    },
+    {
+      "path": "firing_dragon_2.png",
+      "bytes": 205854,
+      "zip_crc32": "894b4874",
+      "sha256": "627e02a3a7817e295492c86d464288f50c4a82bcfeb13b90f84581b2c3e976f9"
+    },
+    {
+      "path": "firing_ki_2.png",
+      "bytes": 209130,
+      "zip_crc32": "0069cdb4",
+      "sha256": "232a1e250c728ee04713340974d5d00130f46022e35d744db8dc5e677ebad1c2"
+    },
+    {
+      "path": "firing_limitless_2.png",
+      "bytes": 268528,
+      "zip_crc32": "dd97bf06",
+      "sha256": "3dc10db7f856640f0289698fb25c614a0db376b4006ea01b5cbcbfec2adcf99b"
+    },
+    {
+      "path": "firing_plasma_1.png",
+      "bytes": 202686,
+      "zip_crc32": "9dc0353a",
+      "sha256": "0fce212ffea116d8ff9874353e2c516be0ab85b767f08008e53e0539e243cb36"
+    },
+    {
+      "path": "firing_plasma_authority.png",
+      "bytes": 219608,
+      "zip_crc32": "2a11ae63",
+      "sha256": "6f9b824ae64b2e8cbe2a438dfca273ebe02e367baa10d548f0dc211871e041ec"
+    },
+    {
+      "path": "firing_portals_2.png",
+      "bytes": 209694,
+      "zip_crc32": "1d59d286",
+      "sha256": "4e6277e0a8f147599b283f72336215c5fe9f0fa6fb2b655c7eda9ef9be6d16d5"
+    },
+    {
+      "path": "firing_sans_absolute_judgment.png",
+      "bytes": 228399,
+      "zip_crc32": "4b351966",
+      "sha256": "49f699da9253cadfa468bfb2c35a6fa5230f0818dd60d2bb204684113e05e969"
+    },
+    {
+      "path": "firing_sans_blaster_barrage.png",
+      "bytes": 260064,
+      "zip_crc32": "0e80fc08",
+      "sha256": "6217a7dd2bfdca4c4e5403e1543cf85d935d6e2d39eafcda6b23e06c1aaa33f8"
+    },
+    {
+      "path": "firing_sans_blaster_dome.png",
+      "bytes": 296309,
+      "zip_crc32": "e6929a0a",
+      "sha256": "32d82199c71bc8dc38f437d4a786bd369e157d0e42e59a13d27ab229a2394e17"
+    },
+    {
+      "path": "firing_sans_blaster_formation.png",
+      "bytes": 271461,
+      "zip_crc32": "48ae4ca7",
+      "sha256": "3ed477440c0e28adeb7629f01abb448d34752396f6000a5319b0be6bc6fc120c"
+    },
+    {
+      "path": "firing_sans_blaster_shield.png",
+      "bytes": 261915,
+      "zip_crc32": "a63ecc66",
+      "sha256": "e1c985fd57d9ac5220576ef3fd94211cc5d08761928a1a2cc765b27112aacf3a"
+    },
+    {
+      "path": "firing_sans_blaster_tunnel.png",
+      "bytes": 298428,
+      "zip_crc32": "6ee06715",
+      "sha256": "fd914d4482fcfdc28cb16da4d2e96ec30db690d46c8e09862cd8451b0c08ea68"
+    },
+    {
+      "path": "firing_sans_blaster_wall.png",
+      "bytes": 295806,
+      "zip_crc32": "d149e2dc",
+      "sha256": "720b768c15887c06e13192087a376b446ea8a7c4534517d3e82dae87a4038cfd"
+    },
+    {
+      "path": "firing_sans_blastermination.png",
+      "bytes": 264224,
+      "zip_crc32": "26adb660",
+      "sha256": "1dd16b59a30ccbad6c82884e3c083c4d01bb75e33d370534dbd601bacf947019"
+    },
+    {
+      "path": "firing_sans_concentrated_judgment.png",
+      "bytes": 259236,
+      "zip_crc32": "ca601c43",
+      "sha256": "893481d0818490eef2d66d9828eadc9938b2abe2cf9441b8f3f36d1b07f4a783"
+    },
+    {
+      "path": "firing_sans_counter_blaster.png",
+      "bytes": 248052,
+      "zip_crc32": "9ece7491",
+      "sha256": "360cc636acdccb3499d853dcab8b93769b0712baa1e9f337c84dddd983c2713c"
+    },
+    {
+      "path": "firing_sans_crossfire.png",
+      "bytes": 250219,
+      "zip_crc32": "74956bd8",
+      "sha256": "fb64c7b4b6ae38b5f5e6a3ee7c6375cf27840c464b672847d8320b8f5eb7334e"
+    },
+    {
+      "path": "firing_sans_judgment_rain.png",
+      "bytes": 321334,
+      "zip_crc32": "584bd857",
+      "sha256": "d37c288d28cb81b64051f24212e45f84a1d1402a8dfec6e5f53f825e31783276"
+    },
+    {
+      "path": "firing_sans_orbital_blasters.png",
+      "bytes": 260115,
+      "zip_crc32": "cd4846d8",
+      "sha256": "0862f23ff0fb6315bfaeda5ac2b54e2a1fe3aef84f52475602ca1368629687fa"
+    },
+    {
+      "path": "firing_sans_quad_blasters.png",
+      "bytes": 249436,
+      "zip_crc32": "28813b38",
+      "sha256": "cafe2088065e128b0399428dee7deb4e1cc39177429047251066e37d1e11134e"
+    },
+    {
+      "path": "firing_sans_tracking_blasters.png",
+      "bytes": 249973,
+      "zip_crc32": "09ae3f6d",
+      "sha256": "4d1bd0a4b1c9846eddfeca0a02957dc1b3a15095cfd987e2f581b6c6c76b485f"
+    },
+    {
+      "path": "firing_sans_twin_blasters.png",
+      "bytes": 248597,
+      "zip_crc32": "68f1ad2f",
+      "sha256": "262b2048feb0fe1fcbce542c052d01439be7b0ebdaceca87855efa462f28d69f"
+    },
+    {
+      "path": "firing_shrine_1.png",
+      "bytes": 204390,
+      "zip_crc32": "3a1ab64a",
+      "sha256": "2bc7faa932f72dee29c68c78c044da61ee779e9ee253aefdcc3a6f598129420b"
+    },
+    {
+      "path": "firing_shrine_authority.png",
+      "bytes": 219401,
+      "zip_crc32": "470acef6",
+      "sha256": "c7167c824fae1920db0ad65523f1263d990d14739fb3be4e555c3208d5baa9f7"
+    },
+    {
+      "path": "flight_arsenal_guided_volley.png",
+      "bytes": 243019,
+      "zip_crc32": "1a29d142",
+      "sha256": "54bb2d4d5bbf389d5ce96cdfecb43f00b78df1bd0a087bb31710dc319ce17eea"
+    },
+    {
+      "path": "firing_weapon_morphing_2.png",
+      "bytes": 202821,
+      "zip_crc32": "c98b4dc1",
+      "sha256": "ec6eb612cb991d5a956d8e6f9c96990b1beca044c8b0950502471603034e3027"
+    },
+    {
+      "path": "flight_arsenal_infinite_blade_dominion.png",
+      "bytes": 243207,
+      "zip_crc32": "a1730933",
+      "sha256": "c1012645a196aa6740cd37c75915d119cf969ea074ee9c24a410e009a9971104"
+    },
+    {
+      "path": "flight_arsenal_parrying_constellation.png",
+      "bytes": 240186,
+      "zip_crc32": "89b29915",
+      "sha256": "6518a792e28e20a047dc3bb263cf0cee2fbda98ba1ad90f9040c480bc4181c97"
+    },
+    {
+      "path": "flight_arsenal_pinning_lances.png",
+      "bytes": 242028,
+      "zip_crc32": "565cafcb",
+      "sha256": "74312ea3be03cbbbcb4baa91c756a51e18d7d9279d870f12b14fea8fed05d2a3"
+    },
+    {
+      "path": "flight_arsenal_skyfall.png",
+      "bytes": 247597,
+      "zip_crc32": "ba9d89e8",
+      "sha256": "5ddaea6f86dd6a04e665cc7c03f0f1d68227d363981cb589da0561dc27c0db48"
+    },
+    {
+      "path": "forgeworks_art_active.png",
+      "bytes": 24462,
+      "zip_crc32": "10b522cd",
+      "sha256": "acd6796baa4761aabc7252fcbdc3fbb04142d488a439379cdf783173cc72ffcd"
+    },
+    {
+      "path": "flight_arsenal_thousandfold_phalanx.png",
+      "bytes": 246854,
+      "zip_crc32": "bef425af",
+      "sha256": "4d8268ecc68ae5732e88ee06b804cb5f811b0c8fafac2683be66206f0744ffa2"
+    },
+    {
+      "path": "fx_animation_early.png",
+      "bytes": 108950,
+      "zip_crc32": "dbed27a0",
+      "sha256": "ca3838c2c337baef4447a815ed8a232dacad31457b263c6ecb0418ef741707c8"
+    },
+    {
+      "path": "forgeworks_art_original.png",
+      "bytes": 23717,
+      "zip_crc32": "d0b2026f",
+      "sha256": "f608c775ba5e192aae5e77634e6d0552eb90f9d40665ca8e6a0583e1ad6e1e95"
+    },
+    {
+      "path": "fx_animation_late.png",
+      "bytes": 114762,
+      "zip_crc32": "b9095d39",
+      "sha256": "402f97d386b6b22138382fa22562eddcdf586692b0590acdbc5f5d89c4ef4a1a"
+    },
+    {
+      "path": "fx_color_reference.png",
+      "bytes": 71174,
+      "zip_crc32": "d61bf28e",
+      "sha256": "c4caf3933a4ff239de43097d8d2eb7dc40d5f930d7e6e8049bff33b93164a171"
+    },
+    {
+      "path": "fx_gallery_cinematic.png",
+      "bytes": 87619,
+      "zip_crc32": "56adc5b8",
+      "sha256": "21d96b991b7fd7d777f5fa1b9548f44923a64493cc379f079abb8277c30c6660"
+    },
+    {
+      "path": "fx_gallery_low.png",
+      "bytes": 74599,
+      "zip_crc32": "5aa45e15",
+      "sha256": "7b1d5224b5c3c6e0136f17c1b5f7c170d307d0c77352e2918a694fa5add973b8"
+    },
+    {
+      "path": "gaster_aim_0.png",
+      "bytes": 195252,
+      "zip_crc32": "17f9cf59",
+      "sha256": "9c932b2646f555a8384a9bcfebeb6776776da34a9b93c6a1d2b8be76996c1b10"
+    },
+    {
+      "path": "gaster_aim_1.png",
+      "bytes": 199614,
+      "zip_crc32": "bc28df9d",
+      "sha256": "423da4d81b10aca05eea44f0ef64b2d14421768f781f1424e65ddf75ff770e72"
+    },
+    {
+      "path": "gaster_aim_3.png",
+      "bytes": 191787,
+      "zip_crc32": "9a867cb6",
+      "sha256": "c3b7c66dae65854786b36ce31ec904b07873ff0771e9251194c9486f77504c6f"
+    },
+    {
+      "path": "gaster_aim_2.png",
+      "bytes": 193455,
+      "zip_crc32": "eb424385",
+      "sha256": "ebb534cca7b508a640f5c0a178f09dbea009d4ffa18bbd60e17d88d266e616b1"
+    },
+    {
+      "path": "gaster_aim_4.png",
+      "bytes": 86737,
+      "zip_crc32": "fcdae4ad",
+      "sha256": "aac0f44d4c0184143a30c52ef4636cfae709d4e34dcb7675ae81c0c498894831"
+    },
+    {
+      "path": "gaster_aim_5.png",
+      "bytes": 217271,
+      "zip_crc32": "41a64171",
+      "sha256": "0d60bb5b41acbfc31d5b7e5e430590362712c6b268531986b123adf0d6113859"
+    },
+    {
+      "path": "gaster_beam.png",
+      "bytes": 197581,
+      "zip_crc32": "9aa9f13b",
+      "sha256": "227ef3f9f8edf272b9fe531740888a5b54b25aa927dd7f352c6bbfb050adf7a1"
+    },
+    {
+      "path": "gaster_blaster.png",
+      "bytes": 192361,
+      "zip_crc32": "e0c195d0",
+      "sha256": "850c02f711f491e1a842d314a616d9851a82f8f193d1d7fba6db08333a44f93f"
+    },
+    {
+      "path": "gate_access_status.png",
+      "bytes": 180170,
+      "zip_crc32": "24041c14",
+      "sha256": "bc9a59d15473775e092a34cac7972aad90f1c4224011ca19633afacd35bdff5a"
+    },
+    {
+      "path": "gate_gallery_break.png",
+      "bytes": 98204,
+      "zip_crc32": "0bad6824",
+      "sha256": "b43facedc55b22aa7580e64a4e189664406643a6361c217c7d2124496ee74c7e"
+    },
+    {
+      "path": "gate_gallery_labels.png",
+      "bytes": 97973,
+      "zip_crc32": "4a6acb14",
+      "sha256": "29ae28a0dc64e614fa60f21eab1e297b65f367897ef64e262c5ed5aff9d50f33"
+    },
+    {
+      "path": "gate_gallery_omega_break.png",
+      "bytes": 128425,
+      "zip_crc32": "f75b7003",
+      "sha256": "73768a68cf9d70647deec4c0ea599d102e99358d3f1b8149d2220175dcd889cf"
+    },
+    {
+      "path": "gate_gallery_omega_low.png",
+      "bytes": 96365,
+      "zip_crc32": "b50663fc",
+      "sha256": "773da7a40c973dad7aa32359880fb057d4101e3bb3f84f8bff642309c3a9dd9d"
+    },
+    {
+      "path": "gate_gallery_omega_stabilizing.png",
+      "bytes": 138858,
+      "zip_crc32": "1a65e2c1",
+      "sha256": "991c952099e0eae4848e910c2570b5d8773f7df5765b12ff3e14f37a7baff090"
+    },
+    {
+      "path": "gate_gallery_stable.png",
+      "bytes": 130557,
+      "zip_crc32": "49fc1766",
+      "sha256": "296f16516afdc0ab5c5d3fe77afe34f4fac6e2f9c54be9d0181faceda8a12dbe"
+    },
+    {
+      "path": "gate_inspection.png",
+      "bytes": 65107,
+      "zip_crc32": "4cabafd9",
+      "sha256": "228cb1bd42d3686b3547dca38543dc9591d98b12b6f26765703a2efacae43c0b"
+    },
+    {
+      "path": "gate_inspection_break.png",
+      "bytes": 65241,
+      "zip_crc32": "19eca57f",
+      "sha256": "93fc79b597edb2f2255505e2bc29ccfc7fdf527ece3a637bf258050cd150a89e"
+    },
+    {
+      "path": "hunter_tablet_home.png",
+      "bytes": 57852,
+      "zip_crc32": "1eafcf82",
+      "sha256": "510ed7eac4c48975b25444bcd9fde233ec89be0558ee92238538c5ffb61ab7db"
+    },
+    {
+      "path": "hunter_tablet_home_wide.png",
+      "bytes": 79102,
+      "zip_crc32": "14457fdc",
+      "sha256": "aad182cef6fd206cbaebcbbc6c8228043520d2ebdda693dbfa398eb6ba8eebd0"
+    },
+    {
+      "path": "kinetic_release.png",
+      "bytes": 126144,
+      "zip_crc32": "b77a61c5",
+      "sha256": "10a1f1fb921c2dc7a45e84f2340175087c079abcae419d279b5ebfcc17a1e8df"
+    },
+    {
+      "path": "lightning_mantle.png",
+      "bytes": 118975,
+      "zip_crc32": "b3ade704",
+      "sha256": "13cd30d92c2c87878090c2027c9d436bb4ba997d1d425da3a252f08f84893a62"
+    },
+    {
+      "path": "monster_beast.png",
+      "bytes": 115549,
+      "zip_crc32": "a897838c",
+      "sha256": "c1490444291075f7f41efd33dcba97a387d54b847a062dd4f74e39d1bf7f1607"
+    },
+    {
+      "path": "monster_demon.png",
+      "bytes": 118556,
+      "zip_crc32": "25835ae1",
+      "sha256": "936b0cfc6c4b28969c855e76695ad4199ebd2a89a618715d4dbd75c4f40b853d"
+    },
+    {
+      "path": "monster_dragon.png",
+      "bytes": 116541,
+      "zip_crc32": "e998d65a",
+      "sha256": "f337b39abd976ac1bbdb0f60343af24d6878e9f207ef27a276e33e030ef31310"
+    },
+    {
+      "path": "monster_exceptional.png",
+      "bytes": 114256,
+      "zip_crc32": "36414147",
+      "sha256": "e4b3e48c776aba4639f6b5b62a2b00413b6e34a5f5363db839ef07a44a13b8ff"
+    },
+    {
+      "path": "monster_fungal.png",
+      "bytes": 114017,
+      "zip_crc32": "2c56d661",
+      "sha256": "db42f13ca0c964a8d79b75df82c08f1770c92ff46da3435e3865146605ab1d53"
+    },
+    {
+      "path": "monster_goblin.png",
+      "bytes": 117571,
+      "zip_crc32": "33b184e1",
+      "sha256": "85cc6a7193283f98f8c6989fee5a541674d6d69b1fd2ba7f33247ee5bbfbd28c"
+    },
+    {
+      "path": "monster_insectoid.png",
+      "bytes": 113772,
+      "zip_crc32": "ad8a97ca",
+      "sha256": "383aef1d4e33a723da29b46120983281874900084550d0db0c6715e9f1e6ef59"
+    },
+    {
+      "path": "monster_orc.png",
+      "bytes": 118347,
+      "zip_crc32": "1d6bc837",
+      "sha256": "4c10d2b629ce22e47ecd94fcd8a4c30c7bc5e1412354eb882f81d9a0652de62f"
+    },
+    {
+      "path": "native_combat_hud_page1.png",
+      "bytes": 115542,
+      "zip_crc32": "153a9140",
+      "sha256": "dba1c521e2d1828d38504ce2b810bfd18b150bca629499acaf19df96642b1759"
+    },
+    {
+      "path": "monster_undead.png",
+      "bytes": 115988,
+      "zip_crc32": "d3d2e06c",
+      "sha256": "2e71481888713c4dae91cc9ed3e5ecdc25956668a5eea8d00e1379ebfb4cd002"
+    },
+    {
+      "path": "native_combat_hud_page2.png",
+      "bytes": 107872,
+      "zip_crc32": "f21d7c36",
+      "sha256": "42dedfd1c80d1623802b17c592f991266f9324745d760b30392d1fd9af966232"
+    },
+    {
+      "path": "native_equipped_slots_page1.png",
+      "bytes": 146160,
+      "zip_crc32": "60c2580a",
+      "sha256": "2530eaef20269572f2f8c6c8b64c27b890e1b472e69f57cc01f4c3e9432794dc"
+    },
+    {
+      "path": "native_equipped_slots_page2.png",
+      "bytes": 143599,
+      "zip_crc32": "55f28456",
+      "sha256": "4035e94cb9b860a0e45026713f94ad4ac15a40b579bdcbb16cad13f0fecdd147"
+    },
+    {
+      "path": "native_registered_nameplates.png",
+      "bytes": 125578,
+      "zip_crc32": "f9b74f07",
+      "sha256": "c0fcc2701ff3b6f5814fad602232d4bf734af0162205e269ee72455b5020be91"
+    },
+    {
+      "path": "native_registered_roster.png",
+      "bytes": 39820,
+      "zip_crc32": "4206a015",
+      "sha256": "a61b7e67fa95a4663238665a08b1032408a7b225718f32ef9c87e99f5c039ed3"
+    },
+    {
+      "path": "native_registered_roster_full_size.png",
+      "bytes": 61032,
+      "zip_crc32": "2833d1d4",
+      "sha256": "0b73e994d0704fa5cebb2c58262a1f5d8ca8f792aab2bc0ae82216e1c2a8003f"
+    },
+    {
+      "path": "native_registered_roster_original_default.png",
+      "bytes": 61128,
+      "zip_crc32": "aedb0ede",
+      "sha256": "eceaac3cc3c7cfb2662453ca38dff43b314eec13a0888ab206742f3ca642d7d2"
+    },
+    {
+      "path": "native_registered_roster_wide.png",
+      "bytes": 34860,
+      "zip_crc32": "f4e0c7b4",
+      "sha256": "e1d97d99189b9daa5009cf1f132f08eb7bf45e2734394efd2d1534a0047b30ad"
+    },
+    {
+      "path": "native_sls_skills.png",
+      "bytes": 238241,
+      "zip_crc32": "76280149",
+      "sha256": "d1be0c3a2f2a5f824ab918a29b244a54f4266c5bc9408f0ee59a39b61ff155b5"
+    },
+    {
+      "path": "native_tab_emergency.png",
+      "bytes": 43433,
+      "zip_crc32": "14270e2a",
+      "sha256": "b66b513ab8377ae120b292970bc81c7fa68e0071276088ad8de396eec1e06a12"
+    },
+    {
+      "path": "native_tab_home.png",
+      "bytes": 38977,
+      "zip_crc32": "5e5109d0",
+      "sha256": "86c5c2b333168ac7339c7a6cab2ad6ea52db96cbe1b50b519ac8a60033d203a7"
+    },
+    {
+      "path": "native_tab_market.png",
+      "bytes": 43394,
+      "zip_crc32": "6936bfd5",
+      "sha256": "50da04abe32217b2acca3f046be4ae8f14f3e5e93df77739966620b0e6ceacd4"
+    },
+    {
+      "path": "native_tab_operations.png",
+      "bytes": 38149,
+      "zip_crc32": "7d14d39d",
+      "sha256": "b146351c849850dcb6ab05547f506a9c19de1de8a886321decfcd988ed3aee90"
+    },
+    {
+      "path": "native_tab_rankings.png",
+      "bytes": 44227,
+      "zip_crc32": "43815ad2",
+      "sha256": "996a2181d0d6f0e20aef0866233f7396ed68f3be9ec4599fefba6d8412228bd6"
+    },
+    {
+      "path": "npc_gaster_blaster.png",
+      "bytes": 222369,
+      "zip_crc32": "d73fa2e8",
+      "sha256": "17a670d746570ee86e66dc4d6cf5e7d8f53651d6a452279dbc510477bd5922e7"
+    },
+    {
+      "path": "npc_kinetic_release.png",
+      "bytes": 190129,
+      "zip_crc32": "4fa32654",
+      "sha256": "31c7ba2e449d034409017c6cdcbaa0df5d4fc28ac27ab1463200b63213d0098a"
+    },
+    {
+      "path": "npc_squad_beam.png",
+      "bytes": 221644,
+      "zip_crc32": "93545de5",
+      "sha256": "2cd7ddaf63c5afb7866c182ddf8e34bbdbdb6d6824aa972bb1241c5c56c00012"
+    },
+    {
+      "path": "npc_squad_defeat.png",
+      "bytes": 122496,
+      "zip_crc32": "fc32ced7",
+      "sha256": "e74e1feeb8dfebf9c53a6149de0336766fb0f1de9367d298f4b75f033955e6d8"
+    },
+    {
+      "path": "npc_squad_heal.png",
+      "bytes": 125230,
+      "zip_crc32": "a4e335fa",
+      "sha256": "3b4ff94ec7b12f766f24db1eddce73f0deeb2f9692cc556015c5b2604cc00e04"
+    },
+    {
+      "path": "npc_squad_loot.png",
+      "bytes": 114739,
+      "zip_crc32": "af991e2a",
+      "sha256": "962ff109f31db8022d84ecfd299224ec9a0a40c4c61d4d368a352fa9d844e82f"
+    },
+    {
+      "path": "phase2_1024_slim_first.png",
+      "bytes": 141802,
+      "zip_crc32": "46f8958a",
+      "sha256": "afe906c22b61020b95df0582294eff5eee7437845686cacc3a9036204537d7c1"
+    },
+    {
+      "path": "phase2_1024_slim_third.png",
+      "bytes": 174530,
+      "zip_crc32": "e25ac173",
+      "sha256": "3ea60648cc2fcf8f1e763a8a47d73a98863e3efdb01de224e5b31a7b636fee09"
+    },
+    {
+      "path": "phase2_64_classic.png",
+      "bytes": 173110,
+      "zip_crc32": "6134cbd1",
+      "sha256": "2251d84d13c1108e38148234a5659416079df7c67273f419f45e588b9043706b"
+    },
+    {
+      "path": "phase2_8192_slim_third.png",
+      "bytes": 165024,
+      "zip_crc32": "90233c0a",
+      "sha256": "5a94e70e37d307bf009fdb9977d768a2139ad500c19bec996c8e4351f22c9d84"
+    },
+    {
+      "path": "phase2_agony.png",
+      "bytes": 111135,
+      "zip_crc32": "2f24bca7",
+      "sha256": "4c401f07e4df67d29a396673188ef5ede303c34023760bc1cda114666a12090a"
+    },
+    {
+      "path": "phase2_agony_chain.png",
+      "bytes": 125801,
+      "zip_crc32": "da80b107",
+      "sha256": "c596b3a43e4e28cb3ac2b40be1c292e5b37978ef3cd0649c179a309313888df2"
+    },
+    {
+      "path": "phase2_agony_innate.png",
+      "bytes": 122682,
+      "zip_crc32": "5f733617",
+      "sha256": "8b1abf9f3fa055f0b5c2ff1967660ac660173a115aff60837d0edaae4398e587"
+    },
+    {
+      "path": "phase2_appearance_panel.png",
+      "bytes": 223161,
+      "zip_crc32": "94e75db6",
+      "sha256": "32bc66684c14a8e7808f3718d8bd989784a1bd1b97fd986137695711a9564fc4"
+    },
+    {
+      "path": "phase2_camera_first.png",
+      "bytes": 126891,
+      "zip_crc32": "09afd621",
+      "sha256": "b303120ca684e450316c265836ebf2e47ce55cc9562b393645f2022bffac8db1"
+    },
+    {
+      "path": "phase2_camera_open.png",
+      "bytes": 113055,
+      "zip_crc32": "21207b10",
+      "sha256": "78a6da239d99fbb6c0bcd45fb1be232377f7aff2935fb09990aaf9c8643776bd"
+    },
+    {
+      "path": "phase2_camera_wall.png",
+      "bytes": 112717,
+      "zip_crc32": "1d0eacd8",
+      "sha256": "f611d6aeb708aec8beb060094df421e89ce4e2ea6e7dab40f0b55eb77af2ec01"
+    },
+    {
+      "path": "phase2_controls_compact_page2.png",
+      "bytes": 225026,
+      "zip_crc32": "3c8a2056",
+      "sha256": "b28646203c80446689e5eb49976b49b5a90041db0e654a49008dfade77446123"
+    },
+    {
+      "path": "phase2_controls_wide.png",
+      "bytes": 238169,
+      "zip_crc32": "9dab1ac3",
+      "sha256": "536d434c0bc07d99be026884797e9001171d8d7b1aadbf6470f78bdf4caee9ef"
+    },
+    {
+      "path": "phase2_controls_compact.png",
+      "bytes": 225759,
+      "zip_crc32": "41ddd940",
+      "sha256": "374198c156579fabba6656d50e5f46b0339edb17e6181cd2aba38cb987cda13d"
+    },
+    {
+      "path": "phase2_fixture_1024.png",
+      "bytes": 41926,
+      "zip_crc32": "ae67e039",
+      "sha256": "744db6195a8cfc2af1f9e8b78a3de72f498ecc7ee618834cc692b525a725f03b"
+    },
+    {
+      "path": "phase2_fixture_64.png",
+      "bytes": 325,
+      "zip_crc32": "634557e4",
+      "sha256": "a4152a297490e3d589e82bb6c3d3083e45a8eb07841cedb5d99ed840c81adf6e"
+    },
+    {
+      "path": "phase2_fixture_8192.png",
+      "bytes": 2619578,
+      "zip_crc32": "8092b758",
+      "sha256": "28d98511c59637e81d13d2726e739b01170872d9986bc61f26ed90e4a96ba1f3"
+    },
+    {
+      "path": "phase2_flat_front.png",
+      "bytes": 109696,
+      "zip_crc32": "7daa5854",
+      "sha256": "ea316943349556d8b3755bb60f03daf9e15ba7fc90a004da6a529c0adb81f956"
+    },
+    {
+      "path": "phase2_hands_interrupt.png",
+      "bytes": 119469,
+      "zip_crc32": "e5f407e0",
+      "sha256": "a14394a25e7f0f23d6499f5524d227184f641322ef7aa745d9211d62fbde0a33"
+    },
+    {
+      "path": "phase2_hands_offhand.png",
+      "bytes": 109984,
+      "zip_crc32": "b3fb6f81",
+      "sha256": "fc25edf7c078c4e792cf2054c10025d07cc0f0bebc5c13d99d5eb6e007965d04"
+    },
+    {
+      "path": "phase2_hands_recovery.png",
+      "bytes": 125377,
+      "zip_crc32": "8f2d7bb2",
+      "sha256": "2ef888984b8431fee6609381c1a951be6b8aebc583602804917f826885422821"
+    },
+    {
+      "path": "phase2_invalid_fixture.png",
+      "bytes": 3,
+      "zip_crc32": "55bc801d",
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"
+    },
+    {
+      "path": "phase2_live_dodge.png",
+      "bytes": 117835,
+      "zip_crc32": "52aa9bc1",
+      "sha256": "f68aa35d421c7da61e0cdf9fe07845ea431ae947abb6f135a8ae4d352f8eb8f8"
+    },
+    {
+      "path": "phase2_live_guard.png",
+      "bytes": 118743,
+      "zip_crc32": "0210d034",
+      "sha256": "340519d3ec543ab6fd70d52ff5fb9aafafae170316c7bc65e42167a8a07e3cfd"
+    },
+    {
+      "path": "phase2_live_parry.png",
+      "bytes": 116557,
+      "zip_crc32": "2777fba5",
+      "sha256": "7eebba86a3b2671bfa6e1fa30a71688d0b2778ee84857a67ee57339b5114b257"
+    },
+    {
+      "path": "phase2_live_rear.png",
+      "bytes": 130415,
+      "zip_crc32": "8cae93f1",
+      "sha256": "2862150154ac822bb92c7a92cf6586054e6e983901ae04ec6032b0cf8e2f4f4c"
+    },
+    {
+      "path": "phase2_moonless.png",
+      "bytes": 122764,
+      "zip_crc32": "46e0bbd4",
+      "sha256": "95c77cb94d2bde845f53b647d013ce10e23461b6a14979767a8754449e14cdbd"
+    },
+    {
+      "path": "phase2_moonless_chain.png",
+      "bytes": 124403,
+      "zip_crc32": "763bfb55",
+      "sha256": "54037a2c080b48f9f6f3d5a994caaa1ffc33f85695a548c1769d8c3862ef42c4"
+    },
+    {
+      "path": "phase2_moonless_innate.png",
+      "bytes": 120832,
+      "zip_crc32": "695654cb",
+      "sha256": "a3e2b02c1d88a5e481fecc93d9e7b45c534d2a3175fb1cbd05e4b0b17aeba830"
+    },
+    {
+      "path": "phase2_parkour_crawl_under_roof.png",
+      "bytes": 87110,
+      "zip_crc32": "ab05ffce",
+      "sha256": "9d132ceea105063bc1dfa833d15cbdccb1c5221bd079f2a5e60c8e5c614a7109"
+    },
+    {
+      "path": "phase2_parkour_fast_run.png",
+      "bytes": 116327,
+      "zip_crc32": "c23c45f9",
+      "sha256": "0e7882ead93c96aa353ab25c62cc5151b547777704043947e1842ce3b3714f8d"
+    },
+    {
+      "path": "phase2_parkour_slide.png",
+      "bytes": 123669,
+      "zip_crc32": "a6899967",
+      "sha256": "7566244c1ad9399cc0487f87e39c04e8f96e33934b4942682c608d12df7b3eb5"
+    },
+    {
+      "path": "phase2_parkour_stairs.png",
+      "bytes": 147807,
+      "zip_crc32": "b88a7cb7",
+      "sha256": "5cb2255d1e5a883c9695fa55120379f1c41294b5cae1de314a06a4084ec21327"
+    },
+    {
+      "path": "phase2_parkour_vault.png",
+      "bytes": 136529,
+      "zip_crc32": "e2a99017",
+      "sha256": "7b34962dcf1494afead6bfd50132e5f533bc51f3cc45f4bf670c63e4e40f8267"
+    },
+    {
+      "path": "phase2_rejoined.png",
+      "bytes": 160301,
+      "zip_crc32": "f04b4ec8",
+      "sha256": "aa0c3de315b43ab0b9e215d29344b0598bcd9a69999c6ee01cc5622cde5f9c5a"
+    },
+    {
+      "path": "phase2_render_budget_cached.png",
+      "bytes": 115594,
+      "zip_crc32": "583444fc",
+      "sha256": "fc00efb59943a90431e12a640b5ad213ce5f58771a5d7bde64a484a1a41ff5a2"
+    },
+    {
+      "path": "phase2_render_budget_fallback.png",
+      "bytes": 115343,
+      "zip_crc32": "2ec3a439",
+      "sha256": "9ea29154c688afcc3457b51b145515feb756d3bb14b110b8c28dbbff749c8fa9"
+    },
+    {
+      "path": "phase2_render_budget_hidden_layers.png",
+      "bytes": 109358,
+      "zip_crc32": "6a9c8088",
+      "sha256": "76e5cf920612952e7f41e7a3c0664e712d215fdd1a4ee854eeb28c5984a79d3d"
+    },
+    {
+      "path": "phase2_render_budget_recovered.png",
+      "bytes": 100806,
+      "zip_crc32": "ab00ae19",
+      "sha256": "7c9986a6e05ca1c33272c06a9b873a98ce89edd8f1b76e0ce06f66bd8d5de2cc"
+    },
+    {
+      "path": "phase2_shaped_armor.png",
+      "bytes": 103898,
+      "zip_crc32": "35a0f244",
+      "sha256": "6413b18169c175f282f141636b5d2c99ca8511417a4564361f83b70c81ca59a8"
+    },
+    {
+      "path": "phase2_shaped_first.png",
+      "bytes": 94688,
+      "zip_crc32": "f4c05b2e",
+      "sha256": "c53b6823dc27361206f159ab1a876f27952e81687ebf3061e482274117112e35"
+    },
+    {
+      "path": "phase2_shaped_front.png",
+      "bytes": 117706,
+      "zip_crc32": "ab1be68c",
+      "sha256": "011aab3164cce70a5d4fb947ff7d5d2f95b7b48e13e8819d269b6f52ef89ac8e"
+    },
+    {
+      "path": "phase2_shaped_third.png",
+      "bytes": 113043,
+      "zip_crc32": "c9c25d6b",
+      "sha256": "9e0db0a26e9e1a23be96c9b43648882f615878634089513a883ac3c54e67906f"
+    },
+    {
+      "path": "phase2_shell_fixture_1024.png",
+      "bytes": 42262,
+      "zip_crc32": "adfe1360",
+      "sha256": "1fcc7603b8e472d0204317ae06d5bc541ab3b211b6e034fe53a4370d06585d3f"
+    },
+    {
+      "path": "phase2_synthetic.appearance.json",
+      "bytes": 56725,
+      "zip_crc32": "f17e4213",
+      "sha256": "3274625e10925d3e110c6169f9e3611bc138a43c86f80978b4d2fec3857909cc"
+    },
+    {
+      "path": "phase_wall_passage.png",
+      "bytes": 91931,
+      "zip_crc32": "34c6646d",
+      "sha256": "bca69774d43ef3ffc8acae4553f1aee60083b87b7cfe6daf2ca6db7c430eb49b"
+    },
+    {
+      "path": "phone_alerts.png",
+      "bytes": 53560,
+      "zip_crc32": "fdcb4d11",
+      "sha256": "b85c9d9ba4707898592d21c913635238705bed12dcfda98481e2a3fe3f5a051f"
+    },
+    {
+      "path": "phone_bank.png",
+      "bytes": 51783,
+      "zip_crc32": "fb8e530a",
+      "sha256": "626b30d203e8be0f27ac8d2c0e91685598b6d42ca7e9e810c1fb5a69b7ab0b17"
+    },
+    {
+      "path": "phone_contacts.png",
+      "bytes": 45930,
+      "zip_crc32": "6218fad1",
+      "sha256": "92a9dd6b99c8b92ca70292e5cf2fc923e31fd22c462047b3764ef1a67a4cfcb2"
+    },
+    {
+      "path": "phone_inbox.png",
+      "bytes": 48736,
+      "zip_crc32": "59963096",
+      "sha256": "faaf9967876b67cd866f70c55b419a324d0a329d74b8e7411e06dc873c49b6d7"
+    },
+    {
+      "path": "phone_map.png",
+      "bytes": 58030,
+      "zip_crc32": "1fe9106b",
+      "sha256": "a607a038231951f0b145db7c5e9535a38de618c681971e8f74b72d9ea71483ef"
+    },
+    {
+      "path": "phone_map_auto.png",
+      "bytes": 58030,
+      "zip_crc32": "1fe9106b",
+      "sha256": "a607a038231951f0b145db7c5e9535a38de618c681971e8f74b72d9ea71483ef"
+    },
+    {
+      "path": "phone_market.png",
+      "bytes": 64019,
+      "zip_crc32": "6b8f24a6",
+      "sha256": "1b17739caa503b361d0a72308076c173083c42e1b567eb93ec29b9bb6890ba3f"
+    },
+    {
+      "path": "phone_market_wide.png",
+      "bytes": 36395,
+      "zip_crc32": "da98cfdf",
+      "sha256": "e30d9155b6eceb41f9f782355f722a93434f45400bbf8656b30926d761d3fd80"
+    },
+    {
+      "path": "phone_news.png",
+      "bytes": 52520,
+      "zip_crc32": "1b32745b",
+      "sha256": "0a636e7b84772f56507fbfa145fc4cada34361cff83e3eae64b55b3766df37b8"
+    },
+    {
+      "path": "phone_rankings.png",
+      "bytes": 52807,
+      "zip_crc32": "658d836a",
+      "sha256": "9a926a05fa2968048a67f51bb4131cb61b5ec57e4098b81c42724de5a84501bf"
+    },
+    {
+      "path": "phone_regional_map.png",
+      "bytes": 44041,
+      "zip_crc32": "e6db2854",
+      "sha256": "3808e449162cb985356aeae75b3d1da93f3de6cba9f0ef9f7e4c7a18b62dab54"
+    },
+    {
+      "path": "phone_rejoined.png",
+      "bytes": 52520,
+      "zip_crc32": "1b32745b",
+      "sha256": "0a636e7b84772f56507fbfa145fc4cada34361cff83e3eae64b55b3766df37b8"
+    },
+    {
+      "path": "probe_earth_fault_line_stone_eruption.png",
+      "bytes": 241595,
+      "zip_crc32": "6976775b",
+      "sha256": "3c28aff1da8aabf20396d51139a23e8e7a807aadc992b57c88f141f5002d3383"
+    },
+    {
+      "path": "probe_earth_terraced_battlefield_stone_eruption.png",
+      "bytes": 243401,
+      "zip_crc32": "52767618",
+      "sha256": "bc112aa6d45f2c68152d895e42b35a5df29ad96ec62f9053318209780ebbe80a"
+    },
+    {
+      "path": "probe_gaster_blaster_native_hunter_cast.png",
+      "bytes": 212001,
+      "zip_crc32": "dc6706b4",
+      "sha256": "772c7dc2e84861e66ee50fce9e35a5266cc0991ea62f26d47a82031b617c5d27"
+    },
+    {
+      "path": "probe_gate_of_babylon_1_flight.png",
+      "bytes": 112723,
+      "zip_crc32": "55317ab8",
+      "sha256": "ea3a21505302d996e6254eb223c5c037ffc47cff8f10023465577c5dc0c23215"
+    },
+    {
+      "path": "probe_gate_of_babylon_authority_flight.png",
+      "bytes": 130258,
+      "zip_crc32": "24962493",
+      "sha256": "1df022d455f6ade14cade2b08b5cd2e78d70b44537eca916095a68080b8ae477"
+    },
+    {
+      "path": "probe_gate_of_babylon_crossfire_treasury_flight.png",
+      "bytes": 112715,
+      "zip_crc32": "b4033034",
+      "sha256": "61ad838b4f554dee15863ea545a2ba2039855db0cdab8103a6b19589b24d0155"
+    },
+    {
+      "path": "probe_gate_of_babylon_golden_shutter_apertures.png",
+      "bytes": 238872,
+      "zip_crc32": "7f5b3027",
+      "sha256": "d3e3daca628085fe35a4a70f5be4b8476ddbcfe467b9f6fab6c894379f08124b"
+    },
+    {
+      "path": "probe_gate_of_babylon_kings_procession_flight.png",
+      "bytes": 128649,
+      "zip_crc32": "fcda296a",
+      "sha256": "995327479049389437faeeb5273dd939134db276cfd4587cb3691ea67fec8951"
+    },
+    {
+      "path": "probe_gate_of_babylon_returned_armament_apertures.png",
+      "bytes": 241851,
+      "zip_crc32": "8411da4a",
+      "sha256": "f6afa16258f2ba664af0f2f9ebc6878ab9f236220c9a58fc20818d3e72e1f7d6"
+    },
+    {
+      "path": "probe_gate_of_babylon_returned_armament_flight.png",
+      "bytes": 96006,
+      "zip_crc32": "0b0bb022",
+      "sha256": "883958ed0883f73ced49eb35e6fe85c99a00ff35d24c2cc42b192895b96b703a"
+    },
+    {
+      "path": "probe_gate_of_babylon_royal_cover_apertures.png",
+      "bytes": 243647,
+      "zip_crc32": "5ce01b71",
+      "sha256": "33c05fc88703da5d22e3b510523bbdf7c4606529b6a8f6a656b51deb81a27b21"
+    },
+    {
+      "path": "probe_gate_of_babylon_royal_treasury_dominion_flight.png",
+      "bytes": 117748,
+      "zip_crc32": "91a9701a",
+      "sha256": "39fb1038de01ab4644a505e222021e2055881901fa5773ff486b1dace564a749"
+    },
+    {
+      "path": "probe_gate_of_babylon_treasury_rain_flight.png",
+      "bytes": 127389,
+      "zip_crc32": "24d03606",
+      "sha256": "178925688cb32f2a23c3ac2ed29e3dded272c809f6ac9b32dff3a5af6b7b9d77"
+    },
+    {
+      "path": "probe_gate_of_babylon_treasury_catalogue_flight.png",
+      "bytes": 115138,
+      "zip_crc32": "1c8ecdb7",
+      "sha256": "21185ca465ec4b3dd7c403da98caf35a74aff3a197ce2395cb9e4396322b0922"
+    },
+    {
+      "path": "probe_gate_of_babylon_vault_rampart_apertures.png",
+      "bytes": 244272,
+      "zip_crc32": "cfec5502",
+      "sha256": "be46f6b689638082503c28749792b5904bf6085f0ebb7c4e14edae5f091f1852"
+    },
+    {
+      "path": "probe_gate_of_babylon_weapon_gate_net_flight.png",
+      "bytes": 112147,
+      "zip_crc32": "a534d010",
+      "sha256": "4752051b59349fbf2d9262c8ceb056dfe4ae155218b2db6f6589da0a9bd4ed90"
+    },
+    {
+      "path": "probe_sans_absolute_dominion_earned_active.png",
+      "bytes": 193352,
+      "zip_crc32": "1db17489",
+      "sha256": "ccbf81f8c41898863252e13c242c3f9b0bc389900b881286bc4dd9f776ad5afd"
+    },
+    {
+      "path": "probe_sans_absolute_dominion_native_gate.png",
+      "bytes": 24586,
+      "zip_crc32": "02f0b7fb",
+      "sha256": "80493778c2af513590c89268a4dab0f1a278d4200c57035c3bb09a7688aff464"
+    },
+    {
+      "path": "probe_sans_absolute_judgment_refinement_firing.png",
+      "bytes": 247487,
+      "zip_crc32": "55828ed0",
+      "sha256": "ab110413a0ed3b336e70caf03883b7865bb5bded2928b8724826c85d7d8152b1"
+    },
+    {
+      "path": "probe_sans_absolute_judgment_refinement_idle.png",
+      "bytes": 220522,
+      "zip_crc32": "cb323fa1",
+      "sha256": "f22b9a20b0dd23a59852732562987cf410c893816ff945722d5913e1bc67e00b"
+    },
+    {
+      "path": "probe_sans_autonomous_bone_manipulation_refinement_idle.png",
+      "bytes": 198658,
+      "zip_crc32": "97c5f9d1",
+      "sha256": "b216ec413794c0462a79c562d4063259709dcd0eacff9e85cce3b0578227a399"
+    },
+    {
+      "path": "probe_sans_battle_trance_paid_technique.png",
+      "bytes": 197588,
+      "zip_crc32": "43d77dca",
+      "sha256": "89964b589f42c34f157e9227d18fa846552ccdd8827d6f442e3941423ae0cfca"
+    },
+    {
+      "path": "probe_sans_authority_refinement_native_gate.png",
+      "bytes": 34127,
+      "zip_crc32": "6ccf7629",
+      "sha256": "71a8b7929fc216657075aa7d53360854aa75fe614b9b09132a323a825c098c9a"
+    },
+    {
+      "path": "probe_sans_blaster_shield_refinement_idle.png",
+      "bytes": 215405,
+      "zip_crc32": "6891ebae",
+      "sha256": "65623f383f292e4d6e85d62413649fdf9e31f748990617951247a92d0719678c"
+    },
+    {
+      "path": "probe_sans_blue_soul_original_caster.png",
+      "bytes": 194500,
+      "zip_crc32": "07aa9fa8",
+      "sha256": "9dfadb51ddb5e786cfe7148e4c5225e8d1dc3323e03cf9f03a6b5e1d59364b2d"
+    },
+    {
+      "path": "probe_sans_bone_armor_refinement_idle.png",
+      "bytes": 197346,
+      "zip_crc32": "8072d720",
+      "sha256": "0eac88f518d7cd75edb8a01c753c7ef821fcd44363a3339334c3e97ec120c340"
+    },
+    {
+      "path": "probe_sans_bone_cage_paid_technique.png",
+      "bytes": 198748,
+      "zip_crc32": "817dcfa0",
+      "sha256": "22b2e8ee551d63d3e3c8b22eb74758b34e9a9d5d1eacf0aa6f5b52ef4a08dd23"
+    },
+    {
+      "path": "probe_sans_bone_fortress_paid_technique.png",
+      "bytes": 193430,
+      "zip_crc32": "88a28594",
+      "sha256": "5eedfe32a418497b592a8bdc9d3dc4f9b5aeeff11b9bc0304c13f4981ac80a75"
+    },
+    {
+      "path": "probe_sans_bone_platform_paid_technique.png",
+      "bytes": 201787,
+      "zip_crc32": "b4b8e3d1",
+      "sha256": "9dc9bd0f741ece633ff11b6982035562db81a88b61e702f005996ddc8f2dad16"
+    },
+    {
+      "path": "probe_sans_bone_spikes_original_caster.png",
+      "bytes": 195829,
+      "zip_crc32": "3abda47c",
+      "sha256": "809238af3bbb0f70e743449598cc859995ec3a3170cd577819585063eb1cec1e"
+    },
+    {
+      "path": "probe_sans_causality_lock_paid_technique.png",
+      "bytes": 205528,
+      "zip_crc32": "b7f87d0a",
+      "sha256": "7d0abed337434de2caac547f723314b20c8aea8baebe93d7df252ca67d6bfcea"
+    },
+    {
+      "path": "probe_sans_final_judgment_earned_bones.png",
+      "bytes": 116339,
+      "zip_crc32": "90db93bf",
+      "sha256": "7c17d1a1a148692dcb7f7c3f61b60029c1ca4b2893a7bafe01c627ca5d895b00"
+    },
+    {
+      "path": "probe_sans_dimensional_shortcut_native_gate.png",
+      "bytes": 29791,
+      "zip_crc32": "9e4c4da0",
+      "sha256": "641b04c44d1b56d96486ef579409b462a338fc48aaca01d22c28471788642681"
+    },
+    {
+      "path": "probe_sans_final_judgment_earned_command_down.png",
+      "bytes": 115138,
+      "zip_crc32": "1c4e641f",
+      "sha256": "8209cf502c24db7402c05e8419c0c5b520eebd6df7676c7b979963cce004800a"
+    },
+    {
+      "path": "probe_sans_final_judgment_earned_command_left.png",
+      "bytes": 115627,
+      "zip_crc32": "67caf261",
+      "sha256": "2ae7fad96acd5b3dab1421159a7386c564b358563f481e7e3d0c8cbb0f1adbeb"
+    },
+    {
+      "path": "probe_sans_final_judgment_earned_command_right.png",
+      "bytes": 117156,
+      "zip_crc32": "eb7f2f2c",
+      "sha256": "8aca50bb94ac34166e804862121cba1695c5a4224fda4fb345e717f1e1ed02a2"
+    },
+    {
+      "path": "probe_sans_final_judgment_earned_command_up.png",
+      "bytes": 116579,
+      "zip_crc32": "f19a6ada",
+      "sha256": "0568276e5bf28da130615339561ce7ea2a4dd583e422b51a86d50496c7e178e2"
+    },
+    {
+      "path": "probe_sans_final_judgment_earned_firing.png",
+      "bytes": 193703,
+      "zip_crc32": "fa4eba58",
+      "sha256": "41a000c0986ac115518266b21bd0d269537ea895ff6edd365fcd2bd6b6efac11"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_ceiling_cleanup.png",
+      "bytes": 138826,
+      "zip_crc32": "665f93a9",
+      "sha256": "dbcae58018c5cd466e0f68122bd2a3d8e3203dd74ba3dfff377dbb006b6ca923"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_ceiling_grounded.png",
+      "bytes": 138685,
+      "zip_crc32": "5413c3dd",
+      "sha256": "da224b796b21a402207075df89916d87fe8dadb1387b9ac45a28e54942370393"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_ceiling_landed.png",
+      "bytes": 139058,
+      "zip_crc32": "372f01f6",
+      "sha256": "7d7aafe8a642208f39a20f19c5af2e91463048f29093fb2f442ff1ba04c089c3"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_ceiling_lift.png",
+      "bytes": 137249,
+      "zip_crc32": "72b2a54b",
+      "sha256": "efa1fe5a571ee76c995c28399d68148bec55740742eb768303ece703d24fb6af"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_clear_cleanup.png",
+      "bytes": 123354,
+      "zip_crc32": "c9d9d40e",
+      "sha256": "dd023cda3d079a48ee903c980932d50cea37e0b260cbab0bd16b4e50ecfd50cd"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_clear_grounded.png",
+      "bytes": 126281,
+      "zip_crc32": "73b8673a",
+      "sha256": "336fc74bfc5b74b64964ffdf22aa8a86a98963dbe8b18032de31ab3d3cf244c1"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_clear_impact.png",
+      "bytes": 130171,
+      "zip_crc32": "9a34d11f",
+      "sha256": "de7dd5497bf65b4320ce971fb32c3a6ac7a70f858a3001f5d1574ea486c135fd"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_clear_landed.png",
+      "bytes": 126263,
+      "zip_crc32": "52f88049",
+      "sha256": "266ea840ccb714ed7a99ba968a197e8b620f6bab540a50ab0cd19c28491e744c"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_clear_left.png",
+      "bytes": 130576,
+      "zip_crc32": "b9e14116",
+      "sha256": "f79e9030e1d3319995048fbd99a30756d8e33de65c41c3b3f192b90c2b964f88"
+    },
+    {
+      "path": "probe_sans_final_judgment_mobile_clear_lift.png",
+      "bytes": 122578,
+      "zip_crc32": "72a683c5",
+      "sha256": "30492356d3c22d72a7af0872898c99d68b525708ae6b8f3e71332f2d569e9613"
+    },
+    {
+      "path": "probe_sans_final_judgment_native_gate.png",
+      "bytes": 27350,
+      "zip_crc32": "a3d6fdb5",
+      "sha256": "045af9980591eeee3b043435cf89fa7957164da327c6eead60b0407e080dc136"
+    },
+    {
+      "path": "probe_sans_gaster_armageddon_earned_firing.png",
+      "bytes": 198973,
+      "zip_crc32": "6b697b56",
+      "sha256": "6a03a5e37658388e9498e10bad2d2d666e27834761499c53137cc0b6722590f4"
+    },
+    {
+      "path": "probe_sans_gaster_armageddon_earned_warning.png",
+      "bytes": 195060,
+      "zip_crc32": "b0d9118b",
+      "sha256": "0d220e65f7e4413ef3443f5489243176d139f326daa6b00bc2770c8a1b6bc39c"
+    },
+    {
+      "path": "probe_sans_gaster_armageddon_native_gate.png",
+      "bytes": 27031,
+      "zip_crc32": "8dd45d5b",
+      "sha256": "489a0c2319f6902987ba72b060c5f7aadf5484604dfe988c578096255ad66e52"
+    },
+    {
+      "path": "probe_sans_gaster_colossus_menu_attacks.png",
+      "bytes": 80938,
+      "zip_crc32": "9c7cccc3",
+      "sha256": "60b71d0460c876a143a3ae3502ddd611a950ebd0c0bba036b445722d0a04ea85"
+    },
+    {
+      "path": "probe_sans_gaster_colossus_menu_dormant.png",
+      "bytes": 82864,
+      "zip_crc32": "f1e73597",
+      "sha256": "23b87daf2fbea5a8a90fca972e43328a0660356f33d983f1c8b50d5235c8a721"
+    },
+    {
+      "path": "probe_sans_gaster_colossus_menu_orders.png",
+      "bytes": 80962,
+      "zip_crc32": "c6f14aba",
+      "sha256": "c66e537ec4d3ad29cc3e17d4b2399d9b44057a97b068eb6e77db955b879d7eac"
+    },
+    {
+      "path": "probe_sans_gaster_colossus_menu_recovery.png",
+      "bytes": 81938,
+      "zip_crc32": "07952c41",
+      "sha256": "f2cfebd258a5175522ab42c9cb825555b761ac2f228a58e90752cfbd63f23178"
+    },
+    {
+      "path": "probe_sans_gaster_colossus_menu_reopened.png",
+      "bytes": 80672,
+      "zip_crc32": "61e4c281",
+      "sha256": "6724cebaaa9eb406b1a4abce23bdb364d17565cd525099352bfac7187ceacea1"
+    },
+    {
+      "path": "probe_sans_gaster_colossus_menu_roster.png",
+      "bytes": 78816,
+      "zip_crc32": "b4f23c29",
+      "sha256": "e1bc0bbe71270c5ebd55c212243b7c1406a335abc7a123fd78c8ca0057f97719"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_menu_blasters.png",
+      "bytes": 68876,
+      "zip_crc32": "718dca2e",
+      "sha256": "a81ec0386a7846ba37bcfad8198c7f77ee0fe8738ebc4bedc448b810877172f5"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_menu_colossus.png",
+      "bytes": 73729,
+      "zip_crc32": "fc5d6e4f",
+      "sha256": "27d177f2b204a74167370457fb6035f88d8d2343e784092d8c42b30b575a31c3"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_menu_loadout.png",
+      "bytes": 67880,
+      "zip_crc32": "f9d60498",
+      "sha256": "daedf5344b13b0bd06b50ebd5f744c0814e34cae86236c865e5cdfc9618caa85"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_menu_progression.png",
+      "bytes": 56071,
+      "zip_crc32": "3451403a",
+      "sha256": "f300bcde39776317079fbbbb97f83a343b5841ef64149bd9bd0b1963427181c2"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_paid_technique.png",
+      "bytes": 246840,
+      "zip_crc32": "f9811c92",
+      "sha256": "bc69e12a2d620a4f8e2764b395496f92305857511928bb76e160ef94071b735a"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_remote_110_firing.png",
+      "bytes": 68963,
+      "zip_crc32": "338c61b9",
+      "sha256": "d0a261caa28e93f9f10b60bec20d4bfec87abcd84af2dd77f5b21eb7ecd40b59"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_remote_180_firing.png",
+      "bytes": 101985,
+      "zip_crc32": "e6e82288",
+      "sha256": "d66d8210e3b7c24834327a2416d834e0b01b3db08dc781e67cb755f46d28c5e0"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_remote_110_warning.png",
+      "bytes": 67591,
+      "zip_crc32": "2f13c744",
+      "sha256": "2879717be7ae4e6f9ca76f69e63ff03fc296e21ff6e2d8bf44927701cc693538"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_remote_180_warning.png",
+      "bytes": 99599,
+      "zip_crc32": "bbfbf63e",
+      "sha256": "df39d7669cd9d6d3dddba23bc69234d692bfe1e3c3a0fac90e18c9795df84354"
+    },
+    {
+      "path": "probe_sans_gaster_constellation_remote_owner_near.png",
+      "bytes": 114647,
+      "zip_crc32": "c78ee0d9",
+      "sha256": "5bd4355a1763190c01a3fccc68ba7d3041c22b2d5ddf5afefaaee0b5ca478723"
+    },
+    {
+      "path": "probe_sans_infinite_corridor_earned_apertures.png",
+      "bytes": 197309,
+      "zip_crc32": "67b3a589",
+      "sha256": "6127733c46696b1a633904fbc70a791a170ab0ffce4e51ad792cd5ef105a8b12"
+    },
+    {
+      "path": "probe_sans_infinite_corridor_native_gate.png",
+      "bytes": 24554,
+      "zip_crc32": "8e6236a6",
+      "sha256": "875b69ff3bda8eba76f6b732119c906b7a25edb76997f7bcfb8af06187309633"
+    },
+    {
+      "path": "probe_sans_orbital_blasters_refinement_firing.png",
+      "bytes": 246105,
+      "zip_crc32": "357c2b89",
+      "sha256": "4165f11382c20528df49d0dc06cadec345fbc234a3849b0e4157f241e2a27ff3"
+    },
+    {
+      "path": "probe_sans_orange_bones_paid_technique.png",
+      "bytes": 198578,
+      "zip_crc32": "7f774a52",
+      "sha256": "118dd3ed877810402e9a4e36ebb459dd5aadd4af3b5b47e0c27d7cb8327df434"
+    },
+    {
+      "path": "probe_sans_orbital_blasters_refinement_idle.png",
+      "bytes": 219378,
+      "zip_crc32": "264fe9da",
+      "sha256": "baaae32654b171b70a5d513c494af646495dbdba9c8bcc520c0e83f8321c6cc8"
+    },
+    {
+      "path": "probe_sans_osteoforge_held_eclipse_3.png",
+      "bytes": 216917,
+      "zip_crc32": "8cb818aa",
+      "sha256": "d44e4568bf00baa65d2f19220e70ae1a48b253a4875432a862b335e5f6cac86e"
+    },
+    {
+      "path": "probe_sans_osteoforge_held_spear_4.png",
+      "bytes": 213882,
+      "zip_crc32": "e6169c21",
+      "sha256": "c00282fc654037aa9e5e5d61cf3f821661ad20bc3e96b4537240e1181cc242c7"
+    },
+    {
+      "path": "probe_sans_osteoforge_held_spear_1.png",
+      "bytes": 204655,
+      "zip_crc32": "b44bbde7",
+      "sha256": "73369b4f0d02656283c9b355d9d9c1a25ccccd0734f1ba4954ff479f603e3d6f"
+    },
+    {
+      "path": "probe_sans_osteoforge_held_staff_2.png",
+      "bytes": 201141,
+      "zip_crc32": "d4213ddc",
+      "sha256": "a3e9b1cca653daad35c7a8183a6fc2060f9ad5132206e08aeea629e5716597e3"
+    },
+    {
+      "path": "probe_sans_osteoforge_morph_1.png",
+      "bytes": 205695,
+      "zip_crc32": "16d03201",
+      "sha256": "2eb8746db0c3ab177db920b842c4512b676e33f3cd0d91f0051d966909cc9331"
+    },
+    {
+      "path": "probe_sans_osteoforge_morph_2.png",
+      "bytes": 210290,
+      "zip_crc32": "eba9f589",
+      "sha256": "77f411b757a4d26d92be654553f2164837fbae419dd57780a8762707889921a3"
+    },
+    {
+      "path": "probe_sans_osteoforge_staff_after_charge.png",
+      "bytes": 209132,
+      "zip_crc32": "a45342d6",
+      "sha256": "4ab5675b33d916581ec316b8b579986b26a03bce852d65ca9db32122d162f8cc"
+    },
+    {
+      "path": "probe_sans_osteoforge_staff_charged.png",
+      "bytes": 229281,
+      "zip_crc32": "7a2dfad1",
+      "sha256": "a785cfe4eba3045d46ae523637a182f3257e3c44893727189abcafa4720ff79a"
+    },
+    {
+      "path": "probe_sans_osteoforge_morph_3.png",
+      "bytes": 218562,
+      "zip_crc32": "c890db90",
+      "sha256": "c92db962de15a7987cbc857fd4663d9b92ce84ed09b926bd41ba2e5f64c75ff3"
+    },
+    {
+      "path": "probe_sans_phantom_step_paid_technique.png",
+      "bytes": 217292,
+      "zip_crc32": "3e349b29",
+      "sha256": "4500b847774c1979f58484119c9f9ebad48a3c365c1c9818c3bcec53cb73911a"
+    },
+    {
+      "path": "probe_sans_shortcut_anchor_paid_technique.png",
+      "bytes": 213492,
+      "zip_crc32": "d0a2dcf0",
+      "sha256": "f8348ca0fdb6631a5300a81476566124b18cf35939e85df594b3ed31c7ec7595"
+    },
+    {
+      "path": "probe_sans_soul_drain_paid_technique.png",
+      "bytes": 200405,
+      "zip_crc32": "1a683948",
+      "sha256": "c3911b58c231ad345b8b0bc93a7e27c37b14be793b4c7c3942803c0717aae723"
+    },
+    {
+      "path": "probe_sans_soul_levitation_paid_technique.png",
+      "bytes": 175865,
+      "zip_crc32": "a9844a8a",
+      "sha256": "2ebd3ce54435060a260359817678ed7932b1f15d871a6a5d6135159443847bd9"
+    },
+    {
+      "path": "probe_sans_soul_marionette_paid_technique.png",
+      "bytes": 201023,
+      "zip_crc32": "06ff4a67",
+      "sha256": "902cfbff139b25b4a08fe2f133899092438f7327a6817ae64f2917ac11d85695"
+    },
+    {
+      "path": "probe_sans_soul_overdrive_paid_technique.png",
+      "bytes": 203852,
+      "zip_crc32": "efb78532",
+      "sha256": "5cf0ffbe0a2b99b46893af8f46afde1aa62cb4517ceeb5cae6e32d393d4e2831"
+    },
+    {
+      "path": "probe_sans_soul_slam_original_caster.png",
+      "bytes": 198206,
+      "zip_crc32": "0c40271d",
+      "sha256": "1e2d061d550617a1d2e4c3b6becec0c6dee5fbffff46bd602cbc8307d26191e2"
+    },
+    {
+      "path": "probe_sans_spatial_exchange_paid_technique.png",
+      "bytes": 210444,
+      "zip_crc32": "e1475f48",
+      "sha256": "ecfef47f5b6a37d39b1d18762502e99a920c9d7df50ae292d7c6b63582394ee5"
+    },
+    {
+      "path": "probe_sans_spatial_pursuit_paid_technique.png",
+      "bytes": 209463,
+      "zip_crc32": "d8ed61f2",
+      "sha256": "03f01483f573faec08536970c4820bb930d2e76a9952f5c898067e8ef188e840"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_always_on_after.png",
+      "bytes": 101982,
+      "zip_crc32": "5ce6d712",
+      "sha256": "01bbf7986fa5149e19f586bd101cc77e2557589316458afe41a3c6c4d96652c6"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_always_on_before.png",
+      "bytes": 102490,
+      "zip_crc32": "1a339be7",
+      "sha256": "1729d59be61cb33d1f3fff4f5f165e1a6058b6eb49ce046e1b3f9a6a4232de7f"
+    },
+    {
+      "path": "probe_sans_spatial_prison_paid_technique.png",
+      "bytes": 204291,
+      "zip_crc32": "f24ae990",
+      "sha256": "f068eeb92b1bdff05aa782f592a79ac1f485407ef3b7cf8592a8f61c7e44752c"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_always_on_end.png",
+      "bytes": 129173,
+      "zip_crc32": "11d62a0b",
+      "sha256": "c66342acda23629bee87c00c2e3bd7e019ab6e155ee04d31389bcd03d928702f"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_always_on_right.png",
+      "bytes": 101977,
+      "zip_crc32": "9b2196a8",
+      "sha256": "babe7de692a4c9aad154126d082e953461f61945e1e29762fbf8f11b17fde717"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_always_on_start.png",
+      "bytes": 107821,
+      "zip_crc32": "f8b6e1f9",
+      "sha256": "302466d6bc8e545b69d329018f7298112a1760f21321ee4b3a5ace8ac574ae32"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_cast_only_active.png",
+      "bytes": 105037,
+      "zip_crc32": "ea54da3a",
+      "sha256": "be99eae4f87863318fbd28d35ef17c2e935a4bfd52e4e9619568be331cd742e2"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_cast_only_expired.png",
+      "bytes": 97995,
+      "zip_crc32": "d5dff907",
+      "sha256": "b04accac3c18af5546d1e18a617a6b44acff2576e767c24f8c1c28e3ccb1469b"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_cast_only_idle.png",
+      "bytes": 98901,
+      "zip_crc32": "05c8edb5",
+      "sha256": "002bb2350b4ef8499d687da8cb8427a8514068283de410eff8b42c29f5e32a5e"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_combat_only_off.png",
+      "bytes": 87107,
+      "zip_crc32": "42b7d159",
+      "sha256": "f411a3a38f042e6a847af581c23c0ff14d4aa79aa271d80458ab1c8cc70602d3"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_off_active.png",
+      "bytes": 106944,
+      "zip_crc32": "a2ef0cf7",
+      "sha256": "7b8222a54f8e13ccfe4aa4c44e5a36603c08b553588c3a3b96ea836953444d32"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_progressive_learning.png",
+      "bytes": 98236,
+      "zip_crc32": "3c3f6231",
+      "sha256": "01b9ad5b511396e9bd49bf760187d649e6856b736afe4578134f3cb49f5dcc44"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_combat_only_on.png",
+      "bytes": 100444,
+      "zip_crc32": "b5789360",
+      "sha256": "d8fb0c1b328100b4e8ac73ebb411b33a1308b0e0a1a4566db7c58f2e83aa0da0"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_progressive_transcendent.png",
+      "bytes": 97669,
+      "zip_crc32": "a2330068",
+      "sha256": "9b3854a5d35b3f4eba20c7ab31f4090786c0904fcc3a6f5c6a3a76b92788192d"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_saved_before.png",
+      "bytes": 105582,
+      "zip_crc32": "54579acd",
+      "sha256": "0289f5dda4712fc2c5bddfe26fb2b1143b2d75c41cb563b5dcd43644065b27fc"
+    },
+    {
+      "path": "probe_sans_twin_blasters_original_caster.png",
+      "bytes": 197403,
+      "zip_crc32": "0d3145c6",
+      "sha256": "07a435642c065f8f55bbb5892f5bbff2d38dfc2848f7d5af4fd477ecd94a0946"
+    },
+    {
+      "path": "reconnect_gaster_fixture.png",
+      "bytes": 209382,
+      "zip_crc32": "31bf7609",
+      "sha256": "79c8cfb1000cf9083b4d013f8cef0628fd96c8cac741b500b6f6c54774138bb9"
+    },
+    {
+      "path": "probe_sans_twin_blasters_eye_saved_rejoined.png",
+      "bytes": 101258,
+      "zip_crc32": "13263948",
+      "sha256": "6de0e4f7212c5074bf7c83983821ce00cc96a56bb84dc296deb084a199a1760e"
+    },
+    {
+      "path": "result.json",
+      "bytes": 2035630,
+      "zip_crc32": "6b6fc0ee",
+      "sha256": "52a164938ac13b0029350910aa0485f63b0b6da3d0e49b42b20537b5655b5598"
+    },
+    {
+      "path": "reconnected.png",
+      "bytes": 129735,
+      "zip_crc32": "a8daa5ce",
+      "sha256": "098c2d9d35dcf2f2a82502bc2767dd9e8e4e2794a3c563ece61b0d565a49f368"
+    },
+    {
+      "path": "settings_availability.png",
+      "bytes": 72174,
+      "zip_crc32": "cb6d8a77",
+      "sha256": "1060cfd6247f83d6b275a0fbbfca40200f4d382df51a42b700bf1cb22562279b"
+    },
+    {
+      "path": "settings_awakening.png",
+      "bytes": 66714,
+      "zip_crc32": "a41d71f8",
+      "sha256": "c905159e2bb46d81f84c1cce593643f53e98e061a225ca7b593fae81102c893d"
+    },
+    {
+      "path": "settings_conflict.png",
+      "bytes": 70177,
+      "zip_crc32": "bb356a1e",
+      "sha256": "be37cb627f9d0c32c761f6d4ac0ea83b9849ce80cd51599dc86946a32715a3f5"
+    },
+    {
+      "path": "settings_creation.png",
+      "bytes": 65622,
+      "zip_crc32": "108400c5",
+      "sha256": "af65e7a086c4e259d8f8e7e3e902fe673c6f0529f79a5256b7fd2873be28a7a4"
+    },
+    {
+      "path": "settings_mastery.png",
+      "bytes": 69139,
+      "zip_crc32": "42447eca",
+      "sha256": "9a9882a3540a95153f26ac509aa4ccacaec453b66bc84fba7ad31a8aceb75a1b"
+    },
+    {
+      "path": "settings_mastery_wide.png",
+      "bytes": 74646,
+      "zip_crc32": "0564c918",
+      "sha256": "aae3a8666146bac30e386185769c571ae06264065205fa0860ca63c0c36c054b"
+    },
+    {
+      "path": "shortcut.png",
+      "bytes": 112510,
+      "zip_crc32": "5fdaf809",
+      "sha256": "a8b2c3ded5120b7391750557da8f9d30501569b7014501c33cdcabf4b8e8caa5"
+    },
+    {
+      "path": "slr_art_active.png",
+      "bytes": 38669,
+      "zip_crc32": "bf86167d",
+      "sha256": "4ccef8c45351d683335c43900bc4f05bc03db8c2ad4faea3e47fea89153a405b"
+    },
+    {
+      "path": "slr_art_original.png",
+      "bytes": 29115,
+      "zip_crc32": "05f5717f",
+      "sha256": "f346da0aaf3aabcb86cc62bbe01d3f65c7444b11efef7134df03e5d008dccd6d"
+    },
+    {
+      "path": "society_academy.png",
+      "bytes": 75827,
+      "zip_crc32": "1e367d4b",
+      "sha256": "6711edb11e4731c87809806d19d89c68d5bbde9df1689fa2923e446909019ca5"
+    },
+    {
+      "path": "society_academy_details.png",
+      "bytes": 84864,
+      "zip_crc32": "8baca30d",
+      "sha256": "54d870f5dd54ccf06b264b49035670c913fe19f7ac9d8ac56c7ae4d9907b49f8"
+    },
+    {
+      "path": "society_academy_instructors.png",
+      "bytes": 41478,
+      "zip_crc32": "b720318c",
+      "sha256": "c2e6b7c6f5b1718e2e064c2de04a93c7b7489545830228ee58a6397cdf942f40"
+    },
+    {
+      "path": "society_art_active.png",
+      "bytes": 23986,
+      "zip_crc32": "8514ec69",
+      "sha256": "e63136978410441176ba939c80d0b84ad28c6da14b5657e8b671a93f10c93ae2"
+    },
+    {
+      "path": "society_art_original.png",
+      "bytes": 23273,
+      "zip_crc32": "2bc29133",
+      "sha256": "b482c0151eafe8c062665867c524c217861593f849f2577c77603be5d5a2045b"
+    },
+    {
+      "path": "society_association.png",
+      "bytes": 93488,
+      "zip_crc32": "2d9e2d31",
+      "sha256": "c4efd699bd7c230ed80b2c25ad7ba72080d0f227187bb55027e4c57173b1e18a"
+    },
+    {
+      "path": "society_command_dispatch_receipt.png",
+      "bytes": 59993,
+      "zip_crc32": "c64d1d33",
+      "sha256": "7ada5eb5b084e982119b7208b37ffff4c8a76836aa4138783a48aeab47cc4f6c"
+    },
+    {
+      "path": "society_command_dispatch_review.png",
+      "bytes": 55028,
+      "zip_crc32": "f3464fdf",
+      "sha256": "edc748d0c980ee377134134340563dcca17c99c7fdb4c6fdfe7bfbe29ab9e4a7"
+    },
+    {
+      "path": "society_command_hunter_picker.png",
+      "bytes": 53352,
+      "zip_crc32": "72f83543",
+      "sha256": "5b01689c91bf3eb8abb5f3da3c16c3152c713a6b1f8dc5cdb781d066ad1de0cd"
+    },
+    {
+      "path": "society_command_hunter_picker_review.png",
+      "bytes": 55458,
+      "zip_crc32": "884daaed",
+      "sha256": "67c8a9e670c5f1a0e3791b85a5e682264e7d1bd2458ff1ca727324b09d4f0567"
+    },
+    {
+      "path": "society_command_live_details.png",
+      "bytes": 99642,
+      "zip_crc32": "e6609313",
+      "sha256": "66806191dfecd406e85773516e9ad42d607b90bc39efc59e8e049b0d87e01e67"
+    },
+    {
+      "path": "society_command_live_terrain.png",
+      "bytes": 53051,
+      "zip_crc32": "4ae6937a",
+      "sha256": "1bb08d132365cd501ed7353d876d5dfbb545639804b783dd7e001b577c15ee08"
+    },
+    {
+      "path": "society_command_recall_receipt.png",
+      "bytes": 59774,
+      "zip_crc32": "0991ca32",
+      "sha256": "1122885e969d65ab8afd177ffb2ffc4b0cc69991b0f06a41899be9f0604a5953"
+    },
+    {
+      "path": "society_command_recall_review.png",
+      "bytes": 60070,
+      "zip_crc32": "a9c8627f",
+      "sha256": "4549033b757bb8e75aa17fab46d0cd6a6e73975b4602e42d8d2953b37fded685"
+    },
+    {
+      "path": "society_command_regional.png",
+      "bytes": 56133,
+      "zip_crc32": "5521be74",
+      "sha256": "7e4ea2f7d605e1fb7b4df96c03011b995dc3d2b2310b6cdeec6a56544eb377bf"
+    },
+    {
+      "path": "society_command_witnesses.png",
+      "bytes": 54733,
+      "zip_crc32": "cc5cd6e5",
+      "sha256": "bcbd765de4f85515fc1e2eceb904038906bfc8154e339111150e201c8fb936ff"
+    },
+    {
+      "path": "society_conflict.png",
+      "bytes": 91929,
+      "zip_crc32": "1955844f",
+      "sha256": "a8ae464ad9dd8775e8f902532b80f44d515b638fb502ebaca3d6a09bdec25b14"
+    },
+    {
+      "path": "society_command_report.png",
+      "bytes": 86177,
+      "zip_crc32": "c343b07f",
+      "sha256": "7f878849d694a042287de64a64e250e965d69b6b1242fbefb2590a358e3342f8"
+    },
+    {
+      "path": "society_contract_review.png",
+      "bytes": 60032,
+      "zip_crc32": "4315b4f2",
+      "sha256": "d7cbc65fbfc566ffc4010ade19f368ae78703f68990956dd58f0a5d7ce2cb13f"
+    },
+    {
+      "path": "society_dashboard.png",
+      "bytes": 71770,
+      "zip_crc32": "cd3ac84f",
+      "sha256": "4b8de1e7c441c299f4799bbdb876c11c378495f6bef5c0c7803fe12265279c02"
+    },
+    {
+      "path": "society_dashboard_notices.png",
+      "bytes": 75912,
+      "zip_crc32": "2dfe9f34",
+      "sha256": "5b4484f1d00ac3d2ecd665d51ff02005c46aa48ed75baec445c6a73d12122483"
+    },
+    {
+      "path": "society_guild_diplomacy.png",
+      "bytes": 72732,
+      "zip_crc32": "5f999649",
+      "sha256": "09009b1423308cff4d3081ba82f4d4a0526fe57fd601d83b846c18ef2d7a4237"
+    },
+    {
+      "path": "society_guild_finances.png",
+      "bytes": 68115,
+      "zip_crc32": "19e16ba0",
+      "sha256": "ad3a69f9d1c7c38ac714204a463ec10621b74ab92a4ea29f5a38217e860fa34b"
+    },
+    {
+      "path": "society_guild_grade_receipt.png",
+      "bytes": 67591,
+      "zip_crc32": "3dc80d3e",
+      "sha256": "b87e66239c4c8fafb2d741a571d3eb801be1e4659fc143ea54a42bc27709b89b"
+    },
+    {
+      "path": "society_guild_grade_review.png",
+      "bytes": 47646,
+      "zip_crc32": "7705308c",
+      "sha256": "24a16341661ce1579a2520d4aa2b73fb6e2e8fafbbb5fa38b83fd7e4b38fe1a8"
+    },
+    {
+      "path": "society_guild_logistics.png",
+      "bytes": 63694,
+      "zip_crc32": "ebef8fd2",
+      "sha256": "5f7275c3e310242ec9de09c31e5ec130f57c4651e1d92f892e93b847d209decb"
+    },
+    {
+      "path": "society_guild_personnel_compact.png",
+      "bytes": 123646,
+      "zip_crc32": "87546ca3",
+      "sha256": "88656eb85c31b8fb2ac360bf3f1afc8682cad62d5ec6b208f2511ce844e9bc48"
+    },
+    {
+      "path": "society_guild_rejoined.png",
+      "bytes": 67591,
+      "zip_crc32": "3dc80d3e",
+      "sha256": "b87e66239c4c8fafb2d741a571d3eb801be1e4659fc143ea54a42bc27709b89b"
+    },
+    {
+      "path": "society_guild_personnel.png",
+      "bytes": 67514,
+      "zip_crc32": "cccdfd9f",
+      "sha256": "61c521f0aaea8630bce9bd04edc2601c8e2dbdc2b20a551dbda120e9e36924b3"
+    },
+    {
+      "path": "society_hunter_dossier.png",
+      "bytes": 53005,
+      "zip_crc32": "9f0b9be6",
+      "sha256": "19392b5a6e67fa905f1aaab99d665106fd8db678dc7a5e199dc785eaac1604a6"
+    },
+    {
+      "path": "society_hunters.png",
+      "bytes": 73169,
+      "zip_crc32": "6e0b652e",
+      "sha256": "5fecdd9c4ff10d3565e59ce49f49278a736e339bf57000e036da6448055a8f42"
+    },
+    {
+      "path": "society_incident_map.png",
+      "bytes": 44247,
+      "zip_crc32": "a063cd24",
+      "sha256": "9b4781d67792fdb7805402356022c1cec27d3aca6806d152b64891f90993955a"
+    },
+    {
+      "path": "society_incident_summary.png",
+      "bytes": 61541,
+      "zip_crc32": "452cd811",
+      "sha256": "876cfb38c3e8b7ae2610907d5b094255e5a573e93c203fcf04723f604cac1f13"
+    },
+    {
+      "path": "society_market.png",
+      "bytes": 99590,
+      "zip_crc32": "0f8e880a",
+      "sha256": "978792d495cab97e9991c2c9b3350fa202fafe18b92e5e3a00556175320b0dc6"
+    },
+    {
+      "path": "society_market_compare.png",
+      "bytes": 87140,
+      "zip_crc32": "839eca73",
+      "sha256": "285ff3f158c15f496ee443e450c7246462fec21957f1e84553eda575055de947"
+    },
+    {
+      "path": "society_market_inspect.png",
+      "bytes": 94930,
+      "zip_crc32": "6d38b8c5",
+      "sha256": "878e7a179755785d7ed278dba5228adb73af4bf0b3fc315d37e0b3ecae3c3dc8"
+    },
+    {
+      "path": "society_market_compare_wide.png",
+      "bytes": 84802,
+      "zip_crc32": "784fa1aa",
+      "sha256": "975201305472c1809004acb149c48f6eef9871676f97bd870214978b33c9b849"
+    },
+    {
+      "path": "society_monster_response.png",
+      "bytes": 85479,
+      "zip_crc32": "7b2cb7f7",
+      "sha256": "64959051bbc79dfe5164e3d9059cc3c1aa869d43b01f1ff586ecee65e9b6b7c6"
+    },
+    {
+      "path": "society_news.png",
+      "bytes": 81348,
+      "zip_crc32": "ba1afce3",
+      "sha256": "d42acc207b760b7dbc29805d646e89f1c06c9df9f1e730031dcc40969a2dd793"
+    },
+    {
+      "path": "society_overview.png",
+      "bytes": 82114,
+      "zip_crc32": "62165ece",
+      "sha256": "0b7d157d510643dbbc8bb8a303e09ce588371228cc850568fec8261a74f1364a"
+    },
+    {
+      "path": "society_overview_wide.png",
+      "bytes": 84931,
+      "zip_crc32": "a349d84b",
+      "sha256": "3890edc770c7daf16930baed5ce0e05653c0318ca3e6424b423046007a92e1c7"
+    },
+    {
+      "path": "society_player_certificates.png",
+      "bytes": 41911,
+      "zip_crc32": "fbb397b8",
+      "sha256": "1629d1789858986baa3ce39f94317cf123dca86c7d1c4cc691344e0be06ca942"
+    },
+    {
+      "path": "society_news_article.png",
+      "bytes": 61373,
+      "zip_crc32": "9c20bcb3",
+      "sha256": "2a82b6ef4af2e775d3a89465292ce3694d0729a63e9138841f5404cfdfb13e0d"
+    },
+    {
+      "path": "society_player_certificates_rejoined.png",
+      "bytes": 59302,
+      "zip_crc32": "d5ba733f",
+      "sha256": "8b2fef3c42135e4a268e157186d04f6dbd2389f2c62d9cd6da81f214f2401e14"
+    },
+    {
+      "path": "society_player_course.png",
+      "bytes": 69722,
+      "zip_crc32": "d7b2038b",
+      "sha256": "862268b88309947f2aea7df93ce6cf1355f30f4db550ce0b0154be8ddf8e5149"
+    },
+    {
+      "path": "society_player_earned_1.png",
+      "bytes": 44965,
+      "zip_crc32": "5fbc4ef6",
+      "sha256": "1dba084d680afe0f23587eeb3da1b26f3fe4ac2da63bd77bd703294c84e82dc8"
+    },
+    {
+      "path": "society_player_earned_2.png",
+      "bytes": 52220,
+      "zip_crc32": "599ebf44",
+      "sha256": "3ac6eb8ca23496549fe742b014f6bba93107ffbd4c5c79e3c337b25907cc6877"
+    },
+    {
+      "path": "society_player_earned_3.png",
+      "bytes": 59302,
+      "zip_crc32": "d5ba733f",
+      "sha256": "8b2fef3c42135e4a268e157186d04f6dbd2389f2c62d9cd6da81f214f2401e14"
+    },
+    {
+      "path": "society_player_enrolled_1.png",
+      "bytes": 72758,
+      "zip_crc32": "98a38f68",
+      "sha256": "d04c0b48c65d5a256d4225556bf75b0581d7864121518b18167ecfa4100bf898"
+    },
+    {
+      "path": "society_player_enrolled_2.png",
+      "bytes": 74036,
+      "zip_crc32": "726973a5",
+      "sha256": "20fe5b23aa4ba14d23ca368f7e6474f543fce94316a283ba5cbdcefa442ae3ec"
+    },
+    {
+      "path": "society_player_enrolled_3.png",
+      "bytes": 73880,
+      "zip_crc32": "71ae05f7",
+      "sha256": "8b854924db662b7e5fb4c5d8d59b5a9d249a51a9ff973428be247f256c4e76da"
+    },
+    {
+      "path": "society_player_enrolled_compact.png",
+      "bytes": 73164,
+      "zip_crc32": "f6159c55",
+      "sha256": "1571343382c01fe034803e14ac8afb537cd485b06da1d801499e4093b61fd4e6"
+    },
+    {
+      "path": "society_player_exam_ready_1.png",
+      "bytes": 72845,
+      "zip_crc32": "807f5a56",
+      "sha256": "513f703ccd9bb6439f2f6a5bf54e6163b0176c73460887b35d3b11b66210e21b"
+    },
+    {
+      "path": "society_player_exam_ready_2.png",
+      "bytes": 74297,
+      "zip_crc32": "e534b4ab",
+      "sha256": "1414d9b1bf4ee7b6978135e55d98c1212112fa93288a1ca89cb104c8503feb01"
+    },
+    {
+      "path": "society_quote.png",
+      "bytes": 98235,
+      "zip_crc32": "b9233f29",
+      "sha256": "795ab1f900cd473833fafc5e1955583c677e1183a092316402a4b8d3f9d1825f"
+    },
+    {
+      "path": "society_rejoined_claim.png",
+      "bytes": 72491,
+      "zip_crc32": "2b57fcc8",
+      "sha256": "ccd6050cad2a08227d9d4930813d2d57e547f63cdf4738d19132944ce29b611c"
+    },
+    {
+      "path": "society_player_exam_ready_3.png",
+      "bytes": 73762,
+      "zip_crc32": "174e5886",
+      "sha256": "77845655099245c1f69ae4ff88b615d0b3c6a9df6f581d829e4309de9480c944"
+    },
+    {
+      "path": "society_service_contract_actions.png",
+      "bytes": 33565,
+      "zip_crc32": "54b1a968",
+      "sha256": "1c8440cf6c27eb401ba57c120a1dc7b7c9794be272f14bbf5e9556766c6a1347"
+    },
+    {
+      "path": "society_service_contract_details.png",
+      "bytes": 71709,
+      "zip_crc32": "c6514ad6",
+      "sha256": "452fc7b046336c1a01df999f8bc44fc6ecd779a584543169b9ce05fce289e35e"
+    },
+    {
+      "path": "society_service_quote_actions.png",
+      "bytes": 36065,
+      "zip_crc32": "3fc64b4c",
+      "sha256": "590c1418194736a9ba11f4d2af8f722a460592e9dd148118561ab1f1fbe70010"
+    },
+    {
+      "path": "society_service_quote_details.png",
+      "bytes": 79581,
+      "zip_crc32": "3fe7be8d",
+      "sha256": "93e1a11750acab3f4dfe5fdcdacedcd13ed488ecf2cfa00172efc83771b94a9e"
+    },
+    {
+      "path": "society_services.png",
+      "bytes": 88740,
+      "zip_crc32": "4c4d44c1",
+      "sha256": "88e034dca2970673ca7479c21e34ebb26c0eab6fa26da6eb09f45355c74d35a8"
+    },
+    {
+      "path": "society_settings.png",
+      "bytes": 91709,
+      "zip_crc32": "8d5a73c6",
+      "sha256": "fec7de2dc407bbec085b44d4d76fd7dd08b97137e99ad7cff43411fa65efc90f"
+    },
+    {
+      "path": "society_tournament_entrants.png",
+      "bytes": 43758,
+      "zip_crc32": "5616ddd6",
+      "sha256": "0617834a30a9c31db41e651afa3ab902b859c69a6f52013d1f0829f34733f1d9"
+    },
+    {
+      "path": "society_tournament_npc_candidates.png",
+      "bytes": 82855,
+      "zip_crc32": "aa7760af",
+      "sha256": "159a4168903a925f4d4775bbf704ca8829ee60e4ac7150286522ca768f6b25d4"
+    },
+    {
+      "path": "society_tournament_npc_receipt.png",
+      "bytes": 43758,
+      "zip_crc32": "5616ddd6",
+      "sha256": "0617834a30a9c31db41e651afa3ab902b859c69a6f52013d1f0829f34733f1d9"
+    },
+    {
+      "path": "society_tournament_npc_review.png",
+      "bytes": 54713,
+      "zip_crc32": "43bec151",
+      "sha256": "3cf2ba422fcfb4f6d41e964eccdeb0b80803f0db17fbdfd216f8a6b95768e11a"
+    },
+    {
+      "path": "society_tournaments.png",
+      "bytes": 81287,
+      "zip_crc32": "1535c68b",
+      "sha256": "775c233b2fe14c305956253abfff5ae598eb73ccb6ef174e2aab2075b9887298"
+    },
+    {
+      "path": "society_tournaments_tablet.png",
+      "bytes": 90794,
+      "zip_crc32": "ee65f308",
+      "sha256": "cde540f236a655fd7729a25e7f6cfee32ee81259e1ea10b083e1fa2339be54d8"
+    },
+    {
+      "path": "society_tournaments_wide.png",
+      "bytes": 60911,
+      "zip_crc32": "8c14e7c9",
+      "sha256": "fcacb54eeab7cb1091840143029ba8fab0ec2410292c31c8ae09a2810c0f2ffa"
+    },
+    {
+      "path": "spirit_arsenal.png",
+      "bytes": 196563,
+      "zip_crc32": "ca5bc863",
+      "sha256": "1db8a0ee664a2556d61faf38ebe4c5d209b4d03448d1fdd79e9c1c55d15fe08b"
+    },
+    {
+      "path": "system_icon_atlas.png",
+      "bytes": 27053,
+      "zip_crc32": "c1c88770",
+      "sha256": "21bbf661fc11b9bb637a8e957cbcd2712a57bf067b71f3c2ff315e15ad967479"
+    },
+    {
+      "path": "system_skill_textures.png",
+      "bytes": 23088,
+      "zip_crc32": "eb676a67",
+      "sha256": "6ec315a252a62d4cea0ad52575895abdd0bb76d9de6e727a1f6fb6a0ee80a7a4"
+    },
+    {
+      "path": "tournament_arena.png",
+      "bytes": 321560,
+      "zip_crc32": "727fceb1",
+      "sha256": "79d2795a3abd06555d5bf5422a64dc5254044406cc386ed419fd7438f64a0e4a"
+    },
+    {
+      "path": "wom_art_active.png",
+      "bytes": 49613,
+      "zip_crc32": "f04557bf",
+      "sha256": "1e0c968015f1f4aa1b68aabddaaf9a28b29363a54bf50188c92f0178753f2a9f"
+    },
+    {
+      "path": "wom_art_original.png",
+      "bytes": 76950,
+      "zip_crc32": "2048d1cb",
+      "sha256": "000db633c8df85c2d974a0072ae25050743382d8f276c53146fb5a6a93e0c9ba"
+    }
+  ]
+}

@@ -1,0 +1,1669 @@
+{
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "full_original_validator_passed": false,
+  "human_visual_acceptance": "not_claimed",
+  "facilities": [
+    {
+      "kind": "RAIL_STATION",
+      "capture_name": "rail_station",
+      "present": true,
+      "airport_supplement": false,
+      "capture": {
+        "facility": "f/1/0/rail_station/0",
+        "view": "unmodified generated facility",
+        "sha256": "5e12e421a413fb21d92683ae2064455cf80a22688db5025708bdb85cfbb5d174",
+        "height": 720,
+        "world_frame": 1476,
+        "filename": "rail_station.png",
+        "sampled_colors": 1129,
+        "width": 1280,
+        "facility_readiness": {
+          "logged_transitions": 4,
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "camera_type": "FIRST_PERSON",
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "player_eye_height": 1.6200000047683716,
+          "policy": "native_facility_capture_readiness_v1",
+          "sections": [
+            {
+              "requested_origin": [
+                416,
+                64,
+                -128
+              ],
+              "actual_origin": [
+                416,
+                64,
+                -128
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "reason": "ready",
+          "samples": [
+            {
+              "expected": "Block{minecraft:smooth_stone}",
+              "position": [
+                423,
+                71,
+                -113
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:smooth_stone}",
+              "role": "foundation"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                423,
+                72,
+                -113
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                423,
+                73,
+                -113
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=south,has_book=false,powered=false]",
+              "position": [
+                426,
+                72,
+                -113
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=south,has_book=false,powered=false]",
+              "role": "terminal"
+            }
+          ],
+          "visible_section_count": 100,
+          "player_position": [
+            423.5,
+            95.0,
+            -170.0
+          ],
+          "dimension": "minecraft:overworld",
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              423.5,
+              96.62000000476837,
+              -170.0
+            ],
+            "same_player": true,
+            "pitch": 28.0,
+            "actual_eye": [
+              423.5,
+              96.61999988555908,
+              -170.0
+            ],
+            "initialized": true,
+            "yaw": 0.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              423.5,
+              95.0,
+              -170.0
+            ]
+          },
+          "ready": true,
+          "facility": "f/1/0/rail_station/0"
+        }
+      },
+      "scan": {
+        "bounds": [
+          400,
+          67,
+          -144,
+          447,
+          103,
+          -113
+        ],
+        "palette": {
+          "minecraft:gray_concrete": 400,
+          "minecraft:iron_bars": 119,
+          "minecraft:lectern": 2,
+          "minecraft:polished_andesite": 18,
+          "minecraft:sea_lantern": 5,
+          "minecraft:smooth_quartz": 1364,
+          "minecraft:smooth_quartz_slab": 656,
+          "minecraft:smooth_quartz_stairs": 53,
+          "minecraft:smooth_stone": 7252,
+          "minecraft:yellow_concrete": 44,
+          "mtr:platform": 234
+        },
+        "kind": "RAIL_STATION",
+        "sha256": "6f6be095eb167595f741b91d1e6dfbdd8d9aecebd2d5911df8b7170b9e53c308",
+        "entrance": [
+          423,
+          72,
+          -113
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 6,
+        "block_count": 56832
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/rail_station.png",
+      "retained_original_png_sha256": "5e12e421a413fb21d92683ae2064455cf80a22688db5025708bdb85cfbb5d174"
+    },
+    {
+      "kind": "BUS_TERMINAL",
+      "capture_name": "bus_terminal",
+      "present": true,
+      "airport_supplement": false,
+      "capture": {
+        "facility": "f/1/0/bus_terminal/0",
+        "view": "unmodified generated facility",
+        "sha256": "68902ec58494672d00665696dc8ebe55125234fb3056d75a2aad8f9162d611db",
+        "height": 720,
+        "world_frame": 3600,
+        "filename": "bus_terminal.png",
+        "sampled_colors": 1629,
+        "width": 1280,
+        "facility_readiness": {
+          "logged_transitions": 8,
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "camera_type": "FIRST_PERSON",
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "player_eye_height": 1.6200000047683716,
+          "policy": "native_facility_capture_readiness_v1",
+          "sections": [
+            {
+              "requested_origin": [
+                528,
+                64,
+                -16
+              ],
+              "actual_origin": [
+                528,
+                64,
+                -16
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "reason": "ready",
+          "samples": [
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                528,
+                73,
+                -8
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=west,has_book=false,powered=false]",
+              "position": [
+                528,
+                72,
+                -5
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=west,has_book=false,powered=false]",
+              "role": "terminal"
+            },
+            {
+              "expected": "Block{minecraft:smooth_stone}",
+              "position": [
+                528,
+                71,
+                -8
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:smooth_stone}",
+              "role": "foundation"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                528,
+                72,
+                -8
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            }
+          ],
+          "visible_section_count": 256,
+          "player_position": [
+            543.5,
+            95.0,
+            -58.0
+          ],
+          "dimension": "minecraft:overworld",
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              543.5,
+              96.62000000476837,
+              -58.0
+            ],
+            "same_player": true,
+            "pitch": 28.0,
+            "actual_eye": [
+              543.5,
+              96.61999988555908,
+              -58.0
+            ],
+            "initialized": true,
+            "yaw": 0.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              543.5,
+              95.0,
+              -58.0
+            ]
+          },
+          "ready": true,
+          "facility": "f/1/0/bus_terminal/0"
+        }
+      },
+      "scan": {
+        "bounds": [
+          528,
+          67,
+          -32,
+          559,
+          84,
+          15
+        ],
+        "palette": {
+          "minecraft:barrel": 1,
+          "minecraft:gray_concrete": 140,
+          "minecraft:iron_bars": 12,
+          "minecraft:iron_door": 6,
+          "minecraft:lectern": 2,
+          "minecraft:light_blue_stained_glass": 234,
+          "minecraft:sea_lantern": 29,
+          "minecraft:smooth_quartz": 2324,
+          "minecraft:smooth_quartz_slab": 140,
+          "minecraft:smooth_stone": 6448,
+          "minecraft:smooth_stone_slab": 5,
+          "minecraft:white_concrete": 317
+        },
+        "kind": "BUS_TERMINAL",
+        "sha256": "1a83468a19dcd2af055ad50d2377232b6d3778846586181ddfe125a868ceec66",
+        "entrance": [
+          528,
+          72,
+          -8
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 6,
+        "block_count": 27648
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/bus_terminal.png",
+      "retained_original_png_sha256": "68902ec58494672d00665696dc8ebe55125234fb3056d75a2aad8f9162d611db"
+    },
+    {
+      "kind": "AIRPORT",
+      "capture_name": "airport",
+      "present": true,
+      "airport_supplement": false,
+      "capture": {
+        "facility": "f/1/0/airport/0",
+        "view": "unmodified generated facility",
+        "sha256": "af1ae422756d47693fce50a051fcff154567f8aa7916983130c8f7865dbff1c2",
+        "height": 720,
+        "world_frame": 5052,
+        "filename": "airport.png",
+        "sampled_colors": 1168,
+        "width": 1280,
+        "facility_readiness": {
+          "logged_transitions": 12,
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "camera_type": "FIRST_PERSON",
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "player_eye_height": 1.6200000047683716,
+          "policy": "native_facility_capture_readiness_v1",
+          "sections": [
+            {
+              "requested_origin": [
+                560,
+                64,
+                176
+              ],
+              "actual_origin": [
+                560,
+                64,
+                176
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            },
+            {
+              "requested_origin": [
+                576,
+                64,
+                176
+              ],
+              "actual_origin": [
+                576,
+                64,
+                176
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "reason": "ready",
+          "samples": [
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                575,
+                72,
+                176
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                575,
+                73,
+                176
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]",
+              "position": [
+                578,
+                72,
+                176
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]",
+              "role": "terminal"
+            },
+            {
+              "expected": "Block{minecraft:gray_concrete}",
+              "position": [
+                575,
+                71,
+                176
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:gray_concrete}",
+              "role": "foundation"
+            }
+          ],
+          "visible_section_count": 70,
+          "player_position": [
+            575.5,
+            95.0,
+            150.0
+          ],
+          "dimension": "minecraft:overworld",
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              575.5,
+              96.62000000476837,
+              150.0
+            ],
+            "same_player": true,
+            "pitch": 28.0,
+            "actual_eye": [
+              575.5,
+              96.61999988555908,
+              150.0
+            ],
+            "initialized": true,
+            "yaw": 0.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              575.5,
+              95.0,
+              150.0
+            ]
+          },
+          "ready": true,
+          "facility": "f/1/0/airport/0"
+        }
+      },
+      "scan": {
+        "bounds": [
+          480,
+          67,
+          176,
+          671,
+          119,
+          271
+        ],
+        "palette": {
+          "minecraft:gray_concrete": 15870,
+          "minecraft:iron_bars": 12,
+          "minecraft:lectern": 9,
+          "minecraft:light_blue_stained_glass": 1364,
+          "minecraft:sea_lantern": 36,
+          "minecraft:smooth_quartz": 3726,
+          "minecraft:smooth_quartz_stairs": 71,
+          "minecraft:smooth_stone": 73838,
+          "minecraft:white_concrete": 3123,
+          "mtr:platform": 114
+        },
+        "kind": "AIRPORT",
+        "sha256": "c2877eb2b04b319595f489dc8734c04dc3b16805a7d2d55b23ea18bfead766d0",
+        "entrance": [
+          575,
+          72,
+          176
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 72,
+        "block_count": 976896
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/airport.png",
+      "retained_original_png_sha256": "af1ae422756d47693fce50a051fcff154567f8aa7916983130c8f7865dbff1c2"
+    },
+    {
+      "kind": "PENTHOUSE",
+      "capture_name": "penthouse",
+      "present": true,
+      "airport_supplement": false,
+      "capture": {
+        "facility": "f/1/0/penthouse/0",
+        "view": "unmodified generated facility",
+        "sha256": "48511c1cffb6925c099881eac9178b380fa470cbea1ce46cb0d1e2aa084322a9",
+        "height": 720,
+        "world_frame": 6572,
+        "filename": "penthouse.png",
+        "sampled_colors": 1167,
+        "width": 1280,
+        "facility_readiness": {
+          "logged_transitions": 16,
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "camera_type": "FIRST_PERSON",
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "player_eye_height": 1.6200000047683716,
+          "policy": "native_facility_capture_readiness_v1",
+          "sections": [
+            {
+              "requested_origin": [
+                208,
+                64,
+                -96
+              ],
+              "actual_origin": [
+                208,
+                64,
+                -96
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "reason": "ready",
+          "samples": [
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                223,
+                72,
+                -96
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                223,
+                73,
+                -96
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+              "position": [
+                223,
+                72,
+                -93
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+              "role": "terminal"
+            },
+            {
+              "expected": "Block{minecraft:smooth_stone}",
+              "position": [
+                223,
+                71,
+                -96
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:smooth_stone}",
+              "role": "foundation"
+            }
+          ],
+          "visible_section_count": 246,
+          "player_position": [
+            207.5,
+            133.0,
+            -138.0
+          ],
+          "dimension": "minecraft:overworld",
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              207.5,
+              134.62000000476837,
+              -138.0
+            ],
+            "same_player": true,
+            "pitch": 28.0,
+            "actual_eye": [
+              207.5,
+              134.61999988555908,
+              -138.0
+            ],
+            "initialized": true,
+            "yaw": 0.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              207.5,
+              133.0,
+              -138.0
+            ]
+          },
+          "ready": true,
+          "facility": "f/1/0/penthouse/0"
+        }
+      },
+      "scan": {
+        "bounds": [
+          192,
+          67,
+          -112,
+          223,
+          129,
+          -81
+        ],
+        "palette": {
+          "minecraft:barrel": 2,
+          "minecraft:crafting_table": 2,
+          "minecraft:flower_pot": 8,
+          "minecraft:furnace": 2,
+          "minecraft:gray_concrete": 1080,
+          "minecraft:iron_bars": 12,
+          "minecraft:iron_door": 6,
+          "minecraft:lectern": 1,
+          "minecraft:light_blue_bed": 4,
+          "minecraft:light_blue_stained_glass": 1834,
+          "minecraft:oak_fence": 2,
+          "minecraft:oak_pressure_plate": 2,
+          "minecraft:sea_lantern": 165,
+          "minecraft:smooth_quartz": 7454,
+          "minecraft:smooth_quartz_slab": 108,
+          "minecraft:smooth_quartz_stairs": 130,
+          "minecraft:smooth_stone": 4336,
+          "minecraft:water_cauldron": 2,
+          "minecraft:white_concrete": 2477
+        },
+        "kind": "PENTHOUSE",
+        "sha256": "16d9bdd43122e98234fb9b2459734adf2997cabd27d8ef489f33a704df6d1660",
+        "entrance": [
+          223,
+          72,
+          -96
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 4,
+        "block_count": 64512
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/penthouse.png",
+      "retained_original_png_sha256": "48511c1cffb6925c099881eac9178b380fa470cbea1ce46cb0d1e2aa084322a9"
+    },
+    {
+      "kind": "TRAINING_CENTER",
+      "capture_name": "training_center",
+      "present": true,
+      "airport_supplement": false,
+      "capture": {
+        "facility": "f/1/0/training_center/0",
+        "view": "unmodified generated facility",
+        "sha256": "f6dff0303890b51b569c5f4bb1fec4ab02e1658a4071d6ca42a42db168b71ddc",
+        "height": 720,
+        "world_frame": 6820,
+        "filename": "training_center.png",
+        "sampled_colors": 1449,
+        "width": 1280,
+        "facility_readiness": {
+          "logged_transitions": 20,
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "camera_type": "FIRST_PERSON",
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "player_eye_height": 1.6200000047683716,
+          "policy": "native_facility_capture_readiness_v1",
+          "sections": [
+            {
+              "requested_origin": [
+                496,
+                64,
+                -128
+              ],
+              "actual_origin": [
+                496,
+                64,
+                -128
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "reason": "ready",
+          "samples": [
+            {
+              "expected": "Block{minecraft:smooth_stone}",
+              "position": [
+                503,
+                71,
+                -113
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:smooth_stone}",
+              "role": "foundation"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                503,
+                72,
+                -113
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                503,
+                73,
+                -113
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=south,has_book=false,powered=false]",
+              "position": [
+                506,
+                72,
+                -113
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=south,has_book=false,powered=false]",
+              "role": "terminal"
+            }
+          ],
+          "visible_section_count": 212,
+          "player_position": [
+            503.5,
+            95.0,
+            -186.0
+          ],
+          "dimension": "minecraft:overworld",
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              503.5,
+              96.62000000476837,
+              -186.0
+            ],
+            "same_player": true,
+            "pitch": 28.0,
+            "actual_eye": [
+              503.5,
+              96.61999988555908,
+              -186.0
+            ],
+            "initialized": true,
+            "yaw": 0.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              503.5,
+              95.0,
+              -186.0
+            ]
+          },
+          "ready": true,
+          "facility": "f/1/0/training_center/0"
+        }
+      },
+      "scan": {
+        "bounds": [
+          480,
+          59,
+          -160,
+          527,
+          89,
+          -113
+        ],
+        "palette": {
+          "minecraft:beacon": 1,
+          "minecraft:brewing_stand": 1,
+          "minecraft:enchanting_table": 1,
+          "minecraft:gray_concrete": 344,
+          "minecraft:iron_bars": 12,
+          "minecraft:iron_door": 6,
+          "minecraft:lectern": 2,
+          "minecraft:light_blue_stained_glass": 586,
+          "minecraft:lodestone": 1,
+          "minecraft:redstone_lamp": 1,
+          "minecraft:reinforced_deepslate": 4832,
+          "minecraft:sea_lantern": 89,
+          "minecraft:smooth_quartz": 5432,
+          "minecraft:smooth_quartz_slab": 172,
+          "minecraft:smooth_quartz_stairs": 32,
+          "minecraft:smooth_stone": 10368,
+          "minecraft:target": 2,
+          "minecraft:white_concrete": 781
+        },
+        "kind": "TRAINING_CENTER",
+        "sha256": "7f191433ec0461673a154634244f2411bf424e8206b55e6c5cb8487c3b75ec67",
+        "entrance": [
+          503,
+          72,
+          -113
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 9,
+        "block_count": 71424
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/training_center.png",
+      "retained_original_png_sha256": "f6dff0303890b51b569c5f4bb1fec4ab02e1658a4071d6ca42a42db168b71ddc"
+    },
+    {
+      "kind": "HOSPITAL",
+      "capture_name": "hospital",
+      "present": true,
+      "airport_supplement": false,
+      "capture": {
+        "facility": "f/1/0/hospital/0",
+        "view": "unmodified generated facility",
+        "sha256": "4b33fd79b8085175299fc0f08092943f1b579eab0151734a54230a65b5d149d0",
+        "height": 720,
+        "world_frame": 7116,
+        "filename": "hospital.png",
+        "sampled_colors": 2565,
+        "width": 1280,
+        "facility_readiness": {
+          "logged_transitions": 24,
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "camera_type": "FIRST_PERSON",
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "player_eye_height": 1.6200000047683716,
+          "policy": "native_facility_capture_readiness_v1",
+          "sections": [
+            {
+              "requested_origin": [
+                304,
+                64,
+                -64
+              ],
+              "actual_origin": [
+                304,
+                64,
+                -64
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "reason": "ready",
+          "samples": [
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                319,
+                72,
+                -56
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                319,
+                73,
+                -56
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+              "position": [
+                319,
+                72,
+                -53
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+              "role": "terminal"
+            },
+            {
+              "expected": "Block{minecraft:smooth_stone}",
+              "position": [
+                319,
+                71,
+                -56
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:smooth_stone}",
+              "role": "foundation"
+            }
+          ],
+          "visible_section_count": 165,
+          "player_position": [
+            303.5,
+            98.0,
+            -106.0
+          ],
+          "dimension": "minecraft:overworld",
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              303.5,
+              99.62000000476837,
+              -106.0
+            ],
+            "same_player": true,
+            "pitch": 28.0,
+            "actual_eye": [
+              303.5,
+              99.61999988555908,
+              -106.0
+            ],
+            "initialized": true,
+            "yaw": 0.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              303.5,
+              98.0,
+              -106.0
+            ]
+          },
+          "ready": true,
+          "facility": "f/1/0/hospital/0"
+        }
+      },
+      "scan": {
+        "bounds": [
+          288,
+          67,
+          -80,
+          319,
+          94,
+          -33
+        ],
+        "palette": {
+          "minecraft:brewing_stand": 3,
+          "minecraft:gray_concrete": 420,
+          "minecraft:iron_bars": 12,
+          "minecraft:iron_door": 6,
+          "minecraft:lectern": 4,
+          "minecraft:light_blue_stained_glass": 714,
+          "minecraft:sea_lantern": 77,
+          "minecraft:smooth_quartz": 4488,
+          "minecraft:smooth_quartz_slab": 140,
+          "minecraft:smooth_quartz_stairs": 20,
+          "minecraft:smooth_stone": 6448,
+          "minecraft:smooth_stone_slab": 15,
+          "minecraft:white_bed": 24,
+          "minecraft:white_concrete": 957
+        },
+        "kind": "HOSPITAL",
+        "sha256": "1a1068d8d13fed1fa4d3bec701743984a2bc4ac53fd645c886280820a48c4f60",
+        "entrance": [
+          319,
+          72,
+          -56
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 6,
+        "block_count": 43008
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/hospital.png",
+      "retained_original_png_sha256": "4b33fd79b8085175299fc0f08092943f1b579eab0151734a54230a65b5d149d0"
+    },
+    {
+      "kind": "SUPERMARKET",
+      "capture_name": "supermarket",
+      "present": true,
+      "airport_supplement": false,
+      "capture": {
+        "facility": "f/1/0/supermarket/0",
+        "view": "unmodified generated facility",
+        "sha256": "63d310b3c6b725dd4e29cbfd2ff1cef0ad7661f3f236717f8ff28c7bc96e4bf5",
+        "height": 720,
+        "world_frame": 9801,
+        "filename": "supermarket.png",
+        "sampled_colors": 2478,
+        "width": 1280,
+        "facility_readiness": {
+          "logged_transitions": 28,
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "camera_type": "FIRST_PERSON",
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "player_eye_height": 1.6200000047683716,
+          "policy": "native_facility_capture_readiness_v1",
+          "sections": [
+            {
+              "requested_origin": [
+                352,
+                64,
+                96
+              ],
+              "actual_origin": [
+                352,
+                64,
+                96
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            },
+            {
+              "requested_origin": [
+                368,
+                64,
+                96
+              ],
+              "actual_origin": [
+                368,
+                64,
+                96
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "reason": "ready",
+          "samples": [
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                367,
+                72,
+                96
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                367,
+                73,
+                96
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]",
+              "position": [
+                370,
+                72,
+                96
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]",
+              "role": "terminal"
+            },
+            {
+              "expected": "Block{minecraft:smooth_stone}",
+              "position": [
+                367,
+                71,
+                96
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:smooth_stone}",
+              "role": "foundation"
+            }
+          ],
+          "visible_section_count": 140,
+          "player_position": [
+            367.5,
+            95.0,
+            70.0
+          ],
+          "dimension": "minecraft:overworld",
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              367.5,
+              96.62000000476837,
+              70.0
+            ],
+            "same_player": true,
+            "pitch": 28.0,
+            "actual_eye": [
+              367.5,
+              96.61999988555908,
+              70.0
+            ],
+            "initialized": true,
+            "yaw": 0.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              367.5,
+              95.0,
+              70.0
+            ]
+          },
+          "ready": true,
+          "facility": "f/1/0/supermarket/0"
+        }
+      },
+      "scan": {
+        "bounds": [
+          352,
+          67,
+          96,
+          383,
+          84,
+          127
+        ],
+        "palette": {
+          "minecraft:barrel": 6,
+          "minecraft:crafting_table": 1,
+          "minecraft:gray_concrete": 108,
+          "minecraft:iron_bars": 12,
+          "minecraft:iron_door": 6,
+          "minecraft:lectern": 2,
+          "minecraft:light_blue_stained_glass": 178,
+          "minecraft:sea_lantern": 21,
+          "minecraft:smoker": 1,
+          "minecraft:smooth_quartz": 1460,
+          "minecraft:smooth_quartz_slab": 108,
+          "minecraft:smooth_quartz_stairs": 16,
+          "minecraft:smooth_stone": 4336,
+          "minecraft:smooth_stone_slab": 5,
+          "minecraft:white_concrete": 245
+        },
+        "kind": "SUPERMARKET",
+        "sha256": "dd1157552294d17a66d93b3e27ba32bd9efd80821dc523f644aac705c02da452",
+        "entrance": [
+          367,
+          72,
+          96
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 4,
+        "block_count": 18432
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/supermarket.png",
+      "retained_original_png_sha256": "63d310b3c6b725dd4e29cbfd2ff1cef0ad7661f3f236717f8ff28c7bc96e4bf5"
+    },
+    {
+      "kind": "PARKING",
+      "capture_name": "parking",
+      "present": true,
+      "airport_supplement": false,
+      "capture": {
+        "facility": "f/1/0/parking/0",
+        "view": "unmodified generated facility",
+        "sha256": "caeb4aa70f7895101d52d9eb56ace15fbc6529baa1733b6505bdaaf211336053",
+        "height": 720,
+        "world_frame": 9886,
+        "filename": "parking.png",
+        "sampled_colors": 1927,
+        "width": 1280,
+        "facility_readiness": {
+          "logged_transitions": 31,
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "camera_type": "FIRST_PERSON",
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "player_eye_height": 1.6200000047683716,
+          "policy": "native_facility_capture_readiness_v1",
+          "sections": [
+            {
+              "requested_origin": [
+                272,
+                64,
+                -128
+              ],
+              "actual_origin": [
+                272,
+                64,
+                -128
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "reason": "ready",
+          "samples": [
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                287,
+                72,
+                -128
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                287,
+                73,
+                -128
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+              "position": [
+                287,
+                72,
+                -125
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+              "role": "terminal"
+            },
+            {
+              "expected": "Block{minecraft:gray_concrete}",
+              "position": [
+                287,
+                71,
+                -128
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:gray_concrete}",
+              "role": "foundation"
+            }
+          ],
+          "visible_section_count": 276,
+          "player_position": [
+            271.5,
+            95.0,
+            -170.0
+          ],
+          "dimension": "minecraft:overworld",
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              271.5,
+              96.62000000476837,
+              -170.0
+            ],
+            "same_player": true,
+            "pitch": 28.0,
+            "actual_eye": [
+              271.5,
+              96.61999988555908,
+              -170.0
+            ],
+            "initialized": true,
+            "yaw": 0.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              271.5,
+              95.0,
+              -170.0
+            ]
+          },
+          "ready": true,
+          "facility": "f/1/0/parking/0"
+        }
+      },
+      "scan": {
+        "bounds": [
+          256,
+          67,
+          -144,
+          287,
+          83,
+          -113
+        ],
+        "palette": {
+          "minecraft:gray_concrete": 928,
+          "minecraft:iron_bars": 12,
+          "minecraft:lectern": 1,
+          "minecraft:sea_lantern": 5,
+          "minecraft:smooth_stone": 4096,
+          "minecraft:white_concrete": 96
+        },
+        "kind": "PARKING",
+        "sha256": "6b76f1e16f1f563b0c5b45ea7870d7a05f4449d634ef0f3e112d34440e446f15",
+        "entrance": [
+          287,
+          72,
+          -128
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 4,
+        "block_count": 17408
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/parking.png",
+      "retained_original_png_sha256": "caeb4aa70f7895101d52d9eb56ace15fbc6529baa1733b6505bdaaf211336053"
+    },
+    {
+      "kind": "AIRPORT",
+      "capture_name": "airport_exterior_supplement",
+      "present": true,
+      "airport_supplement": true,
+      "capture": {
+        "facility": "f/1/0/airport/0",
+        "view": "unmodified generated facility",
+        "sha256": "c2d50583971de5ceb0c9a08e2f30903dac9f8e895f55baeb164622d365bb67ff",
+        "height": 720,
+        "world_frame": 5119,
+        "filename": "airport_exterior_supplement.png",
+        "sampled_colors": 633,
+        "width": 1280,
+        "facility_readiness": {
+          "samples": [
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                575,
+                72,
+                176
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "entrance"
+            },
+            {
+              "expected": "Block{minecraft:air}",
+              "position": [
+                575,
+                73,
+                176
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:air}",
+              "role": "headroom"
+            },
+            {
+              "expected": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]",
+              "position": [
+                578,
+                72,
+                176
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]",
+              "role": "terminal"
+            },
+            {
+              "expected": "Block{minecraft:gray_concrete}",
+              "position": [
+                575,
+                71,
+                176
+              ],
+              "cached_full": true,
+              "matches": true,
+              "actual": "Block{minecraft:gray_concrete}",
+              "role": "foundation"
+            }
+          ],
+          "camera": {
+            "roll": 0.0,
+            "requested_eye": [
+              567.5,
+              116.62000000476837,
+              180.0
+            ],
+            "same_player": true,
+            "pitch": 54.477386474609375,
+            "actual_eye": [
+              567.5,
+              116.61999988555908,
+              180.0
+            ],
+            "initialized": true,
+            "yaw": 45.0,
+            "detached": false,
+            "matches": true,
+            "requested_feet": [
+              567.5,
+              115.0,
+              180.0
+            ]
+          },
+          "dimension": "minecraft:overworld",
+          "camera_preset": "airport_exterior_supplement_v1",
+          "player_position": [
+            567.5,
+            115.0,
+            180.0
+          ],
+          "camera_target": [
+            547.5,
+            77.0,
+            200.0
+          ],
+          "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+          "logged_transitions": 12,
+          "reason": "ready",
+          "sections": [
+            {
+              "requested_origin": [
+                560,
+                64,
+                176
+              ],
+              "actual_origin": [
+                560,
+                64,
+                176
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            },
+            {
+              "requested_origin": [
+                576,
+                64,
+                176
+              ],
+              "actual_origin": [
+                576,
+                64,
+                176
+              ],
+              "exact_origin": true,
+              "nonempty_compiled": true,
+              "dirty": false,
+              "visible": true,
+              "original_completion_observed": true,
+              "native_task_completed": true,
+              "native_task_result": "SUCCESSFUL",
+              "same_latest_task": true,
+              "same_compiled_mesh": true
+            }
+          ],
+          "visible_section_count": 43,
+          "camera_type": "FIRST_PERSON",
+          "facility": "f/1/0/airport/0",
+          "policy": "native_facility_capture_readiness_v1",
+          "log_limit": 32,
+          "view_section_count": 2904,
+          "player_eye_height": 1.6200000047683716,
+          "ready": true,
+          "camera_clearance": {
+            "policy": "cached_camera_air_and_body_collision_v1",
+            "body_bounds": [
+              567.1999999880791,
+              115.0,
+              179.69999998807907,
+              567.8000000119209,
+              116.79999995231628,
+              180.30000001192093
+            ],
+            "cached_chunks": [
+              {
+                "position": [
+                  35,
+                  11
+                ],
+                "cached_full": true
+              }
+            ],
+            "eye_block": [
+              567,
+              116,
+              180
+            ],
+            "eye_cached_full": true,
+            "eye_state": "Block{minecraft:air}",
+            "eye_air": true,
+            "no_collision": true
+          }
+        }
+      },
+      "scan": {
+        "bounds": [
+          480,
+          67,
+          176,
+          671,
+          119,
+          271
+        ],
+        "palette": {
+          "minecraft:gray_concrete": 15870,
+          "minecraft:iron_bars": 12,
+          "minecraft:lectern": 9,
+          "minecraft:light_blue_stained_glass": 1364,
+          "minecraft:sea_lantern": 36,
+          "minecraft:smooth_quartz": 3726,
+          "minecraft:smooth_quartz_stairs": 71,
+          "minecraft:smooth_stone": 73838,
+          "minecraft:white_concrete": 3123,
+          "mtr:platform": 114
+        },
+        "kind": "AIRPORT",
+        "sha256": "c2877eb2b04b319595f489dc8734c04dc3b16805a7d2d55b23ea18bfead766d0",
+        "entrance": [
+          575,
+          72,
+          176
+        ],
+        "entrance_clear": true,
+        "complete": true,
+        "chunks": 72,
+        "block_count": 976896
+      },
+      "readiness_validation": {
+        "status": "passed",
+        "basis": "Original per-frame readiness and PNG predicates only; full journey verifier remains failed."
+      },
+      "retained_original_png": "original-selected/airport_exterior_supplement.png",
+      "retained_original_png_sha256": "c2d50583971de5ceb0c9a08e2f30903dac9f8e895f55baeb164622d365bb67ff"
+    }
+  ]
+}

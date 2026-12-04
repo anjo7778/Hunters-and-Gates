@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T17:33:01.012168+00:00",
+  "run_id": 47160648485,
+  "run_attempt": 1,
+  "job_id": 144446827775,
+  "job_name": "build-and-test",
+  "status": "verified_pass",
+  "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "pr_head": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "source_checks": [
+    "Exact checkout hash in complete job log",
+    "Artifact result and family source identity",
+    "GitHub merge commit tree and ordered parents"
+  ],
+  "xml_counts_independently_recounted": {
+    "without_optional_society": {
+      "xml_files": 1,
+      "tests": 402,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duplicate_case_ids": 0
+    },
+    "native_integration": {
+      "xml_files": 1,
+      "tests": 673,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duplicate_case_ids": 0
+    },
+    "unit_tests": {
+      "xml_files": 149,
+      "tests": 715,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duplicate_case_ids": 0
+    }
+  },
+  "python_tests_from_job_log": 546,
+  "ordinary_native_mod_ids": [
+    "curios",
+    "epicfight",
+    "epicparcool",
+    "geckolib",
+    "huntersgates",
+    "huntersgates_test",
+    "minecraft",
+    "neoforge",
+    "parcool",
+    "playeranimator",
+    "sls",
+    "hunter_society",
+    "slrdungeons",
+    "slrforge",
+    "sololeveling",
+    "wom"
+  ],
+  "absence_native_mod_ids": [
+    "curios",
+    "epicfight",
+    "epicparcool",
+    "geckolib",
+    "huntersgates",
+    "huntersgates_test",
+    "minecraft",
+    "neoforge",
+    "parcool",
+    "playeranimator",
+    "sls",
+    "slrdungeons",
+    "slrforge",
+    "sololeveling",
+    "wom"
+  ],
+  "society_present_only_in_full_runtime": true,
+  "family_verifier_recomputed": {
+    "status": "pass",
+    "families": 74,
+    "player_abilities": 223,
+    "npc_abilities": 149,
+    "npc_authority_denied": 74
+  },
+  "society_domains_recomputed": {
+    "services": {
+      "expected": 3,
+      "passed": 3
+    },
+    "portal": {
+      "expected": 7,
+      "passed": 7
+    },
+    "life": {
+      "expected": 8,
+      "passed": 8
+    },
+    "lineage": {
+      "expected": 2,
+      "passed": 2
+    },
+    "civic": {
+      "expected": 19,
+      "passed": 19
+    },
+    "commerce": {
+      "expected": 58,
+      "passed": 58
+    },
+    "guild": {
+      "expected": 7,
+      "passed": 7
+    },
+    "wire": {
+      "expected": 9,
+      "passed": 9
+    },
+    "tournament": {
+      "expected": 11,
+      "passed": 11
+    },
+    "tournament_sponsorship": {
+      "expected": 1,
+      "passed": 1
+    },
+    "tournament_suppression": {
+      "expected": 13,
+      "passed": 13
+    },
+    "workshop_city": {
+      "expected": 1,
+      "passed": 1
+    }
+  },
+  "absent_society_wire": {
+    "status": "pass",
+    "expected": 9,
+    "passed": 9,
+    "methods": [
+      "boundedcommercecardtypesroundtrip",
+      "boundedsocietypagespreservefullactionexplanations",
+      "malformedsocietychoicesfailbeforeservermutation",
+      "malformedtournamentlimitsfailbeforeclientmutation",
+      "missingnativesocietyproducessafereadonlyportal",
+      "oversizedliveterrainisrejectedbeforeallocation",
+      "tournamentlimitleaseusesboundedclientonlycodec",
+      "tournamentpagepreserveslegacyidsandauthenticatedchoices",
+      "wardrobeproppacketusesonlyboundedcosmeticfields"
+    ],
+    "missing": [],
+    "duplicate": [],
+    "nonpassing": [],
+    "invalid_reports": []
+  },
+  "absent_society_tournament_suppression": {
+    "status": "pass",
+    "expected": 13,
+    "passed": 13,
+    "methods": [
+      "asecondmatchcannotreplaceanactivesuppressionlease",
+      "authorityandunsafedirectoperationsaredenied",
+      "endingsuppressionclearsnativecombateffectsandpreservesprematchutilities",
+      "enormousbasevaluesandresourceregenerationstaywithincaps",
+      "equipmentandenchantmentsfailclosedabovedivision",
+      "malformedandsavedleasescleanupwithoutrestoringresources",
+      "nativecapspreserveprogressionandneverrefillresources",
+      "nativefighterequipmentpassivespermitentrywithoutadmittingprecastbuffs",
+      "outsiderpotionsandexistingcloudscannothealactivetournamentvenues",
+      "pinnedepicfightandwomweaponskeepnativeequipment",
+      "suppressionrejectsprecasteffectsandcleansownedeffects",
+      "temporarysummonsinheritthesamehealthandpopulationlimits",
+      "unreviewednativecallbacksareblockedbeforecostsandresumeafterthebout"
+    ],
+    "missing": [],
+    "duplicate": [],
+    "nonpassing": [],
+    "invalid_reports": []
+  },
+  "packaged_jar": {
+    "file": "release/original/huntersgates-0.6.0-alpha.1.jar",
+    "bytes": 7160969,
+    "sha256": "e0afa35381225b8b28daa3fe3900d7ea2e8a63e88c72f99ac3268618b0381997"
+  },
+  "packaged_jar_inspector_passed": true,
+  "licensed_packaged_assets": 706,
+  "originals": [
+    {
+      "file": "job-original.log",
+      "bytes": 1865643,
+      "sha256": "6af00f7129b1e3557cd7e0c9fea91bd8a45c39bcd865a1c8027bb0b87798a5d4"
+    },
+    {
+      "file": "artifact-15754941007.zip",
+      "bytes": 301880,
+      "sha256": "dcec0ca5d05100eb5793e9a5c0b159439c71cc9da4236cde55add684d9439464"
+    },
+    {
+      "file": "release/artifact-15752374513.zip",
+      "bytes": 6596721,
+      "sha256": "5ab1b9f9079f035409409911134fbd684c9bf940152cda8f765a3c86b44189ac"
+    }
+  ],
+  "artifact_note": "ZIP bytes are original and match GitHub digests; contained runtime text was scrubbed by the CI collector. Job log preserves the connector-decoded UTF-8 text.",
+  "scope": "Ordinary native profile and its absence control; separate modern native and rendered jobs are not inferred from this result.",
+  "gameplay_rerun": false,
+  "source_mutation": false,
+  "release_activated": false
+}

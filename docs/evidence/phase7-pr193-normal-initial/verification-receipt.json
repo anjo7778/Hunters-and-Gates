@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T18:44:02.624368+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 193,
+  "run_id": 47160648485,
+  "job_id": 144446828835,
+  "job_name": "modern-smoke / rendered-journeys",
+  "job_conclusion": "failure",
+  "artifact_id": 15759927575,
+  "artifact_sha256": "29c1db5c27256a84859a98573cfd2b1e3d9179eae1cc345cdd9524343a3c4c56",
+  "artifact_bytes": 18304985,
+  "actual_ci_merge": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "remote_head": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "checkout_proof_from_original_job_log": [
+    [
+      "2026-12-03T17:17:27.9174946Z [command]/usr/bin/git log -1 --format=%H",
+      "2026-12-03T17:17:27.9196132Z 7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660"
+    ]
+  ],
+  "job_log_sha256": "e2c366f223ce7659f5a6b33dfaf53d00f9662f29df87cd4e01885a8bfda2f2f5",
+  "validator": "verify_modern_journeys.verify(original, SOURCE, 24, 1024)",
+  "validator_source_files": {
+    "tools/city_physical_evidence.py": {
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    "tools/city_terrain_evidence.py": {
+      "sha256": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+      "git_blob": "8bb4be3b4167bff66d6fc28abbbe78d0cc292c83"
+    },
+    "tools/compatibility.py": {
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    "tools/packlib.py": {
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    "tools/road_topology_evidence.py": {
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    "tools/verify_air_timetable.py": {
+      "sha256": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8",
+      "git_blob": "08a610987d70d119704aef316294fb01290e376d"
+    },
+    "tools/verify_city_smoke.py": {
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    "tools/verify_city_terrain_audit.py": {
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    "tools/verify_client_smoke.py": {
+      "sha256": "21b7bf3f7b1e9032a45539271c857fbee394dc120d7055e92956fe90586942b1",
+      "git_blob": "b9a0af1b8f1b93b10f5c6338732304727d1a23c3"
+    },
+    "tools/verify_interface_journeys.py": {
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    "tools/verify_modern_costs.py": {
+      "sha256": "20dc6fabc49234ae498f4f9370c1fc0ae5cc076c59a5e93058bc6f3a38f325c4",
+      "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422"
+    },
+    "tools/verify_modern_journeys.py": {
+      "sha256": "47db2f66b13e3a0ddb47ef52468d67c0cc98396ec710fce509d18219e71bffcd",
+      "git_blob": "b7cd284517cc4c9c165c5be33a207dbacb2d1dd0"
+    },
+    "tools/verify_modern_smoke.py": {
+      "sha256": "7baae24332980c379b99dbc35088f6998db21a46d4f63161762073d849e3bb0f",
+      "git_blob": "f060967dec51ec6f78fd61dc286f03f74d9789ee"
+    },
+    "tools/verify_native_timetable.py": {
+      "sha256": "82e29cf021cab8ad285f0e3895300e433ffe4cd1f6cb133f8b1b8a12d7bc3ff0",
+      "git_blob": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e"
+    },
+    "tools/verify_tournament_enrollment.py": {
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    }
+  },
+  "additional_frozen_inputs": {
+    "asset-library/modern-infrastructure.json": {
+      "sha256": "72c1caaefd9161949a1db4e529421ffd494cdf56f35b23174871af00cb85bd6b",
+      "git_blob": "75c643b7df40b615f3bde767f6e37416012a708c"
+    },
+    "addon/src/main/resources/data/huntersgates/powers/catalog.json": {
+      "sha256": "76c6dc50787164150e76af466498e326bbf50aadfacddc12a7caa27095ac5642",
+      "git_blob": "319f2679d401ccdc396b2001c5a0c2c8889d03da"
+    },
+    ".github/workflows/modern-world.yml": {
+      "sha256": "cfef23a8b58a1b13e96d1fef9b0b9004365cddf09d4af83433bd04123d3c677e",
+      "git_blob": "3b84458f97919450f000f407071c96fade3e3ffc"
+    },
+    "tools/verify_modern_journeys.py": {
+      "sha256": "47db2f66b13e3a0ddb47ef52468d67c0cc98396ec710fce509d18219e71bffcd",
+      "git_blob": "b7cd284517cc4c9c165c5be33a207dbacb2d1dd0"
+    }
+  },
+  "verifier_script_sha256": "482e83e4af679b5aae1594d47635ece04fc9bc957fe240b590e6ca63d62d6bf6",
+  "validation_method": "Unchanged original verifier including foundation, all paid journeys, native waits/motion/fares, aircraft and reload; no collection hooks or assertion changes.",
+  "original_member_count": 49,
+  "original_member_bytes_unchanged": true,
+  "original_status": "failed",
+  "original_current_step": "wait for a real empty charter aircraft with open doors",
+  "original_error": "Disposable city fixture watchdog: total deadline exceeded",
+  "independent_validation_exit_code": 1,
+  "validation_error": {
+    "type": "ValueError",
+    "message": "The modern-world run did not finish successfully.",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/verify-normal-journeys.py\", line 86, in <module>\n    facts = validator.verify(original, SOURCE, 24, 1024)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/frozen-verifier-source/tools/verify_modern_journeys.py\", line 400, in verify\n    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/frozen-verifier-source/tools/verify_modern_smoke.py\", line 287, in verify\n    facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/frozen-verifier-source/tools/verify_modern_smoke.py\", line 148, in validate\n    require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/frozen-verifier-source/tools/verify_city_smoke.py\", line 89, in require\n    raise ValueError(message)\nValueError: The modern-world run did not finish successfully.\n"
+  },
+  "facts": null,
+  "facility_readiness_records_observed": 8,
+  "all_eight_readiness_records_validated": true,
+  "human_visual_acceptance": "not_claimed",
+  "full_phase7_matrix_acceptance": false
+}

@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T14:55:48.716242+00:00",
+  "reviewer": "timber_failure_review",
+  "scope": "Read-only evidence and pinned-native static probes. No gameplay rerun, simulator/clock tick, production edit or remote mutation.",
+  "run_id": 47119723152,
+  "job_id": 144300191270,
+  "evidence_authentication": "../independent-verification.json",
+  "original_job_log_sha256": "bc01fa0371a969f0ba941591510a031e50c544dcf82d9ef02f3229017f0aeec1",
+  "pinned_native_jar": {
+    "name": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "classes_sha256": {
+      "org/mtr/core/data/Vehicle.class": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+      "org/mtr/core/data/VehiclePosition.class": "e2f606b9614dd2175fcec91e6b9cb6c22808268e10139c85161921e11e43e007",
+      "org/mtr/core/data/VehicleCar.class": "e2c25e33c06bc166c42bd97113ed6ee19a51f1b41b9067c91fb5b33ba346d253",
+      "org/mtr/core/data/Siding.class": "0443a9917834201348583f5d8a25af1b6bb50d524d8d51d733c5bdb9c23c239f",
+      "org/mtr/core/data/TransportMode.class": "98173bd7bdf60d006c080af19016c780ef0dc0068b2f13cf771ac70d63888723",
+      "org/mtr/core/data/VehicleExtraData.class": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+      "org/mtr/core/data/PathData.class": "88a468bae3bfe6c3dcf1c65e826e2199cdaa1baf6fcb1f06c5c49dad15d38e36",
+      "org/mtr/core/data/Data.class": "8d7c84e44ff48bd8e4351e114ccd81833787050333ff02fe79091a7df8f48989",
+      "org/mtr/core/data/Rail.class": "3f4e3e04d51a6b29d47eb0156031635d470074aa733397dc765b3618dcae3ca1",
+      "org/mtr/core/path/SidingPathFinder.class": "96a973999c88a11d4f9cc834cd1b57380354b2c34a3a81f191b68c42f8e6006f"
+    }
+  },
+  "unchanged_frozen_sources": {
+    "addon/src/main/java/com/huntersandgates/transport/service/AirportGeometry.java": {
+      "sha256": "b369755e227819a6a28f90010a7dfe8c4a6077cfc470e07905e4f1852192d79e",
+      "matches_frozen_c06c855fe": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/MtrNativeAdapter.java": {
+      "sha256": "b6100ba73f1230e929663a551e9f2858e006c0f3909aa680bb230d03a587dd24",
+      "matches_frozen_c06c855fe": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/AirApproachPlan.java": {
+      "sha256": "21c5298c9b7120ce3661448ad4717a35f913441153c13b81e9f3df67eb68de4a",
+      "matches_frozen_c06c855fe": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructurePlan.java": {
+      "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+      "matches_frozen_c06c855fe": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java": {
+      "sha256": "8c096261e0b3d709c13e6303543c0f1808b5453d749db908a85d7e21db7ff94f",
+      "matches_frozen_c06c855fe": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java": {
+      "sha256": "c8c539333bb202515275d11516c8cecc20796aba42693c3f14c268c25ee33988",
+      "matches_frozen_c06c855fe": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/SingleTrackDispatch.java": {
+      "sha256": "4bac90c0caa92cea4d6f4611a03ff0a6eab0f32b05de967532f87941e0935627",
+      "matches_frozen_c06c855fe": true
+    }
+  },
+  "observed": {
+    "snapshots": 2,
+    "recorded_at": [
+      "2026-12-03T14:37:17.211861240Z",
+      "2026-12-03T14:37:19.284994507Z"
+    ],
+    "server_ticks": [
+      39787,
+      39828
+    ],
+    "native_millis": [
+      1796308127940,
+      1796308129990
+    ],
+    "native_elapsed_between_snapshots_ms": 2050,
+    "all_four_fleet_records_unchanged": true,
+    "fleet_count": 4,
+    "all_valid_on_route_zero_speed": true,
+    "captured_shared_ordered_segment": [
+      [
+        -2201,
+        384,
+        576
+      ],
+      [
+        1912,
+        384,
+        -416
+      ]
+    ],
+    "captured_directions": {
+      "forward": 2,
+      "reverse": 2
+    },
+    "age_of_raw_lastMovementMillis_at_first_snapshot_ms": {
+      "-4000096817938300061": 1964800,
+      "5648104190675093164": 1939650,
+      "-4273518749666453684": 1658700,
+      "4684611023915260196": 1964850
+    },
+    "ticket_waiting_paid": 5,
+    "ticket_binding_matches": true,
+    "configured_manual_sidings": [
+      false,
+      false
+    ],
+    "raw_manualCooldown_atoOverride_or_live_occupancy_captured": false,
+    "watchdog_scope": "Total fixture watchdog2700010/2700000ms; current flight step only3306/240000ms. No individual flight timeout or canonical acceptance."
+  },
+  "native_overlap_probe": {
+    "exit_code": 0,
+    "configured_length_from_native_Siding_getTotalVehicleLength": 30.0,
+    "native_stopping_space": 16.0,
+    "continuous_movement": false,
+    "opposing_leader_head_gap_m": 3.551492049454282,
+    "same_direction_headway_m": 46.0,
+    "all_four_reconstructed_zero_speed_queries_predict_blocked_distance_zero": true,
+    "self_only_controls_clear": true,
+    "same_direction_only_leaders_clear_followers_remain_blocked": true,
+    "actual_native_api_executed": [
+      "Siding.getTotalVehicleLength",
+      "VehiclePosition.addSegment",
+      "VehiclePosition.getClosestOverlap"
+    ],
+    "source_derived_not_directly_called": [
+      "Vehicle.getBlockedBounds",
+      "Vehicle.railBlockedDistance",
+      "Vehicle.simulateStopped"
+    ],
+    "limit": "Reconstructed occupancy from recorded positions; original live occupancy maps, signal reservations and evaluated blockage branch were not captured."
+  },
+  "native_static_path_probe": {
+    "exit_code": 0,
+    "simulator_created": false,
+    "gameplay_or_clock_advanced": false,
+    "baseline_leg_sections": [
+      23,
+      23
+    ],
+    "all_23_baseline_sections_shared_with_opposite_directions": true,
+    "exact_captured_cruise_segment_recreated": {
+      "ordered_position_1": [
+        -2201,
+        384,
+        576
+      ],
+      "ordered_position_2": [
+        1912,
+        384,
+        -416
+      ],
+      "length": 4270.6937750849775,
+      "out_reverse": false,
+      "in_reverse": true,
+      "in_ground_graph": false
+    },
+    "existing_runway_outbound_only": {
+      "native_inbound_ends": 0,
+      "native_outbound_ends": 2,
+      "both_paths_failed": true
+    },
+    "existing_runway_inbound_only": {
+      "native_inbound_ends": 2,
+      "native_outbound_ends": 0,
+      "both_paths_failed": true
+    },
+    "coordinate_basis": "AirportGeometry offsets and captured siding endpoints: local gate[-805,72,-80] to[-837,72,-80], runway end[-953,72,-80]; far gate[516,72,240] to[548,72,240], runway end[664,72,240].",
+    "limit": "Static native pathfinding establishes route geometry and one-way control failures; it does not establish moving-fleet completion or a production repair."
+  },
+  "assessment": {
+    "classification": "Strong source-supported inference of native opposing-aircraft occupancy deadlock, independently confirmed coordinate math and static path geometry.",
+    "integration_defect": "Generated bidirectional terminal-ended airports produce reciprocal identical flight segments while AIRPLANE is excluded from existing departure admission and instant-deployed with two vehicles per siding.",
+    "not_claimed": [
+      "Observed original live blockage branch",
+      "Individual flight deadline failure",
+      "Historical canonical timber failure root cause",
+      "Successful flight repair",
+      "Canonical Phase7 acceptance"
+    ],
+    "smallest_candidate": "Extend existing native departure admission to AIRPLANE with explicit logical flight-link conflict connectivity, suppress instant deployment, keep one vehicle per managed siding and bump saved dispatch-policy fingerprint. Retain original native physics, route geometry, low-altitude airspace proof, collision and clock. No code implemented.",
+    "why_not_one_speed_change": "Native Data.sync requires degree1 runway endpoints and a positive directional speed; one-way on the existing single runway removes either arrival or departure, as both native path controls demonstrate.",
+    "why_not_ground_signals_alone": "Rail.reserveRail follows physically connected same-color rail caches; virtual flight rails are not in the ground graph, so disconnected airport signal sections do not acquire shared reservation authority.",
+    "risks": [
+      "Admission components must cover every depot actual route, including reposition legs.",
+      "One vehicle and no instant deployment alter availability/capacity although native frequency/timebase remain unchanged.",
+      "Serializing a connected airport network can increase boarding waits; original rendered budgets must remain gates.",
+      "Already-on-route saved deadlocks are not healed by new departure admission; changed policy requires explicit save compatibility handling."
+    ],
+    "required_production_proof": [
+      "Deterministic native two-depot baseline reproduces opposing occupation and blocked progress without modifying vehicle pose, clocks or collision.",
+      "Same focused test after correction observes each original depot vehicle depart, open native doors at both public gates, fly above380, return to own siding, preserve identity and retain native schedule.",
+      "Independent native route component can progress concurrently while shared component remains exclusive.",
+      "Original full rendered outbound/return passenger flight and same-world reopen pass with original step/total limits; inspect actual flight imagery."
+    ],
+    "peer_review": "facility_verification independently checked coordinate math against pinned bytecode; found no math flaw and confirmed inference/availability/saved-world limitations."
+  },
+  "files": {
+    "Data-Rail.javap.gz": {
+      "bytes": 16276,
+      "sha256": "89508990a29cb0794a0a27206584745174d68a2b50e620e6c684a448cf628e72"
+    },
+    "FlightHeadwayProbe.java": {
+      "bytes": 3471,
+      "sha256": "d8853e3f48d15bb77447e9a32459cea64761f2daab46bcd294a4046a8ab7ea9f"
+    },
+    "FlightPathProbe.java": {
+      "bytes": 4150,
+      "sha256": "027648e8160079758b401a835193035af3a74fff648a07542fefa794d936d2bd"
+    },
+    "SidingPathFinder.javap.gz": {
+      "bytes": 6730,
+      "sha256": "e26d2b6ae5ca5b51505f78c4857bb34340cd6957f544b6c68025e02c70772749"
+    },
+    "TransportMode-VehiclePosition.javap.gz": {
+      "bytes": 2012,
+      "sha256": "496fffc5c2f489c7230c04b4a7263b355d168d2f678236894b0229e7c86207ae"
+    },
+    "Vehicle.javap.gz": {
+      "bytes": 16568,
+      "sha256": "1102978a74870fceaa6c86f05fa21f53f6605f20c1b2362f3491ec3dc7100869"
+    },
+    "flight-snapshots.json": {
+      "bytes": 32590,
+      "sha256": "ed24db53e0137060e4b54ea4f7def4cd39ab87e31a0f86f342e52bfbdb1a03e4"
+    },
+    "native-overlap-result.json": {
+      "bytes": 1707,
+      "sha256": "92140544fc20a812a1ffdc32a29b4c40939a4a30fc1246beb1983c198ae24c1d"
+    },
+    "native-overlap-stderr.log": {
+      "bytes": 87,
+      "sha256": "15271892c79a479ed93cba2504234a3c193ab3adbe55a54164c15cbd2c76f4a7"
+    },
+    "native-path-result.json": {
+      "bytes": 9419,
+      "sha256": "6dbb93ac739e49418715ee4463b65f26fbb95543b905d3d471fa109015ed4b7e"
+    },
+    "native-path-stderr.log": {
+      "bytes": 87,
+      "sha256": "15527b46a8208832803d06fcf4cd716111942f60b1b5379ce1f9e80e133f0137"
+    },
+    "native-path-stdout.log": {
+      "bytes": 9543,
+      "sha256": "9bc7a7a72f6b8f41c8c5f42926f53bb365d7a2d6258cb4918e403eeebf3c634a"
+    }
+  }
+}

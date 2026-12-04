@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "files": {
+    "attempt-2/original/native-latest.log.gz": {
+      "origin": "hosted-attempt-2/modern-cadence/original/native-latest.log.gz",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/native-stdout.log.gz": {
+      "origin": "hosted-attempt-2/modern-cadence/original/native-stdout.log.gz",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/native.xml": {
+      "origin": "hosted-attempt-2/modern-cadence/original/native.xml",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/result.json": {
+      "origin": "hosted-attempt-2/modern-cadence/original/result.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/source.json": {
+      "origin": "hosted-attempt-2/modern-cadence/original/source.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/native-exit.json": {
+      "origin": "hosted-attempt-2/modern-cadence/original/native-exit.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/native-identities.json": {
+      "origin": "hosted-attempt-2/modern-cadence/original/native-identities.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/originals.json": {
+      "origin": "hosted-attempt-2/modern-cadence/original/originals.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/gameTestServerRunProgramArgs.txt": {
+      "origin": "hosted-attempt-2/modern-cadence/original/gameTestServerRunProgramArgs.txt",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/gameTestServerRunVmArgs.txt": {
+      "origin": "hosted-attempt-2/modern-cadence/original/gameTestServerRunVmArgs.txt",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/gameTestServerLegacyClasspath.txt": {
+      "origin": "hosted-attempt-2/modern-cadence/original/gameTestServerLegacyClasspath.txt",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original/gameTestServerLog4j2.xml": {
+      "origin": "hosted-attempt-2/modern-cadence/original/gameTestServerLog4j2.xml",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/job-original.log.gz": {
+      "origin": "hosted-attempt-2/modern-cadence/job-original.log.gz",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/job-final.json": {
+      "origin": "hosted-attempt-2/modern-cadence/job-final.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/job-log-receipt.json": {
+      "origin": "hosted-attempt-2/modern-cadence/job-log-receipt.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/artifact.json": {
+      "origin": "hosted-attempt-2/modern-cadence/artifact.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/download-receipt.json": {
+      "origin": "hosted-attempt-2/modern-cadence/download-receipt.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/original-members.json": {
+      "origin": "hosted-attempt-2/modern-cadence/original-members.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/verification.json": {
+      "origin": "hosted-attempt-2/modern-cadence/verification.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/audit-exit.json": {
+      "origin": "hosted-attempt-2/modern-cadence/audit-exit.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "seals/attempt-2-audit-index.json": {
+      "origin": "hosted-attempt-2/audit-index.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "seals/attempt-2-checksums.json": {
+      "origin": "hosted-attempt-2/checksums.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/native-latest.log.gz": {
+      "origin": "hosted-attempt-3/modern-cadence/original/native-latest.log.gz",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/native-stdout.log.gz": {
+      "origin": "hosted-attempt-3/modern-cadence/original/native-stdout.log.gz",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/native.xml": {
+      "origin": "hosted-attempt-3/modern-cadence/original/native.xml",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/result.json": {
+      "origin": "hosted-attempt-3/modern-cadence/original/result.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/source.json": {
+      "origin": "hosted-attempt-3/modern-cadence/original/source.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/native-exit.json": {
+      "origin": "hosted-attempt-3/modern-cadence/original/native-exit.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/native-identities.json": {
+      "origin": "hosted-attempt-3/modern-cadence/original/native-identities.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/originals.json": {
+      "origin": "hosted-attempt-3/modern-cadence/original/originals.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/gameTestServerRunProgramArgs.txt": {
+      "origin": "hosted-attempt-3/modern-cadence/original/gameTestServerRunProgramArgs.txt",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/gameTestServerRunVmArgs.txt": {
+      "origin": "hosted-attempt-3/modern-cadence/original/gameTestServerRunVmArgs.txt",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/gameTestServerLegacyClasspath.txt": {
+      "origin": "hosted-attempt-3/modern-cadence/original/gameTestServerLegacyClasspath.txt",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original/gameTestServerLog4j2.xml": {
+      "origin": "hosted-attempt-3/modern-cadence/original/gameTestServerLog4j2.xml",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/job-original.log.gz": {
+      "origin": "hosted-attempt-3/modern-cadence/job-original.log.gz",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/job-final.json": {
+      "origin": "hosted-attempt-3/modern-cadence/job-final.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/job-log-receipt.json": {
+      "origin": "hosted-attempt-3/modern-cadence/job-log-receipt.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/artifact.json": {
+      "origin": "hosted-attempt-3/modern-cadence/artifact.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/download-receipt.json": {
+      "origin": "hosted-attempt-3/modern-cadence/download-receipt.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/original-members.json": {
+      "origin": "hosted-attempt-3/modern-cadence/original-members.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/verification.json": {
+      "origin": "hosted-attempt-3/modern-cadence/verification.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/audit-exit.json": {
+      "origin": "hosted-attempt-3/modern-cadence/audit-exit.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "seals/attempt-3-audit-index.json": {
+      "origin": "hosted-attempt-3/audit-index.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "seals/attempt-3-checksums.json": {
+      "origin": "hosted-attempt-3/checksums.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/gate-semantic-review.json": {
+      "origin": "hosted-attempt-2/modern-cadence/gate-semantic-review.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-2/gate-witnesses.json": {
+      "origin": "hosted-attempt-2/modern-cadence/gate-witnesses.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/gate-independent-semantic-review.json": {
+      "origin": "hosted-attempt-3/modern-cadence/gate-independent-semantic-review.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "attempt-3/gate-independent-witnesses.json.gz": {
+      "origin": "hosted-attempt-3/modern-cadence/gate-independent-witnesses.json.gz",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "gate-credit-oracle-correction.patch": {
+      "origin": "gate-credit-oracle-correction.patch",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "gate-credit-oracle-correction-review.json": {
+      "origin": "gate-credit-oracle-correction-review.json",
+      "kind": "unchanged original or sealed receipt"
+    },
+    "diagnostic-sources/attempt-2/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": {
+      "origin": "git:f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-2/addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java": {
+      "origin": "git:f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c:addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-2/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java": {
+      "origin": "git:f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-2/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java": {
+      "origin": "git:f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-2/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java": {
+      "origin": "git:f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-2/addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json": {
+      "origin": "git:f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c:addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-3/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": {
+      "origin": "git:54069d33e82615740c82bedb6f0460c33381e951:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-3/addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java": {
+      "origin": "git:54069d33e82615740c82bedb6f0460c33381e951:addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-3/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java": {
+      "origin": "git:54069d33e82615740c82bedb6f0460c33381e951:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-3/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java": {
+      "origin": "git:54069d33e82615740c82bedb6f0460c33381e951:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-3/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java": {
+      "origin": "git:54069d33e82615740c82bedb6f0460c33381e951:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "diagnostic-sources/attempt-3/addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json": {
+      "origin": "git:54069d33e82615740c82bedb6f0460c33381e951:addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "kind": "exact immutable diagnostic source; authenticated by original source.json"
+    },
+    "raw-key-events.txt": {
+      "origin": "derived from exact original native-latest.log lines; source and line mappings inside",
+      "kind": "verbatim selected original lines with navigation headers"
+    },
+    "clean-integration-source.json": {
+      "origin": "git:b9c967bb54dd76fd172a5b6e9f4896c7bf9f3a3f",
+      "kind": "new read-only integration source mapping; no integration acceptance claim"
+    },
+    "limits/full-city-verification.json": {
+      "origin": "hosted-attempt-2/full-city/verification.json",
+      "kind": "unchanged sealed scope-limit receipt only; no full-city logs or artifacts copied"
+    }
+  }
+}

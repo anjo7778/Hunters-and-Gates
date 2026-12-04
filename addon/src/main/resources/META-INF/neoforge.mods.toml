@@ -113,3 +113,7 @@ side="BOTH"
 [[mixins]]
 config="huntersgates.workshop.mixins.json"
 requiredMods=["hunter_society","slrforge"]
+
+[[mixins]]
+config="huntersgates.dungeons.mixins.json"
+requiredMods=["slrdungeons"]

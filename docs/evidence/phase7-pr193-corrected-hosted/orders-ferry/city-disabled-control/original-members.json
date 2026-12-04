@@ -1,0 +1,23 @@
+[
+  {
+    "path": "city-order-control-forward/city-order-control-evidence/result.json",
+    "bytes": 206270,
+    "compressed_bytes": 25277,
+    "crc32": "4ac3473d",
+    "sha256": "536ed26ea743963f1e37d675af56e6a0061fc8d426983989f2e84d953bedf43d"
+  },
+  {
+    "path": "city-order-control-reverse/city-order-control-evidence/result.json",
+    "bytes": 207115,
+    "compressed_bytes": 25468,
+    "crc32": "e57fd960",
+    "sha256": "a7b1687a015b5a04faa16494837f156ee21604567a89e788bf3f0c4d4881c719"
+  },
+  {
+    "path": "city-order-control-comparison.json",
+    "bytes": 74936,
+    "compressed_bytes": 8626,
+    "crc32": "03a6434d",
+    "sha256": "d40e9477ea7a65dba4f9f5abf708fe2b0236dc46c459b72d67ca624877375ca0"
+  }
+]

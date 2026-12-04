@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T18:20:39.031682+00:00",
+  "purpose": "Compact source-bound evidence for the native dossier guild-label fixture correction; full archives are retained separately.",
+  "tested_local_source": {
+    "commit": "c851de142f3e359746d77cbc9884757a17b6437b",
+    "tree": "8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28",
+    "base_commit": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+    "base_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+    "changed_java_file": "addon/src/clientTest/java/com/huntersandgates/test/client/NativePresentationClientProbe.java",
+    "changed_java_sha256": "782a2ff8197fd0c76331dd6cf18b3d8b182394cb40d6d66cd5de0b4ad302069d"
+  },
+  "outcomes": [
+    {
+      "name": "Original hosted PR193 client run",
+      "result": "failed",
+      "run_id": 47160648485,
+      "job_id": 144446828656,
+      "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+      "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+      "completed_checks": 2535,
+      "recorded_screenshots": 290,
+      "failed_workflow_step": "Require current successful client evidence",
+      "failed_fixture_step": "public dossier preserves native profile model and skin",
+      "error": "java.lang.IllegalStateException: Portrait drawing must preserve the actual native labels, skins and functional ranks",
+      "strict_validators_accepted": false,
+      "result_sha256": "27cf896d6cfa8032b0d8999373e9c5e2032d4643a97cec92c0c103da86485730",
+      "archived_zip": {
+        "path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828656/artifact-15753779845.zip",
+        "bytes": 61551008,
+        "sha256": "3f10b38ba6e47debfacad712032f97a240921760fed2189c35ba83b1f1647a8d",
+        "included_in_bundle": false
+      },
+      "receipt": "hosted-failure/independent-validation.json"
+    },
+    {
+      "name": "First local candidate attempt",
+      "result": "incomplete; Java exit137",
+      "source_commit": "c851de142f3e359746d77cbc9884757a17b6437b",
+      "source_tree": "8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28",
+      "gradle_process_exit": 1,
+      "java_exit": 137,
+      "original_report_status": "running",
+      "completed_checks": 783,
+      "recorded_screenshots": 57,
+      "current_step": "gallery native sync bloodcraft_2",
+      "interpretation": "Process terminated before dossier check; no test assertion failure or successful validation is established",
+      "archived_zip": {
+        "path": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt1/original-client-evidence.zip",
+        "bytes": 13126863,
+        "sha256": "6e969b5fbfa6b7f5b4e24cdbb2e0a74dc0321cb90fc68d39d2bfd3b474576a4b",
+        "included_in_bundle": false
+      },
+      "receipt": "first-local-attempt/receipt.json"
+    },
+    {
+      "name": "Second complete local candidate attempt",
+      "result": "passed",
+      "source_commit": "c851de142f3e359746d77cbc9884757a17b6437b",
+      "source_tree": "8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28",
+      "process_exit": 0,
+      "tracked_source_clean_after_run": true,
+      "completed_checks": 3495,
+      "recorded_screenshots": 404,
+      "required_captures": 384,
+      "required_missing": [],
+      "world_frames": 10218,
+      "strict_validators": [
+        {
+          "module": "verify_client_smoke",
+          "accepted": true,
+          "source_sha256": "21b7bf3f7b1e9032a45539271c857fbee394dc120d7055e92956fe90586942b1",
+          "log": "verify_client_smoke.log"
+        },
+        {
+          "module": "verify_phase2_appearance",
+          "accepted": true,
+          "source_sha256": "48f945dba7f147436b3308e0777cf50b2732597607fd2ca07fbc51678e9ab4b6",
+          "log": "verify_phase2_appearance.log"
+        }
+      ],
+      "original_result": {
+        "gzip": "result-original.json.gz",
+        "decompressed_bytes": 1093998,
+        "decompressed_sha256": "b1971c6357687988d601fd0298c2361dd25418eb52fd83bf95fcf0b6e4d980c8"
+      },
+      "original_process_log": {
+        "gzip": "process-original.log.gz",
+        "decompressed_bytes": 963048,
+        "decompressed_sha256": "381978751ebfbf5242024fc54fd1f97585a76bfe4dba118010e58a0322ad7b84"
+      },
+      "archived_zip": {
+        "path": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/original-client-evidence.zip",
+        "bytes": 68989618,
+        "sha256": "6f4b3584662b0fc5c931d7cdfc8c9bb15e7a328a2ff8bbc5b831ccb58cb509bc",
+        "included_in_bundle": false
+      },
+      "validation_receipt": "validation-receipt.json",
+      "retention_receipt": "retention-receipt.json",
+      "visual_review": "visual-review.json"
+    }
+  ],
+  "correction_scope": "The test fixture records the exact authorized GuildBrandingService.MemberMark after real license publication and expects that native guild suffix together with every original four-actor UUID/name/rank/visibility/skin/native-S condition. Failure-only diagnostics were added. Production behavior, full plan, original assertions and deadlines were preserved; no manual identity refresh or sync was added.",
+  "image_provenance": [
+    {
+      "file": "selected-originals/society_hunter_dossier.png",
+      "run": "second local candidate attempt",
+      "source_commit": "c851de142f3e359746d77cbc9884757a17b6437b",
+      "meaning": "Readable native X dossier with portrait, active license and authorized guild name."
+    },
+    {
+      "file": "selected-originals/native_registered_nameplates.png",
+      "run": "second local candidate attempt",
+      "source_commit": "c851de142f3e359746d77cbc9884757a17b6437b",
+      "meaning": "Four native actors with guild-suffixed nameplates; long strings overlap at the unchanged camera distance."
+    },
+    {
+      "file": "hosted-failure/npc_squad_heal.png",
+      "run": "original hosted PR193 client run",
+      "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+      "meaning": "Original intervening frame showing the legitimate guild suffix projected onto the public actors before the failed dossier gate; this remains failed-run evidence."
+    }
+  ],
+  "scope_limits": [
+    "This is a local correction-candidate pass. It does not turn the original failed hosted job into a pass or establish fresh hosted combined acceptance.",
+    "The first local process termination occurred before the dossier gate and remains an incomplete attempt, not an assertion failure or passing test.",
+    "All original local evidence files were unchanged during strict validation. The original result retains human_visual_acceptance=not_claimed. Independent agent review covered exactly 40 original frames: eleven upstream phone, twenty-three Phase7 phone, one additional regional map, two native presentation and three forge frames.",
+    "Only three unchanged illustrative PNGs are included here. Other selected_copy paths in the byte-identical visual receipt refer to the separately retained independent-review directory; complete originals are in the source-bound archive. No image was edited or synthesized.",
+    "Small overlapping nameplates do not visually establish every character. Mandatory original client predicates establish exact all-four registered ranks, identities, native functional S ranks, visibility and skins.",
+    "Curios has no dedicated screenshot in the original plan. Actual native slot/activation/charge/cooldown/rejection proof passed, while actual_reconnect and aegis_live_discovery remain false.",
+    "Forge proof is controlled_native_visual_only. Phone unavailable-registry pages do not prove property, safety or transport service behavior. Normal journey and remaining hosted acceptance are separate tasks."
+  ],
+  "receipt_reference_note": "Receipts are byte-for-byte copies of their original authorship locations. Any original external-path or filename references are retained verbatim; this manifest identifies the packaged paths and separate archive locations.",
+  "copied_files": [
+    {
+      "file": "validation-receipt.json",
+      "bytes": 7256,
+      "sha256": "ea09d1cbb23bddb54992e90525a0b6128ba2fd3d7a8bdd2b885e28c7dbbe59ec",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/independent-review/validation-receipt.json"
+    },
+    {
+      "file": "visual-review.json",
+      "bytes": 15624,
+      "sha256": "0d9cfe9dffedfc4fe8867b68869bac2ce486705ff33c3beb687ce446c4b87c3f",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/independent-review/visual-review.json"
+    },
+    {
+      "file": "original-files.json",
+      "bytes": 68279,
+      "sha256": "18463121d286e4da1b39a305dfdb9aa08600dfbbc067f47532815358e04780eb",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/independent-review/original-files.json"
+    },
+    {
+      "file": "result-original.json.gz",
+      "bytes": 102033,
+      "sha256": "e8cb1f0305562416ad6cf1ad264d767379469f8e9e7aadb70c1b40a782026a80",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/result-original.json.gz"
+    },
+    {
+      "file": "process-original.log.gz",
+      "bytes": 76424,
+      "sha256": "e5383ad269ffce51bed5af28bf65a0925278bf7563552d096061cb0f689f405d",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/process-original.log.gz"
+    },
+    {
+      "file": "retention-receipt.json",
+      "bytes": 73683,
+      "sha256": "58187fb9f9c286dfd018c723be8f8c9e093d98f881b8155bc05962df69788919",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/retention-receipt.json"
+    },
+    {
+      "file": "verify_client_smoke.log",
+      "bytes": 46,
+      "sha256": "6668ae299067ea011501cb89dd6456c0a3b6752c432d39416e8daed2c6412415",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/independent-review/verify_client_smoke.log"
+    },
+    {
+      "file": "verify_phase2_appearance.log",
+      "bytes": 197,
+      "sha256": "fb2fbe158a6843237295f9ee651e50d5c9377b41168c049fe91c801c9b573bec",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/independent-review/verify_phase2_appearance.log"
+    },
+    {
+      "file": "selected-originals/society_hunter_dossier.png",
+      "bytes": 52996,
+      "sha256": "d4eaf50d15d158fa82ad930f8a9a2a88ad6e3034df16dc4b224be1b9ee482529",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/independent-review/selected-originals/society_hunter_dossier.png"
+    },
+    {
+      "file": "selected-originals/native_registered_nameplates.png",
+      "bytes": 113763,
+      "sha256": "7a8589922c8c0d66e0053a9af8826b1dec07ab37b199627beed2c6d6df9da21e",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt2/independent-review/selected-originals/native_registered_nameplates.png"
+    },
+    {
+      "file": "hosted-failure/independent-validation.json",
+      "bytes": 5165,
+      "sha256": "1102ded626fd8a6a3d4dc477330a92af3a851366b0f0c67fe86f9e7ec5843996",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828656/independent-validation.json"
+    },
+    {
+      "file": "hosted-failure/source-audit-receipt.json",
+      "bytes": 2221,
+      "sha256": "bcd38f818ede56a07c085280f19637db1c6a4219569fd0c1d93f586900fc7480",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828656/source-audit-receipt.json"
+    },
+    {
+      "file": "hosted-failure/failure-excerpt.txt",
+      "bytes": 1544,
+      "sha256": "504ba75003f196b39eb024be3378df160e3e68d3e3b0e440bb3c1406c7111ee8",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828656/failure-excerpt.txt"
+    },
+    {
+      "file": "hosted-failure/npc_squad_heal.png",
+      "bytes": 122305,
+      "sha256": "b26742c56278c5e501b47c163b5df12e56c1b015b6fde0e45c65453babf141c7",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828656/selected-originals/npc_squad_heal.png"
+    },
+    {
+      "file": "first-local-attempt/receipt.json",
+      "bytes": 16798,
+      "sha256": "163a9a3b75ae4453742dfb8a14b17954d7021a5959f068937dcd831b14e311d2",
+      "copied_byte_identical_from": "/workspace/scratch/a74b51486894/phase7-ci-193/local-client-c851-attempt1/receipt.json"
+    }
+  ],
+  "copied_payload_bytes": 658334,
+  "packaging_checks": {
+    "all_copies_byte_identical": true,
+    "all_three_external_zip_sha256_rechecked": true,
+    "compressed_original_result_and_log_decompressed_hashes_match": true,
+    "originals_or_source_modified": false,
+    "full_zip_copied": false,
+    "staged_or_committed": false
+  }
+}

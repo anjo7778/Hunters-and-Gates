@@ -1,0 +1,31 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :verifyTaczCandidate
+> Task :prepareGameTestEnvironment
+
+> Task :downloadAssets
+Loaded 131 artifacts from /tmp/phase7-isolated-integration-a74b51486894/addon/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/6f45ea829e0722691d5758ae0e330d6ad10f4734/17.json
+
+> Task :writeGameTestServerLegacyClasspath
+> Task :prepareGameTestServerRun
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :verifyPinnedDependencies
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGameTestJava UP-TO-DATE
+> Task :processGameTestResources UP-TO-DATE
+> Task :gameTestClasses UP-TO-DATE
+
+> Task :verifyGameTestRuntimeIsolation
+Linked 140 GameTest holders in pack-cities-transport-society-no-tacz using isolated compiled output.
+
+> Task :captureFocusedNativeLaunch
+Captured current native launcher without starting JavaExec.
+
+BUILD SUCCESSFUL in 15s
+13 actionable tasks: 8 executed, 5 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

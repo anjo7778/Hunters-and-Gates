@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T21:18:00.884065+00:00",
+  "diagnostic_only": true,
+  "full_phase7_acceptance": false,
+  "profile": "modern-cadence",
+  "run_id": 47204047728,
+  "job_id": 144603215408,
+  "source_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+  "source_tree": "605d508c72d2b47fe051305f594ad78b32a1c44d",
+  "same_tree_local_commit": "f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c",
+  "source_files_matched": [
+    {
+      "path": ".github/workflows/phase7-native-transition-diagnostic.yml",
+      "bytes": 23172,
+      "sha256": "8ef0ceb3797e2065407da0b67141d348014e1d402b92c51669403174c468171c"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 39173,
+      "sha256": "b4be4e4ee415833472206b822cf473d6495b63066c88dba5ad6d76a290ac71f4"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 6314,
+      "sha256": "e4cbd7533b9d7aebba024cc3441ae7f18a3b3279c86ac310eb1b2ef4072780d0"
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 4662,
+      "sha256": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java",
+      "bytes": 40893,
+      "sha256": "3c30bff4a293c9162f295b28306057c22f47a05ffe1a525703b80e84a2489ff0"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+      "bytes": 40520,
+      "sha256": "2bf3652983d8063df19fc024e78f649a83f88bffa7e8eced66161f91adaf445f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "bytes": 65548,
+      "sha256": "b7886444e480bbe1bc650b251b00987b21c849d86da847578fa71d5e472384e7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java",
+      "bytes": 1900,
+      "sha256": "c222a075c7f520d4e0cf12e13ea7c0d80be98a404aff435a34b9ae912cbcc38a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java",
+      "bytes": 939,
+      "sha256": "fba547e4ab6eea45e21d5cb62145617b34479c22333e06f3fd53487345ab87c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java",
+      "bytes": 1541,
+      "sha256": "027781e0208b6dd2596331e07cf2d21a3fec67a7b50bbaa60ff772cf21ec2df7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java",
+      "bytes": 1365,
+      "sha256": "bce660fb0787d95ce1b0476c332a375bb85b6ba8b51bc5da396582be3ff9218d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+      "bytes": 1799,
+      "sha256": "d16be82e2f6b152680b3c07c958cb7a69ff71c8850820307c6169bb5e5887464"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "bytes": 389,
+      "sha256": "b345eba41b1a754100d8318d06fb6c6fd62317137319a3cad65296c1a8e2ce4e"
+    },
+    {
+      "path": ".github/workflows/city-client.yml",
+      "bytes": 7184,
+      "sha256": "04cb95236104b5b8eeec65a147990ea0fb09fdde7055653763af0b977deaac27"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 4742,
+      "sha256": "c13e527fcb5d3ae51b4d89ea001f7719af151e9f00562ba780193ec91f2b69d8"
+    }
+  ],
+  "evidence_integrity_and_identity_passed": true,
+  "audit_errors": [],
+  "native_returncode": 1,
+  "all_diagnostic_cases_passed": false,
+  "counts": {
+    "tests": 2,
+    "passed": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nonpassing_cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativecompletedreturnremainscreditedafteroriginaltokenconsumption",
+      "time": "1.393",
+      "issues": [
+        {
+          "kind": "failure",
+          "attributes": {
+            "message": "(14100549, -60, -14063558) The actual scoped native return restores the original world and clears the same native session once; dungeoning=false, instanceTag=, participant=false, distanceSquared=9.25, clearOccurrences=none, instancePresent=false, occupied=false"
+          },
+          "text": null
+        }
+      ]
+    }
+  ],
+  "actual_identity_sha256": "8adc0abb0bd0665322b88946af89ce46729206550d50b0e04ac10d0ad395e0ec",
+  "original_city_identity_comparison": null,
+  "native_selected": 2,
+  "native_registered": 773,
+  "selection_witnesses": [
+    [
+      "2",
+      "773",
+      "^(?:nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath|nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption)$"
+    ]
+  ],
+  "actual_mods": [
+    {
+      "id": "automobility",
+      "version": "0.5.0.b",
+      "display": "Automobility"
+    },
+    {
+      "id": "curios",
+      "version": "9.5.1+1.21.1",
+      "display": "Curios API"
+    },
+    {
+      "id": "epicfight",
+      "version": "21.17.3.1",
+      "display": "Epic Fight"
+    },
+    {
+      "id": "epicparcool",
+      "version": "21.0.0",
+      "display": "Epic Parcool"
+    },
+    {
+      "id": "geckolib",
+      "version": "4.9.5",
+      "display": "GeckoLib 4"
+    },
+    {
+      "id": "huntersgates",
+      "version": "0.6.0-alpha.1",
+      "display": "Hunters and Gates"
+    },
+    {
+      "id": "huntersgates_test",
+      "version": "0.6.0-alpha.1",
+      "display": "Hunters and Gates Game Tests"
+    },
+    {
+      "id": "lostcities",
+      "version": "1.21-8.4.8",
+      "display": "LostCities"
+    },
+    {
+      "id": "minecraft",
+      "version": "1.21.1",
+      "display": "Minecraft"
+    },
+    {
+      "id": "mtr",
+      "version": "4.1.0-beta.2",
+      "display": "Minecraft Transit Railway"
+    },
+    {
+      "id": "neoforge",
+      "version": "21.1.259",
+      "display": "NeoForge"
+    },
+    {
+      "id": "parcool",
+      "version": "3.4.3.3",
+      "display": "ParCool!"
+    },
+    {
+      "id": "playeranimator",
+      "version": "2.0.4+1.21.1",
+      "display": "Player Animator"
+    },
+    {
+      "id": "simpleplanes",
+      "version": "5.3.9",
+      "display": "Simple Planes"
+    },
+    {
+      "id": "sls",
+      "version": "1.2.0",
+      "display": "Solo Leveling System [ADDON]"
+    },
+    {
+      "id": "hunter_society",
+      "version": "0.17.0.14",
+      "display": "Solo Leveling: Hunter Society"
+    },
+    {
+      "id": "slrdungeons",
+      "version": "0.34.1-beta",
+      "display": "SoloCraft: Dungeon Expansion"
+    },
+    {
+      "id": "slrforge",
+      "version": "1.0.0",
+      "display": "SoloCraft: Forgeworks"
+    },
+    {
+      "id": "sololeveling",
+      "version": "1.3.3",
+      "display": "SoloCraft: Reawakening"
+    },
+    {
+      "id": "wom",
+      "version": "2.0.178",
+      "display": "Weapons of miracle"
+    }
+  ],
+  "pinned_dependency_verification_count": 15,
+  "launch": {
+    "executable": "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+    "main_class": "net.neoforged.devlaunch.Main",
+    "working_directory": "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/gametest-world",
+    "classpath_entries": 114,
+    "argv": [
+      "./gradlew",
+      "--no-daemon",
+      "-I",
+      "/home/runner/work/_temp/phase7-native-transition.gradle",
+      "-PfullPackRuntime=true",
+      "-PcityRuntime=true",
+      "-PtransportRuntime=true",
+      "-PgameTestFilter=^(?:nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath|nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption)$",
+      "runGameTestServer"
+    ],
+    "selected_environment": {}
+  },
+  "native_process": {
+    "source_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+    "profile": "modern-cadence",
+    "started_utc": "2026-12-03T21:12:15.052166+00:00",
+    "finished_utc": "2026-12-03T21:15:40.284150+00:00",
+    "returncode": 1,
+    "diagnostic_only": true,
+    "full_acceptance": false
+  },
+  "archive": {
+    "id": 15771429985,
+    "bytes": 49019,
+    "sha256": "48e083826ce59838014f41e580edad09218a344283526f7503dfb551082f40d9",
+    "members": 17
+  },
+  "original_log_index": {
+    "schema": 1,
+    "source_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+    "profile": "modern-cadence",
+    "logs": [
+      {
+        "source": "addon/build/phase7-native-transition-evidence/native-stdout.log",
+        "archive": "native-stdout.log.gz",
+        "original_bytes": 104677,
+        "original_sha256": "218ca2d7747f5b6f32f5ba474e2e5ad269f2d3fe61731dd2f33ae825c1f91da0",
+        "compressed_bytes": 15769,
+        "compressed_sha256": "aa9de4d8bab095aa9defb5cf7f99c5f528215449ca22c58e56ff0a5df4143b07"
+      },
+      {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "archive": "native-latest.log.gz",
+        "original_bytes": 92255,
+        "original_sha256": "37433be4f279b358be0afbcd99fe357c7f39b519f3349867c3c18835755a0dac",
+        "compressed_bytes": 13589,
+        "compressed_sha256": "77b1263c6b29e690576b3d9d6d675a506617f41e2e7e66466f0f641b76f81b12"
+      },
+      {
+        "source": "/home/runner/work/_temp/phase7-native-transition-dependencies.log",
+        "archive": "dependencies-stdout.log.gz",
+        "original_bytes": 1581,
+        "original_sha256": "5f382b41da54fb7ba34c0a7618a8e7f7b1e58e4952b8115359f19c92b9d68ff7",
+        "compressed_bytes": 889,
+        "compressed_sha256": "27271bf28e4c96da8b4fe4eab743f628381ee2e764ef56c0110d6b3731726549"
+      }
+    ],
+    "copies": [
+      {
+        "source": "addon/build/gametest-world/gametest-results.xml",
+        "file": "native.xml",
+        "bytes": 709,
+        "sha256": "3dee62adb376444ac4196a2c58b6f0a8fef7dd9b1b29b73a712ce059d0265a41"
+      },
+      {
+        "source": "addon/build/moddev/gameTestServerRunProgramArgs.txt",
+        "file": "gameTestServerRunProgramArgs.txt",
+        "bytes": 288,
+        "sha256": "3136b281bde3c971bf498b7a3df6b2a202875a799d428b5a82547b5a180dc985"
+      },
+      {
+        "source": "addon/build/moddev/gameTestServerRunVmArgs.txt",
+        "file": "gameTestServerRunVmArgs.txt",
+        "bytes": 2145,
+        "sha256": "cdb6f8998d9b895ac49e4d8c51b0d9c9e84ab0d50a6873ba3e80cee4b7496905"
+      },
+      {
+        "source": "addon/build/moddev/gameTestServerLegacyClasspath.txt",
+        "file": "gameTestServerLegacyClasspath.txt",
+        "bytes": 10155,
+        "sha256": "d35c3d84b4596c0be886d69a668769050f6c469c39ec8388af430107e1bde881"
+      },
+      {
+        "source": "addon/build/moddev/gameTestServerLog4j2.xml",
+        "file": "gameTestServerLog4j2.xml",
+        "bytes": 5960,
+        "sha256": "c030dc5b9a8973363bc89d49ba493f5f48b770a21bfc67a53d6ec5c98a2bc1a6"
+      }
+    ]
+  },
+  "complete_job_log": {
+    "run_id": 47204047728,
+    "job_id": 144603215408,
+    "source": "Complete original decoded GitHub job log; UTF-8 bytes preserved losslessly",
+    "original_bytes": 185121,
+    "original_sha256": "10783e97b332812d1b0ea113ced33148da02baaa36c4e442b3b77119881cd166",
+    "archive": "job-original.log.gz",
+    "compressed_bytes": 35319,
+    "compressed_sha256": "92bea635cfc551a3ad3e75f0c810adbe4fce1fc47d1beab2748b263bec70c82b"
+  },
+  "limits": [
+    "An audit exit0 means evidence identity/integrity, not native test or Phase7 acceptance.",
+    "These are diagnostic profiles; the independent full transport acceptance run is separate.",
+    "Inherited environment is not fully captured by selectedEnvironment.",
+    "Semantic interpretation is in the independent gate/timber reviews; original failures stay failed."
+  ]
+}

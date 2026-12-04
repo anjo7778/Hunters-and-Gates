@@ -1,0 +1,27 @@
+import groovy.json.JsonOutput
+
+allprojects {
+    afterEvaluate {
+        tasks.register('captureFocusedNativeLaunch') {
+            doLast {
+                def nativeRun = tasks.named('runGameTestServer').get()
+                // Pinned RunGameTask.exec merges these provider inputs before
+                // JavaExec.exec. Capture them without starting a game process.
+                def record = [
+                    executable: nativeRun.javaLauncher.get().executablePath.asFile.toString(),
+                    workingDirectory: nativeRun.gameDirectory.get().asFile.toString(),
+                    allJvmArgs: nativeRun.allJvmArgs,
+                    mainClass: nativeRun.mainClass.orNull,
+                    mainModule: nativeRun.mainModule.orNull,
+                    classpath: (nativeRun.classpath.files + nativeRun.classpathProvider.files).collect { it.toString() },
+                    args: nativeRun.args,
+                    argumentProviders: nativeRun.argumentProviders.collect { it.asArguments().toList() },
+                    selectedEnvironment: nativeRun.environmentProperty.get()
+                ]
+                new File('/tmp/phase7-combined-final-validation/native-focused/native-launch.json').text =
+                    JsonOutput.prettyPrint(JsonOutput.toJson(record)) + '\n'
+                logger.lifecycle('Captured current native launcher without starting JavaExec.')
+            }
+        }
+    }
+}

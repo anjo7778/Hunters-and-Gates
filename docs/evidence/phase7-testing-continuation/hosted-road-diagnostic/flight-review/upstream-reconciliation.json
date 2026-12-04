@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T14:58:50.304597+00:00",
+  "scope": "Read-only assessment of exact upstream files supplied locally by root; remote commit/approval/CI provenance is being independently reconciled by root.",
+  "upstream_head_reported_by_root": "101069c6897aff00c10f09414d36ace2cd2bc4b2",
+  "upstream_pr": 52,
+  "local_source_directory": "/tmp/phase7-upstream-review-101069c",
+  "source_files": {
+    "NativeTrainDispatch.java": {
+      "bytes": 5019,
+      "sha256": "48efd88409b00f5c776725ad4d7b3d104eecd4f0b98a06253a48f6b359638250"
+    },
+    "RailInfrastructureServer.java": {
+      "bytes": 18999,
+      "sha256": "ce87f1432dc1e7db03ce9aa705d40661110c3708eb600ffbf2bc19cb67450887"
+    },
+    "AirportGeometry.java": {
+      "bytes": 2917,
+      "sha256": "a4520d31da1f8e8262270a7bd3b4c1dd83eb4f798dbd0247909becb87f5267dc"
+    },
+    "MtrNativeAdapter.java": {
+      "bytes": 4302,
+      "sha256": "b9fbebe8a53657af9facc3abeb2bf12b801fd30c914dbcd8d560706b206154b3"
+    },
+    "RenderedModernTransitJourneys.java": {
+      "bytes": 75501,
+      "sha256": "9d7725199579075ff435d3f765a978ce961c0bede400d33e9e4646685a97a132"
+    }
+  },
+  "production_edit_or_gameplay_run_performed": false,
+  "confirmed_source_properties": [
+    "controlled(mode) includes surface TRAIN/BOAT and AIRPLANE.",
+    "All controlled physical ground rails contribute connectivity; each public AIRPLANE plan.link adds an inside-to-inside topology-only edge.",
+    "Native siding component and depot mappings now include aircraft; native on-route observations and the existing SingleTrackDispatch admission determine departures.",
+    "RailInfrastructureServer suppresses instant deployment for controlled aircraft.",
+    "RailInfrastructureServer uses surface(mode) for maxVehicles=1; aircraft retain the original capacity of two per siding.",
+    "AirportGeometry and MtrNativeAdapter are identical to the frozen tested code apart from trailing newline. Native cruise geometry and low-altitude approach path proof are preserved by this dispatch change.",
+    "Upstream rendered source includes a bounded native AIR observer and an explicit 2700000ms per-boarding wall cap; this child has not independently authenticated the approval or the broader 75/78/90-minute total budgets."
+  ],
+  "assessment": "This existing implementation addresses the missing connected-airport departure admission revealed by the frozen diagnostic. It is the correct source-reconciliation target; do not implement the earlier hypothetical max-one-aircraft alternative.",
+  "previous_receipt_candidate_status": "Exploratory only, superseded by review of existing upstream implementation. The frozen receipt and all reconstruction measurements remain valid for c06c855fe/b0ada450.",
+  "remaining_review_items": [
+    "Root must authenticate exact commit, complete dependency set, approval provenance, claimed1376-check rendered evidence and verifier outcome before integration or acceptance.",
+    "Check upstream SingleTrackDispatch.POLICY and plan fingerprint for changed saved-world compatibility semantics; these files were not yet supplied to this child.",
+    "Departure admission prevents a fresh opposing launch; already-on-route vehicles bypass allow() and cannot be healed by this check. Do not present fresh-world prevention as recovery of an existing airborne deadlock.",
+    "AIRPLANE capacity remains two. Native idle-body/return replacement must remain native behavior; any tests of identity should track the actual uninterrupted passenger flight and native return boundary.",
+    "Exclusive shared-airport service can reduce concurrent capacity and extend waits even with unchanged native vehicle maximum and timetable frequency. Reconciled explicitly approved bounds, rather than silently changed old limits, must govern rendered acceptance."
+  ]
+}

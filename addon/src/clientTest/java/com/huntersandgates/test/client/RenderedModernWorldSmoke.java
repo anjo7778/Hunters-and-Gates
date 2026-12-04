@@ -72,7 +72,7 @@ public final class RenderedModernWorldSmoke {
     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
-    private static final long TOTAL_LIMIT=2_700_000_000_000L,STEP_LIMIT=240_000_000_000L;
+    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:7_200_000_000_000L,STEP_LIMIT=240_000_000_000L;
     private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","24"));
     private final String generationOrder=System.getProperty("huntersgates.modernOrder","");
     private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);
@@ -95,6 +95,7 @@ public final class RenderedModernWorldSmoke {
     private long memorySampleAt;
     private volatile Map<String,Object> worldEvidence=Map.of(),facilityEvidence=Map.of(),serviceEvidence=Map.of(),reloadEvidence=Map.of();
     private final Map<String,Object> facilityScans=new LinkedHashMap<>();
+    private final NativeFacilityCaptureReadiness facilityCaptureReadiness=new NativeFacilityCaptureReadiness();
     private final Map<String,String> identities=new TreeMap<>();
     private final Map<FacilityKind,InfrastructurePlan.Facility> selected=new EnumMap<>(FacilityKind.class);
     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
@@ -227,6 +228,12 @@ public final class RenderedModernWorldSmoke {
             serverAwait("verify actual completed "+kind,player->verifyFacility(player,kind));
             serverAction("position observer for "+kind,player->observe(player,kind));
             waitFor(kind+" client scene synchronized",this::viewReady);waitTicks(kind+" rendered scene settles",40);capture(kind.name().toLowerCase(Locale.ROOT),false);
+            if(kind==FacilityKind.AIRPORT){
+                serverAction("position supplemental airport exterior observer",this::observeAirportExterior);
+                waitFor("supplemental airport exterior client scene synchronized",this::airportExteriorReady);
+                waitTicks("supplemental airport exterior rendered scene settles",40);
+                capture("airport_exterior_supplement",false,this::airportExteriorReady,true);
+            }
         }
         openTerminal(FacilityKind.PENTHOUSE);
         action("open native property page",()->click("Property"));
@@ -422,11 +429,13 @@ public final class RenderedModernWorldSmoke {
         check(level.getBlockState(f.entrance()).getCollisionShape(level,f.entrance()).isEmpty()&&level.getBlockState(f.entrance().above()).getCollisionShape(level,f.entrance().above()).isEmpty(),"Actual entrance is obstructed");
         check(!level.getBlockState(f.entrance().below()).getCollisionShape(level,f.entrance().below()).isEmpty(),"Actual entrance has no foundation");
         Map<String,Integer> palette=new TreeMap<>();var pos=new BlockPos.MutableBlockPos();var b=f.footprint();
+        var capturePositions=NativeFacilityCaptureReadiness.samplePositions(f);Map<BlockPos,net.minecraft.world.level.block.state.BlockState> captureSamples=new LinkedHashMap<>();
         MessageDigest hash;try{hash=MessageDigest.getInstance("SHA-256");}catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
         Map<net.minecraft.world.level.block.state.BlockState,byte[]> encoded=new HashMap<>();int blocks=0;
         hash.update((f.id()+"|"+b+"|"+f.minimumY()+"|"+f.maximumY()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
         for(int y=f.minimumY();y<=f.maximumY();y++)for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
             pos.set(x,y,z);var state=level.getBlockState(pos);if(!state.isAir())palette.merge(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),1,Integer::sum);
+            if(capturePositions.contains(pos))captureSamples.put(pos.immutable(),state);
             hash.update(encoded.computeIfAbsent(state,value->(value.toString()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8)));blocks++;
         }
         check(palette.size()>=4,"Generated facility lacks its physical palette");
@@ -434,6 +443,7 @@ public final class RenderedModernWorldSmoke {
         if(kind==FacilityKind.TRAINING_CENTER)check(palette.containsKey("minecraft:reinforced_deepslate")&&palette.containsKey("minecraft:lodestone"),"Training facility lacks containment or installed equipment");
         String digest=HexFormat.of().formatHex(hash.digest());var previous=facilityScans.get(f.id());
         if(previous instanceof Map<?,?> scan)check(digest.equals(scan.get("sha256")),"Saved facility blocks changed on actual reopen: "+f.id());
+        facilityCaptureReadiness.bind(f,level.dimension().location().toString(),captureSamples);
         facilityScans.put(f.id(),Map.of("kind",kind.name(),"entrance",List.of(f.entrance().getX(),f.entrance().getY(),f.entrance().getZ()),"bounds",List.of(b.minX(),f.minimumY(),b.minZ(),b.maxX(),f.maximumY(),b.maxZ()),"block_count",blocks,"sha256",digest,"chunks",b.chunks(),"palette",palette,"complete",true,"entrance_clear",true));facilityEvidence=Map.copyOf(facilityScans);return true;
     }
     private void observe(ServerPlayer p,FacilityKind kind){
@@ -441,11 +451,19 @@ public final class RenderedModernWorldSmoke {
         viewpoint=new Vec3(cx,observed.groundY()+Math.max(24,observed.kind().floors()*5+12),b.minZ()-26);
         p.setGameMode(GameType.SPECTATOR);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,28);
     }
+    private void observeAirportExterior(ServerPlayer p){
+        observed=selected.get(FacilityKind.AIRPORT);
+        viewpoint=NativeFacilityCaptureReadiness.airportExteriorViewpoint(observed);
+        p.setGameMode(GameType.SPECTATOR);
+        p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,45,
+                NativeFacilityCaptureReadiness.airportExteriorPitch(observed,p.getEyeHeight()));
+    }
     private void openTerminal(FacilityKind kind){
         action("select the physical "+kind+" counter",()->observed=selected.get(kind));
         roadJourneys.openTerminal(()->selected.get(kind),kind.name());
     }
-    private boolean viewReady(){return joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
+    private boolean viewReady(){return facilityCaptureReadiness.ready(mc,observed,viewpoint)&&joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
+    private boolean airportExteriorReady(){return facilityCaptureReadiness.readyAirportExterior(mc,observed,viewpoint)&&joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
     private boolean section(CityTerminalNetwork.Section wanted){return mc.screen instanceof CityTerminalScreen s&&s.snapshot().section()==wanted;}
     private String terminalMessage(){return mc.screen instanceof CityTerminalScreen s?s.snapshot().message():"";}
     private void clickAction(String verb){
@@ -495,6 +513,7 @@ public final class RenderedModernWorldSmoke {
             image.writeToFile(file);
             Map<String,Object> record=new LinkedHashMap<>();record.put("filename",file.getFileName().toString());record.put("width",image.getWidth());record.put("height",image.getHeight());record.put("sampled_colors",colors.size());record.put("world_frame",worldFrames);record.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
             record.put("view",captureGui?mc.screen.getClass().getSimpleName():captureFacility?"unmodified generated facility":"native gameplay");if(captureFacility&&observed!=null)record.put("facility",observed.id());if(mc.screen instanceof CityTerminalScreen s){record.put("section",s.snapshot().section().name());record.put("message",s.snapshot().message());record.put("gold",s.snapshot().gold());}
+            if(captureFacility&&!captureGui)record.put("facility_readiness",facilityCaptureReadiness.snapshot());
             if(name.equals("creation")&&mc.screen instanceof CountryScreen s){
                 record.put("screen","huntersgates_countries");record.put("page","CREATION");
                 record.put("creation",s.isCreationDraft());record.put("physical_cities",s.physicalCitiesDraft());record.put("result_status",s.resultStatus());
@@ -568,8 +587,9 @@ public final class RenderedModernWorldSmoke {
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
         evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
-        evidence.put("memory",List.copyOf(memorySamples));
+        evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
+        if(!facilityCaptureReadiness.snapshot().isEmpty())evidence.put("facility_capture_readiness",facilityCaptureReadiness.snapshot());
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));

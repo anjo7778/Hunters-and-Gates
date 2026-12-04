@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-03T21:32:00.641434+00:00",
+  "artifact_id": 15774746945,
+  "artifact_name": "phase7-native-transition-modern-cadence-b6e6f4ad310f4e974103332e2e4f6de11f3d6aa8",
+  "original_zip": "artifact-15774746945.zip",
+  "bytes": 47473,
+  "sha256": "46154e8e28db2d80590327b34f172eab99f9f1fb45c76aa28099099f42e6a43c",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 17,
+  "uncompressed_bytes": 80931,
+  "download_source": "Exact short-lived URL returned by GitHub download_workflow_artifact; URL not retained"
+}

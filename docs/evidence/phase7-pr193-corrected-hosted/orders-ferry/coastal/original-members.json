@@ -1,0 +1,79 @@
+[
+  {
+    "path": "coastal_ferry_leg1_arrival.png",
+    "bytes": 454790,
+    "compressed_bytes": 446319,
+    "crc32": "c6768c59",
+    "sha256": "c797f7bd4fac0e5b1009ee2bacc4bffa7e2cadc32f0b97ffde655a222d0cd2c8"
+  },
+  {
+    "path": "coastal_ferry_leg1_boarded.png",
+    "bytes": 391360,
+    "compressed_bytes": 380033,
+    "crc32": "72bdabd0",
+    "sha256": "37c2b675a6081ab8b93b13b18c50eba93904d73cd8351149dd310d958948c0f2"
+  },
+  {
+    "path": "coastal_ferry_leg1_moving.png",
+    "bytes": 507029,
+    "compressed_bytes": 499249,
+    "crc32": "185f193b",
+    "sha256": "6cf3f1d1148fac86db8bf452969cdbef00abc452ed901da658a88f9c975a1b16"
+  },
+  {
+    "path": "coastal_ferry_ticket.png",
+    "bytes": 106841,
+    "compressed_bytes": 79848,
+    "crc32": "ad1a233f",
+    "sha256": "8655cfcde1c4641a39a53958a247dd95e38d8f221975ade793e1f3c5172a4eb3"
+  },
+  {
+    "path": "creation.png",
+    "bytes": 97180,
+    "compressed_bytes": 68334,
+    "crc32": "b8eaa102",
+    "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d"
+  },
+  {
+    "path": "diagnostic-latest.log.txt",
+    "bytes": 261686,
+    "compressed_bytes": 26016,
+    "crc32": "0a2fa48c",
+    "sha256": "6f98155a2d9d31ccdf3ba748cc00fdfe7e8e00bebf62ba8d4b9e8adbabda12d9"
+  },
+  {
+    "path": "result.json",
+    "bytes": 276727,
+    "compressed_bytes": 22944,
+    "crc32": "0c74ecac",
+    "sha256": "1d2492e7b05bf1b637ffbd5723722a82f720d3e3b5c2331c568a939627fa4df8"
+  },
+  {
+    "path": "return_ferry_leg1_arrival.png",
+    "bytes": 416734,
+    "compressed_bytes": 408500,
+    "crc32": "22690f94",
+    "sha256": "9a58df71a5a6f88e2131574ee019cf6ac058c69f796a5459cb9fc0aefa456556"
+  },
+  {
+    "path": "return_ferry_leg1_boarded.png",
+    "bytes": 661495,
+    "compressed_bytes": 646605,
+    "crc32": "b5e2d425",
+    "sha256": "cf6656439ffec99e3f19e83173e9abf2a3b2b46c342a45a0c34758c416c9307f"
+  },
+  {
+    "path": "return_ferry_leg1_moving.png",
+    "bytes": 493944,
+    "compressed_bytes": 484952,
+    "crc32": "6f71cba6",
+    "sha256": "2b5e48fa75bd5b28d88deefd89e10eb5cd087affb017369d3ca1d310122f2e5b"
+  },
+  {
+    "path": "return_ferry_ticket.png",
+    "bytes": 88849,
+    "compressed_bytes": 62131,
+    "crc32": "7f3b4f18",
+    "sha256": "835377797720ec07fd75bff703ecab70a2ffa24e855f89b48f65a1c449c5f465"
+  }
+]

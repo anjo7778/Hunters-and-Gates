@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-03T17:42:27.320110+00:00",
+  "artifact_id": 15755886421,
+  "artifact_name": "huntersgates-modern-native-7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "original_zip": "artifact-15755886421.zip",
+  "bytes": 31437,
+  "sha256": "ac48a2b9e3c39f47f2d4ee08b8acb496817f67b6944ccfa8e9e61e78913dc8c1",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 7,
+  "uncompressed_bytes": 147017,
+  "download_source": "Exact short-lived URL returned by GitHub download_workflow_artifact; URL not retained"
+}

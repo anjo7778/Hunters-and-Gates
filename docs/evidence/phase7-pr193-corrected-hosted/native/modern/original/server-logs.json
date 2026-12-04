@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "logs": [
+    {
+      "profile": "full",
+      "source": "addon/build/gametest-world/logs/latest.log",
+      "archive": "full-latest.log.gz",
+      "original_bytes": 6700353,
+      "original_sha256": "350f9c2cfa2b1a2a6d7a5798403b10c12a4bec7e2b91027338682e0c96ebf5a4",
+      "compressed_bytes": 135412
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "prepared_unapplied_requires_new_explicit_user_approval",
+  "base_local_commit": "f9666f7ea7dd3927037b482ed1b4278cf0e23b43",
+  "base_tree": "8c15545cc89b9d6b5b6c514cc084f48ab13d93ea",
+  "approved_minutes": {
+    "full_normal_fixture": 75,
+    "process": 78,
+    "ci_job": 90
+  },
+  "proposed_minutes": {
+    "full_normal_fixture": 120,
+    "process": 123,
+    "ci_job": 135
+  },
+  "files": [
+    {
+      "file": "full-normal-120-123-135.patch",
+      "bytes": 14325,
+      "sha256": "57709a219c5e3a7336370a5ae41fc015f3f23df255a927d01cd35af341380ef0"
+    },
+    {
+      "file": "README.md",
+      "bytes": 5007,
+      "sha256": "e6eaae84bc30453e0dd915b51e6e7228d49c03666f61cd92ceaf3b1527f03bd3"
+    },
+    {
+      "file": "review.json",
+      "bytes": 15572,
+      "sha256": "e377be2444b8c134b195046f06ec689b62024ba630b88a26c12a88cfe1ebcc36"
+    },
+    {
+      "file": "offline-validation.log",
+      "bytes": 1150,
+      "sha256": "94ba57e98fc4f44fe69b552f2edfb98e01a589adbf07f68e4998a199391da88a"
+    },
+    {
+      "file": "superseded-105-file-hashes.json",
+      "bytes": 3030,
+      "sha256": "faf9178d4eb59f531c1ad05ed654dabc4d38254f32cea2794b49249fff0c3bb2"
+    }
+  ],
+  "production_changed": false,
+  "active_test_limits_changed": false,
+  "extended_execution": false,
+  "verbatim_patch_note": "Five blank context records contain the unified-diff leading space. They are preserved byte-for-byte as patch syntax, not introduced source whitespace. All other staged files pass git diff --cached --check."
+}

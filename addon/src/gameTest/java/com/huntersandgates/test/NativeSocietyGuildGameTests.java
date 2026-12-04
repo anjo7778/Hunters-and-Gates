@@ -158,6 +158,70 @@ public final class NativeSocietyGuildGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void guildDashboardUsesNativeOwnershipAndDisclosedMembers(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var owner=TestHunters.unawakened(helper);var stranger=TestHunters.unawakened(helper)){
+            GuildData guild=f.guild(owner,"Dashboard owner");
+            var visible=f.member(guild,"Disclosed officer",GuildMemberGrade.VICE_MASTER,3);
+            var hidden=f.member(guild,"Concealed guild member",GuildMemberGrade.MEMBER,2);
+            var civic=SocietyServices.state(f.server).civic();
+            civic.observe(visible.hunterId,false,visible.name,0,"E",com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,f.cycle);
+            civic.observe(hidden.hunterId,false,hidden.name,0,"E",com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,f.cycle);
+            civic.conceal(hidden.hunterId,true);
+            f.reconcile(guild,0);
+            helper.assertTrue(GuildOrganizationService.openBranch(owner.player,f.data,f.commerce,guild.id,1).ok(),"Actual regional office created");
+            long balance=GuildTreasuryManager.balance(guild,f.data);
+            // Establish distinct, exact native values after native setup;
+            // treasury/bootstrap reconciliation may normalize fixture terms.
+            visible.dailySalary=23;hidden.dailySalary=41;
+            f.data.getProfile(guild.id).targetRosterSize=49;
+            var own=GuildOrganizationService.dashboard(owner.player,f.data,f.commerce,civic,guild.id);
+            var foreign=GuildOrganizationService.dashboard(stranger.player,f.data,f.commerce,civic,guild.id);
+            helper.assertTrue(own.owner()&&own.treasury()==balance&&own.members().size()==1
+                    &&own.members().getFirst().name().equals(visible.name)&&own.members().getFirst().grade().equals(visible.guildGrade.name())
+                    &&own.offices().size()==1&&own.offices().getFirst().mayClose(),"Owner panel is backed by native treasury, grade and office");
+            helper.assertTrue(!foreign.owner()&&foreign.treasury()==-1&&foreign.members().size()==1
+                    &&foreign.members().getFirst().grade().isEmpty()&&!foreign.offices().getFirst().mayClose()
+                    &&!foreign.toString().contains(hidden.name),"Public panel excludes concealed members and owner-only financial and management values");
+            var request=new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
+                    com.huntersandgates.society.network.SocietyView.Page.OVERVIEW,0,"browse","guilds",guild.name);
+            var rows=com.huntersandgates.society.SocietyPortal.handle(stranger.player,request).rows();
+            helper.assertTrue(rows.stream().anyMatch(row->row.id().equals(guild.id.toString())&&row.card().equals(foreign)),
+                    "Public guild directory receives the same authorized dashboard after paging");
+            var administration=own.administration();
+            helper.assertTrue(administration!=null,"Native owner must receive administration");
+            helper.assertTrue(administration.roster()==guild.hunters.size()&&administration.roster()>=2
+                    &&administration.target()==49&&administration.teams()==guild.teams.size(),
+                    "Owner administration reports actual native roster, target and teams: "+administration);
+            helper.assertTrue(administration.dailySalary()==64,
+                    "Owner aggregate includes both native salaries without disclosing hidden identities: "+administration.dailySalary());
+            helper.assertTrue(administration.officeUpkeep()==GuildOrganizationService.BRANCH_DAILY
+                    &&administration.regions().stream().anyMatch(region->region.country()==1&&region.office()&&!region.mayOpen()),
+                    "Owner administration reports the funded native regional office: "+administration);
+            helper.assertTrue(foreign.administration()==null&&foreign.members().stream().allMatch(member->member.managementTarget().isEmpty()),
+                    "Public dashboard cannot expose administrative records or targets");
+            visible.status=HunterLifeStatus.ACTIVE;
+            visible.injuryDaysRemaining=0;
+            visible.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
+            var refreshed=GuildOrganizationService.dashboard(owner.player,f.data,f.commerce,civic,guild.id);
+            helper.assertTrue(refreshed.members().getFirst().managementTarget().equals(visible.hunterId.toString()),
+                    "Actual disclosed available member has an exact administrative target: "+refreshed.members());
+            var rank=visible.rank;long salary=visible.dailySalary;
+            helper.assertTrue(!GuildOrganizationService.assignMemberGrade(stranger.player,f.data,civic,guild.id,visible.hunterId,"VICE_MASTER",GuildMemberGrade.OFFICER).ok()
+                    &&!GuildOrganizationService.assignMemberGrade(owner.player,f.data,civic,guild.id,hidden.hunterId,"MEMBER",GuildMemberGrade.OFFICER).ok(),
+                    "Foreign ownership and concealed member requests are denied");
+            helper.assertTrue(GuildOrganizationService.assignMemberGrade(owner.player,f.data,civic,guild.id,visible.hunterId,"VICE_MASTER",GuildMemberGrade.OFFICER).ok()
+                    &&visible.guildGrade==GuildMemberGrade.OFFICER
+                    &&!GuildOrganizationService.assignMemberGrade(owner.player,f.data,civic,guild.id,visible.hunterId,"VICE_MASTER",GuildMemberGrade.MEMBER).ok(),
+                    "Native owner changes an available officer grade once; stale expected grade cannot replay");
+            helper.assertTrue(visible.rank.equals(rank)&&visible.dailySalary==salary
+                    &&guild.ownerUUID.equals(owner.player.getUUID())&&GuildTreasuryManager.balance(guild,f.data)==balance,
+                    "Administrative grade leaves combat rank, salary, ownership and treasury untouched");
+            helper.assertTrue(!GuildOrganizationService.closeBranch(stranger.player,f.data,f.commerce,guild.id,1).ok()
+                    &&GuildTreasuryManager.balance(guild,f.data)==balance,"Reading a guild cannot authorize a foreign close or spend");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void regionalOfficeSpendsRealTreasuryAndNativeManagerSignsExactlyOneLocalContract(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var player=TestHunters.unawakened(helper)){
             GuildData guild=f.guild(player,"Player regional guild");var candidate=f.localRecruit("Regional applicant");

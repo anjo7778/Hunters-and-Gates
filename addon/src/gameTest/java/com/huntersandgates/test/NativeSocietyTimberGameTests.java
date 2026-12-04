@@ -43,6 +43,16 @@ public final class NativeSocietyTimberGameTests {
     @GameTest(template="empty",batch="huntersgates_native_timber",timeoutTicks=1000)
     @SuppressWarnings("unchecked")
     public static void originalCollectorWalksChopsAndListsFiniteOriginalOak(GameTestHelper helper)throws Exception{
+        collectorWalksChopsAndListsFiniteOriginalOak(helper,false);
+    }
+
+    @GameTest(template="empty",batch="huntersgates_native_timber_post_control_isolation",timeoutTicks=1000)
+    public static void postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls(GameTestHelper helper)throws Exception{
+        collectorWalksChopsAndListsFiniteOriginalOak(helper,true);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void collectorWalksChopsAndListsFiniteOriginalOak(GameTestHelper helper,boolean exerciseBusyPostControl)throws Exception{
         var cleanup=new ArrayList<Runnable>();boolean[] closed={false},armed={false};
         Runnable close=()->{if(closed[0])return;closed[0]=true;for(int i=cleanup.size()-1;i>=0;i--)cleanup.get(i).run();};
         try{
@@ -239,6 +249,7 @@ public final class NativeSocietyTimberGameTests {
                             &&buyer.marketGold==1000-quote&&p.marketGold==999
                             &&state.payments().stream().anyMatch(payment->payment.owner.equals(Owner.hunter(p.hunterId))&&payment.amount==quote),
                             "The blacksmith pays the existing real wallet and the supplier receives one funded payable for the same harvested original");
+                    if(exerciseBusyPostControl)busyPostControlNavigation(helper,fixture,observer.player,body,p,root,origin);
                     postDestroyControls(helper,fixture,observer.player,body,p,root,axeId[0]);
                     close.run();helper.succeed();
                 }catch(Exception failure){close.run();throw new RuntimeException(failure);}catch(Error failure){close.run();throw failure;}
@@ -252,6 +263,34 @@ public final class NativeSocietyTimberGameTests {
                 +" view="+body.getPersistentData().get("huntersgates:commerce_owned_view")+" navDone="+body.getNavigation().isDone()
                 +" target="+body.getTarget()+" ai="+!body.isNoAi()+" ground="+body.onGround()+" idle="+profile.isOperationallyIdle()
                 +" independent="+profile.hasIndependentWorldActivity()+" damage="+body.getLastDamageSource();
+    }
+
+    /** Deterministically exercise a non-timber native path only after all original
+     * elapsed harvesting, replay, conservation and paid-sale assertions pass.
+     * This is a callback-fixture precondition regression, not evidence of the
+     * unobserved branch behind an earlier hosted failure. */
+    private static void busyPostControlNavigation(GameTestHelper helper,NativeSocietyCityLifeGameTests.Fixture fixture,
+            net.minecraft.server.level.ServerPlayer owner,HunterEntity body,SocietyHunterProfile worker,
+            BlockPos root,BlockPos origin)throws Exception{
+        var state=SocietyServices.state(fixture.level.getServer()).commerce();
+        var eligible=TimberService.class.getDeclaredMethod("eligible",HunterEntity.class);eligible.setAccessible(true);
+        helper.assertTrue(eligible.invoke(null,body)==worker&&!TimberService.ownsActivity(body),
+                "The completed original collector remains eligible and has no timber-owned activity before the isolated busy-navigation control");
+        BlockPos first=origin.west(2),second=origin.east(9);
+        BlockPos destination=body.distanceToSqr(Vec3.atBottomCenterOf(first))>body.distanceToSqr(Vec3.atBottomCenterOf(second))?first:second;
+        var path=body.getNavigation().createPath(destination,0);
+        helper.assertTrue(path!=null&&path.canReach()&&body.getNavigation().moveTo(path,.8)
+                        &&body.getNavigation().getPath()==path&&!body.getNavigation().isDone(),
+                "A real non-timber native path is pending on the already-verified supported fixture lane");
+        long gold=worker.marketGold;int jobs=state.timber().size(),lots=state.lots().size();
+        var tool=body.getMainHandItem().copy();var refused=TimberService.commission(owner,body,root);
+        helper.assertTrue(!refused.ok()&&refused.message().equals("Use an available native material collector beside the loaded tree.")
+                        &&worker.marketGold==gold&&state.timber().size()==jobs&&state.lots().size()==lots
+                        &&ItemStack.matches(tool,body.getMainHandItem())&&body.getNavigation().getPath()==path
+                        &&!body.getNavigation().isDone()&&!TimberService.ownsActivity(body),
+                "Production commissioning rejects the genuine busy native path without stopping it or changing gold, tool, lots or timber grants");
+        com.mojang.logging.LogUtils.getLogger().info("HG_TIMBER_POST_CONTROL_BUSY_PATH bodyTicks={} pathNodes={} destination={} navDone={} originalWorkComplete=true",
+                body.tickCount,path.getNodeCount(),destination,body.getNavigation().isDone());
     }
 
     private static void negativeControls(GameTestHelper helper,NativeSocietyCityLifeGameTests.Fixture fixture,
@@ -332,6 +371,12 @@ public final class NativeSocietyTimberGameTests {
         var settle=TimberService.class.getDeclaredMethod("settle",HunterEntity.class,
                 com.nexshey.huntersociety.data.HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,
                 TimberState.Job.class,TimberState.Cell.class,ItemStack.class);settle.setAccessible(true);
+        // All real elapsed work, replay and funded-sale checks have finished.
+        // These synchronous adversarial callbacks already reposition the actor;
+        // isolate their idle setup from any unrelated native stroll path without
+        // changing ordinary commission eligibility or natural harvesting AI.
+        helper.assertTrue(!TimberService.ownsActivity(body),"The callback fixture starts only after the original timber-owned activity has finished");
+        body.getNavigation().stop();
         var initial=body.position();TimberService.stop(body);body.setPos(Vec3.atBottomCenterOf(root.west(2)));body.setOnGround(true);
         try{
             for(int y=0;y<3;y++)level.setBlock(root.above(y),Blocks.OAK_LOG.defaultBlockState(),3);

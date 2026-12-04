@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scope": "Standalone candidate AIR validator replay of a completed original public-flight receipt; no full normal acceptance or substituted final saved fleet",
+  "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "input": "original-pr193-result.json.gz",
+  "input_compressed_sha256": "98522f0b91b3d4b88ba9ce9f2e46a87c6f45c23abccf2ea4d169e327cac0aa2a",
+  "input_original_sha256": "0266e428708ae828d71f9fdd2bb3d7abc23eadb5b8ef0fdd7a95390dee3ed7d3",
+  "input_original_bytes": 1300510,
+  "gzip_is_byte_identical_to_original_repository_evidence": true,
+  "lossless_round_trip_verified": true,
+  "selection": {
+    "journey": "journeys.passenger_flight_journey",
+    "leg": "journeys.passenger_flight_journey.legs[0]",
+    "wait": "journeys.passenger_flight_journey.legs[0].native_wait",
+    "ticket_start": "journeys.passenger_flight_journey.start_tick"
+  },
+  "invocation": "verify_air_timetable.validate(leg[\"native_wait\"], leg, journey[\"start_tick\"])",
+  "candidate_validator_sha256": "5439ed06ef718a214db495da12d2bb55e1b500124760b6dc6cb7533e32719599",
+  "result": {
+    "budget_millis": 2327350,
+    "progress_samples": 22,
+    "sidings": 2,
+    "observed_native_identities": 4
+  },
+  "status": "passed",
+  "historical_full_result_status": "failed"
+}

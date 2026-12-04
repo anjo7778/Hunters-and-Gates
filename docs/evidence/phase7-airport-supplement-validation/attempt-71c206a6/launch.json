@@ -1,0 +1,31 @@
+{
+  "source_commit": "71c206a60da3aad9977003b25ad477bd44f8ab1c",
+  "source_tree": "17b6f18274b1fca1d4ea610c63195d7b175bb4d5",
+  "command": [
+    "python3",
+    "/workspace/scratch/88cd5a588ced/toolchain/x11/run_xvfb.py",
+    "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2/bin/java",
+    "@/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/modernClientSmokeRunClasspath.txt",
+    "@/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/modernClientSmokeRunVmArgs.txt",
+    "-Dfml.modFolders=huntersgates%%/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/classes/java/main:huntersgates%%/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/resources/main:huntersgates_client_test%%/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/classes/java/clientTest:huntersgates_client_test%%/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/resources/clientTest",
+    "-XX:ActiveProcessorCount=4",
+    "-Dfile.encoding=UTF-8",
+    "-Duser.country=",
+    "-Duser.language=en",
+    "-Duser.variant=",
+    "net.neoforged.devlaunch.Main",
+    "@/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/modernClientSmokeRunProgramArgs.txt"
+  ],
+  "scope": "Intentional partial native capture diagnostic; original full fixture with explicitly approved120-minute outer limit; no full acceptance claim.",
+  "diagnostic_process_cap_seconds": 1200,
+  "target_capture_names": [
+    "airport",
+    "airport_exterior_supplement",
+    "penthouse"
+  ],
+  "game_heap_mib": 3072,
+  "game_active_processors": 4,
+  "fixture_total_limit_millis": 7200000,
+  "extended_budget_applied": true,
+  "started_unix": 1796326940.34699
+}

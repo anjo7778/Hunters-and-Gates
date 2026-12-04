@@ -3,6 +3,8 @@ package com.huntersandgates.society.commerce;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.mixin.GuildOffersAccessor;
 import com.nexshey.huntersociety.data.GuildMemberGrade;
 import com.nexshey.huntersociety.data.GuildStrategy;
@@ -155,11 +157,102 @@ public final class GuildOrganizationService {
             List<BranchView> branches=org.branches.values().stream().map(b->new BranchView(b.country,
                     countries!=null&&b.country<countries.countries().size()?countries.country(b.country).name():"Region "+(b.country+1),
                     b.funded?"OPEN":"SUSPENDED",b.outcome,Objects.equals(guild.ownerUUID,player.getUUID()))).toList();
-            rows.add(new OrganizationView(guild.id,guild.name,leader==null?guild.ownerName:leader.name,
+            rows.add(new OrganizationView(guild.id,guild.name,publicLeader(player,guild,org,leader),
                     org.challenger==null?org.outcome:"Leadership vote scheduled for day "+org.resolveChallenge,branches,CommerceService.canGuildSponsor(player.server,data,guild.id)));
         }return List.copyOf(rows);
     }
 
+    private static String publicLeader(ServerPlayer viewer,GuildData guild,Organization org,SocietyHunterProfile leader){
+        var services=SocietyServices.state(viewer.server);
+        UUID id=org.leader!=null?org.leader:guild.ownerUUID;
+        var registration=services==null||id==null?null:services.civic().registration(id);
+        if(registration!=null&&registration.concealed())return "Undisclosed leader";
+        if(registration!=null)return safeCardText(registration.name(),160);
+        if(leader!=null)return safeCardText(leader.name,160);
+        if(Objects.equals(guild.ownerUUID,viewer.getUUID()))return safeCardText(guild.ownerName,160);
+        return "Leadership recorded; identity not published";
+    }
+
+    /** Only used for already authorized paginated guild records; never returns hidden member wallets or potential. */
+    public static SocietyView.GuildPanel dashboard(ServerPlayer viewer,HunterSocietySavedData data,CommerceState commerce,CivicState civic,UUID guildId){
+        thread(viewer.server);
+        GuildData guild=GuildSavedData.get(viewer.server.overworld()).getGuild(guildId);
+        Organization org=commerce.organizations.organization(guildId);
+        if(guild==null||org==null)return null;
+        boolean owner=Objects.equals(guild.ownerUUID,viewer.getUUID());
+        var countries=countries(viewer.server);
+        var roster=new ArrayList<SocietyView.GuildMember>();
+        for(var member:members(guild,data)){
+            var disclosed=civic.publicProfile(member.hunterId).orElse(null);
+            if(disclosed==null)continue;
+            roster.add(new SocietyView.GuildMember(safeCardText(disclosed.name(),80),safeCardText(disclosed.rank(),16),
+                    owner&&member.guildGrade!=null?member.guildGrade.name():"",
+                    owner&&mayManageMember(viewer.server,guild,member,civic)?member.hunterId.toString():""));
+        }
+        var offices=org.branches.values().stream().map(b->new SocietyView.GuildOffice(b.country,
+                safeCardText(countries!=null&&b.country<countries.countries().size()?countries.country(b.country).name():"Region "+(b.country+1),128),
+                b.funded,safeCardText(b.outcome,256),owner)).toList();
+        return new SocietyView.GuildPanel(publicLeader(viewer,guild,org,org.leader==null?null:data.getHunterProfile(org.leader)),
+                safeCardText(org.challenger==null?org.outcome:"Leadership vote scheduled for day "+org.resolveChallenge,256),
+                owner,owner?Math.max(0,GuildTreasuryManager.balance(guild,data)):-1,roster,offices,
+                owner?administration(viewer.server,guild,data,org,countries):null);
+    }
+    private static SocietyView.GuildAdministration administration(MinecraftServer server,GuildData guild,HunterSocietySavedData data,
+                                                                  Organization org,CountryState countries){
+        var living=members(guild,data);
+        int available=0,recovering=0,committed=0;long salaries=0;
+        for(var p:living){
+            if(p.status==HunterLifeStatus.INJURED||p.injuryDaysRemaining>0)recovering++;
+            else if(p.isAvailable())available++;else committed++;
+            long daily=Math.max(0L,p.dailySalary);
+            salaries=daily>Long.MAX_VALUE-salaries?Long.MAX_VALUE:salaries+daily;
+        }
+        var profile=data.getProfile(guild.id);int target=profile==null?-1:profile.targetRosterSize;
+        if(target<0||target>50)target=-1;
+        Integer home=countries==null?null:countries.guildCountry(guild.id);
+        if(home!=null&&(home<0||home>=countries.countries().size()))home=null;
+        var regions=new ArrayList<SocietyView.GuildRegion>();
+        if(home!=null)for(var country:countries.countries()){
+            int id=country.id();if(id==home)continue;
+            boolean travel=lawful(countries,home,id),office=org.branches.containsKey(id);
+            boolean emergency=countries.allowsCrossing(home,id,true)&&countries.allowsCrossing(id,home,true);
+            regions.add(new SocietyView.GuildRegion(id,safeCardText(country.name(),128),countries.relation(home,id).name(),travel,emergency,office,
+                    travel&&!office&&org.branches.size()<MAX_BRANCHES&&GuildTreasuryManager.canSpend(guild,BRANCH_SETUP,data)));
+        }
+        long upkeep=org.branches.values().stream().filter(b->b.funded).count()*BRANCH_DAILY;
+        return new SocietyView.GuildAdministration(home==null?-1:home,home==null?"":safeCardText(countries.country(home).name(),128),
+                Math.min(50,guild.hunters.size()),target,Math.min(10000,guild.teams.size()),available,recovering,committed,salaries,upkeep,regions);
+    }
+    private static boolean managedGrade(GuildMemberGrade grade){
+        return grade==GuildMemberGrade.MEMBER||grade==GuildMemberGrade.OFFICER||grade==GuildMemberGrade.VICE_MASTER;
+    }
+    private static boolean mayManageMember(MinecraftServer server,GuildData guild,SocietyHunterProfile p,CivicState civic){
+        return p!=null&&guild.id.equals(p.slrGuildId)&&guild.getHunter(p.hunterId)!=null
+                &&p.status==HunterLifeStatus.ACTIVE&&!p.canonical&&!p.retirementRequested&&p.isAvailable()
+                &&!p.careerAffiliationOverride&&!p.operatorAffiliationOverride
+                &&!p.hasActivePublicContractReservation(server.overworld().getGameTime())&&!p.hasIndependentWorldActivity()
+                &&(p.staffRole==null||p.staffRole.isBlank())&&managedGrade(p.guildGrade)
+                &&civic.publicProfile(p.hunterId).isPresent();
+    }
+    /** Native guild owner changes an administrative grade, never a combat rank, contract or salary. */
+    public static CommerceService.Result assignMemberGrade(ServerPlayer player,HunterSocietySavedData data,CivicState civic,
+                                                             UUID guildId,UUID hunter,String expected,GuildMemberGrade grade){
+        thread(player.server);GuildSavedData guilds=GuildSavedData.get(player.server.overworld());var guild=guilds.getGuild(guildId);
+        if(guild==null||!Objects.equals(guild.ownerUUID,player.getUUID()))return failure("Only the actual native guild owner may manage officer grades.");
+        var member=data.getHunterProfile(hunter);
+        if(!mayManageMember(player.server,guild,member,civic)||!managedGrade(grade)||member.guildGrade==grade
+                ||!member.guildGrade.name().equals(expected))return failure("The native member or administrative grade changed, or is not available for management.");
+        long cycle=Math.max(0,data.getSimulationCycle());
+        member.guildGrade=grade;member.lastPromotionCycle=cycle;
+        member.addCareerEvent("Native guild owner assigned "+grade.name()+" on day "+cycle);
+        data.setDirty();guilds.markDirty();
+        return success("Native administrative grade updated. Hunter rank, salary and contract are unchanged.",hunter);
+    }
+    private static String safeCardText(String value,int max){
+        if(value==null)return "";
+        String text=value.replaceAll("[\\p{Cntrl}§]"," ").strip();
+        return text.substring(0,Math.min(max,text.length()));
+    }
     private static void politics(GuildData guild,Organization org,List<SocietyHunterProfile> members,SocietyHunterProfile incumbent,long cycle){
         if(org.challenger!=null){
             if(cycle<org.resolveChallenge)return;SocietyHunterProfile challenger=find(members,org.challenger);

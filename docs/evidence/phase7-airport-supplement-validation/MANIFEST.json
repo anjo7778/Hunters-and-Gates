@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-03T19:48:56.681269+00:00",
+  "bundle_scope": "Compact source-bound preflight and two startup-aborted partial diagnostic attempts. No supplemental airport PNG, native readiness acceptance, visual pass, or full normal acceptance is established.",
+  "current_source_commit": "71c206a60da3aad9977003b25ad477bd44f8ab1c",
+  "current_source_tree": "17b6f18274b1fca1d4ea610c63195d7b175bb4d5",
+  "attempts": [
+    {
+      "attempt": "cf5",
+      "source_commit": "cf5ec79653138246e6d038dc8657ce0bc2c2a806",
+      "source_tree": "e32cfb8868ec33a22e91f79ef67bed7b5f9ec892",
+      "profile_heap_mib": 3072,
+      "game_active_processors": 4,
+      "fixture_total_limit_millis": 4500000,
+      "extended_budget_applied": false,
+      "process_exit_code": 1,
+      "elapsed_seconds": 38.82001473999844,
+      "stop_reason": "process_exited_before_target",
+      "diagnostic_process_cap_seconds": 1200,
+      "diagnostic_cap_reached": false,
+      "archive_crc_verified": true,
+      "archive_byte_hash_matches_original_receipt": true,
+      "archive_members": [
+        {
+          "path": "result.json",
+          "bytes": 14892,
+          "sha256": "cac698be068c2b8e7358c8a5ac94fd61c03a8d718a96b5085bb894ebef67c034"
+        }
+      ],
+      "result_status": "running",
+      "current_step": "startup",
+      "checks": 0,
+      "screenshots": 0,
+      "world_empty": true,
+      "full_normal_accepted": false,
+      "original_process_log_hash_verified": true,
+      "tracked_source_unchanged_reported_by_original_supervisor": true
+    },
+    {
+      "attempt": "71c206a6",
+      "source_commit": "71c206a60da3aad9977003b25ad477bd44f8ab1c",
+      "source_tree": "17b6f18274b1fca1d4ea610c63195d7b175bb4d5",
+      "profile_heap_mib": 3072,
+      "game_active_processors": 4,
+      "fixture_total_limit_millis": 7200000,
+      "extended_budget_applied": true,
+      "process_exit_code": 247,
+      "elapsed_seconds": 34.183296125003835,
+      "stop_reason": "process_exited_before_target",
+      "diagnostic_process_cap_seconds": 1200,
+      "diagnostic_cap_reached": false,
+      "archive_crc_verified": true,
+      "archive_byte_hash_matches_original_receipt": true,
+      "archive_members": [
+        {
+          "path": "result.json",
+          "bytes": 14892,
+          "sha256": "4e85a3ba07ec740ff3b839631a05ace0f2769a214c2166bc9ae928e7bd714c19"
+        }
+      ],
+      "result_status": "running",
+      "current_step": "startup",
+      "checks": 0,
+      "screenshots": 0,
+      "world_empty": true,
+      "full_normal_accepted": false,
+      "original_process_log_hash_verified": true,
+      "tracked_source_unchanged_reported_by_original_supervisor": true
+    }
+  ],
+  "preflight": {
+    "cf5": {
+      "client_compilation_exit_code": 0,
+      "python_tests": 20,
+      "python_result": "OK",
+      "scope": "Synthetic evidence-verifier controls on cf5, not native image proof"
+    },
+    "71c206a6": {
+      "compile_and_official_launch_preparation_exit_code": 0,
+      "result_path": "preflight-71c206a6/prepare-standalone-result.json",
+      "tasks": [
+        "compileClientTestJava",
+        "prepareModernSmokeEnvironment",
+        "prepareModernClientSmokeRun",
+        "createModernClientSmokeLaunchScript"
+      ]
+    }
+  },
+  "standalone_launch": {
+    "heap_mib": 3072,
+    "active_processors": 4,
+    "java_version_in_original_log": "21.0.13.1",
+    "java_vendor_in_original_log": "Eclipse Adoptium",
+    "jdk_path": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2",
+    "minecraft_version": "1.21.1",
+    "neoforge_version": "21.1.259",
+    "method": "Completed the official ModDev launch preparation tasks, then ran its referenced classpath, VM and program argument files through net.neoforged.devlaunch.Main under the existing Xvfb wrapper, without a concurrent Gradle launch.",
+    "post_run_input_scope": "Generated argument and launcher files are copied as currently readable post-run snapshots. Original launch-time argument-file hashes were not recorded, so historical byte authentication of those argument files is not claimed.",
+    "observed_wrapper_exit_code": 247,
+    "separately_recorded_raw_java_return_code": null,
+    "cause": "not established; no OOM claim"
+  },
+  "first_attempt_exit": {
+    "gradle_wrapper_exit_code": 1,
+    "java_exit_code_reported_in_original_gradle_log": 137,
+    "cause": "not established; no OOM claim"
+  },
+  "preserved_contract": {
+    "all_eight_original_facility_frames_required": true,
+    "original_airport_png_and_pose_preserved": true,
+    "supplemental_frame_required": true,
+    "same_native_readiness_required": true,
+    "actual_supplemental_image_verified": false,
+    "full_normal_accepted": false
+  },
+  "retention": {
+    "original_logs_retained_losslessly_with_gzip": true,
+    "archive_zip_bytes_unchanged": true,
+    "original_receipts_and_launch_records_byte_identical": true,
+    "source_files_stable_during_retention": true,
+    "proposal_candidate_hashes_match_applied_cf5_files": true,
+    "no_sources_or_continuation_documents_edited": true,
+    "no_new_build_native_launch_or_test_run_performed_for_bundle": true
+  },
+  "files": [
+    {
+      "path": "attempt-cf5/receipt.json",
+      "bytes": 1831,
+      "sha256": "1c8366449e7f4a09fa35276d0805630ef2998fd0caf9be3b9595df7a1ab4bffa",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-cf5/partial-native/receipt.json",
+      "source_bytes": 1831,
+      "source_sha256": "1c8366449e7f4a09fa35276d0805630ef2998fd0caf9be3b9595df7a1ab4bffa",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 1831,
+        "mtime_ns": 1796325706226021456,
+        "ctime_ns": 1796325706226021456,
+        "mode": 420,
+        "inode": 947279
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-cf5/launch.json",
+      "bytes": 1111,
+      "sha256": "3da4c57f4aa6aa8c9d75b713b5379bdd316df04f2722c2ce337448423579a8ed",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-cf5/partial-native/launch.json",
+      "source_bytes": 1111,
+      "source_sha256": "3da4c57f4aa6aa8c9d75b713b5379bdd316df04f2722c2ce337448423579a8ed",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 1111,
+        "mtime_ns": 1796325667346683871,
+        "ctime_ns": 1796325667346683871,
+        "mode": 420,
+        "inode": 947274
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-cf5/supervisor-child.json",
+      "bytes": 60,
+      "sha256": "b58c253d498c53725ee0e73313bc71564807947f9d3379af6fe015bcbcb03aa4",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-cf5/partial-native/supervisor-child.json",
+      "source_bytes": 60,
+      "source_sha256": "b58c253d498c53725ee0e73313bc71564807947f9d3379af6fe015bcbcb03aa4",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 60,
+        "mtime_ns": 1796325667347643363,
+        "ctime_ns": 1796325667347643363,
+        "mode": 420,
+        "inode": 947276
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-cf5/original-partial-client-evidence.zip",
+      "bytes": 1948,
+      "sha256": "d6d39bb21b9efaa51adebd8f6c8a3fc8edaef22a602f1fa83bbbd03e9a6bc572",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-cf5/partial-native/original-partial-client-evidence.zip",
+      "source_bytes": 1948,
+      "source_sha256": "d6d39bb21b9efaa51adebd8f6c8a3fc8edaef22a602f1fa83bbbd03e9a6bc572",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 1948,
+        "mtime_ns": 1796325706161869279,
+        "ctime_ns": 1796325706161869279,
+        "mode": 420,
+        "inode": 947277
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-cf5/process-original.log.gz",
+      "bytes": 10695,
+      "sha256": "cc54615a390e5df00721562b57b8327ddd8a0299062ee8a17b8b6062a7e64666",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-cf5/partial-native/process-original.log",
+      "source_bytes": 71874,
+      "source_sha256": "be2911ad873694a1ecaefab8c204a1d895626867b03944e9d8035306a695b41a",
+      "encoding": "gzip-lossless",
+      "source_stat": {
+        "bytes": 71874,
+        "mtime_ns": 1796325705490092355,
+        "ctime_ns": 1796325705490092355,
+        "mode": 420,
+        "inode": 947275
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-cf5/supervisor-original.py",
+      "bytes": 6804,
+      "sha256": "e837f6520c488677a75d7d4ceff81250e08dc82e5202c6fd1fc37ec63e34967b",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-airport-partial-run.py",
+      "source_bytes": 6804,
+      "source_sha256": "e837f6520c488677a75d7d4ceff81250e08dc82e5202c6fd1fc37ec63e34967b",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 6804,
+        "mtime_ns": 1796325667275552662,
+        "ctime_ns": 1796325667275552662,
+        "mode": 420,
+        "inode": 842557
+      },
+      "scope": "post-run retained copy of the referenced supervisor source; not executed for this bundle"
+    },
+    {
+      "path": "attempt-71c206a6/receipt.json",
+      "bytes": 2562,
+      "sha256": "c4cc4dff4ac9865059ebd9540206d194b87d554d7d16e9a67cf54681c6283b9e",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-71c206a6/partial-native-standalone/receipt.json",
+      "source_bytes": 2562,
+      "source_sha256": "c4cc4dff4ac9865059ebd9540206d194b87d554d7d16e9a67cf54681c6283b9e",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 2562,
+        "mtime_ns": 1796326974559839494,
+        "ctime_ns": 1796326974559839494,
+        "mode": 420,
+        "inode": 947711
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-71c206a6/launch.json",
+      "bytes": 1839,
+      "sha256": "9ef5f7ee5699d5fdf0540022756c61827fb9db54a37403bfcbf0c1ff706ab9fb",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-71c206a6/partial-native-standalone/launch.json",
+      "source_bytes": 1839,
+      "source_sha256": "9ef5f7ee5699d5fdf0540022756c61827fb9db54a37403bfcbf0c1ff706ab9fb",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 1839,
+        "mtime_ns": 1796326940353128707,
+        "ctime_ns": 1796326940353128707,
+        "mode": 420,
+        "inode": 947707
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-71c206a6/supervisor-child.json",
+      "bytes": 60,
+      "sha256": "b58c253d498c53725ee0e73313bc71564807947f9d3379af6fe015bcbcb03aa4",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-71c206a6/partial-native-standalone/supervisor-child.json",
+      "source_bytes": 60,
+      "source_sha256": "b58c253d498c53725ee0e73313bc71564807947f9d3379af6fe015bcbcb03aa4",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 60,
+        "mtime_ns": 1796326940354044321,
+        "ctime_ns": 1796326940354044321,
+        "mode": 420,
+        "inode": 947709
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-71c206a6/original-partial-client-evidence.zip",
+      "bytes": 1951,
+      "sha256": "f32ccc34f09620b85f69fd41da66b16b7746366904bca7b17bc09593269e6547",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-71c206a6/partial-native-standalone/original-partial-client-evidence.zip",
+      "source_bytes": 1951,
+      "source_sha256": "f32ccc34f09620b85f69fd41da66b16b7746366904bca7b17bc09593269e6547",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 1951,
+        "mtime_ns": 1796326974530176454,
+        "ctime_ns": 1796326974530176454,
+        "mode": 420,
+        "inode": 947710
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-71c206a6/process-original.log.gz",
+      "bytes": 9368,
+      "sha256": "d40a7dd3faaf5f761924014ff1748dec00258e14cd0c78d2557107c93ceb011e",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-71c206a6/partial-native-standalone/process-original.log",
+      "source_bytes": 65357,
+      "source_sha256": "d28469d1fbe8c1398241ac570602bc121d3ad394d9de7879cfdfc5e63d2954b9",
+      "encoding": "gzip-lossless",
+      "source_stat": {
+        "bytes": 65357,
+        "mtime_ns": 1796326965526744139,
+        "ctime_ns": 1796326965526744139,
+        "mode": 420,
+        "inode": 947708
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "attempt-71c206a6/supervisor-original.py",
+      "bytes": 7601,
+      "sha256": "e67fa09958d037b16b5a4bfe705bf644fa7ea4146001959c47ff7353cb9215a6",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-airport-partial-standalone-run.py",
+      "source_bytes": 7601,
+      "source_sha256": "e67fa09958d037b16b5a4bfe705bf644fa7ea4146001959c47ff7353cb9215a6",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 7601,
+        "mtime_ns": 1796326940288962360,
+        "ctime_ns": 1796326940288962360,
+        "mode": 420,
+        "inode": 809377
+      },
+      "scope": "post-run retained copy of the referenced supervisor source; not executed for this bundle"
+    },
+    {
+      "path": "preflight-cf5/compile-client-result.json",
+      "bytes": 1283,
+      "sha256": "5594f4eaedb02cce0f38f79099d8b565d34537891df4ce069b73b40e7ef20862",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-cf5/compile-client-result.json",
+      "source_bytes": 1283,
+      "source_sha256": "5594f4eaedb02cce0f38f79099d8b565d34537891df4ce069b73b40e7ef20862",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 1283,
+        "mtime_ns": 1796325355546902676,
+        "ctime_ns": 1796325355546902676,
+        "mode": 420,
+        "inode": 947248
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "preflight-cf5/compile-client.log.gz",
+      "bytes": 611,
+      "sha256": "22cf787a35c44b9c8b0c4f9c2b5ed5f1a2a11e44ec0a8a45ded68826e4fa237f",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-cf5/compile-client.log",
+      "source_bytes": 1116,
+      "source_sha256": "265f881bd22424c297ec4d25a17044734173056349ef98f445d8f53e427a0d2c",
+      "encoding": "gzip-lossless",
+      "source_stat": {
+        "bytes": 1116,
+        "mtime_ns": 1796325355546994264,
+        "ctime_ns": 1796325355546994264,
+        "mode": 420,
+        "inode": 947249
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "preflight-cf5/python-modern-evidence.log.gz",
+      "bytes": 863,
+      "sha256": "11faec413106941df436c6e6190d667207ff9f545b8e55ca30feab553dca1e22",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-cf5/python-modern-evidence.log",
+      "source_bytes": 3909,
+      "source_sha256": "80123d08ad4108ec502118420c274122937d485473107e79e3d2fc791fe3345a",
+      "encoding": "gzip-lossless",
+      "source_stat": {
+        "bytes": 3909,
+        "mtime_ns": 1796325256456852422,
+        "ctime_ns": 1796325256456852422,
+        "mode": 420,
+        "inode": 947246
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "preflight-71c206a6/prepare-standalone-result.json",
+      "bytes": 897,
+      "sha256": "c1622263d67f5841a2517d10eaf6c69faa49f14565a16c11f70d3f44c44d3b74",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-71c206a6/prepare-standalone-result.json",
+      "source_bytes": 897,
+      "source_sha256": "c1622263d67f5841a2517d10eaf6c69faa49f14565a16c11f70d3f44c44d3b74",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 897,
+        "mtime_ns": 1796326869308085958,
+        "ctime_ns": 1796326869308085958,
+        "mode": 420,
+        "inode": 947681
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "preflight-71c206a6/prepare-standalone-original.log.gz",
+      "bytes": 661,
+      "sha256": "7173b8378440aaa6fe59cd4ec1ea56f2c4922e2c66c3ce6a4f2b094b770e3be6",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-ci-193/airport-supplement-71c206a6/prepare-standalone-original.log",
+      "source_bytes": 1267,
+      "source_sha256": "4724f3fbbc09d59d470a45dbc2eef02aad10614c14e11851bb4a530329f43f1e",
+      "encoding": "gzip-lossless",
+      "source_stat": {
+        "bytes": 1267,
+        "mtime_ns": 1796326869228459660,
+        "ctime_ns": 1796326869228459660,
+        "mode": 420,
+        "inode": 947675
+      },
+      "scope": "original retained evidence"
+    },
+    {
+      "path": "proposal/airport-exterior-supplement.patch",
+      "bytes": 24665,
+      "sha256": "3dd28462e41108f834acfd3cb4ae937200d540ea2288c1f004349ea50f88a40a",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-airport-supplement-proposal/airport-exterior-supplement.patch",
+      "source_bytes": 24665,
+      "source_sha256": "3dd28462e41108f834acfd3cb4ae937200d540ea2288c1f004349ea50f88a40a",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 24665,
+        "mtime_ns": 1796325060797012146,
+        "ctime_ns": 1796325060797012146,
+        "mode": 420,
+        "inode": 947153
+      },
+      "scope": "historical isolated proposal and preflight; later applied at cf5, not a current native result"
+    },
+    {
+      "path": "proposal/proposal-receipt.json",
+      "bytes": 3997,
+      "sha256": "8fb107abfcc0e4ea188d71c374198a16ff291503e3095f7b814941b019346801",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-airport-supplement-proposal/proposal-receipt.json",
+      "source_bytes": 3997,
+      "source_sha256": "8fb107abfcc0e4ea188d71c374198a16ff291503e3095f7b814941b019346801",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 3997,
+        "mtime_ns": 1796325179528753148,
+        "ctime_ns": 1796325179528753148,
+        "mode": 420,
+        "inode": 947154
+      },
+      "scope": "historical isolated proposal and preflight; later applied at cf5, not a current native result"
+    },
+    {
+      "path": "proposal/base-receipt.json",
+      "bytes": 912,
+      "sha256": "289f3494418ee834f4c1dc917b7c75d23d52f5da91f5a528fb3b4681720917a5",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-airport-supplement-proposal/base-receipt.json",
+      "source_bytes": 912,
+      "source_sha256": "289f3494418ee834f4c1dc917b7c75d23d52f5da91f5a528fb3b4681720917a5",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 912,
+        "mtime_ns": 1796324486147617732,
+        "ctime_ns": 1796324486147617732,
+        "mode": 420,
+        "inode": 947142
+      },
+      "scope": "historical isolated proposal and preflight; later applied at cf5, not a current native result"
+    },
+    {
+      "path": "proposal/python-controls.log.gz",
+      "bytes": 864,
+      "sha256": "065f94e7bf6308efe7e5679c011ffb1f6a612ce1a963f38cf94c5e3bb64dc959",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-airport-supplement-proposal/python-controls.log",
+      "source_bytes": 3909,
+      "source_sha256": "4a337c53670f008f0ee052c5adb0751528e689aa70a3b02b73e28518e57aa465",
+      "encoding": "gzip-lossless",
+      "source_stat": {
+        "bytes": 3909,
+        "mtime_ns": 1796325060469312532,
+        "ctime_ns": 1796325060469312532,
+        "mode": 420,
+        "inode": 947156
+      },
+      "scope": "historical isolated proposal and preflight; later applied at cf5, not a current native result"
+    },
+    {
+      "path": "launch-support/phase7-airport-partial-runtime.gradle",
+      "bytes": 136,
+      "sha256": "7ae0dcbca486578804cacef95de038d9d8b868024eb24fa30e99154cbf3b8ddf",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-airport-partial-runtime.gradle",
+      "source_bytes": 136,
+      "source_sha256": "7ae0dcbca486578804cacef95de038d9d8b868024eb24fa30e99154cbf3b8ddf",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 136,
+        "mtime_ns": 1796325577631105106,
+        "ctime_ns": 1796325577631105106,
+        "mode": 420,
+        "inode": 842556
+      },
+      "scope": "post-run retained launch configuration"
+    },
+    {
+      "path": "launch-support/run_xvfb.py",
+      "bytes": 2448,
+      "sha256": "ecffbfc53779958e2317c3d94201a74fcebb2176b85eec6890fa0f41518c3fa5",
+      "source_path": "/workspace/scratch/88cd5a588ced/toolchain/x11/run_xvfb.py",
+      "source_bytes": 2448,
+      "source_sha256": "ecffbfc53779958e2317c3d94201a74fcebb2176b85eec6890fa0f41518c3fa5",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 2448,
+        "mtime_ns": 1796267910502216925,
+        "ctime_ns": 1796267910502216925,
+        "mode": 420,
+        "inode": 815877
+      },
+      "scope": "post-run retained Xvfb wrapper source; status247 is not independently decoded into a Java exit cause"
+    },
+    {
+      "path": "launch-support/moddev-post-run/modernClientSmokeRunClasspath.txt",
+      "bytes": 19293,
+      "sha256": "0f9fd2759904f80f658f46cab1c68065e40a1c4063be7b50ff52b5b74c0b9986",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/modernClientSmokeRunClasspath.txt",
+      "source_bytes": 19293,
+      "source_sha256": "0f9fd2759904f80f658f46cab1c68065e40a1c4063be7b50ff52b5b74c0b9986",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 19293,
+        "mtime_ns": 1796326869131071489,
+        "ctime_ns": 1796326869131071489,
+        "mode": 420,
+        "inode": 428095
+      },
+      "scope": "post-run snapshot of official generated launch inputs; launch-time content hashes were not recorded"
+    },
+    {
+      "path": "launch-support/moddev-post-run/modernClientSmokeRunVmArgs.txt",
+      "bytes": 2467,
+      "sha256": "dd2c50d0e0962bc3f5cb8bff21451e1abd1a19ef70f5662183508aa3f3c8a477",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/modernClientSmokeRunVmArgs.txt",
+      "source_bytes": 2467,
+      "source_sha256": "dd2c50d0e0962bc3f5cb8bff21451e1abd1a19ef70f5662183508aa3f3c8a477",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 2467,
+        "mtime_ns": 1796325676717526638,
+        "ctime_ns": 1796325676717526638,
+        "mode": 420,
+        "inode": 396832
+      },
+      "scope": "post-run snapshot of official generated launch inputs; launch-time content hashes were not recorded"
+    },
+    {
+      "path": "launch-support/moddev-post-run/modernClientSmokeRunProgramArgs.txt",
+      "bytes": 468,
+      "sha256": "9a0ca4d083e325d13b916b8a5dd9f138f69ea4cdf4352d7d496247cbad760ddc",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/modernClientSmokeRunProgramArgs.txt",
+      "source_bytes": 468,
+      "source_sha256": "9a0ca4d083e325d13b916b8a5dd9f138f69ea4cdf4352d7d496247cbad760ddc",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 468,
+        "mtime_ns": 1796325676717526638,
+        "ctime_ns": 1796325676717526638,
+        "mode": 420,
+        "inode": 396833
+      },
+      "scope": "post-run snapshot of official generated launch inputs; launch-time content hashes were not recorded"
+    },
+    {
+      "path": "launch-support/moddev-post-run/modernClientSmokeLegacyClasspath.txt",
+      "bytes": 16793,
+      "sha256": "aa888706964b1cfa63ca2bac62d29f1089176f9a7dd58d82aa21cfa6471deba0",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/modernClientSmokeLegacyClasspath.txt",
+      "source_bytes": 16793,
+      "source_sha256": "aa888706964b1cfa63ca2bac62d29f1089176f9a7dd58d82aa21cfa6471deba0",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 16793,
+        "mtime_ns": 1796325676649525711,
+        "ctime_ns": 1796325676649525711,
+        "mode": 420,
+        "inode": 396829
+      },
+      "scope": "post-run snapshot of official generated launch inputs; launch-time content hashes were not recorded"
+    },
+    {
+      "path": "launch-support/moddev-post-run/modernClientSmokeLog4j2.xml",
+      "bytes": 5960,
+      "sha256": "c030dc5b9a8973363bc89d49ba493f5f48b770a21bfc67a53d6ec5c98a2bc1a6",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/modernClientSmokeLog4j2.xml",
+      "source_bytes": 5960,
+      "source_sha256": "c030dc5b9a8973363bc89d49ba493f5f48b770a21bfc67a53d6ec5c98a2bc1a6",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 5960,
+        "mtime_ns": 1796325676713526584,
+        "ctime_ns": 1796325676713526584,
+        "mode": 420,
+        "inode": 396831
+      },
+      "scope": "post-run snapshot of official generated launch inputs; launch-time content hashes were not recorded"
+    },
+    {
+      "path": "launch-support/moddev-post-run/runModernClientSmoke.sh",
+      "bytes": 1094,
+      "sha256": "66692e7024ed6caf1d0c1c12e7d5cfe126ea4e657d2040149d51978f5bad9f4a",
+      "source_path": "/workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/moddev/runModernClientSmoke.sh",
+      "source_bytes": 1094,
+      "source_sha256": "66692e7024ed6caf1d0c1c12e7d5cfe126ea4e657d2040149d51978f5bad9f4a",
+      "encoding": "byte-identical",
+      "source_stat": {
+        "bytes": 1094,
+        "mtime_ns": 1796326869133479371,
+        "ctime_ns": 1796326869137479425,
+        "mode": 493,
+        "inode": 428096
+      },
+      "scope": "post-run snapshot of official generated launch inputs; launch-time content hashes were not recorded"
+    }
+  ],
+  "generated_status_note": {
+    "path": "README.md",
+    "bytes": 5788,
+    "sha256": "b21ab32890e2fd461af3708465458d176a6e4c87f60d036bb4d2756d320f0d4e"
+  },
+  "independent_read_only_review": {
+    "reviewer": "road_tick_review",
+    "result": "No contradiction found in commit/tree mappings, original archive digests and CRCs, result and process-log hashes, startup/zero-capture scope, recorded heap and processors, or official launch preparation. Launch-time argfile byte hashes are absent; wrapper247 cause is not established.",
+    "edits_builds_tests_or_native_runs_performed_by_reviewer": false
+  }
+}

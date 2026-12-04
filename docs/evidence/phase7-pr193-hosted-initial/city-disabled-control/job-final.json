@@ -1,0 +1,132 @@
+{
+  "id": 144446828976,
+  "run_id": 47160648485,
+  "workflow_name": "Hunter powers addon",
+  "head_branch": "integration/phase7-phase4-current-20261203",
+  "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47160648485",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOWB8r6M8AAAAhobOxsA",
+  "head_sha": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144446828976",
+  "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47160648485/job/144446828976",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-03T17:17:21Z",
+  "started_at": "2026-12-03T17:17:24Z",
+  "completed_at": "2026-12-03T17:21:38Z",
+  "name": "city-smoke / city-disabled-order-control",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-03T17:17:25Z",
+      "completed_at": "2026-12-03T17:17:26Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-03T17:17:26Z",
+      "completed_at": "2026-12-03T17:17:28Z"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-03T17:17:28Z",
+      "completed_at": "2026-12-03T17:17:28Z"
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-03T17:17:28Z",
+      "completed_at": "2026-12-03T17:17:29Z"
+    },
+    {
+      "name": "Prepare the same pinned optional runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-03T17:17:29Z",
+      "completed_at": "2026-12-03T17:17:37Z"
+    },
+    {
+      "name": "Generate forward control in an ordinary fresh city-disabled world",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-03T17:17:37Z",
+      "completed_at": "2026-12-03T17:20:35Z"
+    },
+    {
+      "name": "Generate reverse control in a separate ordinary fresh world",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-03T17:20:35Z",
+      "completed_at": "2026-12-03T17:21:34Z"
+    },
+    {
+      "name": "Validate control evidence and report actual block differences",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-03T17:21:34Z",
+      "completed_at": "2026-12-03T17:21:34Z"
+    },
+    {
+      "name": "Upload diagnostic evidence without overriding city acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-03T17:21:34Z",
+      "completed_at": "2026-12-03T17:21:35Z"
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-03T17:21:35Z",
+      "completed_at": "2026-12-03T17:21:36Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-03T17:21:36Z",
+      "completed_at": "2026-12-03T17:21:36Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-03T17:21:36Z",
+      "completed_at": "2026-12-03T17:21:36Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-03T17:21:36Z",
+      "completed_at": "2026-12-03T17:21:36Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144446828976",
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "runner_id": 1000007160,
+  "runner_name": "GitHub Actions 1000007160",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

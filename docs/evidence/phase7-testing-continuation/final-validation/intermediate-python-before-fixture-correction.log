@@ -1,0 +1,25 @@
+.............................................................................................................................................................................................................F....................................................................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_original_and_phase7_phone_journeys_require_independent_frames (test_client_evidence.ClientEvidenceTests.test_original_and_phase7_phone_journeys_require_independent_frames)
+----------------------------------------------------------------------
+ValueError: Unexpected screenshot path in client evidence.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/phase7-isolated-integration-a74b51486894/tests/test_client_evidence.py", line 1221, in test_original_and_phase7_phone_journeys_require_independent_frames
+    self.save()
+         ^^^^^^^
+AssertionError: "original item rarity/enchantment" does not match "Unexpected screenshot path in client evidence."
+
+----------------------------------------------------------------------
+Ran 546 tests in 123.370s
+
+FAILED (failures=1)
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 2/3.
+Verified fixture.jar (9180c12463d8aa4bb5ae54837efe76a8cc29db40f8f2d91b52c3af26c0c45757)
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 3/3.
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 2/3.

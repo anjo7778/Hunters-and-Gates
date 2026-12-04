@@ -1,0 +1,74 @@
+{
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "run_id": 47190209551,
+  "job_id": 144553303181,
+  "profile": "ordinary full native",
+  "original_artifact": {
+    "id": 15767318743,
+    "sha256": "19741a79a1eb4c57fffcac4d59192ae6c2e124af85fe218f604b6855043d3eec"
+  },
+  "original_native_xml_sha256": "cf7ca4ccdebb31d056739adb76a8beaa58702883a68f9ff645332ab96ccab688",
+  "original_collected_native_log_sha256": "91f6e2f1ab4d968f450fe0a7c88af6d6b97dad931f8b4a64440452e7333dbd39",
+  "cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols",
+      "time": "5.316"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+      "time": "2.028"
+    }
+  ],
+  "all_cases_have_no_failure_error_skipped_children": true,
+  "original_timber_log_lines": [
+    {
+      "line": 407,
+      "text": "[03Dec2026 20:01:30.939] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'huntersgates_native_timber_post_control_isolation:0' (1 tests)..."
+    },
+    {
+      "line": 421,
+      "text": "[03Dec2026 20:01:35.707] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=211 worldTick=1104 bodyTicks=211 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "line": 430,
+      "text": "[03Dec2026 20:01:36.109] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=360 worldTick=1253 bodyTicks=360 outputs=2 previousOutputs=1 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "line": 438,
+      "text": "[03Dec2026 20:01:36.318] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=500 worldTick=1393 bodyTicks=500 outputs=3 previousOutputs=2 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "line": 444,
+      "text": "[03Dec2026 20:01:36.436] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_POST_CONTROL_BUSY_PATH bodyTicks=599 pathNodes=12 destination=BlockPos{x=-4081, y=100, z=-4064} navDone=false originalWorkComplete=true"
+    },
+    {
+      "line": 1381,
+      "text": "[03Dec2026 20:02:24.092] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'huntersgates_native_timber:0' (1 tests)..."
+    },
+    {
+      "line": 1408,
+      "text": "[03Dec2026 20:02:25.760] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=211 worldTick=18762 bodyTicks=211 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "line": 1416,
+      "text": "[03Dec2026 20:02:25.949] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=360 worldTick=18911 bodyTicks=360 outputs=2 previousOutputs=1 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "line": 1424,
+      "text": "[03Dec2026 20:02:26.023] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=500 worldTick=19051 bodyTicks=500 outputs=3 previousOutputs=2 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "line": 2444,
+      "text": "[03Dec2026 20:03:25.064] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 673 GAME TESTS COMPLETE IN 2.211 min ======================"
+    },
+    {
+      "line": 2445,
+      "text": "[03Dec2026 20:03:25.064] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: All 673 required tests passed :)"
+    }
+  ],
+  "scope": "Preserved passing counterfactual from ordinary profile; does not negate or diagnose the separate city-profile failure. firstStop is not interpreted as final stall time.",
+  "gameplay_rerun": false
+}

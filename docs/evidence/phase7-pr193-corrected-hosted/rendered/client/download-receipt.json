@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-03T20:12:48.210809+00:00",
+  "artifact_id": 15767438611,
+  "artifact_name": "huntersgates-rendered-client-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "original_zip": "artifact-15767438611.zip",
+  "bytes": 69254179,
+  "sha256": "a73c1a9bf774ecfed2e827f5d5b379fbc9d0327a8d80eda872d50391c534427a",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 451,
+  "uncompressed_bytes": 76612568,
+  "download_source": "Exact short-lived URL returned by GitHub download_workflow_artifact; URL not retained"
+}

@@ -1,0 +1,7 @@
+{
+  "output": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/completed-receipts-review.json",
+  "completed_journeys": 6,
+  "completed_fare_total": 28,
+  "charter_progress_samples": 405,
+  "charter_remaining_native_millis": 1300
+}

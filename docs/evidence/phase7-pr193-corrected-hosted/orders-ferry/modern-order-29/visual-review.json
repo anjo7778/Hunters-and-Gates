@@ -1,0 +1,27 @@
+{
+  "schema": "phase7-modern-order-creation-review-v1",
+  "run_id": 47190209551,
+  "job_id": 144553303769,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "status": "original_creation_ui_reviewed_by_exact_byte_identity",
+  "frames": [
+    {
+      "path": "original-png/modern-order-29-forward/modern-evidence/creation.png",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "direct_original_viewed": false,
+      "byte_identical_to_directly_viewed_original": "modern-order-24/original-png/modern-order-24-forward/modern-evidence/creation.png"
+    },
+    {
+      "path": "original-png/modern-order-29-reverse/modern-evidence/creation.png",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "direct_original_viewed": false,
+      "byte_identical_to_directly_viewed_original": "modern-order-24/original-png/modern-order-24-forward/modern-evidence/creation.png"
+    }
+  ],
+  "observation": "The unique original PNG was directly viewed. All four creation PNGs across both seeds/directions are byte-identical. It shows the native CountryScreen, one regional site, Physical cities: On, and saved settings confirmation.",
+  "scope": "Creation UI only; these order artifacts contain no world/facility gameplay frames. Physical content equality is established separately by the unchanged full-height chunk verifier.",
+  "full_phase7_acceptance": false
+}

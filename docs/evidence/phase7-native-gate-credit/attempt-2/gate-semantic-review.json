@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "status": "ordinary_cadence_false_negative_proven",
+  "run_id": 47204047728,
+  "job_id": 144603215408,
+  "source_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+  "source_tree": "605d508c72d2b47fe051305f594ad78b32a1c44d",
+  "diagnostic_only": true,
+  "full_acceptance": false,
+  "artifact": {
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-2/modern-cadence/artifact-15771429985.zip",
+    "bytes": 49019,
+    "sha256": "48e083826ce59838014f41e580edad09218a344283526f7503dfb551082f40d9"
+  },
+  "authentication": {
+    "zip": "17 files CRC-verified and byte-identical to retained originals",
+    "source_hashes_verified": 16,
+    "logs": "All original/compressed hashes and byte counts match index; all five copied inputs match",
+    "source_inputs": [
+      {
+        "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-2/modern-cadence/original/source.json",
+        "bytes": 3609,
+        "sha256": "a4e1bab80f47d984d600c802d62c207953ade957988f357493810f32f86270ac"
+      },
+      {
+        "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-2/modern-cadence/original/native.xml",
+        "bytes": 709,
+        "sha256": "3dee62adb376444ac4196a2c58b6f0a8fef7dd9b1b29b73a712ce059d0265a41"
+      },
+      {
+        "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-2/modern-cadence/original/originals.json",
+        "bytes": 2434,
+        "sha256": "ba467c2a98500a3164b9d5507c6119bb0fdff807c9d5b8e1fb95f47ff9c1d055"
+      },
+      {
+        "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-2/modern-cadence/original/result.json",
+        "bytes": 5060,
+        "sha256": "5029cb88fd91a0f3805fe28bd956d2ecbdeca34842d50d7ac52a92dd54207882"
+      },
+      {
+        "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-2/modern-cadence/original/native-exit.json",
+        "bytes": 278,
+        "sha256": "a96f75484259ec3702b11deac5d65038cfd6ab5d95a5427c8aaaac4c63df50be"
+      }
+    ]
+  },
+  "raw_native_outcome": {
+    "cases": [
+      {
+        "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+        "classname": "huntersgates:empty",
+        "time": "2.736",
+        "failures": [],
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "nativecompletedreturnremainscreditedafteroriginaltokenconsumption",
+        "classname": "huntersgates:empty",
+        "time": "1.393",
+        "failures": [
+          {
+            "message": "(14100549, -60, -14063558) The actual scoped native return restores the original world and clears the same native session once; dungeoning=false, instanceTag=, participant=false, distanceSquared=9.25, clearOccurrences=none, instancePresent=false, occupied=false"
+          }
+        ],
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "pass": 1,
+    "failure": 1,
+    "errors": 0,
+    "skips": 0,
+    "native_exit": 1,
+    "job_remains_failed": true
+  },
+  "proof": {
+    "alignment": {
+      "worldTick": 144,
+      "gateTick": 39,
+      "entryAge": 35,
+      "forceNativeConsumption": false
+    },
+    "sequence": [
+      {
+        "line": 420,
+        "sequence": 1,
+        "moment": "before-native-return",
+        "worldTick": 144,
+        "gateTick": 39,
+        "nativeProfileTotal": 0,
+        "consumerEventClass": null
+      },
+      {
+        "line": 421,
+        "sequence": 2,
+        "moment": "native-publication",
+        "worldTick": 144,
+        "gateTick": 39,
+        "nativeProfileTotal": 0,
+        "consumerEventClass": null
+      },
+      {
+        "line": 422,
+        "sequence": 3,
+        "moment": "after-native-return",
+        "worldTick": 144,
+        "gateTick": 39,
+        "nativeProfileTotal": 0,
+        "consumerEventClass": null
+      },
+      {
+        "line": 423,
+        "sequence": 4,
+        "moment": "before-native-settlement",
+        "worldTick": 144,
+        "gateTick": 39,
+        "nativeProfileTotal": 0,
+        "consumerEventClass": null
+      },
+      {
+        "line": 424,
+        "sequence": 5,
+        "moment": "after-native-settlement",
+        "worldTick": 144,
+        "gateTick": 39,
+        "nativeProfileTotal": 1,
+        "consumerEventClass": null
+      },
+      {
+        "line": 425,
+        "sequence": 6,
+        "moment": "native-consumption",
+        "worldTick": 145,
+        "gateTick": 40,
+        "nativeProfileTotal": 1,
+        "consumerEventClass": "net.neoforged.neoforge.event.tick.EntityTickEvent$Post"
+      }
+    ],
+    "assertion": {
+      "line": 427,
+      "worldTick": 145,
+      "profileBeforeSettlement": 0,
+      "profileAfterSettlement": 1,
+      "currentProfileTotal": 1,
+      "tokenPresent": false,
+      "publicationCount": 1,
+      "consumptionCount": 1,
+      "settlementStarts": 1,
+      "settlementFinishes": 1,
+      "all_other_recorded_return_predicates_pass": true
+    },
+    "conclusion": "Original transient-token presence assertion rejects a correctly credited and fully cleaned-up native return after actual ordinary EntityTickEvent.Post consumption. This is a demonstrated oracle false negative under the real single-thread scheduler, with no direct consumer or clock/reward writes."
+  },
+  "natural_companion": {
+    "return_world_tick": 63,
+    "return_gate_tick": 41,
+    "entry_age": 37,
+    "profile_credit": "0\u21921",
+    "consumptions_observed": 0,
+    "assertion_world_tick": 64,
+    "token_present": true,
+    "outcome": "pass"
+  },
+  "limits": [
+    "Historical full PR193 run did not capture native credit; this proof does not invent its counter outcome.",
+    "The earlier forced callback loss occurred before teleport and remains a distinct controlled mechanism, not this natural ordering.",
+    "No production correction is justified by this credit-preserving path."
+  ],
+  "minimal_correction_plan": {
+    "status": "proposal_only_not_implemented",
+    "affected_source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+    "assertion_change": "Replace only two post-return current-queue presence/uniqueness conjuncts with authenticated native publication plus exactly-once actual native profile credit and consistent native queue ownership. Preserve all other return predicates.",
+    "publication_evidence": "Store the actual matching queued string received by existing published callback; require one matching mark, one token-present publication, exact GateCompletionTokens.contains(snapshot,gateId), and the original unique-occurrence check against that publication snapshot. No token writes.",
+    "credit_evidence": "Require baseline>=0; one original finishRaid HEAD and RETURN; profileBeforeSettlement==baseline; profileAfterSettlement==baseline+1; current native profile total==baseline+1. No credit/session writes.",
+    "current_queue_states": [
+      "Unconsumed: one exact token remains and nativeConsumptions==0.",
+      "Consumed: token absent, nativeConsumptions==1, actual consumer Event class EntityTickEvent$Post, and original gate removed."
+    ],
+    "retained_controls": [
+      "Every original return location/dungeoning/session/participant/instance/occupancy clause.",
+      "All existing other assertions and 30000-native-tick/120-second limits.",
+      "The added cadence-only actual EntityTickEvent.Post, count and credit assertion.",
+      "Old forced diagnostic remains historically intact and its0\u21920 credit loss remains a rejection."
+    ],
+    "validation": "Rerun the exact source-frozen original natural plus real-cadence selection once after review; require same authentic publication/settlement/ordinary-consumption sequence and both pass. Existing before-failure ZIP/log/XML remain immutable. No production guard or timing change.",
+    "not_claimed": [
+      "No proof of unobserved credit outcome in original PR193 failure.",
+      "No party or early-age lifecycle result.",
+      "No production handoff defect from this credit-preserving ordinary consumption."
+    ]
+  },
+  "witnesses": {
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-2/modern-cadence/gate-witnesses.json",
+    "bytes": 21692,
+    "sha256": "a7a9ac2bd0e77d73d8f0ceb1d5e1c7ea43cb952a6537e8f90c883688993cf6eb"
+  },
+  "source_edits": false,
+  "new_native_execution": false
+}

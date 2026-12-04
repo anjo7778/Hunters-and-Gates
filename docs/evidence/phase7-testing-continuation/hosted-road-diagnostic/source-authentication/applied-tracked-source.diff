@@ -1,0 +1,37 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
+index e4d1ca6..d2753d8 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
+@@ -116,6 +116,7 @@ public final class RenderedModernRoadJourneys {
+         final List<Map<String,Object>> samples=new ArrayList<>();
+         final Set<Integer> countries=new LinkedHashSet<>();
+         Vec3 previousPosition;
++        AutomobileEntity originalBody;
+         long paid,goldBefore,goldAfter,startTick,lastTick,arrivalTick,lastDiagnostic;
+         int explorationBefore;
+         double progress,travelled,maxObservedStep;
+@@ -206,6 +207,7 @@ public final class RenderedModernRoadJourneys {
+             require(vehicle.model().equals(expected)&&body.getFrame().model().modelId().equals(modelId(expected)),"Passenger service used an unexpected original vehicle model");
+             ride.vehicle=vehicle.id();ride.entity=body.getUUID();ride.startTick=ride.lastTick=p.serverLevel().getGameTime();
+             ride.previousPosition=body.position();riding=ride;sample(p,ride);
++            ride.originalBody=body;
+         });
+         h.action("show the actual "+ride.name+" passenger vehicle",()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});
+         h.waitFor(ride.name+" native client passenger synchronized",()->ridingScene(ride));
+@@ -332,6 +334,8 @@ public final class RenderedModernRoadJourneys {
+             ride.lastDiagnostic=now;
+             var diagnostics=com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(p.serverLevel(),ride.vehicle);
+             LOG.info("Native road journey {}: tick={} travelled={} diagnostics={}",ride.name,now,ride.travelled,diagnostics);
++            var ticking=NativeRoadTickObservation.read(p,auto,ride.originalBody);
++            LOG.info("Native road ticking {}: observation={}",ride.name,new com.google.gson.Gson().toJson(ticking));
+             Map<String,Object> observation=new LinkedHashMap<>();
+             observation.put("kind","native_road");observation.put("observed_tick",now);observation.put("mode",ride.mode.name());
+             observation.put("player",p.getUUID().toString());observation.put("ticket",ride.ticket.toString());
+@@ -341,6 +345,7 @@ public final class RenderedModernRoadJourneys {
+             observation.put("projected_progress",ride.progress);observation.put("observed_distance",ride.travelled);observation.put("road_distance",ride.path.distance());
+             observation.put("fare",ride.paid);observation.put("gold_after_purchase",ride.goldAfter);observation.put("current_gold",PlayerGuildFunds.balance(p));
+             observation.put("diagnostics",diagnostics);h.nativeJourneyEvidence(ride.name+"_road",Map.copyOf(observation));
++            h.nativeJourneyEvidence(ride.name+"_road_ticking",ticking);
+         }
+         ride.countries.add(CountryServer.data(p.server).state().countryAt(auto.getX(),auto.getZ()));
+         if(ride.samples.isEmpty()||ride.samples.size()<256&&(now-((Number)ride.samples.getLast().get("tick")).longValue()>=100))sample(p,ride);

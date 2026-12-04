@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T22:06:55.085008+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "remote_head": "bfb596a61587cf5904994a0085a88179c16c3714",
+  "local_frozen_source": "30bf16fcf1599be6c2e3c13654ebe5a456f7482a",
+  "source_tree": "70e973b8e4cfc218642e73ac4d9ee138bf23e496",
+  "remote_tree_status": "Independently verified by original GitHub Git commit object and run head_commit tree; both match local frozen source tree.",
+  "required_baseline_local": "5a6e29daa09f640942cb00c9658da7de2189f300",
+  "required_baseline_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "production_source_diff": "",
+  "production_sources_unchanged_from_required_baseline": true,
+  "native_diagnostic_property_enabled": false,
+  "files": [
+    {
+      "path": ".github/workflows/phase7-native-charter-diagnostic.yml",
+      "bytes": 22131,
+      "sha256": "8d900d75f31cf2fcf22d782a81c08e6a2de2453023ad52fb242fe39fe89ce26f",
+      "git_blob": "46bc232a302065ba29e6c2c133843692064f63ae"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 39247,
+      "sha256": "f39889b83d7ad59f046914e638f19b4cec1258b3442f6eebfd3b818bdc4cd2d6",
+      "git_blob": "25be0de9f72e2c108db55978e56d521570274058"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10",
+      "git_blob": "544a58126d2965747ba0c8226eaaad0976ff20d9"
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 6314,
+      "sha256": "e4cbd7533b9d7aebba024cc3441ae7f18a3b3279c86ac310eb1b2ef4072780d0",
+      "git_blob": "bc320bf26a50bc40554951ab2e1902e5d3927a2c"
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 4662,
+      "sha256": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1",
+      "git_blob": "44d19da1083de102479a92f90601d25aa70420df"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "bytes": 43197,
+      "sha256": "5955701b64d4f47ecddc2164ff5b5df06a0b7028d5a0cb1355d16770f68a6d0e",
+      "git_blob": "4cda738f96ed00069391b4ceaaede82f7cea6055"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+      "bytes": 7901,
+      "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+      "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java",
+      "bytes": 7817,
+      "sha256": "ab7d0b876f8cdae2e5ac2a1f4c953c787ea176a3df9238c017f77e2c4be3be55",
+      "git_blob": "1d2a423611097aab4f4654494b52ea1be996d216"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterCatalogGameTests.java",
+      "bytes": 21633,
+      "sha256": "80d406f625170a9112373fed8cfeec09333a2324579043adc081fbaf788f8b6b",
+      "git_blob": "41a12f9526932da0cc9ab7ef55d32623a60c4756"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAirDispatchGameTests.java",
+      "bytes": 29402,
+      "sha256": "de232cf9d652318d5073fd396906cca3a228e18e2001dd8c681c0b5fba52ad6e",
+      "git_blob": "7e3d67d98c956035a2d85348ea313e3a57f5fc20"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+      "bytes": 5211,
+      "sha256": "4d9f218e30d65d6e16e0018646b921fdbd4a981d1b346ec4f8b4189f65b35910",
+      "git_blob": "6ecd6c73e3845da970fe2113a22e796e5604cb8e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "bytes": 116975,
+      "sha256": "a8ae8803217ece8b87b2494fb659a7495e9cbde8fa0bad54001dc00ea214b4e2",
+      "git_blob": "417f89a6e85294fb70707d659cfd0ecc2a8663ba"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "bytes": 5428,
+      "sha256": "189c474c17f164c0e01e6d8ca9ad2f0480b19d9f390696d6bf17dcfda347892c",
+      "git_blob": "a9d8aa7e9127cc8dd96ef662f0ef00180fc80677"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "bytes": 64024,
+      "sha256": "505dcb728ab06982fb2fcf2df20e38a7df5498cd834a9101be514482fed227e5",
+      "git_blob": "486d5466625638e6d53d32f1f29ae38062c3e99a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+      "bytes": 1799,
+      "sha256": "d16be82e2f6b152680b3c07c958cb7a69ff71c8850820307c6169bb5e5887464",
+      "git_blob": "d3f161a25910ab963752e2e22ea7db9048e2a799"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "bytes": 389,
+      "sha256": "b345eba41b1a754100d8318d06fb6c6fd62317137319a3cad65296c1a8e2ce4e",
+      "git_blob": "aeec3ff0118ad3b1048eee607c7f284d26e06e93"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 4742,
+      "sha256": "c13e527fcb5d3ae51b4d89ea001f7719af151e9f00562ba780193ec91f2b69d8",
+      "git_blob": "ae75ad9a7fe4df7bda57bb2d1909774a27d92f68"
+    }
+  ],
+  "source_worktree_mutated": false,
+  "gameplay_rerun": false,
+  "remote_commit_original": "remote-commit-original.json",
+  "run_original": "run-at-acquisition-start.json"
+}

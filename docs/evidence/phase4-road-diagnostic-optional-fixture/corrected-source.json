@@ -1,0 +1,8 @@
+{
+  "source_commit": "ba68e80faf60a9fb4368423a8d71a97c004ad582",
+  "source_tree": "ff6cf59b6fa3f2355e78603a6d779d1dd127a369",
+  "parent_source_commit": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+  "started_at": "2026-12-02T17:14:03.978080+00:00",
+  "fresh_world_directories_absent": true,
+  "change_scope": "Native test lookup only; exact production sampler, geometry and all diagnostic assertions unchanged."
+}

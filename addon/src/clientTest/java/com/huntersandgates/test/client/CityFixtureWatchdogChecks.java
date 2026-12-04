@@ -163,6 +163,16 @@ public final class CityFixtureWatchdogChecks {
         require(identity.nativeProgress(token,0,1_000,50,5)&&identity.completeStep(token,6),"Valid native wait failed completion");
         long next=identity.beginStep("ordinary next step",7);
         require(!identity.nativeProgress(token,0,1_000,100,8)&&identity.completeStep(next,9),"Old native callback changed ordinary step");
+        var phases=new CityFixtureWatchdog.Deadlines(0,1_000,100);
+        long available=phases.beginNativeStep("charter availability",1);
+        require(phases.nativeProgress(available,0,1_000,0,2)&&phases.nativeProgress(available,0,1_000,500,20)
+                &&phases.completeStep(available,30),"Native availability did not retain its original bound");
+        long board=phases.beginNativeStep("charter boarding",40);
+        try{phases.nativeProgress(board,0,1_000,500,20,50);throw new AssertionError("Prior-step callback refreshed charter boarding");}
+        catch(IllegalArgumentException expected){}
+        require(phases.nativeProgress(board,0,1_000,600,50),"Fresh charter boarding rejected the original partially spent bound");
+        require(!phases.nativeProgress(board,0,1_000,1_050,60)&&!phases.completeStep(board,61),
+                "Charter boarding rebased a bound already spent during availability");
     }
 
     private static void await(CountDownLatch latch) {

@@ -1,0 +1,19 @@
+{
+  "id": 15771429985,
+  "name": "phase7-native-transition-modern-cadence-0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+  "size_in_bytes": 49019,
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15771429985",
+  "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15771429985/zip",
+  "expired": false,
+  "created_at": "2026-12-03T21:15:41Z",
+  "expires_at": "2026-12-17T21:15:40Z",
+  "updated_at": "2026-12-03T21:15:41Z",
+  "digest": "sha256:48e083826ce59838014f41e580edad09218a344283526f7503dfb551082f40d9",
+  "workflow_run": {
+    "id": 47204047728,
+    "repository_id": 1478437864,
+    "head_repository_id": 1478437864,
+    "head_branch": "diagnostic/phase7-native-transition-20261203",
+    "head_sha": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71"
+  }
+}

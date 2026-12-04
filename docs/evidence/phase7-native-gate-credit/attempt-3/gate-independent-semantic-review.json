@@ -1,0 +1,642 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T21:38:11.791104+00:00",
+  "reviewer": "independent facility_verification agent",
+  "mode": "Read-only source and preserved-original evidence audit; no build, native launch, source edit, retry, or remote change.",
+  "diagnostic_only": true,
+  "full_phase7_acceptance": false,
+  "production_credit_fix_demonstrated": false,
+  "historical_ci_credit_outcome_established": false,
+  "conclusion": "The test-only completion oracle correction passes the same two-case diagnostic. In the failed attempt 2, actual native finishRaid already raised total credit from 0 to 1 before the original Post-event consumer removed the temporary token. The corrected attempt 3 records the same credit-preserving lifecycle, accepts both legitimately queued and consumed token states, and passes with native/Gradle exit 0.",
+  "attempts": {
+    "2": {
+      "run_id": 47204047728,
+      "job_id": 144603215408,
+      "remote_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+      "tree": "605d508c72d2b47fe051305f594ad78b32a1c44d",
+      "same_tree_local_commit": "f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c",
+      "profile": "modern-cadence",
+      "originals_integrity_checked": true,
+      "native_and_stdout_witness_payloads_identical": true,
+      "source_inputs_checked": 16,
+      "counts": {
+        "cases": 2,
+        "passed": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "xml_cases": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+          "time_seconds": "2.736",
+          "issues": []
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativecompletedreturnremainscreditedafteroriginaltokenconsumption",
+          "time_seconds": "1.393",
+          "issues": [
+            {
+              "kind": "failure",
+              "message": "(14100549, -60, -14063558) The actual scoped native return restores the original world and clears the same native session once; dungeoning=false, instanceTag=, participant=false, distanceSquared=9.25, clearOccurrences=none, instancePresent=false, occupied=false",
+              "text": null
+            }
+          ]
+        }
+      ],
+      "native_returncode": 1,
+      "actual_mods": [
+        {
+          "id": "automobility",
+          "version": "0.5.0.b",
+          "display": "Automobility"
+        },
+        {
+          "id": "curios",
+          "version": "9.5.1+1.21.1",
+          "display": "Curios API"
+        },
+        {
+          "id": "epicfight",
+          "version": "21.17.3.1",
+          "display": "Epic Fight"
+        },
+        {
+          "id": "epicparcool",
+          "version": "21.0.0",
+          "display": "Epic Parcool"
+        },
+        {
+          "id": "geckolib",
+          "version": "4.9.5",
+          "display": "GeckoLib 4"
+        },
+        {
+          "id": "huntersgates",
+          "version": "0.6.0-alpha.1",
+          "display": "Hunters and Gates"
+        },
+        {
+          "id": "huntersgates_test",
+          "version": "0.6.0-alpha.1",
+          "display": "Hunters and Gates Game Tests"
+        },
+        {
+          "id": "lostcities",
+          "version": "1.21-8.4.8",
+          "display": "LostCities"
+        },
+        {
+          "id": "minecraft",
+          "version": "1.21.1",
+          "display": "Minecraft"
+        },
+        {
+          "id": "mtr",
+          "version": "4.1.0-beta.2",
+          "display": "Minecraft Transit Railway"
+        },
+        {
+          "id": "neoforge",
+          "version": "21.1.259",
+          "display": "NeoForge"
+        },
+        {
+          "id": "parcool",
+          "version": "3.4.3.3",
+          "display": "ParCool!"
+        },
+        {
+          "id": "playeranimator",
+          "version": "2.0.4+1.21.1",
+          "display": "Player Animator"
+        },
+        {
+          "id": "simpleplanes",
+          "version": "5.3.9",
+          "display": "Simple Planes"
+        },
+        {
+          "id": "sls",
+          "version": "1.2.0",
+          "display": "Solo Leveling System [ADDON]"
+        },
+        {
+          "id": "hunter_society",
+          "version": "0.17.0.14",
+          "display": "Solo Leveling: Hunter Society"
+        },
+        {
+          "id": "slrdungeons",
+          "version": "0.34.1-beta",
+          "display": "SoloCraft: Dungeon Expansion"
+        },
+        {
+          "id": "slrforge",
+          "version": "1.0.0",
+          "display": "SoloCraft: Forgeworks"
+        },
+        {
+          "id": "sololeveling",
+          "version": "1.3.3",
+          "display": "SoloCraft: Reawakening"
+        },
+        {
+          "id": "wom",
+          "version": "2.0.178",
+          "display": "Weapons of miracle"
+        }
+      ],
+      "selected_cases": [
+        {
+          "selected": 2,
+          "registered": 773,
+          "expression": "^(?:nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath|nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption)$"
+        }
+      ],
+      "gate_cases": [
+        {
+          "kind": "natural",
+          "gate": "cd152b19-84ca-4ca8-bb34-c5b576e7cd47",
+          "player": "9bde8b2e-e72d-4a6d-a11b-24245832cd5c",
+          "transition_lines": [
+            402,
+            403,
+            404,
+            405,
+            406
+          ],
+          "publication_world_tick": 63,
+          "settlement_world_tick": 63,
+          "gate_tick_at_return": 41,
+          "entry_age_at_return": 37,
+          "native_profile_at_finishRaid_HEAD": {
+            "present": true,
+            "soloGateClears": 0,
+            "partyGateClears": 0,
+            "total": 0
+          },
+          "native_profile_at_finishRaid_RETURN": {
+            "present": true,
+            "soloGateClears": 1,
+            "partyGateClears": 0,
+            "total": 1
+          },
+          "current_native_profile_at_validation": {
+            "present": true,
+            "soloGateClears": 1,
+            "partyGateClears": 0,
+            "total": 1
+          },
+          "publication_queue": "cd152b19-84ca-4ca8-bb34-c5b576e7cd47,",
+          "validation_queue": "cd152b19-84ca-4ca8-bb34-c5b576e7cd47,",
+          "natural_consumptions": 0,
+          "native_consumption_event_class": null,
+          "consumption_world_tick": null,
+          "consumption_gate_tick": null,
+          "return_validation_line": 407,
+          "return_validation_world_tick": 64,
+          "elapsed_native_ticks_at_validation": 42,
+          "physical_return_distance_squared": 9.25,
+          "physical_session_instance_checks_satisfied": true,
+          "force_native_consumption": false,
+          "attempted_early_native_cleanup": false
+        },
+        {
+          "kind": "real-cadence",
+          "gate": "80fb2c27-9926-439a-a568-9c716d623b6f",
+          "player": "7702cce3-b9a6-4c41-a7c0-c250537509fc",
+          "transition_lines": [
+            420,
+            421,
+            422,
+            423,
+            424,
+            425
+          ],
+          "publication_world_tick": 144,
+          "settlement_world_tick": 144,
+          "gate_tick_at_return": 39,
+          "entry_age_at_return": 35,
+          "native_profile_at_finishRaid_HEAD": {
+            "present": true,
+            "soloGateClears": 0,
+            "partyGateClears": 0,
+            "total": 0
+          },
+          "native_profile_at_finishRaid_RETURN": {
+            "present": true,
+            "soloGateClears": 1,
+            "partyGateClears": 0,
+            "total": 1
+          },
+          "current_native_profile_at_validation": {
+            "present": true,
+            "soloGateClears": 1,
+            "partyGateClears": 0,
+            "total": 1
+          },
+          "publication_queue": "80fb2c27-9926-439a-a568-9c716d623b6f,",
+          "validation_queue": "",
+          "natural_consumptions": 1,
+          "native_consumption_event_class": "net.neoforged.neoforge.event.tick.EntityTickEvent$Post",
+          "consumption_world_tick": 145,
+          "consumption_gate_tick": 40,
+          "return_validation_line": 427,
+          "return_validation_world_tick": 145,
+          "elapsed_native_ticks_at_validation": 40,
+          "physical_return_distance_squared": 9.25,
+          "physical_session_instance_checks_satisfied": true,
+          "force_native_consumption": false,
+          "attempted_early_native_cleanup": false
+        }
+      ],
+      "inputs": [
+        {
+          "path": "hosted-attempt-2/modern-cadence/original/native-latest.log.gz",
+          "bytes": 13589,
+          "sha256": "77b1263c6b29e690576b3d9d6d675a506617f41e2e7e66466f0f641b76f81b12",
+          "decoded_bytes": 92255,
+          "decoded_sha256": "37433be4f279b358be0afbcd99fe357c7f39b519f3349867c3c18835755a0dac"
+        },
+        {
+          "path": "hosted-attempt-2/modern-cadence/original/native-stdout.log.gz",
+          "bytes": 15769,
+          "sha256": "aa9de4d8bab095aa9defb5cf7f99c5f528215449ca22c58e56ff0a5df4143b07",
+          "decoded_bytes": 104677,
+          "decoded_sha256": "218ca2d7747f5b6f32f5ba474e2e5ad269f2d3fe61731dd2f33ae825c1f91da0"
+        },
+        {
+          "path": "hosted-attempt-2/modern-cadence/original/native.xml",
+          "bytes": 709,
+          "sha256": "3dee62adb376444ac4196a2c58b6f0a8fef7dd9b1b29b73a712ce059d0265a41"
+        },
+        {
+          "path": "hosted-attempt-2/modern-cadence/original/source.json",
+          "bytes": 3609,
+          "sha256": "a4e1bab80f47d984d600c802d62c207953ade957988f357493810f32f86270ac"
+        },
+        {
+          "path": "hosted-attempt-2/modern-cadence/original/result.json",
+          "bytes": 5060,
+          "sha256": "5029cb88fd91a0f3805fe28bd956d2ecbdeca34842d50d7ac52a92dd54207882"
+        },
+        {
+          "path": "hosted-attempt-2/modern-cadence/original/native-exit.json",
+          "bytes": 278,
+          "sha256": "a96f75484259ec3702b11deac5d65038cfd6ab5d95a5427c8aaaac4c63df50be"
+        },
+        {
+          "path": "hosted-attempt-2/modern-cadence/original/originals.json",
+          "bytes": 2434,
+          "sha256": "ba467c2a98500a3164b9d5507c6119bb0fdff807c9d5b8e1fb95f47ff9c1d055"
+        },
+        {
+          "path": "hosted-attempt-2/modern-cadence/verification.json",
+          "bytes": 11669,
+          "sha256": "71820424bc522227026d19675d5bcd300d5de6c23afaf433cca31a985d2124fc"
+        },
+        {
+          "path": "hosted-attempt-2/modern-cadence/job-original.log.gz",
+          "bytes": 35319,
+          "sha256": "92bea635cfc551a3ad3e75f0c810adbe4fce1fc47d1beab2748b263bec70c82b",
+          "decoded_bytes": 185121,
+          "decoded_sha256": "10783e97b332812d1b0ea113ced33148da02baaa36c4e442b3b77119881cd166"
+        }
+      ]
+    },
+    "3": {
+      "run_id": 47206962628,
+      "job_id": 144613678191,
+      "remote_commit": "b6e6f4ad310f4e974103332e2e4f6de11f3d6aa8",
+      "tree": "ee998b046f2dee9bbb6837682ac7e20a34d6373d",
+      "same_tree_local_commit": "54069d33e82615740c82bedb6f0460c33381e951",
+      "profile": "modern-cadence",
+      "originals_integrity_checked": true,
+      "native_and_stdout_witness_payloads_identical": true,
+      "source_inputs_checked": 16,
+      "counts": {
+        "cases": 2,
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "xml_cases": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+          "time_seconds": "2.638",
+          "issues": []
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativecompletedreturnremainscreditedafteroriginaltokenconsumption",
+          "time_seconds": "1.55",
+          "issues": []
+        }
+      ],
+      "native_returncode": 0,
+      "actual_mods": [
+        {
+          "id": "automobility",
+          "version": "0.5.0.b",
+          "display": "Automobility"
+        },
+        {
+          "id": "curios",
+          "version": "9.5.1+1.21.1",
+          "display": "Curios API"
+        },
+        {
+          "id": "epicfight",
+          "version": "21.17.3.1",
+          "display": "Epic Fight"
+        },
+        {
+          "id": "epicparcool",
+          "version": "21.0.0",
+          "display": "Epic Parcool"
+        },
+        {
+          "id": "geckolib",
+          "version": "4.9.5",
+          "display": "GeckoLib 4"
+        },
+        {
+          "id": "huntersgates",
+          "version": "0.6.0-alpha.1",
+          "display": "Hunters and Gates"
+        },
+        {
+          "id": "huntersgates_test",
+          "version": "0.6.0-alpha.1",
+          "display": "Hunters and Gates Game Tests"
+        },
+        {
+          "id": "lostcities",
+          "version": "1.21-8.4.8",
+          "display": "LostCities"
+        },
+        {
+          "id": "minecraft",
+          "version": "1.21.1",
+          "display": "Minecraft"
+        },
+        {
+          "id": "mtr",
+          "version": "4.1.0-beta.2",
+          "display": "Minecraft Transit Railway"
+        },
+        {
+          "id": "neoforge",
+          "version": "21.1.259",
+          "display": "NeoForge"
+        },
+        {
+          "id": "parcool",
+          "version": "3.4.3.3",
+          "display": "ParCool!"
+        },
+        {
+          "id": "playeranimator",
+          "version": "2.0.4+1.21.1",
+          "display": "Player Animator"
+        },
+        {
+          "id": "simpleplanes",
+          "version": "5.3.9",
+          "display": "Simple Planes"
+        },
+        {
+          "id": "sls",
+          "version": "1.2.0",
+          "display": "Solo Leveling System [ADDON]"
+        },
+        {
+          "id": "hunter_society",
+          "version": "0.17.0.14",
+          "display": "Solo Leveling: Hunter Society"
+        },
+        {
+          "id": "slrdungeons",
+          "version": "0.34.1-beta",
+          "display": "SoloCraft: Dungeon Expansion"
+        },
+        {
+          "id": "slrforge",
+          "version": "1.0.0",
+          "display": "SoloCraft: Forgeworks"
+        },
+        {
+          "id": "sololeveling",
+          "version": "1.3.3",
+          "display": "SoloCraft: Reawakening"
+        },
+        {
+          "id": "wom",
+          "version": "2.0.178",
+          "display": "Weapons of miracle"
+        }
+      ],
+      "selected_cases": [
+        {
+          "selected": 2,
+          "registered": 773,
+          "expression": "^(?:nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath|nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption)$"
+        }
+      ],
+      "gate_cases": [
+        {
+          "kind": "natural",
+          "gate": "b48a3127-7a97-4e47-a279-4a89610057bf",
+          "player": "b2d2be3e-c0c4-441a-b8d5-9c783f6ca525",
+          "transition_lines": [
+            403,
+            404,
+            405,
+            406,
+            407
+          ],
+          "publication_world_tick": 59,
+          "settlement_world_tick": 59,
+          "gate_tick_at_return": 37,
+          "entry_age_at_return": 33,
+          "native_profile_at_finishRaid_HEAD": {
+            "present": true,
+            "soloGateClears": 0,
+            "partyGateClears": 0,
+            "total": 0
+          },
+          "native_profile_at_finishRaid_RETURN": {
+            "present": true,
+            "soloGateClears": 1,
+            "partyGateClears": 0,
+            "total": 1
+          },
+          "current_native_profile_at_validation": {
+            "present": true,
+            "soloGateClears": 1,
+            "partyGateClears": 0,
+            "total": 1
+          },
+          "publication_queue": "b48a3127-7a97-4e47-a279-4a89610057bf,",
+          "validation_queue": "b48a3127-7a97-4e47-a279-4a89610057bf,",
+          "natural_consumptions": 0,
+          "native_consumption_event_class": null,
+          "consumption_world_tick": null,
+          "consumption_gate_tick": null,
+          "return_validation_line": 408,
+          "return_validation_world_tick": 60,
+          "elapsed_native_ticks_at_validation": 38,
+          "physical_return_distance_squared": 9.25,
+          "physical_session_instance_checks_satisfied": true,
+          "force_native_consumption": false,
+          "attempted_early_native_cleanup": false
+        },
+        {
+          "kind": "real-cadence",
+          "gate": "0789d4b5-9df4-469e-834d-7499f31151d0",
+          "player": "1afbe2fa-8f3d-483d-a5f9-e524f7925492",
+          "transition_lines": [
+            424,
+            425,
+            426,
+            427,
+            428,
+            430
+          ],
+          "publication_world_tick": 120,
+          "settlement_world_tick": 120,
+          "gate_tick_at_return": 39,
+          "entry_age_at_return": 35,
+          "native_profile_at_finishRaid_HEAD": {
+            "present": true,
+            "soloGateClears": 0,
+            "partyGateClears": 0,
+            "total": 0
+          },
+          "native_profile_at_finishRaid_RETURN": {
+            "present": true,
+            "soloGateClears": 1,
+            "partyGateClears": 0,
+            "total": 1
+          },
+          "current_native_profile_at_validation": {
+            "present": true,
+            "soloGateClears": 1,
+            "partyGateClears": 0,
+            "total": 1
+          },
+          "publication_queue": "0789d4b5-9df4-469e-834d-7499f31151d0,",
+          "validation_queue": "",
+          "natural_consumptions": 1,
+          "native_consumption_event_class": "net.neoforged.neoforge.event.tick.EntityTickEvent$Post",
+          "consumption_world_tick": 121,
+          "consumption_gate_tick": 40,
+          "return_validation_line": 431,
+          "return_validation_world_tick": 121,
+          "elapsed_native_ticks_at_validation": 40,
+          "physical_return_distance_squared": 9.25,
+          "physical_session_instance_checks_satisfied": true,
+          "force_native_consumption": false,
+          "attempted_early_native_cleanup": false
+        }
+      ],
+      "inputs": [
+        {
+          "path": "hosted-attempt-3/modern-cadence/original/native-latest.log.gz",
+          "bytes": 13173,
+          "sha256": "7a8b7ba76148c1c1eaea28038c4cd538adcb02e43c4b53f4fc66082fc57f6f0a",
+          "decoded_bytes": 89114,
+          "decoded_sha256": "d8da50935a1c7514de3106301b779c726fc05b920b9e3161cf3e5e8fb4a0a16c"
+        },
+        {
+          "path": "hosted-attempt-3/modern-cadence/original/native-stdout.log.gz",
+          "bytes": 14997,
+          "sha256": "073239eda2d3e3e35040930cfd89d0e44d8aed397eb529166228517d6a9df073",
+          "decoded_bytes": 99671,
+          "decoded_sha256": "3bbbb2b221e67a6b67412dd1f704066c7560ced74825642724e3162fb8ea9fd3"
+        },
+        {
+          "path": "hosted-attempt-3/modern-cadence/original/native.xml",
+          "bytes": 416,
+          "sha256": "ba6439a9de71576991aeb1bc585a4264e91988b42f4be976723f07b4b1509d11"
+        },
+        {
+          "path": "hosted-attempt-3/modern-cadence/original/source.json",
+          "bytes": 3609,
+          "sha256": "16cb4356d50645661d8c44b6822eba9e594644d58e49db666a8e3bf8ab648b3c"
+        },
+        {
+          "path": "hosted-attempt-3/modern-cadence/original/result.json",
+          "bytes": 4067,
+          "sha256": "4f17e1c9264f42975ea3728ecb2f8a7adf68138331b8876edbcee56c2e21c66c"
+        },
+        {
+          "path": "hosted-attempt-3/modern-cadence/original/native-exit.json",
+          "bytes": 278,
+          "sha256": "9b2e080c1a61a75342414164db19b83d39cd150ff68f5a10d89e776d9573f6e5"
+        },
+        {
+          "path": "hosted-attempt-3/modern-cadence/original/originals.json",
+          "bytes": 2433,
+          "sha256": "29b1209dd08d11312e2b4418942f7312d9976adcb619e4ad08b032c1c00d39a8"
+        },
+        {
+          "path": "hosted-attempt-3/modern-cadence/verification.json",
+          "bytes": 11081,
+          "sha256": "7e361a9cde0032ac8c2a0e7d6a9ae1e3a57cd75e9500d9e5d68b32645d4c3c5a"
+        },
+        {
+          "path": "hosted-attempt-3/modern-cadence/job-original.log.gz",
+          "bytes": 34332,
+          "sha256": "30f1006db628d24e9dc417c62778bea1b3326d0974aacfcde2fce50820f0cf24",
+          "decoded_bytes": 179255,
+          "decoded_sha256": "0d7af1fb36ac641419c0757c846fdc4c6a6eec0faf10402f153aeadf689bd32e"
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "same_exact_two_case_identities": true,
+    "same_20_actual_mod_id_version_records": true,
+    "same_official_vm_program_and_classpath_argfile_bytes": true,
+    "same_native_30000_tick_and_120_second_red_fixture_bounds": true,
+    "physical_return_threshold_preserved": 100,
+    "git_changed_paths": [
+      ".github/workflows/phase7-native-transition-diagnostic.yml",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java"
+    ],
+    "production_source_diff_empty": true,
+    "workflow_change": "Matrix is reduced from [modern-cadence, full-city] to [modern-cadence]; the selected modern-cadence expression and official launch inputs are unchanged.",
+    "test_source_before_sha256": "b7886444e480bbe1bc650b251b00987b21c849d86da847578fa71d5e472384e7",
+    "test_source_after_sha256": "91affa56b30becad6b427fdd9cfa699f05a1e903e261189e7dfbdd0b73a7f8af",
+    "intentional_oracle_replacement": "The two old final-queue contains/uniqueness clauses are replaced by exact single native publication, actual finishRaid before/after/current credit increment, and lifecycle-consistent queued-or-naturally-consumed queue predicates. Physical return, session cleanup, participant removal, instance deletion and unoccupied gate clauses remain.",
+    "baseline_failure_explained": "At original failed validation line 427, queue empty and gate removed after one EntityTickEvent$Post consumption, but current soloGateClears=1, partyGateClears=0, and total=1. The old queue-present conjunct is false. The original failed XML and process exit 1 remain unchanged."
+  },
+  "observer_provenance": {
+    "publication": "TAIL injection in actual native DungeonDimensionPlayerLeavesDimensionProcedure.markGateCleared; exact queued gate UUID is captured after publication.",
+    "settlement": "HEAD and RETURN injections in actual native GateEntryManager.finishRaid; raw profile counters are recorded on both sides.",
+    "consumption": "WrapOperation around original GateCompletionTokens.remove inside IsGateClearedProcedure.execute(Event,...), calls original exactly once and returns the same result. The actual event class is captured from the original argument.",
+    "no_direct_forced_consumer_in_selected_cases": "Natural entrypoint sets force=false and align=false; real-cadence entrypoint sets force=false and align=true. The only direct execute call is behind forceNativeConsumption; every raw record has force=false, attemptedEarlyNativeCleanup=false, and no forced-consumer marker. The previously forced case is not selected.",
+    "cadence_alignment": "Real-cadence fixture waits for an existing active gate at native gate tick %20=19 and actual entry age>=20; it neither changes clocks nor invokes the consumer. Both observed real-cadence runs return at gate tick39/entryAge35 and consume naturally at tick40 on the next world tick.",
+    "callback_ordering_limit": "At the remove wrapper callback, queueFieldAtCallback still contains the token because native assignment occurs after return; queuedCallAfter is empty, and the subsequent final validation records the actual queue field empty.",
+    "final_boss_flag_limit": "Final return snapshots record bossKilled=false after native exit. This audit does not require that flag to remain true after cleanup; the original prior actual-death/release assertion and journey selection are preserved."
+  },
+  "scope_limits": [
+    "This is a bounded two-case diagnostic comparison, not the original full PR193 acceptance suite.",
+    "Attempt 2 establishes this reproduced oracle failure; it does not establish credit counters in the earlier full CI failure, whose credit witness was not recorded.",
+    "No production reward or consumer code changed between these diagnostic sources.",
+    "The earlier directly forced callback experiment is separate and is not conflated with this ordinary EntityTickEvent.Post ordering.",
+    "Passing fixture assertions do not imply a full rendered or gameplay acceptance run."
+  ],
+  "witness_file": {
+    "path": "gate-independent-witnesses.json.gz",
+    "bytes": 6288,
+    "sha256": "436deba4800ed405999fa6909b2bd26e4c52e63b52df57e2f2dac69b57255afd"
+  },
+  "audit_errors": []
+}

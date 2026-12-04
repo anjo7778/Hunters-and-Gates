@@ -1,0 +1,11 @@
+Synthetic validator-only checks in an isolated proposed snapshot; no gameplay or extended run.
+test_complete_journey_checks_have_a_finite_fixture_specific_envelope (test_modern_evidence.ModernEvidenceTests.test_complete_journey_checks_have_a_finite_fixture_specific_envelope) ... ok
+test_mode_identity_progress_and_approved_total_bounds_are_required (test_modern_journeys.NativeTrainWaitContractTests.test_mode_identity_progress_and_approved_total_bounds_are_required) ... ok
+test_full_budget_is_exact_and_cannot_borrow_ferry_or_unbounded_allowance (test_modern_journeys.CompleteTravelBudgetTests.test_full_budget_is_exact_and_cannot_borrow_ferry_or_unbounded_allowance) ... ok
+test_native_wait_policy_mode_and_fixed_guard_cannot_be_relabeled (test_air_timetable.NativeAirTimetableContractTest.test_native_wait_policy_mode_and_fixed_guard_cannot_be_relabeled) ... ok
+test_reported_allowances_cannot_be_raised_lowered_or_rebased (test_modern_ferry.NativeTimetableEvidenceContractTest.test_reported_allowances_cannot_be_raised_lowered_or_rebased) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+OK

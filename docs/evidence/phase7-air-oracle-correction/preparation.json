@@ -1,0 +1,31 @@
+{
+  "base_commit": "5e8cc6f790ff75c374fdba2b1b329b8e72457bc5",
+  "base_tree": "800085228ac7e2e1703a5897ba0f195326a13463",
+  "upstream_commit": "b2bfb5bae1562639a441f55db87f03b04c83e544",
+  "paths": [
+    {
+      "path": "tools/verify_air_timetable.py",
+      "before_sha256": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8",
+      "after_sha256": "5439ed06ef718a214db495da12d2bb55e1b500124760b6dc6cb7533e32719599"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "before_sha256": "0f2240295aff06b9128869992b163952f730c089e7545351a25f97f2d80b9b7b",
+      "after_sha256": "cb422d441ce6a1bb1ba99b7f45d7ecb2f58bc121d46d6192da34c1fdc5c6e9b3"
+    },
+    {
+      "path": "tests/test_air_timetable.py",
+      "before_sha256": "c264352513e408c004cc412081c75dd27f1e50582f1c9abc8ee3b8c3ca9809a8",
+      "after_sha256": "93cdb3e52d56b1bfbd3ec7ba3e4cf8070a86361e389f670c50812e167348af97"
+    },
+    {
+      "path": "tests/test_modern_journeys.py",
+      "before_sha256": "05ff64039fd0d8a879b1b8c27e551bb2d2fbeaa347f08229d22f1912e50d0f6a",
+      "after_sha256": "49eb54176008fc02f307c7fd7d65dbb8efac88a638e5e618e4f1e85f3fca37ff"
+    }
+  ],
+  "patch_sha256": "19aa45adc0e583de41e0c934c50dc80be516308ceefb4f79d5868295d6569ab5",
+  "scope": "Exact reviewed upstream AIR-only oracle/signature/test delta; no production source or waiting pose changes.",
+  "approved_full_normal_budget_preserved": "120-minute fixture / 123-minute process / 135-minute CI; AIR and native per-wait caps unchanged",
+  "prior_base": "cf5ec79653138246e6d038dc8657ce0bc2c2a806"
+}

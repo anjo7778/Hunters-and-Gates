@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-03T18:18:12Z",
+  "run_id": 47160648485,
+  "run_attempt": 1,
+  "pr": 193,
+  "pr_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/193",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47160648485",
+  "published_head": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "actual_ci_merge": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "actual_ci_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "required_job_counts_at_observation": {
+    "passed": 9,
+    "failed": 1,
+    "running": 1
+  },
+  "failed_job": {
+    "id": 144446828656,
+    "name": "rendered-client",
+    "evidence": "../phase7-pr193-client-c851/MANIFEST.json",
+    "local_correction_does_not_change_hosted_conclusion": true
+  },
+  "running_job": {
+    "id": 144446828835,
+    "name": "normal physical journeys",
+    "not_accepted": true
+  },
+  "full_hosted_acceptance": false,
+  "released": false,
+  "activated": false,
+  "limits": [
+    "Modern native complete console could not be retrieved; source-bound XML and successful isolation steps are verified, but actual mod-list console audit is pending.",
+    "Full and absence modern inventories include the ordinary inventory; do not add overlapping counts.",
+    "The city-disabled control is a passing diagnostic, not a passing city-audit acceptance result.",
+    "The future collection patch review is a preparation receipt and does not establish recovered logs for this original run.",
+    "Artifact paths in copied original receipts retain their original locations; use the exact GitHub artifact IDs/hashes and original workspace archives for larger evidence."
+  ],
+  "files": [
+    {
+      "path": "build-and-test/verification.json",
+      "bytes": 5760,
+      "sha256": "f0d2bbfdec4c8d1728b951354af2bc0015f8b4c5587f5bf29cf60cebdec8cf18",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446827775/verification.json"
+    },
+    {
+      "path": "build-and-test/download-receipt.json",
+      "bytes": 565,
+      "sha256": "6444c1ac3fe1708172201a9968f101c095c5c6ffb1a8e9d815e898feac6b115a",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446827775/download-receipt.json"
+    },
+    {
+      "path": "build-and-test/job-summary-final.json",
+      "bytes": 3249,
+      "sha256": "36167105d18ae34975cef56bcfd7be0e047e83bbef9a2f2c3d27c824ee21378f",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446827775/job-summary-final.json"
+    },
+    {
+      "path": "full-modern-native/verification.json",
+      "bytes": 7699,
+      "sha256": "480502a8c5cc7dece3666b6600c76b46832892bf166c8017730a4998d3692ca4",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828749/verification.json"
+    },
+    {
+      "path": "full-modern-native/download-receipt.json",
+      "bytes": 562,
+      "sha256": "bcd3bc15ac78ccb589eb218d64e070ba8f1813b1c44c5e5df7248a476a0fe79d",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828749/download-receipt.json"
+    },
+    {
+      "path": "full-modern-native/job-summary-final.json",
+      "bytes": 2710,
+      "sha256": "364313830474f6bbb70076e20a54c803bfaa9ec2db4fa698fc8b33567704674b",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828749/job-summary-final.json"
+    },
+    {
+      "path": "full-modern-native/job-log-retrieval-errors.json",
+      "bytes": 1025,
+      "sha256": "398622e725a865b0360edac9bd0379d601da34e697095e09d5c8bb522c5fc4a8",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828749/job-log-retrieval-errors.json"
+    },
+    {
+      "path": "rendered-city/independent-validation.json",
+      "bytes": 51286,
+      "sha256": "164d1a9f9b90b95c6f0f94c51102a344341d34cb69a8effbd703024c0d35d543",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828696/independent-validation.json"
+    },
+    {
+      "path": "rendered-city/visual-review.json",
+      "bytes": 2444,
+      "sha256": "a73f7a91e99e2b3c5dd36e2ad656353b837d56bd222641568937c42deff3ef11",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828696/visual-review.json"
+    },
+    {
+      "path": "rendered-city/download-receipt.json",
+      "bytes": 788,
+      "sha256": "272d1b7657c23e8b7398cf1a7c40d0c3df57be33f36739a38be8c58c3ff0dbc6",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828696/download-receipt.json"
+    },
+    {
+      "path": "rendered-city/job-final.json",
+      "bytes": 3026,
+      "sha256": "401710ed29d92d9689893354ff11f202079749eb3ce1a2413605b5885e473c58",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/144446828696/job-final.json"
+    },
+    {
+      "path": "city-order-3/verification-receipt.json",
+      "bytes": 4986,
+      "sha256": "c5b6f7f3e9c7b235e45b839823a093a31cce0d7a98caa22b314f9011fa541c3e",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-order-3/verification-receipt.json"
+    },
+    {
+      "path": "city-order-3/download-receipt.json",
+      "bytes": 621,
+      "sha256": "1c30f9aa9743705f51f6f734b36681f732efa3b3dacefc1ea8d556c236e010b7",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-order-3/download-receipt.json"
+    },
+    {
+      "path": "city-order-3/job-final.json",
+      "bytes": 4827,
+      "sha256": "20b147b18a27422c24acef14da2c436dfca3677a1049a3656dd0a234e9282775",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-order-3/job-final.json"
+    },
+    {
+      "path": "city-order-23/verification-receipt.json",
+      "bytes": 4990,
+      "sha256": "7ba50f8160a3f01c4acb3bfbd6516e41c0d136a1fc98528b00798e63692ce441",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-order-23/verification-receipt.json"
+    },
+    {
+      "path": "city-order-23/download-receipt.json",
+      "bytes": 623,
+      "sha256": "033ad4a3cac31e5298b77b17936e3527bd053eedab0d7a54832defa42fecd9db",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-order-23/download-receipt.json"
+    },
+    {
+      "path": "city-order-23/job-final.json",
+      "bytes": 4828,
+      "sha256": "b31dae4c62df6f4794859790205a82d16b5607540c7bc415dd81de70e431efef",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-order-23/job-final.json"
+    },
+    {
+      "path": "modern-order-24/verification-receipt.json",
+      "bytes": 6693,
+      "sha256": "e9bbfe6a767d17669ffbdf3bb404dec2cd22e8dc24bee40896895c758a6ce000",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-order-24/verification-receipt.json"
+    },
+    {
+      "path": "modern-order-24/independent-comparison.json",
+      "bytes": 4515,
+      "sha256": "6088f98a6b8c1d6d2fce175f75f735c820e027f91c82027db3447f2430a93dc5",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-order-24/independent-comparison.json"
+    },
+    {
+      "path": "modern-order-24/download-receipt.json",
+      "bytes": 625,
+      "sha256": "8a0658eab4de763a53e3dbb88dc8e8cc5f9045f2ff046155ab0f35cf67cbf0d1",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-order-24/download-receipt.json"
+    },
+    {
+      "path": "modern-order-24/job-final.json",
+      "bytes": 4896,
+      "sha256": "999296376943236d16bd093ec3331ad95d92d80bf5f7eb256772353534c3058a",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-order-24/job-final.json"
+    },
+    {
+      "path": "modern-order-29/verification-receipt.json",
+      "bytes": 7134,
+      "sha256": "dbf57bcfb8767cefe60cda81a82249cb9c4064ae18d8b4e415b20ee908050644",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-order-29/verification-receipt.json"
+    },
+    {
+      "path": "modern-order-29/independent-comparison.json",
+      "bytes": 4518,
+      "sha256": "dd46128cc6e19c242c1c1175d7d1791dfa5a5bd3d773cfc1c7d5c2149d768555",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-order-29/independent-comparison.json"
+    },
+    {
+      "path": "modern-order-29/download-receipt.json",
+      "bytes": 625,
+      "sha256": "d7616f98560e0da7a30e36515e4f1ec10f2de48d12333c32b5a7061ea315b5b6",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-order-29/download-receipt.json"
+    },
+    {
+      "path": "modern-order-29/job-final.json",
+      "bytes": 4896,
+      "sha256": "c7dae41b7efcf7fcc5e35fe59382a822c1196929da1df189abac559579b92843",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-order-29/job-final.json"
+    },
+    {
+      "path": "city-disabled-control/verification-receipt.json",
+      "bytes": 4426,
+      "sha256": "c692c996998f518bd867c260d8917fab771b16ae69b15e995d0a92894050271e",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-disabled-control/verification-receipt.json"
+    },
+    {
+      "path": "city-disabled-control/independent-comparison.json",
+      "bytes": 74835,
+      "sha256": "9636dc28e43ee17fc474f2a1368f47bb01976d182f259c0773530108a8bec29b",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-disabled-control/independent-comparison.json"
+    },
+    {
+      "path": "city-disabled-control/download-receipt.json",
+      "bytes": 641,
+      "sha256": "f1d4c2b1e5bb8cf6bef6b065a9c10fd85c4056022dd81e7066a90c83fd9a52a7",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-disabled-control/download-receipt.json"
+    },
+    {
+      "path": "city-disabled-control/job-final.json",
+      "bytes": 4387,
+      "sha256": "412e12be241d3becc124b9ac757d9554dbcafdfac05954210578aa0be132fac8",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/city-disabled-control/job-final.json"
+    },
+    {
+      "path": "coastal/verification-receipt.json",
+      "bytes": 5261,
+      "sha256": "d5c3893feb9b0c8ed7a9dacb43db3f50550a335d62c5859fc74a689d09d8850c",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/coastal/verification-receipt.json"
+    },
+    {
+      "path": "coastal/verified-metrics.json",
+      "bytes": 4235,
+      "sha256": "29f53627961cd2d27fe4be1c7afef0bd500af6f91d39f425aad95110dc0ea05a",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/coastal/verified-metrics.json"
+    },
+    {
+      "path": "coastal/download-receipt.json",
+      "bytes": 624,
+      "sha256": "fc28aa496fb3ae08512bd8a248a797f9039628ad09c7ed6bfdde3a482e24da54",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/coastal/download-receipt.json"
+    },
+    {
+      "path": "coastal/job-final.json",
+      "bytes": 4673,
+      "sha256": "d278e29fda3421c5e4316a58c6b557b3de1604b0df4b5be5fdf6314b2d6b6c0a",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/coastal/job-final.json"
+    },
+    {
+      "path": "future-log-collection/modern-native-log-preservation-review.json",
+      "bytes": 5925,
+      "sha256": "de7e65bb1ac800bfb31b981e8aac405cfbb0306566ea53ae38abc6aaec6ea7d8",
+      "original_workspace_path": "/workspace/scratch/a74b51486894/phase7-ci-193/modern-native-log-preservation-review.json"
+    }
+  ]
+}

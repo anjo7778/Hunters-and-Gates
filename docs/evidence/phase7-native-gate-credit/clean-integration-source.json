@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "commit": "b9c967bb54dd76fd172a5b6e9f4896c7bf9f3a3f",
+  "tree": "509c8e9cbae4b0e7064d73bbd4d809d931b575d8",
+  "parent": "5a6e29daa09f640942cb00c9658da7de2189f300",
+  "changed_paths": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java",
+    "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json"
+  ],
+  "source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "bytes": 64024,
+      "sha256": "505dcb728ab06982fb2fcf2df20e38a7df5498cd834a9101be514482fed227e5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java",
+      "bytes": 1884,
+      "sha256": "75bcbb3ad84f4fdcf4f4ce4f1d4898ec3658588bbb5c8fdfe373fda627085560"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java",
+      "bytes": 939,
+      "sha256": "fba547e4ab6eea45e21d5cb62145617b34479c22333e06f3fd53487345ab87c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java",
+      "bytes": 1541,
+      "sha256": "027781e0208b6dd2596331e07cf2d21a3fec67a7b50bbaa60ff772cf21ec2df7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java",
+      "bytes": 1365,
+      "sha256": "bce660fb0787d95ce1b0476c332a375bb85b6ba8b51bc5da396582be3ff9218d"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "bytes": 389,
+      "sha256": "b345eba41b1a754100d8318d06fb6c6fd62317137319a3cad65296c1a8e2ce4e"
+    }
+  ],
+  "production_source_diff_empty": true,
+  "required_ci_on_clean_integration": "pending",
+  "diagnostic_result_relabelled_as_integration_pass": false,
+  "excluded_from_clean_integration": [
+    "artificial forced-consumer test",
+    "forceNativeConsumption branch and state",
+    "direct IsGateClearedProcedure.execute invocation",
+    "TimberService diagnostic instrumentation"
+  ],
+  "retained": [
+    "original natural red-gate lifecycle test",
+    "additional ordinary EntityTickEvent.Post consumption regression",
+    "publication/settlement/consumption observations",
+    "original physical/session/instance return predicates",
+    "30000 native tick and 120 second red-fixture limits"
+  ],
+  "diagnostic_test_selection_filter_changed": false
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "status": "failed_at_unchanged_whole_fixture_deadline",
+  "source_commit": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+  "run_id": 46929313473,
+  "job_id": 143633089140,
+  "artifact": {
+    "id": 15636906753,
+    "name": "huntersgates-modern-journeys-e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+    "size_in_bytes": 11055216,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15636906753",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15636906753/zip",
+    "expired": false,
+    "created_at": "2026-12-02T17:43:19Z",
+    "expires_at": "2026-12-16T17:43:17Z",
+    "updated_at": "2026-12-02T17:43:19Z",
+    "digest": "sha256:3c5463d8cbe3555ebb088001cd5ab906eae72b5cf681d4749c4f8fb2530d2828",
+    "workflow_run": {
+      "id": 46929313473,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "feature/phase4-final-acceptance",
+      "head_sha": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50"
+    }
+  },
+  "original_job_log_sha256": "4581c0f1dfdf1fd9ec208d621e8ae23906b286013846fd598baaa32fb34eb5cd",
+  "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+  "error": "Disposable city fixture watchdog: total deadline exceeded",
+  "watchdog": {
+    "reason": "total",
+    "step_sequence": 785,
+    "step_elapsed_ms": 1686,
+    "total_elapsed_ms": 2700094,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 2700000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "completed_checks": 785,
+  "original_pngs": 36,
+  "original_png_hashes_and_full_decode_passed": true,
+  "strict_full_journey_verifier": "rejected: The modern-world run did not finish successfully.",
+  "waits": {
+    "international_train_journey-leg1": {
+      "entry_server_tick": 11172,
+      "last_server_tick": 23732,
+      "native_elapsed_millis": 628000,
+      "wall_elapsed_millis": 627994,
+      "boarded_native_vehicle": "8292134001613587647",
+      "ride_native_ticks": 1377,
+      "travelled_metres": 1555.6224776087852,
+      "observed_countries": [
+        0,
+        1
+      ]
+    },
+    "return_train_journey-leg1": {
+      "entry_server_tick": 25273,
+      "last_server_tick": 35774,
+      "native_elapsed_millis": 525050,
+      "wall_elapsed_millis": 525056,
+      "boarded_native_vehicle": "5191721576316578394",
+      "ride_native_ticks": 1375,
+      "travelled_metres": 1561.6799227517524,
+      "observed_countries": [
+        1,
+        0
+      ]
+    },
+    "metro_transfer-leg1": {
+      "entry_server_tick": 37339,
+      "last_server_tick": 43865,
+      "native_elapsed_millis": 326300,
+      "wall_elapsed_millis": 326290,
+      "boarded_native_vehicle": null,
+      "native_deadline_millis": 1796234910468,
+      "last_observed_native_millis": 1796233029668
+    }
+  },
+  "observation_gap": "The original boarding/rail diagnostics stop after25 samples (~240seconds). Metro reaches its first matching origin metadata near the last sample while still moving and doors closed, but remains unboarded for another86seconds. The original evidence cannot resolve the later actual door-window decision.",
+  "preserved_limits": {
+    "fixture_millis": 2700000,
+    "process_minutes": 48,
+    "job_minutes": 60,
+    "native_clock_stall_millis": 240000
+  },
+  "scope": "Original failure and completed partial journeys only; no complete Phase4 acceptance, release or activation. Native clocks/schedules and all original assertions remain unchanged."
+}

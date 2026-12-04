@@ -1,3 +1,68 @@
+# Active work: Phase 7 testing, draft PR 193
+
+Continue from [the 3 December testing record](docs/PHASE7_TESTING_CONTINUATION.md).
+The user authorized publication of the isolated integration branch and its
+[draft PR 193](https://github.com/anjo7778/Hunters-and-Gates/pull/193), against
+`checkpoint/phase7-completion-20261203`. Initial published head
+`7adf219002cff76d2a66c2263a24d47625cc30bc` exports the exact local snapshot
+`b8d6c25551bad1ee0b3021353dbae089a58e1e4d`, tree
+`c42c7a3448edbe1c2e4de04b6bac063128dcbfa9`, with reviewed Phase 4 parent
+`101069c6897aff00c10f09414d36ace2cd2bc4b2`.
+
+[Run 47160648485](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47160648485)
+tests actual PR merge `7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660`, with that
+same tree. The initial hosted matrix finished at 13:39 Toronto on December 3
+with nine required jobs passed and two failed: ordinary rendered client and
+normal transport. Full modern native passed 771 cases and its Society-absence profile
+passed 485; these include the 673/402 ordinary profile cases. Build, city,
+generation-order and coastal pause/reopen receipts were independently checked.
+Complete modern job-console retrieval remains unavailable; original source-bound
+XML and successful job steps are preserved without claiming that missing audit.
+A collection-only workflow addition preserves actual server logs in future
+artifacts without changing test commands or time limits.
+
+The client failure was a test nameplate expectation that omitted an authorized
+native guild mark. Fixture-only correction
+`c851de142f3e359746d77cbc9884757a17b6437b`, tree
+`8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28`, passed a complete local client
+run: 3,495 checks, 404 recorded captures, all 384 required captures, exit 0,
+and both unchanged strict validators. Independent visual review covered 40
+original PNGs. Preserve the earlier hosted failure and separate local exit-137
+attempt. This local pass needs hosted confirmation on the corrected source.
+The completed normal run and original artifacts are secured. Its 75-minute
+whole-fixture deadline expired during charter availability, after approximately
+22 minutes 59 seconds on that step. The watchdog's 547 ms is time since the
+latest native progress update, not the step's total duration. All preceding
+paid public transport, including the public flight, completed; charter offer,
+purchase, boarding and final reopen did not. Eight facility readiness records
+pass, but the original airport image is heavily occluded and is not visually
+accepted; preserve it and require useful supplemental visual evidence.
+
+Phase 7 remains unaccepted and unreleased. The user explicitly approved the
+reviewed **120-minute full fixture / 123-minute process / 135-minute CI** limits
+on December 3. The exact approved patch is now applied. See the
+[approval record](docs/PHASE7_FULL_TRANSPORT_BUDGET_APPROVAL.md); do not ask again.
+Individual AIR 45-minute windows, all ordinary/stalled-clock 240-second guards
+and every gameplay/save-reopen requirement remain. The original failed run
+stays failed; the new source still needs a complete hosted run. Upstream Phase 4 commits
+after `101069` have not been silently merged. Do not stage the local
+`addon/build` or `.runtime-libs` symlinks.
+
+The corrected source is now `71c206a60da3aad9977003b25ad477bd44f8ab1c`,
+tree `17b6f18274b1fca1d4ea610c63195d7b175bb4d5`. All **552 Python tests**
+passed and full client-test compilation passed. The additive airport capture
+keeps all original images and adds strict camera-clearance/readiness proof;
+both local partial attempts stopped in startup without a PNG, so hosted image
+review is still required. The reviewed AIR oracle now permits an earlier
+completed aircraft to leave its native pool before final save, while retaining
+authentic boarding/alighting, every non-FLIGHT persistence check, and exact
+actual saved-fleet/reopened-fleet equality. Original current-run observations,
+before/after regression, independent reviews and both startup failures are
+retained under `docs/evidence/`. The next hosted run must use the final combined
+tree; local preparation does not turn the initial 9/11 result into acceptance.
+
+The previous integration handoffs below are retained as historical context.
+
 # Manhwa / Phase 2 / Phase 4 integration candidate — NOT RELEASED
 
 This frozen reconciliation combines stacked immersion a500e88ab65fdec504027bae947c993c68ef78f0 with main b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5. Preserve both acceptance histories. The retained 0.6.0-alpha.1 addon version is a development candidate only; no tag, publication, release or activation is authorized by this merge. See docs/MANHWA_CITY_INTEGRATION.md.
@@ -93,6 +158,21 @@ combat results have separate native evidence.
 ## Phase 4 continuation record from immersion parent
 
 # Phase 4 — finish acceptance, publication and activation
+
+## Current handoff to Codex — December 2, 2026
+
+The user asked Codex to handle the remaining work. Start with
+[PHASE4_CODEX_HANDOFF.md](docs/PHASE4_CODEX_HANDOFF.md) on
+`checkpoint/phase4-codex-handoff-20261202`; it supersedes the historical pending
+state below. Canonical candidate `e5c9575` passed nine of eleven source jobs.
+The full normal journey reached metro boarding and failed the unchanged
+45-minute whole-fixture limit. The optional-Society test-fixture failure has a
+locally validated correction included here, together with read-only rolling
+boarding diagnostics and original failed-run evidence. No production metro fix
+has been demonstrated. The focused local replay was stopped during client
+loading for the user's handoff; it is interrupted, neither passed nor failed.
+Main and the active alpha.5 pack remain unchanged. Complete actual acceptance,
+publication and separate activation before calling Phase 4 finished.
 
 The user explicitly requested complete Phase 4.1–4.18 delivery, most recently
 on 2026-12-02. Continue through publication and separate Test Studio activation.
@@ -313,6 +393,21 @@ published and verified. Update acceptance, roadmap, README and player guidance
 to the actual final results, including cold-generation latency, single-track
 capacity and benchmark limits. A published active pin does not establish that
 the user has synchronized a local installation.
+
+## Accepted main integration and current full-travel budget
+
+This candidate preserves main b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5,
+including the accepted Phase 2 combat, traversal, controls and appearance work.
+Its original [Phase 2 handoff](docs/PHASE2_NEXT_CHAT_HANDOFF.md) and
+[verification record](docs/PHASE2_COMBAT_MOVEMENT_APPEARANCE.md) remain intact.
+The combined source keeps the intended Phase 4 version 0.6.0-alpha.1.
+
+The user explicitly approved the [complete-travel test budget](docs/PHASE4_COMPLETE_TRAVEL_BUDGET.md):
+75 minutes for the full fixture, 78 for its process and 90 for that CI job.
+This supersedes older full-run limits in this historical handoff only.
+Other fixture budgets, native per-wait bounds and 240-second step/stall guards
+remain unchanged. Actual final combined acceptance, publication and activation
+are still pending; component proofs do not grant completion.
 
 ## Prior Phase 5 — release handoff and delivery guide
 

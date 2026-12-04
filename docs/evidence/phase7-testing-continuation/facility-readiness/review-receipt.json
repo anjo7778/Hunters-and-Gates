@@ -1,0 +1,27 @@
+{
+  "base": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "all_original_verifier_require_assertions_retained": true,
+  "original_require_calls": 47,
+  "all_original_java_check_lines_retained": true,
+  "original_check_lines": 49,
+  "original_view_ready_predicate_retained": true,
+  "source_files": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFacilityCaptureReadiness.java": "8c76f08eee841525f8da89ae6519c93f1dc2475378cc871f8b40bc2748fa56cc",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFacilityRebuildCompletion.java": "c7631fc32f35ce1a6d2b1c4d5a56403563eaf1fe0e07c6044940299d6fb02b41",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "486c47cd0550814ccea75f61c513494caf0ba7d872d35c651c23d113c0eabb79",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeFacilityRebuildObservationMixin.java": "0c62342d7ff9dac41152d4e48b0d1a8a4afe112fa0ec1893ab968ea4162e8696",
+    "addon/src/clientTest/resources/huntersgates.client_test.modern_cost.mixins.json": "4e3ff82dbd161073d7a9f7be508a12d67d7d9b98b2865bb991e8cc29968ff444",
+    "docs/PHASE7_FACILITY_CAPTURE_READINESS.md": "704bd6d12f341945e262e8ff24f5223cebcf55639bc160090a672a966a17d462",
+    "tests/test_modern_evidence.py": "0410b9f6caf5e219c449afc1b7cd38d2b751960571f64f6ee66efbdb68a82f9b",
+    "tools/verify_modern_smoke.py": "56ca7d1e7f345be11c2899d84eff8b07db295932be407d6fcb5bb1c06a8aab87"
+  },
+  "compile_log_sha256": "bb500b66f648dbf53ef6333b509f4343be7d66e2788186bbb2916e87f4ca16b2",
+  "modern_python_log_sha256": "a2bbd9737c306826a240b4ccff844e96f3b399668927b90756e8f086cc23180c",
+  "native_rendered_validation": "pending",
+  "scope": "Additive four-anchor readiness and per-capture evidence; entire-building image review remains required.",
+  "candidate_commit": "dec80218413affa2ec44d0d77c2bc55fb389bb73",
+  "candidate_tree": "34ca677b6249aa02f844e42e5406b235d32e62ee",
+  "python_tests_passed": 51,
+  "negative_control_subcases_added": 37,
+  "native_mixin_application": "pending original rendered run"
+}

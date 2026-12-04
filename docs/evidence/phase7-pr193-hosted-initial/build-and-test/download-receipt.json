@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-03T17:43:34.213740+00:00",
+  "artifact_id": 15754941007,
+  "artifact_name": "huntersgates-test-results-7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "original_zip": "artifact-15754941007.zip",
+  "bytes": 301880,
+  "sha256": "dcec0ca5d05100eb5793e9a5c0b159439c71cc9da4236cde55add684d9439464",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 159,
+  "uncompressed_bytes": 4777461,
+  "download_source": "Exact short-lived URL returned by GitHub download_workflow_artifact; URL not retained"
+}

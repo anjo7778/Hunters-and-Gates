@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 193,
+  "run_id": 47190209551,
+  "pr_head": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "actual_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "required_result": "8 PASS / 3 FAIL; not accepted",
+  "build": {
+    "jvm_tests": 715,
+    "jvm_xml_files": 149,
+    "python_tests": 552,
+    "ordinary_native_tests": 673,
+    "society_absence_native_tests": 402,
+    "all_executed_xml_failures_errors_skips_duplicates": 0,
+    "packaged_assets_and_notices": 706
+  },
+  "city": {
+    "passed": 713,
+    "tests": 714,
+    "failed": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+    "rendered_execution": "skipped",
+    "first_stop_tick21_is_not_established_final_stall_onset": true,
+    "historical_cause": "not established"
+  },
+  "modern": {
+    "passed": 770,
+    "tests": 771,
+    "failed": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+    "profile_credit_recorded_in_original": false,
+    "meaning_of_original_gateClearRecorded": "Presence of the exact gate token in the native completion queue; not a profile credit counter. The unchanged historical verification receipt uses broader wording, which this clarification does not adopt.",
+    "return_and_session_instance_cleanup": "passed",
+    "modern_society_absence_485_tests": "not executed"
+  },
+  "client": {
+    "strict_checks": 3495,
+    "recorded_captures": 404,
+    "required_captures": 384,
+    "fresh_agent_visual_reviewed_originals": 40,
+    "all_404_visual_review": "not claimed",
+    "human_visual_acceptance": "not claimed",
+    "curios_actual_reconnect": false,
+    "curios_aegis_live_discovery": false
+  },
+  "order_comparison": "Full-height registry-ID stream per manifest chunk; not mutable block-state equality or every scheduler interleaving.",
+  "diagnostic_separation": "Later exact 714/714 city diagnostic and 2/2 credit-oracle diagnostic passes do not replace either required failure or establish the original historical cause.",
+  "normal": {
+    "status": "failed",
+    "strict_validator_exit": 1,
+    "first_error": "Disposable city fixture watchdog: native-schedule deadline exceeded",
+    "step": "wait for a real empty charter aircraft with open doors",
+    "completed_checks": 998,
+    "captures": 47,
+    "scoped_existing_paid_journeys": 6,
+    "scoped_existing_fare_total": 28,
+    "charter_elapsed_wall_ms_from_complete_log": 2055599.6300000001,
+    "native_wait_budget_ms": 2050250,
+    "retained_native_progress_polls": 405,
+    "remaining_native_ms_at_last_poll": 1300,
+    "fixture_elapsed_ms": 6217012,
+    "fixture_limit_ms": 7200000,
+    "charter_offer_purchase_boarding": false,
+    "owned_aircraft_or_reopen": false,
+    "readiness_records_validated": 9,
+    "visual_scope": "Seven non-airport original subjects recognizable; original airport occluded; supplement meets narrow recognizable/unobstructed purpose with sparse/hazy/partial surroundings.",
+    "production_cause": "under investigation; no live per-poll offer rejection reason recorded",
+    "full_normal_acceptance": false
+  }
+}

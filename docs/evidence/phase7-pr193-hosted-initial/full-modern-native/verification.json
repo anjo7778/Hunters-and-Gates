@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T17:46:30.179718+00:00",
+  "run_id": 47160648485,
+  "run_attempt": 1,
+  "job_id": 144446828749,
+  "job_name": "modern-smoke / native-modern",
+  "github_conclusion": "success",
+  "status": "xml_verified_pass_log_audit_pending",
+  "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "pr_head": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "source_checks": [
+    "Artifact source.json identity",
+    "Artifact API run and head metadata",
+    "GitHub merge commit tree and ordered parents",
+    "Immutable local Git object tree and exact workflow source"
+  ],
+  "xml_counts_independently_recounted": {
+    "full_native": {
+      "xml_files": 1,
+      "tests": 771,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duplicate_case_ids": 0
+    },
+    "without_society": {
+      "xml_files": 1,
+      "tests": 485,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duplicate_case_ids": 0
+    }
+  },
+  "ordinary_profile_case_subset_check": {
+    "full_native": {
+      "ordinary_profile_cases_retained": 673,
+      "additional_modern_cases": 98,
+      "ordinary_cases_missing": 0
+    },
+    "without_society": {
+      "ordinary_profile_cases_retained": 402,
+      "additional_modern_cases": 83,
+      "ordinary_cases_missing": 0
+    }
+  },
+  "full_and_absent_case_sets": {
+    "absence_is_subset_of_full": true,
+    "full_only_cases": 286
+  },
+  "focused_regressions": {
+    "full_native": [
+      {
+        "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+        "time_seconds": "1.88",
+        "passed": true
+      },
+      {
+        "name": "postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols",
+        "time_seconds": "3.437",
+        "passed": true
+      },
+      {
+        "name": "originallandmarkwaitsbeyondpatiencebuildsonceandreleasesitsticket",
+        "time_seconds": "1.68",
+        "passed": true
+      },
+      {
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "time_seconds": "0.563",
+        "passed": true
+      },
+      {
+        "name": "actualsignalheadsrespectfullblockandentitytickingwithoutmovingtheclock",
+        "time_seconds": "0.87",
+        "passed": true
+      },
+      {
+        "name": "coldfullsignalheadsstaygenerateduntilnativeentitytickingthencyclenormally",
+        "time_seconds": "1.595",
+        "passed": true
+      }
+    ],
+    "without_society": [
+      {
+        "name": "originallandmarkwaitsbeyondpatiencebuildsonceandreleasesitsticket",
+        "time_seconds": "1.52",
+        "passed": true
+      },
+      {
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "time_seconds": "0.271",
+        "passed": true
+      },
+      {
+        "name": "actualsignalheadsrespectfullblockandentitytickingwithoutmovingtheclock",
+        "time_seconds": "1.706",
+        "passed": true
+      },
+      {
+        "name": "coldfullsignalheadsstaygenerateduntilnativeentitytickingthencyclenormally",
+        "time_seconds": "0.812",
+        "passed": true
+      }
+    ]
+  },
+  "successful_native_and_runtime_isolation_steps": [
+    {
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Reject stale transport test holders when switching to the city-only runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Verify optional Society absence with city and transport engines installed",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Restore the full test profile without inheriting absence-run outputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    }
+  ],
+  "exact_source_invocations": [
+    "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test runGameTestServer",
+    "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true verifyGameTestRuntimeIsolation",
+    "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true runGameTestServer",
+    "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true verifyGameTestRuntimeIsolation"
+  ],
+  "actual_mod_list_audit": {
+    "status": "pending",
+    "reason": "Complete job-log retrieval returned Transport closed in three attempts; root independently observed the same connector error."
+  },
+  "unit_xml": "Not included in this artifact; the 715-count ordinary build is a separate independently recounted job.",
+  "originals": [
+    {
+      "file": "artifact-15755886421.zip",
+      "bytes": 31437,
+      "sha256": "ac48a2b9e3c39f47f2d4ee08b8acb496817f67b6944ccfa8e9e61e78913dc8c1"
+    },
+    {
+      "file": "original/full-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "59016ba967ac5f6d404dfb2c3d3807f608497db44f37469003c9042a5799dba6"
+    },
+    {
+      "file": "original/full-native.xml",
+      "bytes": 89521,
+      "sha256": "c0659ccb5eddd2d37afd2c0cb98b9eb8a628f335a8026f809a834a99183ce8fc"
+    },
+    {
+      "file": "original/full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "ef2d8928ac444d2a18dd56fbee16e55c2dd8186fa51cde239324272a04f6cf77"
+    },
+    {
+      "file": "original/source.json",
+      "bytes": 167,
+      "sha256": "81a362eb7cc48daea70c02c109930cefe56b61f0984d006764a348efed4b53cc"
+    },
+    {
+      "file": "original/without-society-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "1fa61c202a123d36c56c164fa54702e566e1a2cf9222dde26df0b6f24ca041a2"
+    },
+    {
+      "file": "original/without-society-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "2fc5394fc7eb9c760b3b72c62ef951edccca3c776d44472ff82473c06e0ed185"
+    },
+    {
+      "file": "original/without-society.xml",
+      "bytes": 54589,
+      "sha256": "2aa083ad299641b7344b9df5bd276966599f4526fcafdafc4fd252bee0c5fe5d"
+    }
+  ],
+  "source_workflow": {
+    "file": "verified-source-modern-world.yml",
+    "bytes": 10559,
+    "sha256": "cfef23a8b58a1b13e96d1fef9b0b9004365cddf09d4af83433bd04123d3c677e"
+  },
+  "cost_record_scopes": {
+    "full-terrain-cost.json": "Actual native NoiseBasedChunkGenerator on detached reviewed Overworld inputs; not a full-world generation timing",
+    "full-coarse-survey-cost.json": "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately",
+    "without-society-terrain-cost.json": "Actual native NoiseBasedChunkGenerator on detached reviewed Overworld inputs; not a full-world generation timing",
+    "without-society-coarse-survey-cost.json": "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately"
+  },
+  "limitations": [
+    "The complete modern job log is not retained yet; actual loaded-mod lists and exact checkout-log line are not independently checked from that log.",
+    "Source flags and successful CI step summaries establish the requested absence configuration; they do not replace the pending loaded-mod-list audit.",
+    "A passing conditional missing-Society test is not independently treated as proof that Society was absent.",
+    "Native tests and bounded survey cost records do not establish rendered passenger, full-world startup, or independent generation-order acceptance."
+  ],
+  "gameplay_rerun": false,
+  "source_mutation": false
+}

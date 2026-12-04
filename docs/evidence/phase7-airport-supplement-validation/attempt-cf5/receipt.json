@@ -1,0 +1,57 @@
+{
+  "source_commit": "cf5ec79653138246e6d038dc8657ce0bc2c2a806",
+  "source_tree": "e32cfb8868ec33a22e91f79ef67bed7b5f9ec892",
+  "command": [
+    "python3",
+    "/workspace/scratch/88cd5a588ced/toolchain/x11/run_xvfb.py",
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-Dorg.gradle.parallel=false",
+    "-I",
+    "/workspace/scratch/a74b51486894/phase7-airport-partial-runtime.gradle",
+    "-PmodernClientHeapMiB=3072",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PmodernSeed=24",
+    "runModernClientSmoke"
+  ],
+  "scope": "Intentional partial native capture diagnostic; original full fixture and75-minute limit unchanged; no full acceptance claim.",
+  "diagnostic_process_cap_seconds": 1200,
+  "target_capture_names": [
+    "airport",
+    "airport_exterior_supplement",
+    "penthouse"
+  ],
+  "game_heap_mib": 3072,
+  "game_active_processors": 4,
+  "fixture_total_limit_millis": 4500000,
+  "extended_budget_applied": false,
+  "started_unix": 1796325667.3419602,
+  "archive": {
+    "file": "original-partial-client-evidence.zip",
+    "bytes": 1948,
+    "sha256": "d6d39bb21b9efaa51adebd8f6c8a3fc8edaef22a602f1fa83bbbd03e9a6bc572"
+  },
+  "stop_reason": "process_exited_before_target",
+  "process_exit_code": 1,
+  "elapsed_seconds": 38.82001473999844,
+  "full_normal_accepted": false,
+  "original_result_status": "running",
+  "files": [
+    {
+      "file": "result.json",
+      "bytes": 14892,
+      "sha256": "cac698be068c2b8e7358c8a5ac94fd61c03a8d718a96b5085bb894ebef67c034"
+    }
+  ],
+  "process_log": {
+    "file": "process-original.log",
+    "bytes": 71874,
+    "sha256": "be2911ad873694a1ecaefab8c204a1d895626867b03944e9d8035306a695b41a"
+  },
+  "tracked_source_unchanged": true
+}

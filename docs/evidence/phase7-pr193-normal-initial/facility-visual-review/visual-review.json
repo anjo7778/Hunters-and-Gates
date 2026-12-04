@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "reviewer": "root",
+  "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "method": "Direct inspection of all eight unaltered original full-resolution PNGs, each checked against the original result SHA256 before viewing.",
+  "full_gallery_visually_accepted": false,
+  "full_normal_run_accepted": false,
+  "readiness_does_not_prove_unoccluded_view": true,
+  "frames": [
+    {
+      "name": "airport",
+      "file": "original/airport.png",
+      "sha256": "a3d298984f88e5c472bf79d6dc9c6585620af72083b910f3ea0194e9447e8417",
+      "bytes": 768304,
+      "world_frame": 3739,
+      "readiness_reported": true,
+      "accepted_as_clear_subject": false,
+      "finding": "Foreground stone/dirt/terrain heavily occludes the original camera view. Only portions of the terminal and adjacent paved area are visible. This image does not establish a clear airport exterior, despite readiness=true.",
+      "limits": "The frame alone does not establish whether every surrounding section is complete or whether a production terrain-clearing rule is defective."
+    },
+    {
+      "name": "bus_terminal",
+      "file": "original/bus_terminal.png",
+      "sha256": "b804d9689a25fca02737d9534d7c76630127c5a5d874c699c28374f767eed127",
+      "bytes": 1188207,
+      "world_frame": 1905,
+      "readiness_reported": true,
+      "accepted_as_clear_subject": true,
+      "finding": "Terminal roof and glazed facade are identifiable. Trees obscure part of the foreground and background rendering ends abruptly."
+    },
+    {
+      "name": "hospital",
+      "file": "original/hospital.png",
+      "sha256": "f29c8acf23fdf366a794e37c6f22d172d6ce0b3af4d2ec19b1e887e71912137b",
+      "bytes": 1340409,
+      "world_frame": 4278,
+      "readiness_reported": true,
+      "accepted_as_clear_subject": true,
+      "finding": "Multistory glazed structure is clearly identifiable. Ground vegetation partly obscures the entrance; distant terrain is incomplete in this view."
+    },
+    {
+      "name": "parking",
+      "file": "original/parking.png",
+      "sha256": "13311e824afa06cc03262d2df1be0ad9c2c3a8ed41d0082d4fc9c692704030ab",
+      "bytes": 1027791,
+      "world_frame": 5616,
+      "readiness_reported": true,
+      "accepted_as_clear_subject": true,
+      "finding": "Paved parking area and white bay lines are visible with adjacent roads and marked crossing; distant coverage is limited."
+    },
+    {
+      "name": "penthouse",
+      "file": "original/penthouse.png",
+      "sha256": "920ec38fe4abe25aaaad5ec6b2f32eeb999a479d170fea432cd49f9ca029c132",
+      "bytes": 620924,
+      "world_frame": 3996,
+      "readiness_reported": true,
+      "accepted_as_clear_subject": true,
+      "finding": "Tall glazed building and roof are visible; the lowest facade is partly cut by the original framing."
+    },
+    {
+      "name": "rail_station",
+      "file": "original/rail_station.png",
+      "sha256": "0570080bb610a58c003a721d6cb198a83554616881ac80aa3e29080f789065b7",
+      "bytes": 774513,
+      "world_frame": 1283,
+      "readiness_reported": true,
+      "accepted_as_clear_subject": true,
+      "finding": "Native platforms, rails, station structure and supports are clearly visible; no claim of full distant-route rendering."
+    },
+    {
+      "name": "supermarket",
+      "file": "original/supermarket.png",
+      "sha256": "2fc7b8f665dff1d910762447d4e39c956db3683727a2a8f2e4fbcf461bbafa38",
+      "bytes": 1487367,
+      "world_frame": 5522,
+      "readiness_reported": true,
+      "accepted_as_clear_subject": true,
+      "finding": "Store facade, roof, entrance area and adjacent street are visible; a terrain arch/overhang above the building is visible and retained without cosmetic alteration."
+    },
+    {
+      "name": "training_center",
+      "file": "original/training_center.png",
+      "sha256": "f4f67da37f5aa557fe6c83e33e4285309308af448a66ac5a49762ab6ef890af9",
+      "bytes": 722180,
+      "world_frame": 4144,
+      "readiness_reported": true,
+      "accepted_as_clear_subject": true,
+      "finding": "Two-story facade and roof are identifiable; foreground elevated railway obscures part of the lower facade."
+    }
+  ],
+  "scope": "Subject visibility review only; no screen or world edits, no new gameplay evidence, no unobserved causes inferred. Existing generated surrounding terrain remains visible as captured."
+}

@@ -1,0 +1,26 @@
+{
+  "compile-client-jdk21.log": {
+    "bytes": 2865,
+    "sha256": "642eea779365b247c693eb71020299bf5a7835d50861a8f1f3bafbad9c553241"
+  },
+  "compile-client-native-completion.log": {
+    "bytes": 1092,
+    "sha256": "bb500b66f648dbf53ef6333b509f4343be7d66e2788186bbb2916e87f4ca16b2"
+  },
+  "compile-client-system-jre-failed.log": {
+    "bytes": 3123,
+    "sha256": "66807c04bd5dd0d3f4cb2e95fcf448bac754a4c284442c0de03b487594194095"
+  },
+  "modern-verifier-tests.log": {
+    "bytes": 9419,
+    "sha256": "a2bbd9737c306826a240b4ccff844e96f3b399668927b90756e8f086cc23180c"
+  },
+  "native-completion-carrier-javap.txt": {
+    "bytes": 1448,
+    "sha256": "a78a33dcd56291f9098160fafafe50b1523cc6979c9c6734aa772b0f0e6a0301"
+  },
+  "review-receipt.json": {
+    "bytes": 2083,
+    "sha256": "ab2c3e61fe9b1053e9fd1c079599c979093fac1ca4c2d77b9331029f8b00767b"
+  }
+}

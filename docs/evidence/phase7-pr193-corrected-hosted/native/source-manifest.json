@@ -1,0 +1,144 @@
+{
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "pr_head": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "run_id": 47190209551,
+  "run_attempt": 1,
+  "files": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 5700,
+      "sha256": "ca191250a0f0bbb049b83ae19698467e59dbe12c39c6e10b8c92e13a464f33b8"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 11811,
+      "sha256": "ce5477a5bbc9689e1614aa97988e7dd4383aac2ec4bf9bd1852bb3b549da7ddd"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 39173,
+      "sha256": "b4be4e4ee415833472206b822cf473d6495b63066c88dba5ad6d76a290ac71f4"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 6314,
+      "sha256": "e4cbd7533b9d7aebba024cc3441ae7f18a3b3279c86ac310eb1b2ef4072780d0"
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 4662,
+      "sha256": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1"
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "bytes": 9994,
+      "sha256": "bb0911d5da75e70110aba363a5a710c8687ca09f6394064fd44cce5d5d036745"
+    },
+    {
+      "path": "tools/family_evidence.py",
+      "bytes": 1945,
+      "sha256": "69c82e3f631ef0b79b34397067454ad4aa7443e6cf3dd4b03c24213372facd22"
+    },
+    {
+      "path": "tools/compatibility.py",
+      "bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d"
+    },
+    {
+      "path": "tools/packlib.py",
+      "bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56"
+    },
+    {
+      "path": "tools/publish_power_release.py",
+      "bytes": 27153,
+      "sha256": "3549313366458836960aeec9895477e63ff4b9aec7d40fd6791ba64468e560c3"
+    },
+    {
+      "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "bytes": 174941,
+      "sha256": "76c6dc50787164150e76af466498e326bbf50aadfacddc12a7caa27095ac5642"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/SocietyServices.java",
+      "bytes": 2889,
+      "sha256": "f1be14bb898f83c085a76ffec32571eb9a5ac0b08b74e7fedafa023cb78e360c"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java",
+      "bytes": 7817,
+      "sha256": "ab7d0b876f8cdae2e5ac2a1f4c953c787ea176a3df9238c017f77e2c4be3be55"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopCityFurnishing.java",
+      "bytes": 10936,
+      "sha256": "eaec718798557cc3cc0beaada07e516aa5f78e354466ba2c4a41931426d7d18b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyServicesGameTests.java",
+      "bytes": 6060,
+      "sha256": "f6bd0195648fbca48c46a89df0d1195f66499142b9c3af685a0cc58a691e2cee"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPortalGameTests.java",
+      "bytes": 29055,
+      "sha256": "31e198c64970bed534c769370427247e4d9e5a253065d8470e72c2c2f36b1180"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyLifeGameTests.java",
+      "bytes": 23196,
+      "sha256": "323427e9fc9d690511478aa3c4b2c5fe6da30216789a0892af63613b521c3dad"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyLineageGameTests.java",
+      "bytes": 12709,
+      "sha256": "6f4c50c0127434223e2e322b2caef89dce60389040f98446c31dfcfb1ed0756b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCivicGameTests.java",
+      "bytes": 54935,
+      "sha256": "cbbead7a2d27a28846cd2fc4a7810b842ac0630ba0f43c441855329b550f66f8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "bytes": 235175,
+      "sha256": "9b28eff09e6a1d6ab4ab2b0be98b57820469210189cd5e82b0bf94fe574cf4ea"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGuildGameTests.java",
+      "bytes": 32338,
+      "sha256": "f60977f1f1b1500e5ba5560b8538351b6ccd39ca8df1c785f7dd49072d849080"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SocietyWireGameTests.java",
+      "bytes": 20408,
+      "sha256": "d389744471ec7b4f5c5c78fc33dc74a0b3897ca4e50c2c0075ff52ebf628e009"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTournamentGameTests.java",
+      "bytes": 62259,
+      "sha256": "27ce9cbb1815cd589883037ceca0e2d8ae11717be2e992572939177d425cf7a9"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTournamentSponsorshipGameTests.java",
+      "bytes": 8449,
+      "sha256": "e89eaecd77f96553ef2f09b5a240512e79fbd2b5ebe410ef899fe31ece68ed8a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TournamentSuppressionGameTests.java",
+      "bytes": 38354,
+      "sha256": "318bc25d7a40d782d86c27a35d2b6ef70b608a038a2f806051e0a7610c7d8049"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopCityGameTests.java",
+      "bytes": 22506,
+      "sha256": "82cc73258a038702786b751023780904295ce26cb40d99cebdd05ed535b7fbe2"
+    }
+  ]
+}

@@ -80,12 +80,14 @@ public final class PowerCombat {
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
         State state = STATES.get(player);
-        return state != null && state.session.equals(session)
+        return state != null && !state.retiring && state.session.equals(session)
                 &&(!(player instanceof HunterEntity hunter)||Objects.equals(state.nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null)));
     }
 
     public static boolean eligible(LivingEntity player, PowerFamily family) {
         if(family==null)return false;
+        State current = STATES.get(player);
+        if(current != null && current.retiring)return false;
         if(!(player instanceof ServerPlayer serverPlayer))return player instanceof net.solocraft.entity.HunterEntity hunter
                 && player.isAlive()&&!player.isRemoved()
                 &&(!SocietyPowerAccess.isManaged(hunter)||SocietyPowerAccess.eligible(hunter))
@@ -452,7 +454,20 @@ public final class PowerCombat {
     }
 
     @SubscribeEvent public static void npcLeaves(EntityLeaveLevelEvent event) {
-        if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter)clear(hunter);
+        if(!event.getLevel().isClientSide && event.getEntity() instanceof HunterEntity hunter) {
+            // Visibility loss runs inside the native section iterator. Removing a sibling
+            // construct here mutates that iterator. Revoke admission now; retire bodies
+            // from the existing state after the native iteration has returned.
+            STATES.computeIfAbsent(hunter, State::new).retiring = true;
+        }
+    }
+
+    @SubscribeEvent public static void retireUntrackedNpcCombat(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        for(var entry : List.copyOf(STATES.entrySet())) {
+            LivingEntity actor = entry.getKey();
+            State state = entry.getValue();
+            if(state.retiring && actor.getServer() == event.getServer() && STATES.get(actor) == state)clear(actor);
+        }
     }
 
     private static void clearMantle(ServerPlayer player) {
@@ -576,6 +591,7 @@ public final class PowerCombat {
         long mantleUntil;
         long lastGuardTick = Long.MIN_VALUE;
         boolean kineticReleasing;
+        boolean retiring;
         State(LivingEntity actor) {
             charge = KineticCharge.standard(actor.level().getGameTime());
             npcFamily=actor instanceof HunterEntity hunter?NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null):null;

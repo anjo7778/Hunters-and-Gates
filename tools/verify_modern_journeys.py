@@ -18,6 +18,7 @@ from uuid import UUID
 
 import verify_modern_smoke as foundation
 import verify_native_timetable
+import verify_air_timetable
 from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, digest, finite_vector, integer, mapping, require
 
 MODELS = {
@@ -243,6 +244,8 @@ def validate_navigation(value, bus, owner):
 
 
 def validate_journeys(result):
+    require(type(result.get("fixture_total_limit_millis")) is int and result["fixture_total_limit_millis"] == 7_200_000,
+            "Full travel evidence must declare the 120-minute fixture budget.")
     journeys = mapping(result.get("journeys"), "Native journey receipts")
     require(len(journeys) <= 64, "Journey receipts are unbounded.")
     tickets = set()
@@ -341,13 +344,20 @@ def validate_journeys(result):
             require(leg.get("mode") == mode and leg.get("origin") == previous, "Native transfer itinerary is disconnected.")
             facility(leg.get("destination")); previous = leg["destination"]
             native = leg.get("native_vehicle")
-            require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
+            # Finite native AIR pools retire idle bodies between separate trips.
+            # Authenticate aircraft against their immutable boarding observation;
+            # the foundation independently checks the final fleet across reopen.
+            if mode != "FLIGHT":
+                require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
             begin = integer(leg.get("start_tick"), start, end, "Native boarding tick")
             if mode in ("INTERNATIONAL_RAIL", "METRO"):
                 verify_native_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet, expected_mode="TRAIN")
                 if index:
                     require(legs[index - 1]["destination_platform"] == leg["origin_platform"],
                             "The paid native rail transfer changes its actual connecting platform.")
+            elif mode == "FLIGHT":
+                verify_air_timetable.validate(leg.get("native_wait"), leg, start,
+                                              offer_before_purchase=name == "private_charter")
             integer(leg.get("arrival_tick"), begin + 1, end, "Native alighting tick")
             distance = number(leg.get("travelled_metres"), 8, 32768, "Actual native travel distance")
             number(leg.get("maximum_observed_step"), 0, distance, "Native maximum step")
@@ -363,7 +373,12 @@ def validate_journeys(result):
             samples(values, native, "native_vehicle", 12, name)
             require(values[-1].get("arrived") is True, "Native samples lack actual arrival.")
             countries = leg.get("countries")
-            require(type(countries) is list and set(countries) <= {0, 1} and len(countries) == len(set(countries)), "Native country observations are invalid.")
+            # CountryState.countryAt returns -1 outside any configured country.
+            # The controlled fixture has countries 0 and 1; neutral flight space
+            # must not replace either actual endpoint-country observation below.
+            require(type(countries) is list and 1 <= len(countries) <= 3
+                    and all(type(country) is int and country in (-1, 0, 1) for country in countries)
+                    and len(countries) == len(set(countries)), "Native country observations are invalid.")
             require(facility(leg["origin"]) in countries and facility(leg["destination"]) in countries, "Native passenger never reached both endpoint countries.")
             for suffix in ("boarded", "moving", "arrival"):
                 expected_images[f"{name}_leg{index + 1}_{suffix}"] = "native gameplay"

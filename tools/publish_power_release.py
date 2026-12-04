@@ -111,7 +111,13 @@ def inspect_jar(data: bytes, version: str) -> None:
                                  "huntersgates.modern.mixins.json",
                                  "META-INF/licenses/Smartphone-Original.txt",
                                  "META-INF/licenses/Modern-Original.txt",
-                                 "huntersgates.workshop.mixins.json", "META-INF/licenses/Immersion-Original.txt", "META-INF/licenses/Appearance-Original.txt"}:
+                                 "huntersgates.workshop.mixins.json",
+                                 "META-INF/licenses/Immersion-Original.txt",
+                                 "META-INF/licenses/Appearance-Original.txt",
+                                 "huntersgates.dungeons.mixins.json",
+                                 "META-INF/licenses/Inter-OFL.txt",
+                                 "META-INF/licenses/Rajdhani-OFL.txt",
+                                 "META-INF/licenses/Orbitron-OFL.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             # Curios is an external dependency. Permit only our three exact,

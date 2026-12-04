@@ -38,6 +38,57 @@ final class TournamentStateTest {
         assertTrue(state.enroll(international, new Entrant(id(3), true, "Foreign", 1, null, Rank.S, Rank.S, false, true)));
     }
 
+    @Test void admissionPreviewDoesNotMutateOrReserveTheLastPlaces() {
+        var state = state();
+        create(state, EVENT, new Rules(Kind.NATIONAL, Division.OPEN_SUPPRESSED, Format.INDIVIDUAL, Rank.E, 0, 2, 1200, 100), 0);
+        var candidate = entrant(1, Rank.E, true, null);
+        String before = TournamentCodec.write(state);
+        for (int i = 0; i < 8; i++) assertTrue(state.canEnroll(EVENT, candidate));
+        assertFalse(state.canEnroll(id(999), candidate)); assertFalse(state.canEnroll(EVENT, null));
+        assertEquals(before, TournamentCodec.write(state), "Repeated previews cannot reserve a slot or advance the revision");
+        assertTrue(state.enroll(EVENT, entrant(2, Rank.E, true, null)));
+        assertTrue(state.enroll(EVENT, entrant(3, Rank.E, true, null)));
+        before = TournamentCodec.write(state);
+        assertFalse(state.canEnroll(EVENT, candidate)); assertFalse(state.enroll(EVENT, candidate));
+        assertEquals(before, TournamentCodec.write(state), "An earlier preview never bypasses the current capacity");
+        assertTrue(state.start(EVENT, 10)); assertFalse(state.canEnroll(EVENT, candidate));
+        assertTrue(state.cancel(EVENT, 11)); assertFalse(state.canEnroll(EVENT, candidate));
+    }
+
+    @Test void admissionPreviewRetainsRealNewcomerCountryGuildAndCommitmentRules() {
+        var state = state(); create(state, EVENT, rules(Kind.NATIONAL, Division.NEWCOMER, Format.GUILD), 0);
+        var guild = id(500); var candidate = entrant(1, Rank.E, true, guild);
+        String before = TournamentCodec.write(state);
+        assertTrue(state.canEnroll(EVENT, candidate));
+        assertFalse(state.canEnroll(EVENT, entrant(2, Rank.S, true, id(501))));
+        assertFalse(state.canEnroll(EVENT, entrant(2, Rank.E, false, id(501))));
+        assertFalse(state.canEnroll(EVENT, entrant(2, Rank.E, true, null)));
+        assertFalse(state.canEnroll(EVENT, new Entrant(id(2), true, "Foreign", 1, id(501), Rank.E, Rank.E, true, true)));
+        assertFalse(state.canEnroll(EVENT, new Entrant(id(2), true, "Unlicensed", 0, id(501), Rank.E, Rank.E, true, false)));
+        assertFalse(state.canEnroll(EVENT, new Entrant(id(2), true, "Registered veteran", 0, id(501), Rank.E, Rank.S, true, true)));
+        assertEquals(before, TournamentCodec.write(state));
+        assertTrue(state.enroll(EVENT, candidate));
+        assertFalse(state.canEnroll(EVENT, candidate));
+        assertFalse(state.canEnroll(EVENT, entrant(2, Rank.E, true, guild)), "A guild cannot gain a second representative");
+        var other = new Arena("minecraft:overworld", 400, 70, 100, 12);
+        assertTrue(state.registerArena(new ArenaSite(id(701), "Other arena", other)));
+        assertNotNull(state.create(id(101), "Other event", open(), other, 0, 33, 0));
+        assertFalse(state.canEnroll(id(101), candidate), "A different event cannot take an already committed identity");
+    }
+
+    @Test void admissionPreviewAndEnrollmentRejectPausedOrExhaustedRecordsWithoutMutation() {
+        var state = state(); create(state, EVENT, open(), 0); var candidate = entrant(1, Rank.E, true, null);
+        state.configure(false, 7); String before = TournamentCodec.write(state);
+        assertFalse(state.canEnroll(EVENT, candidate)); assertFalse(state.enroll(EVENT, candidate));
+        assertEquals(before, TournamentCodec.write(state));
+        state.configure(true, 7); assertTrue(state.canEnroll(EVENT, candidate));
+        var json = JsonParser.parseString(TournamentCodec.write(state)).getAsJsonObject();
+        json.addProperty("revision", Long.MAX_VALUE);
+        var exhausted = TournamentCodec.read(json.toString()); before = TournamentCodec.write(exhausted);
+        assertFalse(exhausted.canEnroll(EVENT, candidate)); assertFalse(exhausted.enroll(EVENT, candidate));
+        assertEquals(before, TournamentCodec.write(exhausted));
+    }
+
     @Test void bracketSeedIsIndependentOfEnrollmentOrderAndEverySizeCompletes() {
         for (int size = 2; size <= TournamentState.MAX_ENTRANTS; size++) {
             var first = state(); var second = state(); create(first, EVENT, open(), 0); create(second, EVENT, open(), 0);

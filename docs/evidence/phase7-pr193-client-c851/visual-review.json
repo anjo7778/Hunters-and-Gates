@@ -1,0 +1,341 @@
+{
+  "recorded_utc": "2026-12-03T18:16:04.991815+00:00",
+  "scope": "Independent agent visual review of 40 original local-run frames; not a claim of user human acceptance or hosted CI acceptance",
+  "source_commit": "c851de142f3e359746d77cbc9884757a17b6437b",
+  "source_tree": "8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28",
+  "original_result_sha256": "b1971c6357687988d601fd0298c2361dd25418eb52fd83bf95fcf0b6e4d980c8",
+  "original_human_visual_acceptance": "not_claimed",
+  "originals_modified": false,
+  "reviewed_images": [
+    {
+      "file": "native_registered_nameplates.png",
+      "bytes": 113763,
+      "sha256": "7a8589922c8c0d66e0053a9af8826b1dec07ab37b199627beed2c6d6df9da21e",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/native_registered_nameplates.png"
+    },
+    {
+      "file": "society_hunter_dossier.png",
+      "bytes": 52996,
+      "sha256": "d4eaf50d15d158fa82ad930f8a9a2a88ad6e3034df16dc4b224be1b9ee482529",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/society_hunter_dossier.png"
+    },
+    {
+      "file": "phone_news.png",
+      "bytes": 54250,
+      "sha256": "3da2e7202b9cba26b285a8b2f15e91efd639b399b360ad951b9091a022814022",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phone_news.png"
+    },
+    {
+      "file": "phone_bank.png",
+      "bytes": 56674,
+      "sha256": "bd6dd8c431a4b20c9ef47cce925d0e7abffa3a0c84907b6307b831bffedbcbb5",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_market.png",
+      "bytes": 69753,
+      "sha256": "ea321f5d2c160500658dff711a1fae16132a11694dfd3d4e43411fff14236b30",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_inbox.png",
+      "bytes": 48650,
+      "sha256": "31794ca14d350e54fe5dff103139c2be24411aa6ccf692482163a9c91b3033ce",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_contacts.png",
+      "bytes": 46441,
+      "sha256": "a7384516545972d77920fa607ee832619d168b055eff940e83cb7c9cbd1fda07",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_rankings.png",
+      "bytes": 54740,
+      "sha256": "526957fdbf22b2b767dd68715330d24fb565178923f31e4b339c352ad164f83f",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_alerts.png",
+      "bytes": 53178,
+      "sha256": "d56c484c29610c83daf929ec6f9666b40a92390aca7036ca6b17fa7292b4c237",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_market_wide.png",
+      "bytes": 47426,
+      "sha256": "8db6d0db7c45aa1ce354e30526a7fad5c8742c7e8aedf4e6cc037c0afa740589",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phone_market_wide.png"
+    },
+    {
+      "file": "phone_map.png",
+      "bytes": 58919,
+      "sha256": "2311467e498e99cf6e46a052a462ad7929ffce2b19ab82f6f4f774c8e7ed5c4f",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_map_auto.png",
+      "bytes": 58919,
+      "sha256": "2311467e498e99cf6e46a052a462ad7929ffce2b19ab82f6f4f774c8e7ed5c4f",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_rejoined.png",
+      "bytes": 54250,
+      "sha256": "3da2e7202b9cba26b285a8b2f15e91efd639b399b360ad951b9091a022814022",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phone_regional_map.png",
+      "bytes": 44039,
+      "sha256": "e699c8e245854d79d1191eb1bf9aea6d992f44ff16459150c86013d764a7a1e6",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phone_regional_map.png"
+    },
+    {
+      "file": "phase7_phone_bank.png",
+      "bytes": 56674,
+      "sha256": "bd6dd8c431a4b20c9ef47cce925d0e7abffa3a0c84907b6307b831bffedbcbb5",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_payment_confirm.png",
+      "bytes": 64010,
+      "sha256": "34e99cd60a3e0a5b551777deb742a0ffce02163df1c26d0b99147d7cccde0502",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_phone_payment_confirm.png"
+    },
+    {
+      "file": "phase7_phone_payment_result.png",
+      "bytes": 69004,
+      "sha256": "7e25c8d8fe6db147e142a1b07c5efab0c9f65f30e49cfe30a3a5924950225bec",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_phone_payment_result.png"
+    },
+    {
+      "file": "phase7_phone_market.png",
+      "bytes": 69753,
+      "sha256": "ea321f5d2c160500658dff711a1fae16132a11694dfd3d4e43411fff14236b30",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_market_search.png",
+      "bytes": 82990,
+      "sha256": "6e93592b0ac6cc256b1165735d818f6fc93d89e4f0df13e8439f31e936b6e28d",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_market_empty.png",
+      "bytes": 61596,
+      "sha256": "526d932db2d18d9b6bcf665eb482d9b4af0f4373f120b6ea5eb40fa8000ae585",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_market_wide.png",
+      "bytes": 47426,
+      "sha256": "8db6d0db7c45aa1ce354e30526a7fad5c8742c7e8aedf4e6cc037c0afa740589",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_market_original.png",
+      "bytes": 70926,
+      "sha256": "4cf9c2f9b3fccd80eda579391ead813eef6d86df67209951dd573809f3748835",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_market_expired.png",
+      "bytes": 71516,
+      "sha256": "17cb5cf28372bbc78660f336efb00d0518bed1071b24a9a07e7a5e369ddf642f",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_phone_market_expired.png"
+    },
+    {
+      "file": "phase7_phone_market_rarity.png",
+      "bytes": 69739,
+      "sha256": "9b08edaed9ae750e4ab1fddfe5e161e8f4042068938038a46784ec00006af3fd",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_news.png",
+      "bytes": 54250,
+      "sha256": "3da2e7202b9cba26b285a8b2f15e91efd639b399b360ad951b9091a022814022",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_inbox.png",
+      "bytes": 48650,
+      "sha256": "31794ca14d350e54fe5dff103139c2be24411aa6ccf692482163a9c91b3033ce",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_people.png",
+      "bytes": 46441,
+      "sha256": "a7384516545972d77920fa607ee832619d168b055eff940e83cb7c9cbd1fda07",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_ranks.png",
+      "bytes": 54809,
+      "sha256": "2dcab82a2cb7f0770f3f2d03514aaa780002e928349b486c5965a0a7dca6ce35",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_alerts.png",
+      "bytes": 46182,
+      "sha256": "5ae2d6653f7d311d933b79d16c2b87445f889db51f0f4d031c6276a3c689e76a",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_map.png",
+      "bytes": 58919,
+      "sha256": "2311467e498e99cf6e46a052a462ad7929ffce2b19ab82f6f4f774c8e7ed5c4f",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_homes.png",
+      "bytes": 43647,
+      "sha256": "8cc401e7e4d014b1cd9c558ce982e691a758c9cbd160dc23d25747d7330a1e65",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_identity.png",
+      "bytes": 57358,
+      "sha256": "6741632106bb917fc42237d69560f18fa81bfc0963151c5227a929d1ac758c01",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_safety.png",
+      "bytes": 45991,
+      "sha256": "dd87a823b8a16873ce2a687fc6eae62b003f15f3c9cc52266b7b995c1a6f022d",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_travel.png",
+      "bytes": 43810,
+      "sha256": "e123ebeaaee9e1e0e0cf6515eae90e661a3d957b4409b746edabcec8eb830779",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": null
+    },
+    {
+      "file": "phase7_phone_map_detail.png",
+      "bytes": 44021,
+      "sha256": "afd4aa4405b8436aada5c3e01985a4706376b93c677262ef69e1aa5b3e4c53db",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_phone_map_detail.png"
+    },
+    {
+      "file": "phase7_phone_messages.png",
+      "bytes": 69969,
+      "sha256": "22798da60e8ca32a9c7d36700432e8c015d26cc5ddb364e0b7100c924219bb00",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_phone_messages.png"
+    },
+    {
+      "file": "phase7_phone_preferences.png",
+      "bytes": 94530,
+      "sha256": "1941dca4f682defd4ad20119b4c68bc583eb20ead4e6f40047e588d9fe6e31c3",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_phone_preferences.png"
+    },
+    {
+      "file": "phase7_forge_raised.png",
+      "bytes": 108549,
+      "sha256": "c77be791fc5599cc3c0c2669ecd417a1bd88f19e1a681fc1ae583f624c0f7aaa",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_forge_raised.png"
+    },
+    {
+      "file": "phase7_forge_impact.png",
+      "bytes": 109377,
+      "sha256": "3c1a463ed6b5e28ad2579ae0a530a63c450e02b29bedbfd927504e104f87896a",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_forge_impact.png"
+    },
+    {
+      "file": "phase7_forge_recovery.png",
+      "bytes": 109413,
+      "sha256": "5794eaa6ccc8517f357cb65b86337319bda2649f122023a979e4b772627e61dc",
+      "review_method": "direct inspection of unchanged original via view_image",
+      "selected_copy": "selected-originals/phase7_forge_recovery.png"
+    }
+  ],
+  "review_counts": {
+    "upstream_phone": 11,
+    "phase7_phone": 23,
+    "additional_regional_map": 1,
+    "native_nameplates_and_dossier": 2,
+    "forge": 3,
+    "total": 40,
+    "persisted_selected_original_pngs": 14
+  },
+  "findings": {
+    "native_nameplates": {
+      "observed": "Four native actors with distinct packaged skins and guild-suffixed nameplates are visible on the prepared arena.",
+      "limitation": "Long nameplates overlap and are very small at the unchanged camera distance; exact all-four rank/name/skin/visibility agreement is established by the mandatory clientReady predicates and recorded checks, not by reading every character from this screenshot."
+    },
+    "dossier": {
+      "observed": "Readable [X] Public X dossier shows Rank X, a native pink-haired character portrait, active Elaris license, public records and HG public rank fixture guild name.",
+      "strict_proof": "The original dossier profile/entity/skin check and all-four native label/rank/visibility/skin predicate both completed. All four native functional ranks remain S while registered ranks are SS, SSS, EX and X."
+    },
+    "upstream_phone": {
+      "observed": "All eleven original phone images were inspected. Compact and wide twelve-tab layouts, wallet, native auction item/enchantment metadata, public news and rankings, inbox, empty contacts, alerts, map and rejoined phone display within their panels. The additional regional map displays saved-site positions and explicit straight-line scope.",
+      "limitation": "The wide GUI-scale screenshot has small text; compact captures provide the more readable rendering of the same item metadata."
+    },
+    "phase7_phone": {
+      "observed": "All twenty-three original Phase7 phone images were inspected. Deposit confirmation reserves 100 gold; result shows 9550 spendable and 100 savings. Search and rarity filters, no-match state, reset/original listing, disabled expired auction action, twelve tabs, identity, map detail, messages and preferences are visible.",
+      "limitation": "Homes, safety and travel display their explicit registry-unavailable states in this fixture. This review does not assert property transactions, transport journeys or emergency service behavior from those frames."
+    },
+    "forge": {
+      "observed": "Raised, impact and recovery frames show distinct hammer poses at the same native actor/anvil; impact/recovery particles are visible.",
+      "recorded_scope": "controlled_native_visual_only",
+      "fixture_cleaned": true,
+      "original_item_retained": true,
+      "attempts": 1,
+      "limitation": "This controlled visual sequence does not by itself certify a player-driven crafting economy."
+    },
+    "curios": {
+      "visual_scope": "No dedicated Curios screenshot is scheduled by the unchanged full plan.",
+      "proof": "Strict validator accepted actual native slot validation, authenticated equipped activations, shared/world cooldowns, charges, 55-item catalog validation and denials for unequipped, hand-copy, equipped-copy, duplicate-mint and stale-copy cases. The required integrated-server check completed.",
+      "version": "9.5.1+1.21.1",
+      "slots": {
+        "ring": 2,
+        "necklace": 1,
+        "back": 1
+      },
+      "actual_reconnect": false,
+      "aegis_live_discovery": false,
+      "limitation": "No reconnect or live Aegis discovery claim is made; the original report records both as false."
+    }
+  },
+  "blocking_visual_issue_found": false,
+  "remaining_scope": "This validates the local client correction candidate only. Original failed CI and prior exit137 attempt remain preserved as separate outcomes. Hosted confirmation and normal journey acceptance are separate parent tasks."
+}

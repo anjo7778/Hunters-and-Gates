@@ -1,0 +1,25 @@
+{
+  "kind": "python",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "/tmp/phase7-isolated-integration-a74b51486894",
+  "started_utc": "2026-12-03T15:34:13.302474+00:00",
+  "completed_utc": "2026-12-03T15:36:08.371784+00:00",
+  "wall_seconds": 115.069,
+  "exit_code": 0,
+  "log": "/tmp/phase7-combined-final-validation/python-final.log",
+  "bytes": 95253,
+  "sha256": "fe983909b75350536e9637efa0e624455232e941c955af158d6ca350dbd9a486",
+  "tests": 546,
+  "reported_seconds": 114.86,
+  "failures": 0,
+  "errors": 0,
+  "unittest_ok": true
+}

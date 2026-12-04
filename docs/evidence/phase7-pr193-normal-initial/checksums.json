@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 4960,
+      "sha256": "21b2007caeb827166145fa2f0a9467241ce8a0cf77c69fd941c7c72df7e3437a"
+    },
+    {
+      "file": "analysis/analyze-normal-journey-timeline.py",
+      "bytes": 8176,
+      "sha256": "480062816de66f5d775ea3e75bbcdbaba095e1ad836467984e8b5c829b7d3e6d"
+    },
+    {
+      "file": "analysis/review-completed-normal-receipts.py",
+      "bytes": 12141,
+      "sha256": "2d22052f84d9489fc5671740c12d191378adf46a4447013ddeab5157829e25aa"
+    },
+    {
+      "file": "analysis/verify-normal-journeys.py",
+      "bytes": 11114,
+      "sha256": "482e83e4af679b5aae1594d47635ece04fc9bc957fe240b590e6ca63d62d6bf6"
+    },
+    {
+      "file": "artifact.json",
+      "bytes": 872,
+      "sha256": "d73ddde83721f987e08a3cc03d7fe0b84b83da6878189a54c1fce8f0d3bce48b"
+    },
+    {
+      "file": "completed-receipts-review.json",
+      "bytes": 19341,
+      "sha256": "aea9055fd51340cd0ead35f8a4bd8f0c00f46945f729dca6494576b0a4b7f8f2"
+    },
+    {
+      "file": "diagnostic-watchdog-modern-smoke.txt.gz",
+      "bytes": 2670,
+      "sha256": "bb99da0f3dd82530b5f38c1ca421c4a99fe71856e7afee5b19a0202afcc73bad"
+    },
+    {
+      "file": "download-receipt.json",
+      "bytes": 611,
+      "sha256": "88f9c06bfa58e9d06dc66e275a60b082aa2c6317fd25b04cdff8f60e3181e61b"
+    },
+    {
+      "file": "facility-readiness-observations.json",
+      "bytes": 43399,
+      "sha256": "0c1b90667859633907ee7133713ae17fbb7237aa8725525ad282e8bfa63a6698"
+    },
+    {
+      "file": "facility-visual-review/frames.json",
+      "bytes": 27664,
+      "sha256": "4c2b52037e0c0cb51e33a84f72ada5102566ad08e09179a30dd1b3cecd3506a3"
+    },
+    {
+      "file": "facility-visual-review/original/airport.png",
+      "bytes": 768304,
+      "sha256": "a3d298984f88e5c472bf79d6dc9c6585620af72083b910f3ea0194e9447e8417"
+    },
+    {
+      "file": "facility-visual-review/original/bus_terminal.png",
+      "bytes": 1188207,
+      "sha256": "b804d9689a25fca02737d9534d7c76630127c5a5d874c699c28374f767eed127"
+    },
+    {
+      "file": "facility-visual-review/original/hospital.png",
+      "bytes": 1340409,
+      "sha256": "f29c8acf23fdf366a794e37c6f22d172d6ce0b3af4d2ec19b1e887e71912137b"
+    },
+    {
+      "file": "facility-visual-review/original/parking.png",
+      "bytes": 1027791,
+      "sha256": "13311e824afa06cc03262d2df1be0ad9c2c3a8ed41d0082d4fc9c692704030ab"
+    },
+    {
+      "file": "facility-visual-review/original/penthouse.png",
+      "bytes": 620924,
+      "sha256": "920ec38fe4abe25aaaad5ec6b2f32eeb999a479d170fea432cd49f9ca029c132"
+    },
+    {
+      "file": "facility-visual-review/original/rail_station.png",
+      "bytes": 774513,
+      "sha256": "0570080bb610a58c003a721d6cb198a83554616881ac80aa3e29080f789065b7"
+    },
+    {
+      "file": "facility-visual-review/original/supermarket.png",
+      "bytes": 1487367,
+      "sha256": "2fc7b8f665dff1d910762447d4e39c956db3683727a2a8f2e4fbcf461bbafa38"
+    },
+    {
+      "file": "facility-visual-review/original/training_center.png",
+      "bytes": 722180,
+      "sha256": "f4f67da37f5aa557fe6c83e33e4285309308af448a66ac5a49762ab6ef890af9"
+    },
+    {
+      "file": "facility-visual-review/visual-review.json",
+      "bytes": 4411,
+      "sha256": "b3b829e98095bcfe47445f69dd9d99778d042c1b90a4acfca0cc87364f15f04d"
+    },
+    {
+      "file": "failure-timeline.json",
+      "bytes": 20366,
+      "sha256": "4c03f898bf6a6ffbd6be6b0d583fafeee4bd758e94408ffce5a8edcd112b5963"
+    },
+    {
+      "file": "frame-inventory.json",
+      "bytes": 4009,
+      "sha256": "3397f92802173a5af74c4ed18d414e7f02ea43ea8fd077c2b77c240c70ba0344"
+    },
+    {
+      "file": "frozen-verifier-source-files.json",
+      "bytes": 12783,
+      "sha256": "bb6908fe2587561d90a882cba89b30bbba36a9cedaa54e5c3b4d93778a7f84eb"
+    },
+    {
+      "file": "job-final.json",
+      "bytes": 4631,
+      "sha256": "a853c938badd065c0518c5907f0005632e62b8fe9bf62f30abe5a86e82f8be2d"
+    },
+    {
+      "file": "job.log.gz",
+      "bytes": 233993,
+      "sha256": "705b0224aeeac85d0cdf073f65564fd039dfc7155e81943de11ba93f6af5b2c1"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 4420,
+      "sha256": "a5895dfa9755abe9d5efe04e882bfa547839cd5142fe1341d83de4963d11f0b6"
+    },
+    {
+      "file": "original-members.json",
+      "bytes": 10160,
+      "sha256": "4022fa4b87572b64b025fd1326e36866818d3fc8250288bb31cfbab80202657a"
+    },
+    {
+      "file": "originals-secured.json",
+      "bytes": 1030,
+      "sha256": "e0ef201b60a9966fd034a03322d0da18c99253c80ea9f2102b89b36bfce5a998"
+    },
+    {
+      "file": "result.json.gz",
+      "bytes": 79587,
+      "sha256": "98522f0b91b3d4b88ba9ce9f2e46a87c6f45c23abccf2ea4d169e327cac0aa2a"
+    },
+    {
+      "file": "source-merge-object.json",
+      "bytes": 2906,
+      "sha256": "6d1abfa0cdb97276f775769007fc2f4b1dcbed1b9e4aa3870bc73458f4d0ab98"
+    },
+    {
+      "file": "verification-receipt.json",
+      "bytes": 7191,
+      "sha256": "b1098e10198d8f5a5e7f24b6428bca4a0784e98d263a624f8bc40355dc5ec95f"
+    }
+  ],
+  "file_count": 30,
+  "total_bytes": 8446130
+}

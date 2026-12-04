@@ -39,7 +39,7 @@ public final class LivingLocalFeatureTransaction implements AutoCloseable {
         void flushAndVerify(List<ChunkAccess> affected) throws IOException;
     }
 
-    private final Thread owner = Thread.currentThread();
+    private volatile Thread owner = Thread.currentThread();
     private final CitySitePlan geometry;
     private final ChunkAccess origin;
     private final List<ChunkAccess> affected;
@@ -49,6 +49,7 @@ public final class LivingLocalFeatureTransaction implements AutoCloseable {
     private Stage stage = Stage.WRITING;
     private boolean closed;
     private boolean guardClosed;
+    private boolean handedOff;
 
     private LivingLocalFeatureTransaction(CitySitePlan geometry, ChunkAccess origin,
                                           List<ChunkAccess> affected, Map<Long, ChunkStatus> priorStatuses,
@@ -130,6 +131,24 @@ public final class LivingLocalFeatureTransaction implements AutoCloseable {
         guard.close();
         guardClosed = true;
         stage = Stage.PREPUBLICATION_VERIFIED;
+    }
+
+    /**
+     * One-way handoff from the completed native worker to the actual server
+     * thread. The old owner must not close this transaction afterward. The
+     * new owner must retain all holder claims, commit or abandon it, and
+     * prevent other writers until its journal is resolved. No terrain guard
+     * can be transferred or reopened. The caller publishes this transaction
+     * only after handoff and native status completion.
+     */
+    public void handoffTo(Thread serverThread) {
+        require(Stage.PREPUBLICATION_VERIFIED);
+        Objects.requireNonNull(serverThread);
+        if (!guardClosed || handedOff || serverThread == owner || !serverThread.isAlive())
+            throw new IllegalStateException("Invalid local generation persistence handoff");
+        permit.transferTo(serverThread);
+        handedOff = true;
+        owner = serverThread;
     }
 
     /**

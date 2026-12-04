@@ -96,11 +96,11 @@ public final class LivingLocalWriteJournal {
     }
 
     public static final class Permit implements AutoCloseable {
-        private final Thread owner = Thread.currentThread();
+        private volatile Thread owner = Thread.currentThread();
         private final Path marker;
         private final byte[] expected;
         private final int x, z;
-        private boolean closed;
+        private boolean closed, completing, transferred;
 
         private Permit(Path marker, byte[] expected, int x, int z) {
             this.marker = marker;
@@ -116,6 +116,7 @@ public final class LivingLocalWriteJournal {
          */
         public void complete(DurableFlush flush) throws IOException {
             requireOpen();
+            completing = true;
             try {
                 requireExact(marker, expected);
                 Objects.requireNonNull(flush).flushAndVerify(x, z);
@@ -124,18 +125,30 @@ public final class LivingLocalWriteJournal {
                 syncDirectory(marker.getParent());
             } finally {
                 closed = true;
+                completing = false;
             }
         }
 
+        /** Only the completed worker transaction may transfer this permit once. */
+        void transferTo(Thread nextOwner) {
+            requireOpen();
+            Objects.requireNonNull(nextOwner);
+            if (transferred || nextOwner == owner || !nextOwner.isAlive())
+                throw new IllegalStateException("Invalid recovery permit handoff");
+            transferred = true;
+            // Volatile publication transfers the completed worker's state.
+            owner = nextOwner;
+        }
+
         private void requireOpen() {
-            if (Thread.currentThread() != owner || closed)
-                throw new IllegalStateException("Write permit is closed or belongs to another worker");
+            if (Thread.currentThread() != owner || closed || completing)
+                throw new IllegalStateException("Write permit is closed, committing, or belongs to another worker");
         }
 
         /** Abandoning an operation intentionally retains its recovery marker. */
         @Override public void close() {
-            if (Thread.currentThread() != owner)
-                throw new IllegalStateException("Write permit belongs to another worker");
+            if (Thread.currentThread() != owner || completing)
+                throw new IllegalStateException("Write permit belongs to another worker or is committing");
             closed = true;
         }
     }

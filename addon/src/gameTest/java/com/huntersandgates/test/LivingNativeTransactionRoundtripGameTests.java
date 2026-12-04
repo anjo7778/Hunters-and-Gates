@@ -17,6 +17,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -58,6 +60,65 @@ public final class LivingNativeTransactionRoundtripGameTests {
     public static void livingNationsNativeTransactionPreservesJournalOnRegionMismatch(GameTestHelper helper)
             throws IOException {
         run(helper, true);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void livingNationsWorkerHandoffCommitsOnlyOnServerThread(GameTestHelper helper)
+            throws Exception {
+        var level = helper.getLevel().getServer().overworld();
+        var f = prepare(level);
+        var serverThread = Thread.currentThread();
+        Path directory = Files.createTempDirectory("hg-living-handoff-");
+        Path marker = directory.resolve(LivingLocalWriteJournal.FILE_NAME);
+        // Detached chunks only: this worker never requests world chunks, native
+        // tickets or server-thread tasks while the test awaits its result.
+        var task = new FutureTask<LivingLocalFeatureTransaction>(() -> {
+            var tx = LivingLocalFeatureTransaction.begin(directory, f.geometry(), f.origin(), f.prepared());
+            try {
+                LivingChunkFoundation.start(f.origin(), f.geometry());
+                LivingChunkFoundation.finishEmpty(f.origin(), f.geometry());
+                boolean earlyDenied = false;
+                try { tx.handoffTo(serverThread); }
+                catch (IllegalStateException expected) { earlyDenied = true; }
+                if (!earlyDenied) throw new AssertionError("Unverified worker handoff");
+                tx.verifyBeforeStatusPublication();
+                tx.handoffTo(serverThread);
+                // The former worker cannot close or commit its old transaction.
+                boolean denied = false;
+                try { tx.close(); } catch (IllegalStateException expected) { denied = true; }
+                if (!denied) throw new AssertionError("Former worker retained transaction ownership");
+                return tx;
+            } catch (Throwable failure) {
+                try { tx.close(); } catch (IllegalStateException foreign) { failure.addSuppressed(foreign); }
+                throw failure;
+            }
+        });
+        var worker = new Thread(task, "living-native-test-worker");
+        worker.start();
+        try {
+            try (var tx = task.get(15, TimeUnit.SECONDS)) {
+                helper.assertTrue(tx.stage() == LivingLocalFeatureTransaction.Stage.PREPUBLICATION_VERIFIED
+                                && Files.exists(marker),
+                        "Actual worker handoff retains the exact unresolved journal");
+                boolean denied = false;
+                try { tx.guard(); } catch (IllegalStateException expected) { denied = true; }
+                helper.assertTrue(denied, "Server recipient receives no construction write guard");
+                f.origin().setPersistedStatus(ChunkStatus.FEATURES);
+                tx.commit(affected -> {
+                    helper.assertTrue(level.getServer().isSameThread(), "Native serialization runs on server owner");
+                    persist(helper, level, f.geometry(), directory, marker, affected, false);
+                });
+                helper.assertTrue(tx.stage() == LivingLocalFeatureTransaction.Stage.COMPLETE,
+                        "Server recipient completed the exact native readback transaction");
+            }
+            LivingLocalWriteJournal.requireClean(directory);
+        } finally {
+            // Never delete the marker underneath an outstanding worker.
+            if (task.isDone()) try (var paths = Files.walk(directory)) {
+                for (Path p : paths.sorted(Comparator.reverseOrder()).toList()) Files.delete(p);
+            }
+        }
         helper.succeed();
     }
 

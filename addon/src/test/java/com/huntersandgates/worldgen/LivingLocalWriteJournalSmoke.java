@@ -5,6 +5,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
 
 /** Standalone Java 21 smoke for the real filesystem protocol, no game stubs. */
 public final class LivingLocalWriteJournalSmoke {
@@ -41,6 +43,40 @@ public final class LivingLocalWriteJournalSmoke {
         check(flushed.get() && Files.notExists(marker), "Successful completion clears marker");
         LivingLocalWriteJournal.requireClean(clean);
 
+        Path handed = Files.createDirectory(root.resolve("handoff"));
+        Thread recipient = Thread.currentThread();
+        var task = new FutureTask<LivingLocalWriteJournal.Permit>(() -> {
+            var permit = LivingLocalWriteJournal.begin(handed, GEOMETRY, -3, 7);
+            permit.transferTo(recipient);
+            rejectState(() -> permit.complete((x, z) -> { throw new AssertionError("Old owner wrote"); }));
+            rejectState(permit::close);
+            return permit;
+        });
+        Thread worker = new Thread(task, "living-journal-worker");
+        worker.start();
+        LivingLocalWriteJournal.Permit transferred;
+        try {
+            transferred = task.get(15, TimeUnit.SECONDS);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted worker handoff", interrupted);
+        } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException failedHandoff) {
+            throw new IOException("Worker handoff failed", failedHandoff);
+        }
+        try (transferred) {
+            rejectState(() -> transferred.transferTo(worker));
+            transferred.complete((x, z) -> {
+                check(x == -3 && z == 7, "Transferred permit keeps origin identity");
+                rejectState(transferred::close);
+                rejectState(() -> transferred.complete((a, b) -> {
+                    throw new AssertionError("Recursive commit ran");
+                }));
+                check(Files.exists(handed.resolve(LivingLocalWriteJournal.FILE_NAME)),
+                        "Worker marker stays until recipient finishes");
+            });
+        }
+        LivingLocalWriteJournal.requireClean(handed);
+
         Path interrupted = Files.createDirectory(root.resolve("interrupted"));
         try (var ignored = LivingLocalWriteJournal.begin(interrupted, GEOMETRY, 1, 2)) {
             // Simulate abandonment with no successful flush.
@@ -74,6 +110,12 @@ public final class LivingLocalWriteJournalSmoke {
         catch (IOException expected) { return; }
         throw new AssertionError("Unresolved write must fail closed");
     }
+    private static void rejectState(Operation operation) throws IOException {
+        try { operation.run(); }
+        catch (IllegalStateException expected) { return; }
+        throw new AssertionError("Foreign or recursive write permit use must fail closed");
+    }
+
     private static void check(boolean ok, String description) {
         if (!ok) throw new AssertionError(description);
     }

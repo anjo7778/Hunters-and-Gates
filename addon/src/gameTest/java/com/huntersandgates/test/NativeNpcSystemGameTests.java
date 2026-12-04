@@ -63,11 +63,26 @@ public final class NativeNpcSystemGameTests {
             helper.assertTrue(system(restoredOrdinary).hg$getNpcSystem()==null&&system(restoredOrdinary).hg$knownSystemRegistration(),
                 "An old native record loaded after enabling is not a new awakening");
             var view=NativeNpcSystemSettings.snapshot(server);
-            UUID candidate;
-            do{candidate=UUID.randomUUID();}while(NpcSystemEnrollment.register(candidate,server.overworld().getSeed(),view.revision(),
-                view.policy(),new NpcSystemState.Counters(0,0,0)).state().selection()!=NpcSystemState.Selection.TRAINING);
+            // Controlled native shell: canonical fields can be assigned after putHunterProfile.
+            var lateCanonical=profile(UUID.randomUUID(),data);
+            data.putHunterProfile(lateCanonical);created.add(lateCanonical);
+            helper.assertTrue(system(lateCanonical).hg$getNpcSystem()==null,
+                "An unfinished native registration cannot own a System before the bounded reconciliation");
+            lateCanonical.canonical=true;
+            NativeSocietyGrowthBridge.tick(server);
+            helper.assertTrue(system(lateCanonical).hg$getNpcSystem()==null&&system(lateCanonical).hg$getPendingNpcSystem()==null,
+                "Late canonical initialization withdraws the pending candidate rather than assigning a System");
+            UUID candidate=null;
+            for(int attempt=0;attempt<128;attempt++){
+                var id=UUID.randomUUID();
+                if(NpcSystemEnrollment.register(id,server.overworld().getSeed(),view.revision(),
+                    view.policy(),new NpcSystemState.Counters(0,0,0)).state().selection()==NpcSystemState.Selection.TRAINING){candidate=id;break;}
+            }
+            helper.assertTrue(candidate!=null,"Find a controlled supported training selection within the finite fixture budget");
             var hunter=profile(candidate,data);
             data.putHunterProfile(hunter);created.add(hunter);
+            helper.assertTrue(system(hunter).hg$getNpcSystem()==null&&system(hunter).hg$getPendingNpcSystem()!=null,
+                "Selection remains provisional until native initialization finishes");
             NativeSocietyGrowthBridge.tick(server);
             var carrier=(NativeGrowthCarrier)(Object)hunter;
             var enrolled=system(hunter).hg$getNpcSystem();

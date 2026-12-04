@@ -138,6 +138,9 @@ public final class NativeSocietyEvolutionGameTests {
                         "Migration itself grants no combat multiplier");
                 float baselineOutput = hit(target, level.damageSources().mobAttack(hunter), 10);
                 float baselineIncoming = hit(hunter, level.damageSources().mobAttack(target), 100);
+                helper.assertTrue(baselineIncoming > 0, "The unscaled native incoming hit must actually land before comparing durability: "
+                        + "invulnerable="+hunter.isInvulnerable()+", health="+hunter.getHealth()+", armor="+hunter.getAttributeValue(Attributes.ARMOR)
+                        + ", actorTarget="+hunter.getTarget()+", sourceTarget="+target.getTarget()+", attackAge="+hunter.tickCount);
                 double nativeAttack = hunter.getAttributeValue(Attributes.ATTACK_DAMAGE);
                 float nativeHealth = hunter.getMaxHealth();
 

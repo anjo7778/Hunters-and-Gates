@@ -192,12 +192,18 @@ public final class NativeSupernaturalCombatGameTests {
             double firstMana=HunterMana.current(first.player),secondMana=HunterMana.current(second.player);
             int beforeA=firstReceipts.size(),beforeB=secondReceipts.size();
             cast(first,"fire_1");
+            double firstAfter=HunterMana.current(first.player);
             if(scenario==2)h.assertTrue(PowerEngine.execute(second.player,ability("ice_1")),"The trusted uncommitted helper creates its ordinary existing projectile for the denial case");
             else cast(second,"ice_1");
             a=only(h,first.player);b=only(h,second.player);originalA=a.remainingImpact();originalB=b.remainingImpact();
-            h.assertTrue(firstReceipts.size()==beforeA+1&&firstMana-HunterMana.current(first.player)==firstReceipts.getLast().paidAmount(),"First trajectory has its own exact one-time native payment");
+            h.assertTrue(firstReceipts.size()==beforeA+1&&firstAfter==firstMana-firstReceipts.getLast().paidAmount()
+                    &&firstAfter==HunterMana.current(first.player),"First trajectory has its own exact one-time native payment: scenario="+scenario
+                    +", receipts="+beforeA+"->"+firstReceipts.size()+", before="+firstMana+", after="+firstAfter
+                    +", afterOpponent="+HunterMana.current(first.player)+", paid="+(firstReceipts.isEmpty()?0:firstReceipts.getLast().paidAmount()));
             h.assertTrue(scenario==2?secondReceipts.size()==beforeB&&HunterMana.current(second.player)==secondMana
-                    :secondReceipts.size()==beforeB+1&&secondMana-HunterMana.current(second.player)==secondReceipts.getLast().paidAmount(),"Second source's real payment or its absence is independently observed");
+                    :secondReceipts.size()==beforeB+1&&HunterMana.current(second.player)==secondMana-secondReceipts.getLast().paidAmount(),"Second source's real payment or its absence is independently observed: scenario="+scenario
+                    +", receipts="+beforeB+"->"+secondReceipts.size()+", before="+secondMana+", after="+HunterMana.current(second.player)
+                    +", paid="+(secondReceipts.isEmpty()?0:secondReceipts.getLast().paidAmount()));
             h.runAfterDelay(5,()->{try{
                 if(scenario==0){
                     h.assertTrue(a.clashCount()==1&&b.clashCount()==1&&b.isRemoved()&&a.remainingImpact()==originalA-originalB

@@ -278,6 +278,8 @@ public final class NativeSocietyFactionEvolutionGameTests {
             actor.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
             actor.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, f.level.getGameTime() - 20);
             HunterCombatAIManager.tickEntity(actor);
+            helper.assertTrue(actor.getTarget()==target&&target.getTarget()==actor&&NativeFactionConflicts.opponents(actor,target),
+                    "Original native AI must first admit the actual guild opponents: " + encounterStatus(f,leader,victim,actor,target));
             observeNativeDeath(helper, f, leader, victim, actor, target, criminalGuild, victimGuild, 0);
         } catch (Throwable failure) { f.close(); throw failure; }
     }
@@ -290,7 +292,8 @@ public final class NativeSocietyFactionEvolutionGameTests {
                 if (victim.status != HunterLifeStatus.DEAD || target.isAlive()) {
                     helper.assertTrue(elapsed < 400, "The real native AI must produce the lethal hit within its bounded encounter; target="
                             + (actor.getTarget() == target) + ", hostile=" + HunterThreatRules.isHostile(actor, target)
-                            + ", actualDamage=" + f.observedNativeDamage + ", victimHealth=" + target.getHealth());
+                            + ", actualDamage=" + f.observedNativeDamage + ", victimHealth=" + target.getHealth()
+                            + ", " + encounterStatus(f,killer,victim,actor,target));
                     observeNativeDeath(helper, f, killer, victim, actor, target, criminalGuild, victimGuild, elapsed + 1);
                     return;
                 }
@@ -321,6 +324,18 @@ public final class NativeSocietyFactionEvolutionGameTests {
                 });
             } catch (Throwable failure) { f.close(); throw failure; }
         });
+    }
+
+    private static String encounterStatus(Fixture f,SocietyHunterProfile killer,SocietyHunterProfile victim,HunterEntity actor,HunterEntity target){
+        var bond=SocietyServices.state(f.server).life().relationship(killer.hunterId,victim.hunterId);
+        return "actorAlive="+actor.isAlive()+", actorRemoved="+actor.getRemovalReason()+", victimAlive="+target.isAlive()
+                +", victimRemoved="+target.getRemovalReason()+", actorIdle="+killer.isOperationallyIdle()+", victimIdle="+victim.isOperationallyIdle()
+                +", actorStatus="+killer.status+", victimStatus="+victim.status+", actorGuild="+killer.slrGuildId+", victimGuild="+victim.slrGuildId
+                +", actorCountry="+f.countries.countryAt(actor.getX(),actor.getZ())+", victimCountry="+f.countries.countryAt(target.getX(),target.getZ())
+                +", lineOfSight="+actor.hasLineOfSight(target)+"/"+target.hasLineOfSight(actor)
+                +", rivalry="+(bond==null?"none":bond.rivalry())+", trust="+(bond==null?"none":bond.trust())
+                +", actorTicks="+actor.tickCount+", distance="+actor.distanceToSqr(target)
+                +", cellAttempts="+f.civic.underground().cells().stream().map(c->c.id()+":"+c.lastAttemptCycle()).toList();
     }
 
     /** Select one deterministic fixture opportunity before execution, without retrying a failed native operation. */

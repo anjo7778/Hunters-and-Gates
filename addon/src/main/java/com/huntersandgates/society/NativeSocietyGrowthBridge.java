@@ -349,6 +349,7 @@ public final class NativeSocietyGrowthBridge {
                 changed = true;
             }
             changed |= observe(profile, data);
+            changed |= NativeNpcSystemBridge.finalizeRegistration(server,data,profile);
             changed |= NativeNpcSystemBridge.reconcile(server,data,profile);
             var state = carrier(profile).hg$getGrowth();
             if (state == null) {

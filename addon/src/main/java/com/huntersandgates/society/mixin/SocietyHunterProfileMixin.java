@@ -25,9 +25,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, NativeNpcSystemCarrier, com.huntersandgates.monster.NativeWithdrawalCarrier {
     @Unique private boolean huntersgates$knownSystemRegistration;
     @Unique private NpcSystemEnrollment huntersgates$npcSystem;
+    @Unique private NpcSystemEnrollment huntersgates$pendingNpcSystem;
     @Unique private Tag huntersgates$quarantinedNpcSystem;
     @Override public boolean hg$knownSystemRegistration(){return huntersgates$knownSystemRegistration;}
     @Override public void hg$markSystemRegistrationKnown(){huntersgates$knownSystemRegistration=true;}
+    @Override public NpcSystemEnrollment hg$getPendingNpcSystem(){return huntersgates$pendingNpcSystem;}
+    @Override public void hg$setPendingNpcSystem(NpcSystemEnrollment value){huntersgates$pendingNpcSystem=value;}
     @Override public NpcSystemEnrollment hg$getNpcSystem(){return huntersgates$npcSystem;}
     @Override public void hg$setNpcSystem(NpcSystemEnrollment value){huntersgates$npcSystem=value;}
     @Override public Tag hg$getQuarantinedNpcSystem(){return huntersgates$quarantinedNpcSystem;}

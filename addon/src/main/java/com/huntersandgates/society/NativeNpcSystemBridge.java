@@ -45,15 +45,44 @@ public final class NativeNpcSystemBridge {
         try{
             var view=NativeNpcSystemSettings.snapshot(server);
             if(!view.healthy()||!view.policy().enabled())return;
-            c.hg$setNpcSystem(NpcSystemEnrollment.register(profile.hunterId,server.overworld().getSeed(),view.revision(),view.policy(),counters(profile)));
+            c.hg$setPendingNpcSystem(NpcSystemEnrollment.register(profile.hunterId,server.overworld().getSeed(),view.revision(),view.policy(),counters(profile)));
         }catch(RuntimeException invalid){
             LogUtils.getLogger().warn("NPC System registration withheld for {}",profile.hunterId,invalid);
+        }
+    }
+    /**
+     * Only the bounded post-bootstrap reconciliation may finalize a candidate.
+     * A donor may register a shell before marking it canonical or assigning
+     * its final creation cycle. A settings change, missing growth owner, or
+     * invalid finalized identity fails closed; no second selection is made.
+     */
+    public static boolean finalizeRegistration(MinecraftServer server,HunterSocietySavedData owner,SocietyHunterProfile profile){
+        if(server!=activeServer||owner!=activeOwner||!server.isSameThread()
+                ||owner.getHunterProfile(profile.hunterId)!=profile)return false;
+        var c=carrier(profile);var candidate=c.hg$getPendingNpcSystem();
+        if(candidate==null)return false;
+        c.hg$setPendingNpcSystem(null);
+        try {
+            var view=NativeNpcSystemSettings.snapshot(server);
+            var growth=(NativeGrowthCarrier)(Object)profile;
+            if(!view.healthy()||!view.policy().enabled()||view.revision()!=candidate.policyRevision()
+                    ||!candidate.state().hunter().equals(profile.hunterId)||!eligible(server,owner,profile)
+                    ||profile.createdCycle!=owner.getSimulationCycle()||profile.trainingSessions!=0||profile.raids!=0||profile.wins!=0
+                    ||growth.hg$getGrowth()==null||growth.hg$getQuarantinedGrowth()!=null
+                    ||c.hg$getNpcSystem()!=null||c.hg$getQuarantinedNpcSystem()!=null)return false;
+            c.hg$setNpcSystem(candidate);owner.setDirty();return true;
+        }catch(RuntimeException invalid){
+            LogUtils.getLogger().warn("NPC System finalized registration withheld for {}",profile.hunterId,invalid);
+            return false;
         }
     }
     public static void preserveIdentity(SocietyHunterProfile existing,SocietyHunterProfile incoming){
         if(!existing.hunterId.equals(incoming.hunterId))return;
         var old=carrier(existing);var next=carrier(incoming);
         next.hg$markSystemRegistrationKnown();next.hg$setNpcSystem(old.hg$getNpcSystem());
+        // Preserve at most the same provisional candidate, never draw again.
+        next.hg$setPendingNpcSystem(old.hg$getPendingNpcSystem());
+        old.hg$setPendingNpcSystem(null);
         next.hg$setQuarantinedNpcSystem(old.hg$getQuarantinedNpcSystem());
     }
     public static void writeProfile(SocietyHunterProfile profile,CompoundTag tag){
@@ -64,6 +93,8 @@ public final class NativeNpcSystemBridge {
     public static void readProfile(SocietyHunterProfile profile,CompoundTag tag){
         var c=carrier(profile);
         c.hg$markSystemRegistrationKnown();
+        // A saved/reopened shell never reconstructs an unpublished candidate.
+        c.hg$setPendingNpcSystem(null);
         var raw=tag.get(KEY);
         if(raw==null)return;
         try{

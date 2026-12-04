@@ -7,6 +7,9 @@ import net.minecraft.nbt.Tag;
 public interface NativeNpcSystemCarrier {
     boolean hg$knownSystemRegistration();
     void hg$markSystemRegistrationKnown();
+    // Transient candidate is never a saved grant. Finalize after native factories finish.
+    NpcSystemEnrollment hg$getPendingNpcSystem();
+    void hg$setPendingNpcSystem(NpcSystemEnrollment value);
     NpcSystemEnrollment hg$getNpcSystem();
     void hg$setNpcSystem(NpcSystemEnrollment value);
     Tag hg$getQuarantinedNpcSystem();

@@ -1,8 +1,8 @@
-name: Phase 6 native rail rider input diagnostic
+name: Phase 6 native endpoint polling diagnostic
 
 on:
   push:
-    branches: ['diagnostic/phase6-rail-rider-input-20261204']
+    branches: ['diagnostic/phase6-endpoint-polling-20261204']
 permissions:
   contents: read
 concurrency:

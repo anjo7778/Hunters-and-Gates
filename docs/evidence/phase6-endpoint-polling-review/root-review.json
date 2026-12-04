@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-12-04T08:07:00Z",
+  "purpose": "Source-bearing complete native journey diagnostic; no qualification credit before actual result.",
+  "parent": {
+    "sha": "30de8150133501ccf37099611e6959dc0f5514a8",
+    "tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+    "ordered_parents": [
+      "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    ],
+    "all_leaves": 5561,
+    "independent_recursive_tree": true
+  },
+  "source": {
+    "base": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9",
+    "candidate": "65cacb985a37d502887307c7e602285544ca6899",
+    "patch": "474d2d1b8ecb5eec7247e9752fe0ebcae443618e",
+    "hunks": 1,
+    "outside_explore_exact": true,
+    "method_equals_reviewed_component": true,
+    "reverse_exact": true
+  },
+  "source_sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+  "independent_reviews": [
+    "4b6607d9856e84fb7dff9375b661b25ecf885d13",
+    "ecea29ab9d87729b997509dc8eed716f6606183c"
+  ],
+  "scope": {
+    "source_changes": 1,
+    "wrapper_changes": 1,
+    "production_changes": 0,
+    "other_additions": "Only docs/evidence"
+  },
+  "invariants": [
+    "Original ordered endpoint requests, FULL proof, maximum1024 requests, exact footprints and same assertion/logging remain.",
+    "At most4 explorer iterations per poll. An incomplete future returns false immediately; no blocking incomplete join.",
+    "The original fixture-owned pending ticket is released in finally before continuation; native ordinary UNKNOWN tickets retain native lifetime and may overlap.",
+    "All source outside explore(ServerPlayer) is exact reviewed1803 ordinary-input candidate; reversed method yields exact1803.",
+    "All9 canonical journey job steps remain byte-identical, including original90minute job,78minute command,75minute global journey deadline and unchanged strict acceptance.",
+    "Ordinary-input candidate preserves actual selected vehicle/car/model/door/floor and authoritative server acknowledgment; no packet/timer/rider/position assignment.",
+    "No main, PR, release ref, pack metadata, production code, clocks, deadlines, geometry, custody or verifier changes."
+  ],
+  "evidence": {
+    "original_journey_handoff": "74058f6f0d8d22d1483e6a5e653a97da763b1414",
+    "terminal_original_ledger": "13293deba904d5e8ed0f266183c758ef2ebe2d2e",
+    "candidate_handoff": "8fbe253c84dbf6056aea2d104502c6901bcd2320"
+  },
+  "limitations": [
+    "Removing avoidable ready-future poll boundaries is source-supported; speedup and complete journey acceptance require original hosted run.",
+    "Earlier door opportunity was not proven an eligible empty/unreserved charter; no charter repair or cause is claimed.",
+    "Running30de remains untouched. This new commit gets one original complete native run."
+  ]
+}

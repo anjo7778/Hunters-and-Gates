@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "kind": "phase6_native_closeout_source_review",
+  "prepared_at_utc": "2026-12-04 05:15:32 UTC",
+  "status": "reviewed_source_candidate_requires_complete_fresh_qualification",
+  "base_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "base_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "current_main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "parent_reason": "The existing release head has exactly the current main tree. Retaining it as the sole parent preserves ordinary fast-forward release ancestry.",
+  "source_changes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+      "bytes": 8786,
+      "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "base_blob": "692e24c6c31941df1f17db5673ab87eb6055e8bd"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "bytes": 56894,
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "base_blob": "3dca49491454d409bcc5b5dd5992ac4e38af3210"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "bytes": 85115,
+      "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+      "base_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+      "diagnostic_base_blob": "6c7d01a89c89ab7be16187a519c2a74f92101517",
+      "final_patch": "d99e617aba70065a8647128312690b5fdc37619a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c09bf57d660875c0d702573c232d19e635ede5b",
+      "bytes": 237675,
+      "sha256": "b7b5dfce7b8bdcf6c37820959926d8f68532839c1c5672a4acd746c685cee849",
+      "base_blob": "7d41e1170466099cbd61232b3e5f6179ed38d3a1",
+      "previous_blob": "742265b20c6f4b854cda7e1b372ec8278ad0d656"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f134d752407cf59d7b82eead1095ccea99503a8",
+      "bytes": 11911,
+      "sha256": "74114d8b58454f037efdb4923eb7a958fc4e647e2f8a8c7771e901fce36893ad",
+      "base_blob": "d7478a80cc6688ab766c9a6635530174ac064049"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32e1a09370bae147ffa9b7c0d70869c988586c80",
+      "bytes": 6094,
+      "sha256": "85ea07d2ee742b6774499be9e7c06428f8d7346f9aa63a4e0a868e090a07e670",
+      "base_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+      "bytes": 104448,
+      "sha256": "26eb0ee24516445b760ce111bc53884511698507b4496109f56783cf89b5d724",
+      "base_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+      "final_patch": "867c1268aadad170993a56011c3c4c92c78a1f7b"
+    }
+  ],
+  "changes_and_limits": [
+    {
+      "area": "TestHunters native connection",
+      "behavior": "Respond to the exact actual ClientboundKeepAlive challenge after successful outbound write, through the original current native listener on the server thread. Keep actual connection/player/channel identity checks.",
+      "preserved": "No timeout flag, fake connection replacement, tick pacing, actor replacement or deadline change.",
+      "review": "e07ed1e8b9508210ea2036bfda6fcb32f1f24c00",
+      "observed_coverage": "Corrected27 NPC original logs one actual handler call. This is not an independent observation of the private pending-state field and is not a claimed repair of other readiness failures."
+    },
+    {
+      "area": "NPC native return lookup",
+      "behavior": "Translate the original player query box to the same instance's current native exit only when present in the correct dimension. Missing exit or dimension mismatch retains the original box.",
+      "preserved": "Exact box dimensions, inflate192, original UUID filter/uniqueness assertion, actual portal movement/interaction, actors, original custody, tickets and4000-tick bound.",
+      "final_source": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "patch": "d99e617aba70065a8647128312690b5fdc37619a",
+      "peer_review": "7b0f745942a7d70862e812b1349c634624f2d0cb",
+      "native_owner_proof": "3401917956533722cd2cd961031464b63f56d6c9",
+      "observed_original": "Original27 records26 missing-core observations then3973 empty scoped queries, no movement wait and exact4000-tick failure. It does not record the original native exit, portal location, suppression or visibility; no measured out-of-range cause is claimed."
+    },
+    {
+      "area": "NPC failure observations",
+      "behavior": "Cache first/last original false-return observations. The final correction attaches six actual query-bound coordinates and native-anchor-used only after the existing query returns; missing-core snapshots explicitly contain no query.",
+      "preserved": "No added world, policy, authority or clock lookup during failure reporting. Original8192-character and512-character-line limits remain.",
+      "original_evidence": "c839bd0ae21f2a3610c7c6739187b720772c78d1"
+    },
+    {
+      "area": "Native fuel fixture",
+      "behavior": "Accept the original witnessed positive charge at INSERTED or SETTLED, manually advance only INSERTED, then retain the exact original held-surplus and one-unit assertions, ordinary reload/release and no repeated burn.",
+      "preserved": "Production scheduler/coordinator stays enabled;25-tick wait and160-tick bound unchanged.",
+      "source_review": "a7b79af83ce3d6319e0860dd1a7bddae3c51d510",
+      "observed_coverage": "Corrected27 CITY and MODERN originals exercise INSERTED/count2/native mana320 at test25. They do not demonstrate the already-SETTLED skip branch. Failed old6db native fuel conjunction lacks the pre-advance phase/status/count."
+    },
+    {
+      "area": "Rendered rail controller",
+      "behavior": "Bind the actually selected native identity before input, recover onto actual overlapping loaded support, and use ordinary walking/jumping over the unchanged bounded path to the exact current native door. Revalidate actor, door, support and local segment.",
+      "preserved": "Original native boarding/riding admission, paid ticket/body ownership, height guard, clocks/deadlines, capture/verifier and entire AIR implementation unchanged.",
+      "source": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+      "patch": "867c1268aadad170993a56011c3c4c92c78a1f7b",
+      "peer_review": "0bcd4192bdf17e7129b6fc9cd5cbcfbd5c97f34e",
+      "diagnostic_commit": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+      "limits": "The corrected controller has no completed native run at this preparation. Original6db shows door closure during lower-bed crossing; first approach/remaining native open window are unobserved. No timing or height waiver is added."
+    },
+    {
+      "area": "Native readiness failure evidence",
+      "behavior": "Record bounded already-existing chunk/ticket/future state after the original diagonal readiness guard has already failed, then preserve the original failure.",
+      "preserved": "No load/request/join/wait/tick, deadline or readiness predicate change.",
+      "review": "d65ce8cdf5b58175f610f5113c3774c6e3097761"
+    }
+  ],
+  "existing_diagnostic_component_results": {
+    "source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "run": 47253572949,
+    "unit_cases": 951,
+    "full_core_native_cases": 1011,
+    "god_acquisition_cases": 1,
+    "city_native_cases": 1052,
+    "modern_full_cases": 1111,
+    "modern_absence_cases": 681,
+    "npc_acquisition": "failed, original guard retained",
+    "scope": "These are actual older component outcomes, not acceptance of this combined candidate.",
+    "inspection_report": "8b3ec8ee16dc119255c94e0e6f5a22a9ba5bb39b"
+  },
+  "additional_old_release_failures": {
+    "source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "run": 47242255457,
+    "job": 144786832413,
+    "actual_cases": [
+      "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+      "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+      "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+      "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy"
+    ],
+    "archive_sha256": "bbd3e7488999b6b493cb424eb579def73cf3dd9d69b751fc7dbd5b301f7a4a7b",
+    "arsenal_review": "3cacf45053a0e73d9a7b63ca5eb7a042c33f8eea",
+    "readiness_review": "84cfa2f4df64703e5e03e508cbe72204b503b362",
+    "interpretation": "The exact cases pass separately on original27. Old6db lacks the actual constituent readiness predicates and weapon refusal cause; its one original log request failed. No additional behavior or timing correction is established, and no failure is erased. Every unchanged case remains required on the new candidate.",
+    "outcome8_scope": "Local completed verification callback counter, not a native refusal code or per-hit receipt. Authored110+590 spacing is not independently observed XML timing."
+  },
+  "scope": {
+    "production_source_changed": false,
+    "world_geometry_changed": false,
+    "verifiers_changed": false,
+    "workflow_gates_changed": false,
+    "dependency_or_pack_pins_changed": false,
+    "diagnostic_workflows_imported": false,
+    "unrelated_features_removed": false
+  },
+  "qualification": {
+    "required_source_leaves": 21,
+    "actual_combined_source_runtime_pass": false,
+    "local_JVM_Gradle_Minecraft_javap_run": false,
+    "all_new_checks_must_bind_actual_candidate_and_tested_merge_tree": true
+  },
+  "publication": {
+    "alpha2_published": false,
+    "active_pack": "0.6.0-alpha.1",
+    "public_jar_selected": false,
+    "required": "After final source qualification, pass the full release graph and publish its actual immutable JAR. Separately finalize and qualify the16-archive schema3 pack, including released-pack server compatibility and genuine Windows delivery."
+  }
+}

@@ -26,6 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.AABB;
@@ -139,6 +140,15 @@ public final class RenderedModernTransitJourneys {
         CompletableFuture<NativeAirArrivalPreview.Reading> approachPending;
         NativeAirArrivalPreview.Reading approachReading;
         long approachRequestedAt, approachPlannedAt;
+        long railApproachPlannedAt;
+        Door railApproachDoor,railReleasedDoor;
+        net.minecraft.client.player.LocalPlayer railApproachPlayer,railReleasedPlayer;
+        Vec3 railApproachFrom;
+        RailSupport railRecovery;
+        List<Vec3> railApproachPath=List.of();
+        int railApproachPoint;
+        boolean railEnteringDoor;
+        final Map<String,Map<String,Object>> railApproachEvidence=new LinkedHashMap<>();
         Vec3 approachDoor;
         List<Vec3> approachPath=List.of();
         int approachPoint;
@@ -533,6 +543,7 @@ public final class RenderedModernTransitJourneys {
         }
         if(selected==null){
             if(rail){
+                invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;
                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
                 Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
                 boolean heightLost=mc.player.getY()<anchor.y-.65;
@@ -551,6 +562,11 @@ public final class RenderedModernTransitJourneys {
             return false;
         }
         if(rail){
+            // Preserve the actual selected identity before any ordinary rail
+            // input can enter that body; native admission still decides boarding.
+            leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
+            leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
+            if(!guideRailApproach(ride,leg,selected))return false;
             setRailWaitingCrouch(false);
             // Let the genuine input/posture update release crouch before the
             // ordinary forward key can intersect an actual native doorway.
@@ -569,7 +585,171 @@ public final class RenderedModernTransitJourneys {
         Vec3 delta=selected.target.subtract(mc.player.position());
         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
+        if(rail)recordRailApproach(ride,leg,selected,"standing_forward_requested",railSupports());
         return false;
+    }
+    private record RailSupport(BlockPos block,AABB top,Vec3 center) {}
+    /** Crouched recovery stays on the actual overlapping top. Ordinary path
+     * input starts only from a firm footprint and a current bounded route to
+     * the same revalidated native door. Native physics performs every step. */
+    private boolean guideRailApproach(Ride ride,Leg leg,Door door){
+        var supports=railSupports();var body=mc.player.getBoundingBox();
+        recordRailApproach(ride,leg,door,"selected_door_observed",supports);
+        var centerFloor=BlockPos.containing(mc.player.position().add(0,-1e-5,0));
+        // Shared platform seams use their actual loaded center-floor cell;
+        // an outer overhang over air cannot borrow its neighbor's top.
+        boolean supported=supports.stream().anyMatch(s->s.block.equals(centerFloor)
+                &&mc.player.getX()>=s.top.minX&&mc.player.getX()<=s.top.maxX
+                &&mc.player.getZ()>=s.top.minZ&&mc.player.getZ()<=s.top.maxZ);
+        boolean firm=supports.stream().anyMatch(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
+                &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);
+        if(leg.railApproachPlayer!=mc.player||!sameRailDoor(leg.railApproachDoor,door)){
+            invalidateRailPath(leg);leg.railRecovery=null;leg.railApproachDoor=door;leg.railApproachPlayer=mc.player;
+        }
+        boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();
+        if(leg.railEnteringDoor){
+            if(railReleaseMatches(leg,door)&&standing&&Math.abs(mc.player.getY()-door.target.y)<.65
+                    &&new Vec3(mc.player.getX(),door.target.y,mc.player.getZ()).distanceToSqr(door.target)<=1.8*1.8)return true;
+            invalidateRailPath(leg);
+        }
+        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);
+        if(!leg.railApproachPath.isEmpty()&&(leg.railApproachPoint>=leg.railApproachPath.size()
+                ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,leg.railApproachPath.get(leg.railApproachPoint))))
+            invalidateRailPath(leg);
+        if((!railReleaseMatches(leg,door)||!standing)&&(leg.railRecovery!=null||!firm)){
+            setRailWaitingCrouch(true);
+            if(!mc.player.onGround()||!mc.player.isShiftKeyDown()||!mc.player.isCrouching())return false;
+            invalidateRailPath(leg);
+            if(leg.railRecovery==null){
+                if(supports.isEmpty())return false;
+                leg.railRecovery=supports.getFirst();
+            }
+            var expected=leg.railRecovery;
+            var original=supports.stream().filter(s->s.block.equals(expected.block)&&s.top.equals(expected.top)).findFirst().orElse(null);
+            if(original==null){leg.railRecovery=null;return false;}
+            var delta=original.center.subtract(mc.player.position());
+            boolean centered=delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02
+                    &&body.minX>=original.top.minX+1e-5&&body.maxX<=original.top.maxX-1e-5
+                    &&body.minZ>=original.top.minZ+1e-5&&body.maxZ<=original.top.maxZ-1e-5;
+            if(!centered){
+                mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
+                mc.options.keyUp.setDown(true);
+                recordRailApproach(ride,leg,door,"crouched_support_recovery_requested",supports);
+                return false;
+            }
+            leg.railRecovery=null;
+        }
+        long now=System.nanoTime();
+        if(leg.railApproachPath.isEmpty()){
+            if(!mc.player.onGround()||!firm){setRailWaitingCrouch(true);return false;}
+            if(leg.railApproachPlannedAt==0||now-leg.railApproachPlannedAt>=1_000_000_000L){
+                leg.railApproachPlannedAt=now;
+                leg.railApproachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,
+                        mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());
+                leg.railApproachPoint=0;leg.railApproachFrom=mc.player.position();
+            }
+            if(leg.railApproachPath.isEmpty()){setRailWaitingCrouch(true);return false;}
+        }
+        var point=leg.railApproachPath.get(leg.railApproachPoint);
+        var goal=leg.railApproachPath.getLast();
+        if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())
+                ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())){
+            invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
+        }
+        if(!railReleaseMatches(leg,door)||!standing){
+            if(!firm||!mc.player.onGround()){invalidateRailPath(leg);setRailWaitingCrouch(true);return false;}
+            leg.railReleasedDoor=door;leg.railReleasedPlayer=mc.player;
+            recordRailApproach(ride,leg,door,"firm_support_before_path_release",supports);
+            setRailWaitingCrouch(false);
+            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;
+        }
+        if(supported&&atAirDoorPad(door.target)){leg.railEnteringDoor=true;return true;}
+        while(leg.railApproachPoint<leg.railApproachPath.size()){
+            point=leg.railApproachPath.get(leg.railApproachPoint);var delta=point.subtract(mc.player.position());
+            boolean last=leg.railApproachPoint==leg.railApproachPath.size()-1;
+            if(!last&&delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02){
+                leg.railApproachFrom=point;leg.railApproachPoint++;continue;
+            }
+            // Do not consume the final point by a tolerance before the actual
+            // native-pad predicate succeeds.
+            if(last&&delta.horizontalDistanceSqr()<1e-8&&Math.abs(delta.y)<.02
+                    ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,point)
+                    ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){
+                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
+            }
+            mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
+            mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
+            recordRailApproach(ride,leg,door,"ordinary_path_input_requested",supports);
+            if(!mc.player.onGround())recordRailApproach(ride,leg,door,"airborne_path_input_requested",supports);
+            return false;
+        }
+        return false;
+    }
+    private boolean railReleaseMatches(Leg leg,Door door){
+        return leg.railReleasedPlayer==mc.player&&sameRailDoor(leg.railReleasedDoor,door);
+    }
+    private static boolean sameRailDoor(Door a,Door b){
+        return a!=null&&b!=null&&a.vehicle==b.vehicle&&a.car==b.car&&a.model.equals(b.model)
+                &&a.box.equals(b.box)&&a.target.equals(b.target);
+    }
+    private static void invalidateRailPath(Leg leg){
+        leg.railApproachPath=List.of();leg.railApproachPoint=0;leg.railApproachFrom=null;leg.railApproachPlannedAt=0;
+        leg.railReleasedDoor=null;leg.railReleasedPlayer=null;leg.railEnteringDoor=false;
+    }
+    /** Drift invalidates the guide before another forward request. The vertical
+     * allowance preserves the planner's ordinary one-block steps and jumps. */
+    private static boolean onRailApproachSegment(Vec3 actual,Vec3 from,Vec3 to){
+        if(from==null)return false;
+        double dx=to.x-from.x,dz=to.z-from.z,length=dx*dx+dz*dz;
+        double along=length<1e-8?0:Math.max(0,Math.min(1,((actual.x-from.x)*dx+(actual.z-from.z)*dz)/length));
+        double x=from.x+along*dx,z=from.z+along*dz;
+        return (actual.x-x)*(actual.x-x)+(actual.z-z)*(actual.z-z)<=.2*.2
+                &&actual.y>=Math.min(from.y,to.y)-.02&&actual.y<=Math.max(from.y,to.y)+.65;
+    }
+    /** At most nine loaded cells under the current body and 32 actual shape
+     * boxes. No adjacent unattached platform is a recovery destination. */
+    private List<RailSupport> railSupports(){
+        if(mc.player==null||mc.level==null||!mc.player.onGround())return List.of();
+        var body=mc.player.getBoundingBox();double y=mc.player.getY();
+        if(body.getXsize()<=0||body.getXsize()>2||body.getZsize()<=0||body.getZsize()>2)return List.of();
+        int floor=(int)Math.floor(y-1e-5),shapes=0;var result=new ArrayList<RailSupport>();
+        for(var pos:BlockPos.betweenClosed((int)Math.floor(body.minX),floor,(int)Math.floor(body.minZ),
+                (int)Math.floor(body.maxX),floor,(int)Math.floor(body.maxZ))){
+            if(!mc.level.hasChunkAt(pos))continue;
+            var state=mc.level.getBlockState(pos);
+            if(!state.getFluidState().isEmpty()||state.is(Blocks.MAGMA_BLOCK)||state.is(Blocks.CACTUS)||state.is(Blocks.POWDER_SNOW))continue;
+            for(var local:state.getCollisionShape(mc.level,pos).toAabbs()){
+                if(++shapes>32)return List.of();
+                var top=local.move(pos);
+                if(Math.abs(top.maxY-y)>.02||top.maxX<=body.minX||top.minX>=body.maxX
+                        ||top.maxZ<=body.minZ||top.minZ>=body.maxZ
+                        ||top.getXsize()<body.getXsize()+2e-5||top.getZsize()<body.getZsize()+2e-5)continue;
+                var center=new Vec3((top.minX+top.maxX)/2,top.maxY,(top.minZ+top.maxZ)/2);
+                if(BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,center,mc.player.getBbWidth(),mc.player.getBbHeight()))
+                    result.add(new RailSupport(pos.immutable(),top,center));
+            }
+        }
+        result.sort(Comparator.comparingDouble((RailSupport s)->s.center.distanceToSqr(mc.player.position()))
+                .thenComparingInt(s->s.block.getX()).thenComparingInt(s->s.block.getZ()));
+        return List.copyOf(result);
+    }
+    private void recordRailApproach(Ride ride,Leg leg,Door door,String phase,List<RailSupport> supports){
+        if(leg.railApproachEvidence.containsKey(phase))return;
+        var body=mc.player.getBoundingBox();var facts=new LinkedHashMap<String,Object>();
+        facts.put("schema",1);facts.put("phase",phase);facts.put("journey",ride.name);facts.put("leg",ride.legs.indexOf(leg)+1);
+        facts.put("ticket",ride.ticket.toString());facts.put("owner",mc.player.getUUID().toString());
+        facts.put("native_vehicle",Long.toString(door.vehicle));facts.put("native_model",door.model);facts.put("car",door.car);
+        facts.put("native_route",Long.toString(leg.nativeRoute));facts.put("origin_platform",Long.toString(leg.originPlatform));
+        facts.put("native_door_box",List.of(door.box.minX,door.box.minY,door.box.minZ,door.box.maxX,door.box.maxY,door.box.maxZ));
+        facts.put("world_target",point(door.target));facts.put("client_posture",railClientPosture());
+        facts.put("actual_body_box",List.of(body.minX,body.minY,body.minZ,body.maxX,body.maxY,body.maxZ));
+        facts.put("overlapping_loaded_support",supports.stream().map(s->Map.of("block",List.of(s.block.getX(),s.block.getY(),s.block.getZ()),
+                "actual_collision_box",List.of(s.top.minX,s.top.minY,s.top.minZ,s.top.maxX,s.top.maxY,s.top.maxZ),"center",point(s.center))).toList());
+        var safe=Map.copyOf(facts);leg.railApproachEvidence.put(phase,safe);
+        h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_supported_rail_approach",Map.of(
+                "schema",1,"kind","loaded_support_key_guidance_v1","event_limit",6,"events",Map.copyOf(leg.railApproachEvidence),
+                "scope","Input guidance observations only; original paid-native door, boarding, movement and deadline assertions remain authoritative"));
+        LOG.info("HG_RAIL_SUPPORTED_APPROACH {}",new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(safe));
     }
     private static boolean airMode(Ride ride){return ride.filter.equals("FLIGHT")||ride.filter.equals("CHARTER");}
     private boolean atAirDoorPad(Vec3 door){

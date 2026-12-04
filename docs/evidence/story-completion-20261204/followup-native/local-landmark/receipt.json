@@ -1,0 +1,30 @@
+{
+  "profile": "fullPackRuntime + cityRuntime + transportRuntime; focused local landmark fixture",
+  "command": "python /workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py --offline -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true '-PgameTestFilter=.*native_landmark_waits_and_finishes_with_its_original_ticket.*' :runGameTestServer",
+  "exit_code": 0,
+  "counts": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "time": "0.462"
+    }
+  ],
+  "native_proof": [
+    "HG_LANDMARK_TICKET_PROOF builds=1 ready=true nativeTicketDuringBuild=true nativeBlocks=505 realTicks=9 nativeTickDelta=8 wallMillis=441"
+  ],
+  "source_after": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": "2bbb426ebd76e12de7b723d122afbf7f73e42d05cedcd56fd79a3049e341162b",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "10700e516564e01bf6bdd0f2d96939e9fbaaf9c76155a1e3f383b2db55cd0a1b",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": "4a232ed3d65ed284e73068d57ac0efb38cf1333d472178d97dec6bab87e93cbe"
+  },
+  "source_unchanged_through_run": true,
+  "xml_sha256": "c797a9f19c816b9c50757200d173298127e4125b5d8231becb5afed2e777a22a",
+  "all_dimensions_saved": true,
+  "scope": "Focused local verification of the reviewed fixture change. No new hosted acceptance or unrelated fixture runtime is inferred."
+}

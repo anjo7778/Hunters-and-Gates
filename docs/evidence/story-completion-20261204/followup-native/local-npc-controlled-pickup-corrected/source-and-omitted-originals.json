@@ -1,0 +1,33 @@
+{
+  "scope": "Bounded final corrected NPC evidence. Full original manifests and two large escrow checkpoints remain outside repository; strict original result verified them.",
+  "fixture_sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7",
+  "fixture_original_path": "/workspace/scratch/2c3b3619963b/python-npc-evidence-final-20261204/final-npc-fixture.java",
+  "source_files_unchanged": 3496,
+  "omitted_originals": {
+    "npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-controlled-pickup-corrected/npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt",
+      "bytes": 965190,
+      "sha256": "eda9ba4343deb8171e36cd18f3ffec552ca38b9cb6b5f39a3f25000a9b67a14d"
+    },
+    "npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-controlled-pickup-corrected/npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt",
+      "bytes": 1002714,
+      "sha256": "fc9a7e680287db63ea927d1b11330f01f7ef865efe498a1c232903295543c70c"
+    },
+    "source-hashes-before.json": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-controlled-pickup-corrected/source-hashes-before.json",
+      "bytes": 544751,
+      "sha256": "99950da0e9eb6abe85c0b3e73c889bf0d1f1d0b32d131626e79d0cb572d300c1"
+    },
+    "source-hashes-after.json": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-controlled-pickup-corrected/source-hashes-after.json",
+      "bytes": 544751,
+      "sha256": "99950da0e9eb6abe85c0b3e73c889bf0d1f1d0b32d131626e79d0cb572d300c1"
+    },
+    "npc/strict-verification/source-manifest.json": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-controlled-pickup-corrected/npc/strict-verification/source-manifest.json",
+      "bytes": 1087267,
+      "sha256": "9f733efc181099b5e9560e87e085625555df3b9fe28e3046e4fa16b420f95f65"
+    }
+  }
+}

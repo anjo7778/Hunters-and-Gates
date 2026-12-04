@@ -1,0 +1,203 @@
+{
+  "scope": "Every original archive member is hashed. Only losslessly compressed original result JSON is normally copied into this leaf; full archives, frames and other original members remain at the exact listed scratch paths.",
+  "archive": {
+    "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original.zip",
+    "bytes": 6283578,
+    "sha256": "ea0e3d0b17157f14a5b4353bfc51cc79824fbf55d83da135a2addef82a830ebb"
+  },
+  "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original",
+  "members": [
+    {
+      "archive_member": "airport.png",
+      "bytes": 609873,
+      "sha256": "4d75f2e1df1c6f66177774fc47fdabecd3c9f316b40a2dc3904068c0b083d422",
+      "crc32": "0ddf3f80",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/airport.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "border_taxi_boarded.png",
+      "bytes": 480693,
+      "sha256": "d1f3798f097e221aeeb9a9ca2a6ad12d3d1e9d4381e375181b8bf2b94c86b1db",
+      "crc32": "15e583fa",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/border_taxi_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "border_taxi_moving.png",
+      "bytes": 545325,
+      "sha256": "0ba085271f5f4c607c6dcc677bf9795203c6887960cadb22552df3180b7f9f03",
+      "crc32": "12b70c48",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/border_taxi_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "border_taxi_paid_ticket.png",
+      "bytes": 112564,
+      "sha256": "3466c29f73065edb36f784f3cfcc04a9ecc9c5bc41e43d40acbc8ebe6fac4a30",
+      "crc32": "83881566",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/border_taxi_paid_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "bus_boarded.png",
+      "bytes": 573883,
+      "sha256": "7d389a13c0c3a1599cf509be2495c09737125bbfc3c478cff6b92d26603ebaf1",
+      "crc32": "085eba8d",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/bus_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "bus_moving.png",
+      "bytes": 396656,
+      "sha256": "4e7e9839e827c771c80644ae8f550f3cc622d625312fbce1f952b73b998aeb64",
+      "crc32": "a4a446f9",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/bus_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "bus_paid_ticket.png",
+      "bytes": 127729,
+      "sha256": "c9a8888ea71594ce4830bea7e25bb1924032e55189913ad2d687e1d7528b9bb4",
+      "crc32": "7fc27d99",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/bus_paid_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "bus_terminal.png",
+      "bytes": 83974,
+      "sha256": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a",
+      "crc32": "ede2e73a",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/bus_terminal.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "creation.png",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "crc32": "9cf6ced4",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/creation.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "diagnostic-latest.log.txt",
+      "bytes": 260854,
+      "sha256": "9bde7d4d3890770671c47686b7cdfb8ef149a5e97059f9396b6b6564ece4da7e",
+      "crc32": "9ba1cf84",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/diagnostic-latest.log.txt",
+      "retained_here": null
+    },
+    {
+      "archive_member": "diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 27163,
+      "sha256": "38f820b250004c24a84bad400967b10009a84e65b02a7744913c732be54113ab",
+      "crc32": "085c3fc9",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/diagnostic-watchdog-modern-smoke.txt",
+      "retained_here": null
+    },
+    {
+      "archive_member": "hospital.png",
+      "bytes": 1187046,
+      "sha256": "10b1964b98622ca9c6902c70a5a59a2d66507fb0e15f1ba12b74f218f7a86679",
+      "crc32": "e8e9881c",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/hospital.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "hospital_treatment.png",
+      "bytes": 117768,
+      "sha256": "33ed2e4509c7417fd48bc8cb13be751ad57217332133e523e365c3892b6dcd76",
+      "crc32": "cb080fd6",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/hospital_treatment.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "parking.png",
+      "bytes": 1023545,
+      "sha256": "ceaa3f2aa0927c25524e72c20fc285c5b99145e71ac797c9e0d875cdae568b64",
+      "crc32": "97f5bf31",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/parking.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "penthouse.png",
+      "bytes": 114192,
+      "sha256": "ab112c07fe1f25796be7522d2d656f65e2a90ba86b08808906301f2b0f832bb0",
+      "crc32": "dad2c080",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/penthouse.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "property_offer.png",
+      "bytes": 111661,
+      "sha256": "91c2973e792db60eebdeb218809f08e5fde2930904ecc891151084123e3e3ea1",
+      "crc32": "92cff596",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/property_offer.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "property_owned.png",
+      "bytes": 101186,
+      "sha256": "a33aabe740925e6a76c1c9499f244a500d5b05e3e1d0f15c8126b7cf60d66514",
+      "crc32": "96171721",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/property_owned.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "rail_station.png",
+      "bytes": 200333,
+      "sha256": "905ceadf7b46921a220024dc7cca4347bd4bcf0b7c8008639d2c22097a06aa9e",
+      "crc32": "0892ba69",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/rail_station.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "result.json",
+      "bytes": 73260,
+      "sha256": "0068b882882b6024ba6589e0e8a09c05362983738d877f89eb6fddb3b7bc0b3e",
+      "crc32": "689a01be",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/result.json",
+      "retained_here": "original-result.json.gz"
+    },
+    {
+      "archive_member": "road_directions_active.png",
+      "bytes": 129278,
+      "sha256": "a98cc0117578d2d723997b16371fe162f9e8b93a0932615566bc874d55c21cfe",
+      "crc32": "ab16ecc6",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/road_directions_active.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "shop_purchase.png",
+      "bytes": 111525,
+      "sha256": "25a90edb18327d06452d1c0d5dbb6860f9b2f7de2a4b7ac838b7b129df4d7ab0",
+      "crc32": "55b00a48",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/shop_purchase.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "supermarket.png",
+      "bytes": 84043,
+      "sha256": "94fe6b841b6f95cf967d160b3083b7802f7d102d19f792bf94488364482d9bf5",
+      "crc32": "f8e36b1d",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/supermarket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "training_center.png",
+      "bytes": 377150,
+      "sha256": "54c2c48dceedf463e4832ce3b16d4f23e7fb4296f33b56b1d22ffe85460b21b7",
+      "crc32": "fb5256e4",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/training_center.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "training_systems.png",
+      "bytes": 74324,
+      "sha256": "b69dc0a4c6cb55b45963ebc056bb15616e666bf1847681ff3baddbd812bf4dce",
+      "crc32": "e463157e",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/training_systems.png",
+      "retained_here": null
+    }
+  ]
+}

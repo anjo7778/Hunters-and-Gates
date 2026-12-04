@@ -1,0 +1,43 @@
+{
+  "scope": "Corrected native objective fixture with permanent forced native admission fallback and unchanged original navigation/combat/reload/conservation assertions. Focused local evidence, not full hosted acceptance.",
+  "process_exit": 0,
+  "command": [
+    "python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=.*exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload.*",
+    ":runGameTestServer"
+  ],
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "tests": 1,
+  "failures": [],
+  "errors": [],
+  "skipped": 0,
+  "cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+      "time": "2.041"
+    }
+  ],
+  "source_files_checked": 3273,
+  "source_hashes_unchanged": true,
+  "fixture_sha256": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3",
+  "xml_sha256": "b568d712d1cb3494b61199a45728052b7699f008c30de72e70d6f50439440f75",
+  "full_dimension_save": true,
+  "build_successful": true,
+  "approach": [
+    "[17:43:24] [Server thread/INFO] [co.hu.te.NativeSocietyExceptionalObjectiveGameTests/]: HG_NATIVE_OBJECTIVE_APPROACH plan=Optional[Plan[individual=e3409d54-caef-3138-83a4-f4ef8bbe1c50, home=Region[x=51296, z=-52654], sequence=1, goal=PURSUE_INTRUDER, status=ACTIVE, target=e2779e22-da75-4b3f-9562-69108dc61519, lastSeen=Point[x=13131808, y=-20, z=-13479359], started=216, observed=336, updated=336, initialDistanceSquared=260.0, closestDistanceSquared=0.7649220625994708, initialHealth=1.0, health=1.0, acceptedHits=1, lastHit=320]] start=(1.31317945E7, -20.0, -1.34793505E7) targetStart=(1.31318085E7, -20.0, -1.34793585E7) initialSeparationSquared=260.0 guard=(1.3131807670929696E7, -20.0, -1.3479358423698029E7) movedSquared=236.25837951543843 target=Husk['Husk'/3, l='ServerLevel[Test Level]', x=13131808.53, y=-20.00, z=-13479358.80] ai=true path=Path(length=2) ticks=132 victim=6.0 alive=true attacker=MonsterGuardEntity['death warden'/2, l='ServerLevel[Test Level]', x=13131807.67, y=-20.00, z=-13479358.42]"
+  ],
+  "replay": [
+    "[17:43:24] [Server thread/INFO] [co.hu.te.NativeSocietyExceptionalObjectiveGameTests/]: HG_NATIVE_OBJECTIVE_REPLAY originalSequence=1 currentSequence=1 retainedPlans=1 originalVictimPlans=1 casualties=1"
+  ],
+  "measurements": {
+    "initial_separation_squared": 260.0,
+    "actual_guard_moved_squared": 236.25837951543843,
+    "plan_initial_distance_squared": 260.0,
+    "plan_closest_distance_squared": 0.7649220625994708
+  },
+  "saved_at_utc": "2026-12-04T22:45:22.062594+00:00"
+}

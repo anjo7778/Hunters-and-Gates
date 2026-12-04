@@ -1,0 +1,35 @@
+{
+  "chunks_read": 1,
+  "entities_read": 1,
+  "matches": [
+    {
+      "source_region": "/workspace/scratch/2c3b3619963b/npc-native-cadence-diagnostic/preceding-gametest-npc-aegis-acquisition/world/entities/r.1.0.mca",
+      "entity_chunk": [
+        37,
+        21
+      ],
+      "entity_uuid": "1c147e6b-ecc6-4c5f-839a-fd808f72ddf7",
+      "entity_id": "sololeveling:datapack_gate",
+      "position": [
+        601.5,
+        80.0,
+        344.5
+      ],
+      "retained_fields": {
+        "SLRDatapackGate.slr_datapack_gate_dungeon": "slrdungeons:the_absolute_being",
+        "SLRDatapackGate.slr_datapack_gate_instance": "eec98103-0387-42a9-b1ad-f09908c615c5",
+        "SLRDatapackGate.slr_datapack_gate_generated": 1,
+        "NeoForgeData.slr_datapack_gate_dungeon": "slrdungeons:the_absolute_being",
+        "NeoForgeData.slrdungeons_gate_affixes_considered": 1,
+        "NeoForgeData.slrdungeons_golden_considered": 1,
+        "NeoForgeData.slrdungeons_gate_named_dungeon": "the_absolute_being",
+        "NeoForgeData.slr_datapack_gate_generated": 1,
+        "NeoForgeData.slrdungeons_gate_named_rank": "God",
+        "NeoForgeData.slrdungeons_gate_level_settled": 1,
+        "NeoForgeData.slr_datapack_gate_instance": "eec98103-0387-42a9-b1ad-f09908c615c5"
+      },
+      "source_region_sha256": "8ba0847fc6f06f7f60a80db22ad8908bfa8e33da2f3d839209699775c0421fc7",
+      "original_chunk_nbt_sha256": "98fd60d60b580381d285cbbd36eff7c79dd43cd5128fce35a7b8ee0019a26b96"
+    }
+  ]
+}

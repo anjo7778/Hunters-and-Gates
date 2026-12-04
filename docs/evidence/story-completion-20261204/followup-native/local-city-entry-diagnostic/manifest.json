@@ -1,0 +1,38 @@
+{
+  "causal-analysis.json": {
+    "sha256": "544719e4903602fe49b91924c4a9c65b66dda7d66967f80e9e5c588b17067cc1",
+    "bytes": 3817
+  },
+  "command.json": {
+    "sha256": "4b4db1d03a3d10989796f2b8e3c48764ad5854b80633b102d0437026c0bd75a1",
+    "bytes": 256
+  },
+  "diagnostic-fixture.java.gz": {
+    "sha256": "73a11c7dbcf17e89ab8f4d553ef6e0aa99044400ea4cca22c467d879009fb4b1",
+    "bytes": 22898
+  },
+  "diagnostic.patch": {
+    "sha256": "e3754cb139dcaee21042464b85687f30745681b0d2c6191942a0e52846daec4f",
+    "bytes": 10994
+  },
+  "gametest-results.xml": {
+    "sha256": "5f5cd4a70ece948494e7b67539df3da46e727e461c94dc535b28bafca59ed21a",
+    "bytes": 3666
+  },
+  "latest.log.gz": {
+    "sha256": "5ac0f9e71eb25d14a4d909b2b8c35a062dbb3301e724a09775b60fab165c8ded",
+    "bytes": 16775
+  },
+  "receipt.json": {
+    "sha256": "113ef038b4f9de055b2f9670e212b5e331a12151a7579c59002124fe9c07cf9b",
+    "bytes": 5897
+  },
+  "runtime.log.gz": {
+    "sha256": "bdacf69ae079eb596eeaf65021f5524cddd5996b744b28d23eb3b28c5ab57496",
+    "bytes": 17605
+  },
+  "source-stability.json": {
+    "sha256": "588c7ca60f7121b77e3626050c53fefeffb0bed31977ab528c0c3febfdbb5f66",
+    "bytes": 321
+  }
+}

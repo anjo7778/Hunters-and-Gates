@@ -1,0 +1,26 @@
+{
+  "command.json": {
+    "bytes": 316,
+    "sha256": "d7897a098ff13f5fabb2507bfc96b70e484e9722c641d80b765e2493e301d43b"
+  },
+  "omitted-input-monitors.json": {
+    "bytes": 487,
+    "sha256": "161b9952402ee0c4d4a0f1dda0cc666b3fe37349795c7adddafe3796f0c5aae8"
+  },
+  "receipt.json": {
+    "bytes": 1040,
+    "sha256": "bb8dbedddee47ec195b8f74b81974cc3de8ab69e811a1ed5a2c81b7267481c78"
+  },
+  "runtime.log": {
+    "bytes": 4193,
+    "sha256": "3f7d7ea82b33af5a3844087e3139b6cdff60fc554e5a093ab588a7512ccb35ef"
+  },
+  "unit-xml-manifest.json": {
+    "bytes": 45654,
+    "sha256": "d258fca11fef217a46ef33998607858c47860ee0698d4edc96e2679eaed02d3f"
+  },
+  "unit-xml.zip": {
+    "bytes": 154458,
+    "sha256": "fa85f15ad03a013b8720b1a662087e47d98511c86bc97a33ec9e27f45e7456ab"
+  }
+}

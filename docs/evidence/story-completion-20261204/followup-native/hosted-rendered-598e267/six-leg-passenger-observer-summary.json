@@ -1,0 +1,227 @@
+{
+  "scope": "Read-only derivation from unchanged push original artifact 15899886659 at published source 598e2670. This is additional observation, not a replacement for the strict complete-journey verifier.",
+  "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "source_tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "artifact_id": 15899886659,
+  "archive_sha256": "f7941f1495957da7e31ed94dd7935e71f112cc076d13033713fec83cb9e9bc3d",
+  "original_result_sha256": "0e136c9fb8d742df934c0cd7cbfe86d875ab663abdabbff18f53beab9b480b09",
+  "native_legs": 6,
+  "native_packet_pipelines": 11,
+  "native_mount_applies": 10,
+  "native_dismount_applies": 1,
+  "pipeline": [
+    {
+      "leg": "international_train_leg1_native_admission",
+      "vehicle_id": "6427067183288864161",
+      "events_total": 12,
+      "counts": {
+        "client_send_begin": 2,
+        "client_send_return": 2,
+        "guard_received": 2,
+        "guard_return": 2,
+        "native_apply_begin": 2,
+        "native_apply_return": 2
+      },
+      "all_guards_allowed": true,
+      "native_mount_applies": 2,
+      "native_dismount_applies": 0,
+      "final_native_rider_present": true,
+      "unavailable_samples": 0,
+      "events_dropped": 0,
+      "initial_send_return_to_apply_return_millis": 53,
+      "initial_send_due_millis": 0
+    },
+    {
+      "leg": "metro_transfer_leg2_native_admission",
+      "vehicle_id": "-3820575039197906426",
+      "events_total": 6,
+      "counts": {
+        "client_send_begin": 1,
+        "client_send_return": 1,
+        "guard_received": 1,
+        "guard_return": 1,
+        "native_apply_begin": 1,
+        "native_apply_return": 1
+      },
+      "all_guards_allowed": true,
+      "native_mount_applies": 1,
+      "native_dismount_applies": 0,
+      "final_native_rider_present": true,
+      "unavailable_samples": 0,
+      "events_dropped": 0,
+      "initial_send_return_to_apply_return_millis": 28,
+      "initial_send_due_millis": 0
+    },
+    {
+      "leg": "private_charter_leg1_native_admission",
+      "vehicle_id": "-220973482961347105",
+      "events_total": 12,
+      "counts": {
+        "client_send_begin": 2,
+        "client_send_return": 2,
+        "guard_received": 2,
+        "guard_return": 2,
+        "native_apply_begin": 2,
+        "native_apply_return": 2
+      },
+      "all_guards_allowed": true,
+      "native_mount_applies": 2,
+      "native_dismount_applies": 0,
+      "final_native_rider_present": true,
+      "unavailable_samples": 0,
+      "events_dropped": 0,
+      "initial_send_return_to_apply_return_millis": 20,
+      "initial_send_due_millis": 0
+    },
+    {
+      "leg": "metro_transfer_leg1_native_admission",
+      "vehicle_id": "-3820575039197906426",
+      "events_total": 18,
+      "counts": {
+        "client_send_begin": 3,
+        "client_send_return": 3,
+        "guard_received": 3,
+        "guard_return": 3,
+        "native_apply_begin": 3,
+        "native_apply_return": 3
+      },
+      "all_guards_allowed": true,
+      "native_mount_applies": 2,
+      "native_dismount_applies": 1,
+      "final_native_rider_present": true,
+      "unavailable_samples": 0,
+      "events_dropped": 0,
+      "initial_send_return_to_apply_return_millis": 7,
+      "initial_send_due_millis": 0
+    },
+    {
+      "leg": "passenger_flight_leg1_native_admission",
+      "vehicle_id": "146259304267480815",
+      "events_total": 12,
+      "counts": {
+        "client_send_begin": 2,
+        "client_send_return": 2,
+        "guard_received": 2,
+        "guard_return": 2,
+        "native_apply_begin": 2,
+        "native_apply_return": 2
+      },
+      "all_guards_allowed": true,
+      "native_mount_applies": 2,
+      "native_dismount_applies": 0,
+      "final_native_rider_present": true,
+      "unavailable_samples": 0,
+      "events_dropped": 0,
+      "initial_send_return_to_apply_return_millis": 30,
+      "initial_send_due_millis": 0
+    },
+    {
+      "leg": "return_train_leg1_native_admission",
+      "vehicle_id": "-3820575039197906426",
+      "events_total": 6,
+      "counts": {
+        "client_send_begin": 1,
+        "client_send_return": 1,
+        "guard_received": 1,
+        "guard_return": 1,
+        "native_apply_begin": 1,
+        "native_apply_return": 1
+      },
+      "all_guards_allowed": true,
+      "native_mount_applies": 1,
+      "native_dismount_applies": 0,
+      "final_native_rider_present": true,
+      "unavailable_samples": 0,
+      "events_dropped": 0,
+      "initial_send_return_to_apply_return_millis": 55,
+      "initial_send_due_millis": 0
+    }
+  ],
+  "paid_charter_booking": {
+    "present": true,
+    "materialized": true,
+    "server_tick": 50382,
+    "created_cycle": 2512,
+    "ticket": "ba32d0f8-67a8-46bb-a9d1-79e65883b4c3",
+    "paid": 500,
+    "boarding_window_game_seconds": 2700,
+    "status": "TRAVELLING",
+    "age_game_seconds": 7,
+    "scope": "Read-only exact paid charter during the original native boarding wait",
+    "transport_cycle": 2519
+  },
+  "paid_charter": {
+    "ticket": "ba32d0f8-67a8-46bb-a9d1-79e65883b4c3",
+    "native_aircraft": "-220973482961347105",
+    "paid": 500,
+    "exact_native_gold_debit": 500,
+    "origin": "f/1/0/airport/0",
+    "destination": "f/0/1/airport/0",
+    "native_legs": 1,
+    "route_preload_requests": 0,
+    "original_native_alighting": {
+      "server_vertical_velocity": -0.0784000015258789,
+      "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "client_position_after_exit": [
+        -834.5,
+        75.0,
+        -82.5
+      ],
+      "leg": 1,
+      "native_vehicle": "-220973482961347105",
+      "server_on_ground": true,
+      "server_position": [
+        -834.5,
+        75.0,
+        -82.5
+      ],
+      "server_tick": 53023,
+      "journey": "private_charter",
+      "client_tick_after_exit": 53021,
+      "expected_platform_position": [
+        -834.5,
+        75.0,
+        -82.5
+      ],
+      "distance_squared": 0.0,
+      "destination_platform": "-6531883539136049418"
+    }
+  },
+  "qualifications": [
+    "The same-tree PR original still failed road taxi checkpoint256m. This successful head run does not erase that failure or establish a production taxi repair.",
+    "The actual successful charter booking snapshot is age7 game seconds. It shows the configured2700-second window and exact paid boarding, but does not itself exercise the extended-window boundary.",
+    "Metro transfer leg1 includes one genuine allowed native dismount followed by remount before its stable journey start; this is preserved, not recast as mount-only traffic."
+  ],
+  "packet_count_semantics": "Packet-application counts are not distinct boarding counts. Ten on-vehicle update applications include later local-position updates; the preserved before/after native rider flags show seven boarding transitions (including the metro remount) and one dismount transition across the six legs.",
+  "on_vehicle_update_applications": 10,
+  "off_vehicle_update_applications": 1,
+  "observed_boarding_transitions": 7,
+  "observed_dismount_transitions": 1,
+  "transition_counts_by_leg": {
+    "international_train_leg1_native_admission": {
+      "boarding_transitions": 1,
+      "dismount_transitions": 0
+    },
+    "metro_transfer_leg2_native_admission": {
+      "boarding_transitions": 1,
+      "dismount_transitions": 0
+    },
+    "private_charter_leg1_native_admission": {
+      "boarding_transitions": 1,
+      "dismount_transitions": 0
+    },
+    "metro_transfer_leg1_native_admission": {
+      "boarding_transitions": 2,
+      "dismount_transitions": 1
+    },
+    "passenger_flight_leg1_native_admission": {
+      "boarding_transitions": 1,
+      "dismount_transitions": 0
+    },
+    "return_train_leg1_native_admission": {
+      "boarding_transitions": 1,
+      "dismount_transitions": 0
+    }
+  }
+}

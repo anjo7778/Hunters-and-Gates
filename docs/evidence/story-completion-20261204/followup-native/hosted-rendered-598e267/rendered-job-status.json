@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-12-04T23:26:29.283Z",
+  "jobs": [
+    {
+      "run_id": 47419132621,
+      "id": 145342745905,
+      "name": "modern-smoke / rendered-journeys",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 47419132621,
+      "id": 145342746355,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47419125295,
+      "id": 145342710144,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47419125295,
+      "id": 145342710275,
+      "name": "modern-smoke / rendered-journeys",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

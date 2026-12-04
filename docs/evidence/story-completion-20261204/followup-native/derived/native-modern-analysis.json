@@ -1,0 +1,215 @@
+{
+  "kind": "original_native_modern_disagreement_analysis",
+  "candidate": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "pr_merge": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+  "profiles": {
+    "pr": {
+      "full-native.xml": {
+        "count": 1158,
+        "failures": 1,
+        "errors": 0,
+        "skips": 0,
+        "duplicate_case_keys": 2,
+        "sha256": "8b1037d3117eed89554046109ff617244ed2cd8e3eb62c5c9e65af94bb07f9bc",
+        "watched_cases": [
+          {
+            "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+            "time_seconds": "0.187",
+            "failures": []
+          },
+          {
+            "name": "remotecuesrespectactualgasterninetysixblockrendererboundary",
+            "time_seconds": "0.03",
+            "failures": []
+          },
+          {
+            "name": "paidchartercancellationandmissingnativebodyrefundexactlyonce",
+            "time_seconds": "0.005",
+            "failures": []
+          },
+          {
+            "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+            "time_seconds": "0.993",
+            "failures": [
+              {
+                "message": "(11584664, -60, 2615635) Native landmark must eventually finish, rather than being deferred forever"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "push": {
+      "full-native.xml": {
+        "count": 1158,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "duplicate_case_keys": 2,
+        "sha256": "66b8844e02f3742eeb6cf21d66de435b5848f05b47e147edd97a0970810df6e9",
+        "watched_cases": [
+          {
+            "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+            "time_seconds": "0.194",
+            "failures": []
+          },
+          {
+            "name": "remotecuesrespectactualgasterninetysixblockrendererboundary",
+            "time_seconds": "0.102",
+            "failures": []
+          },
+          {
+            "name": "paidchartercancellationandmissingnativebodyrefundexactlyonce",
+            "time_seconds": "0.004",
+            "failures": []
+          },
+          {
+            "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+            "time_seconds": "0.271",
+            "failures": []
+          }
+        ]
+      },
+      "without-society.xml": {
+        "count": 714,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "duplicate_case_keys": 2,
+        "sha256": "f68570d3f5b88d9896ddeb75e390967768b93f6ec490063ed1d87be4a86750bb",
+        "watched_cases": [
+          {
+            "name": "remotecuesrespectactualgasterninetysixblockrendererboundary",
+            "time_seconds": "0.059",
+            "failures": []
+          },
+          {
+            "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+            "time_seconds": "0.375",
+            "failures": []
+          },
+          {
+            "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+            "time_seconds": "0.208",
+            "failures": []
+          }
+        ]
+      }
+    }
+  },
+  "failure_observed": {
+    "observations": 2300,
+    "game_test_tick": 2299,
+    "pending_kind": "FARWATCH",
+    "native_ticket": {
+      "center_x": 381250,
+      "center_z": 381250,
+      "native_type": "slrdungeons_landmark",
+      "native_timeout_ticks": 0,
+      "center_tickets_scanned": 1,
+      "center_scan_truncated": false,
+      "exact_native_type_and_key_matches": 1,
+      "matches": [
+        {
+          "object_identity_hint": "549405043",
+          "ticket_level": 31,
+          "force_ticks": false,
+          "native_description": "Ticket[slrdungeons_landmark 31 ([381250, 381250])] at 372785 force ticks false"
+        }
+      ],
+      "matching_details_omitted": 0
+    },
+    "full_now_count": 20,
+    "generation_status_counts": {
+      "minecraft:full": 20,
+      "minecraft:spawn": 5
+    },
+    "coordinator": {
+      "policy": "canonical_native_modern_features_v1",
+      "held_tickets": 0,
+      "active_sessions": 0,
+      "lighting": {
+        "policy": "native_uninitialized_features_light_v1",
+        "active_sessions": 0,
+        "active_scopes": 0
+      },
+      "held_features": 0
+    }
+  },
+  "inference": "The GameTestServer unpaced loop consumed the native async generation allowance in under one real second. The source retains the native pending owner/ticket and readiness protection; this evidence supports a fixture scheduling correction, not a production ownership/readiness change. A single failure snapshot does not prove eventual completion by itself.",
+  "fixture_correction": {
+    "scope": "NativeTransportLandmarkGameTests.java only",
+    "native_executor": "MinecraftServer.managedBlock with a fixed elapsed-time predicate",
+    "schedule": "Absolute 50ms per original observation while the original job is pending",
+    "original_bounds": {
+      "observations": 2300,
+      "outer_timeout_ticks": 2400,
+      "sequence_ticks": 2301
+    },
+    "added_wall_watchdog_seconds": 115,
+    "retained": "Actual native driver, ticket, complete held-region FULL check, exactly-one builder, geometry, native save codec, cleanup",
+    "no_changes": [
+      "No fixture-created chunk requests or replacement generation jobs; the original native executor services its existing work.",
+      "No future joins or manufactured completion",
+      "No production clock, ticket, owner or readiness changes"
+    ]
+  },
+  "unchanged_source_proof": {
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeLandmarkChunks.java": {
+      "sha256": "d20e569b82435e50d460695013501f5564f8bbc0f6b514c19da52160a0bc5825",
+      "same_as_published_candidate": true
+    },
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/NativeLandmarkChunkMixin.java": {
+      "sha256": "ebae0dc471f4975e24b8aed1dc52ffe991fbc596cbf44e7741e908465453149d",
+      "same_as_published_candidate": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java": {
+      "sha256": "cf9d6431f54abc1e742f23bc29f9168760772ffb26d15b4162932758c277fc06",
+      "same_as_published_candidate": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkBuildObservation.java": {
+      "sha256": "8c82a9df030d63448b385f341e4a3cfbeaad7936332bf181b5fc0743b63843aa",
+      "same_as_published_candidate": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeLandmarkBuildObservationMixin.java": {
+      "sha256": "6803551459f8916b7d0b3f7ffef5a2ffe6bed20b68a057a991b486e409d8759d",
+      "same_as_published_candidate": true
+    }
+  },
+  "job_log_limitations": {
+    "connector": "Both original job log calls returned Transport closed.",
+    "cli": "GitHub CLI fallback has no authenticated session; no login or credential mutation was attempted.",
+    "available_originals": "Downloaded digest-verified archives retain exact XML/source and the failed PR landmark snapshot."
+  },
+  "local_verification": {
+    "profile": "fullPackRuntime + cityRuntime + transportRuntime; focused local landmark fixture",
+    "command": "python /workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py --offline -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true '-PgameTestFilter=.*native_landmark_waits_and_finishes_with_its_original_ticket.*' :runGameTestServer",
+    "exit_code": 0,
+    "counts": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "cases": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "time": "0.462"
+      }
+    ],
+    "native_proof": [
+      "HG_LANDMARK_TICKET_PROOF builds=1 ready=true nativeTicketDuringBuild=true nativeBlocks=505 realTicks=9 nativeTickDelta=8 wallMillis=441"
+    ],
+    "source_after": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": "2bbb426ebd76e12de7b723d122afbf7f73e42d05cedcd56fd79a3049e341162b",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "10700e516564e01bf6bdd0f2d96939e9fbaaf9c76155a1e3f383b2db55cd0a1b",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": "4a232ed3d65ed284e73068d57ac0efb38cf1333d472178d97dec6bab87e93cbe"
+    },
+    "source_unchanged_through_run": true,
+    "xml_sha256": "c797a9f19c816b9c50757200d173298127e4125b5d8231becb5afed2e777a22a",
+    "all_dimensions_saved": true,
+    "scope": "Focused local verification of the reviewed fixture change. No new hosted acceptance or unrelated fixture runtime is inferred."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "Relevant NPC evidence verifier controls on final controlled-pickup fixture source; no tests changed",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_npc_aegis_evidence.py",
+    "-v"
+  ],
+  "process_exit": 0,
+  "tests": 14,
+  "elapsed_seconds": 0.043,
+  "unittest_result": "OK",
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "input_stability": {
+    "scope": "All addon/src/tests/tools files and top-level .py/.toml/.cfg/.ini, excluding Python bytecode caches",
+    "files_before": 3739,
+    "files_after": 3739,
+    "changed": [],
+    "added": [],
+    "removed": [],
+    "all_unchanged": true
+  },
+  "npc_fixture_sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7",
+  "raw_log_sha256": "7908dfefc02a68a89f9916b579a83bc44056dc8f117595014769c3c02304ed42",
+  "raw_log_bytes": 2671
+}

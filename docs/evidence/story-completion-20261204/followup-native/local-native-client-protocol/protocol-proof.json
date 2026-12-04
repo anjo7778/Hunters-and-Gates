@@ -1,0 +1,31 @@
+[
+  {
+    "scope": "NATIVE_CLIENT_PROTOCOL_ONLY",
+    "observations": 620,
+    "wall_millis": 31001,
+    "answered_player": "b15189fc-38e7-44bb-b312-b3e2eac53288",
+    "answered": {
+      "loginMillis": 31100,
+      "challengesObserved": 2,
+      "responsesSubmitted": 2,
+      "nativePlayerTickDelta": 620,
+      "connected": true,
+      "originalPlayerRegistered": true,
+      "originalListenerPlayer": true
+    },
+    "passive_player": "e8969df4-28d7-491a-a605-95cc55662a52",
+    "passive": {
+      "loginMillis": 31008,
+      "challengesObserved": 0,
+      "responsesSubmitted": 0,
+      "nativePlayerTickDelta": 600,
+      "connected": false,
+      "originalPlayerRegistered": false,
+      "originalListenerPlayer": true
+    },
+    "passive_challenges_observed": 1,
+    "passive_disconnects_observed": 1,
+    "passive_disconnect_key": "disconnect.timeout",
+    "answered_native_ticks_after_passive_disconnect": 20
+  }
+]

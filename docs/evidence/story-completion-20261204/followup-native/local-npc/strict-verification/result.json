@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "scope": "native_npc_first_aegis_acquisition",
+  "status": "pass",
+  "test": "huntersgates:npc_aegis_native_acquisition",
+  "expected": 1,
+  "passed": 1,
+  "fresh_world_run": "dc2a6b0e-24c7-407c-b4ca-ed44ef82feae",
+  "npc_first_owner": true,
+  "original_use_and_resale": true,
+  "artifact_sha256": {
+    "native.xml": "4f2bd52bab7f55094a69260295081ddecdc854c2bfe01acd15d97ca6d5dd62bc",
+    "evidence.json": "e41a7bde80668db17864385cfcc1781539b462ebf08d718887a90551c6b72411",
+    "fresh-world.marker": "fff601c022d314e714658c775fa302f5b3dacb1d8184acd81fd94cb4b8542af5",
+    "source-manifest.json": "3a8602f6b10804870391c0043e5e5bdc2f0a2dbf10c30f5b33e655bb6e2b6f92",
+    "native-data/npc-aegis-acquired-inventory.nbt": "cb096f53c2681a5dafde8c0748fa7b5d435fe6bd81a3c25710865ca2bccdef45",
+    "native-data/huntersgates_unique_aegis.dat": "1e8e23ef9e9aff70128b92cafd009677305d782701a7c23b7ff88a2423d582e7",
+    "native-data/npc-aegis-funded-escrow.nbt": "4e0610be77479f3a7000e78f5f0c6b37b9f50d79c8e992bf389d85c452dc0162",
+    "native-data/npc-aegis-restored-escrow.nbt": "ebaf3556506495ba3e854c7c733e270c3b2ee3c125f8d15db1bfb08ce4202aeb",
+    "native-data/npc-aegis-restored-ledger.dat": "95c166eea70d5fd98e88f8b0b6c7e8b130b904b615647441a74fb4c0ab5c05fd"
+  },
+  "source_manifest_sha256": "3a8602f6b10804870391c0043e5e5bdc2f0a2dbf10c30f5b33e655bb6e2b6f92",
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "source_files": 3066,
+  "compiled_files": 3313,
+  "workspace_bytes_verified": true,
+  "source_base": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "committed_source_clean": false,
+  "scope_note": "Focused native verification on stable locally modified source; not hosted acceptance or a clean committed-source CLI receipt.",
+  "source_stability_file": "../source-stability.json"
+}

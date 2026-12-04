@@ -1,0 +1,9 @@
+{
+  "scope": "Dedicated native keepalive answering/passive-client control; not a story duration extension or full hosted acceptance",
+  "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "profile": "pack-cities-no-transport-society-no-tacz",
+  "source_files": 3496,
+  "source_monitor": "All files under addon/src including non-code resources",
+  "fresh_world": true,
+  "started_at_utc": "2026-12-04T23:07:16.873470+00:00"
+}

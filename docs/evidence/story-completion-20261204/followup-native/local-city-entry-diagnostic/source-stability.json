@@ -1,0 +1,10 @@
+{
+  "scope": "All addon/src .java, .json, and .toml files (the exact pre-run monitor); other resource suffixes were not snapshotted before this run",
+  "monitored_files": 3273,
+  "after_files": 3273,
+  "changed": [],
+  "added": [],
+  "removed": [],
+  "all_unchanged": true,
+  "unmonitored_resources_present_after": 222
+}

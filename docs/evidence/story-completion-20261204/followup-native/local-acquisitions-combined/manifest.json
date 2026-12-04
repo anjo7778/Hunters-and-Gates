@@ -1,0 +1,94 @@
+{
+  "god/NativeSocietyGodAcquisitionGameTests.java.gz": {
+    "bytes": 14329,
+    "sha256": "8b241e0953b2d448a1324b9cdea20cff342ff71270f844e6b911a420306986f6"
+  },
+  "god/command.json": {
+    "bytes": 232,
+    "sha256": "39bf16b3c563e4c7ddcffa6207ea3fd46901fe2c0691f67c214780258997a683"
+  },
+  "god/native.xml": {
+    "bytes": 256,
+    "sha256": "e57ea5afd57731e3adb763af7eba3e90695700f673423f1cb404b9ffc99436a5"
+  },
+  "god/receipt.json": {
+    "bytes": 520,
+    "sha256": "fda8d1ad0b3a382de902b08a15b31faf9b6b4811a8b449da3a9d9249bec5406f"
+  },
+  "god/runtime.log.gz": {
+    "bytes": 13059,
+    "sha256": "11c197b90e7110f539777537e6649dfb5a3af7515e95f594f8607c5afe753422"
+  },
+  "god/strict-verification/evidence.json": {
+    "bytes": 2880,
+    "sha256": "257190709f1e06a3290256596978cea5893949550d64a202105d0edf198efb68"
+  },
+  "god/strict-verification/fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "7fcac39556ae038c878dfc776a7ea6026e1c983d721a6e356b459667de00008e"
+  },
+  "god/strict-verification/native-data/god-acquired-inventory.nbt": {
+    "bytes": 326,
+    "sha256": "1df31fc818e3d230422584ba793e7b980f41db27433a074da15d218e1ff23ad3"
+  },
+  "god/strict-verification/native-data/huntersgates_exceptional_crystals.dat": {
+    "bytes": 213,
+    "sha256": "bbfbc1f006c62d74ee28aae1868285d4cc37d157ee3896e496275aac2691effd"
+  },
+  "god/strict-verification/native-data/huntersgates_exceptional_treasure.dat": {
+    "bytes": 223,
+    "sha256": "e771a12237ef9ccfd5f5ed535c4e3776e91102e253c446825e7364a665b5112b"
+  },
+  "god/strict-verification/native-data/huntersgates_gate_deposits.dat": {
+    "bytes": 422,
+    "sha256": "2d01c0a89e27ebbca5ede5b4b0cd8ff7915781dfda6d483dc26bf9beca7c6492"
+  },
+  "god/strict-verification/native-data/huntersgates_unique_aegis.dat": {
+    "bytes": 242,
+    "sha256": "936821b658d516999f7fe92af966df5a1c3fb7d0b06f5058d40f5ba851db70b1"
+  },
+  "god/strict-verification/native.xml": {
+    "bytes": 256,
+    "sha256": "e57ea5afd57731e3adb763af7eba3e90695700f673423f1cb404b9ffc99436a5"
+  },
+  "god/strict-verification/result.json": {
+    "bytes": 951,
+    "sha256": "8e15b21a4830a3826a042c070a1dc66b82c226f8fcaaf08cd5f5f8988ea85a98"
+  },
+  "npc/NativeSocietyNpcAegisAcquisitionGameTests.java.gz": {
+    "bytes": 20474,
+    "sha256": "0af73bdc910de0068357f2128a6979f424ea61e276ab29f598a6abcd4b536f62"
+  },
+  "npc/command.json": {
+    "bytes": 237,
+    "sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9"
+  },
+  "npc/latest.log.gz": {
+    "bytes": 16248,
+    "sha256": "6346adcb790a397155a5ea07f281be03f4331c3b60d914fa5f39e2b4197fbe6e"
+  },
+  "npc/native.xml": {
+    "bytes": 830,
+    "sha256": "97692339bf3d420cbf0a3912e21988e34d37e17e4a5b2dbdc10a046789c76e35"
+  },
+  "npc/observations.json": {
+    "bytes": 8266,
+    "sha256": "509aa2fd2a8e0c5f260772b215ade7841c1bf7e7b4c97f8f105833e687afd918"
+  },
+  "npc/receipt.json": {
+    "bytes": 496,
+    "sha256": "b180c78cafee2458a8f47af03e292414dabba6bd11df4935bfaf4065e696851a"
+  },
+  "npc/runtime.log.gz": {
+    "bytes": 15444,
+    "sha256": "d594663b83554682991835017150a98291a7b5b95f95f499411bc4e15258d86b"
+  },
+  "source-integrity-summary.json": {
+    "bytes": 9828,
+    "sha256": "83d38bdbad6c08abe6b867fe5482ab311c36a6904ab1ceabc53676cb3f25919e"
+  },
+  "summary.json": {
+    "bytes": 1377,
+    "sha256": "92a90643f935bc91c497d0422c4c2bc94f69884720d22d2329f6d88e80f05e19"
+  }
+}

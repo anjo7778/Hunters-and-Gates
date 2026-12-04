@@ -1,0 +1,29 @@
+{
+  "scope": "Focused original assertions with read-only initial-placement/approach diagnostics; not corrected-source hosted acceptance",
+  "exit_code": 0,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": "f753416b59711cfde67a97866f9ac786e3f0ba201550019acf7794fe8b5ccb1f",
+    "addon/src/main/java/com/huntersandgates/monster/MonsterGuardRuntime.java": "345f42f40e017cfbe90769e8bf9893b0a8ad82395b9c7becb240f120c47774b5",
+    "addon/src/main/java/com/huntersandgates/monster/MonsterGuardEntity.java": "9fc1dd623156d5f13f03bf1736c450a226d5cc64c8f67faebef9d1dca704807e",
+    "addon/src/main/java/com/huntersandgates/monster/EliteObjectiveRuntime.java": "86f682af36b42d8c59cb5658e133f38f805eaf909ba4c9743c370b881034f128",
+    "addon/src/main/java/com/huntersandgates/monster/EliteObjectives.java": "a9a20da91df516059340aa21dc56c3a075f8c60c3248dd5bf006ff5f31b6be53",
+    "addon/src/testSupport/java/com/huntersandgates/test/ExceptionalObjectiveFixture.java": "a055e4f7e6ef4b920d3d8ff568093226b0e30ca93ee9615c105f8099a0f2a507"
+  },
+  "source_hashes_unchanged": true,
+  "full_dimension_save": true,
+  "command": [
+    "python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=.*exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload.*",
+    ":runGameTestServer"
+  ],
+  "approach": [
+    "[17:24:02] [Server thread/INFO] [co.hu.te.NativeSocietyExceptionalObjectiveGameTests/]: HG_NATIVE_OBJECTIVE_APPROACH plan=Optional[Plan[individual=f4830714-b518-33d7-a7d5-51a8dd17c8c2, home=Region[x=7797, z=-26461], sequence=1, goal=PURSUE_INTRUDER, status=ACTIVE, target=1197b7a0-aee4-4253-be75-17c126b40c4a, lastSeen=Point[x=1996088, y=-20, z=-6773954], started=277, observed=377, updated=377, initialDistanceSquared=144.0, closestDistanceSquared=0.5952487080768134, initialHealth=1.0, health=1.0, acceptedHits=1, lastHit=355]] start=(1996100.5, -20.0, -6773953.5) targetStart=(1996088.5, -20.0, -6773953.5) initialSeparationSquared=144.0 guard=(1996089.3145668327, -20.0, -6773953.5) movedSquared=125.11391513936822 target=Husk['Husk'/3, l='ServerLevel[Test Level]', x=1996088.52, y=-20.00, z=-6773953.80] ai=true path=Path(length=2) ticks=106 victim=6.0 alive=true attacker=MonsterGuardEntity['death warden'/2, l='ServerLevel[Test Level]', x=1996089.31, y=-20.00, z=-6773953.50]"
+  ],
+  "xml_sha256": "53076f93ff3c27c09b5947f60f3bb18a94eebfb9d7738c5e13fa63af79dce615"
+}

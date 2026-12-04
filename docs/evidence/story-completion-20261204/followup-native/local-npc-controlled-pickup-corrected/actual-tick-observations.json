@@ -1,0 +1,274 @@
+{
+  "scope": "Exact parsed native post-handler observations; original strict receipt supplies final custody proof",
+  "original_log_sha256": "a5b7d15b41166e769b7c2bca5522751c5fcf32f4d87cbef2a866f71c9a750d33",
+  "observations": [
+    {
+      "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+      "trigger": "after_native_core_tick_1",
+      "elapsed_native_ticks": 15,
+      "player": [
+        3941.804014360565,
+        98.75,
+        4093.2973048743606
+      ],
+      "npc": [
+        3944.909953156384,
+        97.0,
+        4096.619566924208
+      ],
+      "native_player_has_system": false,
+      "native_exit": [
+        4110,
+        97,
+        4104
+      ],
+      "cached_instance_completed": true,
+      "cached_return_deferred": true,
+      "cached_return_suppressed": false,
+      "boss_removed": false,
+      "boss_alive": false,
+      "boss_tick_count": 2601,
+      "original_core_collected": false,
+      "held_native_data_has_same_commerce": true,
+      "held_native_data_has_original_core_lot": true,
+      "npc_no_ai": false,
+      "npc_tick_count": 2560,
+      "npc_velocity": [
+        0.035757527735212305,
+        -0.0784000015258789,
+        0.04519230156460262
+      ],
+      "npc_has_live_target": false,
+      "native_core_tick_observations": 1,
+      "npc_in_native_room": true,
+      "player_in_native_room": true,
+      "native_room_count": 13,
+      "native_room_bounds": [
+        {
+          "min": [
+            4096,
+            96,
+            4096
+          ],
+          "id": "slrdungeons:the_absolute_being_entrance",
+          "max": [
+            4112,
+            103,
+            4112
+          ]
+        },
+        {
+          "min": [
+            4075,
+            96,
+            4094
+          ],
+          "id": "slrdungeons:the_absolute_being_arena",
+          "max": [
+            4095,
+            105,
+            4114
+          ]
+        },
+        {
+          "min": [
+            4054,
+            96,
+            4094
+          ],
+          "id": "slrdungeons:the_absolute_being_arena",
+          "max": [
+            4074,
+            105,
+            4114
+          ]
+        },
+        {
+          "min": [
+            4035,
+            96,
+            4095
+          ],
+          "id": "slrdungeons:the_absolute_being_vault",
+          "max": [
+            4053,
+            106,
+            4113
+          ]
+        },
+        {
+          "min": [
+            4018,
+            96,
+            4096
+          ],
+          "id": "slrdungeons:the_absolute_being_bend",
+          "max": [
+            4034,
+            103,
+            4112
+          ]
+        },
+        {
+          "min": [
+            4018,
+            96,
+            4079
+          ],
+          "id": "slrdungeons:the_absolute_being_bend",
+          "max": [
+            4034,
+            103,
+            4095
+          ]
+        },
+        {
+          "min": [
+            3999,
+            96,
+            4078
+          ],
+          "id": "slrdungeons:the_absolute_being_vault",
+          "max": [
+            4017,
+            106,
+            4096
+          ]
+        },
+        {
+          "min": [
+            3980,
+            96,
+            4078
+          ],
+          "id": "slrdungeons:the_absolute_being_warren",
+          "max": [
+            3998,
+            103,
+            4096
+          ]
+        },
+        {
+          "min": [
+            3961,
+            96,
+            4078
+          ],
+          "id": "slrdungeons:the_absolute_being_crossroads",
+          "max": [
+            3979,
+            103,
+            4096
+          ]
+        },
+        {
+          "min": [
+            3930,
+            96,
+            4072
+          ],
+          "id": "slrdungeons:the_absolute_being_lair",
+          "max": [
+            3960,
+            109,
+            4102
+          ]
+        },
+        {
+          "min": [
+            3962,
+            96,
+            4061
+          ],
+          "id": "slrdungeons:the_absolute_being_shrine",
+          "max": [
+            3978,
+            104,
+            4077
+          ]
+        },
+        {
+          "min": [
+            3961,
+            96,
+            4097
+          ],
+          "id": "slrdungeons:the_absolute_being_gallery",
+          "max": [
+            3979,
+            104,
+            4115
+          ]
+        },
+        {
+          "min": [
+            3962,
+            96,
+            4116
+          ],
+          "id": "slrdungeons:the_absolute_being_shrine",
+          "max": [
+            3978,
+            104,
+            4132
+          ]
+        }
+      ],
+      "finder_status": "ACTIVE",
+      "finder_operation": "RAIDING",
+      "finder_retiring": false,
+      "finder_is_original_profile": true,
+      "native_original_player_connected": true,
+      "native_original_player_registered": true,
+      "native_active_roster_rows": 8,
+      "original_drop": {
+        "npc_distance_squared": 0.0040103184627732595,
+        "matches_original": false,
+        "velocity": [
+          0.01679508586759793,
+          -0.0,
+          0.021083265864663244
+        ],
+        "npc_line_of_sight": true,
+        "position": [
+          3944.8706591709943,
+          97.0,
+          4096.569905055788
+        ],
+        "removed": true,
+        "pickup_delay": false,
+        "loaded": false,
+        "alive": false
+      },
+      "loaded_entity_scan_limit": 1024,
+      "loaded_entities_inspected": 132,
+      "scan_truncated": false,
+      "loaded_return_portals": 1,
+      "loaded_native_cartenon_gate_positions": [],
+      "loaded_same_instance_portals": 1,
+      "portal_details": [
+        {
+          "position": [
+            4110.5,
+            97.0,
+            4104.5
+          ],
+          "distance_squared": 28586.898448938515,
+          "removed": false,
+          "ticks": 15,
+          "same_instance": true
+        }
+      ]
+    }
+  ],
+  "selected_original_log_rows": [
+    {
+      "line": 629,
+      "text": "[18:24:26] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_NATIVE_TEST_KEEPALIVE_RESPONSE count=1"
+    },
+    {
+      "line": 675,
+      "text": "[18:24:28] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_RETURN_PORTAL_OBSERVATION {\"scope\":\"OBSERVATION_ONLY_NO_ACCEPTANCE\",\"trigger\":\"after_native_core_tick_1\",\"elapsed_native_ticks\":15,\"player\":[3941.804014360565,98.75,4093.2973048743606],\"npc\":[3944.909953156384,97.0,4096.619566924208],\"native_player_has_system\":false,\"native_exit\":[4110,97,4104],\"cached_instance_completed\":true,\"cached_return_deferred\":true,\"cached_return_suppressed\":false,\"boss_removed\":false,\"boss_alive\":false,\"boss_tick_count\":2601,\"original_core_collected\":false,\"held_native_data_has_same_commerce\":true,\"held_native_data_has_original_core_lot\":true,\"npc_no_ai\":false,\"npc_tick_count\":2560,\"npc_velocity\":[0.035757527735212305,-0.0784000015258789,0.04519230156460262],\"npc_has_live_target\":false,\"native_core_tick_observations\":1,\"npc_in_native_room\":true,\"player_in_native_room\":true,\"native_room_count\":13,\"native_room_bounds\":[{\"min\":[4096,96,4096],\"id\":\"slrdungeons:the_absolute_being_entrance\",\"max\":[4112,103,4112]},{\"min\":[4075,96,4094],\"id\":\"slrdungeons:the_absolute_being_arena\",\"max\":[4095,105,4114]},{\"min\":[4054,96,4094],\"id\":\"slrdungeons:the_absolute_being_arena\",\"max\":[4074,105,4114]},{\"min\":[4035,96,4095],\"id\":\"slrdungeons:the_absolute_being_vault\",\"max\":[4053,106,4113]},{\"min\":[4018,96,4096],\"id\":\"slrdungeons:the_absolute_being_bend\",\"max\":[4034,103,4112]},{\"min\":[4018,96,4079],\"id\":\"slrdungeons:the_absolute_being_bend\",\"max\":[4034,103,4095]},{\"min\":[3999,96,4078],\"id\":\"slrdungeons:the_absolute_being_vault\",\"max\":[4017,106,4096]},{\"min\":[3980,96,4078],\"id\":\"slrdungeons:the_absolute_being_warren\",\"max\":[3998,103,4096]},{\"min\":[3961,96,4078],\"id\":\"slrdungeons:the_absolute_being_crossroads\",\"max\":[3979,103,4096]},{\"min\":[3930,96,4072],\"id\":\"slrdungeons:the_absolute_being_lair\",\"max\":[3960,109,4102]},{\"min\":[3962,96,4061],\"id\":\"slrdungeons:the_absolute_being_shrine\",\"max\":[3978,104,4077]},{\"min\":[3961,96,4097],\"id\":\"slrdungeons:the_absolute_being_gallery\",\"max\":[3979,104,4115]},{\"min\":[3962,96,4116],\"id\":\"slrdungeons:the_absolute_being_shrine\",\"max\":[3978,104,4132]}],\"finder_status\":\"ACTIVE\",\"finder_operation\":\"RAIDING\",\"finder_retiring\":false,\"finder_is_original_profile\":true,\"native_original_player_connected\":true,\"native_original_player_registered\":true,\"native_active_roster_rows\":8,\"original_drop\":{\"npc_distance_squared\":0.0040103184627732595,\"matches_original\":false,\"velocity\":[0.01679508586759793,-0.0,0.021083265864663244],\"npc_line_of_sight\":true,\"position\":[3944.8706591709943,97.0,4096.569905055788],\"removed\":true,\"pickup_delay\":false,\"loaded\":false,\"alive\":false},\"loaded_entity_scan_limit\":1024,\"loaded_entities_inspected\":132,\"scan_truncated\":false,\"loaded_return_portals\":1,\"loaded_native_cartenon_gate_positions\":[],\"loaded_same_instance_portals\":1,\"portal_details\":[{\"position\":[4110.5,97.0,4104.5],\"distance_squared\":28586.898448938515,\"removed\":false,\"ticks\":15,\"same_instance\":true}]}"
+    }
+  ]
+}

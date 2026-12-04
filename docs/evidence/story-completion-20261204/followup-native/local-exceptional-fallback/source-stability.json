@@ -1,0 +1,41 @@
+{
+  "files_per_manifest": 3273,
+  "file_scope": "addon/src/**/*.{java,json,toml}",
+  "canonical_before_manifest": "corrected/source-hashes-before.json.gz",
+  "canonical_encoding": "gzip; raw original corrected before-manifest bytes",
+  "original_fixed_target": {
+    "captured_before_sha256": "44618105a9376f5e72870831356390146723c20b34b7fe687a682e1bbd5a9f3f",
+    "captured_before_bytes": 508652,
+    "fixture_sha256": "a464abeb2d5e78d6c40683d863e1ba5b961c9eec50a41695af9a8e26ed398959",
+    "source_hashes_unchanged": true,
+    "stability_evidence": "Original unmodified receipt.json records the post-run comparison; a separate negative after-manifest was not preserved.",
+    "after_manifest_preserved": false,
+    "reconstruct_before_from_canonical": {
+      "replace_hashes": {
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": "a464abeb2d5e78d6c40683d863e1ba5b961c9eec50a41695af9a8e26ed398959"
+      },
+      "serialize": {
+        "indent": 2,
+        "final_newline": true
+      }
+    },
+    "exact_reconstruction_verified": true
+  },
+  "corrected": {
+    "captured_before_sha256": "2c65aeeabb12e5f07ed5b957a5e72c36f7c7c827b41439863e43954d2d6683ab",
+    "captured_after_sha256": "2c65aeeabb12e5f07ed5b957a5e72c36f7c7c827b41439863e43954d2d6683ab",
+    "captured_after_bytes": 508652,
+    "fixture_sha256": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3",
+    "before_after_dictionaries_equal": true,
+    "before_after_bytes_equal": true,
+    "source_hashes_unchanged": true
+  },
+  "between_runs_changed_sources": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": {
+      "before": "a464abeb2d5e78d6c40683d863e1ba5b961c9eec50a41695af9a8e26ed398959",
+      "after": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3"
+    }
+  },
+  "between_runs_other_sources_unchanged": 3272,
+  "scope_limit": "Source stability covers the precise focused runs, not later source changes or full hosted acceptance."
+}

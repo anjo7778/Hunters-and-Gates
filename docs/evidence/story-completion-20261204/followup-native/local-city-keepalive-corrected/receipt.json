@@ -1,0 +1,117 @@
+{
+  "scope": "Focused corrected native city three-ending run on stable locally modified source; not full hosted acceptance",
+  "command": [
+    "python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PgameTestFilter=.*(guardianjourney|seekerjourney|vanguardjourney).*",
+    ":runGameTestServer"
+  ],
+  "context": {
+    "scope": "Focused corrected native city three-ending run on locally modified source",
+    "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "profile": "pack-cities-no-transport-society-no-tacz",
+    "source_files": 3495,
+    "source_monitor": "All files under addon/src, including non-code resources",
+    "fresh_world": true,
+    "started_at_utc": "2026-12-04T22:58:48.062799+00:00"
+  },
+  "process_exit": 0,
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "vanguardjourney",
+      "time": "28.42"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "guardianjourney",
+      "time": "27.55"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "seekerjourney",
+      "time": "29.645"
+    }
+  ],
+  "full_dimension_save": true,
+  "source_stability": {
+    "scope": "All files under addon/src including non-code resources",
+    "monitored_files": 3495,
+    "after_files": 3495,
+    "changed": [],
+    "added": [],
+    "removed": [],
+    "all_unchanged": true
+  },
+  "original_challenge_response_rows": [
+    "[18:00:10] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_NATIVE_TEST_KEEPALIVE_RESPONSE player=22bae1f3-265e-4165-b09b-e66622eae5de challenge=12577895 response=12577895 count=1 nativeTick=576",
+    "[18:00:11] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_NATIVE_TEST_KEEPALIVE_RESPONSE player=c8fff72d-2483-450c-9fe0-6a70c46e4eae challenge=12578347 response=12578347 count=1 nativeTick=588",
+    "[18:00:12] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_NATIVE_TEST_KEEPALIVE_RESPONSE player=e4bb0db6-decb-47f9-83ed-986cfeff3c23 challenge=12579884 response=12579884 count=1 nativeTick=742"
+  ],
+  "original_player_completion_records": [
+    {
+      "aftermath_native_player_ticks": 95,
+      "player": "22bae1f3-265e-4165-b09b-e66622eae5de",
+      "aftermath_observations": 90,
+      "test": "vanguardjourney",
+      "protocol": {
+        "loginMillis": 27810,
+        "challengesObserved": 1,
+        "responsesSubmitted": 1,
+        "nativePlayerTickDelta": 2230,
+        "connected": true,
+        "originalPlayerRegistered": true,
+        "originalListenerPlayer": true
+      },
+      "ending": "VANGUARD"
+    },
+    {
+      "aftermath_native_player_ticks": 95,
+      "player": "e4bb0db6-decb-47f9-83ed-986cfeff3c23",
+      "aftermath_observations": 90,
+      "test": "guardianjourney",
+      "protocol": {
+        "loginMillis": 27498,
+        "challengesObserved": 1,
+        "responsesSubmitted": 1,
+        "nativePlayerTickDelta": 2300,
+        "connected": true,
+        "originalPlayerRegistered": true,
+        "originalListenerPlayer": true
+      },
+      "ending": "GUARDIAN"
+    },
+    {
+      "aftermath_native_player_ticks": 95,
+      "player": "c8fff72d-2483-450c-9fe0-6a70c46e4eae",
+      "aftermath_observations": 90,
+      "test": "seekerjourney",
+      "protocol": {
+        "loginMillis": 29588,
+        "challengesObserved": 1,
+        "responsesSubmitted": 1,
+        "nativePlayerTickDelta": 2390,
+        "connected": true,
+        "originalPlayerRegistered": true,
+        "originalListenerPlayer": true
+      },
+      "ending": "SEEKER"
+    }
+  ],
+  "timeout_disconnects": [],
+  "refused_enter_records": [],
+  "long_lived_protocol_witness": false,
+  "unchanged_journey_bounds": {
+    "outer_ticks": 4200,
+    "aftermath_observations": 120,
+    "minimum_native_player_ticks": 90
+  },
+  "limitation": "All three original journeys pass with one actual exact-ID native keepalive response each. Completion was below30 seconds, so this run does not establish the separate requested >30-second/two-challenge regression; a bounded native protocol control is still required."
+}

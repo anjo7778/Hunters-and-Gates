@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "tools/verify_modern_journeys.py",
+    "--evidence",
+    "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original",
+    "--expected-source",
+    "598e267053b0b743b6a6d7077454129df0151fb0",
+    "--expected-seed",
+    "24",
+    "--expected-country-size",
+    "1024"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"source_commit\": \"598e267053b0b743b6a6d7077454129df0151fb0\",\n  \"seed\": 24,\n  \"facilities\": 8,\n  \"identities\": {\n    \"rail\": \"9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345\",\n    \"construction\": \"096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0\",\n    \"roads\": \"3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95\",\n    \"facilities\": \"f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19\",\n    \"cities\": \"22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882\"\n  },\n  \"native_vehicles\": 5,\n  \"checks\": 1376,\n  \"runtime_cost\": {\n    \"server_ticks\": 55425,\n    \"transport_passes\": 55342,\n    \"returned_work_items\": 170562,\n    \"resource_samples\": 2774,\n    \"sampled_chunk_holders_max\": 5814,\n    \"sampled_visible_entities_max\": 72,\n    \"sampled_jvm_heap_used_max_bytes\": 8361207264,\n    \"sampled_jvm_heap_committed_max_bytes\": 8589934592,\n    \"server_tick_mean_nanos\": 11095950.787514659,\n    \"server_tick_max_nanos\": 19200048917\n  },\n  \"screenshots\": 58,\n  \"passenger_journeys\": 7,\n  \"native_legs\": 6,\n  \"owned_original_frames\": 6,\n  \"owned_private_aircraft\": 3,\n  \"piloted_private_flights\": 2,\n  \"road_navigation_verified\": true\n}\n",
+  "stderr": ""
+}

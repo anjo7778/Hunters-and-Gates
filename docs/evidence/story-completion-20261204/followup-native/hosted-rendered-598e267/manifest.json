@@ -1,0 +1,180 @@
+{
+  "scope": "This leaf only; the enclosing evidence inventory is owned separately.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4994,
+      "sha256": "2add87f6d5f8215ae4206a7bf03197e46a4bb49c98a2128a2acc048b68a71f74"
+    },
+    {
+      "path": "earlier-story-era-context/earlier-independent-review.json",
+      "bytes": 4643,
+      "sha256": "de254d55409352c6a12c6a44f2205ad0693204d45038a37cf5b93fc099ca6c86"
+    },
+    {
+      "path": "earlier-story-era-context/source-scope-and-originals.json",
+      "bytes": 27691,
+      "sha256": "7244af9e62d5d0720fc6afb1e0d7f44406eaa25e2fcbe443f3aed5373011c30a"
+    },
+    {
+      "path": "pr-ferry-passed/artifact-metadata.json",
+      "bytes": 808,
+      "sha256": "e78affdf3379afc24ccc90e5eb5e11f12989ebc181a29d876936a41f6b0da201"
+    },
+    {
+      "path": "pr-ferry-passed/independent-review.json",
+      "bytes": 1814,
+      "sha256": "7344952a3c3235ab85678705b9d10418918b9a16b352b026fc8cb97bfd63d9e6"
+    },
+    {
+      "path": "pr-ferry-passed/independent-verifier.json",
+      "bytes": 591,
+      "sha256": "cce2db7e80e04b29320bfbccdfff9e76b16fb6a82c262e8539de3e0c0736e096"
+    },
+    {
+      "path": "pr-ferry-passed/independent-verifier.log",
+      "bytes": 88,
+      "sha256": "8ff5b3fdb6108a8c667060877039abafc810cfcc208af99d1d8f7fe68d114873"
+    },
+    {
+      "path": "pr-ferry-passed/original-member-manifest.json",
+      "bytes": 4546,
+      "sha256": "86a69a29aba498c9f0aa32f90809e4fd862f242bc5edd46b2ddcd496fc740a6c"
+    },
+    {
+      "path": "pr-ferry-passed/original-result.json.gz",
+      "bytes": 21777,
+      "sha256": "d48575c6faa6e1a9e2ac641827b48954e51ea8f10923263259ba37c0059a4457",
+      "uncompressed_bytes": 253741,
+      "uncompressed_sha256": "6e1c50448fcb354899aea4669db55c399c809ae5fcbac3d700a4eb20eef3c50d"
+    },
+    {
+      "path": "pr-journey-failed/artifact-metadata.json",
+      "bytes": 1270,
+      "sha256": "70f800e149022410ad0b338a89da413868e4fe26b65851b48a291a2a6a5dc942"
+    },
+    {
+      "path": "pr-journey-failed/boundary-review.json",
+      "bytes": 23235,
+      "sha256": "53d1092a3f5a5aa6898cacd8cdb1b2ffbe5dbf0e5dc5cbfd416fdfee8f278420"
+    },
+    {
+      "path": "pr-journey-failed/independent-verifier.json",
+      "bytes": 430,
+      "sha256": "2931420b0cb0c53d77f4693fd6c4d3b3fc117028ed2cb439701dea7a84186d4f"
+    },
+    {
+      "path": "pr-journey-failed/independent-verifier.log",
+      "bytes": 1594,
+      "sha256": "51e3edbc2f185ab561211176e470e548dc3a213173ba6675bd22205edf64c87e"
+    },
+    {
+      "path": "pr-journey-failed/original-member-manifest.json",
+      "bytes": 8897,
+      "sha256": "7ccfd0c9a8e4911d5e0d6c3c08c4d84dcef734d8572718a636df98c24b3efaff"
+    },
+    {
+      "path": "pr-journey-failed/original-result.json.gz",
+      "bytes": 13512,
+      "sha256": "68dc448a239f836abaa9a3e2b163e554d9a2aeff711ae9669ca5a3ffe109de56",
+      "uncompressed_bytes": 73260,
+      "uncompressed_sha256": "0068b882882b6024ba6589e0e8a09c05362983738d877f89eb6fddb3b7bc0b3e"
+    },
+    {
+      "path": "pr-journey-failed/original-watchdog.txt.gz",
+      "bytes": 3695,
+      "sha256": "dfcfb115ab54dd2f9c8bcd68589c87e03b129e4c88dcf48d21e3c22451a89314",
+      "uncompressed_bytes": 27163,
+      "uncompressed_sha256": "38f820b250004c24a84bad400967b10009a84e65b02a7744913c732be54113ab"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 7471,
+      "sha256": "06cfb941d4e379969736cbf2215ab07f88c841402bb4ecfb66d0bd3033e6947b"
+    },
+    {
+      "path": "push-ferry-passed/artifact-metadata.json",
+      "bytes": 1281,
+      "sha256": "6439ecd8a99362a76d0962d97f1b716c25c6dfa63e8a1f470664fdcb61b2b5df"
+    },
+    {
+      "path": "push-ferry-passed/independent-review.json",
+      "bytes": 1303,
+      "sha256": "88251e2bb636b83204e2f619cf076a6dff9c265e7f593347315ce9f0d49dff15"
+    },
+    {
+      "path": "push-ferry-passed/independent-verifier.json",
+      "bytes": 695,
+      "sha256": "3d44124f5e2d89b112a1dabec2d2380e95bece3b227ae778eef3c18144d9bf79"
+    },
+    {
+      "path": "push-ferry-passed/independent-verifier.log",
+      "bytes": 88,
+      "sha256": "17aff0b9771d44b158b849c8b48bec3cbf764456cd011181eef9c7716aba724f"
+    },
+    {
+      "path": "push-ferry-passed/original-member-manifest.json",
+      "bytes": 4572,
+      "sha256": "0712e6579280f026efb5bae692d0cbb5667c543c1393f8cfe3b5405bd013c3f8"
+    },
+    {
+      "path": "push-ferry-passed/original-result.json.gz",
+      "bytes": 23614,
+      "sha256": "32b1493d53287b09dab78cbc4fe2a0eb20a6234222579da5ad9db37d99ef1736",
+      "uncompressed_bytes": 294736,
+      "uncompressed_sha256": "ac81b01c0a7c2f2cfcede5f328f08be52ab7b4161d015a8554e159b0c1eeda7f"
+    },
+    {
+      "path": "push-journey-passed/artifact-metadata.json",
+      "bytes": 804,
+      "sha256": "09ee93bb8a13654d1fa7d8c9dafe9d36e5ddf5d1ca2e222dd5b28225dee1ff0d"
+    },
+    {
+      "path": "push-journey-passed/independent-review.json",
+      "bytes": 9124,
+      "sha256": "6189d96fc5a0298f95f9bc8d732d8b6b9c0910ebf74be4f27e38edc43ca253b3"
+    },
+    {
+      "path": "push-journey-passed/independent-verifier.json",
+      "bytes": 1686,
+      "sha256": "944bf3a77318f5585838c27d8a79f402017bd111f572e10ee9df4e07387515e8"
+    },
+    {
+      "path": "push-journey-passed/independent-verifier.log",
+      "bytes": 1202,
+      "sha256": "2b47b07b5c6592cf8fdf8ab6457b682158b0872d3e6280afadde80f30e865718"
+    },
+    {
+      "path": "push-journey-passed/original-member-manifest.json",
+      "bytes": 22564,
+      "sha256": "fe5f910b2262da34fd0557b201f8477834e3633aacccb273bd297153daa8ea13"
+    },
+    {
+      "path": "push-journey-passed/original-result.json.gz",
+      "bytes": 122409,
+      "sha256": "760c1981bc0a32cbefe1cb333bd7c86f2644a2d2b747ec87d1733057dd8797b3",
+      "uncompressed_bytes": 1663359,
+      "uncompressed_sha256": "0e136c9fb8d742df934c0cd7cbfe86d875ab663abdabbff18f53beab9b480b09"
+    },
+    {
+      "path": "rendered-job-status.json",
+      "bytes": 782,
+      "sha256": "018d93babdb853a6388c6ae283d781d49a22f1238aaefeada258b382da682b83"
+    },
+    {
+      "path": "six-leg-passenger-observer-summary.json",
+      "bytes": 7875,
+      "sha256": "900018a00fb11b9525f0b609f168fa1e5680481cfedac4df38b5fb8cf8f9b8b1"
+    },
+    {
+      "path": "taxi-readiness-causal-review.md",
+      "bytes": 9778,
+      "sha256": "fad139d67111218020f773583361e6cda94d6158e0b8d2f1cae8c5c0c3b4dfc1"
+    },
+    {
+      "path": "verifier-source-hashes.json",
+      "bytes": 5711,
+      "sha256": "45144dad6c515e0c19c623035f786e9eccaade85448d4a60bb0bb16bb9cf6ece"
+    }
+  ]
+}

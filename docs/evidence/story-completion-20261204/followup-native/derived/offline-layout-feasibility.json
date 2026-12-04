@@ -1,0 +1,33 @@
+{
+  "scope": "Read-only feasibility review; no Minecraft launch, source edit, mock level, or generated room layout",
+  "original_seed_receipt": "failed-original-layout-seed.json",
+  "gate_chunk_nbt": "failed-original-gate-chunk.nbt",
+  "planner": "net.solocraft.dungeon.runtime.layout.DungeonLayoutPlanner",
+  "declared_geometry_entrypoint": "plan(ServerLevel, RoomCatalog, DungeonDefinition, BlockPos, long, PlanOptions, RoomTemplateResolver.declaredGeometry())",
+  "blocking_precondition": "Public plan overload explicitly rejects null ServerLevel, and insideBuildHeight calls native ServerLevel.getMinBuildHeight/getMaxBuildHeight. No level-independent public plan overload exists in pinned SLR 1.3.3.",
+  "runtime_options": {
+    "topology": "BRANCHING",
+    "targetRoomCount": 0,
+    "criticalPathRooms": 0
+  },
+  "resource_definition": {
+    "dungeon": "slrdungeons:the_absolute_being",
+    "format_version": 2,
+    "generation": "procedural",
+    "room_count": {
+      "min": 12,
+      "max": 15
+    },
+    "max_depth": 18
+  },
+  "conclusion": "Original signed layout seed was recovered exactly. Original room placements were not reconstructed. Original instance SavedData was already removed by fixture cleanup. The two historical observation positions therefore remain insufficient to establish the production pickup decision gates at its actual 20-tick cadence.",
+  "limitation": "Recovered seed alone does not reproduce native combat movement, item momentum, event ordering or position at collection cadence. Passing a distinct diagnostic layout does not resolve the original failed run.",
+  "sha256": {
+    "SLR1.3.3.jar": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "slrdungeons-0.34.1-beta.jar": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "failed-original-layout-seed.json": "5a0789f8208d8f2766209dc4d92dda8fd4526973d1db205a997ec5ebd89e31a0",
+    "failed-original-gate-chunk.nbt": "98fd60d60b580381d285cbbd36eff7c79dd43cd5128fce35a7b8ee0019a26b96",
+    "DungeonLayoutPlanner.javap.txt": "9ec4d3d2aabf4e9a27844729e3a60c3558bacee19ee7246cabf3e157cbeffd6f",
+    "DungeonLayoutPlanner$RoomTemplateResolver.javap.txt": "0e3648e33dd02362832fafcc997325fc4544216e82f26e7e456a270856be64a5"
+  }
+}

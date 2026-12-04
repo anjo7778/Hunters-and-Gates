@@ -1,0 +1,25 @@
+{
+  "kind": "bounded_extraction_not_full_source_manifest",
+  "original_artifact_id": 15888563830,
+  "original_artifact_member": "npc-aegis-acquisition/source-manifest.json",
+  "original_bytes": 1085981,
+  "original_sha256": "996d8cb83ed6998717997dacebf750da30e9ea742fb9afedecd1c76a4e111035",
+  "schema": 1,
+  "fresh_world_run": "9799062e-47c4-4300-ad99-29573696c56c",
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "original_source_file_count": 3066,
+  "original_compiled_file_count": 3313,
+  "selected_source_files": {
+    "addon/build.gradle": "e48df885c55e677c34f76b832f1a7577af2b193e00045b5175e4252dd9b77ba0",
+    "addon/dependencies.lock.json": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+    "addon/gradle.properties": "60969667ff254b6654b184782f902c9c3fb47edda6a050118b9f1ee8e9d0a0ab",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "6e5cd4a4e13ecd1472813b8b9dee54f2417813b7428f2f7aae1abbde5386111d",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121"
+  },
+  "selected_compiled_files": {
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class": "33d358ed5dcead0e5bb0eacbb68920f466ddbcc27453db849c39016c61719138",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": "89f8e048d81b1f948f83dea099bed20d77551f373555b6acf08544074437fdf3",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": "63921545995a8e6c92eefdfa58f293059e929c8de737903cd3f4c41d2b9cb363",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class": "a60736422f0aa3224a3603e22e2e53207fcfd83a7e42e842ef4676230064adcc"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Required full Python definition/transaction gate on current locally modified source",
+  "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "started_at_utc": "2026-12-04T23:18:48.578720+00:00",
+  "working_directory": "/workspace/scratch/2c3b3619963b/story-completion",
+  "monitored_files": 3739,
+  "monitor_scope": "All files under addon/src, tests, tools plus top-level .py/.toml/.cfg/.ini; excludes Python bytecode caches"
+}

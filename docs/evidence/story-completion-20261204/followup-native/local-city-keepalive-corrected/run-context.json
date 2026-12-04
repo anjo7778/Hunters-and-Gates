@@ -1,0 +1,9 @@
+{
+  "scope": "Focused corrected native city three-ending run on locally modified source",
+  "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "profile": "pack-cities-no-transport-society-no-tacz",
+  "source_files": 3495,
+  "source_monitor": "All files under addon/src, including non-code resources",
+  "fresh_world": true,
+  "started_at_utc": "2026-12-04T22:58:48.062799+00:00"
+}

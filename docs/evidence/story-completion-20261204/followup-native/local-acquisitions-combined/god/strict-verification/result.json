@@ -1,0 +1,22 @@
+{
+  "test": "huntersgates:god_native_acquisition",
+  "expected": 1,
+  "passed": 1,
+  "xml_sha256": "e57ea5afd57731e3adb763af7eba3e90695700f673423f1cb404b9ffc99436a5",
+  "source_manifest_sha256": "58481560c7e408bf54c81665211222440f97b9953c1507ee790eb804941c9d83",
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "source_files": 3066,
+  "compiled_files": 3318,
+  "workspace_bytes_verified": true,
+  "schema": 1,
+  "scope": "native_god_acquisition",
+  "status": "pass",
+  "live_discovery": true,
+  "fresh_world_run": "9eaccc87-2364-4877-9e04-d4a2864245fc",
+  "crystal_outcome": "NONE",
+  "treasure_outcome": "NONE",
+  "evidence_sha256": "257190709f1e06a3290256596978cea5893949550d64a202105d0edf198efb68",
+  "source_base": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "committed_source_clean": false,
+  "scope_note": "Original strict verifier function on stable locally modified source; not a clean-source CLI or hosted receipt."
+}

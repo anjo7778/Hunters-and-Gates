@@ -1,0 +1,12 @@
+{
+  "source-hashes-before.json": {
+    "original_path": "/workspace/scratch/2c3b3619963b/followup-final-build/source-hashes-before.json",
+    "bytes": 545035,
+    "sha256": "05f74b505a3e70952917e586374b59aaa979d745262b2ab354d6d7253d3e2661"
+  },
+  "source-hashes-after.json": {
+    "original_path": "/workspace/scratch/2c3b3619963b/followup-final-build/source-hashes-after.json",
+    "bytes": 545035,
+    "sha256": "05f74b505a3e70952917e586374b59aaa979d745262b2ab354d6d7253d3e2661"
+  }
+}

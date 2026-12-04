@@ -436,9 +436,10 @@ public final class CampaignQuestGameTests {
             initialHealingStock = healingPotionCount();
             action("START"); fixture.after(5, () -> enterChapter(0));
         }
-        void action(String id) {
+        void action(String id) { action(id, "journey_action"); }
+        void action(String id, String caller) {
             var before = NativeCheckpoint.read(fixture);
-            fixture.action(id);
+            fixture.action(id, caller);
             helper.assertTrue(before.equals(NativeCheckpoint.read(fixture)),
                     "Campaign action " + id + " cannot grant native System, rank, class, level, gold, skills or family qualification");
         }
@@ -476,8 +477,8 @@ public final class CampaignQuestGameTests {
                 fixture.nativeFixture.state().Player = true;
             }
             String choice = switch (chapter) { case 2 -> route.name(); case 5 -> faction.name(); case 6 -> ending.name(); default -> null; };
-            if (choice != null) { action(choice); fixture.after(5, this::enterChosen); }
-            else enterChosen();
+            if (choice != null) { action(choice); fixture.after(5, () -> enterChosen("chapter_entry_choice")); }
+            else enterChosen("chapter_entry_no_choice");
         }
         int healingPotionCount() {
             int count = 0; var inventory = fixture.player().getInventory();
@@ -518,8 +519,8 @@ public final class CampaignQuestGameTests {
                             && questBefore.equals(player.getData(CampaignQuestService.PROGRESS)),
                     "Native healing does not alter System, class, rank, power qualification or recorded campaign evidence");
         }
-        void enterChosen() {
-            action("ENTER");
+        void enterChosen(String caller) {
+            action("ENTER", caller);
             if (fixture.state().chapter() == 4)
                 fixture.afterEncounterReady(this::observeBreachProtection, this::entered);
             else fixture.afterEncounterReady(this::entered);
@@ -814,7 +815,7 @@ public final class CampaignQuestGameTests {
                         && fixture.state().phase() == QuestProgress.Phase.WITHDRAWN,
                         "Native player serialization preserves the withdrawn real attempt and its collected evidence");
                 fixture.after(5, () -> {
-                    action("ENTER"); fixture.afterEncounterReady(() -> {
+                    action("ENTER", "ivo_resume"); fixture.afterEncounterReady(() -> {
                         helper.assertTrue(fixture.state().run().id().equals(attempt)
                                 && fixture.state().run().defeated().equals(before.run().defeated())
                                 && fixture.state().run().sites() == before.run().sites()
@@ -915,7 +916,7 @@ public final class CampaignQuestGameTests {
             fixture.after(5, () -> {
                 action("LEAVE"); helper.assertTrue(raw.equals(fixture.player().getData(CampaignQuestService.PROGRESS)), "Leaving an ending changes no campaign evidence");
                 fixture.after(5, () -> {
-                    action("ENTER");
+                    action("ENTER", "ending_aftermath");
                     awaitAftermath(completed, raw, fixture.player().tickCount, 0);
                 });
             });
@@ -949,7 +950,23 @@ public final class CampaignQuestGameTests {
                     assertActors(); aftermath();
                     helper.assertTrue(player.getData(com.huntersandgates.power.PowerProfiles.FAMILY).equals("1:sans")
                             && NativeHunterAccess.isSystemPlayer(player), "The expedition preserves the pre-existing family and supplied native System context");
-                    fixture.after(5, () -> { action("LEAVE"); fixture.close(); helper.succeed(); });
+                    fixture.after(5, () -> {
+                        action("LEAVE");
+                        var protocol=fixture.nativeFixture.nativeProtocolObservation();
+                        helper.assertTrue(player.isAlive()&&!player.isRemoved()&&protocol.connected()
+                                        &&protocol.originalPlayerRegistered()&&protocol.originalListenerPlayer()
+                                        &&protocol.nativePlayerTickDelta()>0,
+                                "The original native journey player remains live and connected through completion: "+protocol);
+                        // One bounded completion record; it cannot extend or
+                        // satisfy the original aftermath or journey deadlines.
+                        com.mojang.logging.LogUtils.getLogger().info("HG_CAMPAIGN_NATIVE_CONNECTION {}",
+                                new com.google.gson.Gson().toJson(java.util.Map.of(
+                                        "test",helper.testInfo.getTestName(),"ending",ending.name(),
+                                        "player",player.getUUID().toString(),"protocol",protocol,
+                                        "aftermath_observations",elapsed,
+                                        "aftermath_native_player_ticks",player.tickCount-enteredPlayerTick)));
+                        fixture.close(); helper.succeed();
+                    });
                     return;
                 }
                 helper.assertTrue(elapsed < 120, "Original aftermath entities did not settle within 120 actual ticks: "
@@ -1022,6 +1039,8 @@ public final class CampaignQuestGameTests {
     private static final class Fixture implements AutoCloseable {
         final GameTestHelper helper; final TestHunters nativeFixture; ServerPlayer current; boolean closed; int ownedSlot = -1;
         final BlockPos returnFeet;
+        boolean entryFailureReported;
+        String entryFailureJson = "";
         final java.util.Map<UUID, String> observedActorVoices = new java.util.HashMap<>();
         Fixture(GameTestHelper helper) {
             StoryTestDimensions.prepare(helper);
@@ -1070,11 +1089,87 @@ public final class CampaignQuestGameTests {
         }
         ServerPlayer player() { return current; }
         QuestProgress state() { return CampaignQuestService.progress(player()).orElseThrow(); }
-        void action(String id) {
+        void action(String id) { action(id, "fixture_direct"); }
+        void action(String id, String caller) {
             if (id.equals("ENTER")) { acknowledgeMovement(); assertSafeEntryFooting(); }
             var result = CampaignQuestService.act(player(), state().revision(), id);
-            helper.assertTrue(result.ok(), "Campaign action " + id + " accepted: " + result.message());
+            String failureDetails = id.equals("ENTER") && !result.ok() ? reportEntryFailure(caller, result.message()) : "";
+            helper.assertTrue(result.ok(), "Campaign action " + id + " accepted: " + result.message()
+                    + (failureDetails.isEmpty() ? "" : "; entry_observation=" + failureDetails));
             CampaignQuestService.progress(player()).ifPresent(state -> ownedSlot = state.slot());
+        }
+        /** One bounded failure-only observation. The original failed action and
+         * assertion remain authoritative; this never revives or moves an actor. */
+        String reportEntryFailure(String caller, String message) {
+            if (entryFailureReported) return entryFailureJson;
+            entryFailureReported = true;
+            try {
+                var player = player(); var progress = CampaignQuestService.progress(player).orElse(null);
+                var row = new java.util.LinkedHashMap<String, Object>();
+                row.put("scope", "FAILURE_ONLY_OBSERVATION_NO_ACCEPTANCE");
+                row.put("test", bounded(helper.testInfo.getTestName()));
+                row.put("action", "ENTER"); row.put("caller", bounded(caller)); row.put("message", bounded(message));
+                row.put("chapter", progress == null ? null : progress.chapter());
+                row.put("phase", progress == null ? null : progress.phase().name());
+                row.put("history_chapters", progress == null ? null : progress.history().stream().map(QuestProgress.ChapterRecord::chapter).limit(8).toList());
+                row.put("history_count", progress == null ? null : progress.history().size());
+                row.put("ending", progress == null ? null : progress.ending().name());
+                row.put("attempt", progress == null || progress.run() == null ? null : progress.run().id().toString());
+                row.put("player", player.getUUID().toString());
+                row.put("health", player.getHealth()); row.put("max_health", player.getMaxHealth());
+                row.put("alive", player.isAlive()); row.put("dead_or_dying", player.isDeadOrDying());
+                row.put("removed", player.isRemoved()); row.put("removal_reason", bounded(player.getRemovalReason()));
+                row.put("game_mode", player.gameMode.getGameModeForPlayer().getName());
+                row.put("spectator", player.isSpectator()); row.put("creative", player.isCreative());
+                row.put("entity_invulnerable", player.isInvulnerable());
+                row.put("ability_invulnerable", player.getAbilities().invulnerable);
+                row.put("food", player.getFoodData().getFoodLevel()); row.put("fall_distance", player.fallDistance);
+                row.put("remaining_fire_ticks", player.getRemainingFireTicks());
+                row.put("native_player_tick", player.tickCount); row.put("game_test_tick", helper.getTick());
+                row.put("world_tick", player.serverLevel().getGameTime());
+                row.put("dimension", player.level().dimension().location().toString());
+                row.put("position", List.of(player.getX(), player.getY(), player.getZ()));
+                var damage = player.getLastDamageSource();
+                if (damage == null) row.put("last_damage", null);
+                else {
+                    var detail = new java.util.LinkedHashMap<String, Object>();
+                    detail.put("type", damage.typeHolder().unwrapKey().map(key -> key.location().toString()).orElse(damage.getMsgId()));
+                    detail.put("message", bounded(damage.getLocalizedDeathMessage(player).getString()));
+                    detail.put("direct", observedIdentity(damage.getDirectEntity()));
+                    detail.put("owner", observedIdentity(damage.getEntity()));
+                    row.put("last_damage", detail);
+                }
+                var harmful = player.getActiveEffects().stream().filter(effect -> effect.getEffect().value().getCategory()
+                        == net.minecraft.world.effect.MobEffectCategory.HARMFUL).toList();
+                row.put("harmful_effect_count", harmful.size());
+                row.put("harmful_effects", harmful.stream().limit(16).map(effect -> java.util.Map.of(
+                        "type", bounded(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value())),
+                        "duration", effect.getDuration(), "amplifier", effect.getAmplifier())).toList());
+                row.put("caller_stack", java.util.Arrays.stream(new Exception().getStackTrace())
+                        .filter(frame -> frame.getClassName().startsWith(CampaignQuestGameTests.class.getName()))
+                        .limit(8).map(frame -> bounded(frame.toString())).toList());
+                String json = new com.google.gson.GsonBuilder().serializeNulls().create().toJson(row);
+                int bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
+                if (bytes <= 8192) entryFailureJson = json;
+                else entryFailureJson = new com.google.gson.GsonBuilder().create().toJson(java.util.Map.of(
+                        "scope", "FAILURE_ONLY_OBSERVATION_NO_ACCEPTANCE", "unavailable", "byte_limit", "actual_bytes", bytes));
+            } catch (RuntimeException failure) {
+                entryFailureJson = new com.google.gson.GsonBuilder().create().toJson(java.util.Map.of(
+                        "scope", "FAILURE_ONLY_OBSERVATION_NO_ACCEPTANCE", "unavailable", "reader",
+                        "reader", bounded(failure.getClass().getName())));
+            }
+            com.mojang.logging.LogUtils.getLogger().info("HG_CAMPAIGN_ENTRY_FAILURE {}", entryFailureJson);
+            return entryFailureJson;
+        }
+        static String bounded(Object value) {
+            if (value == null) return null;
+            String text = String.valueOf(value);
+            return text.length() <= 256 ? text : text.substring(0, 256) + "[omitted]";
+        }
+        static Object observedIdentity(net.minecraft.world.entity.Entity entity) {
+            return entity == null ? null : java.util.Map.of("uuid", entity.getUUID().toString(),
+                    "type", bounded(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())),
+                    "alive", entity.isAlive(), "removed", entity.isRemoved());
         }
         void afterEncounterReady(Runnable work) {
             afterEncounterReady(() -> {}, work);

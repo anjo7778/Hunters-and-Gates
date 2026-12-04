@@ -1,0 +1,46 @@
+{
+  "CampaignQuestGameTests.java.gz": {
+    "sha256": "1c1d4d0a180e7510ef5768977a3f8705ff5bb04e5cdbadfb4c21558478c8e266",
+    "bytes": 23191
+  },
+  "TestHunters.java.gz": {
+    "sha256": "59e79ea655d536dcbeeb2b3a8ab0f26d669427eabd1913d382251e29849487b7",
+    "bytes": 3375
+  },
+  "command.json": {
+    "sha256": "4b4db1d03a3d10989796f2b8e3c48764ad5854b80633b102d0437026c0bd75a1",
+    "bytes": 256
+  },
+  "exit.json": {
+    "sha256": "db6697d126bb07d7cd137a1fe140138bd1ecd79d2c654f933447acbdc07189a2",
+    "bytes": 78
+  },
+  "gametest-results.xml": {
+    "sha256": "bcabb9ae5b62e1bb632349f1a2d4e5e12ccd0f087bdbf0dfa4fc02011d34218f",
+    "bytes": 390
+  },
+  "latest.log.gz": {
+    "sha256": "97e30e18112f15eb0f04a0d22df803a9d5c522deed814c1ccccfe2d548a4d447",
+    "bytes": 13691
+  },
+  "receipt.json": {
+    "sha256": "d2fac7441f0f4a6ce051f411b071db2427956269765be5c439bcfedf5bf25589",
+    "bytes": 4170
+  },
+  "run-context.json": {
+    "sha256": "e8f3a8abeaaa7df09aa85fa18af1754db19891150554835baa88b72704bfe79a",
+    "bytes": 384
+  },
+  "runtime.log.gz": {
+    "sha256": "2acec28c2432d658bc6b9e797fe4874549e1c6384babd4c83f4150b548ad629f",
+    "bytes": 13548
+  },
+  "source-integrity-summary.json": {
+    "sha256": "4eb9560c0dc41addc4d8ce9edbce69639d67a5bdb8c7df10a5bb16983f41304a",
+    "bytes": 1176
+  },
+  "source-stability.json": {
+    "sha256": "d0ebf2337d3f0418fc31a540c44fc08f7861973fc02c31a22812111965fe766c",
+    "bytes": 196
+  }
+}

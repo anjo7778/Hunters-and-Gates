@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "head_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "pull_request_merge_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+  "shared_tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "rule": "Each failed exact-source job remains failed. Same-tree passing counterparts document nondeterminism and never override failures.",
+  "archives": [
+    {
+      "purpose": "native-modern pr",
+      "id": 15893097043,
+      "run_id": 47419132621,
+      "job_id": 145342745782,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "name": "huntersgates-modern-native-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "archive_bytes": 35044,
+      "archive_sha256": "4a69d512d3750abf01039210b733c873352bd6e44df58eb4b6f6cee09d13f046",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745782",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/artifacts/15893097043"
+    },
+    {
+      "purpose": "native-modern push",
+      "id": 15893326805,
+      "run_id": 47419125295,
+      "job_id": 145342709830,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "name": "huntersgates-modern-native-598e267053b0b743b6a6d7077454129df0151fb0",
+      "archive_bytes": 52277,
+      "archive_sha256": "dfa3970d9ede1e4d2b6d64097bc90c452fea30106f9943832b4cac9c4c9c23d1",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709830",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/artifacts/15893326805"
+    },
+    {
+      "purpose": "build-and-test push",
+      "id": 15888563830,
+      "run_id": 47419125295,
+      "job_id": 145342709120,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "name": "huntersgates-test-results-598e267053b0b743b6a6d7077454129df0151fb0",
+      "archive_bytes": 565018,
+      "archive_sha256": "39a6aba4d0620c4cbb5bbe251e651e47aa78799621a7dfd3ead10ed8f7c304f1",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709120",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/artifacts/15888563830"
+    },
+    {
+      "purpose": "build-and-test pr",
+      "id": 15891136124,
+      "run_id": 47419132621,
+      "job_id": 145342745267,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "name": "huntersgates-test-results-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "archive_bytes": 3087317,
+      "archive_sha256": "3fa863d786f3ae3698dad42318f1bdd59c9dd0426b59fba24fd4e75a49699075",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745267",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/artifacts/15891136124"
+    },
+    {
+      "purpose": "rendered-journeys pr",
+      "id": 15896655093,
+      "run_id": 47419132621,
+      "job_id": 145342745905,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "name": "huntersgates-modern-journeys-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "archive_bytes": 6283578,
+      "archive_sha256": "ea0e3d0b17157f14a5b4353bfc51cc79824fbf55d83da135a2addef82a830ebb",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745905",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/artifacts/15896655093"
+    },
+    {
+      "purpose": "rendered-cities push",
+      "id": 15896180767,
+      "run_id": 47419125295,
+      "job_id": 145342710231,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "name": "huntersgates-rendered-cities-598e267053b0b743b6a6d7077454129df0151fb0",
+      "archive_bytes": 35672,
+      "archive_sha256": "216de3dff54dce97818418781de6ec00dbd657fe5bb93a028ea91c0a700e54fb",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710231",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/artifacts/15896180767"
+    },
+    {
+      "purpose": "rendered-cities pr",
+      "id": 15894703371,
+      "run_id": 47419132621,
+      "job_id": 145342745677,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "name": "huntersgates-rendered-cities-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "archive_bytes": 2198625,
+      "archive_sha256": "ac6527946afe6cc44ffeb7f1ab1369181aed877b9dbb27c0fe4eb56459b731dc",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745677",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/artifacts/15894703371"
+    }
+  ],
+  "retained_files": [
+    {
+      "path": "originals/pr-landmark-full-native.xml",
+      "kind": "unchanged_original",
+      "bytes": 138971,
+      "sha256": "8b1037d3117eed89554046109ff617244ed2cd8e3eb62c5c9e65af94bb07f9bc",
+      "artifact_id": 15893097043,
+      "artifact_member": "full-native.xml"
+    },
+    {
+      "path": "originals/pr-landmark-full-landmark-failure-observation.json",
+      "kind": "unchanged_original",
+      "bytes": 38056,
+      "sha256": "526c1b0b5289257199fd476283bd104909983b63688cc8b19be62057e360113c",
+      "artifact_id": 15893097043,
+      "artifact_member": "full-landmark-failure-observation.json"
+    },
+    {
+      "path": "originals/pr-landmark-source.json",
+      "kind": "unchanged_original",
+      "bytes": 167,
+      "sha256": "ea33731818b57cef42a19abf14af3baf8b13b052b59cc3a8444521ead4f68d42",
+      "artifact_id": 15893097043,
+      "artifact_member": "source.json"
+    },
+    {
+      "path": "originals/push-build-native.xml",
+      "kind": "unchanged_original",
+      "bytes": 126098,
+      "sha256": "8f291fa39fdd5e8785bd548f05d17a772071bfcdd3f635c6eacc4df5244bcdfb",
+      "artifact_id": 15888563830,
+      "artifact_member": "gametest-world/gametest-results.xml"
+    },
+    {
+      "path": "originals/push-build-result.json",
+      "kind": "unchanged_original",
+      "bytes": 17957,
+      "sha256": "e6c07be3ddf58840cc06a1efb396041264184be4f9bf14286f8eb6118df38477",
+      "artifact_id": 15888563830,
+      "artifact_member": "result.json"
+    },
+    {
+      "path": "originals/push-npc-native.xml",
+      "kind": "unchanged_original",
+      "bytes": 828,
+      "sha256": "5bd020b23bf657c60b2ae0accc2691ce8551d2f42beefd0afa05ed5f2d1fc77e",
+      "artifact_id": 15888563830,
+      "artifact_member": "npc-aegis-acquisition/native.xml"
+    },
+    {
+      "path": "originals/push-npc-diagnostics.json",
+      "kind": "unchanged_original",
+      "bytes": 1239,
+      "sha256": "816c2b7bd4dd856924a568defd2f50618b7f10f973c2f438f5360928c3edb0d3",
+      "artifact_id": 15888563830,
+      "artifact_member": "npc-aegis-acquisition/diagnostics.json"
+    },
+    {
+      "path": "originals/push-npc-fresh-world.marker",
+      "kind": "unchanged_original",
+      "bytes": 37,
+      "sha256": "aa787051681e1e541b536d297477129d630961369318798b862eadfbae0e0b1d",
+      "artifact_id": 15888563830,
+      "artifact_member": "npc-aegis-acquisition/fresh-world.marker"
+    },
+    {
+      "path": "originals/push-npc-latest.scrubbed.log",
+      "kind": "unchanged_original",
+      "bytes": 142914,
+      "sha256": "f12ea79fd8b291a39ebed59924070d4a2178e307b4e2baa7a1ab9e795376f5bc",
+      "artifact_id": 15888563830,
+      "artifact_member": "npc-aegis-acquisition/latest.scrubbed.log"
+    },
+    {
+      "path": "originals/pr-journey-result.json",
+      "kind": "unchanged_original",
+      "bytes": 73260,
+      "sha256": "0068b882882b6024ba6589e0e8a09c05362983738d877f89eb6fddb3b7bc0b3e",
+      "artifact_id": 15896655093,
+      "artifact_member": "result.json"
+    },
+    {
+      "path": "originals/pr-journey-watchdog.txt",
+      "kind": "unchanged_original",
+      "bytes": 27163,
+      "sha256": "38f820b250004c24a84bad400967b10009a84e65b02a7744913c732be54113ab",
+      "artifact_id": 15896655093,
+      "artifact_member": "diagnostic-watchdog-modern-smoke.txt"
+    },
+    {
+      "path": "originals/build-job-metadata.json",
+      "kind": "unchanged_api_metadata_snapshot",
+      "bytes": 23244,
+      "sha256": "465019799ac9afb948a73449244559fcd3df19c3fcdb6e6cc8d868d5fce06b10",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-landmark/gametest-results.xml",
+      "kind": "focused_local_run",
+      "bytes": 292,
+      "sha256": "c797a9f19c816b9c50757200d173298127e4125b5d8231becb5afed2e777a22a",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-landmark/gradle.log",
+      "kind": "focused_local_run",
+      "bytes": 68559,
+      "sha256": "47b3826093b8bdbaef73aaa8f7c1e22cc1b3b808528eefd7e48e93b01b925c3e",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-landmark/receipt.json",
+      "kind": "focused_local_run",
+      "bytes": 1651,
+      "sha256": "d9de97656aa238e6b651e21c971da63dc058924a5a2a2cb88e39a9048951582d",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-landmark/source-before.json",
+      "kind": "focused_local_run",
+      "bytes": 596,
+      "sha256": "535ee48c3860add1f0652d41da396025c0bf2b5f40e0a76bd1b09f5af2df2290",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "derived/build-counterpart-comparison.json",
+      "kind": "derived_comparison",
+      "bytes": 3125,
+      "sha256": "eb19e3b6e39dc0f6e960baff49030bf08af841303f35fc7889bd3ec7276a027d",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "derived/native-modern-analysis.json",
+      "kind": "derived_comparison",
+      "bytes": 8857,
+      "sha256": "77247365b01b2d276d85bc0338e75ddf0d7133b1b27a8afa18e0af8c05947280",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-exceptional-diagnostic/receipt.json",
+      "kind": "focused_original_assertion_diagnostic",
+      "bytes": 2596,
+      "sha256": "ff3e54ac1bc2f62a8ff6ccf576146499d5b319ddf6c24f59a6473e1bcd6bae5e",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-exceptional-diagnostic/gametest-results.xml",
+      "kind": "focused_original_assertion_diagnostic",
+      "bytes": 294,
+      "sha256": "53076f93ff3c27c09b5947f60f3bb18a94eebfb9d7738c5e13fa63af79dce615",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-exceptional-diagnostic/runtime.log",
+      "kind": "focused_original_assertion_diagnostic",
+      "bytes": 64976,
+      "sha256": "610009fbc8a3a71f5676a437f6ab7c3bd86741e7665620d3420aa641b9ec8ebd",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-exceptional-diagnostic/source-hashes-before.json",
+      "kind": "focused_original_assertion_diagnostic",
+      "bytes": 912,
+      "sha256": "8c69a9c931c3adaf58834fbf63c8835dca8cffbe43a2da5f63e6da9d216d28dc",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "derived/pr-journey-boundary-review.json",
+      "kind": "read_only_original_artifact_review",
+      "bytes": 23235,
+      "sha256": "53d1092a3f5a5aa6898cacd8cdb1b2ffbe5dbf0e5dc5cbfd416fdfee8f278420",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "derived/pr-journey-strict-verifier.json",
+      "kind": "read_only_original_artifact_review",
+      "bytes": 430,
+      "sha256": "2931420b0cb0c53d77f4693fd6c4d3b3fc117028ed2cb439701dea7a84186d4f",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "derived/pr-journey-strict-verifier.log",
+      "kind": "read_only_original_artifact_review",
+      "bytes": 1594,
+      "sha256": "51e3edbc2f185ab561211176e470e548dc3a213173ba6675bd22205edf64c87e",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/command.json",
+      "kind": "focused_local_npc_verification",
+      "bytes": 171,
+      "sha256": "eae6fe1b07261eaa55819bf0d6ae8ae520b49ea7cf95adaaf36dbeb619f61e3c",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/exit.json",
+      "kind": "focused_local_npc_verification",
+      "bytes": 20,
+      "sha256": "c351a7b00a5749f95506b1d6d1cc8ca094b4f535223e7406dc35d54226f3458f",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/source-stability.json",
+      "kind": "focused_local_npc_verification",
+      "bytes": 85,
+      "sha256": "4c67920f259f8d9bc7554d3d0e45327ed1b88a92ac65bf3e9b9213bc54bfa787",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/runtime.log",
+      "kind": "focused_local_npc_verification",
+      "bytes": 105341,
+      "sha256": "d25fd5e7459d8acda768d309e1a24dc73e918f0bed6a51fc828f596c1e8436c6",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/strict-verification/result.json",
+      "kind": "focused_local_npc_verification",
+      "bytes": 1821,
+      "sha256": "a111c8d3e45e7b1e74706468bcf99b5caf8b644de1d595d821372b7aaa2d4039",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/strict-verification/native.xml",
+      "kind": "focused_local_npc_verification",
+      "bytes": 262,
+      "sha256": "4f2bd52bab7f55094a69260295081ddecdc854c2bfe01acd15d97ca6d5dd62bc",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/strict-verification/evidence.json",
+      "kind": "focused_local_npc_verification",
+      "bytes": 5773,
+      "sha256": "e41a7bde80668db17864385cfcc1781539b462ebf08d718887a90551c6b72411",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/strict-verification/fresh-world.marker",
+      "kind": "focused_local_npc_verification",
+      "bytes": 37,
+      "sha256": "fff601c022d314e714658c775fa302f5b3dacb1d8184acd81fd94cb4b8542af5",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/strict-verification/native-data/npc-aegis-acquired-inventory.nbt",
+      "kind": "focused_local_npc_verification",
+      "bytes": 292,
+      "sha256": "cb096f53c2681a5dafde8c0748fa7b5d435fe6bd81a3c25710865ca2bccdef45",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/strict-verification/native-data/huntersgates_unique_aegis.dat",
+      "kind": "focused_local_npc_verification",
+      "bytes": 323,
+      "sha256": "1e8e23ef9e9aff70128b92cafd009677305d782701a7c23b7ff88a2423d582e7",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "local-npc/strict-verification/native-data/npc-aegis-restored-ledger.dat",
+      "kind": "focused_local_npc_verification",
+      "bytes": 302,
+      "sha256": "95c166eea70d5fd98e88f8b0b6c7e8b130b904b615647441a74fb4c0ab5c05fd",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "originals/push-city-native.xml",
+      "kind": "unchanged_original",
+      "bytes": 131181,
+      "sha256": "6b6d0e66366d4d43193f4753a266263080881170a91046dba24813a1d9f4e0ba",
+      "artifact_id": 15896180767,
+      "artifact_member": "native-city-tests.xml"
+    },
+    {
+      "path": "originals/push-city-job.json",
+      "kind": "unchanged_api_metadata_snapshot",
+      "bytes": 5016,
+      "sha256": "960addc206d210c9a8022973175a4e84e34983c781adf8760b437869dfdbb4fa",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "originals/push-city-artifact.json",
+      "kind": "unchanged_api_metadata_snapshot",
+      "bytes": 801,
+      "sha256": "894d19271c1dcd7ff6af72d279d83b6d35bc4f92e13449a55107c0653d7cd202",
+      "artifact_id": null,
+      "artifact_member": null
+    },
+    {
+      "path": "derived/city-failure-analysis.json",
+      "kind": "derived_read_only_failure_analysis",
+      "bytes": 5022,
+      "sha256": "dfabde9639fdbb200062bb3175502ef820f9b1fc1753a32e64b3fb890921cd6a",
+      "artifact_id": null,
+      "artifact_member": null
+    }
+  ],
+  "limits": {
+    "original_archives_retained_outside_repo": true,
+    "full_npc_source_manifest_included": false,
+    "native_complete_job_logs": "Unavailable: connector returned Transport closed. Original artifact XML and retained diagnostics are authoritative.",
+    "local_scope": "Landmark and NPC focused corrections are locally verified on their captured source. Exceptional original-assertion control is diagnostic only. No new hosted acceptance is inferred."
+  },
+  "omitted_local_npc_checkpoints": [
+    {
+      "omitted_bundle_path": "local-npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt",
+      "retained_original_path": "/workspace/scratch/2c3b3619963b/npc-custody-validation/strict-verification/native-data/npc-aegis-funded-escrow.nbt",
+      "bytes": 962992,
+      "sha256": "4e0610be77479f3a7000e78f5f0c6b37b9f50d79c8e992bf389d85c452dc0162",
+      "verified_by": "local-npc/strict-verification/result.json"
+    },
+    {
+      "omitted_bundle_path": "local-npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt",
+      "retained_original_path": "/workspace/scratch/2c3b3619963b/npc-custody-validation/strict-verification/native-data/npc-aegis-restored-escrow.nbt",
+      "bytes": 963155,
+      "sha256": "ebaf3556506495ba3e854c7c733e270c3b2ee3c125f8d15db1bfb08ce4202aeb",
+      "verified_by": "local-npc/strict-verification/result.json"
+    }
+  ],
+  "local_followup_runs": [
+    {
+      "scope": "Preserved first city diagnostic; actual failures are negative evidence, not acceptance",
+      "path": "local-city-entry-diagnostic/receipt.json",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/campaign-city-entry-diagnostic",
+      "native_cases": 3,
+      "failures": 3,
+      "source_monitor": "3273 Java/JSON/TOML files, unchanged; other resources outside original monitor"
+    },
+    {
+      "scope": "Corrected original three city endings; stable local modified source, not hosted acceptance",
+      "path": "local-city-keepalive-corrected/receipt.json",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/campaign-city-keepalive-corrected",
+      "native_cases": 3,
+      "failures": 0,
+      "source_monitor": "All3495 addon/src files and file set unchanged"
+    },
+    {
+      "scope": "Separate real native answered/passive-client protocol control; stable local modified source",
+      "path": "local-native-client-protocol/receipt.json",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/native-client-protocol-control",
+      "native_cases": 1,
+      "failures": 0,
+      "source_monitor": "All3496 addon/src files and file set unchanged"
+    },
+    {
+      "scope": "Deterministic original fallback negative and corrected positive retained separately",
+      "path": "local-exceptional-fallback/README.md",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback",
+      "negative_native_cases": 1,
+      "expected_negative_failures": 1,
+      "corrected_native_cases": 1,
+      "corrected_failures": 0
+    },
+    {
+      "scope": "Fresh final-combined-source God strict pass and independent NPC custody failure preserved separately; stable local modified source",
+      "path": "local-acquisitions-combined/summary.json",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/followup-acquisition-validation",
+      "god_native_cases": 1,
+      "god_failures": 0,
+      "god_strict_verifier": "pass",
+      "npc_native_cases": 1,
+      "npc_failures": 1,
+      "source_monitor": "All3496 addon/src files and file set unchanged; both complete monitor manifests haveSHA25624c617cf4b16a5fd2fb39e2d4ac13878f6787bcf6f95d7ad24f82086a4a2619f"
+    },
+    {
+      "scope": "NPC post-handler20-tick-cadence observation only; original behavior unchanged",
+      "path": "local-npc-cadence-diagnostic/scope.json",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/npc-native-cadence-diagnostic",
+      "native_cases": 1,
+      "failures": 0,
+      "strict_verifier": "pass",
+      "not_a_behavior_correction": true
+    },
+    {
+      "scope": "Final controlled pickup fixture correction, native and strict pass, stable locally modified source",
+      "path": "local-npc-controlled-pickup-corrected/strict-verification/result.json",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/npc-controlled-pickup-corrected",
+      "native_cases": 1,
+      "failures": 0,
+      "source_files_unchanged": 3496
+    },
+    {
+      "scope": "Full Python gate then affected final-source NPC verifier rerun; separate executions",
+      "path": "local-python-gate/receipt.json",
+      "full_python_tests": 914,
+      "targeted_final_npc_tests": 14,
+      "targeted_receipt": "local-python-npc-evidence-final/receipt.json"
+    },
+    {
+      "scope": "Fresh final Java units/build/client compilation on stable local modified source",
+      "path": "local-final-build/receipt.json",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/followup-final-build",
+      "java_tests": 1056,
+      "suites": 248,
+      "source_and_gradle_inputs_unchanged": 3499
+    },
+    {
+      "scope": "Complete local general native attempt incomplete; no accepted full-profile result",
+      "path": "local-general-native-incomplete/incomplete-scope.json",
+      "raw_directory": "/workspace/scratch/2c3b3619963b/followup-final-native-full",
+      "wrapper_process_exit": 1,
+      "native_java_process_exit": 137,
+      "final_xml_present": false,
+      "source_files_unchanged": 3496
+    }
+  ],
+  "final_original_hosted_jobs": {
+    "raw_path": "/workspace/scratch/2c3b3619963b/story-original-hosted-final-jobs.json",
+    "uncompressed_sha256": "58f1174516172f7ee9daf7b5f6002d729505d697146a17f476384f21380672bb",
+    "uncompressed_bytes": 140372,
+    "retained_lossless_copy": "originals/final-hosted-jobs.json.gz",
+    "computed_summary": "derived/final-hosted-jobs-summary.json"
+  },
+  "original_npc_layout_review": {
+    "original_directory": "/workspace/scratch/2c3b3619963b/native-pickup-investigation",
+    "retained": [
+      "derived/failed-original-layout-seed.json",
+      "derived/failed-original-gate-summary.json",
+      "derived/offline-layout-feasibility.json",
+      "derived/failed-original-gate-chunk.nbt"
+    ],
+    "scope": "Original seed and small raw gate record recovered; native room placements/event order not reconstructed. Full bytecode disassemblies remain in original directory with hashes recorded in offline-layout-feasibility.json."
+  },
+  "hosted_rendered_review": {
+    "path": "hosted-rendered-598e267/README.md",
+    "scope": "Four original modern rendered outcomes independently verified; failed PR unchanged; source-scoped earlier story/era context is not a new run."
+  }
+}

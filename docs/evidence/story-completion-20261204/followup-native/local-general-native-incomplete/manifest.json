@@ -1,0 +1,26 @@
+{
+  "command.json": {
+    "bytes": 225,
+    "sha256": "51783203fc9de138c0a377a1fdf4d087b7cfd42f31f153df073565d70374c818"
+  },
+  "incomplete-scope.json": {
+    "bytes": 2717,
+    "sha256": "6411780db2d21c5e3860c6058160f832799a7936ecf356ade832c519c3e8e453"
+  },
+  "latest.log.gz": {
+    "bytes": 63361,
+    "sha256": "0e379dd7e1702b62f6579527cbe29d87612ae341aef4138f5ca537805978787e"
+  },
+  "omitted-source-monitors.json": {
+    "bytes": 499,
+    "sha256": "0c3449595582f25913a0745b6efe687125b306cf4652387f059ca894fa6fbd5d"
+  },
+  "receipt.json": {
+    "bytes": 633,
+    "sha256": "44c3dfa147c056e4389f01c3d7706eb599dc1d6295bacdf5b5af9dee8c3f47be"
+  },
+  "runtime.log.gz": {
+    "bytes": 46367,
+    "sha256": "4e44614959e983e0265d3a554047d37b54f6f24586206abc87c85cd3f299c09f"
+  }
+}

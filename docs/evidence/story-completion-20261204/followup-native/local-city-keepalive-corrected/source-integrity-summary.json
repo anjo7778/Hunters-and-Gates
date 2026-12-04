@@ -1,0 +1,21 @@
+{
+  "scope": "Exact full monitor originals remain outside repository; source-stability.json reports all3495 files and file set unchanged",
+  "omitted_complete_manifests": {
+    "source-hashes-before.json": {
+      "original_path": "/workspace/scratch/2c3b3619963b/campaign-city-keepalive-corrected/source-hashes-before.json",
+      "sha256": "951c9f216a3e8fc5bf20966c71f67bb1ad790fe607647376847a5e7c909b0790",
+      "bytes": 544594
+    },
+    "source-hashes-after.json": {
+      "original_path": "/workspace/scratch/2c3b3619963b/campaign-city-keepalive-corrected/source-hashes-after.json",
+      "sha256": "951c9f216a3e8fc5bf20966c71f67bb1ad790fe607647376847a5e7c909b0790",
+      "bytes": 544594
+    }
+  },
+  "selected_source_sha256": {
+    "TestHunters.java": "68bb90edf8dec2c64811ad605f4cb5c57ce7e9441c3163df0b08c15f0c8d659b",
+    "CampaignQuestGameTests.java": "d4132e826f5ef4b3761d11969e612978c318f9b0d9351cac1e50292e695a8a3a",
+    "NativeSocietyGodAcquisitionGameTests.java": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346",
+    "NativeSocietyNpcAegisAcquisitionGameTests.java": "4154ccb219e44ebab3f7ed2cd3d71b3425fc5eaa39b2853826f1dd68aed0e756"
+  }
+}

@@ -5,6 +5,11 @@ following corrections. It does not turn earlier or focused checks into acceptanc
 of the corrected source. Current combined acceptance is reported on
 [PR 203](https://github.com/anjo7778/Hunters-and-Gates/pull/203).
 
+The [subsequent hosted failures and native fixture corrections](followup-native/README.md)
+retain the original results for published source `598e267053b0b743b6a6d7077454129df0151fb0`
+and distinguish each focused local correction from complete hosted acceptance.
+The sections below preserve the preceding correction cycle and its original scope.
+
 ## Original hosted result
 
 [Run 47383813905](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47383813905)

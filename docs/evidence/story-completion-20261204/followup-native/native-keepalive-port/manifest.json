@@ -1,0 +1,14 @@
+{
+  "README.md": {
+    "bytes": 2059,
+    "sha256": "9e1fa2af21998eedc46100ab03a257e0d610d20ab6bd9b04a8dff4b641a77021"
+  },
+  "applied-keepalive.patch": {
+    "bytes": 5780,
+    "sha256": "95a31f69a66a345cd16b1f3bf6fe3110f8bc844ca40276514fa410eb97fa746f"
+  },
+  "provenance.json": {
+    "bytes": 5826,
+    "sha256": "3a4d0cd25135db71110870b8fa3b12af2122132daedd6e1f433cbe8d5fd0fe06"
+  }
+}

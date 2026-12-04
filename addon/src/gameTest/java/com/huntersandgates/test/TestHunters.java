@@ -33,6 +33,10 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
     private boolean observing;
+    private long observedLoginNanos;
+    private int observedLoginPlayerTick;
+    private int nativeKeepAliveChallenges;
+    private int nativeKeepAliveResponses;
 
     private TestHunters(GameTestHelper helper) {
         this(helper, helper.getLevel(), false);
@@ -132,6 +136,8 @@ public final class TestHunters implements AutoCloseable {
         // The native GameTest level defaults to Creative. These real opponents
         // explicitly enter Survival after login so native casts must pay.
         if(opposingLogin)player.setGameMode(GameType.SURVIVAL);
+        observedLoginNanos=System.nanoTime();
+        observedLoginPlayerTick=player.tickCount;
         observing=true;
     }
     /** Observe packets actually sent by the native listener through its mock transport. */
@@ -147,12 +153,37 @@ public final class TestHunters implements AutoCloseable {
         return List.copyOf(sent);
     }
 
-    /** Complete only teleports actually sent by the original server listener.
+    /** Complete only teleports and keepalive challenges actually sent by the original server listener.
      * This models the client's required acknowledgement, including removal of
-     * vanilla dimension-transfer damage protection; it does not set that flag. */
+     * vanilla dimension-transfer damage protection; it does not set that flag.
+     * Packet observation alone remains passive; only this explicit client step
+     * answers a real challenge, without changing native timeout state or clocks. */
     void acknowledgeNativeTeleports(){
-        for(var packet:drainOutboundPackets())if(packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)
-            player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+        for(var packet:drainOutboundPackets()){
+            if(packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)
+                player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+            else if(packet instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket challenge){
+                nativeKeepAliveChallenges++;
+                var response=new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(challenge.getId());
+                player.connection.handleKeepAlive(response);
+                nativeKeepAliveResponses++;
+                // At most four original challenge/response pairs per fixture;
+                // aggregate counts remain available without an unbounded log.
+                if(nativeKeepAliveResponses<=4)com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_NATIVE_TEST_KEEPALIVE_RESPONSE player={} challenge={} response={} count={} nativeTick={}",
+                        player.getUUID(),challenge.getId(),response.getId(),nativeKeepAliveResponses,player.tickCount);
+            }
+        }
+    }
+
+    record NativeProtocolObservation(long loginMillis, int challengesObserved, int responsesSubmitted,
+                                     int nativePlayerTickDelta, boolean connected,
+                                     boolean originalPlayerRegistered, boolean originalListenerPlayer) {}
+    NativeProtocolObservation nativeProtocolObservation(){
+        return new NativeProtocolObservation(observedLoginNanos==0?-1:(System.nanoTime()-observedLoginNanos)/1_000_000L,
+                nativeKeepAliveChallenges,nativeKeepAliveResponses,player.tickCount-observedLoginPlayerTick,
+                transport.isConnected(),player.server.getPlayerList().getPlayer(player.getUUID())==player,
+                transport.getPacketListener()==player.connection&&player.connection.getPlayer()==player);
     }
 
     @Override

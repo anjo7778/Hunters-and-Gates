@@ -1,0 +1,65 @@
+{
+  "scope": "DIAGNOSTIC_ONLY_FIRST_FRESH_CITY_THREE_ENDING_CONTROL",
+  "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "source": "stable locally modified workspace including diagnostic-only Campaign ENTER observation; no survival changes",
+  "command": [
+    "python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PgameTestFilter=.*(guardianjourney|seekerjourney|vanguardjourney).*",
+    ":runGameTestServer"
+  ],
+  "exit_code": 1,
+  "native_exit_code": 3,
+  "native_tests": 3,
+  "failures": 3,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "vanguardjourney",
+      "time": "31.241",
+      "failures": [
+        "(-10136664, -60, 638766) Original aftermath entities did not settle within 120 actual ticks: phase=ENDED,chapter=6,slot=0,dimension=huntersgates:story_realm,waited=120,nativePlayerTicks=69,actors=[SCOUT:52241ab6-2221-4f7c-b7ee-15004f1d9b32:SAFE=not loaded, ARCHIVIST:994f935a-46ee-412a-9e8a-a416b131ba95:SAFE=not loaded, WARDEN:f41e3357-5adf-4921-9ab5-7e6239af25b0:SAFE=not loaded],chunks=[2:2[loaded=false,entityTicking=false], 2:3[loaded=false,entityTicking=false], 2:4[loaded=false,entityTicking=false], 2:5[loaded=false,entityTicking=false], 3:2[loaded=false,entityTicking=false], 3:3[loaded=true,entityTicking=false], 3:4[loaded=false,entityTicking=false], 3:5[loaded=false,entityTicking=false], 4:2[loaded=false,entityTicking=false], 4:3[loaded=false,entityTicking=false], 4:4[loaded=false,entityTicking=false], 4:5[loaded=false,entityTicking=false], 5:2[loaded=false,entityTicking=false], 5:3[loaded=false,entityTicking=false], 5:4[loaded=false,entityTicking=false], 5:5[loaded=false,entityTicking=false]]"
+      ]
+    },
+    {
+      "name": "seekerjourney",
+      "time": "30.499",
+      "failures": [
+        "(-10136651, -60, 638766) Original aftermath entities did not settle within 120 actual ticks: phase=ENDED,chapter=6,slot=1,dimension=huntersgates:story_realm,waited=120,nativePlayerTicks=31,actors=[SCOUT:df7be33a-0078-4fb6-bfeb-af411e05ddf9:SAFE=not loaded, ARCHIVIST:b2d6e2bd-f0c9-4d41-823f-4cdd23a70be2:SAFE=entity.minecraft.villager[alive=true,removed=null,position=(176.4944270057127, 65.0, 48.08135103809245),entityTicking=false], WARDEN:374994ea-2b68-41ab-9bb6-0e4a19c23a0e:SAFE=not loaded],chunks=[10:2[loaded=false,entityTicking=false], 10:3[loaded=false,entityTicking=false], 10:4[loaded=false,entityTicking=false], 10:5[loaded=false,entityTicking=false], 11:2[loaded=false,entityTicking=false], 11:3[loaded=true,entityTicking=false], 11:4[loaded=false,entityTicking=false], 11:5[loaded=false,entityTicking=false], 12:2[loaded=false,entityTicking=false], 12:3[loaded=false,entityTicking=false], 12:4[loaded=false,entityTicking=false], 12:5[loaded=false,entityTicking=false], 13:2[loaded=false,entityTicking=false], 13:3[loaded=false,entityTicking=false], 13:4[loaded=false,entityTicking=false], 13:5[loaded=false,entityTicking=false]]"
+      ]
+    },
+    {
+      "name": "guardianjourney",
+      "time": "30.975",
+      "failures": [
+        "(-10136638, -60, 638766) Original aftermath entities did not settle within 120 actual ticks: phase=ENDED,chapter=6,slot=2,dimension=huntersgates:story_realm,waited=120,nativePlayerTicks=1,actors=[SCOUT:4ca2a53e-79e1-4833-ab99-bfdabbe2475f:SAFE=not loaded, ARCHIVIST:6b10fcd6-57e5-481a-9dae-a3ab12455786:SAFE=not loaded, WARDEN:948a9bd1-330b-4dc7-b04b-dd97e21e23d7:SAFE=not loaded],chunks=[18:2[loaded=false,entityTicking=false], 18:3[loaded=false,entityTicking=false], 18:4[loaded=false,entityTicking=false], 18:5[loaded=false,entityTicking=false], 19:2[loaded=false,entityTicking=false], 19:3[loaded=true,entityTicking=false], 19:4[loaded=false,entityTicking=false], 19:5[loaded=false,entityTicking=false], 20:2[loaded=false,entityTicking=false], 20:3[loaded=false,entityTicking=false], 20:4[loaded=false,entityTicking=false], 20:5[loaded=false,entityTicking=false], 21:2[loaded=false,entityTicking=false], 21:3[loaded=false,entityTicking=false], 21:4[loaded=false,entityTicking=false], 21:5[loaded=false,entityTicking=false]]"
+      ]
+    }
+  ],
+  "entry_failure_observations": 0,
+  "source_stability": {
+    "scope": "All addon/src .java, .json, and .toml files (the exact pre-run monitor); other resource suffixes were not snapshotted before this run",
+    "monitored_files": 3273,
+    "after_files": 3273,
+    "changed": [],
+    "added": [],
+    "removed": [],
+    "all_unchanged": true,
+    "unmonitored_resources_present_after": 222
+  },
+  "full_save_messages": [
+    "[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved",
+    "[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (judgment_hall): All chunks are saved",
+    "[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved",
+    "[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved",
+    "[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (cartenon_temple): All chunks are saved",
+    "[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_d): All chunks are saved",
+    "[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (story_realm): All chunks are saved",
+    "[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "conclusion": "No unavailable ENTER reproduction. All three original aftermath settle guards failed at 120 observations, with insufficient actual native player ticks and most original room chunks not loaded/entity ticking. This does not resolve the original city failure."
+}

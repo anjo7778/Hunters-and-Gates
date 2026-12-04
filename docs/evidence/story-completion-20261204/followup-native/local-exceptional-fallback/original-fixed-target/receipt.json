@@ -1,0 +1,19 @@
+{
+  "scope": "Deliberately occupied preferred native admission; unchanged original fixed target and positive assertions. Expected diagnostic failure, not acceptance.",
+  "process_exit": 1,
+  "tests": 1,
+  "failures": [
+    {
+      "name": "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+      "message": "(3689107, -60, -13692889) The actual native navigation moved the conserved individual toward its personally selected target; plan=Optional[Plan[individual=960b04e1-c316-33e3-b52b-b24b5f3d9005, home=Region[x=14410, z=-53488], sequence=1, goal=PURSUE_INTRUDER, status=ACTIVE, target=f7557c89-bde3-4b25-bf2a-8849c15ab470, lastSeen=Point[x=3689105, y=-20, z=-13692885], started=164, observed=184, updated=184, initialDistanceSquared=0.0, closestDistanceSquared=0.0, initialHealth=1.0, health=1.0, acceptedHits=1, lastHit=165]] start=(3689105.5, -20.0, -1.36928845E7) targetStart=(3689105.5, -20.0, -1.36928845E7) initialSeparationSquared=0.0 guard=(3689105.5, -20.0, -1.36928845E7) movedSquared=0.0 target=Husk['Husk'/3, l='ServerLevel[Test Level]', x=3689105.50, y=-20.00, z=-13692884.80] ai=true path=Path(length=1) ticks=22 victim=6.0 alive=true attacker=MonsterGuardEntity['death warden'/2, l='ServerLevel[Test Level]', x=3689105.50, y=-20.00, z=-13692884.50]"
+    }
+  ],
+  "source_files_checked": 3273,
+  "source_hashes_unchanged": true,
+  "fixture_sha256": "a464abeb2d5e78d6c40683d863e1ba5b961c9eec50a41695af9a8e26ed398959",
+  "full_dimension_save": true,
+  "approach": [
+    "[17:39:58] [Server thread/INFO] [co.hu.te.NativeSocietyExceptionalObjectiveGameTests/]: HG_NATIVE_OBJECTIVE_APPROACH plan=Optional[Plan[individual=960b04e1-c316-33e3-b52b-b24b5f3d9005, home=Region[x=14410, z=-53488], sequence=1, goal=PURSUE_INTRUDER, status=ACTIVE, target=f7557c89-bde3-4b25-bf2a-8849c15ab470, lastSeen=Point[x=3689105, y=-20, z=-13692885], started=164, observed=184, updated=184, initialDistanceSquared=0.0, closestDistanceSquared=0.0, initialHealth=1.0, health=1.0, acceptedHits=1, lastHit=165]] start=(3689105.5, -20.0, -1.36928845E7) targetStart=(3689105.5, -20.0, -1.36928845E7) initialSeparationSquared=0.0 guard=(3689105.5, -20.0, -1.36928845E7) movedSquared=0.0 target=Husk['Husk'/3, l='ServerLevel[Test Level]', x=3689105.50, y=-20.00, z=-13692884.80] ai=true path=Path(length=1) ticks=22 victim=6.0 alive=true attacker=MonsterGuardEntity['death warden'/2, l='ServerLevel[Test Level]', x=3689105.50, y=-20.00, z=-13692884.50]"
+  ],
+  "xml_sha256": "8708f0c1e5e376e558f428171526f7294becaf7c1960ce8db00205a8db83183b"
+}

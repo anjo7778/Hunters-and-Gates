@@ -1,0 +1,186 @@
+{
+  "scope": "Exact parsed native observation objects from original runtime.log; no acceptance inferred",
+  "raw_log_sha256": "f5b26c5eb54f1cac1019029736500529ca94b27269850ce2ec0dc95aa2b971e7",
+  "observations": [
+    {
+      "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+      "trigger": "first_uncollected_original_core",
+      "elapsed_native_ticks": 40,
+      "player": [
+        4002.325779983393,
+        99.5,
+        4156.212099808567
+      ],
+      "npc": [
+        4003.2885304179267,
+        98.0,
+        4158.228056851753
+      ],
+      "native_player_has_system": false,
+      "native_exit": [
+        4104,
+        97,
+        4110
+      ],
+      "cached_instance_completed": true,
+      "cached_return_deferred": true,
+      "cached_return_suppressed": false,
+      "boss_removed": false,
+      "boss_alive": false,
+      "boss_tick_count": 2358,
+      "original_core_collected": false,
+      "held_native_data_has_same_commerce": true,
+      "held_native_data_has_original_core_lot": false,
+      "npc_no_ai": false,
+      "npc_tick_count": 2343,
+      "npc_velocity": [
+        -0.14227706555181652,
+        -0.0784000015258789,
+        -0.0021949989221156803
+      ],
+      "npc_has_live_target": false,
+      "native_active_roster_rows": 8,
+      "original_drop": {
+        "velocity": [
+          2.5745695772349794e-05,
+          -0.04,
+          9.954891605813377e-05
+        ],
+        "npc_line_of_sight": true,
+        "position": [
+          4004.7885304179267,
+          97.0,
+          4158.228056851753
+        ],
+        "removed": false,
+        "pickup_delay": false,
+        "loaded": true,
+        "alive": true,
+        "npc_distance_squared": 3.25,
+        "matches_original": true
+      },
+      "loaded_entity_scan_limit": 1024,
+      "loaded_entities_inspected": 86,
+      "scan_truncated": false,
+      "loaded_return_portals": 1,
+      "loaded_native_cartenon_gate_positions": [],
+      "loaded_same_instance_portals": 1,
+      "portal_details": [
+        {
+          "distance_squared": 12535.417304910325,
+          "removed": false,
+          "ticks": 41,
+          "same_instance": true,
+          "position": [
+            4104.5,
+            97.0,
+            4110.5
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+      "trigger": "original_post_discovery_deadline",
+      "elapsed_native_ticks": 4000,
+      "player": [
+        4002.325779983393,
+        99.5,
+        4156.212099808567
+      ],
+      "npc": [
+        4004.5237623792323,
+        97.0,
+        4159.7595376406125
+      ],
+      "native_player_has_system": false,
+      "native_exit": [
+        4104,
+        97,
+        4110
+      ],
+      "cached_instance_completed": true,
+      "cached_return_deferred": true,
+      "cached_return_suppressed": false,
+      "boss_removed": true,
+      "boss_alive": false,
+      "boss_tick_count": 2365,
+      "original_core_collected": false,
+      "held_native_data_has_same_commerce": true,
+      "held_native_data_has_original_core_lot": false,
+      "npc_no_ai": false,
+      "npc_tick_count": 6303,
+      "npc_velocity": [
+        -0.19456336666364787,
+        -0.0784000015258789,
+        0.0025104600976350554
+      ],
+      "npc_has_live_target": false,
+      "native_active_roster_rows": 8,
+      "original_drop": {
+        "velocity": [
+          1.242512261754631e-233,
+          -0.04,
+          4.804327291844027e-233
+        ],
+        "npc_line_of_sight": true,
+        "position": [
+          4004.7885304179267,
+          97.0,
+          4158.228056851753
+        ],
+        "removed": false,
+        "pickup_delay": false,
+        "loaded": true,
+        "alive": true,
+        "npc_distance_squared": 2.4155355209609914,
+        "matches_original": true
+      },
+      "loaded_entity_scan_limit": 1024,
+      "loaded_entities_inspected": 85,
+      "scan_truncated": false,
+      "loaded_return_portals": 1,
+      "loaded_native_cartenon_gate_positions": [],
+      "loaded_same_instance_portals": 1,
+      "portal_details": [
+        {
+          "distance_squared": 12535.417304910325,
+          "removed": false,
+          "ticks": 4001,
+          "same_instance": true,
+          "position": [
+            4104.5,
+            97.0,
+            4110.5
+          ]
+        }
+      ]
+    }
+  ],
+  "selected_original_log_rows": [
+    {
+      "line": 536,
+      "text": "[18:11:48] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_NATIVE_TEST_KEEPALIVE_RESPONSE count=1"
+    },
+    {
+      "line": 622,
+      "text": "[18:11:54] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_RETURN_PORTAL_OBSERVATION {\"scope\":\"OBSERVATION_ONLY_NO_ACCEPTANCE\",\"trigger\":\"first_uncollected_original_core\",\"elapsed_native_ticks\":40,\"player\":[4002.325779983393,99.5,4156.212099808567],\"npc\":[4003.2885304179267,98.0,4158.228056851753],\"native_player_has_system\":false,\"native_exit\":[4104,97,4110],\"cached_instance_completed\":true,\"cached_return_deferred\":true,\"cached_return_suppressed\":false,\"boss_removed\":false,\"boss_alive\":false,\"boss_tick_count\":2358,\"original_core_collected\":false,\"held_native_data_has_same_commerce\":true,\"held_native_data_has_original_core_lot\":false,\"npc_no_ai\":false,\"npc_tick_count\":2343,\"npc_velocity\":[-0.14227706555181652,-0.0784000015258789,-0.0021949989221156803],\"npc_has_live_target\":false,\"native_active_roster_rows\":8,\"original_drop\":{\"velocity\":[2.5745695772349794E-5,-0.04,9.954891605813377E-5],\"npc_line_of_sight\":true,\"position\":[4004.7885304179267,97.0,4158.228056851753],\"removed\":false,\"pickup_delay\":false,\"loaded\":true,\"alive\":true,\"npc_distance_squared\":3.25,\"matches_original\":true},\"loaded_entity_scan_limit\":1024,\"loaded_entities_inspected\":86,\"scan_truncated\":false,\"loaded_return_portals\":1,\"loaded_native_cartenon_gate_positions\":[],\"loaded_same_instance_portals\":1,\"portal_details\":[{\"distance_squared\":12535.417304910325,\"removed\":false,\"ticks\":41,\"same_instance\":true,\"position\":[4104.5,97.0,4110.5]}]}"
+    },
+    {
+      "line": 724,
+      "text": "[18:12:03] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_NATIVE_TEST_KEEPALIVE_RESPONSE count=2"
+    },
+    {
+      "line": 862,
+      "text": "[18:12:16] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_RETURN_PORTAL_OBSERVATION {\"scope\":\"OBSERVATION_ONLY_NO_ACCEPTANCE\",\"trigger\":\"original_post_discovery_deadline\",\"elapsed_native_ticks\":4000,\"player\":[4002.325779983393,99.5,4156.212099808567],\"npc\":[4004.5237623792323,97.0,4159.7595376406125],\"native_player_has_system\":false,\"native_exit\":[4104,97,4110],\"cached_instance_completed\":true,\"cached_return_deferred\":true,\"cached_return_suppressed\":false,\"boss_removed\":true,\"boss_alive\":false,\"boss_tick_count\":2365,\"original_core_collected\":false,\"held_native_data_has_same_commerce\":true,\"held_native_data_has_original_core_lot\":false,\"npc_no_ai\":false,\"npc_tick_count\":6303,\"npc_velocity\":[-0.19456336666364787,-0.0784000015258789,0.0025104600976350554],\"npc_has_live_target\":false,\"native_active_roster_rows\":8,\"original_drop\":{\"velocity\":[1.242512261754631E-233,-0.04,4.804327291844027E-233],\"npc_line_of_sight\":true,\"position\":[4004.7885304179267,97.0,4158.228056851753],\"removed\":false,\"pickup_delay\":false,\"loaded\":true,\"alive\":true,\"npc_distance_squared\":2.4155355209609914,\"matches_original\":true},\"loaded_entity_scan_limit\":1024,\"loaded_entities_inspected\":85,\"scan_truncated\":false,\"loaded_return_portals\":1,\"loaded_native_cartenon_gate_positions\":[],\"loaded_same_instance_portals\":1,\"portal_details\":[{\"distance_squared\":12535.417304910325,\"removed\":false,\"ticks\":4001,\"same_instance\":true,\"position\":[4104.5,97.0,4110.5]}]}"
+    },
+    {
+      "line": 863,
+      "text": "[18:12:17] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition"
+    },
+    {
+      "line": 896,
+      "text": "[18:12:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved"
+    }
+  ]
+}

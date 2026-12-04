@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.monster.*;
+import com.huntersandgates.power.PowerCombat;
 import com.nexshey.huntersociety.gate.GateBreakResponseManager;
 import java.lang.reflect.Field;
 import java.util.*;
@@ -57,8 +58,9 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                 "The original elite must approach and land a native lethal attack; "+f.diagnostic()))
             .thenExecute(()->{
                 var plan=f.plan();
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_OBJECTIVE_APPROACH {}",f.diagnostic());
                 h.assertTrue(f.guard.position().distanceToSqr(f.start)>4&&plan.closestDistanceSquared()<plan.initialDistanceSquared()-4,
-                        "The actual native navigation moved the conserved individual toward its personally selected target");
+                        "The actual native navigation moved the conserved individual toward its personally selected target; "+f.diagnostic());
                 h.assertTrue(f.target.isAlive()&&f.target.getLastHurtByMob()==f.guard&&plan.acceptedHits()>0
                                 &&plan.status()==EliteObjectives.Status.ACTIVE,
                         "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion");
@@ -129,7 +131,7 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
         final MonsterSocietyState.Region home;final MonsterSocietyState state;final MonsterSocietySavedData saved;
         final UUID individual,incident=UUID.randomUUID();final MonsterCampaigns.Plan campaign;final int population,stock;
         final List<Runnable> restores=new ArrayList<>();final Map<BlockPos,BlockState> blocks=new LinkedHashMap<>();
-        TestHunters observer;MonsterGuardEntity guard;Mob target;Vec3 start;EliteObjectives.Plan completed;
+        TestHunters observer;MonsterGuardEntity guard;Mob target;Vec3 start,targetStart;EliteObjectives.Plan completed;
         int cancelledDeaths;boolean listening,closed;
         final Consumer<LivingDeathEvent> cancel=event->{
             if(event.getEntity()==target&&cancelledDeaths==0){cancelledDeaths++;event.setCanceled(true);target.setHealth(6);}
@@ -159,6 +161,10 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                 h.assertTrue(level.getBlockEntity(pos)==null,"Disposable navigation terrain does not replace a native block entity");
                 blocks.put(pos,level.getBlockState(pos));level.setBlock(pos,y<0?Blocks.STONE.defaultBlockState():Blocks.AIR.defaultBlockState(),3);
             }
+            // Exercise the native owner's fallback, including rejection of its
+            // permitted +1-Y retry, inside this already-owned disposable pad.
+            level.setBlock(center.offset(6,0,0),Blocks.STONE.defaultBlockState(),3);
+            level.setBlock(center.offset(6,1,0),Blocks.STONE.defaultBlockState(),3);
             observer=TestHunters.unawakened(h);observer.player.setGameMode(GameType.CREATIVE);
             observer.player.moveTo(Vec3.atBottomCenterOf(center.offset(0,0,12)));level.addNewPlayer(observer.player);
             try{
@@ -169,9 +175,28 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
             h.assertTrue(guard!=null&&guard.role()==MonsterPresences.Role.EXCEPTIONAL&&guard.individualId().equals(individual)
                             &&level.getEntity(guard.getUUID())==guard&&!guard.isNoAi(),
                     "The existing owner admitted its original champion into the actual level and physical lease table");
+            h.assertTrue(guard.getBlockX()!=center.getX()+6||guard.getBlockZ()!=center.getZ(),
+                    "The native owner chooses its own fallback after the preferred placement is occupied");
             start=guard.position();guard.getRandom().setSeed(41);
             target=EntityType.HUSK.create(level);h.assertTrue(target!=null,"The registered native target exists");
-            target.setNoAi(true);target.setPersistenceRequired();target.moveTo(Vec3.atBottomCenterOf(center.offset(-6,0,0)));
+            target.setNoAi(true);target.setPersistenceRequired();
+            // Admission can choose any safe native fallback. Select the test
+            // intruder only after observing that original body's real position;
+            // an assumed -6 offset can coincide with the admitted champion.
+            var candidates=List.of(center.offset(-8,0,-8),center.offset(-8,0,8),
+                    center.offset(8,0,-8),center.offset(8,0,8)).stream()
+                .sorted(Comparator.comparingDouble((BlockPos pos)->start.distanceToSqr(Vec3.atBottomCenterOf(pos))).reversed()).toList();
+            for(var pos:candidates){
+                var point=Vec3.atBottomCenterOf(pos);if(start.distanceToSqr(point)<14*14)continue;
+                target.moveTo(point);
+                if(!MonsterSocietyState.Region.atBlock(pos.getX(),pos.getZ()).equals(home)
+                        ||!level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
+                        ||!PowerCombat.isLoadedAndUnobstructed(level,target,target.getBoundingBox())
+                        ||!PowerCombat.hasLoadedLineOfSight(guard,target))continue;
+                targetStart=point;break;
+            }
+            h.assertTrue(targetStart!=null&&start.distanceToSqr(targetStart)>=14*14,
+                    "The controlled intruder starts at least fourteen blocks from the actual admitted body in supported, clear, visible native terrain");
             target.setHealth(Math.min(12,target.getMaxHealth()));target.setTarget(guard);
             h.assertTrue(level.addFreshEntity(target)&&level.getEntity(target.getUUID())==target,"Actual native intruder joined before observation");
             try{
@@ -184,7 +209,9 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
         }
         EliteObjectives.Plan plan(){return state.objectives().current(individual).orElseThrow();}
         String diagnostic(){
-            return "plan="+state.objectives().current(individual)+" guard="+(guard==null?"missing":guard.position()+" target="+guard.getTarget()
+            return "plan="+state.objectives().current(individual)+" start="+start+" targetStart="+targetStart
+                    +" initialSeparationSquared="+(start==null||targetStart==null?"missing":start.distanceToSqr(targetStart))
+                    +" guard="+(guard==null?"missing":guard.position()+" movedSquared="+guard.position().distanceToSqr(start)+" target="+guard.getTarget()
                     +" ai="+!guard.isNoAi()+" path="+guard.getNavigation().getPath()+" ticks="+guard.tickCount)
                     +" victim="+(target==null?"missing":target.getHealth()+" alive="+target.isAlive()+" attacker="+target.getLastHurtByMob());
         }

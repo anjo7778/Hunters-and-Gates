@@ -1,0 +1,28 @@
+{
+  "source_files_before": 3496,
+  "source_files_after": 3496,
+  "source_file_set_unchanged": true,
+  "source_bytes_unchanged": true,
+  "changed": [],
+  "results": [
+    {
+      "fixture": "npc",
+      "scope": "Fresh focused native acquisition on locally modified source",
+      "process_exit": 0,
+      "elapsed_seconds": 76.26470013200014,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+        "--offline",
+        "-PfullPackRuntime=true",
+        ":runNpcAegisAcquisitionGameTest"
+      ],
+      "committed_source_clean": false,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "strict_verifier": "pass"
+    }
+  ]
+}

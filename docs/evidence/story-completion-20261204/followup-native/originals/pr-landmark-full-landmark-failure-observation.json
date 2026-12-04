@@ -1,0 +1,880 @@
+{
+  "kind": "read_only_native_landmark_failure_v1",
+  "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+  "scope": "Failure-only observation after the existing bound is reached; original native assertion still fails",
+  "terminal_stage": "before_original_bound_assertion",
+  "snapshot_limit": 1,
+  "scheduled_observation_counts": [
+    2300
+  ],
+  "original_ticket_identity_captured_at_admission": false,
+  "original_observation_bound": 2300,
+  "original_test_timeout_ticks": 2400,
+  "original_sequence_ticks": 2301,
+  "snapshot_reads_are_not_atomic": true,
+  "ticket_target_status_is_not_future_completion": true,
+  "total_capture_nanos": 3232252,
+  "capture_timing_scope": "Snapshot reads only; excludes setup, serialization and output",
+  "snapshots": [
+    {
+      "observation_count": 2300,
+      "stage": "before_original_bound_assertion",
+      "builds": 0,
+      "elapsed_nanos_since_failure_observer_creation": 29165,
+      "game_test_tick": 2299,
+      "native_game_time": 375084,
+      "native_server_tick": 375084,
+      "dimension": "minecraft:overworld",
+      "expected_kind": "FARWATCH",
+      "expected_position": {
+        "z": 6100008,
+        "y": 96,
+        "x": 6100008
+      },
+      "pending_kind": "FARWATCH",
+      "pending_position": {
+        "z": 6100008,
+        "y": 96,
+        "x": 6100008
+      },
+      "first_unraised": "FARWATCH",
+      "saved_kind_position": {
+        "z": 6100008,
+        "y": 96,
+        "x": 6100008
+      },
+      "native_ticket": {
+        "center_x": 381250,
+        "center_z": 381250,
+        "native_type": "slrdungeons_landmark",
+        "native_timeout_ticks": 0,
+        "center_tickets_scanned": 1,
+        "center_scan_truncated": false,
+        "exact_native_type_and_key_matches": 1,
+        "matches": [
+          {
+            "object_identity_hint": "549405043",
+            "ticket_level": 31,
+            "force_ticks": false,
+            "native_description": "Ticket[slrdungeons_landmark 31 ([381250, 381250])] at 372785 force ticks false"
+          }
+        ],
+        "matching_details_omitted": 0
+      },
+      "level_wide_modern_features": {
+        "policy": "canonical_native_modern_features_v1",
+        "held_tickets": 0,
+        "active_sessions": 0,
+        "lighting": {
+          "policy": "native_uninitialized_features_light_v1",
+          "active_sessions": 0,
+          "active_scopes": 0
+        },
+        "held_features": 0
+      },
+      "held_region_chunks": [
+        {
+          "x": 381248,
+          "z": 381248,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1063164017",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381248,
+          "z": 381249,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "902133633",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381248,
+          "z": 381250,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1531898452",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381248,
+          "z": 381251,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1383976761",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381248,
+          "z": 381252,
+          "full_chunk_now": false,
+          "visible_holder": {
+            "object_identity_hint": "2127397736",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:spawn",
+            "persisted_status": "minecraft:spawn",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "pending"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381249,
+          "z": 381248,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "130833868",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381249,
+          "z": 381249,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1013494310",
+            "ticket_level": 32,
+            "queue_level": 32,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "BLOCK_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "completed_success",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381249,
+          "z": 381250,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1394570931",
+            "ticket_level": 32,
+            "queue_level": 32,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "BLOCK_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "completed_success",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381249,
+          "z": 381251,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "2078829417",
+            "ticket_level": 32,
+            "queue_level": 32,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "BLOCK_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "pending",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381249,
+          "z": 381252,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "453677888",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381250,
+          "z": 381248,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1285210196",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381250,
+          "z": 381249,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "744278331",
+            "ticket_level": 32,
+            "queue_level": 32,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "BLOCK_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "completed_success",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381250,
+          "z": 381250,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1976850161",
+            "ticket_level": 31,
+            "queue_level": 31,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "ENTITY_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "completed_success",
+            "entity_ticking_future": "pending",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381250,
+          "z": 381251,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1432139540",
+            "ticket_level": 32,
+            "queue_level": 32,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "BLOCK_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "pending",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381250,
+          "z": 381252,
+          "full_chunk_now": false,
+          "visible_holder": {
+            "object_identity_hint": "17332245",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:spawn",
+            "persisted_status": "minecraft:spawn",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "pending"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381251,
+          "z": 381248,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1026587402",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381251,
+          "z": 381249,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "2103372258",
+            "ticket_level": 32,
+            "queue_level": 32,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "BLOCK_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "pending",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381251,
+          "z": 381250,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1163228675",
+            "ticket_level": 32,
+            "queue_level": 32,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "BLOCK_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "pending",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381251,
+          "z": 381251,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "260729475",
+            "ticket_level": 32,
+            "queue_level": 32,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "BLOCK_TICKING",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "completed_success",
+            "ticking_future": "pending",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381251,
+          "z": 381252,
+          "full_chunk_now": false,
+          "visible_holder": {
+            "object_identity_hint": "804546823",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:spawn",
+            "persisted_status": "minecraft:spawn",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "pending"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381252,
+          "z": 381248,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "1621847850",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381252,
+          "z": 381249,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "572615674",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381252,
+          "z": 381250,
+          "full_chunk_now": true,
+          "visible_holder": {
+            "object_identity_hint": "477609119",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:full",
+            "persisted_status": "minecraft:full",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "completed_success"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381252,
+          "z": 381251,
+          "full_chunk_now": false,
+          "visible_holder": {
+            "object_identity_hint": "273109575",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:spawn",
+            "persisted_status": "minecraft:spawn",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "pending"
+            }
+          },
+          "updating_is_visible_object": true
+        },
+        {
+          "x": 381252,
+          "z": 381252,
+          "full_chunk_now": false,
+          "visible_holder": {
+            "object_identity_hint": "724479322",
+            "ticket_level": 33,
+            "queue_level": 33,
+            "generation_reference_count": 5,
+            "ticket_target_full_status": "FULL",
+            "latest_completed_generation_status": "minecraft:spawn",
+            "persisted_status": "minecraft:spawn",
+            "full_future": "pending",
+            "ticking_future": "completed_unavailable",
+            "entity_ticking_future": "completed_unavailable",
+            "existing_generation_futures": {
+              "minecraft:empty": "completed_success",
+              "minecraft:structure_starts": "completed_success",
+              "minecraft:structure_references": "completed_success",
+              "minecraft:biomes": "completed_success",
+              "minecraft:noise": "completed_success",
+              "minecraft:surface": "completed_success",
+              "minecraft:carvers": "completed_success",
+              "minecraft:features": "completed_success",
+              "minecraft:initialize_light": "completed_success",
+              "minecraft:light": "completed_success",
+              "minecraft:spawn": "completed_success",
+              "minecraft:full": "pending"
+            }
+          },
+          "updating_is_visible_object": true
+        }
+      ],
+      "capture_nanos": 3232252
+    }
+  ]
+}

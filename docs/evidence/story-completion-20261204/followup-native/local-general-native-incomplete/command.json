@@ -1,0 +1,7 @@
+[
+  "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+  "--offline",
+  "-PfullPackRuntime=true",
+  ":runGameTestServer"
+]

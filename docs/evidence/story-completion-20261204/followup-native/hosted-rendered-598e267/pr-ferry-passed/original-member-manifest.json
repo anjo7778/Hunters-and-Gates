@@ -1,0 +1,99 @@
+{
+  "scope": "Every original archive member is hashed. Only losslessly compressed original result JSON is normally copied into this leaf; full archives, frames and other original members remain at the exact listed scratch paths.",
+  "archive": {
+    "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original.zip",
+    "bytes": 3280563,
+    "sha256": "f1a6caca017ae212d9ce5ca6273ce9197f3bb7c75b82d962fe4468998f1a307d"
+  },
+  "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original",
+  "members": [
+    {
+      "archive_member": "coastal_ferry_leg1_arrival.png",
+      "bytes": 523364,
+      "sha256": "88cb5bbc91b0adf5161ac70d99178dc87f23e17a19079ad323c28af5ad8b6da2",
+      "crc32": "84b2822d",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/coastal_ferry_leg1_arrival.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "coastal_ferry_leg1_boarded.png",
+      "bytes": 392217,
+      "sha256": "33086ba0ea2b534e5148c7948ef7105fa2e71c387198f2bf0f23be62c3b2376e",
+      "crc32": "d47f4619",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/coastal_ferry_leg1_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "coastal_ferry_leg1_moving.png",
+      "bytes": 548190,
+      "sha256": "259a37f9caa4345d5d8d6346628827fd3c9a994dc369eda50b89fd93c1ac5e18",
+      "crc32": "0ebb86f9",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/coastal_ferry_leg1_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "coastal_ferry_ticket.png",
+      "bytes": 107095,
+      "sha256": "f7002e84d0ea3fb62b9ffcc8f743cfe9fc42e6424a973161885fabb2ebd20daa",
+      "crc32": "c27295fb",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/coastal_ferry_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "creation.png",
+      "bytes": 97180,
+      "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+      "crc32": "b8eaa102",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/creation.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "diagnostic-latest.log.txt",
+      "bytes": 261514,
+      "sha256": "05324b5f16c6482ec0c0e399bec109e9ae17d0a1b0ab7edd611c38b40d44c9af",
+      "crc32": "d27d9a3b",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/diagnostic-latest.log.txt",
+      "retained_here": null
+    },
+    {
+      "archive_member": "result.json",
+      "bytes": 253741,
+      "sha256": "6e1c50448fcb354899aea4669db55c399c809ae5fcbac3d700a4eb20eef3c50d",
+      "crc32": "20daf0b2",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/result.json",
+      "retained_here": "original-result.json.gz"
+    },
+    {
+      "archive_member": "return_ferry_leg1_arrival.png",
+      "bytes": 493906,
+      "sha256": "5be399c2577e36b2fb289dde35cca681a5fa5cdb63cc953048a09668a2dbda66",
+      "crc32": "e3768d75",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/return_ferry_leg1_arrival.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "return_ferry_leg1_boarded.png",
+      "bytes": 422688,
+      "sha256": "998a7d5f79e2eb9d56448013fb5ef94d71529d67a52880eb2d3bf1d1021b5169",
+      "crc32": "a3ce1fa0",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/return_ferry_leg1_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "return_ferry_leg1_moving.png",
+      "bytes": 714896,
+      "sha256": "2b2fdfa3dc3dde7a7c113cf917f2759b859e2dbfab3ec162c2d4ec3dd11f07ca",
+      "crc32": "906d3af5",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/return_ferry_leg1_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "return_ferry_ticket.png",
+      "bytes": 89610,
+      "sha256": "aa07d1099380bad947e2cfcf4dd148d9173dcb7261ad50b13639a67660ca13f1",
+      "crc32": "70b60d0f",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original/return_ferry_ticket.png",
+      "retained_here": null
+    }
+  ]
+}

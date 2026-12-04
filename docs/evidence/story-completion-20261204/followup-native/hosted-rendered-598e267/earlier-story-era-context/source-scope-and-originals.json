@@ -1,0 +1,512 @@
+{
+  "scope": "Earlier independent review snapshot for the same published head/merge tree: four native-story profiles, two rendered-story reports and eight rendered-era reports. The current_source_hashes field in that snapshot refers to the original review of source 598e2670, not the later local follow-up source. Original archives and all members remain at the recorded scratch paths; no new native/runtime execution or acceptance is asserted here.",
+  "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "merge": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+  "tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "records": [
+    {
+      "artifact_id": 15893258612,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "artifact_metadata": {
+        "id": 15893258612,
+        "name": "huntersgates-original-era-DEVELOPING-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "size_in_bytes": 4460978,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15893258612",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15893258612/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:45:37Z",
+        "expires_at": "2026-12-11T21:45:35Z",
+        "updated_at": "2026-12-04T21:45:37Z",
+        "digest": "sha256:864ab8a89a9ecc31524cf002e23ea06678e0c1cee466eae04367b7c6066e190b",
+        "workflow_run": {
+          "id": 47419132621,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419132621,
+        "scope": "pr",
+        "expected_source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "file_id": "file_00000000b95c81f9a89dbf9bd57b69de",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15893258612/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15893258612/original",
+        "verified_digest": "sha256:864ab8a89a9ecc31524cf002e23ea06678e0c1cee466eae04367b7c6066e190b"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15893258612/original.zip",
+        "bytes": 4460978,
+        "sha256": "864ab8a89a9ecc31524cf002e23ea06678e0c1cee466eae04367b7c6066e190b"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15893258612/original"
+    },
+    {
+      "artifact_id": 15892507155,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "artifact_metadata": {
+        "id": 15892507155,
+        "name": "huntersgates-native-story-without-society-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "size_in_bytes": 17436,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15892507155",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15892507155/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:33:52Z",
+        "expires_at": "2026-12-11T21:33:51Z",
+        "updated_at": "2026-12-04T21:33:52Z",
+        "digest": "sha256:cfb7d12fb95173dd3ce125761a6deb6ab9f1eeb977a1c9b9f11208f3c8c51954",
+        "workflow_run": {
+          "id": 47419132621,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419132621,
+        "scope": "pr",
+        "expected_source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "file_id": "file_00000000eb4881f9985b45c8a6c71a4f",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892507155/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892507155/original",
+        "verified_digest": "sha256:cfb7d12fb95173dd3ce125761a6deb6ab9f1eeb977a1c9b9f11208f3c8c51954"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892507155/original.zip",
+        "bytes": 17436,
+        "sha256": "cfb7d12fb95173dd3ce125761a6deb6ab9f1eeb977a1c9b9f11208f3c8c51954"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892507155/original"
+    },
+    {
+      "artifact_id": 15892226564,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "artifact_metadata": {
+        "id": 15892226564,
+        "name": "huntersgates-native-story-full-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "size_in_bytes": 21803,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15892226564",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15892226564/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:29:53Z",
+        "expires_at": "2026-12-11T21:29:52Z",
+        "updated_at": "2026-12-04T21:29:53Z",
+        "digest": "sha256:04075f41fa65e038814c71fbaff2a1905ec68dfc419520900883092a3bfaa4f5",
+        "workflow_run": {
+          "id": 47419132621,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419132621,
+        "scope": "pr",
+        "expected_source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "file_id": "file_00000000910081f99c0e5941e5ede186",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892226564/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892226564/original",
+        "verified_digest": "sha256:04075f41fa65e038814c71fbaff2a1905ec68dfc419520900883092a3bfaa4f5"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892226564/original.zip",
+        "bytes": 21803,
+        "sha256": "04075f41fa65e038814c71fbaff2a1905ec68dfc419520900883092a3bfaa4f5"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892226564/original"
+    },
+    {
+      "artifact_id": 15892195925,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "artifact_metadata": {
+        "id": 15892195925,
+        "name": "huntersgates-original-era-VETERAN-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "size_in_bytes": 4495951,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15892195925",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15892195925/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:25:00Z",
+        "expires_at": "2026-12-11T21:24:59Z",
+        "updated_at": "2026-12-04T21:25:00Z",
+        "digest": "sha256:7b69182dd7c956a2c3141ca73c01764b0bcfdc9dd4666d54a7606a8874fce8bd",
+        "workflow_run": {
+          "id": 47419132621,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419132621,
+        "scope": "pr",
+        "expected_source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "file_id": "file_000000005ab8820c806a0c1474558690",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892195925/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892195925/original",
+        "verified_digest": "sha256:7b69182dd7c956a2c3141ca73c01764b0bcfdc9dd4666d54a7606a8874fce8bd"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892195925/original.zip",
+        "bytes": 4495951,
+        "sha256": "7b69182dd7c956a2c3141ca73c01764b0bcfdc9dd4666d54a7606a8874fce8bd"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15892195925/original"
+    },
+    {
+      "artifact_id": 15891163368,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "artifact_metadata": {
+        "id": 15891163368,
+        "name": "huntersgates-original-era-FIRST_AWAKENING-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "size_in_bytes": 4399079,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15891163368",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15891163368/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:22:09Z",
+        "expires_at": "2026-12-11T21:22:08Z",
+        "updated_at": "2026-12-04T21:22:09Z",
+        "digest": "sha256:c5a479bdaa55331e9afa6490944b9d10dbf3df138bb0dda49ae0eada6a58b518",
+        "workflow_run": {
+          "id": 47419132621,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419132621,
+        "scope": "pr",
+        "expected_source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "file_id": "file_000000005c8481f9993238ad15ac25f6",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15891163368/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15891163368/original",
+        "verified_digest": "sha256:c5a479bdaa55331e9afa6490944b9d10dbf3df138bb0dda49ae0eada6a58b518"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15891163368/original.zip",
+        "bytes": 4399079,
+        "sha256": "c5a479bdaa55331e9afa6490944b9d10dbf3df138bb0dda49ae0eada6a58b518"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15891163368/original"
+    },
+    {
+      "artifact_id": 15890233826,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "artifact_metadata": {
+        "id": 15890233826,
+        "name": "huntersgates-original-era-ESTABLISHED-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "size_in_bytes": 4520607,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15890233826",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15890233826/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:02:45Z",
+        "expires_at": "2026-12-11T21:02:44Z",
+        "updated_at": "2026-12-04T21:02:45Z",
+        "digest": "sha256:5acb28273eccd875eb7de1456dc47fd34934f01fff468f1f59f7212ff2d4a59e",
+        "workflow_run": {
+          "id": 47419132621,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419132621,
+        "scope": "pr",
+        "expected_source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "file_id": "file_0000000078a081f9aa6fdb382f57744c",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15890233826/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15890233826/original",
+        "verified_digest": "sha256:5acb28273eccd875eb7de1456dc47fd34934f01fff468f1f59f7212ff2d4a59e"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15890233826/original.zip",
+        "bytes": 4520607,
+        "sha256": "5acb28273eccd875eb7de1456dc47fd34934f01fff468f1f59f7212ff2d4a59e"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15890233826/original"
+    },
+    {
+      "artifact_id": 15889998433,
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "artifact_metadata": {
+        "id": 15889998433,
+        "name": "huntersgates-rendered-story-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "size_in_bytes": 940909,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15889998433",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15889998433/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:00:41Z",
+        "expires_at": "2026-12-11T21:00:40Z",
+        "updated_at": "2026-12-04T21:00:41Z",
+        "digest": "sha256:a34977dbd603d24795d9d336dbcf7e84f048bb780a0ad78d584b7f431deb3e39",
+        "workflow_run": {
+          "id": 47419132621,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419132621,
+        "scope": "pr",
+        "expected_source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+        "file_id": "file_000000000b0881f9a7f8b0b7addc168a",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15889998433/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15889998433/original",
+        "verified_digest": "sha256:a34977dbd603d24795d9d336dbcf7e84f048bb780a0ad78d584b7f431deb3e39"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15889998433/original.zip",
+        "bytes": 940909,
+        "sha256": "a34977dbd603d24795d9d336dbcf7e84f048bb780a0ad78d584b7f431deb3e39"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15889998433/original"
+    },
+    {
+      "artifact_id": 15893353099,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "artifact_metadata": {
+        "id": 15893353099,
+        "name": "huntersgates-original-era-VETERAN-598e267053b0b743b6a6d7077454129df0151fb0",
+        "size_in_bytes": 4440142,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15893353099",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15893353099/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:43:32Z",
+        "expires_at": "2026-12-11T21:43:31Z",
+        "updated_at": "2026-12-04T21:43:32Z",
+        "digest": "sha256:f352abdc211eb40a4b7115095343859818b37af7dda4a430c59a81660ee80141",
+        "workflow_run": {
+          "id": 47419125295,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419125295,
+        "scope": "push",
+        "expected_source": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "file_id": "file_00000000aa3481f9bb1eea9b18595fb5",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15893353099/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15893353099/original",
+        "verified_digest": "sha256:f352abdc211eb40a4b7115095343859818b37af7dda4a430c59a81660ee80141"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15893353099/original.zip",
+        "bytes": 4440142,
+        "sha256": "f352abdc211eb40a4b7115095343859818b37af7dda4a430c59a81660ee80141"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15893353099/original"
+    },
+    {
+      "artifact_id": 15893128707,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "artifact_metadata": {
+        "id": 15893128707,
+        "name": "huntersgates-original-era-FIRST_AWAKENING-598e267053b0b743b6a6d7077454129df0151fb0",
+        "size_in_bytes": 4436681,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15893128707",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15893128707/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:44:19Z",
+        "expires_at": "2026-12-11T21:44:17Z",
+        "updated_at": "2026-12-04T21:44:19Z",
+        "digest": "sha256:260c30bbf8b30f76016f4d5d965513120f48a6fbe210c9f7d40a206a7affd874",
+        "workflow_run": {
+          "id": 47419125295,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419125295,
+        "scope": "push",
+        "expected_source": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "file_id": "file_0000000030f081f9aa27d05f83fa731d",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15893128707/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15893128707/original",
+        "verified_digest": "sha256:260c30bbf8b30f76016f4d5d965513120f48a6fbe210c9f7d40a206a7affd874"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15893128707/original.zip",
+        "bytes": 4436681,
+        "sha256": "260c30bbf8b30f76016f4d5d965513120f48a6fbe210c9f7d40a206a7affd874"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15893128707/original"
+    },
+    {
+      "artifact_id": 15892820780,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "artifact_metadata": {
+        "id": 15892820780,
+        "name": "huntersgates-native-story-without-society-598e267053b0b743b6a6d7077454129df0151fb0",
+        "size_in_bytes": 18351,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15892820780",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15892820780/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:25:43Z",
+        "expires_at": "2026-12-11T21:25:43Z",
+        "updated_at": "2026-12-04T21:25:43Z",
+        "digest": "sha256:2724b9b811b72f768e694d74b1c46cfe2d0a63905d9d0f3ee9e26007b18880a4",
+        "workflow_run": {
+          "id": 47419125295,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419125295,
+        "scope": "push",
+        "expected_source": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "file_id": "file_00000000179881f9b07d1dcf2721b0dd",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15892820780/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15892820780/original",
+        "verified_digest": "sha256:2724b9b811b72f768e694d74b1c46cfe2d0a63905d9d0f3ee9e26007b18880a4"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15892820780/original.zip",
+        "bytes": 18351,
+        "sha256": "2724b9b811b72f768e694d74b1c46cfe2d0a63905d9d0f3ee9e26007b18880a4"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15892820780/original"
+    },
+    {
+      "artifact_id": 15891443119,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "artifact_metadata": {
+        "id": 15891443119,
+        "name": "huntersgates-rendered-story-598e267053b0b743b6a6d7077454129df0151fb0",
+        "size_in_bytes": 920373,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15891443119",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15891443119/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:23:09Z",
+        "expires_at": "2026-12-11T21:23:08Z",
+        "updated_at": "2026-12-04T21:23:09Z",
+        "digest": "sha256:a06f899e83798b6a9dd7d1b180a2a909d0ae36de804b3d17415721be96be89c9",
+        "workflow_run": {
+          "id": 47419125295,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419125295,
+        "scope": "push",
+        "expected_source": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "file_id": "file_00000000fbec820cad6d3df6605a6a1a",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15891443119/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15891443119/original",
+        "verified_digest": "sha256:a06f899e83798b6a9dd7d1b180a2a909d0ae36de804b3d17415721be96be89c9"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15891443119/original.zip",
+        "bytes": 920373,
+        "sha256": "a06f899e83798b6a9dd7d1b180a2a909d0ae36de804b3d17415721be96be89c9"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15891443119/original"
+    },
+    {
+      "artifact_id": 15891205933,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "artifact_metadata": {
+        "id": 15891205933,
+        "name": "huntersgates-original-era-DEVELOPING-598e267053b0b743b6a6d7077454129df0151fb0",
+        "size_in_bytes": 4431918,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15891205933",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15891205933/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:18:57Z",
+        "expires_at": "2026-12-11T21:18:56Z",
+        "updated_at": "2026-12-04T21:18:57Z",
+        "digest": "sha256:16fd9756a3aa91db4da2f5d621a289b97a8455b008baddb2471c52862c09d474",
+        "workflow_run": {
+          "id": 47419125295,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419125295,
+        "scope": "push",
+        "expected_source": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "file_id": "file_0000000067b081f9a63a44e0ff429a2b",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15891205933/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15891205933/original",
+        "verified_digest": "sha256:16fd9756a3aa91db4da2f5d621a289b97a8455b008baddb2471c52862c09d474"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15891205933/original.zip",
+        "bytes": 4431918,
+        "sha256": "16fd9756a3aa91db4da2f5d621a289b97a8455b008baddb2471c52862c09d474"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15891205933/original"
+    },
+    {
+      "artifact_id": 15890747171,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "artifact_metadata": {
+        "id": 15890747171,
+        "name": "huntersgates-original-era-ESTABLISHED-598e267053b0b743b6a6d7077454129df0151fb0",
+        "size_in_bytes": 4420169,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15890747171",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15890747171/zip",
+        "expired": false,
+        "created_at": "2026-12-04T21:28:30Z",
+        "expires_at": "2026-12-11T21:28:29Z",
+        "updated_at": "2026-12-04T21:28:30Z",
+        "digest": "sha256:68c7a4e48c709df351307f86e26fc1d5c081c8769b3c763059d2b9a1f892a6c8",
+        "workflow_run": {
+          "id": 47419125295,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419125295,
+        "scope": "push",
+        "expected_source": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "file_id": "file_000000005f1081f9b00eb3902d6bb270",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15890747171/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15890747171/original",
+        "verified_digest": "sha256:68c7a4e48c709df351307f86e26fc1d5c081c8769b3c763059d2b9a1f892a6c8"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15890747171/original.zip",
+        "bytes": 4420169,
+        "sha256": "68c7a4e48c709df351307f86e26fc1d5c081c8769b3c763059d2b9a1f892a6c8"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15890747171/original"
+    },
+    {
+      "artifact_id": 15889318145,
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "artifact_metadata": {
+        "id": 15889318145,
+        "name": "huntersgates-native-story-full-598e267053b0b743b6a6d7077454129df0151fb0",
+        "size_in_bytes": 21029,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15889318145",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15889318145/zip",
+        "expired": false,
+        "created_at": "2026-12-04T20:58:02Z",
+        "expires_at": "2026-12-11T20:58:01Z",
+        "updated_at": "2026-12-04T20:58:02Z",
+        "digest": "sha256:c66736ee59992d007483670b04ab09483472747dbbccd25e9ec9a502b3654bd8",
+        "workflow_run": {
+          "id": 47419125295,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "feature/story-era-voice",
+          "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+        },
+        "run_id": 47419125295,
+        "scope": "push",
+        "expected_source": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "file_id": "file_00000000584881f9b5238f71ea9225b8",
+        "local_archive": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15889318145/original.zip",
+        "local_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15889318145/original",
+        "verified_digest": "sha256:c66736ee59992d007483670b04ab09483472747dbbccd25e9ec9a502b3654bd8"
+      },
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15889318145/original.zip",
+        "bytes": 21029,
+        "sha256": "c66736ee59992d007483670b04ab09483472747dbbccd25e9ec9a502b3654bd8"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15889318145/original"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "NativeSocietyNpcAegisAcquisitionGameTests.java.gz": {
+    "bytes": 20952,
+    "sha256": "511dc7d1903e08ba4dfe6814fdb6142458fdc050b2a4ebbc60023404dadafc6c"
+  },
+  "actual-tick-observations.json": {
+    "bytes": 29475,
+    "sha256": "5bb2ea1ce4fd93f202fba5ccb828810fe2486c917d6c4e38ae27349f4cd4d9be"
+  },
+  "command.json": {
+    "bytes": 238,
+    "sha256": "a66c9f36305dc93793b6c1b38edce6b019ea2e2d46ea8ace9513a59492888fd1"
+  },
+  "native.xml": {
+    "bytes": 262,
+    "sha256": "7fa062fd49ddc0aef65e9849dadfbfdad7f21a793d9898d41f2294b30a9e0a36"
+  },
+  "receipt.json": {
+    "bytes": 526,
+    "sha256": "0ffcdf0c4b2f083310ea72c9de2e81715ca7586e8b711de9996848f919ce4750"
+  },
+  "runtime.log.gz": {
+    "bytes": 17630,
+    "sha256": "4162cd5da253854b2580d83558961bb3e23069992bab8380726ff918f9bc8583"
+  },
+  "scope.json": {
+    "bytes": 880,
+    "sha256": "d25fd3e247c77516098a134b08e3b1d3a70f55ff4fe817f0596871f6faf2964d"
+  },
+  "source-and-omitted-originals.json": {
+    "bytes": 1961,
+    "sha256": "2e06c2b6b067146190346bdd336e76f10921d293b59bd38f869ab20809416f99"
+  },
+  "strict-verification/evidence.json": {
+    "bytes": 5811,
+    "sha256": "c64ce64fd4e8bc000c9234c740f5ea4d6f320802336960f56aee2bbbccd1bd63"
+  },
+  "strict-verification/fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "36a08bc69393a3515aa5f4a1d0155eb0f11e9bc300694c954f96562d055d2eda"
+  },
+  "strict-verification/native-data/huntersgates_unique_aegis.dat": {
+    "bytes": 324,
+    "sha256": "5a0585f25a3191f8a56171693699a877a39318138b2264433f796337d54672f7"
+  },
+  "strict-verification/native-data/npc-aegis-acquired-inventory.nbt": {
+    "bytes": 306,
+    "sha256": "b7448e13ca76e3ebc46f379eee52f47bed10976828cf781d1e1b0853aaf68bad"
+  },
+  "strict-verification/native-data/npc-aegis-restored-ledger.dat": {
+    "bytes": 303,
+    "sha256": "3b9b2d39c7f1c85f4da4ae63c845fee0e6667edfeb70282189f0b96b35d66885"
+  },
+  "strict-verification/native.xml": {
+    "bytes": 262,
+    "sha256": "7fa062fd49ddc0aef65e9849dadfbfdad7f21a793d9898d41f2294b30a9e0a36"
+  },
+  "strict-verification/result.json": {
+    "bytes": 1751,
+    "sha256": "3b7aa8ea8829c47195bb183b50a4e539fb208a5a71cb4a7b32b063f9ea9f5119"
+  },
+  "summary.json": {
+    "bytes": 794,
+    "sha256": "05073c25976fde56d42247245903e0d14637590b850810f55b5ee0497d8e7051"
+  }
+}

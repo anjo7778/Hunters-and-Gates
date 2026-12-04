@@ -1,0 +1,499 @@
+{
+  "scope": "Every original archive member is hashed. Only losslessly compressed original result JSON is normally copied into this leaf; full archives, frames and other original members remain at the exact listed scratch paths.",
+  "archive": {
+    "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original.zip",
+    "bytes": 19097442,
+    "sha256": "f7941f1495957da7e31ed94dd7935e71f112cc076d13033713fec83cb9e9bc3d"
+  },
+  "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original",
+  "members": [
+    {
+      "archive_member": "airport.png",
+      "bytes": 622730,
+      "sha256": "ed883a77e4128adf1be3c7b87a7a58c60cc6c9f8435097a0464920808ee980ee",
+      "crc32": "75888d1e",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/airport.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "border_taxi_boarded.png",
+      "bytes": 557838,
+      "sha256": "03fb5d79b16feacbe6ac746ad7c1a093878d331face9a3a74bdcc698c27d7bfb",
+      "crc32": "76301f76",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/border_taxi_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "border_taxi_paid_ticket.png",
+      "bytes": 112894,
+      "sha256": "f5dd2e7976001bb084d21a4d6cc15ff1450175b4f0f9ae1b4c204d63e40254d5",
+      "crc32": "1901cd1b",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/border_taxi_paid_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "border_taxi_moving.png",
+      "bytes": 494359,
+      "sha256": "e03c99ce69645d6ab3ef38aa3ac1cb85078607b690a519c360654f6114e4ba27",
+      "crc32": "eb64f52c",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/border_taxi_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "bus_moving.png",
+      "bytes": 406695,
+      "sha256": "5ee246de75308271d8c54d7e1f2c97bc2f732bfb5a893c8dfc0b101c8ac65e40",
+      "crc32": "42294433",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/bus_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "bus_boarded.png",
+      "bytes": 575853,
+      "sha256": "1be72405d70f3d7605442164920b1961e5ef9028301116793a243ac789b4b069",
+      "crc32": "10292155",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/bus_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "bus_paid_ticket.png",
+      "bytes": 127985,
+      "sha256": "40e8dbd60eead7165a87bfe9951b33c25bfff911d88c67d4e470e8f4d608fe68",
+      "crc32": "f4f3b0ef",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/bus_paid_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "bus_terminal.png",
+      "bytes": 768353,
+      "sha256": "ab7da54839cc9af3cfc6e73f8ec29bba4a8d7b3ad90f5cfcffd484852fc14702",
+      "crc32": "b1405396",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/bus_terminal.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "creation.png",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "crc32": "9cf6ced4",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/creation.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "diagnostic-latest.log.txt",
+      "bytes": 261874,
+      "sha256": "c4a348326bd0c066e7f4ebaade8b95bb5418abb56ef50dad6156aa96f332e91b",
+      "crc32": "1d62f974",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/diagnostic-latest.log.txt",
+      "retained_here": null
+    },
+    {
+      "archive_member": "diagnostic-movement-stalls-modern-smoke.txt",
+      "bytes": 37488,
+      "sha256": "4199fd5689d2d8a4af76105c40dea738d2b5c4cb02023d7db5e08f12dff9e246",
+      "crc32": "6333ffbb",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/diagnostic-movement-stalls-modern-smoke.txt",
+      "retained_here": null
+    },
+    {
+      "archive_member": "hospital.png",
+      "bytes": 793768,
+      "sha256": "1597a20bc759f09c6c074e61e19a9fd8a7ae369a6f9cc8c3a4172b5e658a8e10",
+      "crc32": "951775fb",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/hospital.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "hospital_treatment.png",
+      "bytes": 108225,
+      "sha256": "46242a1e8149aebba884aa00db3c647589c98525adac6ce759bf369131849300",
+      "crc32": "8cf712e3",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/hospital_treatment.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "international_train_leg1_arrival.png",
+      "bytes": 493147,
+      "sha256": "52f8098f572d0df17f25d703db1ba6566b8029ffe73717033f07743b0f1b15a3",
+      "crc32": "0ee09212",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/international_train_leg1_arrival.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "international_train_leg1_boarded.png",
+      "bytes": 311677,
+      "sha256": "0e5ea07671a950a3d8b99f3f8ced21adfeae7ca62c24d10047da4369fb25e7b0",
+      "crc32": "97cb05fd",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/international_train_leg1_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "international_train_leg1_moving.png",
+      "bytes": 365505,
+      "sha256": "149c0866373beb368f81febb37d6d2760ab44ab4a53ace1191f23790a5e9be0a",
+      "crc32": "a57b0b3e",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/international_train_leg1_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "international_train_ticket.png",
+      "bytes": 127965,
+      "sha256": "5eeffa7baa0e3b9e0edfacd12f5382e3def4bbf297c94544b188958ddac36eef",
+      "crc32": "ec9a4683",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/international_train_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "metro_transfer_leg1_arrival.png",
+      "bytes": 521791,
+      "sha256": "c67175f72c3f8c08aeac0ea8ab1ebf08755ff6009d4b600614999c3677f0e882",
+      "crc32": "addec7ef",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/metro_transfer_leg1_arrival.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "metro_transfer_leg1_boarded.png",
+      "bytes": 246537,
+      "sha256": "043241b84659d2b881fba9859f6f4049e9402013dd01f58bd70d533c823939e6",
+      "crc32": "39ed2620",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/metro_transfer_leg1_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "metro_transfer_leg2_arrival.png",
+      "bytes": 162444,
+      "sha256": "723dbfc7a622b2c9a05c76c60c1344984a0ee90604bb42ef79cdbf85e3f6b5de",
+      "crc32": "bf3e575b",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/metro_transfer_leg2_arrival.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "metro_transfer_leg1_moving.png",
+      "bytes": 288685,
+      "sha256": "702ef93d3c40bedf3ed49c8ae0264e8c537ff9f26833b2332de41e2f23ba59eb",
+      "crc32": "40ccee56",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/metro_transfer_leg1_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "metro_transfer_leg2_boarded.png",
+      "bytes": 250484,
+      "sha256": "339a0e2c44131bedf288b8d4999b45f55b79684cb68b4bba15272987da93f31e",
+      "crc32": "1a896698",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/metro_transfer_leg2_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "metro_transfer_leg2_moving.png",
+      "bytes": 302774,
+      "sha256": "0aaae7d89703cfb6f234bf7146a1e8942b9d1731c3700538bff8c81650b76785",
+      "crc32": "f835c3e0",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/metro_transfer_leg2_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "metro_transfer_ticket.png",
+      "bytes": 120216,
+      "sha256": "a6a4c6866f5a52aa19b919f2e4ac78e910fdee7ec049f59e5729511329d07181",
+      "crc32": "7a53e025",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/metro_transfer_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "parking.png",
+      "bytes": 949063,
+      "sha256": "3ffef40504721714b10972eceb83f0a6cab452c7b2769f4e72cb1b76d2a0f60f",
+      "crc32": "7f16413e",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/parking.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "passenger_flight_leg1_arrival.png",
+      "bytes": 125581,
+      "sha256": "ffdc4c33ae4d5c886c668027329bb492879ee9d16cda8284272b054c895c8fab",
+      "crc32": "9b9febd7",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/passenger_flight_leg1_arrival.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "passenger_flight_leg1_boarded.png",
+      "bytes": 139693,
+      "sha256": "8e91c5f2a2d7359f19ddf5a498788e2f93bba2c1a10dc768a473c8d37a46662f",
+      "crc32": "f895046b",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/passenger_flight_leg1_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "passenger_flight_leg1_moving.png",
+      "bytes": 106112,
+      "sha256": "14e7d0fd44897a6974ccfdef3abe6ca67d91bfc120be9a5ba603d465fd85bf1b",
+      "crc32": "9fd4b2c3",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/passenger_flight_leg1_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "passenger_flight_ticket.png",
+      "bytes": 94309,
+      "sha256": "22e73d445a095e846c5f9ede264530e36a743bdb2aa43aa570a786ff06afd339",
+      "crc32": "eab0c4be",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/passenger_flight_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "penthouse.png",
+      "bytes": 114180,
+      "sha256": "02a89fe35287dd02efdf65f41079a863d74fdcad6deae0ec6b80682aa19da8b6",
+      "crc32": "c0b07b2d",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/penthouse.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_charter_leg1_arrival.png",
+      "bytes": 116421,
+      "sha256": "a3802195cf690ed39403bd1ebe4b25c0bcecfdc515d3aedec0c85059dba07bde",
+      "crc32": "cee83201",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_charter_leg1_arrival.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_charter_leg1_boarded.png",
+      "bytes": 167046,
+      "sha256": "049b2b6e62cfc6ab86fc704c93accdf523552216afbb5aef4f00974ff9d79259",
+      "crc32": "6f15f22c",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_charter_leg1_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_charter_leg1_moving.png",
+      "bytes": 205307,
+      "sha256": "6944d263e3868c25905c238d1b032428131a93c1d28d4d081760969b56b34cb2",
+      "crc32": "1f285651",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_charter_leg1_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_charter_ticket.png",
+      "bytes": 103606,
+      "sha256": "5d5d481ddc7bdffdc1d2a342f7abb26c1263ecb93609a150a21be5c9431996d9",
+      "crc32": "e4b17d2e",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_charter_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_hangar_plane.png",
+      "bytes": 757209,
+      "sha256": "c5d706b807df1fcdd2a6ad992699c1fc1e7e7295898dfc95fa4ddd4302fefe64",
+      "crc32": "5f3a8931",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_hangar_plane.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_helicopter_airborne.png",
+      "bytes": 648439,
+      "sha256": "0ccf4d66a98fb9eacde4086d2e92e620376672f3058e1c1a5ef24d1446bec405",
+      "crc32": "fc1d7692",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_helicopter_airborne.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_helicopter_parked.png",
+      "bytes": 607193,
+      "sha256": "60f47ad13baf4d4fc846fc60285604873e0622d380252a914cb26afea53e8e0b",
+      "crc32": "a41c92d4",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_helicopter_parked.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_plane_airborne.png",
+      "bytes": 186154,
+      "sha256": "ada302f8249002263861fe5e9bb3fc5f4c19395d10ebd9d42d270361c11bdf1f",
+      "crc32": "2ec51729",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_plane_airborne.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "private_plane_parked.png",
+      "bytes": 319540,
+      "sha256": "f567a4aff1b2c7502b0577c0d924bfb5bc0980fd337e21c4211cc3183e5b202b",
+      "crc32": "8353a36d",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/private_plane_parked.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "property_offer.png",
+      "bytes": 83750,
+      "sha256": "04010b2cd84d1c93926b18f032ce6e3373a12f5e446c72d80a7362ea9560cdd0",
+      "crc32": "34389c08",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/property_offer.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "property_owned.png",
+      "bytes": 101780,
+      "sha256": "dd00430f652eb65e28eba7047b0f14b076c3d9dcce54f06515710d689f7b654c",
+      "crc32": "67f82a01",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/property_owned.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "rail_station.png",
+      "bytes": 200333,
+      "sha256": "905ceadf7b46921a220024dc7cca4347bd4bcf0b7c8008639d2c22097a06aa9e",
+      "crc32": "0892ba69",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/rail_station.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "reopened_property.png",
+      "bytes": 95829,
+      "sha256": "18ddc27083102933e2d31daf42fa2a3d8bd318d98d17df08b942de1e66749f79",
+      "crc32": "d327e8cd",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/reopened_property.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "reopened_private_helicopter.png",
+      "bytes": 607208,
+      "sha256": "7e568b2f95a2093b992a5c2638ec27dcc55c63df1e8b918848f56e7cced82d64",
+      "crc32": "b91d8702",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/reopened_private_helicopter.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "result.json",
+      "bytes": 1663359,
+      "sha256": "0e136c9fb8d742df934c0cd7cbfe86d875ab663abdabbff18f53beab9b480b09",
+      "crc32": "378cc320",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/result.json",
+      "retained_here": "original-result.json.gz"
+    },
+    {
+      "archive_member": "return_train_leg1_arrival.png",
+      "bytes": 386010,
+      "sha256": "ebee5d3418924cecf7c338b7bbb891fac97529e67e3144c2bd99a9b888e5865f",
+      "crc32": "fce685b8",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/return_train_leg1_arrival.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "return_train_leg1_boarded.png",
+      "bytes": 246302,
+      "sha256": "d7643bf1bf630b420eda8bae8510fe6f160abba50de72d1791886db5fe8e325c",
+      "crc32": "1c8bdda5",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/return_train_leg1_boarded.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "return_train_leg1_moving.png",
+      "bytes": 365291,
+      "sha256": "5dec3053cbc3b746bfbad25c90c2341fb20b62ab53ba2bb701a943fa4ba34097",
+      "crc32": "a51ab70f",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/return_train_leg1_moving.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "return_train_ticket.png",
+      "bytes": 122663,
+      "sha256": "42e63267f283e38f06d3bedca71b58cfd0fd06789651ca33e9b1421271d953f2",
+      "crc32": "7903f685",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/return_train_ticket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "road_directions_active.png",
+      "bytes": 129025,
+      "sha256": "9d654d8767e3ecc4536206d524ebf98178b6146141864dcd4bd4ceb77d5a78cc",
+      "crc32": "76f5757f",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/road_directions_active.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "shop_purchase.png",
+      "bytes": 86546,
+      "sha256": "f6129ab52e432117912616f807e9474609839a306609f34346e9e8303d3e9e1a",
+      "crc32": "28bf7159",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/shop_purchase.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "supermarket.png",
+      "bytes": 183034,
+      "sha256": "a032a7787d19bd5ddbc7ed04d47a03a078268a814b0b0b71b7c17483b3c57c8b",
+      "crc32": "74397c94",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/supermarket.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "training_center.png",
+      "bytes": 377193,
+      "sha256": "93225217f4e055b81c27c36e21fb7700ff443f92949c709d8dd88320d89aa491",
+      "crc32": "2b21ae90",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/training_center.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "training_systems.png",
+      "bytes": 106408,
+      "sha256": "8673553dcd194823e52d48374e879c9be07ce17e8a51767a4436567827fdf563",
+      "crc32": "85e0e97a",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/training_systems.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "vehicle_ambulance.png",
+      "bytes": 617096,
+      "sha256": "ad228df847fa52b2852f430f2298ecc61ba0c19188d05e6b32ed07c0499a5e40",
+      "crc32": "f06385e8",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/vehicle_ambulance.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "vehicle_city_bus.png",
+      "bytes": 610231,
+      "sha256": "d7b4682d237a887efdb9deda4a6bb26670baa61414ddddb3032e0fe014513dca",
+      "crc32": "7e76e811",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/vehicle_city_bus.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "vehicle_city_car.png",
+      "bytes": 620789,
+      "sha256": "a447dd9907ec95011c11cee84588f12f7697bcb276aec06a5a39048d0e6f5969",
+      "crc32": "5df62156",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/vehicle_city_car.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "vehicle_city_taxi.png",
+      "bytes": 618923,
+      "sha256": "21614590c941ade41e4181eb0aa3fc2c333048a106f587773dc29d271eab4f72",
+      "crc32": "01eaa6f9",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/vehicle_city_taxi.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "vehicle_delivery_van.png",
+      "bytes": 617880,
+      "sha256": "5b30adcdf19391ee2e8540d87ec165ed31c7cc5b11a4eb958dd0d2a2a0688a77",
+      "crc32": "30cfc83f",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/vehicle_delivery_van.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "vehicle_freight_truck.png",
+      "bytes": 616293,
+      "sha256": "d5ea9c7a2cf59047e9ebce76a3600ffe03071594020560a8051200f5ad4ab4b0",
+      "crc32": "63ce8ef6",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/vehicle_freight_truck.png",
+      "retained_here": null
+    },
+    {
+      "archive_member": "vehicle_reopened_city_bus.png",
+      "bytes": 612226,
+      "sha256": "6c088f12e99056ca18a57547f0a834b44a881d6bff2f02049c2b8fa50e648511",
+      "crc32": "3bb73bfe",
+      "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original/vehicle_reopened_city_bus.png",
+      "retained_here": null
+    }
+  ]
+}

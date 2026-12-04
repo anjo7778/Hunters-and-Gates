@@ -11,7 +11,7 @@ class CityProviderShutdownPolicyTest {
             assertFalse(CityGenerationHookPolicy.providerLifecycle(version,"net.minecraft.server.level.ChunkMap",PREFIX+"ChunkMapCityGenerationMixin"));
     }
     @Test void reviewedProvidersCannotEnableForeignOrMismatchedMixins(){
-        for(String version:new String[]{"7.3.1","7.3.1+hg.terrain.1"}){
+        for(String version:new String[]{"7.3.1","7.3.1+hg.terrain.1","7.3.1+hg.civilization.1"}){
             assertTrue(CityGenerationHookPolicy.providerLifecycle(version,"net.minecraft.server.level.ChunkMap",PREFIX+"ChunkMapCityGenerationMixin"));
             assertTrue(CityGenerationHookPolicy.providerLifecycle(version,"net.minecraft.server.level.ServerChunkCache",PREFIX+"ServerChunkCacheCityGenerationMixin"));
             assertTrue(CityGenerationHookPolicy.providerLifecycle(version,"net.minecraft.server.MinecraftServer",PREFIX+"MinecraftServerCityCleanupMixin"));
@@ -30,6 +30,7 @@ class CityProviderShutdownPolicyTest {
     @Test void secondaryProviderShutdownIsAllowedWithoutAdoptingUnrelatedGenerators(){
         assertTrue(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld","7.3.1/adapter-3-architecture-1-roads-2.0.0"));
         assertTrue(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld","7.3.1+hg.terrain.1/adapter-2-roads-2.0.0"));
+        assertTrue(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld","7.3.1+hg.civilization.1/adapter-2-roads-2.0.0"));
         assertFalse(CityGenerationHookPolicy.providerShutdown("other:cityworld","7.3.1/adapter-3"));
         assertFalse(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld","7.3.2/adapter-3"));
         assertFalse(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld",null));

@@ -15,7 +15,7 @@ def verify(result:Path,world:Path,source:str,reopen=False):
     for owner in OWNERS:
         actual=hashlib.sha256((world/'data'/f'{owner}.dat').read_bytes()).hexdigest()
         if data.get(owner+'_sha256')!=actual:raise ValueError('Actual saved owner bytes differ from reported checkpoint')
-    checks=data.get('checks');expected={'hg_saved_sites_bound_before_native_planning','actual_saved_native_checkpoint_and_provider','actual_generated_city_blocks_persist','unbound_and_conflicting_native_policy_denied','frozen_native_policy_and_negative_coordinates'}|{f'actual_native_chunk_{i}' for i in range(9)}
+    checks=data.get('checks');expected={'hg_saved_sites_bound_before_native_planning','actual_saved_native_checkpoint_and_provider','actual_generated_city_blocks_persist','actual_native_road_surfaces_match_saved_grade','unbound_and_conflicting_native_policy_denied','frozen_native_policy_and_negative_coordinates'}|{f'actual_native_chunk_{i}' for i in range(9)}
     expected.add('real_reopen_restores_without_terrain_resurvey' if reopen else 'actual_detached_native_terrain_survey')
     if not isinstance(checks,list) or len(checks)!=len(expected) or {x.get('name') for x in checks}!=expected:raise ValueError('Missing/duplicated native placement checks')
     values={x['name']:x for x in checks};sites=values['hg_saved_sites_bound_before_native_planning']
@@ -35,9 +35,14 @@ def verify(result:Path,world:Path,source:str,reopen=False):
             or not isinstance(chunk.get('native_type'),str) or not chunk['native_type']):raise ValueError('Missing native shifted-ground/lot proof')
         if grade is None:grade=chunk['ground_y']
         if grade!=chunk['ground_y']:raise ValueError('One frozen city changed grades between chunks')
+        if type(chunk.get('native_road')) is not bool or any(type(chunk.get(key)) is not int or not 0<=chunk[key]<=256 for key in ['ground_support_blocks','first_floor_support_blocks']) or chunk['ground_support_blocks']+chunk['first_floor_support_blocks']<=0:
+            raise ValueError('Actual native support planes were not measured')
+        if chunk['native_road'] and chunk['ground_support_blocks']<=0:raise ValueError('An actual road lacks support at the saved grade')
         chunks.append(tuple(position))
     if len(set(chunks))!=9 or set(chunks)!={(x,z) for x in range(min(x for x,z in chunks),min(x for x,z in chunks)+3) for z in range(min(z for x,z in chunks),min(z for x,z in chunks)+3)}:
         raise ValueError('Nine actual adjacent FULL chunks were not measured')
+    roads=sum(values[f'actual_native_chunk_{i}']['native_road'] for i in range(9))
+    if not roads or values['actual_native_road_surfaces_match_saved_grade'].get('road_chunks')!=roads:raise ValueError('No actual native road-grade/clearance proof')
     if values['actual_generated_city_blocks_persist'].get('sha256')!=data['physical_sha256']:raise ValueError('Missing real native block fingerprint')
     if not reopen:
         survey=values['actual_detached_native_terrain_survey'];count=survey.get('coordinates')

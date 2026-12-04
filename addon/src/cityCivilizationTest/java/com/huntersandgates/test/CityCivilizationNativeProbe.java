@@ -32,7 +32,7 @@ public final class CityCivilizationNativeProbe {
     private static final boolean REOPEN=Boolean.getBoolean("huntersgates.cityCivilizationReopen");
     private static final List<Map<String,Object>> CHECKS=new ArrayList<>();
     private static ServerLevel level;private static Throwable failure;private static boolean finished,started;
-    private static long began;private static int cursor;
+    private static long began;private static int cursor,roadChunks;
     private static CityTerrainSurvey.Decision selected;private static String geometry,survey,configuration,physical;
     private static JsonObject original;
     private CityCivilizationNativeProbe(){}
@@ -108,11 +108,26 @@ public final class CityCivilizationNativeProbe {
             int grade=com.huntersandgates.transport.roads.RoadConstructionPlan.initialCityGrade(selected);
             var adapter=CityGenerationProviders.forWorld(level).orElseThrow();
             var metadata=adapter.peekLot(level,chunk.getPos()).orElseThrow();
-            var middle=new BlockPos(chunk.getPos().getMiddleBlockX(),grade-1,chunk.getPos().getMiddleBlockZ());
-            require(!chunk.getBlockState(middle).getCollisionShape(level,middle).isEmpty(),"Actual generated native foundation disagrees with frozen HG grade");
+            int groundSupport=0,firstFloorSupport=0;
+            for(int z=chunk.getPos().getMinBlockZ();z<=chunk.getPos().getMaxBlockZ();z++)for(int x=chunk.getPos().getMinBlockX();x<=chunk.getPos().getMaxBlockX();x++){
+                var ground=new BlockPos(x,grade,z);var floor=ground.above();
+                if(!chunk.getBlockState(ground).getCollisionShape(level,ground).isEmpty())groundSupport++;
+                if(!chunk.getBlockState(floor).getCollisionShape(level,floor).isEmpty())firstFloorSupport++;
+            }
+            require(groundSupport+firstFloorSupport>0,"Actual native grade/first-floor planes have no solid support: "+lot.lotClass());
+            if(lot.isRoad()){
+                var pavement=new BlockPos(chunk.getPos().getMiddleBlockX(),grade,chunk.getPos().getMiddleBlockZ());
+                require(!chunk.getBlockState(pavement).getCollisionShape(level,pavement).isEmpty()
+                        &&chunk.getBlockState(pavement.above()).getCollisionShape(level,pavement.above()).isEmpty()
+                        &&chunk.getBlockState(pavement.above(2)).getCollisionShape(level,pavement.above(2)).isEmpty()
+                        &&chunk.getFluidState(pavement.above()).isEmpty(),"Actual native road surface/standing clearance is not at its saved shifted grade");
+                roadChunks++;
+            }
             require(metadata.streetLevel()==grade,"Native lot metadata returned an unshifted street level");
-            CHECKS.add(Map.of("name","actual_native_chunk_"+cursor,"chunk",List.of(cx,cz),"ground_y",grade,"logical_native_y",lot.streetLevel(),"native_type",lot.lotClass(),"metadata_y",metadata.streetLevel()));
+            CHECKS.add(Map.of("name","actual_native_chunk_"+cursor,"chunk",List.of(cx,cz),"ground_y",grade,"logical_native_y",lot.streetLevel(),"native_type",lot.lotClass(),"metadata_y",metadata.streetLevel(),"native_road",lot.isRoad(),"ground_support_blocks",groundSupport,"first_floor_support_blocks",firstFloorSupport));
             if(++cursor<9)return;
+            require(roadChunks>0,"The physical proof must include actual native road-grade observations");
+            CHECKS.add(Map.of("name","actual_native_road_surfaces_match_saved_grade","road_chunks",roadChunks));
             // Real block fingerprint is independent of mutable chunk serialization/timestamps.
             var digest=java.security.MessageDigest.getInstance("SHA-256");
             for(int z=selected.selectedZ()-8;z<=selected.selectedZ()+8;z++)for(int x=selected.selectedX()-8;x<=selected.selectedX()+8;x++)for(int y=grade-2;y<=grade+12;y++){

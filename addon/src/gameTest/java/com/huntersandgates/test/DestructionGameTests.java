@@ -354,23 +354,37 @@ public final class DestructionGameTests {
         final GameTestHelper helper;
         final ServerLevel level;
         final MinecraftServer server;
-        final DestructionSavedData saved;
-        final DestructionPolicy previous;
-        final Zombie actor;
+        final DestructionOrdinaryWorldScope ordinaryWorld;
+        DestructionSavedData saved;
+        DestructionPolicy previous;
+        Zombie actor;
+        boolean closed;
         Fixture(GameTestHelper helper,DestructionPolicy.Mode mode){
-            this.helper=helper;level=helper.getLevel();server=level.getServer();saved=DestructionService.data(server);
-            previous=saved.ledger().policy();
-            actor=helper.spawnWithNoFreeWill(EntityType.ZOMBIE,new BlockPos(1,2,1));actor.setNoGravity(true);
-            helper.assertTrue(level.getEntity(actor.getUUID())==actor&&actor.isAlive(),"Fixture uses a real admitted living source");
-            saved.ledger().policy(DestructionPolicy.defaults().withMode(mode).withPlayerProperty(true)
-                    .withAutomaticPublicRepairs(false).withBudgets(256,4096));
-            saved.setDirty();
+            this.helper=helper;level=helper.getLevel();server=level.getServer();
+            ordinaryWorld=DestructionOrdinaryWorldScope.enter(helper,pos(4,3,4));
+            try{
+                saved=DestructionService.data(server);previous=saved.ledger().policy();
+                actor=helper.spawnWithNoFreeWill(EntityType.ZOMBIE,new BlockPos(1,2,1));actor.setNoGravity(true);
+                helper.assertTrue(level.getEntity(actor.getUUID())==actor&&actor.isAlive(),"Fixture uses a real admitted living source");
+                saved.ledger().policy(DestructionPolicy.defaults().withMode(mode).withPlayerProperty(true)
+                        .withAutomaticPublicRepairs(false).withBudgets(256,4096));
+                saved.setDirty();
+            }catch(RuntimeException|Error failure){
+                try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+                throw failure;
+            }
         }
         BlockPos pos(int x,int y,int z){return helper.absolutePos(new BlockPos(x,y,z));}
         BlockPos wall(){BlockPos position=pos(4,3,4);level.setBlock(position.below(),Blocks.AIR.defaultBlockState(),3);level.setBlock(position,Blocks.STONE.defaultBlockState(),3);return position;}
         void impact(BlockPos position){
             DestructionService.impact(actor,UUID.randomUUID(),Vec3.atCenterOf(position),DestructionProfile.COLOSSUS,.25,1024);
         }
-        @Override public void close(){actor.discard();saved.ledger().policy(previous);saved.setDirty();}
+        @Override public void close(){
+            if(closed)return;closed=true;
+            try{
+                try{if(actor!=null)actor.discard();}
+                finally{if(saved!=null&&previous!=null){saved.ledger().policy(previous);saved.setDirty();}}
+            }finally{ordinaryWorld.close();}
+        }
     }
 }

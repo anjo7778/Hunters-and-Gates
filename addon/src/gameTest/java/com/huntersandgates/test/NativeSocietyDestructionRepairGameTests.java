@@ -140,9 +140,10 @@ public final class NativeSocietyDestructionRepairGameTests {
         final GameTestHelper helper;
         final ServerLevel level;
         final MinecraftServer server;
-        final TestHunters hunter;
-        final DestructionSavedData saved;
-        final DestructionPolicy previous;
+        final DestructionOrdinaryWorldScope ordinaryWorld;
+        TestHunters hunter;
+        DestructionSavedData saved;
+        DestructionPolicy previous;
         final BlockPos wall;
         final UUID incident=UUID.randomUUID();
         final boolean observedGate;
@@ -151,9 +152,10 @@ public final class NativeSocietyDestructionRepairGameTests {
         long entryId;
         Fixture(GameTestHelper helper,long funds,boolean observedGate){
             this.helper=helper;this.observedGate=observedGate;
-            level=helper.getLevel();server=level.getServer();saved=DestructionService.data(server);previous=saved.ledger().policy();
-            wall=helper.absolutePos(new BlockPos(5,3,5));hunter=TestHunters.opposing(helper);
+            level=helper.getLevel();server=level.getServer();wall=helper.absolutePos(new BlockPos(5,3,5));
+            ordinaryWorld=DestructionOrdinaryWorldScope.enter(helper,wall);
             try{
+                saved=DestructionService.data(server);previous=saved.ledger().policy();hunter=TestHunters.opposing(helper);
                 hunter.observeNativePresences();
                 BlockPos standing=helper.absolutePos(new BlockPos(1,2,2));
                 hunter.player.setPos(standing.getX()+.5,standing.getY(),standing.getZ()+.5);hunter.player.setNoGravity(true);
@@ -176,7 +178,10 @@ public final class NativeSocietyDestructionRepairGameTests {
                 helper.assertTrue(entry!=null&&entry.incident().equals(incident)&&level.getBlockState(wall).isAir(),
                         "An actual tagged native attack writes and attributes this fixture's unique damage");
                 entryId=entry.id();
-            }catch(RuntimeException|Error failure){close();throw failure;}
+            }catch(RuntimeException|Error failure){
+                try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+                throw failure;
+            }
         }
         DestructionLedger.Entry entry(){return saved.ledger().entry(entryId).orElseThrow();}
         DestructionLedger.RepairJob job(){
@@ -215,7 +220,10 @@ public final class NativeSocietyDestructionRepairGameTests {
                     actor.discard();
                 }
             }finally{
-                saved.ledger().policy(previous);saved.setDirty();hunter.close();
+                try{
+                    try{if(saved!=null&&previous!=null){saved.ledger().policy(previous);saved.setDirty();}}
+                    finally{if(hunter!=null)hunter.close();}
+                }finally{ordinaryWorld.close();}
             }
         }
     }

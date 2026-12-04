@@ -41,7 +41,8 @@ public final class NativeSocietyDestructionCityGameTests {
 
     @GameTest(template="empty",timeoutTicks=60,batch=BATCH)
     public static void emptyCityLaneAllowsActualImpactWithPropertyProtection(GameTestHelper h) throws Exception {
-        try(var city=new NativeSocietyCityLifeGameTests.Fixture(h,false);
+        try(var ordinaryWorld=DestructionOrdinaryWorldScope.enter(h,h.absolutePos(new BlockPos(5,3,5)));
+            var city=new NativeSocietyCityLifeGameTests.Fixture(h,false);
             var damage=new Damage(h,h.absolutePos(new BlockPos(5,3,5)),false)) {
             h.assertTrue(!damage.saved.ledger().policy().playerProperty(),"Player property remains protected by default");
             h.assertTrue(DestructionCityBridge.propertyAt(city.level,damage.point).kind()==DestructionCityBridge.PropertyKind.OUTSIDE

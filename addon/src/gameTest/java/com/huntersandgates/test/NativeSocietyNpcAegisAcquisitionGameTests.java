@@ -176,6 +176,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         long custodyDiagnosticStarted=-1,custodyObservedTick=-1,custodyPortalQueryTick=-1,custodyNavigationObservedTick=-1;
         String custodyWait="not_observed",custodyLoggedWait="",custodyNavigationWait="not_observed";
         ItemEntity custodyObservedDrop;
+        NpcCoreCollectionObservation coreCollectionObservation;
         List<Portal12Entity> custodyPortalSample=List.of();
         net.minecraft.world.phys.AABB custodyPortalQueryBounds;
         Vec3 custodyNavigationNext;
@@ -673,6 +674,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     active.put("hs_active_gate_npcs",exact);
                     helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
+                    coreCollectionObservation=NpcCoreCollectionObservation.watch(raidBody,drop,finder());
                 }
                 keepPlayerClearOfOriginalCore(drop);
                 raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
@@ -1075,6 +1077,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            if(coreCollectionObservation!=null)coreCollectionObservation.close();
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
             if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);

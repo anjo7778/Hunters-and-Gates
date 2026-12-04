@@ -1,0 +1,3193 @@
+{
+  "scope": "Derived selection from unchanged original ff22eda561861e46d97062f4cc4788d52ce4aabc; full original remains authoritative.",
+  "original": "ff22eda561861e46d97062f4cc4788d52ce4aabc",
+  "value": {
+    "schema": 1,
+    "status": "running",
+    "source_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "recorded_at": "2026-12-04T13:28:22.528921746Z",
+    "current_step": "passenger_flight leg 1 native movement checkpoint 2560m",
+    "error": null,
+    "fixture": "modern_complete",
+    "fixture_total_limit_millis": 4500000,
+    "memory": [
+      {
+        "gc_collections": 544,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5028242912,
+        "gc_millis": 28514,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1789
+      },
+      {
+        "gc_collections": 544,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5581891040,
+        "gc_millis": 28514,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1804
+      },
+      {
+        "gc_collections": 544,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6148122080,
+        "gc_millis": 28514,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1819
+      },
+      {
+        "gc_collections": 547,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3755271648,
+        "gc_millis": 28605,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1834
+      },
+      {
+        "gc_collections": 547,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4321502688,
+        "gc_millis": 28605,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1849
+      },
+      {
+        "gc_collections": 547,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4883539424,
+        "gc_millis": 28605,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1864
+      },
+      {
+        "gc_collections": 547,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5441381856,
+        "gc_millis": 28605,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1879
+      },
+      {
+        "gc_collections": 547,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5974058464,
+        "gc_millis": 28605,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1894
+      },
+      {
+        "gc_collections": 548,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3700745696,
+        "gc_millis": 28666,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1909
+      },
+      {
+        "gc_collections": 548,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4313114080,
+        "gc_millis": 28666,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1924
+      },
+      {
+        "gc_collections": 548,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4858373600,
+        "gc_millis": 28666,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1939
+      },
+      {
+        "gc_collections": 548,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5386855904,
+        "gc_millis": 28666,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1954
+      },
+      {
+        "gc_collections": 548,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5923726816,
+        "gc_millis": 28666,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1969
+      },
+      {
+        "gc_collections": 549,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3472883712,
+        "gc_millis": 28736,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1984
+      },
+      {
+        "gc_collections": 549,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3997171712,
+        "gc_millis": 28736,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 1999
+      },
+      {
+        "gc_collections": 549,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4521459712,
+        "gc_millis": 28736,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 2014
+      },
+      {
+        "gc_collections": 549,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5054136320,
+        "gc_millis": 28736,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 2029
+      },
+      {
+        "gc_collections": 549,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5578424320,
+        "gc_millis": 28736,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 2044
+      },
+      {
+        "gc_collections": 549,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6106906624,
+        "gc_millis": 28736,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 2059
+      },
+      {
+        "gc_collections": 552,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3609198592,
+        "gc_millis": 28829,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 2074
+      },
+      {
+        "gc_collections": 552,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4150263808,
+        "gc_millis": 28829,
+        "step": "walk through the actual native open doors for return_train leg 1",
+        "elapsed_seconds": 2089
+      },
+      {
+        "gc_collections": 552,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5274337280,
+        "gc_millis": 28829,
+        "step": "observe continuous native movement for return_train leg 1",
+        "elapsed_seconds": 2105
+      },
+      {
+        "gc_collections": 553,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4108320768,
+        "gc_millis": 28889,
+        "step": "return_train leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 2120
+      },
+      {
+        "gc_collections": 554,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3744177536,
+        "gc_millis": 28970,
+        "step": "return_train leg 1 native movement checkpoint 768m",
+        "elapsed_seconds": 2135
+      },
+      {
+        "gc_collections": 557,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3285711240,
+        "gc_millis": 29178,
+        "step": "return_train leg 1 native movement checkpoint 1280m",
+        "elapsed_seconds": 2150
+      },
+      {
+        "gc_collections": 560,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3189768192,
+        "gc_millis": 29337,
+        "step": "return_train leg 1 native movement checkpoint 1792m",
+        "elapsed_seconds": 2165
+      },
+      {
+        "gc_collections": 560,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6218055680,
+        "gc_millis": 29337,
+        "step": "metro_transfer_ticket screenshot captured",
+        "elapsed_seconds": 2180
+      },
+      {
+        "gc_collections": 565,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2762275080,
+        "gc_millis": 29621,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2195
+      },
+      {
+        "gc_collections": 566,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3795845120,
+        "gc_millis": 29786,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2210
+      },
+      {
+        "gc_collections": 568,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2891972608,
+        "gc_millis": 29926,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2225
+      },
+      {
+        "gc_collections": 569,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3344957440,
+        "gc_millis": 29927,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2240
+      },
+      {
+        "gc_collections": 569,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3831496704,
+        "gc_millis": 29927,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2255
+      },
+      {
+        "gc_collections": 569,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4318035968,
+        "gc_millis": 29927,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2270
+      },
+      {
+        "gc_collections": 569,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4884267008,
+        "gc_millis": 29927,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2285
+      },
+      {
+        "gc_collections": 569,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5341446144,
+        "gc_millis": 29927,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2300
+      },
+      {
+        "gc_collections": 569,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5827985408,
+        "gc_millis": 29927,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2315
+      },
+      {
+        "gc_collections": 570,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2709520384,
+        "gc_millis": 29999,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2330
+      },
+      {
+        "gc_collections": 570,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3179282432,
+        "gc_millis": 29999,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2345
+      },
+      {
+        "gc_collections": 570,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3636461568,
+        "gc_millis": 29999,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2360
+      },
+      {
+        "gc_collections": 570,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4106223616,
+        "gc_millis": 29999,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2375
+      },
+      {
+        "gc_collections": 570,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4575985664,
+        "gc_millis": 29999,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2390
+      },
+      {
+        "gc_collections": 570,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5138022400,
+        "gc_millis": 29999,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2405
+      },
+      {
+        "gc_collections": 570,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5666504704,
+        "gc_millis": 29999,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2420
+      },
+      {
+        "gc_collections": 570,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6174015488,
+        "gc_millis": 29999,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2435
+      },
+      {
+        "gc_collections": 571,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3620799264,
+        "gc_millis": 30082,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2450
+      },
+      {
+        "gc_collections": 571,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4203807520,
+        "gc_millis": 30082,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2465
+      },
+      {
+        "gc_collections": 571,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4778427168,
+        "gc_millis": 30082,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2480
+      },
+      {
+        "gc_collections": 571,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5327880992,
+        "gc_millis": 30082,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2495
+      },
+      {
+        "gc_collections": 571,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5860557600,
+        "gc_millis": 30082,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2510
+      },
+      {
+        "gc_collections": 573,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2851144480,
+        "gc_millis": 30191,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2525
+      },
+      {
+        "gc_collections": 574,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3446735648,
+        "gc_millis": 30192,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2540
+      },
+      {
+        "gc_collections": 574,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4021355296,
+        "gc_millis": 30192,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2556
+      },
+      {
+        "gc_collections": 574,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4520477472,
+        "gc_millis": 30192,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2571
+      },
+      {
+        "gc_collections": 574,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5036376864,
+        "gc_millis": 30192,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2586
+      },
+      {
+        "gc_collections": 574,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5539693344,
+        "gc_millis": 30192,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2601
+      },
+      {
+        "gc_collections": 574,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6051398432,
+        "gc_millis": 30192,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2616
+      },
+      {
+        "gc_collections": 575,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2920350496,
+        "gc_millis": 30266,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2631
+      },
+      {
+        "gc_collections": 575,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3436249888,
+        "gc_millis": 30266,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2646
+      },
+      {
+        "gc_collections": 575,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3943760672,
+        "gc_millis": 30266,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2661
+      },
+      {
+        "gc_collections": 575,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4472242976,
+        "gc_millis": 30266,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2676
+      },
+      {
+        "gc_collections": 575,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5084611360,
+        "gc_millis": 30266,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2691
+      },
+      {
+        "gc_collections": 575,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5596316448,
+        "gc_millis": 30266,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2706
+      },
+      {
+        "gc_collections": 575,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6095438624,
+        "gc_millis": 30266,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2721
+      },
+      {
+        "gc_collections": 576,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2921963392,
+        "gc_millis": 30348,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2736
+      },
+      {
+        "gc_collections": 576,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3429474176,
+        "gc_millis": 30348,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2751
+      },
+      {
+        "gc_collections": 576,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3945373568,
+        "gc_millis": 30348,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2766
+      },
+      {
+        "gc_collections": 576,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4461272960,
+        "gc_millis": 30348,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2781
+      },
+      {
+        "gc_collections": 576,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5014921088,
+        "gc_millis": 30348,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2796
+      },
+      {
+        "gc_collections": 576,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5623095168,
+        "gc_millis": 30348,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2811
+      },
+      {
+        "gc_collections": 579,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2802425728,
+        "gc_millis": 30456,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2826
+      },
+      {
+        "gc_collections": 579,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3309936512,
+        "gc_millis": 30456,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2841
+      },
+      {
+        "gc_collections": 579,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3830030208,
+        "gc_millis": 30456,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2856
+      },
+      {
+        "gc_collections": 579,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4337540992,
+        "gc_millis": 30456,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2871
+      },
+      {
+        "gc_collections": 579,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4845051776,
+        "gc_millis": 30456,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2886
+      },
+      {
+        "gc_collections": 579,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5352562560,
+        "gc_millis": 30456,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2901
+      },
+      {
+        "gc_collections": 579,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5868461952,
+        "gc_millis": 30456,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2916
+      },
+      {
+        "gc_collections": 580,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2680790912,
+        "gc_millis": 30529,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2931
+      },
+      {
+        "gc_collections": 580,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3196690304,
+        "gc_millis": 30529,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2946
+      },
+      {
+        "gc_collections": 580,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3704201088,
+        "gc_millis": 30529,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2961
+      },
+      {
+        "gc_collections": 580,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4224294784,
+        "gc_millis": 30529,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2976
+      },
+      {
+        "gc_collections": 580,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4727611264,
+        "gc_millis": 30529,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 2991
+      },
+      {
+        "gc_collections": 580,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5247704960,
+        "gc_millis": 30529,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3006
+      },
+      {
+        "gc_collections": 580,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5751021440,
+        "gc_millis": 30529,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3022
+      },
+      {
+        "gc_collections": 580,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6271115136,
+        "gc_millis": 30529,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3037
+      },
+      {
+        "gc_collections": 581,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3087663672,
+        "gc_millis": 30603,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3052
+      },
+      {
+        "gc_collections": 581,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3607757368,
+        "gc_millis": 30603,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3067
+      },
+      {
+        "gc_collections": 581,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4115268152,
+        "gc_millis": 30603,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3082
+      },
+      {
+        "gc_collections": 581,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4631167544,
+        "gc_millis": 30603,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3097
+      },
+      {
+        "gc_collections": 581,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5130289720,
+        "gc_millis": 30603,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3112
+      },
+      {
+        "gc_collections": 581,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5763629624,
+        "gc_millis": 30603,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3127
+      },
+      {
+        "gc_collections": 582,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2547771776,
+        "gc_millis": 30722,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3142
+      },
+      {
+        "gc_collections": 582,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3072059776,
+        "gc_millis": 30722,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3157
+      },
+      {
+        "gc_collections": 582,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3579570560,
+        "gc_millis": 30722,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3172
+      },
+      {
+        "gc_collections": 582,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4095469952,
+        "gc_millis": 30722,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3187
+      },
+      {
+        "gc_collections": 582,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4602980736,
+        "gc_millis": 30722,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3202
+      },
+      {
+        "gc_collections": 582,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5123074432,
+        "gc_millis": 30722,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3217
+      },
+      {
+        "gc_collections": 582,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5634779520,
+        "gc_millis": 30722,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3232
+      },
+      {
+        "gc_collections": 582,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6180039040,
+        "gc_millis": 30722,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3247
+      },
+      {
+        "gc_collections": 585,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2952522112,
+        "gc_millis": 30815,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3262
+      },
+      {
+        "gc_collections": 585,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3497781632,
+        "gc_millis": 30815,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3277
+      },
+      {
+        "gc_collections": 585,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4047235456,
+        "gc_millis": 30815,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3292
+      },
+      {
+        "gc_collections": 585,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4781238656,
+        "gc_millis": 30815,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3307
+      },
+      {
+        "gc_collections": 585,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5393607040,
+        "gc_millis": 30815,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3322
+      },
+      {
+        "gc_collections": 585,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6052112768,
+        "gc_millis": 30815,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3337
+      },
+      {
+        "gc_collections": 586,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2904287616,
+        "gc_millis": 30891,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3352
+      },
+      {
+        "gc_collections": 586,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3634096512,
+        "gc_millis": 30891,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3367
+      },
+      {
+        "gc_collections": 586,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4200327552,
+        "gc_millis": 30891,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3382
+      },
+      {
+        "gc_collections": 586,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4795918720,
+        "gc_millis": 30891,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3397
+      },
+      {
+        "gc_collections": 586,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5387315584,
+        "gc_millis": 30891,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3412
+      },
+      {
+        "gc_collections": 586,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6117124480,
+        "gc_millis": 30891,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3427
+      },
+      {
+        "gc_collections": 587,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2850029568,
+        "gc_millis": 30978,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3442
+      },
+      {
+        "gc_collections": 587,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3382706176,
+        "gc_millis": 30978,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3457
+      },
+      {
+        "gc_collections": 587,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3906994176,
+        "gc_millis": 30978,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3472
+      },
+      {
+        "gc_collections": 587,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4494196736,
+        "gc_millis": 30978,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3487
+      },
+      {
+        "gc_collections": 587,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4993318912,
+        "gc_millis": 30978,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3502
+      },
+      {
+        "gc_collections": 587,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5492441088,
+        "gc_millis": 30978,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3517
+      },
+      {
+        "gc_collections": 587,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5987368960,
+        "gc_millis": 30978,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3533
+      },
+      {
+        "gc_collections": 590,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2715811840,
+        "gc_millis": 31052,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3548
+      },
+      {
+        "gc_collections": 590,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3202351104,
+        "gc_millis": 31052,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3563
+      },
+      {
+        "gc_collections": 590,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3722444800,
+        "gc_millis": 31052,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3578
+      },
+      {
+        "gc_collections": 590,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4217372672,
+        "gc_millis": 31052,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3593
+      },
+      {
+        "gc_collections": 590,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4750049280,
+        "gc_millis": 31052,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3608
+      },
+      {
+        "gc_collections": 590,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5249171456,
+        "gc_millis": 31052,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3623
+      },
+      {
+        "gc_collections": 590,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5756682240,
+        "gc_millis": 31052,
+        "step": "walk through the actual native open doors for metro_transfer leg 1",
+        "elapsed_seconds": 3638
+      },
+      {
+        "gc_collections": 591,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3430940672,
+        "gc_millis": 31075,
+        "step": "metro_transfer leg 1 native movement checkpoint 256m",
+        "elapsed_seconds": 3653
+      },
+      {
+        "gc_collections": 593,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3494844608,
+        "gc_millis": 31200,
+        "step": "metro_transfer leg 1 native movement checkpoint 768m",
+        "elapsed_seconds": 3668
+      },
+      {
+        "gc_collections": 595,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5344532672,
+        "gc_millis": 31218,
+        "step": "walk through the actual native open doors for metro_transfer leg 2",
+        "elapsed_seconds": 3683
+      },
+      {
+        "gc_collections": 595,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5944318144,
+        "gc_millis": 31218,
+        "step": "walk through the actual native open doors for metro_transfer leg 2",
+        "elapsed_seconds": 3698
+      },
+      {
+        "gc_collections": 596,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2969235456,
+        "gc_millis": 31275,
+        "step": "walk through the actual native open doors for metro_transfer leg 2",
+        "elapsed_seconds": 3713
+      },
+      {
+        "gc_collections": 596,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3657101312,
+        "gc_millis": 31275,
+        "step": "walk through the actual native open doors for metro_transfer leg 2",
+        "elapsed_seconds": 3728
+      },
+      {
+        "gc_collections": 596,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4286246912,
+        "gc_millis": 31275,
+        "step": "walk through the actual native open doors for metro_transfer leg 2",
+        "elapsed_seconds": 3743
+      },
+      {
+        "gc_collections": 596,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5087358976,
+        "gc_millis": 31275,
+        "step": "metro_transfer_leg2_boarded screenshot captured",
+        "elapsed_seconds": 3758
+      },
+      {
+        "gc_collections": 597,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4525384976,
+        "gc_millis": 31347,
+        "step": "metro_transfer leg 2 native movement checkpoint 256m",
+        "elapsed_seconds": 3773
+      },
+      {
+        "gc_collections": 600,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5587156048,
+        "gc_millis": 31454,
+        "step": "explore only passenger_flight endpoint footprints",
+        "elapsed_seconds": 3788
+      },
+      {
+        "gc_collections": 602,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5302521856,
+        "gc_millis": 31706,
+        "step": "explore only passenger_flight endpoint footprints",
+        "elapsed_seconds": 3803
+      },
+      {
+        "gc_collections": 606,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4571791360,
+        "gc_millis": 31914,
+        "step": "walk through the actual native open doors for passenger_flight leg 1",
+        "elapsed_seconds": 3818
+      },
+      {
+        "gc_collections": 611,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3517684576,
+        "gc_millis": 32228,
+        "step": "walk through the actual native open doors for passenger_flight leg 1",
+        "elapsed_seconds": 3833
+      },
+      {
+        "gc_collections": 611,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4008418144,
+        "gc_millis": 32228,
+        "step": "walk through the actual native open doors for passenger_flight leg 1",
+        "elapsed_seconds": 3848
+      },
+      {
+        "gc_collections": 611,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4461402976,
+        "gc_millis": 32228,
+        "step": "walk through the actual native open doors for passenger_flight leg 1",
+        "elapsed_seconds": 3863
+      },
+      {
+        "gc_collections": 611,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4864056160,
+        "gc_millis": 32228,
+        "step": "walk through the actual native open doors for passenger_flight leg 1",
+        "elapsed_seconds": 3878
+      },
+      {
+        "gc_collections": 611,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5270903648,
+        "gc_millis": 32228,
+        "step": "walk through the actual native open doors for passenger_flight leg 1",
+        "elapsed_seconds": 3893
+      },
+      {
+        "gc_collections": 611,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5786803040,
+        "gc_millis": 32228,
+        "step": "passenger_flight_leg1_moving screenshot captured",
+        "elapsed_seconds": 3908
+      },
+      {
+        "gc_collections": 614,
+        "heap_committed_bytes": 6614417408,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2902285600,
+        "gc_millis": 32575,
+        "step": "passenger_flight leg 1 native movement checkpoint 256m",
+        "elapsed_seconds": 3923
+      },
+      {
+        "gc_collections": 618,
+        "heap_committed_bytes": 6622806016,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2745171968,
+        "gc_millis": 32822,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 3938
+      },
+      {
+        "gc_collections": 621,
+        "heap_committed_bytes": 6622806016,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6268387328,
+        "gc_millis": 32933,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 3953
+      },
+      {
+        "gc_collections": 624,
+        "heap_committed_bytes": 6622806016,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2989308736,
+        "gc_millis": 33215,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 3969
+      },
+      {
+        "gc_collections": 628,
+        "heap_committed_bytes": 6622806016,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 2702621376,
+        "gc_millis": 33485,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 3984
+      },
+      {
+        "gc_collections": 631,
+        "heap_committed_bytes": 6652166144,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5322571776,
+        "gc_millis": 33643,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 3999
+      },
+      {
+        "gc_collections": 633,
+        "heap_committed_bytes": 6652166144,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5131730944,
+        "gc_millis": 33873,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 4014
+      },
+      {
+        "gc_collections": 637,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5718933504,
+        "gc_millis": 34142,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 4029
+      },
+      {
+        "gc_collections": 642,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3294625792,
+        "gc_millis": 34500,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 4044
+      },
+      {
+        "gc_collections": 644,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4460642304,
+        "gc_millis": 34640,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 4059
+      },
+      {
+        "gc_collections": 648,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5735281920,
+        "gc_millis": 34817,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 4074
+      },
+      {
+        "gc_collections": 653,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3036016728,
+        "gc_millis": 35084,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 4089
+      },
+      {
+        "gc_collections": 657,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3198156800,
+        "gc_millis": 35315,
+        "step": "passenger_flight leg 1 native movement checkpoint 512m",
+        "elapsed_seconds": 4104
+      },
+      {
+        "gc_collections": 659,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4529848320,
+        "gc_millis": 35542,
+        "step": "passenger_flight leg 1 native movement checkpoint 1024m",
+        "elapsed_seconds": 4119
+      },
+      {
+        "gc_collections": 663,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5790236672,
+        "gc_millis": 35743,
+        "step": "passenger_flight leg 1 native movement checkpoint 1024m",
+        "elapsed_seconds": 4134
+      },
+      {
+        "gc_collections": 668,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4340986592,
+        "gc_millis": 36062,
+        "step": "passenger_flight leg 1 native movement checkpoint 1280m",
+        "elapsed_seconds": 4149
+      },
+      {
+        "gc_collections": 670,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5544528624,
+        "gc_millis": 36293,
+        "step": "passenger_flight leg 1 native movement checkpoint 1536m",
+        "elapsed_seconds": 4164
+      },
+      {
+        "gc_collections": 674,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5827985408,
+        "gc_millis": 36528,
+        "step": "passenger_flight leg 1 native movement checkpoint 1536m",
+        "elapsed_seconds": 4179
+      },
+      {
+        "gc_collections": 677,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3537895424,
+        "gc_millis": 36905,
+        "step": "passenger_flight leg 1 native movement checkpoint 1792m",
+        "elapsed_seconds": 4194
+      },
+      {
+        "gc_collections": 680,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5861539840,
+        "gc_millis": 37018,
+        "step": "passenger_flight leg 1 native movement checkpoint 1792m",
+        "elapsed_seconds": 4209
+      },
+      {
+        "gc_collections": 682,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5213519872,
+        "gc_millis": 37187,
+        "step": "passenger_flight leg 1 native movement checkpoint 1792m",
+        "elapsed_seconds": 4224
+      },
+      {
+        "gc_collections": 686,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4682881024,
+        "gc_millis": 37364,
+        "step": "passenger_flight leg 1 native movement checkpoint 1792m",
+        "elapsed_seconds": 4239
+      },
+      {
+        "gc_collections": 690,
+        "heap_committed_bytes": 6664749056,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6308173824,
+        "gc_millis": 37569,
+        "step": "passenger_flight leg 1 native movement checkpoint 1792m",
+        "elapsed_seconds": 4254
+      },
+      {
+        "gc_collections": 693,
+        "heap_committed_bytes": 6677331968,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4047503360,
+        "gc_millis": 37944,
+        "step": "passenger_flight leg 1 native movement checkpoint 1792m",
+        "elapsed_seconds": 4269
+      },
+      {
+        "gc_collections": 697,
+        "heap_committed_bytes": 6677331968,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5796528128,
+        "gc_millis": 38192,
+        "step": "passenger_flight leg 1 native movement checkpoint 1792m",
+        "elapsed_seconds": 4284
+      },
+      {
+        "gc_collections": 701,
+        "heap_committed_bytes": 6677331968,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5314183168,
+        "gc_millis": 38527,
+        "step": "passenger_flight leg 1 native movement checkpoint 2048m",
+        "elapsed_seconds": 4299
+      },
+      {
+        "gc_collections": 704,
+        "heap_committed_bytes": 6677331968,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5702156288,
+        "gc_millis": 38696,
+        "step": "passenger_flight leg 1 native movement checkpoint 2048m",
+        "elapsed_seconds": 4314
+      },
+      {
+        "gc_collections": 708,
+        "heap_committed_bytes": 6677331968,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 6268387328,
+        "gc_millis": 38847,
+        "step": "passenger_flight leg 1 native movement checkpoint 2048m",
+        "elapsed_seconds": 4330
+      },
+      {
+        "gc_collections": 711,
+        "heap_committed_bytes": 6677331968,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 3879304832,
+        "gc_millis": 39095,
+        "step": "passenger_flight leg 1 native movement checkpoint 2048m",
+        "elapsed_seconds": 4345
+      },
+      {
+        "gc_collections": 716,
+        "heap_committed_bytes": 6677331968,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4391436288,
+        "gc_millis": 39401,
+        "step": "passenger_flight leg 1 native movement checkpoint 2304m",
+        "elapsed_seconds": 4360
+      },
+      {
+        "gc_collections": 720,
+        "heap_committed_bytes": 6710886400,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5188354048,
+        "gc_millis": 39749,
+        "step": "passenger_flight leg 1 native movement checkpoint 2304m",
+        "elapsed_seconds": 4375
+      },
+      {
+        "gc_collections": 725,
+        "heap_committed_bytes": 6710886400,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4626579480,
+        "gc_millis": 40085,
+        "step": "passenger_flight leg 1 native movement checkpoint 2304m",
+        "elapsed_seconds": 4390
+      },
+      {
+        "gc_collections": 731,
+        "heap_committed_bytes": 6908018688,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5024154560,
+        "gc_millis": 40409,
+        "step": "passenger_flight leg 1 native movement checkpoint 2304m",
+        "elapsed_seconds": 4405
+      },
+      {
+        "gc_collections": 738,
+        "heap_committed_bytes": 6908018688,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4420796416,
+        "gc_millis": 40843,
+        "step": "passenger_flight leg 1 native movement checkpoint 2304m",
+        "elapsed_seconds": 4420
+      },
+      {
+        "gc_collections": 745,
+        "heap_committed_bytes": 6962544640,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4129292288,
+        "gc_millis": 41244,
+        "step": "passenger_flight leg 1 native movement checkpoint 2560m",
+        "elapsed_seconds": 4435
+      },
+      {
+        "gc_collections": 752,
+        "heap_committed_bytes": 6962544640,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5092089856,
+        "gc_millis": 41575,
+        "step": "passenger_flight leg 1 native movement checkpoint 2560m",
+        "elapsed_seconds": 4450
+      },
+      {
+        "gc_collections": 759,
+        "heap_committed_bytes": 6962544640,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 4882169856,
+        "gc_millis": 41886,
+        "step": "passenger_flight leg 1 native movement checkpoint 2560m",
+        "elapsed_seconds": 4465
+      },
+      {
+        "gc_collections": 766,
+        "heap_committed_bytes": 6962544640,
+        "heap_max_bytes": 8589934592,
+        "heap_used_bytes": 5650287024,
+        "gc_millis": 42006,
+        "step": "passenger_flight leg 1 native movement checkpoint 2560m",
+        "elapsed_seconds": 4480
+      }
+    ],
+    "runtime_cost": {
+      "scope": "Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim.",
+      "dropped_sessions": 0,
+      "active_transport_passes": 0,
+      "windows": {
+        "reopen": {
+          "visible_entities_high_water": 0,
+          "transport_max_work_items": 0,
+          "transport_passes": {
+            "sum_nanos": 0,
+            "min_nanos": 0,
+            "mean_nanos": 0,
+            "max_nanos": 0,
+            "p50_upper_nanos": 0,
+            "buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95_upper_nanos": 0,
+            "count": 0,
+            "p99_upper_nanos": 0
+          },
+          "transport_returned_work_items": 0,
+          "resource_samples": 0,
+          "server_ticks": {
+            "sum_nanos": 0,
+            "min_nanos": 0,
+            "mean_nanos": 0,
+            "max_nanos": 0,
+            "p50_upper_nanos": 0,
+            "buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95_upper_nanos": 0,
+            "count": 0,
+            "p99_upper_nanos": 0
+          },
+          "transport_work_lists": 0,
+          "sampled_jvm_heap_committed_high_water_bytes": 0,
+          "transport_max_requested_budget": 0,
+          "sampled_jvm_heap_used_high_water_bytes": 0,
+          "transport_budget_violations": 0,
+          "last_game_tick": -1,
+          "first_game_tick": -1,
+          "loaded_chunk_holders_high_water": 0,
+          "transport_nonempty_work_lists": 0,
+          "resource_observation_nanos": 0,
+          "levels_high_water": 0
+        },
+        "journeys": {
+          "visible_entities_high_water": 93,
+          "transport_max_work_items": 8,
+          "transport_passes": {
+            "sum_nanos": 3025053050,
+            "min_nanos": 2372,
+            "mean_nanos": 48466.763598493955,
+            "max_nanos": 8069421,
+            "p50_upper_nanos": 32767,
+            "buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              123,
+              247,
+              783,
+              31305,
+              25871,
+              3425,
+              362,
+              31,
+              26,
+              74,
+              133,
+              35,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95_upper_nanos": 131071,
+            "count": 62415,
+            "p99_upper_nanos": 262143
+          },
+          "transport_returned_work_items": 181740,
+          "resource_samples": 3122,
+          "server_ticks": {
+            "sum_nanos": 980469973860,
+            "min_nanos": 622954,
+            "mean_nanos": 15708883.663542418,
+            "max_nanos": 140668288000,
+            "p50_upper_nanos": 4194303,
+            "buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              334,
+              1753,
+              29327,
+              17842,
+              3179,
+              967,
+              8698,
+              228,
+              51,
+              21,
+              6,
+              1,
+              1,
+              2,
+              3,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95_upper_nanos": 67108863,
+            "count": 62415,
+            "p99_upper_nanos": 67108863
+          },
+          "transport_work_lists": 62415,
+          "sampled_jvm_heap_committed_high_water_bytes": 6962544640,
+          "transport_max_requested_budget": 8,
+          "sampled_jvm_heap_used_high_water_bytes": 6272313728,
+          "transport_budget_violations": 0,
+          "last_game_tick": 64600,
+          "first_game_tick": 2186,
+          "loaded_chunk_holders_high_water": 6004,
+          "transport_nonempty_work_lists": 24432,
+          "resource_observation_nanos": 193233996,
+          "levels_high_water": 19
+        },
+        "setup": {
+          "visible_entities_high_water": 59,
+          "transport_max_work_items": 0,
+          "transport_passes": {
+            "sum_nanos": 38618042,
+            "min_nanos": 3067,
+            "mean_nanos": 18486.37721397798,
+            "max_nanos": 6029164,
+            "p50_upper_nanos": 16383,
+            "buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              595,
+              1035,
+              399,
+              32,
+              2,
+              2,
+              1,
+              1,
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95_upper_nanos": 32767,
+            "count": 2089,
+            "p99_upper_nanos": 65535
+          },
+          "transport_returned_work_items": 0,
+          "resource_samples": 110,
+          "server_ticks": {
+            "sum_nanos": 73387251636,
+            "min_nanos": 909306,
+            "mean_nanos": 33571478.33302836,
+            "max_nanos": 2873846287,
+            "p50_upper_nanos": 33554431,
+            "buckets": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              74,
+              271,
+              381,
+              294,
+              203,
+              829,
+              84,
+              38,
+              9,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95_upper_nanos": 134217727,
+            "count": 2186,
+            "p99_upper_nanos": 268435455
+          },
+          "transport_work_lists": 2089,
+          "sampled_jvm_heap_committed_high_water_bytes": 5985271808,
+          "transport_max_requested_budget": 8,
+          "sampled_jvm_heap_used_high_water_bytes": 5422371776,
+          "transport_budget_violations": 0,
+          "last_game_tick": 2185,
+          "first_game_tick": 0,
+          "loaded_chunk_holders_high_water": 5400,
+          "transport_nonempty_work_lists": 0,
+          "resource_observation_nanos": 18871453,
+          "levels_high_water": 19
+        }
+      },
+      "observer": "native_head_return_v1",
+      "active_ticks": 0,
+      "unbalanced_contexts": 0,
+      "totals": {
+        "visible_entities_high_water": 93,
+        "transport_max_work_items": 8,
+        "transport_passes": {
+          "sum_nanos": 3063671092,
+          "min_nanos": 2372,
+          "mean_nanos": 47495.83114225474,
+          "max_nanos": 8069421,
+          "p50_upper_nanos": 32767,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            141,
+            842,
+            1818,
+            31704,
+            25903,
+            3427,
+            364,
+            32,
+            27,
+            76,
+            134,
+            36,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_upper_nanos": 131071,
+          "count": 64504,
+          "p99_upper_nanos": 262143
+        },
+        "transport_returned_work_items": 181740,
+        "resource_samples": 3232,
+        "server_ticks": {
+          "sum_nanos": 1053857225496,
+          "min_nanos": 622954,
+          "mean_nanos": 16313326.813764492,
+          "max_nanos": 140668288000,
+          "p50_upper_nanos": 8388607,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            335,
+            1827,
+            29598,
+            18223,
+            3473,
+            1170,
+            9527,
+            312,
+            89,
+            30,
+            7,
+            1,
+            2,
+            2,
+            3,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_upper_nanos": 67108863,
+          "count": 64601,
+          "p99_upper_nanos": 67108863
+        },
+        "transport_work_lists": 64504,
+        "sampled_jvm_heap_committed_high_water_bytes": 6962544640,
+        "transport_max_requested_budget": 8,
+        "sampled_jvm_heap_used_high_water_bytes": 6272313728,
+        "transport_budget_violations": 0,
+        "last_game_tick": 64600,
+        "first_game_tick": 0,
+        "loaded_chunk_holders_high_water": 6004,
+        "transport_nonempty_work_lists": 24432,
+        "resource_observation_nanos": 212105449,
+        "levels_high_water": 19
+      },
+      "clock": "System.nanoTime",
+      "limits": {
+        "histogram_buckets": 64,
+        "resource_interval_ticks": 20,
+        "windows": 3,
+        "max_sessions": 4
+      },
+      "sessions": [
+        {
+          "tick_samples": 64601,
+          "first_game_tick": 0,
+          "index": 1,
+          "last_game_tick": 64600
+        }
+      ],
+      "schema": 1,
+      "observer_errors": 0,
+      "environment": {
+        "heap_max_bytes": 8589934592,
+        "java_version": "21.0.13.1",
+        "jvm_limits": [
+          "-Xms512m",
+          "-Xmx8192m"
+        ],
+        "available_processors": 4,
+        "os_name": "Linux",
+        "scope": "JVM-visible processor availability and heap limit; the processor count may be explicitly capped and is not a physical-host core count. The rendered fixture uses its existing 30 FPS cap and five-chunk view/simulation settings.",
+        "vm_name": "OpenJDK 64-Bit Server VM",
+        "os_arch": "amd64"
+      },
+      "resource_scope": "Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels, and sample MemoryMXBean heap use/commitment. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records. Heap samples cover this complete client/server JVM, not the addon alone, and can miss between-sample peaks; they exclude nonheap/native memory and do not force garbage collection."
+    },
+    "native_waits": {
+      "passenger_flight": {
+        "residual_millis": 584814,
+        "boarded_native_vehicle": "-2992919708605039343",
+        "final_client_visibility": {},
+        "schedules": [
+          {
+            "repeat_infinitely": false,
+            "models": [
+              "a320"
+            ],
+            "siding": "-6186267194602277224",
+            "native_transport_mode": "AIRPLANE",
+            "circuit_millis": 297662,
+            "manual": false,
+            "repeat_millis": 1200000,
+            "active_at_entry": false,
+            "serves_itinerary": true,
+            "max_vehicles": 2,
+            "maximum_gap_millis": 283334,
+            "use_real_time": false,
+            "departures": [
+              0,
+              16666,
+              300000,
+              316666,
+              600000,
+              616666,
+              900000,
+              916666
+            ],
+            "depot": "7479622969836650037",
+            "routes": [
+              {
+                "route": "-6821857069838878450",
+                "platforms": [
+                  "7526224373426407165",
+                  "1096610528345478333",
+                  "7526224373426407165"
+                ]
+              }
+            ]
+          },
+          {
+            "repeat_infinitely": false,
+            "models": [
+              "a320"
+            ],
+            "siding": "5115021775004955342",
+            "native_transport_mode": "AIRPLANE",
+            "circuit_millis": 574764,
+            "manual": false,
+            "repeat_millis": 1200000,
+            "active_at_entry": true,
+            "serves_itinerary": true,
+            "max_vehicles": 2,
+            "maximum_gap_millis": 566667,
+            "use_real_time": false,
+            "departures": [
+              0,
+              16666,
+              583333,
+              600000,
+              1166666,
+              1183333
+            ],
+            "depot": "-8480614246355226455",
+            "routes": [
+              {
+                "route": "-1400202229149188948",
+                "platforms": [
+                  "1096610528345478333",
+                  "7526224373426407165"
+                ]
+              },
+              {
+                "route": "-6821857069838878450",
+                "platforms": [
+                  "7526224373426407165",
+                  "1096610528345478333",
+                  "7526224373426407165"
+                ]
+              },
+              {
+                "route": "5555592028247899392",
+                "platforms": [
+                  "7526224373426407165",
+                  "1096610528345478333"
+                ]
+              }
+            ]
+          }
+        ],
+        "budget_ticks": 46547,
+        "boarding_wall_elapsed_millis": 85481,
+        "boarded_native_millis": 1796389808857,
+        "final_schedules": [
+          {
+            "repeat_infinitely": false,
+            "models": [
+              "a320"
+            ],
+            "repeat_millis": 1200000,
+            "circuit_millis": 297662,
+            "manual": false,
+            "native_transport_mode": "AIRPLANE",
+            "siding": "-6186267194602277224",
+            "serves_itinerary": true,
+            "active_at_capture": true,
+            "max_vehicles": 2,
+            "maximum_gap_millis": 283334,
+            "use_real_time": false,
+            "departures": [
+              0,
+              16666,
+              300000,
+              316666,
+              600000,
+              616666,
+              900000,
+              916666
+            ],
+            "routes": [
+              {
+                "route": "-6821857069838878450",
+                "platforms": [
+                  "7526224373426407165",
+                  "1096610528345478333",
+                  "7526224373426407165"
+                ]
+              }
+            ],
+            "depot": "7479622969836650037"
+          },
+          {
+            "repeat_infinitely": false,
+            "models": [
+              "a320"
+            ],
+            "repeat_millis": 1200000,
+            "circuit_millis": 574764,
+            "manual": false,
+            "native_transport_mode": "AIRPLANE",
+            "siding": "5115021775004955342",
+            "serves_itinerary": true,
+            "active_at_capture": false,
+            "max_vehicles": 2,
+            "maximum_gap_millis": 566667,
+            "use_real_time": false,
+            "departures": [
+              0,
+              16666,
+              583333,
+              600000,
+              1166666,
+              1183333
+            ],
+            "routes": [
+              {
+                "route": "-1400202229149188948",
+                "platforms": [
+                  "1096610528345478333",
+                  "7526224373426407165"
+                ]
+              },
+              {
+                "route": "-6821857069838878450",
+                "platforms": [
+                  "7526224373426407165",
+                  "1096610528345478333",
+                  "7526224373426407165"
+                ]
+              },
+              {
+                "route": "5555592028247899392",
+                "platforms": [
+                  "7526224373426407165",
+                  "1096610528345478333"
+                ]
+              }
+            ],
+            "depot": "-8480614246355226455"
+          }
+        ],
+        "component_section_count": 9,
+        "policy": "finite_native_air_rotation_v1",
+        "progress": [
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7003557730170919993",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": true
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389723407,
+            "wall_elapsed_millis": 0,
+            "server_tick": 61876
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7003557730170919993",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": true
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389728457,
+            "wall_elapsed_millis": 5081,
+            "server_tick": 61977
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7003557730170919993",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": true
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389733507,
+            "wall_elapsed_millis": 10132,
+            "server_tick": 62078
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7003557730170919993",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": true
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389738557,
+            "wall_elapsed_millis": 15158,
+            "server_tick": 62179
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389743607,
+            "wall_elapsed_millis": 20193,
+            "server_tick": 62280
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389748657,
+            "wall_elapsed_millis": 25232,
+            "server_tick": 62381
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389753657,
+            "wall_elapsed_millis": 30232,
+            "server_tick": 62481
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389758657,
+            "wall_elapsed_millis": 35249,
+            "server_tick": 62581
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389763657,
+            "wall_elapsed_millis": 40257,
+            "server_tick": 62681
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389768707,
+            "wall_elapsed_millis": 45281,
+            "server_tick": 62782
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389773707,
+            "wall_elapsed_millis": 50295,
+            "server_tick": 62882
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389778757,
+            "wall_elapsed_millis": 55337,
+            "server_tick": 62983
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389783757,
+            "wall_elapsed_millis": 60344,
+            "server_tick": 63083
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389788757,
+            "wall_elapsed_millis": 65356,
+            "server_tick": 63183
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389793757,
+            "wall_elapsed_millis": 70377,
+            "server_tick": 63283
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389798807,
+            "wall_elapsed_millis": 75396,
+            "server_tick": 63384
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": true
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "",
+            "native_millis": 1796389803857,
+            "wall_elapsed_millis": 80432,
+            "server_tick": 63485
+          },
+          {
+            "native_fleet": [
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-5763505766268666864",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": false
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "-2992919708605039343",
+                "path_sections": 50,
+                "siding": "-6186267194602277224",
+                "on_route": true
+              },
+              {
+                "models": [
+                  "a320"
+                ],
+                "vehicle": "7191313797325178683",
+                "path_sections": 96,
+                "siding": "5115021775004955342",
+                "on_route": false
+              }
+            ],
+            "riding_native_vehicle": "-2992919708605039343",
+            "native_millis": 1796389808857,
+            "wall_elapsed_millis": 85466,
+            "server_tick": 63585
+          }
+        ],
+        "origin_platform": "7526224373426407165",
+        "quantum_millis": 50,
+        "rotation_millis": 1742527,
+        "entry_native_millis": 1796389723407,
+        "native_transport_mode": "AIRPLANE",
+        "schema": 1,
+        "native_route": "-6821857069838878450",
+        "boarded_server_tick": 63585,
+        "schedule_revalidations": 18,
+        "boarding_wall_limit_millis": 2700000,
+        "fixture_total_limit_millis": 2700000,
+        "plan_fingerprint": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+        "entry_server_tick": 61876,
+        "entry_wall_delay_millis": 14,
+        "stop_grace_millis": 10000,
+        "deadline_native_millis": 1796392050757,
+        "final_fleet": [
+          {
+            "current_route": "0",
+            "models": [
+              "a320"
+            ],
+            "current_platform": "0",
+            "siding": "-6186267194602277224",
+            "path_sections": 50,
+            "vehicle": "-5763505766268666864",
+            "next_platform": "0",
+            "on_route": false,
+            "head": [
+              -801.5,
+              72,
+              -79.5
+            ],
+            "next_route": "0",
+            "door_multiplier": -1
+          },
+          {
+            "current_route": "-6821857069838878450",
+            "models": [
+              "a320"
+            ],
+            "current_platform": "7526224373426407165",
+            "siding": "-6186267194602277224",
+            "path_sections": 50,
+            "vehicle": "-2992919708605039343",
+            "next_platform": "1096610528345478333",
+            "on_route": true,
+            "head": [
+              -836.5,
+              72,
+              -79.5
+            ],
+            "next_route": "-6821857069838878450",
+            "door_multiplier": 1
+          },
+          {
+            "current_route": "0",
+            "models": [
+              "a320"
+            ],
+            "current_platform": "1096610528345478333",
+            "siding": "5115021775004955342",
+            "path_sections": 96,
+            "vehicle": "7191313797325178683",
+            "next_platform": "1096610528345478333",
+            "on_route": false,
+            "head": [
+              513.5,
+              72,
+              240.5
+            ],
+            "next_route": "-1400202229149188948",
+            "door_multiplier": -1
+          }
+        ],
+        "destination_platform": "1096610528345478333",
+        "entry_fleet": [
+          {
+            "current_route": "0",
+            "models": [
+              "a320"
+            ],
+            "current_platform": "7526224373426407165",
+            "siding": "-6186267194602277224",
+            "path_sections": 50,
+            "vehicle": "-2992919708605039343",
+            "next_platform": "7526224373426407165",
+            "on_route": false,
+            "head": [
+              -801.5,
+              72,
+              -79.5
+            ],
+            "next_route": "-6821857069838878450",
+            "door_multiplier": -1
+          },
+          {
+            "current_route": "0",
+            "models": [
+              "a320"
+            ],
+            "current_platform": "0",
+            "siding": "5115021775004955342",
+            "path_sections": 96,
+            "vehicle": "7003557730170919993",
+            "next_platform": "0",
+            "on_route": false,
+            "head": [
+              513.5,
+              72,
+              240.5
+            ],
+            "next_route": "0",
+            "door_multiplier": -1
+          },
+          {
+            "current_route": "0",
+            "models": [
+              "a320"
+            ],
+            "current_platform": "1096610528345478333",
+            "siding": "5115021775004955342",
+            "path_sections": 96,
+            "vehicle": "7191313797325178683",
+            "next_platform": "0",
+            "on_route": true,
+            "head": [
+              547.2137498631346,
+              72,
+              240.5
+            ],
+            "next_route": "0",
+            "door_multiplier": -1
+          }
+        ],
+        "budget_millis": 2327350,
+        "stall_wall_limit_millis": 240000
+      }
+    }
+  }
+}

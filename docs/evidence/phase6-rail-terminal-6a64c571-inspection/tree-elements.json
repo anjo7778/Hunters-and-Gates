@@ -1,0 +1,128 @@
+[
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3d6e003a4ceda0a1ecfc0659e257b6ee632613de"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/root-readback-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1a523277dd27a413f84141e2476ee978e66b3fbf"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-terminal-run-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "939cdaaf7123e49131368815bda9a076422180eb"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "091ed292e8c5b4d64aedde9b380b047e3ca31124"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-terminal-artifacts-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d1194c2a3eaf8918a6e6f41a3138fa5fc4b9aca5"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/root-prelaunch-tree-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bd1e484c46bc4dc35941667619ef769b482fe2a2"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/root-original-job-log-byte-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "12fcbc48e6fa2ed12f249795a9826302ca0bd094"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/original-air-warning-selection.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "28b7ff000b54cdef0ec6c41493b2c597c9883e72"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "968e4d600e4106e715b17cddfa861e8be03d0cc4"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/inspection.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "da8dbcf347f7d39ebe225e9bbcf75f1dbbcd52e3"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/original-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ff22eda561861e46d97062f4cc4788d52ce4aabc"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/collector-excerpts.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2c9d8e2fc3c9c4e41cb7619782f8ed834e5f408c"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/original-collector.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b32279b57fc657bb6f60839f84b735f51798221d"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/filled-spec.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7fa028dd2a17c9541ea8cf3c7f62946a954c82d9"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-workflow.yml.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5de5785583bdd037352bcf8bf525f314cd5f8437"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/full-reader-tree-plan.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "009abea002831fad48ac714d07b9d82ffdbb8e27"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/independent-prelaunch-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3f89285bb37ef46399b2d0fe9a0a163d42af2d56"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/independent-tree-spec-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c095aae4de22a378df62a227c0cbc57ba2330a16"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/independent-prelaunch-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "260bf90aa36d2c1536e020efbc631318b1a36b72"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/runtime-memory-waits.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4b5f05c8f705bd8bd4efb41d96e404a0e2080728"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/complete-controller-blocks.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e0adef9e957ea519a8a51e3d0ccdf4017664634"
+  }
+]

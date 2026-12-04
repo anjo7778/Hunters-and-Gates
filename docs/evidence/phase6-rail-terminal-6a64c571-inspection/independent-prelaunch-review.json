@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "independent_filled_reader_prelaunch_review",
+  "verdict": "CLEAR_FOR_SCOPED_READ_ONLY_INSPECTION",
+  "candidate": "3cea3e58ac88a1d7fb137f85c657a4258fd7060a",
+  "tree": "bc2f06fa2c876ca36b3ebdbe4b79de22a7a675d8",
+  "sole_parent": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "filled_spec": {
+    "size_bytes": 780,
+    "sha256": "7709d30a88847b0b2091aab13de6e956972d4bf9e7e89bc63a011cbd376b98c7",
+    "git_blob": "7fa028dd2a17c9541ea8cf3c7f62946a954c82d9"
+  },
+  "filled_workflow": {
+    "size_bytes": 28682,
+    "sha256": "48f73c3b484a7d05272abba8a57e936fd360edf249fdef18d83c0299db0cc7ff",
+    "git_blob": "5de5785583bdd037352bcf8bf525f314cd5f8437"
+  },
+  "full_plan": {
+    "size_bytes": 1227049,
+    "sha256": "ca3305dae1b89369771a1de4c7c345c2391de5cf6c8629a37f66c7b08e34036b",
+    "git_blob": "009abea002831fad48ac714d07b9d82ffdbb8e27"
+  },
+  "saved_terminal_api_sources": {
+    "run": "e87d292d5937cbe34e2ef024d28de16243f3514b",
+    "jobs": "2340b09f2cb1454941983d71bbbd2ffaf6c55337",
+    "artifact": "a07b809f1628496db6dc1d710f3f6b5343031e57"
+  },
+  "review_basis": "Independently fetched/rehashed exact immutable spec/workflow/API/plan blobs plus actual candidate and parent Git commit/recursive-tree responses. No original log or archive request.",
+  "findings": [
+    "Filled ready=true spec matches actual completed push run47331688003 attempt1, exact source6a64/tree0ced, branch/workflow, terminal job145036654707 failure and artifact15845802500/name/13,023,134 bytes/API SHA256.",
+    "Native step7 failed, original strict step8 was skipped, collector9 and upload10 succeeded. This is failed original evidence, not native acceptance.",
+    "The frozen workflow differs from reviewed6da24 only at its status comment and one embedded JSON line. Restoring those two lines reproduces6da24 byte-for-byte. The unindented Python block reproducesaadfd exactly.",
+    "Read-only contents/actions permissions, exact push branch, checkout of original source,15-minute processing bound, credential handling, archive caps, unchanged verifier call, omission records and always-upload retention are unchanged from the reviewed template.",
+    "Actual candidate has the exact sole parent6a64. All5,998 original leaves/modes/types/blobs remain unchanged; only the specified workflow is added. All5,999 full-plan tuples match.",
+    "Pure-V8 Git tree encoding independently reproduces all689 directories and both root tree IDs. No canonical workflow, source, verifier, pin, diagnostic observation or evidence leaf was changed."
+  ],
+  "checked_proof": {
+    "schema": 1,
+    "kind": "independent_filled_reader_full_tree_proof",
+    "verdict": "CLEAR",
+    "commit": "3cea3e58ac88a1d7fb137f85c657a4258fd7060a",
+    "tree": "bc2f06fa2c876ca36b3ebdbe4b79de22a7a675d8",
+    "ordered_parents": [
+      "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+    ],
+    "original": {
+      "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+      "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+      "run": 47331688003,
+      "attempt": 1,
+      "job": 145036654707,
+      "artifact": 15845802500,
+      "artifact_bytes": 13023134,
+      "artifact_sha256_from_api": "30285d60ceb4fbcc22c62da848ab05cd0df54c37f11b11cdaeae56ced9458242",
+      "native_step": "failure",
+      "hosted_strict_step": "skipped",
+      "collector_step": "success",
+      "upload_step": "success"
+    },
+    "template_differences_one_based": [
+      3,
+      20
+    ],
+    "template_reversal_exact": true,
+    "embedded_python": {
+      "size_bytes": 21957,
+      "sha256": "da826643b4622d0c25437d39df801c70290cc9b734a74afcf5360ae362f6d42a",
+      "git_blob": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2"
+    },
+    "parent_leaves": 5998,
+    "candidate_leaves": 5999,
+    "preserved": 5998,
+    "modifications": 0,
+    "removals": 0,
+    "additions": [
+      {
+        "path": ".github/workflows/phase6-rail-terminal-evidence-reader.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5de5785583bdd037352bcf8bf525f314cd5f8437"
+      }
+    ],
+    "exact_full_planned_tuples": true,
+    "reencoded_parent": {
+      "root": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+      "directories": 689
+    },
+    "reencoded_candidate": {
+      "root": "bc2f06fa2c876ca36b3ebdbe4b79de22a7a675d8",
+      "directories": 689
+    },
+    "all_existing_source_and_workflows_preserved": true,
+    "original_zip_bytes_downloaded": false,
+    "original_log_requested": false,
+    "native_acceptance_granted": false
+  },
+  "limits": [
+    "API digest/size agreement is metadata binding; archive bytes/CRCs await the launched reader and are not independently checked here.",
+    "This is a source/spec/Git-structure review, not Python/YAML runtime execution or native qualification.",
+    "The helper remains unreferenced from this review; root owns branch creation and launch."
+  ]
+}

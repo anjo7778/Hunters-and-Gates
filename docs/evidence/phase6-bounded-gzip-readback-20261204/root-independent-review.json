@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "root_bounded_gzip_integration_review",
+  "utc": "2026-12-04 12:45:12 UTC",
+  "wrapper": {
+    "git_blob": "efdcf9067d386f87d95fd6b7ca294607a036dcf8",
+    "bytes": 4393
+  },
+  "upstream": {
+    "repository": "nodeca/pako",
+    "version": "2.1.0",
+    "commit": "3c06216518c259b569a5168dee867e6dabbe5160",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc"
+  },
+  "scope_checked": [
+    "Complete bounded wrapper read and exact Git/byte identity verified.",
+    "Pinned unmodified upstream source fetched and independently Git/SHA256 hashed. Original copyright/license notices remain in source.",
+    "UMD entry/export branch, raw constructor, streaming push/end and default accumulation code read. Source scan for external execution/I/O API tokens found only commented require examples; this is not a formal sandbox proof.",
+    "Explicit CommonJS factory initialized once using root independent SHA256 and byte-oriented Git object hash callbacks; source pins succeeded before evaluation.",
+    "Exact-size output and 32KiB callback bound, raw single-stream completion/input consumption, gzip CRC/ISIZE and final original hashes checked in source."
+  ],
+  "controls": {
+    "author_result_blob": "a3e2f8ea78e76ea4e16ef4a7158268163719e717",
+    "reported_controls": 53,
+    "predefined_positive_byte_oracles": 3,
+    "root_did_not_repeat_controls": true,
+    "independent_client_source_peer": "09d9dfd9b453cf957394b163b48dbd3d76806220"
+  },
+  "limits": {
+    "compressed_bytes": 4194304,
+    "original_bytes": 8388608,
+    "output_chunk_bytes": 32768,
+    "profile": "Single gzip member, method8, FLG0; optional headers and trailing/concatenated streams rejected."
+  },
+  "actual_original_payload_decoded": false,
+  "native_acceptance_granted": false,
+  "scope": "Analysis tooling only. No complete original ZIP/PNG inspection, native execution, repository source/ref modification, release or activation is claimed.",
+  "material_issues": []
+}

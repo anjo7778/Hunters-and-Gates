@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "bounded_gzip_primary_source_and_author_review",
+  "scope": "Tooling only; no native run, original artifact decode, repository ref or source mutation.",
+  "upstream": {
+    "repository": "nodeca/pako",
+    "tag": "2.1.0",
+    "tag_object": {
+      "sha": "3c06216518c259b569a5168dee867e6dabbe5160",
+      "type": "commit",
+      "url": "https://api.github.com/repos/nodeca/pako/git/commits/3c06216518c259b569a5168dee867e6dabbe5160"
+    },
+    "commit": "3c06216518c259b569a5168dee867e6dabbe5160",
+    "tree": "3d434058e9dd1b2cf2984730a219bcc195be5e0b",
+    "selected_tree_entries": [
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a934ef8db478453e38b2f29af67610916fa9fc99",
+        "size": 1104,
+        "url": "https://api.github.com/repos/nodeca/pako/git/blobs/a934ef8db478453e38b2f29af67610916fa9fc99"
+      },
+      {
+        "path": "dist/pako_inflate.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+        "size": 111926,
+        "url": "https://api.github.com/repos/nodeca/pako/git/blobs/1a98d5055b5c8a0c21914c063dfada51e235115f"
+      },
+      {
+        "path": "test/inflate_cover_ported.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef844af7dfc7a594e68d3de2203bffa3712871d9",
+        "size": 7507,
+        "url": "https://api.github.com/repos/nodeca/pako/git/blobs/ef844af7dfc7a594e68d3de2203bffa3712871d9"
+      }
+    ],
+    "source_url": "https://github.com/nodeca/pako/blob/3c06216518c259b569a5168dee867e6dabbe5160/dist/pako_inflate.js",
+    "license_url": "https://github.com/nodeca/pako/blob/3c06216518c259b569a5168dee867e6dabbe5160/LICENSE",
+    "vector_source_url": "https://github.com/nodeca/pako/blob/3c06216518c259b569a5168dee867e6dabbe5160/test/inflate_cover_ported.js",
+    "source": {
+      "bytes": 111926,
+      "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+      "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+      "unmodified": true,
+      "ascii": true
+    },
+    "license": {
+      "bytes": 1104,
+      "git_blob": "a934ef8db478453e38b2f29af67610916fa9fc99",
+      "unmodified": true
+    },
+    "notices": "Unmodified readable bundle retains its MIT AND Zlib attribution/notices; upstream LICENSE is preserved separately."
+  },
+  "helper": {
+    "name": "bounded-gzip.js",
+    "git_blob": "efdcf9067d386f87d95fd6b7ca294607a036dcf8",
+    "sha256": "fe7f35662ee88f30aba89cae688bfe8dd74c46f055dca4d4d1be2c5905e69edd",
+    "bytes": 4393,
+    "actually_uploaded": true
+  },
+  "source_execution_boundary": {
+    "source_read_before_execution": true,
+    "adapter_rehashes_exact_source_before_each_factory_evaluation": true,
+    "evaluator": "new Function with explicit local exports/module objects selects upstream CommonJS UMD branch.",
+    "source_reviewed_regions": [
+      "UMD export selection",
+      "raw Inflate setup and 32KiB window",
+      "Huffman table sizing and malformed-code exits",
+      "input/output progress and invalid-distance handling",
+      "stream-end/input counters",
+      "onData/onEnd streaming callbacks"
+    ],
+    "active_external_io_or_dynamic_code_in_pinned_upstream": false,
+    "unused_string_helpers": "Upstream includes optional TextEncoder/TextDecoder string helpers; this adapter never selects string conversion/output.",
+    "no_host_sandbox_claim": "Exact pin and prior review are the code-execution boundary; arbitrary unreviewed modules are not evaluated. Digest callbacks are trusted caller inputs."
+  },
+  "bounds": {
+    "compressed_bytes_max": 4194304,
+    "original_bytes_max": 8388608,
+    "upstream_chunk_bytes": 32768,
+    "upstream_window_bytes": 32768,
+    "output_allocation": "Exactly expected.bytes after safe-integer/cap/ISIZE validation.",
+    "upstream_output_accumulation": "Replaced onData copies only within the exact output; onEnd does not concatenate chunks.",
+    "input_profile": "One method-8 gzip member with FLG=0; optional flags, other formats and concatenation rejected.",
+    "metadata": "Expected exact original byte count, lowercase SHA256 and Git blob are mandatory.",
+    "original_checks": [
+      "stream ended successfully",
+      "all raw DEFLATE input consumed",
+      "exact original length and total_out",
+      "footer CRC32",
+      "footer ISIZE",
+      "original SHA256 callback",
+      "original Git-blob callback"
+    ]
+  },
+  "controls": {
+    "harness": {
+      "name": "controls.js",
+      "git_blob": "a4438a85f75f1d7920cb66fea0b74264b0cda47b",
+      "sha256": "c4b6b35084475f40c797fca791b8cfeeca43aa79da2942a96ba49ec4956473cc",
+      "bytes": 6240,
+      "actually_uploaded": true
+    },
+    "results": {
+      "name": "controls.json",
+      "git_blob": "a3e2f8ea78e76ea4e16ef4a7158268163719e717",
+      "sha256": "366ead310eea08e109dc1114d87148df5bf5450cc0eef46f3a5012e3f478cda1",
+      "bytes": 8059,
+      "actually_uploaded": true
+    },
+    "total": 53,
+    "positive_byte_oracles": 3,
+    "negative_controls": 50,
+    "original_native_evidence_decoded": false,
+    "positive_oracles": [
+      "Predefined empty bytes",
+      "Predefined ASCII 123456789 in an RFC stored block, known CRC32 cbf43926 and known SHA256",
+      "Predefined ASCII hello newline in a fixed-Huffman stream"
+    ],
+    "upstream_vectors": "Four invalid raw streams and one valid dynamic stream are copied from the pinned upstream test source. The dynamic vector is tested only against a deliberately false zero-output bound, not treated as an independently published byte oracle.",
+    "hash_helper": {
+      "sha256_git_blob": "b530b52e300513906b427f8d53af5275d2347957",
+      "sha1": "Previously reviewed pure-V8 Git helper, known SHA1/Git vectors and actual upstream blob rehash.",
+      "positive_checks": [
+        "SHA256 empty",
+        "SHA256 abc",
+        "SHA256 123456789",
+        "Git empty blob",
+        "Git hello-newline blob"
+      ]
+    }
+  },
+  "retrieval_limits": [
+    "The official pako binary gzip fixture was unavailable through the UTF-8-only GitHub fetch capability; no alternate binary route was attempted and no fixture bytes are claimed.",
+    "Unmodified fflate UMD was not tracked in the inspected v0.8.2 tag; no transpiler or handwritten DEFLATE implementation was introduced.",
+    "No local executor, Node, JVM, Java, Gradle, Minecraft or javap ran."
+  ],
+  "limitations": [
+    "No formal security proof or universal DEFLATE correctness claim.",
+    "Known-vector controls establish the observed tooling checks only.",
+    "No actual collector gzip has yet been decoded by this author.",
+    "Optional gzip headers and multiple members are intentionally unsupported.",
+    "The caller must independently validate the compressed frame payload hashes/provenance before decoding, then retain exact bytes."
+  ]
+}

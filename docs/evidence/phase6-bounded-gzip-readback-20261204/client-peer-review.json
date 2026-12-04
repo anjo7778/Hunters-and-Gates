@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "bounded_gzip_parser_integration_independent_source_review",
+  "verdict": "CLEAR_WITHIN_NARROW_SOURCE_AND_CAP_SCOPE",
+  "helper": {
+    "size_bytes": 4393,
+    "sha256": "fe7f35662ee88f30aba89cae688bfe8dd74c46f055dca4d4d1be2c5905e69edd",
+    "git_blob": "efdcf9067d386f87d95fd6b7ca294607a036dcf8"
+  },
+  "pinned_upstream": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "author_control_result": {
+    "size_bytes": 8059,
+    "sha256": "366ead310eea08e109dc1114d87148df5bf5450cc0eef46f3a5012e3f478cda1",
+    "git_blob": "a3e2f8ea78e76ea4e16ef4a7158268163719e717"
+  },
+  "parser": {
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "root_review": "5ed2951f5e3566ae510e76bdba2a00cd22336eb9"
+  },
+  "independently_checked": [
+    "All three fetched objects reproduce the stated Git blob, size and SHA256.",
+    "The helper checks exact ASCII source size, Git blob and SHA256 before evaluating source. Explicit local exports/module objects choose the pinned UMD CommonJS branch; arbitrary source is not evaluated.",
+    "Method-8/FLG0 single-member gzip is required. Input is Uint8Array, at least20 bytes and at most4MiB; expected original size is a safe integer0..8MiB with exact lowercase hashes.",
+    "The output allocation is the exact expected length. Pinned Inflate raw mode uses32KiB output chunks. Overridden onData refuses output beyond the remaining exact capacity before writing; onEnd avoids default chunk accumulation/concatenation.",
+    "Pinned upstream raw mode does not auto-continue wrapped members. End status, ended flag, avail_in/next_in/total_in, written length/total_out, CRC32, ISIZE and both original hashes are required before output returns.",
+    "The accepted parser supplies already-verified compressed bytes through frameBytes(frame). header.original has the exact shape expected by decodeGzipBounded. verifyGzipOriginal then produces the parser's independent decoded-byte receipt; verifyCollectorExcerpt can separately check exact slices."
+  ],
+  "source_locations": {
+    "upstream_umd": "lines3-7",
+    "upstream_raw_options": "lines2902-2945",
+    "upstream_input_output_and_raw_end": "lines2997-3099",
+    "upstream_default_accumulation_replaced": "lines3103-3136",
+    "helper": "Complete4393-byte source read; no source edits."
+  },
+  "integration_description": "Create decoder with sha256(bytes) => parser.identityBytes(bytes).sha256 and gitBlob(bytes) => parser.identityBytes(bytes).git_blob; decode parser.frameBytes(gzipFrame) against gzipFrame.header.original; then pass returned bytes to parser.verifyGzipOriginal.",
+  "limits": [
+    "No original payload was decoded or retrieved, and the reviewer did not execute the decoder or rerun the author's controls.",
+    "Author results report53 controls including3 predefined positive byte oracles; this review rehashed/read that result rather than claiming an independent runtime repetition.",
+    "The supported profile intentionally rejects optional gzip headers, concatenated members and trailing data. No universal DEFLATE/security proof is claimed.",
+    "Expected original identities must come from the independently bound and parsed hosted-reader receipt; compressed-payload identity remains the parser's responsibility.",
+    "Successful byte decoding is neither native qualification nor a claim that the complete original archive has been independently reverified."
+  ]
+}

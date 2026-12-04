@@ -1,0 +1,11 @@
+{
+  "commit": "3cea3e58ac88a1d7fb137f85c657a4258fd7060a",
+  "tree": "bc2f06fa2c876ca36b3ebdbe4b79de22a7a675d8",
+  "parent": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "leaves": 5999,
+  "preserved": 5998,
+  "added": 1,
+  "all_leaves_exact": true,
+  "tree_reencoded": true,
+  "only_added_workflow": ".github/workflows/phase6-rail-terminal-evidence-reader.yml"
+}

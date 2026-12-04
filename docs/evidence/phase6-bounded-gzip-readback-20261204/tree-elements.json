@@ -1,0 +1,56 @@
+[
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/bounded-gzip.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "efdcf9067d386f87d95fd6b7ca294607a036dcf8"
+  },
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/client-peer-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "09d9dfd9b453cf957394b163b48dbd3d76806220"
+  },
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/controls.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a4438a85f75f1d7920cb66fea0b74264b0cda47b"
+  },
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/controls.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a3e2f8ea78e76ea4e16ef4a7158268163719e717"
+  },
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/pako_inflate-2.1.0.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/PAKO-LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a934ef8db478453e38b2f29af67610916fa9fc99"
+  },
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/primary-source-and-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c01e9c3cd030e5a25c676a0c0f6c9ddd98f8cc47"
+  },
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c3e5d5a20b7a465edc4ba7d701ccba5c1e27316e"
+  },
+  {
+    "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/upstream-inflate-test-vectors.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ef844af7dfc7a594e68d3de2203bffa3712871d9"
+  }
+]

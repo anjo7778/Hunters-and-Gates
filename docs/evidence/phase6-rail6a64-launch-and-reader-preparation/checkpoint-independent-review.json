@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_only_checkpoint_review",
+  "status": "CLEAR_FOR_EXACT_FINAL_TREE",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "reviewer": "merge_native_systems",
+  "observed_at_utc": "2026-12-04 12:29:59 UTC",
+  "plan_blob": "0d450ca272b258cbf7ae136d03b676becddf75ad",
+  "base": {
+    "commit": "8d64922dd0580ae526d54f549aaba22445ba98ca",
+    "tree": "cd5ccc4359480552f5b5ee756537ac66c053ad6b",
+    "leaves": 7191,
+    "tree_objects": 906
+  },
+  "candidate": {
+    "commit": "396a386d1568bb2bf6975edc92defaf148ba861d",
+    "tree": "855f48c961eb3f698218e3bb1073c61f9245c00f",
+    "leaves": 7235,
+    "tree_objects": 909,
+    "ordered_parents": [
+      "8d64922dd0580ae526d54f549aaba22445ba98ca"
+    ]
+  },
+  "all_expected_tuples_match": true,
+  "all_tree_objects_reencoded": true,
+  "preserved": 7191,
+  "additions": 44,
+  "all_additions_docs_evidence": true,
+  "unchanged_duplicate_paths": 27,
+  "source_or_workflow_mutations": 0,
+  "production_preserved": 2653,
+  "existing_workflows_preserved": 19,
+  "superseded_candidate": {
+    "commit": "807e4f2022d8b50dc82356d77eca7b2560da18be",
+    "tree": "8c53769187c3c2d0b2a6212ca76e0bf718f3e20c"
+  },
+  "final_delta": [
+    {
+      "path": "docs/evidence/phase6-rail6a64-launch-and-reader-preparation/README.md",
+      "old": "59a217b4b3c2e972fccea7b89a16dfacc0817fd4",
+      "new": "d8fadc69f81432543b9c68e33a1771fc9a77fda3"
+    }
+  ],
+  "readme_exact_one_sentence_reversal": true,
+  "scope_proof": {
+    "closure_files_exact_diagnostic_tree": 54,
+    "closure_bytes": 1274709,
+    "closure_identity": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "launch_snapshot_time": "2026-12-04 12:12:19 UTC",
+    "launch_run": 47331688003,
+    "launch_job": 145036654707,
+    "launch_status_historical": "in_progress",
+    "launch_step7_historical": "in_progress",
+    "source_allocation_run_job_and_launch_receipts_consistent": true,
+    "reader_source_spec_and_review_exact": true,
+    "reader_installed_as_workflow": false,
+    "reader_ready": false,
+    "all_evidence_only_preserved": true
+  },
+  "performed": [
+    "Fetched the original parent commit and complete recursive parent tree, the preliminary evidence candidate and plan, then freshly fetched the final replacement commit/tree/plan and README. All recursive API trees explicitly report truncated=false.",
+    "Independently reencoded every Git directory object from its entries using Git byte ordering and raw SHA bytes:906 parent and909 final objects including root. All computed directory hashes match the API objects and final root855f48c961eb3f698218e3bb1073c61f9245c00f.",
+    "Compared every7,235 final path/mode/type/SHA tuple to the final plan0d450ca272b258cbf7ae136d03b676becddf75ad and independently derived its exact44 additions. All7,191 prior leaves are preserved; no replacement, removal, source edit or active-workflow edit occurs.",
+    "Confirmed all27 declared duplicate paths are already in the parent and remain exact. All2,653 production leaves and19 installed workflows in this evidence lineage remain unchanged; the separate6a64 diagnostic source's21 inherited workflows are a different already-reviewed tree.",
+    "Rehashed the final1,495,207-byte plan and5,184-byte index as Git blobs. The replacement differs from807e only at the index README; forward and reverse replacement of the one agreed sentence reproduce every byte.",
+    "Verified the one-parent final commit points exactly to8d64922dd0580ae526d54f549aaba22445ba98ca and final tree855f48c961eb3f698218e3bb1073c61f9245c00f.",
+    "Independently matched all54 closure path/mode/blob/size entries and1,274,709-byte sum against the complete actual6a64 diagnostic tree previously fetched and reencoded. Existing SHA256 provenance is explicitly inherited through unchanged blob identity; the closure does not pretend its two new null SHA256 fields were measured.",
+    "Read the saved allocation, run/job/step snapshot and root launch receipt; exact source/tree/run47331688003/attempt1/job145036654707 and the historical12:12:19UTC runtime-step7 state are consistent.",
+    "Matched the preserved final reader Python aadfd6, workflow6da24, unfilled specac0b and review18940 to their exact reviewed objects. Reader code/workflow remains only under docs/evidence, with ready=false; it is not installed as an active workflow."
+  ],
+  "reporting": {
+    "readme": "d8fadc69f81432543b9c68e33a1771fc9a77fda3",
+    "resolved_wording": "The reader runs the unchanged verifier from its clean source checkout against extracted evidence held outside that checkout. This is the only change from the preliminary checkpoint.",
+    "originals": "Earlier original failures remain preserved, without relabeling. Launch metadata is explicitly historical and is not a terminal outcome.",
+    "reader": "Frozen unlaunched templates are separate from the actual6a64 native launch. Root must bind real terminal source/run/job/artifact metadata and verify the future helper tree before any reader launch.",
+    "custody": "Selected original text may be retained by the reader; complete ZIP/PNG bodies remain in the original native artifact. Computed Git hashes do not claim uploaded objects.",
+    "acceptance": "The checkpoint makes no native, strict, visual, integrated-source, release, activation or completion claim. Current60b19-pass/2-fail status and remaining required gates remain explicit."
+  },
+  "scope_limits": [
+    "This review used remote immutable source/API objects and pure V8 comparisons only; no local executor, parser, Java, Gradle, game or artifact replay was used.",
+    "No new original artifact or original job log was retrieved and no later native runtime result was inferred.",
+    "No source/index/ref/run/publication/activation was mutated. Root alone owns any evidence-branch compare-and-swap.",
+    "The source/reader static receipts remain separately scoped; evidence-tree integrity does not grant new compilation or runtime acceptance."
+  ],
+  "material_issues": []
+}

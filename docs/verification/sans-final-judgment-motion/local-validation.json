@@ -1,0 +1,75 @@
+{
+  "candidate_commit": "54f69c0c1af70921b44a67cc7634e2ab329732ae",
+  "candidate_tree": "60f6f371c3b606c149eb8fdc5da9e6df74f051e8",
+  "java": {
+    "tests": 598,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": "java-unit-summary.json",
+    "report_sha256": "79b58dcd233eb6e3bf13142c3ad2b5050f1169fbaf323c13ef6991c0e18e118b"
+  },
+  "python": {
+    "tests": 593,
+    "failures": 0,
+    "exit_code": 0,
+    "log": "python-suite.log",
+    "log_sha256": "81def83061e8f0c4d4f5c615c88423f65acdc24c64bbc71802f79760315d8cc7"
+  },
+  "native": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "profile": "Full pinned core pack including Hunter Society; optional city runtime absent; focused case selection",
+    "report": "native-focused.xml",
+    "sha256": "10c611b86cf851663b410d668e30f8dca2d6f30c3e427edc18edfef6135642f8",
+    "cases": [
+      "judgmentsurfaceplannevertreatsunloadedoroutofheightterrainasasurface",
+      "judgmentbonecollisionandrenderrotationsharetheactualthrowaxis",
+      "judgmentsurfaceplanusesnativewallsceilingsandhalfslabfloor",
+      "judgmentsurfaceplancheckswholebodyandrejectslateroffplanedrift",
+      "externaldisplacementendscustodywithoutpullingthevictimback",
+      "fullyresistantvictimneverreceivesmovementcustody",
+      "finaljudgmentkeepsitscapturedvictiminacrowdandnevercopiesitsbudget",
+      "newlyplacedwallclipsthewholevictimandendstheepisode",
+      "sourceretirementpreservesonlyitsaddedheightallowancethroughactuallanding",
+      "finaljudgmentendswhenitstargetlosesobservedsight",
+      "partialresistanceshrinksbothtravelandcontrolduration",
+      "gravityonvictimtraversesfiverealticksandduplicateadvancedoesnothing",
+      "finaljudgmentmovesitscapturedvictimonthefrozenplaneandcancelscleanly",
+      "finaljudgmentdoesnotchaseanescapedvictimwithitswarningorthrow",
+      "finaljudgmentrechecksnativeprotectionbeforelaterstages",
+      "finaljudgmentendsontargetdeathwithoutretargeting",
+      "sourceremovalimmediatelyreleasesitsnativecontrolandfuturesteps"
+    ],
+    "log": "native-focused.log.gz",
+    "log_sha256": "91c698068e7d990860c4d2c4d02645a12c9b3001c3e0d6d786b892d94082cefa",
+    "selection_property": "huntersgates.gameTestFilter",
+    "selection": "Exact seventeen case names listed in this record, matched case-insensitively by the existing opt-in native test filter; the complete workflow leaves the filter unset.",
+    "uncompressed_log_sha256": "f4f1089e06664195c9fbb86fae03b05a58bcacfafc196f6927fcdf7e4499669e"
+  },
+  "source_scope": "The 598 Java unit cases, 593 Python cases and 17 native cases ran before the accepted Authority documentation and installed-pack metadata merge. The native run included the final Java sources and both native fixture corrections. The metadata merge changed no Java, Python test/tool sources, ability definitions or external runtime dependency bytes. Focused metadata validation is recorded separately.",
+  "rendered": "pending",
+  "limits": [
+    "Focused fixtures are not a natural complete player playthrough.",
+    "Synthetic earlier Authority qualification prerequisites are disclosed in the fixtures.",
+    "Pure assertion counts are not native test case counts."
+  ],
+  "metadata_followup": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "log": "python-pack-metadata-focused.log",
+    "log_sha256": "f2f72986a5d1a105be8982c058fae769a9a095c32c4ea8f66cc40b6580c030ba",
+    "scope": "Actual merged repository definition plus six first-party installation fixture cases; no network or release-JAR byte verification. These repeat selected cases from the earlier 593-case suite, not seven additional unique tests.",
+    "tested_source_sha256": {
+      "manifest.json": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f",
+      "pack.lock.json": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+      "tools/packlib.py": "8608289b1af4f7f88c4ee9fb61ea63f65c180e67917339a688d4dbb7d08ec264",
+      "tests/test_pack.py": "f7a2744f3c0978c7e778ce1c805d0d507181954864d2db1ca5f5660fdffea52d"
+    }
+  }
+}

@@ -2,9 +2,9 @@
 
 Sans uses the pack's native awakening, learned skills, mana, cooldowns and skill
 slots. The expanded source contains 69 ability entries: the existing 47 entries
-and 22 additions. **This catalogue count includes four new Authority/God skills
-that remain unavailable in the pinned native runtime.** The stage section below
-names them. Several other upgrades are selectable profiles or passive effects,
+and 22 additions. This development branch adds the earned Authority/God route
+for the four previously locked skills. The stage section below names their
+requirements. Several other upgrades are selectable profiles or passive effects,
 so they do not require additional hotbar slots.
 
 The installed version is the one selected by `pack.lock.json`. A development
@@ -104,15 +104,19 @@ ordinary Transcendent mastery, six branch certificates and the separate
 Judgment Hall Transcendence trial. Selecting the Soul Warden job is not required
 to keep ordinary Sans skills or earn this qualification.
 
-The pinned SLR runtime does not expose the verified native Authority/God
-qualification hooks required by the new design. **Absolute Dominion, Final
-Judgment, Infinite Corridor and Gaster Armageddon are the four locked roots
-within the 69-entry catalogue.** The Judgment blaster variant, Condemn command
-and new Authority profile are also locked; they are not extra roots. Level,
-ordinary mastery, a saved preference or completing the available trials cannot
-unlock the missing native qualification. The existing legacy `sans_authority`
-cast retains its original native System and level-100 gate; owning it does not
-grant these separate qualifications.
+**Absolute Dominion, Final Judgment and Infinite Corridor require claimed True
+Authority. Gaster Armageddon requires the separately earned God quest and
+Ascension completion.** This addon supplies the earned qualification route;
+SLR's native job and displayed rank remain intact. After new Transcendence,
+collect its Judgment Fragment, attune it with the actual finished Soul Warden
+lineage, and complete `/hunterjudgment enter authority`. The Judgment blaster
+variant, Condemn command and new Authority profile use that same gate.
+
+Then use `/hunterjudgment god start`, earn its new combat objectives, and
+`/hunterjudgment god claim` before `/hunterjudgment enter ascension`. See the
+[full earned route, commands and recovery rules](SANS_AUTHORITY_RUNTIME.md).
+The existing legacy `sans_authority` cast retains its original native System
+and level-100 gate; owning it does not grant these separate qualifications.
 
 Low world level caps can make preserved certificate prerequisites unreachable.
 The trial status and world settings report the actual unmet prerequisite.

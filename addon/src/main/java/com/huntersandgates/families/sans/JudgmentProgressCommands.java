@@ -7,6 +7,7 @@ import com.huntersandgates.progression.PowerProgression;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -25,9 +26,18 @@ public final class JudgmentProgressCommands {
                         .then(Commands.literal("ascension").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.ASCENSION))))
                 .then(Commands.literal("practice")
                         .then(Commands.literal("job").executes(c->practice(c.getSource(),JudgmentTrialProgress.Trial.JOB_CHANGE)))
-                        .then(Commands.literal("transcendent").executes(c->practice(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE))))
+                        .then(Commands.literal("transcendent").executes(c->practice(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE)))
+                        .then(Commands.literal("authority").executes(c->practice(c.getSource(),JudgmentTrialProgress.Trial.AUTHORITY)))
+                        .then(Commands.literal("ascension").executes(c->practice(c.getSource(),JudgmentTrialProgress.Trial.ASCENSION))))
                 .then(Commands.literal("leave").executes(c->leave(c.getSource(),false)))
                 .then(Commands.literal("abandon").executes(c->leave(c.getSource(),true)))
+                .then(Commands.literal("attune").executes(c->{var p=c.getSource().getPlayerOrException();tell(c.getSource(),SansAuthorityProgression.attune(p,p.getMainHandItem()));return 1;}))
+                .then(Commands.literal("fragment")
+                        .executes(c->{tell(c.getSource(),SansAuthorityProgression.status(c.getSource().getPlayerOrException()));return 1;})
+                        .then(Commands.literal("challenge").executes(c->{tell(c.getSource(),JudgmentHall.fragmentChallenge(c.getSource().getPlayerOrException()));return 1;}))
+                        .then(Commands.literal("collect").executes(c->{tell(c.getSource(),SansAuthorityProgression.deliver(c.getSource().getPlayerOrException()));return 1;}))
+                        .then(Commands.literal("transfer").then(Commands.argument("recipient",EntityArgument.player())
+                                .executes(c->{tell(c.getSource(),SansAuthorityProgression.transfer(c.getSource().getPlayerOrException(),EntityArgument.getPlayer(c,"recipient")));return 1;}))))
                 .then(Commands.literal("claim").executes(c->claim(c.getSource()))));
     }
     private static int enter(CommandSourceStack source)throws CommandSyntaxException{
@@ -83,11 +93,12 @@ public final class JudgmentProgressCommands {
         tell(source,"Native job threshold: level "+job.jobLevel()+" (current "+job.level()+"); selection pending="+job.selectionPending()+", native points met="+job.nativePointsMet());
         tell(source,"New Transcendent threshold: effective level "+SansQualification.effectiveLevel(owner,100)+"; qualification="+SansQualification.newTranscendent(owner)+"; independent of native job.");
         tell(source,"Native lineage stage: "+SansQualification.stage(owner)+".");
+        tell(source, SansAuthorityProgression.status(owner));
         for(String warning:SansQualification.configurationWarnings(owner))tell(source,warning);
         for(var kind:JudgmentTrialProgress.Trial.values())tell(source,kind+": "+(save.certified(kind)?"certified":save.activeTrial()==kind?"active, "+save.chambers()+"/"+JudgmentTrialRules.chamberCount(kind)+" rooms completed":SansQualification.lockReason(owner,kind).isEmpty()?"ready":SansQualification.lockReason(owner,kind)));
         tell(source,JudgmentHall.status(owner));
         tell(source,"Soul Warden: "+(job.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));
-        tell(source,"/hunterjudgment enter job|transcendent | practice job|transcendent | leave | abandon | claim. Authority and Ascension report the actual missing native prerequisite.");
+        tell(source,"/hunterjudgment enter job|transcendent|authority|ascension | fragment challenge|collect | attune | god start|status|claim | leave | abandon | claim.");
         return 1;
     }
     private static void tell(CommandSourceStack source,String text){source.sendSuccess(()->Component.literal(text),false);}

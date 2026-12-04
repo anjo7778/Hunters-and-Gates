@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "gameplay_source_commit": "6198a7584069e0c2f9603b5dad0117db08b4f550",
+  "integration_base_commit": "ba834946de63adba2d929dbf4ba7d1e4f60ea379",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "slr": "1.3.3",
+  "full_pack_runtime": true,
+  "java_unit_tests": {
+    "tests": 579,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_focused_tests": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "names": [
+      "announcedsanctuaryrejectsactualnativeoffensebeforepaymentandcannotgrantauthority",
+      "armageddonhaseightpaidwavesandonefinitefourblasterbudget",
+      "commandcreditsactualheldnativeweapondamagebutnotbarehands",
+      "revisionexhaustioncannotpartiallymutateownership",
+      "nativenbtretainsconsumedfragmentandclaimsandquarantinesdamage",
+      "worldledgerandpolicysurvivenbtreloadwithoutreleasingconflicts",
+      "oldworldmigrationpreservespolicyandhasnoinventedauthority",
+      "cataloggrowthpreservessettingsandoverflowquarantineswithoutstartupfailure",
+      "sansmenureadoutpreservesnativestateandmatchesactualprofilepayments",
+      "futureschemaandmalformedholdingspreservetheoriginaltag",
+      "sansmenucastcommandpaysaffordablephantomquoteandrefusesunaffordableretry",
+      "absolutedominionpayschargesslowsandreleasesonlyeligibletargets",
+      "finaljudgmentkeepsitscapturedvictiminacrowdandnevercopiesitsbudget",
+      "actualmixeddamagetimedsanctuariesandguardiandeathsadvanceonlytheliveattempt",
+      "forgedandundeliveredfragmentinstancescannotattuneorconsume",
+      "copiedcertificatesandlegacyskillcannotgrantauthorityorspendnativeresources",
+      "earnedgodcorridorpaysseparatelyfortwopairs",
+      "finaljudgmentendswhenitstargetlosesobservedsight",
+      "corridorpaysforobservedendpointstravelsandstopswhenupkeepfails",
+      "staleandunauthorizededitscannotoverwritecommittedworldsettings",
+      "finaljudgmentrechecksnativeprotectionbeforelaterstages",
+      "finaljudgmentendsontargetdeathwithoutretargeting"
+    ]
+  },
+  "client_test_compilation": "passed",
+  "full_unfiltered_native_suite": "incomplete: local attempts ended before a complete report; no pass claimed",
+  "rendered_client_execution": "not run for this branch",
+  "full_authority_ascension_human_playthrough": "not verified",
+  "naturally_completed_god_quest": "not verified; qualification fixtures disclose synthetic prior room/outcome witnesses",
+  "asset_validation": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "verified_records_and_notices": 79,
+    "packaged_jar_verification": "passed",
+    "canonical_generator": "passed; no stale outputs"
+  },
+  "development_jar": {
+    "filename": "huntersgates-0.6.0-alpha.1.jar",
+    "bytes": 16931441,
+    "sha256": "02aad23467af629924096d8bf3fcd5563ac384c724ff784132d74f0af7006c52",
+    "released": false
+  },
+  "publication_at_local_validation": "not published; automatic approval review rejected the GitHub push pending explicit user authorization"
+}

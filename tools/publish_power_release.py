@@ -196,6 +196,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                                  "huntersgates.modern.mixins.json",
                                  "huntersgates.dungeons.mixins.json",
                                  "META-INF/licenses/Smartphone-Original.txt",
+                                 "META-INF/licenses/Judgment-Fragment-Original.txt",
                                  "META-INF/licenses/Modern-Original.txt",
                                  "huntersgates.workshop.mixins.json", "META-INF/licenses/Immersion-Original.txt", "META-INF/licenses/Appearance-Original.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):

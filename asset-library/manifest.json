@@ -1093,6 +1093,19 @@
       "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
+      "id": "huntersgates/sans/judgment_fragment.json",
+      "source": "Hunters & Gates original Judgment Fragment model",
+      "source_path": "addon/src/main/resources/assets/huntersgates/models/item/judgment_fragment.json",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored item model definition. Minecraft parent and texture resource IDs are references only; no vanilla or third-party texture files are copied or bundled.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/judgment_fragment.json",
+      "sha256": "4bd3f56d7024b255de9c66a75d45b83d0d0e94ed283d288e352addeb3e57c605",
+      "modifications": [],
+      "purpose": "Inventory model for the earned Judgment Fragment, referencing minecraft:item/generated and minecraft:item/echo_shard without distributing their assets."
+    },
+    {
       "id": "typography/inter/font",
       "source": "Inter",
       "source_url": "https://github.com/google/fonts/blob/659809eda7ec80537c26fcc286990c183a71dab0/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",

@@ -11,7 +11,7 @@ public final class JudgmentTrialRules {
     public enum Kind { GUARDIAN_DEFEAT, PAID_TECHNIQUE, MELEE_HIT, GUARD, DUELIST_DEFEAT, ACTIVE_TICK, WAVE_CLEAR,
         SEAL, SAFE_EVASION, SOUL_OUTCOME, BOSS_PHASE, BOSS_DEFEAT, HAZARD_EVASION, FORMATION_OUTCOME,
         COLOSSUS_SECOND, COLOSSUS_OUTCOME, ROOM_CLEAR, CHANNEL_INTERRUPT, WEAPON_HIT, SAFE_SWITCH, WOUND_HEAL,
-        ROOT_OUTCOME, SANCTUARY }
+        ROOT_OUTCOME, SANCTUARY, ATTEMPT_ROOT }
     public enum Stage { UNCLAIMED, SOUL_WARDEN, SOVEREIGN_OF_JUDGMENT, ABSOLUTE_JUDGMENT, GOD_OF_JUDGMENT }
     private static final List<Chamber> FIRST=List.of(Chamber.BONES,Chamber.ARSENAL,Chamber.ENDURANCE,Chamber.SPACE,Chamber.SOUL,Chamber.COLOSSUS);
     private static final List<Chamber> TRANSCENDENT=List.of(Chamber.BONES,Chamber.BLASTERS,Chamber.SOUL,Chamber.SPACE,Chamber.OSTEOFORGE,Chamber.VITALITY,Chamber.COLOSSUS);
@@ -22,6 +22,9 @@ public final class JudgmentTrialRules {
         case JOB_CHANGE -> FIRST;case TRANSCENDENCE -> TRANSCENDENT;case AUTHORITY -> AUTHORITY;case ASCENSION -> ASCENSION;
     };}
     public static int chamberCount(Trial trial){return rooms(Objects.requireNonNull(trial)).size();}
+    static boolean withinAttempt(Trial trial,long started,long now){
+        return trial!=null&&started>=0&&now>=started&&(trial!=Trial.ASCENSION||now-started<12000);
+    }
     public static boolean mayRequestNativeJob(boolean ownsSans,boolean nativeSystem,boolean vacantJob,
             boolean selectionPending,boolean nativePointsMet,int level,int nativeJobLevel,boolean judgmentComplete){
         return ownsSans&&nativeSystem&&vacantJob&&selectionPending&&nativePointsMet&&nativeJobLevel>=1&&level>=nativeJobLevel&&judgmentComplete;
@@ -40,9 +43,11 @@ public final class JudgmentTrialRules {
         private final UUID owner,id;private final Trial trial;private final int initialCheckpoint;
         private int chamber;private final Map<Kind,Set<UUID>> witnesses=new EnumMap<>(Kind.class);
         private final Set<String> techniques=new HashSet<>(),roots=new HashSet<>(),branches=new HashSet<>();
+        private final Set<String> attemptRoots=new HashSet<>(),attemptBranches=new HashSet<>();
+        private final Set<UUID> attemptOutcomes=new HashSet<>();
         private final Set<UUID> formationTargets=new HashSet<>();private final Map<String,Integer> forms=new HashMap<>();
         private final Map<Kind,Long> lastKind=new EnumMap<>(Kind.class);
-        private long lastTick=-1,lastWitnessTick=-1,lastColossusSecond=-1;
+        private long lastTick=-1,lastWitnessTick=-1,lastColossusSecond=-1,lastAttemptTick=-1;
         private int activeTicks,bossPhases,colossusSeconds;private UUID boss,colossus;private boolean bossDefeated;
         Attempt(UUID owner,UUID id){this(owner,id,Trial.JOB_CHANGE,0);}
         static Attempt resume(UUID owner,UUID id,int completed){return new Attempt(owner,id,Trial.JOB_CHANGE,completed);}
@@ -59,12 +64,22 @@ public final class JudgmentTrialRules {
         int count(Kind kind){return witnesses.getOrDefault(kind,Set.of()).size();}
         int combatTicks(){return activeTicks;} int colossusSeconds(){return colossusSeconds;}
         int rootCount(){return roots.size();} int branchCount(){return branches.size();}
+        int attemptRootCount(){return attemptRoots.size();} int attemptBranchCount(){return attemptBranches.size();}
+        long completedAt(){return complete()?lastAttemptTick:-1;}
+        /** Continuous trials carry earned live evidence, never reconstruct it from a saved room number. */
+        Attempt continueAfterCheckpoint(){
+            if(!trial.continuous()||complete()||!advancedFrom(initialCheckpoint))throw new IllegalStateException("No continuous room transition");
+            var next=new Attempt(owner,id,trial,chamber);
+            next.attemptRoots.addAll(attemptRoots);next.attemptBranches.addAll(attemptBranches);next.attemptOutcomes.addAll(attemptOutcomes);
+            next.lastAttemptTick=lastAttemptTick;
+            return next;
+        }
         int techniqueCount(){return techniques.size();} int formHits(String form){return forms.getOrDefault(form,0);}
         boolean accept(Witness w){
             if(w==null||complete()||!owner.equals(w.owner())||!id.equals(w.attempt())||w.chamber()!=chamber()
-                    ||w.kind()==null||w.tick()<0||w.tick()<lastWitnessTick||!allowed(w.kind()))return false;
+                    ||w.kind()==null||w.tick()<0||w.tick()<lastWitnessTick||w.tick()<lastAttemptTick||!allowed(w.kind()))return false;
             if(trial!=Trial.JOB_CHANGE&&Set.of(Kind.PAID_TECHNIQUE,Kind.SOUL_OUTCOME,Kind.FORMATION_OUTCOME,Kind.COLOSSUS_OUTCOME,
-                    Kind.WEAPON_HIT,Kind.GUARD,Kind.SAFE_SWITCH,Kind.WOUND_HEAL,Kind.ROOT_OUTCOME).contains(w.kind())
+                    Kind.WEAPON_HIT,Kind.GUARD,Kind.SAFE_SWITCH,Kind.WOUND_HEAL,Kind.ROOT_OUTCOME,Kind.ATTEMPT_ROOT).contains(w.kind())
                     &&lastKind.containsKey(w.kind())&&w.tick()-lastKind.get(w.kind())<20)return false;
             if(w.kind()==Kind.ACTIVE_TICK){
                 if(w.tick()<=lastTick||activeTicks>=12000)return false;lastTick=w.tick();activeTicks++;
@@ -93,16 +108,20 @@ public final class JudgmentTrialRules {
                 }else if(w.kind()==Kind.WEAPON_HIT){
                     if(!Set.of("spear","staff","eclipse").contains(w.detail()))return false;
                     forms.merge(w.detail(),1,Integer::sum);
-                }else if(w.kind()==Kind.ROOT_OUTCOME){
+                }else if(w.kind()==Kind.ROOT_OUTCOME||w.kind()==Kind.ATTEMPT_ROOT){
                     if(w.detail()==null)return false;String[] p=w.detail().split(":",-1);
                     if(p.length!=2||!p[0].matches("[a-z][a-z0-9_]{0,79}")||!Set.of("bone","blaster","soul","spatial","osteoforge","vitality").contains(p[1]))return false;
-                    roots.add(p[0]);branches.add(p[1]);
+                    if(w.kind()==Kind.ROOT_OUTCOME&&trial==Trial.AUTHORITY&&chamber()==Chamber.RESISTANCE&&p[1].equals("soul"))return false;
+                    if(w.kind()==Kind.ATTEMPT_ROOT){
+                        if(attemptOutcomes.size()>=512||!attemptOutcomes.add(w.source()))return false;
+                        attemptRoots.add(p[0]);attemptBranches.add(p[1]);
+                    }else{roots.add(p[0]);branches.add(p[1]);}
                 }else if(w.kind()==Kind.WAVE_CLEAR){
                     if(seen.size()>=3||!Objects.equals(w.detail(),"wave_"+(seen.size()+1)))return false;
                 }
                 seen.add(w.source());
             }
-            lastWitnessTick=w.tick();lastKind.put(w.kind(),w.tick());
+            lastWitnessTick=lastAttemptTick=w.tick();lastKind.put(w.kind(),w.tick());
             if(satisfied()){chamber++;clear();}
             return true;
         }
@@ -110,7 +129,7 @@ public final class JudgmentTrialRules {
                 "sans_bone_wave","sans_bone_storm","sans_blue_bones","sans_orange_bones","sans_bone_fortress","sans_bone_cage").contains(id);}
         private void clear(){lastKind.clear();witnesses.clear();techniques.clear();roots.clear();branches.clear();formationTargets.clear();forms.clear();
             activeTicks=0;lastTick=lastWitnessTick=lastColossusSecond=-1;boss=colossus=null;bossPhases=colossusSeconds=0;bossDefeated=false;}
-        private boolean allowed(Kind kind){return switch(chamber()){
+        private boolean allowed(Kind kind){if(kind==Kind.ATTEMPT_ROOT)return trial==Trial.ASCENSION;return switch(chamber()){
             case BONES -> kind==Kind.GUARDIAN_DEFEAT||kind==Kind.PAID_TECHNIQUE||trial!=Trial.JOB_CHANGE&&kind==Kind.HAZARD_EVASION;
             case ARSENAL -> kind==Kind.MELEE_HIT||kind==Kind.GUARD||kind==Kind.DUELIST_DEFEAT;
             case ENDURANCE -> kind==Kind.ACTIVE_TICK||kind==Kind.WAVE_CLEAR;
@@ -132,10 +151,13 @@ public final class JudgmentTrialRules {
             case BLASTERS -> count(Kind.FORMATION_OUTCOME)>=3&&formationTargets.size()>=2&&colossusSeconds>=20&&count(Kind.COLOSSUS_OUTCOME)>=3;
             case OSTEOFORGE -> forms.getOrDefault("spear",0)>=2&&forms.getOrDefault("staff",0)>=2&&forms.getOrDefault("eclipse",0)>=2&&count(Kind.GUARD)>=2&&count(Kind.SAFE_SWITCH)>=2;
             case VITALITY -> activeTicks>=1200&&count(Kind.WOUND_HEAL)>=2;
-            case COLOSSUS -> trial==Trial.JOB_CHANGE||trial==Trial.AUTHORITY||activeTicks>=(trial==Trial.TRANSCENDENCE?2400:1200)&&roots.size()>=4&&branches.size()>=3;
+            case COLOSSUS -> trial==Trial.JOB_CHANGE||trial==Trial.AUTHORITY
+                    ||trial==Trial.TRANSCENDENCE&&activeTicks>=2400&&roots.size()>=4&&branches.size()>=3
+                    ||trial==Trial.ASCENSION&&activeTicks>=1200&&attemptRoots.size()>=3&&attemptBranches.size()>=2;
             case ENDURANCE -> activeTicks>=1800;
             case RESTRAINT -> activeTicks>=1200&&branches.size()>=2&&count(Kind.SANCTUARY)>=2;
-            case RESISTANCE -> activeTicks>=1200&&count(Kind.SOUL_OUTCOME)>=3&&count(Kind.ROOT_OUTCOME)>=3&&(trial!=Trial.ASCENSION||count(Kind.SAFE_EVASION)>=3&&count(Kind.WOUND_HEAL)>=2);
+            case RESISTANCE -> activeTicks>=1200&&count(Kind.SOUL_OUTCOME)>=3
+                    &&(trial==Trial.ASCENSION?count(Kind.SAFE_EVASION)>=3&&count(Kind.WOUND_HEAL)>=2:count(Kind.ROOT_OUTCOME)>=3);
             case COORDINATION -> activeTicks>=1200&&count(Kind.ROOT_OUTCOME)>=6&&branches.size()>=3&&count(Kind.GUARD)>=2&&colossusSeconds>=20;
             case COMMAND -> activeTicks>=1200&&count(Kind.MELEE_HIT)>=3&&count(Kind.FORMATION_OUTCOME)>=3&&count(Kind.COLOSSUS_OUTCOME)>=3;
         };}

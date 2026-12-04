@@ -55,6 +55,7 @@ public final class JudgmentTrialStore {
         if(proof==null||!ready(player,proof.trial()))return false;
         var saved=read(player);if(saved.isEmpty()||saved.get().activeTrial()!=proof.trial())return false;
         var next=saved.get().advance(proof);if(next.isEmpty())return false;
+        if(proof.complete()&&!SansAuthorityProgression.commitCompletedTrial(player,proof))return false;
         player.setData(STATE,next.get().encode());return true;
     }
     static boolean checkpointJob(ServerPlayer player,JudgmentTrialRules.Attempt proof){

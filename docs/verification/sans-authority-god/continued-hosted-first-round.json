@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "record_type": "historical_first_completed_hosted_round",
+  "date": "2026-12-03",
+  "published_head": "73dcd8d10e39b9f51deaf4efe61f67a67d8e269f",
+  "published_tree": "7fda114e42bac02afa5573c19059c66d9cd521fa",
+  "pr_merge": "7f2da9f1ebd9d1264f2ef94c9d696ff9d5ae1dfe",
+  "pr_merge_tree_identical": true,
+  "overall": "failed: packaging and both full rendered-client jobs",
+  "runs": {
+    "push": 47205408760,
+    "pr": 47205419933,
+    "compatibility_pr": 47205419963
+  },
+  "counts_are_per_corresponding_run_not_summed": true,
+  "passed_on_push_and_pr": {
+    "java_units": 579,
+    "full_pack_native": 733,
+    "without_optional_society_native": 489,
+    "city_enabled_native": 767,
+    "native_failures_errors_skips": 0,
+    "unit_failed_or_skipped": 0,
+    "both_new_sans_native_cases_pass_once_in_each_native_suite": true,
+    "city_rendered": {
+      "pngs": 5,
+      "checks": 58,
+      "actual_save_rejoin": true
+    },
+    "city_order_each_seed": {
+      "seeds": [
+        3,
+        23
+      ],
+      "worlds": 2,
+      "matched_chunks": 98,
+      "explicit_requests": 196,
+      "pngs": 6,
+      "checks": 467,
+      "block_hashes_and_counts_equal": true
+    },
+    "original_staff": {
+      "native_cases": 5,
+      "stances": 4,
+      "original_combos": 21,
+      "pngs": 29,
+      "checks": 216
+    }
+  },
+  "packaging": {
+    "status": "failed_on_both_runs",
+    "step": "Package verified first-party addon and checksums",
+    "jobs": {
+      "push": 144608076560,
+      "pr": 144608115862
+    },
+    "successful_package_claimed": false
+  },
+  "rendered_client": {
+    "push": {
+      "job_id": 144608077418,
+      "status": "failed",
+      "current_step": "gallery real render sans_soul_levitation",
+      "error": "java.lang.IllegalStateException: Timed out: gallery real render sans_soul_levitation; screen=none",
+      "retained_screenshots": 447,
+      "authority_phase_frames": 0,
+      "authority_roots_with_completed_cleanup": [],
+      "armageddon_completion_receipt_present": false,
+      "positive_authority_accepted": false,
+      "full_client_accepted": false
+    },
+    "pr": {
+      "job_id": 144608116537,
+      "status": "failed",
+      "current_step": "observe completed native paid behavior sans_gaster_armageddon",
+      "error": "java.lang.IllegalStateException: Timed out: observe completed native paid behavior sans_gaster_armageddon; screen=none",
+      "retained_screenshots": 465,
+      "authority_phase_frames": 6,
+      "authority_roots_with_completed_cleanup": [
+        "sans_absolute_dominion",
+        "sans_infinite_corridor",
+        "sans_final_judgment"
+      ],
+      "armageddon_completion_receipt_present": false,
+      "positive_authority_accepted": false,
+      "full_client_accepted": false
+    }
+  },
+  "other_scope": {
+    "city_staff_compatibility_jobs_passed": 11,
+    "downloaded_artifact_digests_verified": 11,
+    "city_staff_receipts_and_pngs_independently_reverified": true,
+    "city_disabled_control": {
+      "job_status": "success",
+      "evidence_status": "diagnostic_only",
+      "city_audit_acceptance": false,
+      "matched_chunks": 98,
+      "differing_chunks": {
+        "push": 97,
+        "pr": 96
+      }
+    },
+    "compatibility_pr": {
+      "status": "pass",
+      "stages": "manifest, downloads, loader, startup, tick/save/shutdown",
+      "junit_cases": 1,
+      "seconds": 76.7,
+      "pinned_mods": 11,
+      "client_gameplay": "not_tested"
+    }
+  },
+  "artifacts": {
+    "native": {
+      "push": 15776211766,
+      "pr": 15776001776
+    },
+    "client": {
+      "push": 15775741534,
+      "pr": 15775349791
+    },
+    "city_staff_compatibility": [
+      15776677044,
+      15775943010,
+      15775675363,
+      15775263285,
+      15775056094,
+      15776360053,
+      15776116082,
+      15775241200,
+      15775001249,
+      15773459503,
+      15775595583
+    ]
+  },
+  "limits": [
+    "Historical head/tree only; later fixes need new source-bound evidence. Native/unit passes do not override packaging or client failures.",
+    "Prior Authority and prior-room setup remain disclosed fixtures; no complete natural human Authority/Ascension playthrough or Sans quest server-restart test.",
+    "City-disabled controls are diagnostic. City checks exclude human visual acceptance, driveability/connectivity, every scheduler order and complete shoreline/foundation proof.",
+    "Original staff tests exclude Sans provider admission. Compatibility is pinned-runtime dedicated-server lifecycle only."
+  ]
+}

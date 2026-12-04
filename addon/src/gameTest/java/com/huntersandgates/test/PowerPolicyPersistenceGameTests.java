@@ -63,7 +63,7 @@ public final class PowerPolicyPersistenceGameTests {
         mutate(valid, "observe", PowerHolder.player(new UUID(201, 1)), "sans");
         var tag = valid.save(new CompoundTag(), helper.getLevel().registryAccess());
         var future = tag.copy();
-        future.putInt("schema", 2);
+        future.putInt("schema", tag.getInt("schema") + 1);
         future.putString("future_private_field", "must survive quarantine");
         assertQuarantined(helper, future);
         var duplicate = tag.copy();

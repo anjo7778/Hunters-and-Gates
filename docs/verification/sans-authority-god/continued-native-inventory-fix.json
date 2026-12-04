@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "scope": "Native God-quest fixture inventory delivery and exact hand restoration",
+  "before": {
+    "source_commit": "0ee42f6f937070a0a2e30a615c4abd38458454f5",
+    "source_tree": "5895501d7f03ee18fd087e54f067ec0ea851c301",
+    "configuration": "unfiltered full-pack native with cities enabled",
+    "fresh_world": true,
+    "cases": 768,
+    "failures": 1,
+    "skips": 0,
+    "xml_sha256": "23367e20cf413488fccd4011c5e8b01fab72ad8cf6a8bfe1ab4d3b23f5dbaec4",
+    "failed_cases": [
+      {
+        "name": "godquestrequiresthreerealpaidencountersandpersiststheirnativeevidence",
+        "class": "huntersgates:formation_arena",
+        "detail": [
+          [
+            "failure",
+            {
+              "message": "(392114, -60, 9577507) Initial paid native source retired: form=Optional.empty, generation=0, manifested=false, funded=false, lease=false, removed=true, age=20, sourcePos=(1032.5, -58.0, 1032.5), visual={}; last live observation: tick=102290, playerTick=22, player=(1032.5, -58.0, 1032.5), previousNative=(1032.5, -58.0, 1032.5), action=null, switchReady=true, bodyReady=true, slot=0, held=1 slrdungeons:double_dungeon_tablet, source=form=Optional.empty, generation=0, manifested=false, funded=true, lease=true, removed=false, age=19, sourcePos=(1032.5, -58.0, 1032.5), visual={duration:22,from:0,generation:0L,left:0b,owner:910,owner_uuid:[I;140376245,171789630,-1775052205,972861402],palette:\"1:0.85:E4E6EF,55E4FF,ACF6FF,FFFFFF,5DDFFF,253A59,E8EBF4,E7F5FF,5FC4FF,A9E9FF\",phase:\"summon\",start:102272L,to:0,x:1032.5d,y:-57.92d,z:1034.1d}"
+            },
+            null
+          ]
+        ]
+      }
+    ],
+    "native_poll_explanation": {
+      "server_game_time": 102290,
+      "owner_entity_id": 910,
+      "sum": 103200,
+      "period": 100,
+      "native_handler": "StatueTrialHandler.onPlayerTick(Post)",
+      "native_item": "slrdungeons:double_dungeon_tablet",
+      "native_delivery": "PendingRewards.give -> Inventory.add",
+      "inference": "Periodic native delivery occupied the initially empty selected hand before the summon completed; the unchanged production hand check retired that paid source."
+    }
+  },
+  "after": {
+    "status": "pass",
+    "local_source_commit": "c9dfe1af1f6bc203a719e4bb0f875172a5271771",
+    "source_tree": "d6ff029eff451018038825379d9538640a322aa9",
+    "source_blob": "9d2096c401a3b24b2bb15706305bb74721445bac",
+    "configuration": "fresh unfiltered full-pack native with cities enabled",
+    "cases": 768,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "selected_cases": {
+      "godquestrequiresthreerealpaidencountersandpersiststheirnativeevidence": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "godquestrequiresthreerealpaidencountersandpersiststheirnativeevidence",
+          "time": "2.008"
+        }
+      ],
+      "nativetournamentreturnmovesonlyaftersectiontraversal": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+          "time": "0.019"
+        }
+      ],
+      "authoritycoordinationcompleteswithactualpaidbranchesnativeguardsandsinglecolossus": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "authoritycoordinationcompleteswithactualpaidbranchesnativeguardsandsinglecolossus",
+          "time": "1.605"
+        }
+      ]
+    },
+    "native_handoff_observation": "paid handoff at tick 102823, original hand HandSnapshot[slot=0, stack={count:1,id:\"minecraft:stone\"}], inventory [0=1 wom:agony, 1=1 slrdungeons:double_dungeon_tablet, 40=4 sololeveling:large_mana_potion]",
+    "normal_hand_cleanup_assertion_passed": true,
+    "xml_sha256": "fdce6431e4c7063dd37eac25c1429f31bdac3d38d8c6b8464be70f017f52df64",
+    "gradle_exit": 0,
+    "native_dependency": {
+      "filename": "slrdungeons-0.34.1-beta.jar",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    },
+    "limits": [
+      "This verifies the corrected controlled combat fixture, after disclosed prior Authority qualification.",
+      "It does not prove a complete natural human Authority or Ascension playthrough.",
+      "The handoff log observes actual native delivery by handoff; it does not establish the exact delivery tick."
+    ],
+    "published_equivalent_commit": "9d08c9a2774342c1be1f57bb6d973a36c50046e1",
+    "published_tree_identical_to_local_tested_tree": true,
+    "xml": "neutral-hand-native-city.xml"
+  },
+  "unchanged": [
+    "Production summon cancellation when the original held item changes",
+    "Native starter-item eligibility, poll schedule, delivery and persistent flags",
+    "God-quest actual useful-action and hostile-pressure requirements",
+    "Preparation and handoff time limits",
+    "Native costs, cooldowns and paid source observations"
+  ],
+  "verification_setup": {
+    "unfiltered": true,
+    "fresh_world": true,
+    "java": 21,
+    "native_heap_mib": 2048,
+    "active_processor_count": 2,
+    "gradle_workers": 2,
+    "build_and_cache_directories": "isolated outside the repository",
+    "runtime_properties": {
+      "fullPackRuntime": true,
+      "cityRuntime": true
+    }
+  }
+}

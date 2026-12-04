@@ -1922,6 +1922,10 @@ public final class RenderedClientSmoke {
                         !familyProbeChecks.getOrDefault(id,Set.of()).isEmpty(),"Family client probe supplied no actual assertions: "+id));
             }
         }
+        if(focusedGallery.isEmpty()||focusedGallery.stream().anyMatch(com.huntersandgates.families.sans.clienttest.SansAuthorityClientProbe.ROOTS::contains)){
+            action("clear prior family observers before earned Authority acceptance",()->familyFrameObservers.clear());
+            com.huntersandgates.families.sans.clienttest.SansAuthorityClientProbe.plan(id->familyProbeHost(PowerCatalog.get().abilities().get(id)));
+        }
         serverAction("restore native test progression after Authority gallery",p->{
             PowerCombat.clear(p);clearConstructs(p);clearTargets(p);p.removeAllEffects();p.setHealth(p.getMaxHealth());p.noPhysics=false;
             if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
@@ -1956,7 +1960,7 @@ public final class RenderedClientSmoke {
             host.check(HunterMana.current(p)==mana&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",id),"Unavailable native qualification spends no mana and starts no cooldown: "+id);
             host.check(vars(p).Level==level&&net.solocraft.api.vessel.VesselRegistry.of(p).equals(job)&&NativeHunterAccess.rank(p).equals(rank)
                     &&NativeHunterAccess.hasLearned(p,ability(id)),"Denied root preserves the native level, job, rank and retained learned skill: "+id);
-            galleryNativeDenied.put(id,Map.of("reason",reason,"native_dispatch_recognized",true,"committed_casts",commits.size(),"mana_before",mana,
+            galleryNativeDenied.put(id,Map.of("reason",reason,"owner_uuid",p.getUUID().toString(),"native_dispatch_recognized",true,"committed_casts",commits.size(),"mana_before",mana,
                     "mana_after",HunterMana.current(p),"cooldown_started",false,"native_qualification_available",false,"screen_capture",capture,"native_state_preserved",true));
         });
         host.action("display actual native qualification reason "+id,()->mc.setScreen(new NativeQualificationSmokeScreen(id,skill.name(),reason)));
@@ -5598,6 +5602,7 @@ public final class RenderedClientSmoke {
                     "local_eye_visibility_allowed",com.huntersandgates.client.appearance.SansPlayerEyeLayer.canRender(mc.player)));
             evidence.put("eye_acceptance_diagnostic",com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.diagnostic());
             evidence.put("sans_remote_cue_diagnostic",com.huntersandgates.families.sans.clienttest.SansRemoteCueClientProbe.diagnostic());
+            evidence.put("sans_authority_positive",com.huntersandgates.families.sans.clienttest.SansAuthorityClientProbe.evidence());
             evidence.put("sans_osteoforge_cycle_diagnostic",com.huntersandgates.families.sans.clienttest.OsteoforgeCycleClientProbe.diagnostic());
             evidence.put("field_render_diagnostic",Map.of("source",captureSource==null?"":captureSource,
                     "cells",frameFieldCells,"active",frameFieldActive,"height",frameFieldHeight));

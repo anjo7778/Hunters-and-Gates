@@ -14,6 +14,7 @@ from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_men
 from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
 from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
 from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
+from sans_authority_evidence import CAPTURES as SANS_AUTHORITY_CAPTURES, ROOTS as SANS_AUTHORITY_ROOTS, verify_sans_authority
 from family_evidence import NATIVE_ADMISSION_DENIALS
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
@@ -50,6 +51,8 @@ if "sans_osteoforge" in GALLERY:
     REQUIRED |= set(OSTEOFORGE_CAPTURES)
 if "sans_gaster_constellation" in GALLERY:
     REQUIRED |= set(SANS_REMOTE_CAPTURES)
+if set(SANS_AUTHORITY_ROOTS).issubset(GALLERY):
+    REQUIRED |= set(SANS_AUTHORITY_CAPTURES)
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -612,8 +615,16 @@ def verify_native_qualification_denials(catalog, result):
                 or type(screen.get('committed_casts')) is not int or screen['committed_casts']!=0
                 or type(screen.get('drawn_frames')) is not int or screen['drawn_frames']<2):
             raise ValueError('Unavailable native gate lacks its actual rendered denial screen: '+key)
-        if key in result.get('family_native_casts',[]) or key in result.get('family_render_audit',{}):
-            raise ValueError('A denied native root cannot also claim successful gameplay or attack rendering: '+key)
+        if key in result.get('family_native_casts',[]):
+            raise ValueError('A denied native root cannot also claim successful gallery gameplay: '+key)
+        if key in result.get('family_render_audit',{}):
+            # A separate earned survival owner may prove the positive path, but
+            # cannot replace this actor's unchanged rejected native admission.
+            positive=verify_sans_authority(result)
+            observer=result['sans_authority_positive']['observer_uuid']
+            if (key not in positive or receipt.get('owner_uuid')!=observer
+                    or positive[key]['owner_uuid']==receipt.get('owner_uuid')):
+                raise ValueError('A denied native root cannot borrow another owner\'s paid rendering: '+key)
     return set(denied)
 
 
@@ -889,6 +900,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         raise ValueError("Rendered client tested different kit definitions.")
     if "sans_gaster_constellation" in GALLERY:
         verify_sans_remote_cues(result)
+    if set(SANS_AUTHORITY_ROOTS).issubset(GALLERY):
+        verify_sans_authority(result)
     verify_family_probes(CATALOG,result)
     denied=verify_native_qualification_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)

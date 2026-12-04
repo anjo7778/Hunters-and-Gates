@@ -7,6 +7,8 @@ import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.progression.PowerProgression;
 import java.util.*;
 import java.util.function.BooleanSupplier;
+import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -70,9 +72,20 @@ public final class SansBlasterProfiles {
         public boolean eligible(LivingEntity actor){
             if(actor==null||!actor.getUUID().equals(owner))return false;
             if(!supported)return true;
-            for(int i=0;i<size();i++){
-                if(!available(actor,profile(i)))return false;
-                if(extended&&variantRange(actor,profile(i))+1e-6<ranges.get(i))return false;
+            return profilesEligible(profiles,ranges,extended,p->available(actor,p),p->scaleRange(generalRange(actor),p));
+        }
+        /** Reuse current qualification only within this call; every captured node still owns its range check. */
+        static boolean profilesEligible(List<Profile> profiles,List<Double> ranges,boolean extended,
+                                        Predicate<Profile> available,ToDoubleFunction<Profile> range){
+            var currentRanges=new EnumMap<Profile,Double>(Profile.class);
+            for(int i=0;i<profiles.size();i++){
+                var profile=profiles.get(i);Double current=currentRanges.get(profile);
+                if(current==null){
+                    if(!available.test(profile))return false;
+                    current=extended?range.applyAsDouble(profile):0;
+                    currentRanges.put(profile,current);
+                }
+                if(extended&&current+1e-6<ranges.get(i))return false;
             }
             return true;
         }
@@ -111,7 +124,9 @@ public final class SansBlasterProfiles {
         };
     }
     public static double variantRange(LivingEntity actor,Profile profile){
-        if(!available(actor,profile))return 0;double ordinary=generalRange(actor);
+        return available(actor,profile)?scaleRange(generalRange(actor),profile):0;
+    }
+    private static double scaleRange(double ordinary,Profile profile){
         return switch(profile){case STANDARD->ordinary;case PHANTOM->Math.min(256,ordinary);case TITAN->ordinary*2;case JUDGMENT->ordinary*1.5;};
     }
     /** Non-native/internal callers receive the original Standard/local behavior, with no saved preference access. */

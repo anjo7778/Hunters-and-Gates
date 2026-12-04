@@ -67,7 +67,9 @@ public final class JudgmentTrialProgressChecks {
             check(JudgmentTrialProgress.decode(owner,bad).isEmpty());
         // T is intentionally first: another native job, or no job, cannot create a certificate cycle.
         var t=finish(empty,Trial.TRANSCENDENCE);check(t.certificateMask()==Trial.TRANSCENDENCE.bit());check(!t.certified(Trial.JOB_CHANGE));
-        check(t.begin(Trial.AUTHORITY,id()).isEmpty());
+        var nativeJobAdmission=t.begin(Trial.AUTHORITY,id()).orElseThrow();
+        check(!nativeJobAdmission.certified(Trial.JOB_CHANGE));
+        check(nativeJobAdmission.afterInterruption().equals(t));
         var both=finish(t,Trial.JOB_CHANGE);check(both.certificateMask()==3);
         var continuous=both.begin(Trial.AUTHORITY,id()).orElseThrow();check(continuous.afterInterruption().equals(both));
         var authority=new JudgmentTrialProgress(owner,7,null,null,0);

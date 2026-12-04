@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "validation_date": "2026-12-03",
+  "source_commit": "712c1abb237047313bbd5ee6a3fc7c8869578214",
+  "source_binding": "published source tree verified identical to the local committed source; subsequent evidence commit changes documentation only",
+  "integrated_main_commit": "8d43d919c9f83d5b3a85f720662f972ffb258e42",
+  "tree_identical_integration_commit": "9530202a1f2b77322aa5326f7724d5e2dad157ff",
+  "shared_integration_tree": "c50a84cfc5e4bc3730104c6736010f43488a3c72",
+  "historical_record": "results.json",
+  "historical_native_cases_rerun_by_this_record": false,
+  "full_python_regression": {
+    "command": "python -m unittest discover -s tests -v",
+    "tests": 589,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 95.281,
+    "exit_code": 0,
+    "log": "continued-python-final-2.log"
+  },
+  "java_unit_tests": {
+    "reports": 137,
+    "tests": 579,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "supplemental_native_tests": {
+    "full_pack_runtime": true,
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "report": "native-continued.xml",
+    "report_sha256": "1fdb1e43f0bfd1be144b1a70ff58d66b5282b2d91ec6a6a02ba28515a1aee1cf",
+    "original_report": "continued-real-native-3.xml",
+    "names": [
+      "authoritycoordinationcompleteswithactualpaidbranchesnativeguardsandsinglecolossus",
+      "godquestrequiresthreerealpaidencountersandpersiststheirnativeevidence"
+    ],
+    "god_quest_scope": "all ten fresh goals from actual paid native actions in three encounters, after a disclosed prior Authority qualification fixture",
+    "coordination_scope": "one complete real room from empty measured proof, with two preceding rooms supplied by a GameTest-only prefix on the same genuinely admitted attempt",
+    "controlled_scripted_opponents": true,
+    "native_serialization_round_trips": true,
+    "actual_server_restart": false
+  },
+  "positive_authority_client": {
+    "compilation": "passed after final intersecting-hostile and native PlayerInfo lifecycle changes",
+    "required_paid_roots": 4,
+    "required_production_phases": 6,
+    "python_parser_fixture": "explicitly synthetic; six distinct valid PNGs and independent positive-owner/original-observer identities",
+    "prerequisite_fixture": "synthetic prior mastery/room witnesses and God observations; separate from the real-action God quest native acceptance",
+    "local_execution": "incomplete: both startup attempts received SIGKILL before any rendered test ran; no rendered acceptance",
+    "local_process_exit_code": -9,
+    "hosted_execution": "pending",
+    "local_attempts": [
+      {
+        "exit_code": -9,
+        "seconds": 22.05,
+        "peak_rss_kib": 1092448,
+        "focused_gallery": "sans_final_judgment",
+        "process_record": "continued-client-attempt-1-process.json",
+        "rendered_test_reached": false
+      },
+      {
+        "exit_code": -9,
+        "seconds": 20.95,
+        "peak_rss_kib": 1313184,
+        "focused_gallery": "sans_final_judgment",
+        "process_record": "continued-client-process.json",
+        "rendered_test_reached": false
+      }
+    ],
+    "required_client_profile_lifecycle": "separate owner PlayerInfo observed before rendering; owner entity/profile removed; original observer profile and native state preserved",
+    "required_final_judgment_control": "eligible unselected hostile introduced after native target capture intersects actual published firing-bone geometry, receives no damage, and does not replace the captured target",
+    "required_armageddon_control": "observed eligible hostile remains outside actual firing-ray collision bounds; no single-victim exclusivity claimed"
+  },
+  "full_unfiltered_native_suite": {
+    "status": "incomplete; not a pass",
+    "scheduled_tests": 733,
+    "final_progress_passed_markers": 9,
+    "final_progress_active_tests": 1,
+    "final_progress_pending_tests": 723,
+    "process_exit_code": -9,
+    "termination": "SIGKILL",
+    "completed_xml_report": false
+  },
+  "resistance_prompt": "Soul strike incoming \u2014 use cover or defense.",
+  "resistance_prompt_behavior_changed": false,
+  "natural_human_full_progression": "not verified",
+  "full_authority_or_ascension_playthrough": "not established by the supplemental cases",
+  "motion_lab_cinematic_port": "not part of this change",
+  "source_tree": "e35044902ce1c2f75bc5195a42434a4f325d4186",
+  "local_source_commit": "6a73e576ec03c284763461f2775ccf7309d3a1a9",
+  "final_compilation": {
+    "tasks": [
+      "compileJava",
+      "compileGameTestJava",
+      "compileClientTestJava"
+    ],
+    "full_pack_runtime": true,
+    "exit_code": 0,
+    "duration_seconds": 10,
+    "log": "continued-final-compile.log"
+  }
+}

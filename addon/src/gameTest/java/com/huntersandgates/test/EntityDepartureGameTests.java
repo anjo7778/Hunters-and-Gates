@@ -5,12 +5,15 @@ import com.huntersandgates.platform.EntityDepartureCleanup;
 import com.huntersandgates.platform.NpcPowerProfiles;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.tournament.TournamentService;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -24,6 +27,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.PersistentEntitySectionManager;
 import net.minecraft.world.level.entity.Visibility;
 import net.minecraft.world.phys.Vec3;
@@ -85,12 +89,14 @@ public final class EntityDepartureGameTests {
             var start = f.actor.position();
             var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);
             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
-            var floor = BlockPos.containing(destination).below();
-            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
+            f.prepareReturn(destination);
             var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
             saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
             var witnesses = List.of(f.witness(), f.witness());
+            h.assertTrue(PowerTargets.standable(f.actor, destination),
+                    "The saved return has a loaded, clear, dry native body space and sturdy support before departure; destination="
+                            + destination + ", body=" + f.actor.getBoundingBox().move(destination.subtract(start)));
             float health = f.actor.getHealth();
             f.visibility(Visibility.HIDDEN);
             h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)
@@ -99,11 +105,26 @@ public final class EntityDepartureGameTests {
             f.visibility(Visibility.TICKING);
             h.runAfterDelay(1, () -> {
                 try {
-                    h.assertTrue(f.actor.position().distanceToSqr(destination) < .001
-                                    && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
-                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
-                                    && witnesses.stream().noneMatch(Entity::isRemoved),
-                            "Safe departure restores only the owned return, grants no health and preserves other section occupants");
+                    h.assertTrue(f.actor.position().distanceToSqr(destination) < .001,
+                            "Safe departure restores the owned return; actual=" + f.actor.position() + ", expected=" + destination
+                                    + ", distanceSquared=" + f.actor.position().distanceToSqr(destination)
+                                    + ", pending=" + EntityDepartureCleanup.pending(f.actor)
+                                    + ", savedReturn=" + f.actor.getPersistentData().contains("huntersgates:tournament_return"));
+                    h.assertTrue(!f.actor.getPersistentData().contains("huntersgates:tournament_return"),
+                            "Safe departure consumes the owned return; savedReturn="
+                                    + f.actor.getPersistentData().contains("huntersgates:tournament_return"));
+                    h.assertTrue(!EntityDepartureCleanup.pending(f.actor),
+                            "The ordinary Post boundary completes owned cleanup; combatPending="
+                                    + EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.COMBAT)
+                                    + ", tournamentPending=" + EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT));
+                    h.assertTrue(f.actor.getHealth() <= health,
+                            "Safe departure grants no health; before=" + health + ", after=" + f.actor.getHealth()
+                                    + ", maximum=" + f.actor.getMaxHealth());
+                    for (int i = 0; i < witnesses.size(); i++) {
+                        var witness = witnesses.get(i);
+                        h.assertTrue(!witness.isRemoved(), "Safe departure preserves independent section occupant " + i
+                                + "; removed=" + witness.isRemoved() + ", position=" + witness.position());
+                    }
                     f.actor.getPersistentData().put("huntersgates:tournament_return", saved.copy());
                     TournamentService.departed(f.actor);
                     h.assertTrue(!f.actor.getPersistentData().contains("huntersgates:tournament_return"),
@@ -128,9 +149,8 @@ public final class EntityDepartureGameTests {
         final HunterEntity actor;
         final ChunkPos chunk;
         final List<Entity> bodies = new ArrayList<>();
+        final Map<BlockPos, BlockState> returnBlocks = new LinkedHashMap<>();
         boolean closed;
-        BlockPos floor;
-        net.minecraft.world.level.block.state.BlockState oldFloor;
         Fixture(GameTestHelper h) {
             this.h = h; level = h.getLevel();
             var point = h.absolutePos(new BlockPos(16, 2, 16)); chunk = new ChunkPos(point);
@@ -162,13 +182,28 @@ public final class EntityDepartureGameTests {
             h.assertTrue(level.addFreshEntity(entity), "Independent witness is admitted after the owner in the same live section");
             bodies.add(entity); return entity;
         }
+        void prepareReturn(Vec3 destination) {
+            var body = actor.getBoundingBox().move(destination.subtract(actor.position()));
+            var min = BlockPos.containing(body.minX, body.minY, body.minZ);
+            var max = BlockPos.containing(Math.nextDown(body.maxX), Math.nextDown(body.maxY), Math.nextDown(body.maxZ));
+            // The cross-chunk return can lie outside the test structure's cleared
+            // volume. Prepare exactly the native body pocket and retain every
+            // overwritten block for cleanup; the production admission still decides.
+            returnBlock(BlockPos.containing(destination).below(), Blocks.STONE.defaultBlockState());
+            for (var position : BlockPos.betweenClosed(min, max)) returnBlock(position, Blocks.AIR.defaultBlockState());
+        }
+        void returnBlock(BlockPos position, BlockState state) {
+            var owned = position.immutable();
+            returnBlocks.putIfAbsent(owned, level.getBlockState(owned));
+            level.setBlock(owned, state, 2);
+        }
         void visibility(Visibility visibility) { manager(level).updateChunkStatus(chunk, visibility); }
         @Override public void close() {
             if (closed) return; closed = true;
             visibility(Visibility.TICKING); PowerCombat.clear(actor);
             actor.getPersistentData().remove("huntersgates:tournament_return");
             bodies.forEach(Entity::discard);
-            if (floor != null) level.setBlock(floor, oldFloor, 2);
+            returnBlocks.forEach((position, state) -> level.setBlock(position, state, 2));
         }
     }
 }

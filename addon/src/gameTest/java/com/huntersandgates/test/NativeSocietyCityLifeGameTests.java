@@ -288,6 +288,45 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** The real facility and real damage feed the shared observer. This is an
+     * observer-boundary check, not another native paid-cast/earned-God journey. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void physicalPracticeCreditsOnlyTrainingEnabledMastery(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            fixture.buildArena();actor.state().golds=100_000;actor.state().Level=100;actor.state().prevLevel=100;
+            actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));fixture.level.addNewPlayer(actor.player);
+            com.huntersandgates.power.PowerProfiles.assignForTest(actor.player,com.huntersandgates.power.PowerFamily.SANS);
+            var portfolio=com.huntersandgates.progression.PowerProgression.get(actor.player).orElseThrow();
+            var old=portfolio.families().get("sans");
+            var seeded=portfolio.progress("sans",old.preserveLegacy(com.huntersandgates.policy.PowerMastery.MASTER,old.legacyAbilities()));
+            helper.assertTrue(seeded.equals(portfolio)||com.huntersandgates.progression.PowerProgression.updatePlayer(actor.player,portfolio.revision(),seeded),
+                    "Explicit prior Master fixture exposes the real-only Sans branch certificate");
+            com.huntersandgates.power.PowerProfiles.ensureAwakening(actor.player);
+            helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.DUMMY,CityLifeState.Grade.E).ok(),
+                    "A real paid facility session admits the simulation");
+            fixture.registerPlayer(actor.player);actor.acknowledgeNativeTeleports();TrainingService.tick(fixture.level.getServer(),fixture.state);
+            var arena=fixture.training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
+            var target=fixture.level.getEntitiesOfClass(Husk.class,arena.bounds(),e->e.getPersistentData().getBoolean(TrainingService.SIMULATION)).getFirst();
+            helper.assertTrue(com.huntersandgates.integration.NativeHunterAccess.isValidTarget(actor.player,target)
+                    &&com.huntersandgates.platform.PowerTargets.hostiles(actor.player,24,4).contains(target),
+                    "The simulated opponent is a valid target and supplies actual pressure inside its reserved room");
+            float before=target.getHealth();
+            target.hurt(fixture.level.damageSources().playerAttack(actor.player),4);
+            double actual=before-target.getHealth();
+            helper.assertTrue(actual>=1&&target.isAlive(),"Real measured simulation damage is useful and nonlethal");
+            var step=com.huntersandgates.platform.PowerCatalog.get().abilities().get("bone_barrage").steps().getFirst();
+            com.huntersandgates.progression.PowerMasteryEvents.damage(actor.player,target,step,"bone_barrage",actual,true);
+            var after=com.huntersandgates.progression.PowerProgression.get(actor.player).orElseThrow().families().get("sans");
+            var approved=after.evidence().get("sans_intermediate");
+            helper.assertTrue(approved!=null&&approved.outcomes()==1&&approved.targets().contains(target.getUUID()),
+                    "The authored training-enabled Bone Geometry milestone receives the measured useful outcome");
+            helper.assertTrue(!after.evidence().containsKey("sans_cert_bone")&&!after.completed().contains("sans_cert_bone"),
+                    "The same pressured simulated outcome cannot advance the real-only Master branch certificate");
+            helper.assertTrue(TrainingService.stop(actor.player,true,"Training policy regression complete").ok(),
+                    "Normal facility cleanup is preserved");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void laboratoryUsesNativeLearnedAbilitiesManaAndSharedEffectCleanup(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){

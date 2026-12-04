@@ -48,16 +48,16 @@ public final class SansQualification {
         var nativeJob=JudgmentNativeAccess.view(player);
         if (nativeJob.isEmpty() || !nativeJob.get().soulWarden() || !nativeJob.get().nativeFinished()) return Stage.UNCLAIMED;
         if (!newTranscendent(player)) return Stage.SOUL_WARDEN;
-        if (!nativeAuthorityAttuned(player) || !JudgmentTrialStore.read(player).filter(s->s.certified(Trial.AUTHORITY)).isPresent())
+        if (!nativeAuthorityAttuned(player) || !SansAuthorityProgression.hasClaimedAuthority(player))
             return Stage.SOVEREIGN_OF_JUDGMENT;
-        return nativeGodQualification(player) && JudgmentTrialStore.read(player).filter(s->s.certified(Trial.ASCENSION)).isPresent()
+        return nativeGodQualification(player) && SansAuthorityProgression.hasClaimedAscension(player)
                 ? Stage.GOD_OF_JUDGMENT : Stage.ABSOLUTE_JUDGMENT;
     }
     public static boolean trueAuthority(ServerPlayer player) { return stage(player).ordinal() >= Stage.ABSOLUTE_JUDGMENT.ordinal(); }
     public static boolean godQualified(ServerPlayer player) { return stage(player) == Stage.GOD_OF_JUDGMENT; }
-    /** The pinned API has no verified family-specific fragment/attunement owner. Never fabricate one from level or an addon flag. */
-    static boolean nativeAuthorityAttuned(ServerPlayer player) { return false; }
-    static boolean nativeGodQualification(ServerPlayer player) { return false; }
+    /** The contributed progression owner reads committed real-item/trial receipts; no legacy skill or level grants it. */
+    static boolean nativeAuthorityAttuned(ServerPlayer player) { return SansAuthorityProgression.hasAttunement(player); }
+    static boolean nativeGodQualification(ServerPlayer player) { return SansGodQualification.qualified(player); }
     /** Read actual gate metadata: a compressed new milestone does not lower a preserved legacy prerequisite. */
     public static List<String> transcendentConfigurationWarnings(ServerPlayer player) {
         if(player==null||player.getServer()==null||!player.getServer().isSameThread())return List.of();
@@ -106,8 +106,15 @@ public final class SansQualification {
             case TRANSCENDENCE -> mayEnterTranscendent(player) ? "" : !transcendentConfigurationWarnings(player).isEmpty()
                     ?String.join(" ",transcendentConfigurationWarnings(player))
                     :"Requires effective level " + effectiveLevel(player,100) + ", existing Transcendent mastery and all six Master certificates; no job required.";
-            case AUTHORITY -> "Native Sans fragment and Authority attunement integration is unavailable; no substitute entitlement is granted.";
-            case ASCENSION -> "Native God-class ascension integration is unavailable; display rank alone cannot authorize it.";
+            case AUTHORITY -> !NativeHunterAccess.isSystemPlayer(player) ? "True Authority requires your native System."
+                    : !newTranscendent(player) ? "Earn all six Master certificates and the separate Transcendent qualification first."
+                    : JudgmentNativeAccess.view(player).filter(v->v.soulWarden()&&v.nativeFinished()).isEmpty()
+                        ? "Authority lineage requires your actual finished native Soul Warden job; another job is preserved."
+                    : !nativeAuthorityAttuned(player) ? "Earn and collect a genuine Judgment Fragment, then /hunterjudgment attune."
+                    : "";
+            case ASCENSION -> !SansAuthorityProgression.hasClaimedAuthority(player)
+                    ? "Complete and claim the separate Authority trial first."
+                    : SansGodQualification.lockReason(player);
         };
     }
 }

@@ -165,13 +165,17 @@ PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
                PREFIX + "assets/huntersgates/textures/item/device_palette.png"}
 PHONE_PATHS.update(PREFIX + "assets/huntersgates/models/item/" + name + ".json"
                    for name in ("hunter_license", "passport", "bank_card", "vehicle_key", "smartwatch", "hunter_scanner", "gate_detector"))
+FRAGMENT_SOURCE = "Hunters & Gates original Judgment Fragment model"
+FRAGMENT_PATHS = {PREFIX + "assets/huntersgates/models/item/judgment_fragment.json"}
 PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, PHONE_SOURCE: PHONE_PATHS, IMMERSION_SOURCE: IMMERSION_PATHS}
+PROJECT_ORIGINALS[FRAGMENT_SOURCE] = FRAGMENT_PATHS
 ORIGINAL_TEXT_SOURCE = "Hunters & Gates original appearance localization"
 ORIGINAL_TEXT_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
 PROJECT_ORIGINALS[ORIGINAL_TEXT_SOURCE] = {ORIGINAL_TEXT_PATH}
 NOTICES.update({IMMERSION_SOURCE: "Immersion-Original.txt", PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt", "Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt",
            "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"})
 NOTICES[ORIGINAL_TEXT_SOURCE] = "Appearance-Original.txt"
+NOTICES[FRAGMENT_SOURCE] = "Judgment-Fragment-Original.txt"
 
 
 def original_asset_allowed(record, path):

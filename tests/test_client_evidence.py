@@ -13,6 +13,7 @@ import zlib
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
 from test_sans_remote_evidence import receipt as synthetic_remote_receipt
+from sans_authority_fixtures import synthetic_receipt as synthetic_authority_receipt
 from osteoforge_fixtures import receipt as synthetic_osteoforge_receipt
 from interface_journey_fixtures import add_interface_journeys
 from tournament_enrollment_fixtures import add_tournament_enrollment
@@ -687,6 +688,31 @@ class ClientEvidenceTests(unittest.TestCase):
                 self.result["screenshots"][name]=dict(metadata,filename=name+".png",width=640,height=360,sampled_colors=120,
                     sha256=hashlib.sha256(data).hexdigest())
             self.result["family_render_audit"]["sans_osteoforge"]+=osteoforge["family_render_audit"]["sans_osteoforge"]
+        # Synthetic parser inputs only: a separate qualified owner supplies the
+        # paid positive phases, while the original observer remains denied.
+        # All six phases get distinct valid PNGs whose hashes match their bytes.
+        authority = synthetic_authority_receipt()
+        self.result["sans_authority_positive"] = authority["sans_authority_positive"]
+        for index, (name, metadata) in enumerate(authority["screenshots"].items()):
+            frame = png_fixture(70 + index)
+            (self.evidence / (name + ".png")).write_bytes(frame)
+            self.result["screenshots"][name] = dict(metadata, width=640, height=360, sampled_colors=120,
+                                                   sha256=hashlib.sha256(frame).hexdigest())
+        denied = self.result["family_native_qualification_denied"] = {}
+        observer = self.result["sans_authority_positive"]["observer_uuid"]
+        for key in client.SANS_AUTHORITY_ROOTS:
+            name = "probe_" + key + "_native_gate"
+            reason = client.NATIVE_ADMISSION_DENIALS[key]
+            denied[key] = {"reason": reason, "owner_uuid": observer, "native_dispatch_recognized": True,
+                "committed_casts": 0, "mana_before": 1000, "mana_after": 1000, "cooldown_started": False,
+                "native_qualification_available": False, "native_state_preserved": True, "screen_capture": name}
+            frame = png_fixture()
+            (self.evidence / (name + ".png")).write_bytes(frame)
+            self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
+                "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest(), "source_ability": key,
+                "render_frame": 42, "family_screen": {"ability": key, "reason": reason, "committed_casts": 0,
+                    "native_qualification_available": False, "drawn_frames": 3}}
+            self.result["family_native_casts"].remove(key)
         add_interface_journeys(self.result)
         add_tournament_enrollment(self.result)
         # Synthetic protocol inputs for verifier rejection tests; these counters

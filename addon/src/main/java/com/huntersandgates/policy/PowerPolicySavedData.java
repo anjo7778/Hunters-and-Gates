@@ -13,9 +13,10 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** One overworld policy and ownership index for all dimensions and offline characters. */
 public final class PowerPolicySavedData extends SavedData {
     public static final String NAME = "huntersgates_world_powers";
-    static final int SCHEMA = 1;
+    static final int SCHEMA = 2;
     private PowerPolicy policy;
     private final PowerOwnership ownership = new PowerOwnership();
+    private AuthorityLedger authority = new AuthorityLedger();
     private long revision;
     private boolean legacyUniqueBlocked;
     private CompoundTag quarantined;
@@ -32,6 +33,14 @@ public final class PowerPolicySavedData extends SavedData {
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public boolean legacyUniqueBlocked() { return legacyUniqueBlocked; }
     PowerOwnership ownership() { return ownership; }
+    AuthorityLedger authority() { return authority; }
+    boolean authorityTransaction(java.util.function.Predicate<AuthorityLedger> transaction) {
+        writable();
+        // Keep the previous durable journal intact if a transaction throws or declines.
+        var candidate = AuthorityLedger.decode(authority.fragmentRows(), authority.questRows());
+        if (!transaction.test(candidate)) return false;
+        authority = candidate; changed(); return true;
+    }
 
     void changePolicy(PowerPolicy next) {
         writable();
@@ -75,7 +84,10 @@ public final class PowerPolicySavedData extends SavedData {
     public static PowerPolicySavedData load(CompoundTag saved, HolderLookup.Provider registries) {
         try {
             require(saved, "schema", Tag.TAG_INT);
-            if (saved.getInt("schema") != SCHEMA) throw new IllegalArgumentException("Unknown world policy schema");
+            int schema = saved.getInt("schema");
+            if (schema != 1 && schema != SCHEMA) throw new IllegalArgumentException("Unknown world policy schema");
+            if (schema == 1 && (saved.contains("authority_fragments") || saved.contains("authority_quests")))
+                throw new IllegalArgumentException("Authority journal has inconsistent world schema");
             require(saved, "revision", Tag.TAG_LONG);
             require(saved, "legacy_unique_blocked", Tag.TAG_BYTE);
             require(saved, "policy_json", Tag.TAG_STRING);
@@ -101,10 +113,16 @@ public final class PowerPolicySavedData extends SavedData {
                     if (!result.ownership.observe(holder, family.getAsString())) throw new IllegalArgumentException("Duplicate saved family");
                 }
             }
+            if (schema >= 2) {
+                require(saved, "authority_fragments", Tag.TAG_LIST);
+                require(saved, "authority_quests", Tag.TAG_LIST);
+                result.authority = AuthorityLedger.decode(rows(saved, "authority_fragments"), rows(saved, "authority_quests"));
+            }
             result.setDirty(false);
             // Reconcile while the original tag is available to the quarantine path.
             // A saturated revision or catalog overflow must preserve that original tag.
             result.reconcileCatalog();
+            if (schema == 1) result.setDirty();
             return result;
         } catch (RuntimeException invalid) {
             var result = new PowerPolicySavedData(PowerPolicy.defaults(), true);
@@ -137,7 +155,19 @@ public final class PowerPolicySavedData extends SavedData {
             value.put("families", families); holders.add(value);
         });
         saved.put("holdings", holders);
+        saved.put("authority_fragments", strings(authority.fragmentRows()));
+        saved.put("authority_quests", strings(authority.questRows()));
         return saved;
+    }
+
+    private static ListTag strings(java.util.List<String> values) {
+        var list = new ListTag(); values.forEach(value -> list.add(StringTag.valueOf(value))); return list;
+    }
+    private static java.util.List<String> rows(CompoundTag tag, String name) {
+        var list = (ListTag) tag.get(name);
+        if (list.size() > AuthorityLedger.MAX_RECORDS || !list.isEmpty() && list.getElementType() != Tag.TAG_STRING)
+            throw new IllegalArgumentException("Invalid Authority journal list");
+        return list.stream().map(Tag::getAsString).toList();
     }
 
     private static void require(CompoundTag tag, String key, int type) {

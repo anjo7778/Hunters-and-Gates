@@ -33,6 +33,10 @@ public abstract class NativeActionCastMixin {
         if(ability==null||!ability.id().getNamespace().equals(HuntersGates.ID))return;
         var definition=PowerAbilities.byId(ability.id().getPath());
         if(definition==null||!NativeHunterAccess.hasLearned(player,definition.name())||!PowerCombat.eligible(player,definition.family()))return;
+        if(!com.huntersandgates.families.sans.JudgmentHall.permitsAbilityAdmission(player,definition.id())){
+            NativeActionCastGate.refused(player,"The announced Judgment sanctuary protects its guardians. Hold offensive casts until it ends.");
+            callback.setReturnValue(true);return;
+        }
         String reason=NativeActionCastGate.reason(player);
         if(reason!=null){
             NativeActionCastGate.refused(player,reason);

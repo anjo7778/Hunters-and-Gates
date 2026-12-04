@@ -87,6 +87,7 @@ class FamilyResearchTests(unittest.TestCase):
             "assets:huntersgates/gui/civic_theme.png",
             "assets:huntersgates/lang/en_us.json",
             "assets:huntersgates/phone/smartphone.json",
+            "assets:huntersgates/sans/judgment_fragment.json",
             "assets:typography/inter/provider",
             "assets:typography/orbitron/provider",
             "assets:typography/rajdhani/provider",
@@ -118,9 +119,11 @@ class FamilyResearchTests(unittest.TestCase):
         for key in originals:
             self.assertEqual(research.verified_asset(ROOT, key, index)[1]["license"], "PROJECT-ORIGINAL")
         forged = self.manifest["assets"][0]
-        forged.update(license="PROJECT-ORIGINAL", source="Hunters & Gates original civic concept")
-        with self.assertRaisesRegex(research.ResearchError, "Unverified research asset permission"):
-            self.assemble()
+        for source in ("Hunters & Gates original civic concept", "Hunters & Gates original Judgment Fragment model"):
+            with self.subTest(source=source):
+                forged.update(license="PROJECT-ORIGINAL", source=source)
+                with self.assertRaisesRegex(research.ResearchError, "Unverified research asset permission"):
+                    self.assemble()
 
     def test_initial_scaffold_factory_is_honestly_pending_without_freezing_lane_progress(self):
         families=research.load(ROOT/'powers/baseline.json')['families']

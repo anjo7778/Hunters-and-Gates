@@ -68,6 +68,26 @@ class FamilyAssetLibraryTests(unittest.TestCase):
         self.sync()
         self.assertEqual(assets.verify(self.root), 1)
 
+    def test_judgment_fragment_provenance_is_exact_and_notice_is_packaged(self):
+        shared = json.loads((ROOT / "powers/shared/assets.json").read_text(encoding="utf-8"))
+        record = deepcopy(next(item for item in shared["assets"] if item["source"] == assets.FRAGMENT_SOURCE))
+        self.write(record["path"], (ROOT / record["path"]).read_bytes())
+        notice = "Judgment-Fragment-Original.txt"
+        for path in ("asset-library/licenses/" + notice, assets.PREFIX + "META-INF/licenses/" + notice):
+            self.write(path, (ROOT / path).read_bytes())
+        self.manifest["assets"].append(record)
+        self.sync()
+        self.assertEqual(assets.verify(self.root, self.jar()), 2)
+        with self.assertRaisesRegex(ValueError, "Packaged asset/notice"):
+            assets.verify(self.root, self.jar(omit="META-INF/licenses/" + notice))
+        # This source admits exactly the reviewed JSON, not neighboring model
+        # files or a general exception for artwork with matching bytes.
+        record["path"] = assets.PREFIX + "assets/huntersgates/models/item/unreviewed_fragment.json"
+        record["sha256"] = self.write(record["path"], (ROOT / next(iter(assets.FRAGMENT_PATHS))).read_bytes())
+        self.sync()
+        with self.assertRaisesRegex(ValueError, "Unverified redistribution permission"):
+            assets.verify(self.root)
+
     def test_family_source_model_and_hashed_license_evidence_are_admitted(self):
         copy = deepcopy(self.record)
         copy["id"] = "fire/source_model"

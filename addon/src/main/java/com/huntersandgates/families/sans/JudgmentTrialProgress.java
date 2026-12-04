@@ -42,7 +42,9 @@ public record JudgmentTrialProgress(UUID owner, int certificateMask, Trial activ
     }
     Optional<JudgmentTrialProgress> begin(Trial trial, UUID newAttempt) {
         if (trial == null || attempt != null || certified(trial) || !JudgmentTrialRules.identity(newAttempt)
-                || owner.equals(newAttempt) || trial == Trial.AUTHORITY && (!certified(Trial.JOB_CHANGE) || !certified(Trial.TRANSCENDENCE))
+                // Actual finished native Soul Warden is checked by the store's admission owner.
+                // Existing jobs need not manufacture a missing historical addon Job certificate.
+                || owner.equals(newAttempt) || trial == Trial.AUTHORITY && !certified(Trial.TRANSCENDENCE)
                 || trial == Trial.ASCENSION && !certified(Trial.AUTHORITY)) return Optional.empty();
         return Optional.of(new JudgmentTrialProgress(owner,certificateMask,trial,newAttempt,0));
     }

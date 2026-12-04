@@ -35,21 +35,27 @@ def pair(cut="staged_witness"):
     identities = [f"00000000-0000-4000-8000-{number:012d}" for number in range(1, 8)]
     owners = {name: "a" * 64 for name in (
         "level.dat", "data/hunter_society.dat", "data/huntersgates_countries.dat", "data/huntersgates_infrastructure.dat",
+        "data/huntersgates_modern_world.dat",
         "playerdata/" + identities[2] + ".dat", "region/r.1.1.mca", "entities/r.1.1.mca")}
     common = {"schema": 1, "run": identities[0], "cut": cut, "provider": "sun.nio.fs.WindowsFileSystemProvider",
               "file_store": "NTFS", "os": "Windows 11", "java": "21.0.13", "world": "C:/test/native-world",
               "native_seed": 606, "baseline_time": 4, "interruption_time": 1004,
               "original_hunter": identities[1], "original_supplier": identities[2], "original_body": identities[3],
               "original_lots": identities[4:7], "original_job": "00000000-0000-4000-8000-000000000008",
+              "modern_generation_policy": {"schema": 3, "policy": "modern_world_v3_ordered_feature_inputs",
+                                           "enabled": False, "healthy": True, "cities": "", "roads": "",
+                                           "facilities": "", "construction": "", "rail": ""},
               "checkpoint_observations": [{"owner": "society", "tick": 1004, "success": True, "nanos": 1000}]}
     fault = {**deepcopy(common), "stage": "fault", "status": "interrupted_at_verified_barrier", "pid": 100,
              "process_started": "2026-12-03T12:00:00Z", "halt_code": 73, "graceful_shutdown": False,
              "fault_owner_sha256": deepcopy(owners), "fault_nbt_sha256": "b" * 64,
+             "baseline_owner_sha256": deepcopy(owners), "modern_policy_saved_before_work": True,
              "checkpoint_owner": "society" if cut in {"furnishing_intent", "collecting_intent"} else "machines"}
     resume = {**deepcopy(common), "stage": "resume", "status": "passed", "pid": 101,
               "process_started": "2026-12-03T12:00:10Z", "boot_time": 4, "finished_tick": 2004,
               "same_native_world": True, "exact_native_owners_loaded": True, "exact_controller_checkpoint_loaded": True,
               "supplier_playerdata_loaded": True, "supplier_observer_loaded": True,
+              "modern_policy_loaded_exactly": True,
               "original_body_loaded": True, "resume_owner_sha256": deepcopy(owners),
               "level_dat_startup": {"original_sha256": owners["level.dat"], "loaded_sha256": owners["level.dat"],
                                     "original_last_played": 1796291509729, "loaded_last_played": 1796291530675,
@@ -126,6 +132,43 @@ class WorkshopRestartEvidenceTest(unittest.TestCase):
                 fault, resume, host = pair()
                 if field == "original_lots": resume[field][0] = "00000000-0000-4000-8000-000000000099"
                 else: resume[field] = "00000000-0000-4000-8000-000000000099"
+                with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
+
+    def test_missing_enabled_corrupt_or_rebuilt_generation_policy_cannot_admit_the_fixture(self):
+        for stage in ("fault", "resume"):
+            for defect in ("missing", "enabled", "unhealthy", "schema", "policy", "component", "unknown_field", "boolean_alias"):
+                with self.subTest(stage=stage, defect=defect):
+                    fault, resume, host = pair()
+                    row = fault if stage == "fault" else resume
+                    policy = row["modern_generation_policy"]
+                    if defect == "missing": del row["modern_generation_policy"]
+                    elif defect == "enabled": policy["enabled"] = True
+                    elif defect == "unhealthy": policy["healthy"] = False
+                    elif defect == "schema": policy["schema"] = 99
+                    elif defect == "policy": policy["policy"] = "modern_world_v1"
+                    elif defect == "component": policy["facilities"] = "f" * 64
+                    elif defect == "unknown_field": policy["reconstructed"] = True
+                    else: policy["enabled"] = 0
+                    with self.assertRaisesRegex(ValueError, "disabled modern generation policy"):
+                        gate.verify_pair(fault, resume, host)
+
+    def test_original_generation_policy_bytes_are_required_at_every_native_boundary(self):
+        for stage, field in (("fault", "baseline_owner_sha256"), ("fault", "fault_owner_sha256"),
+                             ("host", "before_resume_owner_sha256"), ("resume", "resume_owner_sha256"),
+                             ("resume", "verified_pre_shutdown_owner_sha256"), ("host", "after_resume_owner_sha256")):
+            for defect in ("missing", "changed"):
+                with self.subTest(stage=stage, field=field, defect=defect):
+                    fault, resume, host = pair()
+                    row = {"fault": fault, "resume": resume, "host": host}[stage]
+                    if defect == "missing": del row[field][gate.MODERN_POLICY_OWNER]
+                    else: row[field][gate.MODERN_POLICY_OWNER] = "e" * 64
+                    with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
+
+    def test_explicit_policy_must_precede_work_and_be_loaded_exactly(self):
+        for stage, field in (("fault", "modern_policy_saved_before_work"), ("resume", "modern_policy_loaded_exactly")):
+            with self.subTest(stage=stage):
+                fault, resume, host = pair()
+                (fault if stage == "fault" else resume)[field] = False
                 with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
 
     def test_replay_window_must_follow_original_custody_clock_catch_up(self):

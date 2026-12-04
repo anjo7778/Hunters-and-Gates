@@ -13,7 +13,8 @@ def evidence():
     row = dict(schema=1, test=verifier.TEST, world_directory=verifier.WORLD, scope=verifier.SCOPE,
                status="pass", synthetic_fragment_receipt=False, family="gravity", earned_authority="NONE",
                real_deaths=1, real_drops=1, native_attacks=5, native_melee_hits=2, native_damage=36.0,
-               attuned_at=123, encounter="god_boss_room", marker="boss:0")
+               attuned_at=123, encounter="god_boss_room", marker="boss:0",
+               divine_stage="OMEGA_QUALIFIED", divine_victories=1)
     row.update({name: True for name in verifier.FLAGS})
     row.update({name: str(uuid.uuid4()) for name in (
         "fresh_world_run", "gate", "instance", "native_hunter", "original_body", "fragment", "original_fragment_drop")})
@@ -27,6 +28,13 @@ class NativeAuthorityEvidenceTest(unittest.TestCase):
         for stage in ("PARTIAL", "COMPLETE", "GOD"):
             with self.subTest(stage=stage), self.assertRaises(ValueError):
                 verifier.verify_evidence({**row, "earned_authority": stage})
+
+    def test_one_original_victory_cannot_claim_later_divine_milestones(self):
+        row = evidence()
+        for changes in ({"divine_stage": "GOD_QUALIFIED"}, {"divine_stage": "GRAVITY_ASCENSION_CERTIFIED"},
+                        {"divine_victories": 2}, {"divine_victories": 0}, {"divine_victories": True}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                verifier.verify_evidence({**row, **changes})
 
     def test_requires_every_native_custody_observation_and_disclosed_control(self):
         row = evidence()

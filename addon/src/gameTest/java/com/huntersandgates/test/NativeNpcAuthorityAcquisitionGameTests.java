@@ -4,6 +4,8 @@ import com.google.gson.GsonBuilder;
 import com.huntersandgates.equipment.ArtifactContent;
 import com.huntersandgates.equipment.NativeAegisDiscovery;
 import com.huntersandgates.equipment.NativeAuthorityDiscovery;
+import com.huntersandgates.equipment.ExceptionalCrystalLedger;
+import com.huntersandgates.evolution.divine.DivineProgression;
 import com.huntersandgates.evolution.EvolutionPolicy;
 import com.huntersandgates.evolution.EvolutionPolicyServer;
 import com.huntersandgates.platform.PowerCatalog;
@@ -107,7 +109,9 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
     }
 
     static final class Fixture extends NativeSocietyNpcAegisAcquisitionGameTests.Fixture {
-        final boolean previousPartial;
+        final boolean previousPartial, previousDivine;
+        DivineProgression divineMilestones;
+        boolean divineRoundTrip, divineReplayDenied;
         Consumer<LivingDropsEvent> fragmentObserver;
         ItemEntity fragmentDrop;
         ItemStack originalFragment;
@@ -118,13 +122,14 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
 
         Fixture(GameTestHelper helper) {
             super(helper); previousPartial = EvolutionPolicyServer.npcPartialAuthorityEnabled(server);
+            previousDivine = EvolutionPolicyServer.npcDivineEnabled(server);
         }
         @Override String runProperty() { return PROPERTY; }
         @Override String runDirectory() { return "gametest-npc-authority-acquisition"; }
         @Override Path evidenceFile() { return EVIDENCE; }
         @Override void beforeEntry() {
             super.beforeEntry();
-            setPartial(true);
+            setPartial(true); setDivine(true);
             // Disclosed prerequisite only. Hold addon casts so the inherited
             // original native melee and altar-window proof remains unchanged.
             Set<String> completed = PowerMasteryCatalog.challenges("gravity").stream().map(c -> c.id()).collect(Collectors.toSet());
@@ -139,6 +144,8 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
                 carrier.hg$setPowers(new NativePowerState(profile.hunterId, "gravity", Long.MAX_VALUE, Map.of(), PowerMastery.TRANSCENDENT, portfolio));
                 helper.assertTrue(PowerPolicyServer.authorityGrant(server, new AuthorityLedger.Key(PowerHolder.nativeHunter(profile.hunterId), "gravity")).isEmpty(),
                         "Controlled Transcendent mastery creates no Authority or fragment receipt");
+                helper.assertTrue(ExceptionalCrystalLedger.get(server).divineProgress(profile.hunterId).equals(DivineProgression.EMPTY),
+                        "Controlled mastery alone grants no divine qualification");
             }
             civic.data.setDirty();
         }
@@ -218,12 +225,26 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
                             && !PowerEvolution.canUse(homeBody, PowerCatalog.get().abilities().get("gravity_authority"))
                             && !com.huntersandgates.integration.NativeHunterAccess.isSystemPlayer(homeBody),
                     "Real attunement consumes one original but still requires later trials and grants neither a technique nor the System");
+            var crystals=ExceptionalCrystalLedger.get(server);
+            var source=crystals.receipt(instance.id()).orElseThrow();
+            divineMilestones=crystals.divineProgress(finder());
+            helper.assertTrue(source.finder().equals(finder())&&source.divine()!=null&&source.divine().family().equals("gravity")
+                            && !source.divine().completeGravityAuthority()
+                            && divineMilestones.stage()==DivineProgression.Stage.OMEGA_QUALIFIED&&divineMilestones.victories()==1,
+                    "The one original native boss victory records exactly the first earned Omega milestone, not God or Ascension");
             int previousDrops = observedDrops.getDrops().size();
             NativeAegisDiscovery.beforeDeath(observedDeath); NativeAegisDiscovery.drops(observedDrops); NativeAegisDiscovery.drops(observedDrops);
             replayDenied = observedDrops.getDrops().size() == previousDrops
                     && !PowerPolicyServer.authoritySourceAvailable(server, instance.id())
                     && PowerPolicyServer.authorityGrant(server, discovered.owner()).filter(grant::equals).isPresent();
             helper.assertTrue(replayDenied, "Re-delivery of actual old native events cannot issue another fragment or certify a trial");
+            divineReplayDenied=crystals.divineProgress(finder()).equals(divineMilestones);
+            helper.assertTrue(divineReplayDenied,"The same actual old boss event cannot record a second divine milestone");
+            var crystalArchive=crystals.save(new CompoundTag(),server.registryAccess());
+            var crystalRestored=ExceptionalCrystalLedger.load(crystalArchive,server.registryAccess());
+            divineRoundTrip=crystalRestored.healthy()&&crystalRestored.divineProgress(finder()).equals(divineMilestones)
+                    &&crystalRestored.receipt(instance.id()).filter(source::equals).isPresent();
+            helper.assertTrue(divineRoundTrip,"The original crystal receipt and derived qualification survive the actual native codec");
             var saved = server.overworld().getDataStorage().get(new SavedData.Factory<>(
                     () -> new PowerPolicySavedData(PowerPolicy.defaults(), false), PowerPolicySavedData::load, null), PowerPolicySavedData.NAME);
             helper.assertTrue(saved != null, "The existing world-power owner contains the actual Authority archive");
@@ -250,6 +271,8 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
             row.put("replay_denied", replayDenied); row.put("save_load_round_trip", archiveRoundTrip);
             row.put("original_fragment_consumed", true); row.put("attuned_at", grant.partial().attunedAt());
             row.put("earned_authority", "NONE"); row.put("post_attunement_trials_pending", true);
+            row.put("divine_stage",divineMilestones.stage().name()); row.put("divine_victories",divineMilestones.victories());
+            row.put("divine_receipt_round_trip",divineRoundTrip);row.put("divine_replay_denied",divineReplayDenied);
             Files.writeString(EVIDENCE, new GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n");
         }
         private void setPartial(boolean enabled) {
@@ -257,9 +280,14 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
             EvolutionPolicyServer.edit(server.createCommandSourceStack().withPermission(4), view.policy().revision(),
                     EvolutionPolicy.Feature.NPC_PARTIAL_AUTHORITY, enabled);
         }
+        private void setDivine(boolean enabled) {
+            var view=EvolutionPolicyServer.snapshot(server);
+            EvolutionPolicyServer.edit(server.createCommandSourceStack().withPermission(4),view.policy().revision(),
+                    EvolutionPolicy.Feature.NPC_DIVINE_PROGRESSION,enabled);
+        }
         @Override public void close() {
             if (fragmentObserver != null) NeoForge.EVENT_BUS.unregister(fragmentObserver);
-            try { super.close(); } finally { setPartial(previousPartial); }
+            try { super.close(); } finally { try { setPartial(previousPartial); } finally { setDivine(previousDivine); } }
         }
     }
     private NativeNpcAuthorityAcquisitionGameTests() {}

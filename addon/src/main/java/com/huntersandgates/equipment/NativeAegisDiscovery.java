@@ -276,7 +276,7 @@ public final class NativeAegisDiscovery {
         // This is independent of whether the one world-unique core already exists.
         // Even a NONE outcome is permanently recorded for the native instance.
         var receipt=ExceptionalCrystalLedger.get(level.getServer()).discover(approved.instance(),approved.seed(),
-            approved.finder(),approved.encounter(),approved.marker(),divineProof(event,approved,killer,level)).orElse(null);
+            approved.finder(),approved.encounter(),approved.marker(),safeDivineProof(event,approved,killer,level)).orElse(null);
         if(receipt!=null){
             var crystal=switch(receipt.outcome()){
                 case NONE -> ItemStack.EMPTY;
@@ -295,6 +295,16 @@ public final class NativeAegisDiscovery {
                 addDrop(event,level,mob,new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key)));
         }
     }
+    /** An unavailable optional milestone provider must not break an existing native loot transaction. */
+    private static com.huntersandgates.evolution.divine.DivineProgression.Proof safeDivineProof(
+            LivingDropsEvent event, Pending approved, LivingEntity killer, ServerLevel level) {
+        try { return divineProof(event,approved,killer,level); }
+        catch (RuntimeException failure) {
+            com.mojang.logging.LogUtils.getLogger().error("NPC divine proof withheld; retaining the original crystal loot path for instance {}",approved.instance(),failure);
+            return null;
+        }
+    }
+
     /** Same original admitted NPC and same source receipt; no additional death observer or item grant. */
     private static com.huntersandgates.evolution.divine.DivineProgression.Proof divineProof(
             LivingDropsEvent event, Pending approved, LivingEntity killer, ServerLevel level) {

@@ -23,6 +23,7 @@ FLAGS = (
     "native_god_protection_unchanged", "original_npc_pickup", "native_return",
     "copied_drop_denied", "missing_roster_denied", "replay_denied",
     "save_load_round_trip", "original_fragment_consumed", "post_attunement_trials_pending",
+    "divine_receipt_round_trip", "divine_replay_denied",
 )
 
 
@@ -38,6 +39,8 @@ def verify_evidence(row: dict) -> dict:
             "The original discovery and pickup cannot be replaced by a seeded fragment")
     require(row.get("family") == "gravity" and row.get("earned_authority") == "NONE",
             "Attunement proves custody and a trial prerequisite; it must not certify Partial or Complete Authority")
+    require(row.get("divine_stage") == "OMEGA_QUALIFIED", "One native victory must not certify God or Ascension")
+    shared.integer(row, "divine_victories", 1, 1)
     shared.integer(row, "real_deaths", 1, 1)
     shared.integer(row, "real_drops", 1, 1)
     attempts = shared.integer(row, "native_attacks", 1, 400)
@@ -82,6 +85,7 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
     test = "addon/src/gameTest/java/com/huntersandgates/test/"
     shared.require({
         main + "equipment/NativeAuthorityDiscovery.java", main + "equipment/NativeAegisDiscovery.java",
+        main + "equipment/ExceptionalCrystalLedger.java", main + "evolution/divine/DivineProgression.java",
         main + "policy/AuthorityLedger.java", main + "policy/AuthorityLedgerNbt.java",
         main + "policy/PowerPolicySavedData.java", main + "society/NativeNpcAuthorityBridge.java",
         main + "society/commerce/NpcAuthorityEscrow.java", main + "society/mixin/AegisNativePartyWitnessMixin.java",
@@ -92,6 +96,8 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
     prefix = "addon/build/classes/java/"
     shared.require({
         prefix + "main/com/huntersandgates/equipment/NativeAuthorityDiscovery.class",
+        prefix + "main/com/huntersandgates/equipment/ExceptionalCrystalLedger.class",
+        prefix + "main/com/huntersandgates/evolution/divine/DivineProgression.class",
         prefix + "main/com/huntersandgates/society/commerce/NpcAuthorityEscrow.class",
         prefix + "main/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.class",
         prefix + "gameTest-" + source["runtime_profile"] + "/com/huntersandgates/test/NativeNpcAuthorityAcquisitionGameTests.class",
@@ -106,6 +112,8 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
     return {"schema": 1, "scope": SCOPE, "status": "pass", "test": TEST, "expected": 1, "passed": 1,
             "fresh_world_run": marker, "xml_sha256": xml_hash, "artifact_sha256": hashes,
             "earned_authority": "NONE", "post_attunement_trials_pending": True,
+            "divine_stage": "OMEGA_QUALIFIED", "divine_victories": 1,
+            "divine_receipt_round_trip": True, "divine_replay_denied": True,
             "controlled_mastery_prerequisite": True, "controlled_native_survival_and_navigation": True,
             "production_codec_round_trip": True, "disk_reopen_claimed": False, **source}, files
 

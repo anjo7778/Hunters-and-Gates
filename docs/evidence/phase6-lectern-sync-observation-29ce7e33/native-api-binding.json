@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "pinned_native_terminal_observer_api_binding",
+  "candidate": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+  "provenance": {
+    "source_archive": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "inspection": "Read/extracted locally immediately before the executor became unavailable; no JVM, javap, compilation or native execution.",
+    "full_member_remote_status": "These complete native members were not uploaded. A single Git blob lookup for each computed ID returned 404. The excerpts below are retained exact readings, not claims that the complete member is remotely reachable."
+  },
+  "members": [
+    {
+      "path": "net/minecraft/server/level/ServerChunkCache.java",
+      "size_bytes": 22621,
+      "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+      "computed_git_blob": "124b918e9ad650c910343b884d8a880decdc91e0",
+      "excerpt": "    public final ChunkMap chunkMap;",
+      "line": 55,
+      "meaning": "Public existing map owner, not a getChunk/getChunkNow/request API."
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "size_bytes": 60373,
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+      "computed_git_blob": "69683598ada39f97dfd83ee0670676cfca578951",
+      "excerpt": "    @Nullable\n    public ChunkHolder getVisibleChunkIfPresent(long p_140328_) {\n        return this.visibleChunkMap.get(p_140328_);\n    }",
+      "line": 257,
+      "meaning": "One map.get of an existing visible holder; no allocation of tickets, chunk work or futures."
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkHolder.java",
+      "size_bytes": 14918,
+      "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+      "computed_git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe",
+      "excerpt": "    public CompletableFuture<ChunkResult<LevelChunk>> getFullChunkFuture() {\n        return this.fullChunkFuture;\n    }",
+      "line": 82,
+      "meaning": "Returns the existing fullChunkFuture field. The new observer uses getNow(null), never join/get/managedBlock."
+    }
+  ],
+  "adjacent_native_readings": [
+    {
+      "path": "net/minecraft/server/level/ChunkHolder.java",
+      "excerpt": "    @Nullable\n    public LevelChunk getTickingChunk() {\n        return this.getTickingChunkFuture().getNow(UNLOADED_LEVEL_CHUNK).orElse(null);\n    }",
+      "meaning": "Pinned native source independently demonstrates the same public ChunkResult.orElse(null) and nonblocking getNow shape used by the observer. Observer reads the full future rather than adding a ticking requirement."
+    },
+    {
+      "path": "net/minecraft/server/level/ServerChunkCache.java",
+      "excerpt": "            chunkholder.getFullChunkFuture().getNow(ChunkHolder.UNLOADED_LEVEL_CHUNK).ifSuccess(p_8372_);",
+      "line": 392,
+      "meaning": "Existing native full-future access pattern; no native method invoked for qualification here."
+    },
+    {
+      "path": "net/minecraft/client/multiplayer/ClientLevel.java",
+      "size_bytes": 45494,
+      "sha256": "132ad35732523a1fdc2101644ddc11269ad47c90b2560858fed80b6fba813d7e",
+      "computed_git_blob": "fafb0b4c603d71afc27ee1e8b414c1242579c95e",
+      "excerpt": "    @Override\n    public boolean hasChunk(int p_104737_, int p_104738_) {\n        return true;\n    }",
+      "meaning": "The preserved existing client hasChunkAt operand is not proof of physical client chunk presence."
+    },
+    {
+      "path": "net/minecraft/world/level/LevelReader.java",
+      "sha256": "ce010773b33b4564a244b6ffb1e2800c92142943b84e1976dc201bc292d41bc2",
+      "excerpt": "    default boolean hasChunkAt(int p_151578_, int p_151579_) {\n        return this.hasChunk(SectionPos.blockToSectionCoord(p_151578_), SectionPos.blockToSectionCoord(p_151579_));\n    }\n\n    @Deprecated\n    default boolean hasChunkAt(BlockPos p_46806_) {\n        return this.hasChunkAt(p_46806_.getX(), p_46806_.getZ());\n    }",
+      "meaning": "Preserved native delegation."
+    }
+  ],
+  "observation_contract": [
+    "Original terminalState executes first, with its existing behavior and original held player; only the appended new target snapshot is failure-contained.",
+    "Additional server state is read from the already-completed existing FULL LevelChunk, never from a world loading/request getter. Null holder/result/chunk and thrown read exceptions are explicit unknowns.",
+    "The original server lookup/submit cadence, future completion handling, player lookup, predicate, click and teleport remain unchanged.",
+    "No block entity, book, interaction, authority, clock mutation or chunk preload is added.",
+    "Client predicate values and server target snapshot have distinct monotonic diagnostic timestamps and source labels; no atomic client/server agreement is claimed."
+  ],
+  "limits": [
+    "Static exact-source/member inspection only. No Java compile or runtime acceptance.",
+    "Full native members' computed identities are not uploaded-blob claims.",
+    "Future completion can change between independent observations; snapshots are not a new waiting predicate."
+  ]
+}

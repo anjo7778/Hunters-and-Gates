@@ -1,0 +1,101 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
+@@ -50,6 +50,7 @@
+ import net.minecraft.world.level.ClipContext;
+ import net.minecraft.world.level.GameType;
+ import net.minecraft.world.level.block.Blocks;
++import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.phys.BlockHitResult;
+ import net.minecraft.world.phys.HitResult;
+ import net.minecraft.world.phys.Vec3;
+@@ -463,9 +464,11 @@
+             LOG.info("HG_MODERN_TERMINAL_APPROACH name={} facility={} terminal={} facing={} standing={} floor={}",name,f.id(),f.terminal(),f.facing(),standing,p.serverLevel().getBlockState(standing.below()));
+         });
+         h.waitFor(name+" physical lectern synchronized",()->{
++            var observation=attempt.synchronization;observation.reset();
++            boolean synchronizedView=observation.operand(0,mc.player!=null)&&observation.operand(1,mc.level!=null)&&observation.operand(2,mc.screen==null)
++                    &&observation.operand(3,observation.distance(observation.position(mc.player.position()).distanceToSqr(observation.viewpoint(viewpoint)))<.25)
++                    &&observation.operand(4,mc.level.hasChunkAt(observation.chunkTarget(facility.get().terminal())))&&observation.operand(5,observation.target(mc.level.getBlockState(observation.stateTarget(facility.get().terminal()))).is(Blocks.LECTERN));
++            if(!synchronizedView)attempt.diagnose(observation);return synchronizedView;
+-            boolean synchronizedView=mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<.25
+-                    &&mc.level.hasChunkAt(facility.get().terminal())&&mc.level.getBlockState(facility.get().terminal()).is(Blocks.LECTERN);
+-            if(!synchronizedView)attempt.diagnose();return synchronizedView;
+         });
+         h.serverAwait(name+" native counter approach settled",p->{
+             boolean accessible=counterReady(p,facility.get().terminal())&&p.position().distanceToSqr(viewpoint)<.25;
+@@ -526,24 +529,71 @@
+                 +"/dry="+dryFloor(p,p.blockPosition())+"/clear="+p.level().noCollision(p)+"/main_hand="+p.getMainHandItem()+"/sneaking="+p.isShiftKeyDown()
+                 +(p instanceof ServerPlayer server?"/awaiting_native_teleport_ack="+awaitingTeleport(server):"");
+     }
++    /** Captures only operands actually reached by the unchanged short-circuit
++     * wait. One fixed record is reset per poll; no second client state read. */
++    private static final class TerminalSynchronization{
++        int evaluated,passed;Vec3 position,viewpoint;double distance;BlockState target;BlockPos chunkTarget,stateTarget;
++        void reset(){evaluated=passed=0;position=viewpoint=null;distance=Double.NaN;target=null;chunkTarget=stateTarget=null;}
++        boolean operand(int index,boolean value){evaluated|=1<<index;if(value)passed|=1<<index;return value;}
++        Vec3 position(Vec3 value){position=value;return value;}
++        Vec3 viewpoint(Vec3 value){viewpoint=value;return value;}
++        double distance(double value){distance=value;return value;}
++        BlockState target(BlockState value){target=value;return value;}
++        BlockPos chunkTarget(BlockPos value){chunkTarget=value;return value;}
++        BlockPos stateTarget(BlockPos value){stateTarget=value;return value;}
++        String operand(int index){return (evaluated&(1<<index))==0?"unknown_not_evaluated":Boolean.toString((passed&(1<<index))!=0);}
++        String snapshot(long diagnosticAt){
++            try{return boundedTerminalObservation("source=actual_client_short_circuit_wait/diagnostic_after_predicate_at_nanos="+diagnosticAt
++                    +"/player_present="+operand(0)+"/level_present="+operand(1)+"/screen_absent="+operand(2)+"/within_viewpoint="+operand(3)
++                    +"/has_chunk_at="+operand(4)+"/target_is_lectern="+operand(5)
++                    +"/has_chunk_target="+(chunkTarget==null?"unknown_not_evaluated":chunkTarget)+"/state_target="+(stateTarget==null?"unknown_not_evaluated":stateTarget)
++                    +"/position="+(position==null?"unknown_not_evaluated":position)+"/viewpoint="+(viewpoint==null?"unknown_not_evaluated":viewpoint)
++                    +"/distance_squared="+((evaluated&(1<<3))==0?"unknown_not_evaluated":Double.toString(distance))
++                    +"/already_read_target_state="+(target==null?"unknown_not_evaluated":target));}
++            catch(Throwable error){return "source=actual_client_short_circuit_wait/observation_unavailable="+error.getClass().getSimpleName();}
++        }
++    }
++    private static String boundedTerminalObservation(String value){
++        return value.length()<=4096?value:"observation_unavailable=output_exceeds_4096_characters";
++    }
++    /** Additional server evidence uses only an existing completed FULL holder.
++     * It is sampled in the existing diagnostic callback, separately from the
++     * client predicate; unavailable data never requests or waits for a chunk. */
++    private static String terminalServerObservation(ServerPlayer player,BlockPos terminal){
++        String original=terminalState(player,terminal);
++        long observedAt=System.nanoTime();String target;
++        try{
++            if(player==null)target="unknown_player_absent";
++            else{
++                var holder=player.serverLevel().getChunkSource().chunkMap.getVisibleChunkIfPresent(ChunkPos.asLong(terminal.getX()>>4,terminal.getZ()>>4));
++                var result=holder==null?null:holder.getFullChunkFuture().getNow(null);
++                var chunk=result==null?null:result.orElse(null);
++                target=holder==null?"unknown_visible_holder_absent":result==null?"unknown_no_completed_full_result":chunk==null?"unknown_full_chunk_unavailable":chunk.getBlockState(terminal).toString();
++            }
++        }catch(Throwable error){target="unknown_read_error_"+error.getClass().getSimpleName();}
++        return original+"/"+boundedTerminalObservation("target_snapshot_source=existing_visible_full_chunk/server_target_observed_at_nanos="+observedAt+"/target_position="+terminal+"/target_state="+target);
++    }
+     private final class TerminalAttempt implements BooleanSupplier{
+         final Supplier<InfrastructurePlan.Facility> facility;final String name;
++        final TerminalSynchronization synchronization=new TerminalSynchronization();
+         CompletableFuture<String> pending;long nextDiagnostic,nextServerDiagnostic;int samples,serverSamples;String clickResult="not_clicked";
+         TerminalAttempt(Supplier<InfrastructurePlan.Facility> facility,String name){this.facility=facility;this.name=name;}
+         public boolean getAsBoolean(){
+             boolean open=terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().facility().equals(facility.get().id());
+             if(!open)diagnose();return open;
+         }
++        void diagnose(){diagnose(null);}
++        void diagnose(TerminalSynchronization observation){
+-        void diagnose(){
+             if(pending!=null&&pending.isDone()){LOG.info("HG_MODERN_TERMINAL_SERVER_OBSERVED name={} {}",name,pending.join());pending=null;}
+             long now=System.nanoTime();if(samples>=25||now<nextDiagnostic)return;nextDiagnostic=now+10_000_000_000L;samples++;
+             LOG.info("HG_MODERN_TERMINAL_WAIT name={} sample={} result={} screen={} {}",name,samples,clickResult,mc.screen==null?"none":mc.screen.getClass().getSimpleName(),terminalState(mc.player,facility.get().terminal()));
++            if(observation!=null)LOG.info("HG_MODERN_TERMINAL_SYNC_OBSERVED name={} sample={} {}",name,samples,observation.snapshot(now));
+             var server=mc.getSingleplayerServer();if(pending==null&&server!=null&&mc.player!=null){var id=mc.player.getUUID();var terminal=facility.get().terminal();
++                pending=server.submit(()->terminalServerObservation(server.getPlayerList().getPlayer(id),terminal));}
+-                pending=server.submit(()->terminalState(server.getPlayerList().getPlayer(id),terminal));}
+         }
+         void diagnoseServer(ServerPlayer player){
+             long now=System.nanoTime();if(serverSamples>=25||now<nextServerDiagnostic)return;nextServerDiagnostic=now+10_000_000_000L;serverSamples++;
++            LOG.info("HG_MODERN_TERMINAL_SERVER_WAIT name={} sample={} {}",name,serverSamples,terminalServerObservation(player,facility.get().terminal()));
+-            LOG.info("HG_MODERN_TERMINAL_SERVER_WAIT name={} sample={} {}",name,serverSamples,terminalState(player,facility.get().terminal()));
+         }
+     }
+     void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted){uiAction(description,wanted,ignored->{});}

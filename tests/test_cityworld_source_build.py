@@ -65,6 +65,14 @@ class CityWorldSourceBuildTests(unittest.TestCase):
             BUILDER.extract_source(self.archive, self.output)
         self.assertFalse(self.output.exists())
 
+    def test_both_native_profiles_have_distinct_complete_verified_source(self):
+        default=BUILDER.verified_inputs()
+        civilization=BUILDER.verified_inputs(BUILDER.SOURCE.parent/'cityworld-civilization')
+        self.assertEqual('7.3.1+hg.terrain.1',default['version'])
+        self.assertEqual('7.3.1+hg.civilization.1',civilization['version'])
+        self.assertNotEqual(default['patch_sha256'],civilization['patch_sha256'])
+        self.assertTrue(set(default['modified_source_sha256']).issubset(civilization['modified_source_sha256']))
+
     def test_changed_patch_is_rejected_against_its_exact_source_manifest(self):
         (self.root / 'terrain.patch').write_bytes(b'changed')
         (self.root / 'source.json').write_text(json.dumps({'revision': '96353dc12247ed15cefcc4385f59e9b03e29149c', 'patch_sha256': '0' * 64}), encoding='utf-8')

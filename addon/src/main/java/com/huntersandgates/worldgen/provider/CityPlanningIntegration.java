@@ -1,0 +1,21 @@
+package com.huntersandgates.worldgen.provider;
+
+import com.huntersandgates.worldgen.CitySitePlan;
+import com.huntersandgates.worldgen.CityTerrainSurvey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/** Optional native geometry adapter. HG's existing country/survey owner retains every saved decision. */
+public interface CityPlanningIntegration {
+    /** Stable native implementation and policy identity, saved alongside the original terrain decisions. */
+    String policy();
+    /** Captures detached generator/random/height inputs; must never retain a world or request chunks. */
+    HeightSource captureRawTerrain(ServerLevel level);
+    /** Installs only the validated, saved HG geometry before any native planning or loaded chunks. */
+    void bind(ServerLevel level, CitySitePlan plan, CityTerrainSurvey.Result terrain);
+    /** Actual shifted native grade, never an unshifted logical lot height. */
+    default int streetLevel(ServerLevel level,net.minecraft.world.level.ChunkPos chunk,int logicalNativeHeight){return logicalNativeHeight;}
+    @FunctionalInterface interface HeightSource {
+        int firstFreeY(int x,int z,Heightmap.Types type);
+    }
+}

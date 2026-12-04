@@ -18,11 +18,12 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verified_inputs() -> dict:
-    metadata = json.loads((SOURCE / 'source.json').read_text(encoding='utf-8'))
+def verified_inputs(source: Path | None = None) -> dict:
+    source = SOURCE if source is None else source
+    metadata = json.loads((source / 'source.json').read_text(encoding='utf-8'))
     if metadata['revision'] != '96353dc12247ed15cefcc4385f59e9b03e29149c':
         raise ValueError('Unexpected CityWorld source revision')
-    if digest(SOURCE / 'terrain.patch') != metadata['patch_sha256']:
+    if digest(source / 'terrain.patch') != metadata['patch_sha256']:
         raise ValueError('CityWorld patch differs from its source manifest')
     return metadata
 
@@ -59,8 +60,8 @@ def extract_source(archive: Path, output: Path) -> None:
                 path.chmod(item.mode & 0o777)
 
 
-def prepare(checkout: Path, output: Path, tellus: Path) -> dict:
-    metadata = verified_inputs()
+def prepare(checkout: Path, output: Path, tellus: Path, source: Path = SOURCE) -> dict:
+    metadata = verified_inputs(source)
     output = output.resolve()
     work = (ROOT / 'work/vendor-build').resolve()
     if output == work or not output.is_relative_to(work):
@@ -93,7 +94,7 @@ def prepare(checkout: Path, output: Path, tellus: Path) -> dict:
             path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
     subprocess.run(['git', '-C', str(output), 'init', '--quiet'], check=True)
     for arguments in [['--check'], []]:
-        subprocess.run(['git', '-C', str(output), '-c', 'core.autocrlf=false', 'apply', '--whitespace=error', *arguments, str(SOURCE / 'terrain.patch')], check=True)
+        subprocess.run(['git', '-C', str(output), '-c', 'core.autocrlf=false', 'apply', '--whitespace=error', *arguments, str(source / 'terrain.patch')], check=True)
     for path, expected in metadata['modified_source_sha256'].items():
         if digest(output / path) != expected:
             raise ValueError('Patched source differs from the reviewed source manifest: ' + path)
@@ -106,8 +107,10 @@ def main() -> None:
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--tellus', type=Path, required=True)
     parser.add_argument('--build', action='store_true')
+    parser.add_argument('--profile', choices=['terrain', 'civilization'], default='terrain')
     args = parser.parse_args()
-    result = prepare(args.checkout.resolve(), args.output.resolve(), args.tellus.resolve())
+    source = SOURCE if args.profile == 'terrain' else SOURCE.parent / 'cityworld-civilization'
+    result = prepare(args.checkout.resolve(), args.output.resolve(), args.tellus.resolve(), source)
     receipt = args.output / 'hg-terrain-build.json'
     receipt.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     if args.build:

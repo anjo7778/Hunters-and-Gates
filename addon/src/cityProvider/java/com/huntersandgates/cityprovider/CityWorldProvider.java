@@ -22,6 +22,17 @@ import net.neoforged.fml.common.Mod;
 /** Interoperability via the pinned public native API; no copied generator or competing ownership. */
 @Mod("huntersgates_city_provider")
 public final class CityWorldProvider implements CityGenerationProvider {
+    public interface PlanningAdapter {
+        Optional<com.huntersandgates.worldgen.provider.CityPlanningIntegration> forWorld(ServerLevel level);
+    }
+    private static volatile PlanningAdapter planningAdapter;
+    public static synchronized void installPlanningAdapter(PlanningAdapter adapter){
+        if(adapter==null || planningAdapter!=null)throw new IllegalStateException("Native city planning adapter cannot be replaced");
+        planningAdapter=adapter;
+    }
+    @Override public Optional<com.huntersandgates.worldgen.provider.CityPlanningIntegration> planning(ServerLevel level){
+        var adapter=planningAdapter;return adapter==null?Optional.empty():adapter.forWorld(level);
+    }
     public CityWorldProvider(){CityGenerationProviders.register(this);}
     @Override public ResourceLocation id(){return ResourceLocation.fromNamespaceAndPath("huntersgates","cityworld");}
     @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+(architectureEnabled()?"/adapter-3-architecture-1-roads-2.0.0":"/adapter-2-roads-2.0.0");}
@@ -47,6 +58,11 @@ public final class CityWorldProvider implements CityGenerationProvider {
         var facilities=CityWorldFacilityReservations.fingerprint(level);
         if(facilities.isPresent())encoded+="\nNative facility sites="+facilities.orElseThrow();
         if(earthSettings(encodedTree).isPresent())encoded+="\nTellus projection="+TellusOrigin.projectionMode();
+        if(planning(level).isPresent()){
+            var geometry=com.huntersandgates.worldgen.WorldCityServer.planFor(level).orElseThrow(()->new IllegalStateException("Native city policy was not installed"));
+            var terrain=com.huntersandgates.worldgen.WorldCityServer.terrainFor(level).orElseThrow();
+            encoded+="\nHG city policy="+planning(level).orElseThrow().policy()+"\nGeometry="+geometry.fingerprint()+"\nTerrain="+terrain.fingerprint();
+        }
         String resolved=CityWorldSettingsData.CODEC.encodeStart(JsonOps.INSTANCE,generator.resolvedSettings()).getOrThrow().toString();
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((encoded+"\n"+resolved).getBytes(StandardCharsets.UTF_8)));}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
@@ -62,7 +78,7 @@ public final class CityWorldProvider implements CityGenerationProvider {
         if(!generator.has("terrain_delegate"))return Optional.empty();
         var delegate=generator.getAsJsonObject("terrain_delegate");
         if(!delegate.has("type")||!delegate.get("type").getAsString().equals("tellus:earth"))return Optional.empty();
-        if(!generator.get("type").getAsString().equals("cityworld:hg_terrain"))
+        if(!java.util.Set.of("cityworld:hg_terrain","cityworld:hg_civilization").contains(generator.get("type").getAsString()))
             throw new IllegalArgumentException("Tellus city terrain requires the reviewed explicit terrain codec; no vanilla fallback is accepted");
         return Optional.of(delegate.getAsJsonObject("settings"));
     }
@@ -94,6 +110,6 @@ public final class CityWorldProvider implements CityGenerationProvider {
         var c=nativeLot.chunk();String identity=id()+"/"+level.dimension().location()+"/"+level.getSeed()+"/lot/"+c.x+"/"+c.z;
         // District identity follows the native ten-chunk platmap, including negative coordinates.
         String district=id()+"/"+level.dimension().location()+"/"+level.getSeed()+"/district/"+Math.floorDiv(c.x,10)+"/"+Math.floorDiv(c.z,10);
-        return new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),nativeLot.streetLevel(),nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName()));
+        return new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),planning(level).map(adapter->adapter.streetLevel(level,c,nativeLot.streetLevel())).orElse(nativeLot.streetLevel()),nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName()));
     }
 }

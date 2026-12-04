@@ -106,6 +106,8 @@ def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : 
 def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
 def cityArchitectureEnabled = providers.gradleProperty('cityArchitecture').map { it.toBoolean() }.getOrElse(false)
 def cityFacilityProof = providers.gradleProperty('cityFacilityProof').map { it.toBoolean() }.getOrElse(false)
+def cityCivilizationReopen = providers.gradleProperty('cityCivilizationReopen').map { it.toBoolean() }.getOrElse(false)
+
 def cityFacilityReopen = providers.gradleProperty('cityFacilityReopen').map { it.toBoolean() }.getOrElse(false)
 if (cityFacilityReopen && !cityFacilityProof) throw new GradleException('Facility reopen requires the same explicit facility proof profile.')
 if (cityFacilityProof && !cityProviderPreviewEnabled) throw new GradleException('Facility proof requires the isolated city provider profile.')
@@ -116,14 +118,18 @@ def cityTerrainPath = providers.gradleProperty('cityTerrainJar').getOrNull()
 def cityTerrainHash = providers.gradleProperty('cityTerrainSha256').getOrNull()
 if ((cityTerrainPath == null) != (cityTerrainHash == null))
     throw new GradleException('Supply both cityTerrainJar and cityTerrainSha256 for the isolated terrain trial.')
+def cityCivilizationEnabled = providers.gradleProperty('cityCivilization').map { it.toBoolean() }.getOrElse(false)
 def cityTerrainCandidate = cityTerrainPath == null ? null : file(cityTerrainPath)
+if (cityCivilizationReopen && !cityCivilizationEnabled) throw new GradleException('Native city reopen requires the same explicit civilization profile.')
+if (cityCivilizationEnabled && cityTerrainCandidate == null) throw new GradleException('Country-aligned civilization requires its separately source-verified native candidate.')
 if (cityTerrainCandidate != null) {
     if (!cityProviderPreviewEnabled || !(cityTerrainHash ==~ /[0-9a-f]{64}/) || !cityTerrainCandidate.isFile())
         throw new GradleException('The terrain candidate requires the isolated city provider profile and its verified SHA-256.')
     if (MessageDigest.getInstance('SHA-256').digest(cityTerrainCandidate.bytes).encodeHex().toString() != cityTerrainHash)
         throw new GradleException('City terrain candidate integrity mismatch.')
-    def source = new JsonSlurper().parse(file('../docs/modern-city-overhaul/vendor/cityworld/source.json'))
-    if (MessageDigest.getInstance('SHA-256').digest(file('../docs/modern-city-overhaul/vendor/cityworld/terrain.patch').bytes).encodeHex().toString() != source.patch_sha256)
+    def sourceDirectory = cityCivilizationEnabled ? '../docs/modern-city-overhaul/vendor/cityworld-civilization' : '../docs/modern-city-overhaul/vendor/cityworld'
+    def source = new JsonSlurper().parse(file(sourceDirectory + '/source.json'))
+    if (MessageDigest.getInstance('SHA-256').digest(file(sourceDirectory + '/terrain.patch').bytes).encodeHex().toString() != source.patch_sha256)
         throw new GradleException('City terrain source patch does not match its manifest.')
     new java.util.jar.JarFile(cityTerrainCandidate).withCloseable { jar ->
         def attrs = jar.manifest.mainAttributes
@@ -136,7 +142,7 @@ if (cityTerrainCandidate != null) {
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -174,6 +180,10 @@ sourceSets {
     gameTest {
         if (cityArchitectureEnabled) resources.srcDir 'src/cityArchitectureTest/resources'
         if (cityFacilityProof) resources.srcDir 'src/cityFacilityTest/resources'
+        if (cityCivilizationEnabled) {
+            java.srcDir 'src/cityCivilizationTest/java'
+            resources.srcDir 'src/cityCivilizationTest/resources'
+        }
         if (cityTerrainCandidate != null) {
             java.srcDir 'src/cityTerrainTest/java'
             resources.srcDir 'src/cityTerrainTest/resources'
@@ -221,6 +231,8 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output
     }
     cityProvider {
+        java.destinationDirectory.set(layout.buildDirectory.dir('classes/java/cityProvider-' + (cityCivilizationEnabled ? 'civilization' : 'metadata')))
+        if (cityCivilizationEnabled) java.srcDir 'src/cityCivilization/java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -358,6 +370,8 @@ neoForge {
             systemProperty 'huntersgates.cityArchitectureProof', cityArchitectureEnabled.toString()
             systemProperty 'huntersgates.cityFacilityNative', cityFacilityProof.toString()
             systemProperty 'huntersgates.cityFacilityReopen', cityFacilityReopen.toString()
+            systemProperty 'huntersgates.cityCivilizationNative', cityCivilizationEnabled.toString()
+            systemProperty 'huntersgates.cityCivilizationReopen', cityCivilizationReopen.toString()
             systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
         cityTerrainNative {
@@ -1320,6 +1334,14 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
     doLast {
         if (!cityProviderPreviewEnabled) throw new GradleException('Native provider proof requires the isolated city provider runtime.')
         def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+        if (cityCivilizationReopen) {
+            if (!new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile()
+                    || !new File(directory,'city-civilization-native-result.json').isFile())
+                throw new GradleException('Native city reopen requires the original marked world; no replacement world is created.')
+            def earlier = new JsonSlurper().parse(new File(directory,'city-civilization-native-result.json'))
+            if (earlier.status != 'passed') throw new GradleException('Native city reopen requires the passing original world.')
+            return
+        }
         if (cityFacilityReopen) {
             if (!new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile()
                     || !new File(directory,'city-facility-native-result.json').isFile())
@@ -1333,7 +1355,8 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
         new File(directory,'city-provider-native.marker').text = 'ISOLATED NATIVE COMPONENT TEST; NOT A PLAYER WORLD\n'
         new File(directory,'eula.txt').text = 'eula=true\n'
         new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
-        if (cityArchitectureEnabled) new File(directory,'server.properties').append('level-seed=9\n')
+        if (cityArchitectureEnabled || cityCivilizationEnabled) new File(directory,'server.properties').append('level-seed=9\n')
+        if (cityCivilizationEnabled) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_civilization_native_trial')
         if (cityFacilityProof) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_facility_native_trial')
     }
 }

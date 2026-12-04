@@ -24,6 +24,9 @@ public interface CityGenerationProvider {
     /** Plans native metadata off thread. The result does not prove generated blocks, access or occupancy. */
     CompletableFuture<Optional<Lot>> planLot(ServerLevel level, ChunkPos chunk);
 
+    /** Default denial: metadata adapters cannot activate country-aligned native generation. */
+    default Optional<CityPlanningIntegration> planning(ServerLevel level){return Optional.empty();}
+
     /** Pre-generation facility integration. Default denial preserves providers without a reviewed native reservation API. */
     default FacilityAdmission reserveFacility(ServerLevel level,CityFacilityReservation reservation) {
         return FacilityAdmission.UNSUPPORTED;

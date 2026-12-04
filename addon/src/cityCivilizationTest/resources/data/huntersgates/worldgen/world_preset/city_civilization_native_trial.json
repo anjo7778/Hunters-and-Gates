@@ -1,0 +1,113 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "cityworld:hg_civilization",
+        "made_with": 73,
+        "style": "modern",
+        "terrain": "vanilla",
+        "biome_source": {
+          "type": "cityworld:climate"
+        },
+        "settings": {
+          "features": {
+            "includeSchematics": true
+          },
+          "world": {
+            "maxBuildingFloors": 24,
+            "wildDecoration": "VANILLA"
+          },
+          "shops": {
+            "enabled": false
+          },
+          "spawns": {
+            "spawnBeings": 0.0,
+            "spawnBaddies": 0.0,
+            "spawnVagrants": 0.0,
+            "spawnAnimals": 0.0,
+            "wildAnimals": false,
+            "cityAnimals": false
+          },
+          "cities": {
+            "vanillaTerrain": true,
+            "spacing": 2048,
+            "districts": 2,
+            "districtsVariance": 0,
+            "levelRange": 64,
+            "maxWater": 0.25,
+            "minNear": 0.6,
+            "rivers": false,
+            "highways": {
+              "enabled": false
+            }
+          }
+        },
+        "terrain_delegate": {
+          "type": "tellus:earth",
+          "biome_source": {
+            "type": "tellus:earth",
+            "settings": {
+              "world_scale": 30.0,
+              "terrestrial_height_scale": 1.0,
+              "oceanic_height_scale": 1.0,
+              "height_offset": 64,
+              "spawn_latitude": 37.5665,
+              "spawn_longitude": 126.978,
+              "min_altitude": -64,
+              "max_altitude": 319,
+              "enable_roads": false,
+              "enable_buildings": false,
+              "enable_water": true,
+              "realtime_time": false,
+              "realtime_weather": false,
+              "experimental_increase_height": false,
+              "cave_generation": false,
+              "ore_distribution": false
+            }
+          },
+          "settings": {
+            "world_scale": 30.0,
+            "terrestrial_height_scale": 1.0,
+            "oceanic_height_scale": 1.0,
+            "height_offset": 64,
+            "spawn_latitude": 37.5665,
+            "spawn_longitude": 126.978,
+            "min_altitude": -64,
+            "max_altitude": 319,
+            "enable_roads": false,
+            "enable_buildings": false,
+            "enable_water": true,
+            "realtime_time": false,
+            "realtime_weather": false,
+            "experimental_increase_height": false,
+            "cave_generation": false,
+            "ore_distribution": false
+          }
+        },
+        "external_cities": true
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        },
+        "settings": "minecraft:end"
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        },
+        "settings": "minecraft:nether"
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 package com.huntersandgates.integration;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.citylife.CityHistoryEvents;
 import com.huntersandgates.transport.service.TransportService;
 import java.util.Objects;
 import net.minecraft.server.MinecraftServer;
@@ -19,6 +20,9 @@ public final class WorldIntegrationEvents {
         CountryServer.requireThread(server);
         Objects.requireNonNull(event);
         if (!ModList.get().isLoaded("hunter_society")) return;
-        TransportService.applyIncidentRoadEvent(server, event);
+        switch (event) {
+            case WorldIntegrationEvent.RoadEvent road -> TransportService.applyIncidentRoadEvent(server, road);
+            case WorldIntegrationEvent.HistoryEvent history -> CityHistoryEvents.consume(server, history);
+        }
     }
 }

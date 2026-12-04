@@ -445,7 +445,7 @@ public final class TransportService {
                 ? new com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadClosure(source,center.getX(),center.getZ(),Math.clamp(radius,0,256))
                 : new com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadRelease(source));
     }
-    public static void applyIncidentRoadEvent(MinecraftServer server,com.huntersandgates.integration.WorldIntegrationEvent event) {
+    public static void applyIncidentRoadEvent(MinecraftServer server,com.huntersandgates.integration.WorldIntegrationEvent.RoadEvent event) {
         var state=state(server);if(state==null)return;
         long before=state.changes();
         IncidentRoadProjection.apply(state,event);

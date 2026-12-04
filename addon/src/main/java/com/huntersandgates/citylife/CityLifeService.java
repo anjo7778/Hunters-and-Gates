@@ -900,7 +900,7 @@ public final class CityLifeService {
         for (int work=0;work<Math.min(budget,incidents.size());work++) {
             if (state.incidentCursor>=incidents.size()) state.incidentCursor=0;
             Incident incident=incidents.get(state.incidentCursor++);
-            CityHistoryRuntime.incident(server.overworld(),state,plan,incident,cycle);
+            CityHistoryEvents.incident(server,incident,cycle);
             if (incident.status==IncidentStatus.CLOSED) continue;
             IncidentIntegrationEvents.reconcile(server,incident);
             if (incident.status==IncidentStatus.REPORTED) {
@@ -954,7 +954,7 @@ public final class CityLifeService {
                 for(UUID id:incident.workers)releaseResponder(state,incident,id);
                 incident.status=IncidentStatus.CLOSED; incident.changedCycle=cycle;
             }
-            CityHistoryRuntime.incident(server.overworld(),state,plan,incident,cycle);
+            CityHistoryEvents.incident(server,incident,cycle);
         }
     }
     private static void releaseResponder(CityLifeState state,Incident incident,UUID id){

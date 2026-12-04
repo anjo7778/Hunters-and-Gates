@@ -8,7 +8,7 @@ import java.util.Objects;
 final class IncidentRoadProjection {
     private IncidentRoadProjection() {}
 
-    static void apply(TransportState state, WorldIntegrationEvent event) {
+    static void apply(TransportState state, WorldIntegrationEvent.RoadEvent event) {
         Objects.requireNonNull(state);
         Objects.requireNonNull(event);
         switch (event) {

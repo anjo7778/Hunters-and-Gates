@@ -10,7 +10,7 @@ import net.minecraft.server.MinecraftServer;
 final class IncidentIntegrationEvents {
     private IncidentIntegrationEvents() {}
 
-    static WorldIntegrationEvent roadPolicy(CityLifeState.Incident incident) {
+    static WorldIntegrationEvent.RoadEvent roadPolicy(CityLifeState.Incident incident) {
         Objects.requireNonNull(incident);
         if (incident.nativeResolved() || incident.status() == CityLifeState.IncidentStatus.RECOVERY
                 || incident.status() == CityLifeState.IncidentStatus.CLOSED)

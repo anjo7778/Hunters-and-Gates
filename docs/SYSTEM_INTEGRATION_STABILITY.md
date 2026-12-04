@@ -178,3 +178,19 @@ contracts. No native acceptance or combined feature qualification is implied.
 
 This increment is stacked on the frozen PR #207 head to avoid invalidating its
 queued CI. Do not merge this stack to main before the combined tree qualifies.
+
+## INT-05 — history subscriber and exact current-source observations
+
+The same typed event boundary now carries current incident-stage observations
+and cumulative paid repair observations to the existing city chronicle owner.
+The consumer resolves the saved incident or repair UUID again, requires the
+current infrastructure binding and exact current society cycle, and compares
+all observed facts with that source. Existing chronicle IDs, deduplication,
+public visibility, physical memorial checks, failure isolation and paid repair
+logic remain authoritative. The owner still observes the same stages before
+and after its bounded incident pass and the same reconstruction observations;
+no new historical events are manufactured or intermediate stages backfilled.
+No new subscriber dispatches hunters, charges funds, creates damage, or changes
+story timing. Unit fixtures exercise stale stage, resolution, identity, clock,
+skipped repair and exact cumulative progress. Native verification remains open;
+standalone news, guild, economy and destruction candidates are not yet merged.

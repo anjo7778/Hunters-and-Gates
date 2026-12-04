@@ -1,5 +1,7 @@
 package com.huntersandgates.integration;
 
+import com.huntersandgates.history.CityChronicleSource.IncidentType;
+import com.huntersandgates.history.CityChronicleSource.Stage;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -9,20 +11,46 @@ import java.util.UUID;
  * Delivery is synchronous on the owning server thread; these are current-state
  * projections, not a durable event log.
  */
-public sealed interface WorldIntegrationEvent permits WorldIntegrationEvent.IncidentRoadClosure,
-        WorldIntegrationEvent.IncidentRoadRelease {
-    UUID incidentId();
+public sealed interface WorldIntegrationEvent permits WorldIntegrationEvent.RoadEvent,
+        WorldIntegrationEvent.HistoryEvent {
+    sealed interface RoadEvent extends WorldIntegrationEvent permits IncidentRoadClosure, IncidentRoadRelease {
+        UUID incidentId();
+    }
+    sealed interface HistoryEvent extends WorldIntegrationEvent permits IncidentObserved, RepairObserved {
+        long cycle();
+    }
 
-    /** Current incident still requires its source-scoped transport restriction. */
-    record IncidentRoadClosure(UUID incidentId, int x, int z, int radius) implements WorldIntegrationEvent {
+    record IncidentRoadClosure(UUID incidentId, int x, int z, int radius) implements RoadEvent {
         public IncidentRoadClosure {
             Objects.requireNonNull(incidentId, "incidentId");
             if (radius < 0 || radius > 256) throw new IllegalArgumentException("Incident radius outside transport bounds");
         }
     }
-
-    /** Resolution or recovery releases only this incident's restrictions. */
-    record IncidentRoadRelease(UUID incidentId) implements WorldIntegrationEvent {
+    record IncidentRoadRelease(UUID incidentId) implements RoadEvent {
         public IncidentRoadRelease { Objects.requireNonNull(incidentId, "incidentId"); }
+    }
+
+    /** Current observed stage, not a command to advance the incident. */
+    record IncidentObserved(UUID incidentId, int country, int city, IncidentType type,
+                            Stage stage, boolean nativeResolved, long cycle) implements HistoryEvent {
+        public IncidentObserved {
+            Objects.requireNonNull(incidentId);
+            Objects.requireNonNull(type);
+            Objects.requireNonNull(stage);
+            if (country < 0 || country > 31 || city < 0 || city > 8 || cycle < 0)
+                throw new IllegalArgumentException("Invalid incident observation");
+        }
+    }
+
+    /** Cumulative paid physical work. Skipped blocks do not count as restorations. */
+    record RepairObserved(UUID jobId, String facilityId, int country, int restored,
+                          int cursor, int total, long cycle) implements HistoryEvent {
+        public RepairObserved {
+            Objects.requireNonNull(jobId);
+            Objects.requireNonNull(facilityId);
+            if (facilityId.isBlank() || facilityId.length() > 96 || country < 0 || country > 31
+                    || restored < 1 || restored > cursor || cursor > total || total > 128 || cycle < 0)
+                throw new IllegalArgumentException("Invalid repair observation");
+        }
     }
 }

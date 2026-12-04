@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:resonance_crystal"
+    },
+    {
+      "item": "sololeveling:mana_crystal_s"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:skill_runestone_feather_descent_s",
+    "count": 1
+  }
+}

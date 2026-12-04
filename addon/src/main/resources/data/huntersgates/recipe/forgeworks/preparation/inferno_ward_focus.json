@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "sololeveling:mana_crystal_s"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    }
+  ],
+  "tier": 6,
+  "mana": 320,
+  "time": 320,
+  "result": {
+    "id": "huntersgates:inferno_ward_focus",
+    "count": 1
+  }
+}

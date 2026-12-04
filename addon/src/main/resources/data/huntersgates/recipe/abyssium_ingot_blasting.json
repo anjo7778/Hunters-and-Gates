@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "huntersgates:raw_abyssium"
+  },
+  "result": {
+    "id": "huntersgates:abyssium_ingot",
+    "count": 1
+  },
+  "experience": 1.5,
+  "cookingtime": 120
+}

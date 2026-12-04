@@ -92,6 +92,38 @@ public final class NativeSocietyEncounterGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeRaidPreparationUsesActualSquadReadinessWithoutMutatingDeployment(GameTestHelper helper)throws Exception {
+        try(var f=fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                var member=f.add("S","Fighter",12000,100);member.power=100;
+                var method=HunterSocietySimulation.class.getDeclaredMethod("raidStartChance",GuildData.class,
+                        SocietyGuildProfile.class,HunterSocietySavedData.class);
+                method.setAccessible(true);
+                double before=(Double)method.invoke(null,f.guild,f.guildProfile,f.society);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeTacticalReadiness.prepareThreat(f.guild,f.society,9)==9,
+                        "Disabled tactical policy leaves the native proposed threat untouched");
+                services.autonomousTactics(true);
+                double after=(Double)method.invoke(null,f.guild,f.guildProfile,f.society);
+                helper.assertTrue(after==0&&after<=before
+                                &&com.huntersandgates.society.raid.NativeTacticalReadiness.prepareThreat(f.guild,f.society,9)==1
+                                &&!com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(List.of(member),9),
+                        "Actual transformed native preparation is deferred for a critically weak roster");
+                member.power=250000;
+                helper.assertTrue(com.huntersandgates.society.raid.NativeTacticalReadiness.prepareThreat(f.guild,f.society,9)==9
+                                &&com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(List.of(member),9),
+                        "A capable single Hunter is not rejected for missing mandatory classes");
+                helper.assertTrue(f.guild.deployments.isEmpty()&&member.raids==0&&member.wins==0,
+                        "Readiness never creates deployments, raid outcomes or rewards");
+            }finally{owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void nativeHighThreatTeamSelectionUsesAllMembersAndEarnedNumericPower(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             String[] roles = {"Tanker", "Healer", "Fighter", "Mage", "Ranger", "Assassin", "Tanker", "Fighter", "Mage"};
@@ -175,6 +207,52 @@ public final class NativeSocietyEncounterGameTests {
                                 && fixture.hunters.stream().map(SocietyHunterProfile::save).toList().equals(snapshots),
                         "A duplicate native completion/observation cannot replay guild money, XP, hunter growth or history");
             }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void committedNativeRaidDebriefPersistsAndDefersNewRisk(GameTestHelper helper)throws Exception{
+        try(var f=fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var prior=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                services.autonomousTactics(true);
+                var hunter=f.add("S","Fighter",12000,100);
+                var ids=List.of(hunter.hunterId);
+                long raids=hunter.raids,losses=hunter.losses,wins=hunter.wins;
+                var before=com.huntersandgates.society.raid.NativeRaidDebriefs.begin(f.society,ids,9);
+                HunterLifeSimulation.recordRaidProfiles(ids,f.society,9,false,new Random(0){
+                    @Override public double nextDouble(){return 0;}
+                    @Override public int nextInt(int bound){return 0;}
+                },false);
+                var record=services.raidDebriefs().last(hunter.hunterId);
+                helper.assertTrue(record!=null&&record.raidCounter()==raids+1&&record.guild().equals(f.guild.id)
+                                &&record.outcome()==com.huntersandgates.society.raid.RaidDebriefLedger.Outcome.FAILURE
+                                &&hunter.losses==losses+1&&hunter.wins==wins
+                                &&record.injuryDays()==hunter.injuryDaysRemaining&&record.fatigue()==hunter.combatFatigue
+                                &&com.huntersandgates.society.raid.NativeRaidDebriefs.resting(f.society,hunter),
+                        "Actual native failure creates one debrief with committed counters and recovery preference");
+                byte[] checkpoint=services.raidDebriefs().encode();
+                long xp=hunter.xp;
+                com.huntersandgates.society.raid.NativeRaidDebriefs.committed(f.society,before,9,false);
+                helper.assertTrue(java.util.Arrays.equals(checkpoint,services.raidDebriefs().encode())&&hunter.xp==xp
+                                &&hunter.raids==raids+1&&hunter.losses==losses+1,
+                        "Repeated observer cannot rewrite rest or repeat native progression");
+                var tag=f.society.save(new net.minecraft.nbt.CompoundTag(),helper.getLevel().registryAccess());
+                var load=HunterSocietySavedData.class.getDeclaredMethod("load",net.minecraft.nbt.CompoundTag.class,
+                        net.minecraft.core.HolderLookup.Provider.class);load.setAccessible(true);
+                var restored=(HunterSocietySavedData)load.invoke(null,tag,helper.getLevel().registryAccess());
+                var saved=((com.huntersandgates.society.SocietyServicesCarrier)(Object)restored).hg$getServices();
+                helper.assertTrue(saved.autonomousTactics()&&record.equals(saved.raidDebriefs().last(hunter.hunterId)),
+                        "Native save/reload retains the exact raid and rest evidence");
+                services.autonomousTactics(false);
+                helper.assertTrue(!com.huntersandgates.society.raid.NativeRaidDebriefs.resting(f.society,hunter)
+                                &&services.raidDebriefs().last(hunter.hunterId).equals(record),
+                        "Policy pause releases only additional preparation restrictions, not native injuries or history");
+            }finally{owner.hg$setServices(prior);owner.hg$setQuarantinedServices(quarantine);}
         }
         helper.succeed();
     }

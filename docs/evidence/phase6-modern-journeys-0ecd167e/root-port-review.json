@@ -1,0 +1,14 @@
+{
+  "scope": "Root independently verified the original local archive size/SHA256 and all60 ZIP CRCs; each of25 compact bundle files matched its immutable Git blob before copying. No new native execution or complete image-verifier replay claimed by this receipt.",
+  "original_artifact": {
+    "id": 15781143975,
+    "size": 19187631,
+    "sha256": "41970a0e8494b11b5102d22cf7a620297c2e8d4d2ef8343b0484ee5eb90a4b87",
+    "members": 60
+  },
+  "files_ported": 25,
+  "bytes_ported": 3314502,
+  "mapping_blob": "ac72942f66f8d50c7462bea5f478d0a88ab61fdf",
+  "hosted_strict_outcome": "failure",
+  "runtime_outcome": "success"
+}

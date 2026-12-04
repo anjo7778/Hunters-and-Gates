@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " CF",
+    "MSM"
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:astralite_ingot"
+    },
+    "C": {
+      "item": "huntersgates:mana_crystal_sss"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:astralite_halberd",
+    "count": 1
+  }
+}

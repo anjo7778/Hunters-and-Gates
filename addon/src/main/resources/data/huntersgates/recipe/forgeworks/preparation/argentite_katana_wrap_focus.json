@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "sololeveling:mana_crystal_d"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "tier": 2,
+  "mana": 65,
+  "time": 65,
+  "result": {
+    "id": "huntersgates:argentite_katana_wrap_focus",
+    "count": 1
+  }
+}

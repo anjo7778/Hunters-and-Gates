@@ -1,0 +1,1040 @@
+{
+  "kind": "derived_independent_review",
+  "source_commit": "a009c70baaa0005ee1fb6e2e328937b0140bdfe8",
+  "source_tree": "24f0635c3db3e91713572142ff042335746cecc4",
+  "parent_commit": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "run_id": 47170430418,
+  "job_id": 144481957589,
+  "artifact_id": 15759223311,
+  "artifact_bytes": 70201242,
+  "artifact_sha256": "a7a572954facc4938396605b7a1239eafc64642470eae408d0028ed6555e052a",
+  "archive_members": 447,
+  "result_bytes": 1121275,
+  "result_sha256": "6b84d1cdb6fa34a1a44e68409839d8eb440880b87581e23635beab3a37114e44",
+  "observed_checks": 3528,
+  "observed_screenshots": 400,
+  "strict_verifiers": {
+    "verify_client_smoke": {
+      "passed": true,
+      "value_type": "dict"
+    },
+    "verify_phase2_appearance": {
+      "passed": true,
+      "value_type": "dict"
+    },
+    "verify_history_client": {
+      "passed": true,
+      "value_type": "dict"
+    }
+  },
+  "original_job_log_blob": "404f643c74df945bdffa03f55cadcb8f53ff857a",
+  "original_job_log_sha256": "eb0030aa817b6fd0d8c33c86a70c39266a5e122afced0a09436bbf0849485c88",
+  "original_logged_json_payload_blob": "d35b16e444e9f1f3fd75c1e18466713c97679b81",
+  "original_logged_json_payload_sha256": "4fb7a373a7c50c6c733c6df6d0f5021e75d4ca1ebe08f9695dab1f9ccdb61d8a",
+  "observation": {
+    "initial_rows": 8,
+    "scope": "read_only_original_owner_rejoin_observation",
+    "original_entity_id": 1917,
+    "original_plot_index": 0,
+    "max_observations": 80,
+    "chunks_loaded_or_forced": false,
+    "window_complete": true,
+    "rows": [
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 0,
+        "new_server_object": true,
+        "observation": 1,
+        "position": [
+          1046.5,
+          64.0,
+          1038.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 36,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 0.0,
+        "native_system": true,
+        "return_original_plot": true,
+        "return_schema_and_owner_valid": true,
+        "native_awakened": true,
+        "record_reason": "first_ticks",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": true,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 0,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 1,
+        "return_equals_disconnected": true,
+        "return_present": true,
+        "signature_matching_loaded_bits": 0,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "huntersgates:system_sanctuary",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          }
+        ],
+        "native_level": 200
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 32,
+        "new_server_object": true,
+        "observation": 2,
+        "position": [
+          1046.5,
+          64.0,
+          1038.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 37,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 0.0,
+        "native_system": true,
+        "return_original_plot": true,
+        "return_schema_and_owner_valid": true,
+        "native_awakened": true,
+        "record_reason": "first_ticks",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": true,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 1,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 2,
+        "return_equals_disconnected": true,
+        "return_present": true,
+        "signature_matching_loaded_bits": 32,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "huntersgates:system_sanctuary",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          }
+        ],
+        "native_level": 200
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 32,
+        "new_server_object": true,
+        "observation": 3,
+        "position": [
+          1046.5,
+          64.0,
+          1038.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 38,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 0.0,
+        "native_system": true,
+        "return_original_plot": true,
+        "return_schema_and_owner_valid": true,
+        "native_awakened": true,
+        "record_reason": "first_ticks",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": true,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 1,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 3,
+        "return_equals_disconnected": true,
+        "return_present": true,
+        "signature_matching_loaded_bits": 32,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "huntersgates:system_sanctuary",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          }
+        ],
+        "native_level": 200
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 128,
+        "new_server_object": true,
+        "observation": 4,
+        "position": [
+          1046.5,
+          64.0,
+          1038.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 39,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 0.0,
+        "native_system": true,
+        "return_original_plot": true,
+        "return_schema_and_owner_valid": true,
+        "native_awakened": true,
+        "record_reason": "first_ticks",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": true,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 4,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 4,
+        "return_equals_disconnected": true,
+        "return_present": true,
+        "signature_matching_loaded_bits": 128,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "huntersgates:system_sanctuary",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          }
+        ],
+        "native_level": 200
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 128,
+        "new_server_object": true,
+        "observation": 5,
+        "position": [
+          1046.5,
+          64.0,
+          1038.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 0,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 0.0,
+        "native_system": true,
+        "return_original_plot": true,
+        "return_schema_and_owner_valid": true,
+        "native_awakened": true,
+        "record_reason": "first_ticks",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": true,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 4,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 5,
+        "return_equals_disconnected": true,
+        "return_present": true,
+        "signature_matching_loaded_bits": 128,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "huntersgates:system_sanctuary",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          }
+        ],
+        "native_level": 200
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 128,
+        "new_server_object": true,
+        "observation": 6,
+        "position": [
+          1046.5,
+          64.0,
+          1038.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 1,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 0.0,
+        "native_system": true,
+        "return_original_plot": true,
+        "return_schema_and_owner_valid": true,
+        "native_awakened": true,
+        "record_reason": "first_ticks",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": true,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 4,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 6,
+        "return_equals_disconnected": true,
+        "return_present": true,
+        "signature_matching_loaded_bits": 128,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "huntersgates:system_sanctuary",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          }
+        ],
+        "native_level": 200
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 128,
+        "new_server_object": true,
+        "observation": 7,
+        "position": [
+          1046.5,
+          64.0,
+          1038.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 2,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 0.0,
+        "native_system": true,
+        "return_original_plot": true,
+        "return_schema_and_owner_valid": true,
+        "native_awakened": true,
+        "record_reason": "first_ticks",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": true,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 4,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 7,
+        "return_equals_disconnected": true,
+        "return_present": true,
+        "signature_matching_loaded_bits": 128,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "huntersgates:system_sanctuary",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          }
+        ],
+        "native_level": 200
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 128,
+        "new_server_object": true,
+        "observation": 8,
+        "position": [
+          1046.5,
+          64.0,
+          1038.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 3,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 0.0,
+        "native_system": true,
+        "return_original_plot": true,
+        "return_schema_and_owner_valid": true,
+        "native_awakened": true,
+        "record_reason": "first_ticks",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": true,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 4,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 8,
+        "return_equals_disconnected": true,
+        "return_present": true,
+        "signature_matching_loaded_bits": 128,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "huntersgates:system_sanctuary",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          }
+        ],
+        "native_level": 200
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 128,
+        "new_server_object": true,
+        "observation": 35,
+        "position": [
+          0.5,
+          81.0,
+          0.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 30,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 2171849.0,
+        "native_system": false,
+        "return_original_plot": false,
+        "return_schema_and_owner_valid": false,
+        "native_awakened": true,
+        "record_reason": "state_change",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": false,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 4,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 35,
+        "return_equals_disconnected": false,
+        "return_present": false,
+        "signature_matching_loaded_bits": 128,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "minecraft:overworld",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 64,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 64,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          },
+          {
+            "x": 65,
+            "loaded": true,
+            "z": 65,
+            "matching_bits": 32,
+            "mismatching_bits": 0,
+            "checked_bits": 32
+          }
+        ],
+        "native_level": 1
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 0,
+        "new_server_object": true,
+        "observation": 36,
+        "position": [
+          0.5,
+          81.0,
+          0.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 31,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 2171849.0,
+        "native_system": false,
+        "return_original_plot": false,
+        "return_schema_and_owner_valid": false,
+        "native_awakened": true,
+        "record_reason": "state_change",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": false,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 0,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 36,
+        "return_equals_disconnected": false,
+        "return_present": false,
+        "signature_matching_loaded_bits": 0,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "minecraft:overworld",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          }
+        ],
+        "native_level": 1
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 0,
+        "new_server_object": true,
+        "observation": 43,
+        "position": [
+          4103.5,
+          97.0,
+          4097.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 38,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 18703819.0,
+        "native_system": false,
+        "return_original_plot": false,
+        "return_schema_and_owner_valid": false,
+        "native_awakened": true,
+        "record_reason": "state_change",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": false,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 0,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 43,
+        "return_equals_disconnected": false,
+        "return_present": false,
+        "signature_matching_loaded_bits": 0,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "sololeveling:dungeon_dimension_d",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          }
+        ],
+        "native_level": 1
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 0,
+        "new_server_object": true,
+        "observation": 61,
+        "position": [
+          4099.5,
+          97.0,
+          4101.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 16,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 18703867.0,
+        "native_system": false,
+        "return_original_plot": false,
+        "return_schema_and_owner_valid": false,
+        "native_awakened": true,
+        "record_reason": "state_change",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": false,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 0,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 61,
+        "return_equals_disconnected": false,
+        "return_present": false,
+        "signature_matching_loaded_bits": 0,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "sololeveling:dungeon_dimension_d",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          }
+        ],
+        "native_level": 1
+      },
+      {
+        "instabuild": false,
+        "signature_loaded_bits": 0,
+        "new_server_object": true,
+        "observation": 80,
+        "position": [
+          4099.5,
+          97.0,
+          4101.5
+        ],
+        "removed": false,
+        "native_available": true,
+        "tick_plus_entity_id_mod40": 35,
+        "entity_id": 1955,
+        "distance_from_saved_inside_squared": 18703867.0,
+        "native_system": false,
+        "return_original_plot": false,
+        "return_schema_and_owner_valid": false,
+        "native_awakened": true,
+        "record_reason": "window_end",
+        "signature_expected_chunks": 4,
+        "signature_expected_bits": 128,
+        "tournament_limited": false,
+        "signature_mismatching_loaded_bits": 0,
+        "inside_original_plot": false,
+        "actual_player_list_body": true,
+        "signature_level_present": true,
+        "signature_loaded_chunks": 0,
+        "spectator": false,
+        "tournament_protected": false,
+        "alive": true,
+        "player_tick_count": 80,
+        "return_equals_disconnected": false,
+        "return_present": false,
+        "signature_matching_loaded_bits": 0,
+        "new_player_object": true,
+        "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "dimension": "sololeveling:dungeon_dimension_d",
+        "signature_chunks": [
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 64,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 64,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          },
+          {
+            "x": 65,
+            "loaded": false,
+            "z": 65,
+            "matching_bits": 0,
+            "mismatching_bits": 0,
+            "checked_bits": 0
+          }
+        ],
+        "native_level": 1
+      }
+    ],
+    "saved_ledger_read": false,
+    "observed_pre_ticks": 80
+  },
+  "interpretation": "New original body 1955 had 0 of 4 signature chunks at Pre tick 1, 1 of 4 at ticks 2-3, and all 4 with 128 matching markers by tick 4. Its first scheduled guard poll was tick 5. The earlier failed body 1877 would first poll at tick 3, but its actual Post exit branch was not observed. This successful diagnostic demonstrates a genuine early-unavailable window, without proving the old failure cause. Later overworld and native dungeon rows follow successful owner return and ordinary fixture restoration.",
+  "limits": [
+    "Only Pre snapshots; no assertion of actual later Post branch.",
+    "Native eligibility and exact RETURN were observed; current SavedData was deliberately not read by observer.",
+    "Diagnostic observer only; no production correction in this source.",
+    "No final combined-source or release acceptance."
+  ],
+  "original_result_blob": "9b344b8bdbbb4d7c53ed2caf7765876d2c402973",
+  "selected_original_frames": [
+    {
+      "path": "sanctuary_inside_rejoined.png",
+      "bytes": 257130,
+      "sha256": "9d5b68688c2664f2df00727e2dba88a8420a61cca8dff4eb88e2823dfce884f9",
+      "git_blob": "04066d4c9ec6dd0c9f7f11e61a01f9eb065d3be9",
+      "preserved_as_immutable_git_blob": true
+    },
+    {
+      "path": "sanctuary_vault_rejoined.png",
+      "bytes": 156975,
+      "sha256": "96a7b3e6419689f6a26eeabc70aded918e007a6f4f3a38c6b91cc8b19dbba6ad",
+      "git_blob": "b40d49b63cb940ce8c90262c15a2d4caee2be196",
+      "preserved_as_immutable_git_blob": true
+    },
+    {
+      "path": "sanctuary_rejoined.png",
+      "bytes": 305351,
+      "sha256": "561dfa1fc53eae9d09c4498915eb3245c7884ffd145f89fb15a749b44ab65884",
+      "git_blob": "c4fa4be0e5aecab36b62317ffcc84d3df61b9a58",
+      "preserved_as_immutable_git_blob": true
+    }
+  ]
+}

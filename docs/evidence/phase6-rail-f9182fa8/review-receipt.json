@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "kind": "derived_preserved_failure_review",
+  "status": "FAILED_FULL_JOURNEY_GATE",
+  "acceptance": false,
+  "scope": "Exact combined source and this one hosted run only. Partial recorded arrival receipts are not a completed transport or Phase 6 acceptance gate.",
+  "source_binding": {
+    "executed_commit": "f9182fa891d68eddec50366dff4e50169483ae5e",
+    "tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+    "candidate_head": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+    "candidate_tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+    "merge_parents": [
+      "e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28",
+      "2978b98cfd25ae67502e6a6187fcdcc910671f3a"
+    ],
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/commit/f9182fa891d68eddec50366dff4e50169483ae5e"
+  },
+  "run": {
+    "id": 47162755180,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755180",
+    "job_id": 144454494124,
+    "job_name": "modern-smoke / rendered-journeys",
+    "job_conclusion": "failure",
+    "native_client_step_conclusion": "failure",
+    "strict_full_result_verifier_step_conclusion": "skipped"
+  },
+  "artifact": {
+    "id": 15762981174,
+    "name": "huntersgates-modern-journeys-f9182fa891d68eddec50366dff4e50169483ae5e",
+    "size_in_bytes": 14960430,
+    "digest": "sha256:7d080771eba7ee7cbeb3d8af4f5cee2e01fcb94d6ff0f9ca6861102ebe3dcd85",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15762981174/zip"
+  },
+  "verification": {
+    "original_zip_bytes_and_sha256_verified": true,
+    "exact_original_zip_members_retained": 8,
+    "original_full_result_preserved_unmodified": true,
+    "original_completed_job_log_bytes": 4264696,
+    "original_completed_job_log_sha256": "521733c7370e0f0be36979b8abdb042fc49a1a8deeec5602b30149227164d0bd",
+    "flight_selection_exact_original_lines": 44,
+    "checkout_selection_exact_original_lines": 5,
+    "selected_lines_verified_against_completed_job_log": true,
+    "all_five_pngs_match_zip_result_hash_dimensions_and_frame_metadata": true,
+    "all_five_pngs_independently_visually_reviewed": true,
+    "strict_full_acceptance_verifier_rerun": false,
+    "limited_review": "Hashes, source binding and selected original receipt consistency were checked. The full acceptance verifier did not pass and is not replaced by this review."
+  },
+  "terminal_result": {
+    "status": "failed",
+    "recorded_at": "2026-12-03T19:02:13.952504546Z",
+    "current_step": "wait for a real empty charter aircraft with open doors",
+    "error": "Disposable city fixture watchdog: total deadline exceeded",
+    "completed_check_entries": 993,
+    "capture_keys": 46,
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 993,
+      "step_elapsed_ms": 4351,
+      "total_elapsed_ms": 4500024,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "reload": {},
+    "private_charter_ticket_recorded": false,
+    "private_charter_journey_recorded": false
+  },
+  "selected_recorded_journeys": [
+    {
+      "journey": "international_train",
+      "ticket": "948fb1e5-e2c2-49e5-a6c5-dc33041ccbcb",
+      "paid_gold": 2,
+      "gold_before": 908321,
+      "gold_after": 908319,
+      "legs": 1,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 12
+    },
+    {
+      "journey": "return_train",
+      "ticket": "f75aef0c-2561-4131-a253-117f98eebe2a",
+      "paid_gold": 2,
+      "gold_before": 908319,
+      "gold_after": 908317,
+      "legs": 1,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 12
+    },
+    {
+      "journey": "metro_transfer",
+      "ticket": "eb4c4913-9fcb-431e-89a7-123b24c3f66f",
+      "paid_gold": 4,
+      "gold_before": 908317,
+      "gold_after": 908313,
+      "legs": 2,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 14
+    },
+    {
+      "journey": "passenger_flight",
+      "ticket": "ec0fc17d-a087-4f8d-a4fe-6e9868e5ceb1",
+      "paid_gold": 5,
+      "gold_before": 908313,
+      "gold_after": 908308,
+      "legs": 1,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 144
+    }
+  ],
+  "selected_recorded_arrival_legs": [
+    {
+      "journey": "international_train",
+      "leg": 1,
+      "mode": "INTERNATIONAL_RAIL",
+      "ticket": "948fb1e5-e2c2-49e5-a6c5-dc33041ccbcb",
+      "native_vehicle": "3843790927558333613",
+      "native_model": "light_rail_3r_rht",
+      "native_start_tick": 26433,
+      "native_arrival_tick": 27781,
+      "travelled_metres": 1561.4254475040325,
+      "native_platform_validation": true,
+      "alighting": {
+        "server_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "server_on_ground": true,
+        "native_vehicle": "3843790927558333613",
+        "leg": 1,
+        "client_position_after_exit": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "server_vertical_velocity": -0.0784000015258789,
+        "destination_platform": "4564061757633456033",
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "client_tick_after_exit": 27834,
+        "journey": "international_train",
+        "server_tick": 27836
+      },
+      "capture": "international_train_leg1_arrival",
+      "capture_sha256": "acdc37b6b030c59983d2f7c59dd4f2e73190791a09b715d6650da4dbbd72496f",
+      "capture_world_frame": 25886,
+      "visual_review": "Avatar beside the light-rail car and striped platform; foreground track geometry partly obscures the lower body. This still does not independently prove payment or the complete trip."
+    },
+    {
+      "journey": "return_train",
+      "leg": 1,
+      "mode": "INTERNATIONAL_RAIL",
+      "ticket": "f75aef0c-2561-4131-a253-117f98eebe2a",
+      "native_vehicle": "-6939662430967562435",
+      "native_model": "light_rail_3r_rht",
+      "native_start_tick": 38382,
+      "native_arrival_tick": 39751,
+      "travelled_metres": 1556.177723986755,
+      "native_platform_validation": true,
+      "alighting": {
+        "server_position": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "server_on_ground": true,
+        "native_vehicle": "-6939662430967562435",
+        "leg": 1,
+        "client_position_after_exit": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "server_vertical_velocity": -0.0784000015258789,
+        "destination_platform": "4047857932331085107",
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "client_tick_after_exit": 39805,
+        "journey": "return_train",
+        "server_tick": 39806
+      },
+      "capture": "return_train_leg1_arrival",
+      "capture_sha256": "4ad335ac08ed2c9cd9b1d1a69fbaf7252249bc0850c62764a378dbae41e46948",
+      "capture_world_frame": 36636,
+      "visual_review": "View from inside the light-rail car shows the avatar on the exterior platform through the doorway/window. Interior poles and window framing partially limit the view."
+    },
+    {
+      "journey": "metro_transfer",
+      "leg": 1,
+      "mode": "METRO",
+      "ticket": "eb4c4913-9fcb-431e-89a7-123b24c3f66f",
+      "native_vehicle": "3843790927558333613",
+      "native_model": "light_rail_3r_rht",
+      "native_start_tick": 55498,
+      "native_arrival_tick": 56180,
+      "travelled_metres": 650.4407243980858,
+      "native_platform_validation": true,
+      "alighting": {
+        "server_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "server_on_ground": true,
+        "native_vehicle": "3843790927558333613",
+        "leg": 1,
+        "client_position_after_exit": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "server_vertical_velocity": -0.0784000015258789,
+        "destination_platform": "4564061757633456033",
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "client_tick_after_exit": 56242,
+        "journey": "metro_transfer",
+        "server_tick": 56243
+      },
+      "capture": "metro_transfer_leg1_arrival",
+      "capture_sha256": "a644aae31fe8b9db9cc9a24bced2f6c941b7f0b154663f9d32998bee88ce3082",
+      "capture_world_frame": 52404,
+      "visual_review": "View from inside the light-rail car shows the avatar outside at the striped platform, with door framing partly obscuring the avatar."
+    },
+    {
+      "journey": "metro_transfer",
+      "leg": 2,
+      "mode": "METRO",
+      "ticket": "eb4c4913-9fcb-431e-89a7-123b24c3f66f",
+      "native_vehicle": "3843790927558333613",
+      "native_model": "light_rail_3r_rht",
+      "native_start_tick": 57776,
+      "native_arrival_tick": 58231,
+      "travelled_metres": 284.2894724771686,
+      "native_platform_validation": true,
+      "alighting": {
+        "server_position": [
+          546.5,
+          85.0,
+          -206.5
+        ],
+        "server_on_ground": true,
+        "native_vehicle": "3843790927558333613",
+        "leg": 2,
+        "client_position_after_exit": [
+          546.5,
+          85.0,
+          -206.5
+        ],
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "server_vertical_velocity": -0.0784000015258789,
+        "destination_platform": "2976535501159833179",
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          546.5,
+          85.0,
+          -206.5
+        ],
+        "client_tick_after_exit": 58300,
+        "journey": "metro_transfer",
+        "server_tick": 58300
+      },
+      "capture": "metro_transfer_leg2_arrival",
+      "capture_sha256": "38dbc139a7591bdc614b24e59e5818ba00bc8dfa7bd712063559c49d0f69ee67",
+      "capture_world_frame": 54147,
+      "visual_review": "Large foreground window pillar obscures the left side; the avatar and feet on the striped platform remain visible through the adjacent window. This is limited visual context."
+    },
+    {
+      "journey": "passenger_flight",
+      "leg": 1,
+      "mode": "FLIGHT",
+      "ticket": "ec0fc17d-a087-4f8d-a4fe-6e9868e5ceb1",
+      "native_vehicle": "-3624077112651092266",
+      "native_model": "a320",
+      "native_start_tick": 60709,
+      "native_arrival_tick": 63391,
+      "travelled_metres": 9044.59041789081,
+      "native_platform_validation": true,
+      "alighting": {
+        "server_position": [
+          546.5,
+          75.0,
+          237.5
+        ],
+        "server_on_ground": true,
+        "native_vehicle": "-3624077112651092266",
+        "leg": 1,
+        "client_position_after_exit": [
+          546.5,
+          75.0,
+          237.5
+        ],
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "server_vertical_velocity": -0.0784000015258789,
+        "destination_platform": "-9008846444267112077",
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          546.5,
+          75.0,
+          237.5
+        ],
+        "client_tick_after_exit": 63392,
+        "journey": "passenger_flight",
+        "server_tick": 63396
+      },
+      "capture": "passenger_flight_leg1_arrival",
+      "capture_sha256": "a0f898a06b7a7222be157b3ddce13ae68c76995150ef4854cc458d26d1bf62f6",
+      "capture_world_frame": 79368,
+      "visual_review": "Avatar standing on the striped arrival platform beside the white aircraft, with fuselage, wing and engine visible. The still does not establish the flight path or clock behavior."
+    }
+  ],
+  "private_charter_wait": {
+    "boarding_wall_elapsed_millis": 45569,
+    "last_progress": {
+      "server_tick": 64977,
+      "wall_elapsed_millis": 45567,
+      "native_millis": 1796323425408,
+      "riding_native_vehicle": "",
+      "native_fleet": [
+        {
+          "on_route": true,
+          "siding": "-6856567814626793371",
+          "path_sections": 50,
+          "vehicle": "-3624077112651092266",
+          "models": [
+            "a320"
+          ]
+        },
+        {
+          "on_route": false,
+          "siding": "5678146542299446085",
+          "path_sections": 96,
+          "vehicle": "-2908423808718685621",
+          "models": [
+            "a320"
+          ]
+        },
+        {
+          "on_route": false,
+          "siding": "-6856567814626793371",
+          "path_sections": 50,
+          "vehicle": "-1341356583375356803",
+          "models": [
+            "a320"
+          ]
+        }
+      ]
+    },
+    "boarding_wall_limit_millis": 2700000,
+    "global_deadline_fired_first": true,
+    "scope": "The 45.569-second cumulative charter wait differs from the watchdog current-step age of 4.351 seconds. Neither is the full 75-minute elapsed fixture duration. No completed charter ticket, journey or reopen is present."
+  },
+  "flight_observations": {
+    "source": "originals/flight-original-job-lines.log.txt",
+    "selection": "Complete original job-log lines whose HG_NATIVE_PASSENGER_MOVEMENT JSON journey equals passenger_flight; original order; LF plus final LF. This is a job-log selection, not a ZIP member.",
+    "count": 44,
+    "first_recorded_at": "2026-12-03T18:44:12.860021200Z",
+    "last_recorded_at": "2026-12-03T19:00:40.112706269Z",
+    "first_server_tick": 60727,
+    "last_server_tick": 63391,
+    "wall_interval_nanos": 987252685069,
+    "native_millis_delta": 133200,
+    "largest_adjacent_observation_intervals": [
+      {
+        "from_observation": 33,
+        "to_observation": 34,
+        "from_recorded_at": "2026-12-03T18:56:24.012254688Z",
+        "to_recorded_at": "2026-12-03T18:58:13.783113206Z",
+        "wall_interval_nanos": 109770858518,
+        "server_tick_delta": 175,
+        "native_millis_delta": 8750
+      },
+      {
+        "from_observation": 12,
+        "to_observation": 13,
+        "from_recorded_at": "2026-12-03T18:48:01.860202846Z",
+        "to_recorded_at": "2026-12-03T18:48:54.771649722Z",
+        "wall_interval_nanos": 52911446876,
+        "server_tick_delta": 50,
+        "native_millis_delta": 2500
+      },
+      {
+        "from_observation": 19,
+        "to_observation": 20,
+        "from_recorded_at": "2026-12-03T18:51:04.128541479Z",
+        "to_recorded_at": "2026-12-03T18:51:53.234257266Z",
+        "wall_interval_nanos": 49105715787,
+        "server_tick_delta": 62,
+        "native_millis_delta": 3100
+      }
+    ],
+    "final_ticket_status": "ARRIVED",
+    "final_native_riding": false,
+    "final_server_position": [
+      546.5,
+      75.0,
+      237.5
+    ],
+    "native_model": "a320",
+    "travelled_metres": 9044.59041789081,
+    "maximum_altitude": 387.0,
+    "original_rider_observation": {
+      "original_jump_per_tick": 12,
+      "original_jump_base": 8,
+      "native_renderer_comparisons": 34,
+      "deferred_samples": 183,
+      "maximum_pose_error": 527.2627801177241,
+      "coherent_pose_limit": 8.0,
+      "maximum_raw_head_distance": 528.4615460545438,
+      "maximum_compared_pitch": 0.44878984517533255
+    },
+    "timing_scope": "Intervals between recorded movement observations include all intervening work and are not direct tickServer durations or sampled blocked stacks."
+  },
+  "original_runtime_cost": {
+    "observer": "native_head_return_v1",
+    "server_tick_head_return_max_nanos": 39173250796,
+    "server_tick_samples": 65015,
+    "transport_budget_violations": 0,
+    "transport_max_requested_budget": 8,
+    "transport_max_work_items": 8,
+    "scope": "The existing HEAD/RETURN probe measures tickServer body work and omits outer event-loop work. The retained terminal watchdog was captured later during charter waiting. No flight-time blocked stack or terrain cause was established."
+  },
+  "limits": [
+    "This failed run does not qualify private charter, same-world save/reopen or the full journey gate.",
+    "Selected arrival stills are visual context; runtime receipts carry payment, original native identity, movement and alighting facts.",
+    "No universal performance conclusion, terrain culprit or specific stalled call path is inferred.",
+    "The 44 job-log flight lines and five checkout lines are exact selections from a separately hash-bound completed job log; all other originals are exact ZIP members.",
+    "The ZIP, full job log, full worlds, runtime jars and unrelated frames are intentionally excluded. No source, deadline, authority rule or remote ref was changed."
+  ]
+}

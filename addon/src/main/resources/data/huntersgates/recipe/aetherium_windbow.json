@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " MT",
+    "SCT",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:aetherium_ingot"
+    },
+    "C": {
+      "item": "sololeveling:mana_crystal_s"
+    },
+    "T": {
+      "item": "minecraft:string"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:aetherium_windbow",
+    "count": 1
+  }
+}

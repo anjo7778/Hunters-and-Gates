@@ -1,0 +1,14 @@
+2026-12-03T22:56:20.8039189Z Traceback (most recent call last):
+2026-12-03T22:56:20.8039788Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py", line 424, in <module>
+2026-12-03T22:56:20.8040101Z     main()
+2026-12-03T22:56:20.8043304Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py", line 420, in main
+2026-12-03T22:56:20.8043993Z     print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))
+2026-12-03T22:56:20.8044444Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03T22:56:20.8044856Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py", line 402, in verify
+2026-12-03T22:56:20.8045269Z     journey_facts = validate_journeys(result)
+2026-12-03T22:56:20.8045438Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03T22:56:20.8045807Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py", line 347, in validate_journeys
+2026-12-03T22:56:20.8046338Z     require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
+2026-12-03T22:56:20.8046781Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_city_smoke.py", line 89, in require
+2026-12-03T22:56:20.8047065Z     raise ValueError(message)
+2026-12-03T22:56:20.8047285Z ValueError: The passenger native vehicle is absent from the original saved fleet.

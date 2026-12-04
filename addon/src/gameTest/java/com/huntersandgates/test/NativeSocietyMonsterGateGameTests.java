@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.monster.MonsterDisasters;
+import com.huntersandgates.monster.HunterRescueRequests;
 import com.huntersandgates.monster.MonsterGuardEntity;
 import com.huntersandgates.monster.MonsterGuardRuntime;
 import com.huntersandgates.monster.MonsterSettlementEntity;
@@ -130,6 +131,84 @@ public final class NativeSocietyMonsterGateGameTests {
             helper.assertTrue(!f.level.addFreshEntity(stale) && f.level.getEntity(deadId)==null
                             && restored.state().disasters().incident(id).orElseThrow().confirmedLosses()==1,
                     "A persisted actual-death tombstone rejects an older living native snapshot before combat or loot can replay");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void privateEmergencyObjectiveRequiresConfirmedAttributedNativeEscape(GameTestHelper helper) {
+        traceFailures(helper);
+        try(var f=new Fixture(helper);var owner=TestHunters.awakened(helper);var outsider=TestHunters.awakened(helper)){
+            var player=owner.player;
+            owner.state().Player=true;outsider.state().Player=true;
+            player.setPos(f.origin.getX()+2.5,f.origin.getY(),f.origin.getZ()+.5);
+            UUID id=UUID.randomUUID();Mob a=f.mob(),b=f.mob();
+            tag(a,id,7,f.origin);tag(b,id,7,f.origin);
+            var disasters=f.saved.state().disasters();
+            disasters.witness(id,f.level.getGameTime()/24_000L);
+            var kind=com.huntersandgates.endgame.SystemObjectiveState.Kind.EMERGENCY;
+            var status=com.huntersandgates.endgame.SystemObjectiveState.Status.ACTIVE;
+            helper.assertTrue(com.huntersandgates.endgame.PrivateSystemObjectives.accept(player,kind)
+                    &&!com.huntersandgates.endgame.PrivateSystemObjectives.accept(player,kind),
+                "One explicit private acceptance of the actual witnessed nearby incident");
+            helper.assertTrue(com.huntersandgates.endgame.PrivateSystemObjectives.own(outsider.player)
+                    .orElseThrow().entries().isEmpty(),"No quest is shared with another player");
+            Consumer<LivingDeathEvent> cancel=event->{if(event.getEntity()==a){event.setCanceled(true);a.setHealth(1);}};
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDeathEvent.class,cancel);
+            try{
+                a.setHealth(1);a.hurt(f.level.damageSources().playerAttack(player),100_000);
+                NativeMonsterGateBridge.tick(f.server);
+                helper.assertTrue(a.isAlive()&&com.huntersandgates.endgame.PrivateSystemObjectives.own(player)
+                    .orElseThrow().active(kind).orElseThrow().status()==status,"Cancelled native death cannot complete the objective");
+            }finally{NeoForge.EVENT_BUS.unregister(cancel);}
+            a.invulnerableTime=0;a.setHealth(1);a.hurt(f.level.damageSources().generic(),100_000);
+            NativeMonsterGateBridge.tick(f.server);
+            helper.assertTrue(a.isDeadOrDying()&&com.huntersandgates.endgame.PrivateSystemObjectives.own(player)
+                .orElseThrow().active(kind).isPresent(),"Unattributed real death grants no personal credit");
+            b.invulnerableTime=0;b.setHealth(1);b.hurt(f.level.damageSources().playerAttack(player),100_000);
+            NativeMonsterGateBridge.tick(f.server);
+            var record=com.huntersandgates.endgame.PrivateSystemObjectives.own(player).orElseThrow().entries().getFirst();
+            helper.assertTrue(b.isDeadOrDying()&&record.key().target().equals(id)
+                    &&record.status()==com.huntersandgates.endgame.SystemObjectiveState.Status.COMPLETED
+                    &&disasters.incident(id).orElseThrow().confirmedLosses()==2,
+                "Actual native tracked-to-dead transition with player attribution completes once");
+            NativeMonsterGateBridge.tick(f.server);
+            helper.assertTrue(com.huntersandgates.endgame.PrivateSystemObjectives.own(player).orElseThrow().entries().equals(List.of(record))
+                    &&!com.huntersandgates.endgame.PrivateSystemObjectives.accept(player,kind),"No repeat completion or replay acceptance");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 100)
+    public static void actualWorldClassSwarmChangesNativeCoalitionRequirementWithoutChangingGateRank(GameTestHelper helper){
+        traceFailures(helper);
+        try(var f=new Fixture(helper)){
+            UUID id=UUID.randomUUID();var state=f.saved.state();
+            var members=new ArrayList<Mob>();
+            for(int n=0;n<32;n++){
+                var body=f.mob();tag(body,id,8,f.origin);members.add(body);
+            }
+            var nativeIncident=(NativeMonsterIncident)incident(id,f.origin,8,f.level.getGameTime());
+            var ledger=state.disasters();
+            ledger.witness(id,f.level.getGameTime()/24_000L);
+            var report=com.huntersandgates.monster.WorldClassThreats.assess(state,id).orElseThrow();
+            helper.assertTrue(report.trackedEscapes()==32&&nativeIncident.hg$monsterRank()==8
+                    &&NativeMonsterGateBridge.responseRank(f.server,nativeIncident)==9,
+                "Actual witnessed National swarm escalates only the native coalition power requirement");
+            byte[] before=state.encode();
+            helper.assertTrue(com.huntersandgates.monster.WorldClassThreats.reports(state).size()==1
+                    &&java.util.Arrays.equals(before,state.encode()),
+                "World-class reporting creates no entity, population or separate incident state");
+            var first=members.getFirst();first.invulnerableTime=0;first.setHealth(1);
+            first.hurt(f.level.damageSources().generic(),100_000);NativeMonsterGateBridge.tick(f.server);
+            helper.assertTrue(first.isDeadOrDying()&&ledger.incident(id).orElseThrow().tracked()==31
+                    &&com.huntersandgates.monster.WorldClassThreats.assess(state,id).isEmpty()
+                    &&NativeMonsterGateBridge.responseRank(f.server,nativeIncident)==8
+                    &&nativeIncident.hg$monsterRank()==8,
+                "An actual confirmed death removes the threshold escalation without fabricating clearance");
+            var restored=MonsterSocietyState.decode(state.encode());
+            helper.assertTrue(com.huntersandgates.monster.WorldClassThreats.assess(restored,id).isEmpty()
+                    &&!restored.disasters().canResolve(restored,id),"Saved living threats remain real, with no invented victory");
         }
         helper.succeed();
     }
@@ -383,7 +462,7 @@ public final class NativeSocietyMonsterGateGameTests {
     }
 
     private static void nativeSsResponseAfterLoaded(GameTestHelper helper) {
-        try (var f = new Fixture(helper,true)) {
+        try (var f = new Fixture(helper,true);var caller=TestHunters.unawakened(helper)) {
             var countries = CountryServer.data(f.server).state(); int origin = countries.countryAt(f.origin.getX(),f.origin.getZ());
             helper.assertTrue(origin >= 0 && countries.config().countryCount() >= 3, "Three native regional policies are available");
             int aid = (origin+1)%countries.config().countryCount(), closed = (origin+2)%countries.config().countryCount();
@@ -391,7 +470,16 @@ public final class NativeSocietyMonsterGateGameTests {
             List<SocietyHunterProfile> local = f.team(origin, 7, 100);
             List<SocietyHunterProfile> lawful = f.team(aid, 4, 10_000);
             List<SocietyHunterProfile> forbidden = f.team(closed, 7, 100_000);
-            UUID id = UUID.randomUUID(); Mob mob = f.mob(); tag(mob,id,7,f.origin);
+            UUID id = UUID.randomUUID(); Mob mob = f.mob();
+            caller.player.setPos(f.origin.getX()+3.5,f.origin.getY()+.5,f.origin.getZ()+.5);
+            mob.setTarget(caller.player);
+            helper.assertTrue(HunterRescueRequests.quote(caller.player)==null,"An ordinary untagged native mob cannot fabricate a gate-break SOS");
+            tag(mob,id,7,f.origin);
+            var rescue=HunterRescueRequests.quote(caller.player);
+            helper.assertTrue(rescue!=null&&rescue.incident().equals(id)&&rescue.threat().equals(mob.getUUID())
+                    &&HunterRescueRequests.request(caller.player,rescue),"Actual witnessed targeted escape authorizes one Hunter SOS");
+            helper.assertTrue(!HunterRescueRequests.request(caller.player,rescue)&&HunterRescueRequests.pending(caller.player)!=null,
+                    "Repeating the same request does not allocate an extra request or responder");
             Object nativeIncident = incident(id,f.origin,7,f.level.getGameTime());
             invoke("ensureResponse", new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,
                     nativeIncident.getClass(),long.class}, f.server,f.society,nativeIncident,f.level.getGameTime());
@@ -403,6 +491,12 @@ public final class NativeSocietyMonsterGateGameTests {
                             && view.hg$monsterResponders().size() <= NativeMonsterGateBridge.COALITION_LIMIT,
                     "The real native chooser retains its local unit and admits existing allied profiles while excluding stronger closed-border guilds");
             int roster = view.hg$monsterResponders().size();
+            var personal=HunterRescueRequests.pending(caller.player);
+            helper.assertTrue(personal!=null&&personal.acknowledged()&&personal.assigned()==roster,
+                    "SOS reports the actual native selected roster, not a fabricated assignment");
+            helper.assertTrue(HunterRescueRequests.cancel(caller.player,personal.id())
+                    &&view.hg$monsterResponders().size()==roster&&HunterRescueRequests.pending(caller.player)==null,
+                    "Cancelling personal priority does not cancel the public native response");
             invoke("ensureResponse", new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,
                     nativeIncident.getClass(),long.class}, f.server,f.society,nativeIncident,f.level.getGameTime());
             helper.assertTrue(view.hg$monsterResponders().size() == roster

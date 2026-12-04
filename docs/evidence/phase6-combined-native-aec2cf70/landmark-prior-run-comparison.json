@@ -1,0 +1,70 @@
+[
+  {
+    "source": "36cd006",
+    "landmark_case": [
+      {
+        "attributes": {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "time": "0.758"
+        },
+        "children": []
+      }
+    ],
+    "original_landmark_lines": [
+      "[18:12:09] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'native_landmark_ticket:0' (1 tests)...",
+      "HG_LANDMARK_TICKET_PROOF builds=1 ready=true nativeTicketDuringBuild=true nativeBlocks=505 realTicks=2248",
+      "[18:12:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_train_rotation:0' (1 tests)..."
+    ],
+    "neighbor_batches": [
+      "[18:12:00] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'equipment_unique_artifact:0' (1 tests)...",
+      "[18:12:06] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'gate_deposit:0' (14 tests)...",
+      "[18:12:07] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_air_plane_flight:0' (1 tests)...",
+      "[18:12:09] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'native_landmark_ticket:0' (1 tests)...",
+      "[18:12:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_train_rotation:0' (1 tests)...",
+      "[18:12:49] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_gate_rights:0' (21 tests)...",
+      "[18:12:49] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_transport_signals:0' (1 tests)..."
+    ],
+    "native_command_log_sha256": "47a4b5d692c23b2294e00a2d0608e36c107a14f8879ca74da952e384bcf46689"
+  },
+  {
+    "source": "f918",
+    "landmark_case": [
+      {
+        "attributes": {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "time": "0.45"
+        },
+        "children": []
+      }
+    ]
+  },
+  {
+    "source": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+    "landmark_case": [
+      {
+        "attributes": {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "time": "0.391"
+        },
+        "children": [
+          {
+            "tag": "failure",
+            "message": "(4383667, -60, -5794002) Native landmark must eventually finish, rather than being deferred forever"
+          }
+        ]
+      }
+    ],
+    "neighbor_batches": [
+      "2026-12-03T20:10:29.3037800Z [20:10:29] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'equipment_unique_artifact:0' (1 tests)...",
+      "2026-12-03T20:10:32.5041761Z [20:10:32] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'gate_deposit:0' (14 tests)...",
+      "2026-12-03T20:10:32.6067149Z [20:10:32] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_air_plane_flight:0' (1 tests)...",
+      "2026-12-03T20:10:34.0042969Z [20:10:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'native_landmark_ticket:0' (1 tests)...",
+      "2026-12-03T20:10:35.2026757Z [20:10:35] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_train_rotation:0' (1 tests)...",
+      "2026-12-03T20:10:58.3036897Z [20:10:58] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_gate_rights:0' (21 tests)...",
+      "2026-12-03T20:10:59.0036533Z [20:10:58] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_transport_signals:0' (1 tests)..."
+    ]
+  }
+]

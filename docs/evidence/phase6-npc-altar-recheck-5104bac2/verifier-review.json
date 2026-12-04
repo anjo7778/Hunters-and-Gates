@@ -1,0 +1,56 @@
+{
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "files": [
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "sha": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "bytes": 27770,
+      "sha256": "acee0c07e7f3b9f92104a98dcda96b9974399fec4dad43b7637a867b83bf2960",
+      "sha": "5c0232a8905956b25eed782d81aeafde14b392a2",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "validation": {
+    "command": "python -m unittest discover -s tests -p 'test_npc_aegis_evidence.py' -v",
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "elapsed_seconds": 0.037,
+    "scope": "Pure parser/receipt controls; no native JVM execution or corrected acquisition acceptance.",
+    "diff_check": "pass"
+  },
+  "peer_review": {
+    "agent": "merge_native_systems",
+    "status": "no material issue found",
+    "confirmed_assumptions": [
+      "Original even-native-tick single-call path and unchanged10000/400 bounds",
+      "Pinned native altar count at most4",
+      "isOpen exactly tests windowTicksLeft>0, which clamps to0",
+      "Native original Interaction width1.3 and height2.2 rebuild a nonempty AABB"
+    ],
+    "same_altar_across_phases_claimed": false
+  },
+  "tree_elements": [
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c0232a8905956b25eed782d81aeafde14b392a2"
+    }
+  ]
+}

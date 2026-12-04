@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "source": "quaternius_monsters",
+  "status": "source_candidates_only",
+  "entries": [
+    {
+      "id": "green_slime",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Blob/glTF/GreenBlob.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Bite_Front",
+        "hit": "HitRecieve",
+        "death": "Death"
+      },
+      "combat_design": "contact melee",
+      "loot_candidate": "slime_residue",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "pink_slime",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Blob/glTF/PinkBlob.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Bite_Front",
+        "hit": "HitRecieve",
+        "death": "Death"
+      },
+      "combat_design": "hopping melee",
+      "loot_candidate": "slime_residue",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "armored_slime",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Blob/glTF/GreenSpikyBlob.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Bite_Front",
+        "hit": "HitRecieve",
+        "death": "Death"
+      },
+      "combat_design": "armored contact",
+      "loot_candidate": "reinforcement_component",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "mushroom_creature",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Blob/glTF/Mushnub.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Bite_Front",
+        "hit": "HitRecieve",
+        "death": "Death"
+      },
+      "combat_design": "short-range bite",
+      "loot_candidate": "fungal_tissue",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "fungal_warrior",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Blob/glTF/Mushnub_Evolved.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Bite_Front",
+        "hit": "HitRecieve",
+        "death": "Death"
+      },
+      "combat_design": "spore bruiser",
+      "loot_candidate": "fungal_tissue",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "living_cactus",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Blob/glTF/Cactoro.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Bite_Front",
+        "hit": "HitRecieve",
+        "death": "Death"
+      },
+      "combat_design": "spined contact",
+      "loot_candidate": "plant_fiber",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "armored_bee",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Flying/glTF/Armabee.gltf",
+      "clips": {
+        "idle": "Flying_Idle",
+        "movement": "Fast_Flying",
+        "attack": "Headbutt",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "flying dive",
+      "loot_candidate": "insect_carapace",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "evolved_armabee",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Flying/glTF/Armabee_Evolved.gltf",
+      "clips": {
+        "idle": "Flying_Idle",
+        "movement": "Fast_Flying",
+        "attack": "Headbutt",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "elite flying dive",
+      "loot_candidate": "insect_carapace",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "orc_warrior",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/Orc.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Weapon",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "melee weapon",
+      "loot_candidate": "monster_fang",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "high_orc",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/Orc.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Run",
+        "attack": "Punch",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "heavy melee",
+      "loot_candidate": "monster_fang",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "orc_warchief",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/Orc.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Weapon",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "boss commander",
+      "loot_candidate": "boss_core",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "undead_soldier",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/Orc_Skull.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Weapon",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "undead melee",
+      "loot_candidate": "enchanted_bone",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "yeti",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/Yeti.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Punch",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "heavy melee",
+      "loot_candidate": "frost_hide",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "frost_yeti",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/Yeti.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Run",
+        "attack": "Punch",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "frost elite",
+      "loot_candidate": "frost_hide",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "ghost",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Flying/glTF/Ghost.gltf",
+      "clips": {
+        "idle": "Flying_Idle",
+        "movement": "Fast_Flying",
+        "attack": "Headbutt",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "spectral flyer",
+      "loot_candidate": "spectral_essence",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "greater_wraith",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Flying/glTF/Ghost_Skull.gltf",
+      "clips": {
+        "idle": "Flying_Idle",
+        "movement": "Fast_Flying",
+        "attack": "Headbutt",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "spectral elite",
+      "loot_candidate": "spectral_essence",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "lesser_stone_golem",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Flying/glTF/Goleling.gltf",
+      "clips": {
+        "idle": "Flying_Idle",
+        "movement": "Fast_Flying",
+        "attack": "Headbutt",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "floating guardian",
+      "loot_candidate": "runic_core",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "crystal_golem",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Flying/glTF/Goleling_Evolved.gltf",
+      "clips": {
+        "idle": "Flying_Idle",
+        "movement": "Fast_Flying",
+        "attack": "Headbutt",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "floating elite guardian",
+      "loot_candidate": "runic_core",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "mushroom_king",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/MushroomKing.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Punch",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "fungal boss",
+      "loot_candidate": "boss_core",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "demon_warrior",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/Demon.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Walk",
+        "attack": "Weapon",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "melee demon",
+      "loot_candidate": "infernal_horn",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "archdemon",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Big/glTF/BlueDemon.gltf",
+      "clips": {
+        "idle": "Idle",
+        "movement": "Run",
+        "attack": "Weapon",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "elite demon",
+      "loot_candidate": "infernal_horn",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "young_dragon",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Flying/glTF/Dragon.gltf",
+      "clips": {
+        "idle": "Flying_Idle",
+        "movement": "Fast_Flying",
+        "attack": "Headbutt",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "flying dragon",
+      "loot_candidate": "dragon_scale",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    },
+    {
+      "id": "ancient_dragon",
+      "source": "quaternius_monsters",
+      "path": "Ultimate Monsters/Flying/glTF/Dragon_Evolved.gltf",
+      "clips": {
+        "idle": "Flying_Idle",
+        "movement": "Fast_Flying",
+        "attack": "Headbutt",
+        "hit": "HitReact",
+        "death": "Death"
+      },
+      "combat_design": "flying boss",
+      "loot_candidate": "dragon_heart",
+      "verification": "source_clip_names_checked_runtime_unverified"
+    }
+  ]
+}

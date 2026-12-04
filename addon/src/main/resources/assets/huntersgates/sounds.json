@@ -8,5 +8,17 @@
     "sounds": [
       "huntersgates:sans/gaster_fire"
     ]
+  },
+  "ambulance_siren": {
+    "subtitle": "subtitles.huntersgates.ambulance_siren",
+    "sounds": [
+      "huntersgates:medical/ambulance_siren"
+    ]
+  },
+  "gate_warning": {
+    "subtitle": "subtitles.huntersgates.gate_warning",
+    "sounds": [
+      "huntersgates:emergency/gate_warning"
+    ]
   }
 }

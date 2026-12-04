@@ -1,0 +1,12 @@
+{
+  "commit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+  "tree": "aac2cca17ac3f1bb1a6792aced21750442cde0e1",
+  "parent": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+  "run_id": 47197210369,
+  "workflow_path": ".github/workflows/phase6-combined-native-diagnostic.yml",
+  "branch": "diagnostic/phase6-combined-native-20261203",
+  "created_at": "2026-12-03T20:33:28Z",
+  "event": "push",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47197210369",
+  "scope": "Read-only landmark observer with byte-identical canonical native job; instrumentation-bearing component evidence only."
+}

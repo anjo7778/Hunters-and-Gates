@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:argentite_ingot"
+    },
+    {
+      "item": "huntersgates:argentite_ingot"
+    },
+    {
+      "item": "huntersgates:argentite_shortbow_tension_frame"
+    }
+  ],
+  "tier": 2,
+  "mana": 75,
+  "time": 75,
+  "result": {
+    "id": "huntersgates:argentite_shortbow",
+    "count": 1
+  }
+}

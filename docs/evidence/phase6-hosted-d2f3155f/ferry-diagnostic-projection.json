@@ -1,0 +1,18 @@
+{
+  "diagnostic_projection_only": true,
+  "original_report_accepted": false,
+  "omitted_key": "journeys.air_pose_math",
+  "omitted_geometry": {
+    "scope": "Geometry equivalence only; no native journey or movement acceptance",
+    "cases": 54,
+    "tolerance": 1e-05,
+    "maximum_error": 0.0,
+    "points_per_case": 3
+  },
+  "strict_remaining_checks": "pass including required actual24secondpause and9originaldecodedframes",
+  "facts": {
+    "ferry_journeys": 2,
+    "source": "c4e9c7fef21cc29093d070aad712fb7b1afc6efa",
+    "seed": 70
+  }
+}

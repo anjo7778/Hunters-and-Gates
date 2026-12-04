@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_lance_shaft"
+    }
+  ],
+  "tier": 3,
+  "mana": 85,
+  "time": 85,
+  "result": {
+    "id": "huntersgates:mithril_lance",
+    "count": 1
+  }
+}

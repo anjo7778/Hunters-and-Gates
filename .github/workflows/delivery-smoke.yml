@@ -6,6 +6,8 @@ on:
       - 'pack.lock.json'
       - 'overrides/**'
       - 'tools/packlib.py'
+      - 'tools/patch_automobility.py'
+      - 'tests/test_pack_runtime.py'
       - '.github/workflows/delivery-smoke.yml'
 permissions:
   contents: read
@@ -62,6 +64,8 @@ jobs:
               require(record['version'] == manifest['version'], 'Wrong installed pack version')
               require(record.get('first_party', []) == [m for m in lock.get('first_party', []) if m['side'] != 'server'],
                       'Wrong installed first-party pin')
+              require(record.get('external_runtime', []) == [m for m in lock.get('external_runtime', []) if m['side'] != 'server'],
+                      'Wrong installed external runtime pins or transformation provenance')
               folder = instance / '.minecraft' / 'mods'
               require({p.name for p in folder.glob('*.jar')} == set(mods), 'Wrong installed JAR set')
               for name, mod in mods.items():
@@ -120,9 +124,10 @@ jobs:
               check(new, new_commit, root, instance)
               check_preserved()
               checkpoint('Missing addon blocks launch verification and is repaired')
-          library = (new / 'tools' / 'packlib.py').read_bytes()
-          blob = b'blob ' + str(len(library)).encode() + b'\0' + library
           from hashlib import sha1
-          print('Packlib git blob: ' + sha1(blob).hexdigest())
-          print('Packlib SHA-256: ' + sha256(library).hexdigest())
+          for name in ('packlib.py', 'patch_automobility.py'):
+              library = (new / 'tools' / name).read_bytes()
+              blob = b'blob ' + str(len(library)).encode() + b'\0' + library
+              print(name + ' git blob: ' + sha1(blob).hexdigest())
+              print(name + ' SHA-256: ' + sha256(library).hexdigest())
           PY

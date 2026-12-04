@@ -1,0 +1,208 @@
+{
+  "scope": "Independent raw-byte and bounded point-sample review; no full-journey acceptance, continuous blocking, exact awaited chunk attribution or complete CPU attribution claim.",
+  "archive_sha256": "d92484470420725409eb3604b141ea4781f75c769ba828fbc87006296fa412f0",
+  "archive_bytes": 13371637,
+  "original_trace_equal_archive": true,
+  "trace_bytes": 243865,
+  "trace_sha256": "8c095b965592e413c3fd02175d228ebb27d1e339ae23baad40d690b6eb1f539b",
+  "sample_count": 25,
+  "phase_counts": {
+    "between_ticks": 23,
+    "inside_tick": 2
+  },
+  "max_selected_threads": 5,
+  "max_frames": 32,
+  "max_capture_ms": 18,
+  "all_active_unchanged_boundaries": true,
+  "all_worldgen_runnable": true,
+  "first8": [
+    {
+      "sample": 1,
+      "at": "2026-12-03T21:16:44.455957426Z",
+      "tick": 43317,
+      "worker": 57,
+      "worker_name": "worldgen",
+      "worker_cpu_ns": 600975000553,
+      "slr_frames": [
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.surfaceHeight:181",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.placementAt:157",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.addPiece:107",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.inject:75"
+      ],
+      "frames": 32,
+      "elapsed_capture_ms": 18
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-03T21:16:49.543605920Z",
+      "tick": 43317,
+      "worker": 57,
+      "worker_name": "worldgen",
+      "worker_cpu_ns": 605721524997,
+      "slr_frames": [
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.surfaceHeight:181",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.placementAt:160",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.addPiece:107",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.inject:76"
+      ],
+      "frames": 32,
+      "elapsed_capture_ms": 3
+    },
+    {
+      "sample": 3,
+      "at": "2026-12-03T21:16:54.554506359Z",
+      "tick": 43317,
+      "worker": 57,
+      "worker_name": "worldgen",
+      "worker_cpu_ns": 610569711557,
+      "slr_frames": [],
+      "frames": 32,
+      "elapsed_capture_ms": 2
+    },
+    {
+      "sample": 4,
+      "at": "2026-12-03T21:16:59.574809508Z",
+      "tick": 43317,
+      "worker": 57,
+      "worker_name": "worldgen",
+      "worker_cpu_ns": 615464416906,
+      "slr_frames": [],
+      "frames": 32,
+      "elapsed_capture_ms": 4
+    },
+    {
+      "sample": 5,
+      "at": "2026-12-03T21:17:04.625367621Z",
+      "tick": 43317,
+      "worker": 57,
+      "worker_name": "worldgen",
+      "worker_cpu_ns": 620293340638,
+      "slr_frames": [],
+      "frames": 32,
+      "elapsed_capture_ms": 4
+    },
+    {
+      "sample": 6,
+      "at": "2026-12-03T21:17:09.637388917Z",
+      "tick": 43317,
+      "worker": 57,
+      "worker_name": "worldgen",
+      "worker_cpu_ns": 625195366459,
+      "slr_frames": [
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.surfaceHeight:181",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.placementAt:157",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.addPiece:107",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.inject:75"
+      ],
+      "frames": 32,
+      "elapsed_capture_ms": 5
+    },
+    {
+      "sample": 7,
+      "at": "2026-12-03T21:17:14.651039785Z",
+      "tick": 43317,
+      "worker": 57,
+      "worker_name": "worldgen",
+      "worker_cpu_ns": 630057816397,
+      "slr_frames": [
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.inject:70"
+      ],
+      "frames": 32,
+      "elapsed_capture_ms": 2
+    },
+    {
+      "sample": 8,
+      "at": "2026-12-03T21:17:19.660218308Z",
+      "tick": 43317,
+      "worker": 57,
+      "worker_name": "worldgen",
+      "worker_cpu_ns": 634948042651,
+      "slr_frames": [
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.surfaceHeight:181",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.placementAt:159",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.addPiece:107",
+        "net.solocraft.worldgen.VillageUtilityStructureInjector.inject:76"
+      ],
+      "frames": 32,
+      "elapsed_capture_ms": 1
+    }
+  ],
+  "first8_wall_seconds": "35.204260882",
+  "first8_worker57_cpu_seconds": "33.973042098",
+  "cpu_over_wall": "0.9650264271098637292503859136",
+  "distinct_heartbeat_ticks": [
+    43317,
+    43318,
+    43400,
+    43401
+  ],
+  "metadata_category_ranges": {
+    "metadata_worldgen": [
+      1,
+      1
+    ],
+    "metadata_light": [
+      0,
+      0
+    ],
+    "metadata_sorter": [
+      0,
+      0
+    ],
+    "metadata_init_biomes": [
+      0,
+      0
+    ],
+    "metadata_wgen_fill_noise": [
+      0,
+      2
+    ],
+    "metadata_ioworker_chunk": [
+      0,
+      0
+    ],
+    "metadata_ioworker_poi": [
+      0,
+      0
+    ],
+    "metadata_ioworker_entities": [
+      0,
+      0
+    ],
+    "metadata_numbered_workers": [
+      5,
+      11
+    ],
+    "metadata_render": [
+      1,
+      1
+    ]
+  },
+  "session_end_lines": [
+    "HG_NATIVE_FLIGHT_SESSION_END session=1 recorded_at=2026-12-03T21:38:10.861639325Z reason=native_arrived wall_millis=1316016 sampled=25 retained=25 dropped=165 capture_errors=0 global_captures=25"
+  ],
+  "limits": [
+    "Exact waiting chunk/future/task identities were not sampled.",
+    "Thread CPU is cumulative lifetime time; interval total may include unsampled work.",
+    "The 32-frame depth can omit lower caller frames without setting record_truncated.",
+    "All 25 retained records fit 256 KiB; terminal receipt reports 165 dropped samples, so this is not complete stall coverage."
+  ],
+  "producer_source_binding": {
+    "jar_path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+    "jar_bytes": 42573194,
+    "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "class_entry": "net/solocraft/worldgen/VillageUtilityStructureInjector.class",
+    "class_bytes": 14430,
+    "class_sha256": "872eccfe7ca2610af1366d6aa45965e84ec0cebdf16ecbf7a35a050366ea713c",
+    "extracted_class_equal_original_jar_entry": true
+  },
+  "static_source_review": {
+    "two_utility_pieces": true,
+    "per_piece_max_placement_calls": "10 radii * 16 directions + 1 fallback",
+    "per_placement_base_height_calls": "5 WORLD_SURFACE_WG + 1 OCEAN_FLOOR_WG",
+    "per_qualifying_injection_static_upper_bound": 1932,
+    "actual_attempt_count_observed": false,
+    "early_success_returns_present": true,
+    "sample7_note": "inject:70 is inside original GenerationStub.getPiecesBuilder before utility placement; the worker CPU interval is not wholly attributed to placementAt/getBaseHeight."
+  }
+}

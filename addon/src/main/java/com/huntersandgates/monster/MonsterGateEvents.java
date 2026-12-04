@@ -37,7 +37,10 @@ public final class MonsterGateEvents {
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void tick(ServerTickEvent.Post event) {
-        if (ModList.get().isLoaded("hunter_society")) NativeMonsterGateBridge.tick(event.getServer());
+        if (ModList.get().isLoaded("hunter_society")) {
+            HunterRescueRequests.tick(event.getServer());
+            NativeMonsterGateBridge.tick(event.getServer());
+        }
     }
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {

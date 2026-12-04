@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "slrforge:handle_s"
+    },
+    {
+      "item": "huntersgates:voidsteel_eclipse_wrap_focus"
+    }
+  ],
+  "tier": 6,
+  "mana": 1050,
+  "time": 1050,
+  "result": {
+    "id": "huntersgates:voidsteel_eclipse_wrapped_grip",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "branch": "diagnostic/phase6-rail-observation-20261203",
+  "parent": "701f13fb844b7a0dc68930edaa070f261a8297e0",
+  "commit": "a9898336b66466ac0babc02289826d8950665f2f",
+  "tree": "8d3086c6667e986dd7b00ca43aaaf50111f5b2f6",
+  "helper_blob": "56b56f3a73596fe3a78c49b4b33a8fa98ca20b73",
+  "workflow_blob": "6aa6d1c71632ae38d91ae4acfae2b650580edc67",
+  "only_changed_path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightStallObservation.java",
+  "workflow_run": 47196296582,
+  "journey_job": 144575239187,
+  "inherited_skipped_ferry_job": 144575241552,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47196296582",
+  "scope": "Observer-only corrected worker selection; existing full strict rendered journey; no performance/charter/production change",
+  "peer_review_blob": "282c2db7a38c16376e294b7cfda0868af09fc506",
+  "fixture_total_millis": 4500000,
+  "process_timeout_minutes": 78,
+  "job_timeout_minutes": 90,
+  "seed": 24,
+  "max_heap_gib": 8,
+  "view_chunks": 5,
+  "simulation_chunks": 5,
+  "fps": 30
+}

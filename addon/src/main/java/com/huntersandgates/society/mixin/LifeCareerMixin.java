@@ -14,7 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LifeCareerMixin {
     @Inject(method = "isAvailable()Z", at = @At("RETURN"), cancellable = true)
     private void huntersgates$careerAvailability(CallbackInfoReturnable<Boolean> callback) {
-        if (callback.getReturnValueZ() && !LifeService.permitsCombat((SocietyHunterProfile) (Object) this))
+        var profile=(SocietyHunterProfile)(Object)this;
+        if (callback.getReturnValueZ() && !LifeService.permitsCombat(profile)
+                &&!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(profile))
             callback.setReturnValue(false);
     }
 

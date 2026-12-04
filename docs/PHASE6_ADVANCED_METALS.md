@@ -1,0 +1,7 @@
+# Adamantite and Orichalcum prototypes
+
+Two additional material families use distinct green and bronze source-derived ore/ingot icons and block textures. A shared registration factory keeps each metal's ore, raw material, ingot, weapon, tier and repair ingredient together. The source-derived greatsword and runeblade retain 174 and 157 rectangular faces from the supplied CC0 voxel weapons archive. The new textures use adapted Polyy source sprite crops with hue remapping and original seeded stone backgrounds. All packaged art is individually hash-pinned. Original license notices remain required.
+
+Adamantite: 1,100 durability, 10 vanilla attack damage, 1.0 attack speed, enchantability 14. Orichalcum: 950 durability, 8 damage, 1.7 speed, enchantability 22. Both require diamond-tier mining, have smelting/blasting and Silk Touch/Fortune definitions and separate repair materials. Greatsword is deliberately slow and durable. Runeblade consumes one resonance crystal in its prototype recipe. No actual special power or rank enforcement. The names/shape are not verified Epic Fight weapon categories; both are currently native SwordItem.
+
+Ore generation and native gate mining are still disabled; creative/command access only. Native Forgeworks review, material extraction, gear balance, attack animations and real rendered client review remain pending. Test definitions cover registry/recipe/repair and source-derived mesh reproduction. No release or pack pin change.

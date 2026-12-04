@@ -7,7 +7,7 @@ import java.util.*;
 /** Persistent first-party monster ecology. Native adapters retain entity, gate, reward and chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 4_000_000;
-    private static final int SCHEMA = 9, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 10, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -108,6 +108,7 @@ public final class MonsterSocietyState {
     private final MonsterDiplomacy diplomacy = new MonsterDiplomacy();
     private final MonsterPresences presences = new MonsterPresences();
     private final MonsterCampaigns campaigns = new MonsterCampaigns();
+    private final EliteObjectives objectives = new EliteObjectives();
     private MonsterDisasters disasters = new MonsterDisasters();
 
     public MonsterSocietyState(long seed, long completedDay) {
@@ -117,6 +118,7 @@ public final class MonsterSocietyState {
     public long seed() { return seed; }
     public MonsterDisasters disasters() { return disasters; }
     public MonsterCampaigns campaigns() { return campaigns; }
+    public EliteObjectives objectives() { return objectives; }
     public Optional<MonsterCampaigns.Plan> campaign(Region home) { return campaigns.plan(home); }
     public Optional<MonsterCampaigns.Settlement> settlement(Region home) { return campaigns.settlement(home); }
     public int dispersedSurvivors() { return campaigns.diaspora().stream().mapToInt(MonsterCampaigns.Diaspora::survivors).sum(); }
@@ -130,11 +132,12 @@ public final class MonsterSocietyState {
         if (members != 1 || c == null || !c.extinct() || elite == null || !elite.alive() || !elite.id.equals(eliteId)
                 || !projectedElite(home)) throw new IllegalArgumentException("Invalid exceptional departure");
         campaigns.disperse(this,home,1,0,eliteId,day);
+        objectives.retired(eliteId,false);
     }
     public boolean physicalEliteDeath(Region home, UUID eliteId, long day) {
         Colony c = colonies.get(home); Elite elite = elites.get(home);
         if (c == null || day != c.lastDay || elite == null || !elite.alive() || !elite.id.equals(eliteId) || !projectedElite(home)) return false;
-        elites.put(home,elite.fall(day)); return true;
+        elites.put(home,elite.fall(day)); objectives.retired(eliteId,true); return true;
     }
     private boolean projectedElite(Region home) { return presences.lease(home).filter(l -> l.role() == MonsterPresences.Role.EXCEPTIONAL).isPresent(); }
     /** Native core death costs exactly the one existing leader. All other home inhabitants escape alive. */
@@ -145,6 +148,7 @@ public final class MonsterSocietyState {
         Elite elite = elites.get(home);
         campaigns.disperse(this,home,survivors,Math.max(0,c.stock-24),activeElite(home) ? elite.id : null,day);
         colonies.put(home,new Colony(c.id,c.region,c.species,c.founded,c.lastDay,0,0,0,0,0,c.habitat,c.development));
+        if(elite!=null&&elite.alive())objectives.homeLost(elite.id,projectedElite(home));
     }
     public boolean damageSettlement(Region home, UUID id, int amount, long day) { return campaigns.damage(this,home,id,amount,day); }
     public double settlementIntegrity(Region home) { return campaigns.integrity(home); }
@@ -282,7 +286,9 @@ public final class MonsterSocietyState {
     }
     private void loseElite(Region region, long day) {
         Elite e = elites.get(region);
-        if (e != null && e.alive() && !campaigns.departedElite(region) && !projectedElite(region)) elites.put(region, e.fall(day));
+        if (e != null && e.alive() && !campaigns.departedElite(region) && !projectedElite(region)) {
+            elites.put(region, e.fall(day));objectives.retired(e.id,true);
+        }
     }
     private void observeGuardLoss(Colony before, int lost, long day, UUID opponent) {
         if (lost == 0 || !activeElite(before.region)) return;
@@ -548,6 +554,7 @@ public final class MonsterSocietyState {
                 presences.write(out);
                 campaigns.write(out);
                 disasters.write(out);
+                objectives.write(out);
             }
             byte[] result = bytes.toByteArray();
             if (result.length > MAX_BYTES) throw new IllegalStateException("Ecology checkpoint too large");
@@ -628,6 +635,7 @@ public final class MonsterSocietyState {
                 state.campaigns.read(in,state);
                 state.disasters = MonsterDisasters.read(in,state);
             }
+            if(schema>=10)state.objectives.read(in,state);
             for (Colony c : state.colonies.values()) {
                 Elite elite = state.elites.get(c.region);
                 if (elite != null && elite.alive() && c.guards == 0 && !state.campaigns.departedElite(c.region) && !state.projectedElite(c.region))

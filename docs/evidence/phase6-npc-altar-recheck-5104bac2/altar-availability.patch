@@ -1,0 +1,128 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
+index 87ebd35b..d2127de8 100644
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
+@@ -140,6 +140,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
+         int unavailableMeleeObservations,meleeGeometryRecoveries;
+         long firstMeleeGeometryRecovery=-1;
+         boolean waitingForMeleeGeometry;
++        java.util.Map<String,Object> firstUnavailableAltarGeometry=java.util.Map.of();
++        int unavailableAltarObservations,altarGeometryRecoveries;
++        long firstAltarGeometryRecovery=-1;
++        boolean waitingForAltarGeometry;
+         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
+         Consumer<EntityJoinLevelEvent> helperObserver;
+@@ -391,21 +395,68 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
+                 var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
+             }
+         }
+-        Vec3 altarApproach(Entity altar){
++        Vec3 altarApproach(Entity altar,int altarIndex){
+             var candidates=new ArrayList<Vec3>();
++            int[] counts=new int[5];
+             for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
+                     Vec3.ZERO,new Vec3(1.2,0,0),new Vec3(-1.2,0,0),new Vec3(0,0,1.2),new Vec3(0,0,-1.2),
+                     new Vec3(1.2,0,1.2),new Vec3(-1.2,0,1.2),new Vec3(1.2,0,-1.2),new Vec3(-1.2,0,-1.2))){
+                 var position=altar.position().add(offset).add(0,height,0);
+                 var eyes=position.add(0,hunter.player.getEyeHeight(),0);
+-                if(!lair.bounds().contains(BlockPos.containing(position))||eyes.distanceToSqr(altar.getEyePosition())>9
+-                        ||!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(position.subtract(hunter.player.position()))))continue;
++                if(!lair.bounds().contains(BlockPos.containing(position))){counts[0]++;continue;}
++                if(eyes.distanceToSqr(altar.getEyePosition())>9){counts[1]++;continue;}
++                if(!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(position.subtract(hunter.player.position())))){counts[2]++;continue;}
+                 var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(eyes,altar.getEyePosition(),
+                     net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,hunter.player));
+-                if(sight.getType()==net.minecraft.world.phys.HitResult.Type.MISS)candidates.add(position);
++                if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS){counts[3]++;continue;}
++                counts[4]++;candidates.add(position);
++            }
++            var selected=candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(hunter.player.position())))
++                .orElse(null);
++            if(selected==null){
++                unavailableAltarObservations++;waitingForAltarGeometry=true;
++                if(firstUnavailableAltarGeometry.isEmpty()){
++                    var god=(DungeonMobEntity)boss;
++                    var facts=new LinkedHashMap<String,Object>();
++                    facts.put("elapsed_ticks",home.getGameTime()-startedTick);facts.put("combat_elapsed_ticks",home.getGameTime()-stageTick);
++                    facts.put("instance",instance.id().toString());facts.put("npc_body",raidBody.getStringUUID());
++                    facts.put("player",hunter.player.getStringUUID());facts.put("boss",boss.getStringUUID());facts.put("altar",altar.getStringUUID());
++                    facts.put("altar_index",altarIndex);facts.put("altar_count",DivineAltars.altarCount(god));
++                    facts.put("original_altar",DivineAltars.interaction(god,altarIndex)==altar);
++                    facts.put("altar_loaded",dungeon.getEntity(altar.getUUID())==altar);facts.put("altar_removed",altar.isRemoved());
++                    facts.put("npc_position",coordinates(raidBody.position()));facts.put("player_position",coordinates(hunter.player.position()));
++                    facts.put("boss_position",coordinates(boss.position()));facts.put("altar_position",coordinates(altar.position()));
++                    facts.put("npc_eye",coordinates(raidBody.getEyePosition()));facts.put("player_eye",coordinates(hunter.player.getEyePosition()));
++                    facts.put("boss_eye",coordinates(boss.getEyePosition()));facts.put("altar_eye",coordinates(altar.getEyePosition()));
++                    facts.put("npc_bounds",boxCoordinates(raidBody.getBoundingBox()));facts.put("player_bounds",boxCoordinates(hunter.player.getBoundingBox()));
++                    facts.put("boss_bounds",boxCoordinates(boss.getBoundingBox()));facts.put("altar_bounds",boxCoordinates(altar.getBoundingBox()));
++                    facts.put("player_pose",hunter.player.getPose().name());
++                    facts.put("npc_eye_height",raidBody.getEyeHeight());facts.put("player_eye_height",hunter.player.getEyeHeight());
++                    facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
++                    facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
++                    facts.put("boss_alive",boss.isAlive());facts.put("boss_no_ai",boss instanceof Mob mob&&mob.isNoAi());
++                    facts.put("npc_body_loaded",dungeon.getEntity(raidBody.getUUID())==raidBody);
++                    facts.put("altar_open",DivineAltars.isOpen(god));facts.put("native_window_ticks_left",DivineAltars.windowTicksLeft(god));
++                    facts.put("candidates",java.util.Map.of("positions",27,"outside_room",counts[0],"outside_eye_reach",counts[1],
++                        "player_collision",counts[2],"eye_ray_blocked",counts[3],"clear",counts[4]));
++                    firstUnavailableAltarGeometry=java.util.Map.copyOf(facts);
++                    LogUtils.getLogger().info("HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY {}",
++                        new GsonBuilder().setPrettyPrinting().create().toJson(firstUnavailableAltarGeometry));
++                }
++                // Recheck original native altar geometry on a later ordinary tick,
++                // without moving or striking until the original geometry
++                // predicates pass. The original fight budgets still apply.
++                return null;
+             }
+-            return candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(hunter.player.position())))
+-                .orElseThrow(()->new IllegalStateException("No clear bounded approach to original native altar "+altar.getUUID()+" at "+altar.position()+": "+status()));
++            if(waitingForAltarGeometry){
++                waitingForAltarGeometry=false;altarGeometryRecoveries++;
++                if(firstAltarGeometryRecovery<0){
++                    firstAltarGeometryRecovery=home.getGameTime()-startedTick;
++                    LogUtils.getLogger().info("HG_NPC_ALTAR_GEOMETRY_AVAILABLE observations={} recoveries={} elapsed_ticks={}",
++                        unavailableAltarObservations,altarGeometryRecoveries,firstAltarGeometryRecovery);
++                }
++            }
++            return selected;
+         }
+         record MeleeApproach(Vec3 npc,Vec3 player){}
+         MeleeApproach npcMeleeApproach(){
+@@ -468,6 +519,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
+             return selected;
+         }
+         static List<Double> coordinates(Vec3 position){return List.of(position.x,position.y,position.z);}
++        static List<Double> boxCoordinates(net.minecraft.world.phys.AABB box){
++            return List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ);
++        }
+         boolean approachForNpcMelee(boolean expectProtected)throws Exception{
+             var god=(DungeonMobEntity)boss;
+             boolean protectedBefore=GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody));
+@@ -524,7 +578,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
+                 if(now%2!=0)return;
+                 for(int i=0;i<DivineAltars.altarCount(god);i++){
+                     var altar=DivineAltars.interaction(god,i);if(altar==null||altar.isRemoved())continue;
+-                    if(!moveWithinOriginalParty(altarApproach(altar)))return;
++                    var approach=altarApproach(altar,i);
++                    if(approach==null||!moveWithinOriginalParty(approach))return;
+                     helper.assertTrue(hunter.player.canInteractWithEntity(altar,0)&&hunter.player.hasLineOfSight(altar),
+                         "Every native altar strike comes from a real player in reach of the original interaction body");
+                     hunter.player.attack(altar);altarStrikes++;return;
+@@ -817,6 +872,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
+             row.put("npc_melee_geometry_policy","recheck_native_geometry_within_original_combat_budget");
+             row.put("npc_melee_geometry_unavailable_observations",unavailableMeleeObservations);row.put("npc_melee_geometry_recoveries",meleeGeometryRecoveries);
+             row.put("first_unavailable_melee_geometry",firstUnavailableMeleeGeometry);row.put("first_melee_geometry_recovery_elapsed_ticks",firstMeleeGeometryRecovery);
++            row.put("npc_altar_geometry_policy","recheck_native_geometry_within_original_combat_budget");
++            row.put("npc_altar_geometry_unavailable_observations",unavailableAltarObservations);row.put("npc_altar_geometry_recoveries",altarGeometryRecoveries);
++            row.put("first_unavailable_altar_geometry",firstUnavailableAltarGeometry);row.put("first_altar_geometry_recovery_elapsed_ticks",firstAltarGeometryRecovery);
+             row.put("native_combat_tick_limit",10_000);row.put("native_npc_attack_limit",400);
+             row.put("native_spawn_admission_witness",admittedParty!=null);row.put("original_source_gate",gate.getStringUUID());
+             row.put("original_gate_chunk_unloaded",originalGateUnloaded);row.put("gate_unloaded_through_original_pickup",corePickupTick>gateUnloadTick);
+@@ -863,6 +921,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
+             LogUtils.getLogger().info("HG_NPC_AEGIS_ACQUISITION_PASS {}",row);
+         }
+         @Override String status(){return super.status()+" npcPhase="+afterPhase+" altarStrikes="+altarStrikes+" helpers="+nativeHelpers.size()
++            +" altarGeometryUnavailable="+unavailableAltarObservations+" altarGeometryRecoveries="+altarGeometryRecoveries
+             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
+             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
+         @Override public void close(){

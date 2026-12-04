@@ -1,0 +1,124 @@
+{
+  "kind": "native_weapon_funds_observability_review_v1",
+  "source": "36cd0064198b8e5fd1f3884f46fac709f129c0ff",
+  "tree": "8a8d77c76b8f9980bf76e3e6ba57ab3b3cd74e30",
+  "production_base": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "run": 47168914903,
+  "job": 144476564396,
+  "artifact": {
+    "id": 15757462883,
+    "bytes": 135036,
+    "sha256": "f52160d99d0f803e62112860732573800991246f1d7a80f03bcbd5ccb09e89e8",
+    "blob": "0e0843aa8fe7b5f11fb6d986b1161c38c96215c7"
+  },
+  "result": {
+    "cases": 846,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "target_count": 1,
+    "snapshots": 21,
+    "unavailable": 0
+  },
+  "target": "nativetankerusespaidwornmacethroughnativemelee",
+  "native_window": {
+    "start_tick": 129786,
+    "end_tick": 129862,
+    "elapsed_ticks": 76,
+    "cycle": 8
+  },
+  "identities": {
+    "profile": "d7b31f05-13ce-3b7d-a84c-3ca6b00c03f6",
+    "seller": "7b7b3b3f-78fd-4380-935d-32e5021848d1",
+    "body": "54c6dd1a-af71-492e-81d1-7bfed20a1544",
+    "lot": "7b21dfc8-0c7c-45f6-a685-70727595fd6d",
+    "payable": "4a4da0ef-eee8-4197-9c9e-2a94238b12ec"
+  },
+  "money": {
+    "before_purchase": {
+      "npc": 1000,
+      "seller": "0.0",
+      "payable": "0"
+    },
+    "after_purchase": {
+      "npc": 980,
+      "seller": "0.0",
+      "payable": "20"
+    },
+    "before_claim": {
+      "npc": 980,
+      "seller": "0.0",
+      "payable": "20"
+    },
+    "after_claim": {
+      "npc": 980,
+      "seller": "20.0",
+      "selected_payable": "0",
+      "live_payable": "0",
+      "detached_fixture_payable": "20",
+      "claim_ok": true
+    }
+  },
+  "findings": [
+    "All canonical profile reads refer to the same fixture profile throughout the original 76-tick native observation.",
+    "The exact payable persists unchanged through draw, combat, sheath, deserialization, install, break and redraw.",
+    "The first observed wallet/payable change is the explicit successful native claim; canonical live and selected payable state then contain zero payable gold.",
+    "The detached pre-deserialization fixture object retains its old 20-gold payable; it is not the installed canonical commerce state after the restore.",
+    "All original native, owned-item, claim-success and exact 1000-gold conservation assertions passed."
+  ],
+  "original_failure": {
+    "source": "f9182fa891d68eddec50366dff4e50169483ae5e",
+    "head": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+    "run": 47162755180,
+    "job": 144454493517,
+    "artifact": 15756196821,
+    "zip_sha256": "1764937f25bfc06358c9aa55e48c9db35e7db1b90f89ac3d4774c1ed55109cc8",
+    "zip_blob": "1fbc39916e9cf19dd707235d7cc3778544aa5030",
+    "assertion": "The original funded transaction conserves actual native gold",
+    "scope": "The original combined assertion did not identify whether claim delivery failed or the total changed."
+  },
+  "limits": [
+    "The earlier failure did not reproduce; its cause remains unresolved.",
+    "This qualifies only the actual diagnostic source and run, not the final integrated source or publisher gates.",
+    "No production money correction, reset, acceptance relaxation, automatic-prior-payment assumption or native system suppression was made."
+  ],
+  "original_files": [
+    {
+      "path": "original.zip",
+      "bytes": 135036,
+      "sha256": "f52160d99d0f803e62112860732573800991246f1d7a80f03bcbd5ccb09e89e8",
+      "sha": "0e0843aa8fe7b5f11fb6d986b1161c38c96215c7"
+    },
+    {
+      "path": "original/full-native.xml",
+      "bytes": 98380,
+      "sha256": "0f8a724534f426864b8c9d91f0903bb6b4f606359aeb3cd96922fd5da746c12f",
+      "sha": "a15cf4fb411c2197c54d7dc18e86617c56e6f55f"
+    },
+    {
+      "path": "original/funds-observations.log",
+      "bytes": 64412,
+      "sha256": "6f2a26b7b0c8d46e173bc6467bb99590aeebb44c2fe810257e1ffc8a996def7e",
+      "sha": "cc54d51bde6b1da18a7d1041f1fb25e74648a2c8"
+    },
+    {
+      "path": "original/native-command.log",
+      "bytes": 6651427,
+      "sha256": "47a4b5d692c23b2294e00a2d0608e36c107a14f8879ca74da952e384bcf46689",
+      "sha": "4ba1ed11d59eaedd91a8867f1b87d7cae0068f21"
+    },
+    {
+      "path": "original/funds-observations.json",
+      "bytes": 88027,
+      "sha256": "6cfcd03d3b3f687c8e14f49203e8463551bb8537370973267adc5a4f358a23a5",
+      "sha": "ea5e9643ea970277b44cc276de9dd7a159bada4c"
+    },
+    {
+      "path": "original/source.json",
+      "bytes": 1444,
+      "sha256": "162bc628a2a1efabb0c536c0695f65f6f1ce24fa7ae902e372075fb1b58b6405",
+      "sha": "e1915fb726f959be3e7746dd93276364214b5397"
+    }
+  ],
+  "root_independent_review_blob": "382c0ae736833a456d9478fd8f124d36a2029d1a"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "verifier": "rendered_client",
+    "status": "passed",
+    "stdout": "",
+    "elapsed_seconds": 0.2336105380090885
+  },
+  {
+    "verifier": "weighted_appearance",
+    "status": "passed",
+    "stdout": "Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.\n",
+    "elapsed_seconds": 3.3911663229955593
+  },
+  {
+    "verifier": "history_archive",
+    "status": "passed",
+    "stdout": "",
+    "elapsed_seconds": 0.01516416399681475
+  }
+]

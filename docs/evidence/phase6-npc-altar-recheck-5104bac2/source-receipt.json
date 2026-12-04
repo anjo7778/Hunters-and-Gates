@@ -1,0 +1,205 @@
+{
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "base_blob": "87ebd35b2ce4ff3cee51982c5fa87ffd471ed5ae",
+  "candidate": {
+    "bytes": 78812,
+    "git_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+    "sha256": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121"
+  },
+  "patch": {
+    "bytes": 11511,
+    "git_blob": "f6b5837b790a9ffb576eefc697c390cd97a87012",
+    "sha256": "221723e6312e0f69ab397911542883ecb2db40d1a9ff5205e4dd4b52d513669b"
+  },
+  "changed_paths": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java"
+  ],
+  "collector": {
+    "schema": 1,
+    "scope": "Synthetic execution of unchanged collectors; no native/JVM acceptance",
+    "controls_passed": 9,
+    "controls_expected": 9,
+    "snapshot_longest_line_characters": 53,
+    "collector_bounds_unchanged": {
+      "tail_bytes": 2097152,
+      "line_characters": 1024
+    },
+    "retention_limit": "All multiline JSON survives when inside the existing tail. Deliberately earlier data outside that tail is omitted. Failure counters remain in the terminal status; no global retention beyond the existing bound is claimed.",
+    "controls": [
+      {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "build-and-test",
+        "workflow_sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "multiline_failure",
+        "status": "pass",
+        "marker_retained": true,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2892,
+          "retained_tail_bytes": 2892,
+          "scrubbed_bytes": 1784,
+          "omitted_overlong_lines": 1
+        }
+      },
+      {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "build-and-test",
+        "workflow_sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "marker_inside_2MiB_tail",
+        "status": "pass",
+        "marker_retained": true,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2701886,
+          "retained_tail_bytes": 2097152,
+          "scrubbed_bytes": 2097002,
+          "omitted_overlong_lines": 0
+        }
+      },
+      {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "build-and-test",
+        "workflow_sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "marker_outside_2MiB_tail",
+        "status": "pass",
+        "marker_retained": false,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2701866,
+          "retained_tail_bytes": 2097152,
+          "scrubbed_bytes": 2097152,
+          "omitted_overlong_lines": 0
+        }
+      },
+      {
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "job": "exact-workshop-preflight",
+        "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "multiline_failure",
+        "status": "pass",
+        "marker_retained": true,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2892,
+          "retained_tail_bytes": 2892,
+          "scrubbed_bytes": 1784,
+          "omitted_overlong_lines": 1
+        }
+      },
+      {
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "job": "exact-workshop-preflight",
+        "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "marker_inside_2MiB_tail",
+        "status": "pass",
+        "marker_retained": true,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2701886,
+          "retained_tail_bytes": 2097152,
+          "scrubbed_bytes": 2097002,
+          "omitted_overlong_lines": 0
+        }
+      },
+      {
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "job": "exact-workshop-preflight",
+        "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "marker_outside_2MiB_tail",
+        "status": "pass",
+        "marker_retained": false,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2701866,
+          "retained_tail_bytes": 2097152,
+          "scrubbed_bytes": 2097152,
+          "omitted_overlong_lines": 0
+        }
+      },
+      {
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "job": "windows-workshop-qualification",
+        "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "multiline_failure",
+        "status": "pass",
+        "marker_retained": true,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2892,
+          "retained_tail_bytes": 2892,
+          "scrubbed_bytes": 1784,
+          "omitted_overlong_lines": 1
+        }
+      },
+      {
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "job": "windows-workshop-qualification",
+        "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "marker_inside_2MiB_tail",
+        "status": "pass",
+        "marker_retained": true,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2701886,
+          "retained_tail_bytes": 2097152,
+          "scrubbed_bytes": 2097002,
+          "omitted_overlong_lines": 0
+        }
+      },
+      {
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "job": "windows-workshop-qualification",
+        "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+        "case": "marker_outside_2MiB_tail",
+        "status": "pass",
+        "marker_retained": false,
+        "observed_log_bounds": {
+          "status": "scrubbed_diagnostic",
+          "original_bytes": 2701866,
+          "retained_tail_bytes": 2097152,
+          "scrubbed_bytes": 2097152,
+          "omitted_overlong_lines": 0
+        }
+      }
+    ]
+  },
+  "native_getter_scope": "isOpen/windowTicksLeft are read-only expiry/time checks. altarCount/interaction delegate to an altars() getter that can normalize a malformed missing nested list; this valid-list snapshot is reached only after the original caller has already counted and resolved the live original altar in the same server callback. No new native mutation path or acceptance waiver is introduced.",
+  "native_lifecycle": "Native restore/upkeep can recreate interactions; geometry recovery is a later valid search, not proof of arrival, strike or persistent same-object identity.",
+  "native_limits": {
+    "offsets": 4,
+    "live_selected_count_min": 1,
+    "live_selected_count_max": 4,
+    "interaction_width_float": 1.2999999523162842,
+    "interaction_height_float": 2.200000047683716,
+    "isOpen_false_implies_windowTicksLeft_zero": true
+  },
+  "native_binding": {
+    "SLR_Dungeons_jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "DivineAltars_class": {
+      "bytes": 37775,
+      "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c",
+      "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff"
+    },
+    "Interaction_java": {
+      "bytes": 7809,
+      "git_blob": "2929941583faaa28fc72b3f770259f53e9fe1844",
+      "sha256": "33563e8ba472c1c5a6bcf8169f5ade56bc8058f5d013f3e9e6a6e62e3bdf80d5"
+    },
+    "selected_disassembly": {
+      "bytes": 42227,
+      "git_blob": "a2b7b75dc2a80493d7ff526214d7a2975ef9a5a6",
+      "sha256": "d581b1c19489d7fb877c02e1a5f54a34e2c57d17c44a57810a51d211e27b5bf0"
+    }
+  },
+  "validation_scope": "Source diff check, pinned native read-only bytecode/source inspection, exact workflow-body synthetic retention controls; no Java compilation or native/JVM execution."
+}

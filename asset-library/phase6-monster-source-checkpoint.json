@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "locally_validated_source_rigs_only",
+  "archive_sha256": "b661df3f6c24a10bafc9c613b2838e9c25eadc63992dac5127acc9c12c95be76",
+  "validated_candidates": 23,
+  "distinct_source_meshes": 20,
+  "pilot": [
+    {
+      "id": "green_slime",
+      "vertices": 878,
+      "triangles": 1520,
+      "joints": 4,
+      "attack_ticks": 8,
+      "source_sha256": "e2d2049ebe8d243bd0f60a3f48a7e174444f641ebc40cbea2f6c23cb97a82519",
+      "runtime_registered": false
+    },
+    {
+      "id": "orc_warrior",
+      "vertices": 4412,
+      "triangles": 7344,
+      "joints": 43,
+      "attack_ticks": 18,
+      "source_sha256": "e61a37f8d9b2eee28928bdfad2c55e0798cc0a212e925cc5dcc66b243526c1a3",
+      "runtime_registered": false
+    },
+    {
+      "id": "young_dragon",
+      "vertices": 2870,
+      "triangles": 4562,
+      "joints": 13,
+      "attack_ticks": 24,
+      "source_sha256": "d219a29b5e928da26c24218a64284bbf999b88484a508ac6c01e0edad9f1f56c",
+      "runtime_registered": false
+    }
+  ]
+}

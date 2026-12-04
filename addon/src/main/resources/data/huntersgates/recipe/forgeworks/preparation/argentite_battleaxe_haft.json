@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "slrforge:handle_d"
+    },
+    {
+      "item": "sololeveling:mana_crystal_d"
+    }
+  ],
+  "tier": 2,
+  "mana": 60,
+  "time": 60,
+  "result": {
+    "id": "huntersgates:argentite_battleaxe_haft",
+    "count": 1
+  }
+}

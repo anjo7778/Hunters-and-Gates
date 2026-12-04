@@ -1,0 +1,558 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+index e22f5efd..1f5c6d0a 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -977,6 +977,10 @@ public final class RenderedModernTransitJourneys {
+                 facts.put("destination_platform_matches_stop",platform!=null&&platform.containsPos(leg.destination.inside())&&platform.containsPos(leg.destination.entrance()));
+                 if(vehicle!=null){
+                     facts.put("selected_native_state",nativeVehicleObservation(vehicle,true));
++                    var extra=vehicle.vehicleExtraData;
++                    if(force&&leg.arrived&&airMode(ride)&&extra.getThisPlatformId()==0&&extra.getNextPlatformId()==0
++                            &&extra.getThisRouteId()==0&&extra.getNextRouteId()==0)
++                        facts.put("native_final_platform_witness",nativeFinalPlatformWitness(vehicle,platform,leg.destinationPlatform));
+                     var head=vehicle.getHeadPositionAndTiltAngle().position();
+                     facts.put("passenger_head_distance_squared",p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z())));
+                     facts.put("allowed_distance",Math.max(48,vehicle.vehicleExtraData.getTotalVehicleLength()+32));
+@@ -1033,6 +1037,29 @@ public final class RenderedModernTransitJourneys {
+                 "observations_total",leg.movementObservationCount,"observations",List.copyOf(leg.movementObservations)));
+         LOG.info("HG_NATIVE_PASSENGER_MOVEMENT {}",encoded);
+     }
++    /** Two existing immutable path entries only, on a forced AIR arrival whose
++     * display metadata has advanced beyond the final platform. This mirrors
++     * NativePlatformArrival's read-only predicate; it never advances a journey. */
++    private static Map<String,Object> nativeFinalPlatformWitness(org.mtr.core.data.Vehicle vehicle,Platform platform,long destination){
++        var extra=vehicle.vehicleExtraData;double stoppingPoint=extra.getStoppingPoint();
++        int size=extra.immutablePath.size();
++        int index=Double.isFinite(stoppingPoint)&&size>0
++                ?org.mtr.core.tool.Utilities.getIndexFromConditionalList(extra.immutablePath,stoppingPoint):-1;
++        Map<String,Object> facts=new LinkedHashMap<>();facts.put("schema",1);
++        facts.put("native_vehicle",Long.toString(vehicle.getId()));facts.put("destination_platform",Long.toString(destination));
++        facts.put("matches_native_arrival",NativePlatformArrival.matches(vehicle,platform));
++        facts.put("previous_platform",Long.toString(extra.getPreviousPlatformId()));
++        facts.put("path_size",size);facts.put("path_index",index);facts.put("stopping_point",stoppingPoint);facts.put("stop_index",extra.getStopIndex());
++        if(index>=1&&index<size){
++            var completed=extra.immutablePath.get(index-1);var outgoing=extra.immutablePath.get(index);
++            facts.put("completed",Map.of("saved_rail",Long.toString(completed.getSavedRailBaseId()),
++                    "dwell_millis",completed.getDwellTime(),"end_distance",completed.getEndDistance(),"stop_index",completed.getStopIndex(),
++                    "first_endpoint_in_platform",platform!=null&&platform.containsPos(completed.getOrderedPosition1()),
++                    "second_endpoint_in_platform",platform!=null&&platform.containsPos(completed.getOrderedPosition2())));
++            facts.put("outgoing",Map.of("start_distance",outgoing.getStartDistance(),"stop_index",outgoing.getStopIndex()));
++        }
++        return Map.copyOf(facts);
++    }
+     private static List<Map<String,Object>> nativeCarPoseInputs(org.mtr.core.data.Vehicle vehicle){
+         var cars=vehicle.getVehicleCarsAndPositions();var result=new ArrayList<Map<String,Object>>();
+         for(int index=0;index<Math.min(cars.size(),32);index++){
+diff --git a/tests/test_air_timetable.py b/tests/test_air_timetable.py
+index 579f0afd..4ef63ac2 100644
+--- a/tests/test_air_timetable.py
++++ b/tests/test_air_timetable.py
+@@ -27,28 +27,28 @@ def wait_for_leg(leg,elapsed=500):
+ 
+ 
+ def example():
+-    leg={"mode":"FLIGHT","native_vehicle":"123","origin_platform":"11","destination_platform":"12","native_route":"71","start_tick":200,
++    leg={"mode":"FLIGHT","native_vehicle":"123","native_model":"mtr:a320","origin_platform":"11","destination_platform":"12","native_route":"71","start_tick":200,
+          "alighting":{"native_vehicle":"123","destination_platform":"12"}}
+     return wait_for_leg(leg),leg
+ 
+ class NativeAirTimetableContractTest(unittest.TestCase):
+-    def check(self,wait,leg):return gate.validate(wait,leg,0,{"123","124","125"})
++    def check(self,wait,leg):return gate.validate(wait,leg,0)
+     def test_private_offer_wait_spans_purchase_without_a_new_entry_or_deadline(self):
+         wait, leg = example()
+         purchase = wait["entry_server_tick"] + 1
+         original = deepcopy(wait)
+         with self.assertRaisesRegex(ValueError, "AIR wait entry tick"):
+-            gate.validate(wait, leg, purchase, {"123"})
+-        gate.validate(wait, leg, purchase, {"123"}, offer_before_purchase=True)
++            gate.validate(wait, leg, purchase)
++        gate.validate(wait, leg, purchase, offer_before_purchase=True)
+         self.assertEqual(wait, original)
+ 
+     def test_private_offer_cannot_reset_its_original_wait_after_purchase(self):
+         wait, leg = example()
+         with self.assertRaisesRegex(ValueError, "AIR wait entry tick"):
+-            gate.validate(wait, leg, wait["entry_server_tick"] - 1, {"123"}, offer_before_purchase=True)
++            gate.validate(wait, leg, wait["entry_server_tick"] - 1, offer_before_purchase=True)
+         wait["deadline_native_millis"] += 50
+         with self.assertRaises(ValueError):
+-            gate.validate(wait, leg, 195, {"123"}, offer_before_purchase=True)
++            gate.validate(wait, leg, 195, offer_before_purchase=True)
+ 
+     def test_valid_synthetic_contract_retains_original_max_two(self):
+         wait,leg=example();self.assertEqual(self.check(wait,leg)["budget_millis"],1420100)
+@@ -60,6 +60,14 @@ class NativeAirTimetableContractTest(unittest.TestCase):
+         wait["progress"][-1]["native_fleet"].append(extra)
+         body=deepcopy(wait["final_fleet"][0]);body.update(vehicle="124",on_route=False);wait["final_fleet"].append(body)
+         self.assertEqual(self.check(wait,leg)["observed_native_identities"],2)
++    def test_actual_boarded_body_can_join_the_original_pool_after_wait_entry(self):
++        wait,leg=example()
++        wait["entry_fleet"][0]["vehicle"]="122"
++        wait["progress"][0]["native_fleet"][0]["vehicle"]="122"
++        standby=deepcopy(wait["final_fleet"][0]);standby.update(vehicle="122",on_route=False)
++        wait["final_fleet"].insert(0,standby)
++        wait["progress"][-1]["native_fleet"].insert(0,{k:deepcopy(standby[k]) for k in gate.COMPACT})
++        self.assertEqual(self.check(wait,leg)["observed_native_identities"],2)
+     def test_native_wait_policy_mode_and_fixed_guard_cannot_be_relabeled(self):
+         changes=[lambda w:w.update(policy="finite_native_train_rotation_v1"),lambda w:w.update(native_transport_mode="TRAIN"),lambda w:w.update(stall_wall_limit_millis=240001),lambda w:w.update(fixture_total_limit_millis=4500000),lambda w:w.update(plan_fingerprint="bad")]
+         for change in changes:
+@@ -67,7 +75,7 @@ class NativeAirTimetableContractTest(unittest.TestCase):
+                 wait,leg=example();change(wait)
+                 with self.assertRaises(ValueError):self.check(wait,leg)
+     def test_changed_paid_route_platform_or_aircraft_fails(self):
+-        for key,value in [("mode","FERRY"),("origin_platform","99"),("destination_platform","99"),("native_route","99"),("native_vehicle","124")]:
++        for key,value in [("mode","FERRY"),("origin_platform","99"),("destination_platform","99"),("native_route","99"),("native_vehicle","124"),("native_model","different")]:
+             with self.subTest(key=key):
+                 wait,leg=example();leg[key]=value
+                 with self.assertRaises(ValueError):self.check(wait,leg)
+diff --git a/tests/test_modern_journeys.py b/tests/test_modern_journeys.py
+index a8a2eea0..e635c653 100644
+--- a/tests/test_modern_journeys.py
++++ b/tests/test_modern_journeys.py
+@@ -39,6 +39,44 @@ def rail_wait(boarding=200, elapsed=1000, origin="11", destination="12"):
+         "boarded_server_tick": boarding, "boarded_native_millis": entry + elapsed}
+ 
+ 
++def air_arrival_observations(name, receipt, leg):
++    """Synthetic terminal/body inputs only; never original native evidence."""
++    boarding = next(body for body in leg["native_wait"]["final_fleet"] if body["vehicle"] == leg["native_vehicle"])
++    body = {"vehicle": leg["native_vehicle"], "siding": boarding["siding"], "head": [100, 72, 0],
++        "moving": False, "on_route": True, "current_platform": leg["destination_platform"],
++        "next_platform": leg["origin_platform"], "current_route": leg["native_route"], "next_route": "0", "door_multiplier": 1}
++    terminal = {"observation": 2, "journey": name, "leg": 1, "ticket": receipt["ticket"],
++        "native_vehicle": leg["native_vehicle"], "server_tick": leg["arrival_tick"],
++        "player_uuid": identity(999), "player_alive": True, "server_position": [100, 72, 0],
++        "arrived_observed": True, "ticket_present": True, "ticket_status": "ARRIVED",
++        "native_plan_present": True, "native_simulator_present": True, "native_admission_ready": True,
++        "native_vehicle_present": True, "native_riding": name == "passenger_flight",
++        "destination_platform": leg["destination_platform"], "destination_platform_present": True,
++        "destination_platform_matches_stop": True, "fleet_snapshot_limit": 32, "native_fleet_size": 1,
++        "native_fleet": [deepcopy(body)], "selected_native_state": deepcopy(body),
++        "destination_exit": {"position": [100, 72, 0]}}
++    initial = {"observation": 1, "server_tick": leg["start_tick"], "native_vehicle": leg["native_vehicle"], "ticket": receipt["ticket"]}
++    return {"schema": 1, "kind": "native_passenger_movement_observation_v1", "interval_millis": 10_000,
++        "retained_limit": 32, "observations_total": 2, "observations": [initial, terminal]}
++
++
++def finite_final_stop(result, name):
++    """Synthetic exact-path proof for the native finite final-stop branch."""
++    leg = result["journeys"][name + "_journey"]["legs"][0]
++    terminal = result["native_journey_observations"][name + "_leg1"]["observations"][-1]
++    for body in (terminal["selected_native_state"], terminal["native_fleet"][0]):
++        body.update(current_platform="0", next_platform="0", current_route="0", next_route="0")
++    terminal["selected_native_state"].update(path_sections=4, stopping_point=200.0, stop_index=2)
++    terminal["native_final_platform_witness"] = {"schema": 1, "native_vehicle": leg["native_vehicle"],
++        "destination_platform": leg["destination_platform"], "matches_native_arrival": True,
++        "previous_platform": leg["destination_platform"], "path_size": 4, "path_index": 2,
++        "stopping_point": 200.0, "stop_index": 2, "completed": {"saved_rail": leg["destination_platform"],
++            "dwell_millis": 1200, "end_distance": 200.0, "stop_index": 1,
++            "first_endpoint_in_platform": True, "second_endpoint_in_platform": True},
++        "outgoing": {"start_distance": 200.0, "stop_index": 2}}
++    return terminal
++
++
+ def synthetic():
+     journeys = {}
+     for index, (name, mode) in enumerate((("bus", "BUS"), ("border_taxi", "TAXI")), 1):
+@@ -85,17 +123,19 @@ def synthetic():
+         if name == "metro_transfer": origin, destination = "f/1/0/metro_station/0", "f/1/0/metro_station/1"
+         ticket = identity(index); native_tickets.append(ticket)
+         legs = []
++        native = "124" if name == "passenger_flight" else "125" if name == "private_charter" else "123"
++        native_model = "mtr:a320" if mode == "FLIGHT" else "native_model"
+         for leg_index in range(count):
+             start, end = 200 + leg_index * 200, 300 + leg_index * 200
+             a = origin if leg_index == 0 else "f/1/0/rail_station/0"
+             b = destination if leg_index == count - 1 else "f/1/0/rail_station/0"
+-            legs.append({"mode": mode, "origin": a, "destination": b, "native_vehicle": "123", "native_model": "native_model",
++            legs.append({"mode": mode, "origin": a, "destination": b, "native_vehicle": native, "native_model": native_model,
+                 "start_tick": start, "arrival_tick": end, "travelled_metres": 100, "maximum_observed_step": 1,
+                 "maximum_altitude": 384 if mode == "FLIGHT" else 72, "countries": [1] if mode == "METRO" else [0, 1],
+-                "door": {"native_platform_validation": True, "native_model": "native_model", "car": 0,
++                "door": {"native_platform_validation": True, "native_model": native_model, "car": 0,
+                          "native_door_box": [0, 0, 0, 1, 2, 1], "world_target": [0, 72, 0]},
+-                "samples": [{"tick": start, "position": [0, 72, 0], "native_vehicle": "123", "arrived": False},
+-                            {"tick": end, "position": [100, 72, 0], "native_vehicle": "123", "arrived": True}]})
++                "samples": [{"tick": start, "position": [0, 72, 0], "native_vehicle": native, "arrived": False},
++                            {"tick": end, "position": [100, 72, 0], "native_vehicle": native, "arrived": True}]})
+             if mode in ("INTERNATIONAL_RAIL", "METRO"):
+                 platforms = ("12", "11") if name == "return_train" else (str(21 + leg_index), str(22 + leg_index)) if mode == "METRO" else ("11", "12")
+                 legs[-1].update(origin_platform=platforms[0], destination_platform=platforms[1], native_route="71",
+@@ -104,12 +144,14 @@ def synthetic():
+             elif mode == "FLIGHT":
+                 platforms=("12","11") if name=="private_charter" else ("11","12")
+                 legs[-1].update(origin_platform=platforms[0],destination_platform=platforms[1],native_route="71",
+-                    alighting={"native_vehicle":"123","destination_platform":platforms[1]})
++                    alighting={"native_vehicle":native,"destination_platform":platforms[1], "journey": name, "leg": 1,
++                        "server_tick": end + 4, "client_tick_after_exit": end + 1, "client_position_after_exit": [100, 72, 0],
++                        "server_position": [100, 72, 0], "expected_platform_position": [100, 72, 0], "distance_squared": 0})
+                 legs[-1]["native_wait"]=wait_for_leg(legs[-1], 5000 if name == "private_charter" else 500)
+         journeys[name + "_journey"] = {"ticket": ticket, "origin": origin, "destination": destination,
+             "paid": 100, "gold_before": 800000, "gold_after": 799900, "start_tick": 100, "arrival_tick": 1000,
+             "route_preload_requests": 0, "endpoint_chunk_requests": 10, "legs": legs,
+-            "chartered_native_aircraft": "123" if name == "private_charter" else "0"}
++            "chartered_native_aircraft": native if name == "private_charter" else "0"}
+     journeys["native_passenger_reload"] = {"arrived_count": 5, "duplicate_ticket_count": 0, "route_preload_requests": 0, "tickets": native_tickets}
+     aircraft = []
+     for index, (kind, (model, price, property_price, _)) in enumerate(gate.PRIVATE.items(), 700):
+@@ -149,10 +191,167 @@ def synthetic():
+     journeys["reopened_private_aircraft_renderer"] = deepcopy(helicopter["renderer"])
+     journeys["reopened_private_aircraft_storage"] = {k: helicopter[k] for k in ("registration", "native_entity", "owner_uuid", "native_data_sha256")}
+     journeys["reopened_private_aircraft_storage"]["duplicate_body_count"] = 0
+-    return {"fixture_total_limit_millis": 4_500_000, "journeys": journeys, "services": {"native_fleet_saved": ["123"]}}
++    observations = {name + "_leg1": air_arrival_observations(name, journeys[name + "_journey"], journeys[name + "_journey"]["legs"][0])
++        for name in ("passenger_flight", "private_charter")}
++    return {"fixture_total_limit_millis": 4_500_000, "journeys": journeys,
++        "services": {"native_fleet_saved": ["123", "124", "125"]}, "native_journey_observations": observations}
+ 
+ 
+ class ModernJourneyGateTests(unittest.TestCase):
++    def test_completed_public_or_charter_body_may_be_absent_from_later_saved_fleet(self):
++        for retired in (("124",), ("125",), ("124", "125")):
++            with self.subTest(retired=retired):
++                result = synthetic()
++                result["services"]["native_fleet_saved"] = [x for x in result["services"]["native_fleet_saved"] if x not in retired]
++                self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
++
++    def test_air_retirement_does_not_relax_exact_saved_to_reopened_fleet(self):
++        from test_modern_evidence import SOURCE, synthetic_report
++        report = synthetic_report(); journeys = synthetic()
++        report.update(fixture="modern_complete", fixture_total_limit_millis=4_500_000,
++            journeys=journeys["journeys"], native_journey_observations=journeys["native_journey_observations"])
++        report["services"]["native_fleet_saved"] = ["123"]
++        report["reload"]["native_fleet"] = ["123"]
++        gate.foundation.validate(report, SOURCE, 9); gate.validate_journeys(report)
++        for changed in ([], ["124"], ["123", "124"], ["123", "123"]):
++            with self.subTest(reopened=changed):
++                invalid = deepcopy(report); invalid["reload"]["native_fleet"] = changed
++                with self.assertRaises(ValueError): gate.foundation.validate(invalid, SOURCE, 9)
++
++    def test_train_saved_identity_requirement_remains(self):
++        result = synthetic(); result["services"]["native_fleet_saved"].remove("123")
++        with self.assertRaisesRegex(ValueError, "original saved fleet"): gate.validate_journeys(result)
++
++    def test_air_arrival_requires_the_contemporaneous_live_original_body(self):
++        changes = [lambda row: row.update(native_vehicle_present=False),
++            lambda row: row.pop("selected_native_state"),
++            lambda row: row["selected_native_state"].update(vehicle="999"),
++            lambda row: row["selected_native_state"].update(door_multiplier=True),
++            lambda row: row["selected_native_state"]["head"].__setitem__(2, False),
++            lambda row: row["native_fleet"][0].update(vehicle="999"),
++            lambda row: row.update(native_fleet=[]),
++            lambda row: row.update(native_fleet_size=33),
++            lambda row: row["native_fleet"].append(deepcopy(row["native_fleet"][0])),
++            lambda row: row.update(observation_error="native body unavailable")]
++        for name in ("passenger_flight", "private_charter"):
++            for change in changes:
++                with self.subTest(journey=name, change=change):
++                    result = synthetic(); change(result["native_journey_observations"][name + "_leg1"]["observations"][-1])
++                    with self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_air_terminal_body_must_be_stopped_at_the_paid_route_and_destination(self):
++        for key, value in (("siding", "999"), ("current_platform", "999"),
++                           ("on_route", False), ("moving", True), ("door_multiplier", 0)):
++            for name in ("passenger_flight", "private_charter"):
++                with self.subTest(journey=name, key=key):
++                    result = synthetic(); row = result["native_journey_observations"][name + "_leg1"]["observations"][-1]
++                    # A mutually consistent replacement still cannot borrow the original arrival.
++                    row["selected_native_state"][key] = value; row["native_fleet"][0][key] = value
++                    with self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_ordinary_air_destination_may_have_advanced_display_route_metadata(self):
++        for route in ("0", "999"):
++            result = synthetic()
++            for name in ("passenger_flight", "private_charter"):
++                terminal = result["native_journey_observations"][name + "_leg1"]["observations"][-1]
++                for body in (terminal["selected_native_state"], terminal["native_fleet"][0]): body["current_route"] = route
++            gate.validate_journeys(result)
++        # The actual paid boarding route is still immutable.
++        result["journeys"]["passenger_flight_journey"]["legs"][0]["native_route"] = "999"
++        with self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_finite_air_final_stop_requires_positive_exact_native_path_proof(self):
++        result = synthetic()
++        for name in ("passenger_flight", "private_charter"): finite_final_stop(result, name)
++        result["services"]["native_fleet_saved"] = ["123"]
++        self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
++
++    def test_zero_or_partial_metadata_alone_cannot_certify_air_arrival(self):
++        for name in ("passenger_flight", "private_charter"):
++            result = synthetic(); row = finite_final_stop(result, name); row.pop("native_final_platform_witness")
++            with self.subTest(journey=name, witness="missing"), self.assertRaises(ValueError): gate.validate_journeys(result)
++            for key in ("next_platform", "current_route", "next_route"):
++                result = synthetic(); row = finite_final_stop(result, name)
++                row["selected_native_state"][key] = "999"; row["native_fleet"][0][key] = "999"
++                with self.subTest(journey=name, nonzero=key), self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_finite_final_stop_rejects_wrong_body_platform_boundary_index_or_native_match(self):
++        changes = [lambda w: w.update(native_vehicle="999"), lambda w: w.update(destination_platform="999"),
++            lambda w: w.update(previous_platform="999"), lambda w: w.update(matches_native_arrival=False),
++            lambda w: w.update(matches_native_arrival=1), lambda w: w.update(path_size=5),
++            lambda w: w.update(path_index=0), lambda w: w.update(path_index=4),
++            lambda w: w.update(stopping_point=201.0), lambda w: w.update(stopping_point=True),
++            lambda w: w.update(stop_index=3), lambda w: w["completed"].update(saved_rail="999"),
++            lambda w: w["completed"].update(dwell_millis=0), lambda w: w["completed"].update(dwell_millis=1.5),
++            lambda w: w["completed"].update(end_distance=199.0), lambda w: w["outgoing"].update(start_distance=201.0),
++            lambda w: w["completed"].update(stop_index=0), lambda w: w["outgoing"].update(stop_index=3),
++            lambda w: w["completed"].update(first_endpoint_in_platform=False),
++            lambda w: w["completed"].update(second_endpoint_in_platform=False), lambda w: w.pop("completed"),
++            lambda w: w["outgoing"].update(start_distance=float("nan"))]
++        for name in ("passenger_flight", "private_charter"):
++            for change in changes:
++                with self.subTest(journey=name, change=change):
++                    result = synthetic(); row = finite_final_stop(result, name); change(row["native_final_platform_witness"])
++                    with self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_air_terminal_arrival_cannot_borrow_another_ticket_owner_or_time(self):
++        changes = [lambda row: row.update(ticket=identity(998)), lambda row: row.update(player_uuid=identity(998)),
++            lambda row: row.update(journey="another"), lambda row: row.update(leg=2),
++            lambda row: row.update(server_tick=299), lambda row: row.update(ticket_status="TRAVELLING"),
++            lambda row: row.update(arrived_observed=False), lambda row: row.update(ticket_present=False),
++            lambda row: row.update(destination_platform="999"), lambda row: row.update(destination_platform_matches_stop=False),
++            lambda row: row.update(player_alive=False), lambda row: row.update(native_riding="false")]
++        for name in ("passenger_flight", "private_charter"):
++            for change in changes:
++                with self.subTest(journey=name, change=change):
++                    result = synthetic(); change(result["native_journey_observations"][name + "_leg1"]["observations"][-1])
++                    with self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_air_terminal_observation_must_be_the_complete_bounded_tail(self):
++        changes = [lambda value: value.update(observations=[]), lambda value: value.update(observations_total=3),
++            lambda value: value.update(retained_limit=33), lambda value: value["observations"][-1].update(observation=1)]
++        for change in changes:
++            result = synthetic(); change(result["native_journey_observations"]["passenger_flight_leg1"])
++            with self.assertRaises(ValueError): gate.validate_journeys(result)
++        result = synthetic(); result.pop("native_journey_observations")
++        with self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_air_movement_identity_payment_and_arrived_tickets_remain_mandatory(self):
++        changes = [lambda trip: trip.update(gold_after=trip["gold_before"]), lambda trip: trip.update(paid=0),
++            lambda trip: trip["legs"][0]["samples"].insert(1, {"tick": 250, "position": [50, 72, 0], "native_vehicle": "999"}),
++            lambda trip: trip["legs"][0]["samples"][-1].update(native_vehicle="999"),
++            lambda trip: trip["legs"][0]["samples"][-1].update(arrived=False),
++            lambda trip: trip["legs"][0]["samples"][0].update(tick=199)]
++        for name in ("passenger_flight", "private_charter"):
++            for change in changes:
++                with self.subTest(journey=name, change=change):
++                    result = synthetic(); change(result["journeys"][name + "_journey"])
++                    with self.assertRaises(ValueError): gate.validate_journeys(result)
++        for key, value in (("arrived_count", 4), ("duplicate_ticket_count", 1), ("tickets", [identity(998)] * 5)):
++            result = synthetic(); result["journeys"]["native_passenger_reload"][key] = value
++            with self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_air_live_arrival_does_not_replace_actual_client_and_platform_alighting(self):
++        changes = [lambda row: row.update(native_vehicle="999"), lambda row: row.update(destination_platform="999"),
++            lambda row: row.update(journey="another"), lambda row: row.update(leg=2),
++            lambda row: row.update(server_tick=299), lambda row: row.update(server_tick=1001),
++            lambda row: row.pop("client_position_after_exit"), lambda row: row.update(client_tick_after_exit=-1),
++            lambda row: row.update(expected_platform_position=[101, 72, 0]),
++            lambda row: row.update(server_position=[103, 72, 0], distance_squared=9),
++            lambda row: row.update(server_position=[103, 72, 0], distance_squared=0)]
++        for name in ("passenger_flight", "private_charter"):
++            for change in changes:
++                with self.subTest(journey=name, change=change):
++                    result = synthetic(); change(result["journeys"][name + "_journey"]["legs"][0]["alighting"])
++                    with self.assertRaises(ValueError): gate.validate_journeys(result)
++
++    def test_air_terminal_native_rider_flag_may_precede_or_follow_async_exit(self):
++        for riding in (True, False):
++            result = synthetic()
++            for name in ("passenger_flight", "private_charter"):
++                result["native_journey_observations"][name + "_leg1"]["observations"][-1]["native_riding"] = riding
++            gate.validate_journeys(result)
++
+     def test_public_flight_and_charter_require_their_actual_bound_air_wait(self):
+         changes=[lambda leg:leg.pop("native_wait"),lambda leg:leg["native_wait"].update(policy="finite_native_train_rotation_v1"),
+             lambda leg:leg["native_wait"].update(deadline_native_millis=9_999_999),lambda leg:leg.update(origin_platform="99"),
+diff --git a/tools/verify_air_timetable.py b/tools/verify_air_timetable.py
+index 08a61098..40fb6021 100644
+--- a/tools/verify_air_timetable.py
++++ b/tools/verify_air_timetable.py
+@@ -82,7 +82,7 @@ def _fleet(value,schedules,active_key,known,*,compact):
+         require(all(active[sid]==int(row[active_key]) for sid,row in by_side.items()),"Native AIR schedule and actual occupancy disagree")
+     return rows
+ 
+-def validate(value,leg,ticket_start,fleet,*,offer_before_purchase=False):
++def validate(value,leg,ticket_start,*,offer_before_purchase=False):
+     wait=mapping(value,"Frozen native AIR wait")
+     for key,expected in {"schema":1,"quantum_millis":QUANTUM,"stop_grace_millis":STOP_GRACE,"stall_wall_limit_millis":STALL_LIMIT,"fixture_total_limit_millis":TOTAL_LIMIT}.items():
+         require(type(wait.get(key)) is int and wait[key]==expected,"AIR wait changed its "+key+" contract")
+@@ -91,7 +91,10 @@ def validate(value,leg,ticket_start,fleet,*,offer_before_purchase=False):
+     for key in ("origin_platform","destination_platform","native_route"):
+         require(wait.get(key)==identity(leg.get(key),"Paid AIR "+key),"AIR observation differs from actual paid platforms/route")
+     origin,destination,route=(wait[k] for k in ("origin_platform","destination_platform","native_route"));require(origin!=destination,"AIR platforms identical")
+-    vehicle=identity(leg.get("native_vehicle"),"Actual boarded aircraft");require(vehicle in fleet,"Actual aircraft absent from saved original fleet")
++    # A finite scheduled or chartered body may finish its circuit before the
++    # later world-save snapshot. Bind boarding to its contemporaneous native
++    # fleet below; saved-to-reopened fleet equality belongs to the reload gate.
++    vehicle=identity(leg.get("native_vehicle"),"Actual boarded aircraft")
+     alighting=mapping(leg.get("alighting"),"Actual native AIR alighting")
+     require(alighting.get("destination_platform")==destination and alighting.get("native_vehicle")==vehicle,"AIR wait differs from actual destination/vehicle")
+     boarding=integer(leg.get("start_tick"),ticket_start,LONG_MAX,"Actual AIR boarding tick")
+@@ -132,6 +135,7 @@ def validate(value,leg,ticket_start,fleet,*,offer_before_purchase=False):
+     completed=_fleet(wait.get("final_fleet"),wait["final_schedules"],"active_at_capture",known,compact=False)
+     require({v:{k:x[k] for k in COMPACT} for v,x in completed.items()}==last_fleet,"AIR final observation differs from actual boarded fleet")
+     require(vehicle in completed and completed[vehicle]["on_route"] and any(x["siding"]==completed[vehicle]["siding"] and x["serves_itinerary"] for x in final),"Boarded aircraft not active on original paid itinerary")
++    require(leg.get("native_model") in completed[vehicle]["models"],"Boarded AIR model differs from actual native car definitions")
+     require(len(final_active)==1 and final_active[0][0]==completed[vehicle]["siding"],"AIR boarded vehicle differs from sole active siding")
+     require(completed[vehicle]["next_platform"]==destination and route in (completed[vehicle]["current_route"],completed[vehicle]["next_route"]),"Actual boarded AIR body differs from paid route/destination")
+     require(wait.get("boarded_native_vehicle")==vehicle and type(wait.get("boarded_server_tick")) is int and wait["boarded_server_tick"]==previous_tick and type(wait.get("boarded_native_millis")) is int and wait["boarded_native_millis"]==previous_native,"AIR boarding differs from final native observation")
+diff --git a/tools/verify_modern_journeys.py b/tools/verify_modern_journeys.py
+index b7cd2845..1f477cf9 100644
+--- a/tools/verify_modern_journeys.py
++++ b/tools/verify_modern_journeys.py
+@@ -214,6 +214,127 @@ def samples(values, entity, key, speed, label, allow_alighting=False):
+     return travelled
+ 
+ 
++def validate_air_destination(terminal, selected, leg):
++    """Mirror native ordinary and finite-final-stop arrival evidence."""
++    if selected["current_platform"] == leg["destination_platform"]:
++        # Native display-route metadata may already describe the outgoing path.
++        # The boarded route/destination remains fixed by the AIR wait verifier.
++        return
++    require(all(selected[key] == "0" for key in ("current_platform", "next_platform", "current_route", "next_route")),
++            "The live original AIR body is not at its paid destination platform.")
++    witness = mapping(terminal.get("native_final_platform_witness"), "Native finite final-platform witness")
++    require(set(witness) == {"schema", "native_vehicle", "destination_platform", "matches_native_arrival", "previous_platform",
++                            "path_size", "path_index", "stopping_point", "stop_index", "completed", "outgoing"},
++            "Native finite final-platform witness is incomplete or has unknown fields.")
++    integer(witness.get("schema"), 1, 1, "Native finite final-platform schema")
++    require(witness.get("native_vehicle") == leg["native_vehicle"] and witness.get("destination_platform") == leg["destination_platform"]
++            and witness.get("previous_platform") == leg["destination_platform"] and witness.get("matches_native_arrival") is True,
++            "Native finite final-platform witness lacks the original body and positive destination match.")
++    size = integer(witness.get("path_size"), 2, 131072, "Native finite path size")
++    integer(selected.get("path_sections"), size, size, "Observed original native path size")
++    integer(witness.get("path_index"), 1, size - 1, "Native completed/outgoing path boundary")
++    stop = number(witness.get("stopping_point"), -math.inf, math.inf, "Native finite stopping point")
++    require(number(selected.get("stopping_point"), -math.inf, math.inf, "Observed original native stopping point") == stop,
++            "Native finite stopping point differs from the selected live body.")
++    stop_index = integer(witness.get("stop_index"), 1, 2 ** 31 - 1, "Native outgoing stop index")
++    integer(selected.get("stop_index"), stop_index, stop_index, "Observed original native stop index")
++    completed = mapping(witness.get("completed"), "Native completed platform path")
++    outgoing = mapping(witness.get("outgoing"), "Native outgoing siding path")
++    require(set(completed) == {"saved_rail", "dwell_millis", "end_distance", "stop_index", "first_endpoint_in_platform", "second_endpoint_in_platform"}
++            and set(outgoing) == {"start_distance", "stop_index"}, "Native final-platform path entries are incomplete or unbounded.")
++    require(completed.get("saved_rail") == leg["destination_platform"] and completed.get("first_endpoint_in_platform") is True
++            and completed.get("second_endpoint_in_platform") is True, "Native completed path does not lie inside the paid destination platform.")
++    integer(completed.get("dwell_millis"), 1, 2 ** 63 - 1, "Native completed platform dwell")
++    require(number(completed.get("end_distance"), -math.inf, math.inf, "Native completed platform end") == stop
++            and number(outgoing.get("start_distance"), -math.inf, math.inf, "Native outgoing siding start") == stop,
++            "Native final-platform path does not share its exact observed stopping boundary.")
++    integer(completed.get("stop_index"), stop_index - 1, stop_index - 1, "Native completed platform stop index")
++    integer(outgoing.get("stop_index"), stop_index, stop_index, "Native outgoing path stop index")
++
++
++def validate_air_arrival(result, receipt, leg, name, index, owner):
++    """Bind the completed leg to the live original body at actual arrival.
++
++    ARRIVED samples carry the cached boarded ID. The forced server observation
++    supplies the separate live-body lookup and fleet witness before later native
++    circuit retirement; it does not claim to observe that retirement callback.
++    """
++    container = mapping(mapping(result.get("native_journey_observations"), "Native movement observations")
++                        .get(f"{name}_leg{index + 1}"), "Original AIR movement observation")
++    for key, expected in (("schema", 1), ("interval_millis", 10_000), ("retained_limit", 32)):
++        integer(container.get(key), expected, expected, "AIR observation " + key)
++    require(container.get("kind") == "native_passenger_movement_observation_v1", "AIR arrival observation kind changed.")
++    total = integer(container.get("observations_total"), 1, 2 ** 63 - 1, "AIR movement observation count")
++    observations = container.get("observations")
++    require(type(observations) is list and len(observations) == min(total, 32), "AIR movement observation tail is missing or unbounded.")
++    previous_tick = leg["start_tick"]
++    for offset, supplied in enumerate(observations):
++        terminal = mapping(supplied, "Original AIR movement observation row")
++        ordinal = total - len(observations) + offset + 1
++        integer(terminal.get("observation"), ordinal, ordinal, "AIR movement observation ordinal")
++        previous_tick = integer(terminal.get("server_tick"), previous_tick, leg["arrival_tick"], "AIR movement observation tick")
++        require(terminal.get("native_vehicle") == leg["native_vehicle"] and terminal.get("ticket") == receipt["ticket"],
++                "AIR movement observation changed the original body or paid ticket.")
++    require(previous_tick == leg["arrival_tick"] and leg["samples"][0]["tick"] == leg["start_tick"]
++            and leg["samples"][-1]["tick"] == leg["arrival_tick"], "AIR arrival is not bound to the actual leg sample times.")
++    require(terminal.get("journey") == name and type(terminal.get("leg")) is int and terminal["leg"] == index + 1
++            and terminal.get("player_uuid") == owner and "observation_error" not in terminal,
++            "AIR terminal observation belongs to another journey, leg or passenger, or is incomplete.")
++    for key in ("arrived_observed", "ticket_present", "player_alive", "native_plan_present", "native_simulator_present",
++                "native_admission_ready", "native_vehicle_present", "destination_platform_present", "destination_platform_matches_stop"):
++        require(terminal.get(key) is True, "AIR terminal observation lacks " + key + ".")
++    require(terminal.get("ticket_status") == "ARRIVED" and terminal.get("destination_platform") == leg["destination_platform"],
++            "AIR terminal observation does not confirm the paid destination arrival.")
++    # Native removal from the rider list and the later client exit are asynchronous.
++    # Both true and false occur in genuine terminal observations of successful trips.
++    require(type(terminal.get("native_riding")) is bool, "AIR terminal native rider state is missing.")
++    position = finite_vector(terminal.get("server_position"), 3, "AIR terminal passenger position")
++    require(position == leg["samples"][-1]["position"], "AIR arrival sample differs from its contemporaneous passenger position.")
++    integer(terminal.get("fleet_snapshot_limit"), 32, 32, "AIR terminal native fleet limit")
++    size = integer(terminal.get("native_fleet_size"), 1, 32, "AIR terminal complete native fleet size")
++    fleet = terminal.get("native_fleet")
++    require(type(fleet) is list and len(fleet) == size, "AIR terminal fleet is missing or truncated.")
++    rows = {}; previous_id = None
++    body_fields = {"vehicle", "siding", "head", "moving", "on_route", "current_platform", "next_platform", "current_route", "next_route", "door_multiplier"}
++    for supplied in fleet:
++        body = mapping(supplied, "AIR terminal native body")
++        require(set(body) == body_fields, "AIR terminal native body is incomplete or has unknown fields.")
++        native = verify_native_timetable.identity(body.get("vehicle"), "AIR terminal native vehicle")
++        require(previous_id is None or int(native) > previous_id, "AIR terminal native fleet is duplicated or reordered.")
++        previous_id = int(native); rows[native] = body
++        verify_native_timetable.identity(body.get("siding"), "AIR terminal native siding")
++        for key in ("current_platform", "next_platform", "current_route", "next_route"):
++            verify_native_timetable.identity(body.get(key), "AIR terminal " + key, zero=True)
++        finite_vector(body.get("head"), 3, "AIR terminal native head")
++        require(type(body.get("moving")) is bool and type(body.get("on_route")) is bool, "AIR terminal native motion state is missing.")
++        number(body.get("door_multiplier"), -1, 1, "AIR terminal native doors")
++    native = leg["native_vehicle"]
++    selected = mapping(terminal.get("selected_native_state"), "Live original AIR arrival body")
++    finite_vector(selected.get("head"), 3, "Live original AIR arrival head")
++    number(selected.get("door_multiplier"), -1, 1, "Live original AIR arrival doors")
++    require(native in rows and {key: selected.get(key) for key in body_fields} == rows[native],
++            "AIR arrival lacks one matching live original body in the complete native fleet.")
++    boarded = next(body for body in leg["native_wait"]["final_fleet"] if body["vehicle"] == native)
++    require(selected.get("siding") == boarded["siding"] and selected.get("on_route") is True
++            and selected.get("moving") is False and selected["door_multiplier"] > 0,
++            "The live original AIR body is not stopped with open doors on its original siding's route.")
++    validate_air_destination(terminal, selected, leg)
++    alighting = mapping(leg.get("alighting"), "Actual AIR alighting")
++    require(alighting.get("journey") == name and type(alighting.get("leg")) is int and alighting["leg"] == index + 1,
++            "AIR alighting belongs to another journey or leg.")
++    integer(alighting.get("server_tick"), leg["arrival_tick"], receipt["arrival_tick"], "Actual AIR alighting server tick")
++    integer(alighting.get("client_tick_after_exit"), 0, 2 ** 63 - 1, "Actual AIR client exit tick")
++    finite_vector(alighting.get("client_position_after_exit"), 3, "Actual AIR client exit position")
++    server = finite_vector(alighting.get("server_position"), 3, "Actual AIR alighting server position")
++    target = finite_vector(alighting.get("expected_platform_position"), 3, "Actual AIR alighting platform position")
++    destination = mapping(terminal.get("destination_exit"), "AIR terminal destination exit")
++    require(target == finite_vector(destination.get("position"), 3, "AIR observed destination exit position"),
++            "AIR alighting changed its observed destination exit.")
++    distance = number(alighting.get("distance_squared"), 0, 9, "Actual AIR alighting distance")
++    require(distance < 9 and math.isclose(distance, math.dist(server, target) ** 2, rel_tol=1e-9, abs_tol=1e-8),
++            "Actual AIR alighting is outside the generated destination platform.")
++
++
+ def validate_navigation(value, bus, owner):
+     value = mapping(value, "Native terminal road directions")
+     require(uuid(value.get("player_uuid"), "Road direction player") == owner
+@@ -344,15 +465,15 @@ def validate_journeys(result):
+             require(leg.get("mode") == mode and leg.get("origin") == previous, "Native transfer itinerary is disconnected.")
+             facility(leg.get("destination")); previous = leg["destination"]
+             native = leg.get("native_vehicle")
+-            require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
+             begin = integer(leg.get("start_tick"), start, end, "Native boarding tick")
+             if mode in ("INTERNATIONAL_RAIL", "METRO"):
++                require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
+                 verify_native_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet, expected_mode="TRAIN")
+                 if index:
+                     require(legs[index - 1]["destination_platform"] == leg["origin_platform"],
+                             "The paid native rail transfer changes its actual connecting platform.")
+             elif mode == "FLIGHT":
+-                verify_air_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet,
++                verify_air_timetable.validate(leg.get("native_wait"), leg, start,
+                                               offer_before_purchase=name == "private_charter")
+             integer(leg.get("arrival_tick"), begin + 1, end, "Native alighting tick")
+             distance = number(leg.get("travelled_metres"), 8, 32768, "Actual native travel distance")
+@@ -368,6 +489,7 @@ def validate_journeys(result):
+             values = leg.get("samples")
+             samples(values, native, "native_vehicle", 12, name)
+             require(values[-1].get("arrived") is True, "Native samples lack actual arrival.")
++            if mode == "FLIGHT": validate_air_arrival(result, receipt, leg, name, index, next(iter(owners)))
+             countries = leg.get("countries")
+             # CountryState.countryAt returns -1 outside any configured country.
+             # The controlled fixture has countries 0 and 1; neutral flight space

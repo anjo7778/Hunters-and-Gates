@@ -49,9 +49,18 @@ public final class NativeSocietyPresentationBridge {
         String tier = status.get().registeredRank().name();
         if (profile.nationalLevel) tier += " • NATION";
         if (worldRank > 0) tier += " • #" + worldRank;
-        String visible = "[" + tier + "] " + name;
+        String role = com.huntersandgates.immersion.AssociationRolePresentation.publicLabel(
+                level.getServer(), profile.hunterId);
+        String visible = "[" + tier + "] " + name + (role.isEmpty() ? "" : " • " + role);
+        var mark = com.huntersandgates.immersion.GuildBrandingService.publicMemberMark(level.getServer(),profile);
+        var projected = Component.literal(visible).setStyle(original.getStyle());
+        if (mark != null) {
+            String suffix = " • [" + mark.name() + "]";
+            projected.append(Component.literal(suffix).withStyle(style ->
+                    style.withColor(net.minecraft.network.chat.TextColor.fromRgb(mark.color()))));
+            visible += suffix;
+        }
         hunter.getPersistentData().putString(HunterPresenceManager.TAG_DISPLAY_NAME, visible);
-        Component projected = Component.literal(visible).setStyle(original.getStyle());
         if (!projected.equals(original)) hunter.setCustomName(projected);
     }
 

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "scope": "isolated_full_profile_native_npc_acceptance",
+  "status": "pass",
+  "source_commit": "ec6a15077bdd284a2c29f5bb24274874411cbaaf",
+  "source_tree": "82a5336ea312ae74ab19e2d6c6a564b307522098",
+  "source_base_commit": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "source_base_tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+  "source_delta": "One native fixture bounded-wait correction, strict verifier/tests, documentation, and diagnostic-only workflow; production code unchanged.",
+  "run_id": 47167507695,
+  "job_id": 144471536352,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47167507695",
+  "artifact_id": 15755914415,
+  "artifact_bytes": 5440888,
+  "artifact_sha256": "e2145b412637ac87e9741dd75a0fe9ce16a409f88366b8d18f140999b0bd559c",
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "gates": {
+    "normal_build": "pass",
+    "god_npc_evidence_tests": 22,
+    "separate_player_native": {
+      "expected": 1,
+      "passed": 1,
+      "original_inputs": 9,
+      "crystal_outcome": "NONE",
+      "treasure_outcome": "NONE"
+    },
+    "ordinary_unique_refusals": {
+      "expected": 1,
+      "passed": 1
+    },
+    "separate_npc_native": {
+      "expected": 1,
+      "passed": 1,
+      "original_inputs": 9
+    }
+  },
+  "geometry": {
+    "native_unavailable_observations": 0,
+    "native_search_recoveries": 0,
+    "native_wait_recovery_branch_exercised": false,
+    "policy": "recheck_native_geometry_within_original_combat_budget",
+    "combat_tick_limit": 10000,
+    "attack_limit": 400
+  },
+  "actual_encounter": {
+    "native_ticks": 3032,
+    "melee_hits": 95,
+    "controlled_melee_attacks": 112,
+    "player_altar_strikes": 120,
+    "actual_death_events": 1,
+    "actual_drop_events": 1,
+    "original_gate_unloaded_through_pickup": true,
+    "core_pickup_elapsed_ticks": 2723
+  },
+  "actual_return_recovery": {
+    "injured": true,
+    "native_injury_days": 3,
+    "controlled_native_recovery_cycles": 3,
+    "owner": "IndependentHunterPopulation.advanceDay",
+    "cycle_before": 1,
+    "cycle_after": 4,
+    "original_frame_held": true,
+    "frame_listing_cycle": 4,
+    "all_injury_durations_claimed": false
+  },
+  "disclosed_controls": {
+    "helper_survival_control": "exact_native_body_incoming_damage_cancellation",
+    "helper_survival_interventions": 490,
+    "helper_survival_damage_types": [
+      "fall",
+      "inWall",
+      "mob"
+    ],
+    "nonwinning_helpers_ai_paused": true,
+    "qualified_player_altar_participation": true,
+    "preprovisioned_original_frame_and_alternative": true,
+    "native_cycles_before": 1,
+    "native_cycles_after": 21,
+    "seven_elapsed_gameplay_days": false,
+    "maximum_player_step": 4,
+    "peak_dungeon_chunks": 12,
+    "unchanged_chunk_limit": 16
+  },
+  "native_checkpoints": {
+    "npc-aegis-funded-escrow.nbt": {
+      "compressed_bytes": 1002805,
+      "nbt_accounted_bytes": 36935679,
+      "native_hunter_profiles": 2819
+    },
+    "npc-aegis-restored-escrow.nbt": {
+      "compressed_bytes": 1003032,
+      "nbt_accounted_bytes": 36938555,
+      "native_hunter_profiles": 2819
+    }
+  },
+  "compressed_file_cap": 8388608,
+  "nbt_accounting_budget": 67108864,
+  "original_npc_artifact_sha256": {
+    "native.xml": "06f2c987f1f1ea9f41aad4ee085f380898580df1c2bd64f500075ebb3de8fe4d",
+    "evidence.json": "ef51fc486c2074ba8ea13f40175daed3d792f670274e866cabda3481f2477764",
+    "fresh-world.marker": "21ce9e7808ba0ceb497cb4eaec3b562cd3bd63d6eb165ff94844f6c2282d9e21",
+    "source-manifest.json": "b7190f293ff40cfb306b8f45ab4215dd2b53f285c63fb164ba61f3a4c7b3227a",
+    "native-data/npc-aegis-acquired-inventory.nbt": "79d30a52663bf435d3ae34c5da24235689a19f8938bfb39b30a1c15447ce2487",
+    "native-data/huntersgates_unique_aegis.dat": "2885056783484ba3d88f50755bd27562336b2258ca72f89c422c4ed21b8c00bb",
+    "native-data/npc-aegis-funded-escrow.nbt": "3c21cd3796be80a545cbde23586f20c18ff6aca46c8c50a7acd1c14f5d859bbf",
+    "native-data/npc-aegis-restored-escrow.nbt": "cfcab5fe05a114574a8b8576676a285d0c61452c9c32e1ecb52241ebd766b0a7",
+    "native-data/npc-aegis-restored-ledger.dat": "aec0279a85766af5e057017d591f9c82aabb8dc2c8cf522c7aa7161f119930ab"
+  },
+  "source_verification": {
+    "exact_git_tree_and_all_changed_blobs_verified": true,
+    "critical_git_sources": 19,
+    "critical_native_manifest_sources": 15,
+    "hosted_manifest_source_files": 2555,
+    "hosted_compiled_files": 2462,
+    "hosted_clean_complete_workspace_verified": true,
+    "local_complete_workspace_reread": false,
+    "local_original_receipts_reverified": true
+  },
+  "qualification_documentation": {
+    "git_blob": "06a8ee1122f4a5d49fdee4687b5714e27f70edfe",
+    "sha256": "811a87a0ea9c13f14af1adcac0a6dc44c001b649b48117b708cd4c9b617c5c1a",
+    "derived_after_tested_source": true,
+    "branch_updated_after_success": false
+  },
+  "remaining": "Complete combined-source release gates remain owned by the parent workstream. The earlier combined Linux failure remains failed; this run had no empty search and does not demonstrate a native geometry wait recovery."
+}

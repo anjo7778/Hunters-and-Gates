@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.AtomicSocietySaveProviderTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-03T17:53:09.774Z" hostname="ip-10-0-128-132" time="0.429">
+  <properties/>
+  <testcase name="failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.054"/>
+  <testcase name="failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.346"/>
+  <testcase name="nativeDeleteSharingPolicyPreservesOriginalAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.023"/>
+  <testcase name="realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.005"/>
+  <system-out><![CDATA[HG_WORKSHOP_RESTART_PATH=fail_then_halt:L3RtcC9qdW5pdC0xNjI2MTg4NTEwMjc4NjcxMzMzMC93b3JsZC1zYXZlLeS4lueVjC3DpS9zb2NpZXR5LmRhdA==
+HG_WORKSHOP_RESTART_PATH=read_then_retry:L3RtcC9qdW5pdC0xNjI2MTg4NTEwMjc4NjcxMzMzMC93b3JsZC1zYXZlLeS4lueVjC3DpS9zb2NpZXR5LmRhdA==
+HG_WORKSHOP_SAVE_PROVIDER={"os_name":"Linux","java_specification":"21","java_version":"21.0.13.1","provider":"sun.nio.fs.LinuxFileSystemProvider","file_store_type":"ext4","linux_lock_outcome":"unsupported_delete_sharing_then_atomic_replace_and_retry","original_bytes_preserved":true}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

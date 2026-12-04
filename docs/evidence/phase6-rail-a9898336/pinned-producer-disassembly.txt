@@ -1,0 +1,571 @@
+Pure-Python static bytecode disassembly; no JVM execution.
+Input SLR1.3.3.jar SHA256 06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb
+Member net/solocraft/worldgen/VillageUtilityStructureInjector.class
+Class SHA256 872eccfe7ca2610af1366d6aa45965e84ec0cebdf16ecbf7a35a050366ea713c
+LineNumberTable labels are original; branch operands are relative offsets.
+
+METHOD inject(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;Lnet/minecraft/core/Holder;Ljava/util/Optional;)Ljava/util/Optional;
+  SOURCE_LINE 66
+  0000 aload_1
+  0001 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.isVanillaVillageStartPool(Lnet/minecraft/core/Holder;)Z
+  0004 ifeq 10
+  0007 aload_2
+  0008 invokevirtual java/util/Optional.isEmpty()Z
+  0011 ifeq 5
+  SOURCE_LINE 67
+  0014 aload_2
+  0015 areturn
+  SOURCE_LINE 69
+  0016 aload_2
+  0017 invokevirtual java/util/Optional.get()Ljava/lang/Object;
+  0020 checkcast net/minecraft/world/level/levelgen/structure/Structure$GenerationStub
+  0023 astore_3
+  SOURCE_LINE 70
+  0024 aload_3
+  0025 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationStub.getPiecesBuilder()Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;
+  0028 astore 4
+  SOURCE_LINE 71
+  0030 aload_0
+  0031 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.villageSeed(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;)J
+  0034 invokestatic net/minecraft/util/RandomSource.create(J)Lnet/minecraft/util/RandomSource;
+  0037 astore 5
+  SOURCE_LINE 72
+  0039 aload 5
+  0041 bipush 16
+  0043 invokeinterface net/minecraft/util/RandomSource.nextInt(I)I | 2 | 0
+  0048 istore 6
+  SOURCE_LINE 73
+  0050 aload 5
+  0052 getstatic net/solocraft/worldgen/VillageUtilityStructureInjector.SEARCH_RADII[I
+  0055 arraylength
+  0056 invokeinterface net/minecraft/util/RandomSource.nextInt(I)I | 2 | 0
+  0061 istore 7
+  SOURCE_LINE 75
+  0063 aload_0
+  0064 aload 4
+  0066 getstatic net/solocraft/worldgen/VillageUtilityStructureInjector.EVALUATORLnet/minecraft/resources/ResourceLocation;
+  0069 iload 6
+  0071 iload 7
+  0073 iconst_0
+  0074 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.addPiece(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;Lnet/minecraft/resources/ResourceLocation;III)V
+  SOURCE_LINE 76
+  0077 aload_0
+  0078 aload 4
+  0080 getstatic net/solocraft/worldgen/VillageUtilityStructureInjector.INSTANCE_ENTRANCELnet/minecraft/resources/ResourceLocation;
+  0083 iload 6
+  0085 bipush 8
+  0087 iadd
+  0088 iload 7
+  0090 getstatic net/solocraft/worldgen/VillageUtilityStructureInjector.SEARCH_RADII[I
+  0093 arraylength
+  0094 iconst_3
+  0095 idiv
+  0096 iadd
+  0097 iconst_1
+  0098 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.addPiece(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;Lnet/minecraft/resources/ResourceLocation;III)V
+  SOURCE_LINE 80
+  0101 new net/minecraft/world/level/levelgen/structure/Structure$GenerationStub
+  0104 dup
+  0105 aload_3
+  0106 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationStub.position()Lnet/minecraft/core/BlockPos;
+  0109 aload 4
+  SOURCE_LINE 81
+  0111 invokestatic com/mojang/datafixers/util/Either.right(Ljava/lang/Object;)Lcom/mojang/datafixers/util/Either;
+  0114 invokespecial net/minecraft/world/level/levelgen/structure/Structure$GenerationStub.<init>(Lnet/minecraft/core/BlockPos;Lcom/mojang/datafixers/util/Either;)V
+  SOURCE_LINE 80
+  0117 invokestatic java/util/Optional.of(Ljava/lang/Object;)Ljava/util/Optional;
+  0120 areturn
+
+METHOD addPiece(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;Lnet/minecraft/resources/ResourceLocation;III)V
+  SOURCE_LINE 87
+  0000 aload_0
+  0001 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.structureTemplateManager()Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;
+  0004 astore 6
+  SOURCE_LINE 88
+  0006 aload_2
+  SOURCE_LINE 89
+  0007 invokevirtual net/minecraft/resources/ResourceLocation.toString()Ljava/lang/String;
+  0010 getstatic net/solocraft/worldgen/VillageUtilityStructureInjector.PROCESSORSLnet/minecraft/core/Holder;
+  SOURCE_LINE 88
+  0013 invokestatic net/minecraft/world/level/levelgen/structure/pools/StructurePoolElement.single(Ljava/lang/String;Lnet/minecraft/core/Holder;)Ljava/util/function/Function;
+  0016 getstatic net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool$Projection.RIGIDLnet/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool$Projection;
+  SOURCE_LINE 90
+  0019 invokeinterface java/util/function/Function.apply(Ljava/lang/Object;)Ljava/lang/Object; | 2 | 0
+  0024 checkcast net/minecraft/world/level/levelgen/structure/pools/StructurePoolElement
+  0027 astore 7
+  SOURCE_LINE 91
+  0029 aconst_null
+  0030 astore 8
+  SOURCE_LINE 93
+  0032 iconst_0
+  0033 istore 9
+  0035 iload 9
+  0037 getstatic net/solocraft/worldgen/VillageUtilityStructureInjector.SEARCH_RADII[I
+  0040 arraylength
+  0041 if_icmpge 218
+  SOURCE_LINE 95
+  0044 getstatic net/solocraft/worldgen/VillageUtilityStructureInjector.SEARCH_RADII[I
+  0047 iload 9
+  0049 iload 4
+  0051 iadd
+  0052 getstatic net/solocraft/worldgen/VillageUtilityStructureInjector.SEARCH_RADII[I
+  0055 arraylength
+  0056 invokestatic java/lang/Math.floorMod(II)I
+  0059 iaload
+  0060 istore 10
+  SOURCE_LINE 97
+  0062 iconst_0
+  0063 istore 11
+  0065 iload 11
+  0067 bipush 16
+  0069 if_icmpge 184
+  SOURCE_LINE 99
+  0072 iload 11
+  0074 iload_3
+  0075 iadd
+  0076 iload 9
+  0078 iconst_3
+  0079 imul
+  0080 iadd
+  0081 bipush 16
+  0083 invokestatic java/lang/Math.floorMod(II)I
+  0086 istore 12
+  SOURCE_LINE 101
+  0088 iload 12
+  0090 i2d
+  0091 ldc2_w 3.141592653589793
+  0094 dmul
+  0095 ldc2_w 2.0
+  0098 dmul
+  0099 ldc2_w 16.0
+  0102 ddiv
+  0103 dstore 13
+  SOURCE_LINE 102
+  0105 aload_0
+  0106 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos()Lnet/minecraft/world/level/ChunkPos;
+  0109 invokevirtual net/minecraft/world/level/ChunkPos.getMiddleBlockX()I
+  0112 dload 13
+  SOURCE_LINE 103
+  0114 invokestatic java/lang/Math.cos(D)D
+  0117 iload 10
+  0119 i2d
+  0120 dmul
+  0121 invokestatic java/lang/Math.round(D)J
+  0124 l2i
+  0125 iadd
+  0126 istore 15
+  SOURCE_LINE 104
+  0128 aload_0
+  0129 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos()Lnet/minecraft/world/level/ChunkPos;
+  0132 invokevirtual net/minecraft/world/level/ChunkPos.getMiddleBlockZ()I
+  0135 dload 13
+  SOURCE_LINE 105
+  0137 invokestatic java/lang/Math.sin(D)D
+  0140 iload 10
+  0142 i2d
+  0143 dmul
+  0144 invokestatic java/lang/Math.round(D)J
+  0147 l2i
+  0148 iadd
+  0149 istore 16
+  SOURCE_LINE 106
+  0151 iload 12
+  0153 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.rotationFacingVillage(I)Lnet/minecraft/world/level/block/Rotation;
+  0156 astore 17
+  SOURCE_LINE 107
+  0158 aload_0
+  0159 aload 6
+  0161 aload 7
+  0163 aload 17
+  0165 iload 15
+  0167 iload 16
+  0169 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.placementAt(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;Lnet/minecraft/world/level/block/Rotation;II)Lnet/solocraft/worldgen/VillageUtilityStructureInjector$Placement;
+  0172 astore 18
+  SOURCE_LINE 109
+  0174 aload 18
+  0176 ifnull 71
+  0179 aload_1
+  0180 aload 18
+  0182 invokevirtual net/solocraft/worldgen/VillageUtilityStructureInjector$Placement.box()Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
+  0185 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.collides(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;)Z
+  0188 ifeq 6
+  SOURCE_LINE 110
+  0191 goto 56
+  SOURCE_LINE 111
+  0194 aload 8
+  0196 ifnull 16
+  0199 aload 18
+  SOURCE_LINE 112
+  0201 invokevirtual net/solocraft/worldgen/VillageUtilityStructureInjector$Placement.slope()I
+  0204 aload 8
+  0206 invokevirtual net/solocraft/worldgen/VillageUtilityStructureInjector$Placement.slope()I
+  0209 if_icmpge 7
+  SOURCE_LINE 113
+  0212 aload 18
+  0214 astore 8
+  SOURCE_LINE 114
+  0216 aload 18
+  0218 invokevirtual net/solocraft/worldgen/VillageUtilityStructureInjector$Placement.slope()I
+  0221 iconst_4
+  0222 if_icmpgt 25
+  0225 aload 18
+  SOURCE_LINE 115
+  0227 invokevirtual net/solocraft/worldgen/VillageUtilityStructureInjector$Placement.waterDepth()I
+  0230 iconst_1
+  0231 if_icmpgt 16
+  SOURCE_LINE 116
+  0234 aload_1
+  0235 aload 6
+  0237 aload 7
+  0239 aload 17
+  0241 aload 18
+  0243 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.add(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;Lnet/minecraft/world/level/block/Rotation;Lnet/solocraft/worldgen/VillageUtilityStructureInjector$Placement;)V
+  SOURCE_LINE 117
+  0246 return
+  SOURCE_LINE 98
+  0247 iinc 11 | 1
+  0250 goto -185
+  SOURCE_LINE 94
+  0253 iinc 9 | 1
+  0256 goto -221
+  SOURCE_LINE 122
+  0259 aload 8
+  0261 ifnull 19
+  SOURCE_LINE 123
+  0264 aload_1
+  0265 aload 6
+  0267 aload 7
+  0269 aload 8
+  0271 invokevirtual net/solocraft/worldgen/VillageUtilityStructureInjector$Placement.rotation()Lnet/minecraft/world/level/block/Rotation;
+  0274 aload 8
+  0276 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.add(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;Lnet/minecraft/world/level/block/Rotation;Lnet/solocraft/worldgen/VillageUtilityStructureInjector$Placement;)V
+  SOURCE_LINE 125
+  0279 return
+  SOURCE_LINE 131
+  0280 iload 5
+  0282 ifne 7
+  0285 iconst_1
+  0286 goto 4
+  0289 iconst_m1
+  0290 istore 9
+  SOURCE_LINE 132
+  0292 aload_0
+  0293 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos()Lnet/minecraft/world/level/ChunkPos;
+  0296 invokevirtual net/minecraft/world/level/ChunkPos.getMiddleBlockX()I
+  0299 iload 9
+  0301 bipush 112
+  0303 imul
+  0304 iadd
+  0305 istore 10
+  SOURCE_LINE 133
+  0307 aload_0
+  0308 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkPos()Lnet/minecraft/world/level/ChunkPos;
+  0311 invokevirtual net/minecraft/world/level/ChunkPos.getMiddleBlockZ()I
+  0314 iload 9
+  0316 bipush 48
+  0318 imul
+  0319 isub
+  0320 istore 11
+  SOURCE_LINE 134
+  0322 iload 9
+  0324 ifle 9
+  SOURCE_LINE 135
+  0327 getstatic net/minecraft/world/level/block/Rotation.COUNTERCLOCKWISE_90Lnet/minecraft/world/level/block/Rotation;
+  0330 goto 6
+  0333 getstatic net/minecraft/world/level/block/Rotation.CLOCKWISE_90Lnet/minecraft/world/level/block/Rotation;
+  0336 astore 12
+  SOURCE_LINE 136
+  0338 aload_0
+  0339 aload 6
+  0341 aload 7
+  0343 aload 12
+  0345 iload 10
+  0347 iload 11
+  0349 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.placementAt(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;Lnet/minecraft/world/level/block/Rotation;II)Lnet/solocraft/worldgen/VillageUtilityStructureInjector$Placement;
+  0352 astore 13
+  SOURCE_LINE 138
+  0354 aload 13
+  0356 ifnull 15
+  SOURCE_LINE 139
+  0359 aload_1
+  0360 aload 6
+  0362 aload 7
+  0364 aload 12
+  0366 aload 13
+  0368 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.add(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;Lnet/minecraft/world/level/block/Rotation;Lnet/solocraft/worldgen/VillageUtilityStructureInjector$Placement;)V
+  SOURCE_LINE 140
+  0371 return
+
+METHOD placementAt(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/world/level/levelgen/structure/pools/StructurePoolElement;Lnet/minecraft/world/level/block/Rotation;II)Lnet/solocraft/worldgen/VillageUtilityStructureInjector$Placement;
+  SOURCE_LINE 145
+  0000 aload_2
+  0001 aload_1
+  0002 getstatic net/minecraft/core/BlockPos.ZEROLnet/minecraft/core/BlockPos;
+  0005 aload_3
+  0006 invokevirtual net/minecraft/world/level/levelgen/structure/pools/StructurePoolElement.getBoundingBox(Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Rotation;)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
+  0009 astore 6
+  SOURCE_LINE 147
+  0011 iload 4
+  0013 aload 6
+  SOURCE_LINE 148
+  0015 invokevirtual net/minecraft/world/level/levelgen/structure/BoundingBox.minX()I
+  0018 aload 6
+  0020 invokevirtual net/minecraft/world/level/levelgen/structure/BoundingBox.maxX()I
+  0023 iadd
+  0024 iconst_2
+  0025 invokestatic java/lang/Math.floorDiv(II)I
+  0028 isub
+  0029 istore 7
+  SOURCE_LINE 149
+  0031 iload 5
+  0033 aload 6
+  SOURCE_LINE 150
+  0035 invokevirtual net/minecraft/world/level/levelgen/structure/BoundingBox.minZ()I
+  0038 aload 6
+  0040 invokevirtual net/minecraft/world/level/levelgen/structure/BoundingBox.maxZ()I
+  0043 iadd
+  0044 iconst_2
+  0045 invokestatic java/lang/Math.floorDiv(II)I
+  0048 isub
+  0049 istore 8
+  SOURCE_LINE 151
+  0051 iload 7
+  0053 aload 6
+  0055 invokevirtual net/minecraft/world/level/levelgen/structure/BoundingBox.minX()I
+  0058 iadd
+  0059 istore 9
+  SOURCE_LINE 152
+  0061 iload 7
+  0063 aload 6
+  0065 invokevirtual net/minecraft/world/level/levelgen/structure/BoundingBox.maxX()I
+  0068 iadd
+  0069 istore 10
+  SOURCE_LINE 153
+  0071 iload 8
+  0073 aload 6
+  0075 invokevirtual net/minecraft/world/level/levelgen/structure/BoundingBox.minZ()I
+  0078 iadd
+  0079 istore 11
+  SOURCE_LINE 154
+  0081 iload 8
+  0083 aload 6
+  0085 invokevirtual net/minecraft/world/level/levelgen/structure/BoundingBox.maxZ()I
+  0088 iadd
+  0089 istore 12
+  SOURCE_LINE 155
+  0091 iconst_5
+  0092 newarray 10
+  0094 dup
+  0095 iconst_0
+  0096 aload_0
+  0097 iload 4
+  0099 iload 5
+  SOURCE_LINE 156
+  0101 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.surfaceHeight(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;II)I
+  0104 iastore
+  0105 dup
+  0106 iconst_1
+  0107 aload_0
+  0108 iload 9
+  0110 iload 11
+  SOURCE_LINE 157
+  0112 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.surfaceHeight(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;II)I
+  0115 iastore
+  0116 dup
+  0117 iconst_2
+  0118 aload_0
+  0119 iload 9
+  0121 iload 12
+  SOURCE_LINE 158
+  0123 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.surfaceHeight(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;II)I
+  0126 iastore
+  0127 dup
+  0128 iconst_3
+  0129 aload_0
+  0130 iload 10
+  0132 iload 11
+  SOURCE_LINE 159
+  0134 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.surfaceHeight(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;II)I
+  0137 iastore
+  0138 dup
+  0139 iconst_4
+  0140 aload_0
+  0141 iload 10
+  0143 iload 12
+  SOURCE_LINE 160
+  0145 invokestatic net/solocraft/worldgen/VillageUtilityStructureInjector.surfaceHeight(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;II)I
+  0148 iastore
+  0149 astore 13
+  SOURCE_LINE 162
+  0151 ldc 2147483647
+  0153 istore 14
+  SOURCE_LINE 163
+  0155 ldc -2147483648
+  0157 istore 15
+  SOURCE_LINE 164
+  0159 aload 13
+  0161 astore 16
+  0163 aload 16
+  0165 arraylength
+  0166 istore 17
+  0168 iconst_0
+  0169 istore 18
+  0171 iload 18
+  0173 iload 17
+  0175 if_icmpge 34
+  0178 aload 16
+  0180 iload 18
+  0182 iaload
+  0183 istore 19
+  SOURCE_LINE 165
+  0185 iload 14
+  0187 iload 19
+  0189 invokestatic java/lang/Math.min(II)I
+  0192 istore 14
+  SOURCE_LINE 166
+  0194 iload 15
+  0196 iload 19
+  0198 invokestatic java/lang/Math.max(II)I
+  0201 istore 15
+  SOURCE_LINE 164
+  0203 iinc 18 | 1
+  0206 goto -35
+  SOURCE_LINE 168
+  0209 aload 13
+  0211 iconst_0
+  0212 iaload
+  0213 istore 16
+  SOURCE_LINE 169
+  0215 aload_0
+  0216 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkGenerator()Lnet/minecraft/world/level/chunk/ChunkGenerator;
+  0219 iload 4
+  0221 iload 5
+  0223 getstatic net/minecraft/world/level/levelgen/Heightmap$Types.OCEAN_FLOOR_WGLnet/minecraft/world/level/levelgen/Heightmap$Types;
+  0226 aload_0
+  SOURCE_LINE 171
+  0227 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.heightAccessor()Lnet/minecraft/world/level/LevelHeightAccessor;
+  0230 aload_0
+  SOURCE_LINE 172
+  0231 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.randomState()Lnet/minecraft/world/level/levelgen/RandomState;
+  SOURCE_LINE 169
+  0234 invokevirtual net/minecraft/world/level/chunk/ChunkGenerator.getBaseHeight(IILnet/minecraft/world/level/levelgen/Heightmap$Types;Lnet/minecraft/world/level/LevelHeightAccessor;Lnet/minecraft/world/level/levelgen/RandomState;)I
+  0237 istore 17
+  SOURCE_LINE 173
+  0239 new net/minecraft/core/BlockPos
+  0242 dup
+  0243 iload 7
+  0245 iload 16
+  0247 iload 8
+  0249 invokespecial net/minecraft/core/BlockPos.<init>(III)V
+  0252 astore 18
+  SOURCE_LINE 174
+  0254 aload_2
+  0255 aload_1
+  0256 aload 18
+  0258 aload_3
+  0259 invokevirtual net/minecraft/world/level/levelgen/structure/pools/StructurePoolElement.getBoundingBox(Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Rotation;)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
+  0262 astore 19
+  SOURCE_LINE 175
+  0264 new net/solocraft/worldgen/VillageUtilityStructureInjector$Placement
+  0267 dup
+  0268 aload 18
+  0270 aload 19
+  0272 aload_3
+  0273 iload 15
+  0275 iload 14
+  0277 isub
+  0278 iconst_0
+  0279 iload 16
+  0281 iload 17
+  0283 isub
+  SOURCE_LINE 176
+  0284 invokestatic java/lang/Math.max(II)I
+  0287 invokespecial net/solocraft/worldgen/VillageUtilityStructureInjector$Placement.<init>(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Lnet/minecraft/world/level/block/Rotation;II)V
+  SOURCE_LINE 175
+  0290 areturn
+
+METHOD surfaceHeight(Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;II)I
+  SOURCE_LINE 181
+  0000 aload_0
+  0001 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.chunkGenerator()Lnet/minecraft/world/level/chunk/ChunkGenerator;
+  0004 iload_1
+  0005 iload_2
+  0006 getstatic net/minecraft/world/level/levelgen/Heightmap$Types.WORLD_SURFACE_WGLnet/minecraft/world/level/levelgen/Heightmap$Types;
+  0009 aload_0
+  SOURCE_LINE 182
+  0010 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.heightAccessor()Lnet/minecraft/world/level/LevelHeightAccessor;
+  0013 aload_0
+  SOURCE_LINE 183
+  0014 invokevirtual net/minecraft/world/level/levelgen/structure/Structure$GenerationContext.randomState()Lnet/minecraft/world/level/levelgen/RandomState;
+  SOURCE_LINE 181
+  0017 invokevirtual net/minecraft/world/level/chunk/ChunkGenerator.getBaseHeight(IILnet/minecraft/world/level/levelgen/Heightmap$Types;Lnet/minecraft/world/level/LevelHeightAccessor;Lnet/minecraft/world/level/levelgen/RandomState;)I
+  0020 ireturn
+
+METHOD <clinit>()V
+  SOURCE_LINE 32
+  0000 ldc_w 'sololeveling'
+  0003 ldc_w 'istanceenterance'
+  SOURCE_LINE 33
+  0006 invokestatic net/minecraft/resources/ResourceLocation.fromNamespaceAndPath(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+  0009 putstatic net/solocraft/worldgen/VillageUtilityStructureInjector.INSTANCE_ENTRANCELnet/minecraft/resources/ResourceLocation;
+  SOURCE_LINE 34
+  0012 ldc_w 'sololeveling'
+  0015 ldc_w 'evaluation'
+  SOURCE_LINE 35
+  0018 invokestatic net/minecraft/resources/ResourceLocation.fromNamespaceAndPath(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+  0021 putstatic net/solocraft/worldgen/VillageUtilityStructureInjector.EVALUATORLnet/minecraft/resources/ResourceLocation;
+  SOURCE_LINE 36
+  0024 new net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessorList
+  0027 dup
+  0028 getstatic net/minecraft/world/level/levelgen/structure/templatesystem/BlockIgnoreProcessor.STRUCTURE_BLOCKLnet/minecraft/world/level/levelgen/structure/templatesystem/BlockIgnoreProcessor;
+  SOURCE_LINE 37
+  0031 invokestatic java/util/List.of(Ljava/lang/Object;)Ljava/util/List;
+  0034 invokespecial net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessorList.<init>(Ljava/util/List;)V
+  SOURCE_LINE 36
+  0037 invokestatic net/minecraft/core/Holder.direct(Ljava/lang/Object;)Lnet/minecraft/core/Holder;
+  0040 putstatic net/solocraft/worldgen/VillageUtilityStructureInjector.PROCESSORSLnet/minecraft/core/Holder;
+  SOURCE_LINE 39
+  0043 bipush 10
+  0045 newarray 10
+  0047 dup
+  0048 iconst_0
+  0049 bipush 28
+  0051 iastore
+  0052 dup
+  0053 iconst_1
+  0054 bipush 34
+  0056 iastore
+  0057 dup
+  0058 iconst_2
+  0059 bipush 40
+  0061 iastore
+  0062 dup
+  0063 iconst_3
+  0064 bipush 46
+  0066 iastore
+  0067 dup
+  0068 iconst_4
+  0069 bipush 52
+  0071 iastore
+  0072 dup
+  0073 iconst_5
+  0074 bipush 58
+  0076 iastore
+  0077 dup
+  0078 bipush 6
+  0080 bipush 64
+  0082 iastore
+  0083 dup
+  0084 bipush 7
+  0086 bipush 72
+  0088 iastore
+  0089 dup
+  0090 bipush 8
+  0092 bipush 80
+  0094 iastore
+  0095 dup
+  0096 bipush 9
+  0098 bipush 92
+  0100 iastore
+  0101 putstatic net/solocraft/worldgen/VillageUtilityStructureInjector.SEARCH_RADII[I
+  0104 return

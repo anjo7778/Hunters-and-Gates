@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "scope": "Original hosted sanctuary vault capture success followed by native trophy readiness failure; authored bounds and caption repair pending rerun",
+  "status": "failed",
+  "release_acceptance": false,
+  "source_commit": "c4e9c7fef21cc29093d070aad712fb7b1afc6efa",
+  "pull_request_head": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+  "run_id": 47072327477,
+  "job_id": 144134808422,
+  "artifact_id": 15702347899,
+  "artifact_sha256": "36b3996313eaffa743020b85f2a4a0ddf3d773cbdb05bd018e6c16fa705b8129",
+  "checks": 2670,
+  "captures": 302,
+  "current_step": "native sanctuary trophy displays reach rendered client",
+  "error": "java.lang.IllegalStateException: Timed out: native sanctuary trophy displays reach rendered client; screen=none",
+  "step_deadline_seconds": 120,
+  "sanctuary": {
+    "vault_deposited": true,
+    "vault_item": "minecraft:iron_sword",
+    "foreign_checkpoint_rejected": true,
+    "vault_damage": 37,
+    "plot_index": 0,
+    "vault_slots": 54,
+    "origin": [
+      0.5,
+      81.0,
+      0.5
+    ],
+    "owner_checkpoint_verified": true,
+    "unlock_level": 200,
+    "native_gallery": true,
+    "sanctuary_vault_deposit_captured": true,
+    "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+    "vault_deposit_inventory_count": 0,
+    "vault_fixture": "One explicitly provisioned worn, named and serialized native sword; no acquisition or reward claim",
+    "vault_deposited_sha256": "82a2c3411559809fb7c87c355644e866c810a1ed7252119895f71faa2f24907f",
+    "native_entry": true,
+    "sanctuary_residence_captured": true,
+    "vault_serial": "ac341847-f7b3-4a99-967b-c958b780fbfa",
+    "vault_deposit_storage_count": 1,
+    "fixture": "Temporary native System/level eligibility and empty gear in disposable world; no natural unlock claim",
+    "vault_stack_sha256": "82a2c3411559809fb7c87c355644e866c810a1ed7252119895f71faa2f24907f"
+  },
+  "vault_capture": {
+    "page": "",
+    "construct_age": 0,
+    "sanctuary": {
+      "screen_class": "net.minecraft.client.gui.screens.inventory.ContainerScreen",
+      "vault_slots": 54,
+      "menu_id": 1,
+      "stack_count": 1,
+      "menu_type": "minecraft:generic_9x6",
+      "dimension": "huntersgates:system_sanctuary",
+      "plot_index": 0,
+      "scene_frames": 8,
+      "stack_serial": "ac341847-f7b3-4a99-967b-c958b780fbfa",
+      "stack_sha256": "82a2c3411559809fb7c87c355644e866c810a1ed7252119895f71faa2f24907f",
+      "screen_menu_identity": true,
+      "physical_layout_verified": true,
+      "menu_class": "net.minecraft.world.inventory.ChestMenu",
+      "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae"
+    },
+    "width": 960,
+    "native_theme_surfaces": 0,
+    "construct_kind": -2,
+    "sha256": "f2dffbd746677b116b202accf36e9db439832bbe958b4634258317b3fe091a48",
+    "world_frame": 8735,
+    "height": 540,
+    "filename": "sanctuary_vault_deposit.png",
+    "screen": "hunter_society_hub",
+    "gui_height": 270,
+    "native_frame_scale": 1.0,
+    "native_frame_drawn": false,
+    "native_theme_labels": 0,
+    "viewpoint": "native game screen",
+    "gui_width": 480,
+    "sampled_colors": 321,
+    "client_actor_scale": 1.0,
+    "registered_ranks": [
+      "SS",
+      "SSS",
+      "EX",
+      "X"
+    ]
+  },
+  "capture_diagnostics": {
+    "sanctuary_residence": {
+      "construct_kind": -1,
+      "frames_considered": 4,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": true,
+      "first_rejection_counts": {
+        "WORLD_SETTLING": 3
+      },
+      "last_rejection": "WORLD_SETTLING",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    },
+    "sanctuary_vault_deposit": {
+      "construct_kind": -2,
+      "frames_considered": 2,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": true,
+      "first_rejection_counts": {
+        "GUI_SETTLING": 1
+      },
+      "last_rejection": "GUI_SETTLING",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    }
+  },
+  "original_capture_review": [
+    {
+      "file": "sanctuary_residence.png",
+      "reviewed": true,
+      "observation": "Original native residence geometry and avatar visible; native level, new-skill and chat overlays cover parts of the scene."
+    },
+    {
+      "file": "sanctuary_vault_deposit.png",
+      "reviewed": true,
+      "observation": "Actual unobscured central System Vault native six-row menu; one worn iron sword in its first stored slot; the original inventory location is empty. Native metadata binds the exact conserved serial and stack hash."
+    },
+    {
+      "file": "failure-frame.png",
+      "reviewed": true,
+      "observation": "All three original native trophy captions are visibly rendered above their pedestals, but the full-size captions overlap. This directly distinguishes rendered bodies from the stale culling bounds rejected by the readiness probe."
+    }
+  ],
+  "native_contract_source_sha256": {
+    "net/minecraft/world/entity/Display.java": "3a672818335be44c57f1c20ee7db2018a1181793e2443f93aad7f011bf1fe683",
+    "net/minecraft/client/renderer/entity/EntityRenderer.java": "9e423b1641469c5d1404db0b91201c11360048388bb4f6867b24fe71dda87ee2",
+    "net/minecraft/client/renderer/entity/DisplayRenderer.java": "ea78f2d3f07a2fe7ade5048fcb532f4e1b102ea2ff3a4f7c2b9b6fe349959992"
+  },
+  "diagnosis": "Native Display zero width/height sets noCulling=true and leaves its culling AABB at the initial world origin; the probe strictly frustum-checks that stale box. Original frame shows the real native renderer draws the labels while the probe waits.",
+  "repair": "Give the authored native display finite 2-by-1 bounds and a half-scale Transformation, keeping exact IDs, the existing frustum check, three required frames and the 120-second deadline unchanged.",
+  "repair_executed": false,
+  "withdrawal_capture_present": false,
+  "later_unexecuted": [
+    "target melee",
+    "native AI sparring",
+    "return",
+    "world reconnect",
+    "inside sanctuary reconnect",
+    "vault withdrawal"
+  ],
+  "files": {
+    "diagnostic-latest.log.txt.gz": {
+      "bytes": 19231,
+      "sha256": "b55dce6cdf0b9d6791f9570130c74f04cb09f8a32ae8ac8c25500355499f07ac"
+    },
+    "failure-frame.png": {
+      "bytes": 190201,
+      "sha256": "d1701481456ba8319c3d191c72859c1d16a2c7c7291e0a7b923aed211b4b8bd7"
+    },
+    "result.json.gz": {
+      "bytes": 77163,
+      "sha256": "05726958838370c13b67792e640129c9f7b1d30dbb5fe722207093ad89ddaa0f"
+    },
+    "sanctuary_residence.png": {
+      "bytes": 324033,
+      "sha256": "af67d87f967846656c6741c676be5028dd3d6525e6e9da2f062cb351c7c2d481"
+    },
+    "sanctuary_vault_deposit.png": {
+      "bytes": 178988,
+      "sha256": "f2dffbd746677b116b202accf36e9db439832bbe958b4634258317b3fe091a48"
+    }
+  }
+}

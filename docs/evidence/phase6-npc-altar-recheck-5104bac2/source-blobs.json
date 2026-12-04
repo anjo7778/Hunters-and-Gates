@@ -1,0 +1,30 @@
+{
+  "base": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "fixture": {
+    "path": "/home/agent/phase6-npc-altar-fix/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "name": "NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "bytes": 78812,
+    "sha": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+    "sha256": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121",
+    "returned_sha": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b"
+  },
+  "verifier_files": [
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "sha": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "bytes": 27770,
+      "sha256": "acee0c07e7f3b9f92104a98dcda96b9974399fec4dad43b7637a867b83bf2960",
+      "sha": "5c0232a8905956b25eed782d81aeafde14b392a2",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "qualification": "Source and tooling only; actual new Windows/Linux/core native acquisitions still required"
+}

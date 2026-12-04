@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "slrforge:handle_c"
+    },
+    {
+      "item": "huntersgates:mithril_moonblade_wrap_focus"
+    }
+  ],
+  "tier": 3,
+  "mana": 100,
+  "time": 100,
+  "result": {
+    "id": "huntersgates:mithril_moonblade_wrapped_grip",
+    "count": 1
+  }
+}

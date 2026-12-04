@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "huntersgates:raw_voidsteel"
+  },
+  "result": {
+    "id": "huntersgates:voidsteel_ingot",
+    "count": 1
+  },
+  "experience": 2,
+  "cookingtime": 300
+}

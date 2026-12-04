@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:young_dragon_scale"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "sololeveling:mana_crystal_c"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:flame_crystal",
+    "count": 1
+  }
+}

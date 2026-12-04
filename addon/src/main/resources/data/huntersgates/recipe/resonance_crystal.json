@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:argentite_ingot"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "sololeveling:mana_crystal_c"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:resonance_crystal",
+    "count": 1
+  }
+}

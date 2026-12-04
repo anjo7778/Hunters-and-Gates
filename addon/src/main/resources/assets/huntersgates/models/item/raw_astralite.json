@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "huntersgates:item/phase6/raw_astralite"
+  }
+}

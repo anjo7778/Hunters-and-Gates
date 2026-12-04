@@ -7,3 +7,6 @@ addon/src/main/resources/assets/** -text whitespace=cr-at-eol,-blank-at-eol
 addon/src/main/resources/META-INF/licenses/** -text whitespace=cr-at-eol,-blank-at-eol
 asset-library/sources/** -text whitespace=cr-at-eol,-blank-at-eol
 asset-library/licenses/** -text whitespace=cr-at-eol,-blank-at-eol
+# Original diagnostic receipts retain the captured bytes and their SHA-256,
+# including Windows XML/JSON line endings.
+docs/evidence/** -text whitespace=cr-at-eol,-blank-at-eol

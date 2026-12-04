@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "kind": "derived_exact_source_sanctuary_component_qualification",
+  "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+  "source_tree": "7dc6e1f22b8a2721f1ed77666bf4b79f5f312d11",
+  "run_id": 47184678426,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47184678426",
+  "status": "PASS_FOCUSED_NATIVE_AND_FULL_RENDERED_CLIENT",
+  "combined_candidate_acceptance": false,
+  "release_acceptance": false,
+  "production_blobs_unchanged_across_v1_v2_v3": {
+    "addon/src/main/java/com/huntersandgates/endgame/PrivateSanctuary.java": "3049bdce85a88f8d835eeb6178826a37b425ef36",
+    "addon/src/main/java/com/huntersandgates/endgame/SanctuaryLayout.java": "6580ffd1822316db7ef1714ca6cc39967525c276"
+  },
+  "canonical_port_file_count": 5,
+  "canonical_port_map": "source-port-map.json",
+  "portable_patch_sha256": "2c8f71b6c6ac2e52a93d14f63ee8c9a0ed110ed068dc86c330478046fe2e312b",
+  "native": {
+    "profiles": {
+      "v3_profiles_passed": 2,
+      "expected_cases_per_profile": 2,
+      "source_hashes_per_profile_matched_to_exact_git_bytes": 9,
+      "original_compiled_hashes_per_profile_retained": 11,
+      "compiled_hashes_identical_across_profiles_by_class_name": true,
+      "v2_original_failures_per_profile": {
+        "expected": 2,
+        "passed": 1
+      },
+      "no_failed_prior_run_reclassified": true,
+      "scope": "Focused synchronous native components only; no full-suite, natural reconnect or release claim."
+    },
+    "source_binding": "native/source-binding.json",
+    "manifest": "native/manifest.json",
+    "artifacts": [
+      {
+        "id": 15764053228,
+        "bytes": 11139,
+        "sha256": "85e3062b6f7e2afd1778f750a97a00063aa628a886924153708b4a3d7551c991"
+      },
+      {
+        "id": 15763958084,
+        "bytes": 10587,
+        "sha256": "764002b66d6482fda6b8cac21d16c75984a22708892252ea95915510c5264084"
+      }
+    ],
+    "observed_gallery_status": {
+      "original_bodies": 3,
+      "world_query_bodies": 0,
+      "sections": [
+        "HIDDEN",
+        "HIDDEN",
+        "HIDDEN"
+      ],
+      "identity_evidence": "Exact-object/UUID/section assertions in actual passing native cases; original collector log contains [UUID] redactions."
+    }
+  },
+  "clients": [
+    {
+      "source_commit": "96c10f1aa4fc9a34f1e7fe0f0863f5d61329368b",
+      "run_id": 47178919826,
+      "job_id": 144512386451,
+      "artifact_id": 15761834687,
+      "zip_bytes": 70279520,
+      "zip_sha256": "88cf4fc4b13949d80b75857d66e39cbb52f5962375dc27cca44d7f8ef1484c1b",
+      "archive_members": 447,
+      "strict_verifiers_passed": [
+        "verify_client_smoke",
+        "verify_phase2_appearance",
+        "verify_history_client"
+      ],
+      "checks": 3528,
+      "screenshots": 400,
+      "result_bytes": 1118000,
+      "result_sha256": "50a1de90eb9abb8fc204a5969404fc630e77a69249235f07eff1c53e3ca25419",
+      "result_git_blob": "91719eed522fd9c79b55711ed41e8515ff3c8a28",
+      "bundle_path": "prior-client-v1",
+      "observer_window_complete": true,
+      "first_guard_due_tick_inferred_from_entity_id": 20,
+      "native_status": "FAIL_1_OF_2_EACH_PRESERVED"
+    },
+    {
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "run_id": 47181320004,
+      "job_id": 144521076463,
+      "artifact_id": 15764942096,
+      "zip_bytes": 70220980,
+      "zip_sha256": "ce19048bd555a1f64126e140282359697f203bab9647010a70bc3823279ca851",
+      "archive_members": 447,
+      "strict_verifiers_passed": [
+        "verify_client_smoke",
+        "verify_phase2_appearance",
+        "verify_history_client"
+      ],
+      "checks": 3528,
+      "screenshots": 400,
+      "result_bytes": 1121092,
+      "result_sha256": "3ef020748de57032e6c5d6bf308a959ce107cf09293e4a03de42038b1c61b2f4",
+      "result_git_blob": "04435ee38fc29242beffdf1850615066dfaca047",
+      "bundle_path": "prior-client-v2",
+      "observer_window_complete": true,
+      "first_guard_due_tick_inferred_from_entity_id": 18,
+      "native_status": "FAIL_1_OF_2_EACH_PRESERVED"
+    },
+    {
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "run_id": 47184678426,
+      "job_id": 144533237304,
+      "artifact_id": 15765845750,
+      "zip_bytes": 70259502,
+      "zip_sha256": "16c08c0ac247adadf80318b165e3b1807925e81cc82502bd1f43e7ad7e6905fe",
+      "archive_members": 447,
+      "strict_verifiers_passed": [
+        "verify_client_smoke",
+        "verify_phase2_appearance",
+        "verify_history_client"
+      ],
+      "checks": 3528,
+      "screenshots": 400,
+      "result_bytes": 1119688,
+      "result_sha256": "11cc4357cab6640fc26d1c0889ac8afbaacb8b8ecc23ca666d67915197b0dc08",
+      "result_git_blob": "af757c838e58c5b3405707340a3747f1050b54f8",
+      "bundle_path": "client",
+      "observer_window_complete": true,
+      "first_guard_due_tick_inferred_from_entity_id": 10,
+      "native_status": "PASS_FOCUSED_2_OF_2_EACH"
+    }
+  ],
+  "scope_limits": [
+    "Native components use explicitly controlled actual Post invocation timing, genuine allocated owners and actual loaded or absent native chunks.",
+    "Native due-poll UNAVAILABLE retention and physical facility admission denials are covered; live facility retirement is covered with MISMATCH, not actual live-session chunk unload.",
+    "The full rendered client is the unchanged reusable workflow with its existing assertions and timeouts.",
+    "The read-only observer records Pre snapshots without acquiring chunks or changing authority; the original f918 failed Post branch remains unproved.",
+    "No natural unavailable-at-poll claim: this run matched all chunks at tick4 before its inferred tick10 poll.",
+    "The earlier two native failures remain failures; their complete source-specific original results are retained.",
+    "This component diagnostic does not qualify the eventual combined source, a release or Windows execution for this component.",
+    "Human visual acceptance is not claimed."
+  ],
+  "original_provenance": "Original ZIP members and decoded original hosted job logs retain their exact bytes. logged-observer-payload.json is the exact JSON substring after removal of GitHub per-line timestamp prefixes, not a reserialized reconstruction. Reviews, source maps, manifests and this receipt are derived.",
+  "previous_observation_bundle": "../phase6-sanctuary-rejoin-a009c70b",
+  "original_failed_client": {
+    "job_id": 144454493498,
+    "artifact_id": 15754408638,
+    "zip_bytes": 70038034,
+    "zip_sha256": "155324700a6debfa13753604d4bae969cf923073ffce75841aa8b307da58a63c",
+    "original_result_git_blob": "bf6b4263dcb25d6335bd64a50aaec1efcf46834e",
+    "original_failure_png_git_blob": "2a54f436a5a88858a24187baf15a6d46a6df58f0",
+    "failed_post_branch": "not directly observed"
+  },
+  "selected_frame_review": {
+    "kind": "derived_direct_agent_visual_observation",
+    "files": [
+      "client/sanctuary_inside_rejoined.png",
+      "client/sanctuary_vault_rejoined.png",
+      "client/sanctuary_rejoined.png"
+    ],
+    "observed": "Actual Sanctuary residence after both reconnect paths; reopened System Vault shows the worn sword in its first vault slot.",
+    "limits": [
+      "Native welcome/story/chat/HUD overlays substantially occlude parts of the scene.",
+      "Item serial and owner identity are proven by native receipts, not inferred from pixels.",
+      "No human visual or gameplay signoff is claimed."
+    ]
+  }
+}

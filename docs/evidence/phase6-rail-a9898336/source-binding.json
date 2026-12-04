@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "scope": "Read-only binding of actual a989 observer source and sampled producer to pinned bytes; static inspection, no JVM run or performance modification",
+  "source_commit": "a9898336b66466ac0babc02289826d8950665f2f",
+  "source_tree": "8d3086c6667e986dd7b00ca43aaaf50111f5b2f6",
+  "source_parent": "701f13fb844b7a0dc68930edaa070f261a8297e0",
+  "source_files_fetched_at_exact_commit_and_local_git_sha_verified": {
+    "pack.lock.json": {
+      "bytes": 5863,
+      "sha256": "ad97896ecf0ca80105663d1eef5209c4c4a3400122f60b53d061802fe65c68a9",
+      "git_blob": "531df55ca697fb4adb4a47d167181c62f5143e6b"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightStallObservation.java": {
+      "bytes": 19400,
+      "sha256": "c64a056500c29c878fb9a88a202a6f50b4366af068e2bc9b0bafd17b4e1a7aa4",
+      "git_blob": "56b56f3a73596fe3a78c49b4b33a8fa98ca20b73"
+    },
+    ".github/workflows/phase6-rail-observation.yml": {
+      "bytes": 5028,
+      "sha256": "78ae0f912f004eea1e02a11928e9505a7b993bd48b1417ba9580ecedada4c6ba",
+      "git_blob": "6aa6d1c71632ae38d91ae4acfae2b650580edc67"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "bytes": 89178,
+      "sha256": "9c03f3bd1090e216c0ab7024247cc5894594f0749971acad452781ed940694ec",
+      "git_blob": "d86a71e2dfd2c5b98f8c68e1a4706d4d0ccdf306"
+    }
+  },
+  "observer_parent_tree_change_proof": {
+    "base_tree": "c979d5046906bf0e6d18a876ca99db4f510d5b5e",
+    "base_ancestors_verified": 9,
+    "new_tree": "8d3086c6667e986dd7b00ca43aaaf50111f5b2f6",
+    "only_changed_path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightStallObservation.java",
+    "blob": "56b56f3a73596fe3a78c49b4b33a8fa98ca20b73",
+    "computed": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client",
+        "new_sha": "67d3233f25db7f6825225737a5abe8eeb2e8d4b6"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test",
+        "new_sha": "b1b19440ae35082c301e14e2883eeb3c7409fc40"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates",
+        "new_sha": "9f535bbf4c998da6fc873887b8a1eb5ed4afd227"
+      },
+      {
+        "path": "addon/src/clientTest/java/com",
+        "new_sha": "19e81f3e7a1c20d49361fd12ecac20427af95e18"
+      },
+      {
+        "path": "addon/src/clientTest/java",
+        "new_sha": "d6aecf5776992330921c746defac33965a8092a1"
+      },
+      {
+        "path": "addon/src/clientTest",
+        "new_sha": "c785be008bfae00df8c6e7a25d63121915dcfdf7"
+      },
+      {
+        "path": "addon/src",
+        "new_sha": "653085e2a233f530b9fdbb8ae969e5c5d7cd3809"
+      },
+      {
+        "path": "addon",
+        "new_sha": "592a961c8d15bcd8bef523a29d8da35b4cda2af8"
+      },
+      {
+        "path": "",
+        "new_sha": "8d3086c6667e986dd7b00ca43aaaf50111f5b2f6"
+      }
+    ]
+  },
+  "prior_production_call_path_binding": {
+    "source_commit": "701f13fb844b7a0dc68930edaa070f261a8297e0",
+    "source_tree": "c979d5046906bf0e6d18a876ca99db4f510d5b5e",
+    "tree_truncated": false,
+    "audit_commit": "2d872f3461ad443f6bc21b4ea691657ec0e13124",
+    "compared": [
+      {
+        "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureCoordinator.java",
+        "expected": "fba8235b6a08e132bd035dbcd149c05fe9dc9af7",
+        "actual": "fba8235b6a08e132bd035dbcd149c05fe9dc9af7",
+        "matched": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureOrder.java",
+        "expected": "df1eb0f8f2176b236c31fd2133c907fe8154f1a9",
+        "actual": "df1eb0f8f2176b236c31fd2133c907fe8154f1a9",
+        "matched": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernTerrainBaseline.java",
+        "expected": "98c50e625262f9629e3343d7d67676633d5bed30",
+        "actual": "98c50e625262f9629e3343d7d67676633d5bed30",
+        "matched": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/CityGenerationCoordinator.java",
+        "expected": "741d2a5e751817ed273aea6f19d22a3e7fc3c46f",
+        "actual": "741d2a5e751817ed273aea6f19d22a3e7fc3c46f",
+        "matched": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ChunkMapCityGenerationMixin.java",
+        "expected": "d7a424f2fbb3138e3ca8c477c02e5278223f37a9",
+        "actual": "d7a424f2fbb3138e3ca8c477c02e5278223f37a9",
+        "matched": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ServerChunkCacheCityGenerationMixin.java",
+        "expected": "6884a7ab0e221381e28d87a47c08350a6365b99a",
+        "actual": "6884a7ab0e221381e28d87a47c08350a6365b99a",
+        "matched": true
+      }
+    ]
+  },
+  "production_binding_scope": "A989 changes only the observer helper from701; the six production files in the prior source binding are therefore unchanged. This is not a claim that every file in the current integrated candidate equals a989.",
+  "job_log_source_and_warning_selection": {
+    "input": {
+      "bytes": 2893324,
+      "sha256": "200fec531d9f3d6b2621c3cbadb1208215c2d23db1eb30f0334ecfe94eb1af34",
+      "git_blob": "f69f62775e1ffe3e648e35e0442180de652eae85"
+    },
+    "selection": {
+      "bytes": 3844,
+      "sha256": "2df279d34b4d82ec81235bd8098a74094fdf41996dc9af16452beba0120df9f4",
+      "git_blob": "a25cbdd0b79d71389c11f7db7b1393d8ae214413"
+    },
+    "line_numbers_1based": [
+      38,
+      107,
+      109,
+      110,
+      111,
+      118,
+      119,
+      139,
+      459,
+      463,
+      468,
+      710,
+      744,
+      5702,
+      5719,
+      5736,
+      5759,
+      5770,
+      5785,
+      5809,
+      5824,
+      5828,
+      6082,
+      6083
+    ],
+    "rule": "Exact whole decoded job-log lines at recorded indices; original order and LF endings; includes source checkout, dev launch, pinned dependency verification, flight keep-up warnings and artifact receipt. Not a ZIP member."
+  },
+  "sampled_SLR_producer": {
+    "pack_lock_entry": {
+      "name": "Solo Leveling: Reawakening [SLR]",
+      "projectID": 1003429,
+      "fileID": 8845406,
+      "filename": "SLR1.3.3.jar",
+      "url": "https://edge.forgecdn.net/files/8845/406/SLR1.3.3.jar",
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "size": 42573194,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/solo-craft-reawakening"
+    },
+    "verified_jar": {
+      "bytes": 42573194,
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "git_blob": "c6829d16db654105b2ffd99bbad7bbc28df58fdb"
+    },
+    "class_member": "net/solocraft/worldgen/VillageUtilityStructureInjector.class",
+    "class_identity": {
+      "bytes": 14430,
+      "sha256": "872eccfe7ca2610af1366d6aa45965e84ec0cebdf16ecbf7a35a050366ea713c",
+      "git_blob": "01af666aed2d8ac3648fe73362ca276daed2121f"
+    },
+    "class_major_version": 65,
+    "inspection": "jawa2.2.0 pure-Python class parser; original LineNumberTable; reproduced by disassemble_producer.py. No Java process executed.",
+    "derived_disassembly": {
+      "bytes": 22641,
+      "sha256": "7996c1eb13ded0938d134b3b0057745a3733a2c2ae9df1c10a02ce1b6ce2d8be",
+      "git_blob": "38fbaa30679914750627cd366f0e9dfece6a3490"
+    },
+    "static_control_flow": {
+      "qualifying_entry": "A vanilla village pool and present original GenerationStub; the original pieces builder is evaluated before utility placement.",
+      "utility_piece_calls": 2,
+      "search_radii": [
+        28,
+        34,
+        40,
+        46,
+        52,
+        58,
+        64,
+        72,
+        80,
+        92
+      ],
+      "directions_per_radius": 16,
+      "fallback_placements_per_piece_at_most": 1,
+      "placements_per_piece_at_most": 161,
+      "world_surface_base_height_queries_per_placement": 5,
+      "ocean_floor_base_height_queries_per_placement": 1,
+      "total_base_height_queries_per_qualifying_injection_at_most": 1932,
+      "early_return": "A collision-free candidate with slope<=4 and waterDepth<=1 returns immediately; otherwise the best valid candidate is retained, with one fallback only if no best candidate exists.",
+      "scope": "This finite static upper bound is not an observed attempt count, duplicate-key count, query cost or invocation count. Samples do not record village identity or candidate coordinates."
+    }
+  },
+  "native_base_height_source": {
+    "artifact_name": "neoforge-21.1.259-sources.jar",
+    "artifact_identity": {
+      "bytes": 9400903,
+      "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+      "git_blob": "d5ea69d2dba46d81d1555f5d3505c77fdc17623e"
+    },
+    "source_members": {
+      "net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java": {
+        "bytes": 21478,
+        "sha256": "3305029a96de89d8928aadb89efc30a9f06ce8027928bd85106d75f75f304348",
+        "git_blob": "e39e87fe27fac72fa2f88165cc27f86a7a3d90e0"
+      },
+      "net/minecraft/world/level/levelgen/NoiseChunk.java": {
+        "bytes": 30106,
+        "sha256": "13a2c723e1e1476b8cd5788bd17980f353300a8851df7bdf8477a2e6f2dd6559",
+        "git_blob": "5e810b4c9da56640af2376282cf1a3111ce9c4bf"
+      },
+      "net/minecraft/world/level/levelgen/structure/Structure.java": {
+        "bytes": 15534,
+        "sha256": "bfca25b8849ac49cf14909116beb28092583688791cc1329be26b0a674dd11b9",
+        "git_blob": "f82399c87e9ce5b88284508e6871b76d5c006e28"
+      }
+    },
+    "source_facts": [
+      "NoiseBasedChunkGenerator.getBaseHeight calls iterateNoiseColumn with the requested heightmap predicate.",
+      "Each recorded NoiseBasedChunkGenerator iterateNoiseColumn invocation constructs a fresh NoiseChunk, maps its density graph and interpolates the requested raw column until its predicate succeeds or the column is exhausted.",
+      "The query does not read a completed chunk heightmap and is not a full-chunk regeneration.",
+      "WORLD_SURFACE_WG and OCEAN_FLOOR_WG have distinct predicates; their answers cannot be substituted merely because the x/z coordinate is shared."
+    ]
+  },
+  "supported_conclusion": "Some actual generation work constructs repeated raw noise-column contexts while the server waits on FULL admission. The original trace does not identify repeated identical query keys or attribute all elapsed time to one producer, so no production cache, skipped generation or altered loading policy is justified by this record alone.",
+  "unchanged_invariants": [
+    "Original seed 24; 8GiB; view/simulation 5; 30FPS",
+    "Original native movement, clock, FULL admission, terrain and generation authority",
+    "Original 75-minute fixture / 78-minute process / 90-minute job bounds",
+    "No source production optimization or source-tree modification during current acceptance"
+  ]
+}

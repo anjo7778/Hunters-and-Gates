@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "scope": "genuine_native_party_npc_first_aegis_acquisition",
+  "status": "pass",
+  "source_commit": "4719a744b66afc3e6dc47ad70250dc8eb86ab0a5",
+  "source_tree": "c80a5c44c3e5e7075a68c3deffe9b4c807ebf949",
+  "branch": "diagnostic/phase6-npc-acceptance-20261203",
+  "run_id": 47159501919,
+  "job_id": 144442707780,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47159501919",
+  "artifact": {
+    "id": 15754430297,
+    "size_bytes": 5247154,
+    "sha256": "dc5a3be3fe58aa781e9caf6fecbd417223a42e1550a349dffb727906d6f28690",
+    "downloaded_original_zip_hash_verified": true
+  },
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "tests": {
+    "normal_core_build": "pass",
+    "evidence_verifier_tests": {
+      "passed": 20,
+      "expected": 20
+    },
+    "original_player_fresh": {
+      "passed": 1,
+      "expected": 1,
+      "fresh_world_run": "67aed87b-58af-4e8a-affe-f5d52c312f0b"
+    },
+    "ordinary_unique_refusal": {
+      "passed": 1,
+      "expected": 1,
+      "separate_default_world": true
+    },
+    "genuine_npc_fresh": {
+      "passed": 1,
+      "expected": 1,
+      "fresh_world_run": "b5f835ea-8be3-459d-aac5-c876702e50c2"
+    }
+  },
+  "verification": {
+    "original_nine_verifier_inputs_rehashed": true,
+    "original_hosted_strict_result_preserved": true,
+    "independent_strict_receipt_verifier_pass": true,
+    "hosted_exact_workspace_source_and_classes_verified": true,
+    "hosted_source_files": 2519,
+    "hosted_compiled_files": 2377,
+    "independent_critical_immutable_sources": 14,
+    "independent_full_compiled_workspace_rebuild": false
+  },
+  "native_observations": {
+    "npc_rank": "S",
+    "npc_system_or_god_access_granted": false,
+    "native_spawn_admission_witness": true,
+    "original_gate_chunk_unloaded": true,
+    "gate_unloaded_through_original_pickup": true,
+    "native_npc_refusals": 1,
+    "actual_player_altar_strikes": 120,
+    "native_npc_attacks": 120,
+    "native_npc_damage_hits": 98,
+    "actual_death_events": 1,
+    "actual_drop_events": 1,
+    "core_collected_before_player": true,
+    "native_return": true,
+    "retired_original_body_denied": true,
+    "actual_funded_frame_price": 20,
+    "npc_first_owner": true,
+    "actual_npc_ward": true,
+    "native_seven_day_resale": true,
+    "final_revision": 4,
+    "cooldown_preserved": true,
+    "stale_bearer_denied": true,
+    "original_event_replay_denied": true,
+    "sole_final_original": true,
+    "funded_npc_escrow_reloaded": true,
+    "restored_npc_escrow_reloaded": true,
+    "npc_ledger_reloaded_before_use": true
+  },
+  "finite_controls": {
+    "native_elapsed_ticks": 3282,
+    "peak_fixture_loaded_chunks": 12,
+    "original_helper_entry_chunks": 1,
+    "navigation_tickets_released": 16,
+    "controlled_navigation_steps": 277,
+    "maximum_player_navigation_step": 4.0,
+    "helper_survival_control": "exact_native_body_incoming_damage_cancellation",
+    "helper_survival_interventions": 506,
+    "helper_survival_damage_types": [
+      "fall",
+      "inWall",
+      "mob"
+    ],
+    "nonwinning_helpers_ai_paused": true,
+    "prerequisite_stock_preprovisioned": true,
+    "boss_health_unmodified": true,
+    "boss_ai_unmodified": true,
+    "native_god_protection_unchanged": true
+  },
+  "clock_controls": {
+    "controlled_native_simulation_cycles": true,
+    "seven_elapsed_gameplay_days": false,
+    "native_cycle_before": 1,
+    "native_cycle_after": 18,
+    "native_resale_cycle_threshold": 7,
+    "cycle_control": "HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance",
+    "native_return_injured": false,
+    "native_return_injury_days": 0,
+    "native_return_recovery_cycles": 0,
+    "native_recovery_cycle_before": 1,
+    "native_recovery_cycle_after": 1,
+    "native_return_recovery_owner": "IndependentHunterPopulation.advanceDay",
+    "original_frame_held_until_recovery": true,
+    "native_frame_listing_cycle": 1
+  },
+  "checkpoint_costs": {
+    "compressed_file_limit_bytes": 8388608,
+    "nbt_accounting_budget_bytes": 67108864,
+    "reads": {
+      "npc-aegis-funded-escrow.nbt": {
+        "nbt_accounted_bytes": 36844862,
+        "native_hunter_profiles": 2819,
+        "compressed_bytes": 962289
+      },
+      "npc-aegis-restored-escrow.nbt": {
+        "nbt_accounted_bytes": 36847592,
+        "native_hunter_profiles": 2819,
+        "compressed_bytes": 962500
+      }
+    },
+    "complete_native_profiles_and_services_retained": true
+  },
+  "limits": [
+    "Native party helper acquisition; no NPC solo God-entry or System privilege is granted.",
+    "The real qualified player strikes native altars; this is not an unaided NPC-only raid.",
+    "Exact original helper survival is controlled; 506 cancellations include fall, inWall and mob damage across the observed fixture helper bodies and returning presence. Difficulty-balanced survival is not claimed.",
+    "Nonwinning helper AI is paused; navigation is controlled under the unchanged four-block player movement and sixteen-ticket limits.",
+    "Seven-day resale eligibility is exercised using controlled native simulation-cycle arguments; seven elapsed gameplay days are not claimed.",
+    "This successful return was healthy: injury days and recovery cycles are both zero. The injured-return recovery branch was not exercised in this run.",
+    "Actual native body discard and same-UUID replacement denial are covered; logout revocation is implemented but reconnect continuity is not claimed.",
+    "The subsequent bounded multiline diagnostic-only patch is outside this exact accepted source and remains for final combined-tree verification."
+  ],
+  "original_input_sha256": {
+    "native.xml": "2bca40a37c37051d543f7e4a70bab4ade1f06f91e42780e0b2a1a11e7b8dbb9f",
+    "evidence.json": "2212172682a010779a61cc6da512e8b483a7d43763d16ac9f5f290403d1f7a98",
+    "fresh-world.marker": "d80e64adef3624ac52e8b5bb3c193d37fa04046326a506f9604f3587cd855155",
+    "source-manifest.json": "5d01176cdde9bdaf696b9bdd9c4d5f6c61b09581547b43bc55f64308567878c8",
+    "native-data/npc-aegis-acquired-inventory.nbt": "7b110f6fe780e8cda01dbe4a363af6434324a012d674187502d5472bc386cd39",
+    "native-data/huntersgates_unique_aegis.dat": "6daeba86b18438a1b88cf00203710d1de708314c6448a7c3f2826bad16d6d5aa",
+    "native-data/npc-aegis-funded-escrow.nbt": "71422ebe4a76357eba45beae3e9c04b0f3596db8af6756ff3b2cd46829e1a247",
+    "native-data/npc-aegis-restored-escrow.nbt": "66babf6a8411eb30ae238367f81a3b62a57ab5c81026de47ef7320d8bbc99515",
+    "native-data/npc-aegis-restored-ledger.dat": "f91a12f0c901c42fa8631c319748b5f8b2cacc05037d684924bdbf26e479a35e"
+  }
+}

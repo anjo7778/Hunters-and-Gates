@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "original_hosted_windows_compile_failure",
+  "source_commit": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+  "source_tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "run_id": 47210930402,
+  "job_id": 144627804884,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47210930402/job/144627804884",
+  "outcome": "failure",
+  "failed_task": ":wukongProvider:compileJava",
+  "original_java_source_count": 97,
+  "original_compiler_errors": 129,
+  "approved_retained_sources": 61,
+  "approved_excluded_sources": 36,
+  "original_log": {
+    "file": "original-job.log.txt.gz",
+    "uncompressed_bytes": 311286,
+    "uncompressed_sha256": "4e88b948131c9f75a75035c66b18d7cc0ac6b698b5afef484ac0128c1dbcca5e",
+    "original_crlf_lines": 2530,
+    "gzip_bytes": 39355,
+    "gzip_sha256": "2e85fea92e67e1b2c285cbf19a9624cdba053f71744778a0715dce7dd1e48f21",
+    "lossless_roundtrip_verified": true
+  },
+  "limitations": [
+    "Original Windows run remains failed; downstream missing-report failures are consequences of compilation failure.",
+    "Focused path and archive-validator tests do not establish corrected Windows compilation or native acceptance.",
+    "Every final-source gate remains required."
+  ]
+}

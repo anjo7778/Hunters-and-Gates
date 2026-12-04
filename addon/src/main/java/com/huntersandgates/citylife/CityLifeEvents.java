@@ -1,0 +1,136 @@
+package com.huntersandgates.citylife;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/** Common-safe event boundary. Optional Society classes are called only after the explicit runtime guard. */
+@EventBusSubscriber(modid=HuntersGates.ID)
+public final class CityLifeEvents {
+    private CityLifeEvents() {}
+    private static boolean available(){return ModList.get().isLoaded("hunter_society");}
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void incoming(LivingIncomingDamageEvent event){
+        if(!available()||!(event.getEntity().level() instanceof ServerLevel))return;
+        if(!TrainingService.allowedTarget(event.getSource().getEntity(),event.getEntity())){event.setCanceled(true);return;}
+        TrainingService.beforeHit(event.getEntity(),event.getSource().getEntity());
+        if(event.getEntity() instanceof ServerPlayer player&&TrainingService.active(player)&&event.getAmount()>=player.getHealth()-1){
+            event.setCanceled(true);TrainingService.stop(player,false,"Safety stop: lethal hit intercepted");
+        }
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void damage(LivingDamageEvent.Post event){
+        if(!available()||!(event.getEntity().level() instanceof ServerLevel level))return;
+        TrainingService.observedHit(event.getEntity(),event.getSource().getEntity(),event.getNewDamage());
+        CityLifeService.injured(level,event.getEntity());
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void died(LivingDeathEvent event){
+        if(!available()||!(event.getEntity().level() instanceof ServerLevel level))return;
+        if(event.getEntity().getPersistentData().getBoolean(TrainingService.SIMULATION)){
+            event.setCanceled(true);TrainingService.defeated(event.getEntity());return;
+        }
+        CityLifeService.injured(level,event.getEntity());
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void drops(LivingDropsEvent event){
+        if(event.getEntity().getPersistentData().getBoolean(TrainingService.SIMULATION)){event.getDrops().clear();event.setCanceled(true);}
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void experience(LivingExperienceDropEvent event){
+        if(event.getEntity().getPersistentData().getBoolean(TrainingService.SIMULATION)){event.setDroppedExperience(0);event.setCanceled(true);}
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void heal(LivingHealEvent event){
+        if(available()&&!TrainingService.healingAllowed(event.getEntity()))event.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST) public static void grief(EntityMobGriefingEvent event){
+        if(event.getEntity()!=null&&(event.getEntity().getPersistentData().getBoolean(TrainingService.SIMULATION)||TrainingService.active(event.getEntity())))event.setCanGrief(false);
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST) public static void effect(MobEffectEvent.Applicable event){
+        if(available()&&event.getEffectSource()!=event.getEntity()&&!TrainingService.allowedTarget(event.getEffectSource(),event.getEntity()))event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void effectAdded(MobEffectEvent.Added event){
+        if(available())TrainingService.inducedEffect(event.getEntity(),event.getEffectSource(),event.getEffectInstance());
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void breakBlock(BlockEvent.BreakEvent event){
+        if(!available()||!(event.getPlayer() instanceof ServerPlayer player))return;
+        if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())||!CityLifeService.mayUse(player,event.getPos(),true))event.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void placeBlock(BlockEvent.EntityPlaceEvent event){
+        if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
+        if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())||!CityLifeService.mayUse(player,event.getPos(),true))event.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void explosion(ExplosionEvent.Detonate event){
+        if(!available()||!(event.getLevel() instanceof ServerLevel level))return;
+        var source=event.getExplosion().getIndirectSourceEntity();
+        if(TrainingService.active(source)||TrainingService.blocksAt(level,net.minecraft.core.BlockPos.containing(event.getExplosion().center()))){
+            event.getAffectedBlocks().clear();event.getAffectedEntities().removeIf(e->!TrainingService.allowedTarget(source,e));
+        }else event.getAffectedBlocks().removeIf(pos->TrainingService.blocksAt(level,pos));
+        var plan=InfrastructureServer.planFor(level).orElse(null);var state=CityLifeService.state(level.getServer());
+        if(plan!=null&&state!=null)event.getAffectedBlocks().removeIf(pos->{
+            var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);var property=facility==null?null:state.property(facility.id());
+            return property!=null&&(property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC||property.renter()!=null);
+        });
+        CityReconstruction.observe(level,event.getAffectedBlocks());
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void interact(PlayerInteractEvent.RightClickBlock event){
+        if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
+        if(!CityLifeService.mayUse(player,event.getPos(),false)){event.setCanceled(true);player.displayClientMessage(Component.literal("This property requires its owner's keycard or permission."),true);return;}
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void joined(EntityJoinLevelEvent event){
+        if(!available()||!(event.getLevel() instanceof ServerLevel level))return;
+        CityLifeService.joined(level,event.getEntity());
+        if(event.getEntity() instanceof LivingEntity living)TrainingService.joined(living);
+        else TrainingService.contain(event.getEntity());
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void leaving(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event){
+        if(available()&&event.getLevel() instanceof ServerLevel level)CityLifeService.leaving(level,event.getEntity());
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void entityTick(EntityTickEvent.Post event){
+        if(available()&&!event.getEntity().level().isClientSide){
+            TrainingService.contain(event.getEntity());CityLifeService.tickPhysical(event.getEntity());
+            if(event.getEntity() instanceof net.solocraft.entity.HunterEntity hunter){
+                HunterCityTravel.tickPhysical(hunter);ForgePresentation.tick(hunter);
+            }
+        }
+    }
+    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
+        if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.forget(player);CityMedicalResponse.logout(player);if(TrainingService.active(player))TrainingService.stop(player,false,"Participant disconnected");}
+    }
+    @SubscribeEvent public static void playerTick(PlayerTickEvent.Post event){
+        if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.enforce(player);CityMedicalResponse.tick(player);}
+    }
+    @SubscribeEvent public static void stopping(ServerStoppingEvent event){if(available()){CityLifeService.stopped(event.getServer());ForgePresentation.stopped(event.getServer());}}
+}

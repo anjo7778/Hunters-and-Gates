@@ -1,0 +1,15 @@
+// Opt-in source registration for the isolated native daily-income component.
+// This file is never applied by ordinary builds or the acceptance workflows.
+gradle.beforeProject { project ->
+    if (project.name != 'huntersgates') return
+    project.afterEvaluate {
+        def filter = '^paidwornhighkatanaescrowsurvivesactualnativedailyincome$'
+        if (project.findProperty('gameTestFilter') != filter
+                || project.findProperty('fullPackRuntime') != 'true'
+                || project.findProperty('withoutSociety') == 'true') {
+            throw new GradleException('The native income component requires its exact single-test filter and full Society runtime.')
+        }
+        project.sourceSets.gameTest.java.srcDir(
+                project.file('../tools/fixtures/native_weapon_income/addon/src/gameTest/java'))
+    }
+}

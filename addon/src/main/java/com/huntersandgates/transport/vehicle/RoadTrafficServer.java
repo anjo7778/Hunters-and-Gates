@@ -765,6 +765,45 @@ public final class RoadTrafficServer {
         result.put("front",auto.getFrontAttachment().getClass().getSimpleName());
         if(auto.getFrontAttachment() instanceof CityAutopilotAttachment driver){
             result.put("driverStop",driver.stopReason());result.put("driverCommand",driver.commandDescription());
+            var living=driver.livingObstruction();
+            if(living!=null){
+                result.put("blockingLivingEntity",living.entity().toString());
+                result.put("blockingLivingType",living.type());
+                result.put("blockingLivingObservedPosition",living.position().toString());
+                result.put("blockingLivingObservedBounds",living.bounds().toString());
+                result.put("blockingLivingNativeBody",living.nativeBody().toString());
+                result.put("blockingLivingSweepMovement",living.sweepMovement().toString());
+                result.put("blockingLivingObservedGameTick",Long.toString(living.gameTick()));
+                result.put("blockingLivingObservedEntityTick",Integer.toString(living.entityTick()));
+                Entity obstacle=level.getEntity(living.entity());
+                result.put("blockingLivingStillLoaded",Boolean.toString(obstacle!=null));
+                if(obstacle instanceof net.minecraft.world.entity.LivingEntity person){
+                    result.put("blockingLivingPosition",person.position().toString());
+                    result.put("blockingLivingBounds",person.getBoundingBox().toString());
+                    result.put("blockingLivingDelta",person.getDeltaMovement().toString());
+                    result.put("blockingLivingHealth",Float.toString(person.getHealth()));
+                    result.put("blockingLivingAlive",Boolean.toString(person.isAlive()));
+                    result.put("blockingLivingPassenger",Boolean.toString(person.isPassenger()));
+                    result.put("blockingLivingManagedCivilian",Boolean.toString(person.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)));
+                    if(person.getPersistentData().hasUUID("hs_gate_break_id"))
+                        result.put("blockingLivingGateBreak",person.getPersistentData().getUUID("hs_gate_break_id").toString());
+                    if(person.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)){
+                        UUID tagged=person.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG);
+                        Trip walking=state.trip(tagged);
+                        result.put("blockingLivingTrip",walking==null?tagged+"/missing":
+                                walking.id()+"/"+walking.actor()+"/"+walking.status()+"/route="+walking.currentRoute());
+                    }
+                    result.put("blockingLivingEntityTicking",Boolean.toString(level.isPositionEntityTicking(person.blockPosition())));
+                    result.put("blockingLivingEntitiesLoaded",Boolean.toString(level.areEntitiesLoaded(person.chunkPosition().toLong())));
+                    if(person instanceof net.minecraft.world.entity.Mob mob){
+                        var path=mob.getNavigation().getPath();
+                        result.put("blockingLivingNoAi",Boolean.toString(mob.isNoAi()));
+                        result.put("blockingLivingTarget",mob.getTarget()==null?"none":mob.getTarget().getUUID().toString());
+                        result.put("blockingLivingNavigation",path==null?"none":
+                                "done="+path.isDone()+"/next="+path.getNextNodeIndex()+"/count="+path.getNodeCount()+"/target="+path.getTarget());
+                    }
+                }
+            }
             if(driver.blockingVehicle()!=null){
                 result.put("blockingVehicle",driver.blockingVehicle().toString());
                 Entity obstacle=level.getEntity(driver.blockingVehicle());

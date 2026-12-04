@@ -307,7 +307,10 @@ public final class NativeSocietyExpandedWeaponGameTests {
                     funds.observe("after_native_claim", restored, java.util.Map.of("claim_ok", claim.ok(), "claim_message", claim.message()));
                     helper.assertTrue(claim.ok(), "The original funded sale has payable proceeds in the restored native escrow");
                     helper.assertTrue(seller.state().golds + profile.marketGold == 1000,
-                            "The original funded transaction conserves actual native gold");
+                            "The original funded transaction conserves actual native gold"
+                                    + " item=" + itemId + " role=" + role
+                                    + " seller=" + seller.state().golds + " buyer=" + profile.marketGold
+                                    + " cycle=" + f.data.getSimulationCycle() + " initialCycle=" + f.cycle);
                     com.mojang.logging.LogUtils.getLogger().info(
                             "HG_NATIVE_MELEE_COMPAT item={} role={} automaticSelection=true nativeHits={} healthDamage={} nativeAttackAttribute={} nativeSkill={} originalWear={} redrawExact=true brokenRegrowth=false",
                             itemId, role, nativeHits[0], damage[0], attackAttribute[0], skill, original.getDamageValue());

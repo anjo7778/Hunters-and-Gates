@@ -479,6 +479,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
         new File(directory, 'gametest-results.xml').delete()
         new File(directory, 'family-evidence.json').delete()
         delete new File(directory, 'terrain-evidence')
+        delete new File(directory, 'native-weapon-funds')
         new File(directory, 'server.properties').text =
                 'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
         if (fullPackRuntime) {

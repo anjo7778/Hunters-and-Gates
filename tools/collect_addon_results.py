@@ -153,6 +153,12 @@ def collect(root: Path) -> dict:
     for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
         files.extend((build / "gametest-world" / directory).glob(pattern))
         files.extend((build / "gametest-without-society" / directory).glob(pattern))
+    # A large full-suite log must not hide the exact operands of a failed
+    # paid-weapon case. The native observer writes at most 32 snapshots for
+    # each failed case, independently of the broad log's retention threshold.
+    for profile in ("gametest-world", "gametest-without-society"):
+        receipts = sorted((build / profile / "native-weapon-funds").glob("*.json"))
+        files.extend(path for path in receipts[:16] if path.stat().st_size <= 256 * 1024)
     for source in files:
         if source.stat().st_size <= 16 * 1024 * 1024:
             relative = source.relative_to(build)

@@ -232,8 +232,11 @@ public final class RenderedModernTransitJourneys {
     private void append(Ride ride,Ride reverse){
         expectedJourneys++;
         h.serverAction("select normally generated "+ride.name+" stops",p->select(p,ride,reverse));
-        h.serverAwait("explore only "+ride.name+" endpoint footprints",
-                p->ride.filter.equals("FERRY")?exploreFerry(p):explore(p));
+        // Retain one exact endpoint while its native FULL future is pending.
+        // Ferry preparation must also return to ordinary server ticks instead
+        // of blocking them in the public getChunk managed-wait loop. The same
+        // complete-footprint step and its original 240-second bound remain.
+        h.serverAwait("explore only "+ride.name+" endpoint footprints",this::explore);
         h.serverAwait("verify completed "+ride.name+" endpoints",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));
         ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" tickets");
         ui.uiAction("filter actual "+ride.name+" departures",a->a.verb().equals("travel_mode")&&a.value().equals(ride.filter));
@@ -377,24 +380,6 @@ public final class RenderedModernTransitJourneys {
             }
         }
         ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;exploration.addAll(chunks);
-    }
-    private boolean exploreFerry(ServerPlayer p){
-        require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");
-        require(pendingEndpoint==null,"A ferry endpoint cannot overlap an asynchronous endpoint request");
-        ChunkPos next=exploration.peek();if(next==null)return true;
-        require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
-        var level=p.serverLevel();long tick=level.getGameTime(),started=System.nanoTime();
-        // Restore the original ferry's one native FULL request per server poll.
-        // Its native managed wait drains the existing generation dependency graph;
-        // only the ordinary native request owns its temporary retention ticket.
-        var chunk=level.getChunk(next.x,next.z);
-        require(chunk!=null&&chunk.getPos().equals(next)
-                        &&chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL),
-                "The original native ferry endpoint request did not complete the exact FULL chunk: "+next);
-        require(next.equals(exploration.remove()),"Native ferry endpoint exploration order changed");
-        LOG.info("HG_NATIVE_ENDPOINT_FULL policy=native_sync_ferry chunk={} nativeTicks={} elapsedMillis={} explicitRequests={}",
-                next,level.getGameTime()-tick,(System.nanoTime()-started)/1_000_000,explicitRequests);
-        return exploration.isEmpty();
     }
     private boolean explore(ServerPlayer p){
         require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");

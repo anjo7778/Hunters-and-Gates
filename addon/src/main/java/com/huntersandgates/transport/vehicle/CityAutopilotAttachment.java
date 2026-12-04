@@ -20,6 +20,10 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     private long commandUntil;
     private String stopReason = "no_command";
     private java.util.UUID blockingVehicle;
+    /** One actual native braking decision, retained without keeping its entity alive. */
+    public record LivingObstruction(java.util.UUID entity, String type, Vec3 position, AABB bounds,
+                                    AABB nativeBody, Vec3 sweepMovement, long gameTick, int entityTick) {}
+    private LivingObstruction livingObstruction;
     public CityAutopilotAttachment(FrontAttachmentType<?> type, AutomobileEntity vehicle) { super(type, vehicle); }
     public void command(Vec3 destination, boolean stop) {
         if (!Double.isFinite(destination.x + destination.y + destination.z) || destination.distanceToSqr(automobile().position()) > 256*256) return;
@@ -33,6 +37,7 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
         stopReason = blocked ? target == null ? "no_command" : stop ? "commanded_stop"
                 : world().getGameTime() > commandUntil ? "expired_command" : "at_target" : "clear";
         blockingVehicle = null;
+        livingObstruction = null;
         Vec3 forward = vehicle.getLookAngle().multiply(1,0,1).normalize();
         double stoppingDistance = 3 + Math.max(0,vehicle.getHSpeed())*9;
         // Sweep the actual native body, rather than a widened square around the reference point.
@@ -61,7 +66,12 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
             for (var person : world().getEntitiesOfClass(LivingEntity.class, livingSweep,
                     living -> living.isAlive() && !living.isSpectator() && !living.isPassenger() && living != passenger)) {
                 if (intersectsSweep(padded, livingMovement, person.getBoundingBox())) {
-                    blocked = true; stopReason = "pedestrian:" + person.getUUID(); break traffic;
+                    blocked = true; stopReason = "pedestrian:" + person.getUUID();
+                    livingObstruction = new LivingObstruction(person.getUUID(),
+                            net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(person.getType()).toString(),
+                            person.position(), person.getBoundingBox(), padded, livingMovement,
+                            world().getGameTime(), person.tickCount);
+                    break traffic;
                 }
             }
         }
@@ -85,10 +95,11 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     }
     public String stopReason() { return stopReason; }
     public java.util.UUID blockingVehicle() { return blockingVehicle; }
+    public LivingObstruction livingObstruction() { return livingObstruction; }
     public String commandDescription() { return "target="+target+"/stop="+stop+"/until="+commandUntil; }
     @Override public void tick() { super.tick(); updateTrackedAnimation(target == null || stop ? 2 : 1); }
     @Override public void writeNbt(CompoundTag tag, HolderLookup.Provider provider) {
         tag.putInt("city_driver_schema",1); // Do not persist a stale command; saved trips supply their next local heading.
     }
-    @Override public void readNbt(CompoundTag tag, HolderLookup.Provider provider) { target=null;stop=true;commandUntil=0;blockingVehicle=null;stopReason="no_command"; }
+    @Override public void readNbt(CompoundTag tag, HolderLookup.Provider provider) { target=null;stop=true;commandUntil=0;blockingVehicle=null;livingObstruction=null;stopReason="no_command"; }
 }

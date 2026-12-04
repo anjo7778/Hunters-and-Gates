@@ -212,6 +212,38 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(verified["tournament_suppression"], 2)
         self.assertEqual(verified["tournament_suppression_without_optional_society"], 2)
 
+    def test_failed_weapon_receipt_survives_a_native_log_above_the_retention_limit(self):
+        run = self.root / "addon/build/gametest-world"
+        (run / "logs").mkdir(parents=True)
+        with (run / "logs/latest.log").open("wb") as log:
+            log.truncate(16 * 1024 * 1024 + 1)
+        receipts = run / "native-weapon-funds"
+        receipts.mkdir()
+        diagnostic = {"schema": 1, "status": "diagnostic_only", "item": "primordium_heavens_edge",
+                      "role": "Tanker", "snapshots": [{"stage": "original_assertion_failure",
+                      "money": {"seller_native_gold": "20.0", "fixture_profile_gold": 3446}}]}
+        (receipts / "original.json").write_text(json.dumps(diagnostic))
+        with contextlib.redirect_stdout(io.StringIO()):
+            collected = evidence.collect(self.root)
+        output = self.root / "test-results/powers/gametest-world"
+        self.assertEqual(json.loads((output / "native-weapon-funds/original.json").read_text()), diagnostic)
+        self.assertFalse((output / "logs/latest.log").exists())
+        self.assertEqual(collected["native_integration"]["status"], "not_run",
+                         "A diagnostic receipt must not manufacture native test acceptance")
+
+    def test_weapon_receipt_collection_keeps_finite_file_and_byte_bounds(self):
+        receipts = self.root / "addon/build/gametest-world/native-weapon-funds"
+        receipts.mkdir(parents=True)
+        for index in range(18):
+            (receipts / f"{index:02d}.json").write_text('{"status":"diagnostic_only"}')
+        with (receipts / "00.json").open("wb") as large:
+            large.truncate(256 * 1024 + 1)
+        with contextlib.redirect_stdout(io.StringIO()):
+            evidence.collect(self.root)
+        output = self.root / "test-results/powers/gametest-world/native-weapon-funds"
+        self.assertEqual({path.name for path in output.glob("*.json")},
+                         {f"{index:02d}.json" for index in range(1, 16)})
+
 
 if __name__ == "__main__":
     unittest.main()

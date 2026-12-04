@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   exact-workshop-preflight:
-    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'integration/phase6-') || startsWith(github.head_ref, 'integration/phase7-'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -166,7 +166,7 @@ jobs:
           retention-days: 7
 
   windows-workshop-qualification:
-    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'integration/phase6-') || startsWith(github.head_ref, 'integration/phase7-'))
     runs-on: windows-latest
     timeout-minutes: 40
     env:

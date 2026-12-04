@@ -26,7 +26,10 @@ public final class LostCitiesMixinPlugin implements IMixinConfigPlugin {
         if (!supported) return false;
         return switch (targetClassName) {
             case "mcjty.lostcities.worldgen.lost.City" ->
-                    "com.huntersandgates.worldgen.lostcities.mixin.CityFactorMixin".equals(mixinClassName);
+                    "com.huntersandgates.worldgen.lostcities.mixin.CityFactorMixin".equals(mixinClassName)
+                    || "com.huntersandgates.worldgen.lostcities.mixin.ModernRoadCityReservationMixin".equals(mixinClassName);
+            case "mcjty.lostcities.worldgen.lost.BuildingInfo" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.ModernRoadCityGradeMixin".equals(mixinClassName);
             case "mcjty.lostcities.worldgen.lost.StructureAvoidance" ->
                     "com.huntersandgates.worldgen.lostcities.mixin.StructureAvoidanceMixin".equals(mixinClassName);
             case "mcjty.lostcities.worldgen.street.HierarchicalBridgePlanner" ->

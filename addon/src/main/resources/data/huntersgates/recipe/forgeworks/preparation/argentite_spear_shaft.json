@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "slrforge:handle_d"
+    },
+    {
+      "item": "huntersgates:argentite_spear_tip_focus"
+    }
+  ],
+  "tier": 2,
+  "mana": 55,
+  "time": 55,
+  "result": {
+    "id": "huntersgates:argentite_spear_shaft",
+    "count": 1
+  }
+}

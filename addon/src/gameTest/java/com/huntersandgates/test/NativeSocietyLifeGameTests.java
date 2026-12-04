@@ -143,6 +143,17 @@ public final class NativeSocietyLifeGameTests {
                     "A career decision does not reroll or replace native stats, finances or guild independence");
             helper.assertTrue(LifeService.changeCareer(f.server, hunter.hunterId, LifeState.Career.HUNTER) && hunter.isAvailable(),
                     "Returning to a combat career restores native availability without a new identity");
+            for (LifeState.Career profession : LifeState.Career.values()) {
+                if (!profession.immersionProfession()) continue;
+                helper.assertTrue(LifeService.changeCareer(f.server, hunter.hunterId, profession),
+                        "An available adult can enter the recorded profession " + profession);
+                helper.assertTrue(!hunter.isAvailable() && !hunter.isAvailableForPublicContract(f.server.overworld().getGameTime()),
+                        "Ordinary raid recruitment does not conscript an employee " + profession);
+                helper.assertTrue(hunter.power == power && hunter.xp == xp && hunter.marketGold == gold,
+                        "Job change preserves the same native Hunter and earned state");
+            }
+            helper.assertTrue(LifeService.changeCareer(f.server, hunter.hunterId, LifeState.Career.HUNTER),
+                    "Return from a profession preserves native career eligibility");
             hunter.operationalState = HunterOperationalState.RAIDING;
             helper.assertTrue(!LifeService.changeCareer(f.server, hunter.hunterId, LifeState.Career.BLACKSMITH),
                     "Changing career cannot abandon or cancel an active native raid");
@@ -173,6 +184,7 @@ public final class NativeSocietyLifeGameTests {
             helper.assertTrue(restored.getHunterProfile(pupil.hunterId).marketGold == 455
                             && restored.getHunterProfile(teacher.hunterId).marketGold == 55
                             && restoredState.person(pupil.hunterId).lessons() == 1
+                            && restoredState.person(pupil.hunterId).credential() == null
                             && !restoredState.canCompleteLesson(pupil.hunterId, teacher.hunterId, f.cycle),
                     "The real native save/load contains both sides of payment, native progression and the replay checkpoint");
             CompoundTag pupilAfter = pupil.save(), teacherAfter = teacher.save();

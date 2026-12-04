@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.AtomicSocietySaveProviderTest" tests="4" skipped="0" failures="1" errors="0" timestamp="2026-12-03T08:35:15.272Z" hostname="runnervmop6rv" time="0.513">
+  <properties/>
+  <testcase name="failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.115"/>
+  <testcase name="failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.226">
+    <failure message="org.opentest4j.AssertionFailedError: Exception in thread &quot;main&quot; java.nio.file.NoSuchFileException: C:\Users\RUNNER~1\AppData\Local\Temp\junit-14276585504493956706\world-save-世界-å\society.dat&#13;&#10;&#9;at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)&#13;&#10;&#9;at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)&#13;&#10;&#9;at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)&#13;&#10;&#9;at java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:234)&#13;&#10;&#9;at java.base/java.nio.file.Files.newByteChannel(Files.java:380)&#13;&#10;&#9;at java.base/java.nio.file.Files.newByteChannel(Files.java:432)&#13;&#10;&#9;at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420)&#13;&#10;&#9;at java.base/java.nio.file.Files.newInputStream(Files.java:160)&#13;&#10;&#9;at net.minecraft.nbt.NbtIo.readCompressed(NbtIo.java:33)&#13;&#10;&#9;at com.huntersandgates.society.AtomicSocietySaveProviderTest.read(AtomicSocietySaveProviderTest.java:49)&#13;&#10;&#9;at com.huntersandgates.society.AtomicSocietySaveProviderTest$RestartWorker.main(AtomicSocietySaveProviderTest.java:206)&#13;&#10; ==&gt; expected: &lt;73&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Exception in thread &quot;main&quot; java.nio.file.NoSuchFileException: C:\Users\RUNNER~1\AppData\Local\Temp\junit-14276585504493956706\world-save-世界-å\society.dat
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+	at java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:234)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at net.minecraft.nbt.NbtIo.readCompressed(NbtIo.java:33)
+	at com.huntersandgates.society.AtomicSocietySaveProviderTest.read(AtomicSocietySaveProviderTest.java:49)
+	at com.huntersandgates.society.AtomicSocietySaveProviderTest$RestartWorker.main(AtomicSocietySaveProviderTest.java:206)
+ ==&gt; expected: &lt;73&gt; but was: &lt;1&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at app//com.huntersandgates.society.AtomicSocietySaveProviderTest.runWorker(AtomicSocietySaveProviderTest.java:192)
+	at app//com.huntersandgates.society.AtomicSocietySaveProviderTest.failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry(AtomicSocietySaveProviderTest.java:156)
+	at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="windowsDeleteSharingLockRejectsPublicationAndRecoversOriginal()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.095"/>
+  <testcase name="realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.072"/>
+  <system-out><![CDATA[HG_WORKSHOP_SAVE_PROVIDER={"os_name":"Windows Server 2025","java_specification":"21","java_version":"21.0.13.1","provider":"sun.nio.fs.WindowsFileSystemProvider","file_store_type":"NTFS","windows_lock_outcome":"denied_then_recovered","original_bytes_preserved":true}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "derived_targeted_canonical_native_source_binding",
+  "canonical_parent": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+  "canonical_parent_tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+  "diagnostic_commit": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+  "diagnostic_tree": "b8370ac1931451d74db3e4329c71359e284e382f",
+  "workflow_run_id": 47191698485,
+  "job_id": 144558654587,
+  "branch": "diagnostic/phase6-combined-native-20261203",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47191698485",
+  "prepared_source": {
+    "parent_commit": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+    "parent_tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+    "branch": "diagnostic/phase6-combined-native-20261203",
+    "added_workflow_path": ".github/workflows/phase6-combined-native-diagnostic.yml",
+    "workflow_bytes": 7211,
+    "workflow_sha256": "feb7f1823c9ce148b697eeb831071f1f4e407b33eadd0f1e00beaa74c0226371",
+    "workflow_git_blob": "f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea",
+    "canonical_workflow_path": ".github/workflows/modern-world.yml",
+    "canonical_workflow_git_blob": "f495fd783966d49ecf7370ae989bd74f3d716033",
+    "canonical_job_bytes": 7054,
+    "canonical_job_sha256": "f197e3e49ab10142f0e46e069460ddffd7b194cb78a541dcc9ba5755dff36619",
+    "canonical_job_byte_equal": true,
+    "jobs": [
+      "native-modern"
+    ],
+    "scope": "Full canonical native-modern job only; no rendered, ferry or generation job. This targeted diagnostic does not replace final combined gates."
+  },
+  "complete_tree_comparison": {
+    "kind": "independent_complete_remote_tree_comparison",
+    "base_commit": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+    "base_tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+    "candidate_commit": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+    "candidate_tree": "b8370ac1931451d74db3e4329c71359e284e382f",
+    "base_non_tree_entries": 3963,
+    "candidate_non_tree_entries": 3964,
+    "unchanged_non_tree_entries": 3963,
+    "added": [
+      {
+        "path": ".github/workflows/phase6-combined-native-diagnostic.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea",
+        "size": 7211,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea"
+      }
+    ],
+    "removed": [],
+    "changed": [],
+    "all_original_entries_equal": true,
+    "recursive_tree_responses_truncated": false
+  },
+  "independent_pre_dispatch_review_git_blob": "de9d055439347d0ed7f6a8904eafb94e09885a03",
+  "independent_pre_dispatch_review_sha256": "047f99c7ea5a4c219057c780cd1a791b07c0eb6678662d4a82453b2d4df2d3c3",
+  "status": "running",
+  "combined_acceptance": false,
+  "release_acceptance": false
+}

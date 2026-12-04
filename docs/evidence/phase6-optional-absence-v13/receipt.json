@@ -1,0 +1,45 @@
+{
+  "status": "PASS_DIAGNOSTIC",
+  "scope": "Complete optional-Society-absent native suite from exact compiled manifest; no final-source/release claim",
+  "source_head_for_context_only": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "compiled_profile": "gameTest-pack-no-cities-no-transport-no-society-no-tacz",
+  "linked_game_test_holders": 76,
+  "native_tests": 410,
+  "passed": 410,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "native_exit_code": 0,
+  "runtime_mod_count": 10,
+  "society_present": false,
+  "city_transport_present": false,
+  "fresh_disposable_world": true,
+  "max_rss_kib": 1535384,
+  "notes": [
+    "Original Gradle compile/link-isolation preparation completed successfully.",
+    "Passive native weapon-roll observer links without loading an optional Society test holder.",
+    "Main/client source edits after compilation are not certified by this receipt."
+  ],
+  "artifacts": {
+    "native-results.xml": {
+      "sha256": "f63d5121a943b569050fa71d77c887c53a81573bd757a00dc50592901595008f",
+      "bytes": 45208,
+      "original_sha256": "f63d5121a943b569050fa71d77c887c53a81573bd757a00dc50592901595008f"
+    },
+    "native.log.gz": {
+      "sha256": "275b8c6b96550fb0eea90cdfb645288e42ab7dea05fc89a0499075616ed5dd71",
+      "bytes": 14831,
+      "original_sha256": "8c4f4cbe648ae3f12b11e9fbf0a50ef90504a14913698146f13c3e564c677083"
+    },
+    "compiled-manifest.json.gz": {
+      "sha256": "ed1969490495a63661cdc0eadb594d388e634d6b152deea445d2a82156312ad1",
+      "bytes": 160072,
+      "original_sha256": "c744ab6cfbb1b2d3fbf108db27ce3fead345bc6fce3dc02c474c487a551a7350"
+    },
+    "compile.log.gz": {
+      "sha256": "2cb4c4982c224613d3bc6ff8e3c8f930fc21c615d0ef1582b03f96e1a1b483a3",
+      "bytes": 1000,
+      "original_sha256": "5164e52a6f8fd114205f9be2a6e61d2d7e5f6f929963c47b81a3ecfba0da4193"
+    }
+  }
+}

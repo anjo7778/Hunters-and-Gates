@@ -1,0 +1,17 @@
+{
+  "kind": "derived_independent_client_verification",
+  "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+  "status": "pass",
+  "checks": 3528,
+  "screenshots": 400,
+  "strict_verifiers": [
+    "verify_client_smoke",
+    "verify_phase2_appearance",
+    "verify_history_client"
+  ],
+  "result_bytes": 1121092,
+  "result_sha256": "3ef020748de57032e6c5d6bf308a959ce107cf09293e4a03de42038b1c61b2f4",
+  "result_git_blob": "04435ee38fc29242beffdf1850615066dfaca047",
+  "complete_observer_window": true,
+  "scope": "Exact 8f5 rendered client; separate native component jobs failed preserved compound fixture assertion. No v2 native acceptance."
+}

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:primordium_ingot"
+    },
+    {
+      "item": "huntersgates:primordium_ingot"
+    },
+    {
+      "item": "huntersgates:primordium_ingot"
+    },
+    {
+      "item": "huntersgates:primordium_worldsplitter_haft"
+    }
+  ],
+  "tier": 6,
+  "mana": 1440,
+  "time": 1440,
+  "result": {
+    "id": "huntersgates:primordium_worldsplitter",
+    "count": 1
+  }
+}

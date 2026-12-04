@@ -1,0 +1,548 @@
+{
+  "kind": "derived_f106_landmark_original_analysis",
+  "source_commit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+  "source_tree": "aac2cca17ac3f1bb1a6792aced21750442cde0e1",
+  "run_id": 47197210369,
+  "job_id": 144578538057,
+  "artifact": {
+    "id": 15772776506,
+    "bytes": 45397,
+    "sha256": "5bf92a18da1bf0ad997cede7ab7233dda1ee57749390ea8e0244224dadbe1d17",
+    "members": 11,
+    "all_crcs_verified": true
+  },
+  "profiles": {
+    "full": {
+      "xml_count": 846,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "duplicate_case_keys": 0,
+      "landmark_xml_seconds": "0.331",
+      "observer_bytes": 157780,
+      "observer_sha256": "4b1a0387519757fe0c4fd2774c78cddeb0ceb94c7d62b2ae86c7c09fa2e770d2",
+      "sample_count": 6,
+      "completed_observation_count": 1206,
+      "original_bound": 2300,
+      "reached_bound": false,
+      "total_measured_snapshot_capture_nanos": 4370192,
+      "capture_nanos_before_terminal": 3559733,
+      "terminal_capture_nanos": 810459,
+      "terminal_read_start_elapsed_nanos": 316065396,
+      "snapshot_capture_fraction_of_elapsed_through_last_capture": 0.0137914957262995,
+      "capture_measurement_excludes": "Per-tick sampling dispatch, constructor work before first capture, final JSON serialization/file writes/stdout; therefore this is not total observer runtime.",
+      "rows": [
+        {
+          "observation_count": 0,
+          "game_test_tick": 0,
+          "native_game_time_delta": 0,
+          "native_server_tick_delta": 0,
+          "elapsed_nanos_at_read_start": 17158,
+          "capture_nanos": 1553734,
+          "builds": 0,
+          "pending_kind": "FARWATCH",
+          "first_unraised": "FARWATCH",
+          "full_chunk_now_count": 0,
+          "visible_holder_count": 0,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {},
+          "ticket_target_status_counts": {},
+          "full_future_states": {},
+          "existing_generation_future_states": {},
+          "original_ticket_observed": true,
+          "exact_native_type_and_key_matches": 1,
+          "coordinator_active_sessions": 0
+        },
+        {
+          "observation_count": 1,
+          "game_test_tick": 0,
+          "native_game_time_delta": 0,
+          "native_server_tick_delta": 0,
+          "elapsed_nanos_at_read_start": 1596417,
+          "capture_nanos": 151713,
+          "builds": 0,
+          "pending_kind": "FARWATCH",
+          "first_unraised": "FARWATCH",
+          "full_chunk_now_count": 0,
+          "visible_holder_count": 0,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {},
+          "ticket_target_status_counts": {},
+          "full_future_states": {},
+          "existing_generation_future_states": {},
+          "original_ticket_observed": true,
+          "exact_native_type_and_key_matches": 1,
+          "coordinator_active_sessions": 0
+        },
+        {
+          "observation_count": 128,
+          "game_test_tick": 127,
+          "native_game_time_delta": 127,
+          "native_server_tick_delta": 127,
+          "elapsed_nanos_at_read_start": 38477424,
+          "capture_nanos": 724186,
+          "builds": 0,
+          "pending_kind": "FARWATCH",
+          "first_unraised": "FARWATCH",
+          "full_chunk_now_count": 0,
+          "visible_holder_count": 25,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {
+            "minecraft:structure_references": 25
+          },
+          "ticket_target_status_counts": {
+            "FULL": 16,
+            "BLOCK_TICKING": 8,
+            "ENTITY_TICKING": 1
+          },
+          "full_future_states": {
+            "pending": 25
+          },
+          "existing_generation_future_states": {
+            "minecraft:empty": {
+              "completed_success": 25
+            },
+            "minecraft:structure_starts": {
+              "completed_success": 25
+            },
+            "minecraft:structure_references": {
+              "completed_success": 25
+            },
+            "minecraft:biomes": {
+              "absent": 25
+            },
+            "minecraft:noise": {
+              "absent": 25
+            },
+            "minecraft:surface": {
+              "absent": 25
+            },
+            "minecraft:carvers": {
+              "absent": 25
+            },
+            "minecraft:features": {
+              "absent": 25
+            },
+            "minecraft:initialize_light": {
+              "pending": 25
+            },
+            "minecraft:light": {
+              "absent": 25
+            },
+            "minecraft:spawn": {
+              "absent": 25
+            },
+            "minecraft:full": {
+              "pending": 25
+            }
+          },
+          "original_ticket_observed": true,
+          "exact_native_type_and_key_matches": 1,
+          "coordinator_active_sessions": 0
+        },
+        {
+          "observation_count": 512,
+          "game_test_tick": 511,
+          "native_game_time_delta": 511,
+          "native_server_tick_delta": 511,
+          "elapsed_nanos_at_read_start": 144179261,
+          "capture_nanos": 549870,
+          "builds": 0,
+          "pending_kind": "FARWATCH",
+          "first_unraised": "FARWATCH",
+          "full_chunk_now_count": 0,
+          "visible_holder_count": 25,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {
+            "minecraft:structure_references": 25
+          },
+          "ticket_target_status_counts": {
+            "FULL": 16,
+            "BLOCK_TICKING": 8,
+            "ENTITY_TICKING": 1
+          },
+          "full_future_states": {
+            "pending": 25
+          },
+          "existing_generation_future_states": {
+            "minecraft:empty": {
+              "completed_success": 25
+            },
+            "minecraft:structure_starts": {
+              "completed_success": 25
+            },
+            "minecraft:structure_references": {
+              "completed_success": 25
+            },
+            "minecraft:biomes": {
+              "absent": 25
+            },
+            "minecraft:noise": {
+              "absent": 25
+            },
+            "minecraft:surface": {
+              "absent": 25
+            },
+            "minecraft:carvers": {
+              "absent": 25
+            },
+            "minecraft:features": {
+              "absent": 25
+            },
+            "minecraft:initialize_light": {
+              "pending": 25
+            },
+            "minecraft:light": {
+              "absent": 25
+            },
+            "minecraft:spawn": {
+              "absent": 25
+            },
+            "minecraft:full": {
+              "pending": 25
+            }
+          },
+          "original_ticket_observed": true,
+          "exact_native_type_and_key_matches": 1,
+          "coordinator_active_sessions": 0
+        },
+        {
+          "observation_count": 1024,
+          "game_test_tick": 1023,
+          "native_game_time_delta": 1023,
+          "native_server_tick_delta": 1023,
+          "elapsed_nanos_at_read_start": 267117707,
+          "capture_nanos": 580230,
+          "builds": 0,
+          "pending_kind": "FARWATCH",
+          "first_unraised": "FARWATCH",
+          "full_chunk_now_count": 0,
+          "visible_holder_count": 25,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {
+            "minecraft:structure_references": 25
+          },
+          "ticket_target_status_counts": {
+            "FULL": 16,
+            "BLOCK_TICKING": 8,
+            "ENTITY_TICKING": 1
+          },
+          "full_future_states": {
+            "pending": 25
+          },
+          "existing_generation_future_states": {
+            "minecraft:empty": {
+              "completed_success": 25
+            },
+            "minecraft:structure_starts": {
+              "completed_success": 25
+            },
+            "minecraft:structure_references": {
+              "completed_success": 25
+            },
+            "minecraft:biomes": {
+              "absent": 25
+            },
+            "minecraft:noise": {
+              "absent": 25
+            },
+            "minecraft:surface": {
+              "absent": 25
+            },
+            "minecraft:carvers": {
+              "absent": 25
+            },
+            "minecraft:features": {
+              "absent": 25
+            },
+            "minecraft:initialize_light": {
+              "pending": 25
+            },
+            "minecraft:light": {
+              "absent": 25
+            },
+            "minecraft:spawn": {
+              "absent": 25
+            },
+            "minecraft:full": {
+              "pending": 25
+            }
+          },
+          "original_ticket_observed": true,
+          "exact_native_type_and_key_matches": 1,
+          "coordinator_active_sessions": 0
+        },
+        {
+          "observation_count": 1206,
+          "game_test_tick": 1205,
+          "native_game_time_delta": 1205,
+          "native_server_tick_delta": 1205,
+          "elapsed_nanos_at_read_start": 316065396,
+          "capture_nanos": 810459,
+          "builds": 1,
+          "pending_kind": null,
+          "first_unraised": null,
+          "full_chunk_now_count": 25,
+          "visible_holder_count": 25,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {
+            "minecraft:full": 25
+          },
+          "ticket_target_status_counts": {
+            "FULL": 16,
+            "BLOCK_TICKING": 8,
+            "ENTITY_TICKING": 1
+          },
+          "full_future_states": {
+            "pending": 14,
+            "completed_success": 11
+          },
+          "existing_generation_future_states": {
+            "minecraft:empty": {
+              "completed_success": 25
+            },
+            "minecraft:structure_starts": {
+              "completed_success": 25
+            },
+            "minecraft:structure_references": {
+              "completed_success": 25
+            },
+            "minecraft:biomes": {
+              "completed_success": 25
+            },
+            "minecraft:noise": {
+              "completed_success": 25
+            },
+            "minecraft:surface": {
+              "completed_success": 25
+            },
+            "minecraft:carvers": {
+              "completed_success": 25
+            },
+            "minecraft:features": {
+              "completed_success": 25
+            },
+            "minecraft:initialize_light": {
+              "completed_success": 25
+            },
+            "minecraft:light": {
+              "completed_success": 25
+            },
+            "minecraft:spawn": {
+              "completed_success": 25
+            },
+            "minecraft:full": {
+              "completed_success": 25
+            }
+          },
+          "original_ticket_observed": false,
+          "exact_native_type_and_key_matches": 0,
+          "coordinator_active_sessions": 0
+        }
+      ]
+    },
+    "without-society": {
+      "xml_count": 498,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "duplicate_case_keys": 0,
+      "landmark_xml_seconds": "0.208",
+      "observer_bytes": 86382,
+      "observer_sha256": "5cd927a458ef8d51be84ec1db42632d569adafee6ca1f95be601028412edab27",
+      "sample_count": 4,
+      "completed_observation_count": 469,
+      "original_bound": 2300,
+      "reached_bound": false,
+      "total_measured_snapshot_capture_nanos": 5028896,
+      "capture_nanos_before_terminal": 4477086,
+      "terminal_capture_nanos": 551810,
+      "terminal_read_start_elapsed_nanos": 190476753,
+      "snapshot_capture_fraction_of_elapsed_through_last_capture": 0.02632536161621024,
+      "capture_measurement_excludes": "Per-tick sampling dispatch, constructor work before first capture, final JSON serialization/file writes/stdout; therefore this is not total observer runtime.",
+      "rows": [
+        {
+          "observation_count": 0,
+          "game_test_tick": 0,
+          "native_game_time_delta": 0,
+          "native_server_tick_delta": 0,
+          "elapsed_nanos_at_read_start": 14603,
+          "capture_nanos": 2863920,
+          "builds": 0,
+          "pending_kind": "FARWATCH",
+          "first_unraised": "FARWATCH",
+          "full_chunk_now_count": 0,
+          "visible_holder_count": 0,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {},
+          "ticket_target_status_counts": {},
+          "full_future_states": {},
+          "existing_generation_future_states": {},
+          "original_ticket_observed": true,
+          "exact_native_type_and_key_matches": 1,
+          "coordinator_active_sessions": 0
+        },
+        {
+          "observation_count": 1,
+          "game_test_tick": 0,
+          "native_game_time_delta": 0,
+          "native_server_tick_delta": 0,
+          "elapsed_nanos_at_read_start": 2904191,
+          "capture_nanos": 311205,
+          "builds": 0,
+          "pending_kind": "FARWATCH",
+          "first_unraised": "FARWATCH",
+          "full_chunk_now_count": 0,
+          "visible_holder_count": 0,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {},
+          "ticket_target_status_counts": {},
+          "full_future_states": {},
+          "existing_generation_future_states": {},
+          "original_ticket_observed": true,
+          "exact_native_type_and_key_matches": 1,
+          "coordinator_active_sessions": 0
+        },
+        {
+          "observation_count": 128,
+          "game_test_tick": 127,
+          "native_game_time_delta": 127,
+          "native_server_tick_delta": 127,
+          "elapsed_nanos_at_read_start": 53867066,
+          "capture_nanos": 1301961,
+          "builds": 0,
+          "pending_kind": "FARWATCH",
+          "first_unraised": "FARWATCH",
+          "full_chunk_now_count": 0,
+          "visible_holder_count": 25,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {
+            "minecraft:structure_references": 25
+          },
+          "ticket_target_status_counts": {
+            "FULL": 16,
+            "BLOCK_TICKING": 8,
+            "ENTITY_TICKING": 1
+          },
+          "full_future_states": {
+            "pending": 25
+          },
+          "existing_generation_future_states": {
+            "minecraft:empty": {
+              "completed_success": 25
+            },
+            "minecraft:structure_starts": {
+              "completed_success": 25
+            },
+            "minecraft:structure_references": {
+              "completed_success": 25
+            },
+            "minecraft:biomes": {
+              "absent": 25
+            },
+            "minecraft:noise": {
+              "absent": 25
+            },
+            "minecraft:surface": {
+              "absent": 25
+            },
+            "minecraft:carvers": {
+              "absent": 25
+            },
+            "minecraft:features": {
+              "absent": 25
+            },
+            "minecraft:initialize_light": {
+              "pending": 25
+            },
+            "minecraft:light": {
+              "absent": 25
+            },
+            "minecraft:spawn": {
+              "absent": 25
+            },
+            "minecraft:full": {
+              "pending": 25
+            }
+          },
+          "original_ticket_observed": true,
+          "exact_native_type_and_key_matches": 1,
+          "coordinator_active_sessions": 0
+        },
+        {
+          "observation_count": 469,
+          "game_test_tick": 468,
+          "native_game_time_delta": 468,
+          "native_server_tick_delta": 468,
+          "elapsed_nanos_at_read_start": 190476753,
+          "capture_nanos": 551810,
+          "builds": 1,
+          "pending_kind": null,
+          "first_unraised": null,
+          "full_chunk_now_count": 25,
+          "visible_holder_count": 25,
+          "updating_same_object_count": 25,
+          "latest_completed_status_counts": {
+            "minecraft:full": 25
+          },
+          "ticket_target_status_counts": {
+            "FULL": 16,
+            "BLOCK_TICKING": 8,
+            "ENTITY_TICKING": 1
+          },
+          "full_future_states": {
+            "completed_success": 15,
+            "pending": 10
+          },
+          "existing_generation_future_states": {
+            "minecraft:empty": {
+              "completed_success": 25
+            },
+            "minecraft:structure_starts": {
+              "completed_success": 25
+            },
+            "minecraft:structure_references": {
+              "completed_success": 25
+            },
+            "minecraft:biomes": {
+              "completed_success": 25
+            },
+            "minecraft:noise": {
+              "completed_success": 25
+            },
+            "minecraft:surface": {
+              "completed_success": 25
+            },
+            "minecraft:carvers": {
+              "completed_success": 25
+            },
+            "minecraft:features": {
+              "completed_success": 25
+            },
+            "minecraft:initialize_light": {
+              "completed_success": 25
+            },
+            "minecraft:light": {
+              "completed_success": 25
+            },
+            "minecraft:spawn": {
+              "completed_success": 25
+            },
+            "minecraft:full": {
+              "completed_success": 25
+            }
+          },
+          "original_ticket_observed": false,
+          "exact_native_type_and_key_matches": 0,
+          "coordinator_active_sessions": 0
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Instrumentation-bearing component replay only; no production changes were tested.",
+    "The AEC bound failure had no pending-state snapshot; this passing replay does not identify its cause.",
+    "Each cell/future read may race asynchronous generation; snapshots are not atomic.",
+    "No observation at2299/2300 is present because both original cases completed earlier."
+  ]
+}

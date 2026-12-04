@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  M",
+    " MC",
+    "LS "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:primordium_ingot"
+    },
+    "C": {
+      "item": "huntersgates:mana_crystal_x"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:primordium_heavens_edge",
+    "count": 1
+  }
+}

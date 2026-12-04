@@ -1,0 +1,21 @@
+{
+  "parent_tree": "b8370ac1931451d74db3e4329c71359e284e382f",
+  "diagnostic_tree": "aac2cca17ac3f1bb1a6792aced21750442cde0e1",
+  "parent_non_tree_entries": 3964,
+  "diagnostic_non_tree_entries": 3965,
+  "truncated": false,
+  "changes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "kind": "changed",
+      "before": "fdce6f44500ec32da8cfb68e22d3b3c7b3e549a6",
+      "after": "47fa9c9cda14b6101fb79be9733440a94c6eb938"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkPendingObservation.java",
+      "kind": "added",
+      "after": "c6caa00cf4b19273cc30bee04a53ef7737b25c3d"
+    }
+  ],
+  "canonical_workflow_and_wrapper_unchanged": true
+}

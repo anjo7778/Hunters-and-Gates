@@ -1,0 +1,406 @@
+{
+  "schema": 1,
+  "scope": "Native finite A-B-A terminal predicate regression; synthetic remote rails, not paid rendered journey acceptance",
+  "source": "c2a1d8060eb252fa68cc9cacb4834e26b0ca6b9b",
+  "tree": "699dd54c828e1e52667318b6f2c456887bf6aa5f",
+  "filter": "native(Ferry|Train)RecognizesItsFirstFinalPlatform",
+  "runtime": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "mtr": "4.1.0-beta.2+1.21.1",
+    "mtr_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "baseline": {
+    "native_tests": 2,
+    "failures": 2,
+    "reason": "The first real final open-door stop must alight its booked platform before the vehicle returns to its siding",
+    "gradle_exit": 1,
+    "game_test_exit": 2,
+    "log_sha256": "ec1d7e06c0a8d89f4e89b656510e35d954e71288b1403114e084744440368171",
+    "xml_sha256": "439fa5e5cca728ca0f332a75546add211bc1a5ddb6542c1c03b1e1cedbff46f4",
+    "observations": [
+      {
+        "tick": 1721,
+        "stopping_point": 512.0,
+        "mode": "TRAIN",
+        "native_path": [
+          {
+            "end": 32.0,
+            "stop_index": -1,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 0.0
+          },
+          {
+            "end": 64.0,
+            "stop_index": -1,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 32.0
+          },
+          {
+            "end": 96.0,
+            "stop_index": 0,
+            "saved_rail": "-4796102605011153776",
+            "dwell": 10000,
+            "start": 64.0
+          },
+          {
+            "end": 256.0,
+            "stop_index": 0,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 96.0
+          },
+          {
+            "end": 288.0,
+            "stop_index": 1,
+            "saved_rail": "-852313025434360483",
+            "dwell": 10000,
+            "start": 256.0
+          },
+          {
+            "end": 320.0,
+            "stop_index": 1,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 288.0
+          },
+          {
+            "end": 480.0,
+            "stop_index": 1,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 320.0
+          },
+          {
+            "end": 512.0,
+            "stop_index": 2,
+            "saved_rail": "-4796102605011153776",
+            "dwell": 10000,
+            "start": 480.0
+          },
+          {
+            "end": 544.0,
+            "stop_index": 3,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 512.0
+          },
+          {
+            "end": 576.0,
+            "stop_index": 4,
+            "saved_rail": "4246319356384230761",
+            "dwell": 1,
+            "start": 544.0
+          }
+        ],
+        "vehicle": "7879776795046940282",
+        "destination": "-4796102605011153776",
+        "stop_index": 3
+      },
+      {
+        "tick": 2633,
+        "stopping_point": 512.0,
+        "mode": "BOAT",
+        "native_path": [
+          {
+            "end": 32.0,
+            "stop_index": -1,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 0.0
+          },
+          {
+            "end": 64.0,
+            "stop_index": -1,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 32.0
+          },
+          {
+            "end": 96.0,
+            "stop_index": 0,
+            "saved_rail": "4580138645914372204",
+            "dwell": 10000,
+            "start": 64.0
+          },
+          {
+            "end": 256.0,
+            "stop_index": 0,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 96.0
+          },
+          {
+            "end": 288.0,
+            "stop_index": 1,
+            "saved_rail": "2181440958006352581",
+            "dwell": 10000,
+            "start": 256.0
+          },
+          {
+            "end": 320.0,
+            "stop_index": 1,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 288.0
+          },
+          {
+            "end": 480.0,
+            "stop_index": 1,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 320.0
+          },
+          {
+            "end": 512.0,
+            "stop_index": 2,
+            "saved_rail": "4580138645914372204",
+            "dwell": 10000,
+            "start": 480.0
+          },
+          {
+            "end": 544.0,
+            "stop_index": 3,
+            "saved_rail": "0",
+            "dwell": 0,
+            "start": 512.0
+          },
+          {
+            "end": 576.0,
+            "stop_index": 4,
+            "saved_rail": "670412140589969203",
+            "dwell": 1,
+            "start": 544.0
+          }
+        ],
+        "vehicle": "942227114386701651",
+        "destination": "4580138645914372204",
+        "stop_index": 3
+      }
+    ]
+  },
+  "initial_wrong_filter": {
+    "filter": "NativeTransportTerminalArrivalGameTests",
+    "selected_tests": 0,
+    "classification": "Invocation error; excluded from regression claims"
+  },
+  "positive": {
+    "source": "e3c8141ce38fdc7561219a064f5835ed675c402a",
+    "tree": "61e44be22bb02ae48a599e4d27067373ca5f0f75",
+    "native_tests": 2,
+    "failures": 0,
+    "gradle_exit": 0,
+    "game_test_exit": 0,
+    "log_sha256": "564c1ae5b5b8ad4e1d3bb270f856ac490aa90918fb676598cdc7bf844741192b",
+    "xml_sha256": "841dc78d794cd165be3b8c9fcc81ba81815bed15a7bb20c96a27f1820d2e7097",
+    "observations": [
+      {
+        "mode": "TRAIN",
+        "stopping_point": 512.0,
+        "tick": 1714,
+        "stop_index": 3,
+        "destination": "1835660091094727886",
+        "vehicle": "8451072281953984031",
+        "native_path": [
+          {
+            "end": 32.0,
+            "start": 0.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": -1
+          },
+          {
+            "end": 64.0,
+            "start": 32.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": -1
+          },
+          {
+            "end": 96.0,
+            "start": 64.0,
+            "dwell": 10000,
+            "saved_rail": "1835660091094727886",
+            "stop_index": 0
+          },
+          {
+            "end": 256.0,
+            "start": 96.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": 0
+          },
+          {
+            "end": 288.0,
+            "start": 256.0,
+            "dwell": 10000,
+            "saved_rail": "6549559911559446897",
+            "stop_index": 1
+          },
+          {
+            "end": 320.0,
+            "start": 288.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": 1
+          },
+          {
+            "end": 480.0,
+            "start": 320.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": 1
+          },
+          {
+            "end": 512.0,
+            "start": 480.0,
+            "dwell": 10000,
+            "saved_rail": "1835660091094727886",
+            "stop_index": 2
+          },
+          {
+            "end": 544.0,
+            "start": 512.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": 3
+          },
+          {
+            "end": 576.0,
+            "start": 544.0,
+            "dwell": 1,
+            "saved_rail": "226767468531431797",
+            "stop_index": 4
+          }
+        ]
+      },
+      {
+        "mode": "BOAT",
+        "stopping_point": 512.0,
+        "tick": 2626,
+        "stop_index": 3,
+        "destination": "4925845022208384690",
+        "vehicle": "5214274369253286195",
+        "native_path": [
+          {
+            "end": 32.0,
+            "start": 0.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": -1
+          },
+          {
+            "end": 64.0,
+            "start": 32.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": -1
+          },
+          {
+            "end": 96.0,
+            "start": 64.0,
+            "dwell": 10000,
+            "saved_rail": "4925845022208384690",
+            "stop_index": 0
+          },
+          {
+            "end": 256.0,
+            "start": 96.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": 0
+          },
+          {
+            "end": 288.0,
+            "start": 256.0,
+            "dwell": 10000,
+            "saved_rail": "-1669590152221568114",
+            "stop_index": 1
+          },
+          {
+            "end": 320.0,
+            "start": 288.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": 1
+          },
+          {
+            "end": 480.0,
+            "start": 320.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": 1
+          },
+          {
+            "end": 512.0,
+            "start": 480.0,
+            "dwell": 10000,
+            "saved_rail": "4925845022208384690",
+            "stop_index": 2
+          },
+          {
+            "end": 544.0,
+            "start": 512.0,
+            "dwell": 0,
+            "saved_rail": "0",
+            "stop_index": 3
+          },
+          {
+            "end": 576.0,
+            "start": 544.0,
+            "dwell": 1,
+            "saved_rail": "1764378430372188310",
+            "stop_index": 4
+          }
+        ]
+      }
+    ],
+    "depot_returns": [
+      {
+        "mode": "TRAIN",
+        "vehicle": "8451072281953984031",
+        "first_final_tick": "1714",
+        "depot_tick": "2023"
+      },
+      {
+        "mode": "BOAT",
+        "vehicle": "5214274369253286195",
+        "first_final_tick": "2626",
+        "depot_tick": "2944"
+      }
+    ],
+    "detached_rejections": [
+      {
+        "vehicle": "8451072281953984031",
+        "controls": "15"
+      },
+      {
+        "vehicle": "5214274369253286195",
+        "controls": "15"
+      }
+    ]
+  },
+  "reused_disposable_world": {
+    "source": "e3c8141ce38fdc7561219a064f5835ed675c402a",
+    "native_tests": 2,
+    "failures": 2,
+    "reason": "The complete circuit retains its original native identity",
+    "classification": "Persisted negative-world native data re-registered during fixture generation; both identity guards failed before terminal checks. Preserved; same source rerun in a fresh disposable directory matching CI.",
+    "log_sha256": "353a6be5661423ce7706bbe564f06a300376f58e5118893a4e3259046c7d1b07",
+    "xml_sha256": "0c3f4632d534702f54fee48d7fa019e8992e7775b093e5c602db2b237ff81cbf"
+  },
+  "npc_impact": {
+    "source": "e3c8141ce38fdc7561219a064f5835ed675c402a",
+    "tree": "61e44be22bb02ae48a599e4d27067373ca5f0f75",
+    "filter": "civilianWalksBoardsActualTrainRejoinsSavedNativeRideAndLeavesAtItsRealPlatform",
+    "native_tests": 1,
+    "failures": 0,
+    "gradle_exit": 0,
+    "game_test_exit": 0,
+    "log_sha256": "ffb8cd0027ec3aac643da9761e151b3aff2a38fd71040e4737a5dd4f53b0c295",
+    "xml_sha256": "8e18eedf0d0dbacd97b30b11d968a091c0c50c56d545e2f2e89a7759b50407c5",
+    "scope": "Existing paid civilian actual train boarding, saved native ride rejoin, and real destination alighting; unchanged fixture on corrected production source"
+  }
+}

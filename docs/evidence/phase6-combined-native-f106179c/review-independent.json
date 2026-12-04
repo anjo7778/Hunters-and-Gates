@@ -1,0 +1,377 @@
+{
+  "kind": "independent_f106_landmark_original_evidence_review_v1",
+  "reviewer": "/root/merge_client_acceptance",
+  "source_commit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+  "source_tree": "aac2cca17ac3f1bb1a6792aced21750442cde0e1",
+  "artifact": {
+    "id": 15772776506,
+    "bytes": 45397,
+    "sha256": "5bf92a18da1bf0ad997cede7ab7233dda1ee57749390ea8e0244224dadbe1d17"
+  },
+  "all_11_extracted_members_equal_original_zip": true,
+  "members": [
+    {
+      "path": "full-landmark-pending-observations.json",
+      "bytes": 157780,
+      "sha256": "4b1a0387519757fe0c4fd2774c78cddeb0ceb94c7d62b2ae86c7c09fa2e770d2"
+    },
+    {
+      "path": "full-native.xml",
+      "bytes": 98383,
+      "sha256": "6a245a80fdd281f1fe32bde1fcd8cf7afb89acf6ed2604b116ca8aeb061f59b6"
+    },
+    {
+      "path": "full-coarse-survey-cost.json",
+      "bytes": 1066,
+      "sha256": "3a6150401c4a6201d0654fb9d4c4ed1993687e2b7dd3859de66871bf8c45e354"
+    },
+    {
+      "path": "full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "96d7d6c60cfab9388f801f1001b65dab6222dbbfd02cccccd50b4abb8982a3f3"
+    },
+    {
+      "path": "full-weapon-funds-observations.log",
+      "bytes": 64999,
+      "sha256": "363fee7433573d3387c4584f842d36054508d438ab0273b4b8e7bd0ef178f35d"
+    },
+    {
+      "path": "source.json",
+      "bytes": 167,
+      "sha256": "63b14b9b49fe0167155f17772fceb65baa02b48e177c5895a01f977a49b3feb0"
+    },
+    {
+      "path": "weapon-funds-retention.json",
+      "bytes": 1314,
+      "sha256": "fd1823ffe8c9a1c6c4cb2efc05a4f424723e91dc969133f7cbb39119ea4bfcff"
+    },
+    {
+      "path": "without-society-coarse-survey-cost.json",
+      "bytes": 1068,
+      "sha256": "03e5befebfa6971013825a6ccf0d2690b74a54215f8c69e7d77a664485b95940"
+    },
+    {
+      "path": "without-society-landmark-pending-observations.json",
+      "bytes": 86382,
+      "sha256": "5cd927a458ef8d51be84ec1db42632d569adafee6ca1f95be601028412edab27"
+    },
+    {
+      "path": "without-society.xml",
+      "bytes": 56141,
+      "sha256": "38b6bf93491e620d35e27ca00cb20ddfad81d3fb291617dbe335bec0dcd2fda0"
+    },
+    {
+      "path": "without-society-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "5f694da0d5d8e4b535e44dec0f6256585bb2c928d8a5498e1a9836c0f9116b33"
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "full",
+      "native_xml": {
+        "status": "pass",
+        "tests": 846,
+        "failed": 0,
+        "skipped": 0
+      },
+      "landmark_xml": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "methods": [
+          "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "snapshot_count": 6,
+      "capture_nanos_total": 4370192,
+      "capture_nanos_before_terminal": 3559733,
+      "terminal_capture_nanos": 810459,
+      "timeline": [
+        {
+          "observations": 0,
+          "elapsed_nanos_at_read_start": 17158,
+          "capture_nanos": 1553734,
+          "test_tick": 0,
+          "native_game_time": 97821,
+          "native_server_tick": 97821,
+          "builds": 0,
+          "full_chunk_now_count": 0,
+          "latest_generation_status_counts": {
+            "no_holder": 25
+          },
+          "native_full_access_future_counts": {
+            "no_holder": 25
+          },
+          "original_ticket_observed": true,
+          "exact_native_ticket_matches": 1,
+          "pending_kind": "FARWATCH",
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        },
+        {
+          "observations": 1,
+          "elapsed_nanos_at_read_start": 1596417,
+          "capture_nanos": 151713,
+          "test_tick": 0,
+          "native_game_time": 97821,
+          "native_server_tick": 97821,
+          "builds": 0,
+          "full_chunk_now_count": 0,
+          "latest_generation_status_counts": {
+            "no_holder": 25
+          },
+          "native_full_access_future_counts": {
+            "no_holder": 25
+          },
+          "original_ticket_observed": true,
+          "exact_native_ticket_matches": 1,
+          "pending_kind": "FARWATCH",
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        },
+        {
+          "observations": 128,
+          "elapsed_nanos_at_read_start": 38477424,
+          "capture_nanos": 724186,
+          "test_tick": 127,
+          "native_game_time": 97948,
+          "native_server_tick": 97948,
+          "builds": 0,
+          "full_chunk_now_count": 0,
+          "latest_generation_status_counts": {
+            "minecraft:structure_references": 25
+          },
+          "native_full_access_future_counts": {
+            "pending": 25
+          },
+          "original_ticket_observed": true,
+          "exact_native_ticket_matches": 1,
+          "pending_kind": "FARWATCH",
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        },
+        {
+          "observations": 512,
+          "elapsed_nanos_at_read_start": 144179261,
+          "capture_nanos": 549870,
+          "test_tick": 511,
+          "native_game_time": 98332,
+          "native_server_tick": 98332,
+          "builds": 0,
+          "full_chunk_now_count": 0,
+          "latest_generation_status_counts": {
+            "minecraft:structure_references": 25
+          },
+          "native_full_access_future_counts": {
+            "pending": 25
+          },
+          "original_ticket_observed": true,
+          "exact_native_ticket_matches": 1,
+          "pending_kind": "FARWATCH",
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        },
+        {
+          "observations": 1024,
+          "elapsed_nanos_at_read_start": 267117707,
+          "capture_nanos": 580230,
+          "test_tick": 1023,
+          "native_game_time": 98844,
+          "native_server_tick": 98844,
+          "builds": 0,
+          "full_chunk_now_count": 0,
+          "latest_generation_status_counts": {
+            "minecraft:structure_references": 25
+          },
+          "native_full_access_future_counts": {
+            "pending": 25
+          },
+          "original_ticket_observed": true,
+          "exact_native_ticket_matches": 1,
+          "pending_kind": "FARWATCH",
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        },
+        {
+          "observations": 1206,
+          "elapsed_nanos_at_read_start": 316065396,
+          "capture_nanos": 810459,
+          "test_tick": 1205,
+          "native_game_time": 99026,
+          "native_server_tick": 99026,
+          "builds": 1,
+          "full_chunk_now_count": 25,
+          "latest_generation_status_counts": {
+            "minecraft:full": 25
+          },
+          "native_full_access_future_counts": {
+            "pending": 14,
+            "completed_success": 11
+          },
+          "original_ticket_observed": false,
+          "exact_native_ticket_matches": 0,
+          "pending_kind": null,
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        }
+      ]
+    },
+    {
+      "profile": "without-society",
+      "native_xml": {
+        "status": "pass",
+        "tests": 498,
+        "failed": 0,
+        "skipped": 0
+      },
+      "landmark_xml": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "methods": [
+          "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "snapshot_count": 4,
+      "capture_nanos_total": 5028896,
+      "capture_nanos_before_terminal": 4477086,
+      "terminal_capture_nanos": 551810,
+      "timeline": [
+        {
+          "observations": 0,
+          "elapsed_nanos_at_read_start": 14603,
+          "capture_nanos": 2863920,
+          "test_tick": 0,
+          "native_game_time": 60581,
+          "native_server_tick": 60581,
+          "builds": 0,
+          "full_chunk_now_count": 0,
+          "latest_generation_status_counts": {
+            "no_holder": 25
+          },
+          "native_full_access_future_counts": {
+            "no_holder": 25
+          },
+          "original_ticket_observed": true,
+          "exact_native_ticket_matches": 1,
+          "pending_kind": "FARWATCH",
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        },
+        {
+          "observations": 1,
+          "elapsed_nanos_at_read_start": 2904191,
+          "capture_nanos": 311205,
+          "test_tick": 0,
+          "native_game_time": 60581,
+          "native_server_tick": 60581,
+          "builds": 0,
+          "full_chunk_now_count": 0,
+          "latest_generation_status_counts": {
+            "no_holder": 25
+          },
+          "native_full_access_future_counts": {
+            "no_holder": 25
+          },
+          "original_ticket_observed": true,
+          "exact_native_ticket_matches": 1,
+          "pending_kind": "FARWATCH",
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        },
+        {
+          "observations": 128,
+          "elapsed_nanos_at_read_start": 53867066,
+          "capture_nanos": 1301961,
+          "test_tick": 127,
+          "native_game_time": 60708,
+          "native_server_tick": 60708,
+          "builds": 0,
+          "full_chunk_now_count": 0,
+          "latest_generation_status_counts": {
+            "minecraft:structure_references": 25
+          },
+          "native_full_access_future_counts": {
+            "pending": 25
+          },
+          "original_ticket_observed": true,
+          "exact_native_ticket_matches": 1,
+          "pending_kind": "FARWATCH",
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        },
+        {
+          "observations": 469,
+          "elapsed_nanos_at_read_start": 190476753,
+          "capture_nanos": 551810,
+          "test_tick": 468,
+          "native_game_time": 61049,
+          "native_server_tick": 61049,
+          "builds": 1,
+          "full_chunk_now_count": 25,
+          "latest_generation_status_counts": {
+            "minecraft:full": 25
+          },
+          "native_full_access_future_counts": {
+            "completed_success": 15,
+            "pending": 10
+          },
+          "original_ticket_observed": false,
+          "exact_native_ticket_matches": 0,
+          "pending_kind": null,
+          "saved_position": {
+            "z": 6100008,
+            "y": 96,
+            "x": 6100008
+          }
+        }
+      ]
+    }
+  ],
+  "conclusion": "Both observed native profiles pass their original suites and unchanged landmark assertions on this diagnostic source. The original AEC failure cause is not established.",
+  "limitations": [
+    "Observer samples are not atomic across asynchronous native completion.",
+    "All terminal getChunkNow and generation FULL observations succeed, but holder fullChunkFuture still reports pending for 14 full-profile and 10 absence cells; these are distinct facts.",
+    "Recorded capture time is not total instrumentation overhead: JSON serialization, file/log I/O, object construction and surrounding bookkeeping are excluded.",
+    "Early snapshots can change background-worker opportunity in the unpaced GameTest server. This pass does not itself establish a production fix or eliminate the original recurrence risk.",
+    "Coordinator and lighting active_sessions are zero at each finite sample; this does not prove an unsampled global lifecycle history.",
+    "The original AEC failure lacks corresponding pending/ticket/holder observations. No terrain, ticket-expiry or coordinator cause is inferred.",
+    "No rendered/flight/private-charter/release acceptance is established. No local JVM or source/ref mutation was performed by this reviewer."
+  ]
+}

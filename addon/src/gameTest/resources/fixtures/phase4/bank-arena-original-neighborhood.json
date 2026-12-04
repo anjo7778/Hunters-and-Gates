@@ -1,0 +1,309 @@
+{
+  "scope": "Exact subset of original saved spans/vertex half-grades sufficient for native RoadConstructionPlan.surface within query_bounds; original grade breakpoints and incident junction axes retained. Not a regenerated road plan or a runtime driving result.",
+  "source": {
+    "path": "/workspace/scratch/c8e16ef8422a/ferry-clock-replay/addon/build/modern-test-world/saves/hunters-gates-modern-smoke/data/huntersgates_road_construction.dat",
+    "bytes": 19360,
+    "sha256": "4fba3cd04a71939534335238aebc6a57ec9f1627fd85cb2da7f7184b7778e707",
+    "construction_fingerprint": "112e71d3bde0b88596eb7e18a7e4f32790011eb00a2828dfc9fe12386a6682b6",
+    "policy": 2
+  },
+  "full_compacted_route": [
+    [
+      336,
+      -3904
+    ],
+    [
+      324,
+      -3904
+    ],
+    [
+      324,
+      -3944
+    ],
+    [
+      328,
+      -3944
+    ],
+    [
+      328,
+      -4000
+    ],
+    [
+      324,
+      -4000
+    ],
+    [
+      324,
+      -4001
+    ],
+    [
+      404,
+      -4001
+    ],
+    [
+      404,
+      -3952
+    ],
+    [
+      416,
+      -3952
+    ]
+  ],
+  "query_bounds_xz": [
+    316,
+    -4009,
+    412,
+    -3936
+  ],
+  "pavement_half_width": 6,
+  "shoulder_width": 1,
+  "grade_apron": 8,
+  "vertices": [
+    {
+      "index": 0,
+      "original_index": 462,
+      "x": 276,
+      "z": -4001,
+      "halfY": 144
+    },
+    {
+      "index": 1,
+      "original_index": 463,
+      "x": 324,
+      "z": -4001,
+      "halfY": 138
+    },
+    {
+      "index": 2,
+      "original_index": 464,
+      "x": 328,
+      "z": -4001,
+      "halfY": 138
+    },
+    {
+      "index": 3,
+      "original_index": 465,
+      "x": 384,
+      "z": -4001,
+      "halfY": 140
+    },
+    {
+      "index": 4,
+      "original_index": 466,
+      "x": 404,
+      "z": -4001,
+      "halfY": 140
+    },
+    {
+      "index": 5,
+      "original_index": 467,
+      "x": 512,
+      "z": -4001,
+      "halfY": 130
+    },
+    {
+      "index": 6,
+      "original_index": 475,
+      "x": 324,
+      "z": -4000,
+      "halfY": 138
+    },
+    {
+      "index": 7,
+      "original_index": 476,
+      "x": 328,
+      "z": -4000,
+      "halfY": 138
+    },
+    {
+      "index": 8,
+      "original_index": 504,
+      "x": 328,
+      "z": -3968,
+      "halfY": 142
+    },
+    {
+      "index": 9,
+      "original_index": 505,
+      "x": 352,
+      "z": -3968,
+      "halfY": 144
+    },
+    {
+      "index": 10,
+      "original_index": 506,
+      "x": 404,
+      "z": -3968,
+      "halfY": 144
+    },
+    {
+      "index": 11,
+      "original_index": 511,
+      "x": 404,
+      "z": -3952,
+      "halfY": 144
+    },
+    {
+      "index": 12,
+      "original_index": 512,
+      "x": 416,
+      "z": -3952,
+      "halfY": 144
+    },
+    {
+      "index": 13,
+      "original_index": 513,
+      "x": 324,
+      "z": -3944,
+      "halfY": 142
+    },
+    {
+      "index": 14,
+      "original_index": 514,
+      "x": 328,
+      "z": -3944,
+      "halfY": 142
+    },
+    {
+      "index": 15,
+      "original_index": 524,
+      "x": 295,
+      "z": -3932,
+      "halfY": 144
+    },
+    {
+      "index": 16,
+      "original_index": 525,
+      "x": 324,
+      "z": -3932,
+      "halfY": 142
+    },
+    {
+      "index": 17,
+      "original_index": 535,
+      "x": 324,
+      "z": -3904,
+      "halfY": 144
+    }
+  ],
+  "spans": [
+    {
+      "original_index": 481,
+      "from": 0,
+      "to": 1
+    },
+    {
+      "original_index": 483,
+      "from": 1,
+      "to": 2
+    },
+    {
+      "original_index": 484,
+      "from": 1,
+      "to": 6
+    },
+    {
+      "original_index": 485,
+      "from": 2,
+      "to": 3
+    },
+    {
+      "original_index": 486,
+      "from": 3,
+      "to": 4
+    },
+    {
+      "original_index": 487,
+      "from": 4,
+      "to": 5
+    },
+    {
+      "original_index": 488,
+      "from": 4,
+      "to": 10
+    },
+    {
+      "original_index": 497,
+      "from": 6,
+      "to": 7
+    },
+    {
+      "original_index": 498,
+      "from": 7,
+      "to": 8
+    },
+    {
+      "original_index": 522,
+      "from": 8,
+      "to": 9
+    },
+    {
+      "original_index": 523,
+      "from": 8,
+      "to": 14
+    },
+    {
+      "original_index": 524,
+      "from": 10,
+      "to": 11
+    },
+    {
+      "original_index": 529,
+      "from": 11,
+      "to": 12
+    },
+    {
+      "original_index": 530,
+      "from": 13,
+      "to": 14
+    },
+    {
+      "original_index": 531,
+      "from": 13,
+      "to": 16
+    },
+    {
+      "original_index": 546,
+      "from": 15,
+      "to": 16
+    },
+    {
+      "original_index": 548,
+      "from": 16,
+      "to": 17
+    }
+  ],
+  "failed_point_surface": {
+    "point": [
+      324,
+      -4008
+    ],
+    "present": true,
+    "distance_from_center": 7,
+    "shoulder": true,
+    "halfY": 138,
+    "surfaceY": 69
+  },
+  "adjacent_paved_point_surface": {
+    "point": [
+      324,
+      -4007
+    ],
+    "present": true,
+    "distance_from_center": 6,
+    "shoulder": false,
+    "halfY": 138,
+    "surfaceY": 69
+  },
+  "subset_surface_verification": {
+    "method": "Source-equivalent line lookup, grade-apron interpolation and junction-apron query; compare full saved graph to subset for every integer column in query bounds",
+    "columns_checked": 7178,
+    "equal": true,
+    "failed_point": [
+      138,
+      7,
+      true,
+      true
+    ]
+  }
+}

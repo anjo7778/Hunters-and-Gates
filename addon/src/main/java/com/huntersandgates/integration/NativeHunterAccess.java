@@ -40,6 +40,11 @@ public final class NativeHunterAccess {
         return variables(entity).map(value -> value.Player).orElse(false);
     }
 
+    /** Missing native state is not proof of being outside a dungeon. */
+    public static boolean isInDungeon(Entity entity) {
+        return variables(entity).map(value -> value.dungeoning).orElse(true);
+    }
+
     /** Native hunter controls have a separate mode from Epic Fight's battle mode. */
     public static boolean isCombatMode(Entity entity) {
         return variables(entity).map(value -> value.combatmode).orElse(false);
@@ -187,10 +192,7 @@ public final class NativeHunterAccess {
     /** Keeps native party, pet, shadow-ownership, team and PvP protections. */
     public static boolean isValidTarget(Entity caster, Entity target) {
         if(caster==null||target==null)return false;
-        if(caster instanceof net.solocraft.entity.HunterEntity hunter
-                && com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
-                && (!(target instanceof net.minecraft.world.entity.LivingEntity livingTarget)
-                    || !com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,livingTarget)))return false;
+        if(!com.huntersandgates.citylife.TrainingService.allowedTarget(caster,target))return false;
         String summonedBy=target.getPersistentData().getString("huntersgates_summoner");
         java.util.UUID imageOwner=target instanceof com.huntersandgates.entity.PowerDecoyEntity image?image.ownerId():null;
         if(caster.getUUID().toString().equals(summonedBy)||caster.getUUID().equals(imageOwner))return false;

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    " CN",
+    " S "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:argentite_ingot"
+    },
+    "C": {
+      "item": "sololeveling:mana_crystal_d"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:argentite_mace",
+    "count": 1
+  }
+}

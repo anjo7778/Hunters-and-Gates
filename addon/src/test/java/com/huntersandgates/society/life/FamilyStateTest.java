@@ -63,6 +63,54 @@ class FamilyStateTest {
         assertNull(state.person(id(1)).partner()); assertNull(state.person(child.id()).partner());
         assertEquals(state.toJson(), LifeState.fromJson(state.toJson()).toJson());
     }
+    @Test void optionalSlumberHistoryIsRareAdultOnlyAndSurvivesCureAndReload() {
+        // Pick a deterministic susceptible native family identity, without changing production odds.
+        FamilyState families = null;
+        FamilyState.Dependent patient = null;
+        for (int i=1;i<=8192;i++) {
+            var candidate = new FamilyState(); candidate.configure(true,8);
+            var adult = candidate.welcome(id(i),id(i+10000),0,"Patient",0,"Korea",false);
+            if (com.huntersandgates.immersion.SlumberPolicy.susceptible(adult.id())) {
+                families=candidate; patient=adult; break;
+            }
+        }
+        assertNotNull(patient);
+        UUID patientId=patient.id(), incident=id(99999);
+        assertFalse(families.observeSlumberExposure(patientId,incident,144));
+        families.configureSlumber(true,12);
+        assertFalse(families.observeSlumberExposure(patientId,incident,143));
+        assertTrue(families.observeSlumberExposure(patientId,incident,144));
+        assertTrue(patient.slumberActive());
+        assertFalse(families.observeSlumberExposure(patientId,incident,145));
+        assertFalse(families.confirmNativeRegistration(patientId,145));
+        families=FamilyState.fromJson(families.toJson());
+        assertTrue(families.dependent(patientId).slumberActive());
+        assertFalse(families.cureSlumber(patientId,143));
+        families.configureSlumber(false,13);
+        assertTrue(families.dependent(patientId).slumberActive());
+        assertTrue(families.cureSlumber(patientId,150));
+        assertFalse(families.cureSlumber(patientId,151));
+        families=FamilyState.fromJson(families.toJson());
+        assertEquals(150,families.dependent(patientId).slumberCureCycle());
+        families.configureSlumber(true,14);
+        assertFalse(families.observeSlumberExposure(patientId,incident,151));
+        var invalid=JsonParser.parseString(families.toJson()).getAsJsonObject();
+        invalid.getAsJsonArray("dependents").get(0).getAsJsonObject().addProperty("slumberCureCycle",1);
+        assertThrows(IllegalArgumentException.class,()->FamilyState.fromJson(invalid.toString()));
+    }
+
+    @Test void legacyFamiliesWithoutMedicalFieldsLoadHealthyAndDisabled() {
+        var state=parents(); var child=state.families().welcome(id(1),id(2),0,"Legacy",0,"Korea",false);
+        var json=JsonParser.parseString(state.families().toJson()).getAsJsonObject();
+        json.remove("slumberEnabledWorldDay");
+        var old=json.getAsJsonArray("dependents").get(0).getAsJsonObject();
+        old.remove("slumberOnsetCycle");old.remove("slumberCureCycle");old.remove("slumberIncident");
+        var loaded=FamilyState.fromJson(json.toString());
+        assertFalse(loaded.slumberEnabled());
+        assertFalse(loaded.dependent(child.id()).slumberActive());
+        assertEquals(-1,loaded.dependent(child.id()).slumberOnsetCycle());
+    }
+
     @Test void guardianReferencesAndRegistrationCannotSilentlyCorruptIdentity() {
         LifeState state = parents(); var child = state.families().welcome(id(1), id(2), 0, "Child", 0, "Korea", true);
         state.families().assignGuardian(child.id(), id(3));

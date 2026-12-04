@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMC",
+    "MS "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:voidsteel_ingot"
+    },
+    "C": {
+      "item": "huntersgates:mana_crystal_ex"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:voidsteel_executioner",
+    "count": 1
+  }
+}

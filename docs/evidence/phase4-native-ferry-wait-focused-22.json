@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "scope": "Focused pure/native finite ferry wait and watchdog evidence. Actual corrected rendered ferry boarding/reopen remains a separate pending gate. Production native dispatch, clocks, timetables, doors, fares and movement are unchanged.",
+  "source_base": "b2d3f5f8d1dc5b089a1cc27bce6c17fbe85973b7",
+  "native_snapshot_inputs": {
+    "addon/build.gradle": {
+      "bytes": 33601,
+      "sha256": "b16977c862219bfd97e10f87fb0e5b16a77ffa599a55f89e55d0bd9fbf568bb5"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": {
+      "bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdogChecks.java": {
+      "bytes": 12560,
+      "sha256": "64c73f1caba9dbb6bb4ad6e87058ab6baa8a4a69d30f5b3bdb20c7313374b3af"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java": {
+      "bytes": 11627,
+      "sha256": "9c11d3c359578c4d37de4d706259bcef827d703c7c405b8e23cfb8ae003ded6e"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+      "bytes": 43793,
+      "sha256": "60c80c5374a8020dd7a589c97bed4cd31e7634b5b136335ad0edb09ecd4bb708"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "bytes": 35001,
+      "sha256": "19906c0bb52a4229e94910bfe99ae43a4a1c7e9767b684b564cd95a2efb14b75"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+      "bytes": 52342,
+      "sha256": "16bfe02c1ba2a1f315440b8c373c4298a9b07df21eeb80da829fd36429fe5a92"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportDispatchGameTests.java": {
+      "bytes": 16308,
+      "sha256": "a317ec1599f9599b3dfe405476cac7daddc4663812e8d61e51e26aedeee72a45"
+    },
+    "addon/src/test/java/com/huntersandgates/test/NativeTimetableBoundTest.java": {
+      "bytes": 2775,
+      "sha256": "52ce119839848073f13d9512caabaafae52455f68cb1b5254e120006f8fb420e"
+    },
+    "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java": {
+      "bytes": 4024,
+      "sha256": "4339116365c4b5487a3f146e4821b1669b0538754b28be422a73b1110749a8a7"
+    }
+  },
+  "current_source": {
+    "addon/build.gradle": {
+      "bytes": 33601,
+      "sha256": "b16977c862219bfd97e10f87fb0e5b16a77ffa599a55f89e55d0bd9fbf568bb5"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": {
+      "bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdogChecks.java": {
+      "bytes": 12560,
+      "sha256": "64c73f1caba9dbb6bb4ad6e87058ab6baa8a4a69d30f5b3bdb20c7313374b3af"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java": {
+      "bytes": 11627,
+      "sha256": "9c11d3c359578c4d37de4d706259bcef827d703c7c405b8e23cfb8ae003ded6e"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+      "bytes": 43793,
+      "sha256": "60c80c5374a8020dd7a589c97bed4cd31e7634b5b136335ad0edb09ecd4bb708"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "bytes": 35338,
+      "sha256": "28fbfd0c49c19ac86b92bcc6c7b53e85b5d7636d1e74af43385630ef6c447722"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+      "bytes": 52342,
+      "sha256": "16bfe02c1ba2a1f315440b8c373c4298a9b07df21eeb80da829fd36429fe5a92"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportDispatchGameTests.java": {
+      "bytes": 16308,
+      "sha256": "a317ec1599f9599b3dfe405476cac7daddc4663812e8d61e51e26aedeee72a45"
+    },
+    "addon/src/test/java/com/huntersandgates/test/NativeTimetableBoundTest.java": {
+      "bytes": 2775,
+      "sha256": "52ce119839848073f13d9512caabaafae52455f68cb1b5254e120006f8fb420e"
+    },
+    "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java": {
+      "bytes": 4024,
+      "sha256": "4339116365c4b5487a3f146e4821b1669b0538754b28be422a73b1110749a8a7"
+    }
+  },
+  "result": {
+    "artifacts": {
+      "phase4-native-focused-22-compiled.json": {
+        "bytes": 316161,
+        "sha256": "8e4f75419bff3c06bd42ee89e12225f3385d960c9e7b1fe773df55024e237cbe"
+      },
+      "phase4-native-focused-22-dirty-source.tar.gz": {
+        "bytes": 57127,
+        "sha256": "ed00ffef1b389b9b06adfca00dc0350066315d5b290208cca91486bfaf132e6b"
+      },
+      "phase4-native-focused-22-source.json": {
+        "bytes": 133654,
+        "sha256": "3ddd7ca037b500ba1a53b54ea3357fccf64afac748d17b60ce545eac684d17b0"
+      },
+      "phase4-native-focused-22-tracked.patch": {
+        "bytes": 34812,
+        "sha256": "a2bd08727e7316f2f3e3b3423917c160360378110438dec21011294f2f55ac17"
+      },
+      "phase4-native-focused-22-unit-results.tar.gz": {
+        "bytes": 16378,
+        "sha256": "64c421d169990a04c449bd0aeedf472aa653568a6d890eb8aa33bf15c781375a"
+      },
+      "phase4-native-focused-22.log": {
+        "bytes": 94704,
+        "sha256": "3614008488a0e5b69be0f3954de2352673ac2881fadb46cbee30d0924a42161e"
+      },
+      "phase4-native-focused-22.log.gz": {
+        "bytes": 10752,
+        "sha256": "6d718d7abef525def811985cb427016d84ac27469c490f06fbcc5cbc8aae87b7"
+      },
+      "phase4-native-focused-22.xml": {
+        "bytes": 288,
+        "sha256": "375478910b49c680b9f6a65bff1db4a5e8c172ea0ca501a9c1876e1e1f2929e3"
+      }
+    },
+    "cases": [
+      {
+        "classname": "huntersgates:empty",
+        "failure": [],
+        "name": "twonativeferrydepotsshareonerouteandeachreturnswithoutopposingtraffic",
+        "time": "4.37"
+      }
+    ],
+    "compiled_outputs": 1394,
+    "native_observations": [
+      "CITY_WATCHDOG_SEPARATE_JVM_CHECKS_PASSED: 5 checks",
+      "Linked 85 GameTest holders in pack-cities-transport-society using isolated compiled output.",
+      "[02:07:31] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE ready_tick=6 budget_ms=503800 native_clock=1796195253593 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=97250/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=147250/slots=8]",
+      "[02:07:32] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=800 native_clock=1796195293293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=57550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=107550/slots=8]",
+      "[02:07:33] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=1600 native_clock=1796195333293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=17550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=67550/slots=8]",
+      "[02:07:33] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE departed_tick=1951 vehicle=5607558262787560391 native_clock=1796195350843 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=true/head=Vector[x=1215983.000004, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=0/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=50000/slots=8]",
+      "[02:07:33] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=2400 native_clock=1796195373293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=true/head=Vector[x=1216067.7015373334, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=77550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=27550/slots=8]",
+      "[02:07:34] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=3200 native_clock=1796195413293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=true/head=Vector[x=1216053.7984626666, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=37550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=137550/slots=8]",
+      "[02:07:34] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE returned_tick=3621 vehicle=5607558262787560391 native_clock=1796195434343 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=16500/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=116500/slots=8]",
+      "[02:07:34] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=4000 native_clock=1796195453293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=97550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=97550/slots=8]",
+      "[02:07:34] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=4800 native_clock=1796195493293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=57550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=57550/slots=8]",
+      "[02:07:34] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=5600 native_clock=1796195533293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=17550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=17550/slots=8]",
+      "[02:07:35] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE departed_tick=5951 vehicle=1779757886303446543 native_clock=1796195550843 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=0/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=true/head=Vector[x=1216201.999996, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=0/slots=8]",
+      "[02:07:35] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=6400 native_clock=1796195573293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=77550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=true/head=Vector[x=1216117.2984626666, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=127550/slots=8]",
+      "[02:07:35] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=7200 native_clock=1796195613293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=37550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=true/head=Vector[x=1216131.2015373334, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=87550/slots=8]",
+      "[02:07:35] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=8000 native_clock=1796195653293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=97550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=true/head=Vector[x=1216000.5, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=47550/slots=8]",
+      "[02:07:36] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE observed_tick=8800 native_clock=1796195693293 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=57550/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=true/head=Vector[x=1216184.5, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=7550/slots=8]",
+      "[02:07:36] [Server thread/INFO] [co.hu.te.NativeTransportDispatchGameTests/]: HG_NATIVE_FERRY_TIMETABLE returned_tick=8917 vehicle=1779757886303446543 native_clock=1796195699143 [siding=-3355312366615030202/vehicle=5607558262787560391/on_route=false/head=Vector[x=1215983.0, y=160.0, z=1216000.5]/journey_ms=84436/next_slot_ms=51700/slots=12, siding=-7386858881328031969/vehicle=1779757886303446543/on_route=false/head=Vector[x=1216202.0, y=160.0, z=1216000.5]/journey_ms=149218/next_slot_ms=1700/slots=8]",
+      "[02:07:36] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 5.064 s ======================"
+    ],
+    "process_exit_code": 0,
+    "scope": "Server-only existing two-depot ferry native journey and pure wait-policy/watchdog gates; corrected rendered journey remains pending.",
+    "source_inputs_verified": 649,
+    "status": "native_passed",
+    "unit_totals": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 367
+    }
+  },
+  "post_native_cleanup": {
+    "change": "Stop requesting server observations once actual native boarding of the selected vessel is confirmed; retain the original client riding acknowledgement.",
+    "status": "client_compile_passed",
+    "process_exit_code": 0,
+    "source_inputs": 649,
+    "changed_since_native22": {
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+        "bytes": 35338,
+        "sha256": "28fbfd0c49c19ac86b92bcc6c7b53e85b5d7636d1e74af43385630ef6c447722"
+      }
+    },
+    "compiled_client_outputs": 112,
+    "source_manifest": {
+      "bytes": 130411,
+      "sha256": "703af2057fcdda48e3e41f87168af97b3fe17d95c1430473cda812e2fcce940a"
+    },
+    "log": {
+      "bytes": 1092,
+      "sha256": "726afd91d47d4cfdcddec3136b7cb4844b967304da382b3b7404031981b296c4"
+    },
+    "native_tests_repeated": false
+  },
+  "observed_coastal_failure_and_control": {
+    "push_source": "d8938767617a815feea2c8b0e6a9695b8e287dea",
+    "push_run": 46824853516,
+    "push_outcome": "Real outbound arrival;240s wall deadline while waiting for return native doors, totalserver ticks3790.",
+    "same_tree_pr_source": "f19dfad7dde5f30ed6788e01fe22994b645c5e05",
+    "pr_run": 46824860628,
+    "pr_artifact_id": 15576909687,
+    "pr_zip_sha256": "10dfdc5284eea7dcb9387a57c752e4adcd9ff4f026219f7db38369398862401e",
+    "pr_outcome": "Both real paid legs and actual world reopen passed; return boarding walk238.400wallseconds.",
+    "return_ticket_tick": 1700,
+    "return_first_authenticated_onboard_tick": 5009,
+    "note": "Ticket tick is not the exact door-wait entry; old artifacts do not record the authoritative finite timetable. New observer reads the actual schedule at runtime."
+  },
+  "unchanged_caps": {
+    "native_clock_stall_wall_millis": 240000,
+    "java_total_wall_millis": 2700000,
+    "coastal_process_wrapper_minutes": 35,
+    "workflow_job_minutes": 45
+  },
+  "schedule_policy": "Residual active circuit upper bound plus one complete finite siding rotation; per-siding max cyclic gap+circuit+10000ms stop grace+50ms quantum; round combined allowance up to50ms; validate complete native inputs and frozen membership."
+}

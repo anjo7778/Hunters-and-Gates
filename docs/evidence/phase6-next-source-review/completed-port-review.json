@@ -1,0 +1,166 @@
+{
+  "schema": "phase6-independent-composition-review-v1",
+  "reviewer": "merge_native_systems",
+  "captured_utc": "2026-12-03T23:11:14.987616+00:00",
+  "scope": "Read-only review of completed, unfrozen root working-copy portions; AIR temporal patch and final tree/parents excluded pending separate review. No source or index mutations, JVM, or native execution.",
+  "base": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "incoming_main": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+  "merge_base": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+  "result": "No material issue found in completed portions.",
+  "incoming_untouched_11_files": [
+    {
+      "path": "docs/SANS_FINAL_DESIGN.md",
+      "bytes": 78490,
+      "git_blob": "50d1e248ef16f0372b81953100351ad737908b52",
+      "sha256": "5a3ca18db2c430d104bbb03e1be53a7e69c1876435c08519b90359de60118b51"
+    },
+    {
+      "path": "docs/SANS_PLAYABLE_GUIDE.md",
+      "bytes": 16630,
+      "git_blob": "f631ab37cb006b735b3c69e3d7e0b19ec9f11628",
+      "sha256": "63fd3a1640b4f00271f605ea62a8befc4db4d2166da5fbeef39ef7ec14e3538b"
+    },
+    {
+      "path": "docs/WUKONG_STAFF_PORT.md",
+      "bytes": 24484,
+      "git_blob": "2cbe17d2c2a012264b30960c1c08a002f8094093",
+      "sha256": "4dfb226bb682198e5bdb8bad57fcac53b83184e95f2982739927556736582b1e"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1.json",
+      "bytes": 679159,
+      "git_blob": "8e023056d763d3365bd55ef45152405c6c4326d9",
+      "sha256": "1a92064bbc9888cbc336a59e8d5e664981effa9e31d0cfb80471018ab095cdf1"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-eclipse.png",
+      "bytes": 215336,
+      "git_blob": "42535c7f14b10f01bca1cca2cda204e86f3514ef",
+      "sha256": "f2c711774062878782fcc16a0d94bff9a59070b19421b5c96fde37c1636d83fd"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-spear.png",
+      "bytes": 211151,
+      "git_blob": "34207344784e8fe54adfa98a526ee10e7a6721e0",
+      "sha256": "7f24ebdb780bd095476c07fd53cd17ea2fd853b49aad29d9fb925e61b682d4c7"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-staff-charged.png",
+      "bytes": 226594,
+      "git_blob": "0c13d74d5f2addb2678cf02f14a268fafa6cedfe",
+      "sha256": "120ba6e773d85eda3cb657e067eac9a009f97445201e28d5b58e28cbaaa425bb"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-staff.png",
+      "bytes": 201011,
+      "git_blob": "de95ff2d1375c2b5ee59698001297b0bab532f51",
+      "sha256": "105674b471fccb75147042cd2bc68815c69339e58568e1567f823491a92e9df5"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/eye-rejoined.png",
+      "bytes": 101436,
+      "git_blob": "41c1362581771f5c6fa617b918607cd38d14fd27",
+      "sha256": "f2c03a1bbafafbda188278116c739147a4646e35efb14d46f07a40b237dd7b70"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/remote-firing.png",
+      "bytes": 103514,
+      "git_blob": "d6cb479f4ee2489c9382b1ef4c67b9b7a3252d94",
+      "sha256": "e006bba67941178e4095f758b8b4f949383c32538b86dd47a3d0c86cb259cc9c"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/remote-warning.png",
+      "bytes": 99658,
+      "git_blob": "3cd9e2851d0cd0b9bd863c9c59343539cfca5d97",
+      "sha256": "abe0be02ce143f64fe45c3bcba7fd9d3c91dd46631c56ef39def93923531d85f"
+    }
+  ],
+  "active_pin_files": [
+    {
+      "path": "manifest.json",
+      "bytes": 1236,
+      "git_blob": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+      "sha256": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f"
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 5864,
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
+    }
+  ],
+  "documents": [
+    {
+      "path": "README.md",
+      "bytes": 13705,
+      "git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "sha256": "f8f811d08561c3eae9cc5823e4ad05676a43e73d1a0789d4b305f4a1510cd5d1"
+    },
+    {
+      "path": "WORK_CONTINUATION.md",
+      "bytes": 37070,
+      "git_blob": "6fff8e48c4aab42cc0e6faceae417b7e47447d61",
+      "sha256": "ccaaf14986ef1076e61a3045520343e456608334a4954bc25d3e72da931f35b3"
+    },
+    {
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "bytes": 39582,
+      "git_blob": "d45f69c7f20034d97c36e63651646855248497e3",
+      "sha256": "58791a809400100647e646bed09e469f8ded3751178a3df10d3359a2524631ba"
+    }
+  ],
+  "document_checks": {
+    "readme_entire_incoming_content_preserved_except_inserted_phase6_note": true,
+    "incoming_sans_prefix_preserved_except_releveled_heading": true,
+    "complete_5104_phase6_history_preserved_as_suffix_with_checkpoint_heading_historical": true,
+    "candidate_release_and_failed_original_gate_status_not_promoted": true
+  },
+  "reviewed_source": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "bytes": 78812,
+      "git_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+      "sha256": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java",
+      "bytes": 15346,
+      "git_blob": "45fbc7abfbed04e2d79d4cac16828573590352b5",
+      "sha256": "0e655f57ef1341b8ec36d10b7e823952c7349f91d7746b4c93671016a1c55ff9"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "bytes": 9794,
+      "git_blob": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+      "sha256": "2e2175619f1ce56aee4c7b251f26f31c0ad4343a68b2a409924d45f7de8001c1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "bytes": 14031,
+      "git_blob": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+      "sha256": "cf9d6431f54abc1e742f23bc29f9168760772ffb26d15b4162932758c277fc06"
+    }
+  ],
+  "landmark_review": [
+    "Only call-site addition is failure observation when builds==0 and ticks>=2300 immediately before unchanged ticks<2300 assertion.",
+    "Helper issues no chunk requests, blocking waits, ticket refreshes, event ticks, or clock writes. Existing future observations use isDone/getNow; ticket map read does not create a set.",
+    "One <=128KiB snapshot: 25 existing chunk holders, bounded 256 center-ticket entries and 16 matching details; reports non-atomicity and absence of admission-time ticket identity.",
+    "Successful execution path, original 2300 observation assertion, 2400 test bound and 2301 sequence remain unchanged. Reflection/output failure is diagnostic unavailable only; combined compile and native behavior remain unqualified."
+  ],
+  "protected_source_workflow_build_changes": [],
+  "baseline_evidence_paths": 813,
+  "baseline_evidence_all_present_and_no_modified_deleted_tracked_paths": true,
+  "five_lifecycle_evidence_blobs_exact": {
+    "README.md": "c1c1bcb6a68bf9033a59fda5dbd420c32ed2f72d",
+    "review.json": "63418f915dc845841d3e46bb867bbb5444a2a663",
+    "native-bytecode.txt": "69d9fe5e5919d04cb3993d4c92bc38df44b8935f",
+    "native-source-manifest.json": "5fc4d7e9d0f0cc52638f492df14e745664e533f7",
+    "extract_native.py": "07da011aed81490f64b35750a818d7ab901279e3"
+  },
+  "diff_check_passed": true,
+  "limitations": [
+    "Working candidate is not frozen; this receipt binds named file bytes, not a final tree.",
+    "Pending AIR verifier/tests and client original full-journey bundle were not included.",
+    "No native/JVM execution or acceptance, publication, activation, or original removal-callback claim."
+  ]
+}

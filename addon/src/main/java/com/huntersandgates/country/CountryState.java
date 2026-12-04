@@ -13,6 +13,7 @@ import java.util.UUID;
 public final class CountryState {
     public static final int MAX_CITIZENS = 100_000;
     public static final int MAX_RESPONSES = 8192;
+    public static final int MAX_DIPLOMATIC_HISTORY = 2048;
     public record Citizen(UUID id, boolean player, String origin, int nationality, int residence, int city,
                           UUID guild, boolean active, boolean available, int ambition, int physicalCountry,
                           long lastCycle, long lastMigrationCycle) {
@@ -41,6 +42,13 @@ public final class CountryState {
                 throw new IllegalArgumentException("Invalid diplomatic relationship");
         }
     }
+    /** Retained committed policy transition. Closure is not an armed conflict. */
+    public record DiplomaticTransition(long revision, long cycle, int first, int second, Relation relation) {
+        public DiplomaticTransition {
+            if (revision < 1 || cycle < 0 || first < 0 || first >= second || second > 31 || relation == null)
+                throw new IllegalArgumentException("Invalid diplomatic transition");
+        }
+    }
     public record Response(UUID id, int from, int to, long cycle, boolean success) {
         public Response {
             if (id == null || from < 0 || to < 0 || cycle < 0) throw new IllegalArgumentException("Invalid emergency response");
@@ -54,7 +62,16 @@ public final class CountryState {
     public record Saved(long seed, CountryConfig config, long revision, List<Country> countries,
                         List<Citizen> citizens, List<RelationEntry> relations, long completedCycle,
                         long workCycle, int cursor, List<UUID> pending, List<Response> responses,
-                        long responseFloor, List<Totals> totals, Map<UUID, Integer> guildCountries) {}
+                        long responseFloor, List<Totals> totals, Map<UUID, Integer> guildCountries,
+                        List<DiplomaticTransition> diplomaticHistory, long diplomaticHistoryOverflow) {
+        public Saved(long seed, CountryConfig config, long revision, List<Country> countries,
+                     List<Citizen> citizens, List<RelationEntry> relations, long completedCycle,
+                     long workCycle, int cursor, List<UUID> pending, List<Response> responses,
+                     long responseFloor, List<Totals> totals, Map<UUID, Integer> guildCountries) {
+            this(seed, config, revision, countries, citizens, relations, completedCycle, workCycle, cursor,
+                    pending, responses, responseFloor, totals, guildCountries, List.of(), 0);
+        }
+    }
 
     private final long seed;
     private final CountryConfig config;
@@ -62,6 +79,8 @@ public final class CountryState {
     private final LinkedHashMap<UUID, Citizen> citizens = new LinkedHashMap<>();
     private final LinkedHashMap<UUID, Integer> guildCountries = new LinkedHashMap<>();
     private final Map<Long, Relation> relations = new LinkedHashMap<>();
+    private final List<DiplomaticTransition> diplomaticHistory = new ArrayList<>();
+    private long diplomaticHistoryOverflow;
     private final LinkedHashMap<UUID, Response> responses = new LinkedHashMap<>();
     private final long[] aidSent, aidReceived;
     private long revision, completedCycle = -1, workCycle = -1, responseFloor = -1, changes;
@@ -89,6 +108,8 @@ public final class CountryState {
     public Map<UUID, Integer> guildCountries() { return Map.copyOf(guildCountries); }
     public long aidSent(int country) { validCountry(country); return aidSent[country]; }
     public long aidReceived(int country) { validCountry(country); return aidReceived[country]; }
+    /** Bounded native-operation evidence without copying the citizen ledger. */
+    public List<Response> recentResponses() { return List.copyOf(responses.values()); }
     public int countryAt(double x, double z) {
         for (Country country : countries) if (country.bounds().contains(x, z)) return country.id();
         return -1;
@@ -180,12 +201,30 @@ public final class CountryState {
         validCountry(first); validCountry(second);
         return first == second ? Relation.COOPERATIVE : relations.getOrDefault(pair(first, second), Relation.NEUTRAL);
     }
+    public int diplomaticHistorySize() { return diplomaticHistory.size(); }
+    public DiplomaticTransition diplomaticHistoryAt(int index) { return diplomaticHistory.get(index); }
+    public long diplomaticHistoryOverflow() { return diplomaticHistoryOverflow; }
+
     public boolean diplomacy(int first, int second, Relation next) {
+        return diplomacy(first, second, next, -1);
+    }
+
+    /** Native callers supply an observed committed cycle; fixture/legacy undated changes do not invent dates. */
+    public boolean diplomacy(int first, int second, Relation next, long cycle) {
         writablePolicy(); validCountry(first); validCountry(second); Objects.requireNonNull(next);
         if (first == second) throw new IllegalArgumentException("Select two different countries");
         if (relation(first, second) == next) return false;
         if (next == Relation.NEUTRAL) relations.remove(pair(first, second)); else relations.put(pair(first, second), next);
-        revision++; changes++; return true;
+        revision++; changes++;
+        if (cycle >= 0) {
+            if (diplomaticHistory.size() < MAX_DIPLOMATIC_HISTORY) {
+                diplomaticHistory.add(new DiplomaticTransition(revision, cycle,
+                        Math.min(first, second), Math.max(first, second), next));
+            } else if (diplomaticHistoryOverflow < Long.MAX_VALUE) {
+                diplomaticHistoryOverflow++;
+            }
+        }
+        return true;
     }
     public boolean canEnter(Citizen citizen, int target, boolean emergency) {
         validCountry(target);
@@ -266,7 +305,7 @@ public final class CountryState {
             if (success && relation(from, to) == Relation.NEUTRAL && revision < Long.MAX_VALUE) {
                 long together = responses.values().stream().filter(r -> r.success()
                         && (r.from() == from && r.to() == to || r.from() == to && r.to() == from)).limit(3).count();
-                if (together >= 3) diplomacy(from, to, Relation.COOPERATIVE);
+                if (together >= 3) diplomacy(from, to, Relation.COOPERATIVE, cycle);
             }
         }
         changes++; return true;
@@ -279,7 +318,7 @@ public final class CountryState {
         for (int i = 0; i < countries.size(); i++) totals.add(new Totals(i, aidSent[i], aidReceived[i]));
         return new Saved(seed, config, revision, countries(), citizens(), List.copyOf(relationships), completedCycle,
                 workCycle, cursor, List.copyOf(pending), List.copyOf(responses.values()), responseFloor,
-                List.copyOf(totals), Map.copyOf(guildCountries));
+                List.copyOf(totals), Map.copyOf(guildCountries), List.copyOf(diplomaticHistory), diplomaticHistoryOverflow);
     }
     public static CountryState restore(Saved saved) {
         Objects.requireNonNull(saved); CountryState state = new CountryState(saved.seed(), saved.config());
@@ -323,6 +362,19 @@ public final class CountryState {
             totalsSeen[total.country()] = true; state.aidSent[total.country()] = total.sent(); state.aidReceived[total.country()] = total.received();
         }
         saved.guildCountries().forEach((id, country) -> { state.validCountry(country); state.guildCountries.put(Objects.requireNonNull(id), country); });
+        if (saved.diplomaticHistory() == null || saved.diplomaticHistory().size() > MAX_DIPLOMATIC_HISTORY ||
+                saved.diplomaticHistoryOverflow() < 0 ||
+                (saved.diplomaticHistoryOverflow() > 0 && saved.diplomaticHistory().size() != MAX_DIPLOMATIC_HISTORY))
+            throw new IllegalArgumentException("Invalid diplomatic history");
+        long previousRevision = 0;
+        for (DiplomaticTransition transition : saved.diplomaticHistory()) {
+            state.validCountry(transition.first()); state.validCountry(transition.second());
+            if (transition.revision() <= previousRevision || transition.revision() > saved.revision())
+                throw new IllegalArgumentException("Invalid diplomatic history revision");
+            state.diplomaticHistory.add(transition);
+            previousRevision = transition.revision();
+        }
+        state.diplomaticHistoryOverflow = saved.diplomaticHistoryOverflow();
         state.revision = saved.revision(); state.completedCycle = saved.completedCycle(); state.workCycle = saved.workCycle();
         state.pending = List.copyOf(saved.pending()); state.cursor = saved.cursor(); state.responseFloor = saved.responseFloor();
         if (state.cursor < 0 || state.cursor > state.pending.size()

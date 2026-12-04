@@ -38,10 +38,21 @@ OSTEOFORGE_KEYS = {
     'item.huntersgates.smartphone',
 }
 
+PHASE6_LANGUAGE_KEYS = "asset-library/phase6-localization-keys.json"
+PHASE6_LANGUAGE_KEYS_SHA256 = "e4ad271b551a521802715e12530667608f84086df5425f7c22063ffe4eeb1ff2"
+
 
 def verify_osteoforge_language(root):
     data = art_bytes(root, OSTEOFORGE_LANG)
-    if len(data) > 2048:
+    expected = set(OSTEOFORGE_KEYS)
+    phase6_path = root / PHASE6_LANGUAGE_KEYS
+    has_phase6 = phase6_path.exists() or phase6_path.is_symlink()
+    if has_phase6:
+        declared = art_bytes(root, PHASE6_LANGUAGE_KEYS)
+        checked_hash(declared, PHASE6_LANGUAGE_KEYS_SHA256,
+                     "Phase 6 localization key catalog integrity mismatch")
+        expected.update(json.loads(declared)["keys"])
+    if len(data) > (65536 if has_phase6 else 2048):
         raise ValueError("Oversized Osteoforge localization")
 
     def unique_keys(pairs):
@@ -56,10 +67,10 @@ def verify_osteoforge_language(root):
         values = json.loads(data.decode("utf-8"), object_pairs_hook=unique_keys)
     except (UnicodeError, json.JSONDecodeError) as error:
         raise ValueError("Invalid Osteoforge localization") from error
-    if (not isinstance(values, dict) or set(values) != OSTEOFORGE_KEYS
+    if (not isinstance(values, dict) or set(values) != expected
             or any(not isinstance(value, str) or not value.strip()
-                   or len(value) > 128 or not value.isprintable()
-                   for value in values.values())):
+                   or len(value) > (128 if key in OSTEOFORGE_KEYS else 256) or not value.isprintable()
+                   for key, value in values.items())):
         raise ValueError("Invalid Osteoforge localization keys or values")
     return data
 
@@ -127,24 +138,45 @@ def family_evidence(root, family, item, tracked):
         tracked.add(path.lower())
 ORIGINAL_SOURCE = "Hunters & Gates original civic concept"
 ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
-ORIGINAL_TEXT_SOURCE = "Hunters & Gates original appearance localization"
-ORIGINAL_TEXT_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
                   PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png",
                   *(PREFIX + "assets/huntersgates/font/" + name + ".json" for name in ("inter", "rajdhani", "orbitron"))}
-PHONE_SOURCE = "Hunters & Gates original smartphone resources"
-PHONE_PATHS = {PREFIX + "assets/huntersgates/models/item/smartphone.json"}
 FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
               for family in ("Inter", "Rajdhani", "Orbitron")}
-NOTICES.update({PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt",
-                ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "Inter": "Inter-OFL.txt",
-                "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"})
+MODERN_SOURCE = "Hunters & Gates original modern transport"
+MODERN_PATHS = {PREFIX + "assets/huntersgates/automobile_models/frame/" + name + ".json"
+                for name in ("city_car", "city_taxi", "city_bus", "ambulance", "delivery_van", "freight_truck")}
+MODERN_PATHS.add(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
+IMMERSION_SOURCE = "Hunters & Gates original immersion props"
+IMMERSION_PATHS = {PREFIX + "assets/huntersgates/models/item/hunter_license.json",
+                   PREFIX + "assets/huntersgates/lang/en_us.json",
+                   PREFIX + "assets/huntersgates/textures/item/hunter_license.png",
+                   PREFIX + "assets/huntersgates/models/item/gate_scanner.json",
+                   PREFIX + "assets/huntersgates/textures/item/gate_scanner.png",
+                   PREFIX + "assets/huntersgates/models/item/slumber_elixir.json",
+                   PREFIX + "assets/huntersgates/textures/item/slumber_elixir.png",
+                   PREFIX + "assets/huntersgates/models/item/advanced_gate_scanner.json",
+                   PREFIX + "assets/huntersgates/textures/item/advanced_gate_scanner.png",
+                   PREFIX + "assets/huntersgates/sounds/emergency/gate_warning.ogg"}
+MODERN_PATHS.add(PREFIX + "assets/huntersgates/sounds/medical/ambulance_siren.ogg")
+PHONE_SOURCE = "Hunters & Gates original smartphone resources"
+PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
+               PREFIX + "assets/huntersgates/models/item/smartphone.json",
+               PREFIX + "assets/huntersgates/textures/item/device_palette.png"}
+PHONE_PATHS.update(PREFIX + "assets/huntersgates/models/item/" + name + ".json"
+                   for name in ("hunter_license", "passport", "bank_card", "vehicle_key", "smartwatch", "hunter_scanner", "gate_detector"))
+PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, PHONE_SOURCE: PHONE_PATHS, IMMERSION_SOURCE: IMMERSION_PATHS}
+ORIGINAL_TEXT_SOURCE = "Hunters & Gates original appearance localization"
+ORIGINAL_TEXT_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
+PROJECT_ORIGINALS[ORIGINAL_TEXT_SOURCE] = {ORIGINAL_TEXT_PATH}
+NOTICES.update({IMMERSION_SOURCE: "Immersion-Original.txt", PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt", "Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt",
+           "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"})
+NOTICES[ORIGINAL_TEXT_SOURCE] = "Appearance-Original.txt"
 
 
 def original_asset_allowed(record, path):
     source=record.get('source')
-    allowed=(ORIGINAL_PATHS if source==ORIGINAL_SOURCE else PHONE_PATHS if source==PHONE_SOURCE
-             else {ORIGINAL_TEXT_PATH} if source==ORIGINAL_TEXT_SOURCE else set())
+    allowed=PROJECT_ORIGINALS.get(source,set()) if isinstance(source,str) else set()
     return path in allowed and record.get('license')=='PROJECT-ORIGINAL' and record.get('license_verified') is True
 
 
@@ -159,9 +191,13 @@ def verify(root=ROOT, jar=None):
     manifest = json.loads((root / "asset-library/manifest.json").read_text(encoding="utf-8"))
     if manifest.get("schema") != 1 or not manifest.get("assets"):
         raise ValueError("Missing versioned asset manifest")
+    phase6_path = root / "asset-library/phase6-art.json"
+    phase6 = json.loads(phase6_path.read_text(encoding="utf-8")) if phase6_path.is_file() else {"schema": 1, "assets": [], "generated_definitions": []}
+    if phase6.get("schema") != 1 or not isinstance(phase6.get("assets"), list) or not isinstance(phase6.get("generated_definitions"), list):
+        raise ValueError("Invalid Phase 6 asset manifest")
     tracked = set()
     packaged = {}
-    for item in manifest["assets"]:
+    for item in manifest["assets"] + phase6["assets"]:
         path = item["path"]
         parts = safe_relative(path)
         family = family_owner(root, "assets", item)
@@ -170,12 +206,11 @@ def verify(root=ROOT, jar=None):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
         source = item.get("source")
-        original = source in {ORIGINAL_SOURCE, ORIGINAL_TEXT_SOURCE, PHONE_SOURCE}
-        allowed_original_paths = ORIGINAL_PATHS if source == ORIGINAL_SOURCE else PHONE_PATHS if source == PHONE_SOURCE else {ORIGINAL_TEXT_PATH}
+        original = isinstance(source,str) and source in PROJECT_ORIGINALS
         font_source = isinstance(source,str) and source in FONT_PATHS
         if (item.get("license_verified") is not True or not isinstance(source,str) or not source.strip()
                 or family is None and source not in NOTICES
-                or original and (path not in allowed_original_paths or item.get("license") != "PROJECT-ORIGINAL")
+                or original and not original_asset_allowed(item,path)
                 or (font_source and not font_asset_allowed(item,path))
                 or (not original and not font_source and item.get("license") not in {"MIT", "CC0-1.0"})
                 or (parts.suffix.lower() == ".ttf" and not font_source)):
@@ -211,12 +246,15 @@ def verify(root=ROOT, jar=None):
             tracked.add(notice_path.lower())
             packaged[notice_path.removeprefix(PREFIX)] = notice_data
             continue
-        notice = NOTICES[item["source"]]
-        source_notice = root / "asset-library/licenses" / notice
-        packed_notice = root / PREFIX / "META-INF/licenses" / notice
-        if not source_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
-            raise ValueError("License notice must be retained verbatim in the addon")
-        packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
+        notices = [NOTICES[item["source"]]]
+        if path == PREFIX + "assets/huntersgates/lang/en_us.json":
+            notices.extend(["Appearance-Original.txt", "Immersion-Original.txt", "Smartphone-Original.txt", "Civic-Original.txt"])
+        for notice in dict.fromkeys(notices):
+            source_notice = root / "asset-library/licenses" / notice
+            packed_notice = root / PREFIX / "META-INF/licenses" / notice
+            if not source_notice.is_file() or not packed_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
+                raise ValueError("License notice must be retained verbatim in the addon")
+            packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
     # Original visual-track assets use a separate, restricted provenance record.
     # No external license is assigned or assumed for the project's own work.
     first_party = manifest.get("first_party_assets", [])
@@ -261,6 +299,215 @@ def verify(root=ROOT, jar=None):
         data = verify_osteoforge_language(root)
         tracked.add(OSTEOFORGE_LANG.lower())
         packaged[OSTEOFORGE_LANG.removeprefix(PREFIX)] = data
+    # Explicitly reviewed Phase 6 accessory and weapon-family definitions.
+    # Do not derive this allowlist from the manifest being validated.
+    additional_phase6_models = {
+        'models/item/' + name + '.json' for name in '''
+        nightglass_charm
+        nightglass_charm_focus
+        eclipse_lens
+        eclipse_lens_focus
+        bastion_ring
+        bastion_ring_focus
+        citadel_ring
+        citadel_ring_focus
+        springheel_ring
+        springheel_ring_focus
+        skyrunner_band
+        skyrunner_band_focus
+        valor_band
+        valor_band_focus
+        warheart_band
+        warheart_band_focus
+        cinderbreak_seal
+        cinderbreak_seal_focus
+        ashen_refuge
+        ashen_refuge_focus
+        breathstone
+        breathstone_focus
+        abyssal_lung
+        abyssal_lung_focus
+        hunters_mark
+        hunters_mark_focus
+        truthseeker_eye
+        truthseeker_eye_focus
+        snare_seal
+        snare_seal_focus
+        gravitic_binding
+        gravitic_binding_focus
+        field_medic_charm
+        field_medic_charm_focus
+        lifebond_pendant
+        lifebond_pendant_focus
+        purity_seal
+        purity_seal_focus
+        sanctum_relic
+        sanctum_relic_focus
+        scouts_beacon
+        scouts_beacon_focus
+        pathfinder_standard
+        pathfinder_standard_focus
+        iron_covenant
+        iron_covenant_focus
+        bulwark_emblem
+        bulwark_emblem_focus
+        frostbind_sigil
+        frostbind_sigil_focus
+        winters_grasp
+        winters_grasp_focus
+        emberfang_seal
+        emberfang_seal_focus
+        dragonfire_signet
+        dragonfire_signet_focus
+        soul_anchor
+        soul_anchor_focus
+        monarchs_crown
+        nullstone_relic
+        argentite_battleaxe
+        argentite_battleaxe_haft
+        mithril_waraxe
+        mithril_waraxe_haft
+        adamantite_cleaver
+        adamantite_cleaver_haft
+        orichalcum_executioner
+        orichalcum_executioner_haft
+        aetherium_battleaxe
+        aetherium_battleaxe_haft
+        abyssium_waraxe
+        abyssium_waraxe_haft
+        astralite_cleaver
+        astralite_cleaver_haft
+        voidsteel_executioner
+        voidsteel_executioner_haft
+        primordium_worldsplitter
+        primordium_worldsplitter_haft
+        argentite_spear
+        argentite_spear_tip_focus
+        argentite_spear_shaft
+        mithril_lance
+        mithril_lance_tip_focus
+        mithril_lance_shaft
+        adamantite_halberd
+        adamantite_halberd_tip_focus
+        adamantite_halberd_shaft
+        orichalcum_glaive
+        orichalcum_glaive_tip_focus
+        orichalcum_glaive_shaft
+        aetherium_spear
+        aetherium_spear_tip_focus
+        aetherium_spear_shaft
+        abyssium_lance
+        abyssium_lance_tip_focus
+        abyssium_lance_shaft
+        astralite_halberd
+        astralite_halberd_tip_focus
+        astralite_halberd_shaft
+        voidsteel_glaive
+        voidsteel_glaive_tip_focus
+        voidsteel_glaive_shaft
+        primordium_skyspike
+        primordium_skyspike_tip_focus
+        primordium_skyspike_shaft
+        argentite_katana
+        argentite_katana_wrap_focus
+        argentite_katana_wrapped_grip
+        mithril_moonblade
+        mithril_moonblade_wrap_focus
+        mithril_moonblade_wrapped_grip
+        adamantite_crimson_edge
+        adamantite_crimson_edge_wrap_focus
+        adamantite_crimson_edge_wrapped_grip
+        orichalcum_sunblade
+        orichalcum_sunblade_wrap_focus
+        orichalcum_sunblade_wrapped_grip
+        aetherium_storm_katana
+        aetherium_storm_katana_wrap_focus
+        aetherium_storm_katana_wrapped_grip
+        abyssium_nightfang
+        abyssium_nightfang_wrap_focus
+        abyssium_nightfang_wrapped_grip
+        astralite_starcleaver
+        astralite_starcleaver_wrap_focus
+        astralite_starcleaver_wrapped_grip
+        voidsteel_eclipse
+        voidsteel_eclipse_wrap_focus
+        voidsteel_eclipse_wrapped_grip
+        primordium_heavens_edge
+        primordium_heavens_edge_wrap_focus
+        primordium_heavens_edge_wrapped_grip
+        argentite_mace
+        argentite_mace_impact_core
+        argentite_mace_balanced_haft
+        mithril_warhammer
+        mithril_warhammer_impact_core
+        mithril_warhammer_balanced_haft
+        adamantite_maul
+        adamantite_maul_impact_core
+        adamantite_maul_balanced_haft
+        orichalcum_sun_mace
+        orichalcum_sun_mace_impact_core
+        orichalcum_sun_mace_balanced_haft
+        aetherium_thunderhammer
+        aetherium_thunderhammer_impact_core
+        aetherium_thunderhammer_balanced_haft
+        abyssium_gravity_maul
+        abyssium_gravity_maul_impact_core
+        abyssium_gravity_maul_balanced_haft
+        astralite_comet_mace
+        astralite_comet_mace_impact_core
+        astralite_comet_mace_balanced_haft
+        voidsteel_dreadhammer
+        voidsteel_dreadhammer_impact_core
+        voidsteel_dreadhammer_balanced_haft
+        primordium_earthshaker
+        primordium_earthshaker_impact_core
+        primordium_earthshaker_balanced_haft
+        argentite_shortbow
+        argentite_shortbow_tension_core
+        argentite_shortbow_tension_frame
+        mithril_repeater
+        mithril_repeater_tension_core
+        mithril_repeater_tension_frame
+        adamantite_longbow
+        adamantite_longbow_tension_core
+        adamantite_longbow_tension_frame
+        orichalcum_arbalest
+        orichalcum_arbalest_tension_core
+        orichalcum_arbalest_tension_frame
+        aetherium_windbow
+        aetherium_windbow_tension_core
+        aetherium_windbow_tension_frame
+        abyssium_boltcaster
+        abyssium_boltcaster_tension_core
+        abyssium_boltcaster_tension_frame
+        astralite_starbow
+        astralite_starbow_tension_core
+        astralite_starbow_tension_frame
+        voidsteel_voidcaster
+        voidsteel_voidcaster_tension_core
+        voidsteel_voidcaster_tension_frame
+        primordium_horizonbow
+        primordium_horizonbow_tension_core
+        primordium_horizonbow_tension_frame
+        '''.split()
+    }
+    # Phase 6 first-party JSON resource definitions are individually hash-pinned.
+    for item in phase6["generated_definitions"]:
+        path = item["path"]
+        relative = path.removeprefix(PREFIX + "assets/huntersgates/")
+        if not path.startswith(PREFIX + "assets/huntersgates/") or (relative not in additional_phase6_models and not re.fullmatch(r"(?:blockstates/(?:argentite_ore|mithril_ore|adamantite_ore|orichalcum_ore|aetherium_ore|abyssium_ore|astralite_ore|voidsteel_ore|primordium_ore)|models/block/(?:argentite_ore|mithril_ore|adamantite_ore|orichalcum_ore|aetherium_ore|abyssium_ore|astralite_ore|voidsteel_ore|primordium_ore)|models/item/(?:argentite_ore|raw_argentite|argentite_ingot|argentite_sword|resonance_crystal|mithril_ore|raw_mithril|mithril_ingot|mithril_sword|flame_crystal|frost_crystal|corrupted_crystal|(?:raw_)?(?:adamantite|orichalcum)(?:_ore|_ingot)?|(?:raw_(?:aetherium|abyssium|astralite)|(?:aetherium|abyssium|astralite)_(?:ore|ingot)|aetherium_blade|abyssium_reaver|astralite_edge)|(?:runefrost|runeblaze|adamantite_guardian|orichalcum_arcanist)_(?:helmet|chestplate|leggings|boots)|(?:mithril|adamantite|orichalcum)_(?:helmet|chestplate|leggings|boots)_blank|raw_voidsteel|voidsteel_ore|voidsteel_ingot|raw_primordium|primordium_ore|primordium_ingot|divine_alloy|(?:precision|protection|swiftness|fury|impact|bulwark|vitality|tenacity|featherfall|leap)(?:_(?:b|a|s|x))?_runestone|skill_runestone_(?:fleet_step|steady_hand|battle_focus|brace|high_step|feather_descent|breath_control|heat_ward|night_sight|recovery|mana_ward|first_aid|field_medic|rally|phalanx|mana_dart|force_pulse|weakening_mark|revealing_mark|repulse)_(?:c|b|a|s|x)|(?:precision_omega|fury_omega|protection_omega|vitality_god|swiftness_god)_runestone|skill_runestone_(?:blink|sanctuary|cleansing_wave|shield_pulse|stasis_field)_(?:omega|god)|mana_crystal_(?:ss|sss|ex|x|omega|god)|guardian_pendant|regeneration_ring|phantom_cloak|sovereign_blade|origin_edge|(?:celestial_guard|origin_regalia)_(?:helmet|chestplate|leggings|boots)|(?:spatial_compass|astral_compass|dimensional_ring|voidstep_ring|suppression_bracelet|nullstrike_bracelet|kinetic_gauntlet|titan_gauntlet|ember_ward|inferno_ward|tidal_pendant|abyss_diver_pendant|windstep_ring|gale_strider_ring|feather_charm|skyfall_cloak|miners_seal|deepforge_seal|clarity_pendant|purifying_amulet|mercy_pendant|lifeweaver_pendant|frost_ward|winterheart_ward)(?:_focus)?|mana_heart|(?:aetherium_vanguard|abyssium_bastion|astralite_strider|voidsteel_aegis|primordium_warden)_(?:helmet|chestplate|leggings|boots)(?:_blank)?|aegis_frame|aegis_core|eternal_aegis|slime_residue|orc_war_sigil|young_dragon_scale|orichalcum_runeblade_core|aetherium_blade_focus|aetherium_blade_core|abyssium_reaver_focus|abyssium_reaver_core|astralite_edge_focus|astralite_edge_core|runefrost_lining|runeblaze_lining|adamantite_guardian_lining|orichalcum_arcanist_lining|resonant_a_core|dragon_scale_matrix|argentite_(?:sword|dagger)_blade|voidsteel_saber(?:_blade|_tempered_blade)?|primordium_greatblade(?:_blade|_tempered_blade)?)|lang/en_us)\.json", relative)) or path.lower() in tracked:
+            raise ValueError("Unsafe or duplicate Phase 6 definition")
+        if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("provenance", "purpose")):
+            raise ValueError("Incomplete Phase 6 definition provenance")
+        file = root / path
+        if file.is_symlink() or not file.is_file() or root not in file.resolve().parents or file.stat().st_size > 4_000_000:
+            raise ValueError("Missing or unsafe Phase 6 definition")
+        data = file.read_bytes()
+        if hashlib.sha256(data).hexdigest() != item.get("sha256"):
+            raise ValueError("Phase 6 definition integrity mismatch: " + path)
+        json.loads(data)
+        tracked.add(path.lower())
+        packaged[path.removeprefix(PREFIX)] = data
     for folder in (root / PREFIX / "assets/huntersgates", root / "asset-library/sources", root / "asset-library/families"):
         for file in folder.rglob("*"):
             if (file.is_file() and file.relative_to(root).as_posix() != PREFIX + "assets/huntersgates/sounds.json"
@@ -277,7 +524,7 @@ def verify(root=ROOT, jar=None):
         expected=encode(assemble(root,manifest))
         if not research.is_file() or research.read_bytes()!=expected:
             raise ValueError("Family research aggregate is missing or stale; regenerate the authored fragments")
-    return len(manifest["assets"]) + len(first_party)
+    return len(manifest["assets"]) + len(phase6["assets"]) + len(phase6["generated_definitions"]) + len(first_party)
 
 
 if __name__ == "__main__":

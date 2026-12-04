@@ -257,6 +257,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "profile_ids": [f"10000000-0000-4000-8000-{index:012d}" for index in range(4)],
                 "entity_ids": [f"20000000-0000-4000-8000-{index:012d}" for index in range(4)],
                 "client_nameplates_synced": True, "packaged_skin_identity_preserved": True, "functional_rank_preserved": True,
+                "guild_member_mark_preserved": True, "guild_member_mark": " • [HG public rank fixture]",
                 "hidden_state_not_published": True, "native_tablet_authorized": True, "native_roster_payload_received": True,
                 "national_rankings_observed": True, "save_rejoin_verified": True, "restored_public_projection_verified": True,
                 "native_roster_tab": "hunters", "country_id": 4, "national_registered_ranks": ["SS", "SSS", "EX", "X"]}}
@@ -303,6 +304,125 @@ class ClientEvidenceTests(unittest.TestCase):
             "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
             "society owner packet changes actual policy", "stale society packet preserves current policy",
             "society services survive actual reconnect", "claim after reconnect returns only original item"]
+        spawn_entities = {
+            "D": ("huntersgates:green_slime", "huntersgates:orc_warrior"),
+            "C": ("sololeveling:skeleton_warrior", "sololeveling:skeleton_brute"),
+            "B": ("sololeveling:mini_gem_golem", "sololeveling:gem_golem"),
+            "A": ("huntersgates:orc_warrior", "huntersgates:young_dragon"),
+            "S": ("sololeveling:demon_knight", "sololeveling:cerberus"),
+        }
+        trials = []
+        for rank, dungeon, threat, level, size, ores in (
+                ("D", "ore_gallery_trial", 2, 2, [15, 7, 13], {"argentite": 6}),
+                ("C", "mithril_crypt_trial", 3, 12, [19, 9, 19], {"argentite": 4, "mithril": 6}),
+                ("B", "adamantite_vault_trial", 4, 25, [23, 11, 21], {"mithril": 6, "adamantite": 8}),
+                ("A", "orichalcum_den_trial", 5, 45, [27, 15, 25], {"adamantite": 6, "orichalcum": 10}),
+                ("S", "aetherium_vault_trial", 6, 70, [29, 13, 27], {"orichalcum": 8, "aetherium": 10})):
+            trials.append({"rank": rank, "definition": "huntersgates:" + dungeon,
+                "dimension": "sololeveling:dungeon_dimension_" + rank.lower(), "native_rank": threat,
+                "template": "huntersgates:gates/" + dungeon.removesuffix("_trial"), "structure_size": size,
+                "effective_level": level, "native_generator": True, "encounters": 2, "spawn_markers": 3,
+                "cold_site_before_generation": True, "explicit_level_override": False,
+                "automatic_ore_blocks": sum(ores.values()), "native_loot_types_checked": len(ores),
+                "ore_counts": {"huntersgates:" + metal + "_ore": count for metal, count in ores.items()},
+                "no_refill": True, "actual_portal_entry": False})
+            markers = []
+            for index, role in enumerate(("normal", "normal", "boss")):
+                width, height, depth = (1, 2, 1)
+                if role == "boss":
+                    width, height, depth = {"B": (1.5, 4.5, 1.5), "S": (9.0, 10.5, 9.0)}.get(rank, (1, 2, 1))
+                markers.append({"encounter": "test/" + role, "marker": "marker_" + str(index),
+                    "entity": spawn_entities[rank][1 if role == "boss" else 0], "role": role,
+                    "applied_level": level, "width": width, "height": height, "depth": depth,
+                    "collision_free": True})
+            trials[-1]["native_spawn_fit"] = {"native_adapter_spawn_fit": True, "spawned_markers": 3,
+                "normal_spawned": 2, "boss_spawned": 1, "markers": markers,
+                "encounters_unchanged": True, "spawned_entities_removed": True, "natural_waves": False}
+        self.result["phase6_native_ore_trial"] = {**trials[0], "ranked_trials": trials,
+            "all_five_ranked_trials_generated": True}
+        self.result["checks"].append("actual SLR generators allocate exact D-S ore budgets without refill")
+        self.result["checks"].append("actual upper-rank Expansion gate binding and native layout survey")
+        self.result["phase6_expansion_layouts"] = [
+            {"rank":rank,"threat":threat,"dungeon":dungeon,"dimension":"sololeveling:dungeon_dimension_s",
+             "gate_uuid":f"00000000-0000-4000-8000-{threat:012d}","requested_seed":81273+threat,
+             "native_gate_binding":True,"destination_loaded":True,"native_preview":True,
+             "room_count":2,"connection_count":1,
+             "room_geometry":[{"structureId":"slrdungeons:fixture_room","definitionId":"slrdungeons:fixture_normal","role":"normal"},
+                              {"structureId":"slrdungeons:fixture_boss","definitionId":"slrdungeons:fixture_boss","role":"boss"}],
+             "ore_face_survey":[{"definition":"slrdungeons:fixture_normal","template":"slrdungeons:fixture_room",
+                 "size":[17,9,17],"status":"surveyed","anchor":[8,4,8],"palette_count":1,"protected_count":2,
+                 "candidate_count":1,"faces":[{"pos":[4,3,4],"facing":"EAST"}],"placement_approved":False}],
+             "template_capacity_samples":[{"seed":81273+threat+1009*i,"rooms":2,"normal_rooms":1,
+                 "supported_rooms":1,"candidate_blocks":32,"quota":sum(client.UPPER_OUTCROP_QUOTAS[rank].values()),
+                 "sufficient":True,"live_placement":False} for i in range(4)],
+             "instances_unchanged":True,"receipts_unchanged":True,"gate_removed":True,
+             "actual_portal_entry":False,"physical_ore_placement":False}
+            for rank,(threat,dungeon) in client.UPPER_EXPANSION_PILOTS.items()]
+        self.result["phase6_curios_artifacts"] = {
+            "version":"9.5.1+1.21.1","ring_slots":2,"necklace_slots":1,"ring_charges_after":5,
+            "second_ring_charges_after":6,"pendant_charges_after":7,"regeneration_cooldown_ticks":1800,
+            "guardian_cooldown_ticks":900,"native_slot_validation":True,"authenticated_player_command":True,
+            "unequipped_denied":True,"equipped_copy_denied":True,"hand_copy_denied":True,
+            "main_hand_preserved":True,"aegis_equipped_activation":True,"aegis_token_rotated":True,
+            "aegis_stale_copy_denied":True,"aegis_duplicate_mint_denied":True,
+            "aegis_unequipped_denied":True,"aegis_world_cooldown_denied":True,
+            "aegis_cooldown_ticks":3600,"back_slots":1,"cloak_charges_after":3,"cloak_cooldown_ticks":1800,
+            "cloak_equipped_activation":True,"cloak_slot_validation":True,"cloak_hand_copy_denied":True,"cloak_unequipped_denied":True,
+            "aegis_frame_only_denied":True,"aegis_core_consumed":True,"aegis_discovery_fixture":True,"aegis_live_discovery":False,"actual_reconnect":False,
+            "mana_heart_equipped_activation":True,"mana_heart_slot_validation":True,"mana_heart_full_denied":True,
+            "mana_heart_unequipped_denied":True,"mana_heart_hand_copy_denied":True,
+            "mana_heart_charges_after":4,"mana_heart_cooldown_ticks":2400,
+            "catalog_slot_validated_count":55,"catalog_equipped_activation":True,"catalog_unequipped_denied":True,
+            "catalog_variant_cooldown_denied":True,"catalog_charges_after":7,"catalog_cooldown_ticks":900}
+        self.result["checks"].append("actual Curios equipped artifact activation and shared cooldown")
+        self.result["phase6_upper_generated_ores"] = [
+            {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
+             "dimension":"sololeveling:dungeon_dimension_s","gate_uuid":f"30000000-0000-4000-8000-{i:012d}",
+             "instance_uuid":f"40000000-0000-4000-8000-{i:012d}","native_generator":True,
+             "explicit_observer":True,"automatic_gate_entry":False,"actual_survival_break":False,
+             "ore_counts":{"huntersgates:"+m+"_ore":n for m,n in quota.items()},
+             "remaining_ores":{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()},
+             "native_loot_types_checked":len(quota),"one_receipt":True,"no_refill":True}
+            for i,(rank,quota) in enumerate(client.UPPER_OUTCROP_QUOTAS.items(),1)]
+        self.result["checks"].append("native upper generation and explicit finite outcrop allocator replay")
+        self.result["phase6_upper_outcrops"] = [
+            {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
+             "dimension":"sololeveling:dungeon_dimension_s","native_threat":client.UPPER_EXPANSION_PILOTS[rank][0],
+             "gate_uuid":f"10000000-0000-4000-8000-{i:012d}","instance_uuid":f"20000000-0000-4000-8000-{i:012d}",
+             "native_entry":True,"society_solo_confirmed":True,"physical_outcrops":True,"automatic_blocks":sum(quota.values()),
+             "ore_counts":{"huntersgates:"+m+"_ore":n for m,n in quota.items()},
+             "raw_mined":{"huntersgates:raw_"+m:1 for m in quota},
+             "remaining_ores":{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()},
+             "one_receipt":True,"native_completion_unchanged":True,"survival_break":True,
+             "actual_return_portal":False,"save_rejoin":False,"native_binding_cleared":True,"society_raid_finished":True}
+            for i,(rank,quota) in enumerate(client.UPPER_OUTCROP_QUOTAS.items(),1)]
+        self.result["checks"] += ["upper native "+rank+" "+step for rank in client.UPPER_OUTCROP_QUOTAS
+            for step in ("begin gate entry","native Society prompt","native Solo confirmation","automatic outcrops and survival extraction","Society raid cleanup")]
+        self.result["phase6_live_ore_trial"] = {"native_generator": True, "live_native_waves": 2,
+            "normal_deaths": 2, "boss_deaths": 1, "slime_materials": 2, "orc_materials": 1,
+            "actual_player_block_break": True, "native_completed": True, "native_return_portal": True,
+            "actual_portal_entry": False}
+        self.result["checks"] += ["enter generated native ore-trial fixture in survival",
+            "native trigger independently spawns two slimes before boss",
+            "real survival-player ore break and native first-wave deaths",
+            "native delayed Orc wave and terminal completion", "native return portal and finite mined deposit"]
+        self.result["phase6_ranked_live_trials"] = []
+        for trial in trials:
+            rank=trial["rank"]
+            normal,boss=spawn_entities[rank]
+            metals=trial["ore_counts"]
+            materials={"D":{"huntersgates:slime_residue":2,"huntersgates:orc_war_sigil":1},
+                       "A":{"huntersgates:orc_war_sigil":2,"huntersgates:young_dragon_scale":1}}.get(rank,{})
+            self.result["phase6_ranked_live_trials"].append({
+                "rank":rank,"definition":trial["definition"],"dimension":trial["dimension"],
+                "effective_level":trial["effective_level"],"normal_entity":normal,"boss_entity":boss,
+                "native_generator":True,"live_native_waves":2,"normal_deaths":2,"boss_deaths":1,
+                "actual_player_block_break":True,"native_completed":True,"native_return_portal":True,
+                "actual_portal_entry":False,"controlled_combat_damage":True,
+                "raw_mined":{"huntersgates:raw_"+ore.split(":")[1].removesuffix("_ore"):1 for ore in metals},
+                "remaining_ores":{ore:count-1 for ore,count in metals.items()},"species_materials":materials})
+        self.result["checks"] += ["ranked live "+rank+" "+stage for rank in ("C","B","A","S")
+                                  for stage in client.RANKED_LIVE_STAGES]
         gate_id, player_id, mandate = ("41111111-1111-4111-8111-111111111111",
                                       "42222222-2222-4222-8222-222222222222", "43333333-3333-4333-8333-333333333333")
         rule = {"gate_uuid": gate_id, "dimension": "minecraft:overworld", "country": 4,
@@ -412,7 +532,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "offered_actions": 2 if quote else 1, "quote_gold": 350 if quote else -1, "quote_days": 7 if quote else -1,
                 "contract_status": "" if quote else "ACTIVE", "contract_ends": -1 if quote else 12,
                 "contract_retainer": -1 if quote else 0})
-        for name, page in client.PHONE_PAGES.items():
+        for name, page in client.PHONE_LIFECYCLE_PAGES.items():
             wide = name == "phone_market_wide"
             self.result["screenshots"][name].update({"screen": "huntersgates_phone", "page": page,
                 "construct_kind": -2, "non_pausing": True, "gui_width": 960 if wide else 320,
@@ -536,6 +656,10 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
                 "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
+        self.result["checks"] += sorted(client.PHONE_CHECKS)
+        for name,page in client.PHONE_PAGES.items():
+            self.result["screenshots"][name].update({"screen":"huntersgates_phone","page":page,
+                "gui_width":480,"gui_height":270,"construct_kind":-2})
         menu = json.loads((Path(__file__).parent / "fixtures/sans_colossus_menu.json").read_text(encoding="utf-8"))
         for name, metadata in menu["screenshots"].items():
             self.result["screenshots"][name].update(metadata)
@@ -593,6 +717,51 @@ class ClientEvidenceTests(unittest.TestCase):
                 "last_rejection": "CONSTRUCT_TOO_YOUNG", "minimum_construct_age": 2, "max_construct_age": 3,
                 "max_source_client_age": 3, "max_source_server_age": 5, "max_visible_source_client_age": 3,
                 "source_draw_frames": 3, "source_visible_frames": 3})
+        owner="10000000-0000-4000-8000-000000000001"
+        target="10000000-0000-4000-8000-000000000002"
+        spar="10000000-0000-4000-8000-000000000003"
+        self.result["phase6_sanctuary"]={key:True for key in (
+            "native_entry","owner_checkpoint_verified","foreign_checkpoint_rejected","native_gallery",
+            "native_lab_preview","client_melee_packet_observed","native_sparring","health_not_refunded",
+            "no_progression_rewards","native_return","transient_cleanup","native_save_rejoin","reentered_same_plot","rejoin_return",
+            "inside_disconnect","inside_logout_cleanup","inside_rejoin","inside_checkpoint_retained","inside_no_resumed_simulation",
+            "vault_deposited","vault_first_rejoin","vault_inside_rejoin","vault_withdrawn")}
+        serial="10000000-0000-4000-8000-000000000008"
+        self.result["phase6_sanctuary"].update({"owner_uuid":owner,"practice_target_uuid":target,"spar_target_uuid":spar,
+            "plot_index":0,"unlock_level":200,"native_ai_ticks":40,"native_ai_displacement":2,
+            "native_ai_health_damage":3,"target_health_damage":1,"target_finisher_intercepted":False,
+            "logout_target_uuid":"10000000-0000-4000-8000-000000000007","vault_serial":serial,
+            "vault_item":"minecraft:iron_sword","vault_damage":37,"vault_slots":54,
+            "vault_stack_sha256":"a"*64,"vault_deposited_sha256":"a"*64,"vault_rejoined_sha256":"a"*64,"vault_withdrawn_sha256":"a"*64,
+            "vault_deposit_inventory_count":0,"vault_deposit_storage_count":1,"vault_withdrawn_inventory_count":1,"vault_withdrawn_storage_count":0})
+        self.result["checks"] += ["native sanctuary owner checkpoint and residence verified","sanctuary_residence screenshot saved",
+            "native vault debits inventory and persists the exact original","sanctuary_vault_deposit native screen captured",
+            "sanctuary_gallery screenshot saved","native sanctuary laboratory preserves held materials",
+            "sanctuary_target screenshot saved","native sanctuary observes real client melee hit",
+            "sanctuary_sparring screenshot saved","native sanctuary AI moves and lands nonlethal melee",
+            "native sanctuary returns owner and cleans temporary bodies","private sanctuary ownership survives actual save rejoin",
+            "sanctuary_rejoined screenshot saved","retain exact inside sanctuary checkpoint before actual disconnect",
+            "save and disconnect while inside the owned sanctuary","actual sanctuary logout retires its exact live practice body",
+            "reopen actual world saved inside sanctuary","actual inside sanctuary rejoin restores owner checkpoint without simulation",
+            "sanctuary_inside_rejoined screenshot saved","new native menu retains the exact stored original",
+            "sanctuary_vault_rejoined native screen captured","native vault withdrawal returns one unchanged original",
+            "saved sanctuary returns without a resumed simulation"]
+        for name in client.SANCTUARY_CAPTURES:
+            frame={"dimension":"huntersgates:system_sanctuary","owner_uuid":owner,"plot_index":0,
+                   "physical_layout_verified":True,"scene_frames":7}
+            if name in ("sanctuary_target","sanctuary_sparring"):
+                frame.update({"target_uuid":target if name=="sanctuary_target" else spar,
+                    "entity_type":"minecraft:husk","renderer":"net.minecraft.client.renderer.entity.HuskRenderer"})
+            if name=="sanctuary_gallery":
+                frame["display_uuids"]=["10000000-0000-4000-8000-00000000000"+str(i) for i in (4,5,6)]
+            if name.startswith("sanctuary_vault_"):
+                self.result["screenshots"][name]["screen"]="huntersgates_sanctuary_vault"
+                frame.update({"menu_type":"minecraft:generic_9x6","menu_id":2,"vault_slots":54,
+                    "screen_class":"net.minecraft.client.gui.screens.inventory.ContainerScreen",
+                    "menu_class":"net.minecraft.world.inventory.ChestMenu","screen_menu_identity":True,
+                    "stack_sha256":"a"*64,"stack_serial":serial,"stack_count":1})
+            self.result["screenshots"][name].update({"construct_kind":-2 if name.startswith("sanctuary_vault_") else -1,"sanctuary":frame})
+            diagnostics[name]["construct_kind"]=self.result["screenshots"][name]["construct_kind"]
         self.save()
 
     def save(self):
@@ -602,6 +771,373 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_sanctuary_requires_actual_native_combat_return_and_saved_owner(self):
+        proof=self.result["phase6_sanctuary"]
+        for field,value in (("native_return",False),("native_save_rejoin",False),("transient_cleanup",False),
+                            ("native_ai_health_damage",0),("native_ai_displacement",0),("native_ai_ticks",600),
+                            ("target_health_damage",0),("spar_target_uuid",proof["practice_target_uuid"])):
+            with self.subTest(field=field):
+                changed=deepcopy(proof);changed[field]=value
+                with self.assertRaises(ValueError):
+                    client.verify_sanctuary(changed,self.result["screenshots"],self.result["checks"])
+
+    def test_sanctuary_capture_cannot_substitute_foreign_plot_or_opponent(self):
+        for field,value in (("owner_uuid","10000000-0000-4000-8000-000000000099"),("plot_index",1),
+                            ("target_uuid",self.result["phase6_sanctuary"]["spar_target_uuid"]),
+                            ("dimension","minecraft:overworld"),("physical_layout_verified",False),("scene_frames",0),
+                            ("entity_type","minecraft:zombie")):
+            with self.subTest(field=field):
+                captures=deepcopy(self.result["screenshots"]);captures["sanctuary_target"]["sanctuary"][field]=value
+                with self.assertRaises(ValueError):
+                    client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
+
+    def test_sanctuary_vault_requires_actual_custody_and_inside_disconnect_cleanup(self):
+        proof=self.result["phase6_sanctuary"]
+        for field,value in (("inside_disconnect",False),("inside_logout_cleanup",False),("inside_rejoin",False),
+                            ("inside_checkpoint_retained",False),("inside_no_resumed_simulation",False),
+                            ("vault_first_rejoin",False),("vault_inside_rejoin",False),("vault_withdrawn",False),
+                            ("vault_rejoined_sha256","b"*64),("vault_withdrawn_sha256","b"*64),
+                            ("vault_deposit_inventory_count",1),("vault_withdrawn_storage_count",1),
+                            ("logout_target_uuid",proof["practice_target_uuid"])):
+            with self.subTest(field=field):
+                changed=deepcopy(proof);changed[field]=value
+                with self.assertRaises(ValueError):client.verify_sanctuary(changed,self.result["screenshots"],self.result["checks"])
+        for field,value in (("menu_type","minecraft:generic_9x3"),("menu_id",0),("vault_slots",27),
+                            ("stack_serial",proof["owner_uuid"]),("stack_sha256","b"*64),("stack_count",2)):
+            with self.subTest(field=field):
+                captures=deepcopy(self.result["screenshots"]);captures["sanctuary_vault_rejoined"]["sanctuary"][field]=value
+                with self.assertRaises(ValueError):client.verify_sanctuary(proof,captures,self.result["checks"])
+
+    def test_sanctuary_vault_capture_requires_exact_native_screen_menu_and_gui_classification(self):
+        for name in ("sanctuary_vault_deposit","sanctuary_vault_rejoined"):
+            for screen in (None,"hunter_society_hub","sololeveling_equipped_abilities","huntersgates_settings"):
+                with self.subTest(name=name,screen=screen):
+                    captures=deepcopy(self.result["screenshots"]);captures[name]["screen"]=screen
+                    with self.assertRaises(ValueError):
+                        client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
+            for field,value in (("screen_class","com.huntersandgates.client.PowerSettingsScreen"),
+                                ("screen_class","net.minecraft.client.gui.screens.inventory.InventoryScreen"),
+                                ("menu_class","net.minecraft.world.inventory.InventoryMenu"),
+                                ("screen_menu_identity",False),("scene_frames",2),
+                                ("owner_uuid","10000000-0000-4000-8000-000000000099"),
+                                ("dimension","minecraft:overworld")):
+                with self.subTest(name=name,field=field):
+                    captures=deepcopy(self.result["screenshots"]);captures[name]["sanctuary"][field]=value
+                    with self.assertRaises(ValueError):
+                        client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
+            with self.subTest(name=name,field="construct_kind"):
+                captures=deepcopy(self.result["screenshots"]);captures[name]["construct_kind"]=-1
+                with self.assertRaises(ValueError):
+                    client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
+
+    def test_sanctuary_finisher_requires_real_return_order_and_three_displays(self):
+        proof=deepcopy(self.result["phase6_sanctuary"]);proof.update({"target_health_damage":0,"target_finisher_intercepted":True})
+        client.verify_sanctuary(proof,self.result["screenshots"],self.result["checks"])
+        checks=self.result["checks"]+ ["sanctuary_sparring screenshot saved"]
+        with self.assertRaises(ValueError):client.verify_sanctuary(proof,self.result["screenshots"],checks)
+        captures=deepcopy(self.result["screenshots"])
+        captures["sanctuary_gallery"]["sanctuary"]["display_uuids"]*=2
+        with self.assertRaises(ValueError):client.verify_sanctuary(proof,captures,self.result["checks"])
+
+    def test_expansion_layouts_require_actual_distinct_bounded_proof(self):
+        original=deepcopy(self.result)
+        rows=original["phase6_expansion_layouts"]
+        for bad in (None, [], rows[:-1], rows[:-1]+rows[:1], rows+[rows[0]]):
+            self.result=deepcopy(original);self.result["phase6_expansion_layouts"]=bad;self.save()
+            with self.subTest(rows=bad),self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        for field,bad in (("rank","S"),("threat",True),("dungeon","slrdungeons:unapproved"),
+                          ("dimension","minecraft:overworld"),("gate_uuid",rows[1]["gate_uuid"]),
+                          ("requested_seed",0),("native_gate_binding",False),("destination_loaded",False),
+                          ("native_preview",1),("instances_unchanged",False),("receipts_unchanged",False),
+                          ("gate_removed",False),("actual_portal_entry",True),("physical_ore_placement",True),
+                          ("room_count",True),("connection_count",1025),("room_geometry",[]),
+                          ("room_geometry",[{},{}])):
+            self.result=deepcopy(original);self.result["phase6_expansion_layouts"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(original);self.result["checks"].remove("actual upper-rank Expansion gate binding and native layout survey");self.save()
+        with self.assertRaisesRegex(ValueError,"behavior check"):
+            client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_expansion_capacity_samples_reject_shortfall_and_fake_live_proof(self):
+        original=deepcopy(self.result)
+        for field,bad in (("seed",81273),("rooms",33),("normal_rooms",0),("supported_rooms",0),
+                          ("candidate_blocks",21),("quota",1),("sufficient",False),("live_placement",True)):
+            self.result=deepcopy(original)
+            self.result["phase6_expansion_layouts"][0]["template_capacity_samples"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        for bad in ([],[original["phase6_expansion_layouts"][0]["template_capacity_samples"][0]]*4):
+            self.result=deepcopy(original);self.result["phase6_expansion_layouts"][0]["template_capacity_samples"]=bad;self.save()
+            with self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_expansion_ore_faces_require_bounded_normal_room_survey(self):
+        original=deepcopy(self.result)
+        for field,bad in (("definition","slrdungeons:fixture_boss"),("template","slrdungeons:wrong"),
+                          ("placement_approved",True),("candidate_count",True),("candidate_count",2),
+                          ("status","unsupported_socket"),("anchor",[0,0,0]),("palette_count",17),
+                          ("protected_count",2049),("faces",[{"pos":[0,3,4],"facing":"EAST"}]),
+                          ("faces",[{"pos":[4,3,4],"facing":"UP"}])):
+            self.result=deepcopy(original)
+            self.result["phase6_expansion_layouts"][0]["ore_face_survey"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Expansion ore survey"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(original)
+        self.result["phase6_expansion_layouts"][0]["ore_face_survey"]=[];self.save()
+        with self.assertRaisesRegex(ValueError,"Expansion ore survey"):
+            client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_curios_requires_real_paid_equipped_artifact_evidence(self):
+        original=deepcopy(self.result)
+        for field,bad in (("version","9.6.1"),("ring_slots",1),("necklace_slots",True),
+                          ("ring_charges_after",6),("second_ring_charges_after",5),("pendant_charges_after",8),
+                          ("guardian_cooldown_ticks",0),("regeneration_cooldown_ticks",True),
+                          ("native_slot_validation",False),("authenticated_player_command",False),
+                          ("unequipped_denied",False),("equipped_copy_denied",False),("hand_copy_denied",False),
+                          ("main_hand_preserved",False),("aegis_equipped_activation",False),
+                          ("aegis_token_rotated",False),("aegis_stale_copy_denied",False),
+                          ("aegis_duplicate_mint_denied",False),("aegis_unequipped_denied",False),
+                          ("aegis_world_cooldown_denied",False),("aegis_cooldown_ticks",3599),
+                          ("back_slots",0),("cloak_charges_after",4),("cloak_cooldown_ticks",0),
+                          ("cloak_equipped_activation",False),("cloak_slot_validation",False),("cloak_hand_copy_denied",False),("cloak_unequipped_denied",False),
+                          ("aegis_frame_only_denied",False),("aegis_core_consumed",False),
+                          ("aegis_discovery_fixture",False),("aegis_live_discovery",True),("actual_reconnect",True),
+                          ("mana_heart_equipped_activation",False),("mana_heart_slot_validation",False),("mana_heart_full_denied",False),
+                          ("mana_heart_unequipped_denied",False),("mana_heart_hand_copy_denied",False),
+                          ("mana_heart_charges_after",5),("mana_heart_charges_after",4.0),
+                          ("mana_heart_cooldown_ticks",0),("mana_heart_cooldown_ticks",2400.0),
+                          ("catalog_slot_validated_count",24),("catalog_slot_validated_count",54),("catalog_slot_validated_count",56),("catalog_equipped_activation",False),
+                          ("catalog_unequipped_denied",False),("catalog_variant_cooldown_denied",False),
+                          ("catalog_charges_after",8),("catalog_cooldown_ticks",0)):
+            self.result=deepcopy(original);self.result["phase6_curios_artifacts"][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Curios artifact"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(original);self.result["checks"].remove("actual Curios equipped artifact activation and shared cooldown");self.save()
+        with self.assertRaisesRegex(ValueError,"Curios artifact"):
+            client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_direct_upper_generation_is_not_automatic_entry(self):
+        original=deepcopy(self.result)
+        rows=original["phase6_upper_generated_ores"]
+        for bad in (None,[],rows[:-1],rows[:-1]+rows[:1]):
+            self.result=deepcopy(original);self.result["phase6_upper_generated_ores"]=bad;self.save()
+            with self.subTest(rows=bad),self.assertRaisesRegex(ValueError,"Upper generated ore"):
+                client.verify(self.evidence,"abc123")
+        for field,bad in (("explicit_observer",False),("automatic_gate_entry",True),("actual_survival_break",True),
+                          ("ore_counts",{}),("remaining_ores",{}),("native_loot_types_checked",True),
+                          ("one_receipt",False),("no_refill",False)):
+            self.result=deepcopy(original);self.result["phase6_upper_generated_ores"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Upper generated ore"):
+                client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_upper_outcrops_require_real_entry_and_exact_finite_mining(self):
+        original=deepcopy(self.result)
+        rows=original["phase6_upper_outcrops"]
+        for bad in (None, [], rows[:-1], rows[:-1]+rows[:1]):
+            self.result=deepcopy(original);self.result["phase6_upper_outcrops"]=bad;self.save()
+            with self.subTest(rows=bad),self.assertRaisesRegex(ValueError,"Upper outcrop"):
+                client.verify(self.evidence,"abc123")
+        for field,bad in (("native_entry",False),("physical_outcrops",1),("automatic_blocks",21),
+                          ("native_threat",True),("instance_uuid",rows[1]["instance_uuid"]),("gate_uuid",rows[0]["instance_uuid"]),
+                          ("raw_mined",{}),("remaining_ores",{}),("ore_counts",{"huntersgates:abyssium_ore":22}),
+                          ("one_receipt",False),("native_completion_unchanged",False),("actual_return_portal",True),
+                          ("save_rejoin",True),("survival_break",False),("native_binding_cleared",False),
+                          ("society_solo_confirmed",False),("society_raid_finished",False)):
+            self.result=deepcopy(original);self.result["phase6_upper_outcrops"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Upper outcrop"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(original)
+        self.result["checks"].remove("upper native SS automatic outcrops and survival extraction");self.save()
+        with self.assertRaisesRegex(ValueError,"Upper outcrop"):
+            client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_ranked_live_requires_exact_rows_and_materials(self):
+        original=deepcopy(self.result)
+        rows=original["phase6_ranked_live_trials"]
+        for bad in (None, [], rows[:-1], rows[:-1]+rows[:1], rows+[rows[0]], rows[:-1]+[None]):
+            self.result=deepcopy(original);self.result["phase6_ranked_live_trials"]=bad;self.save()
+            with self.subTest(rows=bad),self.assertRaisesRegex(ValueError,"Ranked live acquisition"):
+                client.verify(self.evidence,"abc123")
+        for index in range(5):
+            row=rows[index]
+            for field,bad in (("native_completed",False),("native_return_portal",1),
+                    ("actual_player_block_break",False),("actual_portal_entry",True),("controlled_combat_damage",False),
+                    ("normal_deaths",True),("boss_deaths",1.0),("effective_level",row["effective_level"]+1),
+                    ("normal_entity","minecraft:pig"),("boss_entity","minecraft:pig"),
+                    ("raw_mined",{key:True for key in row["raw_mined"]}),
+                    ("remaining_ores",{}),("species_materials",{"huntersgates:young_dragon_scale":99})):
+                self.result=deepcopy(original);self.result["phase6_ranked_live_trials"][index][field]=bad;self.save()
+                with self.subTest(rank=row["rank"],field=field),self.assertRaisesRegex(ValueError,"Ranked live acquisition"):
+                    client.verify(self.evidence,"abc123")
+        for rank in ("C","B","A","S"):
+            for stage in client.RANKED_LIVE_STAGES:
+                self.result=deepcopy(original);self.result["checks"].remove("ranked live "+rank+" "+stage);self.save()
+                with self.subTest(rank=rank,stage=stage),self.assertRaisesRegex(ValueError,"behavior check"):
+                    client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_ranked_gallery_rejects_missing_partial_and_duplicate_evidence(self):
+        original = deepcopy(self.result)
+        proof = original["phase6_native_ore_trial"]
+        rows = proof["ranked_trials"]
+        bad_proofs = [None, {}, rows[0], {**proof, "all_five_ranked_trials_generated": 1},
+            {**proof, "ranked_trials": None}, {**proof, "ranked_trials": rows[:1]},
+            {**proof, "ranked_trials": rows[:-1]}, {**proof, "ranked_trials": rows + rows[:1]},
+            {**proof, "ranked_trials": rows[:-1] + rows[:1]},
+            {**proof, "ranked_trials": rows[:-1] + [None]},
+            {**proof, "ranked_trials": rows[:-1] + [{**rows[-1], "rank": "SS"}]}]
+        for bad in bad_proofs:
+            self.result = deepcopy(original)
+            self.result["phase6_native_ore_trial"] = bad
+            self.save()
+            with self.subTest(proof=bad), self.assertRaisesRegex(ValueError, "[Rr]anked gallery"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        del self.result["phase6_native_ore_trial"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "ranked gallery"):
+            client.verify(self.evidence, "abc123")
+
+    def test_ranked_gallery_requires_each_native_identity_budget_and_no_refill(self):
+        original = deepcopy(self.result)
+        for index in range(5):
+            row = original["phase6_native_ore_trial"]["ranked_trials"][index]
+            mutations = [("definition", "huntersgates:unapproved"), ("dimension", "minecraft:overworld"),
+                ("template", "huntersgates:gates/unapproved"), ("structure_size", [1, 1, 1]),
+                ("structure_size", None), ("structure_size", [float(value) for value in row["structure_size"]]),
+                ("native_rank", row["native_rank"] + 1), ("effective_level", row["effective_level"] + 1),
+                ("native_generator", False), ("native_generator", 1), ("no_refill", False),
+                ("cold_site_before_generation", False), ("cold_site_before_generation", 1),
+                ("cold_site_before_generation", None), ("explicit_level_override", True),
+                ("explicit_level_override", 0), ("explicit_level_override", None),
+                ("actual_portal_entry", True), ("actual_portal_entry", 0), ("encounters", 1),
+                ("spawn_markers", 2), ("automatic_ore_blocks", row["automatic_ore_blocks"] + 1),
+                ("native_loot_types_checked", 0), ("native_loot_types_checked", True),
+                ("ore_counts", {}), ("ore_counts", None),
+                ("ore_counts", {**row["ore_counts"], "huntersgates:primordium_ore": 1})]
+            for field, bad in mutations:
+                self.result = deepcopy(original)
+                self.result["phase6_native_ore_trial"]["ranked_trials"][index][field] = bad
+                self.save()
+                with self.subTest(rank=row["rank"], field=field, value=bad), self.assertRaisesRegex(ValueError, "ranked gallery"):
+                    client.verify(self.evidence, "abc123")
+
+    def test_ranked_gallery_rejects_equal_total_wrong_metals_and_missing_execution_step(self):
+        original = deepcopy(self.result)
+        # The C trial still totals ten blocks, but its metal allocation is wrong.
+        row = self.result["phase6_native_ore_trial"]["ranked_trials"][1]
+        row["ore_counts"] = {"huntersgates:argentite_ore": 6, "huntersgates:mithril_ore": 4}
+        self.save()
+        with self.assertRaisesRegex(ValueError, "ranked gallery"):
+            client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["checks"].remove("actual SLR generators allocate exact D-S ore budgets without refill")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+
+    def test_live_d_trial_requires_actual_acquisition_completion_and_limited_portal_claim(self):
+        original = deepcopy(self.result)
+        for bad in (None, {}, []):
+            self.result = deepcopy(original)
+            self.result["phase6_live_ore_trial"] = bad
+            self.save()
+            with self.subTest(proof=bad), self.assertRaisesRegex(ValueError, "live D ore-trial"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        del self.result["phase6_live_ore_trial"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "live D ore-trial"):
+            client.verify(self.evidence, "abc123")
+        for field, value in original["phase6_live_ore_trial"].items():
+            self.result = deepcopy(original)
+            del self.result["phase6_live_ore_trial"][field]
+            self.save()
+            with self.subTest(missing=field), self.assertRaisesRegex(ValueError, "live D ore-trial"):
+                client.verify(self.evidence, "abc123")
+            mutations = (not value, int(value)) if type(value) is bool else (0, True, float(value))
+            for bad in mutations:
+                self.result = deepcopy(original)
+                self.result["phase6_live_ore_trial"][field] = bad
+                self.save()
+                with self.subTest(field=field, value=bad), self.assertRaisesRegex(ValueError, "live D ore-trial"):
+                    client.verify(self.evidence, "abc123")
+
+    def test_ranked_spawn_fit_requires_each_rank_and_its_actual_entities(self):
+        original = deepcopy(self.result)
+        for index in range(5):
+            self.result = deepcopy(original)
+            del self.result["phase6_native_ore_trial"]["ranked_trials"][index]["native_spawn_fit"]
+            self.save()
+            with self.subTest(rank=index, missing=True), self.assertRaisesRegex(ValueError, "spawn-fit"):
+                client.verify(self.evidence, "abc123")
+            for marker_index in (0, 2):
+                self.result = deepcopy(original)
+                marker = self.result["phase6_native_ore_trial"]["ranked_trials"][index]["native_spawn_fit"]["markers"][marker_index]
+                marker["entity"] = "minecraft:pig"
+                self.save()
+                with self.subTest(rank=index, marker=marker_index), self.assertRaisesRegex(ValueError, "spawn-fit"):
+                    client.verify(self.evidence, "abc123")
+
+    def test_ranked_spawn_fit_rejects_partial_marker_proof_and_changed_native_state(self):
+        original = deepcopy(self.result)
+        proof = original["phase6_native_ore_trial"]["ranked_trials"][1]["native_spawn_fit"]
+        for field, bad in (("native_adapter_spawn_fit", 1), ("encounters_unchanged", False),
+                ("spawned_entities_removed", False), ("natural_waves", True), ("natural_waves", 0),
+                ("spawned_markers", 2), ("normal_spawned", 2.0), ("boss_spawned", True),
+                ("markers", None), ("markers", proof["markers"][:2]),
+                ("markers", [proof["markers"][0], proof["markers"][0], proof["markers"][2]])):
+            self.result = deepcopy(original)
+            self.result["phase6_native_ore_trial"]["ranked_trials"][1]["native_spawn_fit"][field] = bad
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "spawn-fit"):
+                client.verify(self.evidence, "abc123")
+
+    def test_ranked_spawn_fit_requires_measured_bodies_levels_and_clearance(self):
+        original = deepcopy(self.result)
+        for field, bad in (("encounter", " "), ("marker", ""), ("role", "unknown"),
+                ("applied_level", 2), ("collision_free", False), ("width", 0),
+                ("height", float("nan")), ("depth", True)):
+            self.result = deepcopy(original)
+            self.result["phase6_native_ore_trial"]["ranked_trials"][1]["native_spawn_fit"]["markers"][0][field] = bad
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "spawn-fit"):
+                client.verify(self.evidence, "abc123")
+        for index, registry_body in ((2, (1, 3, 1)), (4, (3, 3.5, 3))):
+            self.result = deepcopy(original)
+            boss = self.result["phase6_native_ore_trial"]["ranked_trials"][index]["native_spawn_fit"]["markers"][2]
+            boss.update(dict(zip(("width", "height", "depth"), registry_body)))
+            self.save()
+            with self.subTest(rank=index), self.assertRaisesRegex(ValueError, "initialized boss body"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        proof = self.result["phase6_native_ore_trial"]["ranked_trials"][1]["native_spawn_fit"]
+        proof["markers"][0].update({"role": "boss", "entity": "sololeveling:skeleton_brute"})
+        self.save()
+        with self.assertRaisesRegex(ValueError, "two normal mobs and one boss"):
+            client.verify(self.evidence, "abc123")
+
+    def test_live_d_trial_requires_all_five_execution_steps(self):
+        original = deepcopy(self.result)
+        for step in ("enter generated native ore-trial fixture in survival",
+                "native trigger independently spawns two slimes before boss",
+                "real survival-player ore break and native first-wave deaths",
+                "native delayed Orc wave and terminal completion", "native return portal and finite mined deposit"):
+            self.result = deepcopy(original)
+            self.result["checks"].remove(step)
+            self.save()
+            with self.subTest(step=step), self.assertRaisesRegex(ValueError, "behavior check"):
+                client.verify(self.evidence, "abc123")
+
 
     def test_actual_colossus_menu_acceptance_is_required(self):
         reopened = self.result["screenshots"]["probe_sans_gaster_colossus_menu_reopened"]
@@ -932,7 +1468,9 @@ class ClientEvidenceTests(unittest.TestCase):
 
     def test_phone_civic_layout_and_actual_map_are_required(self):
         good = deepcopy(self.result)
-        for name, field, bad in (("phone_inbox", "civic_font_loaded", False),
+        for name, field, bad in (("phone_estate", "civic_ready", False),
+                ("phone_identity", "page", "BANK"), ("phone_safety", "selected_tab_highlight", False),
+                ("phone_travel", "page", "MAP"), ("phone_inbox", "civic_font_loaded", False),
                 ("phone_contacts", "selected_tab_highlight", False), ("phone_market_wide", "desktop_phone", False),
                 ("phone_map_auto", "visible_line_capacity", 0), ("phone_regional_map", "site_count", 1),
                 ("phone_regional_map", "selected_site", -1)):
@@ -1714,11 +2252,18 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_public_native_rank_evidence_requires_real_viewers_and_saved_identities(self):
         original = deepcopy(self.result)
         for field, value in (("client_nameplates_synced", False), ("packaged_skin_identity_preserved", False),
+                             ("guild_member_mark_preserved", False), ("guild_member_mark_preserved", None),
+                             ("guild_member_mark", None), ("guild_member_mark", ""),
+                             ("guild_member_mark", " • [Another guild]"),
+                             ("guild_member_mark", " • [HG public rank fixture]extra"),
                              ("native_tablet_authorized", False), ("hidden_state_not_published", False),
                              ("save_rejoin_verified", False), ("native_functional_ranks", ["X"] * 4),
                              ("roster_registered_ranks", ["X"] * 4), ("national_registered_ranks", [])):
             self.result = deepcopy(original)
-            self.result["native_presentation"][field] = value
+            if value is None:
+                self.result["native_presentation"].pop(field)
+            else:
+                self.result["native_presentation"][field] = value
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native presentation"):
                 client.verify(self.evidence, "abc123")

@@ -6,6 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CityFactorMixin",
+    "ModernRoadCityGradeMixin",
+    "ModernRoadCityReservationMixin",
     "StructureAvoidanceMixin",
     "DisabledPlannedBridgeMixin",
     "ChunkMapCityGenerationMixin",

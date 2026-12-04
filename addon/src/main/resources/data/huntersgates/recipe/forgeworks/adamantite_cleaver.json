@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "huntersgates:adamantite_cleaver_haft"
+    }
+  ],
+  "tier": 4,
+  "mana": 200,
+  "time": 200,
+  "result": {
+    "id": "huntersgates:adamantite_cleaver",
+    "count": 1
+  }
+}

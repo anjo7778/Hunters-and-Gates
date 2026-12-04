@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "scope": "Production native client clock correction; pure/native boundary and exact ca196f1 actual rendered pause/arrival/reopen verification complete. Later combined CI and release are separate gates.",
+  "source_base": "06c1bd4ed6fe2f6e348cf95c5bfb7899847d78c1",
+  "source_inputs": {
+    "addon/build.gradle": {
+      "bytes": 33735,
+      "sha256": "68e8d4f88c14ca523234b309b13cf057e6f6e1402fe5ec49e00f91876718b9b2"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClock.java": {
+      "bytes": 2617,
+      "sha256": "0e49ac15bfdaf3d62e058ee5d140b0bd8c05318e106051873f44c4d49240a4aa"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/NativeVehicleClockSample.java": {
+      "bytes": 249,
+      "sha256": "811f523948fcfe9623f31316df87df447e99479d5359c14af1f6cb8d447ae940"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/TransportNativeClockNetwork.java": {
+      "bytes": 2834,
+      "sha256": "d8daa1f357c159b3f0d1269aec1b7491910235c520b23c3aa5f4c51ca5ea72fc"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClientClock.java": {
+      "bytes": 1902,
+      "sha256": "25929081617b3fe266f06b1fc378ce9bb31cc6749d2fa6b596ef9a3adee12ef4"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java": {
+      "bytes": 7899,
+      "sha256": "adb82c7cfb99bc6d08b8d253bc99bbcab553da003d6fa6a38ed885818ec4dd28"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java": {
+      "bytes": 1779,
+      "sha256": "23d32e887341209d94164aead341270d9c6e4cdd0ab696188c8bf1ea039268f0"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientClockMixin.java": {
+      "bytes": 876,
+      "sha256": "df25f27c0fe793b40fcbf5e7ea3055dc226a98edae5b0f7f03c3fe8403c44839"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientVehicleClockMixin.java": {
+      "bytes": 1939,
+      "sha256": "60c2a95ef1b92eeae5eedf2176a5264c1fa2fbb8b9752a2d0e7b182c7c02eb34"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrVehicleSnapshotClockMixin.java": {
+      "bytes": 1958,
+      "sha256": "2b48a37c5b6b26d613126f5bd3903d0bf9b2ce7a04b53ed7496c03f8e3d0f5b1"
+    },
+    "addon/src/main/resources/huntersgates.transport.mixins.json": {
+      "bytes": 565,
+      "sha256": "681697afce974c4d9c571a5c7d5f78de2c7bb0fc6449260c8979a03aed29987a"
+    },
+    "addon/src/test/java/com/huntersandgates/transport/service/NativeTransportClockTest.java": {
+      "bytes": 5159,
+      "sha256": "d05c6d29dff80b1a326b4f4c751707357375bb714f78f291287cbc3f7576e8d9"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java": {
+      "bytes": 15840,
+      "sha256": "c726819e1fb0d47633555ddb76b783f7b5c0d1834104d48cbdc1e7d50d519e22"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeClockPauseProbe.java": {
+      "bytes": 7775,
+      "sha256": "6ac389b0e50e4b0a599551261265f95d63b466d9ca1b69d4310fa2e95ef2a6c8"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "bytes": 38934,
+      "sha256": "3f6f0e5830cd5578debf76043bfc3998e4ca31a380efb96cc08f4513724ed627"
+    },
+    "tools/verify_modern_ferry.py": {
+      "bytes": 11015,
+      "sha256": "315979fe8330e7ab858d426088d98e05c9898afb9759d7735b2d9f60e96a7a45"
+    },
+    "tools/verify_native_clock_pause.py": {
+      "bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4"
+    },
+    "tests/test_native_clock_pause.py": {
+      "bytes": 3643,
+      "sha256": "206a6e48f9fe69670e8e6eb4a7a2e52632a9911582d66098064ffc91cabaecd5"
+    }
+  },
+  "native_dependency": {
+    "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "validation": {
+    "java_tests": 376,
+    "java_failures": 0,
+    "clock_unit_tests": 9,
+    "python_ferry_timetable_pause_tests": 20,
+    "client_compile": "passed",
+    "game_test_compile": "passed",
+    "native_cases": [
+      "nativevehiclesnapshotclocksurvivestheactualupdateandclientcopypath",
+      "retreatkeepsnativecoverpositionwhileallowingrangedpower"
+    ],
+    "native_failures": 0,
+    "native_runtime_discovered_cases": 560,
+    "frozen_java_mixin_input_count": 588,
+    "source_hashes_unchanged": true,
+    "rendered_replay": {
+      "source_commit": "ca196f195293eee8d4e4587a3aca496d7ebf81da",
+      "status": "passed",
+      "checks": 176,
+      "strict_ferry_validation": "passed",
+      "controlled_pause_present": true,
+      "receipt": "phase4-native-client-clock-rendered.json"
+    }
+  },
+  "artifacts": {
+    "phase4-native-client-clock-focused.xml": {
+      "bytes": 410,
+      "sha256": "1e54c7c9c835b8fc9bdaab4ae279484e48c45ae071af0690056801d3934e632a"
+    },
+    "phase4-native-client-clock-focused.log.gz": {
+      "bytes": 10792,
+      "sha256": "406f238afa5253695a5225416950eea887ec6e9812aac0a11616042e1ad94d36"
+    },
+    "phase4-native-client-clock-rendered.json": {
+      "bytes": 21997,
+      "sha256": "e272bf06c955ca22ccb2b5cf10aadd06b2de4d41fbe92175617c50c0bb5278c2"
+    },
+    "phase4-native-client-clock-rendered-ca196f1.zip": {
+      "bytes": 3347159,
+      "sha256": "b183f8ae1a6e48e2796ebc13a9f3c6009f748c9bd15e956bad2a034447eb0025"
+    }
+  },
+  "baseline_ferry": {
+    "source_commit": "eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+    "pr_merge_commit": "f601ecdf0e4111867f8b7067bc6a93b8691e3fbc",
+    "same_tree": "e606be19086f3973cb01b42d3f052697aa5a0979",
+    "failed": {
+      "run": 46831424353,
+      "job": 143289174117,
+      "artifact": 15581128026,
+      "zip_bytes": 2690796,
+      "zip_sha256": "6e9bd6e10cbf4a94905906fa15cb18a3db6ea4487f96c8c4fa29eaec3d049902",
+      "error": "Passenger position diverged from the actual native vehicle",
+      "preceding_logged_server_lag_millis": 23606,
+      "exact_separation_recorded": false
+    },
+    "passed": {
+      "run": 46831511279,
+      "job": 143289469084,
+      "artifact": 15580788728,
+      "zip_bytes": 3186325,
+      "zip_sha256": "fe90bb472264be129c9fef9d6f71a8f8b4352b285352678fb51f12502a474dfd",
+      "strict_revalidation": "passed",
+      "checks": 174,
+      "outbound_metres": 127.92569682498646,
+      "return_metres": 127.12648544605221,
+      "gold_per_ticket": 2,
+      "saved_arrived_tickets": 2
+    }
+  }
+}

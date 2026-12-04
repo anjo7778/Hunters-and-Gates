@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "reconstructed_derived_review_after_execution_environment_reset",
+  "scope": "Read-only review of the two original post-reservation ticket captures at exact1691583; original report, captures and selected hosted log lines unchanged.",
+  "source_commit": "1691583ea46067f26e7b07bed8dfb25925b7da05",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47137993665",
+  "job_id": 144365301148,
+  "finding": "The visible fallback belongs to country1/city0 destination rows. The actually purchased ferry routes serve country5/city1. Prepending the new active ticket shifts the rows at the preserved page offset; no purchased-route availability defect is established.",
+  "original_screen_context": {
+    "filenames": [
+      "coastal_ferry_ticket.png",
+      "return_ferry_ticket.png"
+    ],
+    "displayed_page": "5–6 of7",
+    "displayed_destinations": [
+      "Island estate · country1, city0",
+      "Ferry terminal · country1, city0"
+    ],
+    "displayed_wallets": [
+      999998,
+      999996
+    ]
+  },
+  "original_transactions": {
+    "coastal_ferry": {
+      "client_gold": 999998,
+      "server_message": "Ticket reserved for 2 gold; boarding eligibility in 0 game seconds.",
+      "destination": "f/5/1/port/0",
+      "gold_after": 999998,
+      "origin": "f/5/1/island_estate/0",
+      "other_actor_tickets": [],
+      "mode": "FERRY",
+      "other_actor_ticket_count": 0,
+      "new_player_tickets": [
+        "93f07604-8b4c-4f97-88e7-9738fb4aa919"
+      ],
+      "gold_before": 1000000,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    },
+    "return_ferry": {
+      "client_gold": 999996,
+      "server_message": "Ticket reserved for 2 gold; boarding eligibility in 0 game seconds.",
+      "destination": "f/5/1/island_estate/0",
+      "gold_after": 999996,
+      "origin": "f/5/1/port/0",
+      "other_actor_tickets": [],
+      "mode": "FERRY",
+      "other_actor_ticket_count": 0,
+      "new_player_tickets": [
+        "49fdb774-6d76-4182-ab86-e030661f0c18"
+      ],
+      "gold_before": 999998,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  "source_mechanism": [
+    "CityTerminalPortal handles the ticket action before rebuilding rows and retains request.offset in its fresh reply.",
+    "Travel rows prepend active player tickets, then mode selectors, then facilities ordered by ID. Country1 destinations precede the selected country5 destination in this two-site fixture.",
+    "The newly active ticket shifts the selected destination to row7 while the two country1 destinations remain visible at offset4. The completed outbound ticket is no longer active for the return listing.",
+    "TransportService quote fallback is computed for each origin/destination/mode pair; it is not an invalidation of another paid route."
+  ],
+  "original_action_excerpt": {
+    "file": "ticket-actions.txt",
+    "sha256": "07e164c4dfa1cffe3d7d970123918cc66eb507da2e5d2a1865e8d796fc29f486",
+    "rows": 2
+  },
+  "limitations": [
+    "These images were captured after purchase and do not themselves establish pre-purchase discoverability.",
+    "Authenticated native-widget action traces and actual paid journey movement are separate original evidence."
+  ],
+  "reconstruction_note": "The earlier derived JSON file was lost with the transient environment. This new review preserves its established conclusions and rechecks the original transactions/actions; it is not represented as the earlier file's exact bytes."
+}

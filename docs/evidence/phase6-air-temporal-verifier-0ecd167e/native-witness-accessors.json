@@ -1,0 +1,403 @@
+{
+  "method": "Pure Python jawa class reader; no JVM or decompiler execution.",
+  "jar": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+  "jar_bytes": 110673298,
+  "jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+  "classes": [
+    {
+      "class": "org/mtr/core/data/PathData.class",
+      "bytes": 9917,
+      "sha256": "88a468bae3bfe6c3dcf1c65e826e2199cdaa1baf6fcb1f06c5c49dad15d38e36",
+      "methods": [
+        {
+          "name": "getSavedRailBaseId",
+          "descriptor": "()J",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                52
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "savedRailBaseId",
+                "descriptor": "J"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "lreturn",
+              "operands": []
+            }
+          ]
+        },
+        {
+          "name": "getStartDistance",
+          "descriptor": "()D",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                103
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "startDistance",
+                "descriptor": "D"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "dreturn",
+              "operands": []
+            }
+          ]
+        },
+        {
+          "name": "getEndDistance",
+          "descriptor": "()D",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                116
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "endDistance",
+                "descriptor": "D"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "dreturn",
+              "operands": []
+            }
+          ]
+        },
+        {
+          "name": "getDwellTime",
+          "descriptor": "()J",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                54
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "dwellTime",
+                "descriptor": "J"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "lreturn",
+              "operands": []
+            }
+          ]
+        },
+        {
+          "name": "getStopIndex",
+          "descriptor": "()I",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                56
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "stopIndex",
+                "descriptor": "J"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "l2i",
+              "operands": []
+            },
+            {
+              "offset": 5,
+              "opcode": "ireturn",
+              "operands": []
+            }
+          ]
+        },
+        {
+          "name": "getOrderedPosition1",
+          "descriptor": "()Lorg/mtr/core/data/Position;",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                89
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "reversePositions",
+                "descriptor": "Z"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "ifeq",
+              "operands": [
+                10
+              ]
+            },
+            {
+              "offset": 7,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 8,
+              "opcode": "getfield",
+              "operands": [
+                64
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "endPosition",
+                "descriptor": "Lorg/mtr/core/data/Position;"
+              }
+            },
+            {
+              "offset": 11,
+              "opcode": "goto",
+              "operands": [
+                7
+              ]
+            },
+            {
+              "offset": 14,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 15,
+              "opcode": "getfield",
+              "operands": [
+                58
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "startPosition",
+                "descriptor": "Lorg/mtr/core/data/Position;"
+              }
+            },
+            {
+              "offset": 18,
+              "opcode": "areturn",
+              "operands": []
+            }
+          ]
+        },
+        {
+          "name": "getOrderedPosition2",
+          "descriptor": "()Lorg/mtr/core/data/Position;",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                89
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "reversePositions",
+                "descriptor": "Z"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "ifeq",
+              "operands": [
+                10
+              ]
+            },
+            {
+              "offset": 7,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 8,
+              "opcode": "getfield",
+              "operands": [
+                58
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "startPosition",
+                "descriptor": "Lorg/mtr/core/data/Position;"
+              }
+            },
+            {
+              "offset": 11,
+              "opcode": "goto",
+              "operands": [
+                7
+              ]
+            },
+            {
+              "offset": 14,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 15,
+              "opcode": "getfield",
+              "operands": [
+                64
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/PathData",
+                "name": "endPosition",
+                "descriptor": "Lorg/mtr/core/data/Position;"
+              }
+            },
+            {
+              "offset": 18,
+              "opcode": "areturn",
+              "operands": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "org/mtr/core/data/VehicleExtraData.class",
+      "bytes": 24769,
+      "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+      "methods": [
+        {
+          "name": "getPreviousPlatformId",
+          "descriptor": "()J",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                204
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/VehicleExtraData",
+                "name": "previousPlatformId",
+                "descriptor": "J"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "lreturn",
+              "operands": []
+            }
+          ]
+        },
+        {
+          "name": "getStoppingPoint",
+          "descriptor": "()D",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                181
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/VehicleExtraData",
+                "name": "stoppingPoint",
+                "descriptor": "D"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "dreturn",
+              "operands": []
+            }
+          ]
+        },
+        {
+          "name": "getStopIndex",
+          "descriptor": "()I",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "aload_0",
+              "operands": []
+            },
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "operands": [
+                44
+              ],
+              "resolved": {
+                "owner": "org/mtr/core/data/VehicleExtraData",
+                "name": "stopIndex",
+                "descriptor": "I"
+              }
+            },
+            {
+              "offset": 4,
+              "opcode": "ireturn",
+              "operands": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

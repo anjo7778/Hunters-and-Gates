@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "scope": "Physical signal eligibility regression. Full final-source and independent-world generation-order acceptance remain separate gates.",
+  "defect": "The runtime controller previously mutated every FULL loaded signal head; read-only or generation-only loaded chunks therefore changed their physical red/black glass with the native game-time phase reached during each generation order despite having no active native road users.",
+  "production_change": "Before any lamp write, require both native ServerLevel.areEntitiesLoaded(chunkKey) and ServerLevel.isPositionEntityTicking(headPosition). Both checks inspect existing native state and do not load chunks or create tickets.",
+  "retained_behavior": [
+    "Generation still constructs identical fail-closed red/black head blocks",
+    "A cold previously visited saved head retains its existing physical state; the fix does not rewrite history",
+    "Actual live signal phases, bus stop/yield logic and pedestrian crossing safety remain unchanged",
+    "The original 256-head per-tick mutation bound remains in force"
+  ],
+  "native_proof": {
+    "actual_bus_red_pedestrian_physical_green_case": "passed",
+    "actual_entity_ticking_chunk_completes_live_cycle_ticks": 601,
+    "actual_full_only_chunk_retains_constructed_heads_ticks": 601,
+    "native_green_and_walk_both_seen": true,
+    "world_clock_modified": false
+  },
+  "observations": [
+    "[00:40:23] [Server thread/INFO] [co.hu.te.RoadFurnitureGameTests/]: HG_NATIVE_SIGNAL_COLD_PASSED game_tick=1393 fixture_ticks=601 chunk=[93828, 93739] entity_ticking=false",
+    "[00:40:24] [Server thread/INFO] [co.hu.te.RoadFurnitureGameTests/]: HG_NATIVE_SIGNAL_LIVE_PASSED game_tick=2194 live_ticks=601 chunk=[93828, 93739] entity_ticking=true entities_loaded=true"
+  ],
+  "test_cases": [
+    {
+      "name": "actualbusstopsatredyieldstoacrossingpedestrianandmovesonlyafterphysicalgreen",
+      "status": "passed",
+      "xml_seconds": "2.374"
+    },
+    {
+      "name": "coldfullsignalheadsstaygenerateduntilnativeentitytickingthencyclenormally",
+      "status": "passed",
+      "xml_seconds": "1.497"
+    }
+  ],
+  "source_inputs": {
+    "addon/src/main/java/com/huntersandgates/transport/roads/RoadFurnitureServer.java": {
+      "bytes": 8885,
+      "sha256": "78f8f9b5294a7dbcf76ebf446a02d9ba6f9ae17b5375e7d462566a664f3eef88"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java": {
+      "bytes": 15240,
+      "sha256": "b2054eb62be9ec9c060a1055bce6a2c2969cff0b6b647bd6e582f628db8d94b4"
+    }
+  },
+  "validation": {
+    "snapshot_head": "d2fa6ae3b2ff24bde56707afa0a025350dba26dc",
+    "dirty_files": 16,
+    "tests": 2,
+    "failed": 0,
+    "client_compilation": "passed; classes up-to-date from focused14, exact source and output hashes retained",
+    "unit_tests": "not invoked; actual native FULL-only vs entity-ticking state and existing live bus/pedestrian operation are the affected contract",
+    "gradle_elapsed": "42s",
+    "native_console_elapsed": "4.956s",
+    "artifacts": {
+      "phase4-native-focused-15-compiled.json": {
+        "bytes": 319380,
+        "sha256": "1837e49d7a01a09a55e27e0da0fb9ddb2935c3ffd38537885ac63b5d36b28d2a"
+      },
+      "phase4-native-focused-15-dirty-source.tar.gz": {
+        "bytes": 70774,
+        "sha256": "b0e0d99882f82211b14512c962592401920407cc105d04100b9dd8779516c11b"
+      },
+      "phase4-native-focused-15-source.json": {
+        "bytes": 116664,
+        "sha256": "cdda2e182095c46abfe099a549372eff8fa3683aee2c605f43604eae84bde422"
+      },
+      "phase4-native-focused-15-tracked.patch": {
+        "bytes": 60799,
+        "sha256": "11d3f2506b6569853129d2a53bc5b2639a3bcf0065569b0ae1485ef69d78cdc7"
+      },
+      "phase4-native-focused-15.log": {
+        "bytes": 65340,
+        "sha256": "5aadbb7a29416ac2e4a9d86cbffcf7845c2a83a7d5362d0ed4eb8cdf9a516ef3"
+      },
+      "phase4-native-focused-15.log.gz": {
+        "bytes": 10026,
+        "sha256": "523cb2a329976fa1911a551eb37fa6fa3c76433c7a936ba71bd142663f98b2d0"
+      },
+      "phase4-native-focused-15.xml": {
+        "bytes": 432,
+        "sha256": "a7766b6e93c1129c5fe993fcf7c5ccfa0ff6f4664b77acd3535167d67cebbc19"
+      }
+    }
+  },
+  "test_ticket_scope": "Only the regression creates a radius-zero FULL-only native region ticket and subsequently a normal forced ticket to observe real eligibility transitions; cleanup removes both and restores the prior signal registry. Production creates no ticket.",
+  "remaining_gate": "Rerun independent forward/reverse modern world generation and the full rendered/native matrix at the final published candidate.",
+  "independent_world_trigger": {
+    "source_commit": "10b651879c8214ca2a36457981e4989610bbcec9",
+    "seed": 29,
+    "compared_chunks": 238,
+    "differences": [
+      {
+        "chunk": "32,-7",
+        "forward_sha256": "0133c22c1e1aad3b4173abfdc5a2fb51ef207cb9a2cd8f90e20034305be6e822",
+        "reverse_sha256": "ef6b9539325c43e7d57a0d150c92d18985f319383b142bcc3933e01fac2fc928",
+        "changed_fields": [
+          "sha256",
+          "block_counts"
+        ]
+      }
+    ],
+    "comparison_sha256": "2b7853333c749bc5e6f304d27f963ffbfb27e879bea62c5e4d2ab8602b406d32",
+    "evidence_scope": "Original failed complete-block comparison, retained without excluding or normalizing signal blocks. The corrected rerun remains pending."
+  },
+  "retained_files": {
+    "phase4-native-signal-focused-15.xml": "a7766b6e93c1129c5fe993fcf7c5ccfa0ff6f4664b77acd3535167d67cebbc19",
+    "phase4-native-signal-focused-15.log.gz": "523cb2a329976fa1911a551eb37fa6fa3c76433c7a936ba71bd142663f98b2d0"
+  }
+}

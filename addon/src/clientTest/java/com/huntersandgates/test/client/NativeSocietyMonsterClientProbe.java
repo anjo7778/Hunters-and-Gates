@@ -50,6 +50,7 @@ public final class NativeSocietyMonsterClientProbe {
     private static final int RANK=5;
     private NativeSocietyMonsterClientProbe() {}
     public static String rowId() { return "outbreak-" + incident; }
+    public static UUID incidentId() { return incident; }
     public static Map<String,Object> evidence() { return Map.ofEntries(
             Map.entry("native_escape_observed",reported),Map.entry("public_association_card_rendered",shown),
             Map.entry("dispatch_review_dismissed",reviewDismissed),Map.entry("owner_dispatch_packet",ownerRequestObserved),
@@ -183,6 +184,17 @@ public final class NativeSocietyMonsterClientProbe {
         schedulerOwnedIncident=true;controlledPrimary=true;return true;
     }
     public static void shown() { shown=true; }
+    public static UUID defeatForStory(ServerPlayer player) {
+        if(escapee==null||!escapee.isAlive()||escapee.level()!=player.level())
+            throw new IllegalStateException("Defense fixture must start with its actual original living escapee");
+        UUID target=escapee.getUUID();
+        // Explicit fixture damage, not a melee animation test. The real native LivingDeathEvent
+        // must attribute the damage to the authenticated player and commit the native casualty.
+        escapee.setInvulnerable(false);
+        escapee.hurt(player.damageSources().playerAttack(player),1_000_000);
+        if(!escapee.isDeadOrDying())throw new IllegalStateException("Player-attributed fixture damage did not defeat the original escapee");
+        return target;
+    }
     /** Exempt only real native actors with this exact fixture's response provenance.
      * The exemption ends before the separate Orc survival scene; it changes no game rules. */
     public static boolean protectsResponder(net.solocraft.entity.HunterEntity hunter){
@@ -354,8 +366,7 @@ public final class NativeSocietyMonsterClientProbe {
     }
     public static void cleanup(ServerPlayer player) {
         if(escapee!=null) {
-            escapee.setInvulnerable(false);escapee.hurt(player.damageSources().generic(),1_000_000);
-            if(!escapee.isDeadOrDying())throw new IllegalStateException("Report fixture must have an actual confirmed defeat");
+            if(!escapee.isDeadOrDying())throw new IllegalStateException("No cleanup before the actual native defeat");
             escapee.discard();escapee=null;
         }
         NativeMonsterGateBridge.tick(player.server);

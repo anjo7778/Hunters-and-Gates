@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "kind": "preserved_failure_bundle_hash_manifest",
+  "bundle": "docs/evidence/phase6-rail-f9182fa8",
+  "source_commit": "f9182fa891d68eddec50366dff4e50169483ae5e",
+  "candidate_head": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "source_tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+  "run_id": 47162755180,
+  "job_id": 144454494124,
+  "artifact_id": 15762981174,
+  "artifact_zip_bytes": 14960430,
+  "artifact_zip_sha256": "7d080771eba7ee7cbeb3d8af4f5cee2e01fcb94d6ff0f9ca6861102ebe3dcd85",
+  "status": "FAILED_FULL_JOURNEY_GATE",
+  "files": [
+    {
+      "path": "originals/result.json",
+      "archive_member": "result.json",
+      "kind": "original_archive_member",
+      "exact_archive_bytes_verified": true,
+      "bytes": 1367227,
+      "sha256": "dab5dd8763ee3ced04aff51f3992ee7a8d9273cb2a301cff96ed1e19db87785b",
+      "git_blob": "9dc96f810c42d383ead9363908828ab639f2241b",
+      "already_uploaded_original": true
+    },
+    {
+      "path": "originals/diagnostic-latest.log.txt",
+      "archive_member": "diagnostic-latest.log.txt",
+      "kind": "original_archive_member",
+      "exact_archive_bytes_verified": true,
+      "bytes": 255694,
+      "sha256": "10e686c5bb65eb69030c46b3c9620ae65beda1c35a212db877377dcb5765c068",
+      "git_blob": "eaea2210e71cf4bd97119aa209afdfa4c8b48c39",
+      "already_uploaded_original": true
+    },
+    {
+      "path": "originals/diagnostic-watchdog-modern-smoke.txt",
+      "archive_member": "diagnostic-watchdog-modern-smoke.txt",
+      "kind": "original_archive_member",
+      "exact_archive_bytes_verified": true,
+      "bytes": 20214,
+      "sha256": "74d1905378ceb4d5c28d2b27ee09810a6185717615198475bd88676e5fb52cb1",
+      "git_blob": "d775c33bbd8c6504d116ee19399c33803e87f5f2",
+      "already_uploaded_original": true
+    },
+    {
+      "path": "originals/international_train_leg1_arrival.png",
+      "archive_member": "international_train_leg1_arrival.png",
+      "kind": "original_archive_member",
+      "exact_archive_bytes_verified": true,
+      "bytes": 522433,
+      "sha256": "acdc37b6b030c59983d2f7c59dd4f2e73190791a09b715d6650da4dbbd72496f",
+      "git_blob": "15e6732fe9e7d454510ec696ff8ebce14e072b1a",
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "international_train_leg1_arrival",
+        "world_frame": 25886
+      }
+    },
+    {
+      "path": "originals/return_train_leg1_arrival.png",
+      "archive_member": "return_train_leg1_arrival.png",
+      "kind": "original_archive_member",
+      "exact_archive_bytes_verified": true,
+      "bytes": 340630,
+      "sha256": "4ad335ac08ed2c9cd9b1d1a69fbaf7252249bc0850c62764a378dbae41e46948",
+      "git_blob": "c60ccd90b4cdeff157937c057d268280b83acc0e",
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "return_train_leg1_arrival",
+        "world_frame": 36636
+      }
+    },
+    {
+      "path": "originals/metro_transfer_leg1_arrival.png",
+      "archive_member": "metro_transfer_leg1_arrival.png",
+      "kind": "original_archive_member",
+      "exact_archive_bytes_verified": true,
+      "bytes": 309593,
+      "sha256": "a644aae31fe8b9db9cc9a24bced2f6c941b7f0b154663f9d32998bee88ce3082",
+      "git_blob": "08beedb28ff5f6ad13924cd7a1f99daf68e1d9c6",
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "metro_transfer_leg1_arrival",
+        "world_frame": 52404
+      }
+    },
+    {
+      "path": "originals/metro_transfer_leg2_arrival.png",
+      "archive_member": "metro_transfer_leg2_arrival.png",
+      "kind": "original_archive_member",
+      "exact_archive_bytes_verified": true,
+      "bytes": 131165,
+      "sha256": "38dbc139a7591bdc614b24e59e5818ba00bc8dfa7bd712063559c49d0f69ee67",
+      "git_blob": "43f86a106a0ee92de480cd473834dab9077456df",
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "metro_transfer_leg2_arrival",
+        "world_frame": 54147
+      }
+    },
+    {
+      "path": "originals/passenger_flight_leg1_arrival.png",
+      "archive_member": "passenger_flight_leg1_arrival.png",
+      "kind": "original_archive_member",
+      "exact_archive_bytes_verified": true,
+      "bytes": 175147,
+      "sha256": "a0f898a06b7a7222be157b3ddce13ae68c76995150ef4854cc458d26d1bf62f6",
+      "git_blob": "0b42441da5b975716beba61a6905903b06f9529c",
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "passenger_flight_leg1_arrival",
+        "world_frame": 79368
+      }
+    },
+    {
+      "path": "originals/flight-original-job-lines.log.txt",
+      "source_file": "flight-original-job-lines.log",
+      "kind": "exact_original_job_log_line_selection",
+      "job_id": 144454494124,
+      "line_count": 44,
+      "exact_completed_job_log_selection_independently_verified": true,
+      "already_uploaded_original": true,
+      "bytes": 195471,
+      "sha256": "63716d8ee24114dd77ba8ce721bbfa405806098a30a791e51b1593cda768d5ed",
+      "git_blob": "371bb08558bd71d9d1c43378e626570fef9541c5"
+    },
+    {
+      "path": "originals/checkout-original-job-lines.log.txt",
+      "kind": "exact_original_job_log_line_selection",
+      "job_id": 144454494124,
+      "line_count": 5,
+      "exact_completed_job_log_selection_independently_verified": true,
+      "selection_scope": "Original workflow source, fetch, fetched ref, checkout message and exact rev-parse output lines, in original order with LF endings.",
+      "bytes": 692,
+      "sha256": "68d482453fe60867a3174bb91df9a62334f6f54c1d0dea5cb48f8813e5d06506",
+      "git_blob": "5009f898b81be3c70b3f1fb7e8498c2b33139b87"
+    },
+    {
+      "path": "README.md",
+      "kind": "derived_documentation",
+      "bytes": 5930,
+      "sha256": "50ec1596202b0f073274b1c8e5ecc6d18ce5c46ad6fc0331003ad054ddbe93c8",
+      "git_blob": "ac38acbb485ff42f39416ba3eaf41966c77c9b0d"
+    },
+    {
+      "path": "review-receipt.json",
+      "kind": "derived_preserved_failure_review",
+      "bytes": 17231,
+      "sha256": "17a9f7ccc74836736faa6a22214aa0d95bcf5a9a63bba751284e90f743506430",
+      "git_blob": "15c9fb052df5832420c337a28fd688901c80f65b"
+    }
+  ],
+  "self_hash_excluded": true
+}

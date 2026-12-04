@@ -1,0 +1,16 @@
+{
+  "kind": "separately_labeled_original_private_component_check",
+  "source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "original_function": "verify_modern_journeys.validate_private_aircraft with original owner/road registrations/entity sets",
+  "outcome": "pass",
+  "validated_capture_keys": [
+    "private_hangar_plane",
+    "private_helicopter_parked",
+    "private_plane_parked",
+    "private_helicopter_airborne",
+    "private_plane_airborne",
+    "reopened_private_helicopter"
+  ],
+  "duration_seconds": 5.450765,
+  "full_journey_acceptance": "FAILED; unchanged full verifier separately fails line347; this component check does not bypass or replace it"
+}

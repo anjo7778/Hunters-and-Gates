@@ -158,6 +158,28 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.result.write_text(json.dumps({"society_coverage": self.coverage()}), encoding="utf-8")
         self.assertEqual(release.verified_society_results(self.root)["tournament_suppression_without_optional_society"], 3)
 
+    def test_combined_city_workshop_requires_exact_native_furnishing_evidence(self):
+        city = self.root / "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java"
+        workshop = self.root / "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopCityFurnishing.java"
+        for path in (city, workshop):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("class Production {}", encoding="utf-8")
+        self.assertEqual(self.coverage()["status"], "fail", "Combined production requires the fixture source")
+        (self.sources / "NativeSocietyWorkshopCityGameTests.java").write_text(
+            '@GameTest(template="empty") public static void actualCityWorkshop(GameTestHelper helper) {}',
+            encoding="utf-8")
+        result = self.coverage()
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual(result["domains"]["workshop_city"]["missing"], ["actualcityworkshop"])
+        self.report(self.native, self.native_names + ["actualcityworkshop"])
+        result = self.coverage()
+        self.assertEqual(result["status"], "pass")
+        self.assertEqual(result["domains"]["workshop_city"]["passed"], 1)
+        self.result.write_text(json.dumps({"society_coverage": result}), encoding="utf-8")
+        self.assertEqual(release.verified_society_results(self.root)["workshop_city"], 1)
+        self.report(self.native, self.native_names + ["actualcityworkshop"] * 2)
+        self.assertEqual(self.coverage()["status"], "fail")
+
     def test_missing_sources_and_invalid_xml_fail_closed(self):
         self.native.write_text("<broken")
         self.assertEqual(self.coverage()["status"], "fail")

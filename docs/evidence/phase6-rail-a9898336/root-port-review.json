@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "Root additive preservation and reproducibility review, not final-source or full-journey acceptance",
+  "source_commit": "a9898336b66466ac0babc02289826d8950665f2f",
+  "source_tree": "8d3086c6667e986dd7b00ca43aaaf50111f5b2f6",
+  "artifact_id": 15777245982,
+  "original_zip_bytes": 13371637,
+  "original_zip_sha256": "d92484470420725409eb3604b141ea4781f75c769ba828fbc87006296fa412f0",
+  "all_50_original_member_crcs_verified": true,
+  "exact_18_ported_files_verified_git_blob_size_and_sha256": true,
+  "total_exact_ported_bytes": 2169961,
+  "four_original_text_report_members_equal_archive_bytes": true,
+  "summary_rederived_equal_bytes": true,
+  "summary_sha256": "93b30106aa7052f80625c9ba09809907c162323735fa239ecd5ae785b65c892c",
+  "final_outcome": "failed original75-minute deadline at private-charter waiting;993 checks46 screenshots;empty reload;strict verifier skipped",
+  "limitations": [
+    "25 bounded point samples are not a continuous profile",
+    "No exact awaited holder/future or producer task identity",
+    "No observed invocation or duplicate query-key count",
+    "Thread lifetime CPU interval includes several operations and is not solely assigned to utility placement",
+    "Older diagnostic predates the current qualified public-service classification correction",
+    "No observer helper, workflow, production performance edit or relaxed bound is ported"
+  ],
+  "other_files": "bundle-manifest.json and this root-port-review.json are additive metadata, distinct from the18 preserved files"
+}

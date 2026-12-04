@@ -1,0 +1,340 @@
+{
+  "artifact_id": 15777245982,
+  "run_id": 47196296582,
+  "job_id": 144575239187,
+  "source_commit": "a9898336b66466ac0babc02289826d8950665f2f",
+  "source_tree": "8d3086c6667e986dd7b00ca43aaaf50111f5b2f6",
+  "archive": {
+    "size": 13371637,
+    "sha256": "d92484470420725409eb3604b141ea4781f75c769ba828fbc87006296fa412f0",
+    "blob": "9a2c89f7e0550f723088bb93cd6826b1a522102b"
+  },
+  "members": [
+    {
+      "path": "airport.png",
+      "size": 493856,
+      "sha256": "2371c92b4d149540d446b2554e992eb95a4cffa57a630267c0c1f410f8335bf9",
+      "blob": "c7050bac55f933187a662da583537f390691ecd2"
+    },
+    {
+      "path": "border_taxi_moving.png",
+      "size": 528786,
+      "sha256": "e0f4884140de6bda9f001665f881564056c6ac01929096187c8adef7861c275a",
+      "blob": "7aa465f01233f25f47c4ccecece629557f8289b4"
+    },
+    {
+      "path": "border_taxi_boarded.png",
+      "size": 556402,
+      "sha256": "b77a179da506944bbb41e0a10f03fb9a98d37aca48dcd06bb5c29f89e7c00e56",
+      "blob": "8fb05379f35801b646c8316cee8b03d3e05c3e1a"
+    },
+    {
+      "path": "border_taxi_paid_ticket.png",
+      "size": 112420,
+      "sha256": "80727b74905f07e7574b36df2fa43ba260e2c9219f37e8d576c46aabe6771e03",
+      "blob": "023411dada725a600b6c401f5815b841febfd256"
+    },
+    {
+      "path": "bus_boarded.png",
+      "size": 573282,
+      "sha256": "30dd35508f74db8b23a715869c2177c16c7320a52099befb9c5b10c525707cfd",
+      "blob": "a94ab4467a634a0fdeddc1cab88c5a1a538f2053"
+    },
+    {
+      "path": "bus_moving.png",
+      "size": 430446,
+      "sha256": "3b8488d9a5aec165bea9d277961d255215ec7efc434d317b5565002e4661011f",
+      "blob": "64a4403ec70ca54cef170289ba8de2e304d562ab"
+    },
+    {
+      "path": "bus_paid_ticket.png",
+      "size": 127870,
+      "sha256": "4303c1f333be60a8473a360b7815abb83cab3a7195afc9bf7f943e9db2682cac",
+      "blob": "3e4bbec0c195d7a407118ef3b531dac3cc82ca88"
+    },
+    {
+      "path": "bus_terminal.png",
+      "size": 83974,
+      "sha256": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a",
+      "blob": "6b65ef5a4da783ead35d550ff612259c4d25ed0f"
+    },
+    {
+      "path": "creation.png",
+      "size": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "blob": "10df14c1b3ffb5a83397a42288a8581ed19661af"
+    },
+    {
+      "path": "diagnostic-latest.log.txt",
+      "size": 255184,
+      "sha256": "0da12a730049f73ef28b439f9e2470279020f529a291003675d4c9a58c1499c8",
+      "blob": "734837ef22129e26be5554a90329689405cff8ef"
+    },
+    {
+      "path": "diagnostic-native-flight-stalls.txt",
+      "size": 243865,
+      "sha256": "8c095b965592e413c3fd02175d228ebb27d1e339ae23baad40d690b6eb1f539b",
+      "blob": "740b921b46e07b33efd0fae0a308e8c1025b23c8"
+    },
+    {
+      "path": "diagnostic-watchdog-modern-smoke.txt",
+      "size": 18477,
+      "sha256": "895c9c3a92a2017d498fe22047d1d7d4b4d6244c415250ae0170a916159d86bb",
+      "blob": "43cf66fd94925bbdc1ba02e09d72b9df13fd2f6d"
+    },
+    {
+      "path": "hospital.png",
+      "size": 831271,
+      "sha256": "9eb49f2f4f385d2b95c9045f60921094e83c689cfda1faf5c6d50934112019f6",
+      "blob": "568d51c5a8be54bd91d0d24223e79d6ed9a57480"
+    },
+    {
+      "path": "hospital_treatment.png",
+      "size": 103690,
+      "sha256": "9bd8fd8880b8aa86e8e472933e6c5abe129d496ca22870600e128f7df67739f1",
+      "blob": "7a5105b363ce07899fb54f1f37c257d123d51b57"
+    },
+    {
+      "path": "international_train_leg1_arrival.png",
+      "size": 198332,
+      "sha256": "c81cc17a6549e69b9e0557e0bd409dc60b3a4a3e1a147098fda5f814cc5eff27",
+      "blob": "4021cafc6baa5b470e6a5b580ac309ecc5eea4ae"
+    },
+    {
+      "path": "international_train_leg1_boarded.png",
+      "size": 269433,
+      "sha256": "5cfda1ce97be465ec7b3d3216b3218ae9f4b48ba855d3766bac65e2defaee59b",
+      "blob": "17cf8adea2c3efa333f3f3433b2edb2164289961"
+    },
+    {
+      "path": "international_train_leg1_moving.png",
+      "size": 338334,
+      "sha256": "1e81a0b0ff5c94eb0c966d2a3e2f0c7377f26bb8a11ebabfe976b8244e7b427f",
+      "blob": "177d8948a9ebec6c3409989d819155d3ca9d5437"
+    },
+    {
+      "path": "international_train_ticket.png",
+      "size": 128581,
+      "sha256": "6ae9ff6bd79c5a5e30e548467a70723917912aa25390a99cefc349eb9ebaac92",
+      "blob": "83f2ee81dd2c3cdd7fc476c0e006fd3c6d6d2197"
+    },
+    {
+      "path": "metro_transfer_leg1_arrival.png",
+      "size": 321042,
+      "sha256": "c636ae201814c502eda742d375817d99dd3c2db71bb136cad95890b46b9a254e",
+      "blob": "fb51683608da20da0e466fd18f0de738bb86892a"
+    },
+    {
+      "path": "metro_transfer_leg2_arrival.png",
+      "size": 125517,
+      "sha256": "941610cad21468d5f67f98d7d6c3fdd519212fdbe19b219eac33258c897c2cd7",
+      "blob": "a60ad04fa54d44d7d20d594ad28e3248c3d847ed"
+    },
+    {
+      "path": "metro_transfer_leg2_boarded.png",
+      "size": 253000,
+      "sha256": "058a12a856999fb545fcee8b6202f5ea6eb304e3910d7c16179362cc5ac6d38a",
+      "blob": "6b1c7d7562befc9eb59d63016656243351a869ec"
+    },
+    {
+      "path": "metro_transfer_leg1_boarded.png",
+      "size": 228035,
+      "sha256": "e0100cd150d6ea1a08fedd30d264b184ce4ee1500320968573982f835c8adf7f",
+      "blob": "4d68430d8af1f705ab187a3a06b7cc2d9732cb99"
+    },
+    {
+      "path": "metro_transfer_leg1_moving.png",
+      "size": 190675,
+      "sha256": "657a89e6e0486b892ddaea512e177bb3c0ee0125386f8483faf9ee1a68256e03",
+      "blob": "47c25281d5c2e2c2a1f08822eb07155d21175f81"
+    },
+    {
+      "path": "metro_transfer_leg2_moving.png",
+      "size": 374486,
+      "sha256": "8512da0dbf6898d208a9baed7e2a7856aaad6584f17385a86b759355510b3f7c",
+      "blob": "dfbd73e192448c3f85f0485acd808ba3cf01493d"
+    },
+    {
+      "path": "metro_transfer_ticket.png",
+      "size": 123445,
+      "sha256": "62802d24080e2256ca7dfc2d8d0bb9cbc5e1867187c0f7db2cad447febc8fe89",
+      "blob": "e67b2af4c0cb341eb5c1cc4deeeec5bc3e2f1f27"
+    },
+    {
+      "path": "parking.png",
+      "size": 1000087,
+      "sha256": "838d3fce1c9b3a04fbdf09448d41e28d4d788abdc230c97df4a68f72800b72b1",
+      "blob": "6c5affa000b074393a8a9de1aa39276541587762"
+    },
+    {
+      "path": "passenger_flight_leg1_arrival.png",
+      "size": 172330,
+      "sha256": "3f32c3a9fc0a0f4ed9301388d7f30e05d5dfabbb5136b1dcdc46692ec9f5e4e8",
+      "blob": "0f0dfe3d4db02b71f07d50d46b4c3fe985065de3"
+    },
+    {
+      "path": "passenger_flight_leg1_boarded.png",
+      "size": 155947,
+      "sha256": "910155c928d30d4545f606652cb8644e98a63c3e182da45505f400b85469ed68",
+      "blob": "4e09417002ae7c8ff76c3cf42252ed1491975a01"
+    },
+    {
+      "path": "passenger_flight_leg1_moving.png",
+      "size": 152843,
+      "sha256": "e5c90d9c95bed8fab446be6aefe881bb66b0cbd4ab0e22cf06f2aa0667f8e235",
+      "blob": "4a2cc7d7a35aa68757698c6afc1e574cba94904d"
+    },
+    {
+      "path": "passenger_flight_ticket.png",
+      "size": 96917,
+      "sha256": "e9a1e2c7674ccd85230c75207ddb323608088e2866cb97ca1b355e534bb94bf2",
+      "blob": "71e3d63eafad66887488a4a034cb93b68dc52bb7"
+    },
+    {
+      "path": "penthouse.png",
+      "size": 114196,
+      "sha256": "6e5b0d11f873e33ac0269942adfeb8087f5e699765b57e5bb471813c0229f78e",
+      "blob": "18ff0feb8026127b837bd1b8bdc86a52b76811f2"
+    },
+    {
+      "path": "property_offer.png",
+      "size": 95528,
+      "sha256": "828f34ec13130330605b713dda1b1b5960283c9634751a1dedd7ed5aefca3a04",
+      "blob": "6ce3237cca96164411ba2ddeedf9778abf548f69"
+    },
+    {
+      "path": "property_owned.png",
+      "size": 114312,
+      "sha256": "540097b2c3399e5c8a815f807cfe24c9df49f65156c062c2896215cec8cd6f23",
+      "blob": "03cd0657cc8bbcf95022af0c6455cb3fb0c6ca98"
+    },
+    {
+      "path": "rail_station.png",
+      "size": 200517,
+      "sha256": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629",
+      "blob": "57801fb701bcc21e3926068877d0422348a5c25b"
+    },
+    {
+      "path": "result.json",
+      "size": 1289978,
+      "sha256": "fea0cd062ecce3320bd6ac6b0baf83e72b2675b2338b06a2fb80dbf3a0207675",
+      "blob": "1483b21bdff3e4a9445ad59ec34096fe78962d18"
+    },
+    {
+      "path": "return_train_leg1_arrival.png",
+      "size": 202881,
+      "sha256": "6a28b604d665210a2b9c7878c7a2f2e603cd736aafb754fa1c76948a9497652f",
+      "blob": "f752866a98fdf013cab29f5b0d21df2b873e9944"
+    },
+    {
+      "path": "return_train_leg1_boarded.png",
+      "size": 251071,
+      "sha256": "07c35fe18fe14f9e88653292ffcb95b807ae3454748deaaece4fe96674d38946",
+      "blob": "53fb8b75f9decbc266145b729eb9a87e722c5a1a"
+    },
+    {
+      "path": "return_train_leg1_moving.png",
+      "size": 373700,
+      "sha256": "e56be02851962e38be4c2d53c73066ad350a64c423130f2b6e12406dbfb2b9af",
+      "blob": "7e2fbe3763351d9ebaa889e8a6c8fd909e6af8bc"
+    },
+    {
+      "path": "return_train_ticket.png",
+      "size": 117786,
+      "sha256": "6dcd7ade4bf9b24ba48e75550f6be311986de4f0782fd5105e11a96476ec7177",
+      "blob": "71bb24333a8587390b95748a5c9dbbe8567eb7fa"
+    },
+    {
+      "path": "road_directions_active.png",
+      "size": 129242,
+      "sha256": "02f876e779211ce68e7b266d1f51ebd1e58213c1e2030e5817c5a2785ef97bd1",
+      "blob": "1bb6c0d76d8fe2bd1f9f8f2eba61c255e911ba25"
+    },
+    {
+      "path": "shop_purchase.png",
+      "size": 83513,
+      "sha256": "f01b6c3fdc19e4c930ec71d48fcf3052ae791332a718147af25342442c89ca4b",
+      "blob": "7b07b97721ab7bc29224b5f4f4d739065904ae23"
+    },
+    {
+      "path": "supermarket.png",
+      "size": 182098,
+      "sha256": "54517361f9216bfbe0d3f3de05231407279f0f813cbf07e2873b5bfe48618c83",
+      "blob": "b0f30c1351555aa1a6c06bf28c3079a6fbafdc63"
+    },
+    {
+      "path": "training_center.png",
+      "size": 377146,
+      "sha256": "eb6a8a7cd4957b3be6d0a3c6aed58f6e3b5ab2e77994aae2ee8b66b3d413e789",
+      "blob": "a14a75e6aaabe287ff3273658394b9a722bd39d9"
+    },
+    {
+      "path": "training_systems.png",
+      "size": 73888,
+      "sha256": "06c06bc6a18f8d0fc0e1c1d5a5d75ff4bbcd95490c9ebf12ca7567a23f0ef525",
+      "blob": "09ef3b01d2df9824ae7d4fe52b46ad6a708dc6e4"
+    },
+    {
+      "path": "vehicle_ambulance.png",
+      "size": 618123,
+      "sha256": "5a47e689d5b9ca49be4519080b1501903979660dcf93a69586a8f9f62d96c100",
+      "blob": "736149e1a8c67ea0dd9daf0d4584772779babfd6"
+    },
+    {
+      "path": "vehicle_city_bus.png",
+      "size": 610945,
+      "sha256": "c3886f16ebe2739ad7c73cb494893b8a3ae41bf6a287ffde1b4837b886a3cc5f",
+      "blob": "5a8e3d7cf1f487a07f3031b01dca6b9ed19f4d27"
+    },
+    {
+      "path": "vehicle_city_car.png",
+      "size": 520769,
+      "sha256": "c5cc79af8dcdeba2b329ba2f0ccc956d0a95ab5549aa050ddd40e4e0ad6d47e6",
+      "blob": "20130ffd3f86e0ff0777323e2bafece8627b7a35"
+    },
+    {
+      "path": "vehicle_city_taxi.png",
+      "size": 620261,
+      "sha256": "ef041145a1a54e00b5c447d7297e4205739e56abc6ed9591824c3310a19e94ca",
+      "blob": "3f30b23697ca3ce88c0e04a2c3c9ab5b730d57a7"
+    },
+    {
+      "path": "vehicle_delivery_van.png",
+      "size": 617884,
+      "sha256": "5a45e9af062c41c99ec313d49637c78e5ffefff1af038ca42224ad4812c4aac4",
+      "blob": "9da763aeda2650ba0975549c28b30dd67755409e"
+    },
+    {
+      "path": "vehicle_freight_truck.png",
+      "size": 616524,
+      "sha256": "7e8a23e00287718a13dd51bbffa2189e8e4e53cdfe8fd2f78e1a391a13a6c320",
+      "blob": "4970ca4ac7218a5f6fcb082557ce7bd9a03253da"
+    }
+  ],
+  "selected": [
+    {
+      "path": "diagnostic-latest.log.txt",
+      "size": 255184,
+      "sha256": "0da12a730049f73ef28b439f9e2470279020f529a291003675d4c9a58c1499c8",
+      "blob": "734837ef22129e26be5554a90329689405cff8ef"
+    },
+    {
+      "path": "diagnostic-native-flight-stalls.txt",
+      "size": 243865,
+      "sha256": "8c095b965592e413c3fd02175d228ebb27d1e339ae23baad40d690b6eb1f539b",
+      "blob": "740b921b46e07b33efd0fae0a308e8c1025b23c8"
+    },
+    {
+      "path": "diagnostic-watchdog-modern-smoke.txt",
+      "size": 18477,
+      "sha256": "895c9c3a92a2017d498fe22047d1d7d4b4d6244c415250ae0170a916159d86bb",
+      "blob": "43cf66fd94925bbdc1ba02e09d72b9df13fd2f6d"
+    },
+    {
+      "path": "result.json",
+      "size": 1289978,
+      "sha256": "fea0cd062ecce3320bd6ac6b0baf83e72b2675b2338b06a2fb80dbf3a0207675",
+      "blob": "1483b21bdff3e4a9445ad59ec34096fe78962d18"
+    }
+  ]
+}

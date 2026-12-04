@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:abyssium_boltcaster_tension_frame"
+    }
+  ],
+  "tier": 6,
+  "mana": 740,
+  "time": 740,
+  "result": {
+    "id": "huntersgates:abyssium_boltcaster",
+    "count": 1
+  }
+}

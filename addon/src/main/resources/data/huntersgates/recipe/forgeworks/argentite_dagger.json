@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slrforge:handle_d"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:argentite_dagger_blade"
+    },
+    {
+      "item": "slrforge:handle_d"
+    }
+  ],
+  "tier": 2,
+  "mana": 35,
+  "time": 35,
+  "result": {
+    "id": "huntersgates:argentite_dagger",
+    "count": 1
+  }
+}

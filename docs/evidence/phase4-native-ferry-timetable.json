@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "scope": "Native finite ferry timetable fixture correction, proven in the exact six-case focused run. No change to native schedules, physics, production dispatch, or rendered deadlines. Full final-commit and rendered gates remain separate.",
+  "failed_ci": {
+    "candidate": "10b651879c8214ca2a36457981e4989610bbcec9",
+    "push": {
+      "run": 46814400475,
+      "job": 143232295444,
+      "artifact": 15572178446,
+      "archive_sha256": "595bd6e9a18df2ffb41ec4d24953920967e9a4a44d19a40b9a1b00d57d25aaa5",
+      "tests": 507,
+      "failed": 2
+    },
+    "pr_run": 46814404705,
+    "pr_tests": 507,
+    "pr_failed": 1,
+    "ferry_failure": "At the former 6400-tick limit both original vessels departed but only the first had returned; the old report omitted native timetable and movement diagnostics."
+  },
+  "diagnostic_run": {
+    "name": "phase4-native-focused-12",
+    "log_sha256": "f37703abf38d9764e54cc6343e3edcdd759f0ee0edc197ade387ad4805500e55",
+    "unchanged_deadline_ticks": 6400,
+    "first_departure_tick": 1688,
+    "first_return_tick": 3358,
+    "second_departure_tick": 5688,
+    "second_native_circuit_ms": 149218,
+    "second_observed_on_route_at_failure": true,
+    "second_elapsed_native_ms_at_failure": 35600,
+    "second_actual_head_x_at_failure": 1216007.7766298275,
+    "first_return_to_second_native_slot_ms": 116500,
+    "conclusion": "The fixture failed during a valid second native circuit, before its own native duration could elapse; occupancy and original IDs remained intact."
+  },
+  "bound": {
+    "basis": "For each original vessel, sum its actual generated maximum cyclic slot gap plus native full circuit duration plus 10000ms stopping grace. Either native depot may depart first.",
+    "native_circuit_ms": [
+      84436,
+      149218
+    ],
+    "actual_max_slot_gap_ms": [
+      100000,
+      150000
+    ],
+    "derived_completion_budget_ms": 503654,
+    "maximum_accepted_schedule_budget_ms": 540000,
+    "setup_limit_ticks": 1000,
+    "fixed_outer_limit_ticks": 12000,
+    "per_vessel_return_deadline": "The actual departure timestamp plus that vessel native circuit duration plus 10000ms; arrival requires observed native off-route state at its original siding."
+  },
+  "passed_run": {
+    "name": "phase4-native-focused-13",
+    "tests": 6,
+    "failed": 0,
+    "client_compilation": "passed",
+    "unit_tests": "not invoked by this focused diagnostic",
+    "observed_ferry": {
+      "derived_schedule_budget_ms": 503654,
+      "first_departure_tick": 1692,
+      "first_return_tick": 3362,
+      "native_circuit_ms": [
+        84436,
+        149218
+      ],
+      "original_ids_preserved": true,
+      "second_departure_tick": 5692,
+      "second_return_tick": 8658
+    },
+    "source_input": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportDispatchGameTests.java",
+      "sha256": "d1f2b721dfc87d35ac1c39e3ee0051ace3c9f09fa8bab53be8feffcd0cddf2d5"
+    },
+    "shared_evidence": "phase4-native-spacing-focused-13.json",
+    "artifacts": {
+      "phase4-native-focused-13-compiled.json": {
+        "bytes": 316315,
+        "sha256": "19c731ecb10d48bf94fd84bdff5718f902ae9a79f8e234ff1a2c25d95e7aa09a"
+      },
+      "phase4-native-focused-13-dirty-source.tar.gz": {
+        "bytes": 15121,
+        "sha256": "4b4199efebddbb77d22a56df22d4ef75b13190654d8cbc1673c25ab5d07e5e86"
+      },
+      "phase4-native-focused-13-source.json": {
+        "bytes": 112773,
+        "sha256": "78f58f2ff66456f14a754898e7eca952e73c8099342f7900c36614195a3829d2"
+      },
+      "phase4-native-focused-13-tracked.patch": {
+        "bytes": 25760,
+        "sha256": "32b48a03c970d10f5eebbafc232fe378c28f4bfe024a4fa3c32cd3d15f708d3f"
+      },
+      "phase4-native-focused-13.log": {
+        "bytes": 102977,
+        "sha256": "5371e316ddc21763321efce9b3206bbab205855ba751fa4eee7202df4ed3b2cc"
+      },
+      "phase4-native-focused-13.log.gz": {
+        "bytes": 12250,
+        "sha256": "fdb6af0c2572c3ba790c5b5d749a9c98c2c7ca736b782c857334ec939b207fae"
+      },
+      "phase4-native-focused-13.xml": {
+        "bytes": 897,
+        "sha256": "fe09eea94a663957a602292ef902b6aadd999ec12690fa9018418744bdb88407"
+      }
+    }
+  },
+  "preserved_assertions": [
+    "At most one actual native vessel on the shared component at every observed tick",
+    "Two original finite native IDs throughout both full circuits",
+    "Both actual return positions inside the corresponding original native siding",
+    "No remote Minecraft chunk loading for the unobserved simulator",
+    "No production timetable, vehicle motion, or native clock edits"
+  ]
+}

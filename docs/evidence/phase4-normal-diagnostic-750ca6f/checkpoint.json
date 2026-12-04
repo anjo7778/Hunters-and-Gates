@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "status": "failed_at_original_rail_boarding_watchdog",
+  "run_id": 46921282208,
+  "job_id": 143603119359,
+  "source_commit": "750ca6faee56216090312724d22fda3fa6667682",
+  "source_tree": "66db4e2d44a3a2f395879273e82070a7569ee4cf",
+  "source_parent": "4a43b13adf19fdc373059fe4ef432bd16c6e57f9",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46921282208",
+  "artifact": {
+    "id": 15629878523,
+    "name": "huntersgates-modern-journeys-750ca6faee56216090312724d22fda3fa6667682",
+    "digest": "sha256:16924601483721dc17350e8df17f73d14f3380b52de59f4cf510e226ab650ddb",
+    "size": 10772203,
+    "files": 31,
+    "expanded_bytes": 11692417
+  },
+  "completed_checks": 647,
+  "original_pngs": 28,
+  "original_png_dimensions": [
+    1280,
+    720
+  ],
+  "current_step": "walk through the actual native open doors for international_train leg 1",
+  "error": "Disposable city fixture watchdog: step deadline exceeded",
+  "full_journey_verifier_passed": false,
+  "completed_road_receipts": {
+    "bus_journey": {
+      "origin": "f/0/1/bus_stop/0",
+      "destination": "f/0/1/bus_terminal/0",
+      "road_distance": 210,
+      "observed_distance": 183.1202257865945,
+      "native_ticks": 555,
+      "fare": 1,
+      "gold_before": 929936,
+      "gold_after": 929935,
+      "countries_observed": [
+        0
+      ]
+    },
+    "border_taxi_journey": {
+      "origin": "f/0/1/bus_terminal/0",
+      "destination": "f/1/0/rail_station/0",
+      "road_distance": 1743,
+      "observed_distance": 1705.9061142293292,
+      "native_ticks": 5087,
+      "fare": 14,
+      "gold_before": 929935,
+      "gold_after": 929921,
+      "countries_observed": [
+        0,
+        1
+      ]
+    }
+  },
+  "observer_protection": {
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "last_cancelled_server_tick": 15345,
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative.",
+    "entry_entity_invulnerable": false,
+    "attackers": {
+      "slrdungeons:sporeling": 109,
+      "slrdungeons:fungus_beast": 88
+    },
+    "entity_or_ability_state_modified": false,
+    "cancelled_mob_damage_events": 197,
+    "entry_game_mode": "survival",
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "entry_ability_invulnerable": false,
+    "active": true,
+    "entry_server_tick": 2058
+  },
+  "rail_observations": {
+    "origin_platform": "8516926246499918113",
+    "destination_platform": "3561546515461183443",
+    "native_route": "1752635760023450680",
+    "entry_server_tick": 10571,
+    "entry_native_millis": 1796228045776,
+    "last_retained_server_tick": 15184,
+    "last_retained_native_millis": 1796228276426,
+    "observed_native_millis": 230650,
+    "original_wall_guard_millis": 240000,
+    "component_section_count": 30,
+    "entry_native_phase": 845776,
+    "last_native_phase": 1076426,
+    "computed_budget_millis": 2207100,
+    "computed_budget_is_diagnostic_only": true,
+    "short_siding": "297740706488457231",
+    "short_vehicle": "-8948409782807630611",
+    "long_siding": "3979241101253068488",
+    "long_vehicle": "-5902475764399789070",
+    "actual_native_client_update_radius": 80.0
+  },
+  "analysis": {
+    "observed": [
+      "The original bus and cross-country taxi both complete their real paid journeys before rail boarding.",
+      "The protected observer remains present while the original server fleet is retained.",
+      "The short-component train is off-route at its siding throughout all retained rail samples.",
+      "The other component train advances across its existing multi-route circuit; it is not stationary or missing.",
+      "The server client registration is present; final vehicle positions are outside its native80m update radius."
+    ],
+    "source_supported_inference": [
+      "NativeTrainDispatch admits only one active train on this connected generated track; the short siding cannot depart while the observed long train remains on-route.",
+      "The six nominal short departures repeat every200000ms; its next opportunity154224ms after entry is while the long train is still observed on-route.",
+      "A long departure at phase600000 plus its recorded593584ms circuit has nominal return phase1193584,347808ms after entry, beyond240000ms. This exact return timing is inference because original departureIndex/departureTime/progress were not recorded."
+    ],
+    "not_established": [
+      "This run does not establish a permanent native dispatch deadlock, missing server fleet or client delivery defect.",
+      "No complete train/metro/flight/private aircraft/reopen chain has passed.",
+      "The larger computed native wait bound is retained for diagnosis only and was not used to change this run."
+    ]
+  },
+  "files": {
+    "archive-receipt.json": {
+      "bytes": 259,
+      "sha256": "e937d9fa2f7f5a0e72321d872602fa1860e2bd36c0bc3531ce2f531854ffc678"
+    },
+    "original-job.log.gz": {
+      "bytes": 76343,
+      "sha256": "f674a9f150b5225a0c20b6f7c46c42e5eda47ad61ac3d5fe0be9cfa110bfef66"
+    },
+    "original.zip": {
+      "bytes": 10772203,
+      "sha256": "16924601483721dc17350e8df17f73d14f3380b52de59f4cf510e226ab650ddb"
+    },
+    "png-decode-audit.json": {
+      "bytes": 5851,
+      "sha256": "b99ba6492ec79b03e06f66361302e3a337b64d09d3c915ad57b454d56c905361"
+    },
+    "result.json": {
+      "bytes": 139822,
+      "sha256": "a201db72f6430f2199e0863310645251a1dddd6d3abfc595d2c4c3cb49a4f980"
+    },
+    "source-authentication.json": {
+      "bytes": 837,
+      "sha256": "111622fae60fa83d651ababf45535322c372cf8749c84dcf33154df2e0f67fbd"
+    }
+  },
+  "original_png_independent_verification": "All28 originals decoded by Pillow and passed existing verify_city_smoke._capture metadata/content checks; full journey report remains failed."
+}

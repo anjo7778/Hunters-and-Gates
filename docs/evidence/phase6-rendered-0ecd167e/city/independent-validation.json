@@ -1,0 +1,59 @@
+{
+  "kind": "independent_validation",
+  "scope": "city",
+  "source_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "run_id": 47210930214,
+  "artifact_id": 15777337099,
+  "job_id": 144627804631,
+  "archive_bytes": 2215190,
+  "archive_sha256": "2ed1d11792fff76b2ea75e01eab5f7e7bd8b6821bf6cead5df046b0a5da07f90",
+  "hosted_job_conclusion": "success",
+  "archive_sha256_and_size_verified": true,
+  "zip_crcs_verified": true,
+  "unique_safe_member_paths_verified": true,
+  "complete_original_members": 9,
+  "all_original_members_rechecked_after_verification": true,
+  "all_png_members": 5,
+  "registered_capture_keys": 5,
+  "recorded_checks": 58,
+  "strict_original_verification": "PASS",
+  "strict_verifier_exit_code": 0,
+  "retained_original_pngs": [
+    "capital_skyline.png",
+    "regional_skyline.png",
+    "city_rejoined.png"
+  ],
+  "unretained_png_count": 2,
+  "full_png_set_location": "Original Actions ZIP artifact 15777337099; complete member manifest retained here.",
+  "selected_frames_were_visually_inspected": true,
+  "human_visual_acceptance": "not_claimed",
+  "original_preservation": "Report/log gzip members decode to exact original ZIP bytes. Raw auxiliary files and selected PNGs are byte-identical. No lost earlier derived review was reconstructed as an original.",
+  "replay_scope": "Verifiers ran against the complete extracted original archive. This compact subset omits required images and cannot reproduce the complete strict replay without recovering the original ZIP.",
+  "local_command": [
+    "python3",
+    "tools/verify_city_smoke.py",
+    "--evidence",
+    "COMPLETE_ORIGINAL_CITY_DIRECTORY",
+    "--expected-source",
+    "0ecd167e156963dcc1243e7fac1c369b27d8baa6"
+  ],
+  "native_xml": {
+    "passing_records": 1052,
+    "distinct_classname_name_pairs": 1043,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "alias_limit": "Two unprefixed GameTest method names share template classname huntersgates:empty across separate family classes. Eight-way alias: darkness/light/lightning/nature/plasma/water/weather/wind; three-way alias: fire/ice/lava. These are records, not 1052 distinct XML identities."
+  },
+  "explicit_fixture_full_requests": 15,
+  "explicit_fixture_full_request_limit": 104,
+  "generation_order_comparison": "not_run",
+  "vehicle_driveability": "not_tested",
+  "intercity_connectivity": "not_tested",
+  "frame_notes": {
+    "capital_skyline.png": "Native capital contains distinct buildings and streets.",
+    "regional_skyline.png": "Native regional skyline visibly differs from the capital.",
+    "city_rejoined.png": "Original capital structures appear after reopen; runtime receipt establishes same-world identity and frozen decisions."
+  }
+}

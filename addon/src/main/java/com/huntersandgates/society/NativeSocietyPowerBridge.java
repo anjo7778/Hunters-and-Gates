@@ -8,6 +8,8 @@ import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.society.raid.NativeTacticalReadiness;
+import com.huntersandgates.society.raid.TacticalActionPriority;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
 import com.nexshey.huntersociety.combat.HunterCombatMovementManager;
 import com.nexshey.huntersociety.combat.HunterSkillLibrary;
@@ -241,16 +243,74 @@ public final class NativeSocietyPowerBridge {
         if (hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL)
                 .startsWith(CUSTOM_SKILL_PREFIX)
                 && now < saturatingAdd(state.globalReadyAt(), globalDelay(profile))) return false;
-        // Least recently used first prevents a cheap first catalog entry starving a beam.
+        var situation = tacticalSituation(hunter,profile,state,now);
+        // Preserve native emergency recovery and confirmed guard priorities, then
+        // use bounded tactical utility before the original least-recently-used tie break.
+        Comparator<PowerCatalog.Ability> priority=Comparator.comparingInt(
+                (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed();
+        if(situation!=null)priority=priority.thenComparing(
+                Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalScore(profile,situation,ability)).reversed());
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
-                .sorted(Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
-                        .thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
+                .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
             if (tryCast(hunter, ability)) return true;
         }
         return false;
+    }
+
+    private static TacticalActionPriority.Situation tacticalSituation(HunterEntity hunter,SocietyHunterProfile profile,
+                                                                       NativePowerState state,long now) {
+        var level=(ServerLevel)hunter.level();
+        var data=HunterSocietySavedData.get(level.getServer().overworld());
+        if(!NativeTacticalReadiness.enabled(level.getServer(),data))return null;
+        LivingEntity target=hunter.getTarget();
+        int fatigue=nativeFatigue(hunter.getPersistentData(),-1);
+        if(fatigue<0||!validTarget(hunter,target)||!PowerCombat.hasLoadedLineOfSight(hunter,target))return null;
+        int count=1;
+        // Only sample the loaded local cluster if an eligible area action exists.
+        // The expensive threat/visibility predicate runs at most sixteen times
+        // and at most three additional entities are retained.
+        boolean area=portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
+                .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream()).anyMatch(a->
+                state.ready(a.id(),now)&&canUseAbility(hunter,a)&&a.steps().stream().anyMatch(step->
+                    step.type()==PowerCatalog.Operator.AREA_ATTACK||step.type()==PowerCatalog.Operator.CHAIN
+                    ||step.type()==PowerCatalog.Operator.DOMAIN));
+        if(area){
+            int[] inspected={0},accepted={0};
+            var nearby=level.getEntitiesOfClass(LivingEntity.class,target.getBoundingBox().inflate(4),candidate->{
+                if(candidate==hunter||candidate==target||accepted[0]>=3||inspected[0]++>=16)return false;
+                if(!validTarget(hunter,candidate)||!PowerCombat.hasLoadedLineOfSight(hunter,candidate))return false;
+                accepted[0]++;return true;
+            });
+            count+=nearby.size();
+        }
+        return new TacticalActionPriority.Situation(healthPercent(hunter),healthPercent(target),fatigue,
+                (int)Math.clamp(Math.round(hunter.distanceTo(target)),0,64),count,PowerCombat.kineticEnergy(hunter)>=1);
+    }
+
+    private static int healthPercent(LivingEntity entity){
+        if(!Float.isFinite(entity.getHealth())||!Float.isFinite(entity.getMaxHealth())||entity.getMaxHealth()<=0)return 100;
+        return Math.clamp(Math.round(entity.getHealth()*100/entity.getMaxHealth()),0,100);
+    }
+
+    private static int tacticalScore(SocietyHunterProfile profile,TacticalActionPriority.Situation situation,PowerCatalog.Ability ability){
+        boolean ranged=false,area=false,control=false,protection=false,recovery=recoveryAbility(ability),guard=false,offense=false;
+        for(var step:ability.steps())switch(step.type()){
+            case PROJECTILE,FORMATION,BEAM -> {ranged=true;offense=true;}
+            case CHAIN -> {ranged=true;area=true;offense=true;}
+            case AREA_ATTACK,DOMAIN -> {area=true;offense=true;}
+            case CONTROL,DEBUFF -> {control=true;offense=true;}
+            case BARRIER,AUTOMATIC_DEFENSE,PHASE,DECOY -> protection=true;
+            case HEAL -> recovery=true;
+            case KINETIC_RELEASE -> {guard=true;area=true;offense=true;}
+            default -> {}
+        }
+        int cost=fatigueCost(profile,ability.cost());
+        if(cost<=0)return Integer.MIN_VALUE;
+        return TacticalActionPriority.score(situation,new TacticalActionPriority.Action(cost,ranged,area,control,
+                protection,recovery,guard,offense));
     }
 
     private static int tacticalPriority(HunterEntity hunter,PowerCatalog.Ability ability){

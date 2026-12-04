@@ -1,0 +1,12 @@
+# Phase 6 / Manhwa workforce reconciliation candidate
+
+Two immutable parents:
+- Phase 6 PR #162: 5afc26ec1274742e657a32395fc9192e94f4f730
+- Manhwa workforce PR #135: f45f22e8211531e6193921429b11bfae2a5c01ae
+- common ancestor: e5c9575f2b0721eecfd25c4be5f287c915ee7b50
+
+The original controlled workshop diagnostic on PR #158 (2c8f89ed3e723ac435334fff91e41be45f9a8a7d, run [47034751511](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47034751511)) succeeded at compilation, ordinary units and all 18 required native cases, including commercial ownership. That result does not certify this new combined tree.
+
+The three-way integration stages 221 incoming non-overlapping paths from the exact Manhwa tree and resolves 31 overlapping paths. Preserve both sets of native tests, optional dependency trial isolation, exact wallet and original-lot custody, merchant press and duty equipment eligibility, native mining/collection ownership, transport state, existing commercial deed/production authorization and Phase 6 artifact and ore data. Special duty, press and recovered material lots must not enter ordinary fixed-price/workshop transactions until separately reviewed; the existing specialized transaction owners remain authoritative. The duplicate Hunter License registry entry is unified under the existing phone item ID and 3D model. The card's common holder reader accepts legacy and current schema, rejects conflicting holders, and both existing issue routes consult the same native registration. Keep original notices for appearance, smartphone, immersion, equipment and other licensed assets; reconcile localization with unique keys and recompute the exact merged byte hash.
+
+This is a source integration candidate, not release approval. Run all source/asset verification, full native and optional-Society-absent tests, rendered client, independent city runtime, and the isolated optional candidate tests. Verify new mining/collector/city freight behavior against actual native state before using it as equipment supply. Physical extraction of Phase 6 ore, actual paid haste consumption for the two mining artifacts, National/God admission, expanded monsters and weapon movesets, natural workshop automation, crash durability, balance, publication and Test Studio remain separate acceptance requirements. Experimental workshop scheduling remains disabled by default. No release pins changed by this reconciliation.

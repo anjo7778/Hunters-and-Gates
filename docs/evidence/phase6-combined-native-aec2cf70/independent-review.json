@@ -1,0 +1,80 @@
+{
+  "parent": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+  "parent_tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+  "candidate_commit": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+  "candidate_tree": "b8370ac1931451d74db3e4329c71359e284e382f",
+  "parent_non_tree_entries": 3963,
+  "unchanged_non_tree_entries": 3963,
+  "removed": 0,
+  "changed_non_tree_entries": 0,
+  "added": [
+    {
+      "path": ".github/workflows/phase6-combined-native-diagnostic.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea",
+      "size": 7211,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea"
+    }
+  ],
+  "expected_changed_ancestor_tree_paths": [
+    ".github",
+    ".github/workflows"
+  ],
+  "source_trees_complete": true,
+  "local_review": {
+    "wrapper_bytes": 7211,
+    "wrapper_sha256": "feb7f1823c9ce148b697eeb831071f1f4e407b33eadd0f1e00beaa74c0226371",
+    "job_bytes": 7054,
+    "job_sha256": "f197e3e49ab10142f0e46e069460ddffd7b194cb78a541dcc9ba5755dff36619",
+    "job_bytes_exact": true,
+    "global_keys": [
+      "name",
+      "on",
+      "permissions",
+      "jobs"
+    ],
+    "on": {
+      "push": {
+        "branches": [
+          "diagnostic/phase6-combined-native-20261203"
+        ]
+      }
+    },
+    "permissions": {
+      "contents": "read"
+    },
+    "native_step_names": [
+      "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "Verify pinned complete native city and transport dependencies",
+      "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "Reject stale transport test holders when switching to the city-only runtime",
+      "Verify optional Society absence with city and transport engines installed",
+      "Restore the full test profile without inheriting absence-run outputs",
+      "Preserve exact-source native acceptance records",
+      "actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f"
+    ],
+    "other_matching_existing_push_workflows": []
+  },
+  "remote_workflow_bytes_equal_local": true,
+  "remote_workflow_git_blob_verified": "f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea",
+  "job_bytes": 7054,
+  "job_sha256": "f197e3e49ab10142f0e46e069460ddffd7b194cb78a541dcc9ba5755dff36619",
+  "review_result": "No material issue found. The wrapper adds one push-only workflow and preserves the entire canonical native job byte-for-byte.",
+  "preserved_behavior": [
+    "35 minute timeout",
+    "full city and transport native test commands",
+    "city-only and restored-full runtime isolation commands",
+    "Society-absent full engine native run",
+    "always-run bounded original weapon-funds collector",
+    "always-run native evidence upload and retention",
+    "read-only repository permissions",
+    "all pre-existing source, assertions, clocks, motion, authority and job files"
+  ],
+  "limitations": [
+    "Read-only pre-dispatch source and Git-object review; no runtime result is claimed.",
+    "No branch or reference was created or moved by this independent reviewer."
+  ]
+}

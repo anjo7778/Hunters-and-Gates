@@ -1,0 +1,18 @@
+{
+  "kind": "independent_immutable_source_binding",
+  "run_id": 47210930214,
+  "pr_head": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+  "actual_checkout": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "equal_tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "pr_head_parents": [
+    "8886c0e50f217ad7e5ecb8ec52532835d829b5bf",
+    "afc794a1a461afb365ed6c3cde3124da83328d0f"
+  ],
+  "actual_checkout_parents": [
+    "afc794a1a461afb365ed6c3cde3124da83328d0f",
+    "0ca29a8f901945f7ba469fc7372ccdae5398b4ac"
+  ],
+  "method": "Both exact Git commit objects were fetched through the GitHub API; their tree IDs agree.",
+  "scope": "Source-specific failed acceptance run. No corrected-source, release or combined acceptance claim.",
+  "job_id": 144627804963
+}

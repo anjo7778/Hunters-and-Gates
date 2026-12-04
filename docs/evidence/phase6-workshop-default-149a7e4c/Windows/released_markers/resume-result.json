@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "run": "76cb0ce5-5b03-4c5c-90d0-a3ea96153654",
+  "cut": "released_markers",
+  "stage": "resume",
+  "pid": 7228,
+  "process_started": "2026-12-03T15:51:08.513Z",
+  "started": "2026-12-03T15:51:46.029832500Z",
+  "provider": "sun.nio.fs.WindowsFileSystemProvider",
+  "file_store": "NTFS",
+  "os": "Windows Server 2025",
+  "java": "21.0.13.1",
+  "world": "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\build\\workshop-restart\\runs\\07c337c2-f024-4bc8-915b-1c19c24b0c99\\released_markers\\native-world",
+  "boot_time": 21,
+  "native_seed": 606,
+  "checkpoint_observations": [
+    {
+      "tick": 42,
+      "success": true,
+      "owner": "society",
+      "nanos": 593125200
+    },
+    {
+      "tick": 42,
+      "success": true,
+      "owner": "machines",
+      "nanos": 17642700
+    },
+    {
+      "tick": 42,
+      "success": true,
+      "owner": "machines",
+      "nanos": 6635200
+    },
+    {
+      "tick": 42,
+      "success": true,
+      "owner": "society",
+      "nanos": 361136700
+    }
+  ],
+  "same_native_world": true,
+  "exact_native_owners_loaded": true,
+  "exact_controller_checkpoint_loaded": true,
+  "supplier_playerdata_loaded": true,
+  "supplier_observer_loaded": true,
+  "baseline_time": 21,
+  "interruption_time": 1321,
+  "resume_owner_sha256": {
+    "level.dat": "d0c69b9d735c6a11dec2a820d3e34c9aaac7960858b1ed52a542cc75484ff95f",
+    "data/hunter_society.dat": "2259ef20f291d2a30910fe1631ad3eca5c8b6c9b0c39a21b45f466c5d93e33c9",
+    "data/huntersgates_countries.dat": "85bced5c82ffb305aeea03b7b1a6daf146a71013959247def5ccd26b6761edd4",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/92ec347b-d032-4a9b-ae2f-09b32eea7e74.dat": "124257b7f661bbd2359a6ccfee89c532d48a5233d09b8d3844b050027e2db4d7",
+    "region/r.1367.1367.mca": "d1a988b65911e5dd6dbb2902f69603756ca02337ec5c67d49cfe62b074e5727a",
+    "entities/r.1367.1367.mca": "a0ea58f4c6529eb73479f0b91f34e4fda7c759006077099b122ef1bd7365c4af"
+  },
+  "level_dat_startup": {
+    "native_data_unchanged": true,
+    "loaded_last_played": 1796313100796,
+    "loaded_sha256": "d0c69b9d735c6a11dec2a820d3e34c9aaac7960858b1ed52a542cc75484ff95f",
+    "original_last_played": 1796313054544,
+    "original_sha256": "a4e0bad751eb40f6642138990d90f5cd9641772cf680a036f09a10e7632773f7"
+  },
+  "original_body_loaded": true,
+  "original_body": "125d9dbf-0273-463d-8240-4c8fb0afaccc",
+  "status": "passed",
+  "outcome": "completed_exactly_once",
+  "finished_tick": 1621,
+  "observed_resume_ticks": 1579,
+  "no_replay_ticks": 300,
+  "original_hunter": "37204ed8-8f23-40be-90d3-34c537e8563f",
+  "original_supplier": "92ec347b-d032-4a9b-ae2f-09b32eea7e74",
+  "original_job": "de4d95bf-e620-4508-ab24-bdf667e4f5d9",
+  "original_lots": [
+    "7826f4e9-3e59-4d1d-bb4c-746b9073455f",
+    "5931eff6-21d5-4317-8e05-4af92b359721",
+    "1182d5c3-e42d-4a61-ad8b-e588aec5b37a"
+  ],
+  "hunter_gold": 997,
+  "supplier_gold": 503,
+  "combat_xp": 0,
+  "production_count": 1,
+  "peak_mana": 320,
+  "recipe_mana": 50,
+  "remaining_mana": 270,
+  "verified_pre_shutdown_owner_sha256": {
+    "level.dat": "0ec6551ffab68a50e15a806cff8095331b34c3e03a9eea7cce7438ec12e7d050",
+    "data/hunter_society.dat": "5f024751b55ecaf2cb47d0af774aa055fbc961272f7c171bd0718180abb99f93",
+    "data/huntersgates_countries.dat": "d14d70d98ad068087e58ac405191de647e53c0e39de2ba4514f59590f0a47b6e",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/92ec347b-d032-4a9b-ae2f-09b32eea7e74.dat": "124257b7f661bbd2359a6ccfee89c532d48a5233d09b8d3844b050027e2db4d7",
+    "region/r.1367.1367.mca": "2162349dad53d8cd9d91cc583d48fd23ce714a1ff52296905f47849c01c116b0",
+    "entities/r.1367.1367.mca": "45dd575094ad9853c7b555aebbc98b97dd40923bea803405eb186f3a1fabde74"
+  },
+  "result_nbt_sha256": "6f8973dba0605354248d96600397fe88efc5f4b1c2dd9502723091fc667b2128",
+  "reported_at": "2026-12-03T15:52:04.817479400Z"
+}

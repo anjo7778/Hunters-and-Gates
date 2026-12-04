@@ -1,0 +1,141 @@
+{
+  "production_package_count": 67,
+  "java_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "package": "com.huntersandgates.test.mixin",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "package": "com.huntersandgates.test.mixin",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "package": "com.huntersandgates.test.mixin",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 2,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "package": "com.huntersandgates.test.client",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 25,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 1,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "package": "com.huntersandgates.families.spirit_arsenal.gametest",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "package": "com.huntersandgates.families.spirit_arsenal.gametest",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 1,
+      "new_java_file": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 0,
+      "new_java_file": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "package": "com.huntersandgates.test",
+      "production_package_collision": false,
+      "original_game_test_annotations_preserved": true,
+      "game_test_annotation_count": 2,
+      "new_java_file": false
+    }
+  ]
+}

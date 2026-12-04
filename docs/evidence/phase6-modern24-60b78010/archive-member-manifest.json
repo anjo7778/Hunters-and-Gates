@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "archive": {
+    "bytes": 288886,
+    "git_blob": "35612579c91648bb6422651c18b1002985c9ab60",
+    "sha256": "4bc428720619a94b498e31cb037ecc27e4f19656beabd69a6f8dcb8b927bc87f"
+  },
+  "all_CRCs_verified": true,
+  "members": [
+    {
+      "member": "modern-order-24-forward/modern-evidence/creation.png",
+      "CRC32": "9cf6ced4",
+      "bytes": 96723,
+      "git_blob": "10df14c1b3ffb5a83397a42288a8581ed19661af",
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a"
+    },
+    {
+      "member": "modern-order-24-forward/modern-evidence/diagnostic-latest.log.txt",
+      "CRC32": "5e6ba54e",
+      "bytes": 262084,
+      "git_blob": "e79b087ecb29315d47dbc1e363f5997001144ed3",
+      "sha256": "01ca9656e5688ddbcd2a8b1a5e538184b36c529aaaf0bfce514c82f1e5bbfcba"
+    },
+    {
+      "member": "modern-order-24-forward/modern-evidence/result.json",
+      "CRC32": "80011005",
+      "bytes": 455661,
+      "git_blob": "c7befcbc265feeabf3836602c6b32979b75289dd",
+      "sha256": "d26cc00ea7017a1302a4115744f4238a81671ebec2cdd3db8380ab8afa2f1a0f"
+    },
+    {
+      "member": "modern-order-24-reverse/modern-evidence/creation.png",
+      "CRC32": "9cf6ced4",
+      "bytes": 96723,
+      "git_blob": "10df14c1b3ffb5a83397a42288a8581ed19661af",
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a"
+    },
+    {
+      "member": "modern-order-24-reverse/modern-evidence/diagnostic-latest.log.txt",
+      "CRC32": "6ee88eef",
+      "bytes": 262084,
+      "git_blob": "e457fc69c20ca7db79e84677d362b78fc1ce86d2",
+      "sha256": "819441b0ceb37bf8546c8fdcf2e2e788e2fad8cc7cb2c9d36b3bbb76183386ae"
+    },
+    {
+      "member": "modern-order-24-reverse/modern-evidence/result.json",
+      "CRC32": "84936051",
+      "bytes": 455650,
+      "git_blob": "883a0f21d2f80032bd1bf02126b95c2d1fb85eb6",
+      "sha256": "d4bf6d10ebe99c40b31e55bc4768272be65329369a3e26f8f30a926ec65c601e"
+    },
+    {
+      "member": "modern-order-24-comparison.json",
+      "CRC32": "1a236a41",
+      "bytes": 4515,
+      "git_blob": "48bb431df5cb5b2d3fa601707a5ab2d5b76db919",
+      "sha256": "d0f66b6bdc77fa82d36a6c889bc891316062b738a0818eff559a6b51d626197e"
+    }
+  ]
+}

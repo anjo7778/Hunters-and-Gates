@@ -33,6 +33,7 @@ import net.solocraft.dungeon.runtime.DungeonTemplatePlacer;
  * movement are test-controlled; this is not a combat-difficulty or portal test.
  */
 public final class NativeOreTrialLiveProbe {
+    private static final int MAX_SITE_CANDIDATES=16,MAX_SITE_EXCLUSION_ROOMS=512;
     private static Fixture active;
     private static volatile Map<String,Object> evidence=Map.of();
     private static volatile List<Map<String,Object>> rankedEvidence=List.of();
@@ -44,7 +45,8 @@ public final class NativeOreTrialLiveProbe {
         final ServerLevel home,level;
         final Vec3 homePosition;
         final float yaw,pitch;
-        final UUID lease=UUID.randomUUID();
+        UUID lease=UUID.randomUUID();
+        final List<UUID> siteLeases=new ArrayList<>();
         final Map<BlockPos,BlockState> prior=new LinkedHashMap<>();
         final Set<UUID> mobs=new HashSet<>();
         final Map<Item,Integer> originalInventory=new HashMap<>();
@@ -113,9 +115,19 @@ public final class NativeOreTrialLiveProbe {
         check(level!=null&&NativeOreTrial.definitionMatches(trial),"Real "+rank+" dimension and loaded trial");
         var f=new Fixture(player,level,trial);active=f;
         try{
-            var site=DungeonSiteAllocator.claim(level,key,f.lease);
-            check(site!=null,"Native disposable site");
             var size=trial.layout().size();
+            var occupied=siteExclusions(player,level);
+            BlockPos site=null;
+            for(int attempt=0;attempt<MAX_SITE_CANDIDATES;attempt++){
+                if(attempt>0)f.lease=UUID.randomUUID();
+                f.siteLeases.add(f.lease);
+                var candidate=DungeonSiteAllocator.claim(level,key,f.lease);
+                check(candidate!=null,"Native disposable site");
+                if(siteSeparated(candidate,size,occupied)){site=candidate.immutable();break;}
+                // Keep this exact rejected lease until cleanup, so the native
+                // allocator cannot immediately offer the same lowest slot again.
+            }
+            check(site!=null,"Separated native live-trial site within the bounded allocator search");
             int cx=(site.getX()-2)>>4,cz=(site.getZ()-2)>>4;
             int lastX=(site.getX()+size.getX()+1)>>4,lastZ=(site.getZ()+size.getZ()+1)>>4;
             // Live combat fixture preparation only; independent cold-site proof
@@ -123,7 +135,13 @@ public final class NativeOreTrialLiveProbe {
             for(int x=cx-1;x<=lastX+1;x++)for(int z=cz-1;z<=lastZ+1;z++)level.getChunk(x,z);
             for(var mutable:BlockPos.betweenClosed(site.offset(-2,-2,-2),site.offset(size.getX()+1,size.getY()+1,size.getZ()+1))){
                 var pos=mutable.immutable();
-                check(level.getBlockEntity(pos)==null,"Fixture site contains no block entities");
+                var blockEntity=level.getBlockEntity(pos);
+                boolean blockEntityAbsent=blockEntity==null;
+                try{
+                    if(!blockEntityAbsent)observeSiteRefusal(f,site,size,pos,blockEntity);
+                }finally{
+                    check(blockEntityAbsent,"Fixture site contains no block entities");
+                }
                 f.prior.put(pos,level.getBlockState(pos));
             }
             var result=DungeonRuntimeGenerator.generate(level,trial.dungeon(),site,721941L+trial.threat(),List.of(player),null);
@@ -158,6 +176,76 @@ public final class NativeOreTrialLiveProbe {
             player.teleportTo(level,start.getX()+.5,start.getY(),start.getZ()+.5,0F,0F);
             f.deadline();
         }catch(RuntimeException|Error failure){cleanup(player);throw failure;}
+    }
+
+    private static List<NativeExpansionOutcropClientProbe.RoomFootprint> siteExclusions(ServerPlayer player,ServerLevel level){
+        var dimension=level.dimension().location().toString();
+        var rooms=new ArrayList<NativeExpansionOutcropClientProbe.RoomFootprint>();
+        for(var room:NativeExpansionOutcropClientProbe.retainedNativeRooms(player))
+            if(room.dimension().equals(dimension))rooms.add(room);
+        // GateOpener owns a distinct allocator namespace. A dimension-keyed
+        // fixture lease alone does not establish vacancy against those rooms.
+        for(var instance:DungeonInstanceSavedData.get(level).listInstances()){
+            if(!instance.dimension().equals(level.dimension()))continue;
+            for(var room:instance.rooms()){
+                check(rooms.size()<MAX_SITE_EXCLUSION_ROOMS,"Bounded current and retained native site exclusions");
+                var bounds=room.bounds();
+                rooms.add(new NativeExpansionOutcropClientProbe.RoomFootprint(dimension,instance.id(),
+                    bounds.min().immutable(),bounds.max().immutable()));
+            }
+        }
+        return List.copyOf(rooms);
+    }
+    private static boolean siteSeparated(BlockPos site,net.minecraft.core.Vec3i size,
+            List<NativeExpansionOutcropClientProbe.RoomFootprint> rooms){
+        // Exactly the original selected-site snapshot/cleanup envelope, inclusive.
+        var min=site.offset(-2,-2,-2);var max=site.offset(size.getX()+1,size.getY()+1,size.getZ()+1);
+        for(var room:rooms)
+            if(min.getX()<=room.max().getX()&&max.getX()>=room.min().getX()
+                &&min.getY()<=room.max().getY()&&max.getY()>=room.min().getY()
+                &&min.getZ()<=room.max().getZ()&&max.getZ()>=room.min().getZ())return false;
+        return true;
+    }
+
+    /** Failure-only held-object facts; no second world read, NBT callback or allocator query. */
+    private static void observeSiteRefusal(Fixture f,BlockPos site,net.minecraft.core.Vec3i size,BlockPos checked,
+            net.minecraft.world.level.block.entity.BlockEntity blockEntity){
+        Map<String,Object> snapshot;
+        String json;
+        try{
+            var state=blockEntity.getBlockState();
+            var position=blockEntity.getBlockPos();
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("capture_complete",true);row.put("block_entity_absent",false);
+            row.put("scope","held object returned by the original pre-generation site check");
+            row.put("rank",f.trial.rank().name());row.put("dungeon",f.trial.dungeon().toString());
+            row.put("dimension",f.trial.dimension().toString());row.put("fixture_lease",f.lease.toString());
+            row.put("fixture_active_same_object",active==f);
+            row.put("fixture_instance_id",f.instanceId==null?"":f.instanceId.toString());
+            row.put("prior_block_count",f.prior.size());
+            row.put("site",List.of(site.getX(),site.getY(),site.getZ()));
+            row.put("layout_size",List.of(size.getX(),size.getY(),size.getZ()));
+            row.put("checked_position",List.of(checked.getX(),checked.getY(),checked.getZ()));
+            row.put("block_entity_position",List.of(position.getX(),position.getY(),position.getZ()));
+            row.put("block_entity_type",String.valueOf(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntity.getType())));
+            row.put("block_entity_class",blockEntity.getClass().getName());
+            row.put("block_entity_removed",blockEntity.isRemoved());
+            row.put("held_block_id",String.valueOf(BuiltInRegistries.BLOCK.getKey(state.getBlock())));
+            row.put("held_block_state",state.toString());
+            json=new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row);
+            if(json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>8192
+                ||json.lines().anyMatch(line->line.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>512))
+                throw new IllegalStateException("Site observation exceeds its output bound");
+            snapshot=Map.copyOf(row);
+        }catch(Throwable failure){
+            snapshot=Map.of("schema",1,"capture_complete",false,"block_entity_absent",false,
+                "capture_error","Held-object observation unavailable or over its 8192-byte/512-byte-line bound");
+            json=new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(snapshot);
+        }
+        // The existing client failure report already retains evidence() in result.json.
+        var retained=new LinkedHashMap<String,Object>(evidence);
+        retained.put("site_block_entity_refusal",snapshot);evidence=Map.copyOf(retained);
+        com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_REFUSAL {}",json);
     }
 
     public static boolean awaitSlimes(ServerPlayer player){return awaitNormals(player);}
@@ -313,7 +401,7 @@ public final class NativeOreTrialLiveProbe {
             if(f.area!=null)for(var item:f.level.getEntitiesOfClass(ItemEntity.class,f.area))
                 if(!f.originalDrops.contains(item.getUUID()))item.discard();
             f.prior.forEach((pos,state)->f.level.setBlock(pos,state,Block.UPDATE_CLIENTS));
-        }finally{DungeonSiteAllocator.releaseAll(f.level,f.lease);}
+        }finally{for(UUID lease:f.siteLeases)DungeonSiteAllocator.releaseAll(f.level,lease);}
         // These mining fixtures teleport home instead of taking a return
         // portal. Release only our now-retired native dungeon binding using
         // Expansion's public API; never mutate the donor capability or NBT.

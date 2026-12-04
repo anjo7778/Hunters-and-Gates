@@ -1,0 +1,148 @@
+{
+  "id": 144930310317,
+  "run_id": 47300429954,
+  "workflow_name": "Hunter powers addon",
+  "head_branch": "integration/phase6-native-closeout-20261204",
+  "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47300429954",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOWB8r6M8AAAAhvoUIrQ",
+  "head_sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144930310317",
+  "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47300429954/job/144930310317",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-04T08:46:16Z",
+  "started_at": "2026-12-04T08:49:45Z",
+  "completed_at": "2026-12-04T09:15:23Z",
+  "name": "modern-smoke / native-modern",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-04T08:49:46Z",
+      "completed_at": "2026-12-04T08:49:47Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-04T08:49:47Z",
+      "completed_at": "2026-12-04T08:49:54Z"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-04T08:49:54Z",
+      "completed_at": "2026-12-04T08:49:55Z"
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-04T08:49:55Z",
+      "completed_at": "2026-12-04T08:49:55Z"
+    },
+    {
+      "name": "Verify pinned complete native city and transport dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-04T08:49:55Z",
+      "completed_at": "2026-12-04T08:52:02Z"
+    },
+    {
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-04T08:52:02Z",
+      "completed_at": "2026-12-04T09:06:49Z"
+    },
+    {
+      "name": "Reject stale transport test holders when switching to the city-only runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-04T09:06:49Z",
+      "completed_at": "2026-12-04T09:07:04Z"
+    },
+    {
+      "name": "Verify optional Society absence with city and transport engines installed",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-04T09:07:04Z",
+      "completed_at": "2026-12-04T09:15:00Z"
+    },
+    {
+      "name": "Restore the full test profile without inheriting absence-run outputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T09:15:00Z",
+      "completed_at": "2026-12-04T09:15:17Z"
+    },
+    {
+      "name": "Preserve exact-source native acceptance records",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-04T09:15:17Z",
+      "completed_at": "2026-12-04T09:15:17Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-04T09:15:17Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-04T09:15:19Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-04T09:15:19Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2026-12-04T09:15:19Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23,
+      "started_at": "2026-12-04T09:15:19Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144930310317",
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "runner_id": 1000008479,
+  "runner_name": "GitHub Actions 1000008479",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

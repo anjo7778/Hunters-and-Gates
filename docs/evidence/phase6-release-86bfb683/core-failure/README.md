@@ -1,0 +1,11 @@
+# Failed release core replay on 86bfb683
+
+This bundle preserves the original failed [core job 144733224185](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47241328903/job/144733224185) from the release graph. Source is `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`, tree `6c37101c5bfc0e960ba60a69738298e091f5aa47`. It is a separate execution from the failed main graph retained under `phase6-main-core-86bfb683`.
+
+Original artifact 15793796731 is unchanged: 815,845 bytes, SHA-256 `04c90f333d08b0350b5e9df025019ab8a0e454f25b3738b3ce5e7889d9927a35`. All 252 members passed independent size/hash/CRC checks. Its 951 unit rows and 1,011 native rows passed; the separate genuine player case passed. Two native display labels are shared across family classes, so the derived review reports row and distinct-label counts separately.
+
+The separate genuine NPC case failed the existing entrant guard in `NativeSocietyGodAcquisitionGameTests.java:359`. The original scrubbed log records the last alive/loaded phase-0 row at 01:44:24.142 UTC, a timed-out connection at .176, player departure at .177, and the failed guard at .394. Its terminal status has stage 5 / npcPhase 0, boss health zero, the raid body discarded, and the native instance no longer active. The earlier pending custody branch is not identified by these observations. This remains a failed acquisition and is distinct from the main replay's 4,000-tick post-discovery deadline.
+
+All 2,925 declared NPC source files independently match the qualified tree. The artifact declares 3,150 compiled hashes but does not retain those class bytes for an independent rehash. Four original NPC inputs are preserved and checked; all five missing custody outputs remain missing. Society-absence is reported as not run. The log's explicit omitted-line marker remains unchanged. Its `.txt` evidence suffix maps to original archive member `npc-aegis-acquisition/latest.scrubbed.log`.
+
+The derived review and exact Python analysis are separate from original receipts. API metadata is a decoded representation, not a raw HTTP byte claim. No full-job-log request was needed for this failure. No local JVM, native rerun, timeout change, authority change, source edit, ref update, or publication is part of the bundle.

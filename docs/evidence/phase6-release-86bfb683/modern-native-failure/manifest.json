@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-release-86bfb683/modern-native-failure",
+  "files": [
+    {
+      "path": "original-artifact-15793112251.zip",
+      "bytes": 33826,
+      "sha256": "c1c5a52f6692ecb19f86a2da4b3653c4162e11170940f2556588ae01e443c9c2",
+      "git_blob": "f80ae1aa85c73b2272589aa4b2caa63a4bdc9a7e"
+    },
+    {
+      "path": "archive-review.json",
+      "bytes": 2473,
+      "sha256": "7dfb39a2324c79ec153475c752c5a9bce2de44cd348389d51f23f58feca1afa7",
+      "git_blob": "92888588092128c0aa9820bda85c02d04f72fcc1"
+    },
+    {
+      "path": "originals/full-coarse-survey-cost.json",
+      "bytes": 1066,
+      "sha256": "ced51f9011a532b17d284dd5d78fc00ae4a97fc3420c04e71ea9ee0af3460649",
+      "git_blob": "94d626af7c619a774ebe7070432107ad5e99802a"
+    },
+    {
+      "path": "originals/full-landmark-failure-observation.json",
+      "bytes": 36360,
+      "sha256": "9f3a71f56adcf01f4c0d3138f16d2c978f5a4c8015933aff7751a19b540eec06",
+      "git_blob": "aa7f29bdcfa8fd67b602d0cf926886e0efc8eea2"
+    },
+    {
+      "path": "originals/full-native.xml",
+      "bytes": 133399,
+      "sha256": "bd00b089095fef6d39b824a27acceac825eb2bd5f15d1748967b4a6bca70fe54",
+      "git_blob": "0a827ea6799be67989b4328af2353dd679ecb70d"
+    },
+    {
+      "path": "originals/full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "ab635311d83759582b2c48d66312e675933b7544090f52303cff5c354a59a2db",
+      "git_blob": "38309c98b5c9c8e7dbd7b762958941a2f8dd837b"
+    },
+    {
+      "path": "originals/full-weapon-funds-observations.log.txt",
+      "bytes": 65194,
+      "sha256": "df0d2e7772c91b733fca65d598b1add209961e588eda71079a0ff14f66d6e971",
+      "git_blob": "aa593fb2c24971c6d3c58c7ea0ee5a4963bd130c"
+    },
+    {
+      "path": "originals/source.json",
+      "bytes": 167,
+      "sha256": "1d4d496e054fe579052da43da03a90259e7a002b185bc54e36e28144e038dabd",
+      "git_blob": "0e86c9ec5425876268516519252b15c191bc8380"
+    },
+    {
+      "path": "originals/weapon-funds-retention.json",
+      "bytes": 1305,
+      "sha256": "f140349c85f5c89fc5a125f536666dbd825f768a3970067d6d09c5214d7768a5",
+      "git_blob": "40efe660d15489b42656c4f58b1c4445ad0d4596"
+    },
+    {
+      "path": "original-failure-review.json",
+      "bytes": 10115,
+      "sha256": "de7f7ed3a189f0240958487cd40cff74ebe2491becffe37c72689916d0503a04",
+      "git_blob": "acb5f95641e5f6a7e48ece6a8d65c5e15cb68fa5"
+    },
+    {
+      "path": "replay-original-review.py",
+      "bytes": 6255,
+      "sha256": "7604194a2a6ab2b0016eade32c0623dc6b3edd25e59c3864724173431d3ccb69",
+      "git_blob": "24ef29c870bd5dcec30aad454f9c6a69f8f85206"
+    },
+    {
+      "path": "api-metadata.json",
+      "bytes": 1452,
+      "sha256": "fe359d7ee90c42d8f4b3c4fcca10fe36825150e49b27c8dee2980facd07d19a4",
+      "git_blob": "85879913fac82cfb8c2f2cc67c85cc131c6cd6ab"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2393,
+      "sha256": "1c7dd4837723b97259c750721d568bf4442e45e4627ac70b2e3efe87ad860eec",
+      "git_blob": "e0f41b770787124c86b994f24660d6f9a4dd14c7"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "kind": "running_rail_protocol_snapshot_author_review",
+  "conclusion": "source_ready_for_combined_hosted_diagnostic_not_runtime_acceptance",
+  "base_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "base_tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "before": {
+        "size_bytes": 27139,
+        "sha256": "8b405f526e1db0d5b3a356f32a39dec75d0be26dd1dafa0902460c001fabbdeb",
+        "git_blob": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9"
+      },
+      "after": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "actually_uploaded": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before": {
+        "size_bytes": 56287,
+        "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df",
+        "git_blob": "96df6c910ff834e25d2aa9fded7acb37e9d28793"
+      },
+      "after": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "actually_uploaded": true
+    }
+  ],
+  "patch": {
+    "size_bytes": 10222,
+    "sha256": "f34a3397c52c6e0fba1ee9d042c135413f87a9fa655e5ee2b51eb839cad04860",
+    "git_blob": "6c6b940a2552ef6510ac96bd38524fb0db9afc57"
+  },
+  "preservation_proof": {
+    "checker": "5c6c60bbc747a187c04819b1a266563304809870",
+    "result": "bfe64087f793b1222bdaeca3cc1d69195f872f1d",
+    "five_hunks_forward_and_reverse_exact": true,
+    "original_terminal_method_body_byte_identical": true
+  },
+  "behavior": [
+    "The one new accessor copies only retained scalar/value observations under the existing observer lock; it never changes observer buffers, counters, active context or closed state.",
+    "Existing event/fact maps are fully populated before publication and are not subsequently mutated; context fields are copied into private scalar rows and guide lists/maps are copied under the same lock. JSON serialization and the unchanged 128KiB check occur after the lock is released.",
+    "The single call site refreshes a bounded cached snapshot in the pre-existing 15-second memory/report block. Other running and step reports reuse that captured value. There is no new timer, report invocation or native/world/authority query.",
+    "The current snapshot labels its nonterminal/open state and captured monotonic time; event and guide row times retain their original observation scope. The report write time is not a new observation time.",
+    "Passed/failed reports still call the original byte-identical finishAndSnapshot terminal method and close the observer. Running reports do not close it.",
+    "The coordinated terminal-only finishSlowTickObservation call precedes the existing runtime_cost snapshot. It stops only the separate optional sampler."
+  ],
+  "composition_dependency": {
+    "probe": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+    },
+    "helper": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "size_bytes": 15639,
+      "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+      "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe"
+    },
+    "required_signature": "public static void ModernRuntimeCostProbe.finishSlowTickObservation()",
+    "accessor_rehashed_and_read": true,
+    "finish_scope": "If requested, set running=false and terminal_report reason, clear the four AtomicReferenceArray active slots, then interrupt only the stored observer daemon. There is no join, world read or native operation; interrupt RuntimeException/LinkageError is contained.",
+    "standalone_against_base_without_probe_delta_compiles_claim": false,
+    "full_sampler_review_owned_by": "merge_native_systems and phase6_ci_audit"
+  },
+  "boundedness": {
+    "unchanged_output_cap_bytes": 131072,
+    "unchanged_existing_context_event_guide_caps": true,
+    "additional_retention": "At most one cached capped report value, replaced at the existing cadence. It can retain a prior observation until the next refresh; this is explicit.",
+    "overflow_or_exception": "Explicit bounded unavailable/closed/cap summaries; no outcome is converted to success.",
+    "stress_reference": {
+      "original_control_blob": "d7f63f3538c019be2da6c8736f36a522623cc710",
+      "prior_python_stress_bytes": 111615,
+      "new_metadata_pretty_json_bytes": 406,
+      "conservative_extra_bound_bytes": 2048,
+      "prior_plus_extra_bound_bytes": 113663,
+      "unchanged_cap": 131072,
+      "not_new_gson_execution": true,
+      "not_universal_fit_claim": true
+    }
+  },
+  "review_blobs": {
+    "native_peer": "e2a8f367b1691d50085ab981f074d3edacee79d9",
+    "root_review": "0f805ca1a42dc87370d78284bc85eba14b440cdd",
+    "wrapper_peer": "fab71d1607ceecf028622f43cfc7fb7219bc3253"
+  },
+  "source_analysis": {
+    "review": "bce352ec0babb4143f1c7a3f2c9591430c45e000",
+    "derived_original_report_selection": "8fba8d100e82a6b20dae64878d828ae4dd2ba821",
+    "result": "No unbounded report-retention defect or supported slowdown repair was established. This correction retains bounded evidence across externally terminated running reports."
+  },
+  "limits": [
+    "No Java, JVM, Gradle, Minecraft or native runtime was executed.",
+    "No new original log or artifact was requested for this change.",
+    "No runtime acceptance, performance improvement, universal payload-fit guarantee or prior packet/admission cause is claimed.",
+    "The two-file patch must be composed with the exact reviewed sampler/probe delta and compiled by the original hosted job.",
+    "Finite contexts/events/guide buffers and the hard cap may omit observations; readers must respect flags and captured times.",
+    "No repository ref, canonical index, workflow run or production source was mutated."
+  ]
+}

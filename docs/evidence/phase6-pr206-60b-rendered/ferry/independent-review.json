@@ -1,0 +1,181 @@
+{
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "run_id": 47300429954,
+  "source_closure_rehashed_files": 32,
+  "scope": "Source-specific component evidence. This is not complete graph, release, or activation acceptance.",
+  "kind": "ferry",
+  "artifact_id": 15824393516,
+  "archive_bytes": 3261244,
+  "archive_sha256": "500cb7589e0d7a916a5ee6bbada27a47bbbc7b711412eaee946a9f445a557d53",
+  "original_status": "passed",
+  "original_check_count": 179,
+  "original_capture_key_count": 9,
+  "retained_selected_original_frames": [
+    "coastal_ferry_leg1_arrival.png",
+    "return_ferry_leg1_arrival.png",
+    "coastal_ferry_leg1_moving.png"
+  ],
+  "all_other_frames": "Remain in the original Actions ZIP, with every member byte hash/CRC retained in the manifest.",
+  "human_visual_acceptance": false,
+  "job_id": 144930309784,
+  "independent_strict_verdict": "passed",
+  "paid_journeys": [
+    {
+      "origin": "f/5/1/island_estate/0",
+      "destination": "f/5/1/port/0",
+      "ticket": "0d989f9d-b26a-4e22-a1dd-9dbb73926781",
+      "paid": 2,
+      "gold_before": 1000000,
+      "gold_after": 999998,
+      "native_vehicle": "1559055320454965603",
+      "native_model": "oak_boat_medium_two_level",
+      "native_arrival_tick": 1150,
+      "actual_alighting": {
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          2960.5,
+          64.0,
+          -1572.5
+        ],
+        "client_tick_after_exit": 1215,
+        "journey": "coastal_ferry",
+        "server_tick": 1218,
+        "server_position": [
+          2960.5,
+          64.0,
+          -1572.5
+        ],
+        "server_on_ground": true,
+        "native_vehicle": "1559055320454965603",
+        "leg": 1,
+        "client_position_after_exit": [
+          2960.5,
+          64.0,
+          -1572.5
+        ],
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "server_vertical_velocity": -0.0784000015258789,
+        "destination_platform": "6234429062705957337"
+      },
+      "route_preload_requests": 0
+    },
+    {
+      "origin": "f/5/1/port/0",
+      "destination": "f/5/1/island_estate/0",
+      "ticket": "e28e3eb7-a4af-487b-92fa-4a0a674cb279",
+      "paid": 2,
+      "gold_before": 999998,
+      "gold_after": 999996,
+      "native_vehicle": "-4998119900350067906",
+      "native_model": "oak_boat_medium_two_level",
+      "native_arrival_tick": 4811,
+      "actual_alighting": {
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "client_tick_after_exit": 4877,
+        "journey": "return_ferry",
+        "server_tick": 4878,
+        "server_position": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "server_on_ground": true,
+        "native_vehicle": "-4998119900350067906",
+        "leg": 1,
+        "client_position_after_exit": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "server_vertical_velocity": -0.0784000015258789,
+        "destination_platform": "1356794906073400014"
+      },
+      "route_preload_requests": 0
+    }
+  ],
+  "controlled_pause": {
+    "native_millis_after": 1796374551702,
+    "native_vehicle": "-4998119900350067906",
+    "server_position_before": [
+      2950.350404725795,
+      63.5,
+      -1585.1444418106714
+    ],
+    "requested_wall_millis": 24000,
+    "maximum_client_passenger_separation": 3.712893517268457,
+    "kind": "controlled_integrated_server_pause_v1",
+    "native_head_after": [
+      2947.639743964719,
+      63.0,
+      -1587.631990103456
+    ],
+    "ticket": "e28e3eb7-a4af-487b-92fa-4a0a674cb279",
+    "server_tick_before": 4515,
+    "native_head_before": [
+      2947.639743964719,
+      63.0,
+      -1587.631990103456
+    ],
+    "allowed_distance": 48.0,
+    "native_millis_before": 1796374551702,
+    "maximum_client_head_separation": 1.7496123395581171,
+    "world_frames": 566,
+    "server_position_after": [
+      2950.350404725795,
+      63.5,
+      -1585.1444418106714
+    ],
+    "observed_wall_millis": 24000,
+    "server_tick_after": 4515
+  },
+  "controlled_pause_observation_rows": 24,
+  "same_world_reload": {
+    "identities": {
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf",
+      "facilities": "dbeb68a1fc0118464ded9518e6ffbf603c7021fc26fad3fd8e50f6e07b775c56",
+      "construction": "a12d9164c403d98439b4c827999180ea73ca33a1824bab0e90dae36958d3bca7",
+      "rail": "57166cc51102433fcdd17c4464448530a53b2480dc35f545ca92f0d864bd39f3",
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7"
+    },
+    "wallet": 999996,
+    "city_terrain_resampled": false,
+    "native_fleet": [
+      "-7513293016919878400",
+      "-4998119900350067906",
+      "-3391996412988782015",
+      "1559055320454965603"
+    ],
+    "game_tick_delta": 48,
+    "native_millis_delta": 2400
+  },
+  "ticket_reload": {
+    "arrived_count": 2,
+    "tickets": [
+      "0d989f9d-b26a-4e22-a1dd-9dbb73926781",
+      "e28e3eb7-a4af-487b-92fa-4a0a674cb279"
+    ],
+    "duplicate_ticket_count": 0,
+    "route_preload_requests": 0
+  },
+  "manual_visual_review": {
+    "coastal_ferry_leg1_arrival.png": "Player and native wooden ferry are visible beside the destination pier.",
+    "return_ferry_leg1_arrival.png": "Player and native ferry are visible beside the return pier.",
+    "coastal_ferry_leg1_moving.png": "Player is visibly aboard the native ferry on open water; motion itself is established by native receipts rather than this still."
+  },
+  "limitations": [
+    "Paused-clock and reopen acceptance come from unchanged runtime receipts; no dedicated still for those events is retained or claimed.",
+    "Only three of nine original frames were manually viewed; strict verifier checked the complete required frame set.",
+    "No machine-independent performance or universal cold-generation headroom claim.",
+    "One full hosted-log request was issued but its response was not retained after an orchestration error; no successful full-log retrieval is claimed and no repeat was issued."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "root_exact_ranked_site_separation_source_review",
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "full_patch": "c3099097f05b2f182efe5babfbc91d1554f2abc1",
+  "authored_patch": "29fdfd63d7fbb30c3c599fab43d9f08b4c3dea37",
+  "manifest": "fe126564f7cf7aeb37f6a0e1ab8ad4002c9717ed",
+  "full_reconstruction": {
+    "files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+        "original_blob": "c691188913ee1886b67626a5e4284c365c93e4d1",
+        "candidate_blob": "6acf8c9fcae664b90078bcd3ff3923443964ae63",
+        "hunks": 5,
+        "exact_complete_reconstruction": true
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+        "original_blob": "944440972b00657c7397815847ce51a516b1f6c0",
+        "candidate_blob": "6ab5f854e035d941461ef1d13de0ca2071f497b2",
+        "hunks": 6,
+        "exact_complete_reconstruction": true
+      }
+    ],
+    "hunks": 11
+  },
+  "authored_after_observer_reconstruction": {
+    "files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+        "original_blob": "c691188913ee1886b67626a5e4284c365c93e4d1",
+        "candidate_blob": "6acf8c9fcae664b90078bcd3ff3923443964ae63",
+        "hunks": 5,
+        "exact_complete_reconstruction": true
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+        "original_blob": "9e542ff174fd0bc09107f6556adf427d44ec3901",
+        "candidate_blob": "6ab5f854e035d941461ef1d13de0ca2071f497b2",
+        "hunks": 5,
+        "exact_complete_reconstruction": true
+      }
+    ],
+    "hunks": 10
+  },
+  "remote_size_sha256_git_and_current_tree_binding_verified": true,
+  "selected_warmup_guard_generation_and_initial_deadline_exact": true,
+  "complete_9e_observer_exact": true,
+  "source_files": 2,
+  "source_scope": "clientTest only",
+  "reviewed_behavior": [
+    "Immutable room min/max/dimension/instance values captured during the original actual automatic-entry room loop.",
+    "Retained values are bounded and tied to SS-first reset plus saved root/name/seed, without old server/player references.",
+    "All three original ranks are required before live access. Current same-dimension registry rooms supplement retained footprints.",
+    "Exact inclusive original snapshot/cleanup envelope must be disjoint before any chunk work.",
+    "At most16 own native claims; rejected leases remain reserved until cleanup, and all recorded own UUIDs are released by the existing cleanup boundary.",
+    "Original selected-site state restoration, no-BE assertion, native actors/mining/combat/portal work and time bounds remain."
+  ],
+  "limits": [
+    "Static source/byte review, not Java compilation or native runtime qualification.",
+    "No post-rejoin original registry snapshot is inferred.",
+    "The retained run UUID is a reset marker; saved root/name/seed and the existing one-entry-per-rank sequence enforce the reviewed fixture lifetime."
+  ]
+}

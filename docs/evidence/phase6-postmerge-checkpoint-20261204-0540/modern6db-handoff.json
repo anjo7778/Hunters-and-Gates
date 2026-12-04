@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "original_failed_release_modern_handoff",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47242255457,
+  "job_id": 144786832413,
+  "job_conclusion": "failure",
+  "artifact": {
+    "id": 15810916701,
+    "bytes": 32012,
+    "sha256": "bbd3e7488999b6b493cb424eb579def73cf3dd9d69b751fc7dbd5b301f7a4a7b",
+    "original_zip_git_blob": "254f7877c743ce37d22ccdfe712991cbf38facb5",
+    "members": 6,
+    "all_crcs_verified": true
+  },
+  "bundle": {
+    "prefix": "docs/evidence/phase6-release-modern-failure-6dbf8145",
+    "local": "/dev/shm/phase6-ci-release-6db-native-failure/bundle/docs/evidence/phase6-release-modern-failure-6dbf8145",
+    "files": 16,
+    "bytes": 270511,
+    "tree_elements": "b5255a41776fb1647be70da165a2a1c488958b9b",
+    "tree_elements_bytes": 3185,
+    "review": "a8f41f6cbc00359df24560f2ee473c8afde6c55f",
+    "all_blobs_uploaded": true,
+    "independent_arsenal_review": "3cacf45053a0e73d9a7b63ca5eb7a042c33f8eea",
+    "independent_readiness_review": "84cfa2f4df64703e5e03e508cbe72204b503b362"
+  },
+  "facts": {
+    "full_native_xml_records": 1111,
+    "unique_case_pairs": 1102,
+    "passed_records": 1107,
+    "failures": 4,
+    "errors": 0,
+    "skips": 0,
+    "later_isolation_and_absence_steps": "skipped",
+    "log_fetch_attempts": 1,
+    "log_result": "Transport closed; no original job-log bytes",
+    "readiness_snapshot_present": false
+  },
+  "limits": [
+    "Original failure preserved; all four exact pairs also pass in separate27 diagnostic originals without overriding6db.",
+    "Three readiness fixture file hashes match6db and27; complete source trees are not identical.",
+    "Arsenal outcome8 is a fixture progress counter, not a native refusal code. A unique refusal cause is not established.",
+    "No individual chunk IO/ticking state or full-log timing can be reconstructed from this archive.",
+    "No rerun, source/ref/index mutation, deadline change or native/JVM run."
+  ],
+  "supersedes_derived_handoff": "29f53b247ca595eff5cafed1b72a367f2cad4b9f",
+  "precision": "Outcome8 counts scheduled verification callbacks with shared stage/milestone thresholds, not per-attack/hit receipts; prior pinning cast7 passed payment/cooldown and cast8 failed.110+590 is authored scheduling, not measured XML timestamps. Actual refusal/readiness causes remain unresolved."
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "streams": [
+    {
+      "path": "result.original.json.gz",
+      "original_path": "originals/result.json",
+      "decoded_original": {
+        "bytes": 760855,
+        "sha256": "c763bca6df9b1b263f702e08561d81e88753a9f93516e6bbfdf551e663e5f40c",
+        "git_blob": "7d541f478835966255691ab510a03e5133bdca40"
+      },
+      "compressed": {
+        "bytes": 64791,
+        "sha256": "ce1464ae6653ac5b138b81dfc365543e2e30d2a5cbc94b35ec599f7b72536ddc",
+        "git_blob": "edfaa1aa9b3f27c1dd09848afb8b98d844c58f73"
+      },
+      "exact_decode_roundtrip": true
+    },
+    {
+      "path": "diagnostic-latest.original.log.txt.gz",
+      "original_path": "originals/diagnostic-latest.log.txt",
+      "decoded_original": {
+        "bytes": 261184,
+        "sha256": "bbe480d868aa2d02c498e5c41f0f0642fa8d9b06f55ccea9a695cf8e5197658d",
+        "git_blob": "66085d1d17f308435561606e379dc29df7791c1c"
+      },
+      "compressed": {
+        "bytes": 14568,
+        "sha256": "050585ab7911f52879310d4ea60eb461df69bb81723f5a675714d690b4bf2429",
+        "git_blob": "9fef22892c31417493f4efa8ebe112e278d86a17"
+      },
+      "exact_decode_roundtrip": true
+    },
+    {
+      "path": "hosted-job.original.log.txt.gz",
+      "original_path": "original-job.log.txt",
+      "decoded_original": {
+        "bytes": 2273317,
+        "sha256": "2a02ffa7d1678a8611cd5d84b41648f170303724a320d5463c43ea4c0ca6077f",
+        "git_blob": "d6b3b10f5d0ab09f472ae2ebf731ee63990c3a07"
+      },
+      "compressed": {
+        "bytes": 192136,
+        "sha256": "8b705ddd3d9ef7f58251223cd00730459bc769644ac07edd6fe02ac526bcaafe",
+        "git_blob": "11409174337ce21cd8603216ffeb30179fe860fc"
+      },
+      "exact_decode_roundtrip": true
+    }
+  ]
+}

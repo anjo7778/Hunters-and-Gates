@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "kind": "current_source_original_hosted_client_success_local_replay_pending",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 206,
+  "run_id": 47274969211,
+  "run_attempt": 1,
+  "job_id": 144846976876,
+  "head_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "job": {
+    "name": "client-smoke / rendered-client",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-04T05:44:18Z",
+    "completed_at": "2026-12-04T06:04:42Z",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:19Z",
+        "completed_at": "2026-12-04T05:44:20Z"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:20Z",
+        "completed_at": "2026-12-04T05:44:24Z"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:24Z",
+        "completed_at": "2026-12-04T05:44:24Z"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:24Z",
+        "completed_at": "2026-12-04T05:44:24Z"
+      },
+      {
+        "number": 5,
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:24Z",
+        "completed_at": "2026-12-04T05:44:34Z"
+      },
+      {
+        "number": 6,
+        "name": "Prepare verified complete client pack",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:34Z",
+        "completed_at": "2026-12-04T05:44:40Z"
+      },
+      {
+        "number": 7,
+        "name": "Assemble source-only family PR contributions",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-04T05:44:40Z",
+        "completed_at": "2026-12-04T05:44:40Z"
+      },
+      {
+        "number": 8,
+        "name": "Require current family sources and provider indexes",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:40Z",
+        "completed_at": "2026-12-04T05:44:40Z"
+      },
+      {
+        "number": 9,
+        "name": "Inspect exact pinned SLS artwork resolver",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:40Z",
+        "completed_at": "2026-12-04T05:44:44Z"
+      },
+      {
+        "number": 10,
+        "name": "Exercise rendered client and real native skill connection",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T05:44:44Z",
+        "completed_at": "2026-12-04T06:04:21Z"
+      },
+      {
+        "number": 11,
+        "name": "Require current successful client evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:21Z",
+        "completed_at": "2026-12-04T06:04:22Z"
+      },
+      {
+        "number": 12,
+        "name": "Assemble indexed optional visual ZIP collection",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:22Z",
+        "completed_at": "2026-12-04T06:04:22Z"
+      },
+      {
+        "number": 13,
+        "name": "Upload indexed optional visual ZIP collection",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:22Z",
+        "completed_at": "2026-12-04T06:04:23Z"
+      },
+      {
+        "number": 14,
+        "name": "Upload verified optional SLR compatibility artwork",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:23Z",
+        "completed_at": "2026-12-04T06:04:24Z"
+      },
+      {
+        "number": 15,
+        "name": "Upload verified optional Forgeworks materials",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:24Z",
+        "completed_at": "2026-12-04T06:04:26Z"
+      },
+      {
+        "number": 16,
+        "name": "Upload verified optional combat skill artwork",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:26Z",
+        "completed_at": "2026-12-04T06:04:27Z"
+      },
+      {
+        "number": 17,
+        "name": "Upload verified optional Hunter Society materials",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:27Z",
+        "completed_at": "2026-12-04T06:04:28Z"
+      },
+      {
+        "number": 18,
+        "name": "Require current weighted body geometry and appearance evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:28Z",
+        "completed_at": "2026-12-04T06:04:33Z"
+      },
+      {
+        "number": 19,
+        "name": "Require current Phase 3.17 history gameplay and archive evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:33Z",
+        "completed_at": "2026-12-04T06:04:33Z"
+      },
+      {
+        "number": 20,
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:33Z",
+        "completed_at": "2026-12-04T06:04:33Z"
+      },
+      {
+        "number": 21,
+        "name": "Upload bounded client evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:33Z",
+        "completed_at": "2026-12-04T06:04:39Z"
+      },
+      {
+        "number": 40,
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:39Z",
+        "completed_at": "2026-12-04T06:04:39Z"
+      },
+      {
+        "number": 41,
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:39Z",
+        "completed_at": "2026-12-04T06:04:40Z"
+      },
+      {
+        "number": 42,
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:40Z",
+        "completed_at": "2026-12-04T06:04:40Z"
+      },
+      {
+        "number": 43,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T06:04:40Z",
+        "completed_at": "2026-12-04T06:04:40Z"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15814501549,
+    "name": "huntersgates-rendered-client-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "size_in_bytes": 122318681,
+    "digest": "sha256:7338f2c74200bb083d52c7b966c1bd0591ebbb170bcff398bf0fb744c9d770db",
+    "created_at": "2026-12-04T06:04:39Z",
+    "expires_at": "2026-12-11T06:04:34Z",
+    "workflow_run": {
+      "id": 47274969211,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    }
+  },
+  "original_job_log": {
+    "git_blob": "0420b363baf4fd2478934e7245adaa8bda1153fb",
+    "size_bytes": 2344469,
+    "sha256": "853aad3929b6d63346be3a24284e3c5299c19924d7c2783b49e5d4afeaf026c4",
+    "remote_upload_and_independent_readback_verified": true
+  },
+  "exact_original_line_selection": {
+    "size_bytes": 1751,
+    "sha256": "f6b661a81e0d942fe6a14ceeaeb3399a699712aacd649df83c530b39037109b9",
+    "git_blob": "3a6d1c68fcf62ec2f4bb587cf2181adfe42946d5",
+    "source_line_numbers_1_based": [
+      35,
+      107,
+      109,
+      134,
+      136,
+      137,
+      14771,
+      14800,
+      15003,
+      15020,
+      15081,
+      15082
+    ],
+    "rule": "Exact complete selected lines from the original decoded job log, original order, LF join and terminal LF."
+  },
+  "actual_original_outcomes": {
+    "runtime": {
+      "marker": "HUNTERS_GATES_CLIENT_SMOKE_PASSED",
+      "checks": 5687,
+      "screenshots": 653,
+      "log_line": 14771
+    },
+    "strict_client": {
+      "status": "PASS",
+      "log_line": 14800,
+      "reported_abilities": 322
+    },
+    "strict_appearance": {
+      "status": "PASS",
+      "log_line": 15003
+    },
+    "strict_history": {
+      "status": "PASS",
+      "log_line": 15020
+    },
+    "checkout_lines": [
+      35,
+      107,
+      109,
+      134,
+      136,
+      137
+    ]
+  },
+  "local_review": {
+    "status": "INCOMPLETE_ENVIRONMENT_UNAVAILABLE",
+    "archive_digest_independently_confirmed": false,
+    "all_archive_crcs_confirmed": false,
+    "unchanged_client_verifier_replay_complete": false,
+    "unchanged_appearance_verifier_replay_complete": false,
+    "unchanged_history_verifier_replay_complete": false,
+    "original_pngs_visually_reviewed": [],
+    "explanation": "Environment became unavailable during the local download/preservation orchestration. The download session reported exited but its result was not collected, so no local archive or replay result is asserted. No further local attempts were made after the unavailability signal."
+  },
+  "source_verifier_binding_receipt": "47078b6f438342f23fac74b1c5db96e7083a43d5",
+  "limits": [
+    "Actual runtime marker and all three hosted verifier passes are original log facts, distinct from local independent replay.",
+    "API artifact digest/size are original metadata, not an independently computed archive hash in this receipt.",
+    "No selected-frame visual claim, complete release qualification, publication or activation is made.",
+    "Windows NPC failure and standalonefa2d results remain separate source/component evidence."
+  ]
+}

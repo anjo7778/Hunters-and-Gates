@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scope": "Independent exact-byte branch-only wrapper delta review",
+  "parent": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "before_blob": "992b03996234369f56ff976d98561d0b62ebd9ee",
+  "after_blob": "d606e4e08743bd02eff6efe218d270b62e3b5730",
+  "before_identity": {
+    "size_bytes": 8856,
+    "sha256": "25494fc3250b665f2cc6c86e303cf8816f88f520dc56b3f0407b904ca7f9b50c",
+    "git_blob": "992b03996234369f56ff976d98561d0b62ebd9ee"
+  },
+  "after_identity": {
+    "size_bytes": 8860,
+    "sha256": "270089b17e4c562d25be1da9782726d178432309adb49c15ae68982b7953c389",
+    "git_blob": "d606e4e08743bd02eff6efe218d270b62e3b5730"
+  },
+  "path": ".github/workflows/phase6-windows-initial-boss-diagnostic.yml",
+  "only_replacement": {
+    "before": "diagnostic/phase6-windows-initial-boss-20261204",
+    "after": "diagnostic/phase6-windows-boss-lifecycle-20261204",
+    "occurrences": 2
+  },
+  "exact_full_file_reversal_pass": true,
+  "unchanged": "All13 existing steps, original Windows commands,40-minute job bound, action pins, permissions, Java flags, provider/native/NPC verification, original conditional collector and artifact retention remain byte-identical to reviewed992b.",
+  "limitations": [
+    "This validates only the workflow branch substitution; the lifecycle source delta requires its own review.",
+    "No workflow execution, reference mutation or runtime acceptance occurred in this review."
+  ]
+}

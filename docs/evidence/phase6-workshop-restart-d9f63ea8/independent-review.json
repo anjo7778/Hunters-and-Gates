@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "kind": "independent_original_evidence_review",
+  "status": "passed",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "workflow_run": 47227833503,
+  "source_checkout_contract": "The restart workflow explicitly checks out the PR head SHA d9 and requires git HEAD equality; the retained prepared source manifests independently match that exact checkout.",
+  "tracked_source_clean_before_and_after": true,
+  "verifier": {
+    "path": "tools/verify_workshop_restart.py",
+    "bytes": 18342,
+    "sha256": "237b7e6c5affd369d5b4782afc935b785b1d8270a639d0114c8654d4e0dcf6e9",
+    "git_blob": "5580aff33a5d73cbf289020b4b8f8822c59c5d07"
+  },
+  "workflow": {
+    "path": ".github/workflows/phase6-workshop-restart.yml",
+    "bytes": 3442,
+    "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+    "git_blob": "25074473744e00f55d64fafc54136238db8408f6"
+  },
+  "local_execution": "Python evidence checks and read-only Git only; no Java, Gradle, Minecraft, native replay or recompilation.",
+  "providers": [
+    {
+      "provider": "Linux",
+      "workflow_run": 47227833503,
+      "job_id": 144686737593,
+      "artifact_id": 15786033255,
+      "archive": {
+        "bytes": 6109708,
+        "sha256": "01f51c633e825e3b0a3a51021159f235e5fd9f8b888487b71468f8000eee399e",
+        "git_blob": "0194e9a00a3f11f27d8c7059774b0f74b11d2186"
+      },
+      "archive_git_blob_is_computed_only_not_uploaded": true,
+      "archive_members": 139,
+      "all_crcs_verified": true,
+      "all_extracted_members_equal_original_zip": true,
+      "all_original_inputs_unchanged_after_verifier": true,
+      "strict_result_equals_original_qualification_and_provider_receipts": true,
+      "strict_result_equals_independent_cli_receipt": true,
+      "source_rows_compared_with_exact_checkout": 2961,
+      "source_mismatches": 0,
+      "prepared_manifest": {
+        "bytes": 1335072,
+        "sha256": "731ef6f3646ea73fa2aa6185f1571b84edab98e5520450c99347783c75201875",
+        "git_blob": "3e707c7e1feeb66844b814db0356d2f755156b98"
+      },
+      "compiled_rows_retained_from_original_hosted_manifest": 4790,
+      "native_jar_rows_retained_from_original_hosted_manifest": 15,
+      "compiled_class_or_runtime_jar_bytes_reverified_locally": false,
+      "strict_result": {
+        "schema": 1,
+        "status": "passed",
+        "source": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "source_mode": "exact_committed",
+        "cases": [
+          {
+            "cut": "furnishing_intent",
+            "run": "e4cbf242-c5e1-48aa-8539-4b5d9b035261",
+            "outcome": "protected_incomplete_furnishing",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 0,
+            "native_resume_ticks": 400,
+            "no_replay_ticks": 400
+          },
+          {
+            "cut": "fuel_witness",
+            "run": "f63fafcb-38ad-4feb-ba17-b9f8d73b72ff",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "staged_witness",
+            "run": "9e35e5db-4985-40d7-b1d6-0bd245d2507e",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "collecting_intent",
+            "run": "4af49316-f64d-4b81-b49d-bda3c005226c",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1515,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "capture_witness",
+            "run": "8dbdc779-3b20-4d8c-a87e-315437267066",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "released_markers",
+            "run": "79738948-f110-4630-8714-99c7c9006af2",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1579,
+            "no_replay_ticks": 300
+          }
+        ],
+        "expected": 6,
+        "passed": 6,
+        "manifest": {
+          "sha256": "731ef6f3646ea73fa2aa6185f1571b84edab98e5520450c99347783c75201875",
+          "source_files": 2961,
+          "compiled_files": 4790,
+          "native_jars": 15
+        },
+        "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+      },
+      "original_recovery_xml": [
+        {
+          "cut": "furnishing_intent",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 256,
+          "sha256": "eb5d27aa5a7aa96f701ddc6fae251c13b208e6a363106e091718cd53da636005",
+          "git_blob": "afaaf51179adfd0cb7f43077739a4089ee9856d8"
+        },
+        {
+          "cut": "fuel_witness",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 256,
+          "sha256": "4ea4f9e3e06987cfc463fd80c27279fc34190fc0e111ad0fd53b8598b3fc0863",
+          "git_blob": "b9b699b8a701244b4b5436ef6c80a4868ee99db9"
+        },
+        {
+          "cut": "staged_witness",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 257,
+          "sha256": "0c9da81b39e7bd764e608fe2cf8d98e340713b814f813154c510a5aa808962a9",
+          "git_blob": "59d708006758542cbb9a54f4cfaa162c391b1a2c"
+        },
+        {
+          "cut": "collecting_intent",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 257,
+          "sha256": "62d02a24b60146d5bcbfbd4d5b34634ce3d16eb20c1b504a1589ed0a156d0080",
+          "git_blob": "2af20acedf4bf1afb3ee7879dfb24c9e6b3a2c41"
+        },
+        {
+          "cut": "capture_witness",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 257,
+          "sha256": "13cabec5967ce6c26128c42c1632e678e2d6fbe5b4b51b999f2805510714efc2",
+          "git_blob": "18067c1d579290fc62a0718e49ef75cb26cb3992"
+        },
+        {
+          "cut": "released_markers",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 257,
+          "sha256": "07fad9a06d877ee9a57958061a963e18abca1a074db60bd8e6b0a1d88b64acc9",
+          "git_blob": "f1be2c63eb1c0198b3c92c7634aae0ba95722abb"
+        }
+      ]
+    },
+    {
+      "provider": "Windows",
+      "workflow_run": 47227833503,
+      "job_id": 144686737914,
+      "artifact_id": 15784534909,
+      "archive": {
+        "bytes": 6100135,
+        "sha256": "d6e8682078f741e3c89ed1c9ac692e2e29ffc5711e50d6fa469f750c517fb8d0",
+        "git_blob": "98dbc90664e6c144c4aacb1a093eaa4402c87218"
+      },
+      "archive_git_blob_is_computed_only_not_uploaded": true,
+      "archive_members": 139,
+      "all_crcs_verified": true,
+      "all_extracted_members_equal_original_zip": true,
+      "all_original_inputs_unchanged_after_verifier": true,
+      "strict_result_equals_original_qualification_and_provider_receipts": true,
+      "strict_result_equals_independent_cli_receipt": true,
+      "source_rows_compared_with_exact_checkout": 2961,
+      "source_mismatches": 0,
+      "prepared_manifest": {
+        "bytes": 1339291,
+        "sha256": "0b98f790f9a9050fc2b1eeb1ffa05f22dbbd5ccdb67bc25cfd48165544aa64a9",
+        "git_blob": "aba56c8d14eb0e788121d36b2dac3b53765e5a56"
+      },
+      "compiled_rows_retained_from_original_hosted_manifest": 4790,
+      "native_jar_rows_retained_from_original_hosted_manifest": 15,
+      "compiled_class_or_runtime_jar_bytes_reverified_locally": false,
+      "strict_result": {
+        "schema": 1,
+        "status": "passed",
+        "source": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "source_mode": "exact_committed",
+        "cases": [
+          {
+            "cut": "furnishing_intent",
+            "run": "b2bf539f-3433-44cf-b4f7-170bf77e97b5",
+            "outcome": "protected_incomplete_furnishing",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 0,
+            "native_resume_ticks": 400,
+            "no_replay_ticks": 400
+          },
+          {
+            "cut": "fuel_witness",
+            "run": "d6e68201-127c-4459-bb94-096f4aa66c36",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "staged_witness",
+            "run": "81e10cf4-9412-41a0-bbe8-16c840bab702",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "collecting_intent",
+            "run": "092d6f8c-a293-4ca3-b940-f32951e30f78",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1501,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "capture_witness",
+            "run": "1be0b7f5-743c-45a8-b109-49dcafefee76",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1719,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "released_markers",
+            "run": "3b6010f0-353b-46e6-a50e-ab326f8692ca",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1579,
+            "no_replay_ticks": 300
+          }
+        ],
+        "expected": 6,
+        "passed": 6,
+        "manifest": {
+          "sha256": "0b98f790f9a9050fc2b1eeb1ffa05f22dbbd5ccdb67bc25cfd48165544aa64a9",
+          "source_files": 2961,
+          "compiled_files": 4790,
+          "native_jars": 15
+        },
+        "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+      },
+      "original_recovery_xml": [
+        {
+          "cut": "furnishing_intent",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 256,
+          "sha256": "a2bacac3536037355ac511c72527c161067c3eb8b905f97dcdd53511f82a96f4",
+          "git_blob": "e5fd5058c139b24d27e83f1e1b69f60e5d156f28"
+        },
+        {
+          "cut": "fuel_witness",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 256,
+          "sha256": "62852dc6737e4d4d6c97fb4578006adc6a88aa4cffc45fff1268c15ac8a4308d",
+          "git_blob": "9acbe49c876cd99f27c0dc1cab6e0b5dee3ee095"
+        },
+        {
+          "cut": "staged_witness",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 256,
+          "sha256": "92aceac7a16a11c1d00417e90d24e7e3619da934bbecc1ac5626228bf7d8df4a",
+          "git_blob": "2d09c75a16c702c19d30cd72aeba6f9735c898ee"
+        },
+        {
+          "cut": "collecting_intent",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 256,
+          "sha256": "e4750ec496b36409b9f0e5c33fda843184a99eb9b49752946550ba21e8515162",
+          "git_blob": "125126da38fce66755ac08e4f2b3b1b147c4120f"
+        },
+        {
+          "cut": "capture_witness",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 257,
+          "sha256": "a1dfd8c45bc646bf08b641bd28c8540736fb9e4d2cd7c3ea9b59d98d639e6653",
+          "git_blob": "45ffcedd0ec7f8b23afe48bbdbe90144b80a6696"
+        },
+        {
+          "cut": "released_markers",
+          "testcases": 1,
+          "failures_errors_skips": 0,
+          "bytes": 257,
+          "sha256": "49fd6b8b9f3c37dcd3b63b5aafc5b6b81658dd07a3cd99a24aa1a4db028c75ea",
+          "git_blob": "2a4c128c0eb6aea9483468539626d3d6937b315f"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual abrupt-process native world recovery on the recorded Linux/ext4 and Windows/NTFS providers. This is not hardware power-loss atomicity, all possible providers, or a new native execution.",
+  "custody_original_storage": "Complete original ZIPs, including native world/region/NBT bytes, remain outside the source tree; the compact evidence bundle retains original JSON/XML, losslessly compressed prepared manifests, complete member identities and this derived review."
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "final_author_handoff_single_client_test_observation",
+  "parent_commit": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "parent_tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+  "base_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+  "source": {
+    "size_bytes": 57072,
+    "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+    "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+  },
+  "patch": {
+    "size_bytes": 9013,
+    "sha256": "2ad4db424a44b642e11f289967fd0cc770160d7a5ee6b6cb2d43dd44246eadd1",
+    "git_blob": "9230192913b5c5e724f45d781478de7a64ba3882"
+  },
+  "source_elements": {
+    "size_bytes": 213,
+    "sha256": "b564a27cb0e3bd893d7af92700d31b2311a6105c1df95ba52bbf0bc8424afd16",
+    "git_blob": "d510df2ff021a6b79ffc7574855a3acdbfc34340"
+  },
+  "evidence_elements": {
+    "size_bytes": 1572,
+    "sha256": "a8ef5a4ac5c9f04e2bf86322f0f1c3adba7ca92648ce91763b7c1928bd91d347",
+    "git_blob": "9353806ea6407b4ecb16fa940053bb2f6a6ceb55"
+  },
+  "inventory": {
+    "size_bytes": 3221,
+    "sha256": "7bf9a9543f29a627290d78ed9e6a13a52320975d7ca4d6f14c0e64587dd3c2e9",
+    "git_blob": "9d565d402340d030444521e3fbe98f5ed1b10b1c"
+  },
+  "evidence_prefix": "docs/evidence/phase6-lectern-sync-observation-29ce7e33",
+  "evidence_file_count": 8,
+  "evidence_bytes": 33256,
+  "author_review_blob": "2ccec8e22a6dbcd6698e83627129642c9f93889a",
+  "root_review_blob": "c0f6ebb26710a7985d7b6f6ec3260e6275cb7eaa",
+  "native_api_binding_blob": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f",
+  "public_api_linkage_blob": "c54dc95f05908b91e7dd3787d70910bb9d780085",
+  "native_peer": "Separately provided by /root/merge_native_systems; this author handoff does not invent its outcome or receipt.",
+  "wrapper": "Root-owned separate complete original journey wrapper; not part of this one-file author source map.",
+  "actual_uploaded": true,
+  "refs_changed": false,
+  "canonical_sources_changed": false,
+  "jvm_or_native_execution": false,
+  "scope": "Observation only. Original six-term predicate, two target lookups, all guards/actions/deadlines and bounded cadence retained. Every short-circuited or unavailable observation is explicit; no guessed repair.",
+  "stopped_optional_tests_per_root": true
+}

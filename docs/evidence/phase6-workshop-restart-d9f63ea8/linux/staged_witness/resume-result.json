@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "run": "9e35e5db-4985-40d7-b1d6-0bd245d2507e",
+  "cut": "staged_witness",
+  "stage": "resume",
+  "pid": 3414,
+  "process_started": "2026-12-03T23:36:23.320Z",
+  "started": "2026-12-03T23:36:46.770839432Z",
+  "provider": "sun.nio.fs.LinuxFileSystemProvider",
+  "file_store": "ext4",
+  "os": "Linux",
+  "java": "21.0.13.1",
+  "world": "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/workshop-restart/runs/90caae02-7709-4a05-b7fc-5feb3db0e0f5/staged_witness/native-world",
+  "boot_time": 21,
+  "native_seed": 606,
+  "checkpoint_observations": [
+    {
+      "nanos": 5737625,
+      "owner": "machines",
+      "success": true,
+      "tick": 842
+    },
+    {
+      "nanos": 511142511,
+      "owner": "society",
+      "success": true,
+      "tick": 842
+    },
+    {
+      "nanos": 481700251,
+      "owner": "society",
+      "success": true,
+      "tick": 1042
+    },
+    {
+      "nanos": 4497694,
+      "owner": "machines",
+      "success": true,
+      "tick": 1042
+    },
+    {
+      "nanos": 311377930,
+      "owner": "society",
+      "success": true,
+      "tick": 1042
+    },
+    {
+      "nanos": 3621203,
+      "owner": "machines",
+      "success": true,
+      "tick": 1242
+    },
+    {
+      "nanos": 291105720,
+      "owner": "society",
+      "success": true,
+      "tick": 1242
+    },
+    {
+      "nanos": 260507055,
+      "owner": "society",
+      "success": true,
+      "tick": 1242
+    },
+    {
+      "nanos": 393020781,
+      "owner": "society",
+      "success": true,
+      "tick": 1442
+    },
+    {
+      "nanos": 3313263,
+      "owner": "machines",
+      "success": true,
+      "tick": 1442
+    },
+    {
+      "nanos": 2513156,
+      "owner": "machines",
+      "success": true,
+      "tick": 1442
+    },
+    {
+      "nanos": 575843174,
+      "owner": "society",
+      "success": true,
+      "tick": 1442
+    }
+  ],
+  "same_native_world": true,
+  "exact_native_owners_loaded": true,
+  "exact_controller_checkpoint_loaded": true,
+  "supplier_playerdata_loaded": true,
+  "supplier_observer_loaded": true,
+  "baseline_time": 21,
+  "interruption_time": 721,
+  "resume_owner_sha256": {
+    "level.dat": "6968397b29828da56855f0de9ddeb14dda2997daa1037c50b5930d80ff1f7695",
+    "data/hunter_society.dat": "7fb86feaff9e90e90b84a4514e97a8df82af3aa69f1b16a4aa0cef4b90e95b3d",
+    "data/huntersgates_countries.dat": "8101b8a443a453197eeb35b340d61bb58a3aa51ab53d6690a777503a295d75ff",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/e71a6bf8-591e-45d9-9954-1145e09dc2ac.dat": "0d9d5901295890cee65d7d8ab8e14657ee8d398b761997e7c1b16acdd3d09404",
+    "region/r.1367.1367.mca": "3af18fe60d26343716dc8fa36d2b4eed4958a199d5061e4c7ed8699f4617e050",
+    "entities/r.1367.1367.mca": "b81444cf3932ed5c35ffaed74241673c0eb431fa9ccbd38ce92498c3acbe5db5"
+  },
+  "level_dat_startup": {
+    "original_sha256": "e6c0dbf6e3d8a423ef67ae2680af781247031806a45f9a02f3f81717d488b8f1",
+    "original_last_played": 1796340975513,
+    "loaded_sha256": "6968397b29828da56855f0de9ddeb14dda2997daa1037c50b5930d80ff1f7695",
+    "loaded_last_played": 1796341002721,
+    "native_data_unchanged": true
+  },
+  "original_body_loaded": true,
+  "original_body": "6134eb0f-176e-4686-8136-e734805daafe",
+  "status": "passed",
+  "outcome": "completed_exactly_once",
+  "finished_tick": 1743,
+  "observed_resume_ticks": 1701,
+  "no_replay_ticks": 300,
+  "original_hunter": "928ec59f-260f-4fb3-adc8-a85bd1edd9d5",
+  "original_supplier": "e71a6bf8-591e-45d9-9954-1145e09dc2ac",
+  "original_job": "e399ee66-f0f1-4887-97ee-b98c9c9f11ac",
+  "original_lots": [
+    "fa26ff4b-7fa9-43af-a636-8d39a0bb4c48",
+    "7d084e20-5b0d-4e40-9fae-058135585fae",
+    "448d6a90-1151-4e37-b0ab-c82e11e4f530"
+  ],
+  "hunter_gold": 997,
+  "supplier_gold": 503,
+  "combat_xp": 0,
+  "production_count": 1,
+  "peak_mana": 320,
+  "recipe_mana": 50,
+  "remaining_mana": 270,
+  "verified_pre_shutdown_owner_sha256": {
+    "level.dat": "5fccb3b32b6f2e7caf55be61ee9ed819eb228add2b03ab2a5bfd407693311a72",
+    "data/hunter_society.dat": "b55f177a488ec79fe766cd59ef98d96b31424077279da38a035689c73a06f967",
+    "data/huntersgates_countries.dat": "486b3b596ac588c217808bab9bdc51d909e9cc138a020e493f5eace5202ab0da",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/e71a6bf8-591e-45d9-9954-1145e09dc2ac.dat": "0d9d5901295890cee65d7d8ab8e14657ee8d398b761997e7c1b16acdd3d09404",
+    "region/r.1367.1367.mca": "e88a662c768cae0709b8c9f77a2cfcfeeee716d5452cea34737bfdf5f6e6224b",
+    "entities/r.1367.1367.mca": "b227e5cf5cdb5f728e9c048b65c9945d0d84777e13f1d9a4a1496b5e563efaa6"
+  },
+  "result_nbt_sha256": "ee9f4b7a8778f88289df000c3eb27a73d260e509e94feb7ea747ace29e50e40a",
+  "reported_at": "2026-12-03T23:37:04.743416170Z"
+}

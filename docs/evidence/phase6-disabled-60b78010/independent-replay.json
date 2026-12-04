@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "diagnostic_completed",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "source_identity": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "city_audit_acceptance": false,
+  "matched_manifest_chunks": 98,
+  "explicit_FULL_requests": 196,
+  "base_height_samples_equal": true,
+  "feature_pipeline_equal": true,
+  "differing_hash_chunks": 97,
+  "differing_count_chunks": 97,
+  "different_block_ids": 62,
+  "entire_original_comparison_reproduced_byte_for_byte": true,
+  "new_native_execution": false
+}

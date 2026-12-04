@@ -1,0 +1,11 @@
+# Phase 6 final-source qualification preparation
+
+Status: source review complete; native qualification, release, and activation pending.
+
+This candidate combines the two S-site cleanup-overlap corrections validated by original run 47316082727 with the current client observation sources and the reviewed fresh-opening Metro correction. Selection starts from integration commit 60b78010071ae6f75c6512a1f1bd585a65ec01c9; only docs/evidence leaves are imported from checkpoint 4ff5aa6272bdf494510c57d86bb2926c21dec2ae. No historical diagnostic workflow or source is imported from that checkpoint.
+
+The original 9e120065 run failed at the native schedule deadline for metro_transfer leg 1, before AIR. Its original ticket-admission operands first reject door_multiplier=-1 at the production closed-door guard. Later short-circuited predicates remain unmeasured. Both preceding TRAIN paths were flat at Y85; the Metro path traversed Y85/Y84. The new controller prepares on an existing fully supported goal, holds the same player and support using ordinary crouch, observes a real closure of the same vehicle, and waits for the same exact freshly eligible open door before using the original entry logic. Original authority, ticket custody, bounds, no-door height guard, floor/rider input, and deadlines remain unchanged.
+
+The correction has source and patch review, not a native pass. The final candidate must earn all 21 required checks on its exact source and actual PR test merge. Passing component diagnostics cannot replace those results. Release prerequisites and publisher, immutable public alpha.2, separate 16-archive/schema3 activation, released-pack server validation, and Windows install/update/rollback/resync/repair remain pending. Final status documents are intentionally not marked complete.
+
+The selected tree preserves all 2,653 production leaves and all 19 canonical workflows. The 16 changed or added source files are client-test sources/resources. Opt-in observation controls remain off in canonical workflows. Read-only evidence helpers and their historical results are retained as documentation, not active workflows. Complete source and custody details are in source-selection.json and the referenced original evidence.

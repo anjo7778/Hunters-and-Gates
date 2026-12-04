@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "outcome": "No material issue found in the exact90abe adjacent native-floor input correction",
+  "reviewer": "merge_native_systems",
+  "source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "base": {
+      "bytes": 112194,
+      "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+      "git_blob": "65cacb985a37d502887307c7e602285544ca6899"
+    },
+    "candidate": {
+      "bytes": 114461,
+      "sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc",
+      "git_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    "patch": {
+      "bytes": 4422,
+      "sha256": "bf6266c85b1daf342b42ef6382064b952166e0fbaeeaa69e35238d26d0539970",
+      "git_blob": "518e00b4aa587795733fdac3e1e329092f951ac7"
+    }
+  },
+  "exact_byte_checks": {
+    "full_diff_reproduced_exactly": true,
+    "strict_patch_applied_in_memory": true,
+    "hunks": [
+      {
+        "old_start": 649,
+        "old_lines": 14,
+        "new_lines": 15
+      },
+      {
+        "old_start": 671,
+        "old_lines": 6,
+        "new_lines": 41
+      }
+    ]
+  },
+  "scope": "Independent read of the complete two-hunk delta and unchanged caller; static algorithm/API and original native-model binding. No source edits, JVM, native replay or duplicate control execution.",
+  "native_binding": {
+    "handoff": "42474764551e5365576df015e93d58e7673d8cef",
+    "report": "6e7f7a2d04ea56697fa9086dc2ca19688c5eef4c",
+    "source": "30de8150133501ccf37099611e6959dc0f5514a8",
+    "original_log": "0afa2ce1f2948c67a7a530f8f75900ce9f99ed16",
+    "full_pinned_jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "static_total_floors": 12,
+    "existing_floor_bound": 32
+  },
+  "findings": [
+    "Only candidate selection in continueRailRiderInput and the pure railFloorSegment helper differ from65cac. Endpoint polling and all other fixture behavior remain byte-identical.",
+    "Every target remains inside one original floor rectangle after applying the actual player half-width plus0.0001m on all sides. The existing local and transformed horizontal displacement checks retain the0.5m bound.",
+    "The old requirement that the goal rectangle already contain the center is replaced by native start containment in an original rectangle with exactly the goal floor's maxY. Participating rectangles retain the existing native vertical containment test; targetY equals startY.",
+    "The helper clips each center segment against the original rectangle's closed X/Z intervals, intersects with[0,1], sorts the resulting intervals and requires continuous coverage through1. A strict comparison rejects a positive uncovered interval; there is no added gap epsilon or bounding hull.",
+    "Different-height bridges, missing start support, a goal outside the original goal floor and a vertical step are refused. Starting overhang is allowed only as already represented by the native center; the goal still retains the full footprint inset.",
+    "The existing cache floor limit is32. Each helper also refuses a33rd scanned rectangle. This is a per-helper scan bound, not a claim of only32 total rectangle reads across all possible target goals; multiple bounded pure checks may occur within one selection call.",
+    "Exact player, vehicle, car, model, original native doorway and cache checks remain. The caller requests only ordinary yaw/forward-key input. It introduces no native rider assignment, packet, teleport, block edit or floor geometry.",
+    "The original32 forward requests, crouch release, relative-motion observation and sole authoritative server-riding acceptance are unchanged. The candidate does not itself declare successful boarding.",
+    "AABB/Vec3 and Java collection imports are already present. Comparator inference is constrained by ArrayList<double[]> and the existing native floor list implements Iterable<AABB>. No new native accessor or Mixin is introduced.",
+    "The pinned native boxContains method is the same public pure predicate already used by the caller. The new helper drives no tasks and reads no new world, authority, clock or entity state."
+  ],
+  "existing_controls": {
+    "scope": "Read the11 CI arithmetic controls and its independent exact-rational partition oracle; no rerun or Java execution claim.",
+    "receipt": {
+      "bytes": 2211,
+      "sha256": "5c3b5d5cbeb42126c6fae390bb218e51673c4655e25235eb18ce3ca2f290f6cd",
+      "git_blob": "d1be7a553d939344f022dfcf3bc5934d0aaaaee1"
+    },
+    "cases": [
+      "recorded_strip_to_actual_main_floor",
+      "same_floor_ordinary_small_input",
+      "reverse_direction_touching_seam",
+      "positive_gap_is_not_bridged",
+      "different_height_strip_is_not_bridge",
+      "missing_start_support",
+      "goal_outside_goal_floor",
+      "vertical_step_is_not_flat_segment",
+      "exact_32_box_cap",
+      "over_32_box_cap",
+      "diagonal_crossing_uncovered_hole"
+    ],
+    "derived_target": [
+      0.8248999880790711,
+      1,
+      0.6089318835359452
+    ],
+    "derived_distance": 0.33473425505122134
+  },
+  "limits": [
+    "The original return branch was not instrumented. Static native construction and source prove target ineligibility if execution reaches the old loop with that cache; the zero-input event does not uniquely identify every earlier guard or callback outcome.",
+    "Center coverage and a fully inset target do not establish full-footprint support at the initially overhanging point or every intermediate point.",
+    "Native public rider offset is cached client state, not proof of current server riding admission. The future run must still obtain the unchanged authoritative acknowledgment.",
+    "The original30de height-loss failure remains explicit and its cause is not attributed by this audit.",
+    "No native compilation, final-source gate, old-failure cure, clock/deadline change or acceptance waiver is claimed."
+  ]
+}

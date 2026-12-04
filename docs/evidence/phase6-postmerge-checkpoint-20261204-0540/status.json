@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "kind": "phase6_postmerge_checkpoint",
+  "recorded_at_utc": "2026-12-04 05:39:41 UTC",
+  "previous_evidence_commit": "f38d420a9ec1368282e171ac2336dfa7981bfb80",
+  "current_source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "current_source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "current_test_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "current_main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "release_branch_head": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_registration": {
+    "required_leaves": 21,
+    "registered_leaves": 21,
+    "registered_workflows": 8,
+    "status_counts": {
+      "queued": 19,
+      "in_progress": 1,
+      "success": 1
+    }
+  },
+  "source_qualification_complete": false,
+  "alpha2_published": false,
+  "active_pack": "0.6.0-alpha.1",
+  "original27": {
+    "core": {
+      "original_zip": {
+        "bytes": 816463,
+        "sha256": "9280ff14a145b1a1e752b56fff130d7eda98f96797b7ffd5e914a0e74e0513d9"
+      },
+      "crc_verified_members": 252,
+      "native": [
+        {
+          "path": "gametest-world/gametest-results.xml",
+          "cases": 1011,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "f7386a24f9bd17a4e629f6df6bd40be74c49a4c8a888423b287e9014b69e78ba"
+        },
+        {
+          "path": "god-acquisition/native.xml",
+          "cases": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "cd871bbe24a78cc54b2e6887aa4980faa6b36f724f185b2d2bc76572568a634e"
+        },
+        {
+          "path": "npc-aegis-acquisition/native.xml",
+          "cases": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "998c4c7c69cf5d1918db75b15dc9b455cfe00b62340fee75ba6f1f8837acf4ea"
+        }
+      ],
+      "unit": {
+        "xml_files": 232,
+        "cases": 951,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "missing_required_xml": [
+        "gametest-without-society/gametest-results.xml"
+      ]
+    },
+    "city": {
+      "original_zip": {
+        "bytes": 51408,
+        "sha256": "277a0cca3dabb9876f77c43f5dd0d977d5fa9fd3afbb37867f7a4fb3166ab1f8"
+      },
+      "crc_verified_members": 5,
+      "native": [
+        {
+          "path": "native.xml",
+          "cases": 1052,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "8bca983c4fdb196d3d88fa30282447ac9591d289f00bb1507e02bb2cab75b029"
+        }
+      ],
+      "unit": {
+        "xml_files": 0,
+        "cases": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "missing_required_xml": []
+    },
+    "modern": {
+      "original_zip": {
+        "bytes": 96635,
+        "sha256": "a9a31e93b6bdcbcc61f460a53c502c95227708ab94b0637559bad9dfaf9215dd"
+      },
+      "crc_verified_members": 14,
+      "native": [
+        {
+          "path": "diagnostic-context/native.xml",
+          "cases": 1111,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636"
+        },
+        {
+          "path": "full-native.xml",
+          "cases": 1111,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636"
+        },
+        {
+          "path": "without-society.xml",
+          "cases": 681,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "8746d593728267df620487e3fac370a63f834773f0f7910ae52a86685a9b7dea"
+        }
+      ],
+      "unit": {
+        "xml_files": 0,
+        "cases": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "missing_required_xml": []
+    }
+  },
+  "original6db_modern": {
+    "members_crc_verified": 6,
+    "xml_records": 1111,
+    "failures": [
+      {
+        "class": "huntersgates:formation_arena",
+        "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+        "message": "(5682653, -60, -13698769) Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome=8 mana=11000.0 -> 11000.0 cost=440 position=(5682661.5, -58.0, -1.36987605E7) mastery=ADVANCED constructs=0"
+      },
+      {
+        "class": "huntersgates:empty",
+        "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+        "message": "(5682677, -60, -13695527) Native fire fixture did not obtain ticking entity sections"
+      },
+      {
+        "class": "huntersgates:empty",
+        "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+        "message": "(5682664, -60, -13695461) Native recovery fixture entity chunks did not become ready"
+      },
+      {
+        "class": "huntersgates:empty",
+        "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+        "message": "(5682651, -60, -13695423) net.minecraft.gametest.framework.GameTestAssertException: The explicit residence fixture must finish native entity IO and enter ticking status"
+      }
+    ]
+  },
+  "required_next_steps": [
+    "Complete all21 source leaves against the synchronized candidate and actual tested merge tree.",
+    "Merge only qualified exact source and advance the release branch normally to the actual source commit.",
+    "Complete all12 release leaves and immutable publication.",
+    "Finalize the actual released JAR in the16-archive schema3 managed pack, then separately qualify released-pack server and genuine Windows install/update/rollback/resync/repair before activation."
+  ],
+  "scope": "Additive evidence checkpoint only. No production, test, workflow, main, release or activation change is made by this evidence commit."
+}

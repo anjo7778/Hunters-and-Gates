@@ -1,0 +1,763 @@
+{
+  "air_legs": [
+    {
+      "actual_alighting": {
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "client_tick_after_exit": 54502,
+        "destination_platform": "7818226122609919893",
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "journey": "private_charter",
+        "leg": 1,
+        "native_vehicle": "-7819381510215592051",
+        "server_on_ground": true,
+        "server_position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "server_tick": 54503,
+        "server_vertical_velocity": -0.0784000015258789
+      },
+      "arrival_branch": "ordinary_destination_platform",
+      "boarding_native_elapsed_millis": 417950,
+      "boarding_wall_elapsed_millis": 417940,
+      "complete_original_terminal_observation": {
+        "allowed_distance": 62.0,
+        "allowed_step": 32,
+        "arrived_observed": true,
+        "destination_exit": {
+          "arrival_facility_ready": true,
+          "arrival_player_distance_squared": 0.25,
+          "below": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "chunk_loaded": true,
+          "collision_query_chunks_loaded": true,
+          "exit_facility_ready": true,
+          "feet": "Block{minecraft:air}",
+          "head": "Block{minecraft:air}",
+          "native_exit_no_collision": true,
+          "nearby_entities": [
+            {
+              "alive": true,
+              "bounds_intersect_exit": true,
+              "id": "2c6c04d7-358b-3034-a651-77d6014b06da",
+              "position": [
+                -834.5,
+                75.0,
+                -82.5
+              ],
+              "type": "minecraft:player"
+            }
+          ],
+          "nearby_entity_count": 1,
+          "nearby_entity_limit": 8,
+          "position": [
+            -834.5,
+            75.0,
+            -82.5
+          ]
+        },
+        "destination_platform": "7818226122609919893",
+        "destination_platform_matches_stop": true,
+        "destination_platform_present": true,
+        "elapsed_ticks": 2,
+        "fleet_snapshot_limit": 32,
+        "journey": "private_charter",
+        "leg": 1,
+        "native_admission_ready": true,
+        "native_car_pose_inputs": [
+          {
+            "bogie1_position": -14.25,
+            "bogie2_position": -2.0,
+            "bogies": [
+              {
+                "first_position": [
+                  -804.5010000000002,
+                  72.0,
+                  -79.5
+                ],
+                "first_tilt": 0.0,
+                "second_position": [
+                  -806.0,
+                  72.0,
+                  -79.5
+                ],
+                "second_tilt": 0.0
+              },
+              {
+                "first_position": [
+                  -816.5,
+                  72.0,
+                  -79.5
+                ],
+                "first_tilt": 0.0,
+                "second_position": [
+                  -818.5,
+                  72.0,
+                  -79.5
+                ],
+                "second_tilt": 0.0
+              }
+            ],
+            "car": 0,
+            "length": 30.0,
+            "model": "a320",
+            "reversed": false
+          }
+        ],
+        "native_fleet": [
+          {
+            "current_platform": "7818226122609919893",
+            "current_route": "-6821857069838878450",
+            "door_multiplier": 1,
+            "head": [
+              -804.5,
+              72.0,
+              -79.5
+            ],
+            "moving": false,
+            "next_platform": "93780900068681549",
+            "next_route": "-6821857069838878450",
+            "on_route": true,
+            "siding": "-3449985738214078816",
+            "vehicle": "-7819381510215592051"
+          },
+          {
+            "current_platform": "0",
+            "current_route": "0",
+            "door_multiplier": -1,
+            "head": [
+              513.5,
+              72.0,
+              240.5
+            ],
+            "moving": false,
+            "next_platform": "0",
+            "next_route": "0",
+            "on_route": false,
+            "siding": "-3449985738214078816",
+            "vehicle": "-7454166443403947852"
+          },
+          {
+            "current_platform": "8523602915704600138",
+            "current_route": "1752635760023450680",
+            "door_multiplier": -1,
+            "head": [
+              -371.4197611281766,
+              80.0,
+              -0.5000101847539016
+            ],
+            "moving": true,
+            "next_platform": "-262640786883435148",
+            "next_route": "1752635760023450680",
+            "on_route": true,
+            "siding": "624689814448109995",
+            "vehicle": "-1297455840440928441"
+          },
+          {
+            "current_platform": "0",
+            "current_route": "0",
+            "door_multiplier": -1,
+            "head": [
+              -801.5,
+              72.0,
+              -79.5
+            ],
+            "moving": false,
+            "next_platform": "0",
+            "next_route": "0",
+            "on_route": false,
+            "siding": "-1145085361194044136",
+            "vehicle": "4502514617157435659"
+          },
+          {
+            "current_platform": "8523602915704600138",
+            "current_route": "0",
+            "door_multiplier": -1,
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "moving": false,
+            "next_platform": "8523602915704600138",
+            "next_route": "1752635760023450680",
+            "on_route": false,
+            "siding": "-8532018123672561363",
+            "vehicle": "9032627168967222737"
+          }
+        ],
+        "native_fleet_size": 5,
+        "native_millis": 1796344329201,
+        "native_passenger_records": [
+          {
+            "car": 0,
+            "on_gangway": false,
+            "on_vehicle": true,
+            "relative_position": [
+              -2.3103577720594597,
+              3.0,
+              -14.029850314697
+            ],
+            "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          }
+        ],
+        "native_plan_present": true,
+        "native_riding": true,
+        "native_simulator_present": true,
+        "native_vehicle": "-7819381510215592051",
+        "native_vehicle_present": true,
+        "observation": 14,
+        "passenger_head_distance_squared": 918.0,
+        "player_alive": true,
+        "player_health": 20.0,
+        "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "previous_position": [
+          -805.5337020601204,
+          75.0,
+          -81.01249998807907
+        ],
+        "previous_tick": 54498,
+        "recorded_at": "2026-12-04T00:48:33.186812829Z",
+        "sample_distance": 29.00446642548934,
+        "selected_native_state": {
+          "current_platform": "7818226122609919893",
+          "current_route": "-6821857069838878450",
+          "departure_index": 2,
+          "door_multiplier": 1,
+          "head": [
+            -804.5,
+            72.0,
+            -79.5
+          ],
+          "manual": false,
+          "moving": false,
+          "native_serialized_state": {
+            "elapsedDwellTime": 1050,
+            "nextStoppingIndexAto": 24,
+            "nextStoppingIndexManual": 24,
+            "railProgress": 9158.323008447554,
+            "sidingDepartureTime": 583333,
+            "speed": 0.0
+          },
+          "next_platform": "93780900068681549",
+          "next_route": "-6821857069838878450",
+          "on_route": true,
+          "path_sections": 96,
+          "reversed": false,
+          "siding": "-3449985738214078816",
+          "speed_target": 0.0,
+          "stop_index": 1,
+          "stopping_point": 9158.323008447554,
+          "vehicle": "-7819381510215592051"
+        },
+        "server_position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "server_tick": 54500,
+        "ticket": "0678d145-1f49-4917-bfce-f62a2eb1eeb8",
+        "ticket_completed_cycle": 2725,
+        "ticket_departure_cycle": 2587,
+        "ticket_last_cycle": 2725,
+        "ticket_leg": 0,
+        "ticket_materialized": false,
+        "ticket_present": true,
+        "ticket_route": "charter/-7819381510215592051/0678d145-1f49-4917-bfce-f62a2eb1eeb8",
+        "ticket_status": "ARRIVED",
+        "ticket_vehicle": "",
+        "transport_cycle": 2725,
+        "travelled_metres": 9192.356928069177
+      },
+      "destination_platform": "7818226122609919893",
+      "gold_after": 907808,
+      "gold_before": 908308,
+      "journey": "private_charter_journey",
+      "journey_arrival_tick": 54521,
+      "leg": 1,
+      "leg_arrival_tick": 54500,
+      "leg_start_tick": 51874,
+      "native_vehicle": "-7819381510215592051",
+      "observations_total": 14,
+      "origin_platform": "93780900068681549",
+      "original_body_present_in_later_saved_fleet": true,
+      "paid": 500,
+      "retained_tail_length": 14,
+      "ticket": "0678d145-1f49-4917-bfce-f62a2eb1eeb8",
+      "travelled_metres": 9192.356928069177
+    },
+    {
+      "actual_alighting": {
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          546.5,
+          75.0,
+          237.5
+        ],
+        "client_tick_after_exit": 42843,
+        "destination_platform": "93780900068681549",
+        "distance_squared": 0.0,
+        "expected_platform_position": [
+          546.5,
+          75.0,
+          237.5
+        ],
+        "journey": "passenger_flight",
+        "leg": 1,
+        "native_vehicle": "-4476973024318645168",
+        "server_on_ground": true,
+        "server_position": [
+          546.5,
+          75.0,
+          237.5
+        ],
+        "server_tick": 42846,
+        "server_vertical_velocity": -0.0784000015258789
+      },
+      "arrival_branch": "ordinary_destination_platform",
+      "boarding_native_elapsed_millis": 65350,
+      "boarding_wall_elapsed_millis": 65360,
+      "complete_original_terminal_observation": {
+        "allowed_distance": 62.0,
+        "allowed_step": 44,
+        "arrived_observed": true,
+        "destination_exit": {
+          "arrival_facility_ready": true,
+          "arrival_player_distance_squared": 0.25,
+          "below": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "chunk_loaded": true,
+          "collision_query_chunks_loaded": true,
+          "exit_facility_ready": true,
+          "feet": "Block{minecraft:air}",
+          "head": "Block{minecraft:air}",
+          "native_exit_no_collision": true,
+          "nearby_entities": [
+            {
+              "alive": true,
+              "bounds_intersect_exit": true,
+              "id": "2c6c04d7-358b-3034-a651-77d6014b06da",
+              "position": [
+                546.5,
+                75.0,
+                237.5
+              ],
+              "type": "minecraft:player"
+            }
+          ],
+          "nearby_entity_count": 1,
+          "nearby_entity_limit": 8,
+          "position": [
+            546.5,
+            75.0,
+            237.5
+          ]
+        },
+        "destination_platform": "93780900068681549",
+        "destination_platform_matches_stop": true,
+        "destination_platform_present": true,
+        "elapsed_ticks": 3,
+        "fleet_snapshot_limit": 32,
+        "journey": "passenger_flight",
+        "leg": 1,
+        "native_admission_ready": true,
+        "native_car_pose_inputs": [
+          {
+            "bogie1_position": -14.25,
+            "bogie2_position": -2.0,
+            "bogies": [
+              {
+                "first_position": [
+                  516.5010000000002,
+                  72.0,
+                  240.5
+                ],
+                "first_tilt": -0.0,
+                "second_position": [
+                  518.0,
+                  72.0,
+                  240.5
+                ],
+                "second_tilt": -0.0
+              },
+              {
+                "first_position": [
+                  528.5,
+                  72.0,
+                  240.5
+                ],
+                "first_tilt": -0.0,
+                "second_position": [
+                  530.5,
+                  72.0,
+                  240.5
+                ],
+                "second_tilt": -0.0
+              }
+            ],
+            "car": 0,
+            "length": 30.0,
+            "model": "a320",
+            "reversed": false
+          }
+        ],
+        "native_fleet": [
+          {
+            "current_platform": "93780900068681549",
+            "current_route": "0",
+            "door_multiplier": -1,
+            "head": [
+              513.5,
+              72.0,
+              240.5
+            ],
+            "moving": false,
+            "next_platform": "93780900068681549",
+            "next_route": "-1400202229149188948",
+            "on_route": false,
+            "siding": "-3449985738214078816",
+            "vehicle": "-7819381510215592051"
+          },
+          {
+            "current_platform": "93780900068681549",
+            "current_route": "-6821857069838878450",
+            "door_multiplier": 1,
+            "head": [
+              516.5,
+              72.0,
+              240.5
+            ],
+            "moving": false,
+            "next_platform": "7818226122609919893",
+            "next_route": "0",
+            "on_route": true,
+            "siding": "-1145085361194044136",
+            "vehicle": "-4476973024318645168"
+          },
+          {
+            "current_platform": "-262640786883435148",
+            "current_route": "0",
+            "door_multiplier": -1,
+            "head": [
+              271.5,
+              84.0,
+              147.0
+            ],
+            "moving": false,
+            "next_platform": "-262640786883435148",
+            "next_route": "9105535374381168281",
+            "on_route": false,
+            "siding": "624689814448109995",
+            "vehicle": "-1297455840440928441"
+          },
+          {
+            "current_platform": "0",
+            "current_route": "0",
+            "door_multiplier": -1,
+            "head": [
+              -801.5,
+              72.0,
+              -79.5
+            ],
+            "moving": false,
+            "next_platform": "0",
+            "next_route": "0",
+            "on_route": false,
+            "siding": "-1145085361194044136",
+            "vehicle": "4502514617157435659"
+          },
+          {
+            "current_platform": "-262640786883435148",
+            "current_route": "1752635760023450680",
+            "door_multiplier": -1,
+            "head": [
+              -545.2643519317579,
+              81.55730823403056,
+              -254.73311108318916
+            ],
+            "moving": true,
+            "next_platform": "8523602915704600138",
+            "next_route": "0",
+            "on_route": true,
+            "siding": "-8532018123672561363",
+            "vehicle": "9032627168967222737"
+          }
+        ],
+        "native_fleet_size": 5,
+        "native_millis": 1796343746301,
+        "native_passenger_records": [],
+        "native_plan_present": true,
+        "native_riding": false,
+        "native_simulator_present": true,
+        "native_vehicle": "-4476973024318645168",
+        "native_vehicle_present": true,
+        "observation": 44,
+        "passenger_head_distance_squared": 918.0,
+        "player_alive": true,
+        "player_health": 20.0,
+        "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "previous_position": [
+          519.5444034487016,
+          75.0,
+          238.98750001192093
+        ],
+        "previous_tick": 42839,
+        "recorded_at": "2026-12-04T00:38:50.324152083Z",
+        "sample_distance": 26.996607966961992,
+        "selected_native_state": {
+          "current_platform": "93780900068681549",
+          "current_route": "-6821857069838878450",
+          "departure_index": 0,
+          "door_multiplier": 1,
+          "head": [
+            516.5,
+            72.0,
+            240.5
+          ],
+          "manual": false,
+          "moving": false,
+          "native_serialized_state": {
+            "elapsedDwellTime": 1500,
+            "nextStoppingIndexAto": 24,
+            "nextStoppingIndexManual": 24,
+            "railProgress": 9158.323008447553,
+            "sidingDepartureTime": 0,
+            "speed": 0.0
+          },
+          "next_platform": "7818226122609919893",
+          "next_route": "0",
+          "on_route": true,
+          "path_sections": 50,
+          "reversed": false,
+          "siding": "-1145085361194044136",
+          "speed_target": 0.0,
+          "stop_index": 1,
+          "stopping_point": 9158.323008447553,
+          "vehicle": "-4476973024318645168"
+        },
+        "server_position": [
+          546.5,
+          75.0,
+          237.5
+        ],
+        "server_tick": 42842,
+        "ticket": "8979714e-a189-4868-bab2-6ca1290884ae",
+        "ticket_completed_cycle": 2142,
+        "ticket_departure_cycle": 1940,
+        "ticket_last_cycle": 2142,
+        "ticket_leg": 0,
+        "ticket_materialized": false,
+        "ticket_present": true,
+        "ticket_route": "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0",
+        "ticket_status": "ARRIVED",
+        "ticket_vehicle": "",
+        "transport_cycle": 2142,
+        "travelled_metres": 9151.57336647079
+      },
+      "destination_platform": "93780900068681549",
+      "gold_after": 908308,
+      "gold_before": 908313,
+      "journey": "passenger_flight_journey",
+      "journey_arrival_tick": 42879,
+      "leg": 1,
+      "leg_arrival_tick": 42842,
+      "leg_start_tick": 40154,
+      "native_vehicle": "-4476973024318645168",
+      "observations_total": 44,
+      "origin_platform": "7818226122609919893",
+      "original_body_present_in_later_saved_fleet": false,
+      "paid": 5,
+      "retained_tail_length": 32,
+      "ticket": "8979714e-a189-4868-bab2-6ca1290884ae",
+      "travelled_metres": 9151.57336647079
+    }
+  ],
+  "arrival_branch_counts": {
+    "finite_final_stop": 0,
+    "ordinary_destination_platform": 2
+  },
+  "kind": "Derived selections from original result; accepted by unchanged strict verifier",
+  "limitations": [
+    "Both genuine AIR arrivals used the ordinary platform branch. This run does not exercise the finite-final-stop witness branch.",
+    "Terminal native_riding is false for the public flight and true for the charter; separate later actual alighting receipts are mandatory and passed.",
+    "The original public AIR body is live at its arrival but absent by the later save. Its native removal callback was not recorded, so no callback or exact retirement cause is claimed.",
+    "Saved and reopened fleets remain exactly equal; arrival identity was not substituted for that independent persistence check."
+  ],
+  "native_passenger_reload": {
+    "arrived_count": 5,
+    "duplicate_ticket_count": 0,
+    "route_preload_requests": 0,
+    "tickets": [
+      "6c6c3a72-929c-4947-b9f9-d5899120723f",
+      "5b57200a-9bd1-4526-9836-43f0699c31ec",
+      "7efc013a-ca61-4a5a-b853-3d168aaa3654",
+      "8979714e-a189-4868-bab2-6ca1290884ae",
+      "0678d145-1f49-4917-bfce-f62a2eb1eeb8"
+    ]
+  },
+  "private_aircraft_flights": {
+    "private_helicopter_flight": {
+      "body_teleports": 0,
+      "burn_ticks_after": 1018,
+      "burn_ticks_before": 0,
+      "end": [
+        -960.0,
+        72.0,
+        -288.0
+      ],
+      "facility": "f/0/1/helipad/0",
+      "fuel_after": 15,
+      "fuel_before": 16,
+      "health_after": 10,
+      "health_before": 10,
+      "input_policy": "Native Simple Planes key bindings, ordinary A/D and sneak; authenticated native client handlers send all controls",
+      "maximum_observed_step": 2.285196646093752,
+      "maximum_pitch": 0.0,
+      "maximum_yaw_change": 27.41790008544922,
+      "model": "simpleplanes:helicopter",
+      "native_engine": "xyz.przemyk.simpleplanes.upgrades.engines.furnace.FurnaceEngineUpgrade",
+      "native_entity": "f5ac3430-d352-373c-9b30-16c81f740946",
+      "native_fuel_cost": 6,
+      "native_ticks": 101,
+      "observed_distance": 29.94707436272256,
+      "owner_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "peak_altitude": 86.97353718136128,
+      "registration": "81baf0ac-afe2-446a-9efa-84b42604da48",
+      "route_preload_requests": 0,
+      "start": [
+        -960.0,
+        72.0,
+        -288.0
+      ]
+    },
+    "private_plane_flight": {
+      "body_teleports": 0,
+      "burn_ticks_after": 694,
+      "burn_ticks_before": 0,
+      "end": [
+        -839.2726757492487,
+        72.0,
+        -119.35740308235404
+      ],
+      "facility": "f/0/1/airport/0",
+      "fuel_after": 13,
+      "fuel_before": 16,
+      "health_after": 10,
+      "health_before": 10,
+      "input_policy": "Native Simple Planes key bindings, ordinary A/D and sneak; authenticated native client handlers send all controls",
+      "maximum_observed_step": 2.367009529221621,
+      "maximum_pitch": 20.233436584472656,
+      "maximum_yaw_change": 176.50503540039062,
+      "model": "simpleplanes:large_plane",
+      "native_engine": "xyz.przemyk.simpleplanes.upgrades.engines.furnace.FurnaceEngineUpgrade",
+      "native_entity": "1464d2c8-4411-3e22-a5c4-8e8de4cbe3ef",
+      "native_fuel_cost": 6,
+      "native_ticks": 691,
+      "observed_distance": 145.018916768146,
+      "owner_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "peak_altitude": 78.07385894802515,
+      "registration": "2f1b4777-3d34-4614-a78d-5a2bb0775bf0",
+      "route_preload_requests": 0,
+      "start": [
+        -847.5,
+        72.0,
+        -119.5
+      ]
+    }
+  },
+  "private_aircraft_reload": {
+    "duplicate_body_count": 0,
+    "exact_vehicle_records": 3,
+    "native_data_sha256": [
+      "7ca720785e68478a67af384c9d8586ba6dab240d64bf3ab43377d49c2d785b6d",
+      "b7579f8d9549154bff67d7008898de5fd24553c30f90ce675483b884c611fa2f",
+      "ab48e32872c95a069183b1147d81a01293959d112b45bdc6cf2c042890a8f35e"
+    ],
+    "native_entities": [
+      "9fdf50d9-8670-35e8-a514-07eadb3bb381",
+      "f5ac3430-d352-373c-9b30-16c81f740946",
+      "1464d2c8-4411-3e22-a5c4-8e8de4cbe3ef"
+    ],
+    "owner_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "registrations": [
+      "f117f8e7-cbb8-4293-b19c-1233aeff9fa7",
+      "81baf0ac-afe2-446a-9efa-84b42604da48",
+      "2f1b4777-3d34-4614-a78d-5a2bb0775bf0"
+    ]
+  },
+  "reopened_private_aircraft_storage": {
+    "duplicate_body_count": 0,
+    "native_data_sha256": "9e46f770a07437c4964828caa1cd3b4c17e1fdb54a5fbf4750ec3ea6c2b7b37a",
+    "native_entity": "f5ac3430-d352-373c-9b30-16c81f740946",
+    "owner_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "registration": "81baf0ac-afe2-446a-9efa-84b42604da48"
+  },
+  "reopened_world": {
+    "city_terrain_resampled": false,
+    "deed_preserved": true,
+    "game_tick_delta": 75,
+    "identities": {
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95"
+    },
+    "native_fleet": [
+      "-7819381510215592051",
+      "-7454166443403947852",
+      "-1297455840440928441",
+      "4502514617157435659",
+      "9032627168967222737"
+    ],
+    "native_millis_delta": 3750,
+    "wallet": 769208
+  },
+  "road_vehicle_reload": {
+    "border_taxi_ticket": "d8f344f8-94b2-4931-af87-3fbdbb379c14",
+    "bus_ticket": "d8f22fd3-e95f-4596-9a9c-eb3fbf480287",
+    "exact_vehicle_records": 6,
+    "native_components_and_inventory": "Exact saved native SNBT retained before recollection",
+    "registrations": [
+      "f903b8e7-f088-4f31-acf7-ad92cfd2a9f3",
+      "6973808a-71ce-4d12-8740-aff46afb5db2",
+      "5c3a6213-c05e-49ea-a3f4-50672eb2daf1",
+      "1248f9b3-6c8b-470f-8946-02f56eb244a9",
+      "67db761d-18d7-447a-9926-26cad1211200",
+      "6850bca1-7aae-487b-bec8-c9bbabc72af1"
+    ]
+  },
+  "schema": 1,
+  "services_at_save": {
+    "game_time_saved": 56389,
+    "gold_after_purchase": 930000,
+    "gold_saved": 769208,
+    "native_clock_saved": 1796344423651,
+    "native_depots": 4,
+    "native_fleet_saved": [
+      "-7819381510215592051",
+      "-7454166443403947852",
+      "-1297455840440928441",
+      "4502514617157435659",
+      "9032627168967222737"
+    ],
+    "native_platforms": 6,
+    "native_routes": 10,
+    "native_sidings": 4,
+    "native_stations": 6,
+    "price": 70000,
+    "purchased_property": "f/1/0/penthouse/0"
+  },
+  "source": "3726d7c709efcf73698f6be857a79bca257968d6"
+}

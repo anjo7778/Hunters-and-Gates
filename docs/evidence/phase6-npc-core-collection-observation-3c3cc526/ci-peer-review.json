@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "reviewer": "phase6_ci_audit",
+  "status": "STATIC_REVIEW_CLEAR",
+  "base": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+  "source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "size": 11691,
+      "blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+      "original_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "size": 85575,
+      "blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "original_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "size": 2391,
+      "blob": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83",
+      "original_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "size": 8330,
+      "blob": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+      "original_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "size": 937,
+      "blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61",
+      "original_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "size": 908,
+      "blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1",
+      "original_blob": "7534084bb8522e4c62baae45ae4e4ddaac99ca25"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "size": 329,
+      "blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239",
+      "original_blob": null
+    }
+  ],
+  "patch": {
+    "blob": "4f3b6855a8311a5ed73adf61dcc2b17367f401b0",
+    "sha256": "dfbd6f46aadc2092553af0e6a18b4b1e5c694f1076ed5ea98f38e9abb931a96b"
+  },
+  "independent_checks": {
+    "all_seven_file_git_hashes_sha256_and_sizes_match_manifest": true,
+    "five_observation_only_fixture_additions_reverse_to_original_6eee99cf": true,
+    "one_toml_entry_reverses_to_original_7534084b": true,
+    "toml_and_json_parse": true,
+    "wrapped_production_source_bytes_identical_between_cb7_compiled_artifact_source_and_parent_3cc": true,
+    "source_changes_confined_to_gameTest_java_and_resources": true
+  },
+  "call_and_exception_contract": [
+    "Each of the fifteen WrapOperation handlers calls its original exactly once with unchanged receiver and arguments, returns the exact result, and records only after the original returns.",
+    "The five WrapMethod handlers preserve one original call; tick, collection and owner scopes use finally to restore diagnostic state even when the original throws. No catch surrounds an original call.",
+    "The helper catches its observation failures; no diagnostic result is substituted for a production return or used as collection authority.",
+    "Source contracts make Optional/discovery and returned query/stream lists nonnull; no additional fallback changes those original contracts."
+  ],
+  "scope_and_isolation": [
+    "Only the gameTest TOML adds the required hunter_society condition. The dedicated Mixin config plugin gates application on the existing huntersgates.npcAegisAcquisition boolean property.",
+    "Arming follows the existing copied-drop and missing-roster negative controls and exact authority restoration. It retains the original body, original drop, admitted party and existing fixture commerce object.",
+    "A Watch is bound to its arming thread and exact body object. Same-UUID replacement body calls are counted separately and never followed.",
+    "No production, normal workflow, build, timer, assertion, fixture authority or negative-control mutation is in this seven-file candidate."
+  ],
+  "evidence_semantics": [
+    "The first and last records are captured invocations among at most the first 256 actual NpcAegisEscrow.tick calls; subsequent calls are counted but not captured. A missing key is unobserved, not false.",
+    "The original EntityTick.Post dispatch calls NpcAegisEscrow.tick only on the existing native tickCount modulo20 condition. The observer neither invokes that callback nor drives an extra native tick.",
+    "Authority/loaded-object, distance, line-of-sight, target, discovery and filtered-query facts are the original call returns, never repeated evaluations. Query predicates and their side effects remain original.",
+    "Only the watched original drop owner scope is recorded. Per-site fields retain the last return in one invocation; aggregate collection-return and true-return counters retain intermediate captured collections.",
+    "CommerceState.lot is exactly a lots.get map read. Actual/fixture commerce identity and before/after presence comparisons are passive reads; no service lookup is added.",
+    "Entry pose fields and post-call lot fields occur at different boundaries and are labelled accordingly. native_tick_returned_normally preserves the distinction between return and exceptional unwinding.",
+    "Reporting can be triggered by a present fixture lot, the unchanged phase0 failure, or cleanup; none is a new test-pass predicate."
+  ],
+  "cleanup_and_bounds": [
+    "The active ThreadLocal is removed in tick finally. Nested collect/owner scopes restore their saved state in finally.",
+    "finish is idempotent, closes in finally, and cleanup also invokes it; the armed global is cleared only when it is this Watch.",
+    "At most first/last maps plus bounded counters are retained. JSON is refused over8192UTF8bytes or any line over512characters; refusal remains an explicit unavailable marker.",
+    "The existing preflight collector has a bounded2MiB scrubbed tail and1024-character line rule; no collector change or expanded bound is introduced."
+  ],
+  "separate_author_evidence_reviewed": {
+    "injection_target_review": {
+      "path": "injection-target-review.json",
+      "operation_wrappers": 15,
+      "method_wrappers": 5,
+      "artifact": 15814447059,
+      "source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba"
+    },
+    "note": "Read the author pure-Python class traversal and exact invocation inventory. This review independently checked production source equivalence; it does not claim Mixin application or a second JVM/compilation run."
+  },
+  "limits": [
+    "Static review only: no Java compilation, Mixin application, native run, acceptance promotion or causal finding.",
+    "The read-only observer still adds bounded execution and allocation cost to captured calls; its output cannot establish uninstrumented timing.",
+    "No all-calls history is retained. Uncaptured counts, missing keys, observation errors and unavailable payloads must remain explicit.",
+    "The current3cc missing-core-lot cause remains unresolved until an actual qualified diagnostic yields these original-call facts."
+  ]
+}

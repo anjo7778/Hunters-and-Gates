@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "kind": "root_verified_original_9e_inspector_readback",
+  "source": {
+    "schema": 1,
+    "ready": true,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "source_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+    "source_branch": "diagnostic/phase6-rail-air-stall-observation-20261204",
+    "source_workflow": ".github/workflows/phase6-rail-air-stall-observation.yml",
+    "run_id": 47351621447,
+    "run_attempt": 1,
+    "job_id": 145105267837,
+    "job_name": "rendered-journeys",
+    "job_conclusion": "failure",
+    "artifact_id": 15856377223,
+    "artifact_name": "huntersgates-modern-journeys-9e12006541ef97a888b330ed24735e2aef48b819",
+    "artifact_bytes": 11529122,
+    "artifact_sha256": "c695adbfe4af017b1343d1ad00d2e47765b955797af7b217b956b9838a35d0e8",
+    "expected_seed": 24,
+    "expected_country_size": 1024
+  },
+  "helper": {
+    "commit": "a2b89e423588c1d901721e4e96583058c2978ddd",
+    "run": 47365699395,
+    "attempt": 1,
+    "job": 145154767211,
+    "conclusion": "success",
+    "full_log": {
+      "size_bytes": 1523265,
+      "sha256": "a1b110e2036c6d55016c0ce8e108fe36d8c42d8e1a259d1d017e94fa4f406885",
+      "git_blob": "c170aa1cbd8034a25b1278dc65f78aca08df57d8"
+    },
+    "log_requests": 1,
+    "request_intent": "b3d7ecdc7026ded6d310e23518ce8841ef439085"
+  },
+  "parser": {
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "unmodified": true,
+    "complete_frames": 5,
+    "omissions": 0,
+    "framing_and_payload_hashes_verified": true,
+    "all_declared_exports_accounted_for": true,
+    "payload_bytes": 1060070
+  },
+  "frames": [
+    {
+      "name": "inspection.json",
+      "payload": {
+        "bytes": 22972,
+        "git_blob": "e87ae2e9147203ff19baf00ec67859277ab1b2af",
+        "sha256": "8b76b8049e6b0d9b3417d9234bfdec1361a7f2b297aba4d1f3e7017c31b207c3"
+      },
+      "original": {
+        "bytes": 22972,
+        "git_blob": "e87ae2e9147203ff19baf00ec67859277ab1b2af",
+        "sha256": "8b76b8049e6b0d9b3417d9234bfdec1361a7f2b297aba4d1f3e7017c31b207c3"
+      },
+      "payload_format": "raw",
+      "git_upload_matches_payload": true
+    },
+    {
+      "name": "original-result.json",
+      "payload": {
+        "bytes": 992870,
+        "git_blob": "4c9239e6e81711e31002952c567da549c1bcbe37",
+        "sha256": "23fd42b03602ed03388da7c1d94df1a6157f3cb7787a3309056ad466d7b7e47c"
+      },
+      "original": {
+        "bytes": 992870,
+        "git_blob": "4c9239e6e81711e31002952c567da549c1bcbe37",
+        "sha256": "23fd42b03602ed03388da7c1d94df1a6157f3cb7787a3309056ad466d7b7e47c"
+      },
+      "payload_format": "raw",
+      "git_upload_matches_payload": true
+    },
+    {
+      "name": "original-watchdog.txt",
+      "payload": {
+        "bytes": 16813,
+        "git_blob": "2c454d34ea86313a8363787ed842c2855bf2e7fb",
+        "sha256": "c5316d7875c9462e38a8b5072652ddba623ffde76f3b66584dec26f3166d7dcc"
+      },
+      "original": {
+        "bytes": 16813,
+        "git_blob": "2c454d34ea86313a8363787ed842c2855bf2e7fb",
+        "sha256": "c5316d7875c9462e38a8b5072652ddba623ffde76f3b66584dec26f3166d7dcc"
+      },
+      "payload_format": "raw",
+      "git_upload_matches_payload": true
+    },
+    {
+      "name": "collector-excerpts.derived.json",
+      "payload": {
+        "bytes": 3289,
+        "git_blob": "1c1d947ff1497809d29942621bc03ad0038dfba8",
+        "sha256": "76481bd20a83a18e6079997056d9d5637d65a10f2df64daa70bc436f4530c5a9"
+      },
+      "original": {
+        "bytes": 3289,
+        "git_blob": "1c1d947ff1497809d29942621bc03ad0038dfba8",
+        "sha256": "76481bd20a83a18e6079997056d9d5637d65a10f2df64daa70bc436f4530c5a9"
+      },
+      "payload_format": "raw",
+      "git_upload_matches_payload": true
+    },
+    {
+      "name": "original-collector.log.txt.gz",
+      "payload": {
+        "bytes": 24126,
+        "git_blob": "cab3c99b84ca328e8c048c5d9557fb50fd369f34",
+        "sha256": "13af2bad31053988baa1d23ef946a0f2d37eb4a27ca381163d29e754663166ac"
+      },
+      "original": {
+        "bytes": 260094,
+        "git_blob": "1bd0d685393ed0bdd4e48513dd0fd2c8ab215d32",
+        "sha256": "065bcbc98254a58b62293047b26f779f36e73b548314dfe5d96802cbdcb516fd"
+      },
+      "payload_format": "gzip",
+      "git_upload_matches_payload": true
+    }
+  ],
+  "collector_gzip": {
+    "gzip": {
+      "schema": 1,
+      "name": "original-collector.log.txt.gz",
+      "original_identity": {
+        "bytes": 260094,
+        "sha256": "065bcbc98254a58b62293047b26f779f36e73b548314dfe5d96802cbdcb516fd",
+        "git_blob": "1bd0d685393ed0bdd4e48513dd0fd2c8ab215d32"
+      },
+      "original_bytes_verified": true,
+      "scope": "Caller supplied independently decompressed bytes; this function does not implement or claim a gzip decoder."
+    },
+    "excerpts": {
+      "schema": 1,
+      "verified_original_byte_slices": 6,
+      "original_identity": {
+        "bytes": 260094,
+        "sha256": "065bcbc98254a58b62293047b26f779f36e73b548314dfe5d96802cbdcb516fd",
+        "git_blob": "1bd0d685393ed0bdd4e48513dd0fd2c8ab215d32"
+      },
+      "scope": "Exact byte offsets/content checked; no new native observation or causal attribution."
+    }
+  },
+  "original_members": {
+    "count": 39,
+    "png_count": 36,
+    "hosted_crc_and_hash_validation": true,
+    "root_downloaded_original_zip": false,
+    "retained_original_zip_path": "original.zip",
+    "original_zip": {
+      "bytes": 11529122,
+      "sha256": "c695adbfe4af017b1343d1ad00d2e47765b955797af7b217b956b9838a35d0e8",
+      "git_blob": "621bbbad13ea9f9381b2b55ade7509807728f5cd"
+    },
+    "helper_custody_artifacts": [
+      {
+        "id": 15856882245,
+        "name": "phase6-rail-original-inspection-47365699395",
+        "bytes": 11652848,
+        "digest": "sha256:f61f199511b43e1a7c727b7fff3d421a8d4beb8b9b4ccc7f18b0999c2cc88593",
+        "expires_at": "2027-03-04T15:31:08Z"
+      }
+    ],
+    "manual_png_inspection": false
+  },
+  "actual_report": {
+    "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "status": "failed",
+    "recorded_at": "2026-12-04T15:21:41.677341464Z",
+    "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+    "watchdog": {
+      "reason": "native-schedule",
+      "step_sequence": 786,
+      "step_elapsed_ms": 66,
+      "total_elapsed_ms": 3901413,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "checks": 786,
+    "captures": 36,
+    "unsafe_integer_literals": 0
+  },
+  "original_native_conclusion": "failure",
+  "unchanged_strict_status": "failed",
+  "native_acceptance_granted": false,
+  "scope": [
+    "All five portable payloads were independently reconstructed, hashed and uploaded using their exact payload Git identities. The complete original report and watchdog bytes are preserved unchanged.",
+    "Collector gzip was independently decoded using the unchanged pinned8MiB decoder/pako; complete original size/SHA256/Git and all6 derived excerpt byte slices matched.",
+    "All39 member CRC/hash checks and ZIP verification are the hosted-reader receipt. Root did not request or duplicate the original artifact ZIP; the reviewed helper retained it intact in its own custody artifact.",
+    "Original native failure and unchanged strict failure remain failures. No native rerun, source qualification, publication or manual PNG acceptance is granted by successful inspection.",
+    "Protocol snapshot is bounded, periodic, nonterminal and has its own captured time. Slow-tick records must be interpreted at their own sampled instants."
+  ]
+}

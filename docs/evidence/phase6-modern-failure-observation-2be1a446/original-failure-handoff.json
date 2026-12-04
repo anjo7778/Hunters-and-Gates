@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969211,
+  "job_id": 144846976878,
+  "conclusion": "failure",
+  "artifact_id": 15814859630,
+  "supersedes_handoff": "257fccd0b4ce5921a36425b8f25f2c1c30d63877",
+  "supersession_scope": "Adds exact second raw log retrieval error and truthful two-attempt derived scope; every original artifact member remains unchanged.",
+  "file_count": 16,
+  "total_bytes": 288848,
+  "prefix": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 4809,
+      "sha256": "a9de98f7366bd8c54f7bb5796f904e299371b7545b944546a1f39afe3492cb6f",
+      "git_blob_sha": "da3b0bb0dcbffbafe4034cde3b3e71be18748b6f",
+      "uploaded": true
+    },
+    {
+      "path": "original.zip",
+      "size": 33875,
+      "sha256": "77002ec719eeb8978d7808037bc104144e2f12633e07da90dbeff629fff1edfa",
+      "git_blob_sha": "525ddcd4aacd714428fd8d596a3d91512738959f",
+      "uploaded": true
+    },
+    {
+      "path": "archive-manifest.json",
+      "size": 1821,
+      "sha256": "ccd3ca7ec26acba27deb29d2824f6b69f3280fc9730e914f27f733dbe394c51e",
+      "git_blob_sha": "123580a62cb8c5b541a5a5fbacbdfe65f26cd83d",
+      "uploaded": true
+    },
+    {
+      "path": "artifact-api.json",
+      "size": 819,
+      "sha256": "a49ecc0de659b96d87a1dee6e96501c2ae21e929ab7878a06b957fa837472232",
+      "git_blob_sha": "9a500ff7063c79b5acb4d74a8c3b37f8c40488a7",
+      "uploaded": true
+    },
+    {
+      "path": "terminal-job-api.json",
+      "size": 2710,
+      "sha256": "62051f534aec008f8695d6f25dbacd21b4e0e56496f093fc237a497cd02f460c",
+      "git_blob_sha": "9d1fafa22bf093ea1530fe81a9bf405de702b893",
+      "uploaded": true
+    },
+    {
+      "path": "source-binding.json",
+      "size": 1484,
+      "sha256": "fce8c21908a3b067bb9dbb786c3cc440328557897693b751f089d6e039b965de",
+      "git_blob_sha": "8fa11672ffec9ed513afb2504a7405ecfc5fd37c",
+      "uploaded": true
+    },
+    {
+      "path": "original-failure-review.json",
+      "size": 4895,
+      "sha256": "ea12f6c8ba548a9a5851b1a3fbe6d00b786dfebd3eb7fb4e9e80048bc429491d",
+      "git_blob_sha": "95a3574861cd3106d20eb28236d21ae4fa43f5ba",
+      "uploaded": true
+    },
+    {
+      "path": "terminal-log-recovery.raw-tool-response.json",
+      "size": 210,
+      "sha256": "94706eab5bc599a6309f59bd5b1923c166c13dc39ca3a08038dbaf0b15c51b01",
+      "git_blob_sha": "c701e3d00536096d456f8b2730f755914e32ebeb",
+      "uploaded": true
+    },
+    {
+      "path": "terminal-log-attempts.json",
+      "size": 388,
+      "sha256": "add7e42713d8ce7af155f10f6677274e801c3bd7f697f78b284633115c934071",
+      "git_blob_sha": "755a497e36bfc3fe67bd98e92469f51d0d8ab964",
+      "uploaded": true
+    },
+    {
+      "path": "originals/full-coarse-survey-cost.json",
+      "size": 1069,
+      "sha256": "f1ccb1d208205bcb788ff39536282e184579c5178ce7f54c3b2b0ebea9746b4c",
+      "git_blob_sha": "f924c13c8343f028a5dc68b5f24c5550ad4b0392",
+      "uploaded": true
+    },
+    {
+      "path": "originals/full-landmark-failure-observation.json",
+      "size": 36355,
+      "sha256": "248c2fa4d1a40cd7f991dea482d150cdc705b83396e7135b213bc1fb0714a027",
+      "git_blob_sha": "979489bfbf65efbb8c8809d78daaccb15810f961",
+      "uploaded": true
+    },
+    {
+      "path": "originals/full-native.xml",
+      "size": 133424,
+      "sha256": "ffe24d8b9c05b417b0265b343a9595354854b75cba79c5e0bf6bca731ff8e84c",
+      "git_blob_sha": "4b6656906093a2b032f24c4ababa4a9e8f4f8e5f",
+      "uploaded": true
+    },
+    {
+      "path": "originals/full-terrain-cost.json",
+      "size": 301,
+      "sha256": "117cdc252cf942f778e42ea1fd088077741babea464969536df5b208e9eefbe8",
+      "git_blob_sha": "0148cb9b73dd55a7c80048da6244be2ddeacbf43",
+      "uploaded": true
+    },
+    {
+      "path": "originals/full-weapon-funds-observations.log",
+      "size": 65216,
+      "sha256": "14b6df2369381b361e9e4452375af2f6aed687502e3849727ac99f25348a5bee",
+      "git_blob_sha": "f2363114efe783a719a7bd8220bafde7871f1440",
+      "uploaded": true
+    },
+    {
+      "path": "originals/source.json",
+      "size": 167,
+      "sha256": "d446b4e83201d1ea3600529a2a76789981087cbbbf75591063de5a6e578fa713",
+      "git_blob_sha": "9993d42ed35d2df24294ef8861af60c6d80b02e4",
+      "uploaded": true
+    },
+    {
+      "path": "originals/weapon-funds-retention.json",
+      "size": 1305,
+      "sha256": "a8a6c44803bff2b9724adc7075ed974a2c18d90e4112aa733b8add24b61d20e4",
+      "git_blob_sha": "db7a4078472e10a1138f9e1940ba16c01b1be069",
+      "uploaded": true
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da3b0bb0dcbffbafe4034cde3b3e71be18748b6f"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "525ddcd4aacd714428fd8d596a3d91512738959f"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/archive-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "123580a62cb8c5b541a5a5fbacbdfe65f26cd83d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a500ff7063c79b5acb4d74a8c3b37f8c40488a7"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/terminal-job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d1fafa22bf093ea1530fe81a9bf405de702b893"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fa11672ffec9ed513afb2504a7405ecfc5fd37c"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/original-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95a3574861cd3106d20eb28236d21ae4fa43f5ba"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/terminal-log-recovery.raw-tool-response.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c701e3d00536096d456f8b2730f755914e32ebeb"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/terminal-log-attempts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "755a497e36bfc3fe67bd98e92469f51d0d8ab964"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f924c13c8343f028a5dc68b5f24c5550ad4b0392"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-landmark-failure-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "979489bfbf65efbb8c8809d78daaccb15810f961"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b6656906093a2b032f24c4ababa4a9e8f4f8e5f"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0148cb9b73dd55a7c80048da6244be2ddeacbf43"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2363114efe783a719a7bd8220bafde7871f1440"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9993d42ed35d2df24294ef8861af60c6d80b02e4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db7a4078472e10a1138f9e1940ba16c01b1be069"
+    }
+  ],
+  "source_changes": false,
+  "originals_unchanged": true,
+  "limits": "Two original full native failures retained, with no absence qualification, unknown tournament constituent, and no landmark worker-cause claim. Exactly two log requests; initial raw unavailable and recovery explicit Transport closed. No decoded full log retained or further request."
+}

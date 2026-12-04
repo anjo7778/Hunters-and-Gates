@@ -1,0 +1,19 @@
+{
+  "id": 15831965309,
+  "name": "huntersgates-modern-journeys-0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "size_in_bytes": 12963479,
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15831965309",
+  "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15831965309/zip",
+  "expired": false,
+  "created_at": "2026-12-04T10:31:46Z",
+  "expires_at": "2026-12-18T10:31:44Z",
+  "updated_at": "2026-12-04T10:31:46Z",
+  "digest": "sha256:df88aa988991702ffd66c954f700e461f567bc3f1ec65de74e08d970720d4c0c",
+  "workflow_run": {
+    "id": 47310854524,
+    "repository_id": 1478437864,
+    "head_repository_id": 1478437864,
+    "head_branch": "diagnostic/phase6-rail-protocol-20261204",
+    "head_sha": "0f659e43d14039fa69ce98bfdcc2752faecd570e"
+  }
+}

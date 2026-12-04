@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "original_auxiliary_gate_receipt",
+  "gate": "history",
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "run": 47300429902,
+  "job": 144930308857,
+  "status": "PASS",
+  "artifact_count": 0,
+  "log_retrieval_count": 1,
+  "original_log": {
+    "bytes": 23375,
+    "git_blob": "70e71f7aafd91dde1813e024cebd761a0c93e365",
+    "sha256": "599e9b4b064cf87533bc573b7d86375d0cfc7ae42c0ce6e50acebb9ca047ab5d"
+  },
+  "workflow": {
+    "bytes": 3293,
+    "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+    "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f"
+  },
+  "all_original_steps_success": true,
+  "new_native_execution_by_reviewer": false,
+  "hosted_Java21_programs": 13,
+  "original_pass_lines": [
+    "2026-12-04T08:46:26.1293517Z Phase 3.17 standalone chronology smoke passed",
+    "2026-12-04T08:46:27.0870988Z History archive Java 21 smoke passed: paging, filters, refresh, bounds, provenance and stable order",
+    "2026-12-04T08:46:27.9405152Z Chronicle block smoke passed: lossless bounded framing, deterministic compression and malformed-input rejection",
+    "2026-12-04T08:46:29.5856030Z Expanded history smoke passed: 32768 archived, 1024 pending, 5166097 encoded bytes",
+    "2026-12-04T08:46:30.4676070Z History migration smoke passed: flat schemas 1-4 to block schema 5",
+    "2026-12-04T08:46:31.5479451Z Story defense smoke passed: eligibility boundary, private participation, replay, abandonment, reload and episode isolation",
+    "2026-12-04T08:46:32.6831641Z History integration smoke passed: witnessed awakenings, private disclosure, committed succession, founding seed isolation",
+    "2026-12-04T08:46:33.5941825Z Regional era smoke passed: institutional evidence, causal recovery, independent regions and reload",
+    "2026-12-04T08:46:34.9091468Z Guild politics and contextual objective smoke passed: causal relations, replay, private field/investigation participation and save/reload",
+    "2026-12-04T08:46:35.9624863Z City chronology smoke passed: native stage evidence, partial/full repairs, causal memorials and replay",
+    "2026-12-04T08:46:36.9789514Z Hunter memorial smoke passed: archived death, regional/slot identity, private exclusions, replay and bounded scanning",
+    "2026-12-04T08:46:37.9852109Z City work smoke passed: actual source kinds, explicit acceptance, no early credit, private replay and reload",
+    "2026-12-04T08:46:38.9622132Z City rescue smoke passed: acceptance, exact ticket binding, arrival, abandonment and replay"
+  ],
+  "scope": "Standalone history model smoke coverage; not Minecraft/native playtest or Phase3.17 completion."
+}

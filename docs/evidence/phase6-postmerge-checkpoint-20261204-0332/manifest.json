@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "postmerge_diagnostic_and_distinct_journey_checkpoint",
+  "status": "qualification_incomplete",
+  "base_commit": "9f222e702026a10afd9e63a5d9c865457f4cb7f5",
+  "base_tree": "d45def7f2c12d286b3cedc78c92be07c2c368c28",
+  "inspection_commit": "8d8eb13d9ff5d7fba78830b61e6a43d40e164ec1",
+  "inspection_job": 144792805681,
+  "inspection_last_status": "queued",
+  "native_acceptance": false,
+  "publication": false,
+  "activation": false,
+  "existing_uploaded_entries": [
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a990f8f23b95221db1a5ec4e769849d9c7c474b3"
+    },
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/terminal-api-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c50c5a4bf8f194f96abe3993d5c8e7f11ba6ea04"
+    },
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/strict-step.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27e51991922b7d0303ba19f7b5682a59a56c7484"
+    },
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/checkout.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910ba319120d2c2da5c73bb4dcbc9d1d6b2c4d9d"
+    },
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/air-movement.original-lines.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9661540596972fa13f4495b5a1a1070574f567e1"
+    },
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/log-provenance.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d7bf62175765f56445ef14bbff522124dc71886"
+    },
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/review-hosted.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a788b957c3cee6881caf3f5b3422df7da10ae97"
+    },
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbfa202b8d3da4b1b52129269df06f238ddb9e89"
+    },
+    {
+      "path": "docs/evidence/phase6-release-journey-86bfb683/full-original/hosted-job.original.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c70f057c39a6b1a77879b8f4cc39a971685fef03"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/current-state.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02bc0f674005472116e50cb12f8481369d4cb69f"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/inspection/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad89dfe3ffdf9579dccaebefc25dc37c88eaacc9"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/inspection/inspect.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41a9bdb6e8d02d4ffd7aad533f89f5fa59e29562"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/inspection/frozen-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfb4d9e18107995f3cfb4c0f24221b8b04f012e5"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/inspection/preparation-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba4c555e66d7b436ed4e89aa1d7f8f09fef8115c"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/inspection/native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "538bfd38bae5f6f11420b3e2ea62fac68846457c"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/inspection/city-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad4fb192e0858f711aa03eacae0064866e0d13ac"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/diagnostic-core-terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "592e744c95eb4ae25283c3ceddb09302bd9fd3f3"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/diagnostic-city-terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2437ede7f169f1ea77c602da544af133e7029fd7"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/main-journey-failure/hosted-job.original.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04ca654f8ce8fc246e53c342803b8e08332c3e2e"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/main-journey-failure/terminal-posture.original-line.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36e1e165a57ba23d0f80510c655061cd8885cfe3"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-checkpoint-20261204-0332/activation-output-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e87b714acd3b9c2f6bf3c9ef27b640eec2540236"
+    }
+  ],
+  "readme_identity": {
+    "bytes": 6362,
+    "sha256": "be4c972eb202b06cb6023c0176334e3b7e5bdae03e9caa6ade3ceb7fae1d0aeb",
+    "git_blob": "28cc751994507aea68b7e1d1ebf8443b282b9496"
+  }
+}

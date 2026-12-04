@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "kind": "independent_source_and_original_readiness_failure_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "recorded_utc": "2026-12-04T05:15:00Z",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47242255457,
+  "job_id": 144786832413,
+  "artifact_id": 15810916701,
+  "conclusion": "No concrete source defect, supported readiness repair, or required bound change established by these originals. Preserve the failures and require the next combined source to pass the original gates.",
+  "independent_original_checks": {
+    "archive": {
+      "bytes": 32012,
+      "sha256": "bbd3e7488999b6b493cb424eb579def73cf3dd9d69b751fc7dbd5b301f7a4a7b",
+      "git_blob": "254f7877c743ce37d22ccdfe712991cbf38facb5",
+      "members": 6,
+      "all_member_crcs_verified": true
+    },
+    "xml": {
+      "bytes": 133841,
+      "sha256": "21fc8d75a02edaededba9127bad6eefa12ebd648d49522676af4f7499376ef02",
+      "git_blob": "1b31832a32e72d77bb8b04714ee0143abf40e3ba",
+      "extracted_bytes_equal_original_zip_member": true
+    },
+    "source_check": "All three local source bytes independently rehashed to their supplied exact immutable Git blobs and SHA256s. CI peer's API binding reports the same three blobs at6db and27bb.",
+    "comparison": "Independently parsed both original6db and original27 full-native.xml. Each of the three exact classname/name pairs occurs once;6db has the stated readiness failure and27 has no failure/error/skipped child. This comparison does not establish equal whole source trees, equal runtime state, or a repair cause."
+  },
+  "cases": [
+    {
+      "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+      "classname": "huntersgates:empty",
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+      "git_blob": "4af58b0c70d31ce36be8010073b01a4844ab62f7",
+      "sha256": "651861162bc6667c5d57de6ca650ab2ede348c5d28828ea6acd2a44fee8a4bb4",
+      "evidence": "Native fire fixture did not obtain ticking entity sections",
+      "batch": "huntersgates_native_ecology_fire",
+      "overall_timeout_ticks": 350,
+      "guard": "Lines135-136 increment callbacks and fail when >300 before reading readiness on that terminal callback. Earlier callbacks require every explicitly forced fire-neighborhood chunk areEntitiesLoaded and the fire position isPositionEntityTicking.",
+      "tickets_and_player": "Lines110-124 force the original +/-6-block fire-neighborhood chunks and add the original unawakened TestHunters player to this ServerLevel. Setup purchases the property and assigns its workforce first. No observeNativePresences/placeNewPlayer call occurs here.",
+      "cleanup": "Lines125-130 release those forces, restore doFireTick and close the owner/fixture only through terminal cleanup; the caught guard failure invokes that cleanup.",
+      "not_reached": "Creation/processing of the public/private fire blocks, attending employee body, actual extinguishing/payment and save/load assertions at137 onward.",
+      "observed_xml_time_seconds": "2.438",
+      "comparison_27_xml_time_seconds": "0.788"
+    },
+    {
+      "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+      "classname": "huntersgates:empty",
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "git_blob": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+      "sha256": "60a9730db00a94d6fb323d5f57972469790f0b4e1a1448169dd4b4f6ea33c49c",
+      "evidence": "Native recovery fixture entity chunks did not become ready",
+      "batch": "huntersgates_native_transport_recovery",
+      "overall_timeout_ticks": 2200,
+      "guard": "Lines50-54 fail on the180th false entityChunksReady result. Lines192-194 require areEntitiesLoaded and isPositionEntityTicking at each original route/garage chunk center.",
+      "tickets_and_player": "Lines162-180 build and force the explicit route/garage chunk set. Lines154 and188 create/position two original unawakened TestHunters actors; society.registerPlayer only inserts their UUID lookup entries. This fixture does not addNewPlayer or call observeNativePresences/placeNewPlayer.",
+      "cleanup": "Lines137-141 close on the caught guard failure. Lines229-234 restore road state, release this chunk set, close both actors and restore Society state.",
+      "not_reached": "publish at55/196-209 creates/registers the original cargo-bearing native automobile only after readiness. Recovery command/payment/closure/reload/collection assertions occur later.",
+      "observed_xml_time_seconds": "1.693",
+      "comparison_27_xml_time_seconds": "0.671"
+    },
+    {
+      "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+      "classname": "huntersgates:empty",
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "git_blob": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+      "sha256": "5520c71477a7bf33c61f17a26a64c8705c640c10e39e737d03d1fba42986ba13",
+      "evidence": "The explicit residence fixture must finish native entity IO and enter ticking status",
+      "batch": "huntersgates_citylife_hidden_views",
+      "overall_timeout_ticks": 260,
+      "guard": "whenResidenceReady lines639-641 tests every newly forced expanded apartment chunk for areEntitiesLoaded and center isPositionEntityTicking. A false result increments the counter and requires it remain <240; failure is the240th false readiness result.",
+      "tickets_and_player": "Lines630-635 add one chunk of margin around the apartment footprint, retain only newly acquired forces in this fixture's list, and add the original unawakened observer to the ServerLevel. No observeNativePresences/placeNewPlayer call occurs here.",
+      "cleanup": "Lines620-622 and643 close the observer/fixture and release only the recorded new forces on this terminal failure.",
+      "not_reached": "The assertion callback at579-614, including the first materialize, original-body/health capture, HIDDEN/TICKING changes and native unload/UUID conservation controls.",
+      "observed_xml_time_seconds": "2.114",
+      "comparison_27_xml_time_seconds": "0.589"
+    }
+  ],
+  "keepalive_scope": {
+    "source_path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+    "old": {
+      "commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+      "size_bytes": 6683,
+      "sha256": "2619af95affed28b0c8887b0558ff47b84b04cc502770a743db3c04dd051b769",
+      "git_blob": "692e24c6c31941df1f17db5673ab87eb6055e8bd"
+    },
+    "corrected": {
+      "commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+      "size_bytes": 8786,
+      "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6"
+    },
+    "independent_source_retrieval": "Both exact source files were fetched read-only from immutable commit URLs and independently Git/SHA256 hashed.",
+    "source_behavior": "The corrected outbound handler forwards the original message, then responds only to an actual successfully written ClientboundKeepAlivePacket using its exact ID and captured original player/listener/connection checks. It performs no chunk request, ticket mutation, readiness promotion, listener tick, timing reset or native gameplay action.",
+    "applicability_limit": "These fixtures share TestHunters, but none invokes its full native presence-login method. The old originals contain no actual keepalive challenge/reply/disconnect, removed-player state or complete listener lifetime. Therefore neither participation in the client-protocol correction nor a causal readiness repair is established for these three failures."
+  },
+  "missing_evidence": [
+    "Which original chunk or IO/ticking constituent remained false.",
+    "Original holder/future/forced-state and player/connection/removal snapshot at the terminal guard.",
+    "Exact native/server/monotonic progression and inter-case chronology; XML testcase durations alone do not supply it.",
+    "The single CI-owned terminal full-job-log retrieval returned Transport closed. This reviewer did not duplicate or retry it."
+  ],
+  "next_step": {
+    "action": "No additional fixture/production/instrumentation change recommended now. Qualify the complete next combined source using every original gate and retain these old-source failures separately.",
+    "only_if_same_guard_recurs": "The minimal missing observation would be a bounded terminal-only read of each already-owned chunk's forced/IO/ticking state and the original actor's identity/removal/connection state at the unchanged failed bound. No load, ticket, pacing, movement, authority or timeout changes are justified by current evidence."
+  },
+  "limits": [
+    "Read-only review; no new Java/native/Gradle/Minecraft/javap execution, source mutation or rerun.",
+    "No attribution to asynchronous load speed, cross-case interference, player timeout or keepalive.",
+    "Passing27 component cases do not override failed6db, qualify a future combined tree, publish or activate a release.",
+    "Distinct batch names are source facts; without the original chronology they do not prove absence of all external runtime interactions."
+  ]
+}

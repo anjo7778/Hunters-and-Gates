@@ -1,0 +1,40 @@
+name: Optional currency candidate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'docs/evidence/phase6-native-closeout-source-review/**'
+      - 'addon/src/main/java/com/huntersandgates/phone/PhoneCurrency*.java'
+      - 'tools/prepare_currency_candidate.py'
+      - '.github/workflows/currency-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  currency-trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare verified base runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify exact optional release
+        id: lc
+        shell: bash
+        run: |
+          digest=$(python tools/prepare_currency_candidate.py)
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
+      - name: Test actual installed optional currency projection and wallet conservation
+        working-directory: addon
+        env:
+          LC_SHA256: ${{ steps.lc.outputs.sha256 }}
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcurrencyCandidate=true "-PcurrencyCandidateSha256=$LC_SHA256" -PgameTestFilter=currencyCandidateReadOnlyNeverChangesNativeWallet :runGameTestServer

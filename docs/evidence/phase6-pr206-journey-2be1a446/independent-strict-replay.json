@@ -1,0 +1,13 @@
+{
+  "source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "verdict": "FAIL",
+  "error": {
+    "type": "ValueError",
+    "message": "The modern-world run did not finish successfully."
+  },
+  "elapsed_seconds": 0.016063295013736933,
+  "scope": "Unchanged strict verifier against untouched originals; first refusal only, later predicates not reached.",
+  "stdout": ""
+}

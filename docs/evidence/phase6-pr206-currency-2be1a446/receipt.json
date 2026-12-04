@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "currency",
+  "pr_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tested_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "run_id": 47274969240,
+  "job_id": 144846393461,
+  "job_conclusion": "success",
+  "scope": "Source-specific original evidence review; not combined acceptance or release authorization",
+  "preserves_other_failed_jobs": true,
+  "workflow_identity": {
+    "bytes": 1592,
+    "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+    "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+  },
+  "original_full_log_identity": {
+    "bytes": 219726,
+    "sha256": "47fab93f70eadbac819a0483a91311272d9c234c1f0f921e1858290397e179a6",
+    "git_blob": "2f5ef758e55eb07c0194f8d8731eeeb4fea52642"
+  },
+  "artifact_upload_defined": false,
+  "local_java_or_native_execution": false,
+  "native_tests_selected": 1,
+  "full_profile_registered_tests": 1011,
+  "selection": "currencyCandidateReadOnlyNeverChangesNativeWallet",
+  "hosted_required_tests_passed": 1,
+  "optional_currency_candidate_sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+  "original_native_xml_retained": false,
+  "full_native_suite_acceptance": false
+}

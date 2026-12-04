@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "independent_unlaunched_rail_archive_reader_review",
+  "status": "CLEAR_IN_STATIC_ARCHIVE_AND_CUSTODY_SCOPE",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "reviewer": "merge_native_systems",
+  "observed_at_utc": "2026-12-04 12:20:40 UTC",
+  "frozen_inputs": {
+    "python": {
+      "blob": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+      "bytes": 21957
+    },
+    "workflow": {
+      "blob": "6da24cc6f4c797a1bb6624317077a91f54900f9b",
+      "bytes": 28450
+    },
+    "unfilled_spec": {
+      "blob": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846",
+      "bytes": 548,
+      "ready": false
+    },
+    "superseded_python": "9ecf08b8b34ea876086190d0f391de976fd3c722",
+    "superseded_workflow": "929e5e14e446ca0d87616183c314b9067242449c",
+    "author_delta_receipt": "a9747a89f6d6fe24345518ca87c5942ee537f2f2"
+  },
+  "independent_byte_checks": {
+    "initial_python_blob": "9ecf08b8b34ea876086190d0f391de976fd3c722",
+    "final_python_blob": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+    "final_workflow_blob": "6da24cc6f4c797a1bb6624317077a91f54900f9b",
+    "spec_blob": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846",
+    "final_script_bytes": 21957,
+    "final_workflow_bytes": 28450,
+    "hardening_single_insertion_bytes": 31,
+    "exact_script_and_workflow_reversal": true,
+    "embedded_python_byte_exact": true,
+    "embedded_unfilled_spec_equal": true,
+    "ready": false,
+    "actual_source_and_terminal_ids_unfilled": true,
+    "download_original_invocation_count": 1,
+    "no_original_joblog_api": true
+  },
+  "resolved_finding": {
+    "problem": "The first draft validated ZipInfo.filename without explicitly proving it equals the original name before ZipInfo parsing; an original NUL suffix could escape the stated control-character/name-identity check.",
+    "change": "The existing path require now additionally enforces item.orig_filename == name.",
+    "scope": "Exactly one31-byte insertion in each script/workflow. Both complete reversals match their original blobs; no other change. This is input validation, not a finding about an actual artifact."
+  },
+  "provenance": [
+    "The unfilled ready=false workflow refuses before checkout/network. The reader independently refuses unless ready is true and source commit/tree, original run/attempt/job/artifact IDs, exact artifact name/size/SHA, job conclusion and fixture values are filled. No future result is invented by this review.",
+    "Checkout HEAD and tree must match the fixed source and remain clean before/after replay. The two unchanged verifier blobs are rehashed. Original source API tree must match, and the helper commit must be a sole-parent child of that exact tested source.",
+    "Fixed run/job endpoints are read once. The run must be terminal push source, exact branch/workflow/attempt; the job must be terminal and match run/name/conclusion, and optional head/attempt fields must match when returned. Artifact API identity must match fixed ID/name/size/digest/run/head and must not be expired.",
+    "The download function has one invocation and no retry loop. It accepts the API's302 redirect only and verifies the resulting original ZIP's exact byte length and SHA256 while streaming."
+  ],
+  "credential_and_redirect_review": [
+    "All Authorization headers occur on requests formed from the constant HTTPS api.github.com repository prefix. The API opener disables redirects; metadata redirects therefore fail rather than forwarding the token.",
+    "Storage URL must be HTTPS, have an allowed storage-host suffix, no nonempty username/password, and default or443 port. The storage request is newly constructed with only the reader User-Agent; it has no Authorization/cookie header or cookie processor. Onward redirects remain disabled.",
+    "Signed storage URLs, tokens and arbitrary HTTP exception text are never serialized by the reader's failure path. Only controlled InspectionError reasons, exception type and optional HTTP status are recorded.",
+    "The unchanged strict child process receives an environment with GH_TOKEN removed. The helper has read-only contents/actions permissions, no source/ref/release mutation command and no original job-log endpoint."
+  ],
+  "zip_and_original_byte_review": [
+    "Compressed ZIP is bounded by fixed metadata and128MiB; at most512 members,16MiB per expanded member and512MiB total are allowed. Only stored/deflate methods are accepted; encrypted or symlink entries are rejected.",
+    "Original and parsed names must now be identical. Absolute/traversing/backslash/colon/control-character and noncanonical POSIX paths are rejected, as are case-fold duplicate names. Extraction creates ordinary files/directories under its fresh owned destination; it does not call extractall.",
+    "Every member, including directories, is read through the bounded ZipFile stream to EOF; declared length and CRC are checked. Empty directories require zero bytes/CRC. Every original file receives byte-count/SHA256/Git-blob identity.",
+    "Every original extracted file is rehashed after the unchanged strict replay, and the source checkout is rechecked. A failed native runtime/replay remains explicitly failed; inspection completion always sets native_acceptance_granted=false."
+  ],
+  "retention_and_exports": [
+    "Selected exact originals are result.json up to2000000B, watchdog up to128KiB and collector up to8MiB. Collector gzip uses mtime0 and is decompressed back to the original bytes before retention.",
+    "Original/encoded identities, source/run/job/artifact, encoding and complete begin/end markers bind each base64 frame. Payloads use1024-character lines; the aggregate cap is4MiB of decoded payload, not a promise that total formatted/base64 log text is4MiB.",
+    "Collector excerpts retain exact UTF-8 original line bytes with byte offsets and per-line hashes: at mostfirst8/16KiB pluslast40/48KiB,8192B per line. Oversized/non-UTF8 lines and evictions are counted, and unselected text remains in the lossless retained collector gzip when exported.",
+    "The inspection receipt has a1MiB portable bound; excerpt JSON has256KiB bound. Missing/oversized originals and aggregate portable omissions are explicit rather than fabricated.",
+    "The90-day inspection artifact preserves the selected original text/receipts. The complete original ZIP and PNG bodies are deliberately not copied into that artifact or portable output; they remain in the original Actions artifact. Receipt Git hashes are computed identities, not proof that corresponding Git objects have been uploaded."
+  ],
+  "limits": [
+    "Only remote frozen source read-through and V8 byte/hash/embedding/reversal checks were performed. No Python/YAML parser, archive, network redirect, subprocess, native, Java or runtime control was executed in this review.",
+    "This clears the exact unfilled template's archive/custody scope. Root must bind actual terminal metadata and review the final spec/helper tree before any launch. Client separately reviews unchanged strict verifier/status/workflow interpretation.",
+    "No original artifact or job log was fetched, no native run/rerun was requested, and no source/index/ref/publication/activation was changed. Current source acceptance is unaffected."
+  ],
+  "remaining_material_issues": []
+}

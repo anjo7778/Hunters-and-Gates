@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "original_windows_lifecycle_diagnostic_failure_review",
+  "source_commit": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+  "source_tree": "e53168253318057d0b6b1bf349194dc29e8b9cfb",
+  "parent": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "run": 47282504658,
+  "job": 144871241073,
+  "attempt": 1,
+  "job_conclusion": "failure",
+  "artifact": {
+    "id": 15817281159,
+    "name": "phase6-workshop-windows-3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+    "size_in_bytes": 303342,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15817281159",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15817281159/zip",
+    "expired": false,
+    "created_at": "2026-12-04T06:52:40Z",
+    "expires_at": "2026-12-11T06:52:40Z",
+    "updated_at": "2026-12-04T06:52:40Z",
+    "digest": "sha256:edf2d46ed2e19e3359148e71f140bc855da7b419ef6683a596fb6f338b751452",
+    "workflow_run": {
+      "id": 47282504658,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-windows-boss-lifecycle-20261204",
+      "head_sha": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8"
+    }
+  },
+  "archive_bytes_verified": true,
+  "all_11_members_crc_verified": true,
+  "archive_git_blob": "5bf19eef691b1d8369eb037d7ab0db976cff853f",
+  "source_binding": {
+    "commit": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+    "tree": "e53168253318057d0b6b1bf349194dc29e8b9cfb",
+    "parents": [
+      "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647"
+    ],
+    "all_declared_source_files_independently_verified": true,
+    "source_files": 2960,
+    "source_bytes": 20862765,
+    "ordered_actual_source_binding_sha256": "ff02cb1f55838586d0458bcdae9cf76234193b20cc84e6e83485ff9ac55e6eaf",
+    "selected_sources": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+        "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+        "bytes": 65742
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+        "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+        "bytes": 85115
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+        "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+        "bytes": 8786
+      }
+    },
+    "compiled_class_bytes_independently_verified": false
+  },
+  "original_xml": {
+    "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+      "records": 2,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+      "records": 3,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+      "records": 4,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "gametest-results.xml": {
+      "records": 55,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "npc-aegis-acquisition/native.xml": {
+      "records": 1,
+      "failure": 1,
+      "error": 0,
+      "skipped": 0
+    }
+  },
+  "full_original_hosted_log": {
+    "bytes": 570974,
+    "sha256": "0311af6982478c110e7e952bea40b8e51daf3664b89569e37869771446393440",
+    "git_blob": "07004b9943dbbe9a8442692300f4d6a9711ef529"
+  },
+  "actual_outcome": {
+    "initial_boss_failure_observation_emitted": false,
+    "advanced_past_original_initial_boss_guard": true,
+    "npc_acquisition": "failed",
+    "trigger": "post_discovery_deadline",
+    "stage": 5,
+    "npc_phase": 0,
+    "elapsed_native_ticks": 4000,
+    "original_native_tick_bound": 4000,
+    "missing_core_lot_observations": 3999,
+    "portal_query_evaluated": false,
+    "portal_or_movement_wait_observations": 0,
+    "core_pickup_tick": 0,
+    "actual_keepalive_reply_marker": 1,
+    "workshop_cases": 55,
+    "windows_save_unit_cases": 9,
+    "bad_workshop_or_unit_cases": 0
+  },
+  "missing_custody_inputs": {
+    "evidence.json": "missing_or_linked",
+    "native-data/npc-aegis-acquired-inventory.nbt": "missing_or_linked",
+    "native-data/npc-aegis-funded-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-ledger.dat": "missing_or_linked"
+  },
+  "limits": [
+    "Diagnostic source 3c3c is separate from PR 206 at 2be and is not acceptance.",
+    "Initial boss identity/lifecycle failure-only observations did not emit; this run does not explain the original 2be or 6ffd failing guard.",
+    "The cached missing_core_lot branch identifies the fixture wait; native collection refusal, item contents, line of sight, room/party/capacity and callback cause were not measured here.",
+    "Source hashes were checked against every actual 3c3c tree entry; compiled class bodies were not included and were not rebuilt/reinspected.",
+    "Original hosted and scrubbed log bytes remain distinct; the payload/context files are exact derived selections from the original hosted log.",
+    "No rerun, native/local JVM or source/reference mutation was performed for this review."
+  ]
+}

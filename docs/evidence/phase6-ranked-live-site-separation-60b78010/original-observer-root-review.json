@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "root_static_live_site_failure_observer_and_diagnostic_wrapper_review",
+  "base_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+  "base_blob": "944440972b00657c7397815847ce51a516b1f6c0",
+  "candidate_blob": "9e542ff174fd0bc09107f6556adf427d44ec3901",
+  "patch_blob": "fb9ab33de73fa8ecd1a3c0cd0ede8f7a1174a300",
+  "candidate_bytes": 25390,
+  "patch_bytes": 4544,
+  "exact_remote_blob_hashes_verified": true,
+  "exact_complete_candidate_reconstructed_from_original": true,
+  "hunks": 2,
+  "original_failure": {
+    "source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "job": 144930309767,
+    "stage": "ranked live S begin",
+    "condition": "The original getBlockEntity(pos)==null assertion was false; an unexpected block entity was present.",
+    "original_message": "Fixture site contains no block entities",
+    "original_hosted_log_blob": "0574090751a6c7d885765cf1f1651336a1022a61",
+    "original_artifact": 15823889111
+  },
+  "preservation": [
+    "Exactly one original getBlockEntity call with its original level/position. The boolean null predicate is frozen once; its original message and assertion execute in finally.",
+    "All generation, preloading, site claim, player/actor state, fixture geometry, deadlines, rank ordering and original cleanup code remain byte-identical.",
+    "Failure capture reads the held BlockEntity, existing fixture fields and registry identity maps only. No second block/chunk lookup, allocator query, NBT save callback, authority query or world mutation is added.",
+    "Pinned BlockEntity getBlockPos/getBlockState/isRemoved/getType are direct stored-field returns. Native source member SHA256913d46bfe34c525ab11bafe996f7569390b3b76a712b8290fb0b53bd526a087c; source archive cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3.",
+    "The new snapshot is capped at8192 UTF8 bytes and512 bytes per JSON payload line, with an explicit bounded incomplete fallback. Existing result.json evidence retains it after unchanged cleanup.",
+    "An observer failure cannot replace the original false assertion because that assertion remains in finally. Successful site scans do not invoke the helper."
+  ],
+  "peer_review": "8d53d7d6ee0c65113e81aa9a2ac68324875b78ad",
+  "wrapper": {
+    "path": ".github/workflows/phase6-ranked-live-site-diagnostic.yml",
+    "blob": "677ebceae80385acde6c9f819f812fb78e8fcf39",
+    "canonical": ".github/workflows/client.yml",
+    "canonical_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+    "changes": "Only display name and exact dedicated push trigger differ. Permissions and the entire jobs block are byte-identical.",
+    "branch": "diagnostic/phase6-ranked-live-site-20261204",
+    "job_timeout_minutes": 35,
+    "command_timeout_minutes": 25,
+    "original_all_steps_verifiers_collectors_and_optional_outputs_retained": true
+  },
+  "limits": [
+    "Static review only; no local JVM/native execution or new runtime PASS.",
+    "Original S site coordinates/type/ownership are not yet known. No cleanup/allocator/lease cause is claimed.",
+    "The separate diagnostic adds observation only. Current60b remains failed at this original client guard, with its full journey still running.",
+    "Any later qualifying source still requires all21 original gates; this isolated diagnostic cannot substitute."
+  ]
+}

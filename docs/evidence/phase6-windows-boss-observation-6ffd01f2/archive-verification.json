@@ -1,0 +1,120 @@
+{
+  "artifact_id": 15815127502,
+  "source": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "bytes": 298977,
+  "sha256": "ad85ac197e83b4ff02beefed6cc15f1e37e613cfbfada637ee6164e1e396932d",
+  "git_blob": "9a2f569e236f1f4ab9108b5abae21eeb17d2d298",
+  "members": [
+    {
+      "member": "gametest-results.xml",
+      "bytes": 6532,
+      "sha256": "9e49ea4f60522d68a6f815f05034c50fdbca4dce9758ca55a8b8d208226d34f8",
+      "git_blob": "c534ccfefb124f08ebc55f300235fc39203511b3",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "344e4ff9bfda7d4dff5c28aa1920ab0115056a2ddb33b629419d58d5f56eeaff",
+      "git_blob": "6a49f29a656c53cc93c6c4678bdc95b9da159948",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/diagnostics.json",
+      "bytes": 1179,
+      "sha256": "268e7008ce73168141cf28620afacd9fd8c38778bae5b47db7c4d36a3d78840f",
+      "git_blob": "cff18a7123c18c46a3f3cfc35e257f4505462680",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "bytes": 78782,
+      "sha256": "357fcbf8e52e232782b038d7fe3d6ce745d79637f14673e4c10313d42bf8a070",
+      "git_blob": "5aea885b65078ddae82582dd87d7eb25cdb0546b",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/native.xml",
+      "bytes": 416,
+      "sha256": "42fa0353f72256fc529c8e1a90e972958604248cddff5e66c3335c3c2e602985",
+      "git_blob": "6b1868b254572893dbcb2c94d8b758b8e4cfb955",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/source-manifest.json",
+      "bytes": 1056226,
+      "sha256": "ea54b70bd5fb132b09878ee3917a2725de7972c6ee120051196780ccc0403bc5",
+      "git_blob": "d45899bd0649c993ad10c6f5a4b1d3a8a0b21ab7",
+      "crc_verified": true
+    },
+    {
+      "member": "qualification.json",
+      "bytes": 5048,
+      "sha256": "893117432e9ef6f6cf20e566b852a8b782297ebdb96e57dc39bab15d8461e1eb",
+      "git_blob": "20a6101e8b22dce01f1bb2a16b9934305456ebf1",
+      "crc_verified": true
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "bytes": 1634,
+      "sha256": "0d08788b87eb5fe1f4dd3170aa2124750ac664b67ed073fdf3893c643ab8633f",
+      "git_blob": "be7f3feb7993342ac6b7727c5da31770d8f71209",
+      "crc_verified": true
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "bytes": 814,
+      "sha256": "9331d377c7f21cbd07eed8db5d216d4514c3c2b5d85b24d91d8a9aa3cba7d4d7",
+      "git_blob": "9a60c9283bd1576a4218526f08a1f1f527a6c3f8",
+      "crc_verified": true
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "bytes": 801,
+      "sha256": "0bda28fa06520578d3f7d57210eb62614c5c93ec2ca14c223e0d782d73e923ac",
+      "git_blob": "1a8627607a55c00789b2e98b9465fab03e82ac70",
+      "crc_verified": true
+    }
+  ],
+  "member_count": 10,
+  "xml": [
+    {
+      "member": "gametest-results.xml",
+      "records": 55,
+      "unique_pairs": 55,
+      "bad": []
+    },
+    {
+      "member": "npc-aegis-acquisition/native.xml",
+      "records": 1,
+      "unique_pairs": 1,
+      "bad": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:npc_aegis_native_acquisition",
+          "time": "9.38",
+          "kind": "failure",
+          "message": "(-783738, -60, -9517670) The untouched native spawn carries its original instance/encounter/marker provenance and full health"
+        }
+      ]
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "records": 4,
+      "unique_pairs": 4,
+      "bad": []
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "records": 3,
+      "unique_pairs": 3,
+      "bad": []
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "records": 2,
+      "unique_pairs": 2,
+      "bad": []
+    }
+  ]
+}

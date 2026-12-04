@@ -1,9 +1,12 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.NativePowerStorage;
+import com.huntersandgates.society.NativePresenceChunks;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.OwnedArmor;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.solocraft.entity.HunterEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,6 +15,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.Random;
 
 /** Native startup may discard loaded presences before the deferred growth-enrollment pass. */
 @Pseudo
@@ -43,5 +48,33 @@ public abstract class HunterPresenceManagerMixin {
         NativePowerStorage.captureLegacy(hunter);
         CommerceService.captureOwnedEquipment(hunter, false);
         OwnedArmor.detach(hunter,false);
+    }
+
+    // Keep the original candidate math and consumed RNG prefix. If this actual
+    // candidate is unavailable, defer this finder invocation through its native
+    // null fallback; do not fabricate a height or scan/request other terrain.
+    @Inject(method = "findDryHunterSpawn(Lnet/minecraft/server/level/ServerLevel;II"
+            + "Ljava/util/Random;I)Lnet/minecraft/core/BlockPos;",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;"
+                    + "getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I",
+                    remap = false),
+            cancellable = true, require = 1, allow = 1, remap = false)
+    private static void huntersgates$deferUnavailableCandidate(ServerLevel level,
+            int preferredX, int preferredZ, Random random, int searchRadius,
+            CallbackInfoReturnable<BlockPos> callback,
+            @Local(index = 7) int x, @Local(index = 8) int z) {
+        if (!NativePresenceChunks.available(level, x, z)) callback.setReturnValue(null);
+    }
+
+    @Inject(method = "isDryHunterSpawn(Lnet/minecraft/server/level/ServerLevel;"
+            + "Lnet/minecraft/core/BlockPos;)Z", at = @At("HEAD"),
+            cancellable = true, require = 1, allow = 1, remap = false)
+    private static void huntersgates$deferUnavailableDryCheck(ServerLevel level,
+            BlockPos feet, CallbackInfoReturnable<Boolean> callback) {
+        // Preserve the original null guard and every available-world dry/shape check.
+        if (level != null && feet != null
+                && !NativePresenceChunks.available(level, feet.getX(), feet.getZ())) {
+            callback.setReturnValue(false);
+        }
     }
 }

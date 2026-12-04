@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "original_auxiliary_gate_receipt",
+  "gate": "currency",
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "run": 47300429883,
+  "job": 144930308192,
+  "status": "PASS",
+  "artifact_count": 0,
+  "log_retrieval_count": 1,
+  "original_log": {
+    "bytes": 219737,
+    "git_blob": "fe206110d7ef2e6ae45383aa3534bba7ccaa8292",
+    "sha256": "bc389c8f51e61c058ffd505bbf60deae2c19253ca623205deccd34cac6bcc007"
+  },
+  "workflow": {
+    "bytes": 1592,
+    "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+    "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c"
+  },
+  "all_original_steps_success": true,
+  "new_native_execution_by_reviewer": false,
+  "required_native_cases": 1,
+  "case_filter": "currencyCandidateReadOnlyNeverChangesNativeWallet",
+  "optional_currency_version": "1.21-2.3.0.6",
+  "actual_optional_archive_sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+  "scope": "Original single optional-currency native case and wallet conservation; explicitly not the full1011 native suite."
+}

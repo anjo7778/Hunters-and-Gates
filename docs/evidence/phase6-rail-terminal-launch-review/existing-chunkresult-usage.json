@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "existing_executed_external_package_chunkresult_usage",
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "journey_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+  "package": "com.huntersandgates.test.client",
+  "import": "net.minecraft.server.level.ChunkResult",
+  "future_type": "CompletableFuture<ChunkResult<ChunkAccess>>",
+  "existing_statement": "var result=request.future().join();var chunk=result==null?null:result.orElse(null);",
+  "original_run": 47323049240,
+  "original_job": 145007136142,
+  "original_hosted_log_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb",
+  "observed_endpoint_completions": "Original hosted log3738–3743 records multiple HG_NATIVE_ENDPOINT_FULL completions before the first-train lectern wait.",
+  "scope": "Actual compiled/executed outside-package use supports ChunkResult.orElse accessibility; the new observation itself remains unexecuted."
+}

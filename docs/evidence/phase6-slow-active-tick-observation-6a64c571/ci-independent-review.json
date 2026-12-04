@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "kind": "independent_slow_active_tick_observer_source_peer",
+  "verdict": "clear_for_root_combined_tree_review",
+  "material_static_findings": [],
+  "base": {
+    "commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f"
+  },
+  "source_manifest": {
+    "blob": "171ebf9e4315bbdba9350d922e1a25117ffe7169",
+    "bytes": 1617,
+    "sha256": "78bfb8e0020ef9ad35da7c13c77045c08da0e0e3eb3b8cc49299162fd6b88db4"
+  },
+  "source": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "base_blob": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "actual_base_tuple": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b",
+        "size": 14559
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "base_blob": null,
+      "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "bytes": 15639,
+      "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+      "actual_base_tuple": null
+    }
+  ],
+  "companion_world": {
+    "candidate": {
+      "blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e"
+    },
+    "baseline": {
+      "blob": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "bytes": 56287,
+      "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df"
+    },
+    "patch": {
+      "blob": "6c6b940a2552ef6510ac96bd38524fb0db9afc57",
+      "bytes": 10222,
+      "sha256": "f34a3397c52c6e0fba1ee9d042c135413f87a9fa655e5ee2b51eb839cad04860"
+    },
+    "author_handoff": "940d0f074674d2428e0fda7f274d4cdff247a9c0",
+    "separate_periodic_rail_peer": "e2a8f367b1691d50085ab981f074d3edacee79d9"
+  },
+  "wrapper": {
+    "blob": "2f2034e707a38991158fd48447658462c61ba834",
+    "property": "huntersgates.modernSlowTickObservation",
+    "existing_rail_property": "huntersgates.railProtocolObservation",
+    "scope": "Previously independently byte-reviewed full original rendered-journeys job, unchanged nine steps and 90-minute job/78-minute command/75-minute fixture; wrapper activation remains a future combined-source execution."
+  },
+  "verified_preservation": [
+    "Read every line of the frozen 238-line helper and the full probe integration, independently rehashed exact source and source manifest.",
+    "Four probe hunks contain ten added lines and no deletion. Independent exact forward application reconstructs 78ad; reverse reconstructs all original 0b3f bytes. The helper is exactly the 238-line zero-base addition in the same patch.",
+    "Original probe HEAD world/eligibility checks, session assignment, native begin scalar reads, RETURN elapsed expression and metric/resource updates remain byte-identical and in their original order. The new end hook follows the original elapsed timestamp.",
+    "Original 50a569 server mixin is unchanged and still invokes the existing probe once at HEAD and once at RETURN of the exact tickServer descriptor; no new native method injection.",
+    "WorldSmoke's four companion hunks reconstruct 5f88 forward and original 96df backward exactly. The new public finishSlowTickObservation call is guarded solely by passed/failed immediately before the existing runtime_cost snapshot. Running reports do not stop the sampler; the other companion changes retain periodic rail evidence and are separately peer reviewed."
+  ],
+  "passive_scope": [
+    "Both modernSmoke and the dedicated property are required at the original initial arm. A single daemon is created once with inheritable-thread-local copying disabled. Only current JOURNEYS tokens are published; SETUP/REOPEN publication clears that session slot.",
+    "The native hook supplies already-read original session/window/gameTick/began scalars and the actual calling Thread. Four atomic slots retain only these tokens. No world/server object, chunk load, work list, native clock, authority query, movement, packet, geometry or acceptance predicate is introduced.",
+    "The sole ThreadMXBean.getThreadInfo call requests one held actual platform thread by stable threadId, with maxDepth64. It runs on the new daemon outside both the sampler store and original cost-probe lock. No all-thread dump, owned-lock collection, contention/CPU monitoring enablement, server-thread sleep, wait or join occurs.",
+    "Before the request, after it, and before retention the token must still be the same live object while running. Returned stacks must contain MinecraftServer.tickServer and must not contain either RETURN observer's endTick bookkeeping; null/missing/depth-limited/raced/dead/error cases are counted instead of asserted as active work.",
+    "Every retained row is immutable scalar/string/frame data. Only the live token or a currently executing daemon request retains the Thread. The actual world and native work are not read or driven by sampling."
+  ],
+  "bounds": {
+    "max_sessions": 4,
+    "one_daemon": true,
+    "maximum_total_stack_requests": 64,
+    "maximum_requests_per_open_tick": 2,
+    "daemon_cadence_millis": 1000,
+    "minimum_original_tick_age_nanos": "2000000000",
+    "second_request_delay_nanos": "8000000000",
+    "first_samples": 4,
+    "latest_tail_samples": 12,
+    "maximum_frames_requested": 64,
+    "maximum_characters_per_frame": 192,
+    "maximum_frame_text_characters_per_sample": 4096,
+    "other_text_caps": {
+      "thread_name": 128,
+      "lock_name": 256,
+      "lock_owner_name": 128,
+      "last_error_type": 160
+    },
+    "semantics": "These are diagnostic limits only. Reaching64 stops this observer, not the fixture. At most one request is attempted per daemon iteration; the single worker owns per-token request counts. First4 remain and only the latest12 tail is evicted."
+  },
+  "lifecycle": [
+    "finish disables running, clears all four atomic slots and interrupts only the new daemon without joining it. A publication racing close performs a post-publication running check and removes its own late token.",
+    "The daemon finally block clears active slots and its worker reference. An in-flight JVM request is not synchronously cancelled; its eventual current-token check refuses stale retention. A row admitted immediately before closure may finish its short retention critical section concurrently with closure. The retained snapshot is deliberately not a globally atomic close barrier.",
+    "snapshot copies fixed retained lists under only the sampler store, before the existing cost-probe lock is acquired. Flags/counters/query-in-flight may describe adjacent concurrent instants; no exact all-fields single-instant claim is made."
+  ],
+  "api_sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html#getThreadInfo(long,int)",
+      "independently_read": true,
+      "notes": "Public single-platform-thread maximum-depth API; null for unavailable/dead/virtual IDs, no owned-monitor or synchronizer collection."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html",
+      "independently_read": true,
+      "notes": "Public final stable threadId and five-argument platform constructor supporting disabled inheritable-thread-local copying."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadInfo.html",
+      "independently_read": true,
+      "notes": "Returned state/lock labels/stack snapshots are for monitoring, not synchronization control."
+    }
+  ],
+  "limitations": [
+    "Pure remote/V8 source and public-API review only. No Java compilation, JVM/native/Mixin execution, thread scheduling proof, performance benchmark or new artifact retrieval was performed.",
+    "The original HEAD/RETURN observer has no thrown-exit hook. Exact token plus observed tick frame narrows accepted samples but does not create an exception-complete lifecycle trace.",
+    "Stack capture may perturb/safepoint the JVM and its per-call latency is not bounded by maxDepth. Query elapsed time and in-flight state are reported; daemon polling is not a native/game clock or timeout waiver.",
+    "Depth/text caps, two-per-tick and global64 request limits, late close, and first4/latest12 eviction can omit relevant work. An observed frame is instantaneous evidence, not proof of whole-stall ownership, deadlock or prior AIR cause.",
+    "WorldSmoke report serialization and other original instrumentation already have their own timing cost. No no-overhead or exact phase-duration claim follows from this static review.",
+    "Read the author's15-control results as attributed V8 source/finite-model checks; did not rerun or mislabel them as Java/concurrency tests."
+  ],
+  "author_evidence": {
+    "api_binding": "f001cc38b2805d5b1bc87c4db7a93f3d2202d65c",
+    "author_review": "e77d96222697804bbc6ab2736f5bb706b5984c6a",
+    "control_results": "9a36e834d48013ace5324c1803aeb61e2db07878",
+    "root_review": "6e5c0930e0791aca3070a7e48ac3a80e288d7f2a"
+  },
+  "pending": "Root full combined-source/tree/parent review and actual isolated hosted execution remain necessary. Canonical60b19/2 and all preserved diagnostic failures are unchanged; no acceptance or source-cause conclusion.",
+  "unchanged_workflow_inventory_for_next_tree": {
+    "existing_6a64_workflow_leaves": 22,
+    "new_wrapper": 1,
+    "expected_total": 23
+  },
+  "no_refs_or_runs_changed": true
+}

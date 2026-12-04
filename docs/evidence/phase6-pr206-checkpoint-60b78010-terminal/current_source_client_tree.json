@@ -1,0 +1,1992 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_final_integration_tree_review",
+  "reviewer": "merge_client_acceptance",
+  "candidate_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "candidate_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "ordered_parents": [
+    "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+  ],
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "remote_tree_limits": {
+    "base_truncated": false,
+    "candidate_truncated": false
+  },
+  "counts": {
+    "base_leaves": 5538,
+    "candidate_leaves": 5812,
+    "preserved": 5527,
+    "changed": 11,
+    "removed": 0,
+    "added": 274,
+    "planned_elements": 285,
+    "source_replacements": 11,
+    "source_additions": 8,
+    "evidence_additions": 266,
+    "canonical_workflows": 19,
+    "production_main_files": 2653
+  },
+  "blockers": {
+    "plan_mismatches": [],
+    "unplanned_changes": [],
+    "removed": [],
+    "redundant_elements": [],
+    "source_mismatches": [],
+    "unexpected_non_evidence_changes": [],
+    "workflow_changes": [],
+    "production_main_changes": []
+  },
+  "source_mapping": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7493280884e7f75bbb4be304d01a7f8795372673"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be061794c037345f35c520408aed7abbe61ceac"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b"
+    }
+  ],
+  "workflow_mapping": [
+    {
+      "path": ".github/workflows/city-client.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d60ee61124a1914326b87b836acc55a21f88d374"
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "124576414498e24cf13942f2387e35ca65e62f61"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+    },
+    {
+      "path": ".github/workflows/manhwa-native-trial.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8839442935bb27c4f5cfeed859b8ea0d1a7102c"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25074473744e00f55d64fafc54136238db8408f6"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/shader-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b643f43b6f25e940d708de1c1e4e1803928c431"
+    },
+    {
+      "path": ".github/workflows/shader-client.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5963808c0cf08c84e90f715d5e028906b321b2c"
+    },
+    {
+      "path": ".github/workflows/shader-toggle-preflight.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea52ff7fd0f0073475257049162716aa0bbb1286"
+    },
+    {
+      "path": ".github/workflows/society-bootstrap-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "109fe2fe762297703c65ba68ae934353f3213581"
+    },
+    {
+      "path": ".github/workflows/standalone-environment-visuals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3201e755be858279aa3dc1e9c5f984b0007660d9"
+    },
+    {
+      "path": ".github/workflows/visuals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c6c4e77a2780c613d56716a4fec2e22631a40b4"
+    },
+    {
+      "path": ".github/workflows/wukong-staff-port.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+    }
+  ],
+  "limits": [
+    "Complete immutable tree/parent/byte-identity review only; no new compilation or native acceptance.",
+    "All21 exact-source workflow registrations/results remain required. Current2be failures and running3f diagnostic are not promoted.",
+    "No ref or index mutation. Native transform proof is a separate preserved artifact."
+  ],
+  "outcome": "clear_all_base_leaves_preserved_except_exact_19_reviewed_sources_and266_evidence_additions",
+  "exact_nonbaseline_elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7493280884e7f75bbb4be304d01a7f8795372673"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be061794c037345f35c520408aed7abbe61ceac"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd1adb4e62547b8c4e607114de714dea18c47a61"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b05248c5a2a6d9dc1e2887b59789f2ef66a3416"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/diagnostic-latest.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da3dd499c5a9f7b31fe19d9db25cc5e4104d39b7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/diagnostic-watchdog-modern-smoke.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a13579f3ac1828c370e4c4a53daaafe15add6df"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/failure-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88b1631c08b1408912e41100a2f14a20b67d226e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/hosted-job.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffe3103bb825853917f10f96fe71741464b11e40"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/independent-strict-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0395955a5da7f6f78d817b160fac3adabb1d84c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/metro-postselection-original-rows.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfd31021196c8bd27ab89d4deeb2e6d380a3c699"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/result.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3b6d37165c7cb6d151b826b420c6cdb15d15faa"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "007f484110f10e482ed5f9abe10e363413201914"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccc746c80dd12551768f9017ced95ae3f82be591"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/native-input-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7c0fc6c7e3fd0926b845b0e99cddec5a6a2b912"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/pinned-native-method-selections.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72eca32ed5186849b8ea2358d913f2ba69fe76c6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/pinned-native-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e73fa81d85f796dd9daa8ee3c18e26861cfd2a0d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/selected-method-reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bf73ef34e903370235feb2f710999a82d184b28"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3bafd942eaecb30a7c9047c37da7588faf689ef"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc5f509eec6d294a4047f2e6e27eee920ba4427d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/wrapper-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b02aa0a3cb3e02608274160d7003a1aa13c7e2a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17558855a0add777d4d63d7880e32fcc11988097"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7c4e9dbc30adac118006139b103dd73e4eea916"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c7d7c02d88294d9bdfac03c305794fa6e90822a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3216a38a235e20632143cb6c464d5b87b2e591f7"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/incremental.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "474d2d1b8ecb5eec7247e9752fe0ebcae443618e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "843571367d78bcf5e541823a64d42916f833130f"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c34e07a35396f226d69695d33a14ce4765717019"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/parent-source-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf8baf1df855c257a931bf6a6ef8532f3906462e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a758b572279f1e9264a3279c77374f3d477f018"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/peer-method-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b6607d9856e84fb7dff9375b661b25ecf885d13"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/peer-combined-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecea29ab9d87729b997509dc8eed716f6606183c"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1526e6d6ba23ce48af8b4f9aad9418a6314e1802"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62954fd4134988ea6f669e54698dd10f4754f57c"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "953156d5d1a4f94505888e51fc1af73d902f6910"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/charter-endpoints.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c08ff86298107551ad1b081bbe7054be8d4d2b9"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/checkout-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0959402bf3f8d18ac8220cce182d6ec8a5d5b910"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/client-diagnostic.original.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc45211dd9abdafcd5629899a8d09914b1db79ac"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/derived-charter-endpoints.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4008681065e326909cd516ec936f884b5c4a416"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/derived-step-timeline.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a28cedcece782722e6257e2e94606ba8309df46"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/failure-and-partial-leg-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc40e8671a5a79efc7cb584436225ed49536cd1d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/hosted-job.original.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1e8952974bd2705e1acf68ccef84fbed4a7aa48"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/independent-strict-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4c33c566b74cdbec7da54a8914225deeaa83199"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/international_train_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c02e516104677eb0f56dd8b9b9e8444ad5982ae"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09a0e6b02b00d9b3ab5f6c7c7734e0963f7f200a"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/metro_transfer_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19043ec95d469c60f7f63746458f4a5da54581b4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/metro_transfer_leg2_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23c7fa23030f148408da2d91438d888391bce3a5"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/passenger_flight_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a39022175aea4845a473129fb52f754d81cf15e"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0739c2aa81fb726c7e31be147c295e037801aa75"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "258d36650a992e46ddca6613cadcb190460e5bc2"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/return_train_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbdf0e76270cfc3523790f71956105764d47d7a4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "914e0362e53431cf8dca76f9a9b9081b43782367"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/terminal-api-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9492d7012cda4775f58d5c8b6ca9e82bcfcc858d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/watchdog.original.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e3fa16d797a0babe63d6c37d01dcc1a411f2148"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/source-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fbe253c84dbf6056aea2d104502c6901bcd2320"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/source-tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b045bfe9dd40652f0779c9766a23dc72981db0e7"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3361c0004fe7035a180842bfb24a767f8d50066e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/wrapper.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0488b79c41aa8b872cf052fe9c6147764f15e9e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/wrapper-author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3618416ab2e06c7eab48665f19e6fe5325f16c5"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/original-journey-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74058f6f0d8d22d1483e6a5e653a97da763b1414"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/original-journey-tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c56efc24f0027569245dae26f0f640fa13f82dd6"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/terminal-original-source-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13293deba904d5e8ed0f266183c758ef2ebe2d2e"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d415ccd4f5b9814e33411ee0af5106eb9f243b8"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/archive-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b5e02d5ac59e960faf23d01f207c84567058aeb"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20a12ad4cd2f5ce7844f12039bc7bce4014529d1"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5ffb45424a2d849c2326b6300ff1dd71a0cde00"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/independent-native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d073206981cd8ad962ad5fdfe69ada6cbb8e025"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e51130439424566b65dda2d76d9e7f1341b05a70"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/original-failure-context.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc314eb829bcbeb607a09e589b90ac218b5ceb7b"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4470f461c17d39bd3df09aa47a697a7404edb974"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37528497d4258d986c987ecc4f4137c9d6447baf"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a6822c4d04e498b92f1657e56e6cae209e82d18"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ac02d9521ee9f4807637350b61f39aaaee69b78"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aebfa891f4053c4a283591443fe699ab2b3cecd"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/gametest-results.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f71d448acf95ca38c45dc88b729fc8d96d55d9"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa9854dceb85dee0ee4de2fdd383c2e1ce196720"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a561ce9e570a053df577b15e7bed0b1fb45be25"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60eaadbc83e8f69837868361d0b4eb1fda208f86"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19e32001f4fefde4620fe183288860a260099fc0"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15f172fa18b9c69eb5161c4a7915215c81f29d95"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/qualification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b04524bd9a51a75a32ac9dad70294e5a5a3df95"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "036e4cf271e028522a414a3cba3a1b1064dff322"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdfc7639f295ab40750579307bb8ef4a5bd7f620"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b46c9a414da5888c86a7984028929a301f164786"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1018ba9bb7375ae24bf7e433503ebef51d15f30"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f37f2f77e711a4bd0573e15fa5394b931fd29c34"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78b2178a943deabd11ba80072b1c7f6dafcb5856"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/source-safety-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f327b3e613469b8f0d8d6fb65031cd099a27d14"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/original-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d073206981cd8ad962ad5fdfe69ada6cbb8e025"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f623fa15e473a09f05ceb81a9ee141e2af6fea29"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/source-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76305370de0122205bd0241f270461eafbe369cc"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/original-windows-job.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b00a8765fcf172a32191b15968c8cba372019c3"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/windows-wrapper.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e51635b824acdada4fdcb7faac9bc7344d8d37ee"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/windows-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e278afc3ae8a52438bc71e83a63befce397e509"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/original-failure-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ecf16013a7d9887648ba8d08e2ab6b0efdce8e9"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/root-diagnostic-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a858447ec1afaa4bcd357c21e81274dbcf59831"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/diagnostic-execution.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2d1c65f4aa63bb93f893a0b08a8462791d0b0ce"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bea7ee588f2199c5a88dc9deb9ec33979b80fc9"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1aa4097e67b422e741f65f0cf3876fd8369d4e7f"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/source-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b6d3cba716003e8d36049204cfb85842cec4e10"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/workflow.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96528604d3f0ca81037e7ab6214b051f111bc927"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/workflow-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8112441a7e3df6f186d4389a66a351a1e8678c06"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/workflow-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ec867ff2ee20c3f6932f20c210e1921eee70f45"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/native-lifetime-source-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e15dab2ded95592169efc9bbb5cabf6ccdae9eac"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "862f8a67f2d9bb2ed9abd083816ba8af88875e0e"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-lifecycle-observation-6ffd01f2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8373bf7332b48c1e421037e998edbfca89da327"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c247856f01314965cf34c50bb697ccd564a008c"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/archive-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0817a83f1d1727e435fd97a980e6df380ea7b43"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5e0ec2b493408ff6c8af2b80066e571c23d1ad7"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/extracted-guard-payload.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aadb75301eff955c08dd6de628d0bd001ab45a18"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e4ec2e47ca323a9ab91a151fd36e0a547c6e866"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/original-guard-context.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98f9071633ca84b9e4a5a795073e87754edddda1"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96757cecbb1cfec7a6e34e40781e5158ae4c8f90"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a2f569e236f1f4ab9108b5abae21eeb17d2d298"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be7f3feb7993342ac6b7727c5da31770d8f71209"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a60c9283bd1576a4218526f08a1f1f527a6c3f8"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a8627607a55c00789b2e98b9465fab03e82ac70"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/gametest-results.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c534ccfefb124f08ebc55f300235fc39203511b3"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/npc-aegis-acquisition/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cff18a7123c18c46a3f3cfc35e257f4505462680"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/npc-aegis-acquisition/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a49f29a656c53cc93c6c4678bdc95b9da159948"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5aea885b65078ddae82582dd87d7eb25cdb0546b"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/npc-aegis-acquisition/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b1868b254572893dbcb2c94d8b758b8e4cfb955"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/npc-aegis-acquisition/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d45899bd0649c993ad10c6f5a4b1d3a8a0b21ab7"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/originals/qualification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20a6101e8b22dce01f1bb2a16b9934305456ebf1"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98aaffb7f5db1444e3fc40190f8fa309417b929e"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "900638381c0260b3d507d735ce6b5da54f551639"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-observation-6ffd01f2/source-binding-and-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c68102e7ad119772a581f1847cf1407ed2ba75cf"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "696a66c96fa2d2e1e2d8a8d76c7595f7ccfe4f51"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f3b6855a8311a5ed73adf61dcc2b17367f401b0"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bc5fffb8fa7d0011b1b4054b21eecfd7708f314"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/production-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f01614a9880a96bf652a119a8e2b418453d64ac"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/original-addon-release.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb7440bdfe16b5bed250acdcd43de8bb99513136"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/NpcAegisEscrow.class",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ff0b3ff46072f1d3da44110477a6153fe3f9aa"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/NativeAegisDiscovery.class",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "819cc2d25d02f0f85470e8501086e67d1e003670"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/pure_class_reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e394f0155976d5835fb99c32f4ada053394c399"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/verify_injection_targets.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e330243ca4c56c44edfc6306be5291d948c21d7"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/injection-target-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef00225935b7b6393fa9346e409605cc9757e63f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/client-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9357972e9a2f9451f40fcc181943036d6efe2a11"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/ci-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2285cc8ec2e7efec2c0c15b59bd440e280285b07"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/compiled-artifact-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8acb5ca767c291694c02b815d021c186f8064c12"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbab408339aef3fbc25804d3f45bbef4c7951d21"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/artifact.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50cb873385b66bad67c8d8c8817df40f3c614a6b"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/hosted-job.original.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07004b9943dbbe9a8442692300f4d6a9711ef529"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/original-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca7db227279ef5c6ed010458ecd6047bc6cf7846"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bf19eef691b1d8369eb037d7ab0db976cff853f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/original_registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2a8859e37e9b7a6f154fd8aa78459205938e87c"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "666e0ed5a77900736232038cc6c19cb3151eafae"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17bdaa7c49f67a563f056a08a09b02e8f753d165"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2d1b4603f6dbdf6f0087103f972d19347357b19"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/gametest-results.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "094018b41772923e3e96817cd66006d8d07217f9"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "713089d3e4fb4a780fa03ae528e3b7f8c4a49dd2"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9ebc7d306b650ea6152d98b0d176dcb2075e8cf"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23939488a60fd35ddeb194aa9b06e6a7de25f27a"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b6cff7d679d38f576a7974fead4b0a482080ddb"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "370ddbdf06f0c5514d9024a180f3107f8308198b"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df91c253decf19f88a5fc28cde1032f5a74f490d"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/qualification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41395d6c7d4977845eb5c4f783974741efe5a841"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/phase0-terminal-hosted-context.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bfcff29d2f89d99e25e80792ca53165bbfd1649"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/phase0-terminal-payload.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07297d80c048edda2637533e6faf1d99bf86f557"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03e908b3122a15ed2e4914b27bbc0b413b490aee"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7585f36815266e11ad2e293200ed7384940e7ba"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/terminal_jobs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "728cd17b2b010feccbb2e469b4f8ac0b34591b46"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526/xml-counts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cae0b6d0d84a1dfef67da1091d80ef50f6ddf72"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3994c824f268941376ab397b1342fbc1204d7c5c"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb39eb92818827b8615fb21a833be30658123ce5"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper-author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7988e255387f69953eca5ec865b2409b99a78cc"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d9ca08ae7f305d5188ac8377a937b70e516de49"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6d83cae938ebd059bc42f8c1a6cc3ec50b7ee59"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/original-failure-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7333d47e75647d21f20fc6eae98e78fdb4b38359"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/current-pr206-terminal-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "225f43683a513a850f7286b22ab670951e9d2ecf"
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "322389dc49dfc8b0d10d4e45735e347aeb6f15aa"
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b553e771cb752c0bcfab6e243c7476a387ba6ea9"
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bb090e1a4e5333a362628e71ffb03a23cc85d99"
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60b2da59efbd44c224da2d04333196edcf0acda5"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1c5c3cd1a583f228c8f9aaf04b3b0a33025e17a"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44ff15b1f091c192da412fb0b509b06fd3d27cc3"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92a44af3333b33cab6917c3f573f14da2c7f7af0"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-scheduler-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40d433c2a36508fad768ef294797a60502381932"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9802633f7589a5c25e6c204ed46d1a2194202cfb"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34a5f22eb4d0c0862c4d0a93a3c4581430272a6d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da3b0bb0dcbffbafe4034cde3b3e71be18748b6f"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "525ddcd4aacd714428fd8d596a3d91512738959f"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/archive-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "123580a62cb8c5b541a5a5fbacbdfe65f26cd83d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a500ff7063c79b5acb4d74a8c3b37f8c40488a7"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/terminal-job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d1fafa22bf093ea1530fe81a9bf405de702b893"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fa11672ffec9ed513afb2504a7405ecfc5fd37c"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/original-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95a3574861cd3106d20eb28236d21ae4fa43f5ba"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/terminal-log-recovery.raw-tool-response.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c701e3d00536096d456f8b2730f755914e32ebeb"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/terminal-log-attempts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "755a497e36bfc3fe67bd98e92469f51d0d8ab964"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f924c13c8343f028a5dc68b5f24c5550ad4b0392"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-landmark-failure-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "979489bfbf65efbb8c8809d78daaccb15810f961"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b6656906093a2b032f24c4ababa4a9e8f4f8e5f"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0148cb9b73dd55a7c80048da6244be2ddeacbf43"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2363114efe783a719a7bd8220bafde7871f1440"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9993d42ed35d2df24294ef8861af60c6d80b02e4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-modern-native-cb7bf5cd/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db7a4078472e10a1138f9e1940ba16c01b1be069"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-failure-observation-2be1a446/original-failure-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e50d8515cca92fa9fe4fa92614e0fc73a1298803"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-failure-observation-2be1a446/tournament-author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33f3f863e349a9480c2e30ef93c7a62ccda919a5"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-failure-observation-2be1a446/wrapper-author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4577e453e4e6a11b963378bad4609d5d67a279a5"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-failure-observation-2be1a446/wrapper-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20c75398db258cc5fa214022312a5c5a650e7279"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-failure-observation-2be1a446/canonical-native-modern.job.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b71737b02179c92f2bdd22acaff997a67652e32"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-failure-observation-2be1a446/job-plumbing.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9a71069936c8c0b2409831354fed3a33408ff64"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-failure-observation-2be1a446/wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b756f7c87add1eaf78b8abf65145a64e947f84c7"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-failure-observation-2be1a446/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30158986b0da2faa2af21f14f138c28efff1a094"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ef435334f61455c709c5ebb0f0d7e7719797b1b"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebce8652750511a2e5a6cbeaabee1ed0e524d56b"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4923f650757bfc72aa5842b425dbbb7effbc760a"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/baseline-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ac87d5c495334f685d1ca4d54104f6a5efad83d"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90933e8833bc5b1191e1786934cdda454f6e608"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/native-api-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99d4bd404036212f71ca7d4fa3a893d2716a15c2"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82628b179d1b7ac8bc556773977171316d039647"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/force-ownership-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "675dbd2ec974dc0ce9c7ca815bb984304ae4f8bb"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b872eb86c5172fba8b2e8f337e7238fb1a74d68"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/client-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a76f4516391c13cf2ba34c010b2a43e11eb09a2"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/ci-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d74018e57b3df68d28e97e4c4412dec6543c00c7"
+    },
+    {
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "808aaabd12b57bc1defa076768c03e09723d8366"
+    },
+    {
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79df404a7f0b5d7a04889263ad4905ddd420dd49"
+    },
+    {
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/source-api-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4762367549b584e59041cee0e58d86c47936b65c"
+    },
+    {
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/native-signatures.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd61f9fb9227618e4d1d94b0ac900081a8e11de2"
+    },
+    {
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fb1ec6b6a82aa68f3e226608ff81b8402900f39"
+    },
+    {
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/client-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4909594db5bc34923fe1072e82c5c2369585a51"
+    },
+    {
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/native-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf84d0105d6a65cd651706448700a2b7a3ae19bd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de48980af866946e776d7996f704cc53c62a1a5e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4b668b06b8d376513b5dbad3d8128a9fb59a055"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1a1605748e9218055423fe0b3eea46e8f0aee56"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/client.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4112210c84bf4fe317c5302541d3331fa73286f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/controller-events.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be35565645655720796e1344feb6d036963115a7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/independent-strict-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "162f3e08a4940b9aef1bc3fc68a6d573bad3bc06"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/job.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2490e3fae13a8a8fe3b2b92d8b7ad96ea524a1f2"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/metro-terminal.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed5b248bc15ca2fc9174c458d3557657b940dd3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/receipt.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54680bd720f1d13b1f7f666d412e2d6c938f1a0f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c7514870e7f7cacebd6aecfbdc950b7d2b441ed"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/source-run-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e452e0410fa6225abdab3d34724728fcdb2efc7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/terminal-job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52ad5deddde6efc1af7b156649a067d7548bac82"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-30de8150/verified-source-closure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c64831934d7e55f230b757487c93f82bc3bbdd6"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-next-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40c00e81f3874645893abacc623d4133852374bb"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-arsenal-sans-root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f071879475f07ce0e5bb45488c33e78cb3fcf1d3"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-adjacent-native-floor-root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "928269448789a7f4fbaafaaab845a58f5ed12079"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-original-30de-root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9db861ef756da0258515307392d7bb09d21bd336"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-evidence-34d1-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "376f5fe231dba5f7a45bee7da61be483da997f6d"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-previous-21-terminal-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13293deba904d5e8ed0f266183c758ef2ebe2d2e"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-readiness-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40c00c3798e71f2b87aef0fb809a8ce3e2807230"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-arsenal-sans-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed72565a32f1477c0c258daf8b88156ec7a547b0"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-original-30de-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16123fb12dd66fd91fb5cec65996d6763a501e62"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-initial-12-composition-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dd24bb8f8743360800ea6d308790ae0445b28b8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c9005514b4e262daad237ff38bac921318ab0c1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "518e00b4aa587795733fdac3e1e329092f951ac7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/check_geometry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ffd741c7b7ee1779fcda4a01aa0fe58ac71eca5"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/adjacent-floor-composition-19.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "440203f2b260ee60553005b0624d66622f72eb28"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/geometry-controls.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1be7a553d939344f022dfcf3bc5934d0aaaaee1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f7c64842dd342d4d1ee4c14d5f0af43ca5b84c5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/peer-ci-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66e8bc8160439bb7e099b2d2444e6a7a57f3033f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/peer-source-and-original-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbae3686482bc85fbb0104fcd9fecca3660f2dba"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "928269448789a7f4fbaafaaab845a58f5ed12079"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7236c350089f35efb170659f8cb30baa9cf41618"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-adjacent-floor-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8752c569c297e9c974be65b3c01cfc566f222aad"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-next-source-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a49cc9b6cb050abcbccc381de9a04a071d3a47e3"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa9703a0ef45f15e6a8e433b75d2d9e31e92eb5"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/native-floor-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e7f7a2d04ea56697fa9086dc2ca19688c5eef4c"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/original-metro-rider-input.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d2e2da1c43c9082de0c021c3b17b81e93a82eb8"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/selected-native-assets.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae514732c31f7342746c5b9dbba888515789e831"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/selected-transform-bytecode.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db9c0a701bdcc523d90ca3f1780131ba44c8331d"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-native-floor-binding-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42474764551e5365576df015e93d58e7673d8cef"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "606352f6095a91361b0542b946a325112ab0b6d9"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45502e8e513f5b39c6e38158645e4b89f9c03486"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-21-job-graph.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88df96661d341b33a53202fca04d912cc8905b75"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-case-isolation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7523c29e2e3002e211e56d101c204e229f7620f5"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-trigger-scan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23b44998ebad8ef9f526a2ac0d8d596b4a6ea592"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-remote-blobs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce8ee2cdf5d820fa9e31eacba9a3f73f120c1048"
+    }
+  ],
+  "required_closeout_trigger_path": "docs/evidence/phase6-native-closeout-source-review/adjacent-floor-composition-19.json",
+  "related_composition_review": "440203f2b260ee60553005b0624d66622f72eb28"
+}

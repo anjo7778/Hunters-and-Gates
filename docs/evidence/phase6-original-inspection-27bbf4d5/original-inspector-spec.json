@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "source_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "run_id": 47253572949,
+  "artifacts": [
+    {
+      "kind": "core",
+      "id": 15804756950,
+      "name": "phase6-diagnostic-core-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+      "job_id": 144775143748,
+      "job_conclusion": "failure",
+      "size": 816463,
+      "sha256": "9280ff14a145b1a1e752b56fff130d7eda98f96797b7ffd5e914a0e74e0513d9"
+    },
+    {
+      "kind": "city",
+      "id": 15805081699,
+      "name": "phase6-diagnostic-city-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+      "job_id": 144775144069,
+      "job_conclusion": "success",
+      "size": 51408,
+      "sha256": "277a0cca3dabb9876f77c43f5dd0d977d5fa9fd3afbb37867f7a4fb3166ab1f8"
+    },
+    {
+      "kind": "modern",
+      "id": 15805802381,
+      "name": "phase6-diagnostic-modern-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+      "job_id": 144775144027,
+      "job_conclusion": "success",
+      "size": 96635,
+      "sha256": "a9a31e93b6bdcbcc61f460a53c502c95227708ab94b0637559bad9dfaf9215dd"
+    }
+  ]
+}

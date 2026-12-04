@@ -2,6 +2,7 @@ name: Published pack delivery smoke
 on:
   pull_request:
     paths:
+      - 'docs/evidence/phase6-native-closeout-source-review/**'
       - 'manifest.json'
       - 'pack.lock.json'
       - 'overrides/**'

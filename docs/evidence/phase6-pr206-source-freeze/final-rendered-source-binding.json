@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "kind": "final_source_verifier_and_run_binding_before_execution",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 206,
+  "recorded_utc": "2026-12-04T05:36:05Z",
+  "head": {
+    "commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "parents": [
+      "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0"
+    ]
+  },
+  "generated_merge": {
+    "commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    ]
+  },
+  "complete_tree": {
+    "truncated": false,
+    "entries": 6189,
+    "non_tree_entries": 5538
+  },
+  "verifier_source_manifest": {
+    "git_blob": "c73a22b249998f0cea24e04e1a0e3caefd852d39",
+    "sha256": "9659978771757e853756d3810db3248e024707e784c8665802b4256f9fb45f5c",
+    "size_bytes": 7336,
+    "file_count": 30,
+    "local_root": "/dev/shm/phase6-client-20261204/pr206/source",
+    "original_retrieval_commit": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0"
+  },
+  "exact_verifier_binding": {
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "checked": 30,
+    "mismatches": [],
+    "all_modes_100644": true
+  },
+  "reviewed_java": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "git_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "git_blob": "5c09bf57d660875c0d702573c232d19e635ede5b"
+    }
+  ],
+  "workflows_registered": [
+    {
+      "id": 47274969135,
+      "name": "Phase 3.17 history rules",
+      "path": ".github/workflows/history-rules.yml",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:35:18Z",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 47274969180,
+      "name": "Published pack delivery smoke",
+      "path": ".github/workflows/delivery-smoke.yml",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:35:18Z",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 47274969240,
+      "name": "Optional currency candidate",
+      "path": ".github/workflows/currency-candidate.yml",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:35:18Z",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 47274969211,
+      "name": "Hunter powers addon",
+      "path": ".github/workflows/powers.yml",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:35:18Z",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "id": 47274969557,
+      "name": "Minecraft 1.21.1 NeoForge compatibility",
+      "path": ".github/workflows/compatibility.yml",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:35:18Z",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 47274969198,
+      "name": "Curios dependency audit",
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:35:18Z",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 47274969158,
+      "name": "Phase 6 workshop diagnostic preflight",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:35:18Z",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "id": 47274969193,
+      "name": "Phase 6 native workshop process restart",
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:35:18Z",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "rendered_run": 47274969211,
+  "rendered_job_ids_at_this_snapshot": [],
+  "limits": [
+    "This is source/tree and queued/pending API evidence only. Actual executed checkout, runtime markers, original artifacts and unchanged strict verifier results remain required.",
+    "Every prepared verifier/workflow byte and mode matches this final tree; the on-disk source manifest preserves its original ad4 retrieval provenance rather than relabeling the old files.",
+    "Thirty files cover the selected verifiers and their eager repository imports. The packlib deferred dependency patch_automobility is not used by the selected evidence-verification APIs.",
+    "Initial ad4/b283 and standalone fa2d runs remain separate component sources and do not qualify this final source.",
+    "No canonical source, index, ref or workflow execution changed by this review."
+  ]
+}

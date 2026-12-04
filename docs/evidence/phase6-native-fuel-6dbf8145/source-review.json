@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "independent_report_and_source_review",
+  "status": "no_material_issue_in_reviewed_fuel_checkpoint_correction",
+  "native_acceptance_granted": false,
+  "scope": {
+    "performed": [
+      "Recomputed the original inspector report Git blob ID from its exact UTF-8 bytes.",
+      "Read the original report's full-suite failure, unit aggregation and dedicated NPC receipt results.",
+      "Recomputed exact baseline and corrected Commerce fixture Git blob IDs.",
+      "Read and compared the exact native fuel test method and unchanged production settlement, release and scheduler methods."
+    ],
+    "not_performed": [
+      "No independent ZIP download, CRC traversal, XML parsing or native receipt execution by this reviewer; those are reported by the original inspector and independently checked by root.",
+      "No local JVM, game, Gradle, native replay, source edit, ref change or deadline change."
+    ],
+    "original_failure_preserved": true
+  },
+  "source": {
+    "failed_source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "failed_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "corrected_diagnostic_source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "corrected_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+    "fixture_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+    "original_fixture_blob": "7d41e1170466099cbd61232b3e5f6179ed38d3a1",
+    "corrected_fixture_blob": "5c09bf57d660875c0d702573c232d19e635ede5b",
+    "identical_production_blobs": [
+      {
+        "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopFuel.java",
+        "sha": "7629196a41f78c34db8640d713d77a8a340bf9fa"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopFuelTransfer.java",
+        "sha": "b2ec0ff3b6d69e0ec4cc50c62b732f8562dcfd57"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopScheduler.java",
+        "sha": "21f055ba72f18c28643901476d50e39ef0e8e18d"
+      }
+    ],
+    "all_listed_content_git_hashes_independently_verified": true
+  },
+  "originals": {
+    "run_id": 47242255457,
+    "job_id": 144786831593,
+    "artifact_id": 15807868993,
+    "zip_bytes": 2467465,
+    "zip_sha256": "94344f7488c7fe310fbb53e996f3294336ced822948c956cd2ee06feac1d632c",
+    "zip_blob": "4496a4b2f13e2b689bac6c44a153231f019b8753",
+    "report_blob": "2b1dbce05c2e72abdda714f3c37b87410c12c5e6",
+    "report_bytes": 251334,
+    "report_sha256": "512edbf3f7fd256ac8c141adea24ba47724515b1b6fc03bf99b4cc1324455e38",
+    "report_git_hash_independently_verified": true,
+    "inspector_crc_verified_members": 248
+  },
+  "original_outcome": {
+    "full_native": {
+      "cases": 1011,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_case": "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+      "original_message": "(-99486, -60, -14269196) Native fuel checkpoint: net.minecraft.gametest.framework.GameTestAssertException: Only one original fuel unit was consumed; surplus remains held",
+      "xml_sha256": "6e08ecb581aedff49afbfa68ad30bacb7cfc66e03301ca4ba22f990f386efd9c"
+    },
+    "units": {
+      "files": 232,
+      "cases": 951,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "npc": {
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "original_receipt_replay": "pass",
+      "exact_source_files_hashed": 2925,
+      "source_manifest_validation": "complete",
+      "replay_workspace_bytes_verified": false,
+      "original_hosted_workspace_bytes_verified": true,
+      "compiled_bytes_reinspected": false,
+      "scope": "This is the separate original 6db acquisition. It neither qualifies the corrected 27 source nor explains its failed acquisition."
+    },
+    "god": "Original run skipped after the full-native failure. Its original inputs are missing and the always-run receipt check failed; no executed God failure is inferred.",
+    "absence": "Skipped; required XML absent."
+  },
+  "source_reasoning": [
+    "WorkshopScheduler.advanceExisting calls the same WorkshopFuelTransfer.advance for a current fuel receipt.",
+    "For INSERTED with witnessed absorption, advance settles one unit. WorkshopFuel.settle updates the remainder and records SETTLED while retaining the original WORKSHOP_FUEL hold.",
+    "For SETTLED, advance validates saves and machine clearing, then WorkshopFuel.release changes the remaining lot to STORED and removes the fuel receipt.",
+    "The old fixture unconditionally invoked advance before asserting the remainder was still WORKSHOP_FUEL/count one. If the receipt was already SETTLED, that invocation could release the remainder before this checkpoint.",
+    "The reviewed corrected fixture invokes advance only for INSERTED and accepts an already SETTLED receipt without a second advance. Other phases fail the same settlement assertion.",
+    "The exact held WORKSHOP_FUEL/count-one assertion, real positive charge and empty native slot, reloaded explicit release, repeated-advance rejection, unchanged charge, final STORED/count-one and access-release assertions remain unchanged.",
+    "The 25 ordinary idle ticks and 160-tick test limit remain unchanged. The additional observation is bounded and precedes the cue/manual advance."
+  ],
+  "limits": [
+    "The original 6db report has no pre-advance fuel observation. Its exact failed conjunction does not reveal whether the lot status, count or both differed.",
+    "The scheduler/second-advance mechanism is supported by source. This review does not claim the original 6db pre-failure phase or exact cause was observed.",
+    "Corrected 27 CITY and MODERN hosted successes are separate metadata; their original XML and fuel observation must be read from the pending fixed inspector before any measured phase claim.",
+    "Source 6db contains neither the new phase0 terminal observer nor the keepalive reply marker. Empty corresponding report arrays do not prove zero native waits or challenges."
+  ]
+}

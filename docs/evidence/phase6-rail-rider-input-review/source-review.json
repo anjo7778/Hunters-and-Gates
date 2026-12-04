@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "independent_ordinary_native_rider_input_static_review",
+  "candidate": {
+    "bytes": 111735,
+    "sha256": "f8cecd965da685e6c8ad6bbc8c2ccae7f37f89324e2722d98cae8ddb0d30122e",
+    "git_blob": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9"
+  },
+  "patch": {
+    "bytes": 8605,
+    "sha256": "5562fc661beb6c42aa58fb2fb8aca7d6a9eca1ad69367582c620cccfdcc2929a",
+    "git_blob": "ccc746c80dd12551768f9017ced95ae3f82be591"
+  },
+  "base": {
+    "bytes": 104448,
+    "sha256": "26eb0ee24516445b760ce111bc53884511698507b4496109f56783cf89b5d724",
+    "git_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c"
+  },
+  "three_insertions_reverse_to_exact_base": true,
+  "finding": "No material static issue found",
+  "checks": [
+    "Original nativeWait, authoritative simulator riding condition, door selection, support guide, AIR/BOAT, clocks and deadlines remain byte-identical.",
+    "New ordinary-input path requires actual native client riding of the selected ID, the same LocalPlayer and exact held Door, actual car offset, unique current native body, matching car model and cached doorway/floor before any forward request.",
+    "The target is within the actual floor interior and at most0.5 horizontal blocks from the current native-relative position;32 forward requests bound the action count. This is not a measured total-travel-distance claim.",
+    "A native-relative position change accompanied by actual forward input stops further requests; only the original authoritative riding check completes boarding.",
+    "No packet construction/send, riding-state assignment, private timer edit, direct position/velocity or deadline change is introduced.",
+    "The five first-event observations distinguish input request, actual native-relative movement and authoritative acknowledgement; lack of the original packet/timer observation remains explicit."
+  ],
+  "pinned_bytecode_read": [
+    {
+      "path": "/dev/shm/phase6-client-20261204/fa2-rail/VehicleRidingMovement.selected-bytecode.txt",
+      "bytes": 18522,
+      "sha256": "c2495ce0f20a35f67f0d35df806d2dacab49b54e91be8c38f3168ee8828cc547"
+    },
+    {
+      "path": "/dev/shm/phase6-client-20261204/fa2-rail/VehicleRidingMovement.movePlayer-bytecode.txt",
+      "bytes": 29743,
+      "sha256": "1e525adf4bbdfe1482f8ad8bc45f4258bb26d0393450b3a0a0a344d70d36fd45"
+    },
+    {
+      "path": "/dev/shm/phase6-client-20261204/fa2-rail/mtr-class-binding.json",
+      "bytes": 16183,
+      "sha256": "7ffb229a58361ed70349093119c081aa60b80d6c42253ec443f976445f268547"
+    }
+  ],
+  "limitations": [
+    "Static review only; no Java compilation or new native execution.",
+    "Original fa2 packet/timer state was not sampled, so the old cause remains source-supported rather than proved.",
+    "Missing or changed native geometry produces no extra motion and remains subject to the original deadline."
+  ]
+}

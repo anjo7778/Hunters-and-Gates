@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "scope": "Unlaunched failure-only observation candidate against exact2be; no behavioral correction or acceptance claim.",
+  "base_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "source": {
+    "original": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "bytes": 56894,
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee"
+    },
+    "candidate": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "bytes": 61854,
+      "sha256": "dd1812014ee1011165a4c9e6393803e09c9b7691fb4e08c144c9bdc22cd4e431",
+      "git_blob": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8"
+    },
+    "patch": {
+      "path": "candidate.patch",
+      "bytes": 7089,
+      "sha256": "ebf1cbb56189c85c8a10f824404f6aa7697631733dc1ab8e9ca0830ae76f14fe",
+      "git_blob": "f37f2f77e711a4bd0573e15fa5394b931fd29c34"
+    }
+  }
+}

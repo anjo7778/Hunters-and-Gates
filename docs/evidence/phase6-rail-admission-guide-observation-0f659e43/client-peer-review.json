@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "independent static rail admission and guide observation review",
+  "base_source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "base_tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "result": "clear for the reviewed diagnostic source scope; no material controller or observer issue found",
+  "candidate_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "baseline": {
+        "bytes": 18830,
+        "sha256": "a64c14f90fce987377dae8403037bb9e4db6946a499c1f55164be7dcb5bd2656",
+        "git_blob": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d"
+      },
+      "candidate": {
+        "bytes": 26877,
+        "sha256": "0175d78a237721b0339109ed2e164c936bc632a483be1b5509580dc5089b1a5e",
+        "git_blob": "b191f904ae1cd7cef98085b05b5e98c8ac1cba63"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "baseline": {
+        "bytes": 115025,
+        "sha256": "6074abb716d17d98be077401f9436585b1662c7b90bd313f35ead26f89215a5d",
+        "git_blob": "3a9b856e5686446ccd76e3495368a9a69157bb42"
+      },
+      "candidate": {
+        "bytes": 116878,
+        "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+        "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "baseline": {
+        "bytes": 1603,
+        "sha256": "84030d43faa2ebfd7f0d87f93dc08866f0be2e21e2bc9038fad8beb9575513c3",
+        "git_blob": "ab752294ec08a8d9bc0911b9377f77267d2b4844"
+      },
+      "candidate": {
+        "bytes": 11429,
+        "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+        "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 31011,
+    "sha256": "771ece020675ab38016a461690472170e5116c38477ef15a1a7a77967ffc2555",
+    "git_blob": "f90c764683dac9e016dd11b5a34074a5fa38726d"
+  },
+  "checks": {
+    "size_bytes": 4454,
+    "sha256": "624d7e00131b4015f6d6ec68b5362bf6b43d6fcd30ff0a78353cf9500da26238",
+    "git_blob": "6d05028425e23749954ce3b5bff77abd9288359e"
+  },
+  "reproducible_checker": {
+    "size_bytes": 6740,
+    "sha256": "ca86c56ae379be790fe610a06b740fd6a79ac58b51b8866fd0103494a5040f66",
+    "git_blob": "1c3222008fe07bc7bc86030b54c2ae9f0887ffb9"
+  },
+  "verified": [
+    "All three baseline and candidate Git/SHA256/size identities match their manifest. Strict no-fuzz13-hunk in-memory application and reversal reproduce all complete source files.",
+    "For the journey specifically, removing only the11 observation calls and one safe helper, then restoring two formatting-only if blocks, reproduces the entire original byte sequence. All original native selection, path/support reads, recovery and ordinary key decisions, exact actor/body/ticket state, server acknowledgment, time bounds, movement thresholds and guards remain untouched.",
+    "Guide calls consume the already-held body, computed support booleans, immutable returned path, current index/from/waypoint and selected door. There is no additional collision/support query, world lookup, path request, native clock query, movement assignment or authority call. Compound branch labels remain compound instead of inventing a failed operand.",
+    "Guide retention is separate from protocol events: at most3 contexts, first2 and last6 transition states, one latest state, first/last actual returned plans with at most32 nodes each, and at most16 invalidation counters. Same-state input observations coalesce; omitted states/contexts and truncated plans are disclosed.",
+    "Each of18 operand wrappers forwards the same original receiver/arguments exactly once before retaining its returned scalar. Original exceptions escape; absent short-circuited values remain absent. Every operation wrapper has require=1 and allow=1. This review reads those source contracts; compiled target/ordinal proof is separately owned by CI/native author.",
+    "The ThreadLocal Admission scope masks nested or unarmed invocations, restores the previous capture in the original allowPacket finally path, and removes the outermost capture. Only scalar values are retained. Even after terminal closure the finally cleanup runs; terminal snapshot clears guide buffers and original actor references.",
+    "Original returns and exceptions remain authoritative. Reporting failures are caught by observer helpers; no observer success result, readback or timing value feeds original gameplay/controller decisions.",
+    "The dedicated existing clientTest property/version/target allowlist and required MTR profile remain unchanged because only these three source files change. No production, native assets, workflow, clock or verifier delta is present in this patch."
+  ],
+  "payload_control": {
+    "actual_original_trace_pretty_bytes": 42123,
+    "retained_actual_trace_plus_3_maximum_guide_buffers_and_all_18_operands_on_6_returns_pretty_bytes": 111130,
+    "cap": 131072,
+    "below_cap": true,
+    "limits": "Python JSON sizing/schema control, not actual Gson/Java execution or a proof for every possible16-context/96-event payload. The unchanged cap fallback remains explicit."
+  },
+  "remaining_limits": [
+    "The control is pure Python schema/size arithmetic, not Java compilation or Gson/native execution. It does not prove every possible16-context/96-event report fits. The original128KiB cap and explicit over-cap summary remain authoritative.",
+    "Instrumentation adds finite per-call work and lock contention; actual overhead is unmeasured. No original failed-run cause or future pass is claimed.",
+    "New guide state is event/transition limited rather than a complete motion trace. The first and last returned plan may omit intermediate plans and truncate after32 nodes; no unobserved branch operand is reconstructed.",
+    "The prior0f original establishes a grouped rejection and delivered exit, but not its guard-time constituent or every path interval. This observation-only change seeks those actual values without changing the rejection or movement.",
+    "No Java/JVM/native game, rerun, repository/index/ref change, or duplicate original retrieval was performed for this review."
+  ]
+}

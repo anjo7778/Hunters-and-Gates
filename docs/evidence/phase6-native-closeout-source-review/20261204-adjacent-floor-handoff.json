@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "kind": "final_adjacent_native_floor_source_and_review_handoff",
+  "status": "static_review_clear_fresh_full_source_qualification_required",
+  "source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "name": "source",
+    "size_bytes": 114461,
+    "sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc",
+    "git_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+    "actually_uploaded": true,
+    "github_result": {
+      "sha": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    }
+  },
+  "incremental_base_source": "65cacb985a37d502887307c7e602285544ca6899",
+  "integration_base": {
+    "commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0"
+  },
+  "source_tree_elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    }
+  ],
+  "evidence_files": [
+    {
+      "file": "README.md",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/README.md",
+      "size_bytes": 3107,
+      "sha256": "bbefeb3d04e682414a417d237e70c91719fd1cf3d797db9145298eed6a84a8ae",
+      "git_blob": "8c9005514b4e262daad237ff38bac921318ab0c1",
+      "actually_uploaded": true
+    },
+    {
+      "file": "candidate.patch",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/candidate.patch",
+      "size_bytes": 4422,
+      "sha256": "bf6266c85b1daf342b42ef6382064b952166e0fbaeeaa69e35238d26d0539970",
+      "git_blob": "518e00b4aa587795733fdac3e1e329092f951ac7",
+      "actually_uploaded": true
+    },
+    {
+      "file": "check_geometry.py",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/check_geometry.py",
+      "size_bytes": 5823,
+      "sha256": "566dbad2142bbf9707f1463d71e3f1033448438004e668cebeffb8877469b3d1",
+      "git_blob": "7ffd741c7b7ee1779fcda4a01aa0fe58ac71eca5",
+      "actually_uploaded": true
+    },
+    {
+      "file": "composition-review-19.json",
+      "path": "docs/evidence/phase6-native-closeout-source-review/adjacent-floor-composition-19.json",
+      "size_bytes": 14635,
+      "sha256": "644c8a2d3c9a8365880d5732db30639be0b41b183c1e97eb1e12fdd70fd51261",
+      "git_blob": "440203f2b260ee60553005b0624d66622f72eb28",
+      "actually_uploaded": true
+    },
+    {
+      "file": "geometry-controls.json",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/geometry-controls.json",
+      "size_bytes": 2211,
+      "sha256": "5c3b5d5cbeb42126c6fae390bb218e51673c4655e25235eb18ce3ca2f290f6cd",
+      "git_blob": "d1be7a553d939344f022dfcf3bc5934d0aaaaee1",
+      "actually_uploaded": true
+    },
+    {
+      "file": "manifest.json",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/manifest.json",
+      "size_bytes": 3495,
+      "sha256": "a92121761ee9042150bb56f1f2ea37918bf8cfd9f670aaf6c047c0cfce4adf0a",
+      "git_blob": "8f7c64842dd342d4d1ee4c14d5f0af43ca5b84c5",
+      "actually_uploaded": true
+    },
+    {
+      "file": "peer-ci-review.json",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/peer-ci-review.json",
+      "size_bytes": 5970,
+      "sha256": "2d33b1fec0e9e0c5e085db991cfd7fb6c2502390e66109879a3781ac194cbe78",
+      "git_blob": "66e8bc8160439bb7e099b2d2444e6a7a57f3033f",
+      "actually_uploaded": true
+    },
+    {
+      "file": "peer-source-and-original-binding.json",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/peer-source-and-original-binding.json",
+      "size_bytes": 6633,
+      "sha256": "8b4ebd8158c093b60e7c5889540c7ee82d45ed5cda60c5dc738c40c7bc37f254",
+      "git_blob": "dbae3686482bc85fbb0104fcd9fecca3660f2dba",
+      "actually_uploaded": true
+    },
+    {
+      "file": "root-review.json",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/root-review.json",
+      "size_bytes": 4184,
+      "sha256": "7eb6d497196dcee13daaa3ca91cee261e9606b055624992969f3946c1d2c995e",
+      "git_blob": "928269448789a7f4fbaafaaab845a58f5ed12079",
+      "actually_uploaded": true
+    },
+    {
+      "file": "source-proof.json",
+      "path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/source-proof.json",
+      "size_bytes": 4300,
+      "sha256": "51e204a17298a498b7d373e69bd85d932d00ee21c4a6505f035bcc19f6b85ea8",
+      "git_blob": "7236c350089f35efb170659f8cb30baa9cf41618",
+      "actually_uploaded": true
+    }
+  ],
+  "tree_elements": {
+    "size_bytes": 2126,
+    "sha256": "8639b15f27666bb84e6536565a6d2c83480d5ff9850ac2bfcfa1221973ec4f57",
+    "git_blob": "96ee5cf651d835eac237e0e6f99973ddda3d3199",
+    "actually_uploaded": true
+  },
+  "composition_review": "440203f2b260ee60553005b0624d66622f72eb28",
+  "native_resource_proof": "Native peer owns separate durable exact model/transform proof; no receipt is invented here.",
+  "scope": [
+    "One isolated clientTest source replacement plus10 derived proof files; one composition proof path is under the existing closeout review trigger.",
+    "Existing original30de failure and running3f remain separate; no runtime pass claimed.",
+    "No refs, canonical index, workflow, verifier, production, dependency or deadline changes."
+  ],
+  "local_bundle": "/dev/shm/phase6-rail-adjacent-floor-candidate/bundle"
+}

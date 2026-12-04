@@ -1,0 +1,410 @@
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java
+@@ -14,6 +14,8 @@
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.player.LocalPlayer;
+ import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.world.phys.AABB;
++import net.minecraft.world.phys.Vec3;
+ 
+ /** Bounded, test-only original-call observations. No authority, packet, movement or timer writes. */
+ public final class RailPassengerProtocolObservation {
+@@ -21,15 +23,19 @@
+             &&Boolean.getBoolean("huntersgates.modernSmoke")&&!Boolean.getBoolean("huntersgates.modernFerrySmoke")
+             &&System.getProperty("huntersgates.modernOrder","").isEmpty();
+     private static final int CONTEXT_LIMIT=16,FIRST_LIMIT=16,LAST_LIMIT=80,OUTPUT_BYTES=128*1024;
++    private static final int OPERAND_LIMIT=24,GUIDE_CONTEXT_LIMIT=3,GUIDE_FIRST_LIMIT=2,GUIDE_LAST_LIMIT=6,GUIDE_PATH_LIMIT=32;
+     private static final Object LOCK=new Object();
+     private static final ArrayDeque<Context> CONTEXTS=new ArrayDeque<>();
+     private static final List<Map<String,Object>> FIRST=new ArrayList<>();
+     private static final ArrayDeque<Map<String,Object>> LAST=new ArrayDeque<>();
++    private static final ThreadLocal<Admission> ADMISSION=new ThreadLocal<>();
++    private static final LinkedHashMap<Long,Guide> GUIDES=new LinkedHashMap<>();
+     private static volatile Context active;
+     private static volatile Session session;
+     private static volatile boolean closed;
+     private static long sessionsCreated,contextsCreated,contextsDropped,callsCreated,eventsObserved,eventsDropped,observerErrors;
+     private static long differentServerActors,zeroNativeNoops;
++    private static long guideContextsDropped;
+     private RailPassengerProtocolObservation(){}
+ 
+     private static final class Session {
+@@ -41,6 +47,19 @@
+     private record Context(long id,Session session,String player,String ticket,String journey,int leg,
+                            long selectedVehicle,int selectedCar,String model){}
+     public record Call(long id,long context,long session,String kind){}
++    public static final class Admission {
++        final Call call;final Admission previous;
++        final Map<String,Object> operands=new LinkedHashMap<>();int omitted;
++        Admission(Call call,Admission previous){this.call=call;this.previous=previous;}
++    }
++    private static final class Guide {
++        final long context,session;long observations,transitions,omitted;
++        final List<Map<String,Object>> first=new ArrayList<>();
++        final ArrayDeque<Map<String,Object>> last=new ArrayDeque<>();
++        final Map<String,Long> invalidations=new LinkedHashMap<>();
++        Map<String,Object> latest=Map.of(),latestBody=Map.of(),firstPlan=Map.of(),lastPlan=Map.of();String key="";
++        Guide(long context,long session){this.context=context;this.session=session;}
++    }
+ 
+     public static boolean enabled(){return ENABLED;}
+ 
+@@ -208,6 +227,95 @@
+                 "binding","Exact armed actor; actual vehicle argument is retained without treating -1 as a vehicle sentinel.",
+                 "already_selected_reason",shortText(reason)));}
+         catch(Throwable ignored){error();return null;}
++    }
++
++    /** Scope only the original allowPacket invocation; nested/unarmed calls cannot borrow an outer capture. */
++    public static Admission openAdmission(Call call){
++        if(!ENABLED||closed)return null;
++        try{var capture=new Admission(call,ADMISSION.get());ADMISSION.set(capture);return capture;}
++        catch(Throwable ignored){error();return null;}
++    }
++    /** Called after a targeted original invocation returned, with no second native/authority query. */
++    public static void admissionOperand(String name,Object value){
++        if(!ENABLED||closed)return;
++        try{
++            Admission capture=ADMISSION.get();if(capture==null||capture.call==null)return;
++            if(capture.operands.containsKey(name)||capture.operands.size()>=OPERAND_LIMIT){capture.omitted++;return;}
++            capture.operands.put(shortText(name),value);
++        }catch(Throwable ignored){error();}
++    }
++    public static void endAdmission(Admission capture,Call call,boolean returned,boolean result){
++        try{
++            if(capture!=null){
++                if(ADMISSION.get()!=capture){error();ADMISSION.remove();}
++                else if(capture.previous==null)ADMISSION.remove();else ADMISSION.set(capture.previous);
++            }
++            if(call==null||closed)return;
++            Map<String,Object> row=new LinkedHashMap<>();row.put("returned_normally",returned);
++            if(returned)row.put("original_boolean_result",result);
++            row.put("evaluated_operands",capture==null?Map.of():Map.copyOf(capture.operands));
++            row.put("operand_order",capture==null?List.of():List.copyOf(capture.operands.keySet()));
++            row.put("operand_capture_available",capture!=null);row.put("operand_omissions",capture==null?-1:capture.omitted);
++            row.put("operand_scope","Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation.");
++            append(call.context,call.session,call.id,call.kind+"_return",row);
++        }catch(Throwable ignored){error();}
++    }
++
++    /** Separate finite guide buffer: never evicts protocol events or drives input/path decisions. */
++    public static void guide(LocalPlayer actor,UUID ticket,long vehicle,String phase,int index,List<Vec3> path,
++            Vec3 from,Vec3 waypoint,Vec3 target,AABB body,Boolean supported,Boolean firm){
++        if(!ENABLED||closed)return;
++        try{
++            synchronized(LOCK){
++                Context scope=active;
++                if(closed||scope==null||scope.session.clientActor!=actor||ticket==null
++                        ||!scope.ticket.equals(ticket.toString())||scope.selectedVehicle!=vehicle)return;
++                Guide guide=GUIDES.get(scope.id);
++                if(guide==null){
++                    if(GUIDES.size()==GUIDE_CONTEXT_LIMIT){GUIDES.remove(GUIDES.keySet().iterator().next());guideContextsDropped++;}
++                    guide=new Guide(scope.id,scope.session.id);GUIDES.put(scope.id,guide);
++                }
++                Map<String,Object> row=new LinkedHashMap<>();row.put("observation",++guide.observations);
++                row.put("observation_nanos",Long.toString(System.nanoTime()));row.put("phase",shortText(phase));
++                row.put("waypoint_index",index);row.put("path_size",path.size());
++                row.put("from",point(from));row.put("waypoint",point(waypoint));row.put("door_target",point(target));
++                row.put("body",body==null?List.of():List.of(finite(body.minX),finite(body.minY),finite(body.minZ),
++                        finite(body.maxX),finite(body.maxY),finite(body.maxZ)));
++                if(supported!=null)row.put("original_center_floor_supported",supported);
++                if(firm!=null)row.put("original_firm_footprint",firm);
++                Map<String,Object> snapshot=Map.copyOf(row);guide.latest=snapshot;
++                if(body!=null)guide.latestBody=snapshot;
++                String key=phase+"|"+index+"|"+path.size()+"|"+point(from)+"|"+point(waypoint)+"|"+point(target);
++                if(!key.equals(guide.key)){
++                    guide.key=key;guide.transitions++;
++                    if(guide.first.size()<GUIDE_FIRST_LIMIT)guide.first.add(snapshot);
++                    else{if(guide.last.size()==GUIDE_LAST_LIMIT){guide.last.removeFirst();guide.omitted++;}guide.last.addLast(snapshot);}
++                }
++                if(phase.startsWith("invalidate_")&&(guide.invalidations.containsKey(phase)||guide.invalidations.size()<16))
++                    guide.invalidations.merge(shortText(phase),1L,Long::sum);
++                if(phase.equals("plan_return")){
++                    List<List<Object>> nodes=new ArrayList<>();
++                    for(int i=0;i<Math.min(path.size(),GUIDE_PATH_LIMIT);i++)nodes.add(point(path.get(i)));
++                    Map<String,Object> plan=Map.of("observation",guide.observations,"path_size",path.size(),
++                            "nodes",List.copyOf(nodes),"nodes_truncated",path.size()>GUIDE_PATH_LIMIT,
++                            "from",point(from),"door_target",point(target));
++                    if(guide.firstPlan.isEmpty())guide.firstPlan=plan;guide.lastPlan=plan;
++                }
++            }
++        }catch(Throwable ignored){error();}
++    }
++    private static List<Object> point(Vec3 p){return p==null?List.of():List.of(finite(p.x),finite(p.y),finite(p.z));}
++
++    private static List<Map<String,Object>> guideSnapshots(){
++        List<Map<String,Object>> rows=new ArrayList<>();
++        for(Guide guide:GUIDES.values())rows.add(Map.ofEntries(Map.entry("context",guide.context),Map.entry("session",guide.session),
++                Map.entry("observations",guide.observations),Map.entry("state_transitions",guide.transitions),
++                Map.entry("states_omitted",guide.omitted),Map.entry("first_states",List.copyOf(guide.first)),
++                Map.entry("last_states",List.copyOf(guide.last)),Map.entry("latest_observation",guide.latest),
++                Map.entry("latest_nonnull_body_observation",guide.latestBody),
++                Map.entry("first_returned_plan",guide.firstPlan),Map.entry("last_returned_plan",guide.lastPlan),
++                Map.entry("invalidation_counts",Map.copyOf(guide.invalidations))));
++        return List.copyOf(rows);
+     }
+ 
+     public static Call beginDisembark(ServerPlayer player,long vehicle){
+@@ -291,11 +399,16 @@
+                 out.put("events_total",eventsObserved);out.put("events_dropped",eventsDropped);
+                 out.put("first_limit",FIRST_LIMIT);out.put("last_limit",LAST_LIMIT);out.put("observer_errors",observerErrors);
+                 out.put("first_events",List.copyOf(FIRST));out.put("last_events",List.copyOf(LAST));
++                out.put("guide_context_limit",GUIDE_CONTEXT_LIMIT);out.put("guide_contexts_dropped",guideContextsDropped);
++                out.put("guide_first_limit",GUIDE_FIRST_LIMIT);out.put("guide_last_limit",GUIDE_LAST_LIMIT);
++                out.put("guide_plan_node_limit",GUIDE_PATH_LIMIT);out.put("guide_observations",guideSnapshots());
++                out.put("guide_scope","Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.");
++                out.put("admission_operand_limit",OPERAND_LIMIT);
+                 out.put("output_bytes_limit",OUTPUT_BYTES);
+                 out.put("scope","Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.");
+                 out.put("limits","Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.");
+                 for(Context context:CONTEXTS){context.session.clientActor=null;context.session.serverActor=null;}
+-                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();
++                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();
+                 byte[] encoded=new GsonBuilder().serializeNulls().setPrettyPrinting().create()
+                         .toJson(Map.of("native_rail_protocol_observation",out)).getBytes(StandardCharsets.UTF_8);
+                 if(encoded.length>OUTPUT_BYTES)return Map.of("schema",1,"kind","bounded_original_rail_protocol_observation_v1",
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -563,6 +563,7 @@
+         }
+         if(selected==null){
+             if(rail){
++                observeRailGuide(ride,leg,null,"invalidate_no_current_eligible_door",null,null,null);
+                 invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;
+                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
+                 Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
+@@ -747,21 +748,26 @@
+         boolean firm=supports.stream().anyMatch(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
+                 &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);
+         if(leg.railApproachPlayer!=mc.player||!sameRailDoor(leg.railApproachDoor,door)){
++            observeRailGuide(ride,leg,door,"invalidate_actor_or_door_changed",body,supported,firm);
+             invalidateRailPath(leg);leg.railRecovery=null;leg.railApproachDoor=door;leg.railApproachPlayer=mc.player;
+         }
+         boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();
+         if(leg.railEnteringDoor){
+             if(railReleaseMatches(leg,door)&&standing&&Math.abs(mc.player.getY()-door.target.y)<.65
+                     &&new Vec3(mc.player.getX(),door.target.y,mc.player.getZ()).distanceToSqr(door.target)<=1.8*1.8)return true;
++            observeRailGuide(ride,leg,door,"invalidate_native_pad_release_guard",body,supported,firm);
+             invalidateRailPath(leg);
+         }
+         mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);
+         if(!leg.railApproachPath.isEmpty()&&(leg.railApproachPoint>=leg.railApproachPath.size()
+-                ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,leg.railApproachPath.get(leg.railApproachPoint))))
++                ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,leg.railApproachPath.get(leg.railApproachPoint)))){
++            observeRailGuide(ride,leg,door,"invalidate_path_exhausted_or_segment_drift",body,supported,firm);
+             invalidateRailPath(leg);
++        }
+         if((!railReleaseMatches(leg,door)||!standing)&&(leg.railRecovery!=null||!firm)){
+             setRailWaitingCrouch(true);
+             if(!mc.player.onGround()||!mc.player.isShiftKeyDown()||!mc.player.isCrouching())return false;
++            observeRailGuide(ride,leg,door,"invalidate_support_recovery",body,supported,firm);
+             invalidateRailPath(leg);
+             if(leg.railRecovery==null){
+                 if(supports.isEmpty())return false;
+@@ -790,6 +796,7 @@
+                 leg.railApproachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,
+                         mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());
+                 leg.railApproachPoint=0;leg.railApproachFrom=mc.player.position();
++                observeRailGuide(ride,leg,door,"plan_return",body,supported,firm);
+             }
+             if(leg.railApproachPath.isEmpty()){setRailWaitingCrouch(true);return false;}
+         }
+@@ -797,10 +804,14 @@
+         var goal=leg.railApproachPath.getLast();
+         if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())
+                 ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())){
++            observeRailGuide(ride,leg,door,"invalidate_waypoint_or_goal_support",body,supported,firm);
+             invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
+         }
+         if(!railReleaseMatches(leg,door)||!standing){
+-            if(!firm||!mc.player.onGround()){invalidateRailPath(leg);setRailWaitingCrouch(true);return false;}
++            if(!firm||!mc.player.onGround()){
++                observeRailGuide(ride,leg,door,"invalidate_release_support_or_ground",body,supported,firm);
++                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
++            }
+             leg.railReleasedDoor=door;leg.railReleasedPlayer=mc.player;
+             recordRailApproach(ride,leg,door,"firm_support_before_path_release",supports);
+             setRailWaitingCrouch(false);
+@@ -811,6 +822,7 @@
+             point=leg.railApproachPath.get(leg.railApproachPoint);var delta=point.subtract(mc.player.position());
+             boolean last=leg.railApproachPoint==leg.railApproachPath.size()-1;
+             if(!last&&delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02){
++                observeRailGuide(ride,leg,door,"waypoint_consumed",body,supported,firm);
+                 leg.railApproachFrom=point;leg.railApproachPoint++;continue;
+             }
+             // Do not consume the final point by a tolerance before the actual
+@@ -818,15 +830,27 @@
+             if(last&&delta.horizontalDistanceSqr()<1e-8&&Math.abs(delta.y)<.02
+                     ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,point)
+                     ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){
++                observeRailGuide(ride,leg,door,"invalidate_final_point_or_segment_or_support",body,supported,firm);
+                 invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
+             }
+             mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
+             mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
+             recordRailApproach(ride,leg,door,"ordinary_path_input_requested",supports);
+             if(!mc.player.onGround())recordRailApproach(ride,leg,door,"airborne_path_input_requested",supports);
++            observeRailGuide(ride,leg,door,"path_input",body,supported,firm);
+             return false;
+         }
+         return false;
++    }
++    /** The observer consumes only this call's already-held path/body/support facts. */
++    private void observeRailGuide(Ride ride,Leg leg,Door door,String phase,AABB body,Boolean supported,Boolean firm){
++        if(!RailPassengerProtocolObservation.enabled())return;
++        try{
++            var path=leg.railApproachPath;int index=leg.railApproachPoint;
++            Vec3 waypoint=index>=0&&index<path.size()?path.get(index):null;
++            RailPassengerProtocolObservation.guide(mc.player,ride.ticket,leg.vehicle,phase,index,path,
++                    leg.railApproachFrom,waypoint,door==null?null:door.target,body,supported,firm);
++        }catch(Throwable ignored){RailPassengerProtocolObservation.unavailable();}
+     }
+     private boolean railReleaseMatches(Leg leg,Door door){
+         return leg.railReleasedPlayer==mc.player&&sameRailDoor(leg.railReleasedDoor,door);
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java
+@@ -3,17 +3,27 @@
+ import com.huntersandgates.test.client.RailPassengerProtocolObservation;
+ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
++import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
++import com.huntersandgates.transport.service.TransportState;
++import java.util.Optional;
++import net.minecraft.server.MinecraftServer;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.phys.Vec3;
++import org.mtr.core.data.Platform;
++import org.mtr.core.data.VehicleExtraData;
+ import net.minecraft.server.level.ServerPlayer;
+ import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.At;
+ 
+ /** Observes each existing authority invocation and its already-selected refusal reason once. */
+ @Mixin(targets="com.huntersandgates.transport.service.MtrTicketGuard",remap=false)
+ public abstract class RailTicketAdmissionObservationMixin {
+     @WrapMethod(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",require=1)
+     private static boolean huntersgates$allow(ServerPlayer player,String content,Operation<Boolean> original){
+-        var call=RailPassengerProtocolObservation.beginAdmission(player,content);boolean returned=false,value=false;
++        var call=RailPassengerProtocolObservation.beginAdmission(player,content);
++        var capture=RailPassengerProtocolObservation.openAdmission(call);boolean returned=false,value=false;
+         try{value=original.call(player,content);returned=true;return value;}
+-        finally{RailPassengerProtocolObservation.end(call,returned,value);}
++        finally{RailPassengerProtocolObservation.endAdmission(capture,call,returned,value);}
+     }
+     @WrapMethod(method="reject(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z",require=1)
+     private static boolean huntersgates$reject(ServerPlayer player,long vehicle,String reason,Operation<Boolean> original){
+@@ -21,4 +31,114 @@
+         try{value=original.call(player,vehicle,reason);returned=true;return value;}
+         finally{RailPassengerProtocolObservation.end(call,returned,value);}
+     }
++
++    // Each wrapper forwards the exact receiver/arguments once; native failures escape unchanged.
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Ljava/util/Optional;orElse(Ljava/lang/Object;)Ljava/lang/Object;",ordinal=3),require=1,allow=1)
++    private static Object huntersgates$originStop(Optional<?> instance,Object fallback,Operation<Object> original){
++        Object value=original.call(instance,fallback);
++        RailPassengerProtocolObservation.admissionOperand("origin_stop_present",value!=null);return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Ljava/util/Optional;orElse(Ljava/lang/Object;)Ljava/lang/Object;",ordinal=4),require=1,allow=1)
++    private static Object huntersgates$originPlatform(Optional<?> instance,Object fallback,Operation<Object> original){
++        Object value=original.call(instance,fallback);
++        RailPassengerProtocolObservation.admissionOperand("origin_platform_present",value!=null);return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Ljava/util/Optional;orElse(Ljava/lang/Object;)Ljava/lang/Object;",ordinal=5),require=1,allow=1)
++    private static Object huntersgates$destinationStop(Optional<?> instance,Object fallback,Operation<Object> original){
++        Object value=original.call(instance,fallback);
++        RailPassengerProtocolObservation.admissionOperand("destination_stop_present",value!=null);return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Ljava/util/Optional;orElse(Ljava/lang/Object;)Ljava/lang/Object;",ordinal=6),require=1,allow=1)
++    private static Object huntersgates$destinationPlatform(Optional<?> instance,Object fallback,Operation<Object> original){
++        Object value=original.call(instance,fallback);
++        RailPassengerProtocolObservation.admissionOperand("destination_platform_present",value!=null);return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lcom/huntersandgates/transport/service/TransportService;clock(Lnet/minecraft/server/MinecraftServer;)J"),require=1,allow=1)
++    private static long huntersgates$cycle(MinecraftServer server,Operation<Long> original){
++        long value=original.call(server);
++        RailPassengerProtocolObservation.admissionOperand("server_cycle",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lcom/huntersandgates/transport/service/TransportState;available(Lcom/huntersandgates/transport/service/TransportState$Route;)Z"),require=1,allow=1)
++    private static boolean huntersgates$available(TransportState state,TransportState.Route route,Operation<Boolean> original){
++        boolean value=original.call(state,route);
++        RailPassengerProtocolObservation.admissionOperand("route_available",value);return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lcom/huntersandgates/transport/service/TransportState$Trip;departureCycle()J"),require=1,allow=1)
++    private static long huntersgates$departure(TransportState.Trip trip,Operation<Long> original){
++        long value=original.call(trip);
++        RailPassengerProtocolObservation.admissionOperand("departure_cycle",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lcom/huntersandgates/city/infrastructure/InfrastructureServer;isReady(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;)Z"),require=1,allow=1)
++    private static boolean huntersgates$ready(ServerLevel level,String stop,Operation<Boolean> original){
++        boolean value=original.call(level,stop);
++        RailPassengerProtocolObservation.admissionOperand("origin_ready",value);return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lnet/minecraft/server/level/ServerPlayer;distanceToSqr(Lnet/minecraft/world/phys/Vec3;)D"),require=1,allow=1)
++    private static double huntersgates$distance(ServerPlayer player,Vec3 where,Operation<Double> original){
++        double value=original.call(player,where);
++        RailPassengerProtocolObservation.admissionOperand("distance_squared",Double.isFinite(value)?value:"nonfinite");return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lorg/mtr/core/data/VehicleExtraData;getThisPlatformId()J"),require=1,allow=1)
++    private static long huntersgates$getThisPlatformId(VehicleExtraData extra,Operation<Long> original){
++        long value=original.call(extra);
++        RailPassengerProtocolObservation.admissionOperand("this_platform",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lorg/mtr/core/data/VehicleExtraData;getNextPlatformId()J"),require=1,allow=1)
++    private static long huntersgates$getNextPlatformId(VehicleExtraData extra,Operation<Long> original){
++        long value=original.call(extra);
++        RailPassengerProtocolObservation.admissionOperand("next_platform",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lorg/mtr/core/data/VehicleExtraData;getThisRouteId()J"),require=1,allow=1)
++    private static long huntersgates$getThisRouteId(VehicleExtraData extra,Operation<Long> original){
++        long value=original.call(extra);
++        RailPassengerProtocolObservation.admissionOperand("this_route",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lorg/mtr/core/data/VehicleExtraData;getNextRouteId()J"),require=1,allow=1)
++    private static long huntersgates$getNextRouteId(VehicleExtraData extra,Operation<Long> original){
++        long value=original.call(extra);
++        RailPassengerProtocolObservation.admissionOperand("next_route",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lorg/mtr/core/data/VehicleExtraData;getDoorMultiplier()I"),require=1,allow=1)
++    private static int huntersgates$doors(VehicleExtraData extra,Operation<Integer> original){
++        int value=original.call(extra);
++        RailPassengerProtocolObservation.admissionOperand("door_multiplier",value);return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lorg/mtr/core/data/Platform;getId()J",ordinal=0),require=1,allow=1)
++    private static long huntersgates$requiredOrigin(Platform platform,Operation<Long> original){
++        long value=original.call(platform);
++        RailPassengerProtocolObservation.admissionOperand("required_origin_platform",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lorg/mtr/core/data/Platform;getId()J",ordinal=1),require=1,allow=1)
++    private static long huntersgates$requiredDestination(Platform platform,Operation<Long> original){
++        long value=original.call(platform);
++        RailPassengerProtocolObservation.admissionOperand("required_destination_platform",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lcom/huntersandgates/transport/service/MtrNativeAdapter;stableId(Ljava/lang/String;)J",ordinal=1),require=1,allow=1)
++    private static long huntersgates$expectedThisRoute(String key,Operation<Long> original){
++        long value=original.call(key);
++        RailPassengerProtocolObservation.admissionOperand("expected_this_route",Long.toString(value));return value;
++    }
++    @WrapOperation(method="allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
++            at=@At(value="INVOKE",target="Lcom/huntersandgates/transport/service/MtrNativeAdapter;stableId(Ljava/lang/String;)J",ordinal=2),require=1,allow=1)
++    private static long huntersgates$expectedNextRoute(String key,Operation<Long> original){
++        long value=original.call(key);
++        RailPassengerProtocolObservation.admissionOperand("expected_next_route",Long.toString(value));return value;
++    }
+ }

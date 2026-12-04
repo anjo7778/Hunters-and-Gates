@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "derived_terminal_backup_API_metadata",
+  "observed_at_utc": "2026-12-04 00:49:09 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47235162560,
+  "job_id": 144712219147,
+  "source_commit": "0e88f8b22ba1ad7539958662487666c690d63fb4",
+  "source_tree": "e06c03696b9475ef30a44003be948b20be90f927",
+  "sole_parent": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "workflow_blob": "0be7dca2cd78b085e2e025ea367977004dcbcdc2",
+  "permissions": {
+    "actions": "read",
+    "contents": "read"
+  },
+  "artifact": {
+    "id": 15787838725,
+    "name": "phase6-preflight-originals-47235162560-1",
+    "size_in_bytes": 4913748,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15787838725",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15787838725/zip",
+    "expired": false,
+    "created_at": "2026-12-04T00:31:04Z",
+    "expires_at": "2027-03-04T00:18:39Z",
+    "updated_at": "2026-12-04T00:31:04Z",
+    "digest": "sha256:a70fd87cc02367cdb97e5dfe214524967b1cd2046a39bcb624fb63042df95cca",
+    "workflow_run": {
+      "id": 47235162560,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-preflight-original-backup-20261204",
+      "head_sha": "0e88f8b22ba1ad7539958662487666c690d63fb4"
+    }
+  },
+  "original_preflight_run": 47227833447,
+  "original_run_attempt": 1,
+  "original_windows_execution_job": 144686737254,
+  "original_linux_execution_job": 144686736697,
+  "only_later_authorized_linux_job": 144720936795,
+  "preservation_scope": "Backup preserves the original attempt1 Linux failure and Windows success; the separate once-requested attempt2 is not included or certified."
+}

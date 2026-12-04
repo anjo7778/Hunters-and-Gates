@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "kind": "derived_original_archive_integrity",
+  "artifact": {
+    "id": 15826330665,
+    "name": "huntersgates-modern-native-d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "size_in_bytes": 50236,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15826330665",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15826330665/zip",
+    "expired": false,
+    "created_at": "2026-12-04T09:15:19Z",
+    "expires_at": "2026-12-18T09:15:17Z",
+    "updated_at": "2026-12-04T09:15:19Z",
+    "digest": "sha256:7bd9eee078873a008137ed972bf1ebcd84327b4da9687b372356dc6b2d5d754e",
+    "workflow_run": {
+      "id": 47300429954,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    }
+  },
+  "original_zip": {
+    "bytes": 50236,
+    "sha256": "7bd9eee078873a008137ed972bf1ebcd84327b4da9687b372356dc6b2d5d754e",
+    "computed_git_blob": "70f4baa5baba7614acd005e2ff905e5f0f5b1aa4"
+  },
+  "zip_size_and_sha_match_original_api": true,
+  "all_member_crcs_verified": true,
+  "members": [
+    {
+      "path": "full-coarse-survey-cost.json",
+      "crc32": "603653b3",
+      "compressed_bytes": 436,
+      "is_directory": false,
+      "bytes": 1069,
+      "sha256": "d325e778c126b0a63b3e5076e76b2298ab71430f7833431344d8f3ebd4659b67",
+      "computed_git_blob": "55a462d092814fb23a6ed003158c8bbda3d4b3c6"
+    },
+    {
+      "path": "full-terrain-cost.json",
+      "crc32": "d4808061",
+      "compressed_bytes": 213,
+      "is_directory": false,
+      "bytes": 301,
+      "sha256": "0a8912a5378e9cd0bf03d1dc3ef5b0e84f839b45bf73999a804c5ddf36bc6b66",
+      "computed_git_blob": "95894d9048907c151298540a98acfdd0c2f53d59"
+    },
+    {
+      "path": "full-weapon-funds-observations.log",
+      "crc32": "a2da9563",
+      "compressed_bytes": 2028,
+      "is_directory": false,
+      "bytes": 65086,
+      "sha256": "0d1714b677f84dd7664da0cce18ef6aa868c4a246d7cba6772b0cb9a500eed6e",
+      "computed_git_blob": "f6f2b3ea130574a876dd4824adaa194283f7daa2"
+    },
+    {
+      "path": "full-native.xml",
+      "crc32": "fed42652",
+      "compressed_bytes": 27511,
+      "is_directory": false,
+      "bytes": 133155,
+      "sha256": "044feafc2a8d0092d49d8faa21850575a949c3dda750f8a058e37390c2b13b2b",
+      "computed_git_blob": "c1eec63badb2d21cd01685b21454557993e194df"
+    },
+    {
+      "path": "source.json",
+      "crc32": "df47f5b6",
+      "compressed_bytes": 134,
+      "is_directory": false,
+      "bytes": 167,
+      "sha256": "8a749e6acdebecb427af0df3d005543fdbe8b00409841a5c8a4b2ea200037491",
+      "computed_git_blob": "1257f5d46950ad71cedd1fcbee9eb9315cac5f5e"
+    },
+    {
+      "path": "without-society-coarse-survey-cost.json",
+      "crc32": "d5f2e31c",
+      "compressed_bytes": 433,
+      "is_directory": false,
+      "bytes": 1067,
+      "sha256": "d9b44bf81d3aaae25eae7e9b79e4de7b6f238dcb477bd7c7189d1d4d91ce2660",
+      "computed_git_blob": "e92a9968898ba5f4cd1b09b84298ae3125e5197e"
+    },
+    {
+      "path": "weapon-funds-retention.json",
+      "crc32": "8f8f60da",
+      "compressed_bytes": 397,
+      "is_directory": false,
+      "bytes": 1318,
+      "sha256": "1d513d8416dbf4b9c82e88b25be078fbc715cfc532c9a724159a2eb53e29d111",
+      "computed_git_blob": "5e810773f8e287c10c3cfe00a603fe40c394e901"
+    },
+    {
+      "path": "without-society-terrain-cost.json",
+      "crc32": "c69b0ad0",
+      "compressed_bytes": 208,
+      "is_directory": false,
+      "bytes": 301,
+      "sha256": "6d994b02520cd69083676798088f1c0850e3c08de6447606ec903d297e779996",
+      "computed_git_blob": "af3833a4a4db78835ded4a8612bcc5eb1528852d"
+    },
+    {
+      "path": "without-society.xml",
+      "crc32": "bf13b6f5",
+      "compressed_bytes": 17570,
+      "is_directory": false,
+      "bytes": 82581,
+      "sha256": "03f8410a57133def2b25f142e543ee246dc6dab86ad6386ee113e03d6da8d1f8",
+      "computed_git_blob": "2aabbb5aca3573c8732cca476a7038f38604abc9"
+    }
+  ],
+  "member_count": 9,
+  "expanded_bytes": 285045,
+  "runtime_replay": false,
+  "scope": "Original artifact bytes and safe extraction only; source/native acceptance is reviewed separately."
+}

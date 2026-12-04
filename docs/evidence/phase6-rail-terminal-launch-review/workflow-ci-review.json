@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "independent_native_rail_terminal_wrapper_static_review",
+  "status": "CLEAR_IN_EXACT_COPY_SCOPE",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "observed_at_utc": "2026-12-04 11:51:49 UTC",
+  "candidate": {
+    "path": ".github/workflows/phase6-rail-terminal-diagnostic.yml",
+    "blob": "27693e2f706d4dac03edb0ca23622b0a589d49da",
+    "bytes": 2180,
+    "branch": "diagnostic/phase6-rail-terminal-20261204"
+  },
+  "baseline": {
+    "blob": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511",
+    "bytes": 2180,
+    "branch": "diagnostic/phase6-rail-approach-20261204"
+  },
+  "independently_recomputed_both_git_hashes": true,
+  "exact_changed_lines": [
+    {
+      "line": 1,
+      "old": "name: Phase 6 native rail approach diagnostic",
+      "new": "name: Phase 6 native rail terminal diagnostic"
+    },
+    {
+      "line": 5,
+      "old": "    branches: ['diagnostic/phase6-rail-approach-20261204']",
+      "new": "    branches: ['diagnostic/phase6-rail-terminal-20261204']"
+    }
+  ],
+  "full_reversal_reproduces_every_original_byte": true,
+  "permissions_and_complete_jobs_suffix_byte_identical": true,
+  "inherited_contract": {
+    "contents_permission": "read",
+    "push_branch_filter": "diagnostic/phase6-rail-terminal-20261204",
+    "sole_job": "rendered-journeys",
+    "authored_steps": 9,
+    "job_timeout_minutes": 90,
+    "original_command_timeout_minutes": 78,
+    "original_fixture_total_millis": 4500000,
+    "dedicated_runtime_env": "JAVA_TOOL_OPTIONS=-Dhuntersgates.railProtocolObservation=true",
+    "all_original_dependency_commands_action_pins_strict_verifier_collectors_uploads_and_timeout_bytes_preserved": true
+  },
+  "execution_limits": {
+    "new_yaml_parser_run": false,
+    "reason": "The optional local YAML comparison could not start because the executor disconnected and the environment was subsequently declared unavailable. Completed remote byte/hash/reversal checks remain valid; no local retry was made.",
+    "new_bash_or_python_control_suite": false,
+    "native_or_jvm_execution": false,
+    "source_observer_review": "Separate source candidate review is required; this receipt clears only the exact two-line workflow copy.",
+    "full_tree_parent_and_launch": "Root-owned and not established by this wrapper-only review.",
+    "refs_or_runs_created": false
+  }
+}

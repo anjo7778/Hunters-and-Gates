@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "Independent read-only review of closeout draft rendered/source/publication boundaries",
+  "outcome": "No material issue in the requested scope",
+  "files": [
+    {
+      "path": "PHASE6_NATIVE_COMPLETION_STATUS.leading.md",
+      "bytes": 7055,
+      "sha256": "03559235ff362db6f8625ddea6c0797a3a66da111f3206d4022774411d91cb6f",
+      "git_blob": "9e81f6b79bf2b5a69e56ab7a85516383233ff210"
+    },
+    {
+      "path": "ROOT_FILL_RELEASE_ACTIVATION_FIELDS.json",
+      "bytes": 3889,
+      "sha256": "6517dfaadb7a80988be7175476948347f9e74ba04b3787aeefdd288566e81f40",
+      "git_blob": "bd8c2247ca56a19c7d273b7ab1c16e4e033cdd1e"
+    }
+  ],
+  "evidence_mappings": {
+    "rendered": "4052e90628953fb664ce06a5a2d099daa4d16064",
+    "full_journey": "d46105fc798e747e795b206c6fe613c440e31caa"
+  },
+  "findings": [
+    "Rendered client counts 5687 checks / 653 registered capture keys / 697 original PNGs and all three strict verifier passes match the exact source receipts.",
+    "City 58 checks / 5 frames, ferry 179 checks / 9 frames / two paid journeys / pause and reopen scope match the original source evidence.",
+    "Fresh full journey 1376 checks / 58 captures / 7 passenger journeys / 6 native legs is accurately reported.",
+    "The observed two ordinary AIR arrivals and zero finite-final-stop witnesses are explicit; no recorded native removal callback is claimed.",
+    "The merged source and exact equal tree are kept separate from null actual publication and activation fields.",
+    "The conditional PR publisher is excluded from release success. The empty 6db commit is only an awaiting-qualification candidate, not an already published source.",
+    "Current evidence mappings match the actual uploaded 31-file rendered and 23-file journey handoffs."
+  ],
+  "limitations": [
+    "This review covers only the two named draft files and rendered/source/publication boundaries. It does not independently requalify the other accepted execution leaves or any future release/activation.",
+    "No canonical file, index, ref, workflow or CI run was changed."
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "44fbc4dac683787a68d04e022b03c47ab8f81de3"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "50939bbfa57d3bce6bdee440b533c456840be772"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/bundle-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7efcf9543e6c5a8b91138ec06e083a80e2e655cb"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/capture-coverage.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "474fa97e0fcd21a788aa09570eec8e28bab37968"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/checkout.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2b0c5d875e3ff6af3aab7e28795f898872e34c53"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/controller-events.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "803b008a0015937241569b5d2c0db1c95f87f65a"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/diagnostic-latest.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1ae8d5c742239464391bfadebe01d75ddfcc8ea0"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/hosted-job.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dfcb3e03ce6b51c76b8851e40a8d3974dfd2866d"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/independent-failure-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6968e31ee4538cda36757b81a8ed55f2bc193a4a"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b6268bf3c2f79a349bd8b91a1219c52950fa855e"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/lossless-originals.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f26dbdc4a3b8ec36185e61ae743023fe75a017c"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/result.original.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8d81ea5789edd71949fffead1645b18095c4844d"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/rider-events.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "efdfbfcaf79e4171770fb56a41fe5a1452a0cc9b"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/source-closure.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7ead179567484f286bf62b9a4f529c382043a85d"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/terminal-job-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9847551c3ea69b97324d8b5aecf61e1372057634"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-journey-failure/terminal-postures.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "51106ad9ec320f7350d78efc2aab556eba743285"
+  }
+]

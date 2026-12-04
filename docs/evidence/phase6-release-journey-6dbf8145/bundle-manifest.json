@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-release-journey-6dbf8145",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47242255457,
+  "job_id": 144786832317,
+  "status": "FAILED",
+  "files": [
+    {
+      "path": "originals/hosted-job.original.log.txt",
+      "git_blob": "de334b0ad73b4f1835012d8018e6cc8a2dcbd285",
+      "size_bytes": 1713746,
+      "sha256": "715a85baf470c00a3444b978fc951196ba6554267d82eed79ee845ea28b7a487",
+      "kind": "complete_connector_decoded_original_log",
+      "already_uploaded": true
+    },
+    {
+      "path": "originals/boarding-final.original-lines.log",
+      "git_blob": "c3dad55e7686e17a2457db30f2a7c9985cd63652",
+      "size_bytes": 26287,
+      "sha256": "0597c0f26b10bfaba4e74f3a38cbcbb51814eca2cf600b107150129bfb8edd67",
+      "kind": "exact_selected_whole_original_lines",
+      "already_uploaded": true
+    },
+    {
+      "path": "originals/terminal-posture.original-line.log",
+      "git_blob": "ec44d403e5d029b37c20d20cd20c4d9346bea64b",
+      "size_bytes": 2432,
+      "sha256": "88d76f18ed4fd24a104a1a540a455bbed3538b7983b1f585d453632bbd915ed0",
+      "kind": "complete_original_terminal_posture_line",
+      "already_uploaded": true
+    },
+    {
+      "path": "github-job-and-artifact.json",
+      "kind": "serialized_api_metadata",
+      "size_bytes": 3672,
+      "sha256": "a69846a164fad9f5f8295c43f1258b5fc17672f99d053c09c5a16bbf3e5917ea",
+      "git_blob": "0872587b2d6b58938b578012fcdaae1afe781b23",
+      "actually_uploaded": true
+    },
+    {
+      "path": "source-binding.json",
+      "kind": "derived_source_binding",
+      "size_bytes": 2176,
+      "sha256": "0c20f6eb2566486b3abe83d87aadd91a62de70d9b93aaada9c0eb9a218fbf7a6",
+      "git_blob": "023a53dd37b6ab9800ada675ae4ed33967237efd",
+      "actually_uploaded": true
+    },
+    {
+      "path": "review.json",
+      "kind": "derived_failed_journey_review",
+      "size_bytes": 5501,
+      "sha256": "fb4fc31119448a5597a76c4b28a2d072d3239efa202108089da1dc9be4c403a7",
+      "git_blob": "c60a683c88e591789099942a57d102bd265950ca",
+      "actually_uploaded": true
+    },
+    {
+      "path": "README.md",
+      "kind": "derived_evidence_readme",
+      "size_bytes": 1959,
+      "sha256": "71d638575b01aaa4e7d50861363f88866713691def190d6a1a00653d8008e42f",
+      "git_blob": "39185b4ec831bf937ddc959fb3c974e229e7fffc",
+      "actually_uploaded": true
+    }
+  ]
+}

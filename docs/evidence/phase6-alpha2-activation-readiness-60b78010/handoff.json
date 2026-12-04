@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "READ_ONLY_ACTIVATION_READINESS_REVIEW_ONLY",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "preparation_commit": "800057b123c03a28e0cff820d4c59fc52da4acdc",
+  "prefix": "docs/evidence/phase6-alpha2-activation-readiness-60b78010",
+  "files": 4,
+  "bytes": 30408,
+  "tree_elements": {
+    "bytes": 809,
+    "sha256": "99672d78ebd8a8b48712aa754b0ae913382787c311f87da765d2288b969df505",
+    "git_blob": "9bf8cd173c2e03f2e401357f6ddb6b6e9455b913"
+  },
+  "all_four_file_blobs_actually_uploaded_and_returned_exact": true,
+  "file_manifest": [
+    {
+      "path": "docs/evidence/phase6-alpha2-activation-readiness-60b78010/README.md",
+      "bytes": 5538,
+      "sha256": "8d72ff6010a4f2b6f594476b43740add1644fa82c741d1b39c8cc4fc3e527853",
+      "git_blob": "7f16aef3ba60a703883f5ee649611ad9e86b9b5d"
+    },
+    {
+      "path": "docs/evidence/phase6-alpha2-activation-readiness-60b78010/activation-gate-map.json",
+      "bytes": 13835,
+      "sha256": "84d813efb5de2c583c039f298c9871d083c8e51297c803c8580f8e6ea846a74d",
+      "git_blob": "391fe43ace0a16e964752b95665ca05de96c354b"
+    },
+    {
+      "path": "docs/evidence/phase6-alpha2-activation-readiness-60b78010/future-release-activation-receipt.json",
+      "bytes": 3851,
+      "sha256": "62fdedf14d33773eb961855937ecc809c2978311b4fb269c3594e42c14c46387",
+      "git_blob": "57389f32f54a8140155410e624f9dd5880d5250e"
+    },
+    {
+      "path": "docs/evidence/phase6-alpha2-activation-readiness-60b78010/source-binding.json",
+      "bytes": 7184,
+      "sha256": "5c41ab5dd11c7f49896773703091cf4bd49d30636d176d3ba08e2e5335aa76af",
+      "git_blob": "8ef1714b8a436f2be2be3262792580d326862c40"
+    }
+  ],
+  "key_findings": [
+    "Final planned schema3 is13CF+2external+1firstparty=16; original10CF/sixoverridebytes and four baseline/deliveryfiles match60b.",
+    "Use activation PR: compatibility is unfiltered; Windows delivery is PR-only and definition paths match.",
+    "Compatibility yields original result/XML/log artifact; Windows has no artifact step and requires original terminal job log plus five PASS checkpoints/API identities.",
+    "Bind actual public JAR/checksum size/hash to exact-source build release.json and API/public originals before finalizer; no actual publication or activation field was filled.",
+    "Unchanged publisher permits equal trees; unlaunched d0 wrapper requires identical main/directtag/release.target/parent SHA and must not be relaxed.",
+    "No Studio0.5.2 delivery protocol mismatch detected, and no fresh executable result claimed."
+  ],
+  "finalizer_executed": false,
+  "new_tests_or_native_runtime": false,
+  "canonical_edits_or_refs": false,
+  "release_or_activation_claim": false
+}

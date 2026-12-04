@@ -99,11 +99,16 @@ public final class EntityDepartureGameTests {
             f.visibility(Visibility.TICKING);
             h.runAfterDelay(1, () -> {
                 try {
-                    h.assertTrue(f.actor.position().distanceToSqr(destination) < .001
+                    boolean safeReturn = f.actor.position().distanceToSqr(destination) < .001
                                     && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
                                     && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
-                                    && witnesses.stream().noneMatch(Entity::isRemoved),
-                            "Safe departure restores only the owned return, grants no health and preserves other section occupants");
+                                    && witnesses.stream().noneMatch(Entity::isRemoved);
+                    try {
+                        if (!safeReturn) observeTournamentReturnFailure(f, start, destination, health, witnesses);
+                    } finally {
+                        h.assertTrue(safeReturn,
+                                "Safe departure restores only the owned return, grants no health and preserves other section occupants");
+                    }
                     f.actor.getPersistentData().put("huntersgates:tournament_return", saved.copy());
                     TournamentService.departed(f.actor);
                     h.assertTrue(!f.actor.getPersistentData().contains("huntersgates:tournament_return"),
@@ -112,6 +117,101 @@ public final class EntityDepartureGameTests {
                 } catch (RuntimeException | Error failure) { f.close(); throw failure; }
             });
         } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+    }
+
+    /** Terminal held-reference reads only; the original frozen assertion still fails. */
+    private static void observeTournamentReturnFailure(Fixture f, Vec3 start, Vec3 destination,
+            float originalHealth, List<Entity> witnesses) {
+        try {
+            var actor = f.actor;
+            var position = actor.position();
+            float currentHealth = actor.getHealth();
+            boolean pending = EntityDepartureCleanup.pending(actor);
+            var data = actor.getPersistentData();
+            boolean returnPresent = data.contains("huntersgates:tournament_return");
+            var report = new java.util.LinkedHashMap<String, Object>();
+            report.put("kind", "read_only_tournament_return_failure_v1");
+            report.put("source_commit", boundedObservationText(System.getenv("GITHUB_SHA")));
+            report.put("frozen_original_guard_pass", false);
+            report.put("scope", "Held original actor, destination, witnesses and existing tag/queue scalars after the unchanged one-delay assertion failed");
+            report.put("snapshot_reads_are_not_atomic", true);
+            report.put("snapshot_conjuncts_are_post_predicate_reads", true);
+            report.put("original_test_timeout_ticks", 100);
+            report.put("original_observation_delay_ticks", 1);
+            report.put("original_start", observationPosition(start));
+            report.put("saved_destination", observationPosition(destination));
+            report.put("actor_uuid", actor.getUUID().toString());
+            report.put("actor_tick_count", actor.tickCount);
+            report.put("actor_position", observationPosition(position));
+            report.put("actor_removed", actor.isRemoved());
+            report.put("actor_removal_reason", String.valueOf(actor.getRemovalReason()));
+            report.put("actor_health", observationNumber(currentHealth));
+            report.put("actor_max_health", observationNumber(actor.getMaxHealth()));
+            report.put("original_health", observationNumber(originalHealth));
+            report.put("destination_distance_squared", observationNumber(position.distanceToSqr(destination)));
+            report.put("return_tag_present", returnPresent);
+            if (returnPresent) {
+                var tag = data.getCompound("huntersgates:tournament_return");
+                report.put("remaining_return", java.util.Map.of(
+                        "dimension", boundedObservationText(tag.getString("dimension")),
+                        "position", List.of(observationNumber(tag.getDouble("x")),
+                                observationNumber(tag.getDouble("y")), observationNumber(tag.getDouble("z")))));
+            }
+            report.put("pending_any", pending);
+            report.put("pending_combat", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.COMBAT));
+            report.put("pending_tournament", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.TOURNAMENT));
+            var rows = new ArrayList<java.util.Map<String, Object>>();
+            boolean witnessesPresent = true;
+            for (int i = 0; i < Math.min(2, witnesses.size()); i++) {
+                Entity witness = witnesses.get(i);
+                boolean removed = witness.isRemoved();
+                witnessesPresent &= !removed;
+                rows.add(java.util.Map.of("uuid", witness.getUUID().toString(), "removed", removed,
+                        "removal_reason", String.valueOf(witness.getRemovalReason()),
+                        "tick_count", witness.tickCount, "position", observationPosition(witness.position())));
+            }
+            report.put("witness_count", witnesses.size());
+            report.put("witnesses", rows);
+            report.put("witnesses_omitted", Math.max(0, witnesses.size() - rows.size()));
+            report.put("snapshot_conjuncts", java.util.Map.of(
+                    "at_saved_destination", position.distanceToSqr(destination) < .001,
+                    "return_tag_absent", !returnPresent, "pending_absent", !pending,
+                    "no_health_increase", currentHealth <= originalHealth,
+                    "original_witnesses_not_removed", witnesses.size() == rows.size() && witnessesPresent));
+            report.put("not_measured", List.of("destination load/collision/liquid/support at restoration",
+                    "actor pose or health at the earlier Post drain", "intermediate actor changes"));
+            String json = new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + "\n";
+            byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            if (bytes.length > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {
+                System.out.println("HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE payload_bound"); return;
+            }
+            var cwd = java.nio.file.Path.of("").toAbsolutePath().normalize();
+            String profile = switch (cwd.getFileName().toString()) {
+                case "gametest-world" -> "full";
+                case "gametest-without-society" -> "without-society";
+                default -> null;
+            };
+            if (profile != null) {
+                var directory = cwd.getParent().resolve("modern-native-evidence");
+                java.nio.file.Files.createDirectories(directory);
+                java.nio.file.Files.write(directory.resolve(profile + "-tournament-return-failure-observation.json"), bytes);
+            } else System.out.println("HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE unexpected_working_directory");
+            System.out.println("HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN");
+            System.out.print(json);
+            System.out.println("HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END");
+        } catch (Exception | LinkageError unavailable) {
+            System.out.println("HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE " + unavailable.getClass().getSimpleName());
+        }
+    }
+
+    private static List<Object> observationPosition(Vec3 position) {
+        return List.of(observationNumber(position.x), observationNumber(position.y), observationNumber(position.z));
+    }
+    private static Object observationNumber(double value) {
+        return Double.isFinite(value) ? value : Double.toString(value);
+    }
+    private static String boundedObservationText(String value) {
+        return value == null || value.length() <= 160 ? value : value.substring(0, 160) + "[omitted]";
     }
 
     @SuppressWarnings("unchecked")

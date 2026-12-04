@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+    "bytes": 42573194,
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+  },
+  "class_and_method_bindings": [
+    {
+      "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData.class",
+      "bytes": 16205,
+      "sha256": "6d01818bce7e2d499039ab9bacb000b239eb9600225d7ba63449fec83d46a09d",
+      "public_methods": [
+        {
+          "name": "get",
+          "descriptor": "(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData;",
+          "access_flags": 9,
+          "code_hex": "2ac7000dbb0010591212b70014bf2ab60017b8001db0",
+          "code_sha256": "9cb73362f5492b13a7b4a2f2441c7fb54f98e07b36857d2651ceee00c06f6d66"
+        },
+        {
+          "name": "get",
+          "descriptor": "(Lnet/minecraft/server/MinecraftServer;)Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData;",
+          "access_flags": 9,
+          "code_hex": "2ac7000dbb0010591221b70014bf2ab600234c2bb60029b2002d1231b60033c00001b0",
+          "code_sha256": "dfb621dfa83875eb2c9663e3b4ba501de8bd43fb64556ed2aa2e230f65cddbca"
+        },
+        {
+          "name": "listInstances",
+          "descriptor": "()Ljava/util/List;",
+          "access_flags": 1,
+          "code_hex": "2ab4000cb9008e0100b80092b0",
+          "code_sha256": "f1aaaba190fb2dcf9559e4612209e842214bf043fcf3594cd1672b9f0989e4ff"
+        }
+      ]
+    },
+    {
+      "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.class",
+      "bytes": 23255,
+      "sha256": "4518e117be96c8b38d6f8681fcd5858dfd0982aa9b272ab6ca7f78ea6663077b",
+      "public_methods": [
+        {
+          "name": "id",
+          "descriptor": "()Ljava/util/UUID;",
+          "access_flags": 1,
+          "code_hex": "2ab40026b0",
+          "code_sha256": "99ee2c946de8deff46ea17ef2200f200bb9e2c92f3460cbd065b5438043c4f2f"
+        },
+        {
+          "name": "dimension",
+          "descriptor": "()Lnet/minecraft/resources/ResourceKey;",
+          "access_flags": 1,
+          "code_hex": "2ab4002eb0",
+          "code_sha256": "b954722806cddcf9516c3cbd8b3fa97826de825b67fcdbf4ae44782983e293cf"
+        },
+        {
+          "name": "rooms",
+          "descriptor": "()Ljava/util/List;",
+          "access_flags": 1,
+          "code_hex": "2ab40015b80088b0",
+          "code_sha256": "60aa695f9f8838d0db6ab1e29db7b1f1244888c7384ddda6bf7b58b913d6e398"
+        }
+      ]
+    },
+    {
+      "member": "net/solocraft/dungeon/runtime/DungeonSiteAllocator.class",
+      "bytes": 11018,
+      "sha256": "3b0b6e70be23fa03f7b23b2337d97a7556ae23c48801b57f914ea1cbfc664959",
+      "public_methods": [
+        {
+          "name": "claim",
+          "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceKey;Ljava/util/UUID;)Lnet/minecraft/core/BlockPos;",
+          "access_flags": 9,
+          "code_hex": "2a2bb8002c2cb80030b0",
+          "code_sha256": "b5437b5febe9fb8bbeae8399a3dac25d7bdc86a4ef65d8bbada7b848807b67f2"
+        },
+        {
+          "name": "claim",
+          "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;Ljava/util/UUID;)Lnet/minecraft/core/BlockPos;",
+          "access_flags": 9,
+          "code_hex": "2ab800342b2cb60038b8003cb0",
+          "code_sha256": "37fff530dff1286aa7d780877d3ccb69ed6ac1a3f614c2c8fdc48239d39cb181"
+        },
+        {
+          "name": "releaseAll",
+          "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Ljava/util/UUID;)V",
+          "access_flags": 9,
+          "code_hex": "2ab800342bb60048b1",
+          "code_sha256": "d1103f7694b4c9c35bbe6dbddb7aa4af8eed532ec9346d09f512a858f5949208"
+        }
+      ]
+    }
+  ],
+  "neoforge_source_zip": {
+    "path": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "selected_source_members": [
+    {
+      "member": "net/minecraft/server/MinecraftServer.java",
+      "bytes": 83629,
+      "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+      "selected_public_body": "public Path getWorldPath(LevelResource p_129844_) {\n        return this.storageSource.getLevelPath(p_129844_);\n    }"
+    },
+    {
+      "member": "net/minecraft/server/level/ServerLevel.java",
+      "bytes": 77451,
+      "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+      "selected_public_body": "public long getSeed() {\n        return this.server.getWorldData().worldGenOptions().seed();\n    }"
+    },
+    {
+      "member": "net/minecraft/core/BlockPos.java",
+      "bytes": 25225,
+      "sha256": "28b51f3c2de5db0b1fabf21e3215da33abe32bbb2909252cced849c305b1e684",
+      "selected_public_body": "public BlockPos immutable() {\n        return this;\n    }"
+    }
+  ],
+  "scope": [
+    "No class loaded or Java process executed. Public method flags/descriptors are checked on actual pinned class bytes.",
+    "DungeonInstanceSavedData.get is the existing native overworld SavedData accessor and may initialize/read SavedData; it is not claimed to be a zero-side-effect scalar getter. It requests no chunk.",
+    "Instance id/dimension are field returns; rooms/listInstances return existing metadata collections/copies. No world geometry, participant/authority, completion, or scheduling method is introduced.",
+    "The world key contains normalized save-root, original smoke level name, and seed; retained room records contain only immutable values, not server or entity references."
+  ]
+}

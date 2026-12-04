@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "original_auxiliary_gate_receipt",
+  "gate": "curios",
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "run": 47300429965,
+  "job": 144930308363,
+  "status": "PASS",
+  "artifact_count": 0,
+  "log_retrieval_count": 1,
+  "original_log": {
+    "bytes": 9057,
+    "git_blob": "af64bbbf302d349e37699acece843ecd73c6ff55",
+    "sha256": "00bc63e7aea75041387aa12b4f3cd853d5e87c0ce58b18173f9098e8123fe84e"
+  },
+  "workflow": {
+    "bytes": 2769,
+    "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+    "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239"
+  },
+  "all_original_steps_success": true,
+  "new_native_execution_by_reviewer": false,
+  "actual_hosted_audit": {
+    "dependencies": [
+      {
+        "modId": "neoforge",
+        "ordering": "NONE",
+        "side": "BOTH",
+        "type": "required",
+        "versionRange": "[21.1.60,)"
+      },
+      {
+        "modId": "minecraft",
+        "ordering": "NONE",
+        "side": "BOTH",
+        "type": "required",
+        "versionRange": "[1.21, 1.22)"
+      }
+    ],
+    "fileID": 6529130,
+    "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+    "mod": {
+      "authors": "C4",
+      "description": "A flexible and expandable accessory/equipment API for users and developers.",
+      "displayName": "Curios API",
+      "displayURL": "https://github.com/TheIllusiveC4/Curios",
+      "modId": "curios",
+      "version": "9.5.1+1.21.1"
+    },
+    "projectID": 309927,
+    "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+    "sha512": "5981a267686b744e7e3c227f78cbcd5267c14ac6979a28e814695f4589273998563147207fef4a5cdb7cdbdc39797cd95d9e4abadb55869f18e02a38d0654ae5",
+    "size": 410690
+  },
+  "scope": "Pinned public Curios JAR size/hash/metadata/API signatures; dependency classes inspected on hosted runner without a mod runtime acceptance claim."
+}

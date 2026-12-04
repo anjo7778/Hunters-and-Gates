@@ -1,0 +1,31 @@
+diff --git a/final21_readback.js b/final21_readback.js
+--- a/final21_readback.js
++++ b/final21_readback.js
+@@ -260,7 +260,7 @@
+     need(typeof log==="string"&&log.length<=LIMITS.logBytes,"LOG_CHARACTER_BOUND");need(utf8Length(log)<=LIMITS.logBytes,"LOG_BYTE_BOUND");
+     const expected=validateExpected(argument),lines=log.split("\n");need(lines.length<=LIMITS.logLines,"LOG_LINE_BOUND");
+     const frames=new Map(),omissions=new Map(),indexItems=[];let current=null,consumed=0,pngBytes=0,metadata=0,index=null,scope=null;
+-    const stamp=/^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,9})?Z /;
++    const stamp=/^\uFEFF?\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,9})?Z /;
+     function addMetadata(body){metadata+=utf8Length(body+"\n");need(metadata<=LIMITS.metadataBytes,"FRAMING_METADATA_BOUND");}
+     function recordJson(body,prefix){const raw=body.slice(prefix.length),value=strictJson(raw,LIMITS.headerChars);need(asciiJson(value,false,true)===raw,"NONCANONICAL_METADATA_JSON");return value;}
+     function uniqueName(name){need(!frames.has(name)&&!omissions.has(name),"DUPLICATE_EXPORT_NAME");}
+diff --git a/final21_readback_controls.js b/final21_readback_controls.js
+--- a/final21_readback_controls.js
++++ b/final21_readback_controls.js
+@@ -83,6 +83,15 @@
+   negative("aggregate2MiB PNG bound",()=>{const f=frame("client/selected-original-pngs/sanctuary_vault_rejoined.png","client",client.artifacts[0].id,png,P.identityBytes(png),"png");f.header.payload={bytes:2*1024*1024,sha256:"a".repeat(64),git_blob:"b".repeat(40)};f.header.original=f.header.payload;return build([...initial,f]);},"PNG_AGGREGATE_BOUND");
+   negative("512 visible candidate bound",()=>{const extra=Array.from({length:488},(_,i)=>frame("client/derived-portable/f"+i+".json.gz","client",client.artifacts[0].id,gzip,abcId,"gzip"));return build([...initial,...extra]);},"VISIBLE_CANDIDATE_COUNT");
+   negative("1MiB framing metadata bound",()=>{const extra=Array.from({length:400},(_,i)=>frame("client/derived-portable/"+("x".repeat(1850))+i+".json.gz","client",client.artifacts[0].id,gzip,abcId,"gzip"));return build([...initial,...extra]);},"FRAMING_METADATA_BOUND");
++  check("BOM before anchored timestamp within frame preserves original identity",()=>{
++    const line=stamp+b64(png)+"\n",modified=good.replace(line,"\uFEFF"+line);
++    need(modified!==good,"BOM test did not change wrapper");
++    const original=P.parseHostedLog(good,expected),actual=P.parseHostedLog(modified,expected);
++    const a=original.frames.find(x=>x.header.payload_format==="png"),b=actual.frames.find(x=>x.header.payload_format==="png");
++    need(a.payload_base64===b.payload_base64&&JSON.stringify(P.identityBytes(P.frameBytes(a)))===JSON.stringify(P.identityBytes(P.frameBytes(b))),"Wrapper BOM changed payload identity");
++    need(P.pngDataUrl(a)===P.pngDataUrl(b),"Wrapper BOM changed original PNG bytes");
++  });
++  negative("BOM inside base64 payload remains rejected",log=>log.replace(stamp+b64(png)+"\n",stamp+"\uFEFF"+b64(png)+"\n"),"INVALID_BASE64_LINE");
+   return {schema:1,scope:"Synthetic pure-V8 transport controls only; all source/run/artifact IDs are deliberate test values, not actual future qualification. No original logs/ZIPs, native execution, image display or gzip decompression.",checks:rows.length,passed:rows.filter(x=>x.status==="passed").length,failed:rows.filter(x=>x.status==="failed").length,rows};
+ }
+ 

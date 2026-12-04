@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "kind": "generation5_original_evidence_handoff",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/README.md",
+      "bytes": 346,
+      "git_blob": "628aadae73b85a0341e75160fb0cdaeb716b7e7e",
+      "sha256": "f8f8c8b7af0fdc565ecee61868a8303f07341ccd2e35eaf0302f37c3027de745",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/archive-member-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/archive-member-manifest.json",
+      "bytes": 1096,
+      "git_blob": "c8b6e596c8f235a27b8f71396cd6103d3b160d0f",
+      "sha256": "24f9285ef11922fcffd4f22dc4b74fa5fbf4af9bf1d20040c4f3ccf467983428",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/artifact.api.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/artifact.api.json",
+      "bytes": 833,
+      "git_blob": "6d66a7958d8e26fa934440e2d5ea6c2315d12b35",
+      "sha256": "9177c9bc2b74f0847a83d329d90a22623861bb86626271f5b6826dc0c664cebf",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/comparison.independent.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/comparison.independent.json",
+      "bytes": 74938,
+      "git_blob": "f581f107f91c8dbe850cdcbc0754f45d3d29bc46",
+      "sha256": "080ab24688ba41a80505a973b39d22c00533bcd53580f099baa6f23e6ece8328",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/independent-replay.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/independent-replay.json",
+      "bytes": 586,
+      "git_blob": "80409e88ed1acf35cef6a670efe5e29b938f033c",
+      "sha256": "380062e9276a930a10c4d5ca3f276dcdb2ff58013cf90230f48a5b10ad5271f0",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/job.original.log.txt",
+      "bytes": 267895,
+      "git_blob": "cf88f182642d794977c311aa6806b2f151850bea",
+      "sha256": "10f177f862e0243012519c879c5bd3e916ee028cab682f4c4bb3abb4c53ee1a5",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/original.zip",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/original.zip",
+      "bytes": 59883,
+      "git_blob": "999fd5ff837a1761f483620b49dff60cea00eaf2",
+      "sha256": "73c128b6eea11cb917a5899d839585c05b8291ca305ab800210607470fe3add0",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/source-binding.json",
+      "bytes": 751,
+      "git_blob": "bd00788cb995e7041bbcca480bf9557f6348b9ac",
+      "sha256": "d676eeef0ef769644c9a0a93ef16554e75702b41df6b16e24b52b8f7fd52261d",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/terminal-job.tool.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/terminal-job.tool.json",
+      "bytes": 2315,
+      "git_blob": "04fef76472dabb0948d4942c502b586afe1ccb81",
+      "sha256": "23af646130f3e77f2de33f8e88767da12a35bfb94a5f33de17e2af73d792ca67",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-disabled-60b78010/verified-source-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/disabled/verified-source-manifest.json",
+      "bytes": 5415,
+      "git_blob": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a",
+      "sha256": "183007a5ab2492bbf2565d72f6c99fb4a4dd248b0607e7906ab689478f917c3c",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/README.md",
+      "bytes": 345,
+      "git_blob": "e25ce8504dc3d5ee21f7a55957b8c717ec50e23e",
+      "sha256": "79ddfcc8eeb07809ccd33692998ef5ef5e5eb029e124a46ef2604433838680cd",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/archive-member-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/archive-member-manifest.json",
+      "bytes": 2490,
+      "git_blob": "3f7bb49a5b20171175c11df2c890731f5a01d018",
+      "sha256": "671e0600536a4ff1c99edf16ef5d61df1481ba54596a713daa463e9044fe8a2b",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/artifact.api.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/artifact.api.json",
+      "bytes": 820,
+      "git_blob": "bc71e3113aaff94b7da3b21e38ec22c215aacbad",
+      "sha256": "4633a3ee91d584a3627a5a7b5a788200a2448698ed6816ba2ac75d51e1d77d77",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/independent-replay.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/independent-replay.json",
+      "bytes": 669,
+      "git_blob": "8701ca620b775e9f3ec7d896c620420f53240a7c",
+      "sha256": "91c05f5af4a7cad5e92e7459e60f48fb4578a0104fd7a2caef678570fe004b3d",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/job.original.log.txt",
+      "bytes": 747028,
+      "git_blob": "2b756f85aab62d772fc86dda79a46d36e758b73b",
+      "sha256": "bd7297645ff1d5e6cecaf70e23679dbafef2a99b6081ad4c7f51f7526eea92f7",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/original.zip",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/original.zip",
+      "bytes": 2570771,
+      "git_blob": "e24057fac837d877166a83ee9be059cd76a41367",
+      "sha256": "5e42fb302ff6e7a6671eda998a6111a1ae84b2b66ac297e3a70d27d182f421b9",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/source-binding.json",
+      "bytes": 753,
+      "git_blob": "846283c94e6b9a6253844eb3c077cdba3d14ee3c",
+      "sha256": "4a82800b587fee4677d5a811a80762ad20a7bf318c88afc8ae2d782e640bb88b",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/terminal-job.tool.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/terminal-job.tool.json",
+      "bytes": 2575,
+      "git_blob": "27ead1b1c55a962c08e202e414879fb2907c4a9f",
+      "sha256": "07e22b051e534ead045006a0fe0e5a4bafe05da3d7fc73cf874cad3f9a9a06cc",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city3-60b78010/verified-source-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city3/verified-source-manifest.json",
+      "bytes": 5415,
+      "git_blob": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a",
+      "sha256": "183007a5ab2492bbf2565d72f6c99fb4a4dd248b0607e7906ab689478f917c3c",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/README.md",
+      "bytes": 346,
+      "git_blob": "e553a64f2fac9bc979376ef2a5f9a6864cba3e14",
+      "sha256": "2f2388d9f5bed075f10c737e33cb610228754ca09a2fa177be69f50429e9cb2b",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/archive-member-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/archive-member-manifest.json",
+      "bytes": 2490,
+      "git_blob": "a367e1c6e7aa2a930f7a4febcd2ce1daf3958831",
+      "sha256": "4ce0da35f547d057e998d082e0ae7f195dc76bbe619aadfe4775adecadae48cc",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/artifact.api.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/artifact.api.json",
+      "bytes": 821,
+      "git_blob": "91299095a27f671bdf71f58a691581e3697c77b9",
+      "sha256": "5a23b7b43a3cf853a529a266a9fb2b55f0399d6fa5af5a4adcf1ecf75006372c",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/independent-replay.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/independent-replay.json",
+      "bytes": 669,
+      "git_blob": "78cbd71530ce3cd42d3e65da2427adb8f97b5c4c",
+      "sha256": "939d8c850872a5c2db5c8a02836d83a5faf0c2b3cd2884cad8a43b42f495b630",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/job.original.log.txt",
+      "bytes": 747600,
+      "git_blob": "79fbb8b5b5b06cffcadbb898fe5dad109f43a64a",
+      "sha256": "11952d042255a0f12ffe6d62e2400ee9cb4a79e2cc18a1336137ddd324d60484",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/original.zip",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/original.zip",
+      "bytes": 2627511,
+      "git_blob": "dcde42ad4345eab334f637b85a177abf67c3d7ca",
+      "sha256": "3c94baae42b34205ff93e8f9aa0c2f9b34aabe48b68ff93569c0d04d93f90770",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/source-binding.json",
+      "bytes": 753,
+      "git_blob": "2ecf19e0ea8736c6ffa2456c15757e89c78aaa0c",
+      "sha256": "f6d4a7ad716cb4074811dcd7d02d532156d6f8605042a5a62c4b30975fdb1c0c",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/terminal-job.tool.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/terminal-job.tool.json",
+      "bytes": 2576,
+      "git_blob": "35b465250c7a169433105c2c10dff60a4e2b39fc",
+      "sha256": "9616b1191a2a783d75f78ed0aca6a61b28556acc3563d16de30e046aa5b099e5",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-city23-60b78010/verified-source-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/city23/verified-source-manifest.json",
+      "bytes": 5415,
+      "git_blob": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a",
+      "sha256": "183007a5ab2492bbf2565d72f6c99fb4a4dd248b0607e7906ab689478f917c3c",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/README.md",
+      "bytes": 348,
+      "git_blob": "be9d245736138a685216442869d7e8c8eb0940c2",
+      "sha256": "1fa6aac0f98446d3d1ba40ad820aa3d2c6ed381b9e36260ec698224fc22e2bd7",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/archive-member-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/archive-member-manifest.json",
+      "bytes": 2207,
+      "git_blob": "71925bd6a25ac3fae32ee2eb44b8be067459082f",
+      "sha256": "c3b9fd33e740291d5a298eb76345713b994fbc17c5e3da234a93263cb6ef1634",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/artifact.api.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/artifact.api.json",
+      "bytes": 822,
+      "git_blob": "bfb8f15214ad0ed7ad6ecdace7dac9c6df656aa2",
+      "sha256": "8089d3c37a8dca75b892c4383e081b168fd3899fbd608cec83c211c844f4378f",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/comparison.independent.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/comparison.independent.json",
+      "bytes": 4515,
+      "git_blob": "48bb431df5cb5b2d3fa601707a5ab2d5b76db919",
+      "sha256": "d0f66b6bdc77fa82d36a6c889bc891316062b738a0818eff559a6b51d626197e",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/independent-replay.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/independent-replay.json",
+      "bytes": 484,
+      "git_blob": "de787e6ffa805087e40cf30fe19eee1d68d87470",
+      "sha256": "6d144dd2f4d3f9cfdf474c7b1bc5bc8ce334c9eb85abbcb9b4798fcaa1ba2c59",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/job.original.log.txt",
+      "bytes": 903927,
+      "git_blob": "19e8f5983c94e5388d6ad94cd1dc9048e79872cb",
+      "sha256": "121a3f896b84246f6f49b7ba182298e1a0cd09e9794f32a634661eedfdb5d8fe",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/original.zip",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/original.zip",
+      "bytes": 288886,
+      "git_blob": "35612579c91648bb6422651c18b1002985c9ab60",
+      "sha256": "4bc428720619a94b498e31cb037ecc27e4f19656beabd69a6f8dcb8b927bc87f",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/source-binding.json",
+      "bytes": 753,
+      "git_blob": "28df2a1c8c6e2e46d55fea0b9cec5a9adb92f1ce",
+      "sha256": "90acf7b1764576b11e95b43251ab38f197fe1a7e3878713027e0d28dc09037a6",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/terminal-job.tool.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/terminal-job.tool.json",
+      "bytes": 2644,
+      "git_blob": "b3b5637d6ec340931c509220c37202b1b8db6328",
+      "sha256": "7accefcb217de2b2c3b858b71db062d4788211b99e4c5eb0cb06e02086ae691a",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern24-60b78010/verified-source-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern24/verified-source-manifest.json",
+      "bytes": 5415,
+      "git_blob": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a",
+      "sha256": "183007a5ab2492bbf2565d72f6c99fb4a4dd248b0607e7906ab689478f917c3c",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/README.md",
+      "bytes": 348,
+      "git_blob": "aa6b4315030ef2e538188410b614e73e63f896e3",
+      "sha256": "1fbc5818e9e538d2194eb662d123688c22f20c5d3b19ccc593d76e037b1aab33",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/archive-member-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/archive-member-manifest.json",
+      "bytes": 2207,
+      "git_blob": "7ef1e562bcab02aade88a095b3db306c5007f901",
+      "sha256": "6a3dc7859ef91796a2850a80355d6fbc20302d5de41761e7b842f047c9374334",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/artifact.api.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/artifact.api.json",
+      "bytes": 822,
+      "git_blob": "219cccbd34d4b1a9f2595bd6942d52cc93963133",
+      "sha256": "81e85aa62e24a0727e794660bda37c5352e7011e33d66ecdb761eae47ae88341",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/comparison.independent.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/comparison.independent.json",
+      "bytes": 4516,
+      "git_blob": "5e5b8475218970516776233caab9a1c08e48cc6c",
+      "sha256": "033293b9dd3b27d42d1ffc66966614fe2af809992cf378967245ea7aca3f8b00",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/independent-replay.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/independent-replay.json",
+      "bytes": 483,
+      "git_blob": "a87a0d207c561ca2914d7468192e49891caa66bd",
+      "sha256": "e209628b9cb34f1f8ba963a9f2b28c7a600da80a0d28c89515c762e54d0c47ca",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/job.original.log.txt",
+      "bytes": 931380,
+      "git_blob": "b80137821d043baaead11625171b74e2daca7112",
+      "sha256": "22d4700aa4f80eff355021900f1ff16808b0fa598b70814424255ee35dad532e",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/original.zip",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/original.zip",
+      "bytes": 291096,
+      "git_blob": "531d932514bb2b88eb97cb04ecb88e69949c825d",
+      "sha256": "19b23797b87b60d1e9baa19b85c29c5daf499f2de270bad24f0227628ce38c81",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/source-binding.json",
+      "bytes": 753,
+      "git_blob": "f0b6cc85f81e93097a835eb775f796e27bcba370",
+      "sha256": "779f3ed6dcf7728a2e8d80d4dee284685c6c3ca46eb8250fab01115bfbcd28d3",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/terminal-job.tool.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/terminal-job.tool.json",
+      "bytes": 2644,
+      "git_blob": "a2a3fcdcdcaa7ce8318a2944f3cccf5333cca56c",
+      "sha256": "993016a0334c05ce71ac20a2e92516f78a6eb4697c35c5c47d6618cbaee3c1a5",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern29-60b78010/verified-source-manifest.json",
+      "local_path": "/dev/shm/phase6-pr206-generation-60b/modern29/verified-source-manifest.json",
+      "bytes": 5415,
+      "git_blob": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a",
+      "sha256": "183007a5ab2492bbf2565d72f6c99fb4a4dd248b0607e7906ab689478f917c3c",
+      "actually_uploaded": true
+    }
+  ],
+  "total_bytes": 9582770,
+  "tree_elements_blob": "eec40e85db0d4169b49bc268606bb83a907e730e",
+  "scope": "Five original native generation/control jobs; strict original Python replay and full byte custody, not a new native execution. Disabled-city remains diagnostic only."
+}

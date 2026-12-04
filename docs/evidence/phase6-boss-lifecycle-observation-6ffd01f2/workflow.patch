@@ -1,0 +1,20 @@
+--- a/.github/workflows/phase6-windows-initial-boss-diagnostic.yml
++++ b/.github/workflows/phase6-windows-initial-boss-diagnostic.yml
+@@ -3,7 +3,7 @@
+ on:
+   push:
+     branches:
+-      - diagnostic/phase6-windows-initial-boss-20261204
++      - diagnostic/phase6-windows-boss-lifecycle-20261204
+ 
+ permissions:
+   contents: read
+@@ -14,7 +14,7 @@
+ 
+ jobs:
+   windows-workshop-qualification:
+-    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-windows-initial-boss-20261204'
++    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-windows-boss-lifecycle-20261204'
+     runs-on: windows-latest
+     timeout-minutes: 40
+     env:

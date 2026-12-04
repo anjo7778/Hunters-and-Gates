@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "phase6_slow_active_tick_observation_final_author_handoff",
+  "base_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "base_tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "source_elements": {
+    "git_blob": "889dc60c5c3409b863c3782b38706406bbd8b017",
+    "count": 2
+  },
+  "source_manifest": "171ebf9e4315bbdba9350d922e1a25117ffe7169",
+  "source": {
+    "helper": "92ed8dc275135acd6e50191d166c07599bd49efe",
+    "probe": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+    "patch": "658fc2e2d5c7da17b846f8dc8bce1593a42a427a"
+  },
+  "evidence": {
+    "prefix": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/",
+    "elements_blob": "3475931ab33e27563402066b53b5196a2b36224b",
+    "inventory_blob": "339699f1ac4deeef905b47ea75b05118660c3954",
+    "count": 16,
+    "bytes": 93710,
+    "readme": "8fe521e14633109e11565998af2d846b6890d72f"
+  },
+  "reviews": {
+    "root": "6e5c0930e0791aca3070a7e48ac3a80e288d7f2a",
+    "ci": "514ce2f381856ffa4af34c03548c7829e0dc49d2",
+    "client_terminal_composition": "4570af26662e27db0999c85acbd633a1d61b941a",
+    "running_snapshot_native_peer": "e2a8f367b1691d50085ab981f074d3edacee79d9"
+  },
+  "composition": {
+    "required_worldsmoke_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+    "required_accessor": "public static void ModernRuntimeCostProbe.finishSlowTickObservation()",
+    "property": "huntersgates.modernSlowTickObservation",
+    "wrapper_owned_by_ci": "2f2034e707a38991158fd48447658462c61ba834"
+  },
+  "status": "Frozen and independently cleared for diagnostic composition only; new Java compilation/native runtime pending.",
+  "all_blobs_actually_uploaded": true,
+  "no_local_java_or_native_execution": true,
+  "no_source_index_refs_or_launch_mutation": true,
+  "limitations": [
+    "Not a behavior repair, accepted phase, publication or activation.",
+    "At most64 JVM stack requests can perturb timing;16 retained first/tail samples and64-frame/text bounds omit some work. No stack supplies whole-stall ownership.",
+    "Original cost timing scope remains; new metadata-publication overhead is not subtracted.",
+    "Terminal no-join shutdown can leave an in-flight JVM request briefly unfinished; actual report flags/counters must be read.",
+    "Root owns complete-tree verification, branch/ref/launch and future original qualification."
+  ]
+}

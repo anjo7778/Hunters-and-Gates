@@ -1,0 +1,360 @@
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,16 @@
+ # Hunters & Gates
+ 
+-The managed pack currently selects **0.6.0-alpha.1**. The additional **Phase 6
+-source is an unreleased 0.6.0-alpha.2 candidate** in
+-[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190).
+-Its [completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) records the
+-required final qualification, immutable publication and separate pack activation.
++The managed pack selects **{{activation.pack_version}}**, with the published
++**{{release.version}}** addon and the reviewed schema-3 city/transport runtime.
++The [Phase 6 receipt]({{evidence.final_receipt_repo_path}}) binds its accepted
++source, immutable publication and separate managed-pack activation. The
++[completion record](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) identifies the
++verified features and their limits.
++
++Source acceptance covers 21 required execution leaves. The release separately
++passed its 12 prerequisite leaves and publisher. Activation verified the actual
++published JAR with the released-pack server smoke and all five Windows delivery
++operations; these are separate records.
+ 
+ The published **0.5.0-alpha.1 society release** implements Phase 3.1–3.15
+ around the native Hunter Society population: careers and academies, relationships
+@@ -36,7 +42,7 @@
+ world availability and odds policies. Source development does not activate a
+ different managed release.
+ 
+-The repository's [manifest](manifest.json) and [lock](pack.lock.json) select the published **0.6.0-alpha.1** addon for managed installation, adding the Sans implementation and bundled original native staff provider while retaining physical tournaments, society systems and the redesigned Countries/Hunter Society/Hunter Tablet interfaces. See the [Sans playable guide](docs/SANS_PLAYABLE_GUIDE.md), [exact release and activation receipt](docs/verification/sans-0.6.0-alpha.1.json), and historical [alpha.3 civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the accepted definition from `main`.
++The repository's [manifest](manifest.json) and [lock](pack.lock.json) select the published **{{release.version}}** addon for managed installation, retaining the Sans implementation, bundled original native staff provider, physical tournaments, society systems and the redesigned Countries/Hunter Society/Hunter Tablet interfaces. See the [Sans playable guide](docs/SANS_PLAYABLE_GUIDE.md), [historical Sans alpha.1 release and activation receipt](docs/verification/sans-0.6.0-alpha.1.json), and historical [alpha.3 civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the accepted definition from `main`.
+ 
+ ## Phase 5 tournaments — historical alpha.5 release
+ 
+@@ -80,7 +86,7 @@
+ 
+ ## Managed hunter powers alpha
+ 
+-The selected gameplay addon is **0.6.0-alpha.1** for the exact Minecraft /
++The selected gameplay addon is **{{release.version}}** for the exact Minecraft /
+ NeoForge / SLR versions below. Its 74-family catalogue contains 322 registered
+ techniques while preserving all 223 historical skills and native saved names.
+ The integrated source in [`addon/`](addon/) extends Sans and the family framework.
+@@ -110,29 +116,32 @@
+ 
+ See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and
+ the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)
+-for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
+-accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
+-builds the addon, runs real Minecraft GameTests, and requires rendered
+-singleplayer and city-regression jobs before publication. The city gates cover
+-the optional native city runtime, real generation/save/rejoin, two independent
+-generation-order seeds and a city-disabled diagnostic control. The standard
+-development/rendered fixture uses the ten external pack mods, including WoM,
+-ParCool and Epic ParCool; city tests also load the pinned Lost Cities runtime.
+-The managed definition contains those ten external mods and the first-party
+-addon, with its declared native staff dependency. Its separate compatibility gate
+-tests the exact published addon and is required by the activation review.
++for upstream APIs, and [the roadmap](docs/ROADMAP.md) for accepted future work.
++The [powers workflow](.github/workflows/powers.yml) requires the core build,
++original staff, rendered client, city and modern runtime gates before publication.
++The complete Phase 6 source receipt additionally includes the ancillary checks
++and both Linux and Windows workshop preflight/restart lanes.
+ 
+-This pack definition includes **Epic Fight 21.17.3.1, Weapons of Miracles,
+-ParCool, Epic ParCool and the hunter powers addon** alongside the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The
+-addon is pinned to a permanent GitHub prerelease, including its size and SHA-256;
+-Studio also verifies the JAR's mod identity and version before installation.
++The managed definition contains **13 CurseForge archives, two reviewed external
++runtime archives and one first-party addon: 16 top-level managed archives**.
++The addon retains its declared native staff component and corresponding sources.
++The activation receipt identifies the actual released JAR and definition used
++by the server compatibility and Windows delivery checks.
+ 
+-Close Minecraft and Prism, then use Studio's
+-**Hunters & Gates → Get latest build**, followed by **Launch test instance**.
+-The synchronized details should show **Pack 0.6.0-alpha.1** and **Powers 0.6.0-alpha.1**.
+-The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.6.0-alpha.1)
+-and [exact release receipt](docs/verification/sans-0.6.0-alpha.1.json) identify the
+-verified build, native GameTests, rendered and city evidence, and activation checks.
++This schema-3 pack requires **Minecraft Test Studio 0.5.2 or newer**.
++Its reviewed native city and transport runtimes retain their pinned sources,
++runtime groups and transformation provenance. The addon is pinned to its
++immutable GitHub prerelease by filename, byte size and SHA-256; Studio also
++verifies its mod identity and version.
++
++Close Minecraft and Prism. Open **Minecraft Test Studio 0.5.2 or newer**, choose
++**Hunters & Gates → Get latest build**, and confirm **Pack {{activation.pack_version}}**
++and **Powers {{release.version}}** before choosing **Launch test instance**.
++The [published addon]({{release.url}}) and
++[exact release/activation receipt]({{evidence.final_receipt_repo_path}})
++identify the verified bytes. Publication and activation alone do not update
++an existing local installation.
++
+ Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
+ under the approved shared test Prism instances folder; updates and rollback cover
+ the same managed files. Open test Prism shows the same instance list as SAO.
+@@ -142,11 +151,11 @@
+ 
+ ## Core pack and Test Studio
+ 
+-Minecraft **1.21.1**, NeoForge **21.1.259**, Java **21**. This repository contains the pack manifest, ten pinned third-party mod references, one first-party addon release pin, and configuration overrides. Mod JARs, launcher accounts, world saves, usernames and personal tutorial progress are excluded.
++Minecraft **1.21.1**, NeoForge **21.1.259**, Java **21**. This repository contains the pack manifest, thirteen pinned CurseForge references, two reviewed external runtime pins, one first-party addon release pin, and configuration overrides. Mod JARs, launcher accounts, world saves, usernames and personal tutorial progress are excluded.
+ 
+-Select **Hunters & Gates** in Minecraft Test Studio 0.5.1 or newer and choose **Get latest build** for the complete managed pack. Studio downloads third-party mods from the official CurseForge CDN and our addon from its pinned GitHub release, then verifies every size and SHA-256 hash. External mod binaries are downloaded only to runtime caches / the dedicated test profile and are not committed here. The reviewed native staff port is built from pinned upstream source and included, with corresponding sources and notices, inside the published addon. A CurseForge import of `manifest.json` and `overrides/` contains only the third-party selection; the manifest cannot encode our GitHub addon release.
++Select **Hunters & Gates** in Minecraft Test Studio 0.5.2 or newer and choose **Get latest build** for the complete managed pack. Studio downloads each archive from its locked upstream URL and verifies every size and SHA-256 hash. External mod binaries are downloaded only to runtime caches / the dedicated test profile and are not committed here. The reviewed native staff port is built from pinned upstream source and included, with corresponding sources and notices, inside the published addon. A CurseForge import of `manifest.json` and `overrides/` contains only the CurseForge selection; it cannot encode the GitHub addon or the two externally delivered runtimes.
+ 
+-`pack.lock.json` records the exact downloads, sizes, hashes and CurseForge project/file IDs, plus the separate `first_party` addon pin. All ten external mods and the first-party addon are included in the dedicated-server compatibility run, including the actual published addon JAR and its declared native staff dependency. A side field represents the tested install target, not a claim that a mod is compatible. Do not exclude a failing mod silently; report compatibility failures and deliberately review any pack change.
++`pack.lock.json` records the exact downloads, sizes, hashes and real CurseForge project/file IDs, plus the separate `external_runtime` and `first_party` pins. The released-pack compatibility receipt records the actual installed server-side archive set and the published addon, including its declared native staff dependency. A side field represents the tested install target, not a claim that a mod is compatible. Do not exclude a failing mod silently; report compatibility failures and deliberately review any pack change.
+ 
+ The [compatibility workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/workflows/compatibility.yml) runs on pushes, pull requests, manual dispatch and weekly using a standard GitHub-hosted Ubuntu runner. It installs Java 21 and the pinned NeoForge loader, downloads the locked mods, creates a fresh disposable world, waits for startup, ticks for 15 seconds, saves and shuts down. It has a 20 minute job limit and a four minute server timeout. No paid runner is configured. GitHub provides standard hosted compute free for public repositories; artifact retention is limited to seven days.
+ 
+--- a/WORK_CONTINUATION.md
++++ b/WORK_CONTINUATION.md
+@@ -1,4 +1,56 @@
+-# Phase 6 continuation — candidate, not released
++# Phase 6 delivery handoff — {{release.version}}
++
++## Accepted source, release and activation
++
++Phase 6's delivered scope is recorded in
++[the final receipt]({{evidence.final_receipt_repo_path}}) and
++[completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md).
++The accepted source is `{{source.head_sha}}`, tree `{{source.tree}}`,
++merged as `{{source.merged_main_sha}}` through [the source PR]({{source.pull_request_url}}).
++All 21 required source leaves passed on that exact qualified tree.
++
++The separate [release]({{release.url}}) was published from
++`{{release.source_sha}}` after all 12 release prerequisites and the publisher
++passed. Its JAR is **{{release.addon.size_bytes}} bytes**, SHA-256
++`{{release.addon.sha256}}`. The publication receipt retains the actual direct tag,
++public asset verification and source/main tree equality at publication.
++
++[Activation]({{activation.pull_request_url}}) merged as
++`{{activation.merged_main_sha}}` and selects Pack **{{activation.pack_version}}**,
++lock schema **3**. Its **13 CF + 2 external + 1 first-party = 16** top-level
++archives passed the actual released-pack server smoke and Windows
++install/update/rollback/resync/repair sequence. Source CI against the prior
++active pin is not substituted for these activation checks.
++
++## Use and maintenance
++
++Close Minecraft and Prism. With **Test Studio 0.5.2 or newer**, select
++**Hunters & Gates → Get latest build**; confirm Pack **{{activation.pack_version}}**
++and Powers **{{release.version}}**, then launch the test instance.
++A direct Prism launch uses the last synchronized installation.
++
++{{scope.delivered_features}}
++
++{{scope.verified_scope_summary}}
++
++The 225 artifact/runestone target entries are a defined source catalogue set,
++not 225 manual playtests. Automated key input and controlled native fixtures
++establish their recorded cases. The ranked fixtures retain
++`controlled_combat_damage=true` and `actual_portal_entry=false`.
++No human-playtest or exhaustive visual/balance claim is added.
++Conditional paths not exercised in the final receipts: {{scope.unexercised_conditional_branches}}.
++
++Future Phase 3.16/3.17, unrelated later Phase 4 scope, Phase 7 completion and
++remaining family expansion retain their roadmap status. Maintenance begins
++from the actual current main/active pin and the final receipt; runtime changes
++require a new immutable version and the existing release procedure.
++
++## Historical source and release records
++
++Every section below is retained from the exact pre-finalization document.
++Its words such as “current”, “remaining”, “active” and “pending” apply to the
++source or prior release named in that section. The Sans alpha.1 instructions
++remain that release's historical record; the current instructions are above.
+ 
+ ## Current Phase 6 acceptance checkpoint
+ 
+--- a/docs/PHASE6_NATIVE_COMPLETION_STATUS.md
++++ b/docs/PHASE6_NATIVE_COMPLETION_STATUS.md
+@@ -1,4 +1,80 @@
+-# Phase 6 native completion candidate
++# Phase 6 delivery and native verification — {{release.version}}
++
++## Accepted delivery — {{completed_date_toronto}}
++
++The [final receipt]({{evidence.final_receipt_docs_path}}) binds four distinct
++decisions. Passing a component diagnostic or publishing an addon does not
++substitute for the other stages.
++
++| Stage | Accepted scope | Exact binding |
++| --- | --- | --- |
++| Final source | All 21 required execution leaves | Head `{{source.head_sha}}`; tree `{{source.tree}}`; merged `{{source.merged_main_sha}}` |
++| Immutable release | 12 release prerequisites plus the publisher | Source `{{release.source_sha}}`; [published version]({{release.url}}) |
++| Managed activation | Schema 3; 13 CF + 2 external + 1 first-party = 16 top-level archives | [Activation PR]({{activation.pull_request_url}}); main `{{activation.merged_main_sha}}` |
++| Released-pack operations | Actual server boot/tick/save/shutdown and all five Windows delivery operations | Original activation receipts linked by the final receipt |
++
++### Delivered features and source-bound results
++
++{{scope.delivered_features}}
++
++{{scope.verified_scope_summary}}
++
++The source graph's 21 leaves are listed below. Original reports, compiled/source
++bindings and applicable strict verifier outcomes remain attached to each receipt;
++a metadata-only success is not a substitute.
++
++{{source.gate_rows}}
++
++The 12 release prerequisites reran on the actual release source before the
++separate publisher. The release JAR is **{{release.addon.size_bytes}} bytes**,
++SHA-256 `{{release.addon.sha256}}`. The public release contains the JAR and
++`SHA256SUMS`; the build artifact's `release.json` is retained as build evidence.
++Publisher verification requires source/main **tree equality at publication**;
++their commit IDs need not be identical.
++
++### Activation and user access
++
++The separate activation preserves the original ten CF pins and six overrides,
++adds the reviewed city/transport entries, and selects the independently
++downloaded public JAR. The installed-archive count refers to top-level managed
++pins; the nested native staff runtime and unloaded corresponding-source archive
++are separately attributed components inside the addon.
++
++The server receipt tests the actual released pack in a disposable world.
++The Windows delivery job retains its terminal API record and original log with
++five exact PASS checkpoints: previous-pack install, candidate update, rollback,
++resync and missing-addon denial/repair. Its preserved save/settings evidence uses
++disposable byte markers; it is not a human player's world-load test.
++
++Close Minecraft and Prism; use **Test Studio 0.5.2 or newer → Hunters & Gates →
++Get latest build**. Confirm Pack **{{activation.pack_version}}** and Powers
++**{{release.version}}**, then launch. Publication and activation do not themselves
++synchronize a user's existing installation.
++
++### Evidence boundaries
++
++The 225 target entries comprise **60 artifacts, 100 ordinary skill runestones,
++50 ordinary equipment runestones and 15 exceptional runestones**. This is a
++particular target set, not the entire equipment JSON row count, and does not
++establish that every entry was manually played or exhaustively balanced.
++
++Native/rendered automation uses real engine behavior with automated key input
++and documented fixture controls. Ranked dungeon fixtures retain
++`controlled_combat_damage=true` and `actual_portal_entry=false`; their completion
++does not assert that a human player walked through every ranked portal.
++No human input/visual playtest is claimed. Unexercised conditional paths:
++{{scope.unexercised_conditional_branches}}.
++
++Phase 3.16/3.17, unrelated later Phase 4 and Phase 7 scope, remaining family
++expansion and broader balance remain separate. The final receipt distinguishes
++ordinary AIR arrival from finite final-stop coverage and records actual
++save/reopen/ownership evidence without promoting an unobserved branch.
++
++## Historical qualification records
++
++The following original paragraphs are preserved verbatim. Their pending,
++current-source and active-pack statements describe their named checkpoints.
++Earlier failures remain failures; later passing sources do not rewrite them.
+ 
+ ## Qualification checkpoint — 2026-12-03
+ 
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -2,11 +2,15 @@
+ 
+ This records the accepted direction separately from implementation status.
+ The first implementation is the player-power alpha described in POWERS_ALPHA.md.
+-The repository manifest/lock currently pin `0.6.0-alpha.1`; the
+-[Sans release receipt](verification/sans-0.6.0-alpha.1.json) records its
+-publication and activation. Version-specific milestone descriptions below
+-retain their historical releases. The Phase 6 `0.6.0-alpha.2` candidate remains
+-subject to [final source qualification, publication and separate activation](PHASE6_NATIVE_COMPLETION_STATUS.md).
++The repository manifest/lock select **{{activation.pack_version}}**, with the
++published **{{release.version}}** addon and the separately accepted schema-3
++runtime. The [Phase 6 receipt]({{evidence.final_receipt_docs_path}}) records its
++21-leaf source acceptance, 12 release prerequisites plus publisher, and actual
++released-pack activation checks. The earlier
++[Sans release receipt](verification/sans-0.6.0-alpha.1.json) retains alpha.1's
++publication and activation. Version-specific milestone and development-activation
++statements below remain historical to their named sources; activating these
++reviewed runtime pins does not complete unrelated future Phase 4 or Phase 7 work.
+ Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
+ Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
+ and Story) are accepted future work, not implemented;
+@@ -1623,16 +1627,23 @@
+ configure competition frequency. Simulated outcomes and repeatable training
+ cannot mint rare items or bypass normal progression.
+ 
+-## 6. Advanced gates, equipment, endgame and System services — source candidate; final qualification pending
+-
+-The integrated implementation and its source-specific evidence are tracked in
+-[the current completion status](PHASE6_NATIVE_COMPLETION_STATUS.md) and
+-[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190). The latest
+-original combined trial failed four of its twenty-one required execution leaves.
+-Reviewed corrections still require final-source native/rendered execution;
+-component results and an earlier release do not establish Phase 6 completion.
+-The scope below remains the accepted direction. Alpha.2 is not yet published
+-or selected by the managed pack.
++## 6. Advanced gates, equipment, endgame and System services — qualified delivery scope
++
++The delivered **{{release.version}}** scope is enumerated in
++[the completion record](PHASE6_NATIVE_COMPLETION_STATUS.md) and
++[final receipt]({{evidence.final_receipt_docs_path}}), bound to source tree
++`{{source.tree}}`, its immutable release and the separate schema-3 activation.
++Its final source passed all 21 required leaves; the release separately passed
++12 prerequisites and its publisher, followed by the actual released-pack server
++and five Windows delivery operations.
++
++The 225 artifact/runestone target entries are catalogue/implementation coverage,
++not 225 manual playtests or a claim of exhaustive balance. Recorded native
++fixtures include controlled combat and `actual_portal_entry=false`; automated
++keys do not establish human input or visual acceptance. The accepted direction
++below is preserved; implementation claims are limited to the final receipt.
++Future Phase 3.16/3.17, unrelated Phase 4/7 scope and family expansion retain their
++own acceptance boundaries.
+ 
+ This phase covers world-facing endgame content and the general item economy.
+ Individual power-family expansion and related evolution policy remain owned by
+--- a/docs/RELEASING.md
++++ b/docs/RELEASING.md
+@@ -5,6 +5,36 @@
+ the public pack definition at one exact `main` commit. Ordinary addon releases do
+ not require a new Studio executable once the installed Studio understands the
+ pack's lock schema.
++
++## Phase 6 delivery record
++
++The [{{release.version}} release]({{release.url}}) and
++[final receipt]({{evidence.final_receipt_docs_path}}) record distinct completed
++stages: **21 source leaves**, **12 release prerequisites plus publisher**, and
++a separate **schema-3 activation with 16 top-level archives** qualified by the
++actual released-pack operational checks. The source graph's compatibility and
++delivery results may exercise the prior active pin; only the separately bound
++activation runs establish delivery of the new published JAR.
++
++The accepted source tree is `{{source.tree}}`. Publication used actual source
++`{{release.source_sha}}` with equal current-main tree at publication, a direct
++tag to that source, and independently verified public JAR/checksum bytes.
++The public release assets are the JAR and `SHA256SUMS`; `release.json` belongs
++to the retained build artifact and is not invented as a third public asset.
++
++Activation merged as `{{activation.merged_main_sha}}`. It preserves the original
++ten CF pins and six overrides and adds the reviewed pins for **13 CF + 2 external
+++ 1 first-party = 16**. Its actual server run booted, ticked, saved and shut down.
++The Windows PR-only delivery job performed previous-pack install, candidate
++update, rollback, resync and missing-addon denial/repair. This workflow retains
++those five PASS checkpoints in its original job log; it has no artifact-upload
++or JSON-receipt step. Preserved save/settings checks use disposable byte markers.
++
++The existing **Studio 0.5.2 or newer** requirement and publication provenance
++below apply. Close Minecraft and Prism, then choose **Hunters & Gates → Get latest
++build**, confirm Pack **{{activation.pack_version}}** / Powers
++**{{release.version}}**, and launch. These instructions do not imply that
++publication alone synchronizes a local profile.
+ 
+ ## Publish a verified addon version
+ 
+@@ -96,7 +126,7 @@
+ fields, duplicate declarations, changed dependency conditions and donor classes
+ remain rejected. Studio's separate archive validation checks the
+ sole mod identity and version; these declarations do not change its validator.
+-The installed pack continues to use the existing schema-2 JAR delivery.
++The active Phase 6 pack uses schema 3 for the reviewed external runtime records while preserving the existing first-party JAR identity checks.
+ 
+ The Sans release also carries the separately attributed native Wukong staff
+ component. Its exact runtime JAR is registered once through NeoForge Jar-in-Jar;

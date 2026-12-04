@@ -1,0 +1,107 @@
+{
+  "source": "46e1c7ffaa3bfdb93e5867f226d419efffd9f54e",
+  "tree": "e367400d2bc9f349d5d62cb40cdbd37b1be8b8d1",
+  "ordered_parents": [
+    "3c3cc526987928f91d5f0ee443d50fdf4e868ad8"
+  ],
+  "leaf_count": 5652,
+  "seven_reviewed_source_blobs_exact": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "size": 11691,
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "size": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "blob": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "size": 2391,
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "blob": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "size": 8330,
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "size": 937,
+      "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "size": 908,
+      "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "size": 329,
+      "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239"
+    }
+  ],
+  "diff_name_status": [
+    "M\t.github/workflows/phase6-windows-initial-boss-diagnostic.yml",
+    "A\taddon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+    "M\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "A\taddon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+    "A\taddon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+    "A\taddon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+    "M\taddon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+    "A\taddon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/NativeAegisDiscovery.class",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/NpcAegisEscrow.class",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/README.md",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/author-handoff.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/candidate.patch",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/ci-peer-review.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/client-peer-review.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/compiled-artifact-receipt.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/current-pr206-terminal-ledger.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/injection-target-review.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/original-addon-release.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/original-failure-handoff.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/production-source-binding.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/pure_class_reader.py",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/root-review.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/source-manifest.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/verify_injection_targets.py",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper-author-review.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper-independent-review.json",
+    "A\tdocs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper.patch",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/README.md",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/artifact.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/hosted-job.original.log.txt",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/original-members.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/original.zip",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/original_registration.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/gametest-results.xml",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/diagnostics.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/fresh-world.marker",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/native.xml",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/npc-aegis-acquisition/source-manifest.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/originals/qualification.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/phase0-terminal-hosted-context.log.txt",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/phase0-terminal-payload.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/review.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/source-binding.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/terminal_jobs.json",
+    "A\tdocs/evidence/phase6-windows-boss-lifecycle-3c3cc526/xml-counts.json"
+  ],
+  "production_build_pins_unchanged": true,
+  "scope": "Actual local Git object binding; hosted runtime/artifact outcome pending"
+}

@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "kind": "derived_original_archive_review",
+  "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "scope": "Read-only original artifact review. No native execution or rebuilt compiled-byte claim.",
+  "xml": {
+    "god-acquisition/native.xml": {
+      "sha256": "9c3ec014957e2d7cc6200d2a73ffcc5d5d09c36821cfac5b57bdd499c51f588f",
+      "bytes": 255,
+      "records": 1,
+      "unique_class_name_pairs": 1,
+      "failure_nodes": 0,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "bad_cases": [],
+      "nonzero_suite_counters": []
+    },
+    "native.xml": {
+      "sha256": "d154425bf094745bffe2ab34cec9645871482592ed35201140dc7acffe8d524b",
+      "bytes": 6539,
+      "records": 55,
+      "unique_class_name_pairs": 55,
+      "failure_nodes": 0,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "bad_cases": [],
+      "nonzero_suite_counters": []
+    },
+    "npc-aegis-acquisition/native.xml": {
+      "sha256": "d95d41e6097d5dd2097ad512f645c798446bcc6403ab4ce79cc78022161e97f0",
+      "bytes": 262,
+      "records": 1,
+      "unique_class_name_pairs": 1,
+      "failure_nodes": 0,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "bad_cases": [],
+      "nonzero_suite_counters": []
+    }
+  },
+  "acquisition": {
+    "god": {
+      "strict_verifier_git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "strict_verifier_bytes_equal_exact_source": true,
+      "original_inputs": "/dev/shm/phase6-60b-native-evidence/preflight-linux/originals/god-acquisition",
+      "missing_inputs": [],
+      "status": "pass",
+      "unchanged_strict_replay": {
+        "test": "huntersgates:god_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "xml_sha256": "9c3ec014957e2d7cc6200d2a73ffcc5d5d09c36821cfac5b57bdd499c51f588f",
+        "source_manifest_sha256": "c0cc638f6e3ee968f82abef13e4c87f28f246fc369a58c6ca02ce87aff6e41de",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2967,
+        "compiled_files": 3252,
+        "workspace_bytes_verified": false,
+        "schema": 1,
+        "scope": "native_god_acquisition",
+        "status": "pass",
+        "live_discovery": true,
+        "fresh_world_run": "17e0e06f-d6cd-4017-b812-6477c3a4ddc6",
+        "crystal_outcome": "NONE",
+        "treasure_outcome": "NONE",
+        "evidence_sha256": "4b16013cceebad886f2f2346e84e35f7e37cdfe0b4b2f100c3710c9b1df4844b"
+      },
+      "exact_git_source_binding": {
+        "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+        "parents": [
+          "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+        ],
+        "commit_binding": {
+          "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+          "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+          "parents": [
+            "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+          ],
+          "commit_binding_method": "Original GitHub Git commit API; explicit verified tree traversal, no fabricated local commit",
+          "original_commit_api_sha256": "e20b8c58bbe9aa1dcc1e6e6d32284e515c6a86367e266c2dd768eb6af667b0f7",
+          "tree_leaf_count": 5812,
+          "full_tree_reencoded_git_sha_verified": true
+        },
+        "all_declared_source_files_independently_verified": true,
+        "source_files": 2967,
+        "source_bytes": 20949981,
+        "ordered_actual_source_binding_sha256": "ac28190913b85b4d31825a8af93c5ba601aac68567c083c7467755af5c49716c",
+        "selected_sources": {
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+            "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+            "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+            "bytes": 65742
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+            "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+            "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+            "bytes": 85575
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+            "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+            "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+            "bytes": 8786
+          }
+        },
+        "compiled_class_bytes_independently_verified": false
+      },
+      "original_hosted_result": {
+        "test": "huntersgates:god_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "xml_sha256": "9c3ec014957e2d7cc6200d2a73ffcc5d5d09c36821cfac5b57bdd499c51f588f",
+        "source_manifest_sha256": "c0cc638f6e3ee968f82abef13e4c87f28f246fc369a58c6ca02ce87aff6e41de",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2967,
+        "compiled_files": 3252,
+        "workspace_bytes_verified": true,
+        "schema": 1,
+        "scope": "native_god_acquisition",
+        "status": "pass",
+        "live_discovery": true,
+        "fresh_world_run": "17e0e06f-d6cd-4017-b812-6477c3a4ddc6",
+        "crystal_outcome": "NONE",
+        "treasure_outcome": "NONE",
+        "evidence_sha256": "4b16013cceebad886f2f2346e84e35f7e37cdfe0b4b2f100c3710c9b1df4844b",
+        "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "committed_source_clean": true
+      }
+    },
+    "npc": {
+      "strict_verifier_git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "strict_verifier_bytes_equal_exact_source": true,
+      "original_inputs": "/dev/shm/phase6-60b-native-evidence/preflight-linux/originals/npc-aegis-acquisition",
+      "missing_inputs": [],
+      "status": "pass",
+      "unchanged_strict_replay": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "c9da9367-45f4-47ea-bee0-4afdc16c8ee5",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "d95d41e6097d5dd2097ad512f645c798446bcc6403ab4ce79cc78022161e97f0",
+          "evidence.json": "dc2087bedd110c5e3b7ccd93ed2118384133fd555f505e293303b7e74aab89cf",
+          "fresh-world.marker": "b0a80cbe5991b16d10daa8bc01e59c03bcb7c9a37de43855a39d3a37c1f117cc",
+          "source-manifest.json": "f44869dad002f19df79b83c07964a5426c2fbd833c54ca6d0215dccaadfcbde3",
+          "native-data/npc-aegis-acquired-inventory.nbt": "b37dcbe68dcd9ecc182438024d65c9647ede7c1145deae25c737cab5f4f6cedb",
+          "native-data/huntersgates_unique_aegis.dat": "d1f1584ad68e94427e6729df9370f8d8a768e27b37db1063d86599329343ece1",
+          "native-data/npc-aegis-funded-escrow.nbt": "2dab27896dfeea635936c67bf238c1aeb2d50ee4539a2b09c8b24e36761482e5",
+          "native-data/npc-aegis-restored-escrow.nbt": "b3e56ed31740d7c2d13beda3fcb2c17f27b2fba8103fd33acb64ccd1cfcf2e7f",
+          "native-data/npc-aegis-restored-ledger.dat": "5d28d0d981865a1900dc688a736371106f0119337456f7b077254358be52e028"
+        },
+        "source_manifest_sha256": "f44869dad002f19df79b83c07964a5426c2fbd833c54ca6d0215dccaadfcbde3",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2968,
+        "compiled_files": 3252,
+        "workspace_bytes_verified": false
+      },
+      "exact_git_source_binding": {
+        "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+        "parents": [
+          "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+        ],
+        "commit_binding": {
+          "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+          "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+          "parents": [
+            "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+          ],
+          "commit_binding_method": "Original GitHub Git commit API; explicit verified tree traversal, no fabricated local commit",
+          "original_commit_api_sha256": "e20b8c58bbe9aa1dcc1e6e6d32284e515c6a86367e266c2dd768eb6af667b0f7",
+          "tree_leaf_count": 5812,
+          "full_tree_reencoded_git_sha_verified": true
+        },
+        "all_declared_source_files_independently_verified": true,
+        "source_files": 2968,
+        "source_bytes": 20950233,
+        "ordered_actual_source_binding_sha256": "4f95b1b552e781822f08b0595a5e56430e206543d566395ca8cb51b197c7b02c",
+        "selected_sources": {
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+            "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+            "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+            "bytes": 65742
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+            "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+            "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+            "bytes": 85575
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+            "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+            "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+            "bytes": 8786
+          }
+        },
+        "compiled_class_bytes_independently_verified": false
+      },
+      "original_hosted_result": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "c9da9367-45f4-47ea-bee0-4afdc16c8ee5",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "d95d41e6097d5dd2097ad512f645c798446bcc6403ab4ce79cc78022161e97f0",
+          "evidence.json": "dc2087bedd110c5e3b7ccd93ed2118384133fd555f505e293303b7e74aab89cf",
+          "fresh-world.marker": "b0a80cbe5991b16d10daa8bc01e59c03bcb7c9a37de43855a39d3a37c1f117cc",
+          "source-manifest.json": "f44869dad002f19df79b83c07964a5426c2fbd833c54ca6d0215dccaadfcbde3",
+          "native-data/npc-aegis-acquired-inventory.nbt": "b37dcbe68dcd9ecc182438024d65c9647ede7c1145deae25c737cab5f4f6cedb",
+          "native-data/huntersgates_unique_aegis.dat": "d1f1584ad68e94427e6729df9370f8d8a768e27b37db1063d86599329343ece1",
+          "native-data/npc-aegis-funded-escrow.nbt": "2dab27896dfeea635936c67bf238c1aeb2d50ee4539a2b09c8b24e36761482e5",
+          "native-data/npc-aegis-restored-escrow.nbt": "b3e56ed31740d7c2d13beda3fcb2c17f27b2fba8103fd33acb64ccd1cfcf2e7f",
+          "native-data/npc-aegis-restored-ledger.dat": "5d28d0d981865a1900dc688a736371106f0119337456f7b077254358be52e028"
+        },
+        "source_manifest_sha256": "f44869dad002f19df79b83c07964a5426c2fbd833c54ca6d0215dccaadfcbde3",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2968,
+        "compiled_files": 3252,
+        "workspace_bytes_verified": true,
+        "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "committed_source_clean": true
+      }
+    }
+  }
+}

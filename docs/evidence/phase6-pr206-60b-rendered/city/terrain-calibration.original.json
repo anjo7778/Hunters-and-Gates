@@ -1,0 +1,4773 @@
+{
+  "schema": 1,
+  "policyId": "sampled_native_grade_v1",
+  "policyVersion": 1,
+  "explorationEnabled": false,
+  "scope": "Raw native noise and nine-point suitability only; no generated city blocks or foundation guarantee",
+  "nativeNoiseSettings": "minecraft:overworld",
+  "biomeSource": "minecraft:normal world preset",
+  "fixedSeedsWithBothRegionalSitesAdmitted": [],
+  "fixedSeedsWithCapitalAndRegionalAdmitted": [
+    9
+  ],
+  "fixedSeedsWithAtLeastTwoRegionalSitesAdmitted": [
+    3,
+    19,
+    23
+  ],
+  "chunkTicketsAndHoldersUnchanged": true,
+  "cases": [
+    {
+      "seed": 4781901,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 1024,
+        "regionalCities": 1
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 0,
+      "admittedRegionalSites": 0,
+      "admittedRegionalIds": [],
+      "surveyFingerprint": "c53f34725f11aed4b1e39ae8c4449bbd724f9c2ed9fff95d4453af323fac43fb",
+      "surveySampledCoordinates": 50,
+      "surveyElapsedNanos": 318508721,
+      "nativeDiagnostics": {
+        "sampleRequests": 50,
+        "sampledCoordinates": 50,
+        "baseHeightCalls": 100,
+        "elapsedNanos": 316795149
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": 16,
+            "originZ": -10,
+            "selectedX": 16,
+            "selectedZ": -10,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -80,
+                "z": -106,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 16,
+                "z": -106,
+                "oceanFloorHeight": 58,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 112,
+                "z": -106,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -80,
+                "z": -10,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": 16,
+                "z": -10,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 112,
+                "z": -10,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -80,
+                "z": 86,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": 16,
+                "z": 86,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 112,
+                "z": 86,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 46,
+            "maximumSurfaceY": 70,
+            "wetSamples": 5,
+            "maximumCut": 0,
+            "maximumFill": 25,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 46,
+            "maximumSurfaceY": 70,
+            "wetSamples": 5,
+            "maximumCut": 0,
+            "maximumFill": 25,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -353,
+            "originZ": -335,
+            "selectedX": -353,
+            "selectedZ": -335,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -417,
+                "z": -399,
+                "oceanFloorHeight": 40,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -353,
+                "z": -399,
+                "oceanFloorHeight": 34,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -289,
+                "z": -399,
+                "oceanFloorHeight": 40,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -417,
+                "z": -335,
+                "oceanFloorHeight": 40,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -353,
+                "z": -335,
+                "oceanFloorHeight": 38,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -289,
+                "z": -335,
+                "oceanFloorHeight": 41,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -417,
+                "z": -271,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -353,
+                "z": -271,
+                "oceanFloorHeight": 38,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -289,
+                "z": -271,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 33,
+            "maximumSurfaceY": 40,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 38,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 33,
+            "maximumSurfaceY": 40,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 38,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4781901,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 2
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 0,
+      "admittedRegionalSites": 0,
+      "admittedRegionalIds": [],
+      "surveyFingerprint": "c6d04d6bee8e25c241afd1d46c25a348bea001b1cc650e696d7c2a3c274b891b",
+      "surveySampledCoordinates": 75,
+      "surveyElapsedNanos": 345693142,
+      "nativeDiagnostics": {
+        "sampleRequests": 75,
+        "sampledCoordinates": 75,
+        "baseHeightCalls": 150,
+        "elapsedNanos": 343558895
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": -99,
+            "originZ": 124,
+            "selectedX": -99,
+            "selectedZ": 124,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -195,
+                "z": 28,
+                "oceanFloorHeight": 77,
+                "surfaceHeight": 77
+              },
+              {
+                "x": -99,
+                "z": 28,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -3,
+                "z": 28,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -195,
+                "z": 124,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -99,
+                "z": 124,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -3,
+                "z": 124,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -195,
+                "z": 220,
+                "oceanFloorHeight": 32,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -99,
+                "z": 220,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -3,
+                "z": 220,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 31,
+            "maximumSurfaceY": 76,
+            "wetSamples": 6,
+            "maximumCut": 0,
+            "maximumFill": 40,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 31,
+            "maximumSurfaceY": 76,
+            "wetSamples": 6,
+            "maximumCut": 0,
+            "maximumFill": 40,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2858,
+            "originZ": -2850,
+            "selectedX": -2858,
+            "selectedZ": -2850,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2922,
+                "z": -2914,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -2858,
+                "z": -2914,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": -2794,
+                "z": -2914,
+                "oceanFloorHeight": 81,
+                "surfaceHeight": 81
+              },
+              {
+                "x": -2922,
+                "z": -2850,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2858,
+                "z": -2850,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -2794,
+                "z": -2850,
+                "oceanFloorHeight": 73,
+                "surfaceHeight": 73
+              },
+              {
+                "x": -2922,
+                "z": -2786,
+                "oceanFloorHeight": 73,
+                "surfaceHeight": 73
+              },
+              {
+                "x": -2858,
+                "z": -2786,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -2794,
+                "z": -2786,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 62,
+            "maximumSurfaceY": 80,
+            "wetSamples": 0,
+            "maximumCut": 3,
+            "maximumFill": 9,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 62,
+            "maximumSurfaceY": 80,
+            "wetSamples": 0,
+            "maximumCut": 3,
+            "maximumFill": 9,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2829,
+            "originZ": 2802,
+            "selectedX": 2829,
+            "selectedZ": 2802,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2765,
+                "z": 2738,
+                "oceanFloorHeight": 61,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2829,
+                "z": 2738,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": 2893,
+                "z": 2738,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": 2765,
+                "z": 2802,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2829,
+                "z": 2802,
+                "oceanFloorHeight": 96,
+                "surfaceHeight": 96
+              },
+              {
+                "x": 2893,
+                "z": 2802,
+                "oceanFloorHeight": 80,
+                "surfaceHeight": 80
+              },
+              {
+                "x": 2765,
+                "z": 2866,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              },
+              {
+                "x": 2829,
+                "z": 2866,
+                "oceanFloorHeight": 86,
+                "surfaceHeight": 86
+              },
+              {
+                "x": 2893,
+                "z": 2866,
+                "oceanFloorHeight": 98,
+                "surfaceHeight": 98
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 60,
+            "maximumSurfaceY": 97,
+            "wetSamples": 1,
+            "maximumCut": 8,
+            "maximumFill": 11,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 3
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 60,
+            "maximumSurfaceY": 97,
+            "wetSamples": 1,
+            "maximumCut": 8,
+            "maximumFill": 11,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 3
+          }
+        }
+      ]
+    },
+    {
+      "seed": 20261201,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 2
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 0,
+      "admittedRegionalSites": 0,
+      "admittedRegionalIds": [],
+      "surveyFingerprint": "58217165cb21a6242f82b4b02b9f86ce03455f3e0303e2900b89a07b7cbd04c4",
+      "surveySampledCoordinates": 75,
+      "surveyElapsedNanos": 304601563,
+      "nativeDiagnostics": {
+        "sampleRequests": 75,
+        "sampledCoordinates": 75,
+        "baseHeightCalls": 150,
+        "elapsedNanos": 302816721
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": 31,
+            "originZ": 46,
+            "selectedX": 31,
+            "selectedZ": 46,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -65,
+                "z": -50,
+                "oceanFloorHeight": 49,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 31,
+                "z": -50,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 127,
+                "z": -50,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -65,
+                "z": 46,
+                "oceanFloorHeight": 51,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 31,
+                "z": 46,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 127,
+                "z": 46,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -65,
+                "z": 142,
+                "oceanFloorHeight": 45,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 31,
+                "z": 142,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 127,
+                "z": 142,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 44,
+            "maximumSurfaceY": 50,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 27,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 44,
+            "maximumSurfaceY": 50,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 27,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2828,
+            "originZ": -2842,
+            "selectedX": -2828,
+            "selectedZ": -2842,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2892,
+                "z": -2906,
+                "oceanFloorHeight": 113,
+                "surfaceHeight": 113
+              },
+              {
+                "x": -2828,
+                "z": -2906,
+                "oceanFloorHeight": 99,
+                "surfaceHeight": 99
+              },
+              {
+                "x": -2764,
+                "z": -2906,
+                "oceanFloorHeight": 56,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2892,
+                "z": -2842,
+                "oceanFloorHeight": 113,
+                "surfaceHeight": 113
+              },
+              {
+                "x": -2828,
+                "z": -2842,
+                "oceanFloorHeight": 87,
+                "surfaceHeight": 87
+              },
+              {
+                "x": -2764,
+                "z": -2842,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2892,
+                "z": -2778,
+                "oceanFloorHeight": 86,
+                "surfaceHeight": 86
+              },
+              {
+                "x": -2828,
+                "z": -2778,
+                "oceanFloorHeight": 78,
+                "surfaceHeight": 78
+              },
+              {
+                "x": -2764,
+                "z": -2778,
+                "oceanFloorHeight": 80,
+                "surfaceHeight": 80
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 54,
+            "maximumSurfaceY": 112,
+            "wetSamples": 2,
+            "maximumCut": 11,
+            "maximumFill": 17,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 54,
+            "maximumSurfaceY": 112,
+            "wetSamples": 2,
+            "maximumCut": 11,
+            "maximumFill": 17,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2638,
+            "originZ": 2842,
+            "selectedX": 2638,
+            "selectedZ": 2842,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2574,
+                "z": 2778,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2638,
+                "z": 2778,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2702,
+                "z": 2778,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2574,
+                "z": 2842,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2638,
+                "z": 2842,
+                "oceanFloorHeight": 51,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2702,
+                "z": 2842,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2574,
+                "z": 2906,
+                "oceanFloorHeight": 46,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2638,
+                "z": 2906,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2702,
+                "z": 2906,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 45,
+            "maximumSurfaceY": 67,
+            "wetSamples": 4,
+            "maximumCut": 0,
+            "maximumFill": 26,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 45,
+            "maximumSurfaceY": 67,
+            "wetSamples": 4,
+            "maximumCut": 0,
+            "maximumFill": 26,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 2
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 0,
+      "admittedRegionalSites": 0,
+      "admittedRegionalIds": [],
+      "surveyFingerprint": "c5f947bfb039f8a37e34a03c7c03764cf02a8e6dfe021231d0472185279e3cd5",
+      "surveySampledCoordinates": 75,
+      "surveyElapsedNanos": 311243369,
+      "nativeDiagnostics": {
+        "sampleRequests": 75,
+        "sampledCoordinates": 75,
+        "baseHeightCalls": 150,
+        "elapsedNanos": 309204219
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": 17,
+            "originZ": 125,
+            "selectedX": 17,
+            "selectedZ": 125,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -79,
+                "z": 29,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": 17,
+                "z": 29,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": 113,
+                "z": 29,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -79,
+                "z": 125,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 17,
+                "z": 125,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 113,
+                "z": 125,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -79,
+                "z": 221,
+                "oceanFloorHeight": 60,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 17,
+                "z": 221,
+                "oceanFloorHeight": 53,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 113,
+                "z": 221,
+                "oceanFloorHeight": 53,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 46,
+            "maximumSurfaceY": 71,
+            "wetSamples": 5,
+            "maximumCut": 0,
+            "maximumFill": 25,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 46,
+            "maximumSurfaceY": 71,
+            "wetSamples": 5,
+            "maximumCut": 0,
+            "maximumFill": 25,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2737,
+            "originZ": -2795,
+            "selectedX": -2737,
+            "selectedZ": -2795,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2801,
+                "z": -2859,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              },
+              {
+                "x": -2737,
+                "z": -2859,
+                "oceanFloorHeight": 86,
+                "surfaceHeight": 86
+              },
+              {
+                "x": -2673,
+                "z": -2859,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -2801,
+                "z": -2795,
+                "oceanFloorHeight": 82,
+                "surfaceHeight": 82
+              },
+              {
+                "x": -2737,
+                "z": -2795,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              },
+              {
+                "x": -2673,
+                "z": -2795,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2801,
+                "z": -2731,
+                "oceanFloorHeight": 111,
+                "surfaceHeight": 111
+              },
+              {
+                "x": -2737,
+                "z": -2731,
+                "oceanFloorHeight": 81,
+                "surfaceHeight": 81
+              },
+              {
+                "x": -2673,
+                "z": -2731,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 53,
+            "maximumSurfaceY": 110,
+            "wetSamples": 1,
+            "maximumCut": 9,
+            "maximumFill": 18,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 53,
+            "maximumSurfaceY": 110,
+            "wetSamples": 1,
+            "maximumCut": 9,
+            "maximumFill": 18,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2821,
+            "originZ": 2752,
+            "selectedX": 2821,
+            "selectedZ": 2752,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2757,
+                "z": 2688,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2821,
+                "z": 2688,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2885,
+                "z": 2688,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2757,
+                "z": 2752,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2821,
+                "z": 2752,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2885,
+                "z": 2752,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2757,
+                "z": 2816,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": 2821,
+                "z": 2816,
+                "oceanFloorHeight": 73,
+                "surfaceHeight": 73
+              },
+              {
+                "x": 2885,
+                "z": 2816,
+                "oceanFloorHeight": 50,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 49,
+            "maximumSurfaceY": 72,
+            "wetSamples": 4,
+            "maximumCut": 1,
+            "maximumFill": 22,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 49,
+            "maximumSurfaceY": 72,
+            "wetSamples": 4,
+            "maximumCut": 1,
+            "maximumFill": 22,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 2
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 0,
+      "admittedRegionalSites": 0,
+      "admittedRegionalIds": [],
+      "surveyFingerprint": "1466ee79bd5929564e33a849db6065c296b6e3608b6893e4343c26eada6bb5b6",
+      "surveySampledCoordinates": 75,
+      "surveyElapsedNanos": 316660301,
+      "nativeDiagnostics": {
+        "sampleRequests": 75,
+        "sampledCoordinates": 75,
+        "baseHeightCalls": 150,
+        "elapsedNanos": 314654638
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": 89,
+            "originZ": -125,
+            "selectedX": 89,
+            "selectedZ": -125,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -7,
+                "z": -221,
+                "oceanFloorHeight": 37,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 89,
+                "z": -221,
+                "oceanFloorHeight": 35,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 185,
+                "z": -221,
+                "oceanFloorHeight": 44,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -7,
+                "z": -125,
+                "oceanFloorHeight": 56,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 89,
+                "z": -125,
+                "oceanFloorHeight": 38,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 185,
+                "z": -125,
+                "oceanFloorHeight": 38,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -7,
+                "z": -29,
+                "oceanFloorHeight": 52,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 89,
+                "z": -29,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 185,
+                "z": -29,
+                "oceanFloorHeight": 50,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 34,
+            "maximumSurfaceY": 55,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 37,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 34,
+            "maximumSurfaceY": 55,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 37,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2728,
+            "originZ": -2786,
+            "selectedX": -2728,
+            "selectedZ": -2786,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2792,
+                "z": -2850,
+                "oceanFloorHeight": 53,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2728,
+                "z": -2850,
+                "oceanFloorHeight": 58,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2664,
+                "z": -2850,
+                "oceanFloorHeight": 46,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2792,
+                "z": -2786,
+                "oceanFloorHeight": 53,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2728,
+                "z": -2786,
+                "oceanFloorHeight": 53,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2664,
+                "z": -2786,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2792,
+                "z": -2722,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -2728,
+                "z": -2722,
+                "oceanFloorHeight": 56,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2664,
+                "z": -2722,
+                "oceanFloorHeight": 59,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 45,
+            "maximumSurfaceY": 63,
+            "wetSamples": 7,
+            "maximumCut": 0,
+            "maximumFill": 26,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 45,
+            "maximumSurfaceY": 63,
+            "wetSamples": 7,
+            "maximumCut": 0,
+            "maximumFill": 26,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2832,
+            "originZ": 2713,
+            "selectedX": 2832,
+            "selectedZ": 2713,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2768,
+                "z": 2649,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2832,
+                "z": 2649,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2896,
+                "z": 2649,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": 2768,
+                "z": 2713,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": 2832,
+                "z": 2713,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": 2896,
+                "z": 2713,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2768,
+                "z": 2777,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2832,
+                "z": 2777,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2896,
+                "z": 2777,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_FILL",
+            "minimumSurfaceY": 62,
+            "maximumSurfaceY": 69,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 9,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_FILL",
+            "minimumSurfaceY": 62,
+            "maximumSurfaceY": 69,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 9,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 123456789,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 2
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 0,
+      "admittedRegionalSites": 0,
+      "admittedRegionalIds": [],
+      "surveyFingerprint": "0873e413ea5655e6cfb543ed108b194d933ccd0a88066d4614773b4f1fb7f535",
+      "surveySampledCoordinates": 75,
+      "surveyElapsedNanos": 290807700,
+      "nativeDiagnostics": {
+        "sampleRequests": 75,
+        "sampledCoordinates": 75,
+        "baseHeightCalls": 150,
+        "elapsedNanos": 289023664
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": -113,
+            "originZ": -13,
+            "selectedX": -113,
+            "selectedZ": -13,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -209,
+                "z": -109,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -113,
+                "z": -109,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -17,
+                "z": -109,
+                "oceanFloorHeight": 50,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -209,
+                "z": -13,
+                "oceanFloorHeight": 97,
+                "surfaceHeight": 97
+              },
+              {
+                "x": -113,
+                "z": -13,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              },
+              {
+                "x": -17,
+                "z": -13,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -209,
+                "z": 83,
+                "oceanFloorHeight": 83,
+                "surfaceHeight": 83
+              },
+              {
+                "x": -113,
+                "z": 83,
+                "oceanFloorHeight": 81,
+                "surfaceHeight": 81
+              },
+              {
+                "x": -17,
+                "z": 83,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 49,
+            "maximumSurfaceY": 96,
+            "wetSamples": 2,
+            "maximumCut": 7,
+            "maximumFill": 22,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 3
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 49,
+            "maximumSurfaceY": 96,
+            "wetSamples": 2,
+            "maximumCut": 7,
+            "maximumFill": 22,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 3
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2746,
+            "originZ": -2678,
+            "selectedX": -2746,
+            "selectedZ": -2678,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2810,
+                "z": -2742,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2746,
+                "z": -2742,
+                "oceanFloorHeight": 2,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2682,
+                "z": -2742,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2810,
+                "z": -2678,
+                "oceanFloorHeight": 49,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2746,
+                "z": -2678,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2682,
+                "z": -2678,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2810,
+                "z": -2614,
+                "oceanFloorHeight": 57,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2746,
+                "z": -2614,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -2682,
+                "z": -2614,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 1,
+            "maximumSurfaceY": 73,
+            "wetSamples": 6,
+            "maximumCut": 2,
+            "maximumFill": 70,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 1,
+            "maximumSurfaceY": 73,
+            "wetSamples": 6,
+            "maximumCut": 2,
+            "maximumFill": 70,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2856,
+            "originZ": 2634,
+            "selectedX": 2856,
+            "selectedZ": 2634,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2792,
+                "z": 2570,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2856,
+                "z": 2570,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2920,
+                "z": 2570,
+                "oceanFloorHeight": 43,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2792,
+                "z": 2634,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2856,
+                "z": 2634,
+                "oceanFloorHeight": 37,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2920,
+                "z": 2634,
+                "oceanFloorHeight": 38,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2792,
+                "z": 2698,
+                "oceanFloorHeight": 37,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2856,
+                "z": 2698,
+                "oceanFloorHeight": 38,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2920,
+                "z": 2698,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 36,
+            "maximumSurfaceY": 42,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 35,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 36,
+            "maximumSurfaceY": 42,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 35,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": -12345,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 2
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 0,
+      "admittedRegionalSites": 0,
+      "admittedRegionalIds": [],
+      "surveyFingerprint": "e0f7b4fb851258dd3189c7da0e2da4a9f4bd3d3ddbf105ddfdb8b28be75c45ad",
+      "surveySampledCoordinates": 75,
+      "surveyElapsedNanos": 292391359,
+      "nativeDiagnostics": {
+        "sampleRequests": 75,
+        "sampledCoordinates": 75,
+        "baseHeightCalls": 150,
+        "elapsedNanos": 290563285
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": 36,
+            "originZ": -74,
+            "selectedX": 36,
+            "selectedZ": -74,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -60,
+                "z": -170,
+                "oceanFloorHeight": 59,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 36,
+                "z": -170,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 132,
+                "z": -170,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -60,
+                "z": -74,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": 36,
+                "z": -74,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              },
+              {
+                "x": 132,
+                "z": -74,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -60,
+                "z": 22,
+                "oceanFloorHeight": 119,
+                "surfaceHeight": 119
+              },
+              {
+                "x": 36,
+                "z": 22,
+                "oceanFloorHeight": 84,
+                "surfaceHeight": 84
+              },
+              {
+                "x": 132,
+                "z": 22,
+                "oceanFloorHeight": 85,
+                "surfaceHeight": 85
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 54,
+            "maximumSurfaceY": 118,
+            "wetSamples": 2,
+            "maximumCut": 11,
+            "maximumFill": 17,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 6
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 54,
+            "maximumSurfaceY": 118,
+            "wetSamples": 2,
+            "maximumCut": 11,
+            "maximumFill": 17,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 6
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2632,
+            "originZ": -2735,
+            "selectedX": -2632,
+            "selectedZ": -2735,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2696,
+                "z": -2799,
+                "oceanFloorHeight": 89,
+                "surfaceHeight": 89
+              },
+              {
+                "x": -2632,
+                "z": -2799,
+                "oceanFloorHeight": 52,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2568,
+                "z": -2799,
+                "oceanFloorHeight": 49,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2696,
+                "z": -2735,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": -2632,
+                "z": -2735,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2568,
+                "z": -2735,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -2696,
+                "z": -2671,
+                "oceanFloorHeight": 56,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2632,
+                "z": -2671,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2568,
+                "z": -2671,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 46,
+            "maximumSurfaceY": 88,
+            "wetSamples": 6,
+            "maximumCut": 5,
+            "maximumFill": 25,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 2
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 46,
+            "maximumSurfaceY": 88,
+            "wetSamples": 6,
+            "maximumCut": 5,
+            "maximumFill": 25,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 2
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2812,
+            "originZ": 2630,
+            "selectedX": 2812,
+            "selectedZ": 2630,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2748,
+                "z": 2566,
+                "oceanFloorHeight": 61,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2812,
+                "z": 2566,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2876,
+                "z": 2566,
+                "oceanFloorHeight": 46,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2748,
+                "z": 2630,
+                "oceanFloorHeight": 46,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2812,
+                "z": 2630,
+                "oceanFloorHeight": 125,
+                "surfaceHeight": 125
+              },
+              {
+                "x": 2876,
+                "z": 2630,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2748,
+                "z": 2694,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2812,
+                "z": 2694,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2876,
+                "z": 2694,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 45,
+            "maximumSurfaceY": 124,
+            "wetSamples": 5,
+            "maximumCut": 11,
+            "maximumFill": 26,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 7
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 45,
+            "maximumSurfaceY": 124,
+            "wetSamples": 5,
+            "maximumCut": 11,
+            "maximumFill": 26,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 7
+          }
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 1024,
+        "regionalCities": 1
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 2,
+      "admittedRegionalSites": 1,
+      "admittedRegionalIds": [
+        1
+      ],
+      "pinnedAdmittedIds": [
+        0,
+        1
+      ],
+      "surveyFingerprint": "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556",
+      "surveySampledCoordinates": 33,
+      "surveyElapsedNanos": 135264528,
+      "nativeDiagnostics": {
+        "sampleRequests": 33,
+        "sampledCoordinates": 33,
+        "baseHeightCalls": 66,
+        "elapsedNanos": 134447435
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": 1,
+            "originZ": -7,
+            "selectedX": -95,
+            "selectedZ": 89,
+            "radius": 96,
+            "candidateIndex": 7,
+            "sampledCoordinates": 24,
+            "outcome": "RELOCATED",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -191,
+                "z": -7,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -95,
+                "z": -7,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 1,
+                "z": -7,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": -191,
+                "z": 89,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -95,
+                "z": 89,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": 1,
+                "z": 89,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": -191,
+                "z": 185,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": -95,
+                "z": 185,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              },
+              {
+                "x": 1,
+                "z": 185,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 53,
+            "maximumSurfaceY": 90,
+            "wetSamples": 2,
+            "maximumCut": 1,
+            "maximumFill": 18,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 3
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 65,
+            "maximumSurfaceY": 73,
+            "wetSamples": 0,
+            "maximumCut": 2,
+            "maximumFill": 6,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -357,
+            "originZ": -327,
+            "selectedX": -357,
+            "selectedZ": -327,
+            "radius": 64,
+            "candidateIndex": 0,
+            "sampledCoordinates": 9,
+            "outcome": "READY",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -421,
+                "z": -391,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -357,
+                "z": -391,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -293,
+                "z": -391,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              },
+              {
+                "x": -421,
+                "z": -327,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -357,
+                "z": -327,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -293,
+                "z": -327,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": -421,
+                "z": -263,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -357,
+                "z": -263,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": -293,
+                "z": -263,
+                "oceanFloorHeight": 76,
+                "surfaceHeight": 76
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 75,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 75,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 8
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 2,
+      "admittedRegionalSites": 2,
+      "admittedRegionalIds": [
+        5,
+        7
+      ],
+      "pinnedAdmittedIds": [
+        5,
+        7
+      ],
+      "surveyFingerprint": "3163002f97b7d7926573cb2245cda03da7275396dcb90d33461f7a1bd6dcea86",
+      "surveySampledCoordinates": 205,
+      "surveyElapsedNanos": 859276932,
+      "nativeDiagnostics": {
+        "sampleRequests": 205,
+        "sampledCoordinates": 205,
+        "baseHeightCalls": 410,
+        "elapsedNanos": 854420329
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": -75,
+            "originZ": 125,
+            "selectedX": -75,
+            "selectedZ": 125,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -171,
+                "z": 29,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": -75,
+                "z": 29,
+                "oceanFloorHeight": 83,
+                "surfaceHeight": 83
+              },
+              {
+                "x": 21,
+                "z": 29,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -171,
+                "z": 125,
+                "oceanFloorHeight": 81,
+                "surfaceHeight": 81
+              },
+              {
+                "x": -75,
+                "z": 125,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 21,
+                "z": 125,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -171,
+                "z": 221,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -75,
+                "z": 221,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 21,
+                "z": 221,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 61,
+            "maximumSurfaceY": 82,
+            "wetSamples": 1,
+            "maximumCut": 3,
+            "maximumFill": 10,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 2
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 61,
+            "maximumSurfaceY": 82,
+            "wetSamples": 1,
+            "maximumCut": 3,
+            "maximumFill": 10,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 2
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2739,
+            "originZ": -2645,
+            "selectedX": -2739,
+            "selectedZ": -2645,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2803,
+                "z": -2709,
+                "oceanFloorHeight": 58,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2739,
+                "z": -2709,
+                "oceanFloorHeight": 59,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2675,
+                "z": -2709,
+                "oceanFloorHeight": 32,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2803,
+                "z": -2645,
+                "oceanFloorHeight": 57,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2739,
+                "z": -2645,
+                "oceanFloorHeight": 52,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2675,
+                "z": -2645,
+                "oceanFloorHeight": 53,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2803,
+                "z": -2581,
+                "oceanFloorHeight": 76,
+                "surfaceHeight": 76
+              },
+              {
+                "x": -2739,
+                "z": -2581,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -2675,
+                "z": -2581,
+                "oceanFloorHeight": 52,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 31,
+            "maximumSurfaceY": 75,
+            "wetSamples": 7,
+            "maximumCut": 0,
+            "maximumFill": 40,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 31,
+            "maximumSurfaceY": 75,
+            "wetSamples": 7,
+            "maximumCut": 0,
+            "maximumFill": 40,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2708,
+            "originZ": 2616,
+            "selectedX": 2708,
+            "selectedZ": 2616,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2644,
+                "z": 2552,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2708,
+                "z": 2552,
+                "oceanFloorHeight": 49,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2772,
+                "z": 2552,
+                "oceanFloorHeight": 49,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2644,
+                "z": 2616,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2708,
+                "z": 2616,
+                "oceanFloorHeight": 49,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2772,
+                "z": 2616,
+                "oceanFloorHeight": 42,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2644,
+                "z": 2680,
+                "oceanFloorHeight": 38,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2708,
+                "z": 2680,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2772,
+                "z": 2680,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 37,
+            "maximumSurfaceY": 48,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 34,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 37,
+            "maximumSurfaceY": 48,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 34,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 3,
+            "originX": 2728,
+            "originZ": -2695,
+            "selectedX": 2728,
+            "selectedZ": -2695,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2664,
+                "z": -2759,
+                "oceanFloorHeight": 108,
+                "surfaceHeight": 108
+              },
+              {
+                "x": 2728,
+                "z": -2759,
+                "oceanFloorHeight": 110,
+                "surfaceHeight": 110
+              },
+              {
+                "x": 2792,
+                "z": -2759,
+                "oceanFloorHeight": 126,
+                "surfaceHeight": 126
+              },
+              {
+                "x": 2664,
+                "z": -2695,
+                "oceanFloorHeight": 103,
+                "surfaceHeight": 103
+              },
+              {
+                "x": 2728,
+                "z": -2695,
+                "oceanFloorHeight": 103,
+                "surfaceHeight": 103
+              },
+              {
+                "x": 2792,
+                "z": -2695,
+                "oceanFloorHeight": 110,
+                "surfaceHeight": 110
+              },
+              {
+                "x": 2664,
+                "z": -2631,
+                "oceanFloorHeight": 103,
+                "surfaceHeight": 103
+              },
+              {
+                "x": 2728,
+                "z": -2631,
+                "oceanFloorHeight": 93,
+                "surfaceHeight": 93
+              },
+              {
+                "x": 2792,
+                "z": -2631,
+                "oceanFloorHeight": 91,
+                "surfaceHeight": 91
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 90,
+            "maximumSurfaceY": 125,
+            "wetSamples": 0,
+            "maximumCut": 12,
+            "maximumFill": 0,
+            "minimumNativeLevel": 3,
+            "maximumNativeLevel": 7
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 90,
+            "maximumSurfaceY": 125,
+            "wetSamples": 0,
+            "maximumCut": 12,
+            "maximumFill": 0,
+            "minimumNativeLevel": 3,
+            "maximumNativeLevel": 7
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 4,
+            "originX": -2836,
+            "originZ": 2694,
+            "selectedX": -2836,
+            "selectedZ": 2694,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2900,
+                "z": 2630,
+                "oceanFloorHeight": 52,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2836,
+                "z": 2630,
+                "oceanFloorHeight": 50,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2772,
+                "z": 2630,
+                "oceanFloorHeight": 56,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2900,
+                "z": 2694,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2836,
+                "z": 2694,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2772,
+                "z": 2694,
+                "oceanFloorHeight": 35,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2900,
+                "z": 2758,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2836,
+                "z": 2758,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2772,
+                "z": 2758,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 34,
+            "maximumSurfaceY": 55,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 37,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 34,
+            "maximumSurfaceY": 55,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 37,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 5,
+            "originX": 44,
+            "originZ": -2651,
+            "selectedX": 44,
+            "selectedZ": -2587,
+            "radius": 64,
+            "candidateIndex": 4,
+            "sampledCoordinates": 21,
+            "outcome": "RELOCATED",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -20,
+                "z": -2651,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": 44,
+                "z": -2651,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 108,
+                "z": -2651,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -20,
+                "z": -2587,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": 44,
+                "z": -2587,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": 108,
+                "z": -2587,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": -20,
+                "z": -2523,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": 44,
+                "z": -2523,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": 108,
+                "z": -2523,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 58,
+            "maximumSurfaceY": 70,
+            "wetSamples": 1,
+            "maximumCut": 0,
+            "maximumFill": 13,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 70,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 6,
+            "originX": -76,
+            "originZ": 2826,
+            "selectedX": -76,
+            "selectedZ": 2826,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -140,
+                "z": 2762,
+                "oceanFloorHeight": 84,
+                "surfaceHeight": 84
+              },
+              {
+                "x": -76,
+                "z": 2762,
+                "oceanFloorHeight": 77,
+                "surfaceHeight": 77
+              },
+              {
+                "x": -12,
+                "z": 2762,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              },
+              {
+                "x": -140,
+                "z": 2826,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -76,
+                "z": 2826,
+                "oceanFloorHeight": 84,
+                "surfaceHeight": 84
+              },
+              {
+                "x": -12,
+                "z": 2826,
+                "oceanFloorHeight": 86,
+                "surfaceHeight": 86
+              },
+              {
+                "x": -140,
+                "z": 2890,
+                "oceanFloorHeight": 80,
+                "surfaceHeight": 80
+              },
+              {
+                "x": -76,
+                "z": 2890,
+                "oceanFloorHeight": 94,
+                "surfaceHeight": 94
+              },
+              {
+                "x": -12,
+                "z": 2890,
+                "oceanFloorHeight": 103,
+                "surfaceHeight": 103
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 69,
+            "maximumSurfaceY": 102,
+            "wetSamples": 0,
+            "maximumCut": 7,
+            "maximumFill": 3,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 4
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 69,
+            "maximumSurfaceY": 102,
+            "wetSamples": 0,
+            "maximumCut": 7,
+            "maximumFill": 3,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 4
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 7,
+            "originX": -2696,
+            "originZ": -112,
+            "selectedX": -2696,
+            "selectedZ": -112,
+            "radius": 64,
+            "candidateIndex": 0,
+            "sampledCoordinates": 9,
+            "outcome": "READY",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -2760,
+                "z": -176,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -2696,
+                "z": -176,
+                "oceanFloorHeight": 80,
+                "surfaceHeight": 80
+              },
+              {
+                "x": -2632,
+                "z": -176,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -2760,
+                "z": -112,
+                "oceanFloorHeight": 76,
+                "surfaceHeight": 76
+              },
+              {
+                "x": -2696,
+                "z": -112,
+                "oceanFloorHeight": 79,
+                "surfaceHeight": 79
+              },
+              {
+                "x": -2632,
+                "z": -112,
+                "oceanFloorHeight": 78,
+                "surfaceHeight": 78
+              },
+              {
+                "x": -2760,
+                "z": -48,
+                "oceanFloorHeight": 76,
+                "surfaceHeight": 76
+              },
+              {
+                "x": -2696,
+                "z": -48,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              },
+              {
+                "x": -2632,
+                "z": -48,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 69,
+            "maximumSurfaceY": 79,
+            "wetSamples": 0,
+            "maximumCut": 2,
+            "maximumFill": 3,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 69,
+            "maximumSurfaceY": 79,
+            "wetSamples": 0,
+            "maximumCut": 2,
+            "maximumFill": 3,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 8,
+            "originX": 2722,
+            "originZ": 93,
+            "selectedX": 2722,
+            "selectedZ": 93,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2658,
+                "z": 29,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": 2722,
+                "z": 29,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2786,
+                "z": 29,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2658,
+                "z": 93,
+                "oceanFloorHeight": 73,
+                "surfaceHeight": 73
+              },
+              {
+                "x": 2722,
+                "z": 93,
+                "oceanFloorHeight": 78,
+                "surfaceHeight": 78
+              },
+              {
+                "x": 2786,
+                "z": 93,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": 2658,
+                "z": 157,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": 2722,
+                "z": 157,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": 2786,
+                "z": 157,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 77,
+            "wetSamples": 0,
+            "maximumCut": 1,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 77,
+            "wetSamples": 0,
+            "maximumCut": 1,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 8
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 3,
+      "admittedRegionalSites": 3,
+      "admittedRegionalIds": [
+        1,
+        3,
+        8
+      ],
+      "pinnedAdmittedIds": [
+        1,
+        3,
+        8
+      ],
+      "surveyFingerprint": "de73725f48df037cfc48feb61bf6a8271f1ba47dbef41ccb8ed7c5ef4fc50895",
+      "surveySampledCoordinates": 207,
+      "surveyElapsedNanos": 854354655,
+      "nativeDiagnostics": {
+        "sampleRequests": 207,
+        "sampledCoordinates": 207,
+        "baseHeightCalls": 414,
+        "elapsedNanos": 850325686
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": -60,
+            "originZ": 23,
+            "selectedX": -60,
+            "selectedZ": 23,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -156,
+                "z": -73,
+                "oceanFloorHeight": 102,
+                "surfaceHeight": 102
+              },
+              {
+                "x": -60,
+                "z": -73,
+                "oceanFloorHeight": 112,
+                "surfaceHeight": 112
+              },
+              {
+                "x": 36,
+                "z": -73,
+                "oceanFloorHeight": 124,
+                "surfaceHeight": 124
+              },
+              {
+                "x": -156,
+                "z": 23,
+                "oceanFloorHeight": 94,
+                "surfaceHeight": 94
+              },
+              {
+                "x": -60,
+                "z": 23,
+                "oceanFloorHeight": 112,
+                "surfaceHeight": 112
+              },
+              {
+                "x": 36,
+                "z": 23,
+                "oceanFloorHeight": 119,
+                "surfaceHeight": 119
+              },
+              {
+                "x": -156,
+                "z": 119,
+                "oceanFloorHeight": 111,
+                "surfaceHeight": 111
+              },
+              {
+                "x": -60,
+                "z": 119,
+                "oceanFloorHeight": 85,
+                "surfaceHeight": 85
+              },
+              {
+                "x": 36,
+                "z": 119,
+                "oceanFloorHeight": 96,
+                "surfaceHeight": 96
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 84,
+            "maximumSurfaceY": 123,
+            "wetSamples": 0,
+            "maximumCut": 11,
+            "maximumFill": 0,
+            "minimumNativeLevel": 2,
+            "maximumNativeLevel": 7
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 84,
+            "maximumSurfaceY": 123,
+            "wetSamples": 0,
+            "maximumCut": 11,
+            "maximumFill": 0,
+            "minimumNativeLevel": 2,
+            "maximumNativeLevel": 7
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2827,
+            "originZ": -2693,
+            "selectedX": -2827,
+            "selectedZ": -2693,
+            "radius": 64,
+            "candidateIndex": 0,
+            "sampledCoordinates": 9,
+            "outcome": "READY",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -2891,
+                "z": -2757,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -2827,
+                "z": -2757,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": -2763,
+                "z": -2757,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -2891,
+                "z": -2693,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -2827,
+                "z": -2693,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -2763,
+                "z": -2693,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -2891,
+                "z": -2629,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -2827,
+                "z": -2629,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -2763,
+                "z": -2629,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 69,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 69,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2688,
+            "originZ": 2616,
+            "selectedX": 2688,
+            "selectedZ": 2616,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2624,
+                "z": 2552,
+                "oceanFloorHeight": 53,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2688,
+                "z": 2552,
+                "oceanFloorHeight": 61,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2752,
+                "z": 2552,
+                "oceanFloorHeight": 57,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2624,
+                "z": 2616,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2688,
+                "z": 2616,
+                "oceanFloorHeight": 60,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2752,
+                "z": 2616,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2624,
+                "z": 2680,
+                "oceanFloorHeight": 59,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2688,
+                "z": 2680,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": 2752,
+                "z": 2680,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 52,
+            "maximumSurfaceY": 65,
+            "wetSamples": 8,
+            "maximumCut": 0,
+            "maximumFill": 19,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 52,
+            "maximumSurfaceY": 65,
+            "wetSamples": 8,
+            "maximumCut": 0,
+            "maximumFill": 19,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 3,
+            "originX": 2769,
+            "originZ": -2606,
+            "selectedX": 2833,
+            "selectedZ": -2670,
+            "radius": 64,
+            "candidateIndex": 6,
+            "sampledCoordinates": 23,
+            "outcome": "RELOCATED",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": 2769,
+                "z": -2734,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": 2833,
+                "z": -2734,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              },
+              {
+                "x": 2897,
+                "z": -2734,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": 2769,
+                "z": -2670,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": 2833,
+                "z": -2670,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": 2897,
+                "z": -2670,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2769,
+                "z": -2606,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": 2833,
+                "z": -2606,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2897,
+                "z": -2606,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 62,
+            "maximumSurfaceY": 80,
+            "wetSamples": 0,
+            "maximumCut": 3,
+            "maximumFill": 9,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 65,
+            "maximumSurfaceY": 73,
+            "wetSamples": 0,
+            "maximumCut": 2,
+            "maximumFill": 6,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 4,
+            "originX": -2670,
+            "originZ": 2627,
+            "selectedX": -2670,
+            "selectedZ": 2627,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2734,
+                "z": 2563,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -2670,
+                "z": 2563,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -2606,
+                "z": 2563,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": -2734,
+                "z": 2627,
+                "oceanFloorHeight": 102,
+                "surfaceHeight": 102
+              },
+              {
+                "x": -2670,
+                "z": 2627,
+                "oceanFloorHeight": 110,
+                "surfaceHeight": 110
+              },
+              {
+                "x": -2606,
+                "z": 2627,
+                "oceanFloorHeight": 78,
+                "surfaceHeight": 78
+              },
+              {
+                "x": -2734,
+                "z": 2691,
+                "oceanFloorHeight": 95,
+                "surfaceHeight": 95
+              },
+              {
+                "x": -2670,
+                "z": 2691,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              },
+              {
+                "x": -2606,
+                "z": 2691,
+                "oceanFloorHeight": 73,
+                "surfaceHeight": 73
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 109,
+            "wetSamples": 0,
+            "maximumCut": 8,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 109,
+            "wetSamples": 0,
+            "maximumCut": 8,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 5,
+            "originX": 121,
+            "originZ": -2671,
+            "selectedX": 121,
+            "selectedZ": -2671,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 57,
+                "z": -2735,
+                "oceanFloorHeight": 50,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 121,
+                "z": -2735,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 185,
+                "z": -2735,
+                "oceanFloorHeight": 51,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 57,
+                "z": -2671,
+                "oceanFloorHeight": 49,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 121,
+                "z": -2671,
+                "oceanFloorHeight": 52,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 185,
+                "z": -2671,
+                "oceanFloorHeight": 51,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 57,
+                "z": -2607,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 121,
+                "z": -2607,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 185,
+                "z": -2607,
+                "oceanFloorHeight": 37,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 36,
+            "maximumSurfaceY": 51,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 35,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 36,
+            "maximumSurfaceY": 51,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 35,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 6,
+            "originX": -34,
+            "originZ": 2615,
+            "selectedX": -34,
+            "selectedZ": 2615,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -98,
+                "z": 2551,
+                "oceanFloorHeight": 129,
+                "surfaceHeight": 129
+              },
+              {
+                "x": -34,
+                "z": 2551,
+                "oceanFloorHeight": 128,
+                "surfaceHeight": 128
+              },
+              {
+                "x": 30,
+                "z": 2551,
+                "oceanFloorHeight": 125,
+                "surfaceHeight": 125
+              },
+              {
+                "x": -98,
+                "z": 2615,
+                "oceanFloorHeight": 99,
+                "surfaceHeight": 99
+              },
+              {
+                "x": -34,
+                "z": 2615,
+                "oceanFloorHeight": 120,
+                "surfaceHeight": 120
+              },
+              {
+                "x": 30,
+                "z": 2615,
+                "oceanFloorHeight": 144,
+                "surfaceHeight": 144
+              },
+              {
+                "x": -98,
+                "z": 2679,
+                "oceanFloorHeight": 113,
+                "surfaceHeight": 113
+              },
+              {
+                "x": -34,
+                "z": 2679,
+                "oceanFloorHeight": 122,
+                "surfaceHeight": 122
+              },
+              {
+                "x": 30,
+                "z": 2679,
+                "oceanFloorHeight": 117,
+                "surfaceHeight": 117
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 98,
+            "maximumSurfaceY": 143,
+            "wetSamples": 0,
+            "maximumCut": 24,
+            "maximumFill": 0,
+            "minimumNativeLevel": 4,
+            "maximumNativeLevel": 8
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 98,
+            "maximumSurfaceY": 143,
+            "wetSamples": 0,
+            "maximumCut": 24,
+            "maximumFill": 0,
+            "minimumNativeLevel": 4,
+            "maximumNativeLevel": 8
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 7,
+            "originX": -2628,
+            "originZ": 24,
+            "selectedX": -2628,
+            "selectedZ": 24,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2692,
+                "z": -40,
+                "oceanFloorHeight": 109,
+                "surfaceHeight": 109
+              },
+              {
+                "x": -2628,
+                "z": -40,
+                "oceanFloorHeight": 87,
+                "surfaceHeight": 87
+              },
+              {
+                "x": -2564,
+                "z": -40,
+                "oceanFloorHeight": 122,
+                "surfaceHeight": 122
+              },
+              {
+                "x": -2692,
+                "z": 24,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -2628,
+                "z": 24,
+                "oceanFloorHeight": 92,
+                "surfaceHeight": 92
+              },
+              {
+                "x": -2564,
+                "z": 24,
+                "oceanFloorHeight": 107,
+                "surfaceHeight": 107
+              },
+              {
+                "x": -2692,
+                "z": 88,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": -2628,
+                "z": 88,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -2564,
+                "z": 88,
+                "oceanFloorHeight": 94,
+                "surfaceHeight": 94
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 66,
+            "maximumSurfaceY": 121,
+            "wetSamples": 0,
+            "maximumCut": 14,
+            "maximumFill": 5,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 6
+          },
+          "retainedAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 66,
+            "maximumSurfaceY": 121,
+            "wetSamples": 0,
+            "maximumCut": 14,
+            "maximumFill": 5,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 6
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 8,
+            "originX": 2791,
+            "originZ": 124,
+            "selectedX": 2855,
+            "selectedZ": 188,
+            "radius": 64,
+            "candidateIndex": 8,
+            "sampledCoordinates": 25,
+            "outcome": "RELOCATED",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": 2791,
+                "z": 124,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": 2855,
+                "z": 124,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": 2919,
+                "z": 124,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2791,
+                "z": 188,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": 2855,
+                "z": 188,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2919,
+                "z": 188,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": 2791,
+                "z": 252,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": 2855,
+                "z": 252,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2919,
+                "z": 252,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_RELIEF",
+            "minimumSurfaceY": 62,
+            "maximumSurfaceY": 106,
+            "wetSamples": 0,
+            "maximumCut": 5,
+            "maximumFill": 9,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 68,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 8192,
+        "regionalCities": 8
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 2,
+      "admittedRegionalSites": 2,
+      "admittedRegionalIds": [
+        4,
+        5
+      ],
+      "pinnedAdmittedIds": [
+        4,
+        5
+      ],
+      "surveyFingerprint": "d0479d7c9f48e2b5156e66cf5c993363469ad9378028a0a3ee398821a2e3e99c",
+      "surveySampledCoordinates": 224,
+      "surveyElapsedNanos": 914436746,
+      "nativeDiagnostics": {
+        "sampleRequests": 224,
+        "sampledCoordinates": 224,
+        "baseHeightCalls": 448,
+        "elapsedNanos": 910159206
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": -24,
+            "originZ": 30,
+            "selectedX": -24,
+            "selectedZ": 30,
+            "radius": 96,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -120,
+                "z": -66,
+                "oceanFloorHeight": 91,
+                "surfaceHeight": 91
+              },
+              {
+                "x": -24,
+                "z": -66,
+                "oceanFloorHeight": 102,
+                "surfaceHeight": 102
+              },
+              {
+                "x": 72,
+                "z": -66,
+                "oceanFloorHeight": 93,
+                "surfaceHeight": 93
+              },
+              {
+                "x": -120,
+                "z": 30,
+                "oceanFloorHeight": 112,
+                "surfaceHeight": 112
+              },
+              {
+                "x": -24,
+                "z": 30,
+                "oceanFloorHeight": 98,
+                "surfaceHeight": 98
+              },
+              {
+                "x": 72,
+                "z": 30,
+                "oceanFloorHeight": 109,
+                "surfaceHeight": 109
+              },
+              {
+                "x": -120,
+                "z": 126,
+                "oceanFloorHeight": 108,
+                "surfaceHeight": 108
+              },
+              {
+                "x": -24,
+                "z": 126,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 72,
+                "z": 126,
+                "oceanFloorHeight": 88,
+                "surfaceHeight": 88
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 38,
+            "maximumSurfaceY": 111,
+            "wetSamples": 1,
+            "maximumCut": 10,
+            "maximumFill": 33,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 38,
+            "maximumSurfaceY": 111,
+            "wetSamples": 1,
+            "maximumCut": 10,
+            "maximumFill": 33,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 5
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -2817,
+            "originZ": -2834,
+            "selectedX": -2817,
+            "selectedZ": -2834,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2881,
+                "z": -2898,
+                "oceanFloorHeight": 117,
+                "surfaceHeight": 117
+              },
+              {
+                "x": -2817,
+                "z": -2898,
+                "oceanFloorHeight": 117,
+                "surfaceHeight": 117
+              },
+              {
+                "x": -2753,
+                "z": -2898,
+                "oceanFloorHeight": 111,
+                "surfaceHeight": 111
+              },
+              {
+                "x": -2881,
+                "z": -2834,
+                "oceanFloorHeight": 107,
+                "surfaceHeight": 107
+              },
+              {
+                "x": -2817,
+                "z": -2834,
+                "oceanFloorHeight": 108,
+                "surfaceHeight": 108
+              },
+              {
+                "x": -2753,
+                "z": -2834,
+                "oceanFloorHeight": 57,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2881,
+                "z": -2770,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": -2817,
+                "z": -2770,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -2753,
+                "z": -2770,
+                "oceanFloorHeight": 53,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 52,
+            "maximumSurfaceY": 116,
+            "wetSamples": 2,
+            "maximumCut": 9,
+            "maximumFill": 19,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 6
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 52,
+            "maximumSurfaceY": 116,
+            "wetSamples": 2,
+            "maximumCut": 9,
+            "maximumFill": 19,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 6
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 2,
+            "originX": 2812,
+            "originZ": 2841,
+            "selectedX": 2812,
+            "selectedZ": 2841,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2748,
+                "z": 2777,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 2812,
+                "z": 2777,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2876,
+                "z": 2777,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": 2748,
+                "z": 2841,
+                "oceanFloorHeight": 56,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2812,
+                "z": 2841,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2876,
+                "z": 2841,
+                "oceanFloorHeight": 62,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2748,
+                "z": 2905,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": 2812,
+                "z": 2905,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": 2876,
+                "z": 2905,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 55,
+            "maximumSurfaceY": 70,
+            "wetSamples": 3,
+            "maximumCut": 0,
+            "maximumFill": 16,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 55,
+            "maximumSurfaceY": 70,
+            "wetSamples": 3,
+            "maximumCut": 0,
+            "maximumFill": 16,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 3,
+            "originX": 2844,
+            "originZ": -2776,
+            "selectedX": 2844,
+            "selectedZ": -2776,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2780,
+                "z": -2840,
+                "oceanFloorHeight": 113,
+                "surfaceHeight": 113
+              },
+              {
+                "x": 2844,
+                "z": -2840,
+                "oceanFloorHeight": 112,
+                "surfaceHeight": 112
+              },
+              {
+                "x": 2908,
+                "z": -2840,
+                "oceanFloorHeight": 110,
+                "surfaceHeight": 110
+              },
+              {
+                "x": 2780,
+                "z": -2776,
+                "oceanFloorHeight": 129,
+                "surfaceHeight": 129
+              },
+              {
+                "x": 2844,
+                "z": -2776,
+                "oceanFloorHeight": 117,
+                "surfaceHeight": 117
+              },
+              {
+                "x": 2908,
+                "z": -2776,
+                "oceanFloorHeight": 110,
+                "surfaceHeight": 110
+              },
+              {
+                "x": 2780,
+                "z": -2712,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              },
+              {
+                "x": 2844,
+                "z": -2712,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2908,
+                "z": -2712,
+                "oceanFloorHeight": 42,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 41,
+            "maximumSurfaceY": 128,
+            "wetSamples": 1,
+            "maximumCut": 15,
+            "maximumFill": 30,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 7
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 41,
+            "maximumSurfaceY": 128,
+            "wetSamples": 1,
+            "maximumCut": 15,
+            "maximumFill": 30,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 7
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 4,
+            "originX": -2822,
+            "originZ": 2642,
+            "selectedX": -2758,
+            "selectedZ": 2706,
+            "radius": 64,
+            "candidateIndex": 8,
+            "sampledCoordinates": 25,
+            "outcome": "RELOCATED",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -2822,
+                "z": 2642,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              },
+              {
+                "x": -2758,
+                "z": 2642,
+                "oceanFloorHeight": 76,
+                "surfaceHeight": 76
+              },
+              {
+                "x": -2694,
+                "z": 2642,
+                "oceanFloorHeight": 73,
+                "surfaceHeight": 73
+              },
+              {
+                "x": -2822,
+                "z": 2706,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -2758,
+                "z": 2706,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -2694,
+                "z": 2706,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": -2822,
+                "z": 2770,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -2758,
+                "z": 2770,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": -2694,
+                "z": 2770,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 44,
+            "maximumSurfaceY": 76,
+            "wetSamples": 2,
+            "maximumCut": 1,
+            "maximumFill": 27,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 75,
+            "wetSamples": 0,
+            "maximumCut": 1,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 5,
+            "originX": 75,
+            "originZ": -2709,
+            "selectedX": 11,
+            "selectedZ": -2645,
+            "radius": 64,
+            "candidateIndex": 7,
+            "sampledCoordinates": 24,
+            "outcome": "RELOCATED",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -53,
+                "z": -2709,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": 11,
+                "z": -2709,
+                "oceanFloorHeight": 65,
+                "surfaceHeight": 65
+              },
+              {
+                "x": 75,
+                "z": -2709,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -53,
+                "z": -2645,
+                "oceanFloorHeight": 73,
+                "surfaceHeight": 73
+              },
+              {
+                "x": 11,
+                "z": -2645,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              },
+              {
+                "x": 75,
+                "z": -2645,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -53,
+                "z": -2581,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": 11,
+                "z": -2581,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": 75,
+                "z": -2581,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "EXCESS_FILL",
+            "minimumSurfaceY": 62,
+            "maximumSurfaceY": 73,
+            "wetSamples": 0,
+            "maximumCut": 2,
+            "maximumFill": 9,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 73,
+            "wetSamples": 0,
+            "maximumCut": 2,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 6,
+            "originX": 41,
+            "originZ": 2820,
+            "selectedX": 41,
+            "selectedZ": 2820,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -23,
+                "z": 2756,
+                "oceanFloorHeight": 50,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 41,
+                "z": 2756,
+                "oceanFloorHeight": 42,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 105,
+                "z": 2756,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -23,
+                "z": 2820,
+                "oceanFloorHeight": 50,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 41,
+                "z": 2820,
+                "oceanFloorHeight": 43,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 105,
+                "z": 2820,
+                "oceanFloorHeight": 38,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -23,
+                "z": 2884,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 41,
+                "z": 2884,
+                "oceanFloorHeight": 51,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 105,
+                "z": 2884,
+                "oceanFloorHeight": 39,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 37,
+            "maximumSurfaceY": 50,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 34,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 37,
+            "maximumSurfaceY": 50,
+            "wetSamples": 9,
+            "maximumCut": 0,
+            "maximumFill": 34,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 7,
+            "originX": -2676,
+            "originZ": 27,
+            "selectedX": -2676,
+            "selectedZ": 27,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": -2740,
+                "z": -37,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2676,
+                "z": -37,
+                "oceanFloorHeight": 43,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2612,
+                "z": -37,
+                "oceanFloorHeight": 49,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2740,
+                "z": 27,
+                "oceanFloorHeight": 48,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2676,
+                "z": 27,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2612,
+                "z": 27,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": -2740,
+                "z": 91,
+                "oceanFloorHeight": 47,
+                "surfaceHeight": 63
+              },
+              {
+                "x": -2676,
+                "z": 91,
+                "oceanFloorHeight": 96,
+                "surfaceHeight": 96
+              },
+              {
+                "x": -2612,
+                "z": 91,
+                "oceanFloorHeight": 85,
+                "surfaceHeight": 85
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 42,
+            "maximumSurfaceY": 95,
+            "wetSamples": 6,
+            "maximumCut": 6,
+            "maximumFill": 29,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 3
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 42,
+            "maximumSurfaceY": 95,
+            "wetSamples": 6,
+            "maximumCut": 6,
+            "maximumFill": 29,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 3
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 8,
+            "originX": 2711,
+            "originZ": 35,
+            "selectedX": 2711,
+            "selectedZ": 35,
+            "radius": 64,
+            "candidateIndex": -1,
+            "sampledCoordinates": 25,
+            "outcome": "UNSUITABLE",
+            "reason": "NO_SUITABLE_CANDIDATE",
+            "samples": [
+              {
+                "x": 2647,
+                "z": -29,
+                "oceanFloorHeight": 61,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2711,
+                "z": -29,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2775,
+                "z": -29,
+                "oceanFloorHeight": 55,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2647,
+                "z": 35,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2711,
+                "z": 35,
+                "oceanFloorHeight": 54,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2775,
+                "z": 35,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": 2647,
+                "z": 99,
+                "oceanFloorHeight": 60,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2711,
+                "z": 99,
+                "oceanFloorHeight": 56,
+                "surfaceHeight": 63
+              },
+              {
+                "x": 2775,
+                "z": 99,
+                "oceanFloorHeight": 63,
+                "surfaceHeight": 63
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 53,
+            "maximumSurfaceY": 63,
+            "wetSamples": 6,
+            "maximumCut": 0,
+            "maximumFill": 18,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          },
+          "retainedAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 53,
+            "maximumSurfaceY": 63,
+            "wetSamples": 6,
+            "maximumCut": 0,
+            "maximumFill": 18,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        }
+      ]
+    }
+  ]
+}

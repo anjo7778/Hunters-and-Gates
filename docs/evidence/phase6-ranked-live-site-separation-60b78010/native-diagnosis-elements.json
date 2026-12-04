@@ -1,0 +1,92 @@
+[
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/GateOpener.claimSite.bytecode.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2e30fe1c190ea3d5e0c726c4f50df07720cec1ab"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/GateOpener.openAt-releaseSite.bytecode.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "72d559939e197d6f297683706603134a058914ed"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/InstanceHousekeeping.class.selected.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0d9ab075a7f31bd11d0b5cbfeb904bee1627a38d"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0c4968745236d5310ecf1cbd804552b867175875"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/SoloCraftCompat.class.selected.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "403d3a7723c7ec4604993a2312da8dfac0e12d7a"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/demon_kingdom_shrine.original.nbt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "91532b7bd76b3160a40dd4507e09ee2ea6fceb05"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/diagnosis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c90c8afe27778a5c67fdf464ad8c59c200000845"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f28f18b15d521702ceae9f0148c4e971c1a55094"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/native-input-identities.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fdc85ac98e358210284b842cb91cc533de84f63e"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/native-instance-prune.bytecode.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fee3789549ab30b09b6bc231a6b3744499350335"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/original-source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4127912bb4d342ff22748515253cdf9f205713c3"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/read_structure.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5d6f05a819e95a9934d13b0c44718d25fad16077"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/same-run-original-lines.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ceebe1843ab925a60634ce3f7ac17f2dc315e0f0"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/selected-result-fields.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1655fe1ea98447256cf1c07527fb03accb420c4b"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-s-overlap-c2783825/shrine-resource-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5687f793521eeed6e479a8b82fcb99f0990a821f"
+  }
+]

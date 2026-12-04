@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "root_independent_original29ce_bytes_and_inventory_review",
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "run": 47323049240,
+  "job": 145007136142,
+  "attempt": 1,
+  "bundle_files": 23,
+  "bundle_bytes": 379158,
+  "all_bundle_git_hashes_verified": true,
+  "artifact": 15837660531,
+  "artifact_identity": {
+    "bytes": 10330225,
+    "sha256": "be16da6aedd2c5c0a98e352bddde99cf094215cbac6cca375ce3b2646eb082f8",
+    "git_blob": "102f82db2a40c36f5dea3df1edb6c6fe3fc0625a"
+  },
+  "all_30_zip_members_crc_verified_and_exact_extracted_bytes": true,
+  "png_count": 27,
+  "lossless_original_streams": [
+    {
+      "stored": "original-collector.log.txt.gz",
+      "original": "originals/diagnostic-latest.log.txt",
+      "bytes": 259834,
+      "sha256": "120b8a680f93ffbe2a19bd42b16023c306cf4078b9ab45e9c62bc5042b68e196",
+      "git_blob": "b9376e69d83d3bfc18a4bad914156bf8e628d72f",
+      "byte_equal": true
+    },
+    {
+      "stored": "original-hosted-job.log.txt.gz",
+      "original": "original-job.log.txt",
+      "bytes": 765508,
+      "sha256": "2818bf9e0011170e7a9a51d8ee1d89e6b5b463c2ca0161204151a09bf02fe1f4",
+      "git_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb",
+      "byte_equal": true
+    }
+  ],
+  "original_report": {
+    "bytes": 116938,
+    "sha256": "53c41e043f9b61e42fdb1e5fe482b7061ce166978c2d4687374f4b09895cb085",
+    "git_blob": "6eea19529aff009997f8a52fe0cd901fe653f401"
+  },
+  "original_watchdog": {
+    "bytes": 16188,
+    "sha256": "922951f730db7347873a0a11788a954b296f62f312b7327ce7be4a29ad11dcbc",
+    "git_blob": "ea0c3f62f96d78ca733cbbd5975caca27dbff9d5"
+  },
+  "status": "failed",
+  "completed_checks": 631,
+  "current_step": "international_train tickets physical lectern synchronized",
+  "limits": [
+    "The original hosted runtime failed and hosted strict step was skipped; assigned CI owner replayed unchanged strict locally and retained its failure.",
+    "No rail admission/path snapshot exists in this report. Absence is not proof that no calls occurred.",
+    "No second original tool retrieval, new native/JVM execution, gameplay acceptance or source mutation."
+  ]
+}

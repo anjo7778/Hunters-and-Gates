@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr206_fresh_registration_and_sole_original_allocation",
+  "recorded_utc": "2026-12-04 08:48:07 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 206,
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "head_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "head_parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "test_merge": {
+    "sha": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    ],
+    "head_tree_equal": true,
+    "actual_checkout_evidence": "Pending each terminal original manifest/log; Git API generated merge binding is independently verified."
+  },
+  "immutable_source_reviews": {
+    "declared19_and_21_triggers": "606352f6095a91361b0542b946a325112ab0b6d9",
+    "complete_final_tree": "7c794e3d04b95f6ad77777ac48f3cdfde8b7a140"
+  },
+  "registration": {
+    "workflow_count": 8,
+    "required_executing_leaves": 21,
+    "all_api_heads_exact": true,
+    "all_attempts": 1,
+    "created_at": "2026-12-04T08:46:15Z",
+    "status_counts": {
+      "in_progress": 13,
+      "queued": 6,
+      "success": 2
+    },
+    "publisher": "Excluded: original unchanged push-only release guard."
+  },
+  "leaves": [
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930309373,
+      "job_name": "build-and-test",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 9,
+          "name": "Validate pack definition"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_native_systems",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930309670,
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 6,
+          "name": "Prepare verified optional city fixture"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930309679,
+      "job_name": "native-staff / native-staff-candidate",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:18Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 8,
+          "name": "Fetch existing hash-pinned dependencies"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_native_systems",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930309723,
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:18Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 6,
+          "name": "Prepare verified optional city fixture"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930309767,
+      "job_name": "client-smoke / rendered-client",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:18Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 6,
+          "name": "Prepare verified complete client pack"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_client_acceptance",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930309784,
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 5,
+          "name": "Install native display and software OpenGL"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_client_acceptance",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930310228,
+      "job_name": "city-smoke / rendered-cities",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "queued",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:16Z",
+      "completed_at": null,
+      "active_steps": [],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_client_acceptance",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930310263,
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "queued",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:16Z",
+      "completed_at": null,
+      "active_steps": [],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930310287,
+      "job_name": "city-smoke / city-disabled-order-control",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:24Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 6,
+          "name": "Generate forward control in an ordinary fresh city-disabled world"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930310317,
+      "job_name": "modern-smoke / native-modern",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "queued",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:16Z",
+      "completed_at": null,
+      "active_steps": [],
+      "failed_steps": [],
+      "sole_original_owner": "/root/phase6_ci_audit",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930310495,
+      "job_name": "modern-smoke / rendered-journeys",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "queued",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:16Z",
+      "completed_at": null,
+      "active_steps": [],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_client_acceptance",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47300429954,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930310804,
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "queued",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:16Z",
+      "completed_at": null,
+      "active_steps": [],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "run_id": 47300429883,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930308192,
+      "job_name": "currency-trial",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 7,
+          "name": "Test actual installed optional currency projection and wallet conservation"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/history-rules.yml",
+      "run_id": 47300429902,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930308857,
+      "job_name": "history-rules",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": "2026-12-04T08:46:41Z",
+      "active_steps": [],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "run_id": 47300429836,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930308367,
+      "job_name": "upgrade",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 3,
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "run_id": 47300429933,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930309858,
+      "job_name": "native-process-restart (windows-latest, Windows)",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:18Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 6,
+          "name": "Fetch hash-verified original native runtime"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_native_systems",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "run_id": 47300429933,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930310455,
+      "job_name": "native-process-restart (ubuntu-latest, Linux)",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "queued",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:16Z",
+      "completed_at": null,
+      "active_steps": [],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_native_systems",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/compatibility.yml",
+      "run_id": 47300429921,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930308755,
+      "job_name": "compatibility",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 7,
+          "name": "Validate definition and transaction regression tests"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "run_id": 47300429840,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930308374,
+      "job_name": "windows-workshop-qualification",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:18Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 6,
+          "name": "Prepare hash-verified pinned native dependencies"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_native_systems",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "run_id": 47300429840,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930308854,
+      "job_name": "exact-workshop-preflight",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "in_progress",
+      "job_conclusion": null,
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": null,
+      "active_steps": [
+        {
+          "number": 7,
+          "name": "Compile exact combined source, unit and native fixture classes"
+        }
+      ],
+      "failed_steps": [],
+      "sole_original_owner": "/root/merge_native_systems",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    },
+    {
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "run_id": 47300429965,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "api_run_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_id": 144930308363,
+      "job_name": "audit",
+      "api_job_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "started_at": "2026-12-04T08:46:17Z",
+      "completed_at": "2026-12-04T08:46:23Z",
+      "active_steps": [],
+      "failed_steps": [],
+      "sole_original_owner": "/root",
+      "terminal_original_artifact_id": null,
+      "original_evidence_status": "Not inspected by this registration ledger; sole owner will bind original bytes and outcomes."
+    }
+  ],
+  "prior_source": {
+    "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "terminal_ledger": "13293deba904d5e8ed0f266183c758ef2ebe2d2e",
+    "outcome": "18 passed /3 failed remains preserved; none counts for60b."
+  },
+  "limits": [
+    "Registration and API statuses are not original-byte/native/strict acceptance.",
+    "Every terminal original is owned once as listed; no rerun/cancel/ref action by this ledger.",
+    "Native-modern is the only terminal-original lane owned by phase6_ci_audit; global metadata monitoring is read-only."
+  ]
+}

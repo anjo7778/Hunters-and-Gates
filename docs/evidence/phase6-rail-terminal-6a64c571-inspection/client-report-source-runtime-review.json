@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "independent_6a64_periodic_reporting_runtime_source_analysis",
+  "source_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "original_report": {
+    "size_bytes": 1246627,
+    "sha256": "2d638f33f7a5941d0faf0ed90a400d78af0de63be6f1bdc4dbe7fe271b0a4958",
+    "git_blob": "ff22eda561861e46d97062f4cc4788d52ce4aabc"
+  },
+  "derived_selection": {
+    "size_bytes": 19186,
+    "sha256": "c2069371b578e9b0476ee8a07628bb38d2cb69c414d08e0c5b4f8367a2a81aea",
+    "git_blob": "8fba8d100e82a6b20dae64878d828ae4dd2ba821"
+  },
+  "source_binding": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 56287,
+      "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df",
+      "git_blob": "96df6c910ff834e25d2aa9fded7acb37e9d28793"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 116878,
+      "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+      "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "size_bytes": 14559,
+      "sha256": "7485276e789cd9d14752c3e71d240827612cf1e9f8d27cd3daa0e6d5d50ef21e",
+      "git_blob": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernObserverProtection.java",
+      "size_bytes": 5050,
+      "sha256": "93a9ab2b2720fcee2a242a53bcec0356ac839c9acdaf8dce3a39e7c0442d4289",
+      "git_blob": "f6600c975446c5c1fbbdf3b5b2d5d145a755fbb9"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeServerCostMixin.java",
+      "size_bytes": 1005,
+      "sha256": "65c103411ca4e9b101d4b3364e439725e0363a36d5cbf24218e06297c77f4201",
+      "git_blob": "50a5694638ff477f6d85e8c94990f5dfc297a6c4"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeTransportCostMixin.java",
+      "size_bytes": 1130,
+      "sha256": "6a5d11021b25a38e00d7c422a54258d8f29c5c89b98f5637eb21ed5a9eb2bc8a",
+      "git_blob": "d1408de3e7a4088840b28fab535590704346ac3e"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeWorkCostMixin.java",
+      "size_bytes": 814,
+      "sha256": "d694beddebcbfbdf72857c3e9dc11a3244091ab98e45f2a9196577a4a27f7854",
+      "git_blob": "73616b63419ab451e40eec61f353522f6a022f30"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeLevelAccess.java",
+      "size_bytes": 470,
+      "sha256": "ec4bc194a3b83a2fca1a798683137dc3c0359b090997587d5bb2d5eceedfaa0e",
+      "git_blob": "6c9fc9d7b1dc075aff78efa7db2c2bb81283ee78"
+    }
+  ],
+  "conclusion": "No unbounded report-retention or periodic-serialization mechanism was established as the cause of the long active native server ticks. Original report evidence and source point to a real server-tick delay that this aggregate instrumentation cannot localize. No performance repair is proposed.",
+  "source_findings": [
+    {
+      "source": "RenderedModernWorldSmoke.java:529-560,568-598",
+      "finding": "Client Post tick samples memory and publishes a full report when15s wall time has elapsed; reports also publish at actual step transitions. Memory is a180-row ring, not an append-only history. Passed steps/screenshots/completed journeys grow with finite planned actions; current report has927 checks,45 screenshot metadata rows and14 journey/renderer entries."
+    },
+    {
+      "source": "RenderedModernWorldSmoke.java:579-597; CityFixtureWatchdog.java:43-102,223-229",
+      "finding": "Whole-report Gson serialization runs on the client caller, outside ModernRuntimeCostProbe.LOCK. Publication atomically writes a temporary result and retains one completed String under reportLock. Normal server nativeProgress uses the atomic deadline state, not reportLock. Watchdog thread traversal/JSON rewrite occurs only on timeout, not every active tick."
+    },
+    {
+      "source": "ModernRuntimeCostProbe.java:20-30,45-72,108-141,167-220",
+      "finding": "Cost retention is4 scalar sessions,3 fixed windows plus totals, and64 buckets per histogram. begin/end update counters only. Resource reads occur every20 active ticks plus each window's first sample; stores retain counts/high-water/scalars, not holders/entities. snapshot constructs fixed-size maps/lists under LOCK; subsequent full-report Gson is outside it."
+    },
+    {
+      "source": "ModernRuntimeServerCostMixin.java; ModernRuntimeTransportCostMixin.java",
+      "finding": "Server timing brackets MinecraftServer.tickServer HEAD to RETURN. It excludes scheduler sleep and resource sampling after the end timestamp. The transport metric brackets only first-party TransportService.advance, not every native MTR engine/world/chunk/save/network operation."
+    },
+    {
+      "source": "RenderedModernTransitJourneys.java:1110-1178",
+      "finding": "Native wait progress is bounded4096 rows, sampled only after an existing future completes; AIR polls at minimum5s and one pending future. First authoritative rider acknowledgement closes new polling. This report's AIR wait has18 rows and an85.481s boarding interval; it does not keep growing during native movement."
+    },
+    {
+      "source": "RenderedModernTransitJourneys.java:1286-1386; RenderedModernWorldSmoke.java:163-171",
+      "finding": "Server-side movement observations run at minimum10s wall cadence, retain32 rows maximum and serialize the current bounded ring for finite-JSON validation. Host map is capped32 named receipts. Original current AIR has18 rows,77,106 derived compact JSON bytes and5 fleet bodies; this is nonzero repeated work, but not unlimited accumulation."
+    },
+    {
+      "source": "RenderedModernWorldSmoke.java:481-486; RenderedModernTransitJourneys.java:1263",
+      "finding": "Each serverAwait Poll owns at most one pending server future. Passenger movement samples are capped256 plus fixed boundary samples; no loop queues unbounded observation tasks while the server is stalled."
+    },
+    {
+      "source": "RenderedModernWorldSmoke.java:580-581",
+      "finding": "Existing protocol/guide data is included only by terminal passed/failed finishAndSnapshot. A still-running report killed externally therefore lacks that trace. This is an evidence-retention gap, distinct from a measured slowdown cause; root separately authorized a nondestructive running snapshot."
+    }
+  ],
+  "observed_limits": {
+    "current_report_bytes": 1246627,
+    "current_report_status": "running",
+    "memory_samples": 180,
+    "air_memory_rows": 38,
+    "air_memory_wall_seconds": 557,
+    "air_memory_sample_gaps_seconds": [
+      15,
+      16
+    ],
+    "air_reported_gc_delta_millis": 9431,
+    "whole_jvm_cumulative_gc_millis": 42006,
+    "journey_server_samples": 62415,
+    "journey_server_sum_nanos": 980469973860,
+    "journey_server_max_nanos": 140668288000,
+    "transport_advance_max_nanos": 8069421,
+    "transport_advance_sum_nanos": 3025053050,
+    "transport_budget_violations": 0,
+    "resource_sample_total_nanos": 212105449,
+    "loaded_holders_high_water": 6004,
+    "visible_entities_high_water": 93
+  },
+  "qualifications": [
+    "Memory timestamps mark sampling before the accompanying report write; regular15–16s samples show continued client progress, not a direct duration measurement for every Gson/file operation.",
+    "Reported MemoryMXBean/GC fields describe the whole JVM; cumulative collection time is not a CPU profiler, complete pause attribution or proof of absent memory/host contention. It does not by itself explain the long observed native ticks.",
+    "Resource_observation_nanos times those reads before metric aggregation; it is not an upper bound on all observer/lock overhead.",
+    "Journey cost is aggregate across the whole journey window. Its maximum tick cannot be assigned to AIR or an exact method using this report alone; native peer's separate actual AIR chronology supplies phase-specific slowdown facts.",
+    "Five retained fleet bodies and bounded maps do not prove all native world processing is cheap;6004 visible-holder high-water is not6004 FULL/entity-ticking chunks.",
+    "A supported next diagnostic question is the actual active server-tick call stack/phase during the observed stall, separate from render-thread report serialization. No changed clock, deadline, actor, geometry, custody rule or speculative producer repair is justified by this review."
+  ],
+  "actions": {
+    "immutable_source_and_report_reads_only": true,
+    "original_job_log_requested": false,
+    "original_zip_requested": false,
+    "native_execution": false,
+    "source_or_refs_changed": false
+  }
+}

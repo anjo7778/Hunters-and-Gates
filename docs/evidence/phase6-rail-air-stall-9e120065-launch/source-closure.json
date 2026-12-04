@@ -1,0 +1,489 @@
+{
+  "schema": 1,
+  "kind": "exact_diagnostic_source_closure",
+  "observed_at_utc": "2026-12-04 14:10:54 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "sole_parent": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "remote_tree_truncated": false,
+  "remote_tree_leaves": 6050,
+  "remote_tree_entries": 6744,
+  "prior_source_closure_blob": "d2c6302e9c87d92580d40773b20ba7b25c628bc4",
+  "prior_files_preserved": 51,
+  "prior_existing_closure_entries_updated": 2,
+  "added_closure_entries": 3,
+  "source_files": 56,
+  "source_bytes": 1311591,
+  "executed_workflow": ".github/workflows/phase6-rail-air-stall-observation.yml",
+  "replaced_closure_workflow_entry": {
+    "path": ".github/workflows/phase6-rail-terminal-diagnostic.yml",
+    "actual_preserved_git_blob": "27693e2f706d4dac03edb0ca23622b0a589d49da",
+    "meaning": "Only the focused closure's executed-wrapper entry switches. The prior workflow itself remains byte-identical in the actual source tree."
+  },
+  "inventory_correction": "Prior54 omitted ModernRuntimeCostProbe. Adding that modified probe and the new helper, while switching the executed wrapper, yields56. No inherited source file was arbitrarily removed to force55.",
+  "expected_branch": "diagnostic/phase6-rail-air-stall-observation-20261204",
+  "run_id": null,
+  "job_id": null,
+  "allocation_status": "Actual source commit is bound; branch/run/job were not yet allocated at this receipt.",
+  "files": [
+    {
+      "path": ".github/workflows/city-client.yml",
+      "mode": "100644",
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "bytes": 7185,
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "mode": "100644",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "mode": "100644",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+      "git_blob": "2f2034e707a38991158fd48447658462c61ba834",
+      "bytes": 2238,
+      "sha256": "7431273ced1934602c0dfaf3a4761a48d851263e36c624e5ce1ae26ede4ecb22",
+      "mode": "100644",
+      "verification": "Exact frozen source/wrapper bytes independently Git-SHA1/SHA256 checked in V8; actual9e1200 tree tuple and size independently match."
+    },
+    {
+      "path": ".github/workflows/phase6-rail-approach-diagnostic.yml",
+      "mode": "100644",
+      "git_blob": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511",
+      "bytes": 2180,
+      "sha256": "2c641c3fb59e8200a00fa361985d834545f09df4313a98884b72e9d339e86c95",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": ".github/workflows/phase6-rail-protocol-diagnostic.yml",
+      "mode": "100644",
+      "git_blob": "32a84591206d379bc25be45e0dc71d1eda95470a",
+      "bytes": 2180,
+      "sha256": "a7483bd97ffa84f544957f462083a1782bf43bf8dd98f545d09e2bf9ae3f6fba",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "mode": "100644",
+      "verification": "Exact frozen source/wrapper bytes independently Git-SHA1/SHA256 checked in V8; actual9e1200 tree tuple and size independently match."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "bytes": 15639,
+      "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+      "mode": "100644",
+      "verification": "Exact frozen source/wrapper bytes independently Git-SHA1/SHA256 checked in V8; actual9e1200 tree tuple and size independently match."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+      "mode": "100644",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56",
+      "bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919",
+      "bytes": 32725,
+      "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+      "mode": "100644",
+      "verification": "Exact candidate source bytes independently hashed in V8 during frozen source review; actual9e1200 tree tuple and size now independently match."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "mode": "100644",
+      "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+      "bytes": 57072,
+      "sha256": null,
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+      "bytes": 116878,
+      "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "mode": "100644",
+      "verification": "Exact candidate source bytes independently hashed in V8 during frozen source review; actual9e1200 tree tuple and size now independently match."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "mode": "100644",
+      "git_blob": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "bytes": 1731,
+      "sha256": "986f85fec221860da75df6b0db50fde6e5b03eddfbaaf46c23e03a720f24ae3a",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "bytes": 5003,
+      "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "mode": "100644",
+      "git_blob": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "bytes": 425,
+      "sha256": "539db5aa68ae76805be0cce641438c19ba0cfe0b4c49cbb98fc680ec647ab8d3",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "mode": "100644",
+      "git_blob": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "bytes": 1862,
+      "sha256": "a08e3b558506270b663ef10ac638856e7d1ea78b90b116528dd102483501a161",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "git_blob": "862c667595f2e89c161df91696290dd648de69e0",
+      "bytes": 2584,
+      "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "mode": "100644",
+      "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf",
+      "bytes": 11429,
+      "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "git_blob": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "bytes": 857,
+      "sha256": "8726414fc1b1fdbc2717bb3c430e404403fc03f5d6b9011ffb0aa3474c52b2b4",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "git_blob": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "bytes": 456,
+      "sha256": "f50c858d3b15f3f16e7bba7bc4dcce2d2cd8318f8e64a942b820fb25c38b3792",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+      "mode": "100644",
+      "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2",
+      "bytes": 7901,
+      "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+      "mode": "100644",
+      "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+      "bytes": 8402,
+      "sha256": "8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java",
+      "mode": "100644",
+      "git_blob": "15587756fc00671e14f5510018c749f076b7b2f5",
+      "bytes": 1779,
+      "sha256": "23d32e887341209d94164aead341270d9c6e4cdd0ab696188c8bf1ea039268f0",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java",
+      "mode": "100644",
+      "git_blob": "9e2f4fd54d468d89d778225ad4fc196533a50202",
+      "bytes": 1996,
+      "sha256": "60095e3bba5f5c84951d6ea05fcef1ad95bf257d52fad167eec670b032f79cf6",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientRidingAccessor.java",
+      "mode": "100644",
+      "git_blob": "1eecc9c5427dac0259201e81a7f231ae286212b2",
+      "bytes": 417,
+      "sha256": "1e61c4c369305046815e22eb7fbebd8965394c2a0fa272de0ab8b0baff978a16",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrPassengerPacketMixin.java",
+      "mode": "100644",
+      "git_blob": "1ecaab79114e9671fc0f0f407baf9e2798333c62",
+      "bytes": 1083,
+      "sha256": "e891d6cd41ccd9fa7e76438a62db4d2ed7271e5ec8273cdff92cbf85d05de49c",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "mode": "100644",
+      "git_blob": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990",
+      "bytes": 275960,
+      "sha256": "c1341a653041f40407849cf096addc84f97e6ad1f9c25e577b31c764eb4d2aec",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "asset-library/modern-infrastructure.json",
+      "mode": "100644",
+      "git_blob": "75c643b7df40b615f3bde767f6e37416012a708c",
+      "bytes": 51737,
+      "sha256": "72c1caaefd9161949a1db4e529421ffd494cdf56f35b23174871af00cb85bd6b",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/city_physical_evidence.py",
+      "mode": "100644",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34",
+      "bytes": 22036,
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/city_terrain_evidence.py",
+      "mode": "100644",
+      "git_blob": "d64307545e026ccadd3f8447386feb908b08dc5f",
+      "bytes": 16432,
+      "sha256": "605def07698979b6ab3db928bfdcdd1cff59ecbc3fd76c02cf1ecf50f24ed3b7",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/compatibility.py",
+      "mode": "100644",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/family_evidence.py",
+      "mode": "100644",
+      "git_blob": "66226773f280865247c120dda8bdcb38a4597a50",
+      "bytes": 4892,
+      "sha256": "e5fc3f20ac4336be4c6615ebf976b52819a262244b4b83b0e89f4b0c4320b266",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/osteoforge_evidence.py",
+      "mode": "100644",
+      "git_blob": "20ba2196b6931670e65df645adf9232bb70dd273",
+      "bytes": 15031,
+      "sha256": "d107bc071ed6d73daa13abd2a3ba3390c1d49908a69e7e169e553654e0774654",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/packlib.py",
+      "mode": "100644",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/road_topology_evidence.py",
+      "mode": "100644",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2",
+      "bytes": 16692,
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/sans_eye_evidence.py",
+      "mode": "100644",
+      "git_blob": "0b9aab9d68e4367d657715aa98258a7c897e14fc",
+      "bytes": 19335,
+      "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/sans_menu_evidence.py",
+      "mode": "100644",
+      "git_blob": "45bb3744269127f0517af377707b243361112851",
+      "bytes": 18135,
+      "sha256": "2e6fa6c4d5b7cc2b1fbbe92374c3fe90ea0eb4cd40cf53ce0195a9121425ad75",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/sans_remote_evidence.py",
+      "mode": "100644",
+      "git_blob": "7ab6fa7310ebcc5f14c842a8d7d654b3fb87316d",
+      "bytes": 11810,
+      "sha256": "4f6ed43b7fb54c647ea3eedc98b1264736be5b2172e0769ed606ccf88abf27f6",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "mode": "100644",
+      "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+      "bytes": 14299,
+      "sha256": "6b3b3295a9a5b2af20f47e186c1a62802265bb309f308c273b1b7fc35ffce7da",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "mode": "100644",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+      "bytes": 34130,
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "mode": "100644",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+      "bytes": 38694,
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "mode": "100644",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "mode": "100644",
+      "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+      "bytes": 5336,
+      "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_interface_journeys.py",
+      "mode": "100644",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed",
+      "bytes": 14631,
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_modern_costs.py",
+      "mode": "100644",
+      "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422",
+      "bytes": 11744,
+      "sha256": "20dc6fabc49234ae498f4f9370c1fc0ae5cc076c59a5e93058bc6f3a38f325c4",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "mode": "100644",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "mode": "100644",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "mode": "100644",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_native_clock_pause.py",
+      "mode": "100644",
+      "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696",
+      "bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_native_gui_text.py",
+      "mode": "100644",
+      "git_blob": "3e85d86a8438e99fbe24b75762243267533d0aa6",
+      "bytes": 10828,
+      "sha256": "354e55467d58639e1769a34d63af614920428e88dfe5885bd58dbeb12d63298f",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_native_timetable.py",
+      "mode": "100644",
+      "git_blob": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e",
+      "bytes": 14618,
+      "sha256": "82e29cf021cab8ad285f0e3895300e433ffe4cd1f6cb133f8b1b8a12d7bc3ff0",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "mode": "100644",
+      "git_blob": "824b3582ca784a42cccb338f97566e90632f6764",
+      "bytes": 24705,
+      "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_phase2_controls.py",
+      "mode": "100644",
+      "git_blob": "16989c92a47464b8a6b01f94e5165014bfe17f46",
+      "bytes": 13574,
+      "sha256": "933e5d351afe68d198ce15942ea914f5bbb89b4dd136704f1c25a69611622931",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_phase2_render_budget.py",
+      "mode": "100644",
+      "git_blob": "b94e01141befd499fc5af465eb5d3e657381cdaf",
+      "bytes": 7176,
+      "sha256": "0ca7a33316bdebc5699073624cdf97350acef4ac2f5b80f9f6160c0d24b0d55e",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    },
+    {
+      "path": "tools/verify_tournament_enrollment.py",
+      "mode": "100644",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631",
+      "bytes": 9656,
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "verification": "Actual9e1200 remote tree has identical mode/type/Git blob/size to prior6a64 closure d2c6302e. Prior SHA256 is carried only through that identical Git identity; null remains unclaimed."
+    }
+  ],
+  "scope": "Focused original-source, verifier/import/assets and diagnostic-hook closure. All56 actual candidate Git mode/type/blob/size entries match. This is not an exhaustive Java dependency closure, compiled-byte reinspection, new native execution, artifact replay or gameplay acceptance. New source byte hashes were independently verified during frozen remote source review before the V8 reset; exact Git identities remain immutable. Retained prior SHA256 values are attributed to their unchanged prior closure.",
+  "source_review_refs": {
+    "sampler_peer": "514ce2f381856ffa4af34c03548c7829e0dc49d2",
+    "sampler_source_proof": "b29d048818865daa0eb4879d2d11ee2459a10e91",
+    "running_rail_source_map": "7d42843e1ef3b0f039eb160fbea5b3c294565d80",
+    "running_rail_native_peer": "e2a8f367b1691d50085ab981f074d3edacee79d9",
+    "wrapper_author_handoff": "6874ceac4d9fc9bb081d83dff38a8aef6185ac16",
+    "wrapper_peer": "fab71d1607ceecf028622f43cfc7fb7219bc3253"
+  },
+  "unchanged_original_evidence_scope": "No original native job log or ZIP was requested; terminal log ownership remains with phase6_ci_audit, exactly once after terminal. Root owns hosted-reader log import if that path is used."
+}

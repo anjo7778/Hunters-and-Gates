@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "Exact UTF-8 re-encoding of decoded original hosted job log returned by GitHub connector",
+  "run_id": 47227833394,
+  "job_id": 144686737579,
+  "javascript_utf16_characters": 3617453,
+  "split_lf_lines": 8732,
+  "chunks": 114,
+  "no_filter_or_reformat": true,
+  "utf8_bytes": {
+    "bytes": 3617587,
+    "sha256": "d50e64ab0b1e333651f4b70d61a590fb566a6962c0795f2a3367231968324af6",
+    "git_blob": "4083bcbb9f62e1a9bf8dfa06ccbcfb72257ddb72"
+  },
+  "retained_gzip": {
+    "bytes": 329012,
+    "sha256": "df1742302d796127bdffab716627a6ff49e81b4ccb402aad0a4fc55b249298c6",
+    "git_blob": "aa93972e7265ace68ebb3408fd00742dd76e5e78"
+  },
+  "newline_note": "Exact decoded text retained, including original LF/CR content; this is not a claim about an undocumented pre-decoding HTTP encoding."
+}

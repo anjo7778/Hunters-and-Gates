@@ -1,0 +1,32 @@
+{
+  "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+    "records": 2,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+    "records": 3,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+    "records": 4,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "gametest-results.xml": {
+    "records": 55,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "npc-aegis-acquisition/native.xml": {
+    "records": 1,
+    "failure": 1,
+    "error": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "phase6_slow_active_tick_observer_evidence_inventory",
+  "base_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "prefix": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/",
+  "actually_uploaded": true,
+  "entries": [
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/README.md",
+      "sha": "8fe521e14633109e11565998af2d846b6890d72f",
+      "bytes": 6034,
+      "sha256": "26cf4da68c9b2d73495e2beeacbce4474799c6b730f72e4e6c6fd6a213ca12ff"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/candidate.patch",
+      "sha": "658fc2e2d5c7da17b846f8dc8bce1593a42a427a",
+      "bytes": 19035,
+      "sha256": "b384606cf84bc1c99388fb747c6d82f2dd16868e587cda38daa2fa2d2e1bd085"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/source-manifest.json",
+      "sha": "171ebf9e4315bbdba9350d922e1a25117ffe7169",
+      "bytes": 1617,
+      "sha256": "78bfb8e0020ef9ad35da7c13c77045c08da0e0e3eb3b8cc49299162fd6b88db4"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/native-api-binding.json",
+      "sha": "f001cc38b2805d5b1bc87c4db7a93f3d2202d65c",
+      "bytes": 3221,
+      "sha256": "11a29ac10bb7e0255b0141a5269c44e0ce35e29cfaebda97f89406b728cbce9c"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/author-review.json",
+      "sha": "e77d96222697804bbc6ab2736f5bb706b5984c6a",
+      "bytes": 2940,
+      "sha256": "008b0e30ed18c3088656f045f2711a7e1395ffce90fd03b08ddf535edc056a70"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/controls.js",
+      "sha": "723d775f0490c7736cb3cd13b846fee81eb93f2f",
+      "bytes": 5047,
+      "sha256": "27655e2502643604d117093c4040aa1199bb4f77f99d922ae83f9960e0cac678"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/control-results.json",
+      "sha": "9a36e834d48013ace5324c1803aeb61e2db07878",
+      "bytes": 1743,
+      "sha256": "48c2bc8b675a083623b8148a84873e11e17a821d065d23d580a58cdc8774d865"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/apply-unified.js",
+      "sha": "46a11cbb1a58caf02ac8816ffa87a930f7bfe803",
+      "bytes": 1458,
+      "sha256": "320b3469aedabead37880c97e0346ec355683e630b0364c82581a12776b122e1"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/control-inputs.json",
+      "sha": "1594591e63373f2eb59d16b7f02306d1023c0525",
+      "bytes": 2258,
+      "sha256": "e86d434a5218c632e30e59ca306fe696da49b390d11e9ee0f5210b3546750640"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/ci-independent-review.json",
+      "sha": "514ce2f381856ffa4af34c03548c7829e0dc49d2",
+      "bytes": 9808,
+      "sha256": "a9ae2511225184bcd1aed32fbe226298e5256ae8fe2727ccbe31d7611844ee38"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/ci-source-check.json",
+      "sha": "b29d048818865daa0eb4879d2d11ee2459a10e91",
+      "bytes": 3685,
+      "sha256": "0940ad2c0700dc26f273031e6d746749b12fdb33d8314f2e009f6f8b0f4ab634"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/ci-patch-checker.js",
+      "sha": "4723a4e8603ce246b95a69fa07b3c1507f018eab",
+      "bytes": 2564,
+      "sha256": "51d127f8295f8ad51552217a87b15bf2308bec33f14be131fd2f6b2ed66c268f"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/root-source-review.json",
+      "sha": "6e5c0930e0791aca3070a7e48ac3a80e288d7f2a",
+      "bytes": 3848,
+      "sha256": "90115ada3b290840438928bd3944b831e67be0f50b3467b2c58d2c599ae0d81e"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/client-cleanup-composition-review.json",
+      "sha": "4570af26662e27db0999c85acbd633a1d61b941a",
+      "bytes": 6374,
+      "sha256": "0637bf9d1519763239c9178e46b0a01cbf8e1a99e89a73c95c06a20c8830b5e7"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/air-timing-source-review.json",
+      "sha": "596e74b618d2de2d4e1785916f83dc2be494082c",
+      "bytes": 19738,
+      "sha256": "91aed831d9e0f0e3aaa9fd1931b8e41846500bc74dd43a7f6ad2a3a18872fc07"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-main-core-86bfb683",
+  "scope": "failed main graph original evidence; no NPC acceptance",
+  "files": [
+    {
+      "path": "original-artifact-15792451682.zip",
+      "bytes": 815024,
+      "sha256": "d723b3092638a8b39020f5611d04bd65b90f3609db0b493d42ffd0e4651f29b8",
+      "git_blob": "67ea025989566077146c27766f0e15573b2020cb"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/native.xml",
+      "bytes": 831,
+      "sha256": "9fbe293d67d01eaab8e3b27177bb4e27d9736d3268735eb8cf179b96ef963763",
+      "git_blob": "6f08d77d517dfcee2b66060d63348f1fbeb7f6f2"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+      "bytes": 151546,
+      "sha256": "93f8f14908bb5e7fbe23c5873038f113f553f9c31ee6234d69ea3f419991b8a7",
+      "git_blob": "482e8ecee11412fcc11f127cc8dc36254d569386"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/diagnostics.json",
+      "bytes": 1239,
+      "sha256": "53e123b33f0508e82c74d570da9c8cdd20df8ffe2ba13b43026bbfc0aeefa979",
+      "git_blob": "07541984fa9857ac0da06b46e7728fcc0d8f000c"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/source-manifest.json",
+      "bytes": 1033352,
+      "sha256": "abc4f177c8878896a8093cc999fb818815d11947dcdb672e22f7aad3fd1ee7ec",
+      "git_blob": "47a510d606c1689fab11fda58f96fc18e17ecb6d"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "bytes": 243,
+      "sha256": "77fdc9b4e9c009bf721669aaf81ed10f15c8d508e902913a8f23d9e93df0bc9a",
+      "git_blob": "75a6654be0fbbd0f8b410f7b4cdbb4265ab3c293"
+    },
+    {
+      "path": "original-failure-review.json",
+      "bytes": 5688,
+      "sha256": "1d0c3812967eb3e72acede93f20e697d2ed5d575f166f0f70d501b5c0905af53",
+      "git_blob": "83deb9b81555424f2005f85562fc296f5136c375"
+    },
+    {
+      "path": "archive-review.json",
+      "bytes": 96316,
+      "sha256": "d8668f4faa1390ea5638b1362faed3aa5d58d2d9b03a10a67c752a33ef1e9195",
+      "git_blob": "c09707f4573617e8361e121c221874621d36057f"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "3dc9bafa2e96a12f95828ee2275b77c639e49faaaed29cae7c4053c8dfcfad99",
+      "git_blob": "8200799b555d92db5914e60bd4bedfa0a5150a90"
+    },
+    {
+      "path": "originals/result.json",
+      "bytes": 17956,
+      "sha256": "1f1b49d4f96adfec7638fb7b83672569012c59a437ed80e31d68ee269a87e79e",
+      "git_blob": "58e52add52d655c865cc0717ab5febc0f9db6223"
+    },
+    {
+      "path": "api-metadata.json",
+      "bytes": 1386,
+      "sha256": "b7bca80a38d7bc47befb77dab7f36ddeaba3d6534daed308bd7b870e706be014",
+      "git_blob": "7d0efd02648c9cfdf56ca44b1d89077a64c158d1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2510,
+      "sha256": "65954f23f26a56e8a65e20a09451621e7153400567464f02327c2895a4697446",
+      "git_blob": "4e4c18ae0bd1dfc1107376afa0a10f26e8c11a90"
+    },
+    {
+      "path": "replay-original-review.py",
+      "bytes": 5186,
+      "sha256": "24b678c62c19a997483c3782127cba501a3714e2f808e7eebeba3b067290061f",
+      "git_blob": "c49ff61953067633c6645f30cf8904ca6b06d9a1"
+    },
+    {
+      "path": "job-status.json",
+      "bytes": 312,
+      "sha256": "28151f552ab1a60a9f66d46a370ca7a918108b54ede77349d5422495896abdd0",
+      "git_blob": "6a4fcb107567d4cb9490312fc1635ea63ea01d5d"
+    }
+  ]
+}

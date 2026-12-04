@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "source": "c2783825d644d3d75201b10a9beab3674e3159d4",
+  "run_id": 47307849860,
+  "job_id": 144955327238,
+  "original_log": {
+    "size_bytes": 2168188,
+    "sha256": "bd92fb7d5cf2334839a0d11c51c2277cfc8332f2da868ff04194722285f49215",
+    "git_blob": "a9b46a54d2d7ed64b2c416627678b6ab0c231311"
+  },
+  "original_lines": [
+    13537,
+    13574
+  ],
+  "scope": "Parsed original hosted log payload; exact original timestamped excerpt retained separately.",
+  "snapshot": {
+    "schema": 1,
+    "capture_complete": true,
+    "block_entity_absent": false,
+    "scope": "held object returned by the original pre-generation site check",
+    "rank": "S",
+    "dungeon": "huntersgates:aetherium_vault_trial",
+    "dimension": "sololeveling:dungeon_dimension_s",
+    "fixture_lease": "f0b88c15-c068-4477-9754-b72de3adab98",
+    "fixture_active_same_object": true,
+    "fixture_instance_id": "",
+    "prior_block_count": 15818,
+    "site": [
+      6144,
+      96,
+      4096
+    ],
+    "layout_size": [
+      29,
+      13,
+      27
+    ],
+    "checked_position": [
+      6153,
+      97,
+      4122
+    ],
+    "block_entity_position": [
+      6153,
+      97,
+      4122
+    ],
+    "block_entity_type": "minecraft:chest",
+    "block_entity_class": "net.minecraft.world.level.block.entity.ChestBlockEntity",
+    "block_entity_removed": false,
+    "held_block_id": "minecraft:chest",
+    "held_block_state": "Block{minecraft:chest}[facing=east,type=single,waterlogged=false]"
+  }
+}

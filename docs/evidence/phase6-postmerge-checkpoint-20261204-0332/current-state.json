@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-04 03:32:17 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "task": "Finish Phase 6 source qualification, immutable publication, and separate released-pack activation",
+  "main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "main_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "active_addon": "0.6.0-alpha.1",
+  "target_addon": "0.6.0-alpha.2",
+  "release": {
+    "branch": "release/huntersgates-v0.6.0-alpha.2",
+    "head": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "run": 47242255457,
+    "status": "jobs registered; original city-order3 is running, other latest inspected jobs queued",
+    "publication_verified": false,
+    "activation": false
+  },
+  "original_release": {
+    "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "run": 47241328903,
+    "required_passes": 9,
+    "required_failures": 3,
+    "publisher": "skipped"
+  },
+  "diagnostic": {
+    "source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+    "run": 47253572949,
+    "core": {
+      "job": 144775143748,
+      "conclusion": "failure",
+      "boundary": "NPC acquisition and its strict verifier; full native/God passed, absence skipped",
+      "metadata_receipt": "592e744c95eb4ae25283c3ceddb09302bd9fd3f3"
+    },
+    "city": {
+      "job": 144775144069,
+      "conclusion": "success",
+      "metadata_receipt": "2437ede7f169f1ea77c602da544af133e7029fd7"
+    },
+    "modern": {
+      "job": 144775144027,
+      "conclusion": "success"
+    },
+    "original_artifacts": [
+      {
+        "kind": "core",
+        "id": 15804756950,
+        "name": "phase6-diagnostic-core-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+        "job_id": 144775143748,
+        "job_conclusion": "failure",
+        "size": 816463,
+        "sha256": "9280ff14a145b1a1e752b56fff130d7eda98f96797b7ffd5e914a0e74e0513d9"
+      },
+      {
+        "kind": "city",
+        "id": 15805081699,
+        "name": "phase6-diagnostic-city-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+        "job_id": 144775144069,
+        "job_conclusion": "success",
+        "size": 51408,
+        "sha256": "277a0cca3dabb9876f77c43f5dd0d977d5fa9fd3afbb37867f7a4fb3166ab1f8"
+      },
+      {
+        "kind": "modern",
+        "id": 15805802381,
+        "name": "phase6-diagnostic-modern-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+        "job_id": 144775144027,
+        "job_conclusion": "success",
+        "size": 96635,
+        "sha256": "a9a31e93b6bdcbcc61f460a53c502c95227708ab94b0637559bad9dfaf9215dd"
+      }
+    ]
+  },
+  "inspection": {
+    "branch": "diagnostic/phase6-postmerge-artifact-inspection-20261204",
+    "commit": "8d8eb13d9ff5d7fba78830b61e6a43d40e164ec1",
+    "tree": "43be0aea9efc184c2821f7311b965a16eed822ef",
+    "sole_parent": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "workflow": "ad89dfe3ffdf9579dccaebefc25dc37c88eaacc9",
+    "python": "41a9bdb6e8d02d4ffd7aad533f89f5fa59e29562",
+    "spec": "bfb4d9e18107995f3cfb4c0f24221b8b04f012e5",
+    "run": 47258802359,
+    "job": 144792805681,
+    "last_status": "queued",
+    "whole_tree_leaves_independently_verified": 5561,
+    "unchanged_base_leaves": 5560,
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "native_tests": false,
+    "original_zip_bytes": 964506,
+    "portable_zip_cap_bytes": 4194304,
+    "retention_days": 90,
+    "compiled_byte_reinspection": false,
+    "handoff": "ba4c555e66d7b436ed4e89aa1d7f8f09fef8115c",
+    "peer_reviews": [
+      "538bfd38bae5f6f11420b3e2ea62fac68846457c",
+      "ad4fb192e0858f711aa03eacae0064866e0d13ac"
+    ]
+  },
+  "new_main_journey_failure": {
+    "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "run": 47241475108,
+    "job": 144733602974,
+    "artifact": 15805680983,
+    "artifact_bytes": 8907867,
+    "artifact_api_sha256": "fd27e207e772079d25c8e90bf5f65984d68c7289bc724162ec952a25584636b2",
+    "original_decoded_log": "04ca654f8ce8fc246e53c342803b8e08332c3e2e",
+    "original_posture_line": "36e1e165a57ba23d0f80510c655061cd8885cfe3",
+    "failure": "Validated waiting platform height lost while walking into native international_train leg 1",
+    "measured_player_y": 83,
+    "validated_platform_y": 85,
+    "cause": "not established",
+    "owner": "merge_client_acceptance"
+  },
+  "passing_release_journey": {
+    "job": 144733224834,
+    "artifact": 15805676200,
+    "artifact_bytes": 19951734,
+    "artifact_api_sha256": "6451bc858949b3469c0108f1b82fadeba18bad38dfe4a6eb6907e365fb695d63",
+    "handoff": "0f0d5ef12bde32adf78eb70518b782260a4ed539",
+    "original_decoded_log": "c70f057c39a6b1a77879b8f4cc39a971685fef03",
+    "independent_archive_replay": false
+  },
+  "evidence_branch": {
+    "head": "9f222e702026a10afd9e63a5d9c865457f4cb7f5",
+    "tree": "d45def7f2c12d286b3cedc78c92be07c2c368c28"
+  },
+  "source_correction": {
+    "new_branch_or_pr_created": false,
+    "reason": "Awaiting failed NPC original observations and separate main train-boarding diagnosis",
+    "prepared_source_files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+        "bytes": 8786,
+        "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+        "base_blob": "692e24c6c31941df1f17db5673ab87eb6055e8bd"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+        "bytes": 56894,
+        "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+        "base_blob": "3dca49491454d409bcc5b5dd5992ac4e38af3210"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c7d01a89c89ab7be16187a519c2a74f92101517",
+        "bytes": 83870,
+        "sha256": "9aeae0879eeef869ed3b87ee01640d3cacb22ab12ecab06e4735c5da705b581f",
+        "base_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5c09bf57d660875c0d702573c232d19e635ede5b",
+        "bytes": 237675,
+        "sha256": "b7b5dfce7b8bdcf6c37820959926d8f68532839c1c5672a4acd746c685cee849",
+        "base_blob": "7d41e1170466099cbd61232b3e5f6179ed38d3a1",
+        "previous_blob": "742265b20c6f4b854cda7e1b372ec8278ad0d656"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f134d752407cf59d7b82eead1095ccea99503a8",
+        "bytes": 11911,
+        "sha256": "74114d8b58454f037efdb4923eb7a958fc4e647e2f8a8c7771e901fce36893ad",
+        "base_blob": "d7478a80cc6688ab766c9a6635530174ac064049"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32e1a09370bae147ffa9b7c0d70869c988586c80",
+        "bytes": 6094,
+        "sha256": "85ea07d2ee742b6774499be9e7c06428f8d7346f9aa63a4e0a868e090a07e670",
+        "base_blob": null
+      }
+    ]
+  },
+  "executor_status": "unavailable; no local JVM/Gradle/Minecraft/javap or local replay attempted",
+  "activation_output_review": "e87b714acd3b9c2f6bf3c9ef27b640eec2540236"
+}

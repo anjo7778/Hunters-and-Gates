@@ -1,0 +1,3705 @@
+Compiled from "HunterCombatAIManager.java"
+public final class com.nexshey.huntersociety.combat.HunterCombatAIManager {
+  public static final java.lang.String TAG_AI_INITIALIZED = "hs_ai_initialized";
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String TAG_FATIGUE = "hs_ai_fatigue";
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String TAG_GLOBAL_READY = "hs_ai_global_ready";
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String TAG_COMBAT_STARTED = "hs_ai_combat_started";
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String TAG_LAST_SKILL = "hs_ai_last_skill";
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String TAG_LAST_DECISION = "hs_ai_last_decision";
+    descriptor: Ljava/lang/String;
+
+  private static final java.lang.String TAG_COOLDOWN_PREFIX = "hs_ai_cd_";
+    descriptor: Ljava/lang/String;
+
+  private static final int DECISION_INTERVAL_TICKS = 10;
+    descriptor: I
+
+  private static final double TEAM_RADIUS = 30.0d;
+    descriptor: D
+
+  private com.nexshey.huntersociety.combat.HunterCombatAIManager();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static boolean ensureCombatProfile(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+    Code:
+       0: aload_0
+       1: invokestatic  #7                  // Method com/nexshey/huntersociety/combat/HunterSkillLibrary.ensureCombatProfile:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+       4: ireturn
+
+  public static void applyProfile(net.solocraft.entity.HunterEntity, com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)V
+    Code:
+       0: aload_0
+       1: ifnull        8
+       4: aload_1
+       5: ifnonnull     9
+       8: return
+       9: aload_1
+      10: invokestatic  #13                 // Method ensureCombatProfile:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+      13: pop
+      14: aload_0
+      15: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      18: astore_2
+      19: aload_2
+      20: ldc           #22                 // String hs_ai_initialized
+      22: invokevirtual #24                 // Method net/minecraft/nbt/CompoundTag.getBoolean:(Ljava/lang/String;)Z
+      25: ifne          72
+      28: aload_2
+      29: ldc           #22                 // String hs_ai_initialized
+      31: iconst_1
+      32: invokevirtual #30                 // Method net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V
+      35: aload_2
+      36: ldc           #34                 // String hs_ai_fatigue
+      38: aload_1
+      39: getfield      #36                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatFatigue:I
+      42: iconst_0
+      43: bipush        100
+      45: invokestatic  #42                 // Method clamp:(III)I
+      48: invokevirtual #46                 // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      51: aload_2
+      52: ldc           #50                 // String hs_ai_global_ready
+      54: lconst_0
+      55: invokevirtual #52                 // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+      58: aload_2
+      59: ldc           #56                 // String hs_ai_combat_started
+      61: lconst_0
+      62: invokevirtual #52                 // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+      65: aload_2
+      66: ldc           #58                 // String hs_ai_last_decision
+      68: lconst_0
+      69: invokevirtual #52                 // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+      72: aload_2
+      73: ldc           #60                 // String hs_ai_personality
+      75: aload_1
+      76: getfield      #62                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatPersonality:Ljava/lang/String;
+      79: invokestatic  #66                 // Method safe:(Ljava/lang/String;)Ljava/lang/String;
+      82: invokevirtual #70                 // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+      85: aload_2
+      86: ldc           #74                 // String hs_ai_strategy
+      88: aload_1
+      89: getfield      #76                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatStrategy:Ljava/lang/String;
+      92: invokestatic  #66                 // Method safe:(Ljava/lang/String;)Ljava/lang/String;
+      95: invokevirtual #70                 // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+      98: aload_2
+      99: ldc           #79                 // String hs_ai_skills
+     101: aload_1
+     102: getfield      #81                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatSkillLoadout:Ljava/lang/String;
+     105: invokestatic  #66                 // Method safe:(Ljava/lang/String;)Ljava/lang/String;
+     108: invokevirtual #70                 // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+     111: aload_1
+     112: getfield      #84                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.mageSpecialization:Ljava/lang/String;
+     115: ifnull        138
+     118: aload_1
+     119: getfield      #84                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.mageSpecialization:Ljava/lang/String;
+     122: invokevirtual #87                 // Method java/lang/String.isBlank:()Z
+     125: ifne          138
+     128: aload_2
+     129: ldc           #93                 // String hs_ai_mage_spec
+     131: aload_1
+     132: getfield      #84                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.mageSpecialization:Ljava/lang/String;
+     135: invokevirtual #70                 // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+     138: aload_0
+     139: aload_1
+     140: invokestatic  #95                 // Method com/nexshey/huntersociety/combat/CanonicalRulerVesselAI.bind:(Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)V
+     143: return
+
+  public static void captureRuntime(com.nexshey.huntersociety.data.SocietyHunterProfile, net.solocraft.entity.HunterEntity);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lnet/solocraft/entity/HunterEntity;)V
+    Code:
+       0: aload_0
+       1: ifnull        8
+       4: aload_1
+       5: ifnonnull     9
+       8: return
+       9: aload_0
+      10: aload_1
+      11: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      14: ldc           #34                 // String hs_ai_fatigue
+      16: invokevirtual #101                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      19: iconst_0
+      20: bipush        100
+      22: invokestatic  #42                 // Method clamp:(III)I
+      25: putfield      #36                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatFatigue:I
+      28: return
+
+  public static void tickEntity(net.solocraft.entity.HunterEntity);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;)V
+    Code:
+       0: aload_0
+       1: ifnull        21
+       4: aload_0
+       5: invokevirtual #105                // Method net/solocraft/entity/HunterEntity.level:()Lnet/minecraft/world/level/Level;
+       8: getfield      #109                // Field net/minecraft/world/level/Level.isClientSide:Z
+      11: ifne          21
+      14: aload_0
+      15: invokestatic  #115                // Method com/nexshey/huntersociety/presence/HunterPresenceManager.isSocietyCombatant:(Lnet/minecraft/world/entity/Entity;)Z
+      18: ifne          22
+      21: return
+      22: aload_0
+      23: invokevirtual #105                // Method net/solocraft/entity/HunterEntity.level:()Lnet/minecraft/world/level/Level;
+      26: astore_2
+      27: aload_2
+      28: instanceof    #121                // class net/minecraft/server/level/ServerLevel
+      31: ifeq          42
+      34: aload_2
+      35: checkcast     #121                // class net/minecraft/server/level/ServerLevel
+      38: astore_1
+      39: goto          43
+      42: return
+      43: aload_1
+      44: invokevirtual #123                // Method net/minecraft/server/level/ServerLevel.getServer:()Lnet/minecraft/server/MinecraftServer;
+      47: invokevirtual #127                // Method net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+      50: invokestatic  #133                // Method com/nexshey/huntersociety/data/HunterSocietySavedData.get:(Lnet/minecraft/server/level/ServerLevel;)Lcom/nexshey/huntersociety/data/HunterSocietySavedData;
+      53: astore_2
+      54: aload_2
+      55: aload_0
+      56: invokestatic  #139                // Method com/nexshey/huntersociety/presence/HunterPresenceManager.profileFor:(Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lnet/minecraft/world/entity/Entity;)Lcom/nexshey/huntersociety/data/SocietyHunterProfile;
+      59: astore_3
+      60: aload_3
+      61: ifnonnull     65
+      64: return
+      65: aload_3
+      66: invokestatic  #13                 // Method ensureCombatProfile:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+      69: ifeq          76
+      72: aload_2
+      73: invokevirtual #143                // Method com/nexshey/huntersociety/data/HunterSocietySavedData.setDirty:()V
+      76: aload_0
+      77: aload_3
+      78: invokestatic  #146                // Method applyProfile:(Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)V
+      81: aload_0
+      82: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      85: astore        4
+      87: aload_1
+      88: invokevirtual #149                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      91: lstore        5
+      93: aload_0
+      94: invokevirtual #153                // Method net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;
+      97: astore        7
+      99: aload         7
+     101: ifnull        146
+     104: aload         7
+     106: invokevirtual #157                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+     109: ifeq          138
+     112: aload         7
+     114: invokestatic  #115                // Method com/nexshey/huntersociety/presence/HunterPresenceManager.isSocietyCombatant:(Lnet/minecraft/world/entity/Entity;)Z
+     117: ifne          138
+     120: aload_0
+     121: aload         7
+     123: invokestatic  #162                // Method com/nexshey/huntersociety/combat/HunterThreatRules.isHostile:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+     126: ifeq          138
+     129: aload_0
+     130: aload         7
+     132: invokestatic  #168                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.canDetect:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Z
+     135: ifne          146
+     138: aload_0
+     139: aconst_null
+     140: invokevirtual #174                // Method net/solocraft/entity/HunterEntity.setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V
+     143: aconst_null
+     144: astore        7
+     146: aload_1
+     147: aload_0
+     148: aload_3
+     149: aload_2
+     150: invokestatic  #178                // Method inspectTeam:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;)Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;
+     153: astore        8
+     155: aload         7
+     157: ifnonnull     193
+     160: aload_0
+     161: invokestatic  #182                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.senseConcealedThreat:(Lnet/solocraft/entity/HunterEntity;)Lnet/minecraft/world/entity/LivingEntity;
+     164: astore        7
+     166: aload         7
+     168: ifnonnull     179
+     171: aload_0
+     172: aload         8
+     174: invokestatic  #186                // Method adoptTeamTarget:(Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;)Lnet/minecraft/world/entity/LivingEntity;
+     177: astore        7
+     179: aload         7
+     181: ifnull        193
+     184: aload_1
+     185: aload_0
+     186: aload_3
+     187: aload_2
+     188: invokestatic  #178                // Method inspectTeam:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;)Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;
+     191: astore        8
+     193: aload         7
+     195: ifnull        211
+     198: aload_0
+     199: invokestatic  #190                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.isConcealed:(Lnet/minecraft/world/entity/Entity;)Z
+     202: ifeq          211
+     205: aload_0
+     206: bipush        30
+     208: invokestatic  #193                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.markKillingIntent:(Lnet/minecraft/world/entity/Entity;I)V
+     211: aload_3
+     212: aload_0
+     213: aload         7
+     215: ifnull        222
+     218: iconst_1
+     219: goto          223
+     222: iconst_0
+     223: lload         5
+     225: aload_2
+     226: invokestatic  #197                // Method recoverFatigue:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lnet/solocraft/entity/HunterEntity;ZJLcom/nexshey/huntersociety/data/HunterSocietySavedData;)V
+     229: aload         7
+     231: ifnull        242
+     234: aload         7
+     236: invokevirtual #157                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+     239: ifne          263
+     242: aload         4
+     244: ldc           #56                 // String hs_ai_combat_started
+     246: lconst_0
+     247: invokevirtual #52                 // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+     250: aload_0
+     251: invokestatic  #201                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.clearEngagement:(Lnet/solocraft/entity/HunterEntity;)V
+     254: aload_1
+     255: aload_0
+     256: aload_3
+     257: lload         5
+     259: invokestatic  #207                // Method com/nexshey/huntersociety/combat/CanonicalRulerVesselAI.onOutOfCombat:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;J)V
+     262: return
+     263: aload_0
+     264: aload         7
+     266: lload         5
+     268: invokestatic  #211                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.beginEngagement:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;J)V
+     271: aload_0
+     272: aload         7
+     274: invokevirtual #215                // Method net/solocraft/entity/HunterEntity.distanceToSqr:(Lnet/minecraft/world/entity/Entity;)D
+     277: ldc2_w        #219                // double 144.0d
+     280: dcmpg
+     281: ifgt          288
+     284: aload_0
+     285: invokestatic  #221                // Method com/nexshey/huntersociety/equipment/HunterEquipmentManager.triggerCombat:(Lnet/solocraft/entity/HunterEntity;)V
+     288: aload         4
+     290: ldc           #56                 // String hs_ai_combat_started
+     292: invokevirtual #226                // Method net/minecraft/nbt/CompoundTag.getLong:(Ljava/lang/String;)J
+     295: lconst_0
+     296: lcmp
+     297: ifgt          309
+     300: aload         4
+     302: ldc           #56                 // String hs_ai_combat_started
+     304: lload         5
+     306: invokevirtual #52                 // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+     309: lload         5
+     311: aload         4
+     313: ldc           #50                 // String hs_ai_global_ready
+     315: invokevirtual #226                // Method net/minecraft/nbt/CompoundTag.getLong:(Ljava/lang/String;)J
+     318: lcmp
+     319: ifge          323
+     322: return
+     323: lload         5
+     325: aload         4
+     327: ldc           #58                 // String hs_ai_last_decision
+     329: invokevirtual #226                // Method net/minecraft/nbt/CompoundTag.getLong:(Ljava/lang/String;)J
+     332: lsub
+     333: ldc2_w        #230                // long 10l
+     336: lcmp
+     337: ifge          341
+     340: return
+     341: aload         4
+     343: ldc           #58                 // String hs_ai_last_decision
+     345: lload         5
+     347: invokevirtual #52                 // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+     350: aload_1
+     351: aload_0
+     352: aload         7
+     354: aload_3
+     355: aload_2
+     356: lload         5
+     358: invokestatic  #232                // Method com/nexshey/huntersociety/combat/CanonicalRulerVesselAI.tryUseVessel:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;J)Z
+     361: ifeq          365
+     364: return
+     365: aload_3
+     366: invokestatic  #236                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary.skillsFor:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Ljava/util/List;
+     369: astore        9
+     371: aload         9
+     373: invokeinterface #240,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     378: ifeq          382
+     381: return
+     382: aload_1
+     383: aload_0
+     384: aload         7
+     386: aload_3
+     387: aload         8
+     389: aload         9
+     391: lload         5
+     393: invokestatic  #245                // Method chooseAction:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;Ljava/util/List;J)Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Decision;
+     396: astore        10
+     398: aload         10
+     400: ifnull        417
+     403: aload         10
+     405: getfield      #249                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.utility:D
+     408: aload_3
+     409: aload_0
+     410: invokestatic  #255                // Method decisionThreshold:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lnet/solocraft/entity/HunterEntity;)D
+     413: dcmpg
+     414: ifge          418
+     417: return
+     418: aload_1
+     419: aload_0
+     420: aload         7
+     422: aload_3
+     423: aload         8
+     425: aload         10
+     427: getfield      #259                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.skill:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     430: aload         10
+     432: getfield      #263                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.accuracy:D
+     435: invokestatic  #266                // Method execute:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z
+     438: istore        11
+     440: iload         11
+     442: ifne          446
+     445: return
+     446: aload_0
+     447: aload         7
+     449: aload_3
+     450: aload         10
+     452: getfield      #259                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.skill:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     455: invokestatic  #270                // Method com/nexshey/huntersociety/combat/HunterCombatMovementManager.onSkillExecuted:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+     458: aload_3
+     459: aload         10
+     461: getfield      #259                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.skill:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     464: invokestatic  #276                // Method finalFatigueCost:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)I
+     467: istore        12
+     469: aload         4
+     471: ldc           #34                 // String hs_ai_fatigue
+     473: invokevirtual #101                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+     476: iload         12
+     478: iadd
+     479: iconst_0
+     480: bipush        100
+     482: invokestatic  #42                 // Method clamp:(III)I
+     485: istore        13
+     487: aload         4
+     489: ldc           #34                 // String hs_ai_fatigue
+     491: iload         13
+     493: invokevirtual #46                 // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+     496: aload_3
+     497: iload         13
+     499: putfield      #36                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatFatigue:I
+     502: aload_3
+     503: dup
+     504: getfield      #280                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatSkillsUsed:J
+     507: lconst_1
+     508: ladd
+     509: putfield      #280                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatSkillsUsed:J
+     512: aload         10
+     514: getfield      #259                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.skill:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     517: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     520: ifeq          533
+     523: aload_3
+     524: dup
+     525: getfield      #289                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatMajorSkillsUsed:J
+     528: lconst_1
+     529: ladd
+     530: putfield      #289                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatMajorSkillsUsed:J
+     533: aload         4
+     535: ldc_w         #292                // String hs_ai_last_skill
+     538: aload         10
+     540: getfield      #259                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.skill:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     543: invokevirtual #294                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.name:()Ljava/lang/String;
+     546: invokevirtual #70                 // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+     549: aload         4
+     551: aload         10
+     553: getfield      #259                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.skill:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     556: invokevirtual #294                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.name:()Ljava/lang/String;
+     559: invokestatic  #298                // Method cooldownKey:(Ljava/lang/String;)Ljava/lang/String;
+     562: lload         5
+     564: aload_3
+     565: aload         10
+     567: getfield      #259                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.skill:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     570: invokestatic  #301                // Method finalCooldown:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)I
+     573: i2l
+     574: ladd
+     575: invokevirtual #52                 // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+     578: aload         4
+     580: ldc           #50                 // String hs_ai_global_ready
+     582: lload         5
+     584: aload_3
+     585: invokestatic  #304                // Method globalSkillDelay:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)I
+     588: i2l
+     589: ladd
+     590: invokevirtual #52                 // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+     593: iload         13
+     595: bipush        95
+     597: if_icmplt     640
+     600: aload_0
+     601: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     604: dup
+     605: getstatic     #310                // Field net/minecraft/world/effect/MobEffects.WEAKNESS:Lnet/minecraft/core/Holder;
+     608: bipush        80
+     610: iconst_0
+     611: iconst_0
+     612: iconst_0
+     613: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     616: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     619: pop
+     620: aload_0
+     621: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     624: dup
+     625: getstatic     #323                // Field net/minecraft/world/effect/MobEffects.MOVEMENT_SLOWDOWN:Lnet/minecraft/core/Holder;
+     628: bipush        60
+     630: iconst_0
+     631: iconst_0
+     632: iconst_0
+     633: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     636: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     639: pop
+     640: aload_2
+     641: invokevirtual #143                // Method com/nexshey/huntersociety/data/HunterSocietySavedData.setDirty:()V
+     644: return
+
+  private static com.nexshey.huntersociety.combat.HunterCombatAIManager$Decision chooseAction(net.minecraft.server.level.ServerLevel, net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.combat.HunterCombatAIManager$TeamState, java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill>, long);
+    descriptor: (Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;Ljava/util/List;J)Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Decision;
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokevirtual #326                // Method net/solocraft/entity/HunterEntity.distanceTo:(Lnet/minecraft/world/entity/Entity;)F
+       5: f2d
+       6: dstore        8
+       8: aload_1
+       9: invokestatic  #330                // Method healthRatio:(Lnet/minecraft/world/entity/LivingEntity;)D
+      12: dstore        10
+      14: aload_2
+      15: invokestatic  #330                // Method healthRatio:(Lnet/minecraft/world/entity/LivingEntity;)D
+      18: dstore        12
+      20: aload_1
+      21: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      24: ldc           #34                 // String hs_ai_fatigue
+      26: invokevirtual #101                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      29: istore        14
+      31: lconst_0
+      32: lload         6
+      34: aload_1
+      35: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      38: ldc           #56                 // String hs_ai_combat_started
+      40: invokevirtual #226                // Method net/minecraft/nbt/CompoundTag.getLong:(Ljava/lang/String;)J
+      43: lsub
+      44: invokestatic  #334                // Method java/lang/Math.max:(JJ)J
+      47: lstore        15
+      49: aload_3
+      50: iload         14
+      52: invokestatic  #340                // Method decisionAccuracy:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;I)D
+      55: dstore        17
+      57: aload_0
+      58: aload_1
+      59: aload_2
+      60: aload_3
+      61: lload         6
+      63: aload         4
+      65: getfield      #344                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.enemyPressure:I
+      68: invokestatic  #349                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.intensity:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;JI)Lcom/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity;
+      71: astore        19
+      73: aload_0
+      74: aload_1
+      75: aload_2
+      76: aload_3
+      77: lload         6
+      79: invokestatic  #353                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.openingScore:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;J)D
+      82: dstore        20
+      84: aload_3
+      85: invokestatic  #357                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.requiredOpeningScore:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D
+      88: dstore        22
+      90: new           #361                // class java/util/Random
+      93: dup
+      94: lload         6
+      96: ldc2_w        #230                // long 10l
+      99: ldiv
+     100: aload_1
+     101: invokevirtual #363                // Method net/solocraft/entity/HunterEntity.getUUID:()Ljava/util/UUID;
+     104: invokevirtual #367                // Method java/util/UUID.getMostSignificantBits:()J
+     107: lxor
+     108: aload_1
+     109: invokevirtual #363                // Method net/solocraft/entity/HunterEntity.getUUID:()Ljava/util/UUID;
+     112: invokevirtual #372                // Method java/util/UUID.getLeastSignificantBits:()J
+     115: bipush        13
+     117: invokestatic  #375                // Method java/lang/Long.rotateLeft:(JI)J
+     120: lxor
+     121: invokespecial #381                // Method java/util/Random."<init>":(J)V
+     124: astore        24
+     126: aconst_null
+     127: astore        25
+     129: aload         5
+     131: invokeinterface #384,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     136: astore        26
+     138: aload         26
+     140: invokeinterface #388,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     145: ifeq          1592
+     148: aload         26
+     150: invokeinterface #393,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     155: checkcast     #285                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+     158: astore        27
+     160: lload         6
+     162: aload_1
+     163: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+     166: aload         27
+     168: invokevirtual #294                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.name:()Ljava/lang/String;
+     171: invokestatic  #298                // Method cooldownKey:(Ljava/lang/String;)Ljava/lang/String;
+     174: invokevirtual #226                // Method net/minecraft/nbt/CompoundTag.getLong:(Ljava/lang/String;)J
+     177: lcmp
+     178: ifge          184
+     181: goto          138
+     184: aload_3
+     185: aload         27
+     187: invokestatic  #276                // Method finalFatigueCost:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)I
+     190: istore        28
+     192: iload         14
+     194: iload         28
+     196: iadd
+     197: bipush        100
+     199: if_icmple     225
+     202: aload         4
+     204: getfield      #397                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.intensity:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     207: getstatic     #400                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.CRITICAL:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     210: if_acmpeq     225
+     213: dload         10
+     215: ldc2_w        #405                // double 0.2d
+     218: dcmpg
+     219: iflt          225
+     222: goto          138
+     225: aload         4
+     227: invokestatic  #407                // Method supportTarget:(Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;)Lnet/minecraft/world/entity/LivingEntity;
+     230: astore        29
+     232: ldc2_w        #411                // double 18.0d
+     235: aload         27
+     237: invokevirtual #413                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.potency:()D
+     240: ldc2_w        #417                // double 26.0d
+     243: dmul
+     244: dadd
+     245: dstore        30
+     247: dload         8
+     249: aload         27
+     251: invokevirtual #419                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.idealMinRange:()D
+     254: dcmpl
+     255: iflt          273
+     258: dload         8
+     260: aload         27
+     262: invokevirtual #422                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.idealMaxRange:()D
+     265: dcmpg
+     266: ifgt          273
+     269: iconst_1
+     270: goto          274
+     273: iconst_0
+     274: istore        32
+     276: dload         30
+     278: iload         32
+     280: ifeq          289
+     283: ldc2_w        #425                // double 19.0d
+     286: goto          311
+     289: ldc2_w        #427                // double 32.0d
+     292: dload         8
+     294: aload         27
+     296: invokestatic  #429                // Method midpoint:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)D
+     299: dsub
+     300: invokestatic  #433                // Method java/lang/Math.abs:(D)D
+     303: ldc2_w        #437                // double 3.0d
+     306: dmul
+     307: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+     310: dneg
+     311: dadd
+     312: dstore        30
+     314: getstatic     #443                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$1.$SwitchMap$com$nexshey$huntersociety$combat$HunterSkillLibrary$Kind:[I
+     317: aload         27
+     319: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     322: invokevirtual #453                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ordinal:()I
+     325: iaload
+     326: tableswitch   { // 1 to 10
+                     1: 380
+                     2: 435
+                     3: 486
+                     4: 513
+                     5: 555
+                     6: 603
+                     7: 638
+                     8: 721
+                     9: 721
+                    10: 783
+               default: 824
+          }
+     380: aload         29
+     382: ifnonnull     389
+     385: dconst_0
+     386: goto          396
+     389: dconst_1
+     390: aload         29
+     392: invokestatic  #330                // Method healthRatio:(Lnet/minecraft/world/entity/LivingEntity;)D
+     395: dsub
+     396: dstore        33
+     398: ldc2_w        #459                // double 8.0d
+     401: dload         33
+     403: ldc2_w        #461                // double 115.0d
+     406: dmul
+     407: dadd
+     408: dstore        30
+     410: aload         29
+     412: ifnull        424
+     415: dload         33
+     417: ldc2_w        #463                // double 0.12d
+     420: dcmpg
+     421: ifge          432
+     424: dload         30
+     426: ldc2_w        #465                // double 55.0d
+     429: dsub
+     430: dstore        30
+     432: goto          824
+     435: ldc2_w        #467                // double 5.0d
+     438: aload         4
+     440: getfield      #469                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.averageMissingHealth:D
+     443: ldc2_w        #472                // double 105.0d
+     446: dmul
+     447: dadd
+     448: aload         4
+     450: getfield      #474                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.criticalAllies:I
+     453: i2d
+     454: ldc2_w        #477                // double 16.0d
+     457: dmul
+     458: dadd
+     459: dstore        30
+     461: aload         4
+     463: getfield      #479                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.allies:Ljava/util/List;
+     466: invokeinterface #483,  1          // InterfaceMethod java/util/List.size:()I
+     471: iconst_1
+     472: if_icmpgt     824
+     475: dload         30
+     477: ldc2_w        #486                // double 22.0d
+     480: dsub
+     481: dstore        30
+     483: goto          824
+     486: dload         30
+     488: dconst_1
+     489: dload         10
+     491: dsub
+     492: ldc2_w        #488                // double 68.0d
+     495: dmul
+     496: aload         4
+     498: getfield      #474                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.criticalAllies:I
+     501: i2d
+     502: ldc2_w        #490                // double 10.0d
+     505: dmul
+     506: dadd
+     507: dadd
+     508: dstore        30
+     510: goto          824
+     513: dload         30
+     515: aload         4
+     517: getfield      #492                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.threatenedBackliners:I
+     520: i2d
+     521: ldc2_w        #495                // double 23.0d
+     524: dmul
+     525: aload         4
+     527: getfield      #479                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.allies:Ljava/util/List;
+     530: invokeinterface #483,  1          // InterfaceMethod java/util/List.size:()I
+     535: iconst_1
+     536: if_icmple     545
+     539: ldc2_w        #497                // double 14.0d
+     542: goto          548
+     545: ldc2_w        #499                // double -8.0d
+     548: dadd
+     549: dadd
+     550: dstore        30
+     552: goto          824
+     555: dload         30
+     557: aload         4
+     559: getfield      #479                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.allies:Ljava/util/List;
+     562: invokeinterface #483,  1          // InterfaceMethod java/util/List.size:()I
+     567: i2d
+     568: ldc2_w        #501                // double 4.0d
+     571: dmul
+     572: aload         4
+     574: getfield      #397                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.intensity:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     577: invokevirtual #503                // Method com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.ordinal:()I
+     580: getstatic     #504                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.HIGH:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     583: invokevirtual #503                // Method com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.ordinal:()I
+     586: if_icmplt     595
+     589: ldc2_w        #477                // double 16.0d
+     592: goto          596
+     595: dconst_0
+     596: dadd
+     597: dadd
+     598: dstore        30
+     600: goto          824
+     603: dload         30
+     605: dconst_1
+     606: dload         10
+     608: dsub
+     609: ldc2_w        #507                // double 50.0d
+     612: dmul
+     613: dload         8
+     615: ldc2_w        #437                // double 3.0d
+     618: dcmpg
+     619: ifge          628
+     622: ldc2_w        #509                // double 24.0d
+     625: goto          631
+     628: ldc2_w        #499                // double -8.0d
+     631: dadd
+     632: dadd
+     633: dstore        30
+     635: goto          824
+     638: aload_1
+     639: invokestatic  #190                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.isConcealed:(Lnet/minecraft/world/entity/Entity;)Z
+     642: ifeq          653
+     645: dload         30
+     647: ldc2_w        #511                // double 90.0d
+     650: dsub
+     651: dstore        30
+     653: dload         30
+     655: aload_3
+     656: getfield      #76                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatStrategy:Ljava/lang/String;
+     659: ldc_w         #513                // String AMBUSH
+     662: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     665: ifeq          674
+     668: ldc2_w        #486                // double 22.0d
+     671: goto          675
+     674: dconst_0
+     675: dadd
+     676: dstore        30
+     678: dload         30
+     680: dload         8
+     682: ldc2_w        #497                // double 14.0d
+     685: dcmpg
+     686: ifgt          695
+     689: ldc2_w        #519                // double 12.0d
+     692: goto          698
+     695: ldc2_w        #499                // double -8.0d
+     698: dadd
+     699: dstore        30
+     701: dload         10
+     703: ldc2_w        #521                // double 0.35d
+     706: dcmpg
+     707: ifge          824
+     710: dload         30
+     712: ldc2_w        #411                // double 18.0d
+     715: dadd
+     716: dstore        30
+     718: goto          824
+     721: dload         30
+     723: dload         12
+     725: ldc2_w        #521                // double 0.35d
+     728: dcmpg
+     729: ifge          738
+     732: ldc2_w        #509                // double 24.0d
+     735: goto          739
+     738: dconst_0
+     739: dadd
+     740: dstore        30
+     742: aload         4
+     744: getfield      #397                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.intensity:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     747: getstatic     #523                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.LOW:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     750: if_acmpne     761
+     753: dload         30
+     755: ldc2_w        #526                // double 33.0d
+     758: dsub
+     759: dstore        30
+     761: aload         4
+     763: getfield      #397                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.intensity:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     766: getstatic     #400                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.CRITICAL:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     769: if_acmpne     824
+     772: dload         30
+     774: ldc2_w        #417                // double 26.0d
+     777: dadd
+     778: dstore        30
+     780: goto          824
+     783: dload         30
+     785: aload         4
+     787: getfield      #344                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.enemyPressure:I
+     790: iconst_1
+     791: if_icmple     815
+     794: ldc2_w        #528                // double 25.0d
+     797: aload         4
+     799: getfield      #344                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.enemyPressure:I
+     802: iconst_1
+     803: isub
+     804: i2d
+     805: ldc2_w        #459                // double 8.0d
+     808: dmul
+     809: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+     812: goto          818
+     815: ldc2_w        #530                // double -5.0d
+     818: dadd
+     819: dstore        30
+     821: goto          824
+     824: aload         27
+     826: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     829: ifeq          941
+     832: aload         4
+     834: getfield      #532                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.advantage:D
+     837: ldc2_w        #535                // double 1.45d
+     840: dcmpl
+     841: ifle          864
+     844: aload         4
+     846: getfield      #469                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.averageMissingHealth:D
+     849: ldc2_w        #537                // double 0.25d
+     852: dcmpg
+     853: ifge          864
+     856: dload         30
+     858: ldc2_w        #417                // double 26.0d
+     861: dsub
+     862: dstore        30
+     864: aload         4
+     866: getfield      #532                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.advantage:D
+     869: ldc2_w        #539                // double 0.78d
+     872: dcmpg
+     873: ifge          884
+     876: dload         30
+     878: ldc2_w        #541                // double 17.0d
+     881: dadd
+     882: dstore        30
+     884: aload         19
+     886: getstatic     #543                // Field com/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity.OBSERVE:Lcom/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity;
+     889: if_acmpne     903
+     892: dload         30
+     894: ldc2_w        #549                // double 58.0d
+     897: dsub
+     898: dstore        30
+     900: goto          941
+     903: aload         19
+     905: getstatic     #551                // Field com/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity.NORMAL:Lcom/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity;
+     908: if_acmpne     922
+     911: dload         30
+     913: ldc2_w        #509                // double 24.0d
+     916: dsub
+     917: dstore        30
+     919: goto          941
+     922: aload         19
+     924: getstatic     #554                // Field com/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity.FULL_POWER:Lcom/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity;
+     927: invokevirtual #557                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity.atLeast:(Lcom/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity;)Z
+     930: ifeq          941
+     933: dload         30
+     935: ldc2_w        #519                // double 12.0d
+     938: dadd
+     939: dstore        30
+     941: aload         27
+     943: invokestatic  #561                // Method isOffensive:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)Z
+     946: ifeq          1001
+     949: aload         27
+     951: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     954: getstatic     #565                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     957: if_acmpeq     1001
+     960: dload         20
+     962: dload         22
+     964: dsub
+     965: dstore        33
+     967: dload         30
+     969: dload         33
+     971: aload         27
+     973: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     976: ifeq          985
+     979: ldc2_w        #569                // double 0.65d
+     982: goto          988
+     985: ldc2_w        #571                // double 0.38d
+     988: dmul
+     989: ldc2_w        #573                // double -22.0d
+     992: ldc2_w        #486                // double 22.0d
+     995: invokestatic  #575                // Method clamp:(DDD)D
+     998: dadd
+     999: dstore        30
+    1001: dload         30
+    1003: iload         28
+    1005: i2d
+    1006: ldc2_w        #521                // double 0.35d
+    1009: iload         14
+    1011: i2d
+    1012: ldc2_w        #578                // double 180.0d
+    1015: ddiv
+    1016: dadd
+    1017: dmul
+    1018: dsub
+    1019: dstore        30
+    1021: dload         30
+    1023: aload_3
+    1024: aload         27
+    1026: dload         12
+    1028: dload         10
+    1030: iload         14
+    1032: aload         4
+    1034: invokestatic  #580                // Method strategyModifier:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;DDILcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;)D
+    1037: dadd
+    1038: dstore        30
+    1040: aload_1
+    1041: invokestatic  #584                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.failedFrontalMemory:(Lnet/solocraft/entity/HunterEntity;)D
+    1044: dstore        33
+    1046: aload_1
+    1047: invokestatic  #588                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.kitingMemory:(Lnet/solocraft/entity/HunterEntity;)D
+    1050: dstore        35
+    1052: dload         33
+    1054: dconst_0
+    1055: dcmpl
+    1056: ifle          1125
+    1059: aload         27
+    1061: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1064: getstatic     #591                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1067: if_acmpeq     1081
+    1070: aload         27
+    1072: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1075: getstatic     #594                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1078: if_acmpne     1095
+    1081: dload         30
+    1083: dload         33
+    1085: ldc2_w        #477                // double 16.0d
+    1088: dmul
+    1089: dadd
+    1090: dstore        30
+    1092: goto          1125
+    1095: aload         27
+    1097: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1100: getstatic     #597                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1103: if_acmpne     1125
+    1106: aload_1
+    1107: aload_2
+    1108: invokestatic  #600                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.isFrontalExchange:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+    1111: ifeq          1125
+    1114: dload         30
+    1116: dload         33
+    1118: ldc2_w        #603                // double 13.0d
+    1121: dmul
+    1122: dsub
+    1123: dstore        30
+    1125: dload         35
+    1127: dconst_0
+    1128: dcmpl
+    1129: ifle          1176
+    1132: aload         27
+    1134: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1137: getstatic     #565                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1140: if_acmpeq     1165
+    1143: aload         27
+    1145: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1148: getstatic     #594                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1151: if_acmpeq     1165
+    1154: aload         27
+    1156: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1159: getstatic     #591                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1162: if_acmpne     1176
+    1165: dload         30
+    1167: dload         35
+    1169: ldc2_w        #411                // double 18.0d
+    1172: dmul
+    1173: dadd
+    1174: dstore        30
+    1176: aload_3
+    1177: getfield      #62                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatPersonality:Ljava/lang/String;
+    1180: invokestatic  #66                 // Method safe:(Ljava/lang/String;)Ljava/lang/String;
+    1183: getstatic     #605                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+    1186: invokevirtual #611                // Method java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;
+    1189: astore        37
+    1191: aload         37
+    1193: ldc_w         #615                // String AGGRESSIVE
+    1196: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1199: ifeq          1218
+    1202: aload         27
+    1204: invokestatic  #561                // Method isOffensive:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)Z
+    1207: ifeq          1218
+    1210: dload         30
+    1212: ldc2_w        #497                // double 14.0d
+    1215: dadd
+    1216: dstore        30
+    1218: aload         37
+    1220: ldc_w         #617                // String CAUTIOUS
+    1223: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1226: ifeq          1245
+    1229: aload         27
+    1231: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+    1234: ifeq          1245
+    1237: dload         30
+    1239: ldc2_w        #603                // double 13.0d
+    1242: dsub
+    1243: dstore        30
+    1245: aload         37
+    1247: ldc_w         #619                // String OPPORTUNIST
+    1250: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1253: ifeq          1281
+    1256: dload         12
+    1258: ldc2_w        #621                // double 0.42d
+    1261: dcmpg
+    1262: ifge          1281
+    1265: aload         27
+    1267: invokestatic  #561                // Method isOffensive:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)Z
+    1270: ifeq          1281
+    1273: dload         30
+    1275: ldc2_w        #411                // double 18.0d
+    1278: dadd
+    1279: dstore        30
+    1281: aload         37
+    1283: ldc_w         #623                // String PROTECTIVE
+    1286: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1289: ifne          1303
+    1292: aload         37
+    1294: ldc_w         #625                // String SUPPORTIVE
+    1297: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1300: ifeq          1355
+    1303: aload         27
+    1305: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1308: getstatic     #627                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1311: if_acmpeq     1347
+    1314: aload         27
+    1316: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1319: getstatic     #630                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1322: if_acmpeq     1347
+    1325: aload         27
+    1327: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1330: getstatic     #633                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1333: if_acmpeq     1347
+    1336: aload         27
+    1338: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1341: getstatic     #636                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.TAUNT:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1344: if_acmpne     1355
+    1347: dload         30
+    1349: ldc2_w        #639                // double 15.0d
+    1352: dadd
+    1353: dstore        30
+    1355: lload         15
+    1357: ldc2_w        #641                // long 70l
+    1360: lcmp
+    1361: ifge          1467
+    1364: iload         14
+    1366: bipush        20
+    1368: if_icmpge     1467
+    1371: aload         27
+    1373: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+    1376: ifeq          1467
+    1379: aload         19
+    1381: getstatic     #643                // Field com/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity.SERIOUS:Lcom/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity;
+    1384: invokevirtual #557                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity.atLeast:(Lcom/nexshey/huntersociety/combat/HunterCombatReasoningManager$CombatIntensity;)Z
+    1387: ifeq          1442
+    1390: dload         20
+    1392: dload         22
+    1394: dcmpl
+    1395: iflt          1442
+    1398: aload         37
+    1400: ldc_w         #615                // String AGGRESSIVE
+    1403: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1406: ifeq          1420
+    1409: dload         30
+    1411: ldc2_w        #603                // double 13.0d
+    1414: dadd
+    1415: dstore        30
+    1417: goto          1467
+    1420: aload         37
+    1422: ldc_w         #646                // String TACTICAL
+    1425: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1428: ifeq          1467
+    1431: dload         30
+    1433: ldc2_w        #467                // double 5.0d
+    1436: dadd
+    1437: dstore        30
+    1439: goto          1467
+    1442: dload         30
+    1444: aload         37
+    1446: ldc_w         #617                // String CAUTIOUS
+    1449: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1452: ifeq          1461
+    1455: ldc2_w        #486                // double 22.0d
+    1458: goto          1464
+    1461: ldc2_w        #603                // double 13.0d
+    1464: dsub
+    1465: dstore        30
+    1467: aload_3
+    1468: aload_1
+    1469: aload_2
+    1470: aload         27
+    1472: dload         8
+    1474: invokestatic  #648                // Method estimatedAccuracy:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)D
+    1477: dstore        38
+    1479: aload         27
+    1481: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+    1484: ifeq          1501
+    1487: ldc2_w        #509                // double 24.0d
+    1490: iload         28
+    1492: i2d
+    1493: ldc2_w        #652                // double 0.9d
+    1496: dmul
+    1497: dadd
+    1498: goto          1512
+    1501: ldc2_w        #459                // double 8.0d
+    1504: iload         28
+    1506: i2d
+    1507: ldc2_w        #537                // double 0.25d
+    1510: dmul
+    1511: dadd
+    1512: dstore        40
+    1514: dload         30
+    1516: dload         38
+    1518: dmul
+    1519: dload         40
+    1521: dconst_1
+    1522: dload         38
+    1524: dsub
+    1525: dmul
+    1526: dsub
+    1527: dstore        42
+    1529: dconst_1
+    1530: dload         17
+    1532: dsub
+    1533: ldc2_w        #654                // double 42.0d
+    1536: dmul
+    1537: dstore        44
+    1539: dload         42
+    1541: aload         24
+    1543: invokevirtual #656                // Method java/util/Random.nextDouble:()D
+    1546: ldc2_w        #659                // double 2.0d
+    1549: dmul
+    1550: dconst_1
+    1551: dsub
+    1552: dload         44
+    1554: dmul
+    1555: dadd
+    1556: dstore        42
+    1558: aload         25
+    1560: ifnull        1574
+    1563: dload         42
+    1565: aload         25
+    1567: getfield      #249                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision.utility:D
+    1570: dcmpl
+    1571: ifle          1589
+    1574: new           #250                // class com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision
+    1577: dup
+    1578: aload         27
+    1580: dload         42
+    1582: dload         38
+    1584: invokespecial #661                // Method com/nexshey/huntersociety/combat/HunterCombatAIManager$Decision."<init>":(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;DD)V
+    1587: astore        25
+    1589: goto          138
+    1592: aload         25
+    1594: areturn
+
+  private static boolean execute(net.minecraft.server.level.ServerLevel, net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.combat.HunterCombatAIManager$TeamState, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill, double);
+    descriptor: (Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z
+    Code:
+       0: aload         5
+       2: ifnonnull     7
+       5: iconst_0
+       6: ireturn
+       7: aload_1
+       8: invokestatic  #221                // Method com/nexshey/huntersociety/equipment/HunterEquipmentManager.triggerCombat:(Lnet/solocraft/entity/HunterEntity;)V
+      11: getstatic     #443                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$1.$SwitchMap$com$nexshey$huntersociety$combat$HunterSkillLibrary$Kind:[I
+      14: aload         5
+      16: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      19: invokevirtual #453                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ordinal:()I
+      22: iaload
+      23: tableswitch   { // 1 to 14
+                     1: 222
+                     2: 315
+                     3: 439
+                     4: 666
+                     5: 559
+                     6: 767
+                     7: 92
+                     8: 1208
+                     9: 1208
+                    10: 1029
+                    11: 871
+                    12: 892
+                    13: 907
+                    14: 1208
+               default: 1221
+          }
+      92: aload         5
+      94: invokevirtual #294                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.name:()Ljava/lang/String;
+      97: ldc_w         #664                // String Stealth
+     100: invokevirtual #666                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     103: ifeq          152
+     106: sipush        160
+     109: istore        8
+     111: aload_1
+     112: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     115: dup
+     116: getstatic     #669                // Field net/minecraft/world/effect/MobEffects.INVISIBILITY:Lnet/minecraft/core/Holder;
+     119: iload         8
+     121: iconst_1
+     122: iconst_0
+     123: iconst_0
+     124: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     127: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     130: pop
+     131: aload_0
+     132: aload_1
+     133: invokestatic  #672                // Method forgetConcealedHunter:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;)V
+     136: aload_1
+     137: ldc_w         #664                // String Stealth
+     140: aload_3
+     141: aload         5
+     143: invokestatic  #301                // Method finalCooldown:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)I
+     146: invokestatic  #676                // Method net/solocraft/util/CooldownManager.set:(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;I)V
+     149: goto          216
+     152: aload         5
+     154: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     157: ifeq          166
+     160: sipush        220
+     163: goto          169
+     166: sipush        150
+     169: istore        8
+     171: aload_1
+     172: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     175: dup
+     176: getstatic     #669                // Field net/minecraft/world/effect/MobEffects.INVISIBILITY:Lnet/minecraft/core/Holder;
+     179: iload         8
+     181: iconst_0
+     182: iconst_0
+     183: iconst_0
+     184: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     187: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     190: pop
+     191: aload_1
+     192: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     195: dup
+     196: getstatic     #682                // Field net/minecraft/world/effect/MobEffects.MOVEMENT_SPEED:Lnet/minecraft/core/Holder;
+     199: iload         8
+     201: iconst_0
+     202: iconst_0
+     203: iconst_0
+     204: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     207: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     210: pop
+     211: aload_0
+     212: aload_1
+     213: invokestatic  #672                // Method forgetConcealedHunter:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;)V
+     216: aload_1
+     217: invokestatic  #685                // Method com/nexshey/huntersociety/equipment/HunterEquipmentManager.clearHands:(Lnet/solocraft/entity/HunterEntity;)V
+     220: iconst_1
+     221: ireturn
+     222: aload         4
+     224: invokestatic  #407                // Method supportTarget:(Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;)Lnet/minecraft/world/entity/LivingEntity;
+     227: astore        8
+     229: aload         8
+     231: ifnonnull     237
+     234: aload_1
+     235: astore        8
+     237: ldc2_w        #501                // double 4.0d
+     240: aload_1
+     241: invokevirtual #688                // Method net/solocraft/entity/HunterEntity.getMaxHealth:()F
+     244: f2d
+     245: ldc2_w        #692                // double 0.07d
+     248: aload         5
+     250: invokevirtual #413                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.potency:()D
+     253: ldc2_w        #694                // double 0.047d
+     256: dmul
+     257: dadd
+     258: dmul
+     259: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+     262: dstore        9
+     264: aload         8
+     266: dload         9
+     268: d2f
+     269: invokevirtual #698                // Method net/minecraft/world/entity/LivingEntity.heal:(F)V
+     272: aload_0
+     273: getstatic     #702                // Field net/minecraft/core/particles/ParticleTypes.HEART:Lnet/minecraft/core/particles/SimpleParticleType;
+     276: aload         8
+     278: invokevirtual #708                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     281: aload         8
+     283: invokevirtual #711                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     286: ldc2_w        #714                // double 1.1d
+     289: dadd
+     290: aload         8
+     292: invokevirtual #716                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     295: bipush        8
+     297: ldc2_w        #521                // double 0.35d
+     300: ldc2_w        #719                // double 0.45d
+     303: ldc2_w        #521                // double 0.35d
+     306: ldc2_w        #721                // double 0.02d
+     309: invokevirtual #723                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     312: pop
+     313: iconst_1
+     314: ireturn
+     315: aload         4
+     317: getfield      #479                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.allies:Ljava/util/List;
+     320: invokeinterface #384,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     325: astore        8
+     327: aload         8
+     329: invokeinterface #388,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     334: ifeq          437
+     337: aload         8
+     339: invokeinterface #393,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     344: checkcast     #17                 // class net/solocraft/entity/HunterEntity
+     347: astore        9
+     349: aload         9
+     351: invokevirtual #727                // Method net/solocraft/entity/HunterEntity.isAlive:()Z
+     354: ifne          360
+     357: goto          327
+     360: ldc2_w        #437                // double 3.0d
+     363: aload         9
+     365: invokevirtual #688                // Method net/solocraft/entity/HunterEntity.getMaxHealth:()F
+     368: f2d
+     369: ldc2_w        #728                // double 0.04d
+     372: aload         5
+     374: invokevirtual #413                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.potency:()D
+     377: ldc2_w        #730                // double 0.03d
+     380: dmul
+     381: dadd
+     382: dmul
+     383: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+     386: dstore        10
+     388: aload         9
+     390: dload         10
+     392: d2f
+     393: invokevirtual #732                // Method net/solocraft/entity/HunterEntity.heal:(F)V
+     396: aload_0
+     397: getstatic     #702                // Field net/minecraft/core/particles/ParticleTypes.HEART:Lnet/minecraft/core/particles/SimpleParticleType;
+     400: aload         9
+     402: invokevirtual #733                // Method net/solocraft/entity/HunterEntity.getX:()D
+     405: aload         9
+     407: invokevirtual #734                // Method net/solocraft/entity/HunterEntity.getY:()D
+     410: dconst_1
+     411: dadd
+     412: aload         9
+     414: invokevirtual #735                // Method net/solocraft/entity/HunterEntity.getZ:()D
+     417: iconst_4
+     418: ldc2_w        #537                // double 0.25d
+     421: ldc2_w        #521                // double 0.35d
+     424: ldc2_w        #537                // double 0.25d
+     427: ldc2_w        #736                // double 0.01d
+     430: invokevirtual #723                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     433: pop
+     434: goto          327
+     437: iconst_1
+     438: ireturn
+     439: aload         5
+     441: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     444: ifeq          453
+     447: sipush        180
+     450: goto          455
+     453: bipush        120
+     455: istore        8
+     457: aload_1
+     458: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     461: dup
+     462: getstatic     #738                // Field net/minecraft/world/effect/MobEffects.DAMAGE_RESISTANCE:Lnet/minecraft/core/Holder;
+     465: iload         8
+     467: aload         5
+     469: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     472: ifeq          479
+     475: iconst_1
+     476: goto          480
+     479: iconst_0
+     480: iconst_0
+     481: iconst_0
+     482: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     485: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     488: pop
+     489: aload_1
+     490: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     493: dup
+     494: getstatic     #741                // Field net/minecraft/world/effect/MobEffects.ABSORPTION:Lnet/minecraft/core/Holder;
+     497: iload         8
+     499: aload         5
+     501: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     504: ifeq          511
+     507: iconst_1
+     508: goto          512
+     511: iconst_0
+     512: iconst_0
+     513: iconst_0
+     514: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     517: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     520: pop
+     521: aload_0
+     522: getstatic     #744                // Field net/minecraft/core/particles/ParticleTypes.ENCHANT:Lnet/minecraft/core/particles/SimpleParticleType;
+     525: aload_1
+     526: invokevirtual #733                // Method net/solocraft/entity/HunterEntity.getX:()D
+     529: aload_1
+     530: invokevirtual #734                // Method net/solocraft/entity/HunterEntity.getY:()D
+     533: dconst_1
+     534: dadd
+     535: aload_1
+     536: invokevirtual #735                // Method net/solocraft/entity/HunterEntity.getZ:()D
+     539: bipush        16
+     541: ldc2_w        #719                // double 0.45d
+     544: ldc2_w        #747                // double 0.7d
+     547: ldc2_w        #719                // double 0.45d
+     550: ldc2_w        #728                // double 0.04d
+     553: invokevirtual #723                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     556: pop
+     557: iconst_1
+     558: ireturn
+     559: aload         4
+     561: getfield      #479                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.allies:Ljava/util/List;
+     564: invokeinterface #384,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     569: astore        8
+     571: aload         8
+     573: invokeinterface #388,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     578: ifeq          664
+     581: aload         8
+     583: invokeinterface #393,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     588: checkcast     #17                 // class net/solocraft/entity/HunterEntity
+     591: astore        9
+     593: aload         9
+     595: invokevirtual #727                // Method net/solocraft/entity/HunterEntity.isAlive:()Z
+     598: ifeq          571
+     601: aload         9
+     603: aload_1
+     604: invokevirtual #215                // Method net/solocraft/entity/HunterEntity.distanceToSqr:(Lnet/minecraft/world/entity/Entity;)D
+     607: ldc2_w        #749                // double 225.0d
+     610: dcmpl
+     611: ifle          617
+     614: goto          571
+     617: aload         9
+     619: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     622: dup
+     623: getstatic     #682                // Field net/minecraft/world/effect/MobEffects.MOVEMENT_SPEED:Lnet/minecraft/core/Holder;
+     626: sipush        160
+     629: iconst_0
+     630: iconst_0
+     631: iconst_0
+     632: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     635: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     638: pop
+     639: aload         9
+     641: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     644: dup
+     645: getstatic     #751                // Field net/minecraft/world/effect/MobEffects.DAMAGE_BOOST:Lnet/minecraft/core/Holder;
+     648: sipush        160
+     651: iconst_0
+     652: iconst_0
+     653: iconst_0
+     654: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     657: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     660: pop
+     661: goto          571
+     664: iconst_1
+     665: ireturn
+     666: aload_1
+     667: invokevirtual #754                // Method net/solocraft/entity/HunterEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+     670: ldc2_w        #497                // double 14.0d
+     673: invokevirtual #758                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+     676: astore        8
+     678: aload_0
+     679: ldc_w         #764                // class net/minecraft/world/entity/Mob
+     682: aload         8
+     684: invokedynamic #766,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+     689: invokevirtual #770                // Method net/minecraft/server/level/ServerLevel.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+     692: invokeinterface #384,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     697: astore        9
+     699: aload         9
+     701: invokeinterface #388,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     706: ifeq          745
+     709: aload         9
+     711: invokeinterface #393,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     716: checkcast     #764                // class net/minecraft/world/entity/Mob
+     719: astore        10
+     721: aload         10
+     723: aload_1
+     724: if_acmpeq     742
+     727: aload         10
+     729: aload_1
+     730: invokestatic  #168                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.canDetect:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Z
+     733: ifeq          742
+     736: aload         10
+     738: aload_1
+     739: invokevirtual #774                // Method net/minecraft/world/entity/Mob.setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V
+     742: goto          699
+     745: aload_1
+     746: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     749: dup
+     750: getstatic     #738                // Field net/minecraft/world/effect/MobEffects.DAMAGE_RESISTANCE:Lnet/minecraft/core/Holder;
+     753: bipush        100
+     755: iconst_0
+     756: iconst_0
+     757: iconst_0
+     758: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     761: invokevirtual #319                // Method net/solocraft/entity/HunterEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     764: pop
+     765: iconst_1
+     766: ireturn
+     767: aload_1
+     768: invokevirtual #775                // Method net/solocraft/entity/HunterEntity.position:()Lnet/minecraft/world/phys/Vec3;
+     771: aload_2
+     772: invokevirtual #779                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+     775: invokevirtual #780                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     778: astore        8
+     780: aload         8
+     782: invokevirtual #786                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+     785: ldc2_w        #736                // double 0.01d
+     788: dcmpg
+     789: ifge          804
+     792: new           #781                // class net/minecraft/world/phys/Vec3
+     795: dup
+     796: dconst_1
+     797: dconst_0
+     798: dconst_0
+     799: invokespecial #789                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     802: astore        8
+     804: aload         8
+     806: invokevirtual #792                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+     809: ldc2_w        #795                // double 0.95d
+     812: invokevirtual #797                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     815: dconst_0
+     816: ldc2_w        #801                // double 0.22d
+     819: dconst_0
+     820: invokevirtual #803                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+     823: astore        9
+     825: aload_1
+     826: aload         9
+     828: invokevirtual #807                // Method net/solocraft/entity/HunterEntity.setDeltaMovement:(Lnet/minecraft/world/phys/Vec3;)V
+     831: aload_0
+     832: getstatic     #811                // Field net/minecraft/core/particles/ParticleTypes.CLOUD:Lnet/minecraft/core/particles/SimpleParticleType;
+     835: aload_1
+     836: invokevirtual #733                // Method net/solocraft/entity/HunterEntity.getX:()D
+     839: aload_1
+     840: invokevirtual #734                // Method net/solocraft/entity/HunterEntity.getY:()D
+     843: ldc2_w        #814                // double 0.5d
+     846: dadd
+     847: aload_1
+     848: invokevirtual #735                // Method net/solocraft/entity/HunterEntity.getZ:()D
+     851: bipush        10
+     853: ldc2_w        #537                // double 0.25d
+     856: ldc2_w        #537                // double 0.25d
+     859: ldc2_w        #537                // double 0.25d
+     862: ldc2_w        #816                // double 0.05d
+     865: invokevirtual #723                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     868: pop
+     869: iconst_1
+     870: ireturn
+     871: aload_1
+     872: aload_2
+     873: ldc2_w        #818                // double 0.85d
+     876: invokestatic  #820                // Method dashToward:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;D)V
+     879: aload_0
+     880: aload_1
+     881: aload_2
+     882: aload_3
+     883: aload         5
+     885: dload         6
+     887: dconst_1
+     888: invokestatic  #824                // Method resolveHit:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;DD)Z
+     891: ireturn
+     892: aload_0
+     893: aload_1
+     894: aload_2
+     895: aload_3
+     896: aload         5
+     898: dload         6
+     900: ldc2_w        #828                // double 0.92d
+     903: invokestatic  #824                // Method resolveHit:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;DD)Z
+     906: ireturn
+     907: aload_1
+     908: aload_2
+     909: aload         5
+     911: dload         6
+     913: invokestatic  #830                // Method rollHit:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z
+     916: istore        8
+     918: iload         8
+     920: ifeq          999
+     923: aload_2
+     924: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     927: dup
+     928: getstatic     #323                // Field net/minecraft/world/effect/MobEffects.MOVEMENT_SLOWDOWN:Lnet/minecraft/core/Holder;
+     931: aload         5
+     933: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     936: ifeq          944
+     939: bipush        120
+     941: goto          946
+     944: bipush        80
+     946: aload         5
+     948: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     951: ifeq          958
+     954: iconst_1
+     955: goto          959
+     958: iconst_0
+     959: iconst_0
+     960: iconst_0
+     961: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     964: invokevirtual #834                // Method net/minecraft/world/entity/LivingEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     967: pop
+     968: aload_2
+     969: new           #308                // class net/minecraft/world/effect/MobEffectInstance
+     972: dup
+     973: getstatic     #310                // Field net/minecraft/world/effect/MobEffects.WEAKNESS:Lnet/minecraft/core/Holder;
+     976: bipush        80
+     978: iconst_0
+     979: iconst_0
+     980: iconst_0
+     981: invokespecial #316                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     984: invokevirtual #834                // Method net/minecraft/world/entity/LivingEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     987: pop
+     988: aload_1
+     989: aload_2
+     990: aload_3
+     991: aload         5
+     993: ldc2_w        #835                // double 0.55d
+     996: invokestatic  #837                // Method dealDamage:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)V
+     999: aload_1
+    1000: aload_2
+    1001: iload         8
+    1003: aload_1
+    1004: aload_2
+    1005: invokestatic  #600                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.isFrontalExchange:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+    1008: iconst_0
+    1009: aload_0
+    1010: invokevirtual #149                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+    1013: invokestatic  #841                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.recordAttackResult:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;ZZZJ)V
+    1016: aload_0
+    1017: aload_1
+    1018: aload_2
+    1019: aload_3
+    1020: aload         5
+    1022: iload         8
+    1024: invokestatic  #845                // Method emitSkillParticles:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;Z)V
+    1027: iconst_1
+    1028: ireturn
+    1029: iconst_0
+    1030: istore        8
+    1032: aload_2
+    1033: invokevirtual #849                // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+    1036: aload         5
+    1038: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+    1041: ifeq          1050
+    1044: ldc2_w        #467                // double 5.0d
+    1047: goto          1053
+    1050: ldc2_w        #850                // double 3.5d
+    1053: invokevirtual #758                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+    1056: astore        9
+    1058: aload_0
+    1059: ldc           #158                // class net/minecraft/world/entity/LivingEntity
+    1061: aload         9
+    1063: aload_1
+    1064: invokedynamic #852,  0            // InvokeDynamic #1:test:(Lnet/solocraft/entity/HunterEntity;)Ljava/util/function/Predicate;
+    1069: invokevirtual #770                // Method net/minecraft/server/level/ServerLevel.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+    1072: invokeinterface #384,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+    1077: astore        10
+    1079: aload         10
+    1081: invokeinterface #388,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+    1086: ifeq          1178
+    1089: aload         10
+    1091: invokeinterface #393,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+    1096: checkcast     #158                // class net/minecraft/world/entity/LivingEntity
+    1099: astore        11
+    1101: aload         11
+    1103: aload_2
+    1104: if_acmpne     1112
+    1107: dload         6
+    1109: goto          1124
+    1112: ldc2_w        #521                // double 0.35d
+    1115: dload         6
+    1117: ldc2_w        #855                // double 0.1d
+    1120: dsub
+    1121: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+    1124: dstore        12
+    1126: aload_1
+    1127: aload         11
+    1129: aload         5
+    1131: dload         12
+    1133: invokestatic  #830                // Method rollHit:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z
+    1136: ifne          1142
+    1139: goto          1079
+    1142: aload_1
+    1143: aload         11
+    1145: aload_3
+    1146: aload         5
+    1148: aload         11
+    1150: aload_2
+    1151: if_acmpne     1160
+    1154: ldc2_w        #857                // double 0.88d
+    1157: goto          1163
+    1160: ldc2_w        #859                // double 0.62d
+    1163: invokestatic  #837                // Method dealDamage:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)V
+    1166: aload         11
+    1168: aload_2
+    1169: if_acmpne     1175
+    1172: iconst_1
+    1173: istore        8
+    1175: goto          1079
+    1178: aload_1
+    1179: aload_2
+    1180: iload         8
+    1182: aload_1
+    1183: aload_2
+    1184: invokestatic  #600                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.isFrontalExchange:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+    1187: iconst_0
+    1188: aload_0
+    1189: invokevirtual #149                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+    1192: invokestatic  #841                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.recordAttackResult:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;ZZZJ)V
+    1195: aload_0
+    1196: aload_1
+    1197: aload_2
+    1198: aload_3
+    1199: aload         5
+    1201: iload         8
+    1203: invokestatic  #845                // Method emitSkillParticles:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;Z)V
+    1206: iconst_1
+    1207: ireturn
+    1208: aload_0
+    1209: aload_1
+    1210: aload_2
+    1211: aload_3
+    1212: aload         5
+    1214: dload         6
+    1216: dconst_1
+    1217: invokestatic  #824                // Method resolveHit:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;DD)Z
+    1220: ireturn
+    1221: iconst_0
+    1222: ireturn
+
+  private static boolean resolveHit(net.minecraft.server.level.ServerLevel, net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill, double, double);
+    descriptor: (Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;DD)Z
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload         4
+       4: dload         5
+       6: invokestatic  #830                // Method rollHit:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z
+       9: istore        9
+      11: iload         9
+      13: ifeq          26
+      16: aload_1
+      17: aload_2
+      18: aload_3
+      19: aload         4
+      21: dload         7
+      23: invokestatic  #837                // Method dealDamage:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)V
+      26: aload         4
+      28: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      31: getstatic     #565                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      34: if_acmpne     41
+      37: iconst_1
+      38: goto          42
+      41: iconst_0
+      42: istore        10
+      44: aload_1
+      45: aload_2
+      46: iload         9
+      48: iload         10
+      50: ifne          65
+      53: aload_1
+      54: aload_2
+      55: invokestatic  #600                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.isFrontalExchange:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+      58: ifeq          65
+      61: iconst_1
+      62: goto          66
+      65: iconst_0
+      66: iload         10
+      68: aload_0
+      69: invokevirtual #149                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      72: invokestatic  #841                // Method com/nexshey/huntersociety/combat/HunterCombatReasoningManager.recordAttackResult:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;ZZZJ)V
+      75: aload_0
+      76: aload_1
+      77: aload_2
+      78: aload_3
+      79: aload         4
+      81: iload         9
+      83: invokestatic  #845                // Method emitSkillParticles:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;Z)V
+      86: iconst_1
+      87: ireturn
+
+  private static void dealDamage(net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill, double);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #162                // Method com/nexshey/huntersociety/combat/HunterThreatRules.isHostile:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+       5: ifne          9
+       8: return
+       9: ldc2_w        #659                // double 2.0d
+      12: aload_0
+      13: getstatic     #861                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+      16: ldc2_w        #659                // double 2.0d
+      19: invokestatic  #866                // Method com/nexshey/huntersociety/combat/HunterThreatRules.attributeOrDefault:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/core/Holder;D)D
+      22: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+      25: dstore        6
+      27: iconst_1
+      28: aload_2
+      29: getfield      #870                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+      32: invokestatic  #873                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+      35: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      38: istore        8
+      40: ldc2_w        #881                // double 0.82d
+      43: bipush        100
+      45: iconst_1
+      46: aload_2
+      47: getfield      #883                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.level:I
+      50: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      53: invokestatic  #885                // Method java/lang/Math.min:(II)I
+      56: i2d
+      57: ldc2_w        #887                // double 280.0d
+      60: ddiv
+      61: dadd
+      62: dstore        9
+      64: dload         6
+      66: ldc2_w        #889                // double 0.52d
+      69: aload_3
+      70: invokevirtual #413                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.potency:()D
+      73: ldc2_w        #814                // double 0.5d
+      76: dmul
+      77: dadd
+      78: dmul
+      79: dload         9
+      81: dmul
+      82: dload         4
+      84: dmul
+      85: dstore        11
+      87: dload         11
+      89: ldc2_w        #891                // double 0.91d
+      92: iload         8
+      94: i2d
+      95: ldc2_w        #893                // double 0.023d
+      98: dmul
+      99: dadd
+     100: dmul
+     101: dstore        11
+     103: dload         11
+     105: aload_2
+     106: invokestatic  #895                // Method offensiveRoleMultiplier:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D
+     109: dmul
+     110: dstore        11
+     112: aload_1
+     113: aload_0
+     114: invokevirtual #898                // Method net/solocraft/entity/HunterEntity.damageSources:()Lnet/minecraft/world/damagesource/DamageSources;
+     117: aload_0
+     118: invokevirtual #902                // Method net/minecraft/world/damagesource/DamageSources.mobAttack:(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/damagesource/DamageSource;
+     121: ldc2_w        #578                // double 180.0d
+     124: dload         11
+     126: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+     129: d2f
+     130: invokevirtual #908                // Method net/minecraft/world/entity/LivingEntity.hurt:(Lnet/minecraft/world/damagesource/DamageSource;F)Z
+     133: pop
+     134: return
+
+  private static double offensiveRoleMultiplier(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D
+    Code:
+       0: aload_0
+       1: ifnull        11
+       4: aload_0
+       5: getfield      #912                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+       8: ifnonnull     17
+      11: ldc_w         #915                // String
+      14: goto          30
+      17: aload_0
+      18: getfield      #912                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+      21: invokevirtual #917                // Method java/lang/String.trim:()Ljava/lang/String;
+      24: getstatic     #605                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      27: invokevirtual #920                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      30: astore_1
+      31: aload_1
+      32: astore_2
+      33: iconst_m1
+      34: istore_3
+      35: aload_2
+      36: invokevirtual #923                // Method java/lang/String.hashCode:()I
+      39: lookupswitch  { // 6
+           -1221263211: 96
+            -938283307: 141
+            -881021161: 111
+            -859508547: 126
+            -376907387: 171
+               3343730: 156
+               default: 183
+          }
+      96: aload_2
+      97: ldc_w         #926                // String healer
+     100: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     103: ifeq          183
+     106: iconst_0
+     107: istore_3
+     108: goto          183
+     111: aload_2
+     112: ldc_w         #928                // String tanker
+     115: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     118: ifeq          183
+     121: iconst_1
+     122: istore_3
+     123: goto          183
+     126: aload_2
+     127: ldc_w         #930                // String fighter
+     130: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     133: ifeq          183
+     136: iconst_2
+     137: istore_3
+     138: goto          183
+     141: aload_2
+     142: ldc_w         #932                // String ranger
+     145: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     148: ifeq          183
+     151: iconst_3
+     152: istore_3
+     153: goto          183
+     156: aload_2
+     157: ldc_w         #934                // String mage
+     160: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     163: ifeq          183
+     166: iconst_4
+     167: istore_3
+     168: goto          183
+     171: aload_2
+     172: ldc_w         #936                // String assassin
+     175: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     178: ifeq          183
+     181: iconst_5
+     182: istore_3
+     183: iload_3
+     184: tableswitch   { // 0 to 5
+                     0: 224
+                     1: 230
+                     2: 236
+                     3: 242
+                     4: 248
+                     5: 254
+               default: 258
+          }
+     224: ldc2_w        #938                // double 0.58d
+     227: goto          261
+     230: ldc2_w        #881                // double 0.82d
+     233: goto          261
+     236: ldc2_w        #795                // double 0.95d
+     239: goto          261
+     242: ldc2_w        #940                // double 0.94d
+     245: goto          261
+     248: ldc2_w        #795                // double 0.95d
+     251: goto          261
+     254: dconst_1
+     255: goto          261
+     258: ldc2_w        #795                // double 0.95d
+     261: dreturn
+
+  private static boolean rollHit(net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill, double);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z
+    Code:
+       0: aload_0
+       1: invokevirtual #105                // Method net/solocraft/entity/HunterEntity.level:()Lnet/minecraft/world/level/Level;
+       4: invokevirtual #942                // Method net/minecraft/world/level/Level.getGameTime:()J
+       7: ldc2_w        #943                // long 31l
+      10: lmul
+      11: aload_0
+      12: invokevirtual #363                // Method net/solocraft/entity/HunterEntity.getUUID:()Ljava/util/UUID;
+      15: invokevirtual #372                // Method java/util/UUID.getLeastSignificantBits:()J
+      18: lxor
+      19: aload_1
+      20: invokevirtual #945                // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+      23: invokevirtual #367                // Method java/util/UUID.getMostSignificantBits:()J
+      26: lxor
+      27: aload_2
+      28: invokevirtual #294                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.name:()Ljava/lang/String;
+      31: invokevirtual #923                // Method java/lang/String.hashCode:()I
+      34: i2l
+      35: lxor
+      36: lstore        5
+      38: new           #361                // class java/util/Random
+      41: dup
+      42: lload         5
+      44: invokespecial #381                // Method java/util/Random."<init>":(J)V
+      47: invokevirtual #656                // Method java/util/Random.nextDouble:()D
+      50: dload_3
+      51: dcmpg
+      52: ifgt          59
+      55: iconst_1
+      56: goto          60
+      59: iconst_0
+      60: ireturn
+
+  private static void emitSkillParticles(net.minecraft.server.level.ServerLevel, net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill, boolean);
+    descriptor: (Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;Z)V
+    Code:
+       0: getstatic     #946                // Field net/minecraft/core/particles/ParticleTypes.CRIT:Lnet/minecraft/core/particles/SimpleParticleType;
+       3: astore        6
+       5: aload_3
+       6: getfield      #912                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+       9: ifnonnull     18
+      12: ldc_w         #915                // String
+      15: goto          28
+      18: aload_3
+      19: getfield      #912                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+      22: getstatic     #605                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      25: invokevirtual #920                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      28: astore        7
+      30: aload         7
+      32: ldc_w         #934                // String mage
+      35: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      38: ifeq          203
+      41: aload_3
+      42: getfield      #84                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.mageSpecialization:Ljava/lang/String;
+      45: invokestatic  #66                 // Method safe:(Ljava/lang/String;)Ljava/lang/String;
+      48: getstatic     #605                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      51: invokevirtual #920                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      54: astore        8
+      56: aload         8
+      58: astore        9
+      60: iconst_m1
+      61: istore        10
+      63: aload         9
+      65: invokevirtual #923                // Method java/lang/String.hashCode:()I
+      68: lookupswitch  { // 3
+               3143222: 104
+              95027346: 138
+             109770985: 121
+               default: 152
+          }
+     104: aload         9
+     106: ldc_w         #949                // String fire
+     109: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     112: ifeq          152
+     115: iconst_0
+     116: istore        10
+     118: goto          152
+     121: aload         9
+     123: ldc_w         #951                // String storm
+     126: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     129: ifeq          152
+     132: iconst_1
+     133: istore        10
+     135: goto          152
+     138: aload         9
+     140: ldc_w         #953                // String curse
+     143: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     146: ifeq          152
+     149: iconst_2
+     150: istore        10
+     152: iload         10
+     154: tableswitch   { // 0 to 2
+                     0: 180
+                     1: 186
+                     2: 192
+               default: 198
+          }
+     180: getstatic     #955                // Field net/minecraft/core/particles/ParticleTypes.FLAME:Lnet/minecraft/core/particles/SimpleParticleType;
+     183: goto          201
+     186: getstatic     #958                // Field net/minecraft/core/particles/ParticleTypes.ELECTRIC_SPARK:Lnet/minecraft/core/particles/SimpleParticleType;
+     189: goto          201
+     192: getstatic     #961                // Field net/minecraft/core/particles/ParticleTypes.WITCH:Lnet/minecraft/core/particles/SimpleParticleType;
+     195: goto          201
+     198: getstatic     #744                // Field net/minecraft/core/particles/ParticleTypes.ENCHANT:Lnet/minecraft/core/particles/SimpleParticleType;
+     201: astore        6
+     203: aload_0
+     204: aload         6
+     206: iload         5
+     208: ifeq          218
+     211: aload_2
+     212: invokevirtual #708                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     215: goto          226
+     218: aload_2
+     219: invokevirtual #708                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     222: ldc2_w        #964                // double 0.8d
+     225: dadd
+     226: aload_2
+     227: invokevirtual #711                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     230: ldc2_w        #747                // double 0.7d
+     233: aload_2
+     234: invokevirtual #966                // Method net/minecraft/world/entity/LivingEntity.getBbHeight:()F
+     237: f2d
+     238: ldc2_w        #835                // double 0.55d
+     241: dmul
+     242: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+     245: dadd
+     246: iload         5
+     248: ifeq          258
+     251: aload_2
+     252: invokevirtual #716                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     255: goto          266
+     258: aload_2
+     259: invokevirtual #716                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     262: ldc2_w        #964                // double 0.8d
+     265: dadd
+     266: aload         4
+     268: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     271: ifeq          279
+     274: bipush        14
+     276: goto          281
+     279: bipush        7
+     281: ldc2_w        #969                // double 0.32d
+     284: ldc2_w        #971                // double 0.4d
+     287: ldc2_w        #969                // double 0.32d
+     290: ldc2_w        #973                // double 0.065d
+     293: invokevirtual #723                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     296: pop
+     297: return
+
+  private static void dashToward(net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, double);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;D)V
+    Code:
+       0: aload_1
+       1: invokevirtual #779                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+       4: aload_0
+       5: invokevirtual #775                // Method net/solocraft/entity/HunterEntity.position:()Lnet/minecraft/world/phys/Vec3;
+       8: invokevirtual #780                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      11: astore        4
+      13: aload         4
+      15: invokevirtual #786                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+      18: ldc2_w        #736                // double 0.01d
+      21: dcmpg
+      22: ifge          26
+      25: return
+      26: aload_0
+      27: aload         4
+      29: invokevirtual #792                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+      32: dload_2
+      33: invokevirtual #797                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      36: dconst_0
+      37: ldc2_w        #463                // double 0.12d
+      40: dconst_0
+      41: invokevirtual #803                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+      44: invokevirtual #807                // Method net/solocraft/entity/HunterEntity.setDeltaMovement:(Lnet/minecraft/world/phys/Vec3;)V
+      47: return
+
+  private static com.nexshey.huntersociety.combat.HunterCombatAIManager$TeamState inspectTeam(net.minecraft.server.level.ServerLevel, net.solocraft.entity.HunterEntity, com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.data.HunterSocietySavedData);
+    descriptor: (Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;)Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;
+    Code:
+       0: aload_1
+       1: invokevirtual #754                // Method net/solocraft/entity/HunterEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+       4: ldc2_w        #975                // double 30.0d
+       7: invokevirtual #758                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      10: astore        4
+      12: new           #977                // class java/util/ArrayList
+      15: dup
+      16: invokespecial #979                // Method java/util/ArrayList."<init>":()V
+      19: astore        5
+      21: dconst_0
+      22: dstore        6
+      24: dconst_0
+      25: dstore        8
+      27: iconst_0
+      28: istore        10
+      30: iconst_0
+      31: istore        11
+      33: iconst_1
+      34: istore        12
+      36: aload_0
+      37: ldc           #17                 // class net/solocraft/entity/HunterEntity
+      39: aload         4
+      41: invokedynamic #980,  0            // InvokeDynamic #2:test:()Ljava/util/function/Predicate;
+      46: invokevirtual #770                // Method net/minecraft/server/level/ServerLevel.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+      49: invokeinterface #384,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      54: astore        13
+      56: aload         13
+      58: invokeinterface #388,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      63: ifeq          278
+      66: aload         13
+      68: invokeinterface #393,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      73: checkcast     #17                 // class net/solocraft/entity/HunterEntity
+      76: astore        14
+      78: aload         14
+      80: invokevirtual #727                // Method net/solocraft/entity/HunterEntity.isAlive:()Z
+      83: ifeq          56
+      86: aload_1
+      87: aload         14
+      89: invokestatic  #981                // Method sameTeam:(Lnet/solocraft/entity/HunterEntity;Lnet/solocraft/entity/HunterEntity;)Z
+      92: ifne          98
+      95: goto          56
+      98: aload         5
+     100: aload         14
+     102: invokeinterface #985,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     107: pop
+     108: aload_3
+     109: aload         14
+     111: invokestatic  #139                // Method com/nexshey/huntersociety/presence/HunterPresenceManager.profileFor:(Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lnet/minecraft/world/entity/Entity;)Lcom/nexshey/huntersociety/data/SocietyHunterProfile;
+     114: astore        15
+     116: aload         15
+     118: ifnonnull     140
+     121: lconst_1
+     122: aload         14
+     124: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+     127: ldc_w         #987                // String hs_power
+     130: invokevirtual #226                // Method net/minecraft/nbt/CompoundTag.getLong:(Ljava/lang/String;)J
+     133: invokestatic  #334                // Method java/lang/Math.max:(JJ)J
+     136: l2d
+     137: goto          150
+     140: lconst_1
+     141: aload         15
+     143: getfield      #989                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.power:J
+     146: invokestatic  #334                // Method java/lang/Math.max:(JJ)J
+     149: l2d
+     150: dstore        16
+     152: dload         6
+     154: dload         16
+     156: dadd
+     157: dstore        6
+     159: aload         14
+     161: invokestatic  #330                // Method healthRatio:(Lnet/minecraft/world/entity/LivingEntity;)D
+     164: dstore        18
+     166: dload         8
+     168: dconst_1
+     169: dload         18
+     171: dsub
+     172: dadd
+     173: dstore        8
+     175: dload         18
+     177: ldc2_w        #521                // double 0.35d
+     180: dcmpg
+     181: ifge          187
+     184: iinc          10, 1
+     187: aload         15
+     189: ifnonnull     206
+     192: aload         14
+     194: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+     197: ldc_w         #992                // String hs_class
+     200: invokevirtual #994                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+     203: goto          211
+     206: aload         15
+     208: getfield      #912                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+     211: astore        20
+     213: aload         20
+     215: ldc_w         #934                // String mage
+     218: invokestatic  #997                // Method equalsRole:(Ljava/lang/String;Ljava/lang/String;)Z
+     221: ifne          246
+     224: aload         20
+     226: ldc_w         #932                // String ranger
+     229: invokestatic  #997                // Method equalsRole:(Ljava/lang/String;Ljava/lang/String;)Z
+     232: ifne          246
+     235: aload         20
+     237: ldc_w         #926                // String healer
+     240: invokestatic  #997                // Method equalsRole:(Ljava/lang/String;Ljava/lang/String;)Z
+     243: ifeq          275
+     246: aload         14
+     248: invokevirtual #153                // Method net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;
+     251: ifnull        275
+     254: aload         14
+     256: aload         14
+     258: invokevirtual #153                // Method net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;
+     261: invokevirtual #326                // Method net/solocraft/entity/HunterEntity.distanceTo:(Lnet/minecraft/world/entity/Entity;)F
+     264: f2d
+     265: ldc2_w        #467                // double 5.0d
+     268: dcmpg
+     269: ifge          275
+     272: iinc          11, 1
+     275: goto          56
+     278: aload         5
+     280: aload_1
+     281: invokeinterface #1001,  2         // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     286: ifne          337
+     289: aload         5
+     291: aload_1
+     292: invokeinterface #985,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     297: pop
+     298: dload         6
+     300: lconst_1
+     301: aload_2
+     302: getfield      #989                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.power:J
+     305: invokestatic  #334                // Method java/lang/Math.max:(JJ)J
+     308: l2d
+     309: dadd
+     310: dstore        6
+     312: dload         8
+     314: dconst_1
+     315: aload_1
+     316: invokestatic  #330                // Method healthRatio:(Lnet/minecraft/world/entity/LivingEntity;)D
+     319: dsub
+     320: dadd
+     321: dstore        8
+     323: aload_1
+     324: invokestatic  #330                // Method healthRatio:(Lnet/minecraft/world/entity/LivingEntity;)D
+     327: ldc2_w        #521                // double 0.35d
+     330: dcmpg
+     331: ifge          337
+     334: iinc          10, 1
+     337: aload_1
+     338: invokevirtual #153                // Method net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;
+     341: astore        13
+     343: aload         13
+     345: ifnonnull     360
+     348: dconst_1
+     349: aload_2
+     350: getfield      #989                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.power:J
+     353: l2d
+     354: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+     357: goto          365
+     360: aload         13
+     362: invokestatic  #1004               // Method estimateThreat:(Lnet/minecraft/world/entity/LivingEntity;)D
+     365: dstore        14
+     367: aload         13
+     369: ifnull        410
+     372: aload         13
+     374: invokevirtual #849                // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+     377: ldc2_w        #519                // double 12.0d
+     380: invokevirtual #758                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+     383: astore        16
+     385: iconst_1
+     386: aload_0
+     387: ldc           #158                // class net/minecraft/world/entity/LivingEntity
+     389: aload         16
+     391: aload_1
+     392: invokedynamic #1007,  0           // InvokeDynamic #3:test:(Lnet/solocraft/entity/HunterEntity;)Ljava/util/function/Predicate;
+     397: invokevirtual #770                // Method net/minecraft/server/level/ServerLevel.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+     400: invokeinterface #483,  1          // InterfaceMethod java/util/List.size:()I
+     405: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     408: istore        12
+     410: ldc2_w        #747                // double 0.7d
+     413: iconst_1
+     414: iload         12
+     416: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     419: i2d
+     420: ldc2_w        #1008               // double 0.3d
+     423: dmul
+     424: dadd
+     425: dstore        16
+     427: dload         6
+     429: dconst_1
+     430: dload         14
+     432: dload         16
+     434: dmul
+     435: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+     438: ddiv
+     439: dstore        18
+     441: dload         8
+     443: iconst_1
+     444: aload         5
+     446: invokeinterface #483,  1          // InterfaceMethod java/util/List.size:()I
+     451: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     454: i2d
+     455: ddiv
+     456: dstore        20
+     458: iload         10
+     460: iconst_2
+     461: if_icmpge     482
+     464: dload         18
+     466: ldc2_w        #835                // double 0.55d
+     469: dcmpg
+     470: iflt          482
+     473: dload         20
+     475: ldc2_w        #835                // double 0.55d
+     478: dcmpl
+     479: ifle          490
+     482: getstatic     #400                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.CRITICAL:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     485: astore        22
+     487: goto          547
+     490: dload         18
+     492: ldc2_w        #652                // double 0.9d
+     495: dcmpg
+     496: iflt          508
+     499: dload         20
+     501: ldc2_w        #1010               // double 0.34d
+     504: dcmpl
+     505: ifle          516
+     508: getstatic     #504                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.HIGH:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     511: astore        22
+     513: goto          547
+     516: dload         18
+     518: ldc2_w        #1012               // double 1.55d
+     521: dcmpl
+     522: ifle          542
+     525: dload         20
+     527: ldc2_w        #405                // double 0.2d
+     530: dcmpg
+     531: ifge          542
+     534: getstatic     #523                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.LOW:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     537: astore        22
+     539: goto          547
+     542: getstatic     #1014               // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity.MEDIUM:Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;
+     545: astore        22
+     547: new           #345                // class com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState
+     550: dup
+     551: aload         5
+     553: dload         18
+     555: dload         20
+     557: iload         10
+     559: iload         11
+     561: iload         12
+     563: aload         22
+     565: invokespecial #1017               // Method com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState."<init>":(Ljava/util/List;DDIIILcom/nexshey/huntersociety/combat/HunterCombatAIManager$Intensity;)V
+     568: areturn
+
+  private static net.minecraft.world.entity.LivingEntity adoptTeamTarget(net.solocraft.entity.HunterEntity, com.nexshey.huntersociety.combat.HunterCombatAIManager$TeamState);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;)Lnet/minecraft/world/entity/LivingEntity;
+    Code:
+       0: aload_1
+       1: getfield      #479                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.allies:Ljava/util/List;
+       4: invokeinterface #384,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_2
+      10: aload_2
+      11: invokeinterface #388,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          89
+      19: aload_2
+      20: invokeinterface #393,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #17                 // class net/solocraft/entity/HunterEntity
+      28: astore_3
+      29: aload_3
+      30: aload_0
+      31: if_acmpne     37
+      34: goto          10
+      37: aload_3
+      38: invokevirtual #153                // Method net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;
+      41: astore        4
+      43: aload         4
+      45: ifnull        10
+      48: aload         4
+      50: invokevirtual #157                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+      53: ifeq          10
+      56: aload_0
+      57: aload         4
+      59: invokestatic  #162                // Method com/nexshey/huntersociety/combat/HunterThreatRules.isHostile:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+      62: ifne          68
+      65: goto          10
+      68: aload_0
+      69: aload         4
+      71: invokestatic  #168                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.canDetect:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Z
+      74: ifne          80
+      77: goto          10
+      80: aload_0
+      81: aload         4
+      83: invokevirtual #174                // Method net/solocraft/entity/HunterEntity.setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V
+      86: aload         4
+      88: areturn
+      89: aconst_null
+      90: areturn
+
+  private static net.minecraft.world.entity.LivingEntity supportTarget(com.nexshey.huntersociety.combat.HunterCombatAIManager$TeamState);
+    descriptor: (Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;)Lnet/minecraft/world/entity/LivingEntity;
+    Code:
+       0: aload_0
+       1: getfield      #479                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.allies:Ljava/util/List;
+       4: invokeinterface #1020,  1         // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       9: invokedynamic #1024,  0           // InvokeDynamic #4:test:()Ljava/util/function/Predicate;
+      14: invokeinterface #1025,  2         // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      19: invokedynamic #1031,  0           // InvokeDynamic #5:applyAsDouble:()Ljava/util/function/ToDoubleFunction;
+      24: invokestatic  #1035               // InterfaceMethod java/util/Comparator.comparingDouble:(Ljava/util/function/ToDoubleFunction;)Ljava/util/Comparator;
+      27: invokeinterface #1041,  2         // InterfaceMethod java/util/stream/Stream.min:(Ljava/util/Comparator;)Ljava/util/Optional;
+      32: aconst_null
+      33: invokevirtual #1044               // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      36: checkcast     #158                // class net/minecraft/world/entity/LivingEntity
+      39: areturn
+
+  private static boolean sameTeam(net.solocraft.entity.HunterEntity, net.solocraft.entity.HunterEntity);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lnet/solocraft/entity/HunterEntity;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: if_acmpne     7
+       5: iconst_1
+       6: ireturn
+       7: aload_0
+       8: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      11: astore_2
+      12: aload_1
+      13: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      16: astore_3
+      17: aload_2
+      18: ldc_w         #1050               // String hs_presence_group
+      21: invokevirtual #994                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+      24: astore        4
+      26: aload_3
+      27: ldc_w         #1050               // String hs_presence_group
+      30: invokevirtual #994                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+      33: astore        5
+      35: aload         4
+      37: invokevirtual #87                 // Method java/lang/String.isBlank:()Z
+      40: ifne          55
+      43: aload         4
+      45: aload         5
+      47: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      50: ifeq          55
+      53: iconst_1
+      54: ireturn
+      55: aload_2
+      56: ldc_w         #1052               // String hs_guild_id
+      59: invokevirtual #994                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+      62: astore        6
+      64: aload_3
+      65: ldc_w         #1052               // String hs_guild_id
+      68: invokevirtual #994                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+      71: astore        7
+      73: aload         6
+      75: invokevirtual #87                 // Method java/lang/String.isBlank:()Z
+      78: ifne          93
+      81: aload         6
+      83: aload         7
+      85: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      88: ifeq          93
+      91: iconst_1
+      92: ireturn
+      93: aload_2
+      94: ldc_w         #1054               // String hs_party_owner
+      97: invokevirtual #1056               // Method net/minecraft/nbt/CompoundTag.hasUUID:(Ljava/lang/String;)Z
+     100: ifeq          131
+     103: aload_3
+     104: ldc_w         #1054               // String hs_party_owner
+     107: invokevirtual #1056               // Method net/minecraft/nbt/CompoundTag.hasUUID:(Ljava/lang/String;)Z
+     110: ifeq          131
+     113: aload_2
+     114: ldc_w         #1054               // String hs_party_owner
+     117: invokevirtual #1059               // Method net/minecraft/nbt/CompoundTag.getUUID:(Ljava/lang/String;)Ljava/util/UUID;
+     120: aload_3
+     121: ldc_w         #1054               // String hs_party_owner
+     124: invokevirtual #1059               // Method net/minecraft/nbt/CompoundTag.getUUID:(Ljava/lang/String;)Ljava/util/UUID;
+     127: invokevirtual #1062               // Method java/util/UUID.equals:(Ljava/lang/Object;)Z
+     130: ireturn
+     131: iconst_0
+     132: ireturn
+
+  private static void recoverFatigue(com.nexshey.huntersociety.data.SocietyHunterProfile, net.solocraft.entity.HunterEntity, boolean, long, com.nexshey.huntersociety.data.HunterSocietySavedData);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lnet/solocraft/entity/HunterEntity;ZJLcom/nexshey/huntersociety/data/HunterSocietySavedData;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+       4: astore        6
+       6: aload         6
+       8: ldc           #34                 // String hs_ai_fatigue
+      10: invokevirtual #101                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      13: iconst_0
+      14: bipush        100
+      16: invokestatic  #42                 // Method clamp:(III)I
+      19: istore        7
+      21: iload         7
+      23: ifgt          27
+      26: return
+      27: iconst_1
+      28: aload_0
+      29: getfield      #870                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+      32: invokestatic  #873                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+      35: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      38: istore        8
+      40: iconst_1
+      41: bipush        100
+      43: aload_0
+      44: getfield      #883                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.level:I
+      47: invokestatic  #885                // Method java/lang/Math.min:(II)I
+      50: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      53: istore        9
+      55: iload_2
+      56: ifeq          80
+      59: bipush        28
+      61: bipush        54
+      63: iload         8
+      65: iconst_3
+      66: imul
+      67: isub
+      68: iload         9
+      70: bipush        20
+      72: idiv
+      73: isub
+      74: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      77: goto          96
+      80: bipush        7
+      82: bipush        18
+      84: iload         8
+      86: isub
+      87: iload         9
+      89: bipush        25
+      91: idiv
+      92: isub
+      93: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      96: istore        10
+      98: lload_3
+      99: iload         10
+     101: i2l
+     102: lrem
+     103: lconst_0
+     104: lcmp
+     105: ifeq          109
+     108: return
+     109: iload_2
+     110: ifne          123
+     113: iload         8
+     115: iconst_5
+     116: if_icmplt     123
+     119: iconst_2
+     120: goto          124
+     123: iconst_1
+     124: istore        11
+     126: iconst_0
+     127: iload         7
+     129: iload         11
+     131: isub
+     132: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     135: istore        7
+     137: aload         6
+     139: ldc           #34                 // String hs_ai_fatigue
+     141: iload         7
+     143: invokevirtual #46                 // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+     146: lload_3
+     147: ldc2_w        #1063               // long 100l
+     150: lrem
+     151: lconst_0
+     152: lcmp
+     153: ifeq          161
+     156: iload         7
+     158: ifne          172
+     161: aload_0
+     162: iload         7
+     164: putfield      #36                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatFatigue:I
+     167: aload         5
+     169: invokevirtual #143                // Method com/nexshey/huntersociety/data/HunterSocietySavedData.setDirty:()V
+     172: return
+
+  private static int finalCooldown(com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)I
+    Code:
+       0: iconst_1
+       1: aload_0
+       2: getfield      #870                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+       5: invokestatic  #873                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+       8: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      11: istore_2
+      12: iload_2
+      13: tableswitch   { // 2 to 6
+                     2: 48
+                     3: 54
+                     4: 60
+                     5: 64
+                     6: 70
+               default: 89
+          }
+      48: ldc2_w        #1065               // double 1.25d
+      51: goto          92
+      54: ldc2_w        #714                // double 1.1d
+      57: goto          92
+      60: dconst_1
+      61: goto          92
+      64: ldc2_w        #818                // double 0.85d
+      67: goto          92
+      70: aload_0
+      71: getfield      #1067               // Field com/nexshey/huntersociety/data/SocietyHunterProfile.nationalLevel:Z
+      74: ifeq          83
+      77: ldc2_w        #859                // double 0.62d
+      80: goto          92
+      83: ldc2_w        #747                // double 0.7d
+      86: goto          92
+      89: ldc2_w        #1070               // double 1.4d
+      92: dstore_3
+      93: iconst_1
+      94: bipush        100
+      96: aload_0
+      97: getfield      #883                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.level:I
+     100: invokestatic  #885                // Method java/lang/Math.min:(II)I
+     103: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     106: istore        5
+     108: dconst_1
+     109: iload         5
+     111: iconst_1
+     112: isub
+     113: i2d
+     114: ldc2_w        #1072               // double 660.0d
+     117: ddiv
+     118: dsub
+     119: dstore        6
+     121: aload_0
+     122: getfield      #1074               // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+     125: ifle          134
+     128: ldc2_w        #1077               // double 1.18d
+     131: goto          135
+     134: dconst_1
+     135: dstore        8
+     137: ldc2_w        #714                // double 1.1d
+     140: dstore        10
+     142: bipush        50
+     144: aload_1
+     145: invokevirtual #1079               // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.baseCooldownTicks:()I
+     148: i2d
+     149: dload_3
+     150: dmul
+     151: dload         6
+     153: dmul
+     154: dload         8
+     156: dmul
+     157: dload         10
+     159: dmul
+     160: invokestatic  #1082               // Method java/lang/Math.round:(D)J
+     163: l2i
+     164: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     167: ireturn
+
+  private static int globalSkillDelay(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)I
+    Code:
+       0: iconst_1
+       1: aload_0
+       2: getfield      #870                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+       5: invokestatic  #873                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+       8: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      11: istore_1
+      12: iload_1
+      13: tableswitch   { // 2 to 6
+                     2: 48
+                     3: 53
+                     4: 58
+                     5: 63
+                     6: 68
+               default: 85
+          }
+      48: bipush        85
+      50: goto          87
+      53: bipush        70
+      55: goto          87
+      58: bipush        52
+      60: goto          87
+      63: bipush        38
+      65: goto          87
+      68: aload_0
+      69: getfield      #1067               // Field com/nexshey/huntersociety/data/SocietyHunterProfile.nationalLevel:Z
+      72: ifeq          80
+      75: bipush        20
+      77: goto          87
+      80: bipush        26
+      82: goto          87
+      85: bipush        105
+      87: istore_2
+      88: iconst_1
+      89: bipush        100
+      91: aload_0
+      92: getfield      #883                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.level:I
+      95: invokestatic  #885                // Method java/lang/Math.min:(II)I
+      98: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     101: istore_3
+     102: dconst_1
+     103: iload_3
+     104: iconst_1
+     105: isub
+     106: i2d
+     107: ldc2_w        #1086               // double 720.0d
+     110: ddiv
+     111: dsub
+     112: dstore        4
+     114: aload_0
+     115: getfield      #1074               // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+     118: ifle          129
+     121: dload         4
+     123: ldc2_w        #1088               // double 1.12d
+     126: dmul
+     127: dstore        4
+     129: bipush        16
+     131: iload_2
+     132: i2d
+     133: dload         4
+     135: dmul
+     136: ldc2_w        #714                // double 1.1d
+     139: dmul
+     140: invokestatic  #1082               // Method java/lang/Math.round:(D)J
+     143: l2i
+     144: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     147: ireturn
+
+  private static int finalFatigueCost(com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)I
+    Code:
+       0: iconst_1
+       1: aload_0
+       2: getfield      #870                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+       5: invokestatic  #873                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+       8: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      11: istore_2
+      12: iload_2
+      13: tableswitch   { // 2 to 6
+                     2: 48
+                     3: 54
+                     4: 60
+                     5: 64
+                     6: 70
+               default: 89
+          }
+      48: ldc2_w        #1090               // double 1.2d
+      51: goto          92
+      54: ldc2_w        #714                // double 1.1d
+      57: goto          92
+      60: dconst_1
+      61: goto          92
+      64: ldc2_w        #857                // double 0.88d
+      67: goto          92
+      70: aload_0
+      71: getfield      #1067               // Field com/nexshey/huntersociety/data/SocietyHunterProfile.nationalLevel:Z
+      74: ifeq          83
+      77: ldc2_w        #1092               // double 0.66d
+      80: goto          92
+      83: ldc2_w        #1094               // double 0.75d
+      86: goto          92
+      89: ldc2_w        #1096               // double 1.3d
+      92: dstore_3
+      93: iconst_1
+      94: bipush        100
+      96: aload_0
+      97: getfield      #883                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.level:I
+     100: invokestatic  #885                // Method java/lang/Math.min:(II)I
+     103: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     106: istore        5
+     108: dconst_1
+     109: iload         5
+     111: iconst_1
+     112: isub
+     113: i2d
+     114: ldc2_w        #1098               // double 825.0d
+     117: ddiv
+     118: dsub
+     119: dstore        6
+     121: aload_0
+     122: getfield      #1074               // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+     125: ifle          134
+     128: ldc2_w        #1100               // double 1.14d
+     131: goto          135
+     134: dconst_1
+     135: dstore        8
+     137: iconst_2
+     138: aload_1
+     139: invokevirtual #1102               // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.fatigueCost:()I
+     142: i2d
+     143: dload_3
+     144: dmul
+     145: dload         6
+     147: dmul
+     148: dload         8
+     150: dmul
+     151: invokestatic  #1082               // Method java/lang/Math.round:(D)J
+     154: l2i
+     155: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     158: ireturn
+
+  private static double estimatedAccuracy(com.nexshey.huntersociety.data.SocietyHunterProfile, net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill, double);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)D
+    Code:
+       0: iconst_1
+       1: aload_0
+       2: getfield      #870                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+       5: invokestatic  #873                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+       8: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      11: istore        6
+      13: iconst_1
+      14: bipush        100
+      16: aload_0
+      17: getfield      #883                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.level:I
+      20: invokestatic  #885                // Method java/lang/Math.min:(II)I
+      23: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      26: istore        7
+      28: ldc2_w        #1105               // double 0.53d
+      31: iload         6
+      33: i2d
+      34: ldc2_w        #1107               // double 0.045d
+      37: dmul
+      38: dadd
+      39: iload         7
+      41: i2d
+      42: ldc2_w        #1109               // double 0.0017d
+      45: dmul
+      46: dadd
+      47: dstore        8
+      49: dload         4
+      51: aload_3
+      52: invokevirtual #419                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.idealMinRange:()D
+      55: dcmpl
+      56: iflt          80
+      59: dload         4
+      61: aload_3
+      62: invokevirtual #422                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.idealMaxRange:()D
+      65: dcmpg
+      66: ifgt          80
+      69: dload         8
+      71: ldc2_w        #692                // double 0.07d
+      74: dadd
+      75: dstore        8
+      77: goto          105
+      80: dload         8
+      82: ldc2_w        #801                // double 0.22d
+      85: dload         4
+      87: aload_3
+      88: invokestatic  #429                // Method midpoint:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)D
+      91: dsub
+      92: invokestatic  #433                // Method java/lang/Math.abs:(D)D
+      95: ldc2_w        #1111               // double 0.015d
+      98: dmul
+      99: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+     102: dsub
+     103: dstore        8
+     105: dload         8
+     107: ldc2_w        #1113               // double 0.15d
+     110: aload_2
+     111: invokevirtual #1115               // Method net/minecraft/world/entity/LivingEntity.getDeltaMovement:()Lnet/minecraft/world/phys/Vec3;
+     114: invokevirtual #1118               // Method net/minecraft/world/phys/Vec3.horizontalDistance:()D
+     117: ldc2_w        #1121               // double 0.24d
+     120: dmul
+     121: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+     124: dsub
+     125: dstore        8
+     127: aload_1
+     128: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+     131: ldc           #34                 // String hs_ai_fatigue
+     133: invokevirtual #101                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+     136: istore        10
+     138: dload         8
+     140: iconst_0
+     141: iload         10
+     143: bipush        65
+     145: isub
+     146: invokestatic  #878                // Method java/lang/Math.max:(II)I
+     149: i2d
+     150: ldc2_w        #1123               // double 0.0022d
+     153: dmul
+     154: dsub
+     155: dstore        8
+     157: aload_0
+     158: getfield      #1074               // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+     161: ifle          172
+     164: dload         8
+     166: ldc2_w        #816                // double 0.05d
+     169: dsub
+     170: dstore        8
+     172: ldc2_w        #1125               // double 0.28d
+     175: ldc2_w        #1127               // double 0.96d
+     178: dload         8
+     180: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+     183: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+     186: dreturn
+
+  private static double decisionAccuracy(com.nexshey.huntersociety.data.SocietyHunterProfile, int);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;I)D
+    Code:
+       0: iconst_1
+       1: aload_0
+       2: getfield      #870                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+       5: invokestatic  #873                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+       8: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      11: istore_2
+      12: iconst_1
+      13: bipush        100
+      15: aload_0
+      16: getfield      #883                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.level:I
+      19: invokestatic  #885                // Method java/lang/Math.min:(II)I
+      22: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      25: istore_3
+      26: ldc2_w        #1129               // double 0.48d
+      29: iload_2
+      30: i2d
+      31: ldc2_w        #1131               // double 0.055d
+      34: dmul
+      35: dadd
+      36: iload_3
+      37: i2d
+      38: ldc2_w        #1133               // double 0.002d
+      41: dmul
+      42: dadd
+      43: dstore        4
+      45: aload_0
+      46: getfield      #1074               // Field com/nexshey/huntersociety/data/SocietyHunterProfile.injuryDaysRemaining:I
+      49: ifle          60
+      52: dload         4
+      54: ldc2_w        #1135               // double 0.06d
+      57: dsub
+      58: dstore        4
+      60: dload         4
+      62: iconst_0
+      63: iload_1
+      64: bipush        60
+      66: isub
+      67: invokestatic  #878                // Method java/lang/Math.max:(II)I
+      70: i2d
+      71: ldc2_w        #1137               // double 0.0025d
+      74: dmul
+      75: dsub
+      76: dstore        4
+      78: ldc2_w        #1129               // double 0.48d
+      81: ldc2_w        #940                // double 0.94d
+      84: dload         4
+      86: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+      89: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+      92: dreturn
+
+  private static double decisionThreshold(com.nexshey.huntersociety.data.SocietyHunterProfile, net.solocraft.entity.HunterEntity);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lnet/solocraft/entity/HunterEntity;)D
+    Code:
+       0: aload_0
+       1: getfield      #62                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatPersonality:Ljava/lang/String;
+       4: invokestatic  #66                 // Method safe:(Ljava/lang/String;)Ljava/lang/String;
+       7: getstatic     #605                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      10: invokevirtual #611                // Method java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;
+      13: astore        4
+      15: iconst_m1
+      16: istore        5
+      18: aload         4
+      20: invokevirtual #923                // Method java/lang/String.hashCode:()I
+      23: lookupswitch  { // 2
+             875679553: 65
+            1632225284: 48
+               default: 79
+          }
+      48: aload         4
+      50: ldc_w         #615                // String AGGRESSIVE
+      53: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      56: ifeq          79
+      59: iconst_0
+      60: istore        5
+      62: goto          79
+      65: aload         4
+      67: ldc_w         #617                // String CAUTIOUS
+      70: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      73: ifeq          79
+      76: iconst_1
+      77: istore        5
+      79: iload         5
+      81: lookupswitch  { // 2
+                     0: 108
+                     1: 114
+               default: 120
+          }
+     108: ldc2_w        #411                // double 18.0d
+     111: goto          123
+     114: ldc2_w        #1139               // double 29.0d
+     117: goto          123
+     120: ldc2_w        #495                // double 23.0d
+     123: dstore_2
+     124: aload_1
+     125: invokestatic  #330                // Method healthRatio:(Lnet/minecraft/world/entity/LivingEntity;)D
+     128: ldc2_w        #801                // double 0.22d
+     131: dcmpg
+     132: ifge          141
+     135: dload_2
+     136: ldc2_w        #459                // double 8.0d
+     139: dsub
+     140: dstore_2
+     141: dload_2
+     142: dreturn
+
+  private static double estimateThreat(net.minecraft.world.entity.LivingEntity);
+    descriptor: (Lnet/minecraft/world/entity/LivingEntity;)D
+    Code:
+       0: aload_0
+       1: instanceof    #17                 // class net/solocraft/entity/HunterEntity
+       4: ifeq          39
+       7: aload_0
+       8: checkcast     #17                 // class net/solocraft/entity/HunterEntity
+      11: astore_1
+      12: aload_1
+      13: invokestatic  #115                // Method com/nexshey/huntersociety/presence/HunterPresenceManager.isSocietyCombatant:(Lnet/minecraft/world/entity/Entity;)Z
+      16: ifeq          39
+      19: aload_1
+      20: invokevirtual #16                 // Method net/solocraft/entity/HunterEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      23: ldc_w         #987                // String hs_power
+      26: invokevirtual #226                // Method net/minecraft/nbt/CompoundTag.getLong:(Ljava/lang/String;)J
+      29: lstore_2
+      30: lload_2
+      31: lconst_0
+      32: lcmp
+      33: ifle          39
+      36: lload_2
+      37: l2d
+      38: dreturn
+      39: dconst_1
+      40: aload_0
+      41: invokevirtual #1141               // Method net/minecraft/world/entity/LivingEntity.getMaxHealth:()F
+      44: f2d
+      45: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+      48: dstore_1
+      49: dconst_0
+      50: aload_0
+      51: getstatic     #1142               // Field net/minecraft/world/entity/ai/attributes/Attributes.ARMOR:Lnet/minecraft/core/Holder;
+      54: dconst_0
+      55: invokestatic  #866                // Method com/nexshey/huntersociety/combat/HunterThreatRules.attributeOrDefault:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/core/Holder;D)D
+      58: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+      61: dstore_3
+      62: dconst_1
+      63: aload_0
+      64: getstatic     #861                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+      67: dconst_1
+      68: invokestatic  #866                // Method com/nexshey/huntersociety/combat/HunterThreatRules.attributeOrDefault:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/core/Holder;D)D
+      71: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+      74: dstore        5
+      76: dload_1
+      77: ldc2_w        #501                // double 4.0d
+      80: dload_3
+      81: ldc2_w        #1125               // double 0.28d
+      84: dmul
+      85: dadd
+      86: dmul
+      87: dload         5
+      89: ldc2_w        #1145               // double 38.0d
+      92: dmul
+      93: dadd
+      94: dreturn
+
+  private static void forgetConcealedHunter(net.minecraft.server.level.ServerLevel, net.solocraft.entity.HunterEntity);
+    descriptor: (Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #754                // Method net/solocraft/entity/HunterEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+       4: ldc2_w        #509                // double 24.0d
+       7: invokevirtual #758                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      10: astore_2
+      11: aload_0
+      12: ldc_w         #764                // class net/minecraft/world/entity/Mob
+      15: aload_2
+      16: invokedynamic #1147,  0           // InvokeDynamic #6:test:()Ljava/util/function/Predicate;
+      21: invokevirtual #770                // Method net/minecraft/server/level/ServerLevel.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+      24: invokeinterface #384,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      29: astore_3
+      30: aload_3
+      31: invokeinterface #388,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      36: ifeq          77
+      39: aload_3
+      40: invokeinterface #393,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      45: checkcast     #764                // class net/minecraft/world/entity/Mob
+      48: astore        4
+      50: aload         4
+      52: invokevirtual #1148               // Method net/minecraft/world/entity/Mob.getTarget:()Lnet/minecraft/world/entity/LivingEntity;
+      55: aload_1
+      56: if_acmpne     74
+      59: aload         4
+      61: aload_1
+      62: invokestatic  #168                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.canDetect:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Z
+      65: ifne          74
+      68: aload         4
+      70: aconst_null
+      71: invokevirtual #774                // Method net/minecraft/world/entity/Mob.setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V
+      74: goto          30
+      77: return
+
+  private static double strategyModifier(com.nexshey.huntersociety.data.SocietyHunterProfile, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill, double, double, int, com.nexshey.huntersociety.combat.HunterCombatAIManager$TeamState);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;DDILcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;)D
+    Code:
+       0: aload_0
+       1: getfield      #76                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatStrategy:Ljava/lang/String;
+       4: invokestatic  #66                 // Method safe:(Ljava/lang/String;)Ljava/lang/String;
+       7: getstatic     #605                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      10: invokevirtual #611                // Method java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;
+      13: astore        8
+      15: aload         8
+      17: astore        9
+      19: iconst_m1
+      20: istore        10
+      22: aload         9
+      24: invokevirtual #923                // Method java/lang/String.hashCode:()I
+      27: lookupswitch  { // 18
+           -2116911918: 300
+           -1812150412: 444
+           -1574721422: 248
+           -1390683813: 390
+           -1279175913: 197
+            -747394671: 480
+            -527336099: 354
+            -493615547: 231
+            -307352356: 318
+               2307151: 336
+              63566080: 408
+             214385357: 462
+             485649931: 214
+             801935558: 372
+             859024844: 265
+            1669525821: 426
+            1934056468: 180
+            1934997173: 282
+               default: 495
+          }
+     180: aload         9
+     182: ldc_w         #513                // String AMBUSH
+     185: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     188: ifeq          495
+     191: iconst_0
+     192: istore        10
+     194: goto          495
+     197: aload         9
+     199: ldc_w         #1149               // String HIT_AND_RUN
+     202: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     205: ifeq          495
+     208: iconst_1
+     209: istore        10
+     211: goto          495
+     214: aload         9
+     216: ldc_w         #1151               // String COUNTER_ATTACK
+     219: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     222: ifeq          495
+     225: iconst_2
+     226: istore        10
+     228: goto          495
+     231: aload         9
+     233: ldc_w         #1153               // String PRESSURE
+     236: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     239: ifeq          495
+     242: iconst_3
+     243: istore        10
+     245: goto          495
+     248: aload         9
+     250: ldc_w         #1155               // String DUELIST
+     253: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     256: ifeq          495
+     259: iconst_4
+     260: istore        10
+     262: goto          495
+     265: aload         9
+     267: ldc_w         #1157               // String BREAKER
+     270: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     273: ifeq          495
+     276: iconst_5
+     277: istore        10
+     279: goto          495
+     282: aload         9
+     284: ldc_w         #1159               // String ANCHOR
+     287: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     290: ifeq          495
+     293: bipush        6
+     295: istore        10
+     297: goto          495
+     300: aload         9
+     302: ldc_w         #1161               // String PROTECTOR
+     305: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     308: ifeq          495
+     311: bipush        7
+     313: istore        10
+     315: goto          495
+     318: aload         9
+     320: ldc_w         #1163               // String AGGRO_CONTROL
+     323: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     326: ifeq          495
+     329: bipush        8
+     331: istore        10
+     333: goto          495
+     336: aload         9
+     338: ldc_w         #1165               // String KITE
+     341: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     344: ifeq          495
+     347: bipush        9
+     349: istore        10
+     351: goto          495
+     354: aload         9
+     356: ldc_w         #1167               // String FOCUS_FIRE
+     359: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     362: ifeq          495
+     365: bipush        10
+     367: istore        10
+     369: goto          495
+     372: aload         9
+     374: ldc_w         #1169               // String SUPPORT_FIRE
+     377: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     380: ifeq          495
+     383: bipush        11
+     385: istore        10
+     387: goto          495
+     390: aload         9
+     392: ldc_w         #1171               // String BACKLINE
+     395: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     398: ifeq          495
+     401: bipush        12
+     403: istore        10
+     405: goto          495
+     408: aload         9
+     410: ldc_w         #1173               // String BURST
+     413: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     416: ifeq          495
+     419: bipush        13
+     421: istore        10
+     423: goto          495
+     426: aload         9
+     428: ldc_w         #1175               // String CONTROL
+     431: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     434: ifeq          495
+     437: bipush        14
+     439: istore        10
+     441: goto          495
+     444: aload         9
+     446: ldc_w         #1176               // String TRIAGE
+     449: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     452: ifeq          495
+     455: bipush        15
+     457: istore        10
+     459: goto          495
+     462: aload         9
+     464: ldc_w         #1178               // String CONSERVE
+     467: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     470: ifeq          495
+     473: bipush        16
+     475: istore        10
+     477: goto          495
+     480: aload         9
+     482: ldc_w         #1180               // String GUARDIAN
+     485: invokevirtual #515                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     488: ifeq          495
+     491: bipush        17
+     493: istore        10
+     495: iload         10
+     497: tableswitch   { // 0 to 17
+                     0: 584
+                     1: 630
+                     2: 660
+                     3: 686
+                     4: 710
+                     5: 740
+                     6: 770
+                     7: 800
+                     8: 841
+                     9: 861
+                    10: 891
+                    11: 927
+                    12: 957
+                    13: 987
+                    14: 1004
+                    15: 1024
+                    16: 1061
+                    17: 1087
+               default: 1127
+          }
+     584: aload_1
+     585: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     588: getstatic     #1182               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STEALTH:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     591: if_acmpne     600
+     594: ldc2_w        #411                // double 18.0d
+     597: goto          1128
+     600: aload_1
+     601: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     604: getstatic     #597                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     607: if_acmpeq     620
+     610: aload_1
+     611: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     614: getstatic     #591                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     617: if_acmpne     626
+     620: ldc2_w        #1185               // double 9.0d
+     623: goto          1128
+     626: dconst_0
+     627: goto          1128
+     630: aload_1
+     631: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     634: getstatic     #1187               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     637: if_acmpeq     650
+     640: aload_1
+     641: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     644: getstatic     #591                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     647: if_acmpne     656
+     650: ldc2_w        #603                // double 13.0d
+     653: goto          1128
+     656: dconst_0
+     657: goto          1128
+     660: dload         4
+     662: ldc2_w        #747                // double 0.7d
+     665: dcmpg
+     666: ifge          682
+     669: aload_1
+     670: invokestatic  #561                // Method isOffensive:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)Z
+     673: ifeq          682
+     676: ldc2_w        #459                // double 8.0d
+     679: goto          1128
+     682: dconst_0
+     683: goto          1128
+     686: aload_1
+     687: invokestatic  #561                // Method isOffensive:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)Z
+     690: ifeq          706
+     693: aload_1
+     694: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     697: ifne          706
+     700: ldc2_w        #1185               // double 9.0d
+     703: goto          1128
+     706: dconst_0
+     707: goto          1128
+     710: aload_1
+     711: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     714: getstatic     #1190               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     717: if_acmpeq     730
+     720: aload_1
+     721: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     724: getstatic     #591                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     727: if_acmpne     736
+     730: ldc2_w        #1193               // double 11.0d
+     733: goto          1128
+     736: dconst_0
+     737: goto          1128
+     740: aload_1
+     741: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     744: getstatic     #597                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     747: if_acmpeq     760
+     750: aload_1
+     751: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     754: getstatic     #1195               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     757: if_acmpne     766
+     760: ldc2_w        #603                // double 13.0d
+     763: goto          1128
+     766: dconst_0
+     767: goto          1128
+     770: aload_1
+     771: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     774: getstatic     #633                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     777: if_acmpeq     790
+     780: aload_1
+     781: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     784: getstatic     #636                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.TAUNT:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     787: if_acmpne     796
+     790: ldc2_w        #497                // double 14.0d
+     793: goto          1128
+     796: dconst_0
+     797: goto          1128
+     800: aload_1
+     801: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     804: getstatic     #633                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     807: if_acmpeq     820
+     810: aload_1
+     811: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     814: getstatic     #1198               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     817: if_acmpne     837
+     820: ldc2_w        #490                // double 10.0d
+     823: aload         7
+     825: getfield      #474                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.criticalAllies:I
+     828: i2d
+     829: ldc2_w        #501                // double 4.0d
+     832: dmul
+     833: dadd
+     834: goto          1128
+     837: dconst_0
+     838: goto          1128
+     841: aload_1
+     842: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     845: getstatic     #636                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.TAUNT:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     848: if_acmpne     857
+     851: ldc2_w        #1201               // double 20.0d
+     854: goto          1128
+     857: dconst_0
+     858: goto          1128
+     861: aload_1
+     862: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     865: getstatic     #565                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     868: if_acmpeq     881
+     871: aload_1
+     872: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     875: getstatic     #1187               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     878: if_acmpne     887
+     881: ldc2_w        #519                // double 12.0d
+     884: goto          1128
+     887: dconst_0
+     888: goto          1128
+     891: aload_1
+     892: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     895: getstatic     #565                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     898: if_acmpne     923
+     901: ldc2_w        #1185               // double 9.0d
+     904: dload_2
+     905: ldc2_w        #719                // double 0.45d
+     908: dcmpg
+     909: ifge          918
+     912: ldc2_w        #459                // double 8.0d
+     915: goto          919
+     918: dconst_0
+     919: dadd
+     920: goto          1128
+     923: dconst_0
+     924: goto          1128
+     927: aload_1
+     928: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     931: getstatic     #1195               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     934: if_acmpeq     947
+     937: aload_1
+     938: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     941: getstatic     #1198               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     944: if_acmpne     953
+     947: ldc2_w        #490                // double 10.0d
+     950: goto          1128
+     953: dconst_0
+     954: goto          1128
+     957: aload_1
+     958: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     961: getstatic     #565                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     964: if_acmpeq     977
+     967: aload_1
+     968: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     971: getstatic     #633                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     974: if_acmpne     983
+     977: ldc2_w        #490                // double 10.0d
+     980: goto          1128
+     983: dconst_0
+     984: goto          1128
+     987: aload_1
+     988: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+     991: ifeq          1000
+     994: ldc2_w        #639                // double 15.0d
+     997: goto          1128
+    1000: dconst_0
+    1001: goto          1128
+    1004: aload_1
+    1005: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1008: getstatic     #594                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1011: if_acmpne     1020
+    1014: ldc2_w        #411                // double 18.0d
+    1017: goto          1128
+    1020: dconst_0
+    1021: goto          1128
+    1024: aload_1
+    1025: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1028: getstatic     #627                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1031: if_acmpeq     1044
+    1034: aload_1
+    1035: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1038: getstatic     #630                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1041: if_acmpne     1057
+    1044: aload         7
+    1046: getfield      #474                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState.criticalAllies:I
+    1049: i2d
+    1050: ldc2_w        #459                // double 8.0d
+    1053: dmul
+    1054: goto          1128
+    1057: dconst_0
+    1058: goto          1128
+    1061: aload_1
+    1062: invokevirtual #284                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.major:()Z
+    1065: ifne          1075
+    1068: iload         6
+    1070: bipush        60
+    1072: if_icmple     1081
+    1075: ldc2_w        #1203               // double -14.0d
+    1078: goto          1128
+    1081: ldc2_w        #1205               // double 6.0d
+    1084: goto          1128
+    1087: aload_1
+    1088: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1091: getstatic     #633                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1094: if_acmpeq     1117
+    1097: aload_1
+    1098: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1101: getstatic     #630                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1104: if_acmpeq     1117
+    1107: aload_1
+    1108: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1111: getstatic     #1198               // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1114: if_acmpne     1123
+    1117: ldc2_w        #519                // double 12.0d
+    1120: goto          1128
+    1123: dconst_0
+    1124: goto          1128
+    1127: dconst_0
+    1128: dreturn
+
+  private static boolean isOffensive(com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill);
+    descriptor: (Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)Z
+    Code:
+       0: getstatic     #443                // Field com/nexshey/huntersociety/combat/HunterCombatAIManager$1.$SwitchMap$com$nexshey$huntersociety$combat$HunterSkillLibrary$Kind:[I
+       3: aload_0
+       4: invokevirtual #449                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.kind:()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+       7: invokevirtual #453                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ordinal:()I
+      10: iaload
+      11: tableswitch   { // 8 to 14
+                     8: 52
+                     9: 52
+                    10: 52
+                    11: 52
+                    12: 52
+                    13: 52
+                    14: 52
+               default: 56
+          }
+      52: iconst_1
+      53: goto          57
+      56: iconst_0
+      57: ireturn
+
+  private static double healthRatio(net.minecraft.world.entity.LivingEntity);
+    descriptor: (Lnet/minecraft/world/entity/LivingEntity;)D
+    Code:
+       0: aload_0
+       1: ifnonnull     8
+       4: dconst_0
+       5: goto          30
+       8: dconst_0
+       9: dconst_1
+      10: aload_0
+      11: invokevirtual #1207               // Method net/minecraft/world/entity/LivingEntity.getHealth:()F
+      14: fconst_1
+      15: aload_0
+      16: invokevirtual #1141               // Method net/minecraft/world/entity/LivingEntity.getMaxHealth:()F
+      19: invokestatic  #1210               // Method java/lang/Math.max:(FF)F
+      22: fdiv
+      23: f2d
+      24: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+      27: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+      30: dreturn
+
+  private static double midpoint(com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill);
+    descriptor: (Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)D
+    Code:
+       0: aload_0
+       1: invokevirtual #419                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.idealMinRange:()D
+       4: aload_0
+       5: invokevirtual #422                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.idealMaxRange:()D
+       8: dadd
+       9: ldc2_w        #814                // double 0.5d
+      12: dmul
+      13: dreturn
+
+  private static java.lang.String cooldownKey(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getstatic     #605                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+       4: invokevirtual #920                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+       7: ldc_w         #1213               // String [^a-z0-9]+
+      10: ldc_w         #1215               // String _
+      13: invokevirtual #1217               // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      16: invokedynamic #1221,  0           // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      21: areturn
+
+  private static boolean equalsRole(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Z
+    Code:
+       0: aload_0
+       1: ifnull        16
+       4: aload_0
+       5: aload_1
+       6: invokevirtual #666                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+       9: ifeq          16
+      12: iconst_1
+      13: goto          17
+      16: iconst_0
+      17: ireturn
+
+  private static java.lang.String safe(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: ifnonnull     10
+       4: ldc_w         #915                // String
+       7: goto          11
+      10: aload_0
+      11: areturn
+
+  private static int clamp(int, int, int);
+    descriptor: (III)I
+    Code:
+       0: iload_1
+       1: iload_2
+       2: iload_0
+       3: invokestatic  #885                // Method java/lang/Math.min:(II)I
+       6: invokestatic  #878                // Method java/lang/Math.max:(II)I
+       9: ireturn
+
+  private static double clamp(double, double, double);
+    descriptor: (DDD)D
+    Code:
+       0: dload_2
+       1: dload         4
+       3: dload_0
+       4: invokestatic  #439                // Method java/lang/Math.min:(DD)D
+       7: invokestatic  #696                // Method java/lang/Math.max:(DD)D
+      10: dreturn
+
+  private static boolean lambda$inspectTeam$2(net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+    Code:
+       0: aload_1
+       1: invokevirtual #157                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+       4: ifeq          24
+       7: aload_1
+       8: aload_0
+       9: if_acmpeq     24
+      12: aload_0
+      13: aload_1
+      14: invokestatic  #162                // Method com/nexshey/huntersociety/combat/HunterThreatRules.isHostile:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+      17: ifeq          24
+      20: iconst_1
+      21: goto          25
+      24: iconst_0
+      25: ireturn
+
+  private static boolean lambda$execute$1(net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+    Code:
+       0: aload_1
+       1: invokevirtual #157                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+       4: ifeq          24
+       7: aload_1
+       8: aload_0
+       9: if_acmpeq     24
+      12: aload_0
+      13: aload_1
+      14: invokestatic  #162                // Method com/nexshey/huntersociety/combat/HunterThreatRules.isHostile:(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+      17: ifeq          24
+      20: iconst_1
+      21: goto          25
+      24: iconst_0
+      25: ireturn
+
+  private static boolean lambda$execute$0(net.minecraft.world.entity.Mob);
+    descriptor: (Lnet/minecraft/world/entity/Mob;)Z
+    Code:
+       0: aload_0
+       1: invokevirtual #1224               // Method net/minecraft/world/entity/Mob.isAlive:()Z
+       4: ifeq          18
+       7: aload_0
+       8: invokestatic  #115                // Method com/nexshey/huntersociety/presence/HunterPresenceManager.isSocietyCombatant:(Lnet/minecraft/world/entity/Entity;)Z
+      11: ifne          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: ireturn
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47242255457,
+  "artifacts": [
+    {
+      "kind": "core",
+      "id": 15807868993,
+      "name": "huntersgates-test-results-6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+      "job_id": 144786831593,
+      "job_conclusion": "failure",
+      "size": 2467465,
+      "sha256": "94344f7488c7fe310fbb53e996f3294336ced822948c956cd2ee06feac1d632c"
+    }
+  ]
+}

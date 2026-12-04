@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "independent_native_running_protocol_snapshot_review",
+  "verdict": "clear on static source/retention scope",
+  "base_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "base_tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "source": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "old": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+      "new": "64368730f1ec37761289e5f31a929b47c9d0b919",
+      "hunks": 1,
+      "exact_forward": true,
+      "exact_reverse": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "old": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "new": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "hunks": 4,
+      "exact_forward": true,
+      "exact_reverse": true
+    }
+  ],
+  "patch": "6c6b940a2552ef6510ac96bd38524fb0db9afc57",
+  "manifest": "b0b63c0108dde1533a49f21d42803caee106c155",
+  "findings": [
+    "All uploaded candidate/patch/manifest bytes independently fetched and Git-hashed; all5 hunks forward/reverse reconstruct complete source files exactly.",
+    "The complete existing finishAndSnapshot method and all following original helper bytes are identical. Native hook/controller operations and terminal actor-reference cleanup retain their previous code.",
+    "currentSnapshot copies only existing bounded contexts, event lists and guide value records under the existing lock, then performs JSON sizing outside that lock. It neither closes observation nor mutates current actor/session refs, event buffers or counters.",
+    "Snapshot time is explicitly distinct from each cached original row time. Existing15-second memory/report cadence refreshes the cache; step reports reuse it with explicit staleness scope. No new native/world or authority getter is introduced.",
+    "Existing128KiB output cap, first16/last80 protocol retention and3-context guide limits remain. Oversized/unavailable observation is explicit and does not grant original runtime acceptance.",
+    "The terminal-only no-join finishSlowTickObservation() call composes with uploaded probe78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0. The WorldSmoke delta is not represented as independently compilable against old6a64 without that separately reviewed accessor.",
+    "New periodic copying/encoding remains observation overhead. This is an evidence-retention correction, not a fix or attribution for the actual6a64 slowdown."
+  ],
+  "limitations": [
+    "Static review and strict V8 text reconstruction only; no Java compilation/JVM/native execution or concurrent-runtime proof.",
+    "The helper has only the data its original hooks captured; short-circuited, truncated, omitted or older records remain incomplete.",
+    "The separately owned slow-tick helper/probe source still awaits its own peer review."
+  ],
+  "no_ref_or_source_mutations": true
+}

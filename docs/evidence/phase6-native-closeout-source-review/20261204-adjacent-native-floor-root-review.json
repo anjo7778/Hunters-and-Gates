@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "root_static_adjacent_native_floor_input_review",
+  "base_source": "65cacb985a37d502887307c7e602285544ca6899",
+  "candidate_source": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+  "candidate_bytes": 114461,
+  "candidate_sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc",
+  "patch": "518e00b4aa587795733fdac3e1e329092f951ac7",
+  "patch_sha256": "bf6266c85b1daf342b42ef6382064b952166e0fbaeeaa69e35238d26d0539970",
+  "remote_candidate_and_patch_hashes_verified": true,
+  "complete_original_to_candidate_diff_reproduced_exactly": true,
+  "reviewed_source_scope": "Only target selection in continueRailRiderInput and the new pure railFloorSegment helper differ from65cac. Endpoint polling and all other code remain byte-exact.",
+  "original_failure": {
+    "source": "30de8150133501ccf37099611e6959dc0f5514a8",
+    "run": 47288331045,
+    "job": 144890370037,
+    "bundle": "16123fb12dd66fd91fb5cec65996d6763a501e62",
+    "root_original_byte_review": "9db861ef756da0258515307392d7bb09d21bd336",
+    "status": "FAIL",
+    "ordinary_input_requests": 0,
+    "recorded_model": "light_rail_3r_rht",
+    "recorded_local": [
+      1.1596342431302924,
+      1,
+      0.6089318835359452
+    ],
+    "recorded_door": [
+      1.25,
+      1,
+      -0.875,
+      1.5,
+      1,
+      0.875
+    ]
+  },
+  "native_binding_scope": {
+    "jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "inspection": "Pinned assets and static class disassembly; loader preserves original per-element boxes through MutableBox.getAll and native model caches. Native peer verifies the /16, paired Z transformations, zero central position and modelYOffset1.",
+    "floor_main": [
+      -1.125,
+      1,
+      -1,
+      1.125,
+      1,
+      1
+    ],
+    "floor_entry_strip": [
+      1.125,
+      1,
+      -0.875,
+      1.25,
+      1,
+      0.875
+    ],
+    "inference": "At the recorded point, the old individual-floor start-containment requirement excludes the main floor, while the containing strip cannot admit the player's full-width inset. This explains source target ineligibility conditional on reaching this loop; it is not an observed original return-branch trace."
+  },
+  "constraints_verified": [
+    "The actual same player, vehicle, car, model, original native doorway and cached floors remain required; the existing32-floor/cache and32-car limits remain.",
+    "The start must be admitted by at least one native floor with the same exact maxY as the goal floor. The complete center segment must be covered by clipped intervals from those original floor rectangles.",
+    "No bounding hull, bridging tolerance, new floor, block edit, native rider assignment, packet construction or teleport is introduced.",
+    "Each goal still uses the player's existing full-width inset in an original native floor. Proposed horizontal target remains at most0.5m away; ordinary movement requests remain capped at32.",
+    "Posture, actual forward movement observation, and sole original authoritative server rider acceptance remain unchanged. No clock, wait bound, payment, route, ticket or strict assertion changes.",
+    "At most32 floor rectangles are scanned per pure segment check; sorting and interval union are bounded. Finite source positions and final world-direction checks remain."
+  ],
+  "peer_review": "66e8bc8160439bb7e099b2d2444e6a7a57f3033f",
+  "controls_scope": "CI peer independently compares focused static arithmetic controls with an exact-rational partition oracle; those controls are not JVM/native acceptance.",
+  "limits": [
+    "Native public riding offset is an existing cached value; the original record is not a fresh dump of the server's rider or full runtime floor list.",
+    "Center coverage does not assert full-footprint support at the already-overhanging start; only the goal retains full-footprint inset.",
+    "No particular unlogged original early return or later platform-height/fall cause is proven.",
+    "Original30de failure remains. All21 final-source native jobs must execute afresh; static review is not a passing gate."
+  ],
+  "outcome": "No material issue found in the exact90abe candidate"
+}

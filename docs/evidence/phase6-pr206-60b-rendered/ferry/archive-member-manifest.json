@@ -1,0 +1,104 @@
+{
+  "artifact": {
+    "id": 15824393516,
+    "name": "huntersgates-modern-coastal-ferry-d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "size_in_bytes": 3261244,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15824393516",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15824393516/zip",
+    "expired": false,
+    "created_at": "2026-12-04T09:01:27Z",
+    "expires_at": "2026-12-18T09:01:26Z",
+    "updated_at": "2026-12-04T09:01:27Z",
+    "digest": "sha256:500cb7589e0d7a916a5ee6bbada27a47bbbc7b711412eaee946a9f445a557d53",
+    "workflow_run": {
+      "id": 47300429954,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    }
+  },
+  "archive_bytes_independently_verified": 3261244,
+  "archive_sha256_independently_verified": "500cb7589e0d7a916a5ee6bbada27a47bbbc7b711412eaee946a9f445a557d53",
+  "all_members_read_crc_verified": true,
+  "expanded_bytes": 3847087,
+  "members": [
+    {
+      "member": "coastal_ferry_leg1_arrival.png",
+      "bytes": 631919,
+      "crc32": "589ed7f2",
+      "sha256": "0802fccf4605f369f95cbb5ccb8a8dbf25966e175d0e560dbd04eae8e38a3965",
+      "git_blob": "48df28df5c92d0e4dde09ae91392ae300ea14318"
+    },
+    {
+      "member": "coastal_ferry_ticket.png",
+      "bytes": 106959,
+      "crc32": "d8282bbf",
+      "sha256": "a0b48fbdf6ccc38f1ac07b02cebdbed9048d48f68e5215c6b0fd0a73a6fa7f0a",
+      "git_blob": "01e483a05e8f2ed45f6e11de98ec99319fa37aeb"
+    },
+    {
+      "member": "coastal_ferry_leg1_moving.png",
+      "bytes": 489311,
+      "crc32": "75f55d5d",
+      "sha256": "25bbc3ac46eb5470d102185098f88453acf71e8a518e170b1774c92b8a9adcf6",
+      "git_blob": "f80cccbf9e6bc4c6ae67c0ca14149cab95414348"
+    },
+    {
+      "member": "coastal_ferry_leg1_boarded.png",
+      "bytes": 371836,
+      "crc32": "e646da13",
+      "sha256": "38d48e683c54fcecb2894ff8b2599cbb4d0133dc02270dc24c2deb4865ef72c5",
+      "git_blob": "0625b11113e3a1f76a4a34172c2544305fc01e59"
+    },
+    {
+      "member": "creation.png",
+      "bytes": 97180,
+      "crc32": "b8eaa102",
+      "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+      "git_blob": "e16876d2ff07197a4cb33babb586cac791516d5f"
+    },
+    {
+      "member": "diagnostic-latest.log.txt",
+      "bytes": 261544,
+      "crc32": "5f577eea",
+      "sha256": "847855000b81891c9988e4724cf172460ebb44ba523f3e4f98aa36e41429ba9a",
+      "git_blob": "25f7dba4c867ad21d97cf1d718e9b514ea9adaf5"
+    },
+    {
+      "member": "result.json",
+      "bytes": 214657,
+      "crc32": "62bd4934",
+      "sha256": "9a95fa065985ef46d4d87b1f32024bee8ce7ce66aa1d8f1f37fd565faa157438",
+      "git_blob": "bcff50f47a7a103eaad044fdc27bda0892737242"
+    },
+    {
+      "member": "return_ferry_leg1_arrival.png",
+      "bytes": 491508,
+      "crc32": "3e371867",
+      "sha256": "69b7476342cf0a80f39c97781c66d970be0a47d2734ff8160700844a245ef179",
+      "git_blob": "563644fc9c042711c501db2ae3cf1d8bb751bc00"
+    },
+    {
+      "member": "return_ferry_leg1_boarded.png",
+      "bytes": 414536,
+      "crc32": "fffe3589",
+      "sha256": "83bf20a4eebb6a35e12e9e16050a531cc2b4a58fb239d5f42cf42b514c987751",
+      "git_blob": "f37779710cef4dd6a0a5cad69c1eff4b59fe27eb"
+    },
+    {
+      "member": "return_ferry_leg1_moving.png",
+      "bytes": 671954,
+      "crc32": "d4ffc3c5",
+      "sha256": "0de14325cb8ec6935dbd8a699ea763f559f11442d8cb8fb8f8d02c4b302b1dc1",
+      "git_blob": "20351b60f87c68e19567e826478d45040a6f0c19"
+    },
+    {
+      "member": "return_ferry_ticket.png",
+      "bytes": 95683,
+      "crc32": "901f0a52",
+      "sha256": "e9d17d48e60e11bb7366f1e248a481837a88bd455e5d9ed22c8244c819af3633",
+      "git_blob": "63effd3eede1e15d6452f55924f67d7ebe001b7e"
+    }
+  ]
+}

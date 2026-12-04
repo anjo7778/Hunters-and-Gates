@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "exact_9e_original_reader_atomic_branch_launch",
+  "branch": "diagnostic/phase6-rail-air-stall-evidence-reader-20261204",
+  "sha": "a2b89e423588c1d901721e4e96583058c2978ddd",
+  "tree": "3afa372bc40e3445ed047cffcc762cc248ccf8fe",
+  "sole_parent": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "fresh_absence404": true,
+  "atomic_create": true,
+  "ref_readback_exact": true,
+  "readback_utc": "2026-12-04 15:31:07 UTC",
+  "root_tree_proof": "c46c066677b1e7c980c18e686493890dbd9f71b2",
+  "peer": "f58857f69744db493f95728f48f2f90b6b1e4601",
+  "plan": "a728d6d62d8472731e21266c60529727f26ca7d4",
+  "fixed_spec": "b6cd9b926e895ba9ff5a8f02f2a6cb490bdcd54d",
+  "original_log_owner": "phase6_ci_audit",
+  "helper_full_job_log_owner": "root_once_after_terminal",
+  "native_acceptance_granted": false
+}

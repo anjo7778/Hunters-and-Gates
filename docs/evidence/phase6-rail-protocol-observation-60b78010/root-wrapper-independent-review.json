@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "root_isolated_rail_protocol_wrapper_review",
+  "source_base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "canonical_workflow": ".github/workflows/modern-world.yml",
+  "canonical_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+  "canonical_job": "rendered-journeys",
+  "canonical_job_bytes": 1936,
+  "wrapper_path": ".github/workflows/phase6-rail-protocol-diagnostic.yml",
+  "wrapper_blob": "32a84591206d379bc25be45e0dc71d1eda95470a",
+  "wrapper_bytes": 2180,
+  "trigger_branch": "diagnostic/phase6-rail-protocol-20261204",
+  "exact_original_job_restored_by_removing_only_runtime_env": true,
+  "added_runtime_env": {
+    "JAVA_TOOL_OPTIONS": "-Dhuntersgates.railProtocolObservation=true"
+  },
+  "same_runtime_command": true,
+  "same_required_verifier": true,
+  "same_always_collector_and_artifact_upload": true,
+  "job_minutes": 90,
+  "runtime_minutes": 78,
+  "fixture_minutes": 75,
+  "original_build_gradle_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+  "original_modern_smoke_property_preserved": true,
+  "pinned_jar": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+  "actual_metadata_mtr_version": "4.1.0-beta.2",
+  "limits": [
+    "JVM environment inheritance has been reviewed statically; actual observer enablement and loaded hooks must be checked in the new original runtime output.",
+    "This is an isolated diagnostic and cannot replace the original required journey job.",
+    "No source, integration, main or release ref has been moved by this wrapper preparation."
+  ]
+}

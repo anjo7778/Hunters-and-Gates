@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "scope": "Unapplied, peer-reviewed failure-only client-test diagnostic; no compilation or native result",
+  "base_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "source_element": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9e542ff174fd0bc09107f6556adf427d44ec3901"
+  },
+  "source_patch_blob": "fb9ab33de73fa8ecd1a3c0cd0ede8f7a1174a300",
+  "source_manifest_blob": "d890c662a631221e0f82e8de7ed313ce56050373",
+  "author_api_reversal_review_blob": "f08090791ed1f69eeede7064d77ea60aa6c2dcf4",
+  "independent_client_review_blob": "8d53d7d6ee0c65113e81aa9a2ac68324875b78ad",
+  "evidence_tree_elements_blob": "ba22fe1fdb175769fcd1f2e52392ada2d0a3fdf3",
+  "evidence_file_count": 7,
+  "evidence_total_bytes": 43518,
+  "all_evidence_file_blobs_actually_uploaded": true,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-ranked-live-s-diagnostic/README.md",
+      "bytes": 2829,
+      "sha": "b0af0382810ca0d382f2778ab30560483bc4bccc",
+      "sha256": "d7e06a2c3916227b67c5f4dc75ab06f2910e8b0eb0c755b0f6c3ac697a6db5f4"
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/NativeOreTrialLiveProbe.candidate.java",
+      "local_path": "/dev/shm/phase6-ranked-live-s-diagnostic/addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "bytes": 25390,
+      "sha": "9e542ff174fd0bc09107f6556adf427d44ec3901",
+      "sha256": "f98512aa64f245f604a4a8a008d3af21a33d0b71486411049b2a7022dca50b2a"
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/candidate.patch",
+      "local_path": "/dev/shm/phase6-ranked-live-s-diagnostic/candidate.patch",
+      "bytes": 4544,
+      "sha": "fb9ab33de73fa8ecd1a3c0cd0ede8f7a1174a300",
+      "sha256": "37de1d93c7d0b2abf37523e6ccfcf6bb61f87b87b6a0f39e1cd914d8b52534b0"
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/source-manifest.json",
+      "local_path": "/dev/shm/phase6-ranked-live-s-diagnostic/source-manifest.json",
+      "bytes": 1275,
+      "sha": "d890c662a631221e0f82e8de7ed313ce56050373",
+      "sha256": "d3ab937fc956108864c770e9f9190748c6852de7d708fb8010e20da04429c301"
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/api-and-reversal-review.json",
+      "local_path": "/dev/shm/phase6-ranked-live-s-diagnostic/api-and-reversal-review.json",
+      "bytes": 3094,
+      "sha": "f08090791ed1f69eeede7064d77ea60aa6c2dcf4",
+      "sha256": "a53e69378e0915a3dab01530cd3f6b56c6f5e66b8ddae282c7557a78f421d913"
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/native-api-excerpt.txt",
+      "local_path": "/dev/shm/phase6-ranked-live-s-diagnostic/native-api-excerpt.txt",
+      "bytes": 1538,
+      "sha": "7a078fd65d1b7eff72c9ef3b21ad6540447fbc0f",
+      "sha256": "618d7671c8ecb2ca0236f21a389216ba6aaee6b704c4d4e94eb245065a4461b0"
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/client-peer-review.json",
+      "local_path": "/dev/shm/phase6-ranked-live-s-diagnostic/client-peer-review.json",
+      "bytes": 4848,
+      "sha": "8d53d7d6ee0c65113e81aa9a2ac68324875b78ad",
+      "sha256": "238768ddea60d7f944b4b3bd448ed12559daa3d4a2af8d4232b0da36a7733e65"
+    }
+  ],
+  "original_assertion_preserved": true,
+  "original_complete_file_reversal_verified": true,
+  "payload_bounds": {
+    "utf8_bytes": 8192,
+    "per_line_utf8_bytes": 512
+  },
+  "retained_result_key": "phase6_live_ore_trial.site_block_entity_refusal",
+  "original_failure_cause": "unknown; no original S-site/offending-block-entity position or type recorded",
+  "source_ref_index_workflow_mutations": false,
+  "root_owns_launch": true
+}

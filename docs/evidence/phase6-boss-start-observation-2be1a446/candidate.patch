@@ -1,0 +1,91 @@
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java
+@@ -444,13 +444,19 @@
+                         "The original native God mob pool spawns That Which Made Them");
+                 boss = (LivingEntity) body;
+                 var tag = boss.getPersistentData();
+-                helper.assertTrue(originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
++                boolean originalNativeSpawnAccepted = originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                                 && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
+                                 && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
+                                 && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
+                                 && lair.bounds().contains(boss.blockPosition()) && boss.isAlive()
+-                                && boss.getHealth() == boss.getMaxHealth(),
+-                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health");
++                                && boss.getHealth() == boss.getMaxHealth();
++                try {
++                    if (!originalNativeSpawnAccepted) observeFailedNativeSpawnGuard(tag, now, stageTick);
++                } finally {
++                    // A diagnostic failure must never replace this original refusal.
++                    helper.assertTrue(originalNativeSpawnAccepted,
++                            "The untouched native spawn carries its original instance/encounter/marker provenance and full health");
++                }
+                 initialBossHealth = boss.getHealth(); initialBossMaxHealth = boss.getMaxHealth();
+                 helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
+                                 && ExceptionalCrystalLedger.get(server).available(instance.id())
+@@ -467,6 +473,65 @@
+             }
+             if (stage == 5) return afterDrops(now);
+             throw new IllegalStateException("Unexpected genuine acquisition stage " + stage);
++        }
++
++        void observeFailedNativeSpawnGuard(CompoundTag tag, long now, long originalStageTick) {
++            try {
++                // Failure-only post-predicate observations from the same held
++                // objects. No preassignment combat counter establishes health.
++                var body = boss;
++                var expectedInstance = instance.id().toString();
++                var expectedEncounter = encounter.key();
++                var expectedMarker = marker.id();
++                var bounds = lair.bounds();
++                var markerPosition = marker.position();
++                boolean originalObjectObserved = originalNativeBosses.contains(body);
++                boolean runtimeSpawn = tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG);
++                var observedInstance = tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG);
++                var observedEncounter = tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG);
++                var observedMarker = tag.getString(DungeonMobLevelAdapter.MARKER_TAG);
++                var position = body.position();
++                var block = body.blockPosition();
++                boolean alive = body.isAlive();
++                float health = body.getHealth(), maximum = body.getMaxHealth();
++                var removal = body.getRemovalReason();
++                var row = new LinkedHashMap<String, Object>();
++                row.put("schema", 1); row.put("status", "diagnostic_only_original_guard_failed");
++                row.put("scope", "Post-predicate scalar snapshot of existing original boss references; no world lookup");
++                row.put("frozen_original_guard_pass", false);
++                row.put("snapshot_conjuncts", Map.of(
++                        "observed_original_object", originalObjectObserved, "runtime_spawn_tag", runtimeSpawn,
++                        "instance_matches", observedInstance.equals(expectedInstance),
++                        "encounter_matches", observedEncounter.equals(expectedEncounter),
++                        "marker_matches", observedMarker.equals(expectedMarker),
++                        "inside_original_lair", bounds.contains(block), "alive", alive, "full_health", health == maximum));
++                row.put("cached_home_game_time", now); row.put("original_stage_tick", originalStageTick);
++                row.put("stage_elapsed_native_ticks", now - originalStageTick); row.put("fixture_stage", stage);
++                row.put("boss_uuid", body.getStringUUID()); row.put("boss_tick_count", body.tickCount);
++                row.put("boss_position", List.of(position.x, position.y, position.z));
++                row.put("boss_block_position", List.of(block.getX(), block.getY(), block.getZ()));
++                row.put("boss_health", Float.isFinite(health) ? (Object) health : Float.toString(health));
++                row.put("boss_max_health", Float.isFinite(maximum) ? (Object) maximum : Float.toString(maximum));
++                row.put("boss_removed", body.isRemoved());
++                row.put("boss_removal_reason", removal == null ? "none" : removal.name());
++                row.put("original_spawn_observer_count", originalNativeBosses.size());
++                row.put("expected_provenance", Map.of("instance", expectedInstance,
++                        "encounter", expectedEncounter, "marker", expectedMarker));
++                row.put("observed_provenance", Map.of("instance", observedInstance,
++                        "encounter", observedEncounter, "marker", observedMarker));
++                row.put("original_lair_min", List.of(bounds.min().getX(), bounds.min().getY(), bounds.min().getZ()));
++                row.put("original_lair_max", List.of(bounds.max().getX(), bounds.max().getY(), bounds.max().getZ()));
++                row.put("original_marker_position", List.of(markerPosition.getX(), markerPosition.getY(), markerPosition.getZ()));
++                String json = new GsonBuilder().setPrettyPrinting().create().toJson(row);
++                // Existing scrubbed collectors retain a 2 MiB tail and omit
++                // lines over 1024 characters; keep this one snapshot smaller.
++                if (json.length() > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {
++                    LogUtils.getLogger().warn("HG_GOD_NATIVE_SPAWN_GUARD_UNAVAILABLE payload_bound"); return;
++                }
++                LogUtils.getLogger().info("HG_GOD_NATIVE_SPAWN_GUARD {}", json);
++            } catch (RuntimeException unavailable) {
++                LogUtils.getLogger().warn("HG_GOD_NATIVE_SPAWN_GUARD_UNAVAILABLE observation_failed");
++            }
+         }
+ 
+         void fight(long now) throws Exception {

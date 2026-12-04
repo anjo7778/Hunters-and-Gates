@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 124586,
+      "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+      "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+    }
+  ],
+  "scope": "One replacement. Strict patch baseline is exact9e controller69ee, not an evidence tree; root composes this on preserved integration source."
+}

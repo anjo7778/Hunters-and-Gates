@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "streams": [
+    {
+      "path": "result.original.json.gz",
+      "provenance": {
+        "artifact_id": 15826992235,
+        "member": "result.json"
+      },
+      "decoded_original_identity": {
+        "bytes": 757634,
+        "sha256": "d8f9362ec7bcc73e7eedd2f2ce25f217e2d721ed40f99bec53377a923a6f5f3c",
+        "git_blob": "725a54020b37ba31e61f9d2a0a0380eb3efe49fe"
+      },
+      "gzip_identity": {
+        "bytes": 64068,
+        "sha256": "3e66e95baa091f95f59e422a2f9cfa8536ff39dadbf625a3827af0d6a39a78c2",
+        "git_blob": "8d81ea5789edd71949fffead1645b18095c4844d"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "diagnostic-latest.original.log.txt.gz",
+      "provenance": {
+        "artifact_id": 15826992235,
+        "member": "diagnostic-latest.log.txt",
+        "scope": "Exact original bounded scrubbed collector log."
+      },
+      "decoded_original_identity": {
+        "bytes": 261094,
+        "sha256": "1587b3473c3b2de7eb2e1a9c9b3ad48e5521d7f6a7cb86081e79f44e85dd2b9f",
+        "git_blob": "0ad4638ef08c5999c3b1c09999aa72afe1a5c0fc"
+      },
+      "gzip_identity": {
+        "bytes": 14905,
+        "sha256": "e325348861b6470ea051f8bd54a8195a003dd9790632af466e3c448f6aa7960c",
+        "git_blob": "1ae8d5c742239464391bfadebe01d75ddfcc8ea0"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "hosted-job.original.log.txt.gz",
+      "provenance": {
+        "job_id": 144930310495,
+        "scope": "Complete original decoded hosted log retrieved once.",
+        "immutable_original_blob": "c2c5832907b49a6afc4cc10d64c2a8b55e575260"
+      },
+      "decoded_original_identity": {
+        "bytes": 2536048,
+        "sha256": "42b1cc6f0a60923d20878318a9329a2bed98d5ff58e679986b63dcdcbd18cca8",
+        "git_blob": "c2c5832907b49a6afc4cc10d64c2a8b55e575260"
+      },
+      "gzip_identity": {
+        "bytes": 205589,
+        "sha256": "b5cee460ca36f5b668321505b9f48c41186883d188b17271a8b26719391a9ceb",
+        "git_blob": "dfcb3e03ce6b51c76b8851e40a8d3974dfd2866d"
+      },
+      "lossless_byte_equality_checked": true
+    }
+  ],
+  "excerpt_provenance": {
+    "rider_records": [
+      {
+        "first_line": 4366,
+        "last_line": 4419
+      },
+      {
+        "first_line": 4420,
+        "last_line": 4477
+      },
+      {
+        "first_line": 4478,
+        "last_line": 4531
+      },
+      {
+        "first_line": 4532,
+        "last_line": 4581
+      },
+      {
+        "first_line": 5725,
+        "last_line": 5778
+      },
+      {
+        "first_line": 5779,
+        "last_line": 5836
+      },
+      {
+        "first_line": 5837,
+        "last_line": 5890
+      },
+      {
+        "first_line": 5891,
+        "last_line": 5940
+      },
+      {
+        "first_line": 6943,
+        "last_line": 6996
+      },
+      {
+        "first_line": 6997,
+        "last_line": 7054
+      },
+      {
+        "first_line": 7055,
+        "last_line": 7108
+      }
+    ],
+    "terminal_posture_lines": [
+      7109,
+      7112
+    ],
+    "checkout_lines": [
+      35,
+      107,
+      109,
+      136,
+      137
+    ],
+    "line_numbering": "one-based",
+    "raw_selected_line_bytes_preserved": true
+  }
+}

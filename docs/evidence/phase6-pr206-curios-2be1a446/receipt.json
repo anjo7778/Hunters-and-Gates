@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "scope": "original_hosted_static_curios_dependency_audit",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "generated_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "workflow": ".github/workflows/curios-dependency-audit.yml",
+  "workflow_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+  "run_id": 47274969198,
+  "job_id": 144846392859,
+  "conclusion": "success",
+  "original_job_log": {
+    "bytes": 9056,
+    "git_blob": "a74c872b50753f6f8ef75d94dcc48e9960c2f246",
+    "sha256": "ea592dd534ec0fd1d2bd5c5c75b1e06bfed731ae38330e358326facde1e51bf8"
+  },
+  "original_log_fetch_attempts": 1,
+  "actual_audit": {
+    "dependencies": [
+      {
+        "modId": "neoforge",
+        "ordering": "NONE",
+        "side": "BOTH",
+        "type": "required",
+        "versionRange": "[21.1.60,)"
+      },
+      {
+        "modId": "minecraft",
+        "ordering": "NONE",
+        "side": "BOTH",
+        "type": "required",
+        "versionRange": "[1.21, 1.22)"
+      }
+    ],
+    "fileID": 6529130,
+    "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+    "mod": {
+      "authors": "C4",
+      "description": "A flexible and expandable accessory/equipment API for users and developers.",
+      "displayName": "Curios API",
+      "displayURL": "https://github.com/TheIllusiveC4/Curios",
+      "modId": "curios",
+      "version": "9.5.1+1.21.1"
+    },
+    "projectID": 309927,
+    "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+    "sha512": "5981a267686b744e7e3c227f78cbcd5267c14ac6979a28e814695f4589273998563147207fef4a5cdb7cdbdc39797cd95d9e4abadb55869f18e02a38d0654ae5",
+    "size": 410690
+  },
+  "source_checkout": "No checkout in this original workflow; workflow source is bound to the current PR tree.",
+  "artifact_produced": false,
+  "artifact_absence_expected": true,
+  "archive_hash_checked_by_original_hosted_script": true,
+  "public_api_signatures_present_in_original_log": true,
+  "limits": [
+    "This original workflow statically inspects the exact public Curios JAR and public class signatures; it does not execute Curios gameplay.",
+    "No local JAR/runtime execution or separate JAR byte inspection was performed by this review.",
+    "No final candidate, release or pack activation acceptance is inferred."
+  ]
+}

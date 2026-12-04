@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+  ],
+  "api_commit_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "checkout_evidence": {
+    "original_client_log": "056597cc91deeb439ff33e2c01a290d24f65ef35",
+    "original_line_numbers": [
+      35,
+      107,
+      109,
+      113,
+      124,
+      125
+    ]
+  },
+  "city_binding": "Original API job/artifact source; its log was unavailable."
+}

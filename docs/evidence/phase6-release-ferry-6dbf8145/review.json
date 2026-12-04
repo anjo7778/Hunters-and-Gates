@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "kind": "derived_release_ferry_hosted_terminal_receipt",
+  "status": "HOSTED_RUNTIME_AND_ORIGINAL_STRICT_VERIFIER_PASS; NO_INDEPENDENT_ZIP_REPLAY_YET",
+  "source": {
+    "commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "run_id": 47242255457,
+    "job_id": 144786832055,
+    "source_binding": "Original actual checkout log lines35/107/109/113/125 and artifact workflow_run.head_sha"
+  },
+  "terminal_job": {
+    "id": 144786832055,
+    "name": "modern-smoke / rendered-coastal-ferry",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47242255457,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15806887354,
+    "name": "huntersgates-modern-coastal-ferry-6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "size_in_bytes": 2993935,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15806887354",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15806887354/zip",
+    "expired": false,
+    "created_at": "2026-12-04T03:51:45Z",
+    "expires_at": "2026-12-18T03:51:44Z",
+    "updated_at": "2026-12-04T03:51:45Z",
+    "digest": "sha256:b4538b3f2f01a81d53f8a81dcea5d13a47511ea887b65d9ca47c1727b92227b7",
+    "workflow_run": {
+      "id": 47242255457,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+      "head_sha": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+    }
+  },
+  "original_log": {
+    "size_bytes": 1095196,
+    "sha256": "3c034bf478e46374a73ae0a3739eb1f9a611046bbdd2287722af93a54e0b302f",
+    "git_blob": "3563e0bd638fb3ddbcdf2c8e48d9d9818da6d6fa",
+    "line_count": 4867,
+    "encoding": "UTF-8 reencoding of complete connector-decoded original log; Git blob actually uploaded and SHA compared"
+  },
+  "terminal_selection": {
+    "size_bytes": 2341,
+    "sha256": "ffaa846ed32b35a7a4ab58a13c0169cdf39c99260cdce3b2f85ac03ab33c1a96",
+    "git_blob": "411a7d5a797d1f9580a86a7e5af9b4da29596a77",
+    "one_based_original_line_numbers": [
+      35,
+      107,
+      109,
+      113,
+      125,
+      4770,
+      4781,
+      4784,
+      4785,
+      4786,
+      4787,
+      4788,
+      4789,
+      4790,
+      4791,
+      4792,
+      4793,
+      4794,
+      4795,
+      4796,
+      4797,
+      4798,
+      4799
+    ],
+    "selection": "Exact whole original lines joined with LF and final LF; no content changed",
+    "actually_uploaded": true
+  },
+  "verified_original_terminal_output": {
+    "runtime_checks": 179,
+    "runtime_screenshots": 9,
+    "strict_ferry_journeys": 2,
+    "strict_seed": 70,
+    "strict_source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+  },
+  "limitations": [
+    "Actions API artifact digest/size are metadata, not independently computed ZIP hashes.",
+    "No ZIP bytes, CRC/member map, full report, PNG visual inspection or independent verifier replay has been performed while executor is unavailable.",
+    "Pause/reopen details remain validated by the original hosted strict step, but are not independently re-read here.",
+    "This passing component is separate from the unfinished release6db graph and from the earlier failed release86 graph."
+  ]
+}

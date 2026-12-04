@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "unlaunched wrapper ready; final observation source and peer review pending",
+  "expected_base": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "source_element": {
+    "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2f2034e707a38991158fd48447658462c61ba834"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+      "blob": "2f2034e707a38991158fd48447658462c61ba834",
+      "bytes": 2238,
+      "sha256": "7431273ced1934602c0dfaf3a4761a48d851263e36c624e5ce1ae26ede4ecb22"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-wrapper/wrapper-comparison.patch",
+      "blob": "9691bffe99da746ffe1670761629da5147941688",
+      "bytes": 1419,
+      "sha256": "5cb237e8f89087dfecbafe53c743708107d8638c2736659fca9c0f59a92348f1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-wrapper/author-review.json",
+      "blob": "837ede9153240c03c277bdc6e4f731cdbf00d9fe",
+      "bytes": 3049,
+      "sha256": "e524aca435795a92bb02f9209f95a9410cb64b8241245c38d3af961daef792f8"
+    }
+  ],
+  "byte_preservation_proof": {
+    "schema": 1,
+    "kind": "unlaunched_complete_original_journey_wrapper_plumbing_review",
+    "expected_base": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "candidate_path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+    "branch": "diagnostic/phase6-rail-air-stall-observation-20261204",
+    "baseline": {
+      "path": ".github/workflows/phase6-rail-terminal-diagnostic.yml",
+      "blob": "27693e2f706d4dac03edb0ca23622b0a589d49da",
+      "bytes": 2180,
+      "sha256": "05d8c49d46c3254a2dee2d5f9d9efbf2788425b1f76686e89586b1d36abef5e2"
+    },
+    "candidate": {
+      "blob": "2f2034e707a38991158fd48447658462c61ba834",
+      "bytes": 2238,
+      "sha256": "7431273ced1934602c0dfaf3a4761a48d851263e36c624e5ce1ae26ede4ecb22"
+    },
+    "canonical_workflow": {
+      "path": ".github/workflows/modern-world.yml",
+      "blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    "canonical_job": {
+      "blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766",
+      "bytes": 1936,
+      "sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded"
+    },
+    "changed_lines": [
+      1,
+      5,
+      35
+    ],
+    "exact_reversal_to_parent": true,
+    "reversal_description": "Replace only display name, exact push branch and appended JAVA_TOOL_OPTIONS diagnostic property; all remaining parent bytes equal. Removing the entire runtime-only env opt-in block from the candidate restores the canonical1936-byte rendered-journeys suffix exactly, including final blank line.",
+    "runtime_properties": {
+      "preserved": "huntersgates.railProtocolObservation",
+      "added": "huntersgates.modernSlowTickObservation",
+      "scope": "JAVA_TOOL_OPTIONS only on original native runtime step; native author named the new property; final source/activation peer review remains required."
+    },
+    "unchanged": {
+      "permissions": "contents:read",
+      "original_step_count": 9,
+      "runner": "ubuntu-latest",
+      "job_limit_minutes": 90,
+      "command_limit_minutes": 78,
+      "full_original_command": true,
+      "strict_verifier": true,
+      "collector": true,
+      "artifact": true,
+      "action_pins": true,
+      "display_and_dependencies": true,
+      "seed": 24,
+      "original_source_defaults_and_guards": true
+    },
+    "source_limits_preserved_by_nonmutation": {
+      "fixture_total_millis": 4500000,
+      "step_stall_millis": 240000,
+      "terminal_observation_samples": 25,
+      "terminal_observation_cadence_millis": 10000
+    },
+    "no_claims": [
+      "No local YAML/Python/bash/Java/native parser or runtime execution in this review.",
+      "No original source,workflow,index,ref or active run was edited.",
+      "The comparison patch assumes a copy of the old wrapper at the new path; planned integration adds the new file and preserves the old wrapper.",
+      "No next native execution is authorized by this plumbing proof; root still needs frozen observation sources/peers/full-tree check."
+    ],
+    "source_tree_element": {
+      "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f2034e707a38991158fd48447658462c61ba834"
+    }
+  }
+}

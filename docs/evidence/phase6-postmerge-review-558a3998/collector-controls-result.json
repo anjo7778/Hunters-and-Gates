@@ -1,0 +1,27 @@
+{
+  "kind": "synthetic_collector_controls_v1",
+  "collector_bytes": 6035,
+  "collector_sha256": "73384da970b264de35efca65b55cd5c8867936e7bc651668bea98822c0394022",
+  "synthetic": true,
+  "tests": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 1.2753827679989627,
+  "native_runtime_executed": false,
+  "cases": [
+    "test_128_mib_scan_boundary_without_preloading_file",
+    "test_context_drops_oversized_lines_and_preserves_later_lines",
+    "test_early_marker_survives_outside_tail",
+    "test_first_four_separate_marker_blocks_only",
+    "test_invalid_utf8_cannot_expand_tail_beyond_two_mib",
+    "test_marker_context_and_actual_shared_scrub",
+    "test_marker_plus_only_sixty_four_following_lines",
+    "test_missing_and_symlink_do_not_read",
+    "test_original_file_exact_bytes_and_eight_mib_boundary",
+    "test_raw_and_scrubbed_context_bounds",
+    "test_real_cli_records_exact_checkout_and_diagnostic_status",
+    "test_tail_character_boundary_and_utf8_safe_bounds",
+    "test_two_mib_single_line_is_explicitly_omitted"
+  ]
+}

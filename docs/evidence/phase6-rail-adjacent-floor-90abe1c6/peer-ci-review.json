@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "reviewer": "phase6_ci_audit",
+  "result": "clear_no_material_static_issue",
+  "source_manifest": {
+    "base_source": {
+      "git_blob": "65cacb985a37d502887307c7e602285544ca6899",
+      "bytes": 112194,
+      "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a"
+    },
+    "candidate_source": {
+      "git_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+      "bytes": 114461,
+      "sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc"
+    },
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "patch": {
+      "git_blob": "518e00b4aa587795733fdac3e1e329092f951ac7",
+      "bytes": 4422,
+      "sha256": "bf6266c85b1daf342b42ef6382064b952166e0fbaeeaa69e35238d26d0539970"
+    },
+    "status": "isolated_review_draft",
+    "scope": "Same-car original-floor segment selection only; no refs, JVM or runtime qualification."
+  },
+  "byte_checks": {
+    "isolated_git_apply_forward_reverse_exact": true,
+    "actual_pinned_members_equal_jar_bytes": 17,
+    "pinned_jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "original_boundary": {
+    "report": {
+      "bytes": 764324,
+      "git_blob": "2426d6da8c2378d9625d1adac991c51100586d9d",
+      "sha256": "53552086cfec39837f2270f956d307fee1ba7607e2b8691fb9e266969ee7aa9a"
+    },
+    "native_relative_position": [
+      1.1596342431302924,
+      1.0,
+      0.6089318835359452
+    ],
+    "original_observation": "One client_riding_unacknowledged event, zero requested ordinary inputs, no server acknowledgement or target. Earlier same-leg native body box establishes width0.6000000238418579; callback width itself is not separately logged.",
+    "retained_failure": "Original unchanged no-door platform-height guard; this review does not replace or relabel that native failure."
+  },
+  "native_floor_contract": [
+    "BlockbenchModelLoader retains element AABBs through MutableBox.getAll; NewOptimizedModelGroup and ModelPropertiesPart retain/copy each box rather than a bounding hull. VehicleResourceCache retains the exact floor list.",
+    "Pinned light_rail floor elements define main x[-18,18]/16 and entry strip x[18,20]/16, with model Y offset1. Native door box is x[20,24]/16. Recorded localx1.159634243 is in the strip, outside the main floor.",
+    "Old1803/65cac requires each candidate floor itself contain the current point before its full-player-width inset. The separate main floor is excluded and the narrow strip inset is empty for the measured earlier same-leg width. This is a source/asset consequence at the recorded point, not observation of the actual executed return branch.",
+    "Pinned Utilities.isBetween(double,double,double) delegates to the four-double form with margin0; the four-double form uses inclusive lower/upper comparisons. RenderVehicleHelper.boxContains uses native Y tolerance0.75."
+  ],
+  "patch_review": [
+    "Only the original target-selection loop and one pure railFloorSegment helper change; exact reverse patch restores65cac, preserving bounded endpoint polling and all existing rail-input state.",
+    "Target still lies inside one actual same-car floor after original full-width+epsilon inset. Segment stays at the same local Y, requires native start support, and clips against actual finite nonempty same-top rectangles only.",
+    "At most32 floor entries are scanned per segment; sorted clipped intervals must cover all of[0,1]. There is no positive-gap tolerance, inflated floor, bounding hull, replacement geometry, or native floor mutation.",
+    "Existing same LocalPlayer/native vehicle/model/car/door/cache identity, ordinary key input, actual client riding check, authoritative server acknowledgement, .5m maximum target displacement and32 input-request limit remain unchanged.",
+    "Actual native-relative motion plus normal forward-input witness still ends the bounded input stage; existing native schedule/global/no-door height guards remain unchanged. No packet, native rider field, timer, teleport or preload is assigned."
+  ],
+  "controls": {
+    "arithmetic_cases_passed": 11,
+    "method": "Finite-coordinate Python transcription compared with an independent exact-rational axis-boundary partition oracle; not Java execution.",
+    "recorded_point_target": [
+      0.8248999880790711,
+      1.0,
+      0.6089318835359452
+    ],
+    "distance": 0.33473425505122134,
+    "case_names": [
+      "recorded_strip_to_actual_main_floor",
+      "same_floor_ordinary_small_input",
+      "reverse_direction_touching_seam",
+      "positive_gap_is_not_bridged",
+      "different_height_strip_is_not_bridge",
+      "missing_start_support",
+      "goal_outside_goal_floor",
+      "vertical_step_is_not_flat_segment",
+      "exact_32_box_cap",
+      "over_32_box_cap",
+      "diagonal_crossing_uncovered_hole"
+    ]
+  },
+  "limits": [
+    "No JVM, compile, native execution, new acceptance or observed native packet/timer state.",
+    "The segment proves center coverage by original native floor patches; it deliberately does not claim full player-footprint coverage at the already-admitted narrow-strip start.",
+    "Original failure does not identify which earlier unlogged guard returned, so the native failure cause and runtime success remain unproved."
+  ],
+  "evidence": {
+    "source-and-original-binding.json": {
+      "bytes": 6633,
+      "git_blob": "dbae3686482bc85fbb0104fcd9fecca3660f2dba",
+      "sha256": "8b4ebd8158c093b60e7c5889540c7ee82d45ed5cda60c5dc738c40c7bc37f254"
+    },
+    "geometry-controls.json": {
+      "bytes": 2211,
+      "git_blob": "d1be7a553d939344f022dfcf3bc5934d0aaaaee1",
+      "sha256": "5c3b5d5cbeb42126c6fae390bb218e51673c4655e25235eb18ce3ca2f290f6cd"
+    },
+    "check_geometry.py": {
+      "bytes": 5823,
+      "git_blob": "7ffd741c7b7ee1779fcda4a01aa0fe58ac71eca5",
+      "sha256": "566dbad2142bbf9707f1463d71e3f1033448438004e668cebeffb8877469b3d1"
+    }
+  }
+}

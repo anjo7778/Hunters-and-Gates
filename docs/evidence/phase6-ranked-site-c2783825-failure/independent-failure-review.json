@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "source": "c2783825d644d3d75201b10a9beab3674e3159d4",
+  "tree": "a38a1554b9f3e16c577f70211ac0c53f1b4233a0",
+  "parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "run_id": 47307849860,
+  "attempt": 1,
+  "job_id": 144955327238,
+  "artifact_id": 15829225648,
+  "archive_bytes": 106592729,
+  "archive_sha256": "47d64e306678acec27aff764e74c2edf31d821ab98c13f51abe640e98db64cf4",
+  "all_original_members_read_crc_checked": 658,
+  "original_png_count": 655,
+  "checks": 5462,
+  "capture_keys": 610,
+  "original_process_step": "success",
+  "actual_runtime": "failed",
+  "hosted_primary_strict": "failed",
+  "hosted_appearance_history_verifiers": "skipped after the primary strict failure",
+  "independent_three_unchanged_verifiers": "all fail their original unsuccessful/current-source guards",
+  "later_content_and_image_predicates_executed": false,
+  "current_step": "ranked live S begin",
+  "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Fixture site contains no block entities",
+  "actual_refusal": {
+    "block_entity_removed": false,
+    "site": [
+      6144,
+      96,
+      4096
+    ],
+    "block_entity_class": "net.minecraft.world.level.block.entity.ChestBlockEntity",
+    "fixture_lease": "f0b88c15-c068-4477-9754-b72de3adab98",
+    "capture_complete": true,
+    "prior_block_count": 15818,
+    "block_entity_type": "minecraft:chest",
+    "rank": "S",
+    "scope": "held object returned by the original pre-generation site check",
+    "dungeon": "huntersgates:aetherium_vault_trial",
+    "checked_position": [
+      6153,
+      97,
+      4122
+    ],
+    "held_block_state": "Block{minecraft:chest}[facing=east,type=single,waterlogged=false]",
+    "layout_size": [
+      29,
+      13,
+      27
+    ],
+    "dimension": "sololeveling:dungeon_dimension_s",
+    "fixture_active_same_object": true,
+    "block_entity_absent": false,
+    "held_block_id": "minecraft:chest",
+    "fixture_instance_id": "",
+    "block_entity_position": [
+      6153,
+      97,
+      4122
+    ],
+    "schema": 1
+  },
+  "log_payload_matches_original_report_structurally": true,
+  "same_run_earlier_logged_room": {
+    "line": 10584,
+    "text": "2026-12-04T09:56:36.3940243Z [09:56:36] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_PLACED_ROOM definition=slrdungeons:demon_kingdoms_deep_shrine structure=slrdungeons:demon_kingdom_shrine key=placed@6145,96,4114:6161,104,4130",
+    "logged_room_bounds": [
+      6145,
+      96,
+      4114,
+      6161,
+      104,
+      4130
+    ],
+    "contains_refused_chest_by_inclusive_logged_bounds": true
+  },
+  "checked_position_relative_to_logged_shrine_min": [
+    8,
+    1,
+    8
+  ],
+  "interpretation": [
+    "The unchanged original pre-generation assertion refused a held live ChestBlockEntity at the newly leased S-rank fixture site. The diagnostic did not permit or remove it.",
+    "The failure occurs before this live fixture creates an S instance; fixture_instance_id is empty. Prior block count15818 describes already visited fixture positions, not the number of block entities.",
+    "The same run records earlier native SS generation at origin6144,96,4096 and the demon_kingdoms_deep_shrine room at6145,96,4114 through6161,104,4130. The refused chest lies inside that recorded room, relative8,1,8.",
+    "Original upper-instance receipts report native binding cleared. That field does not establish that generated blocks or their block entities were physically removed."
+  ],
+  "limits": [
+    "The snapshot contains no chest NBT, creator identity, placement callback, inventory contents or removal history. Exact ownership/cause requires a separate pinned-source/asset analysis.",
+    "Earlier same-run direct NATIONAL/GOD generators rejected the6144/8192/10240 sites and used other origins; do not substitute old60b direct-generation identities for currentc278.",
+    "Prior successful-looking component fields in this failed report are original observations, not substitutes for the failed complete client acceptance.",
+    "The one reviewed screenshot does not show the refused site or chest. All original PNG CRC/hash checks are distinct from later strict frame validation, which did not execute.",
+    "No source, ref, assertion, lease, world state, clock, timeout, retry or repair was changed by this review."
+  ]
+}

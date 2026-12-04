@@ -1,0 +1,91 @@
+{
+  "python": [
+    {
+      "label": "Separate temporary output",
+      "from": "WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-original-artifact-inspection\"",
+      "to": "WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-release-core-artifact-inspection\""
+    },
+    {
+      "label": "Exactly one CORE artifact",
+      "from": "require(type(artifacts) is list and 1 <= len(artifacts) <= 3\n            and {a[\"kind\"] for a in artifacts}.issubset({\"core\", \"city\", \"modern\"})",
+      "to": "require(type(artifacts) is list and len(artifacts) == 1\n            and {a[\"kind\"] for a in artifacts} == {\"core\"}"
+    },
+    {
+      "label": "Scope label",
+      "from": "\"Require distinct fixed terminal diagnostic artifacts\"",
+      "to": "\"Require the single fixed terminal release CORE artifact\""
+    },
+    {
+      "label": "Actual original powers workflow",
+      "from": "run[\"path\"] == \".github/workflows/phase6-postmerge-diagnostic.yml\"",
+      "to": "run[\"path\"] == \".github/workflows/powers.yml\""
+    },
+    {
+      "label": "Distinct derived report kind",
+      "from": "\"kind\": \"original_diagnostic_artifact_inspection_v1\"",
+      "to": "\"kind\": \"original_release_core_artifact_inspection_v1\""
+    },
+    {
+      "label": "Explicit old-source instrumentation limit",
+      "from": "\"native_acceptance_granted\": False}\n    for artifact in artifacts:",
+      "to": "\"native_acceptance_granted\": False,\n              \"instrumentation_scope\": \"This original release source has neither the added phase0 terminal producer nor the TestHunters keepalive reply marker. Empty marker arrays mean no retained instrumentation, not zero native waits or challenges.\"}\n    for artifact in artifacts:"
+    },
+    {
+      "label": "Actual original CORE artifact name",
+      "from": "artifact[\"name\"] == \"phase6-diagnostic-\" + artifact[\"kind\"] + \"-\" + SPEC[\"source_commit\"]",
+      "to": "artifact[\"name\"] == \"huntersgates-test-results-\" + SPEC[\"source_commit\"]"
+    },
+    {
+      "label": "Actual original CORE job name",
+      "from": "job[\"name\"] == \"diagnostic-\" + artifact[\"kind\"]",
+      "to": "job[\"name\"] == \"build-and-test\""
+    },
+    {
+      "label": "Accurate source-inventory comment",
+      "from": "# root reviewf4f68d3e274ab51f42cf4c276f1155eab334636a. Diagnostic edits add no test cases.",
+      "to": "# root reviewf4f68d3e274ab51f42cf4c276f1155eab334636a. This release preserves that test inventory."
+    }
+  ],
+  "workflow": [
+    {
+      "label": "Distinct workflow name",
+      "from": "name: Phase 6 original diagnostic artifact inspection",
+      "to": "name: Phase 6 original release CORE artifact inspection"
+    },
+    {
+      "label": "Separate exact diagnostic branch",
+      "from": "diagnostic/phase6-postmerge-artifact-inspection-20261204",
+      "to": "diagnostic/phase6-release-core-artifact-inspection-20261204"
+    },
+    {
+      "label": "Separate concurrency group",
+      "from": "group: phase6-postmerge-artifact-inspection-${{ github.ref }}",
+      "to": "group: phase6-release-core-artifact-inspection-${{ github.ref }}"
+    },
+    {
+      "label": "Separate output path",
+      "from": "INSPECTION_OUTPUT: original-artifact-inspection",
+      "to": "INSPECTION_OUTPUT: original-release-core-inspection"
+    },
+    {
+      "label": "Actual fixed original terminal metadata",
+      "from": "{\"schema\":1,\"ready\":true,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"27bbf4d52f3482081e20ab9ba9ec24e554003828\",\"source_tree\":\"8335716642a51dc1a482b9d3d803edde14bce6cc\",\"run_id\":47253572949,\"artifacts\":[{\"kind\":\"core\",\"id\":15804756950,\"name\":\"phase6-diagnostic-core-27bbf4d52f3482081e20ab9ba9ec24e554003828\",\"job_id\":144775143748,\"job_conclusion\":\"failure\",\"size\":816463,\"sha256\":\"9280ff14a145b1a1e752b56fff130d7eda98f96797b7ffd5e914a0e74e0513d9\"},{\"kind\":\"city\",\"id\":15805081699,\"name\":\"phase6-diagnostic-city-27bbf4d52f3482081e20ab9ba9ec24e554003828\",\"job_id\":144775144069,\"job_conclusion\":\"success\",\"size\":51408,\"sha256\":\"277a0cca3dabb9876f77c43f5dd0d977d5fa9fd3afbb37867f7a4fb3166ab1f8\"},{\"kind\":\"modern\",\"id\":15805802381,\"name\":\"phase6-diagnostic-modern-27bbf4d52f3482081e20ab9ba9ec24e554003828\",\"job_id\":144775144027,\"job_conclusion\":\"success\",\"size\":96635,\"sha256\":\"a9a31e93b6bdcbcc61f460a53c502c95227708ab94b0637559bad9dfaf9215dd\"}]}",
+      "to": "{\"schema\":1,\"ready\":true,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"6dbf81451f1718f97d61b16cbbeba03a386e5f7d\",\"source_tree\":\"6c37101c5bfc0e960ba60a69738298e091f5aa47\",\"run_id\":47242255457,\"artifacts\":[{\"kind\":\"core\",\"id\":15807868993,\"name\":\"huntersgates-test-results-6dbf81451f1718f97d61b16cbbeba03a386e5f7d\",\"job_id\":144786831593,\"job_conclusion\":\"failure\",\"size\":2467465,\"sha256\":\"94344f7488c7fe310fbb53e996f3294336ced822948c956cd2ee06feac1d632c\"}]}"
+    },
+    {
+      "label": "Draft guard fixed to CORE only",
+      "from": "assert 1 <= len(spec.get('artifacts', [])) <= 3",
+      "to": "assert len(spec.get('artifacts', [])) == 1 and spec['artifacts'][0]['kind'] == 'core'"
+    },
+    {
+      "label": "Separate output artifact name",
+      "from": "name: phase6-original-inspection-${{ github.sha }}",
+      "to": "name: phase6-original-release-core-inspection-${{ github.sha }}"
+    },
+    {
+      "label": "Separate retained output path",
+      "from": "path: original-artifact-inspection/",
+      "to": "path: original-release-core-inspection/"
+    }
+  ]
+}

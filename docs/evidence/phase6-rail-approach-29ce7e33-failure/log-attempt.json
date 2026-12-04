@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "run": 47323049240,
+  "job": 145007136142,
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "attempt": 1,
+  "terminal_observed_at_utc": "2026-12-04 11:37:22 UTC",
+  "requested_once": true,
+  "outcome": "success",
+  "bytes": 765508,
+  "sha256": "2818bf9e0011170e7a9a51d8ee1d89e6b5b463c2ca0161204151a09bf02fe1f4",
+  "git_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb"
+}

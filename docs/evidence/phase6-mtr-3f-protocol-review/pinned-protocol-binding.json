@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "scope": "Pure-Python static pinned class decoding; no native execution or packet observation",
+  "jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "size": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "classes": [
+    {
+      "member": "org/mtr/client/VehicleRidingMovement.class",
+      "size": 19746,
+      "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73",
+      "methods": [
+        {
+          "name": "tick",
+          "descriptor": "()V",
+          "code_size": 395,
+          "code_sha256": "0a2b41cc1ab269152f0a230511d463fc29bad8eeaaed40b26d73c66b8cde45ab"
+        },
+        {
+          "name": "startRiding",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;JJJIDDDD)V",
+          "code_size": 120,
+          "code_sha256": "23c361b71d5b36bb3bf9cdce89a6394f7b75b32759a758ffc347251cfd00a06a"
+        },
+        {
+          "name": "stopRiding",
+          "descriptor": "()V",
+          "code_size": 17,
+          "code_sha256": "5250c15d3e0e2c2ee07d657bee1b3391287a98e2c01f975ab04f61eddf2766a3"
+        },
+        {
+          "name": "movePlayer",
+          "descriptor": "(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V",
+          "code_size": 1123,
+          "code_sha256": "65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26"
+        },
+        {
+          "name": "isRiding",
+          "descriptor": "(J)Z",
+          "code_size": 14,
+          "code_sha256": "d528988f87e2d5ddfffe2ac6a836b9e48bfb986fd03b33aaa2a7641766e0a048"
+        },
+        {
+          "name": "movePlayer",
+          "descriptor": "(DDD)V",
+          "code_size": 34,
+          "code_sha256": "c3a432da6cc795808623cbf714a46ad4fe8529038a8707a4c9008f4ac4c5a176"
+        },
+        {
+          "name": "sendUpdate",
+          "descriptor": "(Z)V",
+          "code_size": 111,
+          "code_sha256": "efea96b8ffa7bcf0973fe31065b246487c9dc6d410940e47fde3c27839c58418"
+        }
+      ],
+      "derived_file": "VehicleRidingMovement.bound-selected-bytecode.txt",
+      "derived_sha256": "7d25f93d5e20f61a345a8759d3754dbda8cee3218f5127f9a32d6c02d73dce5b"
+    },
+    {
+      "member": "org/mtr/registry/RegistryClient.class",
+      "size": 9759,
+      "sha256": "a4883ccbd25ee6d982a2124d0f6c5b6edce7fa7edf0480bf5ee1b185776b9e3e",
+      "methods": [
+        {
+          "name": "sendPacketToServer",
+          "descriptor": "(Lorg/mtr/packet/PacketHandler;)V",
+          "code_size": 47,
+          "code_sha256": "e5bce1ea085f8377dd85b7ae85b16f5ecd4411d70b7c629a1eafa8c39eaae58b"
+        },
+        {
+          "name": "lambda$sendPacketToServer$6",
+          "descriptor": "([B)V",
+          "code_size": 16,
+          "code_sha256": "0e2d49a4658ad47d39e6a0d093567dd63fd2551fc3148e84770562faf0e01004"
+        }
+      ],
+      "derived_file": "RegistryClient.bound-selected-bytecode.txt",
+      "derived_sha256": "04b4fe17bf9eced20ff11e8383fbe6a46bac3b379abe091655621fbbe1e31027"
+    },
+    {
+      "member": "org/mtr/packet/PacketBufferSender.class",
+      "size": 5009,
+      "sha256": "10da5ae7122298d69a3683f31932a8cbc4bb16412e353bd9d70bf8d96577cd28",
+      "methods": [
+        {
+          "name": "send",
+          "descriptor": "(Ljava/util/function/Consumer;Ljava/util/function/Consumer;)V",
+          "code_size": 130,
+          "code_sha256": "45259e1f20ba6c1a632700fe00f8dbfe57a50f4c2b5017e4e24479d0afa58e31"
+        },
+        {
+          "name": "schedule",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Ljava/util/function/Consumer;)V",
+          "code_size": 21,
+          "code_sha256": "8fb22b04586367795651ffef354852c9efac908af7bee90beaa47fe8607c6b69"
+        },
+        {
+          "name": "lambda$schedule$1",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Ljava/util/function/Consumer;)V",
+          "code_size": 18,
+          "code_sha256": "633ed421eed8f992eb19d0f93ff1b5496693aa279c062351d4b55159f6fb7dee"
+        },
+        {
+          "name": "lambda$send$0",
+          "descriptor": "(Ljava/util/function/Consumer;[B)V",
+          "code_size": 8,
+          "code_sha256": "bbb0f97245245cdbb0949df1394aa430eeefc5f90f6b129e3c9684846d44b21f"
+        }
+      ],
+      "derived_file": "PacketBufferSender.bound-selected-bytecode.txt",
+      "derived_sha256": "2721c1b01b6d7061a89e94b8643a6c8429c7b01371a09c243cbd11b570a0db48"
+    },
+    {
+      "member": "org/mtr/registry/RegistryServer.class",
+      "size": 21471,
+      "sha256": "3532285f2b10cf2f7c11606b138cf5fc7b3c1d072c29177f2ee58e067a0b4388",
+      "methods": [
+        {
+          "name": "lambda$setupPackets$10",
+          "descriptor": "(Lorg/mtr/packet/CustomPacketC2S;Lnet/neoforged/neoforge/network/handling/IPayloadContext;)V",
+          "code_size": 45,
+          "code_sha256": "be85d7b93548b9856352aa8142eed085df55cf825d2e2eb6035f9044bfb4ff6e"
+        },
+        {
+          "name": "lambda$setupPackets$9",
+          "descriptor": "(Lnet/minecraft/world/entity/player/Player;Lorg/mtr/packet/PacketBufferReceiver;)V",
+          "code_size": 43,
+          "code_sha256": "7918b133fdbd6ca198ce357f52ca0436e52c307518096922cea76fd177ae6bd2"
+        }
+      ],
+      "derived_file": "RegistryServer.bound-selected-bytecode.txt",
+      "derived_sha256": "7b7b368eeb7ceae91030b0562c849e6cedf442ca67c24c87ebb5567474d11db9"
+    },
+    {
+      "member": "org/mtr/packet/PacketUpdateVehicleRidingEntities.class",
+      "size": 4005,
+      "sha256": "3aad808b0086a57c88e25d309cbaf29f836cd7130f0a466c5ac3cfc7b864fe23",
+      "methods": [
+        {
+          "name": "create",
+          "descriptor": "(JJIDDDZZZZZZZ)Lorg/mtr/packet/PacketUpdateVehicleRidingEntities;",
+          "code_size": 90,
+          "code_sha256": "a1b600484c227116aa7b5ca0325d925656ead108fd2f29b6c96e59b2320255e5"
+        },
+        {
+          "name": "runServerOutbound",
+          "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;)V",
+          "code_size": 19,
+          "code_sha256": "980c9bde32a0c78f80c5ff628401482223fd8a5fe0dd5a8164ca409f5395e009"
+        }
+      ],
+      "derived_file": "PacketUpdateVehicleRidingEntities.bound-selected-bytecode.txt",
+      "derived_sha256": "5596eba0386050fa3c71f04971ce977acf7546e708dc73d8da469fffd54bcfbe"
+    },
+    {
+      "member": "org/mtr/packet/PacketRequestResponseBase.class",
+      "size": 5940,
+      "sha256": "610f4c5dcd2c8fd55328b105a90eabae18712beacd1fbe3fd020f80d67b43838",
+      "methods": [
+        {
+          "name": "runServer",
+          "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/level/ServerPlayer;)V",
+          "code_size": 10,
+          "code_sha256": "79e8955c36e9c6c533a75999a5c38a0682248a1a65c018cd5db11b8df7b10f8b"
+        },
+        {
+          "name": "runServerOutbound",
+          "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;)V",
+          "code_size": 55,
+          "code_sha256": "6a678c2c5beabeaf9ff510f01a7338f502c74b8d0af9f37e10840db566f7b091"
+        }
+      ],
+      "derived_file": "PacketRequestResponseBase.bound-selected-bytecode.txt",
+      "derived_sha256": "516043914e43eb67292898e567dc0a0b43768b43ad8b561f58b4b6c9361092f0"
+    },
+    {
+      "member": "org/mtr/MTR.class",
+      "size": 34603,
+      "sha256": "1b78405d7c6a3df1d2bdba78f8899d2716410bd3761534323685a25de31d49bd",
+      "methods": [
+        {
+          "name": "sendMessageC2S",
+          "descriptor": "(Ljava/lang/String;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/world/level/Level;Lorg/mtr/core/serializer/SerializedDataBase;Ljava/util/function/Consumer;Ljava/lang/Class;)V",
+          "code_size": 66,
+          "code_sha256": "69d6386a2a7d4d9093f3f7351c826b91de9d9aeb31b504d4ae195c433e13bdbc"
+        },
+        {
+          "name": "updateRidingEntity",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;Z)V",
+          "code_size": 41,
+          "code_sha256": "afb7ccee0c33a712af152e21008f94bf84fcb4bb9e0a79f3f0172e820278ab3a"
+        }
+      ],
+      "derived_file": "MTR.bound-selected-bytecode.txt",
+      "derived_sha256": "135ef2df1ce06c915cd57927f8fc425508a2243d607b32d7ef737858366f31b5"
+    },
+    {
+      "member": "org/mtr/core/Main.class",
+      "size": 11100,
+      "sha256": "5c8c39a52bc1a99f03fa19d5ff80a9d4c73f907f64d7ba5d8587c485af98fdb2",
+      "methods": [
+        {
+          "name": "sendMessageC2S",
+          "descriptor": "(Ljava/lang/Integer;Lorg/mtr/core/servlet/QueueObject;)V",
+          "code_size": 60,
+          "code_sha256": "117e4df46547be507c4d406b77de48893a967fbf0860b7a1402b59ff39ee1693"
+        }
+      ],
+      "derived_file": "Main.bound-selected-bytecode.txt",
+      "derived_sha256": "54e281aa51701fd82f1436ccec169bc0ed019f3472145af548ca944b0e2035fb"
+    },
+    {
+      "member": "org/mtr/core/simulation/Simulator.class",
+      "size": 28207,
+      "sha256": "a3127b0d381fcf059915914f6e77091e7cfbb13d4a57584492c92de82ee3464b",
+      "methods": [
+        {
+          "name": "tick",
+          "descriptor": "()V",
+          "code_size": 125,
+          "code_sha256": "f3bd9b91f452699cca78e717864a001e12bd70b18d8ac9800442145472f3245f"
+        },
+        {
+          "name": "sendMessageC2S",
+          "descriptor": "(Lorg/mtr/core/servlet/QueueObject;)V",
+          "code_size": 9,
+          "code_sha256": "3c423955c6a79dbab52df509a22e5db2379b64fae0a4e8a25ceb82d414f7a605"
+        },
+        {
+          "name": "isRiding",
+          "descriptor": "(Ljava/util/UUID;J)Z",
+          "code_size": 19,
+          "code_sha256": "b4eb0dcb99bafe564a2eb16f2d3ea3550aabd28bd39c9350cfe17f4f40bc0342"
+        },
+        {
+          "name": "ride",
+          "descriptor": "(Ljava/util/UUID;J)V",
+          "code_size": 11,
+          "code_sha256": "a062864f80551b2c279f67ce2a9acb9d72917070deffe0766468ccac79007bd2"
+        },
+        {
+          "name": "stopRiding",
+          "descriptor": "(Ljava/util/UUID;)V",
+          "code_size": 10,
+          "code_sha256": "2f4b6158426915bf0e50dcc9bdaef66ace4f66f3bb1063f417640e45899a961e"
+        },
+        {
+          "name": "tick",
+          "descriptor": "(J)V",
+          "code_size": 229,
+          "code_sha256": "8f6ca699687e0612506b266147c99cde73cca5bdc0303612b303cd9f380bc894"
+        },
+        {
+          "name": "lambda$tick$25",
+          "descriptor": "(Lorg/mtr/core/servlet/QueueObject;)V",
+          "code_size": 17,
+          "code_sha256": "78b985742186f3ed68d56ef4e69a63716cd855a0eca31f47deda843313f3b3ce"
+        }
+      ],
+      "derived_file": "Simulator.bound-selected-bytecode.txt",
+      "derived_sha256": "40a36dcfcb3685169ad909973c86b4adc37d39c2d26364c8388dac68a49cee9f"
+    },
+    {
+      "member": "org/mtr/core/servlet/MessageQueue.class",
+      "size": 2068,
+      "sha256": "88167ab8159d38410eff31e5c2c27d5a5a985b5c9b4c21aff87c602ef0ed0fd9",
+      "methods": [
+        {
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "code_size": 30,
+          "code_sha256": "c463a80a209a9237607139c99a804e3cd2a2a00ae913412a33fbe441f71246bf"
+        },
+        {
+          "name": "process",
+          "descriptor": "(Ljava/util/function/Consumer;)V",
+          "code_size": 26,
+          "code_sha256": "a8fb0fa1527138c25df98aa47db13a34a646014239dbd3068e298d9298264672"
+        }
+      ],
+      "derived_file": "MessageQueue.bound-selected-bytecode.txt",
+      "derived_sha256": "e628a5520702beac982a94be5f2a5432a9d3e47bc92f39b1dc3243020dc5b64d"
+    },
+    {
+      "member": "org/mtr/core/operation/UpdateVehicleRidingEntities.class",
+      "size": 1922,
+      "sha256": "6227eabd48de9c9dec21f5bcf44596d3a234b81b8f86b6f1d9032f67a0c4df49",
+      "methods": [
+        {
+          "name": "update",
+          "descriptor": "(Lorg/mtr/core/simulation/Simulator;)Lorg/mtr/core/operation/UpdateVehicleRidingEntities;",
+          "code_size": 35,
+          "code_sha256": "a65b4efb71a95ef29b4cd5393a6d2f829f004859dc9b9dfdd1e8aa3417701b8f"
+        }
+      ],
+      "derived_file": "UpdateVehicleRidingEntities.bound-selected-bytecode.txt",
+      "derived_sha256": "af8a78118c1e858093e73842d378efc5f0729db27fb5c48b19e6ca63ee18244d"
+    },
+    {
+      "member": "org/mtr/core/data/Siding.class",
+      "size": 53518,
+      "sha256": "0443a9917834201348583f5d8a25af1b6bb50d524d8d51d733c5bdb9c23c239f",
+      "methods": [
+        {
+          "name": "updateVehicleRidingEntities",
+          "descriptor": "(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V",
+          "code_size": 59,
+          "code_sha256": "9673ac36bebe5159de155ab0b1b96919af979a084217a3f8e9798ee1839e2359"
+        }
+      ],
+      "derived_file": "Siding.bound-selected-bytecode.txt",
+      "derived_sha256": "2bdb33f11c6d286bf7b7621d3852f0d90adbddda744f8963adc25642561ee832"
+    },
+    {
+      "member": "org/mtr/core/data/Vehicle.class",
+      "size": 33172,
+      "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+      "methods": [
+        {
+          "name": "updateRidingEntities",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V",
+          "code_size": 78,
+          "code_sha256": "aed7dec24a4b1d4f384401565abc4644cc6ee231ba3a65fbd8669500c272764f"
+        },
+        {
+          "name": "lambda$updateRidingEntities$2",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;Lorg/mtr/core/data/VehicleRidingEntity;)Z",
+          "code_size": 9,
+          "code_sha256": "b1fb33484095790d31e5a9398c32b9a569d0029a8c3a3fb8aadc68508e6a3ae8"
+        },
+        {
+          "name": "lambda$updateRidingEntities$1",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;Lorg/mtr/core/simulation/Simulator;Lorg/mtr/core/data/VehicleRidingEntity;)V",
+          "code_size": 206,
+          "code_sha256": "0b296942bec7addf60a349790501f99fe3bead14723c5ab41d98f303ada00e62"
+        }
+      ],
+      "derived_file": "Vehicle.bound-selected-bytecode.txt",
+      "derived_sha256": "29bc07f6d5bd147cadccad2b454c0bdb338c3eabece085aca30b5ac0ac742cc8"
+    },
+    {
+      "member": "org/mtr/core/data/VehicleRidingEntity.class",
+      "size": 2143,
+      "sha256": "3a5e90616ca4b5f231fadbb869065146c7d9507493579b27a4cf2ba1dd15b82e",
+      "methods": [
+        {
+          "name": "isOnVehicle",
+          "descriptor": "()Z",
+          "code_size": 15,
+          "code_sha256": "c7bb2f7e58e7116ba4add19a1dce21b5d21d8f436e7aba1cecea655c89e99cea"
+        }
+      ],
+      "derived_file": "VehicleRidingEntity.bound-selected-bytecode.txt",
+      "derived_sha256": "3f5180d5b14ed00d0a0d472f5897c46e35a3fa7f196fd3e09807b8b1a8607438"
+    }
+  ],
+  "all_native_timer_writes": [
+    {
+      "method": "org/mtr/client/VehicleRidingMovement.movePlayer(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V code_sha256=65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26 bytes=1123",
+      "instruction": " 208 putstatic        0095         org/mtr/client/VehicleRidingMovement.sendPositionUpdateTime:J"
+    },
+    {
+      "method": "org/mtr/client/VehicleRidingMovement.sendUpdate(Z)V code_sha256=efea96b8ffa7bcf0973fe31065b246487c9dc6d410940e47fde3c27839c58418 bytes=111",
+      "instruction": " 107 putstatic        0095         org/mtr/client/VehicleRidingMovement.sendPositionUpdateTime:J"
+    }
+  ],
+  "first_party_compiled_source": {
+    "schema": 1,
+    "scope": "Original Actions build artifact used only for static compiled call-target inspection; not a public release or native qualification of the observer",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "run": 47274969211,
+    "job": 144846976477,
+    "artifact": 15814447059,
+    "source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "original_zip": {
+      "bytes": 20069114,
+      "sha256": "c73c0d0326a92dfaac5f5d7e1dbf5fa91a5d793b6ee577c5ff93df1d21147fcd",
+      "git_blob": "2977a1893c4c3818731b4a33469d743d038015d9",
+      "uploaded_by_author": false
+    },
+    "original_zip_member_count": 3,
+    "original_crc_verification": "all three members verified on download",
+    "addon_jar": {
+      "bytes": 20762813,
+      "sha256": "f049da19957ae748704af93fbbf941eeb451b0788cadccefb28ca88c9a5b3087",
+      "git_blob": "fe7d2dca1e277e300fc33000fb777bf5f0dca794",
+      "uploaded_by_author": false
+    },
+    "release_json": {
+      "bytes": 2570,
+      "sha256": "c8513891b299e67aa83c595b83dee1c81216fb5db05a1b8605e494a01e1532cb",
+      "git_blob": "cb7440bdfe16b5bed250acdcd43de8bb99513136",
+      "uploaded_by_author": true
+    },
+    "classes": {
+      "NpcAegisEscrow.class": {
+        "bytes": 32626,
+        "sha256": "7fb3e05de1ecf9eea61bae36a80b9a57a3926cfc7e65578aa0f1b22c8021313e",
+        "git_blob": "b1ff0b3ff46072f1d3da44110477a6153fe3f9aa",
+        "uploaded_by_author": true
+      },
+      "NativeAegisDiscovery.class": {
+        "bytes": 32514,
+        "sha256": "e10f560fbcad8e961e0877dbaca89650df667e12f514325d0e0d22ccfc93456b",
+        "git_blob": "819cc2d25d02f0f85470e8501086e67d1e003670",
+        "uploaded_by_author": true
+      }
+    },
+    "large_original_zip_and_jar_not_added_to_compact_bundle": true
+  },
+  "first_party_classes": [
+    {
+      "member": "com/huntersandgates/transport/service/MtrTicketGuard.class",
+      "size": 18177,
+      "sha256": "697ae74f22b459f5ece65789c4a9192d022a14c36457743191c6298b24b08ff5",
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "code_size": 5,
+          "code_sha256": "d6f7264189858f154b120ac2e9b76f4b4dae9ddb629e4ec627af7810207e1a24"
+        },
+        {
+          "name": "allowPacket",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
+          "code_size": 1223,
+          "code_sha256": "578064ef7cfe85c850abf1fb8997f03c5f59e630db93137ca23ced1cc82c4e7d"
+        },
+        {
+          "name": "reject",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z",
+          "code_size": 209,
+          "code_sha256": "0b084256f53821557b88cd7684337a9560d08fa6e96706e0e69a595707f50067"
+        },
+        {
+          "name": "exit",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;Lorg/mtr/core/data/Vehicle;Lcom/huntersandgates/transport/service/RailInfrastructurePlan$Stop;)Z",
+          "code_size": 188,
+          "code_sha256": "d9b8496116a19d0f97cabbdaf390acd27b57319c5cf4a7ed1072cf407ef0ce8b"
+        },
+        {
+          "name": "lambda$allowPacket$5",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "code_size": 8,
+          "code_sha256": "81f42f72268e4b4f4d613b7849b96ed32172cf38d95b55ab2afa96012f7d5257"
+        },
+        {
+          "name": "lambda$allowPacket$4",
+          "descriptor": "(Lcom/huntersandgates/transport/service/RailInfrastructurePlan$Stop;Lorg/mtr/core/data/Platform;)Z",
+          "code_size": 28,
+          "code_sha256": "68e64f488f13b5dd4db078c4fe10d74cea52baecc4c5768f0e5f92aeecec8cb4"
+        },
+        {
+          "name": "lambda$allowPacket$3",
+          "descriptor": "(Lcom/huntersandgates/transport/service/RailInfrastructurePlan$Stop;Lorg/mtr/core/data/Platform;)Z",
+          "code_size": 28,
+          "code_sha256": "68e64f488f13b5dd4db078c4fe10d74cea52baecc4c5768f0e5f92aeecec8cb4"
+        },
+        {
+          "name": "lambda$allowPacket$2",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;Lcom/huntersandgates/transport/service/TransportState$Trip;)Z",
+          "code_size": 47,
+          "code_sha256": "42c4674eae24a8d056620b3d8878a0342ff98ccce1392c225cfe3b704a6cd9a3"
+        },
+        {
+          "name": "lambda$allowPacket$1",
+          "descriptor": "(J[Lorg/mtr/core/data/Vehicle;Lorg/mtr/core/data/Vehicle;)V",
+          "code_size": 14,
+          "code_sha256": "ee4effdd542b6dddcdc1d4b80bea0aac6dbb720fd119d8255518414430fb116e"
+        },
+        {
+          "name": "lambda$allowPacket$0",
+          "descriptor": "(JLorg/mtr/core/data/Siding;)Z",
+          "code_size": 15,
+          "code_sha256": "1791d8537198130188fc5b612ca31bf9707f7788eef67809c30c903a1f52ee1c"
+        }
+      ]
+    },
+    {
+      "member": "com/huntersandgates/transport/service/TransportPassengerNetwork.class",
+      "size": 4149,
+      "sha256": "ece4c97609b181d5d8b485149387f5ae4e12e24281db6e7ada266f7afe9aa31e",
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "code_size": 5,
+          "code_sha256": "d6f7264189858f154b120ac2e9b76f4b4dae9ddb629e4ec627af7810207e1a24"
+        },
+        {
+          "name": "receiver",
+          "descriptor": "(Ljava/util/function/LongConsumer;)V",
+          "code_size": 5,
+          "code_sha256": "7efa1e765e2a8b7ce877a3590d980f8e496196375baa4e7e4262fddd19103c01"
+        },
+        {
+          "name": "disembark",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;J)V",
+          "code_size": 24,
+          "code_sha256": "2514656abb059c883bc0ad0fffddbce0c3bf7394c483304374ab374eb1a9166d"
+        },
+        {
+          "name": "register",
+          "descriptor": "(Lnet/neoforged/neoforge/network/event/RegisterPayloadHandlersEvent;)V",
+          "code_size": 22,
+          "code_sha256": "5be99e0065c5325bda28380172af4ba638179b0ff1b5ec5158522c9cea22e618"
+        },
+        {
+          "name": "lambda$register$1",
+          "descriptor": "(Lcom/huntersandgates/transport/service/TransportPassengerNetwork$Exit;Lnet/neoforged/neoforge/network/handling/IPayloadContext;)V",
+          "code_size": 13,
+          "code_sha256": "ce0a38267c64a6a84f930a2fe534e8f3bd9b9646c2108530f7e1055d36cadec5"
+        },
+        {
+          "name": "lambda$static$0",
+          "descriptor": "(J)V",
+          "code_size": 1,
+          "code_sha256": "149488d869cbef080602a371ab0d39d97af103fb726aaeb02ccd36c06f494e5d"
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "code_size": 9,
+          "code_sha256": "42498118c33996db4b2f3ec855c17ffa58ad2ed65eab706b50ec993e7010e174"
+        }
+      ]
+    },
+    {
+      "member": "com/huntersandgates/transport/service/TransportPassengerClient.class",
+      "size": 2743,
+      "sha256": "93066e40d14051b1a8187bc22352a70ab3a23cc58bc1005a51797f03d9b51a43",
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "code_size": 5,
+          "code_sha256": "d6f7264189858f154b120ac2e9b76f4b4dae9ddb629e4ec627af7810207e1a24"
+        },
+        {
+          "name": "setup",
+          "descriptor": "(Lnet/neoforged/fml/event/lifecycle/FMLClientSetupEvent;)V",
+          "code_size": 39,
+          "code_sha256": "ace012638254d7e7d4a3f7239b98088dfc13ab06d82f3dece360bef5dc0fb31f"
+        },
+        {
+          "name": "lambda$setup$0",
+          "descriptor": "(J)V",
+          "code_size": 22,
+          "code_sha256": "022d7eeca7aedf9ba2c63827bf1f9996aa74e5cc836e6dad9eab6b56d5e1fee4"
+        }
+      ]
+    }
+  ],
+  "unchanged_production_source_cb7_3f_60b": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+      "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrPassengerPacketMixin.java",
+      "git_blob": "1ecaab79114e9671fc0f0f407baf9e2798333c62"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java",
+      "git_blob": "15587756fc00671e14f5510018c749f076b7b2f5"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+      "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java",
+      "git_blob": "9e2f4fd54d468d89d778225ad4fc196533a50202"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientRidingAccessor.java",
+      "git_blob": "1eecc9c5427dac0259201e81a7f231ae286212b2"
+    }
+  ]
+}

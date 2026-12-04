@@ -1,0 +1,7 @@
+(function treeHash(rows,H,api){
+ const need=(v,m)=>{if(!v)throw new Error(m);},root={children:new Map()},dirs=new Map();if(api){need(api.truncated===false,"truncated");dirs.set("",api.sha);for(const x of api.tree)if(x.type==="tree")dirs.set(x.path,x.sha);}
+ for(const row of rows){const ps=row.path.split("/");need(ps.every(p=>p&&p!=="."&&p!==".."),"invalid path");let n=root;for(const p of ps.slice(0,-1)){if(!n.children.has(p))n.children.set(p,{children:new Map()});n=n.children.get(p);need(n.children,"path collision");}const p=ps.at(-1);need(!n.children.has(p),"duplicate leaf");n.children.set(p,{leaf:row});}
+ const cmp=(a,b)=>{const aa=H.utf8(a.name+(a.type==="tree"?"/":"")),bb=H.utf8(b.name+(b.type==="tree"?"/":""));for(let i=0;i<Math.min(aa.length,bb.length);i++)if(aa[i]!==bb[i])return aa[i]-bb[i];return aa.length-bb.length;};let count=0;const computed=[];
+ function visit(n,path){const entries=[];for(const[name,c]of n.children)entries.push(c.children?{name,type:"tree",mode:"40000",sha:visit(c,path?path+"/"+name:name)}:{name,type:c.leaf.type,mode:c.leaf.mode,sha:c.leaf.sha});entries.sort(cmp);const bytes=[];for(const e of entries){bytes.push(...H.utf8(e.mode+" "+e.name+"\0"));for(let i=0;i<40;i+=2)bytes.push(parseInt(e.sha.slice(i,i+2),16));}const sha=H.sha1([...H.utf8("tree "+bytes.length+"\0"),...bytes]);if(api)need(dirs.get(path)===sha,"directory hash "+path);count++;computed.push({path,sha});return sha;}
+ const sha=visit(root,"");if(api)need(count===dirs.size,"missing directory");return{sha,directories:count,created_git_tree:false};
+})

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "terminal_city_api_metadata_pending_original_archive_inspection",
+  "status": "HOSTED_CITY_SUCCESS_ARCHIVE_INSPECTION_PENDING",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47253572949,
+  "job": {
+    "id": 144775144069,
+    "name": "diagnostic-city",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47253572949,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Prepare the original verified native city profile",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run the complete original city native prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Retain original native XML and bounded stdout observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15805081699,
+    "name": "phase6-diagnostic-city-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "size_in_bytes": 51408,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15805081699",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15805081699/zip",
+    "expired": false,
+    "created_at": "2026-12-04T03:15:03Z",
+    "expires_at": "2026-12-18T03:15:02Z",
+    "updated_at": "2026-12-04T03:15:03Z",
+    "digest": "sha256:277a0cca3dabb9876f77c43f5dd0d977d5fa9fd3afbb37867f7a4fb3166ab1f8",
+    "workflow_run": {
+      "id": 47253572949,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-postmerge-native-20261204",
+      "head_sha": "27bbf4d52f3482081e20ab9ba9ec24e554003828"
+    }
+  },
+  "source": {
+    "commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+    "parents": [
+      "558a3998d492c184bb54294fd359381613b45ebf"
+    ],
+    "git_commit_api_independently_read": true
+  },
+  "original_log_fetch": {
+    "attempts": 1,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+        }
+      ],
+      "isError": true
+    },
+    "contents_obtained": false
+  },
+  "independent_archive_inspection": {
+    "downloaded": false,
+    "sha256_computed": false,
+    "crc_checked": false,
+    "xml_records_counted": false,
+    "fuel_json_read": false,
+    "actual_fuel_phase": null,
+    "images_viewed": false
+  },
+  "expected_original_city_case_count": 1052,
+  "scope": "Native-only diagnostic job; no rendered acceptance or publication qualification. API/upload digest is distinct from independently computed archive bytes.",
+  "no_local_executor_calls": true,
+  "no_ref_changes": true
+}

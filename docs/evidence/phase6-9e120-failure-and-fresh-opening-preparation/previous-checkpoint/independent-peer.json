@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_only_checkpoint_review",
+  "verdict": "CLEAR_FOR_ROOT_EVIDENCE_REF_CAS",
+  "commit": "40269b0bc495097153ccbdf3a19a5235267fd663",
+  "tree": "63d44ccb5fb0a0823747740b01db22f2dca70232",
+  "ordered_parents": [
+    "8ae98e6465026fe1d833d483264914bc3ba11687"
+  ],
+  "plan": "59adb221fb1a4a34cf97dbeb9e13e300426eb105",
+  "README": "c7bb94790fe559bae7e62ec786d67b987e733c17",
+  "checker": {
+    "size_bytes": 4046,
+    "sha256": "bd01d161ff5723c1fc3ecd19efcbff1901d4d68b17822f81ab8fd7388a5a4e67",
+    "git_blob": "8534436b1cae70a232d33c7a35867443df79d207"
+  },
+  "proof": {
+    "size_bytes": 1260,
+    "sha256": "bc3cdd44701c25727e5a18b3cc636224c60507a6da38f18b27c896ba53786cc3",
+    "git_blob": "051d96c7ecfa67b81f735599ea6c1ea3770325fe"
+  },
+  "methods": [
+    "Independently fetched the actual candidate commit, complete untruncated recursive tree and complete 1,530,277-byte plan; used the recently independently fetched immutable parent commit/tree.",
+    "Checked every 7,376 path/mode/type/blob tuple against the plan. Every 7,296 old leaf is unchanged; exactly 80 additions are 100644 blobs under docs/evidence. No replacement, removal, executable/source or active workflow addition occurs.",
+    "Re-encoded all 916 parent directories and 924 candidate directories, reproducing every directory hash and both root tree identities.",
+    "All 50 source-evidence additions match the exact 9e launch plan. All 56 focused source-closure path/mode/blob/size entries match the actual untruncated 9e source tree; this is not a new full Java dependency or compilation claim.",
+    "The unfilled reader is bound to the allocated 9e source/run/job, but ready=false and job conclusion/artifact identity/size/digest remain null. The exact deferred plan remains ready=false with every future correction/result/qualification field null.",
+    "Read and rehashed the checkpoint README. It preserves historical 60b results of 19 successes and two failures, separate S acceptance, timed-out 6a failure, ongoing 9e scope, and separate final-source/release/activation requirements without claiming completion."
+  ],
+  "scope_limits": [
+    "Tree and documentation checkpoint review only; no original job log/ZIP retrieval or new verifier replay.",
+    "No final source tree, integration commit, release, activation, workflow launch or native acceptance is produced by this review.",
+    "No local JVM/native process or ref mutation occurred. Root owns the expected-parent evidence-ref CAS.",
+    "The historical evidence tree remains unsuitable as an integration source replacement; future source composition must use the preserved 60b baseline and explicit reviewed deltas."
+  ],
+  "deferred_composition_effect": "After this checkpoint is actually referenced, its 30 additions beyond the already selected 50 can be incorporated as later evidence. This review does not rewrite the frozen 7,364-file computed draft."
+}

@@ -1,0 +1,53 @@
+{
+  "bytes": 2574285,
+  "sha256": "f9723ed7bd98c4777994324c124ca6163803e8c6171582e817434773da434034",
+  "git_blob": "26aeedf6c7a1fc4b77d25a689c17b6b4b412e0c0",
+  "members": [
+    {
+      "name": "diagnostic-latest.log.txt",
+      "bytes": 262054,
+      "sha256": "be7555e762a2d578c37857f9ce995b7e13395751aeca1591a645afabab95fae3"
+    },
+    {
+      "name": "forward_creation.png",
+      "bytes": 72828,
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa"
+    },
+    {
+      "name": "forward_regional_1.png",
+      "bytes": 545940,
+      "sha256": "c822a91d960a79656dc4502074231b7ab100118abb0049184461c18e934f3114"
+    },
+    {
+      "name": "forward_regional_2.png",
+      "bytes": 561118,
+      "sha256": "f90fc35b99e3072a1e297e77b943f392e098acdea947e1e59f5e8dae9aae8247"
+    },
+    {
+      "name": "generation-diagnostics.json",
+      "bytes": 9639,
+      "sha256": "5965cd67ec670202039ac4e9720c7e5bdb8ea2fb8028e6abaa01b33fd2212f59"
+    },
+    {
+      "name": "result.json",
+      "bytes": 10360277,
+      "sha256": "db53e6d43c68335febfa9fb8f31b1d17c5771b919522dcfc0c7c7f11188f0ab1"
+    },
+    {
+      "name": "reverse_creation.png",
+      "bytes": 72835,
+      "sha256": "0a68060b9091b3a89bb74213fd3e534ee0a1304f31d9ca0faf8b73de7bab8127"
+    },
+    {
+      "name": "reverse_regional_1.png",
+      "bytes": 566347,
+      "sha256": "c22d237c925ea658603e434b7bba2ec3826267cde453c980a321d7e9d6e5cf9f"
+    },
+    {
+      "name": "reverse_regional_2.png",
+      "bytes": 592215,
+      "sha256": "8520d1906d387f39dbc47965081969e290ea727efe3ce3ba103800aac1682ed0"
+    }
+  ],
+  "all_crcs_verified": true
+}

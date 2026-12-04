@@ -1,0 +1,14 @@
+[
+  {
+    "member": "org/mtr/core/data/Vehicle.class",
+    "bytes": 33172,
+    "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+    "selected": "Vehicle.door-window.bytecode.txt"
+  },
+  {
+    "member": "org/mtr/core/data/VehicleExtraData.class",
+    "bytes": 24769,
+    "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+    "selected": "VehicleExtraData.door-window.bytecode.txt"
+  }
+]

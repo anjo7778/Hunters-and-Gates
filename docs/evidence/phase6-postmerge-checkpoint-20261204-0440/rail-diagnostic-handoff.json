@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "parent_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "base_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "branch_name_for_root_only": "diagnostic/phase6-rail-support-20261204",
+  "source_and_workflow_files": 2,
+  "evidence_files": 5,
+  "total_entries": 7,
+  "total_file_bytes": 142690,
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "git_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+      "size_bytes": 104448,
+      "sha256": "26eb0ee24516445b760ce111bc53884511698507b4496109f56783cf89b5d724"
+    },
+    {
+      "path": ".github/workflows/phase6-rail-support.yml",
+      "git_blob": "70bd5d858b127936b35aa62ecaf07625844d1c68",
+      "size_bytes": 2180,
+      "sha256": "9d295fcbb20af694eddfabcad37d1ede4d1c4d9465df8c52c772b364e9157f4a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/README.md",
+      "size_bytes": 3063,
+      "sha256": "9bcff158a265f8dc47fea2e4bc88b5597418c84ac68773e356e1c1032a473f98",
+      "git_blob": "a1f2ba55851ffda62beea4816b04c2d69714204e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/source-review.json",
+      "size_bytes": 8847,
+      "sha256": "b0fcd7038418485f494a5c0fccc3848d92e8d65468ed620f92615b96a9592936",
+      "git_blob": "42233eefd636eff1f1fa53025b5198efee448dbe"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/candidate.patch",
+      "git_blob": "867c1268aadad170993a56011c3c4c92c78a1f7b",
+      "size_bytes": 15784,
+      "sha256": "45a785dc7d5275270ef8e29d98e3a208cb6ec7046fa6dab8b2d544fad35c5a0c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/independent-source-review.json",
+      "git_blob": "0bcd4192bdf17e7129b6fc9cd5cbcfbd5c97f34e",
+      "size_bytes": 4502,
+      "sha256": "772ccb380892a5df9f22bf9516eb132bb614211793b5654c83046200f918d8b4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/source-manifest.json",
+      "git_blob": "4834996899dbec5e96b0de81d6c11dbd93f4ba61",
+      "size_bytes": 3866,
+      "sha256": "183b0de96d4414b98c8528f595d2309c7167da6fcc3c45646d2df28c3447e3e2"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06a1c43aa7100a55e47b015c2b4623e658e6b92c"
+    },
+    {
+      "path": ".github/workflows/phase6-rail-support.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70bd5d858b127936b35aa62ecaf07625844d1c68"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1f2ba55851ffda62beea4816b04c2d69714204e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42233eefd636eff1f1fa53025b5198efee448dbe"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "867c1268aadad170993a56011c3c4c92c78a1f7b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/independent-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bcd4192bdf17e7129b6fc9cd5cbcfbd5c97f34e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-support-06a1c43a/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4834996899dbec5e96b0de81d6c11dbd93f4ba61"
+    }
+  ],
+  "expected_changes": "One existing Java blob replacement plus six additions; preserve every other parent path/mode/blob. Diagnostic launch and full-tree verification remain root-owned.",
+  "new_source_status": "static reviewed; compile/runtime pending"
+}

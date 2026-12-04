@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "history",
+  "pr_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tested_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "run_id": 47274969135,
+  "job_id": 144846392602,
+  "job_conclusion": "success",
+  "scope": "Source-specific original evidence review; not combined acceptance or release authorization",
+  "preserves_other_failed_jobs": true,
+  "workflow_identity": {
+    "bytes": 3293,
+    "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+    "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+  },
+  "original_full_log_identity": {
+    "bytes": 23382,
+    "sha256": "38de238b8237e46e3129b8316e6d42562c227c331ab8c905cda39c01041639ba",
+    "git_blob": "3d10b2ebac9462c87c6b0472b605622e36dc9012"
+  },
+  "artifact_upload_defined": false,
+  "local_java_or_native_execution": false,
+  "independent_hosted_history_smokes_passed": 13,
+  "original_smoke_markers": [
+    "2026-12-04T06:10:10.2365023Z Phase 3.17 standalone chronology smoke passed",
+    "2026-12-04T06:10:10.9471890Z History archive Java 21 smoke passed: paging, filters, refresh, bounds, provenance and stable order",
+    "2026-12-04T06:10:11.5627708Z Chronicle block smoke passed: lossless bounded framing, deterministic compression and malformed-input rejection",
+    "2026-12-04T06:10:12.8523123Z Expanded history smoke passed: 32768 archived, 1024 pending, 5166097 encoded bytes",
+    "2026-12-04T06:10:13.4401472Z History migration smoke passed: flat schemas 1-4 to block schema 5",
+    "2026-12-04T06:10:14.1688698Z Story defense smoke passed: eligibility boundary, private participation, replay, abandonment, reload and episode isolation",
+    "2026-12-04T06:10:14.8581307Z History integration smoke passed: witnessed awakenings, private disclosure, committed succession, founding seed isolation",
+    "2026-12-04T06:10:15.4216512Z Regional era smoke passed: institutional evidence, causal recovery, independent regions and reload",
+    "2026-12-04T06:10:16.2930140Z Guild politics and contextual objective smoke passed: causal relations, replay, private field/investigation participation and save/reload",
+    "2026-12-04T06:10:16.9905883Z City chronology smoke passed: native stage evidence, partial/full repairs, causal memorials and replay",
+    "2026-12-04T06:10:17.6867133Z Hunter memorial smoke passed: archived death, regional/slot identity, private exclusions, replay and bounded scanning",
+    "2026-12-04T06:10:18.3945537Z City work smoke passed: actual source kinds, explicit acceptance, no early credit, private replay and reload",
+    "2026-12-04T06:10:19.0819117Z City rescue smoke passed: acceptance, exact ticket binding, arrival, abandonment and replay"
+  ],
+  "expanded_history_capacity": {
+    "archived": 32768,
+    "pending": 1024,
+    "encoded_bytes": 5166097
+  }
+}

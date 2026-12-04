@@ -1,0 +1,184 @@
+{
+  "artifact_id": 15813696204,
+  "bytes": 2522517,
+  "sha256": "e2b823fa5ce3e3864b0968ea570c17f9ee8c7a71534c51f96bd24e8363dadb01",
+  "git_blob": "40effbd9157404813d5b902852cf31d7568f1e92",
+  "member_count": 25,
+  "members": [
+    {
+      "member": "donor-callback-metadata.json",
+      "bytes": 47983,
+      "sha256": "98c2c391d5fbb214799aa8a2fd29922da20c1128e5c6cfbf362535d689428f60",
+      "git_blob": "e78b8207439105aad5d320872190e3c79965f6be",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/evidence.json",
+      "bytes": 2848,
+      "sha256": "4cfb81e4f2f6832cff982b85e06d49ab202a499910d4539db791e460c3139c1e",
+      "git_blob": "a48978e9e50db0d13c285c4a21831b5edadd08e1",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "010bad54b76468f05572edf9b083544de2164b254e04218cb80a37483ed9629a",
+      "git_blob": "da4bee204d13c13bdec08e04339a86d6c959c9e9",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/native-data/god-acquired-inventory.nbt",
+      "bytes": 311,
+      "sha256": "8a12e85045440397f23a70ce19df85a959b5e6f0cec8bfa519f535c7952bc74c",
+      "git_blob": "92f8194d59e0f24706f550cb284727ad100d6e74",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/native-data/huntersgates_exceptional_crystals.dat",
+      "bytes": 213,
+      "sha256": "8d69e636fd01456da8f7c5a2720525485326fef46ff1ad218740da627c1f0fff",
+      "git_blob": "eb777b2869ed2b790d96aa663be37bdcba69cc62",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/native-data/huntersgates_exceptional_treasure.dat",
+      "bytes": 222,
+      "sha256": "caa058438283493afe8fbc6c0f2b61d400dc8eae448732636a4a6c4c9bc7c2a8",
+      "git_blob": "b7f3f363ab785cf7742df3b5d982dc8a1306bab4",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/native-data/huntersgates_gate_deposits.dat",
+      "bytes": 422,
+      "sha256": "681552b39a09ea9a61809eb5abfaa633e940d53a6df28b83aeae2f4b23ae04c5",
+      "git_blob": "e3b9c66851d8d06410bebd0e472b88c3eb7f80ea",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "bytes": 241,
+      "sha256": "c665e6def38f6e8af67bd74f701834a109aa97572b224532b5b9471db21a8bc3",
+      "git_blob": "f2f8fba19984cb5fe831b0179032f9cc5b5b5daf",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/native.xml",
+      "bytes": 255,
+      "sha256": "4a9869e21cbfa2c8c443d858e52a1e14c4cfdc546c9a8f4283925d9e9d2d4fae",
+      "git_blob": "3dcca156ab82f497114386137a8e542a3d82b480",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/result.json",
+      "bytes": 816,
+      "sha256": "3018f5dda6b892da17f4b67a1062ab6db1fcf1fda96351867a698d19e802142d",
+      "git_blob": "65c8936a4ddfb87401d2a64cfe16624fdf6e1edd",
+      "crc_verified": true
+    },
+    {
+      "member": "god-acquisition/source-manifest.json",
+      "bytes": 1056123,
+      "sha256": "e8d35dee4387e4063c69ccd6381fc7a5efd88f9c5cbcc401a371724c634a1802",
+      "git_blob": "e3ac61c8c95c3bfc438a2ed40deffc4bb4869286",
+      "crc_verified": true
+    },
+    {
+      "member": "native.xml",
+      "bytes": 6542,
+      "sha256": "0e30636aaf32049b21073e72f06770b801b3635c893559357542792d8ce3bfe0",
+      "git_blob": "6fe570c48a2bf861b055c7e75be39d1f5649f129",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/diagnostics.json",
+      "bytes": 1699,
+      "sha256": "d4460b0bac9a4d9c314246d1be5f01fadb02979f45e2acfed7d0dee86d2bf1c9",
+      "git_blob": "911796bc0cc75196e0db42e3b5f90d5cf2d70009",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/evidence.json",
+      "bytes": 5773,
+      "sha256": "756fc8f54c040cce8ca56efe059bb9d6c3da2729c973338a6a4b6435d1e03ab1",
+      "git_blob": "501341eafca2895acb3ffe0fdfd334393488ec67",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "045fe47839edafd15fc9accd860a5eb808648d0298ce1eb463eac44f3ab7a44c",
+      "git_blob": "cf100c2e508d08c0fd3db78ea773d4861cdd3f89",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "bytes": 118290,
+      "sha256": "e5c3587e788a219147cb333eb4afc12c3e42389579d15efce91ce12bf699970d",
+      "git_blob": "abc57796a9baf3f192bf490bb85e5995a5bdc327",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "bytes": 323,
+      "sha256": "8e47173afd6d76cfc8ffa8765c6047d950325f15ac2a0f50b1bbf64d91d39c8a",
+      "git_blob": "21b10de707b71d0266367b39000219e17ee7f17e",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+      "bytes": 304,
+      "sha256": "e66609c1c58fd216552dcf965af570e3c7c1b62d4b374158968bed9fae5d620c",
+      "git_blob": "b2b80aa424a502b78f09dff4217048038d284a73",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+      "bytes": 967501,
+      "sha256": "1145b8474ed86edbe2b8aaea61138fd5715917d977dd672785a74d53353f911b",
+      "git_blob": "7423f48dc0260d423e28fb8964da8de8cf5f991d",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+      "bytes": 967755,
+      "sha256": "a7a5e8082de18e61047abd6feddea648178fa912548d7ecbbf9e2f1d8a3080d4",
+      "git_blob": "924f5546c81288bc9b1010596546c510ac5c2307",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/native.xml",
+      "bytes": 262,
+      "sha256": "8ca453f3ee9052295d75728748d39bcaf11538290955887ccb5821ed744cf2b4",
+      "git_blob": "c2df0f2d5bffa9adf59bc0ef89d552963ac4d738",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat",
+      "bytes": 303,
+      "sha256": "770b73a5d6f43c89c19933c06f42994b8fda6e729f96e3c990ffd25fd8f0bb8f",
+      "git_blob": "6a37e7b549bed3ea0d51c0d5bc452a78bfbf82ea",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/result.json",
+      "bytes": 1616,
+      "sha256": "38611ddc6f8a6d8e8c196da77cdd3e390bdd8eeb6ba56af9a46b5e89bef4b969",
+      "git_blob": "5db4c8c47e5906e7c0b55cb2342f79f28e4b26bc",
+      "crc_verified": true
+    },
+    {
+      "member": "npc-aegis-acquisition/source-manifest.json",
+      "bytes": 1056226,
+      "sha256": "80d19145d38d086a58a2505469df530bc3882a4f24e063df02132a1e285a491d",
+      "git_blob": "3c9b7ab2e7bc68739cdd4fb9321fba4c8d4f9841",
+      "crc_verified": true
+    },
+    {
+      "member": "result.json",
+      "bytes": 3640,
+      "sha256": "ea8a254b799a911a6c0f3489391a200076c1c233a87966d96fa9f5844048017b",
+      "git_blob": "4f2d481b8820209fc54c17c6134d10570a1fafff",
+      "crc_verified": true
+    }
+  ]
+}

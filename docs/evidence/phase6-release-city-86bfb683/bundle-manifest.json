@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "bytes": 2456,
+      "git_blob": "a0e1c8dfe9c8f666c0ae6d92dcb9cb563fdba663",
+      "path": "README.md",
+      "sha256": "0e2ca03974520fea5a2a669b702c5e67a8c8a5da38196dc4e9b9265b35229238"
+    },
+    {
+      "bytes": 2054,
+      "git_blob": "b465c065fa95bb92a20e52f01070882e457f7b15",
+      "path": "api-and-log-provenance.json",
+      "sha256": "264b6ada5718129f25f95b199ef34d65e7bcbe1c1e585d16bf5618f4076de90e"
+    },
+    {
+      "bytes": 1158,
+      "git_blob": "3a234f66bf019e45bbdd34d9100c3e06de891702",
+      "path": "original-member-manifest.json",
+      "sha256": "a67ff1cf0a982194d5bcfa2f90ca4118d6c4cdb40e118d76b0f8bca05cdad0b4"
+    },
+    {
+      "bytes": 34461,
+      "git_blob": "ad37896c6e0c20dbf653f2a58075a3bffabd3c2e",
+      "path": "original.zip",
+      "sha256": "5f2df220872a6c943faf8bc407cec0d2e54301dbf55e06c7c1a3248793671de1"
+    },
+    {
+      "bytes": 125724,
+      "git_blob": "f9e01da2b8d7b485a210f3622cd42f4d752bfaca",
+      "path": "originals/native-city-tests.xml",
+      "sha256": "00b2e9ff29d5709d94459db1f02e85f7bc7345920e16b9377b6f5890916d9d89"
+    },
+    {
+      "bytes": 133143,
+      "git_blob": "f0ae75d0d793f7105b6fb87f4975eab93a6069d8",
+      "path": "originals/terrain-calibration.json",
+      "sha256": "c58e951e842703482360206524b0e89cfc2cc46ce6a4a45c935672c7bdb371a1"
+    },
+    {
+      "bytes": 3197,
+      "git_blob": "c262c83122fe9fe908419900c6c5acca1bb686db",
+      "path": "review.json",
+      "sha256": "78d385b3b4340721e78cd65eb2b0c296294ee35ee839da15c48635e5af4d3670"
+    },
+    {
+      "bytes": 2272,
+      "git_blob": "777b26a66787d17495bad4907827b55385d95e37",
+      "path": "source-binding.json",
+      "sha256": "b6b20f64dad8732ea08f01868e5a786f6e84fd0dac684fc656077ea892c71116"
+    }
+  ],
+  "prefix": "docs/evidence/phase6-release-city-86bfb683",
+  "schema": 1
+}

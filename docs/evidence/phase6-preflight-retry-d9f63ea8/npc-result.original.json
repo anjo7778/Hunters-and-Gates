@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scope": "native_npc_first_aegis_acquisition",
+  "status": "pass",
+  "test": "huntersgates:npc_aegis_native_acquisition",
+  "expected": 1,
+  "passed": 1,
+  "fresh_world_run": "066460ad-6898-42ce-9fec-aeaa29791c59",
+  "npc_first_owner": true,
+  "original_use_and_resale": true,
+  "artifact_sha256": {
+    "native.xml": "f602568a5bd8818ff136a56bf13798f87c750753e44cc80699caacd465634da1",
+    "evidence.json": "9799011503734272ea09df49a27ce77560dca65588e548970d64df5d97797111",
+    "fresh-world.marker": "3775012415e4d787dcbbf65f3a228c192231542a3ed5dbc1112b676e9409cdd0",
+    "source-manifest.json": "ed880152ed8661a1de38ea590e43fef1464a9c93af6dc19551549ac69ff89e4a",
+    "native-data/npc-aegis-acquired-inventory.nbt": "d03a99a1a366d508faac203b293c09c461e8af8a9886b045c93b68dd2cde5e59",
+    "native-data/huntersgates_unique_aegis.dat": "4c19273ef545d9f8e8941e2894f1af108121c44820a3f21ced0c10fda85a8c9f",
+    "native-data/npc-aegis-funded-escrow.nbt": "9a73b0f86d7136a32cdf4d7afa6edcfdc8a899418effbd6bfcce012045f499b1",
+    "native-data/npc-aegis-restored-escrow.nbt": "48ff4683441455d66673262c02f614df297d3165f3124eeb50ffc95ae6177b1c",
+    "native-data/npc-aegis-restored-ledger.dat": "424168364857792ab6466873fe19826b641a318ce1794ab4037e525956d29074"
+  },
+  "source_manifest_sha256": "ed880152ed8661a1de38ea590e43fef1464a9c93af6dc19551549ac69ff89e4a",
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "source_files": 2959,
+  "compiled_files": 3233,
+  "workspace_bytes_verified": true,
+  "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "committed_source_clean": true
+}

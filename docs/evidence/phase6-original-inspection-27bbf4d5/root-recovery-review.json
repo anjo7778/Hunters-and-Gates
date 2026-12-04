@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "kind": "root_original27_inspection_recovery_review",
+  "recorded_at_utc": "2026-12-04 05:39:41 UTC",
+  "original_source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "original_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "original_run": 47253572949,
+  "inspector_commit": "8d8eb13d9ff5d7fba78830b61e6a43d40e164ec1",
+  "inspector_run": 47258802359,
+  "inspector_job": 144792805681,
+  "inspector_conclusion": "success",
+  "report": {
+    "bytes": 269824,
+    "sha256": "270f73a78f52fb20f97dc27ab9d53673287d7deccf044fe72dfb2e5df6505cf1",
+    "git_blob": "8b3ec8ee16dc119255c94e0e6f5a22a9ba5bb39b"
+  },
+  "original_inspector_log": {
+    "bytes": 1394943,
+    "sha256": "08ddb1d905edf43c024ce9b35c1f536c54710895742bf3c96742363b633b2648",
+    "git_blob": "a64a91732bbedd792dbb851ef4b689ca288c28fd"
+  },
+  "original_inspector_log_fetches": 1,
+  "output_artifact": {
+    "archive": "/dev/shm/phase6-reconnected-20261204/inspection-output.original.zip",
+    "bytes": 955850,
+    "sha256": "9f885de988aa8593f5a4657417fd8c84797a2b31973cc11d36408b4e123a89d7",
+    "crc_members": 7,
+    "report": "/dev/shm/phase6-reconnected-20261204/inspection-output/inspection.json",
+    "report_bytes": 269824,
+    "report_sha256": "270f73a78f52fb20f97dc27ab9d53673287d7deccf044fe72dfb2e5df6505cf1",
+    "report_status": "inspection_complete_native_failures_preserved",
+    "members": [
+      "city.members.json",
+      "city.original.zip",
+      "core.members.json",
+      "core.original.zip",
+      "inspection.json",
+      "modern.members.json",
+      "modern.original.zip"
+    ]
+  },
+  "independent_recovery": [
+    "All three canonical ZIP blocks were decoded from the original inspector log and independently checked against exact API sizes and SHA256 digests before binary Git blob creation.",
+    "The complete269824-byte report exceeded the helper's256KiB portable-log cap and was explicitly omitted; no incomplete log fragment was treated as the report.",
+    "After the execution environment recovered, root downloaded the original output artifact, checked its955850-byte size and SHA256, verified all7 member CRCs and recovered the exact report.",
+    "Root independently rechecked all252 CORE,5 CITY and14 MODERN ZIP members locally with Python ZIP/XML, without starting Java, Gradle, Minecraft or javap."
+  ],
+  "original_xml": {
+    "core": {
+      "original_zip": {
+        "bytes": 816463,
+        "sha256": "9280ff14a145b1a1e752b56fff130d7eda98f96797b7ffd5e914a0e74e0513d9"
+      },
+      "crc_verified_members": 252,
+      "native": [
+        {
+          "path": "gametest-world/gametest-results.xml",
+          "cases": 1011,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "f7386a24f9bd17a4e629f6df6bd40be74c49a4c8a888423b287e9014b69e78ba"
+        },
+        {
+          "path": "god-acquisition/native.xml",
+          "cases": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "cd871bbe24a78cc54b2e6887aa4980faa6b36f724f185b2d2bc76572568a634e"
+        },
+        {
+          "path": "npc-aegis-acquisition/native.xml",
+          "cases": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "998c4c7c69cf5d1918db75b15dc9b455cfe00b62340fee75ba6f1f8837acf4ea"
+        }
+      ],
+      "unit": {
+        "xml_files": 232,
+        "cases": 951,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "missing_required_xml": [
+        "gametest-without-society/gametest-results.xml"
+      ]
+    },
+    "city": {
+      "original_zip": {
+        "bytes": 51408,
+        "sha256": "277a0cca3dabb9876f77c43f5dd0d977d5fa9fd3afbb37867f7a4fb3166ab1f8"
+      },
+      "crc_verified_members": 5,
+      "native": [
+        {
+          "path": "native.xml",
+          "cases": 1052,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "8bca983c4fdb196d3d88fa30282447ac9591d289f00bb1507e02bb2cab75b029"
+        }
+      ],
+      "unit": {
+        "xml_files": 0,
+        "cases": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "missing_required_xml": []
+    },
+    "modern": {
+      "original_zip": {
+        "bytes": 96635,
+        "sha256": "a9a31e93b6bdcbcc61f460a53c502c95227708ab94b0637559bad9dfaf9215dd"
+      },
+      "crc_verified_members": 14,
+      "native": [
+        {
+          "path": "diagnostic-context/native.xml",
+          "cases": 1111,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636"
+        },
+        {
+          "path": "full-native.xml",
+          "cases": 1111,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636"
+        },
+        {
+          "path": "without-society.xml",
+          "cases": 681,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "8746d593728267df620487e3fac370a63f834773f0f7910ae52a86685a9b7dea"
+        }
+      ],
+      "unit": {
+        "xml_files": 0,
+        "cases": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "missing_required_xml": []
+    }
+  },
+  "original_receipt_replay": {
+    "god": {
+      "status": "original_receipt_checks_pass",
+      "source_files_hashed": 2925
+    },
+    "npc": {
+      "status": "rejected_or_incomplete",
+      "source_files_hashed": 2926,
+      "reason": "Native NPC acquisition did not pass"
+    }
+  },
+  "limitations": [
+    "Original NPC failure and missing later absence run remain failures/incomplete evidence.",
+    "Canonical artifacts omit compiled classes, so unchanged receipt replay does not independently verify compiled bytes. The original hosted verdict remains separate.",
+    "The original NPC exit coordinates, portal identity/location, suppression and visibility were not recorded. The final exit-centered lookup is a reviewed source correction, not an observed old-run out-of-range diagnosis.",
+    "No result from27 qualifies the complete2be candidate, alpha.2 publication or pack activation."
+  ],
+  "native_acceptance_granted": false
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "independent_existing_strict_verifier_replay",
+  "original_source": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "equivalent_candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "verifiers": [
+    {
+      "name": "client",
+      "status": "PASSED",
+      "elapsed_seconds": 0.17778804199770093
+    },
+    {
+      "name": "appearance",
+      "status": "PASSED",
+      "elapsed_seconds": 3.1696857459901366
+    },
+    {
+      "name": "history",
+      "status": "PASSED",
+      "elapsed_seconds": 0.013915597999584861
+    }
+  ],
+  "original_input_members_unchanged": 700,
+  "original_checks": 5687,
+  "original_capture_keys": 653,
+  "original_png_files": 697,
+  "no_native_process_or_source_change": true
+}

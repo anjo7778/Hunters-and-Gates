@@ -1,0 +1,151 @@
+{
+  "all_original_members": 60,
+  "all_original_pngs": 58,
+  "files": [
+    {
+      "archive_member": "result.json",
+      "artifact_id": 15789334305,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 1573974,
+        "git_blob": "c3262d61951c2a015ce0113a86d29b2621e2a019",
+        "sha256": "59a3c9cb42081dc02ccf9da1868d3440b18bb075f2e82cf0f16bdb76acbbc3ac"
+      },
+      "path": "originals/result.json.gz",
+      "retained_bytes": {
+        "bytes": 119337,
+        "git_blob": "08935fcd0332e25f446446bfe6200d1c7c938404",
+        "sha256": "171b25ed88208bf912626b26f24bd81e634c48a5cac0c9c37f9f7581ab0d6ab8"
+      }
+    },
+    {
+      "archive_member": "diagnostic-latest.log.txt",
+      "artifact_id": 15789334305,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 261784,
+        "git_blob": "01be648653de255e997c4e210eaa16ba84c48cd4",
+        "sha256": "c686e94c164112ab0ad51384372cb125e066113654ff28399667abd242c62efe"
+      },
+      "path": "originals/diagnostic-latest.log.txt.gz",
+      "retained_bytes": {
+        "bytes": 22865,
+        "git_blob": "a2319c9f1b951a6ebc1b1fcb95ef3047eaeaf06d",
+        "sha256": "8fcabefd1338b7d4610e5dd6f2417a49d45358f5c7a9fbf91b9be4118338ae3b"
+      }
+    },
+    {
+      "archive_member": "passenger_flight_leg1_arrival.png",
+      "artifact_id": 15789334305,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 173768,
+        "git_blob": "7112a86695546b1978f6f1a96460d11b1f35c12d",
+        "sha256": "42819aa2e82ca88ceb1c711d4de06b5c56c729e94690e7f5b31ccc6899d94626"
+      },
+      "path": "originals/passenger_flight_leg1_arrival.png",
+      "retained_bytes": {
+        "bytes": 173768,
+        "git_blob": "7112a86695546b1978f6f1a96460d11b1f35c12d",
+        "sha256": "42819aa2e82ca88ceb1c711d4de06b5c56c729e94690e7f5b31ccc6899d94626"
+      }
+    },
+    {
+      "archive_member": "private_charter_leg1_arrival.png",
+      "artifact_id": 15789334305,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 164363,
+        "git_blob": "b9bcd486d0099a3eba099034e3668f6d5d484284",
+        "sha256": "e517444587e06596e6fc032053543a1e53bbbbf0d3c6be6f46cb86ccf3284cd5"
+      },
+      "path": "originals/private_charter_leg1_arrival.png",
+      "retained_bytes": {
+        "bytes": 164363,
+        "git_blob": "b9bcd486d0099a3eba099034e3668f6d5d484284",
+        "sha256": "e517444587e06596e6fc032053543a1e53bbbbf0d3c6be6f46cb86ccf3284cd5"
+      }
+    },
+    {
+      "archive_member": "private_plane_airborne.png",
+      "artifact_id": 15789334305,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 185982,
+        "git_blob": "c3802ba9653d87101b6bea497b7b9aa3b8168f39",
+        "sha256": "69a7c31e9bf98552e765ea93c78028409bd5f8c39c68aa215a6708b7f221df00"
+      },
+      "path": "originals/private_plane_airborne.png",
+      "retained_bytes": {
+        "bytes": 185982,
+        "git_blob": "c3802ba9653d87101b6bea497b7b9aa3b8168f39",
+        "sha256": "69a7c31e9bf98552e765ea93c78028409bd5f8c39c68aa215a6708b7f221df00"
+      }
+    },
+    {
+      "archive_member": "private_helicopter_airborne.png",
+      "artifact_id": 15789334305,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 667390,
+        "git_blob": "10f1e13c71f42eef1b297c64ff7ecd1c5fce790e",
+        "sha256": "1c0105144bce03b22a52b7d6cc07e3efd89d21e6f452fcbc260f3a61c7e36d30"
+      },
+      "path": "originals/private_helicopter_airborne.png",
+      "retained_bytes": {
+        "bytes": 667390,
+        "git_blob": "10f1e13c71f42eef1b297c64ff7ecd1c5fce790e",
+        "sha256": "1c0105144bce03b22a52b7d6cc07e3efd89d21e6f452fcbc260f3a61c7e36d30"
+      }
+    },
+    {
+      "archive_member": "reopened_private_helicopter.png",
+      "artifact_id": 15789334305,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 606357,
+        "git_blob": "10777da76f2299bbc8c68fd2b36a06c9c05fa084",
+        "sha256": "b055aa7b5cd267e091fa7698d43f7fc6634904803dc6c190e280ecab7ad11e32"
+      },
+      "path": "originals/reopened_private_helicopter.png",
+      "retained_bytes": {
+        "bytes": 606357,
+        "git_blob": "10777da76f2299bbc8c68fd2b36a06c9c05fa084",
+        "sha256": "b055aa7b5cd267e091fa7698d43f7fc6634904803dc6c190e280ecab7ad11e32"
+      }
+    },
+    {
+      "archive_member": "reopened_property.png",
+      "artifact_id": 15789334305,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 94213,
+        "git_blob": "2a52beadaba9f29b9e5b618d24604a857bfed5f7",
+        "sha256": "aaae77a2587d9b908e368f2fac0f2e07f49691e30cc29ca0dbfd8754aefac477"
+      },
+      "path": "originals/reopened_property.png",
+      "retained_bytes": {
+        "bytes": 94213,
+        "git_blob": "2a52beadaba9f29b9e5b618d24604a857bfed5f7",
+        "sha256": "aaae77a2587d9b908e368f2fac0f2e07f49691e30cc29ca0dbfd8754aefac477"
+      }
+    }
+  ],
+  "full_original_zip": {
+    "artifact_id": 15789334305,
+    "bytes": 19170203,
+    "retained_here": false,
+    "sha256": "b66e0cb14117965bd9c14e7e4ee7a5f668589bc054bf6659f0afe4883ee31403"
+  },
+  "kind": "Original archive members retained directly or as deterministic lossless gzip",
+  "manually_inspected_original_pngs": [
+    "passenger_flight_leg1_arrival.png",
+    "private_charter_leg1_arrival.png",
+    "private_plane_airborne.png",
+    "private_helicopter_airborne.png",
+    "reopened_private_helicopter.png",
+    "reopened_property.png"
+  ],
+  "schema": 1,
+  "unselected_original_pngs_in_actions_zip": 52
+}

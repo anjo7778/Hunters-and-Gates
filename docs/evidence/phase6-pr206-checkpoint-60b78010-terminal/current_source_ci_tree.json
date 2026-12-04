@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "reviewer": "phase6_ci_audit",
+  "scope": "Independent complete immutable Git tree/ordered-parent and trigger-boundary review before ref change",
+  "result": "clear",
+  "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "parents": [
+    "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+  ],
+  "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "api_trees_nontruncated": true,
+  "base_leaves": 5538,
+  "candidate_leaves": 5812,
+  "preserved": 5527,
+  "replaced": 11,
+  "source_additions": 8,
+  "evidence_additions": 266,
+  "removed": 0,
+  "planned_entries": 285,
+  "all_planned_entries_exact": true,
+  "all_actual19_source_blobs_previously_independently_fetched_and_rehashed": true,
+  "base_tree_encoding": {
+    "root": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "trees_verified": 652
+  },
+  "candidate_tree_encoding": {
+    "root": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "trees_verified": 679
+  },
+  "canonical_workflows_preserved": 19,
+  "canonical_workflow_paths": [
+    ".github/workflows/city-client.yml",
+    ".github/workflows/client.yml",
+    ".github/workflows/compatibility.yml",
+    ".github/workflows/curios-dependency-audit.yml",
+    ".github/workflows/currency-candidate.yml",
+    ".github/workflows/delivery-smoke.yml",
+    ".github/workflows/history-rules.yml",
+    ".github/workflows/manhwa-native-trial.yml",
+    ".github/workflows/modern-world.yml",
+    ".github/workflows/phase6-workshop-preflight.yml",
+    ".github/workflows/phase6-workshop-restart.yml",
+    ".github/workflows/powers.yml",
+    ".github/workflows/shader-audit.yml",
+    ".github/workflows/shader-client.yml",
+    ".github/workflows/shader-toggle-preflight.yml",
+    ".github/workflows/society-bootstrap-audit.yml",
+    ".github/workflows/standalone-environment-visuals.yml",
+    ".github/workflows/visuals.yml",
+    ".github/workflows/wukong-staff-port.yml"
+  ],
+  "actual_trigger_documents": [
+    "docs/evidence/phase6-native-closeout-source-review/20261204-adjacent-floor-handoff.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-adjacent-native-floor-root-review.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-arsenal-sans-handoff.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-arsenal-sans-root-review.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-evidence-34d1-peer-review.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-initial-12-composition-review.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-native-floor-binding-handoff.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-next-source-manifest.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-next-source-review.md",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-original-30de-handoff.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-original-30de-root-review.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-previous-21-terminal-ledger.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-readiness-handoff.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-21-job-graph.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-case-isolation.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-delta.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-remote-blobs.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-review.json",
+    "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-trigger-scan.json",
+    "docs/evidence/phase6-native-closeout-source-review/adjacent-floor-composition-19.json"
+  ],
+  "source_paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "sha": "7493280884e7f75bbb4be304d01a7f8795372673"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "sha": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "sha": "4be061794c037345f35c520408aed7abbe61ceac"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "sha": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "sha": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "sha": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b"
+    }
+  ],
+  "replaced_paths": [
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+    "addon/src/gameTest/resources/META-INF/neoforge.mods.toml"
+  ],
+  "limits": [
+    "No new compile/native/runtime acceptance; prior2be failures retained.",
+    "Actual fresh PR merge and eight workflow/21 executing-leaf registrations remain to be observed after root's authorized ref change.",
+    "No refs, source files or job state changed by this review."
+  ]
+}

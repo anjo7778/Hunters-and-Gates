@@ -1,0 +1,65 @@
+[
+  {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 8402,
+    "sha256": "8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542",
+    "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+  },
+  {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrPassengerPacketMixin.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 1083,
+    "sha256": "e891d6cd41ccd9fa7e76438a62db4d2ed7271e5ec8273cdff92cbf85d05de49c",
+    "git_blob": "1ecaab79114e9671fc0f0f407baf9e2798333c62"
+  },
+  {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 1779,
+    "sha256": "23d32e887341209d94164aead341270d9c6e4cdd0ab696188c8bf1ea039268f0",
+    "git_blob": "15587756fc00671e14f5510018c749f076b7b2f5"
+  },
+  {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 7901,
+    "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+    "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 112194,
+    "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+    "git_blob": "65cacb985a37d502887307c7e602285544ca6899"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 14302,
+    "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+    "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+  },
+  {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 1996,
+    "sha256": "60095e3bba5f5c84951d6ea05fcef1ad95bf257d52fad167eec670b032f79cf6",
+    "git_blob": "9e2f4fd54d468d89d778225ad4fc196533a50202"
+  },
+  {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientRidingAccessor.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 417,
+    "sha256": "1e61c4c369305046815e22eb7fbebd8965394c2a0fa272de0ab8b0baff978a16",
+    "git_blob": "1eecc9c5427dac0259201e81a7f231ae286212b2"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+    "size": 55974,
+    "sha256": "2740d73a93dad2ef97ef5dcf0f95bd52468bd7c8395527311ab7cfd9d1adc448",
+    "git_blob": "e91d25c24029fc5c7a2853e721e4ed93bdea73e8"
+  }
+]

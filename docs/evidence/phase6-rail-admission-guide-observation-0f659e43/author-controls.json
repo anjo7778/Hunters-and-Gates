@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "source": {
+    "three_file_patch_forward_and_reverse_exact": true,
+    "whole_controller_reversal_exact": true,
+    "guide_sites": 11,
+    "original_protocol_methods_byte_identical": [
+      "public static void select(",
+      "private static Context client(",
+      "private static Context server(",
+      "private static Map<String,Object> nativeState(",
+      "public static Call beginNative(",
+      "public static void endNative(",
+      "public static void nativeWrite(",
+      "private static Packet packet(",
+      "public static Call beginPacket(",
+      "public static Consumer<byte[]> observeDispatch(",
+      "private static Call beginDispatch(",
+      "public static Call beginAdmission(",
+      "public static Call beginRejection(",
+      "public static Call beginDisembark(",
+      "public static Call beginClientExit(",
+      "public static void end(",
+      "private static void append("
+    ],
+    "original_protocol_and_total_caps_preserved": true,
+    "guide_does_not_append_protocol_or_query_world": true
+  },
+  "targets": {
+    "class": {
+      "bytes": 18177,
+      "sha256": "697ae74f22b459f5ece65789c4a9192d022a14c36457743191c6298b24b08ff5",
+      "git_blob": "cc7d6ad27b5dbd586e888586d61d47e9fdbf6763"
+    },
+    "actual_call_targets": [
+      {
+        "target": "Ljava/util/Optional;orElse(Ljava/lang/Object;)Ljava/lang/Object;",
+        "ordinal": 3,
+        "static_site_count": 8,
+        "selected_offset": 738,
+        "recorded_key": "origin_stop_present",
+        "handler": "Object huntersgates$originStop(Optional<?> instance,Object fallback,Operation<Object> original)"
+      },
+      {
+        "target": "Ljava/util/Optional;orElse(Ljava/lang/Object;)Ljava/lang/Object;",
+        "ordinal": 4,
+        "static_site_count": 8,
+        "selected_offset": 781,
+        "recorded_key": "origin_platform_present",
+        "handler": "Object huntersgates$originPlatform(Optional<?> instance,Object fallback,Operation<Object> original)"
+      },
+      {
+        "target": "Ljava/util/Optional;orElse(Ljava/lang/Object;)Ljava/lang/Object;",
+        "ordinal": 5,
+        "static_site_count": 8,
+        "selected_offset": 799,
+        "recorded_key": "destination_stop_present",
+        "handler": "Object huntersgates$destinationStop(Optional<?> instance,Object fallback,Operation<Object> original)"
+      },
+      {
+        "target": "Ljava/util/Optional;orElse(Ljava/lang/Object;)Ljava/lang/Object;",
+        "ordinal": 6,
+        "static_site_count": 8,
+        "selected_offset": 842,
+        "recorded_key": "destination_platform_present",
+        "handler": "Object huntersgates$destinationPlatform(Optional<?> instance,Object fallback,Operation<Object> original)"
+      },
+      {
+        "target": "Lcom/huntersandgates/transport/service/TransportService;clock(Lnet/minecraft/server/MinecraftServer;)J",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 723,
+        "recorded_key": "server_cycle",
+        "handler": "long huntersgates$cycle(MinecraftServer server,Operation<Long> original)"
+      },
+      {
+        "target": "Lcom/huntersandgates/transport/service/TransportState;available(Lcom/huntersandgates/transport/service/TransportState$Route;)Z",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 890,
+        "recorded_key": "route_available",
+        "handler": "boolean huntersgates$available(TransportState state,TransportState.Route route,Operation<Boolean> original)"
+      },
+      {
+        "target": "Lcom/huntersandgates/transport/service/TransportState$Trip;departureCycle()J",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 900,
+        "recorded_key": "departure_cycle",
+        "handler": "long huntersgates$departure(TransportState.Trip trip,Operation<Long> original)"
+      },
+      {
+        "target": "Lcom/huntersandgates/city/infrastructure/InfrastructureServer;isReady(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;)Z",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 921,
+        "recorded_key": "origin_ready",
+        "handler": "boolean huntersgates$ready(ServerLevel level,String stop,Operation<Boolean> original)"
+      },
+      {
+        "target": "Lnet/minecraft/server/level/ServerPlayer;distanceToSqr(Lnet/minecraft/world/phys/Vec3;)D",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 936,
+        "recorded_key": "distance_squared",
+        "handler": "double huntersgates$distance(ServerPlayer player,Vec3 where,Operation<Double> original)"
+      },
+      {
+        "target": "Lorg/mtr/core/data/VehicleExtraData;getThisPlatformId()J",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 951,
+        "recorded_key": "this_platform",
+        "handler": "long huntersgates$getThisPlatformId(VehicleExtraData extra,Operation<Long> original)"
+      },
+      {
+        "target": "Lorg/mtr/core/data/VehicleExtraData;getNextPlatformId()J",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 984,
+        "recorded_key": "next_platform",
+        "handler": "long huntersgates$getNextPlatformId(VehicleExtraData extra,Operation<Long> original)"
+      },
+      {
+        "target": "Lorg/mtr/core/data/VehicleExtraData;getThisRouteId()J",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 1001,
+        "recorded_key": "this_route",
+        "handler": "long huntersgates$getThisRouteId(VehicleExtraData extra,Operation<Long> original)"
+      },
+      {
+        "target": "Lorg/mtr/core/data/VehicleExtraData;getNextRouteId()J",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 1023,
+        "recorded_key": "next_route",
+        "handler": "long huntersgates$getNextRouteId(VehicleExtraData extra,Operation<Long> original)"
+      },
+      {
+        "target": "Lorg/mtr/core/data/VehicleExtraData;getDoorMultiplier()I",
+        "ordinal": null,
+        "static_site_count": 1,
+        "selected_offset": 968,
+        "recorded_key": "door_multiplier",
+        "handler": "int huntersgates$doors(VehicleExtraData extra,Operation<Integer> original)"
+      },
+      {
+        "target": "Lorg/mtr/core/data/Platform;getId()J",
+        "ordinal": 0,
+        "static_site_count": 2,
+        "selected_offset": 956,
+        "recorded_key": "required_origin_platform",
+        "handler": "long huntersgates$requiredOrigin(Platform platform,Operation<Long> original)"
+      },
+      {
+        "target": "Lorg/mtr/core/data/Platform;getId()J",
+        "ordinal": 1,
+        "static_site_count": 2,
+        "selected_offset": 989,
+        "recorded_key": "required_destination_platform",
+        "handler": "long huntersgates$requiredDestination(Platform platform,Operation<Long> original)"
+      },
+      {
+        "target": "Lcom/huntersandgates/transport/service/MtrNativeAdapter;stableId(Ljava/lang/String;)J",
+        "ordinal": 1,
+        "static_site_count": 3,
+        "selected_offset": 1011,
+        "recorded_key": "expected_this_route",
+        "handler": "long huntersgates$expectedThisRoute(String key,Operation<Long> original)"
+      },
+      {
+        "target": "Lcom/huntersandgates/transport/service/MtrNativeAdapter;stableId(Ljava/lang/String;)J",
+        "ordinal": 2,
+        "static_site_count": 3,
+        "selected_offset": 1033,
+        "recorded_key": "expected_next_route",
+        "handler": "long huntersgates$expectedNextRoute(String key,Operation<Long> original)"
+      }
+    ],
+    "original_once_then_capture_then_unchanged_return": true,
+    "wrong_owner_and_return_descriptor_controls": 3,
+    "optional_and_stable_id_ordinal_controls": true,
+    "annotation_jar": {
+      "bytes": 727484,
+      "sha256": "f0c3e3c1ad835b80e70cb3f78359b71f107f74689523b4fb391f160ee487cfbf",
+      "git_blob": "0f5d7168ec62101fbfad2733ad1ff7d44ea16b91"
+    },
+    "annotation_class": {
+      "bytes": 872,
+      "sha256": "abff941d9249a6f6f1f94529126e3aab1c837cbba5698829bc85cebb3513c426",
+      "git_blob": "885bb99997c344e4df59a287b5a6c3bec3e89f9a"
+    },
+    "annotation_methods": [
+      {
+        "name": "method",
+        "descriptor": "()[Ljava/lang/String;",
+        "flags": 1025
+      },
+      {
+        "name": "at",
+        "descriptor": "()[Lorg/spongepowered/asm/mixin/injection/At;",
+        "flags": 1025
+      },
+      {
+        "name": "constant",
+        "descriptor": "()[Lorg/spongepowered/asm/mixin/injection/Constant;",
+        "flags": 1025
+      },
+      {
+        "name": "slice",
+        "descriptor": "()[Lorg/spongepowered/asm/mixin/injection/Slice;",
+        "flags": 1025
+      },
+      {
+        "name": "remap",
+        "descriptor": "()Z",
+        "flags": 1025
+      },
+      {
+        "name": "require",
+        "descriptor": "()I",
+        "flags": 1025
+      },
+      {
+        "name": "expect",
+        "descriptor": "()I",
+        "flags": 1025
+      },
+      {
+        "name": "allow",
+        "descriptor": "()I",
+        "flags": 1025
+      },
+      {
+        "name": "order",
+        "descriptor": "()I",
+        "flags": 1025
+      }
+    ],
+    "limits": "Pure byte/static source proof. No Java compile, Mixin application or native runtime execution."
+  },
+  "retention": {
+    "kind": "synthetic_serialization_headroom_not_java_execution",
+    "actual_original_protocol_rows": 74,
+    "actual_original_protocol_bytes": 42123,
+    "extended_actual_protocol_and_full_guide_buffers_bytes": 111615,
+    "unchanged_output_cap": 131072,
+    "remaining_bytes": 19457,
+    "synthetic_unauthorized_guide_expansion_exceeds_cap": true,
+    "original_protocol_sequences_unchanged": true,
+    "later_bodyless_invalidation_preserves_distinct_prior_body_row": true,
+    "limits": "Python pretty JSON sizing uses actual 0f protocol rows plus deliberately full new finite guide/operand values. It is not a guarantee that every future trace fits or a JVM/Gson execution. The unchanged Java whole-output cap explicitly returns an observer-only unavailable summary if exceeded, without changing the original journey status."
+  },
+  "limitations": [
+    "No Java compilation, Mixin injection or native execution.",
+    "No prior grouped false operand or path-invalidation cause is established.",
+    "The first/last transition buffers omit intermediate guide facts; first/last returned plans may be truncated at 32 nodes.",
+    "Any absent/short-circuited/error operand remains unobserved, not false."
+  ]
+}

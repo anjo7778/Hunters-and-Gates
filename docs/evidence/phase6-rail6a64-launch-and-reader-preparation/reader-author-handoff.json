@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_read_only_original_rail_reader_handoff",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "prefix": "docs/evidence/phase6-rail-terminal-reader-preparation",
+  "files": 9,
+  "bytes": 76154,
+  "elements_blob": "b5695139265a160a6260f2095b7ebcfbf8e965ce",
+  "source_template": {
+    "script": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+    "workflow": "6da24cc6f4c797a1bb6624317077a91f54900f9b",
+    "spec": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846"
+  },
+  "independent_reviews": {
+    "archive": "18940be1283eedb3d0b87a4e7339ab67e5a43678",
+    "replay_export": "075fdaca6c8fbb07df96de003887f7edc119823b",
+    "embedding": "def19c291c1156d001fdadda3c757e88b39cc4fc"
+  },
+  "ready": false,
+  "terminal_spec_filled": false,
+  "original_run_active_allocation": "a682fd0c66f74a99c469f227a8eade137663cc4b",
+  "exact_source_closure": "d2c6302e9c87d92580d40773b20ba7b25c628bc4",
+  "configuration_insertion_point": "jobs.inspect-original-modern-journey.env.TERMINAL_SPEC_JSON",
+  "future_branch": "diagnostic/phase6-rail-terminal-evidence-reader-20261204",
+  "future_workflow": ".github/workflows/phase6-rail-terminal-evidence-reader.yml",
+  "parent_requirement": "Exact actual tested source_commit, with whole tree independently reviewed by root after terminal artifact metadata is frozen.",
+  "native_original_job_log_owner": "/root/phase6_ci_audit; exactly one terminal request; not requested by helper.",
+  "reader_terminal_log_owner": "/root; no duplicate import by child agents.",
+  "original_zip_owner": "The reviewed helper performs exactly one fixed original-artifact download after root launch; no duplicate local/download-tool retrieval during the executor outage.",
+  "runtime_claims": {
+    "local_parser": false,
+    "synthetic_reader_execution": false,
+    "original_artifact_replay": false,
+    "native_execution": false,
+    "acceptance": false
+  },
+  "state": "All listed bytes were actually uploaded and Git-hash matched. Evidence-only immutable blobs; no ref, branch, workflow launch, rerun, source, release or acceptance change."
+}

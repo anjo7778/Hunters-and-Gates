@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "independent_original_staff_data_replay",
+  "run_id": 47241328903,
+  "job_id": 144733225300,
+  "artifact_id": 15791879354,
+  "expected_source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "verifier_checkout": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "equal_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "native_xml": {
+    "passed": 5,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "report_sha256": "dfb51fda1a29a6f41a65a0d1b85193bb90651b2cda6858d05d003be43e44ddac",
+    "tests": [
+      "exactstaffregistryhasnoplayablespells",
+      "nativestancerequestspreservefocusandrejectinvalidinput",
+      "originalnativepacketguardallowsonlymatchingphysicalinput",
+      "originalstaffanimationclipsloadondedicatedserver",
+      "stancehandoffusestheactuallytickednativedecaykey"
+    ]
+  },
+  "client_original_verifier": {
+    "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "stances": 4,
+    "original_combos": 21,
+    "screenshots": 29,
+    "native_focus_earned": 4.0,
+    "scope": "original native staff client/server acceptance; no Sans provider admission"
+  },
+  "verifier_sources": {
+    "tools/verify_wukong_staff_client.py": {
+      "bytes": 9674,
+      "sha256": "2c77e28161dc427a0e022b68320bcb4f50e48da228ffe9c5c54920754ee9ead5",
+      "git_blob": "97dcd7033cb3a204ab54d03a7cf81399a55648a1"
+    },
+    "tools/verify_native_gui_text.py": {
+      "bytes": 10828,
+      "sha256": "354e55467d58639e1769a34d63af614920428e88dfe5885bd58dbeb12d63298f",
+      "git_blob": "3e85d86a8438e99fbe24b75762243267533d0aa6"
+    },
+    "tools/wukong_provider.py": {
+      "bytes": 21848,
+      "sha256": "b4753ec6e5fb6f6cd56c5f63e52bfb9f8bced6a41c404d0b8257c45a03a85bac",
+      "git_blob": "460db018acdf82d3e196d72561cd38ca0da7f8e6"
+    },
+    ".github/workflows/wukong-staff-port.yml": {
+      "bytes": 7715,
+      "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+      "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+    }
+  },
+  "limits": [
+    "Original hosted native-results archive-inspection receipt is retained; runtime/corresponding-source archives are not in this diagnostic artifact, so this replay does not re-inspect those missing archives.",
+    "Framebuffer hashes and required original draw data passed the unchanged client verifier; no independent human visual signoff is claimed.",
+    "No local JVM, native test, finalizer, publication or ref mutation."
+  ]
+}

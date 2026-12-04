@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only_original_guard_failed",
+  "scope": "Post-predicate scalar snapshot of existing original boss references; no world lookup",
+  "frozen_original_guard_pass": false,
+  "snapshot_conjuncts": {
+    "alive": true,
+    "marker_matches": true,
+    "runtime_spawn_tag": true,
+    "observed_original_object": false,
+    "encounter_matches": true,
+    "instance_matches": true,
+    "inside_original_lair": true,
+    "full_health": true
+  },
+  "cached_home_game_time": 139,
+  "original_stage_tick": 138,
+  "stage_elapsed_native_ticks": 1,
+  "fixture_stage": 3,
+  "boss_uuid": "2bef34fa-6c0c-493e-8195-c04a599c79bf",
+  "boss_tick_count": 43,
+  "boss_position": [
+    3950.5,
+    99.0,
+    4058.5
+  ],
+  "boss_block_position": [
+    3950,
+    99,
+    4058
+  ],
+  "boss_health": 5683.44,
+  "boss_max_health": 5683.44,
+  "boss_removed": false,
+  "boss_removal_reason": "none",
+  "original_spawn_observer_count": 1,
+  "expected_provenance": {
+    "instance": "574ba780-32cd-4328-aa5a-04a01194ade5",
+    "marker": "boss_spawn_0",
+    "encounter": "r10:boss:boss_wave"
+  },
+  "observed_provenance": {
+    "instance": "574ba780-32cd-4328-aa5a-04a01194ade5",
+    "marker": "boss_spawn_0",
+    "encounter": "r10:boss:boss_wave"
+  },
+  "original_lair_min": [
+    3935,
+    96,
+    4050
+  ],
+  "original_lair_max": [
+    3965,
+    109,
+    4080
+  ],
+  "original_marker_position": [
+    3950,
+    99,
+    4058
+  ]
+}

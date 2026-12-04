@@ -1,0 +1,30 @@
+[
+  {
+    "file": "original-hosted-job.log.txt.gz",
+    "compressed": {
+      "bytes": 90247,
+      "sha256": "33aeacf7ed5bd0955623889087cfcef29e8c91261d276049533ee7a91fc31b1f",
+      "git_blob": "cc50921ffa1e944afcfc2ad189a03676f3876846"
+    },
+    "original": {
+      "bytes": 765508,
+      "sha256": "2818bf9e0011170e7a9a51d8ee1d89e6b5b463c2ca0161204151a09bf02fe1f4",
+      "git_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb"
+    },
+    "lossless_round_trip": true
+  },
+  {
+    "file": "original-collector.log.txt.gz",
+    "compressed": {
+      "bytes": 23764,
+      "sha256": "72e716e81297c0aaf2dd8501281fd1560276f6ab62ae05d48c6fa7cf743b4ee6",
+      "git_blob": "13248a683d319a061a249ba574c1c8f981060557"
+    },
+    "original": {
+      "bytes": 259834,
+      "sha256": "120b8a680f93ffbe2a19bd42b16023c306cf4078b9ab45e9c62bc5042b68e196",
+      "git_blob": "b9376e69d83d3bfc18a4bad914156bf8e628d72f"
+    },
+    "lossless_round_trip": true
+  }
+]

@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "kind": "independent_compiled_admission_observation_target_audit",
+  "scope": "Pure Python byte decoding and read-only Git objects. No JVM, compilation, mixin injection, native execution or previous-failure-operand claim.",
+  "tested_source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tested_tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "addon_reference": {
+    "bytes": 20762813,
+    "sha256": "f049da19957ae748704af93fbbf941eeb451b0788cadccefb28ca88c9a5b3087",
+    "source_scope": "Original cb7 compiled addon; relevant production source remains byte-identical through60b and0f."
+  },
+  "native_jar": {
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "class_member": "com/huntersandgates/transport/service/MtrTicketGuard.class",
+  "class_identity": {
+    "bytes": 18177,
+    "sha256": "697ae74f22b459f5ece65789c4a9192d022a14c36457743191c6298b24b08ff5",
+    "git_blob": "cc7d6ad27b5dbd586e888586d61d47e9fdbf6763"
+  },
+  "method": {
+    "owner": "com/huntersandgates/transport/service/MtrTicketGuard",
+    "name": "allowPacket",
+    "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
+    "code": {
+      "bytes": 1223,
+      "sha256": "578064ef7cfe85c850abf1fb8997f03c5f59e630db93137ca23ced1cc82c4e7d",
+      "git_blob": "6845717d3d675ffbc960b71ce3577b0801a700a3"
+    }
+  },
+  "guard_source": {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+    "bytes": 8402,
+    "sha256": "8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542",
+    "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+    "git_reads": [
+      {
+        "revision": "cb7bf5cd",
+        "ls_tree": "100644 blob 2d7f455a567f906eb7713935c4848356e1dd1ef5\taddon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java"
+      },
+      {
+        "revision": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "ls_tree": "100644 blob 2d7f455a567f906eb7713935c4848356e1dd1ef5\taddon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java"
+      }
+    ],
+    "actual_0f_api_leaf": {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+      "size": 8402,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/2d7f455a567f906eb7713935c4848356e1dd1ef5"
+    }
+  },
+  "original_reader_dependencies": [
+    {
+      "path": "/dev/shm/phase6-client-20261204/fa2-rail/read_mtr_methods.py",
+      "bytes": 2869,
+      "sha256": "0905a7b1ba7bcd96b5fbf8e5ba8ad73628ad9997de2a961f90530d025bade1c1",
+      "git_blob": "7bf73ef34e903370235feb2f710999a82d184b28"
+    },
+    {
+      "path": "/dev/shm/phase6-client-20261204/native-entity-lifetime-review/pure_class_reader.py",
+      "bytes": 2674,
+      "sha256": "fe413c1a06a996d8326c57cfd692a0fb71a9a764bd35178c4eac701ee90bac7b",
+      "git_blob": "5e394f0155976d5835fb99c32f4ada053394c399"
+    }
+  ],
+  "optional_or_else_sites": [
+    {
+      "ordinal": 0,
+      "offset": 8,
+      "source_role": "plan",
+      "following_checkcast": "com/huntersandgates/transport/service/RailInfrastructurePlan"
+    },
+    {
+      "ordinal": 1,
+      "offset": 76,
+      "source_role": "simulator",
+      "following_checkcast": "org/mtr/core/simulation/Simulator"
+    },
+    {
+      "ordinal": 2,
+      "offset": 553,
+      "source_role": "trip",
+      "following_checkcast": "com/huntersandgates/transport/service/TransportState$Trip"
+    },
+    {
+      "ordinal": 3,
+      "offset": 738,
+      "source_role": "origin_stop",
+      "following_checkcast": "com/huntersandgates/transport/service/RailInfrastructurePlan$Stop"
+    },
+    {
+      "ordinal": 4,
+      "offset": 781,
+      "source_role": "origin_platform",
+      "following_checkcast": "org/mtr/core/data/Platform"
+    },
+    {
+      "ordinal": 5,
+      "offset": 799,
+      "source_role": "destination_stop",
+      "following_checkcast": "com/huntersandgates/transport/service/RailInfrastructurePlan$Stop"
+    },
+    {
+      "ordinal": 6,
+      "offset": 842,
+      "source_role": "destination_platform",
+      "following_checkcast": "org/mtr/core/data/Platform"
+    },
+    {
+      "ordinal": 7,
+      "offset": 878,
+      "source_role": "mtr_route_link",
+      "following_checkcast": "java/lang/String"
+    }
+  ],
+  "group_getter_and_authority_targets": [
+    {
+      "target": "com/huntersandgates/transport/service/TransportService.clock:(Lnet/minecraft/server/MinecraftServer;)J",
+      "static_site_count": 1,
+      "offsets": [
+        723
+      ]
+    },
+    {
+      "target": "com/huntersandgates/transport/service/TransportState.available:(Lcom/huntersandgates/transport/service/TransportState$Route;)Z",
+      "static_site_count": 1,
+      "offsets": [
+        890
+      ]
+    },
+    {
+      "target": "com/huntersandgates/transport/service/TransportState$Trip.departureCycle:()J",
+      "static_site_count": 1,
+      "offsets": [
+        900
+      ]
+    },
+    {
+      "target": "com/huntersandgates/city/infrastructure/InfrastructureServer.isReady:(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;)Z",
+      "static_site_count": 1,
+      "offsets": [
+        921
+      ]
+    },
+    {
+      "target": "net/minecraft/server/level/ServerPlayer.distanceToSqr:(Lnet/minecraft/world/phys/Vec3;)D",
+      "static_site_count": 1,
+      "offsets": [
+        936
+      ]
+    },
+    {
+      "target": "org/mtr/core/data/VehicleExtraData.getThisPlatformId:()J",
+      "static_site_count": 1,
+      "offsets": [
+        951
+      ]
+    },
+    {
+      "target": "org/mtr/core/data/Platform.getId:()J",
+      "static_site_count": 2,
+      "offsets": [
+        956,
+        989
+      ]
+    },
+    {
+      "target": "org/mtr/core/data/VehicleExtraData.getDoorMultiplier:()I",
+      "static_site_count": 1,
+      "offsets": [
+        968
+      ]
+    },
+    {
+      "target": "org/mtr/core/data/VehicleExtraData.getNextPlatformId:()J",
+      "static_site_count": 1,
+      "offsets": [
+        984
+      ]
+    },
+    {
+      "target": "org/mtr/core/data/VehicleExtraData.getThisRouteId:()J",
+      "static_site_count": 1,
+      "offsets": [
+        1001
+      ]
+    },
+    {
+      "target": "org/mtr/core/data/VehicleExtraData.getNextRouteId:()J",
+      "static_site_count": 1,
+      "offsets": [
+        1023
+      ]
+    },
+    {
+      "target": "com/huntersandgates/transport/service/MtrNativeAdapter.stableId:(Ljava/lang/String;)J",
+      "static_site_count": 3,
+      "offsets": [
+        150,
+        1011,
+        1033
+      ]
+    }
+  ],
+  "guard_short_circuit_branches": [
+    {
+      "offset": 893,
+      "opcode_hex": "0x99",
+      "target": 1040
+    },
+    {
+      "offset": 904,
+      "opcode_hex": "0x9b",
+      "target": 1040
+    },
+    {
+      "offset": 909,
+      "opcode_hex": "0xc6",
+      "target": 1040
+    },
+    {
+      "offset": 924,
+      "opcode_hex": "0x99",
+      "target": 1040
+    },
+    {
+      "offset": 943,
+      "opcode_hex": "0x9d",
+      "target": 1040
+    },
+    {
+      "offset": 960,
+      "opcode_hex": "0x9a",
+      "target": 1040
+    },
+    {
+      "offset": 971,
+      "opcode_hex": "0x9e",
+      "target": 1040
+    },
+    {
+      "offset": 976,
+      "opcode_hex": "0xc6",
+      "target": 1040
+    },
+    {
+      "offset": 993,
+      "opcode_hex": "0x9a",
+      "target": 1040
+    },
+    {
+      "offset": 1015,
+      "opcode_hex": "0x99",
+      "target": 1049
+    },
+    {
+      "offset": 1037,
+      "opcode_hex": "0x99",
+      "target": 1049
+    }
+  ],
+  "native_getter_inheritance": [
+    {
+      "call_site_owner": "org/mtr/core/data/Platform",
+      "method": "getId",
+      "descriptor": "()J",
+      "declaration_owner": "org/mtr/core/data/NameColorDataBase",
+      "code": {
+        "bytes": 5,
+        "sha256": "f9c7b81edcc290daaea26b98a932d68f8de6d075faeb6484f159f56e91ea73ce",
+        "git_blob": "ef934893135e01660587c5b9a305a39b7b01be92"
+      },
+      "chain": [
+        {
+          "owner": "org/mtr/core/data/Platform",
+          "bytes": 6454,
+          "sha256": "51e46c377199d1af7788353fa2dd36fc9a412998b293afb25dfa117b84c3334c",
+          "git_blob": "6d0d0f26c63a411b0ae930a1cb69c92aa7edeb56"
+        },
+        {
+          "owner": "org/mtr/core/generated/data/PlatformSchema",
+          "bytes": 2859,
+          "sha256": "6966a95f2b72dbc9319acd7c4e54683e196f7d01627bc4f1d516fbbff4f2d6a5",
+          "git_blob": "860f63151b43ac4304fd5bfb707045ecdb508cde"
+        },
+        {
+          "owner": "org/mtr/core/data/SavedRailBase",
+          "bytes": 6517,
+          "sha256": "5cf773ca13ba997e4b5a137765c0a62028a46415c17cd059dbb16836121327ea",
+          "git_blob": "58bb1f271b033a3a5763a70df0c87c0e4ce1a4d7"
+        },
+        {
+          "owner": "org/mtr/core/generated/data/SavedRailBaseSchema",
+          "bytes": 2454,
+          "sha256": "9278d3ebf2c0c2dafbb860b45f2d0b40d3771e2f9a99d1103e52ec52032d8b8f",
+          "git_blob": "6864db67bb3c8224c362a7ff95938ffc7cc3b9a6"
+        },
+        {
+          "owner": "org/mtr/core/data/NameColorDataBase",
+          "bytes": 5617,
+          "sha256": "bc980f58d6fe0a35985c6af9043183cde5c89fd806a3b4903f3fe91eb45fc257",
+          "git_blob": "25dd3e8090c63cd8df0b3f9c5266b999aca0d2fc"
+        }
+      ]
+    },
+    {
+      "call_site_owner": "org/mtr/core/data/VehicleExtraData",
+      "method": "getThisPlatformId",
+      "descriptor": "()J",
+      "declaration_owner": "org/mtr/core/data/VehicleExtraData",
+      "code": {
+        "bytes": 5,
+        "sha256": "b786dbe89c9da669e8f6b801d8035c777befd84ba057b0b5ba986f1630903f80",
+        "git_blob": "9e64c2e23974eb36dc218f7c9a24be9b2b4750a5"
+      },
+      "chain": [
+        {
+          "owner": "org/mtr/core/data/VehicleExtraData",
+          "bytes": 24769,
+          "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+          "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546"
+        }
+      ]
+    },
+    {
+      "call_site_owner": "org/mtr/core/data/VehicleExtraData",
+      "method": "getNextPlatformId",
+      "descriptor": "()J",
+      "declaration_owner": "org/mtr/core/data/VehicleExtraData",
+      "code": {
+        "bytes": 5,
+        "sha256": "cc726f1fd4742e7675a0de0d914adac518203243b1bc1beaa29f791567803e79",
+        "git_blob": "536952845159bb19fccf6cec032d55f48beb59b5"
+      },
+      "chain": [
+        {
+          "owner": "org/mtr/core/data/VehicleExtraData",
+          "bytes": 24769,
+          "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+          "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546"
+        }
+      ]
+    },
+    {
+      "call_site_owner": "org/mtr/core/data/VehicleExtraData",
+      "method": "getThisRouteId",
+      "descriptor": "()J",
+      "declaration_owner": "org/mtr/core/data/VehicleExtraData",
+      "code": {
+        "bytes": 5,
+        "sha256": "9de634eddedc1b5715922852c9067282c991758c56a8e197c2c7225f57b6b24f",
+        "git_blob": "0b500e58b8b0b0d8956fe427c00334fcafffbd19"
+      },
+      "chain": [
+        {
+          "owner": "org/mtr/core/data/VehicleExtraData",
+          "bytes": 24769,
+          "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+          "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546"
+        }
+      ]
+    },
+    {
+      "call_site_owner": "org/mtr/core/data/VehicleExtraData",
+      "method": "getNextRouteId",
+      "descriptor": "()J",
+      "declaration_owner": "org/mtr/core/data/VehicleExtraData",
+      "code": {
+        "bytes": 5,
+        "sha256": "ab12788a551a85b7ea36da7bd64bd9581c86737416508e991c90b74e3ae089b3",
+        "git_blob": "390ccefec1569b5979381160e0a8e5acd31fdd80"
+      },
+      "chain": [
+        {
+          "owner": "org/mtr/core/data/VehicleExtraData",
+          "bytes": 24769,
+          "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+          "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546"
+        }
+      ]
+    },
+    {
+      "call_site_owner": "org/mtr/core/data/VehicleExtraData",
+      "method": "getDoorMultiplier",
+      "descriptor": "()I",
+      "declaration_owner": "org/mtr/core/data/VehicleExtraData",
+      "code": {
+        "bytes": 13,
+        "sha256": "010f2e0daa2f7dcf09240b54bc072358742b4b9a53aa20eb09b1affb9d5df0ca",
+        "git_blob": "d31bd11049b50e03e20ecb68adabfa2873d19f62"
+      },
+      "chain": [
+        {
+          "owner": "org/mtr/core/data/VehicleExtraData",
+          "bytes": 24769,
+          "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+          "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546"
+        }
+      ]
+    }
+  ],
+  "meaningful_mismatch_controls": {
+    "incorrect_owner_or_return_descriptor_absent": [
+      "net/minecraft/world/entity/Entity.distanceToSqr:(Lnet/minecraft/world/phys/Vec3;)D",
+      "org/mtr/core/data/NameColorDataBase.getId:()J",
+      "org/mtr/core/data/VehicleExtraData.getDoorMultiplier:()D"
+    ],
+    "stop_ordinals3_and5_are_not_platforms": true
+  },
+  "interpretation_limits": [
+    "Static site counts are not counts of runtime evaluations. Earlier guards and short-circuit branches may prevent any later getter from executing.",
+    "Clock is read before stop/platform resolution; it must not be reread while reporting.",
+    "Origin/destination platform Optional.orElse is skipped when its Stop is null. Absence of that callback means not evaluated, not false.",
+    "The booked-route stableId call is ordinal1 for current route and ordinal2 for next route; ordinal0 is an earlier managed-depot lookup.",
+    "The next-route getter and second route stableId execute only when the current-route comparison fails.",
+    "Use the exact constant-pool owner/descriptor at the hook site, even when a method is declared in a superclass.",
+    "Each wrapper must forward original arguments once, return the same value and preserve original exceptions and original enclosing RuntimeException handling.",
+    "This audit checks observation targets. Candidate source, gating, capture lifecycle, bounded retention and actual injection still require separate review."
+  ]
+}

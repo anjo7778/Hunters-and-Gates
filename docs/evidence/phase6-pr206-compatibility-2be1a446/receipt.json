@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "compatibility",
+  "pr_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tested_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "run_id": 47274969557,
+  "job_id": 144846400084,
+  "job_conclusion": "success",
+  "scope": "Source-specific original evidence review; not combined acceptance or release authorization",
+  "preserves_other_failed_jobs": true,
+  "artifact": {
+    "id": 15813654889,
+    "name": "neoforge-1.21.1-results-47274969557",
+    "size_in_bytes": 123063,
+    "digest": "sha256:8dd98b20f230494e344c719a7bf392c6750c3ab589e4646198d53987ae5850b9",
+    "created_at": "2026-12-04T05:59:40Z",
+    "expires_at": "2026-12-11T05:59:39Z"
+  },
+  "original_zip": {
+    "bytes": 123063,
+    "sha256": "8dd98b20f230494e344c719a7bf392c6750c3ab589e4646198d53987ae5850b9",
+    "git_blob": "af5d2412e74cc46c23d53337dd967ab8f96e94ce",
+    "member_count": 6
+  },
+  "all_original_member_crcs_verified": true,
+  "server_result_status": "pass",
+  "server_stages": {
+    "manifest": "pass",
+    "mod_downloads": "pass",
+    "loader_install": "pass",
+    "startup": "pass",
+    "tick_save_shutdown": "pass"
+  },
+  "server_elapsed_seconds": 79.81,
+  "junit_records": 1,
+  "full_python_suite_tests": 841,
+  "full_python_suite_seconds": 158.559,
+  "active_pack_first_party_version": "0.6.0-alpha.1",
+  "active_mods": 11,
+  "exact_active_lock_mod_hashes_match": true,
+  "pack_lock_identity": {
+    "bytes": 5864,
+    "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+    "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+  },
+  "future_alpha2_activation": false,
+  "client_gameplay": "not_tested"
+}

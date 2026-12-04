@@ -1,6 +1,6 @@
 # Development free-roam previews
 
-The user requested separate, occasional free-roam copies as working city features become available. Existing copies and their saves/runtime snapshots are preserved. All local output remains on E:. Automated rendered runs use CI; no desktop or mouse takeover is needed.
+The user requested separate, occasional free-roam copies as working city features become available. Existing copies and their saves/runtime snapshots are preserved. All local output remains on E:. Automated rendered runs use CI or the isolated non-input-desktop fallback described below; no desktop or mouse takeover is needed.
 
 `City dev free-roam export (preview only)` is a separate component workflow. A push changing `dev-previews/request.json` requests a new export. It executes the same native Creative-world generation, actual furniture observations, three real framebuffer captures and actual disk save/fresh-server rejoin as the standard city visual job. The existing independent verifier must pass before an archive can be created. The standard full-overhaul/native/combined-terrain workflows remain unchanged and still gate integration.
 
@@ -15,3 +15,5 @@ The first Roads framebuffer audition passed its technical checks but manual revi
 
 
 A local fallback may render only on a separately created, non-input Windows desktop. The controller must verify the child desktop and unchanged input desktop, never switch desktops or send operating-system input, and stop only its owned child on timeout. A required test-only mouse mixin blocks pointer grab/release in that mode and the fixture verifies that the guard is present before starting. The first desktop probe passed with input desktop Default before/after and the child on its separate HG_NATIVE desktop. This is infrastructure evidence, not yet a rendered-game pass. User copies retain only their original inert registry resources; no test mixin or input guard enters player play.
+
+The first isolated renderer loaded the real game and preserved the Default input desktop, but failed its exact camera-position assertion when the Creative player fell to street height. The fixture now observes native airborne arrival before acknowledging ordinary local Creative flight; grounded vanilla startup otherwise cancels it. Position/rotation/frame/save-rejoin requirements and step deadlines are unchanged. Camera diagnostics record native ground/flight state and requested/actual pose. Failed auditions remain separate from accepted exports. These test classes and input mixins are excluded from the immutable player runtime.

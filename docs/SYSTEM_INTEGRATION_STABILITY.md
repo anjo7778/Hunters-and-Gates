@@ -118,3 +118,22 @@ materialization and the creation UI. A second production generator needs its
 own reviewed adapter, frozen saved policy and physical-generation verification;
 this seam alone does not make existing worlds portable. Do not alter the saved
 fingerprint to admit an incompatible generator. INT-02 and INT-04 are partial.
+
+## INT-03 / INT-10 — initial registry and read-only diagnostics
+
+`WorldInfrastructureRegistry` exposes current country/city IDs and admission,
+original facility IDs/UUIDs and exact entrance geometry, and reserved versus
+historically commissioned facilities. It reads only already published owners;
+no second SavedData, chunk requests, caches, or repair side effects. The native
+public passenger stop authorization now verifies the current commissioned
+facility against the expected geometry before its unchanged property and access
+checks. `WorldPlanAudit` reports missing modern components and mismatched country,
+city, terrain, road, facility and construction fingerprints; a disabled or legacy
+world is not misreported as a completed modern world.
+
+Operator commands in a candidate build: `/hgintegration status`,
+`/hgintegration city <country> <city>`, `/hgintegration facility <id>`.
+These are on-demand observations, not live route or safety certification. Native
+rail, air/ferry runtime readiness, other registry domains, diagnostics UI,
+performance telemetry and present/absent native proof remain open. Do not
+publish a new runtime until original acceptance and exact-tree verification pass.

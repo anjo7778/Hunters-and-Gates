@@ -54,6 +54,14 @@ public final class CountryServer {
     private static final Set<MinecraftServer> NEW_GEOGRAPHY = Collections.newSetFromMap(new WeakHashMap<>());
     private CountryServer() {}
 
+    /** Query only the existing published owner; never load or initialize a save. */
+    public static java.util.Optional<List<Country>> publishedCountries(MinecraftServer server) {
+        requireThread(server);
+        var saved = ACTIVE.get(server);
+        return saved == null || !saved.healthy() ? java.util.Optional.empty()
+                : java.util.Optional.of(saved.state().countries());
+    }
+
     public static CountrySavedData data(MinecraftServer server) {
         requireThread(server);
         CountrySavedData existing = ACTIVE.get(server);

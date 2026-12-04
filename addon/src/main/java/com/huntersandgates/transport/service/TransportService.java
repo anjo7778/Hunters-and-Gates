@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.integration.WorldInfrastructureRegistry;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -74,7 +75,8 @@ public final class TransportService {
     /** Read-only verified public endpoint and route policy for exact phone
      * reservations. No remote chunk loads or route construction. */
     public static boolean publicPassengerStop(ServerPlayer player,InfrastructurePlan.Facility facility){
-        if(facility==null||!InfrastructureServer.isReady(player.server.overworld(),facility.id()))return false;
+        if(facility==null||!WorldInfrastructureRegistry.facility(player.server.overworld(),facility.id())
+                .map(view->view.matchesCommissioned(facility)).orElse(false))return false;
         var city=CityLifeService.state(player.server);var p=city==null?null:city.property(facility.id());
         return p!=null&&p.owner().kind()==com.huntersandgates.citylife.CityLifeState.OwnerKind.PUBLIC
                 &&p.mayEnter(player.getUUID(),CityLifeService.cycle(player.server));

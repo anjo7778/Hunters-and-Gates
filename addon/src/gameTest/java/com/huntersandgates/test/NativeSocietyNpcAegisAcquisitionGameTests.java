@@ -703,8 +703,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 // The native instance owns its exit. A generated boss room may
                 // lie beyond an arbitrary player-centered 192-block query.
                 var exit=instance.exit().orElseThrow();
-                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,new AABB(exit).inflate(8),
-                    value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
+                // Preserve the original nearby duplicate-detection scope too.
+                var portals=new ArrayList<>(dungeon.getEntitiesOfClass(Portal12Entity.class,hunter.player.getBoundingBox().inflate(192),
+                    value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString())));
+                for(var nativeExit:dungeon.getEntitiesOfClass(Portal12Entity.class,new AABB(exit).inflate(8),
+                        value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString())))
+                    if(!portals.contains(nativeExit))portals.add(nativeExit);
                 if(portals.isEmpty()){
                     if(!observedMissingReturn){observedMissingReturn=true;observeMissingReturn("first_empty_original_192_block_query");}
                     return false;

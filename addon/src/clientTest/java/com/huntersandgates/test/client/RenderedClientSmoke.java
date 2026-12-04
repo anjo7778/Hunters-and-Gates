@@ -1844,6 +1844,7 @@ public final class RenderedClientSmoke {
         if(focusedGallery.isEmpty()||focusedGallery.stream().anyMatch(com.huntersandgates.families.sans.clienttest.SansAuthorityClientProbe.ROOTS::contains)){
             action("clear prior family observers before earned Authority acceptance",()->familyFrameObservers.clear());
             com.huntersandgates.families.sans.clienttest.SansAuthorityClientProbe.plan(id->familyProbeHost(PowerCatalog.get().abilities().get(id)));
+            com.huntersandgates.families.sans.clienttest.SansVictimMotionClientProbe.plan(familyProbeHost(PowerCatalog.get().abilities().get("sans_final_judgment")));
         }
         serverAction("restore native test progression after Authority gallery",p->{
             PowerCombat.clear(p);clearConstructs(p);clearTargets(p);p.removeAllEffects();p.setHealth(p.getMaxHealth());p.noPhysics=false;
@@ -5315,6 +5316,7 @@ public final class RenderedClientSmoke {
             evidence.put("eye_acceptance_diagnostic",com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.diagnostic());
             evidence.put("sans_remote_cue_diagnostic",com.huntersandgates.families.sans.clienttest.SansRemoteCueClientProbe.diagnostic());
             evidence.put("sans_authority_positive",com.huntersandgates.families.sans.clienttest.SansAuthorityClientProbe.evidence());
+            evidence.put("sans_judgment_victim_motion",com.huntersandgates.families.sans.clienttest.SansVictimMotionClientProbe.evidence());
             evidence.put("sans_osteoforge_cycle_diagnostic",com.huntersandgates.families.sans.clienttest.OsteoforgeCycleClientProbe.diagnostic());
             evidence.put("field_render_diagnostic",Map.of("source",captureSource==null?"":captureSource,
                     "cells",frameFieldCells,"active",frameFieldActive,"height",frameFieldHeight));

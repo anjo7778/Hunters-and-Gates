@@ -459,6 +459,8 @@ public final class NativeSocietyCityLifeGameTests {
     static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
         var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
+        var diagnosticRequired=new ArrayList<net.minecraft.world.level.ChunkPos>();
+        long diagnosticStarted=System.nanoTime();
         Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
         try{
@@ -471,7 +473,7 @@ public final class NativeSocietyCityLifeGameTests {
             var bounds=fixture.apartment.footprint();
             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
-                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);diagnosticRequired.add(chunk);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
                 }
             observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
             helper.onEachTick(()->{
@@ -479,11 +481,40 @@ public final class NativeSocietyCityLifeGameTests {
                 try{
                     boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
                             &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
+                    if(ready||ticks[0]%40==0||ticks[0]==239)
+                        residenceReadinessDiagnostic(helper,fixture,diagnosticRequired,forced.size(),ticks[0],diagnosticStarted,ready);
                     if(!ready){helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status");return;}
                     assertion.check(fixture,observer);cleanup.run();helper.succeed();
                 }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
             });
         }catch(Exception|Error error){cleanup.run();throw error;}
+    }
+
+    /** Read-only diagnostic. Original readiness predicate, 240 polls and 260-tick tests are unchanged. */
+    static void residenceReadinessDiagnostic(GameTestHelper helper,Fixture fixture,
+            List<net.minecraft.world.level.ChunkPos> required,int acquired,int polls,long started,boolean ready){
+        try{
+            var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)fixture.level).hg$entitySections();
+            var type=net.minecraft.world.level.entity.PersistentEntitySectionManager.class;
+            var loadField=type.getDeclaredField("chunkLoadStatuses");loadField.setAccessible(true);
+            var visibilityField=type.getDeclaredField("chunkVisibility");visibilityField.setAccessible(true);
+            var inboxField=type.getDeclaredField("loadingInbox");inboxField.setAccessible(true);
+            var loads=(it.unimi.dsi.fastutil.longs.Long2ObjectMap<?>)loadField.get(sections);
+            var visibility=(it.unimi.dsi.fastutil.longs.Long2ObjectMap<?>)visibilityField.get(sections);
+            int inbox=((java.util.Queue<?>)inboxField.get(sections)).size();
+            var observed=required.stream().map(chunk->{long key=chunk.toLong();
+                return chunk+"/forced="+fixture.level.getForcedChunks().contains(key)
+                        +"/full="+fixture.level.hasChunk(chunk.x,chunk.z)
+                        +"/loaded="+fixture.level.areEntitiesLoaded(key)
+                        +"/ticking="+fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))
+                        +"/load_status="+loads.get(key)+"/visibility="+visibility.get(key);
+            }).toList();
+            com.mojang.logging.LogUtils.getLogger().info("HG_RESIDENCE_READINESS origin={} polls={} elapsed_ms={} game_tick={} ready={} required={} acquired={} inbox={} processors={} chunks={}",
+                    helper.absolutePos(BlockPos.ZERO),polls,java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-started),
+                    fixture.level.getGameTime(),ready,required.size(),acquired,inbox,Runtime.getRuntime().availableProcessors(),observed);
+        }catch(ReflectiveOperationException error){
+            com.mojang.logging.LogUtils.getLogger().warn("HG_RESIDENCE_READINESS observation unavailable",error);
+        }
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=180)

@@ -504,7 +504,7 @@ public final class NativeSocietyCityLifeGameTests {
             int inbox=((java.util.Queue<?>)inboxField.get(sections)).size();
             var observed=required.stream().map(chunk->{long key=chunk.toLong();
                 return chunk+"/forced="+fixture.level.getForcedChunks().contains(key)
-                        +"/full="+fixture.level.hasChunk(chunk.x,chunk.z)
+                        +"/has_holder="+fixture.level.hasChunk(chunk.x,chunk.z)
                         +"/loaded="+fixture.level.areEntitiesLoaded(key)
                         +"/ticking="+fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))
                         +"/load_status="+loads.get(key)+"/visibility="+visibility.get(key);

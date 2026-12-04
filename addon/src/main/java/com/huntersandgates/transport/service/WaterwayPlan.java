@@ -1,10 +1,10 @@
 package com.huntersandgates.transport.service;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.country.CountryServer;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.security.MessageDigest;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -121,7 +121,7 @@ public final class WaterwayPlan {
     }
     public static WaterwayPlan initialize(ServerLevel level,InfrastructurePlan facilities,boolean freshAuthorized){
         CountryServer.requireThread(level.getServer());var factory=new SavedData.Factory<Saved>(Saved::unreadable,Saved::load,null);Saved saved=level.getDataStorage().get(factory,Saved.NAME);
-        boolean file=Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(Saved.NAME+".dat"));
+        boolean file=SaveCheckpointGuard.mayHaveCheckpoint(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data"),Saved.NAME);
         if(saved!=null){if(saved.preserved!=null||!saved.plan.facilities.equals(facilities.fingerprint()))throw new IllegalStateException("Frozen water survey changed or is unreadable; preserve the world");return saved.plan;}
         if(file||!freshAuthorized)throw new IllegalStateException("Existing world has no readable frozen water survey");
         var source=level.getChunkSource();

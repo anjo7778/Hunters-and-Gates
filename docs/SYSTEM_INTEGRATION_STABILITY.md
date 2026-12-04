@@ -224,3 +224,19 @@ is deliberately preserved, including its response cadence on a slow sun;
 future calendar settlement is not a reinterpretation of that saved value.
 This isolated follow-up branch is based on the exact event candidate and is
 not a release or a new active pack. Keep existing acceptance runs undisturbed.
+
+## INT-08 — preserve recovery evidence before fresh initialization
+
+The existing domain-specific codecs and SavedData owners remain authoritative.
+The first recovery increment introduces `SaveCheckpointGuard` for country,
+physical city, road graph, facilities, physical road, rail, water survey,
+monster society, modern activation and both generation quarantine/oracle
+boundaries. If the owner cannot decode its checkpoint, a primary `.dat`,
+recovery `.dat_old` or indeterminate filesystem result cannot authorize fresh
+initialization. A missing modern activation with surviving full-modern dependent
+checkpoints now stops instead of falling back to city-only generation. Failure
+markers also remain authoritative. No original checkpoint is restored, deleted,
+rewritten or given a new schema by this guard; legitimate absent data retains
+existing owner policy. Tests cover absent/primary/recovery and orphan dependent
+paths. Actual native load/save and crash-recovery verification remain required.
+This is not a blanket schema migration or support for downgrading worlds.

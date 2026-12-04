@@ -1,10 +1,10 @@
 package com.huntersandgates.monster;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
 import java.util.Locale;
 import java.util.List;
 import java.util.Comparator;
@@ -49,8 +49,8 @@ public final class MonsterSocietyServer {
                 () -> new MonsterSocietySavedData(new MonsterSocietyState(seed(server), day(server))), MonsterSocietySavedData::load, null);
         MonsterSocietySavedData result = storage.get(factory, MonsterSocietySavedData.NAME);
         if (result == null) {
-            var path = server.getWorldPath(LevelResource.ROOT).resolve("data").resolve(MonsterSocietySavedData.NAME + ".dat");
-            if (!Files.notExists(path)) {
+            var directory = server.getWorldPath(LevelResource.ROOT).resolve("data");
+            if (SaveCheckpointGuard.mayHaveCheckpoint(directory, MonsterSocietySavedData.NAME)) {
                 result = MonsterSocietySavedData.unreadable();
                 LogUtils.getLogger().error("Hunters & Gates left unreadable monster society data untouched.");
             } else if (create) {

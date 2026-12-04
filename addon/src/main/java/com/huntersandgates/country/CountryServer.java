@@ -1,12 +1,12 @@
 package com.huntersandgates.country;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.country.CountryModel.*;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -84,7 +84,7 @@ public final class CountryServer {
                 () -> new CountrySavedData(new CountryState(server.overworld().getSeed(), CountryConfig.defaults())), CountrySavedData::load, null);
         CountrySavedData data = storage.get(factory, CountrySavedData.NAME);
         if (data == null) {
-            if (Files.exists(root.resolve("data").resolve(CountrySavedData.NAME + ".dat"))) {
+            if (SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"), CountrySavedData.NAME)) {
                 data = CountrySavedData.unreadableFile();
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable country file untouched; regional changes are paused.");
             } else {

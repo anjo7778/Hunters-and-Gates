@@ -1,11 +1,11 @@
 package com.huntersandgates.transport.service;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.mojang.serialization.Codec;
-import java.nio.file.Files;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
@@ -60,7 +60,7 @@ public final class RailInfrastructureServer {
         var plan=RailInfrastructurePlan.create(RoadConstructionServer.planFor(level).orElseThrow(),facilities,waterways);
         var factory=new SavedData.Factory<Checkpoint>(Checkpoint::unreadable,Checkpoint::load,null);
         Checkpoint checkpoint=level.getDataStorage().get(factory,Checkpoint.NAME);
-        boolean file=Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(Checkpoint.NAME+".dat"));
+        boolean file=SaveCheckpointGuard.mayHaveCheckpoint(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data"),Checkpoint.NAME);
         if(checkpoint==null){
             if(file||!freshAuthorized)throw new IllegalStateException("Existing rail checkpoint is absent or unreadable; preserve the world");
             checkpoint=new Checkpoint(plan.fingerprint(),false,null);checkpoint.setDirty();level.getDataStorage().set(Checkpoint.NAME,checkpoint);

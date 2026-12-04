@@ -240,3 +240,28 @@ rewritten or given a new schema by this guard; legitimate absent data retains
 existing owner policy. Tests cover absent/primary/recovery and orphan dependent
 paths. Actual native load/save and crash-recovery verification remain required.
 This is not a blanket schema migration or support for downgrading worlds.
+
+### Offline backup before migration
+
+From the reviewed source checkout, with Minecraft and any external world editor
+closed, run:
+
+```sh
+python tools/world_backup.py create PATH_TO_WORLD NEW_BACKUP_DIRECTORY
+python tools/world_backup.py verify NEW_BACKUP_DIRECTORY
+```
+
+The destination must not exist and must be outside the source world. The tool
+requires the existing Minecraft session lock, uses a nonblocking native file
+lock, excludes only the root transient session.lock, refuses symbolic links
+and reparse points, copies primary and recovery records with all other world
+files, and checks source and destination SHA-256 inventories. A failed copy
+has no valid success manifest. It never updates pack pins or restores a save.
+The manifest is a file-integrity receipt, not proof that all schemas are
+compatible or that an interrupted migration can be resumed. Local filesystems
+and a stopped world are required; external writers that ignore the session lock
+are not supported. The copy is not a crash-atomic filesystem snapshot.
+Windows lock compatibility with the actual Minecraft process, native legacy
+save migration and the eventual Test Studio backup integration require their
+own acceptance. Verify the copy and test the candidate on a disposable copy
+of the world before any production adoption.

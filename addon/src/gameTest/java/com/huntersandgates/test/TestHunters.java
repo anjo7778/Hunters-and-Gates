@@ -33,7 +33,6 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
     private boolean observing;
-    private final List<Packet<?>> observedPackets = new ArrayList<>();
 
     private TestHunters(GameTestHelper helper) {
         this(helper, helper.getLevel(), false);
@@ -64,15 +63,17 @@ public final class TestHunters implements AutoCloseable {
         var connection = new Connection(PacketFlow.SERVERBOUND);
         transport=connection;
         // Execute the real protocol-configuration control messages emitted by
-        // PlayerList.placeNewPlayer. Observe native packets before encoding,
-        // retaining the established in-memory transport contract of this fixture.
+        // PlayerList.placeNewPlayer. Retain original native packets before
+        // encoding in the channel's one outbound queue, shared by direct
+        // EmbeddedChannel readers and drainOutboundPackets().
         channel = new EmbeddedChannel(new net.minecraft.network.UnconfiguredPipelineHandler.Inbound(),
                 new net.minecraft.network.UnconfiguredPipelineHandler.Outbound(),
                 new io.netty.channel.ChannelOutboundHandlerAdapter() {
                     @Override public void write(io.netty.channel.ChannelHandlerContext context, Object message,
                                                 io.netty.channel.ChannelPromise promise) throws Exception {
                         if (message instanceof Packet<?> packet) {
-                            observedPackets.add(packet); promise.setSuccess();
+                            ((EmbeddedChannel) context.channel()).outboundMessages().add(packet);
+                            promise.setSuccess();
                         } else context.write(message, promise);
                     }
                 }, connection);
@@ -137,8 +138,7 @@ public final class TestHunters implements AutoCloseable {
     List<Packet<?>> drainOutboundPackets(){
         channel.runPendingTasks();
         channel.checkException();
-        var sent=new ArrayList<>(observedPackets);
-        observedPackets.clear();
+        var sent=new ArrayList<Packet<?>>();
         Object next;
         while((next=channel.readOutbound())!=null){
             if(!(next instanceof Packet<?> packet))throw new AssertionError("Unexpected mock transport output: "+next.getClass());
@@ -162,7 +162,6 @@ public final class TestHunters implements AutoCloseable {
             player.server.getPlayerList().remove(player);observing=false;
         }
         player.discard();
-        observedPackets.clear();
         channel.finishAndReleaseAll();
     }
 }

@@ -209,7 +209,7 @@ def verify(evidence=EVIDENCE, expected=None):
 
     camera = mapping(result.get("camera"), "Camera")
     true_fields(camera, ("rendered_story_camera", "escape_restored_camera", "escape_restored_hud", "escape_stopped_owned_voice",
-                         "null_screen_before_native_capture", "native_current_absent_at_null_screen",
+                         "null_screen_before_native_capture", "native_current_absent_at_story_close",
                          "original_camera_restored_before_native_capture", "native_camera_taken", "native_finished",
                          "native_restored_original_camera"), "Camera")
     require(camera.get("native_previous_camera") == "FIRST_PERSON" and camera.get("native_kind") == "GATE"

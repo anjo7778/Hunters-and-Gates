@@ -26,6 +26,8 @@ Technical verification decoded every recording and loop, checked exact content/r
 
 In **Story > Dialogue**, use **Replay line**, **Earlier line** or **Next line** to hear a line, and **Audio: on/off** to save the speech preference. **Watch scene** adds the available world camera presentation; **Return**, Escape and **Next line / Finish scene** keep it skippable. The **Campaign lines / Journal lines** control selects which conversation is shown. Minecraft's Voice/Speech and Music sliders separately control speech and the original score. The journal's speech toggle does not mute all game music.
 
+Opening Dialogue or changing between **Campaign lines** and **Journal lines** shows text without starting speech. Select **Replay line** to start the displayed recording; **Earlier line** and **Next line** select and play their respective lines. Turning audio back on does not restart an interrupted line. In a watched scene, **Auto: off** stops automatic line advancement, while **Next line / Finish scene** still lets you skip. Interacting with a living nearby campaign companion starts that actor's private spoken conversation and subtitles without requiring the journal to be open. With no menu open, keep the HUD visible to see its subtitle panel.
+
 Explicit line playback uses:
 
 ```java
@@ -116,7 +118,7 @@ The canonical provenance catalog in `powers/shared/assets.json` records all 72 s
 
 ## Verification boundaries
 
-The focused Java acceptance suite currently has **31 passing tests with no skips**: cue audience/queue rules, stable identities/cache keys, full authored-script/audio coverage, asset hash/event integrity, measured durations, preservation past the former cutoff, skip/watchdog behavior, validated PCM parsing and default-off local configuration.
+Initial component verification recorded **31 passing Java tests with no skips**: cue audience/queue rules, stable identities/cache keys, full authored-script/audio coverage, asset hash/event integrity, measured durations, preservation past the former cutoff, skip/watchdog behavior, validated PCM parsing and default-off local configuration. That historical component count is not a statement that the current combined hosted acceptance gates have completed.
 
 The native voice/client classes compile against Minecraft 1.21.1 / NeoForge 21.1.259. `StoryVoiceGameTests` adds actual HunterEntity and Villager save/reload, wrong-UUID rejection and future/unknown-record preservation checks for the combined native test run.
 

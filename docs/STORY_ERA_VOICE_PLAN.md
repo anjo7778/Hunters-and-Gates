@@ -13,15 +13,25 @@ Open **Hunter Tablet > Story** or use `/hunterstory campaign`. The existing `/hu
 | Your lead | Your awakening and initial temple lead, observed native progress and any available continuation action. |
 | Campaign | Your current original expedition, its real objectives, companions, choices and available actions. |
 | Dialogue | Read or replay the selected journal or campaign conversation; use **Watch scene** when its location and actors are available. |
-| Record | Your journal's observed milestones and decisions. |
+| Record | Your completed campaign outcomes, observed native milestones and journal decisions. |
 
 **Start journal** begins your private record. **Pause journal** pauses its observations; the world and an active expedition continue. **Resume** reads your current situation again. **Later** sets aside the investigation lead, and **Revisit lead** brings it back. These journal choices do not answer the original temple's selection prompt.
 
 In Dialogue, **Earlier line**, **Next line** and **Replay line** provide explicit playback. The **Campaign lines / Journal lines** control selects the conversation. **Audio: on/off** changes your saved speech preference. Refreshing the screen or reconnecting does not start a recording by itself.
 
-The Campaign tab offers the actions allowed by the current operation. Leaving retains the operation so that it can be resumed. Retrying an unfinished operation rebuilds its opposition and objectives while preserving the consequences for named companions. Completed chapters unlock the next chapter; replaying their briefing does not repeat rewards or complete objectives. `/hunterstory leave` also provides a direct route out of the expedition.
+### Starting, finishing and resuming an expedition
+
+1. Open **Campaign** and select **Begin campaign**. This creates your expedition record and starts the private journal if necessary; it does not awaken you or complete a chapter.
+2. After your actual native awakening, stand on dry, unobstructed solid ground, on foot in Survival, and choose **Enter expedition**. Combat expeditions require Easy, Normal or Hard difficulty. Finish or leave an active native introduction, temple encounter or pending temple choice through its own controls first. The server records your safe return location before moving you.
+3. Complete the displayed objectives in the physical room: defeat its registered opponents, interact with the marked lodestones, and escort any living companions to extraction. Read the Campaign tab for current counts. Chapters that offer a route, allegiance or ending decision require that choice before entry.
+4. When the objectives are resolved, open **Campaign** and choose **Record outcome and continue**. This archives the actual result and unlocks the next chapter. The original **The Architect** expedition requires current native System access or a recorded native decline; the first landing expedition cannot supply that native outcome.
+5. To pause an expedition, use **Leave expedition** or `/hunterstory leave`. After leaving or rejoining, choose **Resume expedition** to continue the same unfinished attempt. **Restart unfinished encounter** resets that attempt's opposition and objective counters while retaining named companion identities and permanent losses. Death uses the native respawn rules before manual resumption.
+
+After the final outcome is recorded, **Visit aftermath** returns to the resulting place. **Replay archive** cycles completed chapter briefings, newest first; open **Dialogue** with **Campaign lines** selected to listen. **Current scene** restores the current briefing. Archive replay does not reopen a completed combat operation or repeat its outcome.
 
 ## What the starting era changes
+
+**Creation availability in the reviewed candidate:** original Society creation is still behind the `huntersgates.test.originalSociety` development gate. The proposed Original / First Awakening / SMALL default has not been activated. The era behavior below applies to a world actually created with that saved original founding policy; opening Story cannot select an era or convert an existing world. The ordinary release path remains subject to the required fresh-world and rendered acceptance gates.
 
 All four settings describe a **modern civilian world**. First Awakening retains ordinary cities, roads, transport, government, homes, civilian trade and public services. Its early condition applies to Hunter organizations and specialist services.
 
@@ -52,10 +62,10 @@ These are regional, durable outcomes. Reading a journal line, waiting at a menu 
 
 You can reach the first temple while the world is still in First Awakening:
 
-1. Follow the original game's awakening and assessment route. Use provisional Hunter registration where formal services are still developing.
+1. Follow the original game's awakening and assessment route. For Society registration, open **Hunter Tablet > Hunter Society > Association**, find **Your Hunter license**, and choose **Register**. In an eligible First Awakening region this records provisional registration; **Collect license** provides the physical credential when you have an empty inventory slot.
 2. Enter ordinary Gates for which your actual native rank and power qualify. Complete their real dungeon encounters.
-3. Follow the initial Cartenon offer when the original game creates it. The journal can help identify an eligible gate that you actually encounter.
-4. Enter the real temple and make its original selection choice. Only that native encounter can enable its Player System.
+3. When the original game creates your initial Cartenon offer, open **Story > Your lead** and approach its actual gate. The journal can record a permitted visible gate within 32 blocks. Move within **six blocks**, keeping the gate visible, to use **Continue temple**, or interact with the gate through its original control.
+4. Follow the real temple encounter and make its original selection choice when earned. **Continue temple** can reopen an already pending choice inside your matching temple; it cannot skip the encounter or answer for you. Only the original native selection can enable its Player System.
 
 On the ordinary route, SLR's initial Cartenon progression uses a saved target of **one to three distinct qualifying dungeon tags**. Qualifying native D/C/B/A/S or snow dungeon completions contribute through that original owner. Different tags can represent separate runs of the same eligible dungeon type: this is not a requirement to clear three different ranks or types. The journal does not expose an invented remaining-clear counter or promise that every dungeon added by another mod contributes.
 
@@ -68,6 +78,8 @@ Neither the later return trial's level requirement nor a change of world era is 
 ### Continuing an interrupted initial offer
 
 **Continue temple** appears only when a valid native continuation is available. Depending on the real state, it can reopen an already pending native choice, use your existing nearby permitted gate, or recover a gate whose permanent removal was actually recorded.
+
+Restoring a verified lost gate creates that same invitation nearby; it does not enter automatically. Approach the restored gate and use its native interaction or **Continue temple** again. A **last seen** landmark alone does not make the recovery action available.
 
 Recovery preserves the original offer, audience and instance. It does not grant a new offer or repeat a reward. An unloaded chunk, an unseen location or an unverified old save is insufficient evidence to spawn another gate. If the old gate was lost before its identity and audience were recorded, the journal retains truthful guidance rather than inventing that missing information.
 
@@ -135,10 +147,14 @@ This option is unnecessary for the bundled English dialogue. Other languages, ad
 
 ## Verification and remaining acceptance
 
+The source behavior in this guide was reviewed against `df1c4aefa53efe3529a1f3950048d6e708cbcc83`, before the proposed default activation. A source review is not a passing hosted or rendered receipt.
+
 The implementation includes unit coverage for campaign transitions, real progress requirements, persistence, voice queues, exact authored-line coverage, audio identity, duration and cancellation. Native fixtures exercise actual saved entities and service boundaries. Audio production checks decode the committed files and compare the exported script, sound events, hashes and measured durations.
 
 Focused local checks have also exercised an actual optional Java-to-Piper request, its completed cache and cancellation. Asset and release checks require the exact reviewed recordings, metadata, notices and optional renderer wrapper; a broad audio-directory exemption is not used.
 
-The combined release still needs recorded results for the complete native route suite, all four fresh-world era starts, ordinary earned initial-temple access, representative campaign branches and rendered client behavior. Client acceptance must include readable layouts, real sound start/finish, mute and skip, camera restoration, death/rejoin and coexistence with the native temple. Human listening and pronunciation review remain distinct from these automated checks.
+Combined release acceptance requires receipts tied to the tested source for the native route suite, all four fresh-world era starts, ordinary earned initial-temple access, representative campaign branches and rendered client behavior. Pending hosted gates are not completed by this documentation update. Client acceptance must include readable layouts, real sound start/finish, mute and skip, camera restoration, death/rejoin and coexistence with the native temple. Human listening and pronunciation review remain distinct from these automated checks.
+
+The retained [initial journal verification receipt](evidence/story-era-voice/verification.json) identifies base `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` and its original source blobs. It predates the physical campaign and packaged speech expansion; its counts and pending/incomplete fields are historical, not a current release-status summary. Current workflow artifacts must be checked for their own source revision and actual scope.
 
 This guide is an implementation and player-behavior reference, not a claim that those remaining acceptance runs have already passed or that a managed release has been published.

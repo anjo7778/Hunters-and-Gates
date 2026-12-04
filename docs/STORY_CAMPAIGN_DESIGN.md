@@ -148,6 +148,15 @@ proved chapter is archived; restarting an unfinished encounter cannot farm it.
 
 ## Progression, retry and replay
 
+The player opens **Hunter Tablet > Story** or `/hunterstory campaign`, then
+selects **Campaign > Begin campaign**. That action also starts the private Lead
+journal when necessary. **Enter expedition** requires an actually awakened
+player on foot in Survival, dry solid footing with collision-free space, and a
+non-Peaceful difficulty for unfinished combat operations. An active native
+introduction, temple encounter, pending native choice or return trial must be
+finished or left through its own controls before campaign entry. The command
+opens the journal; it is not an operator shortcut to a quest outcome.
+
 The quest phases are `READY`, `ACTIVE`, `WITHDRAWN`, `CLEARED` and `ENDED`.
 `START` allocates a personal room and an empty expedition record. `ENTER`
 checks current prerequisites and safe return conditions before constructing or
@@ -161,7 +170,9 @@ observations are idempotent. Missing/deleted hostile entities interrupt the
 operation; removal alone is not counted as victory.
 
 `CONTINUE` archives only an already `CLEARED` attempt. It cannot supply missing
-objectives. The seven chapter records must be contiguous and complete before
+objectives. Its button is **Record outcome and continue**; merely resolving the
+objectives does not archive them or move the player to the next operation.
+The seven chapter records must be contiguous and complete before
 `ENDED`. Finale choices change both requirements and the actual remaining
 structure: a sealed boundary, a contained observation window or a broken gate.
 Post-ending `ENTER` revisits that aftermath without replaying rewards or native
@@ -171,7 +182,10 @@ temple decisions.
 attempt; `RETRY` rebuilds only unfinished opposition in the player's own room.
 It retains named actor identities and permanent loss/missing states. Restarting
 an attempt removes its prior kill/site counters, so old events cannot complete
-the new attempt.
+the new attempt. The corresponding controls are **Leave expedition**,
+**Resume expedition** and **Restart unfinished encounter**. `/hunterstory leave`
+and `/hunterstory campaign leave` both expose the same safe departure action.
+After the ending, **Visit aftermath** revisits its persistent result.
 
 `REPLAY_PREVIOUS` cycles through archived chapter briefings, newest first.
 `REPLAY_CURRENT` restores the present scene. Replay selection is ephemeral:
@@ -179,7 +193,10 @@ there is no state revision, chapter, actor, history or reward mutation. Archived
 narration has no present-day actor anchors, and entering an operation, making a
 real choice, advancing, talking to a real actor, or disconnecting clears the
 selector. Listening, skipping, muting or cinematic completion is never evidence
-for an objective.
+for an objective. Players use **Replay archive** or **Current scene**, then open
+**Dialogue** with **Campaign lines** selected. Replay does not make earlier
+completed combat rooms independently revisitable; the current operation and
+final aftermath are the physical destinations.
 
 ## Save, rejoin, death and safe return
 
@@ -255,8 +272,9 @@ completion evidence.
 
 ## Verification and acceptance boundaries
 
-The new pure suite contains 15 passing targeted tests at initial component
-verification. It exercises all twelve route/faction/ending combinations,
+Initial component verification recorded 15 passing targeted pure tests. That
+historical count is not the current combined release total. The suite exercises
+all twelve route/faction/ending combinations,
 contiguous complete histories, rejected fake evidence, replayed deaths,
 pause/resume, initial System versus later-return/decline receipts, living
 escort requirements, persistent loss versus missing identity, immutable prior
@@ -272,9 +290,13 @@ replay without progress mutation. These fixtures use explicit test damage and
 movement; they do not claim a human balance playthrough or a fully rendered
 acceptance pass merely because the code compiles.
 
-The consolidated [story verification receipt](evidence/story-era-voice/verification.json)
-records the current combined build, native and rendered results. Those evidence
-classes remain separate. The remaining release gates include the actual
+The retained [initial journal verification receipt](evidence/story-era-voice/verification.json)
+identifies base `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` and its tested source
+blobs. It predates the physical campaign and packaged speech; it is historical
+evidence, not the current combined build/native/rendered status. Current
+workflow artifacts must establish their own tested revision and scope. Those
+evidence classes remain separate, and a documentation update cannot complete
+pending hosted gates. Required release coverage includes the actual
 starting-era/temple routes, entry/exit and real save/rejoin, visible objective
 and actor presentation, audible dialogue/subtitles and skip/mute/cancellation,
 all three aftermaths, native progression preservation, and normal-game combat

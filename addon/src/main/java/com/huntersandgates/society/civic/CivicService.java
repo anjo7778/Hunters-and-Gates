@@ -6,6 +6,7 @@ import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.society.NativeSocietyPresentationBridge;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.civic.CivicState.*;
 import com.huntersandgates.society.life.LifeState;
 import com.huntersandgates.society.commerce.GuildOrganizationService;
@@ -58,6 +59,8 @@ public final class CivicService {
         requireThread(server);
         if (nativeData == null || state == null || budget < 1 || cycle < 0) return 0;
         var countries = countries(server); if (countries == null) return 0;
+        var ownedServices = ((SocietyServicesCarrier)(Object)nativeData).hg$getServices();
+        var life = ownedServices != null && ownedServices.civic() == state ? ownedServices.life() : null;
         for (var country : countries.countries()) state.ensureCountry(country.id());
         if (state.workCycle() < 0) {
             if (cycle <= state.completedCycle()) return 0;
@@ -73,6 +76,11 @@ public final class CivicService {
             SocietyHunterProfile profile = nativeData.getHunterProfile(id);
             if (profile != null && id.equals(profile.hunterId)) {
                 observeHunter(server, nativeData, state, countries, profile, workCycle);
+                // Life has a separate wall-time budget and may still be enrolling this
+                // native person. Keep the saved Civic cursor here until that owner can
+                // supply the biography; an exhausted Life queue must not block identities
+                // outside its capacity. Never wait on a different services owner's queue.
+                if (life != null && life.person(id) == null && life.nextWork() != null) break;
                 reconcileStaff(server, state, profile);
             } else {
                 Registration removed = state.registration(id);

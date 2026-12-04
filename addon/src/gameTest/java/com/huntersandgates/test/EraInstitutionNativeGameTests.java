@@ -59,6 +59,95 @@ public final class EraInstitutionNativeGameTests {
     private EraInstitutionNativeGameTests() {}
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void civicWaitsForBoundedLifeEnrollmentAcrossNativeSave(GameTestHelper helper) throws Exception {
+        try (var f = new Fixture(helper, SocietyGenerationPlan.Era.VETERAN)) {
+            var instructor = f.pendingHunter("Pending qualified instructor",1);
+            var second = f.pendingHunter("Pending regional hunter",2);
+            var third = f.pendingHunter("Pending last regional hunter",3);
+            var ids = List.of(instructor.hunterId,second.hunterId,third.hunterId);
+            helper.assertTrue(f.services.life().beginCycle(f.cycle,ids),"The actual Life owner retains its unfinished enrollment pass");
+            helper.assertTrue(CivicService.advance(f.server,f.data,f.services.civic(),f.cycle,64)==0
+                    && instructor.hunterId.equals(f.services.civic().nextPending())
+                    && f.services.civic().completedCycle()<f.cycle,
+                    "Civic cannot consume a native identity before its queued Life enrollment exists");
+            helper.assertTrue(f.services.civic().registration(instructor.hunterId)!=null
+                    && f.services.life().person(instructor.hunterId)==null
+                    && f.services.civic().offices().stream().allMatch(o->o.staff().isEmpty()),
+                    "Real registration remains visible while missing biographies cannot fabricate office staff");
+
+            var load=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);load.setAccessible(true);
+            var restored=(HunterSocietySavedData)load.invoke(null,f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+            f.server.overworld().getDataStorage().set("hunter_society",restored);
+            var services=SocietyServices.state(f.server);
+            helper.assertTrue(SocietyServices.nativeData(f.server)==restored
+                    && instructor.hunterId.equals(services.civic().nextPending())
+                    && instructor.hunterId.equals(services.life().nextWork()),
+                    "The original native serializer restores both paused owner cursors without advancing a day");
+            helper.assertTrue(CivicService.advance(f.server,restored,services.civic(),f.cycle,64)==0,
+                    "Reload cannot consume the still-unenrolled identity");
+            LifeService.advance(f.server,restored,services.life(),f.cycle,1);
+            helper.assertTrue(services.life().person(instructor.hunterId)!=null
+                    && services.life().person(second.hunterId)==null,
+                    "The bounded production Life adapter enrolls only its first real native person");
+            helper.assertTrue(LifeService.changeCareer(f.server,instructor.hunterId,LifeState.Career.INSTRUCTOR),
+                    "The controlled qualified worker chooses an actual instructor career through its owner");
+            helper.assertTrue(CivicService.advance(f.server,restored,services.civic(),f.cycle,64)==1
+                    && second.hunterId.equals(services.civic().nextPending())
+                    && services.civic().offices().stream().anyMatch(o->o.country()==0
+                            &&o.department()==CivicState.Department.TRAINING&&o.staff().contains(instructor.hunterId)),
+                    "Civic staffs the genuinely enrolled qualified instructor and pauses at the next missing biography");
+            for(int pass=0;pass<3&&services.life().nextWork()!=null;pass++) {
+                LifeService.advance(f.server,restored,services.life(),f.cycle,1);
+                CivicService.advance(f.server,restored,services.civic(),f.cycle,64);
+            }
+            helper.assertTrue(services.life().nextWork()==null&&services.civic().nextPending()==null
+                    &&services.civic().completedCycle()==f.cycle&&restored.getSimulationCycle()==f.cycle,
+                    "Both actual owner passes finish on the same native day with bounded retries");
+            helper.assertTrue(restored.allHunterProfiles().stream().allMatch(p->p.trainingSessions==0&&p.raids==0&&p.wins==0&&p.xp==0),
+                    "Enrollment and real staffing do not grant native training, raid credit or experience");
+            var history=((ChronicleCarrier)(Object)restored).hg$getChronicleSnapshot().chronicle();history.drain(32);
+            helper.assertTrue(history.hasMilestone(f.region(0),WorldChronicle.Kind.ASSOCIATION_STAFFED_OBSERVED)
+                    &&!history.hasMilestone(f.region(0),WorldChronicle.Kind.HUNTER_RAID_CLEAR),
+                    "Only the observed actual staff receipt is committed; no field success is invented");
+            int recorded=history.archivedCount();
+            CivicService.advance(f.server,restored,services.civic(),f.cycle,64);history.drain(32);
+            helper.assertTrue(history.archivedCount()==recorded,"An already completed pass cannot replay its staffing evidence");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void exhaustedLifePassDoesNotBlockUntrackedNativeRegistration(GameTestHelper helper) {
+        try (var f = new Fixture(helper, SocietyGenerationPlan.Era.VETERAN)) {
+            helper.assertTrue(f.services.life().beginCycle(f.cycle,List.of()),"A completed Life snapshot has no pending identities");
+            var late=f.pendingHunter("Native identity outside completed Life snapshot",4);
+            helper.assertTrue(CivicService.advance(f.server,f.data,f.services.civic(),f.cycle,64)==1
+                    &&f.services.civic().nextPending()==null&&f.services.civic().completedCycle()==f.cycle
+                    &&f.services.civic().registration(late.hunterId)!=null&&f.services.life().person(late.hunterId)==null,
+                    "An exhausted Life queue cannot permanently block native registration outside its tracked snapshot");
+            helper.assertTrue(f.services.civic().offices().stream().allMatch(o->o.staff().isEmpty()),
+                    "Untracked native registration cannot create a biography, profession or office assignment");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void detachedCivicStateCannotWaitOnAnotherServicesOwnersLifeQueue(GameTestHelper helper) {
+        try (var f = new Fixture(helper, SocietyGenerationPlan.Era.VETERAN)) {
+            var nativePerson=f.pendingHunter("Pending native person for owner isolation",5);
+            f.services.life().beginCycle(f.cycle,List.of(nativePerson.hunterId));
+            var detached=new CivicState();
+            helper.assertTrue(CivicService.advance(f.server,f.data,detached,f.cycle,64)==1
+                    &&detached.completedCycle()==f.cycle&&detached.registration(nativePerson.hunterId)!=null,
+                    "A detached civic observer must not borrow another service state's pending Life queue");
+            helper.assertTrue(nativePerson.hunterId.equals(f.services.life().nextWork())
+                    &&f.services.civic().completedCycle()<f.cycle&&f.services.civic().registration(nativePerson.hunterId)==null,
+                    "The actual owning service cursors and registrations remain unchanged");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
     public static void firstEraProvisionalRegistrationRecoversMissedWitnessWithoutFabricatingHistory(GameTestHelper helper) {
         try (var f = new Fixture(helper, SocietyGenerationPlan.Era.FIRST_AWAKENING);
              var hunter = TestHunters.awakened(helper)) {
@@ -212,6 +301,16 @@ public final class EraInstitutionNativeGameTests {
             services.civic().observe(profile.hunterId,false,name,0,"E",CivicState.LicenseStatus.ACTIVE,cycle);
             services.life().enroll(profile.hunterId,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,cycle,0,0);
             services.life().observe(profile.hunterId,cycle,0,0,true,false,0,LifeState.Routine.AVAILABLE);return profile;
+        }
+        SocietyHunterProfile pendingHunter(String name,long slot){
+            var profile=new SocietyHunterProfile(new UUID(992,slot),null,name,"E","Fighter");
+            profile.markIndependent();profile.level=30;profile.awakeningPower=100;profile.powerCeiling=500;
+            profile.discipline=80;profile.reliability=80;profile.morality=80;profile.combatFatigue=0;
+            profile.operationalState=HunterOperationalState.IDLE;HunterProgressionRules.recalculatePower(profile);
+            data.putHunterProfile(profile);profiles.add(profile);
+            var city=countries.country(0).cities().getFirst();
+            countries.enroll(profile.hunterId,false,"",city.x(),city.z(),true,null,cycle);
+            return profile;
         }
         ItemStack item(String id){var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));helper.assertTrue(item!=Items.AIR,"Reviewed registered item must exist: "+id);return new ItemStack(item);}
         @Override public void close(){

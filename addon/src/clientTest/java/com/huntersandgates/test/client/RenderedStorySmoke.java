@@ -120,7 +120,7 @@ public final class RenderedStorySmoke {
     private long watchdogStep, audioStartedAt;
     private int tick, frames, worldFrames, lastGuiStepFrame = -1;
     private int captureAfterFrame, nativeRenderedFrames;
-    private boolean creating, reloading, inTick, finished, handoffArmed, nullBeforeNative;
+    private boolean creating, reloading, inTick, finished, handoffArmed, storyClosedBeforeNative;
     private String savedWorldFolder = WORLD, captureName;
     private BooleanSupplier captureReady;
     private StorySceneScreen handedOffScene;
@@ -135,7 +135,7 @@ public final class RenderedStorySmoke {
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::frame);
         NeoForge.EVENT_BUS.addListener(this::worldFrame);
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::screenOpening);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::screenClosing);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> {
             if (mc.screen == null) mc.mouseHandler.releaseMouse();
         });
@@ -417,15 +417,45 @@ public final class RenderedStorySmoke {
     }
 
     private void enterCampaign(String label, boolean resume) {
+        record Entered(UUID attempt, int chapter, int slot, List<UUID> enemies, long firstTick) {}
+        Entered[] entered = new Entered[1];
         waitTicks(label + " request cooldown", 6);
         action("click " + label + " through actual Campaign screen", () -> click(label));
         waitFor(label + " client enters actual story dimension", this::inCampaign);
+        // The dimension packet can reach the client before the native entity
+        // manager publishes the saved hostile UUIDs. Observe that one attempt;
+        // never create entities or replace a missing identity to satisfy it.
+        serverAwait(label + " actual encounter entities become available", player -> {
+            var state = CampaignQuestService.progress(player).orElseThrow();
+            check(player.level().dimension().equals(CampaignQuestService.DIMENSION)
+                            && state.phase() == QuestProgress.Phase.ACTIVE && state.run() != null,
+                    "Entered campaign must remain active while its entities become available");
+            long now = player.server.overworld().getGameTime();
+            if (entered[0] == null) {
+                check(!state.run().enemies().isEmpty(), "Entered campaign has no native hostile identities");
+                entered[0] = new Entered(state.run().id(), state.chapter(), state.slot(), state.run().enemies(), now);
+            }
+            var expected = entered[0];
+            check(state.run().id().equals(expected.attempt()) && state.chapter() == expected.chapter()
+                            && state.slot() == expected.slot() && state.run().enemies().equals(expected.enemies())
+                            && state.run().defeated().isEmpty() && state.history().isEmpty(),
+                    "Encounter identity or objective progress changed during entry readiness");
+            var missing = expected.enemies().stream().filter(id ->
+                    !(player.serverLevel().getEntity(id) instanceof Mob mob) || !mob.isAlive()).toList();
+            if (missing.isEmpty()) return true;
+            check(now >= expected.firstTick() && now - expected.firstTick() < 41,
+                    "Actual hostile publication exceeded 41 server ticks: attempt=" + expected.attempt() + ", missing=" + missing);
+            return false;
+        });
         serverAction(label + " server owns a real physical attempt", player -> {
             var state = CampaignQuestService.progress(player).orElseThrow();
             check(player.level().dimension().equals(CampaignQuestService.DIMENSION) && state.phase() == QuestProgress.Phase.ACTIVE,
                     "Campaign Enter packet did not produce an active encounter");
             check(state.chapter() == 0 && state.run() != null && state.run().defeated().isEmpty() && state.history().isEmpty(),
                     "Entering fabricated objective progress");
+            check(state.run().id().equals(entered[0].attempt()) && state.slot() == entered[0].slot()
+                            && state.run().enemies().equals(entered[0].enemies()),
+                    "Physical validation must inspect the same ready encounter");
             check(state.run().enemies().stream().allMatch(id -> player.serverLevel().getEntity(id) instanceof Mob mob && mob.isAlive()),
                     "Campaign did not create or retain real live opposition");
             check(player.serverLevel().getBlockState(player.blockPosition().below()).is(Blocks.LIME_CONCRETE), "Player did not enter actual extraction geometry");
@@ -487,27 +517,33 @@ public final class RenderedStorySmoke {
     private void nativeTakeover() {
         handedOffScene = (StorySceneScreen) mc.screen;
         check(handedOffScene.hasRenderedCamera() && !StorySceneDirector.otherDirectorBusy(), "Story camera never owned the handoff");
-        handoffArmed = true; nullBeforeNative = false; nativeRenderedFrames = 0;
+        handoffArmed = true; storyClosedBeforeNative = false; nativeRenderedFrames = 0;
         var pos = mc.player.position();
         ClientCinematics.accept(new CinematicNetwork.Play(71403, Cinematics.Kind.GATE.ordinal(), true, -1,
                 pos.x, pos.y, pos.z, Component.literal("Rendered integration fixture"), Component.literal("Native handoff"),
                 Component.literal("The native director owns this camera."), 0x81DAFF, 120, List.of()));
-        check(nullBeforeNative && mc.screen == null && nativeCameraTaken(), "Story did not yield to null before native camera capture");
+        check(storyClosedBeforeNative, "Story closure was not observed before native camera capture");
+        check(mc.screen == null, "Native camera handoff retained a screen");
+        check(nativeCameraTaken(), "Native director did not capture its camera after the story closed");
         check(readStatic(NATIVE_CAMERA, "previousType") == originalCamera, "Native camera captured Story's temporary camera type");
         check(!StoryVoiceClient.isPlayingAudio(), "Native takeover left owned story voice playing");
         check(!StoryScore.isPlaying() && StoryScore.activeTheme().isEmpty(), "Native takeover left owned original music playing");
         audio.put("original_score_yielded", true);
-        camera.put("null_screen_before_native_capture", true); camera.put("native_current_absent_at_null_screen", true);
+        camera.put("null_screen_before_native_capture", true); camera.put("native_current_absent_at_story_close", true);
         camera.put("original_camera_restored_before_native_capture", true); camera.put("native_camera_taken", true);
         camera.put("native_previous_camera", originalCamera.name()); camera.put("native_kind", "GATE");
         camera.put("native_serial", 71403); camera.put("native_duration_ticks", 120);
     }
-    private void screenOpening(ScreenEvent.Opening event) {
-        if (!handoffArmed || event.getCurrentScreen() != handedOffScene || event.getNewScreen() != null) return;
+    private void screenClosing(ScreenEvent.Closing event) {
+        if (!handoffArmed || event.getScreen() != handedOffScene) return;
         try {
+            // NeoForge posts Opening only for a non-null destination. Closing
+            // runs before removed() and before mc.screen is assigned, so this
+            // observes our restored presentation before the native start. The
+            // caller separately checks the resulting null screen and capture.
             check(nativeCurrent() == null && mc.options.getCameraType() == originalCamera && mc.options.hideGui == originalHud,
                     "Story presentation was not restored before native start");
-            nullBeforeNative = true;
+            storyClosedBeforeNative = true;
         } catch (Throwable failure) { asynchronousFailure = failure; }
     }
     private Object nativeCurrent() { return readStatic(ClientCinematics.class.getName(), "current"); }

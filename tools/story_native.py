@@ -24,7 +24,7 @@ STORY_MINIMUM = 29
 SOCIETY_SUITES = {
     "NativeEraFoundingPolicyGameTests.java": 3,
     "NativeSocietyEraFoundingGameTests.java": 4,
-    "EraInstitutionNativeGameTests.java": 3,
+    "EraInstitutionNativeGameTests.java": 6,
     "NativeSocietyOriginalFoundingCoordinatorGameTests.java": 2,
     "NativeSocietyOriginalGuildGameTests.java": 2,
     "NativeSocietyOriginalGuildMemberGameTests.java": 2,

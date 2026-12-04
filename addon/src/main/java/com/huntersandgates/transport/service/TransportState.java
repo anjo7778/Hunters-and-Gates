@@ -254,7 +254,7 @@ public final class TransportState {
     }
 
     public boolean canBook(Actor actor, List<Route> itinerary, long cycle) {
-        if (actor == null || cycle < 0 || cycle > Long.MAX_VALUE - 1_000_000 || trips.size() >= MAX_TRIPS
+        if (actor == null || changes == Long.MAX_VALUE || cycle < 0 || cycle > Long.MAX_VALUE - 1_000_000 || trips.size() >= MAX_TRIPS
                 || itinerary.isEmpty() || itinerary.size() > MAX_LEGS
                 || trips.values().stream().anyMatch(t -> t.actor.equals(actor) && !t.terminal())) return false;
         long fare = 0;
@@ -307,7 +307,7 @@ public final class TransportState {
 
     public boolean cancel(Actor actor, UUID id, long cycle) {
         Trip trip = trips.get(id);
-        if (trip == null || !trip.actor.equals(actor) || trip.terminal() || trip.materialized || cycle < trip.lastCycle) return false;
+        if (changes == Long.MAX_VALUE || trip == null || !trip.actor.equals(actor) || trip.terminal() || trip.materialized || cycle < trip.lastCycle) return false;
         Vehicle reserved=reservedOwnedVehicle(trip);
         Route current=routes.get(trip.currentRoute());
         if(reserved!=null&&current.mode==Mode.CAR&&trip.elapsed>0)return false;
@@ -318,7 +318,7 @@ public final class TransportState {
     }
 
     public boolean claimRefund(Actor actor, long amount) {
-        if (amount <= 0 || refund(actor) != amount) return false;
+        if (changes == Long.MAX_VALUE || amount <= 0 || refund(actor) != amount) return false;
         refunds.remove(actor); changed(); return true;
     }
 
@@ -388,8 +388,11 @@ public final class TransportState {
 
     public void closeRoad(String edge, boolean closed) {
         identifier(edge);
-        if (closed && closedRoadEdges.size() >= 16_384 && !closedRoadEdges.contains(edge)) throw new IllegalStateException("Closure budget exhausted");
-        if (closed ? closedRoadEdges.add(edge) : closedRoadEdges.remove(edge)) { effectiveClosures=null; changed(); }
+        if (closedRoadEdges.contains(edge) == closed) return;
+        if (closed && closedRoadEdges.size() >= 16_384) throw new IllegalStateException("Closure budget exhausted");
+        if (changes == Long.MAX_VALUE) throw new IllegalStateException("Transport revision exhausted");
+        if (closed) closedRoadEdges.add(edge); else closedRoadEdges.remove(edge);
+        effectiveClosures=null; changed();
     }
 
     /** Atomically reconcile one incident's exact bounded closure footprint.
@@ -416,8 +419,7 @@ public final class TransportState {
     }
 
     public void clearIncidentClosures(UUID source) {
-        String prefix="incident/"+source+"/";
-        if(closedRoadEdges.removeIf(id->id.startsWith(prefix))){effectiveClosures=null;changed();}
+        replaceIncidentClosures(source, Set.of());
     }
 
     /** Returns at most budget persistent trips; work follows saved game seconds in the existing society coordinator. */

@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.integration.WorldInfrastructureRegistry;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -74,19 +75,19 @@ public final class TransportService {
     /** Read-only verified public endpoint and route policy for exact phone
      * reservations. No remote chunk loads or route construction. */
     public static boolean publicPassengerStop(ServerPlayer player,InfrastructurePlan.Facility facility){
-        if(facility==null||!InfrastructureServer.isReady(player.server.overworld(),facility.id()))return false;
+        if(facility==null||!WorldInfrastructureRegistry.facility(player.server.overworld(),facility.id())
+                .map(view->view.matchesCommissioned(facility)).orElse(false))return false;
+        return publicPassengerAccess(player,facility);
+    }
+    private static boolean publicPassengerAccess(ServerPlayer player,InfrastructurePlan.Facility facility){
         var city=CityLifeService.state(player.server);var p=city==null?null:city.property(facility.id());
         return p!=null&&p.owner().kind()==com.huntersandgates.citylife.CityLifeState.OwnerKind.PUBLIC
                 &&p.mayEnter(player.getUUID(),CityLifeService.cycle(player.server));
     }
     public static boolean publicPassengerRoute(ServerPlayer player,TransportState state,InfrastructurePlan plan,Route r){
-        if(!TransportState.publicPassengerRoute(r)||!r.equals(state.route(r.id()))||!state.available(r))return false;
-        if(nativeMode(r.mode())){
-            if(!ModList.get().isLoaded("mtr")||!RailInfrastructureServer.nativeReady(player.server.overworld()))return false;
-        }else if(!ModList.get().isLoaded("automobility"))return false;
-        var from=plan.facility(r.origin()).orElse(null);var to=plan.facility(r.destination()).orElse(null);
-        return publicPassengerStop(player,from)&&publicPassengerStop(player,to)
-                &&(state.options().internationalTravel()||from.countryId()==to.countryId());
+        if(TransportReadiness.publicRoute(player.server.overworld(),state,plan,r)!=TransportReadiness.Reason.ELIGIBLE)return false;
+        var from=plan.facility(r.origin()).orElseThrow();var to=plan.facility(r.destination()).orElseThrow();
+        return publicPassengerAccess(player,from)&&publicPassengerAccess(player,to);
     }
     /** Validate the exact displayed legs rather than searching a new path
      * after consent. A public booking never consumes a charter or rescue route. */
@@ -116,11 +117,8 @@ public final class TransportService {
                 return unavailable("A route, transfer or access permission changed.");
             // Historical construction proof is checked without generating
             // or forcing chunks. Actual road movement still owns live safety.
-            if(!nativeMode(r.mode())){
-                var path=roadPath(player.serverLevel(),r);
-                if(path==null||!RoadConstructionServer.isReady(player.serverLevel(),path.points()))
-                    return unavailable("The exact road is not commissioned.");
-            }
+            if(!nativeMode(r.mode())&&!TransportReadiness.roadCommissioned(player.serverLevel(),r))
+                return unavailable("The exact road is not commissioned or its saved identity changed.");
             long next=TransportState.departure(arrival,r.interval());if(depart<0)depart=next;
             arrival=next+r.duration();fare+=r.fare();previous=r.destination();
         }

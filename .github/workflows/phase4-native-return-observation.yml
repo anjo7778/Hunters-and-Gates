@@ -38,7 +38,7 @@ jobs:
               sys.path.insert(0,'tools')
               from compatibility import scrub
               root=Path('addon/build/gametest-npc-aegis-acquisition');out=Path('test-results/native-return-observation')/str(iteration);out.mkdir(parents=True,exist_ok=False)
-              record={'schema':1,'source':os.environ['GITHUB_SHA'],'release_acceptance':False,'scope':'Original native scenario with read-only loaded portal observations; no source correction or native outcome manufactured','files':{}}
+              record={'schema':1,'source':os.environ['GITHUB_SHA'],'release_acceptance':False,'scope':'Fixture geometry candidate: original scoped instance rooms/corridors, collision-clear pickup approach and native exit query; original actors, native combat/collection/return and finite deadlines unchanged; not release acceptance','files':{}}
               if root.is_dir():
                   for p in root.iterdir():
                       if p.is_file() and p.suffix in {'.xml','.json','.marker'} and p.stat().st_size<=8*1024*1024:

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "independent_rail_controller_static_review_v1",
+  "status": "clear_for_root_reviewed_diagnostic_launch_not_runtime_qualification",
+  "reviewed_at_utc": "2026-12-04 04:17:51 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "base_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+  "candidate_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+  "candidate_bytes": 104448,
+  "patch_blob": "867c1268aadad170993a56011c3c4c92c78a1f7b",
+  "patch_bytes": 15784,
+  "independent_byte_checks": {
+    "git_blob_hashes_recomputed": true,
+    "complete_unified_patch_applies_to_exact_original": true,
+    "hunks": 5,
+    "air_and_all_following_original_methods_byte_identical": true,
+    "shared_planner_blob_unchanged": "c6efb9b63eae6a4a19d939bb70f09158f75ec603",
+    "last_revision_only_copies_existing_selected_identity_before_guide": true
+  },
+  "supersedes": {
+    "obsolete_flat_platform_only_candidate_review": "4f8afb035987f42c6f86e74eea74d2a22a1634dc",
+    "actual_opposite_flank_followup": "45c68805bceaa844d68449669ac9b851b0926092",
+    "reason": "The preserved successful METRO selection and boarding crosses between opposite platforms across the generator's lower rail bed. The replacement retains ordinary supported-path steps/jumps rather than imposing candidate-only flat/platform/crouch-through-route restrictions."
+  },
+  "review_findings": [
+    "The actual selected live native Door vehicle/model/car/box/target is captured before any new ordinary rail input can enter it; native riding plus original client/server acknowledgment remains the admission proof.",
+    "Crouched edge recovery selects only an actual loaded nonhazard collision top already intersecting the current body, revalidates the same block/AABB, and requires actual center plus complete footprint fit before a new bounded path is planned.",
+    "New ordinary input requires a firm actual footprint and the unchanged bounded planner route. The same actual player object, exact selected Door and current path segment are revalidated; missing/changed Door and drift invalidate cached route and release state.",
+    "Already released ordinary path input supports the planner's native permitted steps/jumps and airborne updates. It does not retain the superseded unconditional grounded, crouched or platform-only route restrictions.",
+    "Current-center support is tied to the actual loaded center-floor cell with inclusive shape edges, preserving shared seams while refusing an outer center-over-air from borrowing adjacent support.",
+    "The original no-door height predicate, real native Door selection/admission checks, paid ticket/body/route/clock/deadline assertions, complete journey selection and all AIR code remain unchanged.",
+    "Six first-event observations distinguish selected identity, crouched recovery request, firm footprint before release, actual standing path input, airborne path input and final forward request; requested input is not claimed as completed movement.",
+    "The final native-pad entry continuation remains bound to the same actually released player and exact revalidated Door and original near-door distance/height. No forced boarding, teleport, chunk request, geometry change, ticket mutation or clock manipulation is added."
+  ],
+  "wrapper": {
+    "workflow_blob": "70bd5d858b127936b35aa62ecaf07625844d1c68",
+    "exact_original_job_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766",
+    "original_job_bytes": 1936,
+    "comparison_review": "cf70dfa0ab3a505e3c70aa9177307d54ff96e042",
+    "independent_wrapper_review": "777399fb5e6a295599a4b8572980cb84e7e6c1d9",
+    "job_minutes": 90,
+    "command_minutes": 78
+  },
+  "limits": [
+    "Static source review only; no parser, Java compile, native execution or new rendered acceptance was possible in this environment.",
+    "The exact selected target/first forward/fall callback in the original main failure was not observed. This prevents an independently identified unsafe direct approach; it does not prove the original collision cause.",
+    "Actual phase observations and unchanged full journey/strict verifier must be assessed from the new diagnostic source after root freezes and launches it. Earlier source-specific successes do not qualify this new source."
+  ]
+}

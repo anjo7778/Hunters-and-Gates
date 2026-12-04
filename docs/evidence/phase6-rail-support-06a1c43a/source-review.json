@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "kind": "final_rail_supported_approach_source_review",
+  "status": "static_review_complete_fresh_compilation_and_runtime_pending",
+  "reviewed_at_utc": "2026-12-04T04:30:28Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "intended_parent": {
+    "commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+    "commit_parent": "558a3998d492c184bb54294fd359381613b45ebf"
+  },
+  "source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "base": {
+      "git_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+      "size_bytes": 91052,
+      "sha256": "71425cbc5302041606b7aa157245f539f7cdbc2cf4a68bb7bb02326b96d568e5"
+    },
+    "candidate": {
+      "git_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+      "size_bytes": 104448,
+      "sha256": "26eb0ee24516445b760ce111bc53884511698507b4496109f56783cf89b5d724"
+    },
+    "patch": {
+      "git_blob": "867c1268aadad170993a56011c3c4c92c78a1f7b",
+      "size_bytes": 15784,
+      "sha256": "45a785dc7d5275270ef8e29d98e3a208cb6ec7046fa6dab8b2d544fad35c5a0c"
+    }
+  },
+  "workflow": {
+    "path": ".github/workflows/phase6-rail-support.yml",
+    "git_blob": "70bd5d858b127936b35aa62ecaf07625844d1c68",
+    "size_bytes": 2180,
+    "sha256": "9d295fcbb20af694eddfabcad37d1ede4d1c4d9465df8c52c772b364e9157f4a",
+    "trigger_branch": "diagnostic/phase6-rail-support-20261204",
+    "contents_permission": "read",
+    "cancel_in_progress": false,
+    "job_minutes": 90,
+    "command_minutes": 78,
+    "copied_job": {
+      "git_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766",
+      "size_bytes": 1936,
+      "sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded"
+    },
+    "original_workflow": {
+      "path": ".github/workflows/modern-world.yml",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f"
+    }
+  },
+  "independent_peer_review": {
+    "git_blob": "0bcd4192bdf17e7129b6fc9cd5cbcfbd5c97f34e",
+    "size_bytes": 4502,
+    "sha256": "772ccb380892a5df9f22bf9516eb132bb614211793b5654c83046200f918d8b4"
+  },
+  "byte_checks": {
+    "hunks": 5,
+    "patch_applies_to_parent_exactly": true,
+    "air_suffix_byte_identical": true,
+    "wrapper_job_byte_identical": true,
+    "base_source_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+    "candidate_source_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+    "source_line_additions": 180,
+    "source_removals": 0,
+    "source_additions": 180,
+    "native_door_selection_and_diagnostic_prefix_byte_identical": true,
+    "original_no_door_height_and_failure_path_retained": true,
+    "original_identity_assignment_retained": true,
+    "same_identity_assignment_added_before_rail_guidance": true,
+    "planner_source": {
+      "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+      "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603",
+      "size_bytes": 7103,
+      "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7"
+    }
+  },
+  "behavioral_scope": [
+    "Only the rendered test passenger input controller changes; production transport, platform generation, native admission, paid tickets, clocks, deadlines, verifiers and AIR behavior do not change.",
+    "Recovery considers at most nine already loaded support cells and 32 actual collision boxes intersecting the current body, refuses the planner's fluid/magma/cactus/powder-snow hazards, retains the same actual block and collision top, and uses crouched key movement until the actual body fits.",
+    "Release requires a firm full footprint and the unchanged bounded planner's current nonempty path to the same exact selected native Door. Requested release and actual standing posture are separate observations and gates.",
+    "Ordinary walking/jumping follows the existing supported route, including its permitted one-block rail-bed descent/ascent and native airborne movement. The superseded flat, platform-only, always-grounded and crouch-throughout route restrictions are absent.",
+    "Exact LocalPlayer identity, vehicle/model/car/door box/target, route waypoint support and actual bounded local segment are rechecked. Missing or changed doors and drift invalidate cached guidance and release state before another ordinary input.",
+    "The exact selected vehicle/model/door evidence is copied from the existing assignment before guidance can issue input. Thus an actual early native boarding is visible to the original next-callback riding acknowledgment; the original later assignment and native riding confirmation remain.",
+    "The original no-door height-loss predicate and original strict failure remain. A door closing while the body is below the original waiting anchor can still fail; this diagnostic does not waive that boundary.",
+    "No chunk request, ticket mutation, forced boarding, teleport, geometry widening, native time adjustment, speed change or deadline extension is added."
+  ],
+  "bounded_observation": {
+    "schema": 1,
+    "event_limit_per_leg": 6,
+    "phases": [
+      "selected_door_observed",
+      "crouched_support_recovery_requested",
+      "firm_support_before_path_release",
+      "ordinary_path_input_requested",
+      "airborne_path_input_requested",
+      "standing_forward_requested"
+    ],
+    "meaning": "First occurrence of each input-guidance phase; requested input is not completed movement or boarding.",
+    "support_cell_limit": 9,
+    "collision_box_limit": 32,
+    "existing_planner_radius": 64,
+    "existing_planner_max_expansions": 4096,
+    "existing_planner_max_points": 256,
+    "existing_planner_vertical_scan": 16,
+    "existing_planner_max_rise_or_drop": 1.01
+  },
+  "supersedes": {
+    "candidate_prefix": "cf1953c7",
+    "obsolete_clearance": "4f8afb035987f42c6f86e74eea74d2a22a1634dc",
+    "final_peer_review": "0bcd4192bdf17e7129b6fc9cd5cbcfbd5c97f34e",
+    "reason": "A preserved actual successful opposite-flank METRO boarding made the earlier flat/platform-only route restrictions incompatible. Only exact candidate 06a1c43a and patch 867c1268 are reviewed here."
+  },
+  "original_evidence": [
+    {
+      "kind": "main86_failed_original",
+      "run_id": 47241475108,
+      "job_id": 144733602974,
+      "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "full_log_blob": "04ca654f8ce8fc246e53c342803b8e08332c3e2e",
+      "posture_blob": "36e1e165a57ba23d0f80510c655061cd8885cfe3",
+      "scope": "Measured crouched center-over-air wait and later height loss; exact selected target and first forward/collision window unobserved."
+    },
+    {
+      "kind": "release86_successful_opposite_flank_example",
+      "run_id": 47241328903,
+      "job_id": 144733224834,
+      "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "selection_blob": "32f682c13d72261b3402e4a7d6298ec20ed05396",
+      "scope": "Actual same-body opposite-flank METRO selection and boarding; intervening vertical trajectory unobserved. Compatibility evidence only."
+    },
+    {
+      "kind": "release6db_failed_close_during_crossing",
+      "run_id": 47242255457,
+      "job_id": 144786832317,
+      "source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+      "full_log_blob": "de334b0ad73b4f1835012d8018e6cc8a2dcbd285",
+      "selection_blob": "c3dad55e7686e17a2457db30f2a7c9985cd63652",
+      "posture_blob": "ec44d403e5d029b37c20d20cd20c4d9346bea64b",
+      "scope": "Actual open opposite-side door, forward movement and later one-block bed descent with closed-door native observation. Runtime failed; Gradle success is not runtime acceptance."
+    }
+  ],
+  "remaining_window_limit": {
+    "first_client_open_sample": 26180,
+    "last_client_open_sample": 26220,
+    "height_loss_trigger_client_tick": 26224,
+    "closed_native_sample_server_tick": 26225,
+    "first_selected_or_forward_callback_observed": false,
+    "native_remaining_open_window_observed": false,
+    "authored_dwell_is_not_remaining_time": true,
+    "interpretation": "The new 6db observation remains unresolved. It neither contradicts this support/path correction nor establishes that the corrected route will complete before closure. No timing or height change is justified by these records."
+  },
+  "qualification_limits": [
+    "No Java compile, native execution or rendered qualification was performed for this candidate.",
+    "No exact original collision/removal/contact cause is claimed.",
+    "The final same-source full original journey, all required frames, paid native legs, ownership and save/reopen must pass the unchanged verifier before qualification.",
+    "The wrapper is a diagnostic-only job with no publication permissions. Root alone may create or advance its ref."
+  ]
+}

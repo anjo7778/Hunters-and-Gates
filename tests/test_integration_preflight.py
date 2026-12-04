@@ -15,7 +15,10 @@ def fixture():
     pin = {"projectID": 1, "filename": "mod.jar", "url": "https://example.invalid/mod.jar",
            "fileID": 2, "sha256": "a" * 64, "size": 10, "side": "both"}
     return {
-        "pack.lock.json": json.dumps({"minecraft": "1.21.1", "mods": [pin]}),
+        "pack.lock.json": json.dumps({"minecraft": "1.21.1", "neoforge": "21.1.259", "mods": [pin]}),
+        "manifest.json": json.dumps({"minecraft": {"version": "1.21.1",
+            "modLoaders": [{"id": "neoforge-21.1.259", "primary": True}]}}),
+        "addon/gradle.properties": "minecraft_version=1.21.1\nneo_version=21.1.259\n",
         "addon/dependencies.lock.json": json.dumps({"minecraft": "1.21.1", "mods": [pin]}),
         RES + "META-INF/neoforge.mods.toml": '[[mixins]]\nconfig="hg.mixins.json"\n',
         RES + "hg.mixins.json": json.dumps({"package": "hg", "mixins": ["One"]}),
@@ -36,6 +39,29 @@ class ContractTests(unittest.TestCase):
         errors = source_errors(f.__getitem__)
         self.assertIn("project 1: lock disagreement in sha256", errors)
         self.assertIn("addon: duplicate project 1", errors)
+
+    def test_launcher_and_gradle_runtime_version_disagreements(self):
+        f = fixture()
+        self.assertEqual(source_errors(f.__getitem__), [])
+        manifest = json.loads(f["manifest.json"])
+        manifest["minecraft"]["version"] = "1.21.2"
+        manifest["minecraft"]["modLoaders"][0]["id"] = "neoforge-21.1.258"
+        f["manifest.json"] = json.dumps(manifest)
+        f["addon/gradle.properties"] = "minecraft_version=1.21.2\nneo_version=21.1.258\n"
+        errors = source_errors(f.__getitem__)
+        self.assertIn("Minecraft version disagreement between manifest and pack", errors)
+        self.assertIn("NeoForge loader disagreement between manifest and pack", errors)
+        self.assertIn("Gradle minecraft_version missing, ambiguous or disagrees with pack", errors)
+        self.assertIn("Gradle neo_version missing, ambiguous or disagrees with pack", errors)
+
+    def test_missing_or_duplicate_runtime_property_blocks(self):
+        for properties in ("minecraft_version=1.21.1\n",
+                           "minecraft_version=1.21.1\nneo_version=21.1.259\nneo_version=21.1.259\n"):
+            with self.subTest(properties=properties):
+                f = fixture()
+                f["addon/gradle.properties"] = properties
+                self.assertIn("Gradle neo_version missing, ambiguous or disagrees with pack",
+                              source_errors(f.__getitem__))
 
     def test_duplicate_mixin_and_dependency(self):
         f = fixture()

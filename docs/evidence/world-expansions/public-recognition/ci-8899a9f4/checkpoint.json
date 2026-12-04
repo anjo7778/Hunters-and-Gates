@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "source_commit": "8899a9f42a4a2429be1905e53c4bc79abd77c24a",
+  "world_folder": "hunters-gates-recognition-smoke",
+  "process_id": 4114,
+  "server": {
+    "return_position": [
+      9.5,
+      -60.0,
+      1.5
+    ],
+    "country": 0,
+    "observer_name": "Recognition acceptance witness",
+    "observer_position": [
+      -415.5,
+      81.0,
+      -412.5
+    ],
+    "return_pitch": 0.0,
+    "observer_entity_id": "9cfcc2f1-f45c-4813-ab8d-6231cdff92ac",
+    "recognition_memory": {
+      "other": "4a85b078-6a24-3423-9a39-5379590e7884",
+      "public_record": false,
+      "text": "Recognized a Hunter for publicly recorded Gate clears.",
+      "kind": "PUBLIC_RECOGNITION",
+      "cycle": 1
+    },
+    "position": [
+      -415.5,
+      81.0,
+      -415.5
+    ],
+    "saved": {
+      "game_tick": 1871,
+      "observer_tick": 1860,
+      "observer_profile_id": "8b81ea63-1f7d-4e65-8273-d39d6b230245",
+      "rank": "E",
+      "can_edit": true,
+      "observer_distance": 3.0,
+      "memory_count": 1,
+      "native_clears": 25,
+      "observer_concealed": false,
+      "observer_entity_id": "9cfcc2f1-f45c-4813-ab8d-6231cdff92ac",
+      "observer_present": true,
+      "wallet": 0,
+      "player_id": "4a85b078-6a24-3423-9a39-5379590e7884",
+      "learned_skills": [
+        "Kinetic Release",
+        "Impact Brace"
+      ],
+      "civic_clears": 25,
+      "policy_revision": 5,
+      "global_tick": 1860,
+      "enabled": true,
+      "xp": 0.0
+    },
+    "baseline": {
+      "civic_clears": 25,
+      "public_reputation": 0,
+      "ranker_fame": 50,
+      "rank": "E",
+      "wallet": 0,
+      "native_clears": 25,
+      "fame_from_gate_clears": 50,
+      "learned_skills": [
+        "Kinetic Release",
+        "Impact Brace"
+      ],
+      "xp": 0.0
+    },
+    "schema": 1,
+    "return_yaw": 0.0,
+    "return_no_gravity": false,
+    "initial_body_id": "9cfcc2f1-f45c-4813-ab8d-6231cdff92ac",
+    "observer_profile_id": "8b81ea63-1f7d-4e65-8273-d39d6b230245",
+    "player_id": "4a85b078-6a24-3423-9a39-5379590e7884"
+  }
+}

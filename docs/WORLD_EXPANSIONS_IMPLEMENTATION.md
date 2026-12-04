@@ -6,10 +6,12 @@ This branch begins the approved [future world expansion plan](SOLO_LEVELING_WORL
 The first slice is **public Hunter recognition** within Hunter Society 2.0.
 It does not implement all twelve expansions or activate a managed release.
 
-**Current checkpoint:** Public Hunter recognition is implemented and has passed
-its focused build, unit, native gameplay, and optional-Society checks at
-`09acf6eef307b906e6fffeac67e7378f82dfd5c9`. Rendered singleplayer acceptance and
-dense-world performance measurement remain outstanding.
+**Current checkpoint:** Public Hunter recognition has completed its focused
+development acceptance at `8899a9f42a4a2429be1905e53c4bc79abd77c24a`. The addon build, selected unit
+and native checks, actual client owner controls and translated greeting,
+saved-world reopening in a separate JVM, and scoped live-crowd dispatch
+measurements passed. The remaining expansion groups retain their own work
+and acceptance requirements.
 
 ## Public Hunter recognition
 
@@ -72,107 +74,152 @@ data remains under the existing quarantine/preservation behavior.
 
 ## Verification
 
-The source contains focused JVM rule/persistence/selection tests and nine native
-GameTests for the automatic player scan and entity query, a 33-Hunter crowd over
-three natural scan boundaries, real public clear callbacks, translated greeting
-packets, secrecy, physical presence, availability, save/load cooldowns,
-quarantine, and owner controls.
-The crowd regression rebuilds isolated fixtures with the same player/body
-identifiers and restores the dispatcher cursor between real scan boundaries;
-it does not establish an uninterrupted crowded-world session.
+The dedicated `Public Hunter recognition` workflow has independent native and
+rendered-client jobs. The native job runs six relevant JVM classes, 33 selected
+native recognition/life/civic/services tests, and eight native Society-absent
+tests. It derives exact native method filters from source and verifies actual
+result coverage. Each native lane reports independently; a crash or missing
+report remains a failure. Bounded, scrubbed diagnostics are retained on failure.
 
-The dedicated `Public Hunter recognition` workflow runs the six relevant JVM
-classes, 33 selected native recognition/life/civic/services tests, and eight
-native Society-absent tests. It derives exact native method filters from source
-and verifies actual result coverage. It does not replace the normal full
-release or integration gates. Each native lane reports independently; a crash
-or missing report remains a failure. Bounded, scrubbed log tails and crash-report
-heads are retained even if a native run crashes before producing XML.
+The nine recognition GameTests cover the automatic player scan and entity
+query, a 33-Hunter crowd across three natural scan boundaries, native public
+clear callbacks, translated greeting packets, secrecy, physical presence,
+availability, save/load cooldowns, quarantine, and owner-control rejection.
+The 33-Hunter regression reconstructs isolated fixtures between scan boundaries;
+the client measurements below separately establish continuity of the same live
+16- and 128-Hunter crowds.
 
-Evidence verified on 2026-12-04 (America/Toronto). The passing focused run below
-tested commit `09acf6eef307b906e6fffeac67e7378f82dfd5c9`:
+The rendered job uses an actual client, native screens and client command
+packets in a disposable singleplayer world. It verifies owner commands and
+GUI enable/disable transitions, receives and renders a naturally scheduled
+greeting, saves and fully disconnects, then launches a separate client JVM to
+reopen the same world. Twelve focused verifier tests establish rejection of
+missing, stale, inconsistent or tampered acceptance evidence. The shared
+watchdog's five separate-JVM checks also passed locally before this run; they
+are distinct from the workflow's model/native test counts.
+
+[The passing CI run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47443693294)
+tested commit `8899a9f42a4a2429be1905e53c4bc79abd77c24a`:
 
 | Check | Observed result |
 |---|---|
-| Six selected model classes, including the crowd selector | 59 passed in full Gradle CI |
-| Deterministic family output and licensed asset verification | Passed; exact new localization keys, hashes and original notices recorded |
-| Full Gradle build and addon JAR with crowd rotation | Passed |
+| Six selected JVM model classes, including the crowd selector | 59 passed in Gradle CI |
+| Deterministic family output and licensed asset verification | Passed with the recorded localization keys, hashes and notices |
+| Gradle addon compilation and JAR assembly | Passed |
 | Native recognition/life/civic/services tests | 33 passed, exact selected coverage |
 | Society-absent native protocol checks | 8 passed, exact selected coverage |
-| Corrected combat-availability fixture | Passed within the 33 native tests; native acceptance of a real hostile target is asserted |
-| Rendered singleplayer acceptance and successful owner interaction | Pending |
+| Rendered-evidence rejection tests | 12 passed; separate from the 100 model/native checks |
+| Successful owner commands | Actual connected client enabled, disabled and read the reopened setting |
+| Successful owner GUI controls | Native policy control enabled, disabled and re-enabled recognition; all five command/GUI transitions advanced the authoritative revision exactly once |
+| Rendered policy and greeting | Four actual framebuffer captures verified and visually inspected at 1280×720, English, GUI scale 2 |
+| Automatic client encounter | One translated greeting and one private biography memory; reward and progression baselines unchanged |
+| Whole-process saved-world reopen | Two distinct JVMs opened the same world; native profile identity, policy, revision, memory, counters and both cooldown timestamps persisted |
+| Reopened encounter | At least 60 actual server ticks without a duplicate greeting or memory |
+| Live 16-Hunter crowd | 32 measured dispatches; p95 0.392 ms, maximum 0.561 ms |
+| Live 128-Hunter crowd | 32 measured dispatches; p95 0.454 ms, maximum 0.631 ms |
 
-[The passing focused CI run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47242399811)
-completed all 100 selected checks with no failed, errored, skipped, missing, or
-duplicate cases. Both automatic recognition scans and the corrected physical
-presence/availability test passed. The downloaded evidence archive was checked
-against GitHub's SHA-256 digest, and its source identity, exact method selection,
-and all eight XML reports were independently audited.
+All 100 selected model/native checks completed with no failed, errored, skipped,
+missing, extra or duplicate cases. Both actual client launches exited
+successfully, and the rendered verifier accepted their exact source, run,
+attempt, saved checkpoint, native state, timings and screenshot bytes.
+The downloaded archives were checked against GitHub's SHA-256 digests; their
+source identity, exact test selection and reports were independently audited.
 
-The [passing receipt and retained reports](evidence/world-expansions/public-recognition/ci-09acf6ee/receipt.json)
-preserve the source commit/tree, run and job identifiers, artifact digest, raw
-JUnit/native reports, selection, and verifier result. This documentation
-checkpoint does not alter the tested Java sources, resources, or workflow.
+The [receipt and retained reports](evidence/world-expansions/public-recognition/ci-8899a9f4/receipt.json)
+preserve the source commit/tree, run and job identifiers, artifact digests, raw
+JUnit/native reports, initial/reopened client reports, saved checkpoint,
+verifier results and all four screenshots. The receipt records the verification
+date in America/Toronto. This documentation checkpoint does not alter the
+tested Java sources, resources or workflow.
 
-The existing asset-verification regression tests also passed all seven local
-checks during implementation; those are separate from the 100 checks above.
+### Persistence evidence
 
-The [local model evidence](evidence/world-expansions/public-recognition/local-model-check.json)
-records the exact 18 source blobs, dependency hashes and test counts for the
-initial implementation at `1c9afe80eadb152f697bca655dfb426989db2fc9`. Those
-results precede the later crowd-selection and native-fixture changes; the
-table above identifies the source commits covered by subsequent CI runs.
-The [original JUnit output](evidence/world-expansions/public-recognition/model-results.txt)
-is retained alongside that receipt.
+The new client check retains the native player and Hunter profile identities
+across process exit and reopening. Native Society owns physical body loading
+and can legitimately rematerialize a body's entity UUID while preserving the
+profile; the evidence follows the saved profile's actual current canonical
+body pointer and never creates a replacement witness during reopening.
+In this run, the same physical body UUID was preserved as well as the same native profile; its current canonical pointer was verified after reopening.
 
-The [selector evidence](evidence/world-expansions/public-recognition/local-selector-check.json)
-and [selector JUnit output](evidence/world-expansions/public-recognition/selector-results.txt)
-cover reordered and static crowds, wraparound, removed cursors, new arrivals,
-early success, duplicate identifiers and a 100,000-candidate input while
-retaining at most 16 candidates. This input test is not a Minecraft performance
-benchmark.
+Both recognition timestamps and the exact private memory survive reopening,
+and an otherwise eligible nearby witness produces no duplicate during at least
+60 actual server ticks. This observation does not isolate the longer observer
+cooldown from the shared global cooldown, which may also still apply. The JVM
+test `crowdsAndRepeatedObserversHaveIndependentPersistentCooldowns` separately
+checks their independent expiry boundaries and persistence. The native
+save/load test verifies shared suppression of a second observer, preservation
+of both timestamps and unchanged timing after toggling recognition.
 
-[The first full CI run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47230971231)
-passed dependency verification, compilation, all 50 selected JUnit tests and
-JAR assembly. Native execution then crashed in the mock player's login packet
-collector on a native codec-configuration task. The fixture now handles those
-two explicit native control-task types while preserving all gameplay packets,
-teleport acknowledgements and rejection of every other unexpected object.
-That failed native run is not counted as gameplay acceptance.
+### Scoped crowd measurements
 
-[The crowd-rotation CI run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47234669190)
-then passed the full build, 59 JUnit tests and all eight Society-absent checks.
-It completed all 33 selected native tests: 32 passed, including both automatic
-recognition scans and the 33-Hunter crowd regression. The sole failure was the
-combat-availability fixture: native hostility rules rejected a neutral player
-as an attack target, so the test had not established an actual combat state.
-The corrected fixture uses a real hostile Husk, explicitly verifies native
-target acceptance, and retains the original recognition-rejection assertion.
-The [saved CI receipt and reports](evidence/world-expansions/public-recognition/ci-e115d9de/receipt.json)
-preserve that overall failure and its exact source identity. The subsequent
-passing run at `09acf6ee` establishes the corrected test's native result.
+Each crowd remains continuously loaded for eight warmup and 32 measured
+dispatches on consecutive natural 20-tick boundaries. The harness observes
+the same canonical entity objects every server tick, verifies full fair UUID
+rotations and at most 16 retained candidates, and confirms that concealed
+observers create no greeting memories or global cooldown changes. The test
+does not reset the game clock, production cursor or recognition cooldowns.
 
-The initial local environment disconnected during Gradle setup. After recovery,
-lightweight checks used isolated outputs and existing dependencies read-only.
-Those local compilation checks do not substitute for the full Gradle build,
-Minecraft transformations or native GameTest execution subsequently recorded
-by CI. Native save/load tests exercise serialization and restored services;
-they do not claim a whole-process restart.
+Timing surrounds the actual recognition dispatcher, including spatial
+selection and rejection of the full selected page. Fixture setup, stationary
+anchoring and read-only identity/cursor audits are outside the timed interval.
+Both workloads met the scoped p95 ≤ 50 ms and maximum ≤ 250 ms budgets.
+The raw nanosecond samples and independently recomputed statistics are retained
+in the client evidence. These warm-cache measurements include host scheduling
+and garbage-collection effects; they establish neither frame rate nor
+arbitrary-world capacity.
+
+### Earlier evidence
+
+- [Run at `09acf6ee`](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47242399811)
+  passed the earlier 100-check native/model checkpoint before rendered and
+  whole-process acceptance existed. Its [receipt and reports](evidence/world-expansions/public-recognition/ci-09acf6ee/receipt.json)
+  retain that narrower scope.
+- [Run at `0e4b69c1`](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47438497971)
+  again passed all 100 native/model checks, but its client failed during initial
+  canonical-witness setup after entering the real world. It reached no owner
+  control, greeting, crowd measurement, screenshot or completed save/reopen
+  acceptance. The process then hit its outer timeout. The [failed receipt and reports](evidence/world-expansions/public-recognition/ci-0e4b69c1/receipt.json)
+  preserve that overall failure. The later harness waits for the actual
+  destination entity sections before creating the witness and uses an
+  independent watchdog to bound stalled client steps.
+- [The earlier crowd-rotation run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47234669190)
+  passed 59 model, 32 of 33 native and eight Society-absent checks. Its sole
+  failure was a combat fixture whose neutral-player target was rejected by
+  native hostility rules. The corrected fixture establishes an accepted real
+  hostile Husk before asserting recognition rejection. The [failed receipt](evidence/world-expansions/public-recognition/ci-e115d9de/receipt.json)
+  remains historical evidence.
+- [The initial full CI attempt](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47230971231)
+  passed compilation and 50 selected model tests, then failed in the mock
+  player's native login packet collector. Its explicit codec-configuration
+  task handling was corrected while preserving gameplay packets and teleport
+  acknowledgements. That failed run is not counted as gameplay acceptance.
+- The [initial local model receipt](evidence/world-expansions/public-recognition/local-model-check.json)
+  and [JUnit output](evidence/world-expansions/public-recognition/model-results.txt)
+  cover an earlier source revision. The [selector receipt](evidence/world-expansions/public-recognition/local-selector-check.json)
+  and [JUnit output](evidence/world-expansions/public-recognition/selector-results.txt)
+  cover ordering, wraparound, removals, arrivals, duplicates and a
+  100,000-candidate bounded-retention input. That input is a model test, not a
+  Minecraft performance benchmark. Seven asset-verification regression checks
+  also passed locally during implementation; they are separate from the
+  current workflow counts.
 
 ## Remaining scope and limitations
 
 - Recognition currently targets the player; NPC-to-NPC celebrity propagation
   and additional civilian entity providers remain later extensions.
-- Fair crowd selection bounds retained candidates and recognition attempts;
-  dense-area spatial traversal still needs performance measurement in gameplay.
-- Full rendered-client acceptance of the new policy row and greetings remains
-  separate from native packet and state checks. Successful owner enable/disable
-  through both GUI and commands also belongs in that integrated-client check;
-  the native control tests establish non-owner denial.
+- Rendered acceptance covers English at 1280×720 and GUI scale 2. The public
+  Veteran Hunter record is established by 25 distinct native clear callbacks;
+  this is an explicit fixture, not a 25-dungeon combat playthrough.
+- Performance evidence covers the two controlled stationary crowds above.
+  Dense-area spatial traversal is still proportional to matching entries;
+  16 bounds retained candidates and full recognition attempts, not total
+  query work. Active worlds, other hardware and larger populations require
+  their own measurements.
 - Fans, interviews, sponsorship expansion, aliases/investigations, and the
   other expansion groups retain their own work and acceptance requirements.
 - Existing Phase 8 and Phase 3.17 branches remain the simulation/history owners.
   This feature adds neither a new world clock nor another event archive.
 
-This is a development-branch checkpoint. Managed pack pins, release activation,
-and integration with other development branches retain their separate gates.
+This completes the public-recognition development slice on its dedicated
+branch. Managed pack pins, release activation and integration with other
+development branches retain their separate gates.

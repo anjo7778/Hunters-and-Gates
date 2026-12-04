@@ -1,0 +1,65 @@
+{
+  "native_methods": {
+    "native": [
+      "academydirectoryhonorsaninstructorscurrentconcealment",
+      "academypanelusesnativeresidenceandrejectsforeignassignment",
+      "academypaysnativeinstructorandawardsonlyoneearnedsession",
+      "academyusescurrentresidencebeforechargingoracceptingamentor",
+      "actualnativereportedincidentcreatesonecasewithoutasecondpenalty",
+      "actualtheftconservesnativewalletsandwitnessesandsurvivessave",
+      "articlearchivepreservesactualpublicationandanonymousname",
+      "automaticscanfindsloggedinpublichunteronce",
+      "automaticscanreachesdisclosedhunterbeyondtwofullcandidatepages",
+      "futureandcorruptserviceextensionssurvivenativesave",
+      "genuinenativeraidandsolocountersfeedpublicnewsandleaderboards",
+      "hiddenunknownandrankonlyprofilescannotberecognized",
+      "investigationbountypaysactualofficerworkandunusedescrowrefundsonce",
+      "legacynativesavedoesnotinventservicesduringread",
+      "licenseblocksrealnativeentrybeforepaymentandpreservesindependentreturn",
+      "nativepublicclearsproduceonegreetingwithoutrewards",
+      "nativetrainingrecordsstudentsandcannotbetoppedupbyacademy",
+      "nativewalletandlargesocialcheckpointsavetogether",
+      "noncombatcareergatesrealnativecontractsandpreservesidentity",
+      "nonownercannotenablerecognitionthroughguiordirectservice",
+      "optinandglobalcooldownsurviveactualnativesaveload",
+      "paidintelligenceusesnativemoneyandneverdiscloseshiddenrecords",
+      "personalacademycoursesrequireactualnewnativeclearsandretaincertificates",
+      "physicalpresenceavailabilityandsightgaterecognition",
+      "quarantinednativesocietydatacannotbereplacedbyrecognition",
+      "realnearbyofficialcanacceptbribeandactualwitnessesexposeit",
+      "repeatedsupportedcrimessanctionactualguildwithoutreplacingitsowner",
+      "samecyclefundedworkcannotberefundedandpaystheactualinvestigator",
+      "sharedraidmemorycomesfromactualnativeparticipants",
+      "unawakenedregistrationcannotcreateorupgradeanativehunterlicense",
+      "undisclosedeventsandinactivelicensesdonotproducefame",
+      "voluntaryraidcompetitionusesactualnativeactivitieswithoutaddingrewards",
+      "witnessedrivalrycandeclinetherealnativeindependentparty"
+    ],
+    "without_society": [
+      "boundedcommercecardtypesroundtrip",
+      "boundedsocietypagespreservefullactionexplanations",
+      "malformedsocietychoicesfailbeforeservermutation",
+      "malformedtournamentlimitsfailbeforeclientmutation",
+      "missingnativesocietyproducessafereadonlyportal",
+      "oversizedliveterrainisrejectedbeforeallocation",
+      "tournamentlimitleaseusesboundedclientonlycodec",
+      "tournamentpagepreserveslegacyidsandauthenticatedchoices"
+    ]
+  },
+  "schema": 1,
+  "source": {
+    "commit": "8899a9f42a4a2429be1905e53c4bc79abd77c24a",
+    "ref": "refs/heads/planning/solo-leveling-world-expansions",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "run_attempt": "1",
+    "run_id": "47443693294"
+  },
+  "unit_classes": [
+    "com.huntersandgates.society.recognition.PublicRecognitionRulesTest",
+    "com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest",
+    "com.huntersandgates.society.life.PublicRecognitionStateTest",
+    "com.huntersandgates.society.life.LifeStateTest",
+    "com.huntersandgates.society.life.PlayerAcademyProgressTest",
+    "com.huntersandgates.society.civic.CivicStateTest"
+  ]
+}

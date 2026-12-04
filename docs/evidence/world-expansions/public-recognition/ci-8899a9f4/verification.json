@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "source_commit": "8899a9f42a4a2429be1905e53c4bc79abd77c24a",
+  "run_id": "47443693294",
+  "run_attempt": "1",
+  "scope": "public Hunter recognition integrated-client acceptance",
+  "process_ids": [
+    4114,
+    4508
+  ],
+  "world_folder": "hunters-gates-recognition-smoke",
+  "native_identity": {
+    "player_id": "4a85b078-6a24-3423-9a39-5379590e7884",
+    "observer_profile_id": "8b81ea63-1f7d-4e65-8273-d39d6b230245",
+    "initial_body_id": "9cfcc2f1-f45c-4813-ab8d-6231cdff92ac",
+    "reopened_body_id": "9cfcc2f1-f45c-4813-ab8d-6231cdff92ac",
+    "body_identity_preserved": true,
+    "current_canonical_verified": true
+  },
+  "checkpoint_sha256": "76d39bb19305b60cd3716b8d80b304a096334bb26569e76ece85d673308188a1",
+  "screenshots": 4,
+  "reopened_without_replay": true,
+  "performance_scope": "Warm-cache real integrated-server recognition dispatch; concealed canonical observers exercise full rejected pages. Fixture setup/anchoring and read-only spatial/cursor audits are excluded. Timings include host scheduling/GC effects and establish neither frame rate nor arbitrary-world capacity.",
+  "dispatcher_ms": {
+    "16": {
+      "samples": 32,
+      "mean": 0.162639375,
+      "p50": 0.126346,
+      "p95": 0.391943,
+      "p99": 0.56078,
+      "max": 0.56078
+    },
+    "128": {
+      "samples": 32,
+      "mean": 0.15691859375,
+      "p50": 0.128932,
+      "p95": 0.454361,
+      "p99": 0.631413,
+      "max": 0.631413
+    }
+  }
+}

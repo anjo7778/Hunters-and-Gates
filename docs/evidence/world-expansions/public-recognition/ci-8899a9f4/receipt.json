@@ -1,0 +1,242 @@
+{
+  "additional_local_validation": {
+    "limited_java21_compilation": "passed; superseded by actual Gradle/client execution",
+    "shared_watchdog_separate_jvm_checks": 5,
+    "watchdog_check_result": "passed"
+  },
+  "artifacts": {
+    "client": {
+      "archive_bytes": 625026,
+      "archive_sha256": "d06b4782181db78b85e62460de0ccc8a9a2001458ad38b76343044cdfea502c8",
+      "id": 15900162262,
+      "name": "huntersgates-recognition-client-8899a9f42a4a2429be1905e53c4bc79abd77c24a-1",
+      "source_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47443693294/artifacts/15900162262"
+    },
+    "native": {
+      "archive_bytes": 28681,
+      "archive_sha256": "05599bc03527f0f32bf954051144ea8b3e72c79fc3171f3da915025832bc148c",
+      "id": 15899508220,
+      "name": "huntersgates-recognition-8899a9f42a4a2429be1905e53c4bc79abd77c24a-1",
+      "source_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47443693294/artifacts/15899508220"
+    }
+  },
+  "branch": "planning/solo-leveling-world-expansions",
+  "client": {
+    "checkpoint_sha256": "76d39bb19305b60cd3716b8d80b304a096334bb26569e76ece85d673308188a1",
+    "conclusion": "success",
+    "duplicate_greetings_after_reopen": 0,
+    "independent_data_and_raw_performance_audit": "passed",
+    "initial_interaction_checkpoints": 76,
+    "initial_process_id": 4114,
+    "job_id": 145427631124,
+    "native_identity": {
+      "body_identity_preserved": true,
+      "current_canonical_verified": true,
+      "initial_body_id": "9cfcc2f1-f45c-4813-ab8d-6231cdff92ac",
+      "observer_profile_id": "8b81ea63-1f7d-4e65-8273-d39d6b230245",
+      "player_id": "4a85b078-6a24-3423-9a39-5379590e7884",
+      "reopened_body_id": "9cfcc2f1-f45c-4813-ab8d-6231cdff92ac"
+    },
+    "owner_policy_transitions": [
+      {
+        "enabled": true,
+        "game_tick": 172,
+        "previous_revision": 0,
+        "revision": 1
+      },
+      {
+        "enabled": false,
+        "game_tick": 177,
+        "previous_revision": 1,
+        "revision": 2
+      },
+      {
+        "enabled": true,
+        "game_tick": 219,
+        "previous_revision": 2,
+        "revision": 3
+      },
+      {
+        "enabled": false,
+        "game_tick": 241,
+        "previous_revision": 3,
+        "revision": 4
+      },
+      {
+        "enabled": true,
+        "game_tick": 253,
+        "previous_revision": 4,
+        "revision": 5
+      }
+    ],
+    "private_recognition_memories": 1,
+    "reopen_interaction_checkpoints": 30,
+    "reopen_process_id": 4508,
+    "reopened_observation_server_ticks": 63,
+    "verification_recomputed_from_retained_reports": true,
+    "verifier_rejection_tests_passed": 12,
+    "world_folder": "hunters-gates-recognition-smoke"
+  },
+  "commit": "8899a9f42a4a2429be1905e53c4bc79abd77c24a",
+  "limits": [
+    "The acceptance completes the public Hunter recognition slice, not all twelve planned expansions.",
+    "Rendered acceptance covers English at 1280 by 720 pixels and GUI scale 2 in one controlled disposable singleplayer world.",
+    "The Veteran Hunter achievement uses 25 distinct native clear callbacks, not 25 completed combat dungeons.",
+    "Crowd timings cover warm-cache production recognition dispatch with stationary concealed canonical observers; fixture setup/anchoring and audits are excluded. They do not establish FPS or arbitrary-world capacity.",
+    "Both cooldown timestamps persisted and no replay occurred during 63 server ticks; this observation does not isolate the longer observer cooldown from the still-active global cooldown. JVM tests separately establish the expiry boundaries.",
+    "This record does not merge or integrate other development branches or activate a managed release."
+  ],
+  "native": {
+    "conclusion": "success",
+    "duplicates": 0,
+    "errored": 0,
+    "extra": 0,
+    "failed": 0,
+    "independent_source_and_xml_audit": "passed",
+    "job_id": 145427630696,
+    "missing": 0,
+    "native_passed": 33,
+    "skipped": 0,
+    "unit_passed": 59,
+    "without_society_passed": 8
+  },
+  "overall": "success",
+  "performance": {
+    "clock_or_cursor_reset": false,
+    "continuous_server_tick_observations": {
+      "128": 800,
+      "16": 785
+    },
+    "dispatcher_ms": {
+      "128": {
+        "max": 0.631413,
+        "mean": 0.15691859375,
+        "p50": 0.128932,
+        "p95": 0.454361,
+        "p99": 0.631413,
+        "samples": 32
+      },
+      "16": {
+        "max": 0.56078,
+        "mean": 0.162639375,
+        "p50": 0.126346,
+        "p95": 0.391943,
+        "p99": 0.56078,
+        "samples": 32
+      }
+    },
+    "maximum_budget_ms": 250,
+    "measured_dispatches_per_crowd": 32,
+    "measured_visits_per_body": {
+      "128": 4,
+      "16": 32
+    },
+    "p95_budget_ms": 50,
+    "scope": "Warm-cache real integrated-server recognition dispatch; concealed canonical observers exercise full rejected pages. Fixture setup/anchoring and read-only spatial/cursor audits are excluded. Timings include host scheduling/GC effects and establish neither frame rate nor arbitrary-world capacity.",
+    "warmup_dispatches_per_crowd": 8
+  },
+  "retained_reports": {
+    "checkpoint.json": {
+      "bytes": 2041,
+      "sha256": "76d39bb19305b60cd3716b8d80b304a096334bb26569e76ece85d673308188a1"
+    },
+    "initial.json": {
+      "bytes": 40334,
+      "sha256": "9d89c361bb6bf7cb84a27010bd8c22d555fb2edde8ec06a6d9da414f072e686f"
+    },
+    "native.xml": {
+      "bytes": 4119,
+      "sha256": "07ee43d7b6b4f1e5c66ec006f931ba4d9a4eb91eb54baec05d2736a080f42169"
+    },
+    "recognition_greeting.png": {
+      "bytes": 122965,
+      "sha256": "e22c0480b7432671afb6ce989e338638f6ba86b37c770dba2248141452dbff2e"
+    },
+    "recognition_policy_off.png": {
+      "bytes": 170949,
+      "sha256": "56adbec90bf4d41594abb88c76299e140b2ad4cb76d19adc288cb0a0aaf00de7"
+    },
+    "recognition_policy_on.png": {
+      "bytes": 169403,
+      "sha256": "b2c86adf6bc6de118b125424277b0822affd7c1aae3bebef2f1f6ae890a0a4fa"
+    },
+    "recognition_policy_reopened.png": {
+      "bytes": 170772,
+      "sha256": "37757e21e9a9a2ed64480ee08998c6b440bd0ae88570bffa37b962f8fa69352c"
+    },
+    "reopen.json": {
+      "bytes": 7044,
+      "sha256": "5dbb2c03a94764fcd4fd3b25c044296dbd255e2bd05388ab17e16af5c23ce02f"
+    },
+    "result.json": {
+      "bytes": 4694,
+      "sha256": "b0a5150c98426f366043f8a4766b0f35c48a4146cc30ab26f45079b6d871f356"
+    },
+    "selection.json": {
+      "bytes": 3429,
+      "sha256": "0b04eb73322c58539c8b63f3e1fdf7dd4deb0deb0f93fd740ec96c7693276c89"
+    },
+    "unit-com.huntersandgates.society.civic.CivicStateTest.xml": {
+      "bytes": 4167,
+      "sha256": "fe30c38a2c65f06e1ff99aa51af808702c53fd26d1b8c71fc5c6a488047338bf"
+    },
+    "unit-com.huntersandgates.society.life.LifeStateTest.xml": {
+      "bytes": 2215,
+      "sha256": "72c03d437b6875e07f58d97eb4ef619548a43080b3eac2df5282a8730d634aba"
+    },
+    "unit-com.huntersandgates.society.life.PlayerAcademyProgressTest.xml": {
+      "bytes": 832,
+      "sha256": "19057426d2d0b6982d319a28654af072143372eb2046e54a05c69db65e912dec"
+    },
+    "unit-com.huntersandgates.society.life.PublicRecognitionStateTest.xml": {
+      "bytes": 1697,
+      "sha256": "0101c7a56a1b2f3bb5c9f033055a9edd05dbcfb851daeeb89591a073ddd7deb9"
+    },
+    "unit-com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest.xml": {
+      "bytes": 1994,
+      "sha256": "d3a70211322df09037722f4afbcaf52edbc7203e79e156ffd2730dcab6f823d2"
+    },
+    "unit-com.huntersandgates.society.recognition.PublicRecognitionRulesTest.xml": {
+      "bytes": 1043,
+      "sha256": "421344289792b37482a2e800e3af8114d64dc82d762a8eab3b4c844a0f6a51e4"
+    },
+    "verification.json": {
+      "bytes": 1482,
+      "sha256": "e272ee77c648b866b21d52d6ce486fb1844a0e9ed09ff16b5e7aebaac128a604"
+    },
+    "without_society.xml": {
+      "bytes": 1029,
+      "sha256": "be95dc3809db851db2cb5f0ddf81be7543b0b7d3a9b40d20d055c89a65e9df43"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47443693294,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47443693294",
+  "schema": 1,
+  "scope": "Public Hunter recognition focused development acceptance",
+  "tree": "8bf52fb083de9aeb93767dc4b85805b7a8a14b5c",
+  "verification_timezone": "America/Toronto",
+  "verified_on": "2026-12-04",
+  "visual_inspection": {
+    "captures": 4,
+    "files": [
+      "recognition_policy_off.png",
+      "recognition_policy_on.png",
+      "recognition_greeting.png",
+      "recognition_policy_reopened.png"
+    ],
+    "gui_scale": 2,
+    "language": "en_us",
+    "observations": [
+      "Policy label, toggle, enabled/disabled state and explanatory text are readable inside the policy card.",
+      "The actual greeting is visible as a complete two-line chat message beside the native witness.",
+      "The reopened policy screen shows recognition On."
+    ],
+    "resolution": [
+      1280,
+      720
+    ],
+    "reviewed_by": "root assistant",
+    "status": "passed"
+  }
+}

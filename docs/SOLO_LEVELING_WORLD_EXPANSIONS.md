@@ -1,9 +1,9 @@
 # Hunters & Gates — Solo Leveling–inspired world expansions
 
-**Status:** Approved future scope; implementation has started on this branch.
-Public Hunter recognition is the first development slice and has passed its
-focused automated checks at `09acf6ee`. Rendered singleplayer acceptance remains
-outstanding. See
+**Status:** Approved future scope; public Hunter recognition is the first
+completed development slice. Its focused automated checks, rendered client
+controls and greeting, saved-world reopening in a separate JVM, and scoped
+live-crowd dispatch measurements passed at `8899a9f4`. See
 [implementation status and verification](WORLD_EXPANSIONS_IMPLEMENTATION.md).
 The remaining expansion scope is not implemented by that first slice.
 

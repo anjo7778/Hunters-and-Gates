@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "kind": "food_credits_native_followup_index",
+  "recorded_at_utc": "2026-12-04T13:18:00Z",
+  "fidelity": "Newly assembled from retained authenticated results, tool memory and the published diagnostic source trees. This is not a byte-for-byte recovery of the unavailable earlier local history JSON.",
+  "base": {
+    "head": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+    "tree": "633c17c9c30366b26fc8133308a2b46b0cc8bcda",
+    "required_gates": 28,
+    "succeeded": 22,
+    "failed": 6,
+    "accepted": false,
+    "merged": false,
+    "published": false,
+    "activated": false
+  },
+  "principles": [
+    "Every focused result applies only to its recorded source.",
+    "Original native predicates, gameplay limits and strict verifiers remain required.",
+    "A future combined source needs all 28 original required jobs freshly successful.",
+    "No source in this index authenticates a published or installed alpha.4."
+  ],
+  "runs": [
+    {
+      "subject": "NPC bounded clearance with native combat",
+      "source": "2c403b89fae9a01723be8f43074e160f9bdfd439",
+      "run": 47308588743,
+      "outcome": "both_original_custody_cases_failed",
+      "jobs": [
+        {
+          "id": 144957820642,
+          "artifact": 15827428705,
+          "provider": "linux"
+        },
+        {
+          "id": 144957821075,
+          "artifact": 15827413939,
+          "provider": "windows"
+        }
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47308588743"
+    },
+    {
+      "subject": "NPC actual native damage observation",
+      "source": "20e7fbaaace8279bd223fb03d8eed453b2c2b592",
+      "run": 47312413035,
+      "job": 144970830239,
+      "outcome": "original_custody_case_failed",
+      "artifact": {
+        "id": 15829568173,
+        "bytes": 637710,
+        "sha256": "4f397a5a7d96085553bda8448c867f406d84d9ca5c9e186f9ea0d54ccae6aaab"
+      },
+      "facts": {
+        "actual_post_damage_events": 262,
+        "targets": 14,
+        "alive_targets": 13
+      },
+      "limits": [
+        "Digest recovered from original GitHub artifact metadata after workspace loss; prior local independent download/authentication remains recorded in retained context."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47312413035"
+    },
+    {
+      "subject": "NPC three original companions restored",
+      "source": "1a21f2cccc90a5a82257a3b309d23b3668c29396",
+      "run": 47316238600,
+      "outcome": "both_original_custody_cases_failed",
+      "jobs": [
+        {
+          "id": 144983916085,
+          "artifact": 15831229367,
+          "provider": "linux"
+        },
+        {
+          "id": 144983916202,
+          "artifact": 15831940623,
+          "provider": "windows"
+        }
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47316238600"
+    },
+    {
+      "subject": "NPC six surviving public companions restored",
+      "source": "e2c09d8334a04125ec740811ee6b1b8103ca2f7d",
+      "run": 47318877071,
+      "outcome": "both_original_custody_cases_failed",
+      "jobs": [
+        {
+          "id": 144992888679,
+          "provider": "linux",
+          "artifact": {
+            "id": 15832308986,
+            "bytes": 641139,
+            "sha256": "dd74e33b8cd6c6cacc1e202d10a631fae0451eaa593d6b0f1a68daa257e5c750"
+          }
+        },
+        {
+          "id": 144992889104,
+          "provider": "windows",
+          "artifact": {
+            "id": 15831743686,
+            "bytes": 642568,
+            "sha256": "c9574fb27a3c87da320af2e6816a19fc0dc80fd1b6b411645af17cbdf8384e6f"
+          }
+        }
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47318877071"
+    },
+    {
+      "subject": "NPC entrant provenance diagnostic",
+      "source": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+      "tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+      "run": 47325138205,
+      "outcome": "both_original_cases_failed",
+      "jobs": [
+        {
+          "id": 145014237657,
+          "provider": "linux",
+          "failure_stage": "original_altar_interaction_before_discovery",
+          "artifact": {
+            "id": 15836447676,
+            "bytes": 627092,
+            "sha256": "dc52a391d6095a011f999f3d68769af28a85fde34c14029aec38179b917597a6"
+          }
+        },
+        {
+          "id": 145014237172,
+          "provider": "windows",
+          "failure_stage": "original_4000_tick_custody_limit",
+          "artifact": {
+            "id": 15836394478,
+            "bytes": 643083,
+            "sha256": "ede9b03d509c2d988639482a286017c35da581c289ceb1a41788086fb0748662"
+          }
+        }
+      ],
+      "recovery_directory": "recovery-02934",
+      "notes": [
+        "Windows made zero assisted attacks: the added guard rejected temporary tracked-list absence and untagged native ability summons.",
+        "Native encounter completion clears tracking; the default keep-floor rule can retain living originally tagged mobs. Actual run rule value was not retained.",
+        "The original altar's dynamic AABB differs from its cached eye point. All 27 retained candidate eyes were within the boss AABB; historical 12 block-ray hit details were not retained."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47325138205"
+    },
+    {
+      "subject": "Osteoforge isolated original mastery case",
+      "source": "6a2554a9196c723b2be4be3460a7a470c261a623",
+      "run": 47309526265,
+      "job": 144960999741,
+      "outcome": "pass",
+      "artifact": {
+        "id": 15828566947,
+        "bytes": 331911,
+        "sha256": "9ee85be69f3a905f058d5c828ebd83415f17981c42399af841617d65089892e0"
+      },
+      "notes": [
+        "Two actual native damage events produced one original mastery outcome.",
+        "Historical failing conjunct remains unknown."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47309526265"
+    },
+    {
+      "subject": "Osteoforge full native-modern profile",
+      "source": "443f08fc038b819b36dd8dda64f96e53dfaac0fb",
+      "run": 47311608782,
+      "job": 144968119958,
+      "outcome": "pass",
+      "cases": 1120,
+      "artifact": {
+        "id": 15830041172,
+        "bytes": 404941,
+        "sha256": "9a81a7793cbd59c678eebb9fe4fbfbb8ea1a73ba289e9270c596de4376522e1a"
+      },
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47311608782"
+    },
+    {
+      "subject": "Original rendered ferry with actual native pose observation",
+      "source": "797725ebfa3e63d5088d7cffdac3613713dd1c7e",
+      "run": 47309607615,
+      "job": 144961271589,
+      "outcome": "pass",
+      "checks": 179,
+      "captures": 9,
+      "personally_reviewed_original_images": 3,
+      "artifact": {
+        "id": 15829002970,
+        "bytes": 3002100,
+        "sha256": "0c7e8dcaa9f3dc725861fbc9fdee6726a63b2ed74ec5dee7edb9051b9eb845c8"
+      },
+      "notes": [
+        "Two paid original journeys, original 24-second pause and same-world save/reopen passed.",
+        "All nine capture hashes verified. Historical drowning causality remains unknown."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47309607615"
+    },
+    {
+      "subject": "Original full legacy aircraft observation",
+      "source": "423730037b2be54a4918c34c89f76c3ba179fdcd",
+      "run": 47309748950,
+      "job": 144961758555,
+      "outcome": "full_suite_failed_arsenal",
+      "cases": 1122,
+      "airplane_roundtrip_tick": 3719,
+      "artifact": {
+        "id": 15829113563,
+        "bytes": 398564,
+        "sha256": "4d2fdc9cc0de6b9601081fde71bc999543fd816f7d50a27d14abb763f59ac2a1"
+      },
+      "notes": [
+        "Original aircraft round trip passed; original Arsenal cast-cost assertion failed.",
+        "Strict preserved-wallet verifier was not a whole-profile pass."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47309748950"
+    },
+    {
+      "subject": "Original full legacy Arsenal actual-call observation",
+      "source": "2dffc3c1b28e068f2f6bd15a599811d44937a262",
+      "run": 47316124750,
+      "job": 144983523124,
+      "outcome": "full_suite_failed_treasury_rain",
+      "cases": 1122,
+      "arsenal_casts_passed": 42,
+      "artifact": {
+        "id": 15831871845,
+        "bytes": 405153,
+        "sha256": "95950b8f6199e7df15ed3c0843b06bd94cb862d0a85672a60f84d4711588bb0a"
+      },
+      "notes": [
+        "Rain reported zero actual controller hits, target health loss and all channels retired. That terminal state does not identify the damage writer or retirement cause."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47316124750"
+    },
+    {
+      "subject": "Original full legacy Rain actual damage and retirement observation",
+      "source": "144d9335d152a938d8c1fbe82a306f029887f500",
+      "run": 47321564925,
+      "job": 145002084344,
+      "outcome": "full_suite_failed_first_trial_arsenal",
+      "cases": 1122,
+      "artifact": {
+        "id": 15836331969,
+        "bytes": 402740,
+        "sha256": "a9c5a8a78d6e4c95c0f22674a7f84eb015996302bbf95c0dcaed213065c4ae65"
+      },
+      "notes": [
+        "Rain passed with actual Mage hit at controller age33: incoming9, Post8.856; native controller discarded age36 after channels retired.",
+        "All42 Arsenal casts passed. Original First Trial objective failed; its 15.283204 terminal health is the player health, not duelist health.",
+        "Historical First Trial first-ready time, duelist HP and casting return sequence were not retained."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47321564925"
+    },
+    {
+      "subject": "Original complete rendered transport journeys with TRAIN coherence",
+      "source": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "tree": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+      "run": 47315092034,
+      "job": 144979963526,
+      "outcome": "pass",
+      "checks": 1376,
+      "captures": 58,
+      "personally_reviewed_original_images": 5,
+      "artifact": {
+        "id": 15837606738,
+        "bytes": 17966282,
+        "sha256": "d1606032ff12d1546e91bb65e8673afd3bc06813c467341b69e70420da2c7dde"
+      },
+      "result_sha256": "ff3482eab1fbfb9db91974c870d79ffab92a63391ef175821643b42130d13fb9",
+      "recovery_directory": "recovery-178011",
+      "notes": [
+        "Unchanged strict verifier independently replayed before executor loss; all58capture hashes verified.",
+        "Seven passenger journeys, six train/metro/air legs, six owned road vehicles, three private aircraft and two piloted flights completed with original identity/save checks.",
+        "Five original root-reviewed PNGs are recorded in root-visual-review.json. Other53were hash verified, not personally visually reviewed."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034"
+    },
+    {
+      "subject": "Reviewed full legacy room and projectile preconditions",
+      "source": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+      "tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+      "parent": "144d9335d152a938d8c1fbe82a306f029887f500",
+      "run": 47331275426,
+      "job": 145035231102,
+      "outcome": "full_suite_failed_original_airplane_return",
+      "notes": [
+        "First Trial passed in 1.242 seconds: 42 native dependencies, 491 callbacks, 490 ready callbacks and one zero-tick wait. All 29 native combo requests were accepted; 27 Post events reduced the original 520-HP duelist to zero through actual original-player native damage.",
+        "Rain passed with the elevated original target: actor Y=-58 and target Y=-52. The actual native hit occurred at controller age 30; target health was 491.144 and controller hits were one at age 35. All channels retired, with zero observer errors.",
+        "All 42 Arsenal casts passed in 25.841 seconds with zero observer errors.",
+        "The sole AIRPLANE return failure took 12.786 seconds: stage 2, depot SUCCESSFUL/30/sidings1, progress 1212001.5..1214616.4966615124, destination=true, returned=false, airborne=true. This source contains no detailed 423 aircraft observer; no failed-return conjunct cause is inferred.",
+        "The actual original ZIP was independently downloaded and hashed by a read-only hosted audit. All 3,671 retained source files and 25 pins were authenticated. The 3,386 compiled hash records were retained, but class bytes were unavailable for separate rehashing.",
+        "Root independently retrieved the original bounded audit job log and checked its SHA-256 against the saved binding. Exact summary values matched.",
+        "The original whole-suite and wallet verifiers correctly reject the AIR failure. No full-scene or future-source acceptance is claimed.",
+        "The final observer metadata compiled and the actual First Trial receipt validated in the hosted native run. No local post-outage compilation is claimed."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47331275426",
+      "cases": 1122,
+      "issue_cases": 1,
+      "artifact": {
+        "id": 15841600805,
+        "bytes": 406438,
+        "sha256": "d80ce9381ed679840c456635f0a3f865fe5b920114a3d281c5e4571da54d7df5"
+      },
+      "audit": {
+        "source": "d119a01af4d8029de8041b76e1893b1d90efacaa",
+        "run": 47334104418,
+        "job": 145044933440,
+        "authentication": "passed",
+        "original_whole_suite_replay": "failed",
+        "original_strict_legacy_replay": "failed",
+        "native_execution_performed": false,
+        "summary_blob": "8e56eedf2487726d7c5817540f231eed5db4fd6b"
+      }
+    },
+    {
+      "subject": "Original NPC native body selection and witnessed native add provenance",
+      "source": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+      "tree": "1947a876895d4555cd89f3130e8e175533cd9a1f",
+      "parent": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+      "workflow_blob": "62419e02a316fd550bc45e60739531ab732e244f",
+      "run": 47339196601,
+      "jobs": {
+        "windows": 145062339695,
+        "ubuntu": 145062340123
+      },
+      "outcome": "both_original_native_acquisition_cases_failed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47339196601",
+      "notes": [
+        "Both providers passed 20 evidence-schema tests and compiled/executed the original native acquisition, but failed stage 4 at the unchanged finite combat bound. Original boss health remained 5672.8/5672.8, with 0 attacks/hits/damage and 10 altar strikes; custody/entrant phase 5 was not reached.",
+        "At each first complete unavailable altar scan there were 2 live/ready altars and 98 positions: 18 outside native reach, 48 invalid candidate bodies and 32 rejected full swept volumes, with 0 native ray pairs. These are first-snapshot observations, not retained counters for every later scan.",
+        "Both terminal observations retained 4986 unavailable scans, 0 recoveries and 3 outward stand-off moves. Their maximum player movement was 4m; separate finder movement was honestly recorded.",
+        "The original first snapshot recorded boss noAI=true. Its later AI state and the specific colliding block/shape were not retained; no such cause is invented.",
+        "Actual native insertion observations were healthy: Ubuntu 11 successful adds up to depth 3, Windows 3 successful adds at depth 1, no false/throws/observer errors, and 0 eligibility lookups. This validates observation, not post-boss acquisition.",
+        "Read-only hosted audits authenticated actual original ZIPs, 3666 diagnostic and 3054 native selected source files per provider, 25 pin records and 3390 consistent compiled hash records. Compiled class bytes were absent and not independently rehashed.",
+        "Unchanged verify_run(run_dir,None) correctly rejected both failed native cases. Exact source-derived observer replay matched original hosted outcomes: spawn provenance passed; collection, companion and entrant checks rejected missing later-stage receipts.",
+        "Root independently retrieved both bounded audit logs and summaries; their original source/job/artifact and failure records are retained. No native retry or passing subcase substitution occurred."
+      ],
+      "artifacts": {
+        "ubuntu": {
+          "id": 15844065869,
+          "name": "food-credits-native-npc-ubuntu-latest-ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+          "bytes": 632082,
+          "official_digest": "sha256:47b7f22dd7a88948ae2ac92a03fe8c61c2919644e00ef5e2b8d64800f95cd021",
+          "actual_sha256": "47b7f22dd7a88948ae2ac92a03fe8c61c2919644e00ef5e2b8d64800f95cd021"
+        },
+        "windows": {
+          "id": 15844291982,
+          "name": "food-credits-native-npc-windows-latest-ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+          "bytes": 632081,
+          "official_digest": "sha256:b7ca56180ae0867d381d3753c5e8a826e5d473fdc49a42c1342072990c6ddeff",
+          "actual_sha256": "b7ca56180ae0867d381d3753c5e8a826e5d473fdc49a42c1342072990c6ddeff"
+        }
+      },
+      "audit": {
+        "source": "8e4f2b0eea607adbbf2909fa839a9f5e9b5ec4f3",
+        "tree": "ed84c0655557743a1863743704028f03c72468f0",
+        "run": 47341477822,
+        "jobs": {
+          "windows": 145070163314,
+          "ubuntu": 145070163912
+        },
+        "authentication": "passed_both",
+        "receipt_replay": "rejected_both",
+        "full_strict_cli_replayed": false,
+        "compiled_class_bytes_rehashed": false,
+        "native_execution_performed": false
+      }
+    }
+  ],
+  "recovery": {
+    "unavailable_local_history": {
+      "bytes": 1074008,
+      "sha256": "729ec8d7c2c84471dfdaf2c8ada03e6c06d47d230346d2b724556266235c3638",
+      "exact_bytes_recovered": false
+    },
+    "trees": {
+      "npc": "2d15733a95606cd0d747fe8b534a1e2b48807a52",
+      "train": "a7471354a702e54cd23571fdf8ef45333ad00206",
+      "legacy_proposal": "8de43d00ee52781897ac1bea2aab9dbc6869af2a"
+    },
+    "limits": [
+      "Newly serialized recovered JSON values are not claimed byte-identical to old local files.",
+      "Unavailable original result JSON/complete image-hash table remain accessible in official CI artifacts.",
+      "Recovered native-contract summaries and recomputed geometry carry explicit fidelity labels.",
+      "No original failing result is reclassified because a later source passes."
+    ]
+  },
+  "read_only_contract_audit": {
+    "run": 47336857381,
+    "job": 145054335349,
+    "source": "64a11b75ffc6696b7f3c3a1723e5e4270e6f4fbf",
+    "jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "evidence_directory": "mtr-lifecycle-contract",
+    "outcome": "static_contract_authenticated",
+    "native_execution_performed": false,
+    "historical_airplane_cause": "unknown"
+  }
+}

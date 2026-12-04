@@ -1,0 +1,225 @@
+{
+  "observed_at": "2026-12-04T11:39:50.543Z",
+  "schema": 1,
+  "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+  "head_tree": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+  "parent_sha": "797725ebfa3e63d5088d7cffdac3613713dd1c7e",
+  "branch": "diagnostic/food-credits-train-continuity-20261204",
+  "workflow_path": ".github/workflows/food-credits-train-diagnostic.yml",
+  "workflow_id": 440751433,
+  "run_id": 47315092034,
+  "run_attempt": 1,
+  "event": "push",
+  "required_job_id": 144979963526,
+  "required_job_name": "original-complete-journeys / rendered-journeys",
+  "required_count": 1,
+  "jobs": [
+    {
+      "id": 144979963526,
+      "name": "original-complete-journeys / rendered-journeys",
+      "scope": "required_full_journeys"
+    },
+    {
+      "id": 144979965720,
+      "name": "original-complete-journeys / native-modern",
+      "scope": "conditional_skipped"
+    },
+    {
+      "id": 144979966193,
+      "name": "original-complete-journeys / rendered-coastal-ferry",
+      "scope": "conditional_skipped"
+    },
+    {
+      "id": 144980014120,
+      "name": "original-complete-journeys / independent-modern-orders",
+      "scope": "conditional_skipped"
+    }
+  ],
+  "profile": {
+    "journeys_only": true,
+    "seed": 24,
+    "countries": 2,
+    "country_size": 1024,
+    "regionals": 1,
+    "profile_source": "Unchanged modern-world.yml command plus addon/build.gradle defaults",
+    "native_command_timeout_minutes": 78,
+    "job_timeout_minutes": 90
+  },
+  "scope": "Complete original rendered journeys, isolated diagnostic only; no full28 acceptance or retry",
+  "checkpoint_directory": "/tmp/hg-train-178011-ci-evidence",
+  "workflow_blob": "4a87c01e84da4707708924bc02db9d679e81d4ad",
+  "workflow_sha256": "4a446d14fe55f90ff3dc79e9a3f60e6c795ac3c66321d7bf3deb3105909d5e45",
+  "source_checkout": "/tmp/hg-train-ci-source-17801151",
+  "job": {
+    "id": 144979963526,
+    "name": "original-complete-journeys / rendered-journeys",
+    "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-04T10:21:11Z",
+    "completed_at": "2026-12-04T11:39:37Z",
+    "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144979963526",
+    "scope": "required_full_journeys"
+  },
+  "all_jobs": [
+    {
+      "id": 144979963526,
+      "name": "original-complete-journeys / rendered-journeys",
+      "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:11Z",
+      "completed_at": "2026-12-04T11:39:37Z",
+      "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144979963526",
+      "scope": "required_full_journeys"
+    },
+    {
+      "id": 144979965720,
+      "name": "original-complete-journeys / native-modern",
+      "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-04T10:21:09Z",
+      "completed_at": "2026-12-04T10:21:09Z",
+      "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144979965720",
+      "scope": "conditional_skipped"
+    },
+    {
+      "id": 144979966193,
+      "name": "original-complete-journeys / rendered-coastal-ferry",
+      "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-04T10:21:09Z",
+      "completed_at": "2026-12-04T10:21:09Z",
+      "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144979966193",
+      "scope": "conditional_skipped"
+    },
+    {
+      "id": 144980014120,
+      "name": "original-complete-journeys / independent-modern-orders",
+      "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-04T10:21:15Z",
+      "completed_at": "2026-12-04T10:21:09Z",
+      "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144980014120",
+      "scope": "conditional_skipped"
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:12Z",
+      "completed_at": "2026-12-04T10:21:13Z"
+    },
+    {
+      "number": 2,
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:13Z",
+      "completed_at": "2026-12-04T10:21:18Z"
+    },
+    {
+      "number": 3,
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:18Z",
+      "completed_at": "2026-12-04T10:21:18Z"
+    },
+    {
+      "number": 4,
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:18Z",
+      "completed_at": "2026-12-04T10:21:18Z"
+    },
+    {
+      "number": 5,
+      "name": "Install native display and software OpenGL",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:18Z",
+      "completed_at": "2026-12-04T10:21:29Z"
+    },
+    {
+      "number": 6,
+      "name": "Prepare verified complete runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:29Z",
+      "completed_at": "2026-12-04T10:21:46Z"
+    },
+    {
+      "number": 7,
+      "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:46Z",
+      "completed_at": "2026-12-04T11:38:18Z"
+    },
+    {
+      "number": 8,
+      "name": "Independently verify original frames, every paid leg and native reload evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:38:18Z",
+      "completed_at": "2026-12-04T11:39:30Z"
+    },
+    {
+      "number": 9,
+      "name": "Collect bounded scrubbed client diagnostics",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:30Z",
+      "completed_at": "2026-12-04T11:39:31Z"
+    },
+    {
+      "number": 10,
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:31Z",
+      "completed_at": "2026-12-04T11:39:33Z"
+    },
+    {
+      "number": 18,
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:33Z",
+      "completed_at": "2026-12-04T11:39:33Z"
+    },
+    {
+      "number": 19,
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:33Z",
+      "completed_at": "2026-12-04T11:39:34Z"
+    },
+    {
+      "number": 20,
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:34Z",
+      "completed_at": "2026-12-04T11:39:34Z"
+    },
+    {
+      "number": 21,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:34Z",
+      "completed_at": "2026-12-04T11:39:34Z"
+    }
+  ],
+  "source_ref_verified": true
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "frozen_for_independent_review",
+  "base_commit": "e2c09d8334a04125ec740811ee6b1b8103ca2f7d",
+  "base_tree": "2557b548574c3dfd644c988142c22a8b71b745ba",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base": {
+        "bytes": 104610,
+        "sha256": "b3a4a3cff33e7a01ffb05f59ccd095f10d5e1e19131ec2483966a516a49b80e0",
+        "git_blob": "46c098df007321d00a45adde6e71a9e5c87eef23"
+      },
+      "proposal": {
+        "bytes": 116212,
+        "sha256": "4d3352aa278e7b2cff27f13309cbbaebad16ae2cb476c457e0ce785798834c31",
+        "git_blob": "210e9d35b57aefc1ce97d4707bd5dcae3d073b0e"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "base": null,
+      "proposal": {
+        "bytes": 9601,
+        "sha256": "fada3839746c844c971d883341639521e4e52def4f69dd606ac62bfc9c507e4b",
+        "git_blob": "c654acfeff5b916cdaa72019fe03983ff93dddc2"
+      }
+    },
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "base": {
+        "bytes": 17734,
+        "sha256": "0a022890c8d72029ba8be77dd98614fb69344d3a06cab48a53eb1c10f7b581d3",
+        "git_blob": "ee92d66dcb2b6a5e1f98e93525a01bfbd7bae35d"
+      },
+      "proposal": {
+        "bytes": 23823,
+        "sha256": "22c4b1f6f00f51fc4d1edbfa5c008edf403ad600c517a680e9bcef418865a7fd",
+        "git_blob": "ed386878ee8cba8d3f6d699722ec4da0d9f4bd1d"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 32920,
+    "sha256": "ddd5735e10159f050407db7258bf8d155f328ecb3ff51eb6723b479c2fe30285",
+    "git_blob": "c092ef5b5d468b8b3967fcd270752a8571ed9f52"
+  },
+  "fixture_original_lines_removed": 0,
+  "source_mutations_outside_proposal": false,
+  "native_run_or_ref_mutation": false,
+  "api_compile_status": "passed",
+  "api_compile_seconds": 2.3506706630141707,
+  "normal_retention_followup_if_accepted": {
+    "file": "npc-entrant-combat-observation.json",
+    "byte_limit": 32768
+  },
+  "review_documents": [
+    "contract-assessment.json",
+    "unchanged-gate-comparison.json",
+    "api-compile-report.json"
+  ]
+}

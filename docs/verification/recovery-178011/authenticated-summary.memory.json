@@ -1,0 +1,1050 @@
+{
+  "schema": 1,
+  "completed_review_at": "2026-12-04T11:45:05.756850+00:00",
+  "status": "authenticated_complete_original_journeys_pass",
+  "scope": "One isolated diagnostic complete-original-journeys job; no full28 combined-source acceptance and no retries.",
+  "source": {
+    "head": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "tree": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+    "parent": "797725ebfa3e63d5088d7cffdac3613713dd1c7e",
+    "checkout": "/tmp/hg-train-ci-source-17801151",
+    "clean_before_and_after_verifier": true,
+    "source_record": "/tmp/hg-train-178011-ci-evidence/source-checkout.json",
+    "workflow_blob": "4a87c01e84da4707708924bc02db9d679e81d4ad",
+    "workflow_sha256": "4a446d14fe55f90ff3dc79e9a3f60e6c795ac3c66321d7bf3deb3105909d5e45"
+  },
+  "official_run": {
+    "id": 47315092034,
+    "name": "Food and Credits original train continuity diagnostic",
+    "head_branch": "diagnostic/food-credits-train-continuity-20261204",
+    "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "path": ".github/workflows/food-credits-train-diagnostic.yml",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 440751433,
+    "run_attempt": 1,
+    "referenced_workflows": [
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/modern-world.yml@17801151356457721a21fdf37fe162fc7c46aca2",
+        "sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+        "ref": "refs/heads/diagnostic/food-credits-train-continuity-20261204"
+      }
+    ],
+    "created_at": "2026-12-04T10:21:08Z",
+    "updated_at": "2026-12-04T11:39:38Z",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034",
+    "head_commit": {
+      "id": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "tree_id": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+      "message": "test: apply native rider coherence to original train journeys",
+      "timestamp": "2026-12-04T10:20:59Z",
+      "author": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com"
+      }
+    }
+  },
+  "required_job": {
+    "id": 144979963526,
+    "name": "original-complete-journeys / rendered-journeys",
+    "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-04T10:21:11Z",
+    "completed_at": "2026-12-04T11:39:37Z",
+    "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144979963526",
+    "scope": "required_full_journeys"
+  },
+  "hosted_steps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:12Z",
+      "completed_at": "2026-12-04T10:21:13Z"
+    },
+    {
+      "number": 2,
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:13Z",
+      "completed_at": "2026-12-04T10:21:18Z"
+    },
+    {
+      "number": 3,
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:18Z",
+      "completed_at": "2026-12-04T10:21:18Z"
+    },
+    {
+      "number": 4,
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:18Z",
+      "completed_at": "2026-12-04T10:21:18Z"
+    },
+    {
+      "number": 5,
+      "name": "Install native display and software OpenGL",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:18Z",
+      "completed_at": "2026-12-04T10:21:29Z"
+    },
+    {
+      "number": 6,
+      "name": "Prepare verified complete runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:29Z",
+      "completed_at": "2026-12-04T10:21:46Z"
+    },
+    {
+      "number": 7,
+      "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T10:21:46Z",
+      "completed_at": "2026-12-04T11:38:18Z"
+    },
+    {
+      "number": 8,
+      "name": "Independently verify original frames, every paid leg and native reload evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:38:18Z",
+      "completed_at": "2026-12-04T11:39:30Z"
+    },
+    {
+      "number": 9,
+      "name": "Collect bounded scrubbed client diagnostics",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:30Z",
+      "completed_at": "2026-12-04T11:39:31Z"
+    },
+    {
+      "number": 10,
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:31Z",
+      "completed_at": "2026-12-04T11:39:33Z"
+    },
+    {
+      "number": 18,
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:33Z",
+      "completed_at": "2026-12-04T11:39:33Z"
+    },
+    {
+      "number": 19,
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:33Z",
+      "completed_at": "2026-12-04T11:39:34Z"
+    },
+    {
+      "number": 20,
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:34Z",
+      "completed_at": "2026-12-04T11:39:34Z"
+    },
+    {
+      "number": 21,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T11:39:34Z",
+      "completed_at": "2026-12-04T11:39:34Z"
+    }
+  ],
+  "conditional_jobs": [
+    {
+      "id": 144979965720,
+      "name": "original-complete-journeys / native-modern",
+      "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-04T10:21:09Z",
+      "completed_at": "2026-12-04T10:21:09Z",
+      "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144979965720",
+      "scope": "conditional_skipped"
+    },
+    {
+      "id": 144979966193,
+      "name": "original-complete-journeys / rendered-coastal-ferry",
+      "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-04T10:21:09Z",
+      "completed_at": "2026-12-04T10:21:09Z",
+      "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144979966193",
+      "scope": "conditional_skipped"
+    },
+    {
+      "id": 144980014120,
+      "name": "original-complete-journeys / independent-modern-orders",
+      "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-04T10:21:15Z",
+      "completed_at": "2026-12-04T10:21:09Z",
+      "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034/job/144980014120",
+      "scope": "conditional_skipped"
+    }
+  ],
+  "profile": {
+    "journeys_only": true,
+    "seed": 24,
+    "countries": 2,
+    "country_size": 1024,
+    "regionals": 1,
+    "profile_source": "Unchanged modern-world.yml command plus addon/build.gradle defaults",
+    "native_command_timeout_minutes": 78,
+    "job_timeout_minutes": 90
+  },
+  "artifact": {
+    "artifact_id": 15837606738,
+    "run_id": 47315092034,
+    "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "size_in_bytes": 17966282,
+    "sha256": "d1606032ff12d1546e91bb65e8673afd3bc06813c467341b69e70420da2c7dde",
+    "zip_members": 60,
+    "uncompressed_bytes": 20707020,
+    "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted"
+  },
+  "result": {
+    "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/result.json",
+    "sha256": "ff3482eab1fbfb9db91974c870d79ffab92a63391ef175821643b42130d13fb9",
+    "status": "passed",
+    "source_commit": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "recorded_at": "2026-12-04T11:38:17.052184020Z",
+    "fixture": "modern_complete",
+    "fixture_total_limit_millis": 4500000,
+    "checks": 1376,
+    "first_check": "acknowledged the visible native MTR beta warning through Escape",
+    "last_check": "final native shutdown completed",
+    "check_order_preserved_in_authenticated_original": true
+  },
+  "original_strict_verifier": {
+    "started_at": "2026-12-04T11:41:07.709232+00:00",
+    "completed_at": "2026-12-04T11:42:11.278774+00:00",
+    "command": [
+      "python",
+      "-B",
+      "/tmp/hg-train-ci-source-17801151/tools/verify_modern_journeys.py",
+      "--evidence",
+      "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted",
+      "--expected-source",
+      "17801151356457721a21fdf37fe162fc7c46aca2",
+      "--expected-seed",
+      "24"
+    ],
+    "returncode": 0,
+    "verifier_sha256": "0cbf9cd81e2513f5729a5671ed5f08ae65dec35fa332ed16fa717436724ac175",
+    "source_head": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "source_tree": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+    "source_clean_after": true,
+    "stdout": "{\n  \"source_commit\": \"17801151356457721a21fdf37fe162fc7c46aca2\",\n  \"seed\": 24,\n  \"facilities\": 8,\n  \"identities\": {\n    \"roads\": \"3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95\",\n    \"construction\": \"096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0\",\n    \"rail\": \"9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345\",\n    \"cities\": \"22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882\",\n    \"facilities\": \"f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19\"\n  },\n  \"native_vehicles\": 5,\n  \"checks\": 1376,\n  \"runtime_cost\": {\n    \"server_ticks\": 62348,\n    \"transport_passes\": 62251,\n    \"returned_work_items\": 202729,\n    \"resource_samples\": 3120,\n    \"sampled_chunk_holders_max\": 5894,\n    \"sampled_visible_entities_max\": 82,\n    \"sampled_jvm_heap_used_max_bytes\": 8337342816,\n    \"sampled_jvm_heap_committed_max_bytes\": 8589934592,\n    \"server_tick_mean_nanos\": 14194970.036408545,\n    \"server_tick_max_nanos\": 38432054505\n  },\n  \"screenshots\": 58,\n  \"passenger_journeys\": 7,\n  \"native_legs\": 6,\n  \"owned_original_frames\": 6,\n  \"owned_private_aircraft\": 3,\n  \"piloted_private_flights\": 2,\n  \"road_navigation_verified\": true\n}\n",
+    "stderr": ""
+  },
+  "verified_counts": {
+    "source_commit": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "seed": 24,
+    "facilities": 8,
+    "identities": {
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19"
+    },
+    "native_vehicles": 5,
+    "checks": 1376,
+    "runtime_cost": {
+      "server_ticks": 62348,
+      "transport_passes": 62251,
+      "returned_work_items": 202729,
+      "resource_samples": 3120,
+      "sampled_chunk_holders_max": 5894,
+      "sampled_visible_entities_max": 82,
+      "sampled_jvm_heap_used_max_bytes": 8337342816,
+      "sampled_jvm_heap_committed_max_bytes": 8589934592,
+      "server_tick_mean_nanos": 14194970.036408545,
+      "server_tick_max_nanos": 38432054505
+    },
+    "screenshots": 58,
+    "passenger_journeys": 7,
+    "native_legs": 6,
+    "owned_original_frames": 6,
+    "owned_private_aircraft": 3,
+    "piloted_private_flights": 2,
+    "road_navigation_verified": true
+  },
+  "journey_receipts": [
+    {
+      "origin": "f/0/1/bus_stop/0",
+      "destination": "f/0/1/bus_terminal/0",
+      "ticket": "3d5d6492-f9c8-464a-b88e-1209c30f2b28",
+      "gold_before": 929936,
+      "gold_after": 929935,
+      "journey": "bus",
+      "fare": 1,
+      "native_vehicle": "598946cc-e50c-3b39-96f3-8e02e1a1cffb",
+      "travelled_metres": 183.82793363356026,
+      "legs": []
+    },
+    {
+      "origin": "f/0/1/bus_terminal/0",
+      "destination": "f/1/0/rail_station/0",
+      "ticket": "2144fcdc-2814-459f-93c5-b986174b0c02",
+      "gold_before": 929935,
+      "gold_after": 929921,
+      "journey": "border_taxi",
+      "fare": 14,
+      "native_vehicle": "e3c03a4b-96d1-32e9-8390-a7a25ab4cf19",
+      "travelled_metres": 1706.8125435717643,
+      "legs": []
+    },
+    {
+      "origin": "f/0/1/rail_station/0",
+      "destination": "f/1/0/rail_station/0",
+      "ticket": "3d884a7d-c8b3-4314-bc2a-e53f8a31b546",
+      "gold_before": 908321,
+      "gold_after": 908319,
+      "journey": "international_train",
+      "fare": 2,
+      "native_vehicle": null,
+      "travelled_metres": null,
+      "legs": [
+        {
+          "mode": "INTERNATIONAL_RAIL",
+          "native_vehicle": "3511404497456202975",
+          "native_model": "light_rail_3r_rht",
+          "origin": "f/0/1/rail_station/0",
+          "destination": "f/1/0/rail_station/0",
+          "start_tick": 16044,
+          "arrival_tick": 17441,
+          "travelled_metres": 1555.5221974704914,
+          "maximum_observed_step": 52.167284169317995,
+          "maximum_altitude": 92.97486910375167,
+          "countries": [
+            0,
+            1
+          ],
+          "alighting": {
+            "server_tick": 17495,
+            "server_position": [
+              426.5,
+              85,
+              -126.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "3511404497456202975",
+            "leg": 1,
+            "client_position_after_exit": [
+              426.5,
+              85,
+              -126.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "-6029723023061445171",
+            "distance_squared": 0,
+            "expected_platform_position": [
+              426.5,
+              85,
+              -126.5
+            ],
+            "client_tick_after_exit": 17494,
+            "journey": "international_train"
+          },
+          "rider_observation": {
+            "maximum_raw_head_distance": 36.78406384604745,
+            "maximum_compared_pitch": 0.0008245080564851636,
+            "original_jump_per_tick": 12,
+            "original_jump_base": 8,
+            "native_renderer_comparisons": 2,
+            "deferred_samples": 4,
+            "maximum_pose_error": 25.53744759228134,
+            "coherent_pose_limit": 8
+          },
+          "leg": 1
+        }
+      ]
+    },
+    {
+      "origin": "f/1/0/rail_station/0",
+      "destination": "f/0/1/rail_station/0",
+      "ticket": "8fa11e3e-50d2-4a43-9373-91468ec24821",
+      "gold_before": 908319,
+      "gold_after": 908317,
+      "journey": "return_train",
+      "fare": 2,
+      "native_vehicle": null,
+      "travelled_metres": null,
+      "legs": [
+        {
+          "mode": "INTERNATIONAL_RAIL",
+          "native_vehicle": "1715739851061700789",
+          "native_model": "light_rail_3r_rht",
+          "origin": "f/1/0/rail_station/0",
+          "destination": "f/0/1/rail_station/0",
+          "start_tick": 28067,
+          "arrival_tick": 29471,
+          "travelled_metres": 1561.5254608460737,
+          "maximum_observed_step": 14.096982724030262,
+          "maximum_altitude": 92.9746460023611,
+          "countries": [
+            1,
+            0
+          ],
+          "alighting": {
+            "server_tick": 29527,
+            "server_position": [
+              -772.5,
+              85,
+              -430.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "1715739851061700789",
+            "leg": 1,
+            "client_position_after_exit": [
+              -772.5,
+              85,
+              -430.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "8803335293437193946",
+            "distance_squared": 0,
+            "expected_platform_position": [
+              -772.5,
+              85,
+              -430.5
+            ],
+            "client_tick_after_exit": 29525,
+            "journey": "return_train"
+          },
+          "rider_observation": {
+            "maximum_raw_head_distance": 16.131021526889914,
+            "maximum_compared_pitch": 0.0005726932892408115,
+            "original_jump_per_tick": 12,
+            "original_jump_base": 8,
+            "native_renderer_comparisons": 2,
+            "deferred_samples": 1,
+            "maximum_pose_error": 4.204844157959502,
+            "coherent_pose_limit": 8
+          },
+          "leg": 1
+        }
+      ]
+    },
+    {
+      "origin": "f/1/0/metro_station/0",
+      "destination": "f/1/0/metro_station/1",
+      "ticket": "65c51e8b-3bef-48fe-a52b-5532720c1c1f",
+      "gold_before": 908317,
+      "gold_after": 908313,
+      "journey": "metro_transfer",
+      "fare": 4,
+      "native_vehicle": null,
+      "travelled_metres": null,
+      "legs": [
+        {
+          "mode": "METRO",
+          "native_vehicle": "1715739851061700789",
+          "native_model": "light_rail_3r_rht",
+          "origin": "f/1/0/metro_station/0",
+          "destination": "f/1/0/rail_station/0",
+          "start_tick": 34616,
+          "arrival_tick": 35310,
+          "travelled_metres": 648.6486748696668,
+          "maximum_observed_step": 23.565546950292685,
+          "maximum_altitude": 91,
+          "countries": [
+            1
+          ],
+          "alighting": {
+            "server_tick": 35373,
+            "server_position": [
+              426.5,
+              85,
+              -126.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "1715739851061700789",
+            "leg": 1,
+            "client_position_after_exit": [
+              426.5,
+              85,
+              -126.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "-6029723023061445171",
+            "distance_squared": 0,
+            "expected_platform_position": [
+              426.5,
+              85,
+              -126.5
+            ],
+            "client_tick_after_exit": 35372,
+            "journey": "metro_transfer"
+          },
+          "rider_observation": {
+            "maximum_raw_head_distance": 42.53139608165456,
+            "maximum_compared_pitch": 0.004702043478672539,
+            "original_jump_per_tick": 12,
+            "original_jump_base": 8,
+            "native_renderer_comparisons": 2,
+            "deferred_samples": 12,
+            "maximum_pose_error": 15.312959944341827,
+            "coherent_pose_limit": 8
+          },
+          "leg": 1
+        },
+        {
+          "mode": "METRO",
+          "native_vehicle": "1715739851061700789",
+          "native_model": "light_rail_3r_rht",
+          "origin": "f/1/0/rail_station/0",
+          "destination": "f/1/0/metro_station/1",
+          "start_tick": 36904,
+          "arrival_tick": 37353,
+          "travelled_metres": 284.63443024907167,
+          "maximum_observed_step": 13.392947267041908,
+          "maximum_altitude": 85.96510751055794,
+          "countries": [
+            1
+          ],
+          "alighting": {
+            "server_tick": 37416,
+            "server_position": [
+              546.5,
+              85,
+              -206.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "1715739851061700789",
+            "leg": 2,
+            "client_position_after_exit": [
+              546.5,
+              85,
+              -206.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "549409097893279443",
+            "distance_squared": 0,
+            "expected_platform_position": [
+              546.5,
+              85,
+              -206.5
+            ],
+            "client_tick_after_exit": 37415,
+            "journey": "metro_transfer"
+          },
+          "rider_observation": {
+            "maximum_raw_head_distance": 15.60349135219817,
+            "maximum_compared_pitch": 0,
+            "original_jump_per_tick": 12,
+            "original_jump_base": 8,
+            "native_renderer_comparisons": 2,
+            "deferred_samples": 2,
+            "maximum_pose_error": 3.502316753261675,
+            "coherent_pose_limit": 8
+          },
+          "leg": 2
+        }
+      ]
+    },
+    {
+      "origin": "f/0/1/airport/0",
+      "destination": "f/1/0/airport/0",
+      "ticket": "c5e19ba7-b71e-4b23-9952-697e62934701",
+      "gold_before": 908313,
+      "gold_after": 908308,
+      "journey": "passenger_flight",
+      "fare": 5,
+      "native_vehicle": null,
+      "travelled_metres": null,
+      "legs": [
+        {
+          "mode": "FLIGHT",
+          "native_vehicle": "-6133646448118902707",
+          "native_model": "a320",
+          "origin": "f/0/1/airport/0",
+          "destination": "f/1/0/airport/0",
+          "start_tick": 39855,
+          "arrival_tick": 42520,
+          "travelled_metres": 9134.149128986899,
+          "maximum_observed_step": 898.7375117796445,
+          "maximum_altitude": 387,
+          "countries": [
+            0,
+            -1,
+            1
+          ],
+          "alighting": {
+            "server_tick": 42524,
+            "server_position": [
+              546.5,
+              75,
+              237.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "-6133646448118902707",
+            "leg": 1,
+            "client_position_after_exit": [
+              546.5,
+              75,
+              237.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "-7479560335042713930",
+            "distance_squared": 0,
+            "expected_platform_position": [
+              546.5,
+              75,
+              237.5
+            ],
+            "client_tick_after_exit": 42521,
+            "journey": "passenger_flight"
+          },
+          "rider_observation": {
+            "maximum_raw_head_distance": 419.07321831509415,
+            "maximum_compared_pitch": 0.39893671089254273,
+            "original_jump_per_tick": 12,
+            "original_jump_base": 8,
+            "native_renderer_comparisons": 34,
+            "deferred_samples": 202,
+            "maximum_pose_error": 417.06491566966116,
+            "coherent_pose_limit": 8
+          },
+          "leg": 1
+        }
+      ]
+    },
+    {
+      "origin": "f/1/0/airport/0",
+      "destination": "f/0/1/airport/0",
+      "ticket": "41663426-0947-4b5f-b6b4-875d2b5c0e98",
+      "gold_before": 908308,
+      "gold_after": 907808,
+      "journey": "private_charter",
+      "fare": 500,
+      "native_vehicle": null,
+      "travelled_metres": null,
+      "legs": [
+        {
+          "mode": "FLIGHT",
+          "native_vehicle": "398799139053887213",
+          "native_model": "a320",
+          "origin": "f/1/0/airport/0",
+          "destination": "f/0/1/airport/0",
+          "start_tick": 56985,
+          "arrival_tick": 59732,
+          "travelled_metres": 9173.093843340868,
+          "maximum_observed_step": 352.6092987729195,
+          "maximum_altitude": 387,
+          "countries": [
+            1,
+            -1,
+            0
+          ],
+          "alighting": {
+            "server_tick": 59737,
+            "server_position": [
+              -834.5,
+              75,
+              -82.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "398799139053887213",
+            "leg": 1,
+            "client_position_after_exit": [
+              -834.5,
+              75,
+              -82.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "-7376641567922539980",
+            "distance_squared": 0,
+            "expected_platform_position": [
+              -834.5,
+              75,
+              -82.5
+            ],
+            "client_tick_after_exit": 59731,
+            "journey": "private_charter"
+          },
+          "rider_observation": {
+            "maximum_raw_head_distance": 240.6510054535161,
+            "maximum_compared_pitch": 0.46115024586818487,
+            "original_jump_per_tick": 12,
+            "original_jump_base": 8,
+            "native_renderer_comparisons": 34,
+            "deferred_samples": 285,
+            "maximum_pose_error": 238.8041742923327,
+            "coherent_pose_limit": 8
+          },
+          "leg": 1
+        }
+      ]
+    }
+  ],
+  "rider_coherence": [
+    {
+      "journey": "international_train",
+      "leg": 1,
+      "maximum_raw_head_distance": 36.78406384604745,
+      "maximum_compared_pitch": 0.0008245080564851636,
+      "original_jump_per_tick": 12,
+      "original_jump_base": 8,
+      "native_renderer_comparisons": 2,
+      "deferred_samples": 4,
+      "maximum_pose_error": 25.53744759228134,
+      "coherent_pose_limit": 8
+    },
+    {
+      "journey": "return_train",
+      "leg": 1,
+      "maximum_raw_head_distance": 16.131021526889914,
+      "maximum_compared_pitch": 0.0005726932892408115,
+      "original_jump_per_tick": 12,
+      "original_jump_base": 8,
+      "native_renderer_comparisons": 2,
+      "deferred_samples": 1,
+      "maximum_pose_error": 4.204844157959502,
+      "coherent_pose_limit": 8
+    },
+    {
+      "journey": "metro_transfer",
+      "leg": 1,
+      "maximum_raw_head_distance": 42.53139608165456,
+      "maximum_compared_pitch": 0.004702043478672539,
+      "original_jump_per_tick": 12,
+      "original_jump_base": 8,
+      "native_renderer_comparisons": 2,
+      "deferred_samples": 12,
+      "maximum_pose_error": 15.312959944341827,
+      "coherent_pose_limit": 8
+    },
+    {
+      "journey": "metro_transfer",
+      "leg": 2,
+      "maximum_raw_head_distance": 15.60349135219817,
+      "maximum_compared_pitch": 0,
+      "original_jump_per_tick": 12,
+      "original_jump_base": 8,
+      "native_renderer_comparisons": 2,
+      "deferred_samples": 2,
+      "maximum_pose_error": 3.502316753261675,
+      "coherent_pose_limit": 8
+    },
+    {
+      "journey": "passenger_flight",
+      "leg": 1,
+      "maximum_raw_head_distance": 419.07321831509415,
+      "maximum_compared_pitch": 0.39893671089254273,
+      "original_jump_per_tick": 12,
+      "original_jump_base": 8,
+      "native_renderer_comparisons": 34,
+      "deferred_samples": 202,
+      "maximum_pose_error": 417.06491566966116,
+      "coherent_pose_limit": 8
+    },
+    {
+      "journey": "private_charter",
+      "leg": 1,
+      "maximum_raw_head_distance": 240.6510054535161,
+      "maximum_compared_pitch": 0.46115024586818487,
+      "original_jump_per_tick": 12,
+      "original_jump_base": 8,
+      "native_renderer_comparisons": 34,
+      "deferred_samples": 285,
+      "maximum_pose_error": 238.8041742923327,
+      "coherent_pose_limit": 8
+    }
+  ],
+  "coherence_interpretation": {
+    "rail_metro_total_deferred_samples": 19,
+    "reason_scope": "Counter combines DEFER_DELAYED_POSITION and DEFER_SAME_NATIVE_TICK. Original bounded log tail no longer contains these earlier per-reason lines.",
+    "direct_evidence": "International and metro-leg1 maximum errors exceed8m and their deferred counters are positive. Return and metro-leg2 maxima stay below8m; by the unchanged decision function their1 and2 deferrals respectively are same-native-tick.",
+    "unchanged_thresholds": "8m coherent pose limit;23m light_rail_3r_rht+32m gives55m head allowance; original8+12*elapsedTicks step bound; original deadlines.",
+    "renderer_parity": "Each train/metro leg records2 actual native renderer comparisons of3 local points at squared error<1e-10; observed pitch maxima are retained, not generalized to arbitrary train slopes.",
+    "historical_limit": "This passing successor and the retained historical offline geometry do not by themselves prove old packet timing or the cause of every prior failure."
+  },
+  "tickets": {
+    "passenger_flight": {
+      "gold_before": 908313,
+      "new_player_tickets": [
+        "c5e19ba7-b71e-4b23-9952-697e62934701"
+      ],
+      "other_actor_ticket_count": 0,
+      "mode": "FLIGHT",
+      "other_actor_tickets": [],
+      "origin": "f/0/1/airport/0",
+      "gold_after": 908308,
+      "destination": "f/1/0/airport/0",
+      "server_message": "Ticket reserved for 5 Gold; boarding eligibility in 0 game seconds.",
+      "client_gold": 908308,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    },
+    "international_train": {
+      "gold_before": 908321,
+      "new_player_tickets": [
+        "3d884a7d-c8b3-4314-bc2a-e53f8a31b546"
+      ],
+      "other_actor_ticket_count": 0,
+      "mode": "RAIL",
+      "other_actor_tickets": [],
+      "origin": "f/0/1/rail_station/0",
+      "gold_after": 908319,
+      "destination": "f/1/0/rail_station/0",
+      "server_message": "Ticket reserved for 2 Gold; boarding eligibility in 0 game seconds.",
+      "client_gold": 908319,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    },
+    "metro_transfer": {
+      "gold_before": 908317,
+      "new_player_tickets": [
+        "65c51e8b-3bef-48fe-a52b-5532720c1c1f"
+      ],
+      "other_actor_ticket_count": 0,
+      "mode": "METRO",
+      "other_actor_tickets": [],
+      "origin": "f/1/0/metro_station/0",
+      "gold_after": 908313,
+      "destination": "f/1/0/metro_station/1",
+      "server_message": "Ticket reserved for 4 Gold; boarding eligibility in 0 game seconds.",
+      "client_gold": 908313,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    },
+    "private_charter": {
+      "gold_before": 908308,
+      "new_player_tickets": [
+        "41663426-0947-4b5f-b6b4-875d2b5c0e98"
+      ],
+      "other_actor_ticket_count": 0,
+      "mode": "CHARTER",
+      "other_actor_tickets": [],
+      "origin": "f/1/0/airport/0",
+      "gold_after": 907808,
+      "destination": "f/0/1/airport/0",
+      "server_message": "Aircraft chartered for 500 Gold. Board its open doors within 45 game minutes; the reservation ends at arrival or cancellation.",
+      "client_gold": 907808,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    },
+    "return_train": {
+      "gold_before": 908319,
+      "new_player_tickets": [
+        "8fa11e3e-50d2-4a43-9373-91468ec24821"
+      ],
+      "other_actor_ticket_count": 0,
+      "mode": "RAIL",
+      "other_actor_tickets": [],
+      "origin": "f/1/0/rail_station/0",
+      "gold_after": 908317,
+      "destination": "f/0/1/rail_station/0",
+      "server_message": "Ticket reserved for 2 Gold; boarding eligibility in 0 game seconds.",
+      "client_gold": 908317,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  "saved_wallet": 769208,
+  "reload": {
+    "city_terrain_resampled": false,
+    "game_tick_delta": 94,
+    "wallet": 769208,
+    "native_fleet": [
+      "-8981499790332899060",
+      "-4204955693794801193",
+      "398799139053887213",
+      "1715739851061700789",
+      "3511404497456202975"
+    ],
+    "identities": {
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95"
+    },
+    "native_millis_delta": 4700,
+    "deed_preserved": true
+  },
+  "reloaded_native_passenger_tickets": {
+    "tickets": [
+      "3d884a7d-c8b3-4314-bc2a-e53f8a31b546",
+      "8fa11e3e-50d2-4a43-9373-91468ec24821",
+      "65c51e8b-3bef-48fe-a52b-5532720c1c1f",
+      "c5e19ba7-b71e-4b23-9952-697e62934701",
+      "41663426-0947-4b5f-b6b4-875d2b5c0e98"
+    ],
+    "duplicate_ticket_count": 0,
+    "route_preload_requests": 0,
+    "arrived_count": 5
+  },
+  "reloaded_road_vehicles": {
+    "exact_vehicle_records": 6,
+    "border_taxi_ticket": "2144fcdc-2814-459f-93c5-b986174b0c02",
+    "registrations": [
+      "fd315aef-72f2-4386-9f0c-3520bd0d2e61",
+      "c4e1b6a8-63b2-4cad-a68d-6f0f5444bcd8",
+      "2db87ad1-5449-4381-924a-2e06957aa0f4",
+      "0a92ccfe-36b9-466b-a2ba-1dc9091b8928",
+      "bf748fe5-1539-4614-89da-3009eaae9125",
+      "f159fd03-3e31-4242-855f-3f82a3cadefd"
+    ],
+    "bus_ticket": "3d5d6492-f9c8-464a-b88e-1209c30f2b28",
+    "native_components_and_inventory": "Exact saved native SNBT retained before recollection"
+  },
+  "reloaded_private_aircraft": {
+    "registrations": [
+      "7448a70b-605d-44ba-a75d-d0dd80c7d744",
+      "7f2a973d-0c2d-4aa5-a3e2-5646886abdfe",
+      "4a9ea3d9-e7bf-48e8-8713-74acaeae8719"
+    ],
+    "owner_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "native_data_sha256": [
+      "c3dade18c27cfd258101b2f6732677b0aab5ba169770836be91de750f16c92db",
+      "5d1f5436b0bbafbe10338637d304c8a3fc1309c125c74c5c2b5790d967f8213b",
+      "0fdd6ff989a0fd48fa2e4b44fa62d28c367302a232693537f92c849ba84e4845"
+    ],
+    "native_entities": [
+      "a8d1af1a-3c0c-3dc8-99f5-e89210af122d",
+      "bbb4cca2-2756-3371-a3e6-9ac187fe8a7d",
+      "024725ee-9063-3791-a4c8-378f75289869"
+    ],
+    "duplicate_body_count": 0,
+    "exact_vehicle_records": 3
+  },
+  "reopened_vehicle_recollection": {
+    "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "garage": "f/0/1/parking/0",
+    "native_saved_sha256": "b32d758f77815110f52b9a3a01225865234825dcb69fe07000167496f6f75597",
+    "after_reload": true,
+    "registration": "bf748fe5-1539-4614-89da-3009eaae9125",
+    "native_entity": "97dd0ea7-145f-31ed-8109-edebf1f19731",
+    "purchase_price": 6400,
+    "seats": 11,
+    "model": "huntersgates:city_bus"
+  },
+  "reopened_private_aircraft_storage": {
+    "native_data_sha256": "e93bbe58bbf4c98844b68e00ba7193dc2c9051d8840115fc85cd4402795d09bb",
+    "owner_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "duplicate_body_count": 0,
+    "native_entity": "bbb4cca2-2756-3371-a3e6-9ac187fe8a7d",
+    "registration": "7f2a973d-0c2d-4aa5-a3e2-5646886abdfe"
+  },
+  "observer_protection": {
+    "entry_entity_invulnerable": false,
+    "saved_game_mode": "survival",
+    "exit_server_tick": 61728,
+    "last_cancelled_server_tick": 56347,
+    "entry_server_tick": 2303,
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "active": false,
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative.",
+    "entity_or_ability_state_modified": false,
+    "cancelled_mob_damage_events": 400,
+    "saved_entity_invulnerable": false,
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "removed_before_checkpoint": true,
+    "attackers": {
+      "slrdungeons:harpy_hunter": 79,
+      "slrdungeons:kobold_spearman": 3,
+      "slrdungeons:ice_revenant": 93,
+      "slrdungeons:harpy": 69,
+      "slrdungeons:wind_screecher": 65,
+      "slrdungeons:serpent_cultist": 3,
+      "slrdungeons:kobold_warrior": 1,
+      "slrdungeons:toxic_crawler": 61,
+      "slrdungeons:frost_wolf": 26
+    },
+    "reopened_original_state_verified": true,
+    "entry_ability_invulnerable": false,
+    "saved_ability_invulnerable": false,
+    "entry_game_mode": "survival"
+  },
+  "screenshots": {
+    "count": 58,
+    "all_original_png_sha256_match": true,
+    "manifest": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/screenshot-authentication.json",
+    "root_review_frames": [
+      {
+        "name": "return_train_leg1_boarded",
+        "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/return_train_leg1_boarded.png",
+        "size_in_bytes": 231364,
+        "sha256": "dd6d0a0ad97763cbe522f926b40155764807abf82e68ff3be46396749fe51204",
+        "width": 1280,
+        "height": 720,
+        "world_frame": 23369
+      },
+      {
+        "name": "return_train_leg1_moving",
+        "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/return_train_leg1_moving.png",
+        "size_in_bytes": 342036,
+        "sha256": "2a6d711d526b45ce31a0868d51605f9d8f6618d237af01885049268a9eb73390",
+        "width": 1280,
+        "height": 720,
+        "world_frame": 23507
+      },
+      {
+        "name": "return_train_leg1_arrival",
+        "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/return_train_leg1_arrival.png",
+        "size_in_bytes": 333242,
+        "sha256": "1ea7b8ec1eba0145e28482f06abf1c3fabc89c33064216b5dbf1d335a39d3447",
+        "width": 1280,
+        "height": 720,
+        "world_frame": 24808
+      },
+      {
+        "name": "reopened_property",
+        "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/reopened_property.png",
+        "size_in_bytes": 75546,
+        "sha256": "cfa4b5a6c997f77e8fdb58c2b677beac81edaf77131d2398314f22711dcbda9f",
+        "width": 1280,
+        "height": 720,
+        "world_frame": 69946
+      },
+      {
+        "name": "vehicle_reopened_city_bus",
+        "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted/vehicle_reopened_city_bus.png",
+        "size_in_bytes": 611784,
+        "sha256": "e6911f39192578b4f40cab4f7d2c499fd00844239b8770d5906c121a62377483",
+        "width": 1280,
+        "height": 720,
+        "world_frame": 69746
+      }
+    ]
+  },
+  "source_observation_limit": "Original reusable workflow does not retain before/after per-source-file manifests. Source is bound by official exact push run/ref/tree, original result source_commit, clean matching checkout and exact verifier identity.",
+  "no_native_or_workflow_rerun": true
+}

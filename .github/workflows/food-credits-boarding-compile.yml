@@ -1,0 +1,99 @@
+{
+  "name": "Food/Credits boarding compile-only qualification",
+  "on": {
+    "push": {
+      "branches": [
+        "diagnostic/food-credits-boarding-compile-20261204"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "food-credits-boarding-compile-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "compile-boarding-observation": {
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 15,
+      "steps": [
+        {
+          "uses": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "uses": "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "with": {
+            "distribution": "temurin",
+            "java-version": "21"
+          }
+        },
+        {
+          "name": "Bind exact compile-only checkout and original source files",
+          "id": "source",
+          "shell": "python {0}",
+          "run": "from pathlib import Path\nimport hashlib, json, os, subprocess\n\nroot = Path.cwd()\nout = root / \"test-results/boarding-compile\"\nout.mkdir(parents=True, exist_ok=True)\nactual = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\nif actual != os.environ[\"GITHUB_SHA\"]:\n    raise SystemExit(\"Checkout is not the exact diagnostic source.\")\nif subprocess.check_output([\"git\", \"status\", \"--porcelain\", \"--untracked-files=no\"], text=True).strip():\n    raise SystemExit(\"Tracked source was changed before qualification.\")\npaths = [\"addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeCostMixinPlugin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingClientObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingGuardObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingMovementObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingNetworkObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingPacketObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingPositionObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingTeleportAckObservationMixin.java\",\"addon/src/clientTest/resources/huntersgates.client_test.modern_cost.mixins.json\",\"tests/test_native_boarding_rejection.py\",\"tools/verify_modern_journeys.py\",\"tools/verify_native_boarding_rejection.py\",\"addon/build.gradle\",\"addon/settings.gradle\",\"addon/gradle.properties\",\"addon/dependencies.lock.json\",\"addon/gradle/wrapper/gradle-wrapper.properties\",\"tools/fetch_addon_dependencies.py\",\"tools/packlib.py\",\"tools/prepare_wukong_provider.py\",\"wukong-port-compile/build.gradle\",\".github/workflows/food-credits-boarding-compile.yml\",\".github/workflows/modern-world.yml\",\"pack.lock.json\",\"tools/compatibility.py\"]\nrows = []\nfor name in paths:\n    path = root / name\n    if not path.is_file() or path.is_symlink():\n        raise SystemExit(\"Missing or linked original source: \" + name)\n    raw = path.read_bytes()\n    git_blob = hashlib.sha1((\"blob \" + str(len(raw)) + \"\\0\").encode() + raw).hexdigest()\n    expected = subprocess.check_output([\"git\", \"rev-parse\", actual + \":\" + name], text=True).strip()\n    if git_blob != expected:\n        raise SystemExit(\"Original source bytes differ from Git: \" + name)\n    rows.append({\"path\": name, \"git_blob\": git_blob, \"sha256\": hashlib.sha256(raw).hexdigest(), \"size\": len(raw)})\nrecord = {\"schema\": 1, \"kind\": \"boarding_compile_source\", \"source_commit\": actual,\n          \"source_tree\": subprocess.check_output([\"git\", \"rev-parse\", \"HEAD^{tree}\"], text=True).strip(),\n          \"scope\": \"Compile and retained-report validator controls only; no native client or gameplay acceptance.\",\n          \"files\": rows}\nencoded = (json.dumps(record, indent=2) + \"\\n\").encode(\"utf-8\")\nif len(encoded) > 65536:\n    raise SystemExit(\"Bounded source.json exceeds64KiB.\")\n(out / \"source.json\").write_bytes(encoded)\nprint(\"HG_BOARDING_COMPILE_SOURCE \" + json.dumps({\"source_commit\": actual, \"source_tree\": record[\"source_tree\"], \"files\": len(rows)}))\n"
+        },
+        {
+          "name": "Run all twelve original boarding validator controls",
+          "id": "controls",
+          "shell": "python {0}",
+          "run": "from pathlib import Path\nimport json, os, unittest\n\nout = Path(\"test-results/boarding-compile\")\nout.mkdir(parents=True, exist_ok=True)\nsuite = unittest.defaultTestLoader.discover(\"tests\", pattern=\"test_native_boarding_rejection.py\")\nif suite.countTestCases() != 12:\n    raise SystemExit(\"The original twelve boarding validator controls must all be selected.\")\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nrecord = {\"schema\": 1, \"kind\": \"boarding_compile_validator_controls\", \"source_commit\": os.environ[\"GITHUB_SHA\"],\n          \"tests\": result.testsRun, \"failures\": len(result.failures), \"errors\": len(result.errors),\n          \"skipped\": len(result.skipped), \"expected_failures\": len(result.expectedFailures),\n          \"unexpected_successes\": len(result.unexpectedSuccesses),\n          \"scope\": \"Synthetic validator controls; not native or network execution evidence.\"}\nencoded = (json.dumps(record, indent=2) + \"\\n\").encode(\"utf-8\")\nif len(encoded) > 65536:\n    raise SystemExit(\"Bounded validator-controls.json exceeds64KiB.\")\n(out / \"validator-controls.json\").write_bytes(encoded)\nprint(\"HG_BOARDING_COMPILE_CONTROLS \" + json.dumps(record))\nif (result.testsRun != 12 or not result.wasSuccessful() or result.skipped\n        or result.expectedFailures or result.unexpectedSuccesses):\n    raise SystemExit(\"Every original boarding validator control must execute and pass.\")\n"
+        },
+        {
+          "name": "Prepare verified complete runtime",
+          "id": "dependencies",
+          "run": "python tools/fetch_addon_dependencies.py --full-pack"
+        },
+        {
+          "name": "Compile the exact existing journey prelaunch targets without starting Minecraft",
+          "id": "compile",
+          "working-directory": "addon",
+          "timeout-minutes": 8,
+          "shell": "bash",
+          "run": "set -o pipefail\n./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar 2>&1 | tee ../test-results/boarding-compile.raw.log\n"
+        },
+        {
+          "name": "Authenticate compiled original classes, available pins and clean provider source",
+          "id": "outputs",
+          "shell": "python {0}",
+          "run": "from pathlib import Path\nimport hashlib, json, os, subprocess, sys\n\nroot = Path.cwd()\nout = root / \"test-results/boarding-compile\"\nsys.path.insert(0, str(root / \"tools\"))\nimport packlib\nimport fetch_addon_dependencies\nimport prepare_wukong_provider\n\ndef file_record(path):\n    if not path.is_file() or path.is_symlink():\n        raise ValueError(\"Missing or linked compiled artifact: \" + str(path))\n    digest = hashlib.sha256()\n    with path.open(\"rb\") as stream:\n        for chunk in iter(lambda: stream.read(65536), b\"\"):\n            digest.update(chunk)\n    return {\"path\": str(path.relative_to(root)), \"size\": path.stat().st_size, \"sha256\": digest.hexdigest()}\n\n_, lock = packlib.validate(root)\npins = []\nfor pin in fetch_addon_dependencies.dependencies(root, lock):\n    row = file_record(root / \"addon/.runtime-libs\" / pin[\"filename\"])\n    if row[\"size\"] != pin[\"size\"] or row[\"sha256\"] != pin[\"sha256\"]:\n        raise ValueError(\"Pinned available dependency differs: \" + pin[\"filename\"])\n    row[\"identity\"] = packlib.dependency_identity(pin)\n    pins.append(row)\njava_sources = [\"addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeCostMixinPlugin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingClientObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingGuardObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingMovementObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingNetworkObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingPacketObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingPositionObservationMixin.java\",\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingTeleportAckObservationMixin.java\"]\ncompiled = []\nfor name in java_sources:\n    relative = Path(name).relative_to(\"addon/src/clientTest/java\").with_suffix(\".class\")\n    compiled.append(file_record(root / \"addon/build/classes/java/clientTest\" / relative))\nresource = root / \"addon/build/resources/clientTest/huntersgates.client_test.modern_cost.mixins.json\"\ncompiled_resource = file_record(resource)\nsource_resource = root / \"addon/src/clientTest/resources/huntersgates.client_test.modern_cost.mixins.json\"\nif resource.read_bytes() != source_resource.read_bytes():\n    raise ValueError(\"Prepared client-test mixin configuration changed.\")\nupstream = root / \".wukong-upstream\"\nupstream_head = subprocess.check_output([\"git\", \"-C\", str(upstream), \"rev-parse\", \"HEAD\"], text=True).strip()\nupstream_status = subprocess.check_output([\"git\", \"-C\", str(upstream), \"status\", \"--porcelain\", \"--untracked-files=all\"], text=True)\nif upstream_head != prepare_wukong_provider.SOURCE or upstream_status.strip():\n    raise ValueError(\"Provider upstream is not the original clean pinned source.\")\nif subprocess.check_output([\"git\", \"status\", \"--porcelain\", \"--untracked-files=no\"], text=True).strip():\n    raise ValueError(\"Tracked source changed during compile-only qualification.\")\nrecord = {\"schema\": 1, \"kind\": \"boarding_compile_outputs\", \"source_commit\": os.environ[\"GITHUB_SHA\"],\n          \"scope\": \"Available pinned artifacts and compiled classes only; native mixin application and journey remain untested.\",\n          \"available_pinned_artifacts\": pins, \"compiled_original_top_level_classes\": compiled,\n          \"compiled_mixin_resource\": compiled_resource,\n          \"provider_upstream\": {\"source_commit\": upstream_head, \"clean\": True},\n          \"native_execution_requested\": False, \"mixin_runtime_application_verified\": False,\n          \"full_source_acceptance\": False}\nencoded = (json.dumps(record, indent=2) + \"\\n\").encode(\"utf-8\")\nif len(encoded) > 65536:\n    raise SystemExit(\"Bounded compiled.json exceeds64KiB.\")\n(out / \"compiled.json\").write_bytes(encoded)\nprint(\"HG_BOARDING_COMPILE_OUTPUTS \" + json.dumps({\"source_commit\": record[\"source_commit\"],\n      \"available_pins\": len(pins), \"compiled_top_level_classes\": len(compiled),\n      \"provider_upstream\": upstream_head, \"native_execution_requested\": False,\n      \"mixin_runtime_application_verified\": False}))\n"
+        },
+        {
+          "name": "Retain bounded compile-only receipts and scrubbed compiler output",
+          "if": "always()",
+          "shell": "python {0}",
+          "env": {
+            "SOURCE_OUTCOME": "${{ steps.source.outcome }}",
+            "CONTROLS_OUTCOME": "${{ steps.controls.outcome }}",
+            "DEPENDENCIES_OUTCOME": "${{ steps.dependencies.outcome }}",
+            "COMPILE_OUTCOME": "${{ steps.compile.outcome }}",
+            "OUTPUTS_OUTCOME": "${{ steps.outputs.outcome }}"
+          },
+          "run": "from pathlib import Path\nimport hashlib, json, os, sys\nsys.path.insert(0, \"tools\")\nfrom compatibility import scrub\n\nout = Path(\"test-results/boarding-compile\")\nout.mkdir(parents=True, exist_ok=True)\nraw_log = Path(\"test-results/boarding-compile.raw.log\")\nlog = {\"status\": \"missing\", \"original_bytes\": 0, \"retained_bytes\": 0}\nif raw_log.is_file() and not raw_log.is_symlink():\n    size = raw_log.stat().st_size\n    limit = 2 * 1024 * 1024\n    with raw_log.open(\"rb\") as stream:\n        stream.seek(max(0, size - limit))\n        tail = stream.read(limit)\n    lines = tail.decode(\"utf-8\", errors=\"replace\").splitlines(keepends=True)\n    if size > limit and lines:\n        lines = lines[1:]\n    kept = [line for line in lines if len(line.encode(\"utf-8\")) <= 16384]\n    clean = scrub(\"\".join(kept)).encode(\"utf-8\")[-limit:].decode(\"utf-8\", errors=\"ignore\").encode(\"utf-8\")\n    (out / \"compile.scrubbed.log\").write_bytes(clean)\n    log = {\"status\": \"bounded_scrubbed_tail\", \"original_bytes\": size, \"retained_bytes\": len(clean),\n           \"sha256\": hashlib.sha256(clean).hexdigest(), \"overlong_lines_omitted\": len(lines) - len(kept)}\nreceipts = []\nfor name in (\"source.json\", \"validator-controls.json\", \"compiled.json\"):\n    path = out / name\n    row = {\"path\": name, \"status\": \"missing\"}\n    if path.is_file() and not path.is_symlink():\n        with path.open(\"rb\") as stream:\n            data = stream.read(65537)\n        if len(data) > 65536:\n            raise SystemExit(\"Unexpected oversized qualification receipt: \" + name)\n        row.update(status=\"retained\", size=len(data), sha256=hashlib.sha256(data).hexdigest())\n    receipts.append(row)\nrecord = {\"schema\": 1, \"kind\": \"boarding_compile_retention\", \"source_commit\": os.environ[\"GITHUB_SHA\"],\n          \"scope\": \"Compile-only source/linkage and synthetic verifier controls; no native mixin application or gameplay acceptance.\",\n          \"outcomes\": {key: os.environ.get(key, \"unavailable\") for key in\n                       (\"SOURCE_OUTCOME\", \"CONTROLS_OUTCOME\", \"DEPENDENCIES_OUTCOME\", \"COMPILE_OUTCOME\", \"OUTPUTS_OUTCOME\")},\n          \"receipts\": receipts, \"compile_log\": log,\n          \"limits\": {\"json_files\": 4, \"json_file_bytes\": 65536, \"log_files\": 1, \"log_file_bytes\": 2097152,\n                     \"max_files\": 5, \"max_total_bytes\": 2359296}}\nencoded = (json.dumps(record, indent=2) + \"\\n\").encode(\"utf-8\")\nif len(encoded) > 65536:\n    raise SystemExit(\"Bounded retention receipt exceeded64KiB.\")\n(out / \"retention.json\").write_bytes(encoded)\nprint(\"HG_BOARDING_COMPILE_RECEIPT \" + json.dumps(record))\n"
+        },
+        {
+          "uses": "actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "if": "always()",
+          "with": {
+            "name": "food-credits-boarding-compile-${{ github.sha }}",
+            "path": "test-results/boarding-compile/",
+            "if-no-files-found": "error",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}

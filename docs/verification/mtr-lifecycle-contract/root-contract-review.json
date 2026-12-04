@@ -1,0 +1,21 @@
+{
+  "kind": "root_review_of_authenticated_pinned_mtr_lifecycle",
+  "source_commit": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+  "workflow_commit": "64a11b75ffc6696b7f3c3a1723e5e4270e6f4fbf",
+  "run_id": 47336857381,
+  "job_id": 145054335349,
+  "jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+  "original_job_log_sha256": "95516663cbcec210a6bcc70a6e7cf9f2d5efa7dbca29f6bacd0e22e743dbefbe",
+  "root_reviewed_complete_constructor_stop_private_tick": true,
+  "findings": [
+    "stop() delegates save(false) and returns without a stopped flag",
+    "private tick(long) advances this instance clock and native simulation without a stop guard",
+    "constructor allocates instance caches and restores saved time without a direct tick or scheduler start",
+    "existing reopened-copy fixture performs one explicit tick and asserts original simulator clock unchanged"
+  ],
+  "limitations": [
+    "Static contract evidence does not establish the cause of historical AIR return failure",
+    "Complete side effects of omitted loader and save helpers were not independently read from the artifact"
+  ],
+  "behavior_change_authorized_by_these_findings": false
+}

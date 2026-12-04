@@ -1,0 +1,27 @@
+{
+  "status": "reviewed",
+  "base": "e2c09d8334a04125ec740811ee6b1b8103ca2f7d",
+  "parsed_changes": [
+    "workflow display name",
+    "isolated diagnostic branch",
+    "one added always-run bounded entrant observation validation/retention step"
+  ],
+  "original_jobs_equal_after_removing_added_observation_step": true,
+  "original_run_and_strict_verifier_steps_byte_equal": true,
+  "original_damage_and_six_companion_validators_byte_equal": true,
+  "original_timeout_minutes": 30,
+  "fixture_wall_seconds": 240,
+  "fixture_gametest_ticks": 16000,
+  "custody_ticks": 4000,
+  "matrix": {
+    "os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ]
+  },
+  "fail_fast": false,
+  "new_receipt": "npc-entrant-combat-observation.json",
+  "new_receipt_byte_limit": 32768,
+  "zero_attempts_allowed": true,
+  "native_execution_performed": false
+}

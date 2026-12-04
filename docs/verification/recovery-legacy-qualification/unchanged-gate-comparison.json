@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "base_source": "144d9335d152a938d8c1fbe82a306f029887f500",
+  "base_tree": "ef20120389de58ae6bf19773878c7c7fa59004c5",
+  "review_tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+  "scope": "Review-only coherent full legacy fixture qualification; no native execution or ref/branch/commit mutation.",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/FirstTrialArsenalObservation.java",
+      "blob": "c650ee39073bd600ce5bb90e9c3e2a0ab870681c",
+      "sha256": "32b19a40d354292951a30318667d8a1e80af210f31557cbf86643464e54df605",
+      "bytes": 14686,
+      "base_blob": null,
+      "base_sha256": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/JudgmentRoomReachabilityGameTests.java",
+      "blob": "ac378432cb3f2e4deee59e66e0da682fc675e247",
+      "sha256": "2ec7161292c89ca539d2d4a2eb6665781b7c32af3bd284bb6b253d494ed74e4e",
+      "bytes": 42452,
+      "base_blob": "79b361402d854d25f85cee4dcc82c0db08a21841",
+      "base_sha256": "0081cccbacc186e7d423f22875a3323c2607673f966e7a6ca22521728156f058"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java",
+      "blob": "5eec87324e8dcf12b38d7c91c2e8e9415c853e66",
+      "sha256": "c0fcdcf0c86be3cb8a000cc45fc863547524f9d18008b58dae8d5be31d7371a8",
+      "bytes": 26501,
+      "base_blob": "dae36f73f7a05004d1cc20477768d9a88b018806",
+      "base_sha256": "413b6b58c50781883369b4e2b0b87936330fb671bfd44d0d3c309541ec5c8902"
+    },
+    {
+      "path": ".github/workflows/food-credits-legacy-qualification.yml",
+      "blob": "bf26d2b92e72a74190862f1549ca7d95d5fe2daf",
+      "sha256": "7efd264d47b24cafcea64cff3642b1fb110774243455651b8b7599143f070b83",
+      "bytes": 24693,
+      "base_blob": null,
+      "base_sha256": null
+    }
+  ],
+  "original_annotations_unchanged": true,
+  "original_assertion_calls_unchanged": {
+    "h.assertTrue(": 23,
+    "h.fail(": 2,
+    "h.succeed(": 1
+  },
+  "original_native_call_expression_counts_unchanged": {
+    "OsteoforgeNativeSwitchWindow.ready(p)": 5,
+    "patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag())": 3,
+    "p.serverLevel().isPositionEntityTicking(p.blockPosition())": 1,
+    "mobs.stream().anyMatch(m->m.tickCount==0)": 1
+  },
+  "harness_full_reversal_to_base": true,
+  "rain_matches_reviewed_sha256": "c0fcdcf0c86be3cb8a000cc45fc863547524f9d18008b58dae8d5be31d7371a8",
+  "workflow_raw_full_reversal_to_base": true,
+  "workflow_base_blob": "0af823e70c7e154d3b4590340308170c23101795",
+  "native_command": "timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runGameTestServer --max-workers=2",
+  "native_command_sha256": "b613a199026403b5edf9928ddea34180ba030a2c076e8afc9a5ff2dbebfee630",
+  "native_command_raw_unchanged": true,
+  "profile": "pack-cities-transport-society-food-mods-currency-mod-preserve-baseline-no-tacz",
+  "filter": "",
+  "original_cases": 1122,
+  "pinned_artifacts": 25,
+  "job_minutes": 35,
+  "native_minutes": 20,
+  "kill_after_seconds": 30,
+  "original_strict_legacy_arsenal_rain_verifiers_unchanged": true,
+  "original_actions_dependency_preparation_and_upstream_guards_unchanged": true,
+  "first_trial": {
+    "room": 1,
+    "advanced": false,
+    "timeout_ticks": 1000,
+    "scheduled_failure_delay": 990,
+    "real_melee_hits": 12,
+    "real_guards": 3,
+    "duelist_defeat_still_required": true,
+    "preparation_chunks": 42,
+    "new_ticket": false,
+    "new_native_ticks": false,
+    "observer_bytes": 65536,
+    "first_rows": 16,
+    "last_rows": 48,
+    "separate_first_last_post_rows": true
+  },
+  "workflow_changes": [
+    "Branch/job/artifact/output labels identify the coherent qualification.",
+    "Existing prelaunch check additionally rejects a prior FirstTrial receipt.",
+    "Existing all1122 XML reader additionally requires the original FirstTrial case exactly once.",
+    "Existing collector additionally retains the bounded FirstTrial receipt.",
+    "New always-run validator checks only source, identity, bounds and actual-observation consistency.",
+    "Existing source manifest additionally includes this new diagnostic workflow."
+  ],
+  "original_upload_paths_retained": true,
+  "permissions": {
+    "contents": "read"
+  },
+  "branch": "diagnostic/food-credits-legacy-qualification-20261204",
+  "local_validation": {
+    "three_source_api_compile": {
+      "status": "passed",
+      "seconds": 2.456518346996745,
+      "classes": 6,
+      "compiler": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2/bin/javac",
+      "heap_limit_mib": 256,
+      "java_release": 21,
+      "gradle": false,
+      "native_runtime": false,
+      "source_sha256": {
+        "addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/JudgmentRoomReachabilityGameTests.java": "2ec7161292c89ca539d2d4a2eb6665781b7c32af3bd284bb6b253d494ed74e4e",
+        "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java": "c0fcdcf0c86be3cb8a000cc45fc863547524f9d18008b58dae8d5be31d7371a8",
+        "addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/FirstTrialArsenalObservation.java": "7af40e319796dc96fee7bc889cd1e95bc96b1648877ea8621c1c7f44689b008b"
+      }
+    },
+    "final_observer_delta": "Only first/last actual Post snapshot fields/capture/output followed the successful compile; not recompiled after executor became unavailable.",
+    "initial_workflow_python_blocks_ast_parsed": true,
+    "reconstructed_workflow_yaml_representation_not_locally_reparsed": true
+  },
+  "review": {
+    "currency_agent": "Approved exact observerc650ee39 and harnessac378432 against original79b36140; preserves call order/count, predicates, passive reads, bounds and cleanup.",
+    "root": "Pending exact recovered tree review."
+  }
+}

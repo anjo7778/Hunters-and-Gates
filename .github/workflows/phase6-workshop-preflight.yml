@@ -9,10 +9,12 @@ on:
       - 'tools/verify_phase6_workshop_windows.py'
       - 'tools/verify_god_acquisition.py'
       - 'tools/verify_npc_aegis_acquisition.py'
+      - 'tools/verify_npc_altar_ground_route.py'
       - 'tests/test_phase6_workshop_preflight.py'
       - 'tests/test_phase6_workshop_windows.py'
       - 'tests/test_god_acquisition.py'
       - 'tests/test_npc_aegis_evidence.py'
+      - 'tests/test_npc_altar_ground_route.py'
       - '.github/workflows/phase6-workshop-preflight.yml'
 
 permissions:
@@ -47,6 +49,8 @@ jobs:
           python -m unittest discover -s tests -p test_phase6_workshop_preflight.py -v
           python -m unittest discover -s tests -p test_god_acquisition.py -v
           python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+      - name: Verify supported NPC ground-route evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v
       - name: Prepare verified native dependencies
         id: deps
         run: python tools/fetch_addon_dependencies.py --full-pack
@@ -72,6 +76,12 @@ jobs:
       - name: Independently require the single NPC acquisition and original custody receipts
         if: always()
         run: python tools/verify_npc_aegis_acquisition.py --source "$EXACT_SOURCE" --output test-results/phase6-preflight/npc-aegis-acquisition
+      - name: Require complete original-world NPC ground-route evidence
+        if: always()
+        run: >-
+          python -B tools/verify_npc_altar_ground_route.py
+          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json
+          --source-sha "$EXACT_SOURCE" --require-complete
       - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
         if: always()
         shell: python {0}
@@ -94,6 +104,10 @@ jobs:
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'npc-companion-restoration.json': 'npc-companion-restoration.json',
+              'npc-entrant-combat-observation.json': 'npc-entrant-combat-observation.json',
+              'npc-native-spawn-provenance-observation.json': 'npc-native-spawn-provenance-observation.json',
+              'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',
               'npc-core-collection-observation.json': 'npc-core-collection-observation.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
               'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
@@ -107,7 +121,11 @@ jobs:
               if not path.is_file() or path.is_symlink():
                   unavailable[name] = 'missing_or_linked'
                   continue
-              limit = 64 * 1024 if name == 'npc-core-collection-observation.json' else 8 * 1024 * 1024
+              limit = {'npc-core-collection-observation.json': 64 * 1024,
+                       'npc-companion-restoration.json': 8 * 1024,
+                       'npc-entrant-combat-observation.json': 32 * 1024,
+                       'npc-native-spawn-provenance-observation.json': 64 * 1024,
+                       'npc-altar-ground-route-observation.json': 32 * 1024}.get(name, 8 * 1024 * 1024)
               with path.open('rb') as stream:
                   data = stream.read(limit + 1)
               if len(data) > limit:
@@ -198,6 +216,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify supported NPC ground-route evidence controls
+        run: |
+          python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Prepare hash-verified pinned native dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Compile exact combined production and fixture classes
@@ -228,6 +250,12 @@ jobs:
         run: >-
           python tools/verify_npc_aegis_acquisition.py --source "$env:EXACT_SOURCE"
           --output test-results/phase6-windows/npc-aegis-acquisition
+      - name: Require complete original-world NPC ground-route evidence
+        if: always()
+        run: >-
+          python -B tools/verify_npc_altar_ground_route.py
+          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json
+          --source-sha "$env:EXACT_SOURCE" --require-complete
       - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
         if: always()
         shell: python {0}
@@ -250,6 +278,10 @@ jobs:
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'npc-companion-restoration.json': 'npc-companion-restoration.json',
+              'npc-entrant-combat-observation.json': 'npc-entrant-combat-observation.json',
+              'npc-native-spawn-provenance-observation.json': 'npc-native-spawn-provenance-observation.json',
+              'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',
               'npc-core-collection-observation.json': 'npc-core-collection-observation.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
               'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
@@ -263,7 +295,11 @@ jobs:
               if not path.is_file() or path.is_symlink():
                   unavailable[name] = 'missing_or_linked'
                   continue
-              limit = 64 * 1024 if name == 'npc-core-collection-observation.json' else 8 * 1024 * 1024
+              limit = {'npc-core-collection-observation.json': 64 * 1024,
+                       'npc-companion-restoration.json': 8 * 1024,
+                       'npc-entrant-combat-observation.json': 32 * 1024,
+                       'npc-native-spawn-provenance-observation.json': 64 * 1024,
+                       'npc-altar-ground-route-observation.json': 32 * 1024}.get(name, 8 * 1024 * 1024)
               with path.open('rb') as stream:
                   data = stream.read(limit + 1)
               if len(data) > limit:

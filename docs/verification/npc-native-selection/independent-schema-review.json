@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "independent_final_npc_fixture_altar_schema_review",
+  "base_commit": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+  "java": {
+    "blob": "547910b545d964a7410767ad477232b1507254bc",
+    "sha256": "ad46241d8a5dd0f3fa5a5acebc3ecbd4756995b95543fa713080a3064c50c911",
+    "review_blob": "712958281b4674e95905941cc2252db820ee3146"
+  },
+  "verifier": {
+    "blob": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+    "bytes": 38147,
+    "sha256": "c793d39a7c7b779edc188680e2d7f70e3610161ce316270f5d2a83392f84d82d",
+    "git_blob": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+    "sha1": "4ba2fc0137a5e7d09952c70f2edffcc18b311ef6"
+  },
+  "tests": {
+    "blob": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+    "bytes": 40646,
+    "sha256": "e3fd2527cb7c35196aeb9bcc299ed5f4b1143f4f686acb74f3ea8019dcf16580",
+    "git_blob": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+    "sha1": "3c2a1e3970137bcf3d99abf455554930a6bb9e0c"
+  },
+  "outcome": "Approved source/schema logic for focused hosted verification; no local compile, Python execution or native run.",
+  "checks": [
+    "Complete verify_evidence/verify_run/main suffix is byte-identical to the original02934 verifier. Original native single-case/XML, source/compiled manifest, fresh marker, custody/inventory/ledger and NBT byte/hash checks remain.",
+    "Original melee verifier body is byte-identical. Original altar identity/body/room/window/remaining-search and later even-tick recovery checks remain.",
+    "New altar scan accounting matches the frozen Java: at most4 originals,49 candidate positions per ready altar,2 native ray pairs per ray-rejected position,392maximum rays and exclusive per-altar/global buckets.",
+    "First two actual blocked returns per ray-tested altar are retained and tied to exact altar/index, same candidate, ordered nearest-inset then centre aim. Finite coordinates, capped native reach, original ray/block cutoff and selected-original rejection are checked.",
+    "Initial review identified a reachable zero-normalized aim when current eye lies inside the selected body. The final schema explicitly accepts only exact coincident eye/end and actual MISS/block/any entity position at that eye, with selected_original_altar=false; all nonzero rays still span full capped reach.",
+    "New stand-off records must follow a failed complete scan, preserve original participants, report both actual before/after displacements, retain the player4m cap, explicitly avoid claiming that cap for the finder, increase original altar distance, fit original ticket/combat bounds and20tick cadence.",
+    "20 static test methods versus14 before:12original method bodies unchanged,2schema-dependent methods updated,6new methods covering scans/rays/native reach/unready originals/movement/zero-ray cases. These are parser controls, not claimed native evidence."
+  ],
+  "test_delta": {
+    "old_count": 14,
+    "new_count": 20,
+    "unchanged_count": 12,
+    "changed": [
+      "test_altar_receipt_fields_are_mandatory_even_without_a_wait"
+    ],
+    "renamed": [
+      "test_altar_candidate_geometry_is_finite_and_all_27_buckets_close"
+    ],
+    "added": [
+      "test_altar_candidate_geometry_is_finite_and_complete_scan_buckets_close",
+      "test_altar_scan_cannot_borrow_another_altar_counts_or_forge_rays",
+      "test_unready_original_altar_cannot_invent_candidate_or_ray_work",
+      "test_altar_policy_and_native_body_reach_are_not_substitutable",
+      "test_bounded_native_pick_returns_cannot_hide_selected_or_out_of_ray_results",
+      "test_coincident_original_native_aim_is_blocked_without_fabricating_a_ray",
+      "test_ordinary_stand_off_keeps_original_player_cap_and_discloses_finder_distance"
+    ]
+  },
+  "api_evidence": {
+    "blob": "98232dedad5c2e06848d8f6449b572909f804591",
+    "reviewed": "Pinned Player.canInteractWithEntity invokes AABB.distanceToSqr(Vec3); new ProjectileUtil invocation compilation/linkage is still unproven."
+  },
+  "unresolved_static_blockers": [],
+  "required_remaining": [
+    "Root final exact diagnostic workflow binding and observer-retention validation review.",
+    "Hosted original schema unittest step, Java compilation, Mixin linkage and original native NPC run."
+  ],
+  "supersedes_python_blobs": [
+    "27208ef9dda4bade7ed9789c5e7c31c3058d5ab9",
+    "bd09a231a2322963b533831f85c8b9736f8962a4"
+  ],
+  "source_mutations_performed": false,
+  "tests_executed": false,
+  "native_execution_performed": false
+}

@@ -1,9 +1,9 @@
 # Focused original NPC acquisition on Linux; no complete-source acceptance is implied.
-name: Food and Credits original NPC damage diagnostic
+name: Food and Credits original NPC companion restoration diagnostic
 'on':
   push:
     branches:
-    - diagnostic/food-credits-npc-damage-20261204
+    - diagnostic/food-credits-npc-companions-20261204
 permissions:
   contents: read
 concurrency:
@@ -115,6 +115,59 @@ jobs:
         output.mkdir(parents=True, exist_ok=True)
         (output / 'damage-observation-validation.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
         print(json.dumps(result, indent=2))
+    - name: Require and retain exact original companion restoration observations
+      if: always()
+      shell: python {0}
+      run: |
+        import hashlib, json, os, uuid
+        from pathlib import Path
+        run = Path('addon/build/gametest-npc-aegis-acquisition')
+        source = run / 'npc-companion-restoration.json'
+        output = Path(os.environ['DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        if not source.is_file() or source.is_symlink():
+            raise SystemExit('Missing original companion restoration observation.')
+        with source.open('rb') as stream:
+            raw = stream.read(8193)
+        if len(raw) > 8192:
+            raise SystemExit('Original companion restoration observation exceeds eight KiB.')
+        (output / source.name).write_bytes(raw)
+        row = json.loads(raw)
+        def require(value, message):
+            if not value:
+                raise SystemExit(message)
+        require(row.get('schema') == 1 and row.get('scope') == 'original_native_companions_after_discovery'
+                and row.get('source_commit') == os.environ['EXACT_SOURCE']
+                and row.get('status') == 'restoration_guards_passed' and row.get('full_acceptance') is False,
+                'Companion observation has the wrong scope, source or verdict.')
+        require(row.get('fresh_world_run') == (run / 'fresh-world.marker').read_text().strip()
+                and row.get('stage') == 5 and row.get('boss_dead') is True
+                and row.get('original_deaths') == 1 and row.get('original_drops') == 1
+                and row.get('original_core_owner') == row.get('finder'),
+                'Companions did not resume after the original witnessed discovery and finder-bound drop.')
+        for key in ('fresh_world_run', 'instance', 'finder', 'finder_body', 'original_drop', 'original_core_owner'):
+            uuid.UUID(row[key])
+        resumed, excluded = row.get('resumed', []), row.get('excluded', [])
+        require(len(resumed) == 3 and len(excluded) == 4, 'Original companion/control counts changed.')
+        require(len({value['body'] for value in resumed + excluded} | {row['finder_body']}) == 8
+                and len({value['profile'] for value in resumed + excluded} | {row['finder']}) == 8,
+                'Companions overlap the original finder or excluded control identities.')
+        for value in resumed + excluded:
+            uuid.UUID(value['body']); uuid.UUID(value['profile'])
+        for value in resumed:
+            require(value.get('original_admission') is True and value.get('no_ai') is False
+                    and value.get('instance') == row['instance'], 'A resumed original admission guard failed.')
+            for key in ('player', 'gate', 'party', 'instance'):
+                uuid.UUID(value[key])
+                require(value[key] == resumed[0][key], 'Resumed companions do not share the original native party.')
+        require(sum(value.get('removed') is True for value in excluded) == 1
+                and all(value.get('removed') is True or value.get('no_ai') is True for value in excluded),
+                'A revoked control was resumed or the discarded original was replaced.')
+        (output / 'companion-restoration-validation.json').write_text(json.dumps({
+            'scope': 'original_native_companion_restoration', 'status': 'complete', 'full_acceptance': False,
+            'source_commit': os.environ['EXACT_SOURCE'], 'bytes': len(raw),
+            'sha256': hashlib.sha256(raw).hexdigest(), 'resumed_originals': 3, 'excluded_originals': 4,
+        }, indent=2) + '\n')
     - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
       if: always()
       shell: python {0}
@@ -183,3 +236,4 @@ jobs:
       matrix:
         os:
         - ubuntu-latest
+        - windows-latest

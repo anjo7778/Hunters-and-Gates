@@ -146,6 +146,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         long firstAltarGeometryRecovery=-1;
         boolean waitingForAltarGeometry;
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        record OriginalHelper(SocietyHunterProfile profile,NativeAegisDiscovery.NpcParty party){}
+        final java.util.Map<HunterEntity,OriginalHelper> originalHelpers=new java.util.IdentityHashMap<>();
+        final Set<HunterEntity> authorityControlHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
         Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
@@ -164,6 +167,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         double largestNavigationStep;
         boolean copiedDropDenied,missingRosterDenied,nativeReturn,wardObserved,staleBearerDenied,tradeObserved;
         boolean playerCoreClearancePrepared;
+        boolean companionsPausedForBoss,companionsResumed;
         boolean entryTicketsReleased,originalGateUnloaded,loadedGateContradictionDenied,missingWitnessDenied;
         boolean copiedBodyDenied,discardedBodyWitnessDenied,deadRosterDenied,duplicateRosterDenied,missingParticipantDenied,staleSessionDenied;
         boolean fundedEscrowReloaded,restoredEscrowReloaded,npcLedgerReloaded,retiredOriginalDenied;
@@ -249,6 +253,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(!row.hasUUID("id")||!row.hasUUID("profile")||!(dungeon.getEntity(row.getUUID("id")) instanceof HunterEntity body))return false;
                 helper.assertTrue(nativeHelpers.contains(body),"Only the donor's observed actual helper spawn supplies raid bodies");
                 var p=civic.data.getHunterProfile(row.getUUID("profile"));
+                var party=NativeAegisDiscovery.npcParty(body,instance.id());
+                helper.assertTrue(p!=null&&party!=null&&party.finder().equals(p.hunterId)&&party.body().equals(body.getUUID()),
+                    "Each original helper begins with its exact native profile and private admission before the boss-only pause");
+                originalHelpers.put(body,new OriginalHelper(p,party));
                 if(raidBody==null&&profiles.contains(p)){raidBody=body;finderProfile=p;}
                 // The fixture moves directly to the original boss room. Keep
                 // these same native bodies loaded until their own combat move;
@@ -260,11 +268,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking");
             helper.assertTrue(originalEntryChunks.size()<=4,"The native radius-bounded helper entry occupies at most four pinned chunks");
             for(var body:nativeHelpers)if(body!=raidBody)body.setNoAi(true);
+            companionsPausedForBoss=nativeHelpers.stream().filter(body->body!=raidBody).allMatch(HunterEntity::isNoAi);
+            helper.assertTrue(companionsPausedForBoss,"Every nonwinning original helper is paused through the attributed boss kill");
             admittedParty=NativeAegisDiscovery.npcParty(raidBody,instance.id());
             helper.assertTrue(admittedParty!=null
                     &&!instance.participants().contains(finderProfile.hunterId),
                 "The exact helper is authorized through the actual player participant and native roster, without adding an NPC participant");
             revokedHelper=nativeHelpers.stream().filter(body->body!=raidBody).findFirst().orElseThrow();
+            authorityControlHelpers.add(revokedHelper);
             revokedHelper.setNoAi(false);
             helper.assertTrue(NativeAegisDiscovery.npcParty(revokedHelper,instance.id())!=null,
                 "A second actual native body begins with its own witnessed admission");
@@ -336,6 +347,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }finally{active.put("hs_active_gate_npcs",exactRows.copy());forged.discard();}
             var otherBodies=nativeHelpers.stream().filter(body->body!=raidBody&&body!=revokedHelper).limit(2).toList();
             helper.assertTrue(otherBodies.size()==2,"Native active-session refusals use two other original helpers");
+            authorityControlHelpers.addAll(otherBodies);
             staleSessionDenied=true;
             var keys=List.of("hs_active_gate_party_id","slr_dungeon_instance");
             for(int i=0;i<keys.size();i++){
@@ -349,6 +361,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             var retired=nativeHelpers.stream().filter(body->body!=raidBody&&body!=revokedHelper&&!otherBodies.contains(body))
                 .findFirst().orElseThrow();
+            authorityControlHelpers.add(retired);
             retired.setNoAi(false);
             helper.assertTrue(NativeAegisDiscovery.npcParty(retired,instance.id())!=null,
                 "The lifetime negative control begins with another real native admitted body");
@@ -667,6 +680,55 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "Actual player pickup stays horizontally clear while the exact original native body and combat target remain unchanged");
             playerCoreClearancePrepared=true;
         }
+        void resumeOriginalCompanions(ItemEntity drop)throws Exception{
+            var discovery=UniqueAegisLedger.get(server).discovery().orElseThrow();
+            var originalOwner=NativeAegisDiscovery.npcCoreOwner(raidBody,drop);
+            helper.assertTrue(!companionsResumed&&companionsPausedForBoss&&stage==5&&afterPhase==0
+                    &&boss.isDeadOrDying()&&realDeaths==1&&realDrops==1&&nativeDropJoined
+                    &&drop.getUUID().equals(originalDrop)&&discovery.finder().equals(finder())
+                    &&discovery.instance().equals(instance.id())&&finder().equals(originalOwner),
+                "Companions resume only after the original witnessed boss death fixes the sole physical core to its original finder");
+            var companions=originalHelpers.keySet().stream().filter(body->body!=raidBody&&!authorityControlHelpers.contains(body))
+                .sorted(java.util.Comparator.comparing(Entity::getStringUUID)).toList();
+            helper.assertTrue(companions.size()==3&&authorityControlHelpers.size()==4
+                    &&authorityControlHelpers.stream().allMatch(body->body.isRemoved()||body.isNoAi()),
+                "Only three untouched original companions may resume; all revoked witnesses and the discarded original stay excluded");
+            for(var body:companions)helper.assertTrue(nativeHelpers.contains(body)&&body.level()==dungeon
+                    &&body.isAlive()&&!body.isRemoved()&&body.isNoAi()&&dungeon.getEntity(body.getUUID())==body
+                    &&body.getOwner()==hunter.player&&originalHelpers.get(body).party().body().equals(body.getUUID())
+                    &&civic.data.getHunterProfile(originalHelpers.get(body).profile().hunterId)==originalHelpers.get(body).profile(),
+                "Resumption requires the same loaded original body, owner, profile object and pre-pause identity");
+            var resumed=new ArrayList<java.util.Map<String,Object>>();
+            try{
+                for(var body:companions){
+                    body.setNoAi(false); // End only the fixture's boss-attribution pause; native follow/combat owns all movement and damage.
+                    var live=NativeAegisDiscovery.npcParty(body,instance.id());
+                    helper.assertTrue(originalHelpers.get(body).party().equals(live)&&!live.finder().equals(finder())
+                            &&live.player().equals(admittedParty.player())&&live.gate().equals(admittedParty.gate())
+                            &&live.party().equals(admittedParty.party())&&live.instance().equals(instance.id()),
+                        "The resumed exact companion retains its original private live admission without borrowing the finder's core authority");
+                    resumed.add(java.util.Map.of("body",body.getStringUUID(),"profile",live.finder().toString(),
+                        "player",live.player().toString(),"gate",live.gate().toString(),"party",live.party().toString(),
+                        "instance",live.instance().toString(),"position",coordinates(body.position()),"original_admission",true,"no_ai",body.isNoAi()));
+                }
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("scope","original_native_companions_after_discovery");
+                row.put("source_commit",System.getenv("GITHUB_SHA")==null?"local":System.getenv("GITHUB_SHA"));
+                row.put("fresh_world_run",runId.toString());row.put("instance",instance.id().toString());
+                row.put("status","restoration_guards_passed");row.put("full_acceptance",false);row.put("native_tick",home.getGameTime());
+                row.put("stage",stage);row.put("boss_dead",boss.isDeadOrDying());row.put("original_deaths",realDeaths);row.put("original_drops",realDrops);
+                row.put("finder",finder().toString());row.put("finder_body",raidBody.getStringUUID());row.put("original_drop",originalDrop.toString());
+                row.put("original_core_owner",originalOwner.toString());row.put("resumed",resumed);
+                row.put("excluded",authorityControlHelpers.stream().sorted(java.util.Comparator.comparing(Entity::getStringUUID))
+                    .map(body->java.util.Map.of("body",body.getStringUUID(),"profile",originalHelpers.get(body).profile().hunterId.toString(),
+                        "removed",body.isRemoved(),"no_ai",body.isNoAi())).toList());
+                var json=new GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n";
+                var bytes=json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                helper.assertTrue(bytes.length<=8192,"The one original companion restoration observation stays within eight KiB");
+                Files.write(Path.of("npc-companion-restoration.json"),bytes);
+                LogUtils.getLogger().info("HG_NPC_ORIGINAL_COMPANIONS_RESUMED {}",json);
+                companionsResumed=true;
+            }finally{if(!companionsResumed)for(var body:companions)body.setNoAi(true);}
+        }
         @Override boolean afterDrops(long now)throws Exception{
             if(custodyDiagnosticStarted<0)custodyDiagnosticStarted=System.nanoTime();
             if(now-stageTick>=4000)custodySnapshot(now,true);
@@ -692,6 +754,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     active.put("hs_active_gate_npcs",exact);
                     helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
+                    resumeOriginalCompanions(drop);
                     coreCollectionObservation=NpcCoreCollectionObservation.watch(raidBody,drop,finder());
                 }
                 core=commerce.lot(originalDrop);
@@ -962,7 +1025,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("native_public_party_admission",true);row.put("native_helper_spawn_observed",nativeHelpers.contains(raidBody));
             row.put("native_player_participant",hunter.player.getStringUUID());row.put("npc_profile",finder().toString());row.put("npc_raid_body",raidBody.getStringUUID());
             row.put("npc_rank",finderProfile.rank);row.put("npc_power",finderProfile.power);row.put("npc_system_or_god_access_granted",false);
-            row.put("controlled_entrant_and_helpers",true);row.put("nonwinning_helpers_ai_paused",true);
+            row.put("controlled_entrant_and_helpers",true);row.put("nonwinning_helpers_ai_paused",companionsPausedForBoss);
+            row.put("nonwinning_helpers_ai_pause_scope","through_original_attributed_boss_death");
+            row.put("untouched_original_companions_resumed",companionsResumed);row.put("resumed_original_companion_count",companionsResumed?3:0);
             row.put("helper_survival_control","exact_native_body_incoming_damage_cancellation");
             row.put("helper_survival_interventions",protectedIncomingHits);row.put("helper_survival_damage_types",List.copyOf(protectedDamageTypes));
             row.put("fixture_loaded_chunks",tickets.size());

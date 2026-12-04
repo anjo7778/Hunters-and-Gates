@@ -4,6 +4,6 @@
   "package": "com.huntersandgates.test.mixin",
   "plugin": "com.huntersandgates.test.mixin.NativeCoreObservationPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["NativeCoreEscrowObservationMixin", "NativeCoreAuthorityObservationMixin"],
+  "mixins": ["NativeCoreEscrowObservationMixin", "NativeCoreAuthorityObservationMixin", "NativeSocietyCoreTargetObservationGameTests"],
   "injectors": {"defaultRequire": 1}
 }

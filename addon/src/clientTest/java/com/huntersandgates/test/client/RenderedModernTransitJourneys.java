@@ -326,7 +326,7 @@ public final class RenderedModernTransitJourneys {
             require(trip.vehicle().equals(PrivateAirService.recordId(p.serverLevel(),leg.vehicle)),"The actual native passenger identity differs from the paid ticket");
             leg.startTick=leg.lastTick=p.serverLevel().getGameTime();leg.previous=p.position();sample(p,leg);return true;
         });
-        h.action("show actual native passenger view for "+name,()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});
+        h.action("show actual native passenger view for "+name,()->{mc.options.hideGui=true;mc.options.setCameraType(ride.filter.equals("FERRY")?CameraType.FIRST_PERSON:CameraType.THIRD_PERSON_BACK);});
         h.capture(ride.name+"_leg"+(index+1)+"_boarded",false,()->nativeScene(ride.legs.get(index)));
         h.serverAwait("observe continuous native movement for "+name,p->observe(p,ride,index,8));
         h.capture(ride.name+"_leg"+(index+1)+"_moving",false,()->nativeScene(ride.legs.get(index)));

@@ -222,7 +222,29 @@ public final class RenderedModernTransitJourneys {
         h.serverAction("select normally generated "+ride.name+" stops",p->select(p,ride,reverse));
         // Keep the original ferry's one native FULL request per server poll;
         // other modes retain the asynchronous bounded endpoint owner.
-        h.serverAwait("explore only "+ride.name+" endpoint footprints",ride.filter.equals("FERRY")?this::exploreFerry:this::explore);
+        if(Boolean.getBoolean("huntersgates.modernAirBoardingDiagnostic")){
+            int[] requested={0};
+            h.serverAction("record exact diagnostic AIR endpoint footprint "+ride.name,p->{
+                requested[0]=exploration.size();require(requested[0]<=512,"Focused AIR endpoint footprint exceeds its finite setup bound");
+            });
+            // The full tour has already explored both airport regions by rail.
+            // This isolated diagnostic is cold: retain the same one-at-a-time
+            // endpoint-only FULL requests in explicit batches, each still 240s.
+            for(int batch=0;batch<64;batch++){
+                int[] began={-1};
+                h.serverAwait("diagnostic AIR endpoint batch "+(batch+1)+" for "+ride.name,p->{
+                    if(began[0]<0)began[0]=explicitRequests;
+                    boolean all=explore(p);
+                    return all||pendingEndpoint==null&&explicitRequests-began[0]>=8;
+                });
+            }
+            h.serverAction("verify exact diagnostic AIR endpoint completion "+ride.name,p->{
+                require(exploration.isEmpty()&&pendingEndpoint==null&&explicitRequests-ride.requestsBefore==requested[0],
+                        "Every original diagnostic endpoint must finish once without corridor preload");
+                h.receipt(ride.name+"_diagnostic_endpoint_setup",Map.of("setup_only",true,"chunks",requested[0],
+                        "batch_size",8,"maximum_batches",64,"step_limit_millis",240000,"route_corridor_requests",0));
+            });
+        }else h.serverAwait("explore only "+ride.name+" endpoint footprints",ride.filter.equals("FERRY")?this::exploreFerry:this::explore);
         h.serverAwait("verify completed "+ride.name+" endpoints",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));
         ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" tickets");
         ui.uiAction("filter actual "+ride.name+" departures",a->a.verb().equals("travel_mode")&&a.value().equals(ride.filter));

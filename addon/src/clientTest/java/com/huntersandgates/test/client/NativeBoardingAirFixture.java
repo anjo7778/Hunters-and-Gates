@@ -8,16 +8,23 @@ import com.huntersandgates.transport.service.*;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ChunkResult;
+import net.minecraft.server.level.ChunkGenerationTask;
+import net.minecraft.server.level.DistanceManager;
+import net.minecraft.server.level.GenerationChunkHolder;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.server.level.Ticket;
+import net.minecraft.util.StaticCache2D;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -77,6 +84,8 @@ final class NativeBoardingAirFixture implements AutoCloseable {
     private EndpointChunk operationChunk;
     private boolean nativeInstalled;
     private volatile boolean closed;
+    private HolderObservation holderObservation;
+    private Map<String,Object> holderSnapshot=Map.of("available",false,"reason","not_sampled");
     private record EndpointChunk(InfrastructurePlan.Facility facility,ChunkPos position) {}
 
     @SuppressWarnings("unchecked") NativeBoardingAirFixture(ServerPlayer player)throws Exception {
@@ -208,6 +217,7 @@ final class NativeBoardingAirFixture implements AutoCloseable {
         long tick=level.getGameTime();
         boolean log=progressLogs<MAX_PROGRESS_LOGS&&(transition||lastProgressLogTick==Long.MIN_VALUE||tick-lastProgressLogTick>=40);
         if(log){progressLogs++;lastProgressLogTick=tick;}
+        if(log)holderSnapshot=observeHolders(tick);
         var state=new LinkedHashMap<String,Object>();state.put("operation",stage);state.put("world_tick",tick);
         state.put("failed_operation",failedOperation);state.put("failure_class",failureClass);
         state.put("elapsed_millis",(System.nanoTime()-constructionStarted)/1_000_000L);
@@ -221,8 +231,105 @@ final class NativeBoardingAirFixture implements AutoCloseable {
         state.put("loading",loading.entrySet().stream().map(e->Map.<String,Object>of("chunk",List.of(e.getKey().position().x,e.getKey().position().z),
                 "done",e.getValue().isDone(),"cancelled",e.getValue().isCancelled(),"exceptional",e.getValue().isCompletedExceptionally())).toList());
         state.put("logged_observations",progressLogs);state.put("log_limit",MAX_PROGRESS_LOGS);state.put("log_limit_reached",progressLogs==MAX_PROGRESS_LOGS);
+        state.put("native_holders",holderSnapshot);
         NativeBoardingComponentDiagnostic.setupProgress(state);
         if(log)LOG.info("HG_NATIVE_BOARDING_SETUP {}",new com.google.gson.Gson().toJson(state));
+    }
+    /** Passive snapshots at existing log points. No native request, callback,
+     * lazy ticket getter, graph expansion or unresolved-future wait is used. */
+    private Map<String,Object> observeHolders(long tick){
+        try {
+            if(!level.getServer().isSameThread())throw new IllegalStateException("Holder observation requires server ownership");
+            if(holderObservation==null)holderObservation=new HolderObservation();
+            return holderObservation.read(this,tick,progressLogs);
+        } catch(ReflectiveOperationException|RuntimeException failure){
+            return Map.of("available",false,"sample_world_tick",tick,"sample_sequence",progressLogs,
+                    "reason","pinned_passive_observation_unavailable","failure_class",failure.getClass().getName());
+        }
+    }
+    private static final class HolderObservation {
+        private static final int MAX_STATUSES=16,MAX_TICKETS=16,MAX_DEPENDENCIES=1024,MAX_SAMPLES=8;
+        private final java.lang.reflect.Field allowed,started,futures,task,dependencyCache,cachedHolders,distance,tickets;
+        private final List<ChunkStatus> statuses=List.copyOf(ChunkStatus.getStatusList());
+        private record State(ChunkPos position,String allowed,String started,String startedFuture,String latestSuccess,List<String> futures){}
+        HolderObservation()throws ReflectiveOperationException{
+            if(statuses.isEmpty()||statuses.size()>MAX_STATUSES)throw new IllegalStateException("Native status bound changed");
+            for(int i=0;i<statuses.size();i++)if(statuses.get(i).getIndex()!=i)throw new IllegalStateException("Native status order changed");
+            allowed=field(GenerationChunkHolder.class,"highestAllowedStatus");started=field(GenerationChunkHolder.class,"startedWork");
+            futures=field(GenerationChunkHolder.class,"futures");task=field(GenerationChunkHolder.class,"task");
+            dependencyCache=field(ChunkGenerationTask.class,"cache");cachedHolders=field(StaticCache2D.class,"cache");
+            distance=field(ServerChunkCache.class,"distanceManager");tickets=field(DistanceManager.class,"tickets");
+        }
+        Map<String,Object> read(NativeBoardingAirFixture fixture,long tick,int sequence)throws ReflectiveOperationException{
+            if(fixture.loading.size()>MAX_LOADING)throw new IllegalStateException("Requested holder bound changed");
+            var chunkSource=fixture.level.getChunkSource();
+            Object table=tickets.get(distance.get(chunkSource));
+            if(!(table instanceof it.unimi.dsi.fastutil.longs.Long2ObjectMap<?> ticketTable))throw new IllegalStateException("Native ticket map changed");
+            var roots=new ArrayList<Map<String,Object>>();
+            for(var entry:fixture.loading.entrySet()){
+                var pos=entry.getKey().position();var row=new LinkedHashMap<String,Object>();row.put("chunk",List.of(pos.x,pos.z));
+                var liveTickets=new ArrayList<Map<String,Object>>();boolean preload=false;Object existing=ticketTable.get(pos.toLong());
+                if(existing!=null){
+                    if(!(existing instanceof Collection<?> collection)||collection.size()>MAX_TICKETS)throw new IllegalStateException("Native ticket observation bound changed");
+                    for(Object value:collection){
+                        if(!(value instanceof Ticket<?> ticket))throw new IllegalStateException("Native ticket type changed");
+                        preload|=ticket.getType()==PRELOAD;
+                        liveTickets.add(Map.of("type",ticket.getType().toString(),"level",ticket.getTicketLevel(),"timeout",ticket.getType().timeout(),"force_ticks",ticket.isForceTicks()));
+                    }
+                }
+                row.put("tickets",List.copyOf(liveTickets));row.put("preload_ticket_present",preload);
+                var holder=chunkSource.chunkMap.getVisibleChunkIfPresent(pos.toLong());row.put("visible_holder_present",holder!=null);
+                if(holder!=null){
+                    State state=state(holder);if(!state.position().equals(pos))throw new IllegalStateException("Native visible holder position changed");
+                    row.putAll(values(state));row.put("holder_identity",System.identityHashCode(holder));row.put("ticket_level",holder.getTicketLevel());
+                    var array=(AtomicReferenceArray<?>)futures.get(holder);
+                    row.put("retained_full_future_is_current",array.get(ChunkStatus.FULL.getIndex())==entry.getValue());
+                    var states=new LinkedHashMap<String,String>();for(int i=0;i<statuses.size();i++)states.put(statuses.get(i).toString(),state.futures().get(i));
+                    row.put("status_futures",Map.copyOf(states));Object current=((AtomicReference<?>)task.get(holder)).get();
+                    row.put("current_task_present",current!=null);
+                    if(current!=null){
+                        if(!(current instanceof ChunkGenerationTask generation))throw new IllegalStateException("Native task type changed");
+                        row.put("task_identity",System.identityHashCode(generation));row.put("target_status",generation.targetStatus.toString());
+                        Object cache=dependencyCache.get(generation);Object data=cachedHolders.get(cache);
+                        if(!(data instanceof Object[] cells)||cells.length==0||cells.length>MAX_DEPENDENCIES)throw new IllegalStateException("Native dependency bound changed");
+                        var allowedCounts=new TreeMap<String,Integer>();var startedCounts=new TreeMap<String,Integer>();var completedCounts=new TreeMap<String,Integer>();var startedFutureCounts=new TreeMap<String,Integer>();
+                        var samples=new ArrayList<Map<String,Object>>();int unfinished=0;
+                        for(Object cell:cells){
+                            if(!(cell instanceof GenerationChunkHolder dependency))throw new IllegalStateException("Native dependency holder changed");
+                            State item=state(dependency);
+                            allowedCounts.merge(item.allowed(),1,Integer::sum);startedCounts.merge(item.started(),1,Integer::sum);completedCounts.merge(item.latestSuccess(),1,Integer::sum);
+                            startedFutureCounts.merge(item.started()+":"+item.startedFuture(),1,Integer::sum);
+                            if(!item.started().equals("none")&&!item.startedFuture().equals("success")){
+                                unfinished++;if(samples.size()<MAX_SAMPLES)samples.add(values(item));
+                            }
+                        }
+                        row.put("dependency_holders",cells.length);row.put("dependency_allowed_counts",Map.copyOf(allowedCounts));row.put("dependency_started_counts",Map.copyOf(startedCounts));
+                        row.put("dependency_success_counts",Map.copyOf(completedCounts));row.put("dependency_started_future_counts",Map.copyOf(startedFutureCounts));
+                        row.put("unfinished_started_holders",unfinished);row.put("unfinished_started_samples",List.copyOf(samples));row.put("unfinished_started_samples_omitted",Math.max(0,unfinished-samples.size()));
+                        row.put("task_still_current",((AtomicReference<?>)task.get(holder)).get()==generation);
+                    }
+                }
+                roots.add(Map.copyOf(row));
+            }
+            return Map.of("available",true,"sample_world_tick",tick,"sample_sequence",sequence,"requested_holders",List.copyOf(roots),
+                    "limits",Map.of("requested",MAX_LOADING,"status_futures",MAX_STATUSES,"tickets_per_request",MAX_TICKETS,"dependencies_per_task",MAX_DEPENDENCIES,"samples_per_task",MAX_SAMPLES),
+                    "scope","Existing visible holders, server-owned ticket map, atomic holder fields/futures and already-created immutable task caches only. Separate field reads are not a transaction; dependency samples use native cache order and per-task counts can overlap. These are started-status snapshots, not a reconstructed waiting edge. No mutable worker task list or loading/generation mode is read.");
+        }
+        private State state(GenerationChunkHolder holder)throws ReflectiveOperationException{
+            var array=(AtomicReferenceArray<?>)futures.get(holder);if(array.length()!=statuses.size())throw new IllegalStateException("Native future array changed");
+            Object start=((AtomicReference<?>)started.get(holder)).get();String permitted=status(allowed.get(holder)),begun=status(start),complete="none";
+            var observed=new ArrayList<String>();
+            for(int i=0;i<array.length();i++){String value=futureState(array.get(i));observed.add(value);if(value.equals("success"))complete=statuses.get(i).toString();}
+            return new State(holder.getPos(),permitted,begun,start instanceof ChunkStatus status?observed.get(status.getIndex()):"absent",complete,List.copyOf(observed));
+        }
+        private static Map<String,Object> values(State state){return Map.of("chunk",List.of(state.position().x,state.position().z),"allowed_status",state.allowed(),"started_status",state.started(),"started_future",state.startedFuture(),"latest_successful_status",state.latestSuccess());}
+        private static String status(Object value){if(value==null)return "none";if(value instanceof ChunkStatus status)return status.toString();throw new IllegalStateException("Native status type changed");}
+        private static String futureState(Object value){
+            if(value==null)return "absent";if(!(value instanceof CompletableFuture<?> future))throw new IllegalStateException("Native future type changed");
+            if(!future.isDone())return "pending";if(future.isCancelled())return "cancelled";if(future.isCompletedExceptionally())return "exceptional";
+            Object result=future.getNow(null);if(result instanceof ChunkResult<?> chunk)return chunk.isSuccess()?"success":"failure";
+            throw new IllegalStateException("Native completed result changed");
+        }
     }
     private ProtoChunk buildTemplate(EndpointChunk work){
             int cx=work.position().x,cz=work.position().z;

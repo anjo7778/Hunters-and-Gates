@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
@@ -115,7 +116,8 @@ public final class LivingNativeChunkReadback {
             if (!tag.contains("xPos", Tag.TAG_INT) || !tag.contains("zPos", Tag.TAG_INT)
                     || tag.getInt("xPos") != pos.x || tag.getInt("zPos") != pos.z
                     || !tag.contains("Status", Tag.TAG_STRING)
-                    || tag.getString("Status").isBlank())
+                    || !tag.getString("Status").equals(
+                            BuiltInRegistries.CHUNK_STATUS.getKey(chunk.getPersistedStatus()).toString()))
                 throw new IllegalStateException("Native serializer changed chunk identity/status");
             // Require the actual native serializer to include the attachment
             // compound; never add our own shadow copy to the expected tag.

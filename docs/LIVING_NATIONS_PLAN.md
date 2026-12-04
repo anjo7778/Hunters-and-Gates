@@ -1,6 +1,6 @@
 # Living Nations — isolated Phase 4 extension
 
-Status: planning foundation only; not a production world generation policy. The existing country, city, save, currency, property, travel and pack authorities remain untouched. Project Earth and planet-wide pregeneration are explicitly out of scope.
+Status: experimental implementation on the isolated Living Nations branch; not a production world generation policy. The latest checkpoints below supersede earlier implementation and verification status. The existing country, city, save, currency, property, travel and pack authorities remain authoritative. Project Earth and planet-wide pregeneration are explicitly out of scope.
 
 ## Agreed gameplay targets
 
@@ -165,3 +165,120 @@ The existing native generation coordinators dispatch their original FEATURES cal
 - A trusted native storage probe may establish previously durable writers; the queue rejects a durable writer with unresolved lower-phase dependencies and admits nothing on a failed probe. The driver must reject unreadable or interrupted saves, not label them new. Each claimed origin accepts exactly one matching durable-completion or terminal-failure notification. Ready demands require every writer in their closure to have committed. Shared logical entries are dropped only after the last demand is collected. The driver still owns native future publication and holder/ticket retention; duplicate callers must share the same native future. A failed session refuses further scheduling/publication.
 - The exact standalone Java 21 kernel smoke ran successfully in a Linux container against the unchanged repository ModernFeatureOrder source (blob df1eb0f8f2176b236c31fd2133c907fe8154f1a9); it checked deduplication, canonical order for simultaneously admitted demands, backpressure, stale claims, single writer admission, terminal failure, durable-prefix reuse, inconsistent saved evidence and foreign-thread access. A JUnit wrapper includes it in normal unit testing. Its durability probe and commit calls are controlled test inputs, not native storage evidence.
 - This is an operational scheduling kernel but not a registered Minecraft scheduler. The remaining native driver must connect actual retained holders, validated native storage evidence, worker handoff, write journal, full mutation hooks and real publication. Do not activate expanded generation, change legacy scheduler caps, or weaken the broader Aegis regression gate. At the beginning of this checkpoint run 47410042835 had no completed build-and-test job.
+
+
+## Native save owner and actual completion integration
+
+The local transaction now has a concrete Minecraft storage implementation and a
+native worker/status/completion owner. This completes the previously missing
+save callback and native publication integration for an explicitly admitted
+origin. It does not select a new world policy or automatically schedule city
+construction.
+
+- `LivingNativeChunkPersistence` accepts only the owning overworld server
+  thread, verifies the actual native world session lock, and acquires nine
+  generation references to the exact live chunk holders. It captures the full
+  serializer witness, calls Minecraft's actual `ChunkMap.save`, and observes
+  the actual `ChunkStorage.write` futures. A save refusal, changed save-event
+  payload, nested write or live-chunk mutation refuses the transaction. A
+  rejected nested save poisons the whole attempt even if another callback
+  catches Minecraft's save error. The witness now checks the exact serialized
+  status as well as position and attachment identity.
+- The native `IOWorker` drains those writes, flushes its storage and performs
+  cache eviction, close and reopen on its own serialized mailbox. Only affected
+  region cache entries are evicted. Readback therefore cannot echo an in-memory
+  pending write or reuse an old region header. The same native owner reopens the
+  files; no second region writer is created. Synchronization includes `.mca`,
+  any external `.mcc` payloads, the region directory and its parent. Directory
+  support is checked before saving, NBT decoding has the existing strict size
+  budgets, and the waits share one 30-second I/O deadline. Exact disk and
+  reserialized live witnesses must agree before the journal can clear.
+- `LivingNativeFeatureCompletion` validates an active scheduling claim before
+  acquiring all 289 actual preparation holders. It dispatches exactly once on
+  the real `ChunkMap` worldgen mailbox. A dormant `ChunkStep` hook verifies and
+  closes the transaction guard immediately before Minecraft sets FEATURES;
+  the bridge does not synthesize that status. The worker then hands its journal
+  to the server thread. The native save callback runs before the schedule is
+  committed or the public future completes. Private references and active-call
+  state are cleared before notifying inline completion listeners, allowing a
+  listener to submit subsequent work. Consumer cancellation cannot release the
+  private claims. An unsupported asynchronous FEATURES provider fails closed
+  and retains claims until its actual callback returns.
+- Native completion uses the chunk-source main executor. Explicit calls are
+  drained through Minecraft's normal shutdown loop, with at most 64 main tasks
+  polled per pass; native generation references keep holders in `ChunkMap` until
+  their callback can release them. The shutdown hooks return immediately when
+  there is no admitted Living call. Their dedicated required mixin configuration
+  does not depend on Lost Cities or Hunter Society. This is an implemented drain
+  path, not yet an interrupted-process/restart acceptance result.
+- Failed commit preconditions now permanently abandon the transaction and
+  retain its unresolved journal instead of leaving a retryable transaction.
+  Documentation distinguishes failure before journal unlink from a directory
+  synchronization failure after verified durable terrain and successful unlink:
+  both are terminal, but the latter cannot promise that a marker still exists.
+
+### Qualification and remaining boundaries
+
+The new live fixture requests and captures 289 real CARVERS chunks, verifies
+their actual native holder identities, performs a bounded nine-chunk feature
+body through the real `ChunkMap.applyStep`, observes Minecraft's status change,
+and verifies all nine saved NBT records. It asserts one private generation claim
+per holder during execution and none when the result publishes. Separate native
+fixtures reject detached holders, terminal commit failures, reentrant commits,
+invalid storage sets, closed storage and oversized NBT. An incompressible
+1.2 MB payload exercises native external `.mcc` storage in a fixture spanning
+four regions, followed by a second cache-reopen cycle. These are explicit fixtures in
+disposable worlds; the live feature body is not a generated capital.
+
+The final-source verification receipt is retained with this branch. Earlier
+source `8226e8f881e95112e6d23000f2a2efc9e357e680` independently passed 969 unit
+tests and 1,025 general native tests in Actions run `47412068898` (artifact
+`15892968256`), including 18 Living unit and 14 Living native cases. Its separate
+NPC-first Aegis test failed the unchanged finite native combat bound, recording
+80 attacks and 4,049 unavailable altar-geometry observations; the Society-absent
+step was skipped. This is a different failure from the older post-discovery
+custody checkpoint and has no established Living Nations causality. No broader
+CI acceptance is claimed and no unrelated assertion was weakened.
+
+The caller still must supply exclusive scheduling, preparation tickets,
+authentic saved-writer admission, original CARVERS capture before any neighbor
+FEATURES, immutable reads and complete mutation interception. Generation
+references provide lifetime, not exclusivity. Automatic dependency acquisition,
+real city/facility callbacks, palette/section mutation coverage, new-world
+selection and a complete production driver remain gated. Whole-process crash
+and reopen, in-flight shutdown, Windows directory synchronization, forward and
+reverse expanded-city exploration, existing transport acceptance and measured
+capital/megacity performance are still required before enabling the profile.
+No main merge, release, active save, Test Studio or managed-pack activation is
+part of this change.
+
+### Native regression fixture correction
+
+The first local ordinary regression exposed an existing alignment-dependent
+setup error in `nativeTournamentReturnMovesOnlyAfterSectionTraversal`. At the
+recorded structure X coordinate `-5900273` (residue 15 modulo 16), its fixed
+chunk-center actor and westward return placed the destination at `-5900273.5`,
+inside Minecraft's arena barrier column `-5900274`. The native standability
+check correctly refused that obstructed destination. The setup now selects a
+cross-chunk return whose complete actor bounding box stays inside the actual
+arena and verifies native standability after installing the supporting floor.
+The same fixture checks all 16 X alignments, including the previously failing
+eastward-selection case. Its original movement, return-tag, cleanup, health
+and witness assertions and its 100-tick timeout are unchanged; runtime
+tournament code is unchanged.
+
+That ordinary run was later terminated with JVM exit 137 before it produced a
+complete report; the cause of termination was not established. Its original
+partial XML and the failure diagnosis are retained rather than presented as a
+passing run. Verification after the correction used explicit local JVM heap
+bounds, without changing repository runtime defaults. The corrected-source
+focused run passed all 23 selected native cases (21 Living cases and both
+departure cases). The separate complete Society-absent run passed all 616
+native cases, including all 21 Living cases, with normal save and shutdown.
+All 969 ordinary unit tests passed. A second ordinary native attempt with the
+bounded heap also exited 137 before completion, with no assertion failure
+recorded in that retry. The full 1,032-case ordinary native gate therefore
+requires exact-source branch CI; neither progress markers nor a missing final
+report count as acceptance. The verification receipt and original XML bundle
+are retained at `docs/verification/living-native-completion.json` and
+`docs/evidence/living-native-completion/reports.tar.gz`.

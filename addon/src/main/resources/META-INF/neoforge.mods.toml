@@ -80,6 +80,9 @@ config="huntersgates.lostcities.mixins.json"
 config="huntersgates.modern.mixins.json"
 
 [[mixins]]
+config="huntersgates.living.mixins.json"
+
+[[mixins]]
 config="huntersgates.transport.mixins.json"
 
 [[mixins]]

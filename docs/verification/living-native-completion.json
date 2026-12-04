@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "branch": "feature/living-nations",
+  "source_base_commit": "8226e8f881e95112e6d23000f2a2efc9e357e680",
+  "verified_changed_source_files_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java": "f77337a7f5316ae3e9de5befdf97ed65106453bb551f9fb66aa403c918d9b61f",
+    "addon/src/gameTest/java/com/huntersandgates/test/LivingLocalFeatureTransactionGameTests.java": "6412d9bb3265200af9c35f8db8c1d5586ad5c8b14b2442262a790fa54c25a775",
+    "addon/src/gameTest/java/com/huntersandgates/test/LivingNativeCompletionGameTests.java": "4b4a28baedeb4451c3cf7e1ae953cf5cfdb4414ca5bdd3b93d3fb2b9834efde5",
+    "addon/src/gameTest/java/com/huntersandgates/test/LivingNativeStorageOwnerGameTests.java": "2d44d5ddde623c146a3888f8a0d26f7ff8a37857f911acbd8593c6b7ca5379e7",
+    "addon/src/main/java/com/huntersandgates/worldgen/LivingLocalFeatureTransaction.java": "06bc4d76d251e89b7da57da2f7398d3fbb86ff4a5dd58a8746e964c13be2c1bc",
+    "addon/src/main/java/com/huntersandgates/worldgen/LivingLocalSchedule.java": "fbe5003e53f8dea95a6ad383808bf5c3679b07242ff60bf1e45915adc198106e",
+    "addon/src/main/java/com/huntersandgates/worldgen/LivingLocalWriteJournal.java": "c5ff24610dade08c7ba08a391f53061747cc83aed3a648a272fe21413d4ba61f",
+    "addon/src/main/java/com/huntersandgates/worldgen/LivingNativeChunkPersistence.java": "f5a0e01782a25c668a17c6747318d6d44de9405df07bca18e3ec73720f3a32a5",
+    "addon/src/main/java/com/huntersandgates/worldgen/LivingNativeChunkReadback.java": "162f9908766d27d528ce10c1aed9e9884d8799469dfc63530f226475c95dd40b",
+    "addon/src/main/java/com/huntersandgates/worldgen/LivingNativeFeatureCompletion.java": "ce39461707e4f5aedd910721fa7fb05f1b3d3b80b324f94bde0b00d153e33bc3",
+    "addon/src/main/java/com/huntersandgates/worldgen/LivingNativeStorageAccess.java": "4db557a2f4c8a613dfba952d7c8ca684b59dc7b03af77ef2681bd77075d17428",
+    "addon/src/main/java/com/huntersandgates/worldgen/living/mixin/LivingChunkMapAccess.java": "48efdad79b602aea03de7ae4a77a2ef206d4a8b7f05af32ddf4ad72d22b0fee7",
+    "addon/src/main/java/com/huntersandgates/worldgen/living/mixin/LivingChunkStepMixin.java": "cc021305fe6472ba58cd8c9a2ee8ae97c2d26105578c14d6f6a62db54f25dafb",
+    "addon/src/main/java/com/huntersandgates/worldgen/living/mixin/LivingChunkStorageMixin.java": "3ebb1b866b746b22b56e12b3c204f29ce0459561a87c3b9cd316a3017d58b6a1",
+    "addon/src/main/java/com/huntersandgates/worldgen/living/mixin/LivingIOWorkerMixin.java": "33ef1499f73fe6ed3587360df5d0e94aa1dea42168ca116ddc3f05a1eac94f14",
+    "addon/src/main/java/com/huntersandgates/worldgen/living/mixin/LivingLevelStorageAccess.java": "db5ff81294aa666f41571987d9e4229f207f1670f3e5b159fcfc224474b5dcf2",
+    "addon/src/main/java/com/huntersandgates/worldgen/living/mixin/LivingMinecraftServerAccess.java": "368f9ef4d0f68cca0f6dec40de890c1ccec5a89aa41d473e021ecc32fc1a2b7e",
+    "addon/src/main/java/com/huntersandgates/worldgen/living/mixin/LivingNativeDrainMixin.java": "512fcd9176cea5c06d9c120a67ea52a7a6aeef477cd76fb70c26b370ecf0c6d9",
+    "addon/src/main/java/com/huntersandgates/worldgen/living/mixin/LivingRegionFileStorageMixin.java": "b7f46640f6ff0e44ec5b5a55465ec481b84cf83f108c8cfa3e365d7939a65ccc",
+    "addon/src/main/resources/META-INF/neoforge.mods.toml": "b72cab4dba41d0346aa6ad6f5c0d1f8d992d85bf2494ef28119c73536de95182",
+    "addon/src/main/resources/huntersgates.living.mixins.json": "c088a883fe7515a65a5d57179d2ae7feefc9807c58734d6193ddefacc26e19eb"
+  },
+  "source_binding": "Base commit plus these exact changed source files identifies the verified implementation; documentation and this receipt do not affect the compiled inputs.",
+  "runtime": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "java": "21.0.13.1+2",
+    "gradle": "9.2.1",
+    "platform": "Linux",
+    "server_heap": "2 GiB",
+    "gradle_heap": "768 MiB",
+    "heap_settings_scope": "Local validation init script and command only; repository defaults unchanged"
+  },
+  "unit_tests": {
+    "tests": 969,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "living_cases": 18,
+    "suites": 238
+  },
+  "native_tests": {
+    "without_hunter_society": {
+      "tests": 616,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "living_cases": 21,
+      "xml_sha256": "ac639862b2f7428ff2738c308d8c108c7ea45fbcc1566ed9183c32f4e2489df0",
+      "failure_names": []
+    },
+    "focused_living_and_departure": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "living_cases": 21,
+      "xml_sha256": "feacef51c9659e662ba577725f6f35645f43143cf635b6c532c80b64b335f1b0",
+      "failure_names": []
+    },
+    "ordinary": {
+      "status": "incomplete_locally",
+      "registered_tests": 1032,
+      "attempts": 2,
+      "latest_exit_code": 137,
+      "latest_assertion_failures_recorded": 0,
+      "complete_report_available": false,
+      "acceptance": false,
+      "next_gate": "Exact committed-source branch CI"
+    }
+  },
+  "commands": [
+    "gradle --offline --no-daemon -Dorg.gradle.jvmargs=-Xmx768m --init-script local-runtime.gradle -PfullPackRuntime=true -PwukongUpstream=<verified-source> :test :runGameTestServer",
+    "gradle --offline --no-daemon -Dorg.gradle.jvmargs=-Xmx768m --init-script local-runtime.gradle -PfullPackRuntime=true -PwithoutSociety=true -PwukongUpstream=<verified-source> :runGameTestServer",
+    "gradle --offline --no-daemon -Dorg.gradle.jvmargs=-Xmx768m --init-script local-runtime.gradle -PfullPackRuntime=true -PwukongUpstream=<verified-source> '-PgameTestFilter=(livingnations|nativetournamentreturnmovesonlyaftersectiontraversal|chunkdemotionretiresnpceffects)' :runGameTestServer"
+  ],
+  "earlier_local_attempt": {
+    "status": "interrupted_before_complete_report",
+    "native_exit_code": 137,
+    "termination_cause": "Not established; no full acceptance inferred from progress markers.",
+    "registered_tests": 1032,
+    "partial_report": {
+      "tests": 291,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "living_cases": 2,
+      "xml_sha256": "f4f050351a9f67820267d98b78ad0c14107ecb7b4f58c550130aa4c7795fe302",
+      "failure_names": [
+        "nativetournamentreturnmovesonlyaftersectiontraversal"
+      ]
+    },
+    "fixture_diagnosis": {
+      "structure_x": -5900273,
+      "x_modulo_16": 15,
+      "actor_x": -5900263.5,
+      "destination_x": -5900273.5,
+      "native_barrier_block_x": -5900274,
+      "cause": "The unchanged fixture selected a return inside the native arena barrier; standability correctly rejected movement."
+    },
+    "correction": "Select a cross-chunk destination with the entire actor box inside native structure bounds; assert real standability and cover all 16 X alignments. Original post-departure assertions and 100-tick timeout remain unchanged."
+  },
+  "earlier_ci": {
+    "source_commit": "8226e8f881e95112e6d23000f2a2efc9e357e680",
+    "run_id": 47412068898,
+    "artifact_id": 15892968256,
+    "artifact_sha256": "37f9c309763f5f671b43ae6e510e8f8600aa7957092ee5b62cae6d4b28efb134",
+    "unit_passes": 969,
+    "general_native_passes": 1025,
+    "npc_first_aegis": "Failed unchanged finite native combat bound; 80 attacks and 4049 unavailable altar-geometry observations. Not rerun or relaxed by this change."
+  },
+  "boundaries": [
+    "The live native fixture uses real holders, mailbox, ChunkStep publication and native storage with a bounded custom feature body; it is not an expanded city generator.",
+    "The future production driver still owns preparation tickets, exclusive scheduling, authenticated saved-writer admission, original CARVERS capture, immutable reads and complete mutation interception.",
+    "Whole-process crash/reopen, in-flight shutdown, Windows directory durability, expanded-city order/seam/transport checks and measured capital/megacity performance remain unqualified.",
+    "No world selector, expanded city activation, main merge, release, managed pack or Test Studio change is part of this commit.",
+    "Separate acquisition and rendered acceptance gates are not replaced by ordinary unit/native success."
+  ],
+  "reports": {
+    "path": "docs/evidence/living-native-completion/reports.tar.gz",
+    "bytes": 83231,
+    "sha256": "37cbb6f7ca4a7b8e0f5aa183d449e4f10ce8f3daaed700d145b6b9bf6b09c72d",
+    "entries": 247
+  }
+}

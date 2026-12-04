@@ -150,7 +150,9 @@ public final class LivingLocalSchedule {
         return new Counts(demands.size(), origins.size(), outstanding, active != null, failed);
     }
 
-    private void requireClaim(Claim claim) {
+    // The native completion owner validates identity before acquiring holders
+    // or executing a write, not only after expensive persistence has happened.
+    void requireClaim(Claim claim) {
         requireUsable();
         if (claim == null || claim != active) throw new IllegalStateException("Stale or foreign native writer claim");
     }

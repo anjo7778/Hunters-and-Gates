@@ -5,6 +5,7 @@ import com.huntersandgates.platform.EntityDepartureCleanup;
 import com.huntersandgates.platform.NpcPowerProfiles;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.tournament.TournamentService;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.entity.PersistentEntitySectionManager;
 import net.minecraft.world.level.entity.Visibility;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -83,10 +85,14 @@ public final class EntityDepartureGameTests {
         var f = new Fixture(h);
         try {
             var start = f.actor.position();
-            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);
+            var arena = h.testInfo.getStructureBounds();
+            assertReturnAlignments(h, start, f.actor.getBoundingBox(), arena);
+            var destination = crossChunkReturn(start, f.actor.getBoundingBox(), arena);
             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
             var floor = BlockPos.containing(destination).below();
             f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
+            h.assertTrue(PowerTargets.standable(f.actor, destination),
+                    "Saved native return has an actual loaded, supported and unobstructed destination inside the arena");
             var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
             saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
@@ -112,6 +118,41 @@ public final class EntityDepartureGameTests {
                 } catch (RuntimeException | Error failure) { f.close(); throw failure; }
             });
         } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+    }
+
+    private static Vec3 crossChunkReturn(Vec3 start, AABB body, AABB arena) {
+        var source = new ChunkPos(BlockPos.containing(start));
+        for (double offset : new double[] {-10, 10}) {
+            var destination = start.add(offset, 0, 0);
+            if (!new ChunkPos(BlockPos.containing(destination)).equals(source)
+                    && contains(arena, body.move(offset, 0, 0))) return destination;
+        }
+        throw new IllegalStateException("Native departure fixture has no in-arena cross-chunk return");
+    }
+
+    private static boolean contains(AABB outer, AABB inner) {
+        return inner.minX >= outer.minX && inner.maxX <= outer.maxX
+                && inner.minY >= outer.minY && inner.maxY <= outer.maxY
+                && inner.minZ >= outer.minZ && inner.maxZ <= outer.maxZ;
+    }
+
+    private static void assertReturnAlignments(GameTestHelper h, Vec3 start, AABB body, AABB arena) {
+        // Exercise selection geometry at every X alignment using the actual
+        // native arena and entity dimensions. The test above separately proves
+        // standability and real departure at its physical world placement.
+        for (int residue = 0; residue < 16; residue++) {
+            int shift = Math.floorMod(residue - Math.floorMod((int) arena.minX, 16), 16);
+            var placed = arena.move(shift, 0, 0);
+            var chunk = new ChunkPos(BlockPos.containing(placed.minX + 16, start.y, start.z));
+            var sampled = new Vec3(chunk.getMinBlockX() + 8.5, start.y, start.z);
+            var sampledBody = body.move(sampled.subtract(start));
+            var destination = crossChunkReturn(sampled, sampledBody, placed);
+            h.assertTrue(contains(placed, sampledBody.move(destination.subtract(sampled)))
+                            && !new ChunkPos(BlockPos.containing(destination)).equals(chunk),
+                    "Native return stays inside the arena and crosses a chunk at X alignment " + residue);
+            if (residue == 15) h.assertTrue(destination.x > sampled.x,
+                    "The last X alignment returns east instead of entering the native west barrier");
+        }
     }
 
     @SuppressWarnings("unchecked")

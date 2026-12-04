@@ -111,8 +111,10 @@ public final class LivingLocalWriteJournal {
 
         /**
          * Clear only after the trusted native owner flushes and verifies all
-         * affected chunks. On failure the marker remains and reopening refuses
-         * generation. A closed permit cannot be reused.
+         * affected chunks. Failures before unlink retain the marker. If unlink
+         * succeeds but directory synchronization fails, terrain has already
+         * been verified durable; the session still fails and cannot retry.
+         * A closed permit cannot be reused.
          */
         public void complete(DurableFlush flush) throws IOException {
             requireOpen();

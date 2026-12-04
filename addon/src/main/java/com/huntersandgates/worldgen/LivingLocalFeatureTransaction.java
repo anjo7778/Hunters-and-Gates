@@ -159,14 +159,17 @@ public final class LivingLocalFeatureTransaction implements AutoCloseable {
     public void commit(PersistAffected persistence) throws IOException {
         require(Stage.PREPUBLICATION_VERIFIED);
         Objects.requireNonNull(persistence);
-        if (origin.getPersistedStatus() != ChunkStatus.FEATURES)
-            throw new IllegalStateException("Native origin has not reached the exact FEATURES commit boundary");
-        if (geometry.cityAtChunk(origin.getPos().x, origin.getPos().z).isPresent())
-            LivingChunkFoundation.requireReopen(origin, geometry);
-        else ModernTerrainBaseline.required(origin);
-        validateNeighbors();
         stage = Stage.COMMITTING;
         try {
+            // Once a valid commit attempt begins, changed native state is a
+            // terminal failure. A caller cannot repair its status or receipts
+            // and retry the same journaled write after failed validation.
+            if (origin.getPersistedStatus() != ChunkStatus.FEATURES)
+                throw new IllegalStateException("Native origin has not reached the exact FEATURES commit boundary");
+            if (geometry.cityAtChunk(origin.getPos().x, origin.getPos().z).isPresent())
+                LivingChunkFoundation.requireReopen(origin, geometry);
+            else ModernTerrainBaseline.required(origin);
+            validateNeighbors();
             permit.complete((x, z) -> {
                 if (x != origin.getPos().x || z != origin.getPos().z)
                     throw new IOException("Recovery marker origin changed");

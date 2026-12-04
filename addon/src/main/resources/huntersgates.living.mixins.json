@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.worldgen.living.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingChunkMapAccess",
+    "LivingChunkStorageMixin",
+    "LivingIOWorkerMixin",
+    "LivingRegionFileStorageMixin",
+    "LivingMinecraftServerAccess",
+    "LivingLevelStorageAccess",
+    "LivingChunkStepMixin",
+    "LivingNativeDrainMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

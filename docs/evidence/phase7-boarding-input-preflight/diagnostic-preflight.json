@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T02:05:57.426382+00:00",
+  "scope": "Bounded offline Gradle help task with actual diagnostic init; no compilation or Minecraft launch.",
+  "exit": 0,
+  "build_successful": true,
+  "log_bytes": 886,
+  "log_sha256": "0c7aa2864577e3d10af0e8fbdcb835202a4756b7beae6dd992510c72dc9108fa",
+  "init_script_sha256": "9d758c9c09f525f489e4346e41202dadfe5c0730d87b315c78072e65b2be8799",
+  "cleanup_completion_required": true,
+  "branch": "diagnostic/phase7-boarding-handshake-20261204",
+  "log_archive": "diagnostic-configuration.log.gz"
+}

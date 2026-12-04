@@ -70,9 +70,10 @@ public final class RenderedModernWorldSmoke {
     private static final Logger LOG=LogUtils.getLogger();
     private static final String WORLD="hunters-gates-modern-smoke";
     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
+    private static final boolean BOARDING_COMPONENT=NativeBoardingComponentDiagnostic.ENABLED;
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
-    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:7_200_000_000_000L,STEP_LIMIT=240_000_000_000L;
+    private static final long TOTAL_LIMIT=BOARDING_COMPONENT?900_000_000_000L:FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:7_200_000_000_000L,STEP_LIMIT=240_000_000_000L;
     private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","24"));
     private final String generationOrder=System.getProperty("huntersgates.modernOrder","");
     private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);
@@ -118,6 +119,7 @@ public final class RenderedModernWorldSmoke {
     private RenderedModernRoadJourneys roadJourneys;
     private RenderedModernTransitJourneys transitJourneys;
     private RenderedPrivateAircraftJourneys privateAircraftJourneys;
+    private NativeBoardingAirFixture boardingComponent;
 
     public RenderedModernWorldSmoke(){
         if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
@@ -220,6 +222,7 @@ public final class RenderedModernWorldSmoke {
 
         if(orderProbe!=null){planOrder();return;}
         if(FERRY_ONLY){planFerry();return;}
+        if(BOARDING_COMPONENT){planBoardingComponent();return;}
 
         for(FacilityKind kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.AIRPORT,
                 FacilityKind.PENTHOUSE,FacilityKind.TRAINING_CENTER,FacilityKind.HOSPITAL,FacilityKind.SUPERMARKET,FacilityKind.PARKING)){
@@ -393,6 +396,34 @@ public final class RenderedModernWorldSmoke {
             "facilities",InfrastructureServer.planFor(p.serverLevel()).orElseThrow().fingerprint(),
             "construction",RoadConstructionServer.planFor(p.serverLevel()).orElseThrow().fingerprint(),
             "rail",RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().fingerprint());}
+    private void planBoardingComponent(){
+        serverAwait("original native owner finished registration before component isolation",p->{
+            String status=RailInfrastructureServer.status(p.serverLevel());
+            if(status.contains("suspended")||status.contains("failed")||status.contains("could not")||status.contains("timed out"))throw new IllegalStateException(status);
+            return RailInfrastructureServer.nativeReady(p.serverLevel());
+        });
+        serverAction("build the isolated production-template airport component",p->{
+            try{boardingComponent=new NativeBoardingAirFixture(p);}catch(Exception e){throw new IllegalStateException("Native boarding component setup failed",e);}
+        });
+        serverAwait("component's original asynchronous native registration finished",p->{
+            String status=RailInfrastructureServer.status(p.serverLevel());
+            if(status.contains("suspended")||status.contains("failed")||status.contains("could not")||status.contains("timed out"))throw new IllegalStateException(status);
+            return RailInfrastructureServer.nativeReady(p.serverLevel());
+        });
+        transitJourneys.appendCharterBoardingComponent();
+        action("release component input before ordinary world shutdown",()->{mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);});
+        action("close the diagnostic world without claiming flight or reopen",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("diagnostic integrated server and component cleanup completed",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
+        action("verify component cleanup receipt",()->{
+            var value=NativeBoardingComponentDiagnostic.snapshot();var cleanup=(Map<?,?>)value.get("cleanup");
+            check(Boolean.TRUE.equals(cleanup.get("closed"))&&Boolean.TRUE.equals(cleanup.get("successful"))
+                    &&Boolean.TRUE.equals(cleanup.get("native_removal_completed"))&&Boolean.TRUE.equals(cleanup.get("original_blocks_restored"))
+                    &&Boolean.TRUE.equals(cleanup.get("restored_rail_owner"))
+                    &&Boolean.TRUE.equals(cleanup.get("restored_infrastructure_owner"))&&Boolean.TRUE.equals(cleanup.get("restored_service_owner"))
+                    &&cleanup.get("remaining_owned_forced_chunks") instanceof Number remaining&&remaining.longValue()==0,"Component cleanup did not restore its original owners and tickets");
+        });
+    }
+
     private void beginWorld(ServerPlayer p){
         check(ModernWorldServer.enabled(p.serverLevel()),"Ordinary creation did not activate the complete modern policy");
         infrastructure=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();identities.putAll(currentIdentities(p));
@@ -560,7 +591,7 @@ public final class RenderedModernWorldSmoke {
     }
     private boolean armNextStep(){
         step=steps.poll();
-        if(step==null){if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
+        if(step==null){if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info(BOARDING_COMPONENT?"HUNTERS_GATES_NATIVE_BOARDING_COMPONENT_PASSED: {} checks, {} screenshots":"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
         LOG.info("Modern verification: {}",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
         stepNeedsStart=true;report("running",null);return true;
     }
@@ -569,7 +600,7 @@ public final class RenderedModernWorldSmoke {
         var s=mc.screen;int w=Math.min(society?560:590,s.width-36),h=Math.min(society?300:318,s.height-36),left=(s.width-w)/2,top=(s.height-h)/2,bw=(w-60)/3;
         check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,"Native tutorial Later handler failed");return true;
     }
-    private void fail(Throwable error){observerProtection.abandon();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
+    private void fail(Throwable error){observerProtection.abandon();if(finished||!watchdog.finish())return;finished=true;LOG.error(BOARDING_COMPONENT?"HUNTERS_GATES_NATIVE_BOARDING_COMPONENT_FAILED at {}":"HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
     private void sampleMemory(){
         memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
         long collections=0,collectionMillis=0;
@@ -586,7 +617,8 @@ public final class RenderedModernWorldSmoke {
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
-        evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
+        evidence.put("fixture",BOARDING_COMPONENT?"native_boarding_component":FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
+        if(BOARDING_COMPONENT)evidence.put("native_boarding_component",NativeBoardingComponentDiagnostic.snapshot());
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         if(!facilityCaptureReadiness.snapshot().isEmpty())evidence.put("facility_capture_readiness",facilityCaptureReadiness.snapshot());
@@ -594,7 +626,7 @@ public final class RenderedModernWorldSmoke {
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
         if(!observerProtection.snapshot().isEmpty())evidence.put("observer_protection",observerProtection.snapshot());
-        evidence.put("scope",orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
+        evidence.put("scope",BOARDING_COMPONENT?"Diagnostic-only original native charter boarding in an isolated production-template two-airport component. No flight, arrival, whole-world generation, owned-aircraft or reopen acceptance.":orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);
         evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("journeys",Map.copyOf(journeyEvidence));evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));
         Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));

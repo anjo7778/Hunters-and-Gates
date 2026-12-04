@@ -1,0 +1,60 @@
+name: Phase 7 native boarding component diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostic/phase7-boarding-handshake-20261204
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase7-native-boarding-component-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-boarding-component:
+    if: github.ref == 'refs/heads/diagnostic/phase7-boarding-handshake-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Freeze exact diagnostic source and original launch profile
+        run: python tools/verify_native_boarding_component.py prepare --expected-source "$GITHUB_SHA"
+      - name: Prepare all hash-pinned native dependencies
+        id: dependencies
+        run: python tools/verify_native_boarding_component.py run --phase dependencies
+      - name: Compile actual client-test source with the complete modern runtime
+        id: compile
+        run: python tools/verify_native_boarding_component.py run --phase compile
+      - name: Observe original zero-input mount then ordinary native boarding
+        id: native
+        run: python tools/verify_native_boarding_component.py run --phase native
+      - name: Preserve complete original native logs, frames, args and source
+        if: always()
+        run: python tools/verify_native_boarding_component.py collect
+      - name: Independently require the source-bound before and after evidence
+        if: always()
+        run: python tools/verify_native_boarding_component.py verify --expected-source "$GITHUB_SHA"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-native-boarding-component-${{ github.sha }}
+          path: addon/build/native-boarding-component-diagnostic/
+          if-no-files-found: error
+          retention-days: 14

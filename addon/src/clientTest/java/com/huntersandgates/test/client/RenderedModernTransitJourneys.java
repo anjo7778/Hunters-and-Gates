@@ -191,6 +191,21 @@ public final class RenderedModernTransitJourneys {
     public void appendJourneys(){
         append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);
     }
+    /** Diagnostic-only selection of the first naturally dispatched aircraft's
+     * actual home airport; this is not a completed public-flight receipt. */
+    public void appendCharterBoardingComponent(){
+        require(NativeBoardingComponentDiagnostic.ENABLED,"Select the separate native boarding component profile");
+        h.serverAwait("select the first actual component aircraft's home departure",p->{
+            var plan=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
+            var vehicle=MtrJourneyServer.fleet(simulator,plan).values().stream().filter(org.mtr.core.data.Vehicle::getIsOnRoute)
+                    .min(Comparator.comparingLong(org.mtr.core.data.Vehicle::getId)).orElse(null);if(vehicle==null)return false;
+            var siding=simulator.sidingIdMap.get(vehicle.vehicleExtraData.getSidingId());if(siding==null)return false;
+            var home=plan.stops().stream().filter(s->s.depot()&&siding.containsPos(s.inside())&&siding.containsPos(s.entrance())).findFirst().orElseThrow();
+            var other=plan.stops().stream().filter(s->!s.depot()&&!s.facility().id().equals(home.facility().id())).findFirst().orElseThrow();
+            flight.origin=other.facility();flight.destination=home.facility();return true;
+        });
+        append(charter,flight,true);
+    }
     public void appendFerryJourneys(){append(ferry,null);append(returnFerry,ferry);}
     public void appendReloadVerification(){
         h.serverAction("verify native passenger tickets after the real world reopen",p->{
@@ -206,6 +221,9 @@ public final class RenderedModernTransitJourneys {
     }
 
     private void append(Ride ride,Ride reverse){
+        append(ride,reverse,false);
+    }
+    private void append(Ride ride,Ride reverse,boolean boardingComponent){
         expectedJourneys++;
         h.serverAction("select normally generated "+ride.name+" stops",p->select(p,ride,reverse));
         h.serverAwait("explore only "+ride.name+" endpoint footprints",this::explore);
@@ -245,6 +263,7 @@ public final class RenderedModernTransitJourneys {
             ride.ticket=trip.id();ride.paid=trip.paid();ride.after=PlayerGuildFunds.balance(p);ride.startTick=p.serverLevel().getGameTime();
             require(ride.paid>0&&ride.before-ride.after==ride.paid,"Native ticket did not debit the exact shared-wallet fare");
             if(ride.charter){ride.charterAircraft=PrivateAirService.charteredAircraft(state.route(trip.currentRoute()));require(ride.charterAircraft!=0,"Purchased ticket has no exact charter aircraft");}
+            if(boardingComponent)NativeBoardingComponentDiagnostic.bind(p,ride.ticket,ride.charterAircraft,ride.paid,ride.after,ride.origin.id(),ride.destination.id());
         });
         h.capture(ride.name+"_ticket",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);
         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
@@ -255,7 +274,8 @@ public final class RenderedModernTransitJourneys {
             p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
         });
         h.waitFor(ride.name+" actual platform synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<4);
-        for(int index=0;index<ride.expectedLegs;index++)appendLeg(ride,index);
+        for(int index=0;index<ride.expectedLegs;index++)appendLeg(ride,index,boardingComponent);
+        if(boardingComponent)return;
         h.serverAction("verify completed "+ride.name+" itinerary",p->{
             var trip=TransportService.trip(p.server,ride.ticket);require(trip!=null&&trip.status()==Status.ARRIVED,"Native passenger did not arrive");
             require(PlayerGuildFunds.balance(p)==ride.after,"A native trip charged the passenger more than once");
@@ -269,7 +289,7 @@ public final class RenderedModernTransitJourneys {
         h.action("restore normal camera after "+ride.name,()->{stopWalking();mc.options.hideGui=false;mc.options.setCameraType(CameraType.FIRST_PERSON);});
     }
 
-    private void appendLeg(Ride ride,int index){
+    private void appendLeg(Ride ride,int index,boolean boardingComponent){
         String name=ride.name+" leg "+(index+1);
         h.serverAwait("wait for the paid "+name+" departure",p->{var trip=TransportService.trip(p.server,ride.ticket);return trip!=null&&trip.leg()==index&&TransportService.clock(p.server)>=trip.departureCycle();});
         String boardingStep="walk through the actual native open doors for "+name;
@@ -284,6 +304,19 @@ public final class RenderedModernTransitJourneys {
         });
         h.action("show actual native passenger view for "+name,()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});
         h.capture(ride.name+"_leg"+(index+1)+"_boarded",false,()->nativeScene(ride.legs.get(index)));
+        if(boardingComponent){
+            h.serverAction("verify and retain the exact native boarding component",p->{
+                NativeBoardingComponentDiagnostic.verifyAfter(p);var leg=ride.legs.get(index);
+                var details=new LinkedHashMap<String,Object>();details.put("diagnostic_only",true);details.put("ticket",ride.ticket.toString());
+                details.put("native_vehicle",Long.toString(leg.vehicle));details.put("native_model",leg.nativeModel);details.put("door",leg.door);
+                details.put("origin",ride.origin.id());details.put("destination",ride.destination.id());details.put("paid",ride.paid);
+                details.put("gold_before",ride.before);details.put("gold_after",ride.after);details.put("native_route",Long.toString(leg.nativeRoute));
+                details.put("origin_platform",Long.toString(leg.originPlatform));details.put("destination_platform",Long.toString(leg.destinationPlatform));
+                details.put("scope","Authoritative paid boarding only; flight, arrival, owned-aircraft and reload remain untested");
+                h.receipt("native_boarding_component",Map.copyOf(details));
+            });
+            return;
+        }
         h.serverAwait("observe continuous native movement for "+name,p->observe(p,ride,index,8));
         h.capture(ride.name+"_leg"+(index+1)+"_moving",false,()->nativeScene(ride.legs.get(index)));
         if(ride==returnFerry&&Boolean.getBoolean("huntersgates.nativeClockPauseProbe")){
@@ -379,6 +412,9 @@ public final class RenderedModernTransitJourneys {
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg)){if(airMode(ride))stopWalking();return false;}
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
+            if(NativeBoardingComponentDiagnostic.ENABLED&&airMode(ride)){
+                stopWalking();if(NativeBoardingComponentDiagnostic.holdOriginalStopPolicy())return false;
+            }
             if(airMode(ride)&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle))))
                 continueNativeBoardingInput(ride,leg);
             else stopWalking();

@@ -63,3 +63,18 @@ in saved worlds yet.
 No third-party binaries are committed or redistributed. Exact CurseForge
 references are recorded in the catalog. No game or compatibility test has
 been executed by this staging commit.
+
+## Static MTS inventory
+
+The candidate builder now records `mts-inventory.json` from the same downloaded
+JAR bytes used to compute the lock. It inspects pack master identities, classic,
+layered and modular vehicle definition paths, category counts, duplicate pack IDs
+and ambiguous master layouts without extracting or publishing third-party assets.
+The inventory is a discovery aid, **not** a native registry or drivable car count.
+Conditional entries, variant names, aircraft, trailers and cross-pack references
+require native verification. Missing masters and identity collisions remain
+visible; no synthetic vehicle IDs are inserted into country or transport data.
+The workflow uploads the inventory alongside receipts and cancels superseded
+runs for this feature branch. All eleven catalog pins were compared to their
+CurseForge file listings; that confirms published metadata only, not downloaded
+bytes or native runtime behavior.

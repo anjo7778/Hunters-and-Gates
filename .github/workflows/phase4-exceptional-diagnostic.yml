@@ -34,6 +34,10 @@ jobs:
         id: single
         continue-on-error: true
         run: python diagnostics/phase4-exceptional/run.py single
+      - name: Observe eight separate unchanged native scenarios with exact cleanup
+        if: always() && steps.deps.outcome == 'success'
+        continue-on-error: true
+        run: python diagnostics/phase4-exceptional/run.py repeated
       - name: Observe the same case among the original fifty-five native cases
         if: always() && steps.deps.outcome == 'success'
         run: python diagnostics/phase4-exceptional/run.py workshop

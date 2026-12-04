@@ -51,6 +51,17 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
             for(var chunk:chunks)h.assertTrue(level.isPositionEntityTicking(chunk.getWorldPosition()),"Native fixture entity sections are ticking");
         }).thenExecute(()->start(h,center));
     }
+    /** Bounded observation of unchanged native scenarios; never a release gate. */
+    @GameTestGenerator
+    public static Collection<TestFunction> observationRepetitions(){
+        String filter="^huntersgates:observed_objective_repeat_";
+        if(!filter.equals(System.getProperty("huntersgates.gameTestFilter","")))return List.of();
+        var tests=new ArrayList<TestFunction>();
+        for(int i=0;i<8;i++)tests.add(new TestFunction("native_objective_observation_"+i,
+                "huntersgates:observed_objective_repeat_"+i,"huntersgates:empty",12_000,0,true,
+                NativeSocietyExceptionalObjectiveGameTests::exceptionalIndividualPursuesObservedThreatThroughRealNativeCombatAndReload));
+        return tests;
+    }
     private static void start(GameTestHelper h,BlockPos center){
         var f=new Fixture(h,center);cleanup(h,f::close);
         try{f.prepare();}catch(RuntimeException|Error failure){f.close();throw failure;}

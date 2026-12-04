@@ -4,12 +4,12 @@ import subprocess,sys,os,json,hashlib,shutil,datetime,xml.etree.ElementTree as E
 R=Path(__file__).resolve().parents[2];BASE='38c860df285979206fb953d67541f03864ba1b80'
 CASE='exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload'
 def main():
- mode=sys.argv[1];assert mode in {'single','workshop'}
+ mode=sys.argv[1];assert mode in {'single','workshop','repeated'}
  source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip();assert source==os.environ['GITHUB_SHA']
  changed=set(subprocess.check_output(['git','diff','--name-only',BASE,'HEAD'],cwd=R,text=True).splitlines())
  expected={'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java','.github/workflows/phase4-exceptional-diagnostic.yml','diagnostics/phase4-exceptional/run.py'};assert changed==expected
  out=R/'test-results/phase4-exceptional'/mode;out.mkdir(parents=True,exist_ok=False)
- expression=CASE if mode=='single' else subprocess.check_output([sys.executable,str(R/'tools/verify_phase6_workshop_preflight.py'),'--filter'],cwd=R,text=True).strip()
+ expression=CASE if mode=='single' else '^huntersgates:observed_objective_repeat_' if mode=='repeated' else subprocess.check_output([sys.executable,str(R/'tools/verify_phase6_workshop_preflight.py'),'--filter'],cwd=R,text=True).strip()
  command=[str(Path(os.environ['JAVA_HOME'])/'bin/java.exe'),'-Xmx64m','-Xms64m','-classpath','gradle/wrapper/gradle-wrapper.jar','org.gradle.wrapper.GradleWrapperMain','--no-daemon','--max-workers=4','-Dorg.gradle.jvmargs=-Xmx1536m','-PfullPackRuntime=true','-PcityRuntime=true','-PtransportRuntime=true','-PgameTestFilter='+expression,':runGameTestServer']
  record={'schema':1,'scope':'OBSERVATIONAL_DIAGNOSTIC_ONLY','release_acceptance':False,'base_source':BASE,'source':source,'mode':mode,'filter':expression,'changed_paths':sorted(changed),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()};(out/'start.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
  with (out/'console.log').open('wb') as f:proc=subprocess.run(command,cwd=R/'addon',stdout=f,stderr=subprocess.STDOUT,timeout=1200)
@@ -24,6 +24,7 @@ def main():
   (out/'native-bounded.log').write_text(scrub(data.decode('utf-8',errors='replace')),encoding='utf-8')
  raw=(out/'console.log').read_text(encoding='utf-8',errors='replace');record.update(exit_code=proc.returncode,observations=[line for line in raw.splitlines() if 'HG_OBJECTIVE_' in line],finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),console_sha256=hashlib.sha256((out/'console.log').read_bytes()).hexdigest());(out/'result.json').write_text(json.dumps(record,indent=2),encoding='utf-8');print(json.dumps(record,indent=2))
  if mode=='single':assert len(record['native_cases'])==1 and CASE in record['native_cases'][0]['name'].lower()
+ elif mode=='repeated':assert len(record['native_cases'])==8 and all('observed_objective_repeat_' in c['name'] for c in record['native_cases'])
  else:assert len(record['native_cases'])==55
  assert record['observations'],'The actual original combat case produced no diagnostic observations'
  raise SystemExit(proc.returncode if proc.returncode else int(any(c['failures'] or c['skipped'] for c in record['native_cases'])))

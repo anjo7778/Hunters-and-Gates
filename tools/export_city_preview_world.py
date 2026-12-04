@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import tarfile
 
-from verify_city_provider_preview import verify
+from verify_city_provider_preview import verify, required_frame_names
 
 MAX_WORLD_BYTES = 512 * 1024 * 1024
 MAX_FILES = 20000
@@ -42,7 +42,7 @@ def export(game, output, source, seed):
                 raise ValueError('Missing actual native player/camera pose')
         if sum((a-b)**2 for a,b in zip(frame['player_position'], frame['camera_position'])) > 64:
             raise ValueError('Native camera is detached from its preview player')
-    if len(result.get('frames', [])) != 3:
+    if len(result.get('frames', [])) != len(required_frame_names(result)):
         raise ValueError('Missing native camera observations')
     folder = result.get('world')
     if not component(folder):
@@ -106,7 +106,7 @@ def export(game, output, source, seed):
         manifest = dict(schema=1, status='VERIFIED_GENERATOR_PREVIEW', source=source, seed=seed,
                         original_world=folder, archive=archive.name, archive_sha256=digest(archive),
                         uncompressed_bytes=total, file_count=len(records),
-                        preview_result_sha256=digest(evidence / 'result.json'),
+                        preview_result_sha256=digest(evidence / 'result.json'), terrain_mode=result.get('terrain_mode', 'vanilla'),
                         scope='Development free roam from native generation/furniture/save-rejoin/frame checks; full civilization and transport acceptance remains separate',
                         files=[{key: record[key] for key in ('path', 'size', 'sha256')} for record in records])
         (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

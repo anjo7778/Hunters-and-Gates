@@ -213,6 +213,7 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output
     }
     cityProviderTest {
+        if (cityTerrainCandidate != null) resources.srcDir 'src/cityTerrainTest/resources'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -308,6 +309,9 @@ neoForge {
             jvmArgument '-Xmx4096m'
             systemProperty 'huntersgates.cityProviderPreview', 'true'
             systemProperty 'huntersgates.cityPreviewSeed', providers.gradleProperty('cityPreviewSeed').getOrElse('9')
+            if (providers.gradleProperty('cityPreviewTerrain').getOrElse('false').toBoolean() && cityTerrainCandidate == null)
+                throw new GradleException('Tellus city preview requires its source-verified terrain candidate.')
+            systemProperty 'huntersgates.cityPreviewTerrain', providers.gradleProperty('cityPreviewTerrain').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewKeepOpen', providers.gradleProperty('cityPreviewKeepOpen').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             programArguments.addAll('--username', 'HG_City_Preview', '--width', '1280', '--height', '720')

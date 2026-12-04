@@ -6,7 +6,43 @@ from pathlib import Path
 
 from verify_city_smoke import png_measurements
 
-def verify(root, source=None, seed=None):
+def required_frame_names(result):
+    mode = result.get("terrain_mode", "vanilla")
+    if mode not in ("vanilla", "tellus"):
+        raise ValueError("Unknown native terrain preview mode")
+    frames = {"downtown", "residential-interior", "residential-street"}
+    return frames | {"rural-terrain"} if mode == "tellus" else frames
+
+
+def verify_terrain(result):
+    checks = result.get("checks", [])
+    origins = [x for x in checks if x.get("step") == "validated native geographic city origin"]
+    ground = [x for x in checks if x.get("step") == "observed native geographic ground"]
+    if len(origins) != 1 or len(ground) != 1:
+        raise ValueError("Missing/duplicate native geographic origin or physical rural proof")
+    origin = origins[0]
+    coords, spawn = origin.get("origin"), origin.get("spawn")
+    if (origin.get("codec") != "cityworld:hg_terrain" or origin.get("terrain_delegate") != "tellus:earth"
+            or "hg.terrain.1" not in origin.get("provider_version", "")
+            or not isinstance(coords, list) or len(coords) != 2
+            or not isinstance(spawn, list) or len(spawn) != 3
+            or not all(type(x) is int for x in coords + spawn)
+            or [spawn[0], spawn[2]] != coords or not -64 <= spawn[1] <= 319):
+        raise ValueError("Native geographic codec, spawn and country origin do not agree")
+    rural = ground[0]
+    if (type(rural.get("supported_columns")) is not int or not 8 <= rural["supported_columns"] <= 16
+            or not isinstance(rural.get("samples"), list) or len(rural["samples"]) != 16):
+        raise ValueError("Missing actual supported rural columns")
+    for sample in rural["samples"]:
+        if (any(type(sample.get(key)) is not int for key in ("x", "y", "z"))
+                or not -64 <= sample["y"] <= 320 or not isinstance(sample.get("block"), str)
+                or ":" not in sample["block"] or type(sample.get("dry_support")) is not bool):
+            raise ValueError("Invalid actual geographic column observation")
+    if sum(sample["dry_support"] for sample in rural["samples"]) != rural["supported_columns"]:
+        raise ValueError("Actual rural column observations disagree with supported count")
+
+
+def verify(root, source=None, seed=None, terrain=None):
     root=Path(root).resolve()
     result=json.loads((root/"result.json").read_text(encoding="utf-8"))
     if result.get("schema")!=2:
@@ -17,8 +53,13 @@ def verify(root, source=None, seed=None):
         raise ValueError("Preview source does not match requested commit")
     if seed is not None and result.get("seed")!=seed:
         raise ValueError("Preview seed does not match requested seed")
+    names=required_frame_names(result)
+    if terrain is not None and result.get("terrain_mode", "vanilla") != terrain:
+        raise ValueError("Native terrain mode does not match requested preview")
+    if result.get("terrain_mode") == "tellus":
+        verify_terrain(result)
     frames=result.get("frames",[])
-    if len(frames)!=3 or {f["name"] for f in frames}!={"downtown","residential-interior","residential-street"}:
+    if len(frames)!=len(names) or {f["name"] for f in frames}!=names:
         raise ValueError("Missing/duplicate required native preview frames")
     hashes=set()
     for frame in frames:
@@ -34,7 +75,7 @@ def verify(root, source=None, seed=None):
         if actual_colors<40 or frame.get("colors",0)<40:
             raise ValueError("Preview scene lacks framebuffer detail")
         hashes.add(frame["sha256"])
-    if len(hashes)!=3:
+    if len(hashes)!=len(names):
         raise ValueError("Repeated frame substituted for different scenes")
     rooms=[x for x in result.get("checks",[]) if x.get("step")=="observed original residence furniture"]
     if len(rooms)!=1 or not rooms[0].get("blocks"):
@@ -44,7 +85,7 @@ def verify(root, source=None, seed=None):
     return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);a=p.parse_args()
-    result=verify(a.evidence,a.source,a.seed)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);a=p.parse_args()
+    result=verify(a.evidence,a.source,a.seed,a.terrain)
     print("Verified generator PREVIEW ONLY:",len(result["frames"]),"native frames; final integration/visual acceptance still separate")
 if __name__=="__main__":main()

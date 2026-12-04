@@ -15,6 +15,7 @@ from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
 from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
 from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
 from sans_authority_evidence import CAPTURES as SANS_AUTHORITY_CAPTURES, ROOTS as SANS_AUTHORITY_ROOTS, verify_sans_authority
+from sans_victim_motion_evidence import CAPTURES as SANS_VICTIM_MOTION_CAPTURES, verify_sans_victim_motion
 from family_evidence import NATIVE_ADMISSION_DENIALS
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
@@ -53,6 +54,7 @@ if "sans_gaster_constellation" in GALLERY:
     REQUIRED |= set(SANS_REMOTE_CAPTURES)
 if set(SANS_AUTHORITY_ROOTS).issubset(GALLERY):
     REQUIRED |= set(SANS_AUTHORITY_CAPTURES)
+    REQUIRED |= set(SANS_VICTIM_MOTION_CAPTURES)
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -501,6 +503,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         verify_sans_remote_cues(result)
     if set(SANS_AUTHORITY_ROOTS).issubset(GALLERY):
         verify_sans_authority(result)
+        verify_sans_victim_motion(result)
     verify_family_probes(CATALOG,result)
     denied=verify_native_qualification_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)

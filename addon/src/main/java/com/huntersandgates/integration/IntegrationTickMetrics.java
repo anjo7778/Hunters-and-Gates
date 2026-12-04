@@ -17,9 +17,11 @@ public final class IntegrationTickMetrics {
         ROAD_TRAFFIC, VEHICLE_RECOVERY, NATIVE_NETWORK, NATIVE_JOURNEYS
     }
     private static final Domain[] DOMAINS = Domain.values();
-    private final long[] ticks = new long[WINDOW_TICKS];
-    private final long[][] nanos = new long[WINDOW_TICKS][DOMAINS.length];
-    private final long[][] calls = new long[WINDOW_TICKS][DOMAINS.length];
+    // One additional slot preserves the full completed window during current-tick writes.
+    private static final int RING_SIZE = WINDOW_TICKS + 1;
+    private final long[] ticks = new long[RING_SIZE];
+    private final long[][] nanos = new long[RING_SIZE][DOMAINS.length];
+    private final long[][] calls = new long[RING_SIZE][DOMAINS.length];
     private long latest = -1;
 
     public IntegrationTickMetrics() { Arrays.fill(ticks, -1); }
@@ -37,7 +39,7 @@ public final class IntegrationTickMetrics {
         // A server tick-counter reset/wrap cannot be combined with its old epoch.
         if (latest >= 0 && tick < latest) Arrays.fill(ticks, -1);
         latest = tick;
-        int slot = (int) (tick % WINDOW_TICKS), index = domain.ordinal();
+        int slot = (int) (tick % RING_SIZE), index = domain.ordinal();
         if (ticks[slot] != tick) {
             ticks[slot] = tick;
             Arrays.fill(nanos[slot], 0);
@@ -57,7 +59,7 @@ public final class IntegrationTickMetrics {
         var maxima = new long[DOMAINS.length];
         var counts = new long[DOMAINS.length];
         var seen = new int[DOMAINS.length];
-        if (latest <= currentTick) for (int slot = 0; slot < WINDOW_TICKS; slot++) {
+        if (latest <= currentTick) for (int slot = 0; slot < RING_SIZE; slot++) {
             long tick = ticks[slot];
             if (tick < 0 || tick >= currentTick || currentTick - tick > WINDOW_TICKS) continue;
             long thisTick = 0;

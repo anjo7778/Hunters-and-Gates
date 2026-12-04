@@ -33,7 +33,7 @@ final class IntegrationTickMetricsTest {
         assertEquals(1, metrics.snapshot(120).sampledTicks());
         assertEquals(0, metrics.snapshot(121).sampledTicks());
         for (int tick = 1; tick <= 400; tick++) metrics.record(tick, LIFE, 1);
-        assertEquals(119, metrics.snapshot(400).sampledTicks());
+        assertEquals(120, metrics.snapshot(400).sampledTicks());
         assertEquals(120, metrics.snapshot(401).sampledTicks());
         assertEquals(0, metrics.snapshot(1).sampledTicks());
         metrics.record(1, HISTORY, 4);

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "Unlaunched follow-on lifetime observation only; original guard and native behavior unchanged.",
+  "proposed_base": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "base_tree": "eae2b265a65c7ca32528ec1d178a2c402fdc9a9a",
+  "prior_diagnostic_source": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8",
+  "canonical_source": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+  "files": {
+    "candidate": {
+      "bytes": 65742,
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    "follow_on_patch": {
+      "bytes": 5347,
+      "sha256": "3a234c61bd88d1cf5837bb585f5585742bf547914b36b5c14bcae70244121127",
+      "git_blob": "7bea7ee588f2199c5a88dc9deb9ec33979b80fc9"
+    },
+    "combined_patch": {
+      "bytes": 11726,
+      "sha256": "84dcffeb46586bcf52261f7816bc2463153785f4d0c89d6081585324da2b3583",
+      "git_blob": "c5e429aebdc27ca843b7c9bf93cf22c06a0112ae"
+    }
+  }
+}

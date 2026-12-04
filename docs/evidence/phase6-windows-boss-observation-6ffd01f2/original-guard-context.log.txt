@@ -1,0 +1,70 @@
+2026-12-04T06:11:38.7279046Z [06:11:38] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=2 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=574ba780-32cd-4328-aa5a-04a01194ade5 boss=none attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=84b118d0-7961-4426-b3fc-6ce774b599be health=616.05414 removed=null nativeBodyLoaded=true
+2026-12-04T06:11:38.7334779Z [06:11:38] [Server thread/INFO] [minecraft/GameTestServer]: [_]
+2026-12-04T06:11:39.3249316Z [06:11:39] [Server thread/INFO] [minecraft/GameTestServer]: [_]
+2026-12-04T06:11:40.0121115Z [06:11:39] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate=ae5b6305-fdf3-4234-b61d-848355189428 body=84b118d0-7961-4426-b3fc-6ce774b599be instance=574ba780-32cd-4328-aa5a-04a01194ade5 loaded=false forced=false removal=UNLOADED_TO_CHUNK negative_controls=passed
+2026-12-04T06:11:40.0132924Z [06:11:39] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_NATIVE_SPAWN_GUARD {
+2026-12-04T06:11:40.0155819Z   "schema": 1,
+2026-12-04T06:11:40.0156712Z   "status": "diagnostic_only_original_guard_failed",
+2026-12-04T06:11:40.0157894Z   "scope": "Post-predicate scalar snapshot of existing original boss references; no world lookup",
+2026-12-04T06:11:40.0161908Z   "frozen_original_guard_pass": false,
+2026-12-04T06:11:40.0162424Z   "snapshot_conjuncts": {
+2026-12-04T06:11:40.0162811Z     "alive": true,
+2026-12-04T06:11:40.0163138Z     "marker_matches": true,
+2026-12-04T06:11:40.0163513Z     "runtime_spawn_tag": true,
+2026-12-04T06:11:40.0163920Z     "observed_original_object": false,
+2026-12-04T06:11:40.0164377Z     "encounter_matches": true,
+2026-12-04T06:11:40.0164758Z     "instance_matches": true,
+2026-12-04T06:11:40.0165146Z     "inside_original_lair": true,
+2026-12-04T06:11:40.0165549Z     "full_health": true
+2026-12-04T06:11:40.0165852Z   },
+2026-12-04T06:11:40.0166122Z   "cached_home_game_time": 139,
+2026-12-04T06:11:40.0166514Z   "original_stage_tick": 138,
+2026-12-04T06:11:40.0166912Z   "stage_elapsed_native_ticks": 1,
+2026-12-04T06:11:40.0167312Z   "fixture_stage": 3,
+2026-12-04T06:11:40.0168152Z   "boss_uuid": "2bef34fa-6c0c-493e-8195-c04a599c79bf",
+2026-12-04T06:11:40.0168660Z   "boss_tick_count": 43,
+2026-12-04T06:11:40.0169008Z   "boss_position": [
+2026-12-04T06:11:40.0169494Z     3950.5,
+2026-12-04T06:11:40.0169778Z     99.0,
+2026-12-04T06:11:40.0170032Z     4058.5
+2026-12-04T06:11:40.0170642Z   ],
+2026-12-04T06:11:40.0170946Z   "boss_block_position": [
+2026-12-04T06:11:40.0171290Z     3950,
+2026-12-04T06:11:40.0171545Z     99,
+2026-12-04T06:11:40.0171790Z     4058
+2026-12-04T06:11:40.0172053Z   ],
+2026-12-04T06:11:40.0172687Z   "boss_health": 5683.44,
+2026-12-04T06:11:40.0173055Z   "boss_max_health": 5683.44,
+2026-12-04T06:11:40.0173426Z   "boss_removed": false,
+2026-12-04T06:11:40.0174404Z   "boss_removal_reason": "none",
+2026-12-04T06:11:40.0174864Z   "original_spawn_observer_count": 1,
+2026-12-04T06:11:40.0175626Z   "expected_provenance": {
+2026-12-04T06:11:40.0176087Z     "instance": "574ba780-32cd-4328-aa5a-04a01194ade5",
+2026-12-04T06:11:40.0176598Z     "marker": "boss_spawn_0",
+2026-12-04T06:11:40.0176992Z     "encounter": "r10:boss:boss_wave"
+2026-12-04T06:11:40.0177383Z   },
+2026-12-04T06:11:40.0177997Z   "observed_provenance": {
+2026-12-04T06:11:40.0178433Z     "instance": "574ba780-32cd-4328-aa5a-04a01194ade5",
+2026-12-04T06:11:40.0178914Z     "marker": "boss_spawn_0",
+2026-12-04T06:11:40.0179772Z     "encounter": "r10:boss:boss_wave"
+2026-12-04T06:11:40.0180198Z   },
+2026-12-04T06:11:40.0180479Z   "original_lair_min": [
+2026-12-04T06:11:40.0181133Z     3935,
+2026-12-04T06:11:40.0181420Z     96,
+2026-12-04T06:11:40.0181670Z     4050
+2026-12-04T06:11:40.0181923Z   ],
+2026-12-04T06:11:40.0182203Z   "original_lair_max": [
+2026-12-04T06:11:40.0182553Z     3965,
+2026-12-04T06:11:40.0182809Z     109,
+2026-12-04T06:11:40.0183062Z     4080
+2026-12-04T06:11:40.0183307Z   ],
+2026-12-04T06:11:40.0183609Z   "original_marker_position": [
+2026-12-04T06:11:40.0183984Z     3950,
+2026-12-04T06:11:40.0184238Z     99,
+2026-12-04T06:11:40.0184489Z     4058
+2026-12-04T06:11:40.0184736Z   ]
+2026-12-04T06:11:40.0184988Z }
+2026-12-04T06:11:41.5087076Z [06:11:41] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition
+2026-12-04T06:11:41.5089074Z net.minecraft.gametest.framework.GameTestAssertException: The untouched native spawn carries its original instance/encounter/marker provenance and full health
+2026-12-04T06:11:41.5090824Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}
+2026-12-04T06:11:41.5094164Z 	at TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:457) ~[%23129!/:?] {re:classloading}

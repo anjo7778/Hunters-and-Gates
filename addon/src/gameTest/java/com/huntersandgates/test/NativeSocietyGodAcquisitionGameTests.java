@@ -191,6 +191,9 @@ public final class NativeSocietyGodAcquisitionGameTests {
         final List<Runnable> cleanup = new ArrayList<>();
         final List<ItemEntity> originalDrops = new ArrayList<>();
         final Set<LivingEntity> originalNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        record NativeBossJoinObservation(boolean loadedFromDisk, boolean spawnExactFrame) {}
+        final Map<LivingEntity, NativeBossJoinObservation> nativeBossFirstJoins = new java.util.IdentityHashMap<>();
+        boolean nativeBossJoinObservationOverflow, nativeBossJoinObservationUnavailable;
         NativeSocietyGateRightsGameTests.Fixture civic;
         TestHunters hunter;
         Connection connection;
@@ -311,6 +314,17 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 if (originalSpawn) {
                     helper.assertTrue(originalNativeBosses.size() < 8, "The passive original-boss observer is finite");
                     originalNativeBosses.add(body);
+                }
+                // Observe only this existing event's scalar provenance. Native
+                // UUID admission happens after the event; this is not a grant.
+                try {
+                    if (!nativeBossFirstJoins.containsKey(body)) {
+                        if (nativeBossFirstJoins.size() < 8)
+                            nativeBossFirstJoins.put(body, new NativeBossJoinObservation(event.loadedFromDisk(), originalSpawn));
+                        else nativeBossJoinObservationOverflow = true;
+                    }
+                } catch (RuntimeException unavailable) {
+                    nativeBossJoinObservationUnavailable = true;
                 }
             };
             attackListener = event -> {
@@ -515,6 +529,40 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 row.put("boss_removed", body.isRemoved());
                 row.put("boss_removal_reason", removal == null ? "none" : removal.name());
                 row.put("original_spawn_observer_count", originalNativeBosses.size());
+                row.put("first_join_observation_scope", "Passive event facts before UUID admission; not committed registration");
+                row.put("first_join_observation_limit", 8);
+                row.put("first_join_observation_overflow", nativeBossJoinObservationOverflow);
+                row.put("first_join_observation_unavailable", nativeBossJoinObservationUnavailable);
+                var selectedJoin = nativeBossFirstJoins.get(body);
+                row.put("selected_first_observed_join", selectedJoin == null ? Map.of() : selectedJoin);
+                var originals = new ArrayList<Map<String, Object>>();
+                for (var original : originalNativeBosses) {
+                    // This set already has an enforced eight-member bound.
+                    // Read only its held objects; do not resolve them in a level.
+                    var originalTag = original.getPersistentData();
+                    var originalPosition = original.position();
+                    var originalRemoval = original.getRemovalReason();
+                    float originalHealth = original.getHealth(), originalMaximum = original.getMaxHealth();
+                    var originalJoin = nativeBossFirstJoins.get(original);
+                    var member = new LinkedHashMap<String, Object>();
+                    member.put("uuid", original.getStringUUID());
+                    member.put("same_object_as_selected", original == body);
+                    member.put("same_uuid_as_selected", original.getUUID().equals(body.getUUID()));
+                    member.put("tick_count", original.tickCount); member.put("alive", original.isAlive());
+                    member.put("removed", original.isRemoved());
+                    member.put("removal_reason", originalRemoval == null ? "none" : originalRemoval.name());
+                    member.put("position", List.of(originalPosition.x, originalPosition.y, originalPosition.z));
+                    member.put("health", Float.isFinite(originalHealth) ? (Object) originalHealth : Float.toString(originalHealth));
+                    member.put("max_health", Float.isFinite(originalMaximum) ? (Object) originalMaximum : Float.toString(originalMaximum));
+                    member.put("runtime_spawn_tag", originalTag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG));
+                    member.put("provenance", Map.of(
+                            "instance", originalTag.getString(DungeonMobLevelAdapter.INSTANCE_TAG),
+                            "encounter", originalTag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG),
+                            "marker", originalTag.getString(DungeonMobLevelAdapter.MARKER_TAG)));
+                    member.put("first_observed_join", originalJoin == null ? Map.of() : originalJoin);
+                    originals.add(member);
+                }
+                row.put("held_original_spawn_members", originals);
                 row.put("expected_provenance", Map.of("instance", expectedInstance,
                         "encounter", expectedEncounter, "marker", expectedMarker));
                 row.put("observed_provenance", Map.of("instance", observedInstance,

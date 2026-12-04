@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "scope": "Existing independent activation-readiness references; no future outcome inferred",
+  "review_base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "prepared_commit": "800057b123c03a28e0cff820d4c59fc52da4acdc",
+  "prepared_tree": "566f4a02879e13060ec515b4386d8f937527d673",
+  "readme_blob": "7f16aef3ba60a703883f5ee649611ad9e86b9b5d",
+  "gate_map_blob": "391fe43ace0a16e964752b95665ca05de96c354b",
+  "future_receipt_template_blob": "57389f32f54a8140155410e624f9dd5880d5250e",
+  "source_binding_blob": "8ef1714b8a436f2be2be3262792580d326862c40",
+  "future_actual_values": "pending; none copied into the documentation receipt"
+}

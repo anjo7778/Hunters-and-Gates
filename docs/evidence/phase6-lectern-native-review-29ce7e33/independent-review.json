@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "status": "INDEPENDENT_READ_ONLY_FAILURE_INTERPRETATION",
+  "observed_at_utc": "2026-12-04T11:44:05.649240+00:00",
+  "tested_source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "tested_tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "run_id": 47323049240,
+  "job_id": 145007136142,
+  "original_retrieval_owner": "phase6_ci_audit",
+  "duplicate_retrieval": false,
+  "originals_independently_rehashed": {
+    "original-job.log.txt": {
+      "bytes": 765508,
+      "sha256": "2818bf9e0011170e7a9a51d8ee1d89e6b5b463c2ca0161204151a09bf02fe1f4",
+      "git_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb"
+    },
+    "originals/result.json": {
+      "bytes": 116938,
+      "sha256": "53c41e043f9b61e42fdb1e5fe482b7061ce166978c2d4687374f4b09895cb085",
+      "git_blob": "6eea19529aff009997f8a52fe0cd901fe653f401"
+    },
+    "originals/diagnostic-watchdog-modern-smoke.txt": {
+      "bytes": 16188,
+      "sha256": "922951f730db7347873a0a11788a954b296f62f312b7327ce7be4a29ad11dcbc",
+      "git_blob": "ea0c3f62f96d78ca733cbbd5975caca27dbff9d5"
+    }
+  },
+  "original_log_selection_line_numbers": [
+    3745,
+    3746,
+    3747,
+    3748,
+    3749,
+    3750,
+    3751,
+    3795,
+    3796,
+    3797
+  ],
+  "source": {
+    "road_journeys_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "bytes": 52527,
+    "sha256": "ebd1b353dd60bbc8875430a846e56dffe5dd52aab83ba5cce28097fc8afe9ee8",
+    "git_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+    "baseline_tree_membership_independently_read": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "29ce_unchanged_road_blob_binding": "Parent/client verified full diagnostic composition; this supplementary review directly rehashed the shared exact file and checked60b tree membership."
+  },
+  "native_source_archive": {
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "full_archive_hash_independently_rechecked": true,
+    "members": [
+      {
+        "path": "net/minecraft/world/level/LevelReader.java",
+        "bytes": 8618,
+        "sha256": "ce010773b33b4564a244b6ffb1e2800c92142943b84e1976dc201bc292d41bc2",
+        "git_blob": "d1526bf69fb2eaab1e84efd422d40c6e7355b8db"
+      },
+      {
+        "path": "net/minecraft/world/level/Level.java",
+        "bytes": 47885,
+        "sha256": "7f5e1a7a08b97eccf025c4e09e4f4d4a80d2278b1f0a65a6edcbb35fc551eda7",
+        "git_blob": "c41c2a8253640219b9fd586980a691440c3f5cd8"
+      },
+      {
+        "path": "net/minecraft/client/multiplayer/ClientLevel.java",
+        "bytes": 45494,
+        "sha256": "132ad35732523a1fdc2101644ddc11269ad47c90b2560858fed80b6fba813d7e",
+        "git_blob": "fafb0b4c603d71afc27ee1e8b414c1242579c95e"
+      },
+      {
+        "path": "net/minecraft/client/multiplayer/ClientChunkCache.java",
+        "bytes": 10091,
+        "sha256": "2c93e1c36d3201e6575a585d2c06a35fbf4dd8772e478b035f34940ab6095d83",
+        "git_blob": "d64817fa61d427bf5de41558653d1670ff89ca3d"
+      },
+      {
+        "path": "net/minecraft/world/level/block/LecternBlock.java",
+        "bytes": 13670,
+        "sha256": "c82d4c2116762be8cbcbbbcba4a8ca9277117f4c40b1cf04da8c8b81302f75df",
+        "git_blob": "2ae4080321201fc1852066f7c7229637833f2944"
+      },
+      {
+        "path": "net/minecraft/world/level/BlockGetter.java",
+        "bytes": 8011,
+        "sha256": "8a2bd86ee1efbc1bb6b106cd4a921e77472bd0e0ebc38c974a7cb86877bd5a88",
+        "git_blob": "9c331b6f368105dde8cb96ebb8a241a9060ea23b"
+      }
+    ]
+  },
+  "measured_failure": {
+    "step": "international_train tickets physical lectern synchronized",
+    "completed_checks": 631,
+    "result_status": "failed",
+    "step_elapsed_ms": 240058,
+    "step_limit_ms": 240000,
+    "total_elapsed_ms": 1194616,
+    "total_limit_ms": 4500000,
+    "protocol_observer_object_present": false,
+    "terminal_client_samples": 24,
+    "terminal_server_samples": 24,
+    "client_first_last_tick": [
+      11025,
+      15636
+    ],
+    "server_first_last_tick": [
+      11026,
+      15636
+    ],
+    "server_ack_pending_samples": [
+      1
+    ],
+    "later_ack_false_sample_count": 23,
+    "step_window_error_search": "No /ERROR], Exception, Caused by:, OutOfMemory, Failed or FATAL match within original lines3747..3796; line3797 is the watchdog. This is a bounded literal log finding, not proof that no unlogged exception existed.",
+    "watchdog_thread_sample": {
+      "render": "RUNNABLE, GLFW.glfwWaitEventsTimeout / RenderSystem.limitDisplayFPS",
+      "server": "TIMED_WAITING, MinecraftServer.waitUntilNextTick via managedBlock/waitForTasks",
+      "limit": "One terminal thread snapshot; it does not establish every intervening thread state."
+    }
+  },
+  "source_findings": [
+    {
+      "finding": "The failed wait precedes counterReady, pending-teleport guard and native useItemOn. The observed not_clicked is expected at this earlier stage.",
+      "support": "RoadJourneys465..490"
+    },
+    {
+      "finding": "ClientLevel.hasChunk(int,int) returns true unconditionally in the pinned native source; inherited LevelReader.hasChunkAt(BlockPos) delegates through it. This method does not establish client cache availability.",
+      "support": "LevelReader181..188; ClientLevel337..339"
+    },
+    {
+      "finding": "Level.getBlockState reads the client chunk; ClientChunkCache.getChunk returns the cache chunk if valid, otherwise its emptyChunk fallback when create is true. No target block ID/state was retained by the existing diagnostic.",
+      "support": "Level378..384; ClientChunkCache73..82"
+    },
+    {
+      "finding": "The approach log facing comes from the facility plan, not a server target BlockState property read. terminalApproach admits a ray hit at the planned position without requiring its actual block type.",
+      "support": "RoadJourneys461..463,494..505"
+    },
+    {
+      "finding": "The recorded local UP hit approximately[0.0536536541538,1,0.5] is geometrically compatible with the SOUTH lectern middle outline box, whose z range is6.333333..10.666667 divided by16 and top is1. It is also compatible with other block shapes and cannot identify the target block.",
+      "support": "LecternBlock.SHAPE_SOUTH and getShape; BlockGetter.clip; recorded target[-773,72,-417] and hit[-772.9463463458462,73,-416.5]"
+    }
+  ],
+  "inference_limits": [
+    "Observed tick progress and cleared acknowledgement do not support a persistent server hang or teleport-ack blockage as this failure mechanism.",
+    "Direct client target block identity and contemporaneous viewpoint value were not logged; authoritative terminal replacement versus client-state divergence is not established here.",
+    "No book-state, block-entity, click-handler, packet refusal, rail admission, path-guidance or native vehicle defect is established by this pre-click failure.",
+    "The native hasChunk/source statements describe the pinned implementation; no local JVM or instrumented live call was used."
+  ],
+  "proposed_behavior_change": null,
+  "source_or_workflow_changed": false,
+  "native_runtime_or_tests_executed": false,
+  "acceptance_claim": false
+}

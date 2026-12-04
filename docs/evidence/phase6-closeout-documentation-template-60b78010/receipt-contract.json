@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "kind": "required-finalization-fields-and-relations",
+  "status": "unfilled template is intentionally not finalizable",
+  "exact_leaf_specs_source": {
+    "git_blob": "e41117b5627659e35675708152010db3525d0fc5",
+    "scope": "Only workflow/job labels are reused. None of the old60b run IDs or outcomes populate final fields."
+  },
+  "required_source_leaves": [
+    {
+      "key": "source-01",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "build-and-test"
+    },
+    {
+      "key": "source-02",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (23)"
+    },
+    {
+      "key": "source-03",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "native-staff / native-staff-candidate"
+    },
+    {
+      "key": "source-04",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (3)"
+    },
+    {
+      "key": "source-05",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client"
+    },
+    {
+      "key": "source-06",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry"
+    },
+    {
+      "key": "source-07",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities"
+    },
+    {
+      "key": "source-08",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (24)"
+    },
+    {
+      "key": "source-09",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / city-disabled-order-control"
+    },
+    {
+      "key": "source-10",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / native-modern"
+    },
+    {
+      "key": "source-11",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys"
+    },
+    {
+      "key": "source-12",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (29)"
+    },
+    {
+      "key": "source-13",
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "job_name": "currency-trial"
+    },
+    {
+      "key": "source-14",
+      "workflow": ".github/workflows/history-rules.yml",
+      "job_name": "history-rules"
+    },
+    {
+      "key": "source-15",
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "job_name": "upgrade"
+    },
+    {
+      "key": "source-16",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (windows-latest, Windows)"
+    },
+    {
+      "key": "source-17",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (ubuntu-latest, Linux)"
+    },
+    {
+      "key": "source-18",
+      "workflow": ".github/workflows/compatibility.yml",
+      "job_name": "compatibility"
+    },
+    {
+      "key": "source-19",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "windows-workshop-qualification"
+    },
+    {
+      "key": "source-20",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "exact-workshop-preflight"
+    },
+    {
+      "key": "source-21",
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "job_name": "audit"
+    }
+  ],
+  "required_release_prerequisites": [
+    {
+      "key": "release-01",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "build-and-test"
+    },
+    {
+      "key": "release-02",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (23)"
+    },
+    {
+      "key": "release-03",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "native-staff / native-staff-candidate"
+    },
+    {
+      "key": "release-04",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (3)"
+    },
+    {
+      "key": "release-05",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client"
+    },
+    {
+      "key": "release-06",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry"
+    },
+    {
+      "key": "release-07",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities"
+    },
+    {
+      "key": "release-08",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (24)"
+    },
+    {
+      "key": "release-09",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / city-disabled-order-control"
+    },
+    {
+      "key": "release-10",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / native-modern"
+    },
+    {
+      "key": "release-11",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys"
+    },
+    {
+      "key": "release-12",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (29)"
+    }
+  ],
+  "required_windows_original_log_checkpoints": [
+    "Install exact previous published pack",
+    "Update to exact candidate; preserve world, controls, runtime settings and other instance",
+    "Rollback restores previous published JARs and ownership",
+    "Resync candidate after rollback",
+    "Missing addon blocks launch verification and is repaired"
+  ],
+  "required_relations": [
+    "All21 source leaves are unique, terminal success, exact qualified tree, and have original-evidence references.",
+    "All12 release prerequisites and publisher succeed on the actual release event; publication is separate from source acceptance.",
+    "Release source tree equals qualified source tree and current-main tree recorded at publication; source/main commit SHA equality is not required by the canonical publisher.",
+    "Direct tag target and published release target bind the actual tested release source; public assets are only JAR and SHA256SUMS, whereas build artifact also includes release.json.",
+    "Public JAR and checksums have independently computed size/SHA256, matching API identity; API digest alone is insufficient.",
+    "Activation is a separately merged schema3 definition with13CF+2external+1first-party=16 top-level managed archives, original10CF and6overrides preserved.",
+    "Activated first-party pin matches the independently downloaded public JAR; activation server and Windows receipts bind that exact new definition and JAR.",
+    "Windows delivery currently produces original job-log PASS checkpoints, not an invented artifact or JSON receipt.",
+    "Source21 compatibility/delivery on the old active pin cannot stand in for released-alpha2 activation checks.",
+    "No placeholder, null required receipt, failed/skipped/cancelled/missing leaf, or unresolved source-tree identity can yield a final patch."
+  ],
+  "reference_record_shape": {
+    "repo_path_or_url": "required nonempty actual retained reference",
+    "git_blob": "required when retained as a Git blob; otherwise null with independent SHA256",
+    "sha256": "required full independently computed SHA256",
+    "scope": "required original/derived and actual verification limits"
+  },
+  "mechanical_validation_limit": "Presence and consistency checks do not independently audit the supplied originals. Root must supply reviewed actual receipts."
+}

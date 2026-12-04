@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "root_unpublished_closeout_preparation_review",
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "activation_readiness": {
+    "handoff": "a4bd8b0c3d5ca5030a7e8d126db8f3b329905992",
+    "map": "9bf8cd173c2e03f2e401357f6ddb6b6e9455b913",
+    "files": 4,
+    "bytes": 30408,
+    "all_remote_git_hashes_sizes_sha256_verified": true,
+    "actual_outcomes_unfilled": true
+  },
+  "documentation_template": {
+    "handoff": "2412ca1858ee0d00d4a545689b400e30a40beeab",
+    "map": "695501bb5b7c7b7834a3d69a2cf53910b5a1285a",
+    "files": 5,
+    "bytes": 399369,
+    "all_remote_git_hashes": true,
+    "all_sizes": true,
+    "all_sha256": true,
+    "checks": [
+      {
+        "path": "README.md",
+        "baseline_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+        "exact_replacements": 9,
+        "all_other_bytes_preserved": true
+      },
+      {
+        "path": "WORK_CONTINUATION.md",
+        "baseline_blob": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372",
+        "exact_replacements": 1,
+        "all_other_bytes_preserved": true
+      },
+      {
+        "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+        "baseline_blob": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7",
+        "exact_replacements": 1,
+        "all_other_bytes_preserved": true
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob": "6e7d643ee068408c946b20851e72026d25ee1adb",
+        "exact_replacements": 2,
+        "all_other_bytes_preserved": true
+      },
+      {
+        "path": "docs/RELEASING.md",
+        "baseline_blob": "58bece9764390f16fbf90263f717adcb541d5299",
+        "exact_replacements": 2,
+        "all_other_bytes_preserved": true
+      }
+    ],
+    "spans": 15,
+    "not_applied_to_canonical": true,
+    "actual_outcomes_unfilled": true
+  },
+  "future_receipt_path": "docs/verification/phase6-0.6.0-alpha.2.json",
+  "scope": [
+    "Preparation only. No canonical document, manifest, lock, source or workflow applied.",
+    "Exact prior source remains19PASS/2FAIL. Separate7b site component passed, while29ce diagnostic failed before boarding.",
+    "Source21, release12 plus publisher, actual public bytes, separate16/schema3 activation and actual released-pack server/Windows5 acceptance remain required.",
+    "Draft completion wording is conditional and must not be copied into current status until actual receipts exist.",
+    "Historical evidence trees are not replacement source trees; final composition must preserve the integration source inventory."
+  ]
+}

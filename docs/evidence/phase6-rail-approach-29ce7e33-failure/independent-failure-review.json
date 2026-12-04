@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "original_failed_rail_approach_diagnostic_custody_and_replay",
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "sole_parent": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "branch": "diagnostic/phase6-rail-approach-20261204",
+  "workflow": ".github/workflows/phase6-rail-approach-diagnostic.yml",
+  "run": 47323049240,
+  "attempt": 1,
+  "job": 145007136142,
+  "terminal_job_conclusion": "failure",
+  "hosted_runtime_command": "failure",
+  "hosted_strict_verifier": "skipped",
+  "collector_and_artifact_upload": "success",
+  "artifact": {
+    "artifact": 15837660531,
+    "bytes": 10330225,
+    "sha256": "be16da6aedd2c5c0a98e352bddde99cf094215cbac6cca375ce3b2646eb082f8",
+    "git_blob": "102f82db2a40c36f5dea3df1edb6c6fe3fc0625a"
+  },
+  "artifact_original_zip_git_blob_uploaded": false,
+  "original_member_count": 30,
+  "original_png_members": 27,
+  "all_original_member_crc_checks_passed": true,
+  "unsafe_or_duplicate_paths": false,
+  "original_report": {
+    "bytes": 116938,
+    "sha256": "53c41e043f9b61e42fdb1e5fe482b7061ce166978c2d4687374f4b09895cb085",
+    "git_blob": "6eea19529aff009997f8a52fe0cd901fe653f401"
+  },
+  "original_hosted_log": {
+    "bytes": 765508,
+    "sha256": "2818bf9e0011170e7a9a51d8ee1d89e6b5b463c2ca0161204151a09bf02fe1f4",
+    "git_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb",
+    "uploaded_git_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb"
+  },
+  "original_gameplay_status": "failed",
+  "original_current_step": "international_train tickets physical lectern synchronized",
+  "original_error": "Disposable city fixture watchdog: step deadline exceeded",
+  "completed_check_records": 631,
+  "screenshot_keys": 27,
+  "original_watchdog": {
+    "reason": "step",
+    "step_sequence": 631,
+    "step_elapsed_ms": 240058,
+    "total_elapsed_ms": 1194616,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 4500000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "original_wait_samples": 24,
+  "original_server_samples": 24,
+  "all_retained_client_wait_samples_not_clicked": true,
+  "first_client_wait_line": 3748,
+  "last_client_wait_line": 3795,
+  "last_completed_checks": [
+    "store ambulance through the actual garage",
+    "verify exact ambulance storage and preserved native components",
+    "close ambulance storage menu",
+    "checkpoint all six original registered vehicles",
+    "require complete generated native rail connections",
+    "automatic native rail registration and depot paths ready",
+    "record actual native rail operations",
+    "select normally generated international_train stops",
+    "explore only international_train endpoint footprints",
+    "verify completed international_train endpoints",
+    "close the previous native menu before international_train tickets",
+    "approach the real international_train tickets lectern"
+  ],
+  "reported_native_observation_keys": [
+    "border_taxi_road",
+    "bus_road"
+  ],
+  "rail_protocol_trace_present": false,
+  "admission_or_guide_operands_inferred": false,
+  "source_files_independently_rehashed": 52,
+  "strict_replay": {
+    "status": "failed",
+    "error": "The modern-world run did not finish successfully.",
+    "all_original_member_hashes_unchanged": true
+  },
+  "terminal_retrieval_counts": {
+    "hosted_log_requests": 1,
+    "artifact_connector_requests": 1,
+    "original_artifact_transfers": 1,
+    "retries": 0
+  },
+  "interpretation_limits": [
+    "Compilation and native world execution were reached; this is not a compilation-only failure.",
+    "The first international-train physical lectern synchronization step failed its original step deadline before boarding.",
+    "There is no retained rail protocol or guide snapshot. Missing instrumentation output is not proof that no possible native calls occurred.",
+    "No admission subpredicate, guide path, or cure for the earlier 0f Metro refusal is established by this run.",
+    "The watchdog is one bounded thread-state snapshot; runnable and waiting states do not establish a deadlock or an underlying click cause.",
+    "No source, runtime, timer, limit, authority query or original evidence was changed by this replay.",
+    "The 27 original PNG byte hashes and CRCs were checked, but no visual acceptance or full-journey pass is claimed.",
+    "This compact Git bundle preserves the original report, watchdog and both complete logs losslessly, plus hashes for all archive members. It does not include the full original ZIP or PNG bodies.",
+    "The exact original ZIP remains local and in Actions artifact 15837660531, with API expiry 2026-12-18T11:35:21Z.",
+    "Current canonical PR206 source 60b remains nineteen passing and two failing mandatory leaves; standalone diagnostic outcomes do not replace it."
+  ]
+}

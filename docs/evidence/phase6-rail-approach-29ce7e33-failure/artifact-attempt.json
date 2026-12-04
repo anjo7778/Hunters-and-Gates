@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "run": 47323049240,
+  "job": 145007136142,
+  "artifact": 15837660531,
+  "requested_once": true,
+  "outcome": "verified",
+  "bytes": 10330225,
+  "sha256": "be16da6aedd2c5c0a98e352bddde99cf094215cbac6cca375ce3b2646eb082f8",
+  "member_count": 30
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "source_files_rehashed": 52,
+  "scope": "Unchanged strict API against untouched original report and frames; no collect, native execution or replacement acceptance.",
+  "status": "failed",
+  "exception_type": "ValueError",
+  "error": "The modern-world run did not finish successfully.",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 12, in <module>\n  File \"/dev/shm/phase6-ci-rail-approach-29ce7e33/source/tools/verify_modern_journeys.py\", line 522, in verify\n    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-ci-rail-approach-29ce7e33/source/tools/verify_modern_smoke.py\", line 210, in verify\n    facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-ci-rail-approach-29ce7e33/source/tools/verify_modern_smoke.py\", line 71, in validate\n    require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\n  File \"/dev/shm/phase6-ci-rail-approach-29ce7e33/source/tools/verify_city_smoke.py\", line 89, in require\n    raise ValueError(message)\nValueError: The modern-world run did not finish successfully.\n",
+  "all_original_member_hashes_unchanged_after_replay": true
+}

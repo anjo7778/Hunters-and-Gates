@@ -1,0 +1,121 @@
+net/minecraft/world/level/LevelReader.java lines 179-188
+
+    @Deprecated
+    default boolean hasChunkAt(int p_151578_, int p_151579_) {
+        return this.hasChunk(SectionPos.blockToSectionCoord(p_151578_), SectionPos.blockToSectionCoord(p_151579_));
+    }
+
+    @Deprecated
+    default boolean hasChunkAt(BlockPos p_46806_) {
+        return this.hasChunkAt(p_46806_.getX(), p_46806_.getZ());
+    }
+
+net/minecraft/client/multiplayer/ClientLevel.java lines 335-339
+
+    @Override
+    public boolean hasChunk(int p_104737_, int p_104738_) {
+        return true;
+    }
+
+net/minecraft/client/multiplayer/ClientChunkCache.java lines 72-82
+    @Nullable
+    public LevelChunk getChunk(int p_104451_, int p_104452_, ChunkStatus p_330230_, boolean p_104454_) {
+        if (this.storage.inRange(p_104451_, p_104452_)) {
+            LevelChunk levelchunk = this.storage.getChunk(this.storage.getIndex(p_104451_, p_104452_));
+            if (isValidChunk(levelchunk, p_104451_, p_104452_)) {
+                return levelchunk;
+            }
+        }
+
+        return p_104454_ ? this.emptyChunk : null;
+    }
+
+net/minecraft/world/level/Level.java lines 377-385
+    @Override
+    public BlockState getBlockState(BlockPos p_46732_) {
+        if (this.isOutsideBuildHeight(p_46732_)) {
+            return Blocks.VOID_AIR.defaultBlockState();
+        } else {
+            LevelChunk levelchunk = this.getChunk(SectionPos.blockToSectionCoord(p_46732_.getX()), SectionPos.blockToSectionCoord(p_46732_.getZ()));
+            return levelchunk.getBlockState(p_46732_);
+        }
+    }
+
+net/minecraft/world/level/block/LecternBlock.java lines 43-78
+    public static final MapCodec<LecternBlock> CODEC = simpleCodec(LecternBlock::new);
+    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    public static final BooleanProperty HAS_BOOK = BlockStateProperties.HAS_BOOK;
+    public static final VoxelShape SHAPE_BASE = Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0);
+    public static final VoxelShape SHAPE_POST = Block.box(4.0, 2.0, 4.0, 12.0, 14.0, 12.0);
+    public static final VoxelShape SHAPE_COMMON = Shapes.or(SHAPE_BASE, SHAPE_POST);
+    public static final VoxelShape SHAPE_TOP_PLATE = Block.box(0.0, 15.0, 0.0, 16.0, 15.0, 16.0);
+    public static final VoxelShape SHAPE_COLLISION = Shapes.or(SHAPE_COMMON, SHAPE_TOP_PLATE);
+    public static final VoxelShape SHAPE_WEST = Shapes.or(
+        Block.box(1.0, 10.0, 0.0, 5.333333, 14.0, 16.0),
+        Block.box(5.333333, 12.0, 0.0, 9.666667, 16.0, 16.0),
+        Block.box(9.666667, 14.0, 0.0, 14.0, 18.0, 16.0),
+        SHAPE_COMMON
+    );
+    public static final VoxelShape SHAPE_NORTH = Shapes.or(
+        Block.box(0.0, 10.0, 1.0, 16.0, 14.0, 5.333333),
+        Block.box(0.0, 12.0, 5.333333, 16.0, 16.0, 9.666667),
+        Block.box(0.0, 14.0, 9.666667, 16.0, 18.0, 14.0),
+        SHAPE_COMMON
+    );
+    public static final VoxelShape SHAPE_EAST = Shapes.or(
+        Block.box(10.666667, 10.0, 0.0, 15.0, 14.0, 16.0),
+        Block.box(6.333333, 12.0, 0.0, 10.666667, 16.0, 16.0),
+        Block.box(2.0, 14.0, 0.0, 6.333333, 18.0, 16.0),
+        SHAPE_COMMON
+    );
+    public static final VoxelShape SHAPE_SOUTH = Shapes.or(
+        Block.box(0.0, 10.0, 10.666667, 16.0, 14.0, 15.0),
+        Block.box(0.0, 12.0, 6.333333, 16.0, 16.0, 10.666667),
+        Block.box(0.0, 14.0, 2.0, 16.0, 18.0, 6.333333),
+        SHAPE_COMMON
+    );
+    private static final int PAGE_CHANGE_IMPULSE_TICKS = 2;
+
+    @Override
+
+net/minecraft/world/level/block/LecternBlock.java lines 128-144
+        switch ((Direction)p_54561_.getValue(FACING)) {
+            case NORTH:
+                return SHAPE_NORTH;
+            case SOUTH:
+                return SHAPE_SOUTH;
+            case EAST:
+                return SHAPE_EAST;
+            case WEST:
+                return SHAPE_WEST;
+            default:
+                return SHAPE_COMMON;
+        }
+    }
+
+    @Override
+    protected BlockState rotate(BlockState p_54540_, Rotation p_54541_) {
+        return p_54540_.setValue(FACING, p_54541_.rotate(p_54540_.getValue(FACING)));
+
+net/minecraft/world/level/BlockGetter.java lines 64-82
+
+    default BlockHitResult clip(ClipContext p_45548_) {
+        return traverseBlocks(p_45548_.getFrom(), p_45548_.getTo(), p_45548_, (p_151359_, p_151360_) -> {
+            BlockState blockstate = this.getBlockState(p_151360_);
+            FluidState fluidstate = this.getFluidState(p_151360_);
+            Vec3 vec3 = p_151359_.getFrom();
+            Vec3 vec31 = p_151359_.getTo();
+            VoxelShape voxelshape = p_151359_.getBlockShape(blockstate, this, p_151360_);
+            BlockHitResult blockhitresult = this.clipWithInteractionOverride(vec3, vec31, p_151360_, voxelshape, blockstate);
+            VoxelShape voxelshape1 = p_151359_.getFluidShape(fluidstate, this, p_151360_);
+            BlockHitResult blockhitresult1 = voxelshape1.clip(vec3, vec31, p_151360_);
+            double d0 = blockhitresult == null ? Double.MAX_VALUE : p_151359_.getFrom().distanceToSqr(blockhitresult.getLocation());
+            double d1 = blockhitresult1 == null ? Double.MAX_VALUE : p_151359_.getFrom().distanceToSqr(blockhitresult1.getLocation());
+            return d0 <= d1 ? blockhitresult : blockhitresult1;
+        }, p_275153_ -> {
+            Vec3 vec3 = p_275153_.getFrom().subtract(p_275153_.getTo());
+            return BlockHitResult.miss(p_275153_.getTo(), Direction.getNearest(vec3.x, vec3.y, vec3.z), BlockPos.containing(p_275153_.getTo()));
+        });
+    }
+

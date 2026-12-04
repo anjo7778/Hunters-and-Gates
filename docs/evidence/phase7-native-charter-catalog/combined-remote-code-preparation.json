@@ -1,0 +1,28 @@
+{
+  "current_branch_unchanged": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "gate_parent": "466f99cf73cb20a714b1896cada8797694bf5040",
+  "mappings": [
+    {
+      "local_commit": "1cd4ca64af0f0fba737ef6d380f759d9e5155820",
+      "remote_commit": "50418053af348dd3adbb5ee9c5f66543b9366c77",
+      "tree": "06de34316dd671f2b6073430a9e6d9461da1544b",
+      "parent": "466f99cf73cb20a714b1896cada8797694bf5040",
+      "message": "docs: retain Phase 7 required CI and native gate diagnostics"
+    },
+    {
+      "local_commit": "a223de82d965b9fd1b9d9d5aacf3de0b4fea64ab",
+      "remote_commit": "5b6e1be0e1235c98abd706e0220f0bcdf070acae",
+      "tree": "9b043c5c3e3f89543aed37d9a6a08319c006791e",
+      "parent": "50418053af348dd3adbb5ee9c5f66543b9366c77",
+      "message": "test: reproduce generated charter catalog eligibility"
+    },
+    {
+      "local_commit": "d971c7622ea4f45876606eebaabba97727dd2398",
+      "remote_commit": "9bec44decfdd84041eb2d4a0c5f82009bb924476",
+      "tree": "74e642e12eb4c91a697246280ca25bc06c9b70ba",
+      "parent": "5b6e1be0e1235c98abd706e0220f0bcdf070acae",
+      "message": "fix: admit verified native public flights to charter stock checks"
+    }
+  ],
+  "unreferenced_preparation": true
+}

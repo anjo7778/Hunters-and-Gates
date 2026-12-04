@@ -307,11 +307,20 @@ def _sample(value, kind, context):
 def _capture(evidence, value, name):
     capture = mapping(value, name)
     require(capture.get("filename") == name + ".png", "Unexpected screenshot path in city evidence.")
+    modern_creation = name == "creation"
+    if modern_creation:
+        require(capture.get("view") == "CountryScreen" and capture.get("screen") == "huntersgates_countries"
+                and capture.get("page") == "CREATION" and capture.get("creation") is True
+                and capture.get("physical_cities") is True and capture.get("result_status") == "draft_applied"
+                and type(capture.get("world_frame")) is int and capture["world_frame"] == 0,
+                "Modern creation screenshot must show the actual applied native CountryScreen before world rendering.")
     data = _read_file(evidence / capture["filename"], 1000, 4_000_000)
     require(hashlib.sha256(data).hexdigest() == digest(capture.get("sha256"), name + ".sha256"),
             "City screenshot does not match its recorded hash.")
-    # Only these named creation frames use the deliberately limited civic palette.
-    width, height, colors = png_measurements(data, dashboard=name in {"cities_creation", "forward_creation", "reverse_creation"})
+    # The modern, ferry and order gates share this authenticated creation frame.
+    # A dashboard flag on a world, terminal or vehicle capture cannot opt it in.
+    width, height, colors = png_measurements(data, dashboard=modern_creation
+            or name in {"cities_creation", "forward_creation", "reverse_creation"})
     require(type(capture.get("width")) is int and type(capture.get("height")) is int
             and (capture["width"], capture["height"]) == (width, height)
             and type(capture.get("sampled_colors")) is int and capture["sampled_colors"] == colors,

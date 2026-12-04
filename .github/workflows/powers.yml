@@ -10,12 +10,18 @@ on:
       - 'tools/family_content.py'
       - 'tools/family_research.py'
       - 'tools/fetch_addon_dependencies.py'
+      - 'tools/audit_phase6_native_resources.py'
       - 'tools/verify_city_smoke.py'
       - 'tools/verify_city_terrain_audit.py'
       - 'tools/summarize_city_generation_failures.py'
       - 'tools/city_terrain_evidence.py'
       - 'tools/city_physical_evidence.py'
       - '.github/workflows/city-client.yml'
+      - '.github/workflows/modern-world.yml'
+      - 'tools/verify_modern_smoke.py'
+      - 'tools/verify_modern_journeys.py'
+      - 'tools/verify_modern_ferry.py'
+      - 'tools/compare_modern_generation_order.py'
       - 'tools/collect_addon_results.py'
       - 'tools/publish_power_release.py'
       - 'tools/wukong_provider.py'
@@ -26,6 +32,7 @@ on:
       - 'wukong-port-compile/**'
       - '.github/workflows/wukong-staff-port.yml'
       - 'tools/packlib.py'
+      - 'tools/patch_automobility.py'
       - 'tests/**'
       - 'manifest.json'
       - 'pack.lock.json'
@@ -63,6 +70,9 @@ jobs:
 
   city-smoke:
     uses: ./.github/workflows/city-client.yml
+
+  modern-smoke:
+    uses: ./.github/workflows/modern-world.yml
 
   build-and-test:
     runs-on: ubuntu-latest
@@ -108,6 +118,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Prepare verified native dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Audit exact native gate and Forgeworks resource contracts
+        run: python tools/audit_phase6_native_resources.py
       - name: Verify asset permissions, source hashes and required notices
         run: python tools/verify_asset_library.py
       - name: Build addon and run unit tests
@@ -143,7 +155,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke, native-staff]
+    needs: [build-and-test, client-smoke, city-smoke, native-staff, modern-smoke]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

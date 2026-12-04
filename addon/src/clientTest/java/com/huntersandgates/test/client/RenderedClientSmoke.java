@@ -44,6 +44,9 @@ import com.huntersandgates.entity.PowerDecoyEntity;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
 import com.huntersandgates.client.settings.PowerSettingsScreen;
+import com.huntersandgates.phone.PhoneItems;
+import com.huntersandgates.phone.PhoneProfiles;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
 import com.huntersandgates.client.settings.SocietyScreen;
@@ -270,12 +273,14 @@ public final class RenderedClientSmoke {
     // Accessed only by the owning integrated server thread. Keep only the exact
     // native actors created by our explicit fixtures out of background cleanup.
     private final Set<UUID> protectedNativeHunters = new HashSet<>();
+    private static final boolean FORGE_ONLY=Boolean.getBoolean("huntersgates.forgeVisualOnly");
     private boolean inTick;
     private boolean finished;
     private boolean reloading;
     private boolean creating;
     private UUID playerId;
     private UUID targetId;
+    private UUID phase6SlimeId;
     private double manaBefore;
     private double zBefore;
     private String savedFamily;
@@ -319,6 +324,7 @@ public final class RenderedClientSmoke {
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
             Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();Phase2RenderBudgetProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
+            com.huntersandgates.client.ForgeHammerRenderer.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
@@ -335,6 +341,7 @@ public final class RenderedClientSmoke {
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
             NativeParkourProbe.serverTick(player);LiveDefenseProbe.serverTick(player);NativeHandLifecycleProbe.serverTick(player);
             com.huntersandgates.families.sans.clienttest.ColossusMenuClientProbe.observeServerTick(player);
+            ForgeHammerClientProbe.serverTick(player);
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,player.getBoundingBox().inflate(96),
                     hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID())
                             && !NativeSocietyMonsterClientProbe.protectsResponder(hunter)
@@ -453,6 +460,12 @@ public final class RenderedClientSmoke {
         action("verify actual renderer environment after join",()->shaderEnvironment.sample("joined"));
         action("retain client identity", () -> {playerId = mc.player.getUUID();creating=false;mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");});
         serverAction("native emergency quest rule is isolated before gameplay", p -> observeNativeEmergencyQuestFixture(p,"joined"));
+        if(FORGE_ONLY){
+            serverAction("prepare bounded forge diagnostic arena",this::prepareArena);
+            waitTicks("settle native startup before forge diagnostic",160);
+            forgePlan();
+            return;
+        }
         waitTicks("settle native startup and tutorial before short-lived casts",160);
         settingsPlan();
         if(!focusedGallery.isEmpty()){
@@ -946,7 +959,47 @@ public final class RenderedClientSmoke {
             screenshot("npc_squad_loot", NATIVE_LOOT_CAPTURE);
             serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
         }
-        if (ModList.get().isLoaded("hunter_society")) societyPlan();
+        if (ModList.get().isLoaded("hunter_society")) {societyPlan();phonePlan();}
+        forgePlan();
+        action("prepare actual Green Slime render camera", () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+        serverAction("spawn licensed Green Slime for rendered mesh proof", p -> {
+            clearTargets(p);
+            clearConstructs(p);
+            resetPosition(p);
+            var slime=com.huntersandgates.bestiary.MonsterEntities.GREEN_SLIME.get().create(p.serverLevel());
+            check(slime!=null,"Cannot create slime render fixture");
+            slime.setPos(.5,81,5);
+            slime.setYRot(180);
+            slime.setNoAi(true);
+            slime.setNoGravity(true);
+            slime.setPersistenceRequired();
+            check(p.serverLevel().addFreshEntity(slime),"Cannot spawn actual slime");
+            phase6SlimeId=slime.getUUID();
+        });
+        waitFor("original skinned slime renderer emits actual idle mesh", () ->
+            clientEntity(phase6SlimeId) instanceof com.huntersandgates.bestiary.GreenSlimeEntity
+            && com.huntersandgates.client.GreenSlimeRigRenderer.observed(phase6SlimeId,
+                com.huntersandgates.bestiary.SlimeRig.Clip.IDLE));
+        screenshot("phase6_green_slime_original_mesh",-1);
+        serverAction("remove isolated Green Slime render fixture", p -> {
+            var slime=p.serverLevel().getEntity(phase6SlimeId);
+            if(slime!=null)slime.discard();
+        });
+        serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
+        serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
+        serverAction("actual Curios equipped artifact activation and shared cooldown",CuriosArtifactClientProbe::run);
+        serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
+        // Real admission goes first: the direct upper-generation fixture
+        // can retire native site reservations and generation guards, so never
+        // run it before an asynchronous gate's actual admission callback.
+        for(String rank:List.of("SS","NATIONAL","GOD")){
+            serverAction("upper native "+rank+" begin gate entry",p->NativeExpansionOutcropClientProbe.begin(p,rank));
+            serverAwait("upper native "+rank+" native Society prompt",NativeExpansionOutcropClientProbe::awaitPrompt);
+            serverAwait("upper native "+rank+" native Solo confirmation",NativeExpansionOutcropClientProbe::awaitConfirmation);
+            serverAwait("upper native "+rank+" automatic outcrops and survival extraction",NativeExpansionOutcropClientProbe::awaitAndMine);
+            serverAwait("upper native "+rank+" Society raid cleanup",NativeExpansionOutcropClientProbe::awaitRaidCleanup);
+        }
+        serverAction("native upper generation and explicit finite outcrop allocator replay", NativeUpperGeneratedOreProbe::run);
         com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.beforeSave(
                 familyProbeHost(PowerCatalog.get().abilities().get(com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.SOURCE)));
         for (var species : com.huntersandgates.monster.MonsterSocietyState.Species.values()) {
@@ -1584,6 +1637,19 @@ public final class RenderedClientSmoke {
         serverAction("restore original native System access",p->{vars(p).Player=false;vars(p).syncPlayerVariables(p);});
         waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
         action("verify actual renderer environment at completion",()->shaderEnvironment.sample("completed"));
+
+        serverAction("enter generated native ore-trial fixture in survival", NativeOreTrialLiveProbe::begin);
+        serverAwait("native trigger independently spawns two slimes before boss", NativeOreTrialLiveProbe::awaitSlimes);
+        serverAction("real survival-player ore break and native first-wave deaths", NativeOreTrialLiveProbe::mineAndDefeatSlimes);
+        serverAwait("native delayed Orc wave and terminal completion", NativeOreTrialLiveProbe::awaitBoss);
+        serverAwait("native return portal and finite mined deposit", NativeOreTrialLiveProbe::finishWhenPortalReady);
+        for(String rank:List.of("C","B","A","S")){
+            serverAction("ranked live "+rank+" begin", p -> NativeOreTrialLiveProbe.beginRank(p,rank));
+            serverAwait("ranked live "+rank+" native normal wave", NativeOreTrialLiveProbe::awaitNormals);
+            serverAction("ranked live "+rank+" survival mining and normal deaths", NativeOreTrialLiveProbe::mineAndDefeatNormals);
+            serverAwait("ranked live "+rank+" native terminal boss", NativeOreTrialLiveProbe::awaitBoss);
+            serverAwait("ranked live "+rank+" completion and return portal", NativeOreTrialLiveProbe::finishWhenPortalReady);
+        }
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,
                             PowerConstructEntity.SPELL, PowerConstructEntity.SPELL_BEAM)),
@@ -1963,6 +2029,181 @@ public final class RenderedClientSmoke {
         check(PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server), savedPolicy).status().equals("applied")
                 && PowerPolicyServer.snapshot(player).policy().equals(savedPolicy),
                 "Unique acquisition fixture did not restore the exact saved UI policy");
+    }
+
+    private long phoneWalletBefore;
+    private ItemStack phoneHeldBefore=ItemStack.EMPTY;
+    private boolean phoneScreen(String simple){
+        return mc.screen!=null&&mc.screen.getClass().getName().equals("com.huntersandgates.client."+simple);
+    }
+    private void phonePlan(){
+        serverAction("equip real smartphone in disposable native fixture",p->{
+            phoneWalletBefore=PlayerGuildFunds.balance(p);
+            check(phoneWalletBefore>=100&&!p.hasData(PhoneProfiles.SAVINGS),"Phone fixture requires native funds and no prior savings");
+            phoneHeldBefore=p.getMainHandItem().copy();
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(PhoneItems.SMARTPHONE.get()));
+            p.containerMenu.broadcastChanges();
+        });
+        waitFor("actual smartphone inventory synchronizes",()->mc.player!=null&&mc.player.getMainHandItem().is(PhoneItems.SMARTPHONE.get()));
+        action("open actual smartphone through native held-item packet",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("authenticated smartphone screen opens",()->mc.screen instanceof PhoneScreen);
+        action("select native bank phone application",()->clickWidget("Bank"));
+        waitFor("phone bank page selected",()->mc.screen instanceof PhoneScreen phone&&phone.activePage().equals("BANK"));
+        screenCapture("phase7_phone_bank");
+        action("open payments on phone",()->clickWidget("Payments"));
+        waitFor("native payment review choices loaded",()->phoneScreen("PhoneFinanceScreen"));
+        action("review real savings deposit",()->clickWidget("Review"));
+        waitFor("phone deposit confirmation rendered",()->phoneScreen("PhoneTransactionScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Confirm")));
+        screenCapture("phase7_phone_payment_confirm");
+        action("confirm real native savings deposit",()->clickWidget("Confirm"));
+        serverAwait("phone deposit debits original native wallet",p->PlayerGuildFunds.balance(p)==phoneWalletBefore-100
+                &&p.hasData(PhoneProfiles.SAVINGS)&&p.getData(PhoneProfiles.SAVINGS).equals("1:"+p.getUUID()+":100"));
+        waitFor("phone deposit reply received",()->phoneScreen("PhoneFinanceScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Back")));
+        screenCapture("phase7_phone_payment_result");
+        action("return from payments",()->clickWidget("Back"));
+        action("close phone to refresh native quotes",()->clickWidget("Close"));
+        waitTicks("native phone use cooldown expires",45);
+        action("reopen native phone for withdrawal",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("reopened owned smartphone",()->mc.screen instanceof PhoneScreen);
+        action("open bank again",()->clickWidget("Bank"));
+        action("open refreshed payments",()->clickWidget("Payments"));
+        waitFor("refreshed savings choices",()->phoneScreen("PhoneFinanceScreen"));
+        action("select withdrawal choice",()->clickWidget("Next"));
+        action("review native withdrawal",()->clickWidget("Review"));
+        waitFor("withdrawal confirmation ready",()->phoneScreen("PhoneTransactionScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Confirm")));
+        action("confirm native savings withdrawal",()->clickWidget("Confirm"));
+        serverAwait("phone withdrawal restores exactly the original native wallet",p->PlayerGuildFunds.balance(p)==phoneWalletBefore
+                &&p.getData(PhoneProfiles.SAVINGS).equals("1:"+p.getUUID()+":0"));
+        waitFor("phone withdrawal reply received",()->phoneScreen("PhoneFinanceScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Back")));
+        action("back to the phone after withdrawal",()->clickWidget("Back"));
+        action("inspect the invalidated market quote after banking",()->{
+            clickWidget("Market");clickWidget("Search / filter");
+            editWidget("Item or shop search").setValue("Society escrow verification");
+            clickWidget("Category: All");clickWidget("Apply");
+        });
+        waitFor("banking invalidation disables stale auction action",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&!w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phase7_phone_market_expired");
+        action("close phone after invalidated marketplace quote",()->clickWidget("Close"));
+        waitTicks("phone refresh cooldown expires after banking",45);
+        action("refresh marketplace quote through actual held phone",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("fresh owned phone opens after banking",()->mc.screen instanceof PhoneScreen);
+        action("open marketplace on smartphone",()->clickWidget("Market"));
+        screenCapture("phase7_phone_market");
+        action("open real market search controls",()->clickWidget("Search / filter"));
+        waitFor("native market search screen opens",()->phoneScreen("PhoneMarketBrowseScreen"));
+        action("enter search and choose fixed-price category",()->{
+            editWidget("Item or shop search").setValue("hg_no_matching_listing_7f29c1");
+            clickWidget("Category: All");
+            clickWidget("Category: Auctions");
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Category: Fixed price")),"Market category control did not advance");
+        });
+        screenCapture("phase7_phone_market_search");
+        action("apply market search through actual widget",()->clickWidget("Apply"));
+        waitFor("filtered market contains no purchasable row",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&!w.active&&w.getMessage().getString().equals("No action"))
+                &&widgets(phone.children()).stream().filter(w->w.visible&&w.getMessage().getString().equals("Next")).noneMatch(w->w.active));
+        screenCapture("phase7_phone_market_empty");
+        action("reopen market search with retained filter",()->clickWidget("Search / filter"));
+        action("reset market search and category",()->{
+            check(editWidget("Item or shop search").getValue().equals("hg_no_matching_listing_7f29c1"),"Search did not survive returning to the market");
+            clickWidget("Reset");
+            check(editWidget("Item or shop search").getValue().isEmpty(),"Market reset did not clear query");
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Category: All")),"Market reset did not restore category");
+            clickWidget("Apply");
+        });
+        waitFor("market returns after resetting local filter",()->mc.screen instanceof PhoneScreen phone&&phone.activePage().equals("MARKET"));
+        // Find the existing original from the earlier real native Society auction packet.
+        // Do not cancel it here: the existing reconnect fixture still owns that assertion.
+        action("open filter for original native auction",()->clickWidget("Search / filter"));
+        action("search exact previously escrowed auction",()->{
+            editWidget("Item or shop search").setValue("Society escrow verification");
+            clickWidget("Category: All");clickWidget("Apply");
+        });
+        waitFor("positive market search retains own auction action",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phase7_phone_market_original");
+        action("verify original native rarity and enchantment preview",()->{
+            var row=((PhoneScreen)mc.screen).selectedMarketRow();
+            check(row!=null&&row.title().equals("Society escrow verification")
+                    &&row.preview().rarity().name().equals(NativeSocietyServicesClientProbe.originalRarity())
+                    &&row.preview().enchantments().equals(List.of(new com.huntersandgates.phone.PhoneMarket.EnchantmentLine("minecraft:sharpness",3,false)))
+                    &&!row.preview().partial(),"Native preview must match the original enchanted auction item");
+        });
+        action("choose original item rarity and search by enchantment",()->{
+            clickWidget("Search / filter");
+            editWidget("Item or shop search").setValue("minecraft:sharpness");
+            var target=com.huntersandgates.phone.PhoneMarket.RarityFilter.valueOf(NativeSocietyServicesClientProbe.originalRarity());
+            var filter=com.huntersandgates.phone.PhoneMarket.RarityFilter.ANY;
+            for(int i=0;i<target.ordinal();i++){
+                clickWidget("Native rarity: "+filter.label());filter=filter.next();
+            }
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Native rarity: "+target.label())),"Native rarity filter did not select actual item rarity");
+            clickWidget("Apply");
+        });
+        waitFor("rarity and enchantment filter retains the original authorized row",()->mc.screen instanceof PhoneScreen phone
+                &&phone.selectedMarketRow()!=null&&phone.selectedMarketRow().title().equals("Society escrow verification")
+                &&phone.selectedMarketRow().preview().rarity().name().equals(NativeSocietyServicesClientProbe.originalRarity())
+                &&widgets(phone.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phase7_phone_market_rarity");
+        action("reset successful original auction search",()->{
+            clickWidget("Search / filter");clickWidget("Reset");clickWidget("Apply");
+        });
+        serverAction("market browsing preserves original escrow ownership and balance",p->{
+            var state=com.huntersandgates.society.SocietyServices.state(p.server);
+            var original=state.commerce().lot(NativeSocietyServicesClientProbe.auctionId());
+            check(original!=null&&original.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.AUCTION
+                    &&original.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.player(p.getUUID()))
+                    &&original.bidder==null&&PlayerGuildFunds.balance(p)==phoneWalletBefore,
+                    "Local search or category navigation changed native escrow or wallet");
+        });
+        // Inspect every remaining top-level app through ordinary native widget navigation.
+        // Unavailable/empty service views are legitimate in this ordinary (non-modern) world.
+        String[][] pages={{"News","NEWS","phase7_phone_news"},{"Inbox","INBOX","phase7_phone_inbox"},
+                {"People","CONTACTS","phase7_phone_people"},{"Ranks","RANKINGS","phase7_phone_ranks"},
+                {"Alerts","ALERTS","phase7_phone_alerts"},{"Map","MAP","phase7_phone_map"},
+                {"Homes","ESTATE","phase7_phone_homes"},{"ID","IDENTITY","phase7_phone_identity"},
+                {"Safety","SAFETY","phase7_phone_safety"},{"Travel","TRAVEL","phase7_phone_travel"}};
+        for(String[] entry:pages){
+            String label=entry[0],page=entry[1],capture=entry[2];
+            action("navigate phone app "+page,()->clickWidget(label));
+            waitFor("actual phone app "+page+" is non-pausing",()->mc.screen instanceof PhoneScreen phone
+                    &&phone.activePage().equals(page)&&!phone.isPauseScreen());
+            screenCapture(capture);
+        }
+        action("open map directory from real phone",()->{clickWidget("Map");clickWidget("Open map");});
+        waitFor("phone regional map opens",()->phoneScreen("PhoneMapScreen"));
+        screenCapture("phase7_phone_map_detail");
+        action("return from regional map",()->clickWidget("Back"));
+        action("open structured contact messages",()->{clickWidget("People");clickWidget("Messages");});
+        waitFor("phone messages screen opens",()->phoneScreen("PhoneChatScreen"));
+        screenCapture("phase7_phone_messages");
+        action("return from structured messages",()->clickWidget("Back"));
+        action("open real notification preferences",()->{clickWidget("Alerts");clickWidget("Preferences");});
+        waitFor("phone preference screen opens",()->phoneScreen("PhonePreferencesScreen"));
+        screenCapture("phase7_phone_preferences");
+        action("return without changing preferences",()->clickWidget("Back"));
+        action("inspect phone at wide native GUI scale",()->{
+            mc.options.guiScale().set(1);mc.resizeDisplay();clickWidget("Market");
+        });
+        screenCapture("phase7_phone_market_wide");
+        action("restore ordinary phone GUI scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
+        action("close the actual phone after verification",()->clickWidget("Close"));
+        serverAction("restore held item and verify no money created",p->{
+            check(PlayerGuildFunds.balance(p)==phoneWalletBefore,"Phone acceptance fixture changed native wealth");
+            p.setItemInHand(InteractionHand.MAIN_HAND,phoneHeldBefore.copy());
+            p.containerMenu.broadcastChanges();
+        });
     }
 
     private void societyPlan() {
@@ -3769,6 +4010,21 @@ public final class RenderedClientSmoke {
         serverAction("restore disposable gear health and position",p->{NativeHandLifecycleProbe.restore(p);resetPosition(p);});
     }
 
+    private void forgePlan(){
+        serverFixture("prepare original native smith and supported anvil for rendered visual",p->{
+            resetPosition(p);ForgeHammerClientProbe.prepare(p);
+        });
+        action("watch actual synchronized forge renderer",ForgeHammerClientProbe::watch);
+        screenshot("phase7_forge_raised",-1);
+        // After the first warmed frame, the render observer chains the two
+        // remaining captures itself so all phases belong to one actual strike.
+        waitFor("phase7_forge_impact screenshot saved",()->screenshots.containsKey("phase7_forge_impact"));
+        waitFor("phase7_forge_recovery screenshot saved",()->screenshots.containsKey("phase7_forge_recovery"));
+        action("stop forge visual frame observation",ForgeHammerClientProbe::stopWatching);
+        serverAction("restore original workstation and remove disposable smith",ForgeHammerClientProbe::finish);
+    }
+
+
     private boolean nativeCombatDrawn(int page){
         var vars=clientVars();
         return mc.player!=null&&mc.screen==null&&vars!=null&&vars.combatmode
@@ -3821,7 +4077,8 @@ public final class RenderedClientSmoke {
         } else if(name.startsWith("fx_")||name.startsWith("gate_gallery_")
                 ||name.startsWith("equipment_gallery_")||name.equals("equipment_uv_sweep")){
             mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
-        } else if(!name.equals("tournament_arena"))mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        } else if(name.startsWith("phase7_forge_"))mc.options.setCameraType(CameraType.FIRST_PERSON);
+        else if(!name.equals("tournament_arena"))mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         familyCaptureScreen=null;familyScreenDetails=null;familyScreenReady=null;familyCaptureAbility=null;
         captureName = name;
@@ -4452,6 +4709,9 @@ public final class RenderedClientSmoke {
             if(!(familyScreenDetails!=null&&mc.screen==familyCaptureScreen
                     || mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen
+                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen")
+                    || phoneScreen("PhoneMarketBrowseScreen") || phoneScreen("PhoneChatScreen")
+                    || phoneScreen("PhonePreferencesScreen")
                     || mc.screen instanceof com.huntersandgates.client.PhoneMapScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
@@ -4525,12 +4785,13 @@ public final class RenderedClientSmoke {
             }
             if(captureSource.equals("arsenal_recall")&&(frameArmamentId==null||frameArmamentBlades<1))return;
         }
-        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
-        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
+        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
+        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON&&!s.text("model","").isBlank())
                 .anyMatch(s->!FamilyRenderAudit.inFrame(captureSource,"licensed_creature_"+s.text("model",""))))return;
-        if (captureMinimumAge > frameConstructAge) return;
         if(captureName.startsWith("monster_")&&!MonsterClientProbe.frameReady()){captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+        if (captureName.startsWith("phase7_forge_")&&!ForgeHammerClientProbe.frameReady(mc,captureName)) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+        if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
         if(directionalCapture(captureName)){
             if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty()){captureRejected(CaptureBlocker.DIRECTIONAL_POSE_NOT_READY);return;}
             if(directionalTarget?frameConstructAge<24||frameGalleryBeamLength<=0:frameConstructAge>=24){captureRejected(CaptureBlocker.DIRECTIONAL_PHASE_NOT_READY);return;}
@@ -4889,6 +5150,10 @@ public final class RenderedClientSmoke {
                     capture.put("native_announcement_state", Map.of("active", announcements.active(), "queued", announcements.queued(),
                             "clear_ticks",tick-arenaClearTick,"clear_world_frames",worldFrames-arenaClearWorldFrame));
                 }
+                if(name.startsWith("phase7_forge_")){
+                    capture.put("forge_visual",ForgeHammerClientProbe.frameEvidence(name));
+                    capture.put("viewpoint","controlled first-person workstation view");
+                }
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
                 if (isNpcBeamCapture(name)) {
                     capture.put("actor", "managed_native_npc");
@@ -5079,6 +5344,15 @@ public final class RenderedClientSmoke {
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.NewsArticleScreen article){
                         capture.put("screen","huntersgates_news_article");
                         capture.put("gui_width",article.width);capture.put("gui_height",article.height);
+                    } else if(phoneScreen("PhoneFinanceScreen")||phoneScreen("PhoneTransactionScreen")
+                            ||phoneScreen("PhoneMarketBrowseScreen")||phoneScreen("PhoneChatScreen")
+                            ||phoneScreen("PhonePreferencesScreen")){
+                        capture.put("screen","huntersgates_phone");
+                        capture.put("page",phoneScreen("PhoneFinanceScreen")?"PAYMENTS":
+                                phoneScreen("PhoneTransactionScreen")?"CONFIRM":
+                                phoneScreen("PhoneMarketBrowseScreen")?"MARKET_SEARCH":
+                                phoneScreen("PhoneChatScreen")?"MESSAGES":"PREFERENCES");
+                        capture.put("gui_width",mc.screen.width);capture.put("gui_height",mc.screen.height);
                     } else if (mc.screen instanceof PhoneScreen phone) {
                         capture.put("screen", "huntersgates_phone");
                         capture.put("page", phone.activeTab());
@@ -5088,8 +5362,19 @@ public final class RenderedClientSmoke {
                         capture.put("civic_ready",phone.civicLayoutReady());capture.put("desktop_phone",phone.civicDesktopLayout());
                         capture.put("selected_tab_highlight",phone.selectedTabHighlighted());capture.put("visible_line_capacity",phone.visibleLineCapacity());
                         capture.put("civic_font_loaded",com.huntersandgates.client.settings.CivicTypography.loaded("inter"));
+                        var selected=phone.selectedMarketRow();
+                        if(selected!=null){
+                            capture.put("market_item",selected.item());
+                            capture.put("market_title",selected.title());
+                            capture.put("market_native_rarity",selected.preview().rarity().name());
+                            capture.put("market_preview_partial",selected.preview().partial());
+                            capture.put("market_enchantments",selected.preview().enchantments().stream()
+                                    .map(e->Map.of("id",e.id(),"level",e.level(),"stored",e.stored())).toList());
+                        }
                     } else if(mc.screen instanceof com.huntersandgates.client.PhoneMapScreen map){
-                        capture.put("screen","huntersgates_phone_regional_map");capture.put("site_count",map.siteCount());
+                        capture.put("screen",name.equals("phase7_phone_map_detail")?"huntersgates_phone":"huntersgates_phone_regional_map");
+                        if(name.equals("phase7_phone_map_detail"))capture.put("page","MAP_DETAIL");
+                        capture.put("site_count",map.siteCount());
                         capture.put("selected_site",map.selectedSite());capture.put("civic_ready",map.civicLayoutReady());
                         capture.put("civic_font_loaded",com.huntersandgates.client.settings.CivicTypography.loaded("inter"));
                         capture.put("non_pausing",!map.isPauseScreen());capture.put("gui_scale",mc.options.guiScale().get());
@@ -5138,6 +5423,11 @@ public final class RenderedClientSmoke {
                     captureSource=source;captureMinimumAge=beam.get().integer("charge_ticks",16);
                     return;
                 }
+            }
+            if(name.equals("phase7_forge_raised")||name.equals("phase7_forge_impact")){
+                beginCapture(name.equals("phase7_forge_raised")?"phase7_forge_impact":"phase7_forge_recovery",-1);
+                captureAfterFrames=worldFrames; // Same already-settled viewpoint and original strike.
+                return;
             }
             captureName = null;
             familyCaptureScreen=null;familyScreenDetails=null;familyScreenReady=null;familyCaptureAbility=null;
@@ -5269,6 +5559,7 @@ public final class RenderedClientSmoke {
             Files.createDirectories(output);
             Map<String, Object> evidence = new LinkedHashMap<>();
             evidence.put("schema", 1);
+            evidence.put("diagnostic_scope",FORGE_ONLY?"forge_visual_only":"canonical_full_client");
             evidence.put("status", status);
             evidence.put("verification_scope",focusedGallery.isEmpty()?"full":"focused_gallery");
             evidence.put("gallery_selection",focusedGallery.stream().sorted().toList());
@@ -5339,6 +5630,15 @@ public final class RenderedClientSmoke {
             evidence.put("world_settings", settingsEvidence);
             evidence.put("native_emergency_quest_fixture", nativeEmergencyQuestFixture);
             evidence.put("countries", countryEvidence);
+            evidence.put("phase6_gate_deposit", NativeGateDepositClientProbe.evidence());
+            evidence.put("phase6_native_ore_trial", NativeOreTrialClientProbe.evidence());
+            evidence.put("phase6_live_ore_trial", NativeOreTrialLiveProbe.evidence());
+            evidence.put("phase6_ranked_live_trials", NativeOreTrialLiveProbe.rankedEvidence());
+            evidence.put("phase6_expansion_layouts", NativeExpansionLayoutClientProbe.evidence());
+            evidence.put("phase6_upper_outcrops", NativeExpansionOutcropClientProbe.evidence());
+            evidence.put("phase6_upper_generated_ores", NativeUpperGeneratedOreProbe.evidence());
+            evidence.put("phase6_curios_artifacts",CuriosArtifactClientProbe.evidence());
+            evidence.put("phase7_forge_visual",ForgeHammerClientProbe.evidence());
             evidence.put("monster_society",MonsterClientProbe.evidence());
             evidence.put("phone",PhoneClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());

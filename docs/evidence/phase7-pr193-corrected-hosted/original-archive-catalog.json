@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 193,
+  "run_id": 47190209551,
+  "pr_head": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "actual_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "artifacts": [
+    {
+      "id": 15767318743,
+      "name": "huntersgates-test-results-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 308494,
+      "sha256": "19741a79a1eb4c57fffcac4d59192ae6c2e124af85fe218f604b6855043d3eec",
+      "metadata_copy": "native/build/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15767328968,
+      "name": "huntersgates-modern-native-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 126653,
+      "sha256": "47f2bbf94f73ea2200d7731cdf30e6a19ed2699de8e61c2d0310cb09795c3817",
+      "metadata_copy": "native/modern/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15767438611,
+      "name": "huntersgates-rendered-client-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 69254179,
+      "sha256": "a73c1a9bf774ecfed2e827f5d5b379fbc9d0327a8d80eda872d50391c534427a",
+      "metadata_copy": "rendered/client/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15768881492,
+      "name": "huntersgates-rendered-cities-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 25706,
+      "sha256": "8496ffac24f4dd97bd82526e9574970846bc0281c4f98650c8837e5138c4a160",
+      "metadata_copy": "rendered/city/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15768462002,
+      "name": "huntersgates-city-disabled-order-control-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 60001,
+      "sha256": "4da8cb45c043e3720ed11684db8c08db105d99077af10849aeb850890a4fa6a8",
+      "metadata_copy": "orders-ferry/city-disabled-control/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15767727206,
+      "name": "huntersgates-city-order-23-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 2673634,
+      "sha256": "16b82cafa8783b9efb96b80ce7950e5f8cb0d2eb1fdc540b2e6aaa99e12747af",
+      "metadata_copy": "orders-ferry/city-order-23/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15767184210,
+      "name": "huntersgates-city-order-3-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 2586885,
+      "sha256": "55ff4a494158887b3a60950459f3b7672ae1c482e17529eafd4b913edb9f46c9",
+      "metadata_copy": "orders-ferry/city-order-3/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15767409489,
+      "name": "huntersgates-modern-coastal-ferry-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 3126505,
+      "sha256": "d69993d927241237786ed6c6e3a66ac732d6cd05e330fb835607ea48209cd1d2",
+      "metadata_copy": "orders-ferry/coastal/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15770006116,
+      "name": "huntersgates-modern-order-24-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 288648,
+      "sha256": "33ac3440e830cf46ed98e11af45618264ca1e18c9d7a3eaac3529e7bd97ed689",
+      "metadata_copy": "orders-ferry/modern-order-24/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15768649865,
+      "name": "huntersgates-modern-order-29-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 295985,
+      "sha256": "b7955b0b40e87f93feeef3548b0cb982cd6fed3c628ead7504152a3c98f2e45e",
+      "metadata_copy": "orders-ferry/modern-order-29/artifact.json",
+      "selection": "Selected verification/metadata and originals only; complete ZIP not duplicated here."
+    },
+    {
+      "id": 15768826705,
+      "name": "huntersgates-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 6596722,
+      "sha256": "7a05167207980a271585e28a77b9b5f936c9f462e433f8505b0ced09354e1a27",
+      "metadata_copy": "native/release/verification.json",
+      "selection": "Packaging receipt only; ZIP/JAR not duplicated."
+    },
+    {
+      "id": 15775862587,
+      "name": "huntersgates-modern-journeys-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+      "bytes": 18410483,
+      "sha256": "2cecd26c3dc919daa7425b51b8ea6b4a94bf6ca49b7ea2d3409a8e1de5f2c55b",
+      "metadata_copy": "normal-journeys/artifact.json",
+      "selection": "Authenticated original archive metadata, strict failure/timeline/completed-receipt review, mechanical readiness and visual receipts; full ZIP/images not duplicated."
+    }
+  ],
+  "complete_archives_included": false
+}

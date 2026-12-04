@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.monster.MonsterDisasters;
+import com.huntersandgates.monster.HunterRescueRequests;
 import com.huntersandgates.monster.MonsterGuardEntity;
 import com.huntersandgates.monster.MonsterGuardRuntime;
 import com.huntersandgates.monster.MonsterSettlementEntity;
@@ -383,7 +384,7 @@ public final class NativeSocietyMonsterGateGameTests {
     }
 
     private static void nativeSsResponseAfterLoaded(GameTestHelper helper) {
-        try (var f = new Fixture(helper,true)) {
+        try (var f = new Fixture(helper,true);var caller=TestHunters.unawakened(helper)) {
             var countries = CountryServer.data(f.server).state(); int origin = countries.countryAt(f.origin.getX(),f.origin.getZ());
             helper.assertTrue(origin >= 0 && countries.config().countryCount() >= 3, "Three native regional policies are available");
             int aid = (origin+1)%countries.config().countryCount(), closed = (origin+2)%countries.config().countryCount();
@@ -391,7 +392,16 @@ public final class NativeSocietyMonsterGateGameTests {
             List<SocietyHunterProfile> local = f.team(origin, 7, 100);
             List<SocietyHunterProfile> lawful = f.team(aid, 4, 10_000);
             List<SocietyHunterProfile> forbidden = f.team(closed, 7, 100_000);
-            UUID id = UUID.randomUUID(); Mob mob = f.mob(); tag(mob,id,7,f.origin);
+            UUID id = UUID.randomUUID(); Mob mob = f.mob();
+            caller.player.setPos(f.origin.getX()+3.5,f.origin.getY()+.5,f.origin.getZ()+.5);
+            mob.setTarget(caller.player);
+            helper.assertTrue(HunterRescueRequests.quote(caller.player)==null,"An ordinary untagged native mob cannot fabricate a gate-break SOS");
+            tag(mob,id,7,f.origin);
+            var rescue=HunterRescueRequests.quote(caller.player);
+            helper.assertTrue(rescue!=null&&rescue.incident().equals(id)&&rescue.threat().equals(mob.getUUID())
+                    &&HunterRescueRequests.request(caller.player,rescue),"Actual witnessed targeted escape authorizes one Hunter SOS");
+            helper.assertTrue(!HunterRescueRequests.request(caller.player,rescue)&&HunterRescueRequests.pending(caller.player)!=null,
+                    "Repeating the same request does not allocate an extra request or responder");
             Object nativeIncident = incident(id,f.origin,7,f.level.getGameTime());
             invoke("ensureResponse", new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,
                     nativeIncident.getClass(),long.class}, f.server,f.society,nativeIncident,f.level.getGameTime());
@@ -403,6 +413,12 @@ public final class NativeSocietyMonsterGateGameTests {
                             && view.hg$monsterResponders().size() <= NativeMonsterGateBridge.COALITION_LIMIT,
                     "The real native chooser retains its local unit and admits existing allied profiles while excluding stronger closed-border guilds");
             int roster = view.hg$monsterResponders().size();
+            var personal=HunterRescueRequests.pending(caller.player);
+            helper.assertTrue(personal!=null&&personal.acknowledged()&&personal.assigned()==roster,
+                    "SOS reports the actual native selected roster, not a fabricated assignment");
+            helper.assertTrue(HunterRescueRequests.cancel(caller.player,personal.id())
+                    &&view.hg$monsterResponders().size()==roster&&HunterRescueRequests.pending(caller.player)==null,
+                    "Cancelling personal priority does not cancel the public native response");
             invoke("ensureResponse", new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,
                     nativeIncident.getClass(),long.class}, f.server,f.society,nativeIncident,f.level.getGameTime());
             helper.assertTrue(view.hg$monsterResponders().size() == roster

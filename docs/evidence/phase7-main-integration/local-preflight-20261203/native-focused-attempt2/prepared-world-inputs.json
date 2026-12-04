@@ -1,0 +1,30 @@
+{
+  "/tmp/phase7-main-preview-f9e565903538/addon/build/gametest-world/config/fml.toml": {
+    "bytes": 1551,
+    "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+  },
+  "/tmp/phase7-main-preview-f9e565903538/addon/build/gametest-world/config/hunter_society/skin_library.json": {
+    "bytes": 603,
+    "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+  },
+  "/tmp/phase7-main-preview-f9e565903538/addon/build/gametest-world/config/neoforge-client.toml": {
+    "bytes": 578,
+    "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+  },
+  "/tmp/phase7-main-preview-f9e565903538/addon/build/gametest-world/config/neoforge-common.toml": {
+    "bytes": 772,
+    "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+  },
+  "/tmp/phase7-main-preview-f9e565903538/addon/build/gametest-world/config/neoforge-server.toml": {
+    "bytes": 1177,
+    "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+  },
+  "/tmp/phase7-main-preview-f9e565903538/addon/build/gametest-world/config/slrdungeons-common.toml": {
+    "bytes": 7628,
+    "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+  },
+  "/tmp/phase7-main-preview-f9e565903538/addon/build/gametest-world/server.properties": {
+    "bytes": 75,
+    "sha256": "6eb55077b339c5379cd454e81bcf3c5eeb5e62430d647c787b62ba0a52dcdbc9"
+  }
+}

@@ -1,0 +1,359 @@
+..........................E..........................................................................................................................................................................................................................................................................................EEEEEEEEEEEEEE..........................F..............................................................................................................................................................................................................F.................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_family_generator_retains_notice_contract_and_all_legacy_asset_hashes (test_asset_library.FamilyAssetLibraryTests.test_family_generator_retains_notice_contract_and_all_legacy_asset_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_asset_library.py", line 212, in test_family_generator_retains_notice_contract_and_all_legacy_asset_hashes
+    family_content.generate(complete, write=True)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_all_six_lanes_and_sans_have_exactly_one_owner (test_family_content.FamilyContentTests.test_all_six_lanes_and_sans_have_exactly_one_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_cross_family_mastery_design_and_missing_sources_fail (test_family_content.FamilyContentTests.test_cross_family_mastery_design_and_missing_sources_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_duplicate_ability_ids_and_native_names_are_rejected (test_family_content.FamilyContentTests.test_duplicate_ability_ids_and_native_names_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_existing_native_names_and_mastery_ids_cannot_disappear (test_family_content.FamilyContentTests.test_existing_native_names_and_mastery_ids_cannot_disappear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_generation_is_deterministic_and_detects_derived_drift (test_family_content.FamilyContentTests.test_generation_is_deterministic_and_detects_derived_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_migration_preserves_every_aggregate_byte_and_all_current_ids (test_family_content.FamilyContentTests.test_migration_preserves_every_aggregate_byte_and_all_current_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_ownership_rejects_other_lanes_shared_outputs_and_runtime_data (test_family_content.FamilyContentTests.test_ownership_rejects_other_lanes_shared_outputs_and_runtime_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_provenance_permission_hashes_and_shared_references_are_required (test_family_content.FamilyContentTests.test_provenance_permission_hashes_and_shared_references_are_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_sans_design_tracks_the_registered_catalogue_and_paid_active_roles (test_family_content.FamilyContentTests.test_sans_design_tracks_the_registered_catalogue_and_paid_active_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_server_client_and_probe_indexes_stay_family_scoped (test_family_content.FamilyContentTests.test_server_client_and_probe_indexes_stay_family_scoped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_six_source_only_git_branches_merge_and_assemble_the_exact_union (test_family_content.FamilyContentTests.test_six_source_only_git_branches_merge_and_assemble_the_exact_union)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_source_json_duplicate_keys_are_rejected (test_family_content.FamilyContentTests.test_source_json_duplicate_keys_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_worker_changes_append_without_shared_order_numbers (test_family_content.FamilyContentTests.test_worker_changes_append_without_shared_order_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+ERROR: test_worker_content_cannot_change_the_reviewed_awakening_pool (test_family_content.FamilyContentTests.test_worker_content_cannot_change_the_reviewed_awakening_pool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_content.py", line 37, in setUp
+    copy_fixture(self.root);content.generate(self.root,write=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 321, in generate
+    generated=assemble(root);drift=[path for path,data in generated.items()if not(root/path).is_file()or(root/path).read_bytes()!=data]
+              ^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 310, in assemble
+    validate_assets(root,shared['assets'],asset_sources,baseline)
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 178, in validate_assets
+    if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase7-main-preview-f9e565903538/tools/family_content.py", line 52, in fail
+    def fail(message):raise ContentError(message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+family_content.ContentError: Asset provenance hash mismatch: addon/src/main/resources/assets/huntersgates/lang/en_us.json
+
+======================================================================
+FAIL: test_only_main_recorded_project_original_assets_keep_existing_research_provenance (test_family_research.FamilyResearchTests.test_only_main_recorded_project_original_assets_keep_existing_research_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_family_research.py", line 84, in test_only_main_recorded_project_original_assets_keep_existing_research_provenance
+    self.assertEqual(set(originals), {
+AssertionError: Items in the first set but not the second:
+'assets:huntersgates/phone/smartwatch.json'
+'assets:huntersgates/phone/device_palette.png'
+'assets:huntersgates/phone/passport.json'
+'assets:huntersgates/immersion/models/item/gate_scanner.json'
+'assets:huntersgates/modern/city_taxi.json'
+'assets:huntersgates/phone/hunter_scanner.json'
+'assets:huntersgates/phone/vehicle_key.json'
+'assets:huntersgates/modern/city_bus.json'
+'assets:huntersgates/modern/city_car.json'
+'assets:huntersgates/immersion/models/item/slumber_elixir.json'
+'assets:huntersgates/modern/ambulance.json'
+'assets:huntersgates/immersion/models/item/advanced_gate_scanner.json'
+'assets:huntersgates/immersion/textures/item/slumber_elixir.png'
+'assets:huntersgates/phone/bank_card.json'
+'assets:huntersgates/phone/gate_detector.json'
+'assets:huntersgates/modern/city_palette.png'
+'assets:huntersgates/modern/freight_truck.json'
+'assets:huntersgates/immersion/textures/item/advanced_gate_scanner.png'
+'assets:huntersgates/phone/hunter_license.json'
+'assets:huntersgates/modern/ambulance_siren.ogg'
+'assets:huntersgates/modern/delivery_van.json'
+'assets:huntersgates/immersion/sounds/emergency/gate_warning.ogg'
+'assets:huntersgates/immersion/textures/item/gate_scanner.png'
+'assets:huntersgates/immersion/textures/item/hunter_license.png'
+
+======================================================================
+FAIL: test_new_blade_components_have_exact_first_party_resource_records (test_phase6_art.Phase6ArtTests.test_new_blade_components_have_exact_first_party_resource_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_phase6_art.py", line 47, in test_new_blade_components_have_exact_first_party_resource_records
+    self.assert_language_record(ROOT, manifest, prefix+"lang/en_us.json")
+  File "/tmp/phase7-main-preview-f9e565903538/tests/test_phase6_art.py", line 56, in assert_language_record
+    self.assertEqual(record["source"],"Hunters & Gates original smartphone resources")
+AssertionError: 'Hunters & Gates original appearance localization' != 'Hunters & Gates original smartphone resources'
+- Hunters & Gates original appearance localization
++ Hunters & Gates original smartphone resources
+
+
+----------------------------------------------------------------------
+Ran 782 tests in 103.185s
+
+FAILED (failures=2, errors=15)
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 2/3.
+Verified fixture.jar (9180c12463d8aa4bb5ae54837efe76a8cc29db40f8f2d91b52c3af26c0c45757)
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 3/3.
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 2/3.
+Verified and generated native Wukong staff source 8fabccd3e2753907cbb102a8c0d6e84aa150f65c
+Verified and generated native Wukong staff source 8fabccd3e2753907cbb102a8c0d6e84aa150f65c
+Verified and generated native Wukong staff source 8fabccd3e2753907cbb102a8c0d6e84aa150f65c

@@ -1,0 +1,185 @@
+{
+  "format_version": 3,
+  "generation": "preset",
+  "ranks": [
+    "D"
+  ],
+  "structure": "huntersgates:buried_annex",
+  "size": [
+    29,
+    9,
+    47
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "level": 22,
+  "default_mob_pool": "huntersgates:annex_outer",
+  "boss_mob_pool": "huntersgates:annex_outer",
+  "shell": {
+    "enabled": true,
+    "block": "minecraft:bedrock",
+    "thickness": 1,
+    "cover_floor": true,
+    "cover_ceiling": true
+  },
+  "regions": [
+    {
+      "id": "outer_room",
+      "type": "combat",
+      "min": [
+        1,
+        1,
+        3
+      ],
+      "max": [
+        27,
+        7,
+        18
+      ]
+    },
+    {
+      "id": "inner_room",
+      "type": "combat",
+      "min": [
+        1,
+        1,
+        26
+      ],
+      "max": [
+        27,
+        7,
+        45
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "id": "entry",
+      "type": "player_start",
+      "position": [
+        14,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "return",
+      "type": "return_portal",
+      "position": [
+        14,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "outer_left",
+      "type": "mob_spawn",
+      "group": "outer_guards",
+      "position": [
+        9,
+        1,
+        10
+      ]
+    },
+    {
+      "id": "outer_right",
+      "type": "mob_spawn",
+      "group": "outer_guards",
+      "position": [
+        19,
+        1,
+        10
+      ]
+    },
+    {
+      "id": "outer_boss",
+      "type": "boss_spawn",
+      "group": "outer_boss",
+      "position": [
+        14,
+        1,
+        15
+      ]
+    },
+    {
+      "id": "inner_left",
+      "type": "elite_spawn",
+      "group": "inner_guards",
+      "position": [
+        9,
+        1,
+        32
+      ]
+    },
+    {
+      "id": "inner_right",
+      "type": "elite_spawn",
+      "group": "inner_guards",
+      "position": [
+        19,
+        1,
+        32
+      ]
+    },
+    {
+      "id": "inner_boss",
+      "type": "boss_spawn",
+      "group": "inner_boss",
+      "position": [
+        14,
+        1,
+        40
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "outer",
+      "trigger_region": "outer_room",
+      "waves": [
+        {
+          "id": "guards",
+          "marker_group": "outer_guards",
+          "pool": "huntersgates:annex_outer",
+          "count": 2
+        },
+        {
+          "id": "warden",
+          "marker_group": "outer_boss",
+          "pool": "huntersgates:annex_outer",
+          "count": 1,
+          "boss": true,
+          "delay_ticks": 20
+        }
+      ]
+    },
+    {
+      "id": "inner",
+      "trigger_region": "inner_room",
+      "waves": [
+        {
+          "id": "guards",
+          "marker_group": "inner_guards",
+          "pool": "huntersgates:annex_inner",
+          "count": 2,
+          "level": {
+            "min": 26,
+            "max": 28
+          }
+        },
+        {
+          "id": "keeper",
+          "marker_group": "inner_boss",
+          "pool": "huntersgates:annex_keeper",
+          "count": 1,
+          "boss": true,
+          "delay_ticks": 20,
+          "level": 30
+        }
+      ]
+    }
+  ]
+}

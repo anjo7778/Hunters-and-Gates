@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "diagnostic_only": true,
+  "full_acceptance": false,
+  "source_commit": "63ac5f0aec3bae3c3a68d2e2bada22cc23fcecfe",
+  "profile": "charter-catalog",
+  "source_tree": "f5cb2f7e4ce2793ec8cc6390a871ed488cc01549",
+  "run_id": "47214845260",
+  "run_attempt": "1",
+  "ref": "refs/heads/diagnostic/phase7-native-transition-20261203",
+  "files": [
+    {
+      "path": ".github/workflows/phase7-native-charter-diagnostic.yml",
+      "bytes": 22131,
+      "sha256": "8d900d75f31cf2fcf22d782a81c08e6a2de2453023ad52fb242fe39fe89ce26f"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 39247,
+      "sha256": "f39889b83d7ad59f046914e638f19b4cec1258b3442f6eebfd3b818bdc4cd2d6"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 6314,
+      "sha256": "e4cbd7533b9d7aebba024cc3441ae7f18a3b3279c86ac310eb1b2ef4072780d0"
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 4662,
+      "sha256": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "bytes": 16829,
+      "sha256": "ae64e440a96958952b4ff936c510b25518291e9f9162fd7cc4a7130d2973a5a3"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "bytes": 43478,
+      "sha256": "d4b0a6ef4b5dfeb3aa0251673b192d619c5fd664e24a23ded40b55fecbe53c2b"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+      "bytes": 7901,
+      "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java",
+      "bytes": 7817,
+      "sha256": "ab7d0b876f8cdae2e5ac2a1f4c953c787ea176a3df9238c017f77e2c4be3be55"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterCatalogGameTests.java",
+      "bytes": 21633,
+      "sha256": "80d406f625170a9112373fed8cfeec09333a2324579043adc081fbaf788f8b6b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAirDispatchGameTests.java",
+      "bytes": 29402,
+      "sha256": "de232cf9d652318d5073fd396906cca3a228e18e2001dd8c681c0b5fba52ad6e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+      "bytes": 5211,
+      "sha256": "4d9f218e30d65d6e16e0018646b921fdbd4a981d1b346ec4f8b4189f65b35910"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "bytes": 116975,
+      "sha256": "a8ae8803217ece8b87b2494fb659a7495e9cbde8fa0bad54001dc00ea214b4e2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "bytes": 5428,
+      "sha256": "189c474c17f164c0e01e6d8ca9ad2f0480b19d9f390696d6bf17dcfda347892c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "bytes": 64024,
+      "sha256": "505dcb728ab06982fb2fcf2df20e38a7df5498cd834a9101be514482fed227e5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+      "bytes": 1799,
+      "sha256": "d16be82e2f6b152680b3c07c958cb7a69ff71c8850820307c6169bb5e5887464"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "bytes": 389,
+      "sha256": "b345eba41b1a754100d8318d06fb6c6fd62317137319a3cad65296c1a8e2ce4e"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 4742,
+      "sha256": "c13e527fcb5d3ae51b4d89ea001f7719af151e9f00562ba780193ec91f2b69d8"
+    }
+  ],
+  "scope": "Native diagnostic profile only; not original PR193 or full acceptance."
+}

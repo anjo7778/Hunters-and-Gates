@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "scope": "Retained review evidence; neither local combined-source nor canonical Phase7 acceptance",
+  "hosted_run": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47119723152",
+  "artifact_id": 15732942429,
+  "original_zip_sha256": "f3d2c2abe7edc8ac47585dc6bde3a7114036e4dd2cbca355804012cd84304837",
+  "original_zip_bytes": 14627406,
+  "original_archive_local_path": "/workspace/scratch/a74b51486894/road-diagnostic-47119723152/archive-original.zip",
+  "original_png_count": 43,
+  "original_pngs_retained_in_original_archive": true,
+  "result_original_sha256": "a34b5cacecafc3dffb525c2651d8f4c29d352cd034706ec91ef524050ead1983",
+  "files": {
+    "facility-readiness/compile-client-jdk21.log": {
+      "bytes": 2865,
+      "sha256": "642eea779365b247c693eb71020299bf5a7835d50861a8f1f3bafbad9c553241"
+    },
+    "facility-readiness/compile-client-native-completion.log": {
+      "bytes": 1092,
+      "sha256": "bb500b66f648dbf53ef6333b509f4343be7d66e2788186bbb2916e87f4ca16b2"
+    },
+    "facility-readiness/compile-client-system-jre-failed.log": {
+      "bytes": 3123,
+      "sha256": "66807c04bd5dd0d3f4cb2e95fcf448bac754a4c284442c0de03b487594194095"
+    },
+    "facility-readiness/modern-verifier-tests.log": {
+      "bytes": 9419,
+      "sha256": "a2bbd9737c306826a240b4ccff844e96f3b399668927b90756e8f086cc23180c"
+    },
+    "facility-readiness/native-completion-carrier-javap.txt": {
+      "bytes": 1448,
+      "sha256": "a78a33dcd56291f9098160fafafe50b1523cc6979c9c6734aa772b0f0e6a0301"
+    },
+    "facility-readiness/review-receipt.json": {
+      "bytes": 2083,
+      "sha256": "ab2c3e61fe9b1053e9fd1c079599c979093fac1ca4c2d77b9331029f8b00767b"
+    },
+    "hosted-road-diagnostic/api-metadata.json": {
+      "bytes": 9372,
+      "sha256": "a6372874d136ca0e82af68b9199fdada6c7cf014a8ff26bcd0a68e63837955ac"
+    },
+    "hosted-road-diagnostic/flight-review/Data-Rail.javap.gz": {
+      "bytes": 16276,
+      "sha256": "89508990a29cb0794a0a27206584745174d68a2b50e620e6c684a448cf628e72"
+    },
+    "hosted-road-diagnostic/flight-review/FlightHeadwayProbe.java": {
+      "bytes": 3471,
+      "sha256": "d8853e3f48d15bb77447e9a32459cea64761f2daab46bcd294a4046a8ab7ea9f"
+    },
+    "hosted-road-diagnostic/flight-review/FlightPathProbe.java": {
+      "bytes": 4150,
+      "sha256": "027648e8160079758b401a835193035af3a74fff648a07542fefa794d936d2bd"
+    },
+    "hosted-road-diagnostic/flight-review/SidingPathFinder.javap.gz": {
+      "bytes": 6730,
+      "sha256": "e26d2b6ae5ca5b51505f78c4857bb34340cd6957f544b6c68025e02c70772749"
+    },
+    "hosted-road-diagnostic/flight-review/TransportMode-VehiclePosition.javap.gz": {
+      "bytes": 2012,
+      "sha256": "496fffc5c2f489c7230c04b4a7263b355d168d2f678236894b0229e7c86207ae"
+    },
+    "hosted-road-diagnostic/flight-review/Vehicle.javap.gz": {
+      "bytes": 16568,
+      "sha256": "1102978a74870fceaa6c86f05fa21f53f6605f20c1b2362f3491ec3dc7100869"
+    },
+    "hosted-road-diagnostic/flight-review/flight-snapshots.json": {
+      "bytes": 32590,
+      "sha256": "ed24db53e0137060e4b54ea4f7def4cd39ab87e31a0f86f342e52bfbdb1a03e4"
+    },
+    "hosted-road-diagnostic/flight-review/native-overlap-result.json": {
+      "bytes": 1707,
+      "sha256": "92140544fc20a812a1ffdc32a29b4c40939a4a30fc1246beb1983c198ae24c1d"
+    },
+    "hosted-road-diagnostic/flight-review/native-overlap-stderr.log": {
+      "bytes": 87,
+      "sha256": "15271892c79a479ed93cba2504234a3c193ab3adbe55a54164c15cbd2c76f4a7"
+    },
+    "hosted-road-diagnostic/flight-review/native-path-result.json": {
+      "bytes": 9419,
+      "sha256": "6dbb93ac739e49418715ee4463b65f26fbb95543b905d3d471fa109015ed4b7e"
+    },
+    "hosted-road-diagnostic/flight-review/native-path-stderr.log": {
+      "bytes": 87,
+      "sha256": "15527b46a8208832803d06fcf4cd716111942f60b1b5379ce1f9e80e133f0137"
+    },
+    "hosted-road-diagnostic/flight-review/native-path-stdout.log": {
+      "bytes": 9543,
+      "sha256": "9bc7a7a72f6b8f41c8c5f42926f53bb365d7a2d6258cb4918e403eeebf3c634a"
+    },
+    "hosted-road-diagnostic/flight-review/receipt.json": {
+      "bytes": 11499,
+      "sha256": "690c7d048adc8b84ab2def22bc911524fc0f1c61ff98406f532b59c399ebbee3"
+    },
+    "hosted-road-diagnostic/flight-review/upstream-reconciliation.json": {
+      "bytes": 3845,
+      "sha256": "755806a05a959d2b42118be8302be490625975e025e1baec3b0934cc91935b79"
+    },
+    "hosted-road-diagnostic/independent-verification.json": {
+      "bytes": 2303,
+      "sha256": "eadecbda14e9de41469504a652129464744e3b7f795afb9e2f31a40b298f252c"
+    },
+    "hosted-road-diagnostic/job-original.log.gz": {
+      "bytes": 241831,
+      "sha256": "c6d2f64773e2c2b9afdd1fff5e17173db599d5fb94428f9c4b5b8da34790b464"
+    },
+    "hosted-road-diagnostic/result-original.json.gz": {
+      "bytes": 61505,
+      "sha256": "1771bfdcdb387fc699573ae9a7fdd11c34d97bb6fb5fadbda435c5c3ad746201"
+    },
+    "hosted-road-diagnostic/source-authentication/applied-tracked-source.diff": {
+      "bytes": 3335,
+      "sha256": "af6c239ce55099baf3c5464877a04fcb3947dc4faa229114d0b030bfd02927f2"
+    },
+    "hosted-road-diagnostic/source-authentication/authenticated-files.json.gz": {
+      "bytes": 229732,
+      "sha256": "6e542eb79a9b69deb85f39e5ff7a4fb878231fabb47f796b5a0e0f23d6522900"
+    },
+    "hosted-road-diagnostic/source-authentication/command-exit-code.txt": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "hosted-road-diagnostic/source-authentication/diagnostic-receipt.json": {
+      "bytes": 34514,
+      "sha256": "5c8dd215da4228b7b52b8060017b7866c5973191d2235b66c0f1c8a529f11856"
+    },
+    "hosted-road-diagnostic/source-authentication/reviewed-observation.patch": {
+      "bytes": 15771,
+      "sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508"
+    },
+    "hosted-road-diagnostic/source-authentication/source-authentication.json": {
+      "bytes": 2803,
+      "sha256": "0232a0d4becffb179162c282a02298032f3457a397f761c885310caa22d20b3a"
+    },
+    "facility-readiness/README.md": {
+      "bytes": 1609,
+      "sha256": "6a7dbf95dc75009f03102f05a5423b071d30125638fb42102ee5a7858d06ef00"
+    },
+    "facility-readiness/files.json": {
+      "bytes": 856,
+      "sha256": "2845e99804ed514181921710296faf7234f2caeb0b61bef04e4eadfe6c67d03f"
+    }
+  }
+}

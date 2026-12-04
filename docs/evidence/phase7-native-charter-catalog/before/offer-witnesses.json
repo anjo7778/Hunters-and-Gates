@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "source_commit": "bfb596a61587cf5904994a0085a88179c16c3714",
+  "native_log_sha256": "6980010d74ea8063163e15a26f63c235c24e1440b314ae3c9836122aa7dff608",
+  "observations": [
+    {
+      "native_log_line": 386,
+      "control": "destination_completion_absent",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 387,
+      "control": "origin_completion_absent",
+      "origin": "f/1/0/airport/92",
+      "destination": "f/0/1/airport/91",
+      "offer": "Offer[available=false, message=Private departures open at completed airports with operating flights., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 388,
+      "control": "native_registration_absent",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=Private departures open at completed airports with operating flights., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 389,
+      "control": "international_policy_closed",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 390,
+      "control": "exact_link_closed",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 391,
+      "control": "unavailable_PLANNED",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 392,
+      "control": "unavailable_INCOMPLETE",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 393,
+      "control": "unavailable_CLOSED",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 394,
+      "control": "unavailable_FAILED",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 395,
+      "control": "excluded_rescue/catalog",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 396,
+      "control": "excluded_charter/87654321/00000000-0000-0000-0000-000000000001",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 397,
+      "control": "excluded_owned/catalog",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 398,
+      "control": "excluded_ownedwalk/catalog",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 399,
+      "control": "excluded_road/unbuilt",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 400,
+      "control": "generated_mtr/native_charter_catalog_regression/0",
+      "origin": "f/0/1/airport/91",
+      "destination": "f/1/0/airport/92",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    },
+    {
+      "native_log_line": 401,
+      "control": "generated_mtr/native_charter_catalog_regression/1",
+      "origin": "f/1/0/airport/92",
+      "destination": "f/0/1/airport/91",
+      "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+      "native_millis": 1796335650065,
+      "world_tick": 58,
+      "unchanged": true
+    }
+  ]
+}

@@ -147,6 +147,7 @@ public final class PowerEngine {
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
         if(caster==null||ability==null||!PowerCombat.canUseAbility(caster,ability.id())
                 ||!NativeCastCommits.allowsFundedExecution(caster,ability)
+                ||!com.huntersandgates.citylife.TrainingService.permits(caster,ability)
                 ||(com.huntersandgates.tournament.TournamentSuppression.limited(caster)&&PowerCatalog.get().abilities().get(ability.id())!=ability)
                 ||(caster instanceof net.solocraft.entity.HunterEntity&&PowerCatalog.get().abilities().get(ability.id())!=ability))return false;
         var family=PowerFamily.fromId(ability.family()).orElse(null);
@@ -182,6 +183,7 @@ public final class PowerEngine {
     public static boolean replay(LivingEntity caster,PowerCatalog.Ability source){
         var parent=CURRENT.get();
         if(caster==null||source==null||parent==null||parent.actor!=caster
+                ||!com.huntersandgates.citylife.TrainingService.permits(caster,source)
                 ||!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(caster,source)
                 ||parent.definition.steps().stream().noneMatch(step->step.type()==PowerCatalog.Operator.COPY&&step.text("mode","").equals("replay"))
                 ||PowerCatalog.get().abilities().get(source.id())!=source||!borrowAllowed(caster,source.id())

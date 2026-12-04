@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:resonance_crystal"
+    },
+    {
+      "item": "sololeveling:mana_crystal_a"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:skill_runestone_weakening_mark_a",
+    "count": 1
+  }
+}

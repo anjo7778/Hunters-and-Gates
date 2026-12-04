@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:tidal_pendant_focus"
+    }
+  ],
+  "tier": 3,
+  "mana": 80,
+  "time": 80,
+  "result": {
+    "id": "huntersgates:tidal_pendant",
+    "count": 1
+  }
+}

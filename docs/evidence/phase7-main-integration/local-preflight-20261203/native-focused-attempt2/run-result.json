@@ -1,0 +1,127 @@
+{
+  "completed_utc": "2026-12-04T00:21:30.105020+00:00",
+  "passed": true,
+  "diagnostic_only": true,
+  "native_returncode": 0,
+  "native_log_sha256": "b626cc57f36a528479807b399b0835a92be1c36a4a512b7e3a69b0ddc39ba3fc",
+  "xml_present": true,
+  "xml_parse_error": null,
+  "xml_sha256": "8c4d724ea6cc0e875d58eb45cc80cc7da6034858e1bfdaac71c0f2288dd57751",
+  "testcases": [
+    {
+      "name": "nativetrackingcleanupcannotinvalidateaneweractorsession",
+      "classname": "huntersgates:empty",
+      "time": "0.756",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "laboratoryrejectsunpaidexecutionandcancelednativeallocations",
+      "classname": "huntersgates:empty",
+      "time": "0.551",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "laboratoryusesnativelearnedabilitiesmanaandsharedeffectcleanup",
+      "classname": "huntersgates:empty",
+      "time": "0.385",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "laboratorycontainscurrentpowerownerswithoutdeletinganothercaster",
+      "classname": "huntersgates:empty",
+      "time": "0.489",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+      "classname": "huntersgates:formation_arena",
+      "time": "0.018",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "chunkdemotionretiresnpceffectsaftertraversalandrejectsrapidreuse",
+      "classname": "huntersgates:formation_arena",
+      "time": "0.009",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "finalartifactsprotectnativehealthandrequirelivesummonownership",
+      "classname": "huntersgates:empty",
+      "time": "0.048",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "nullstoneonlydispelsreviewedtemporaryhostilebuffs",
+      "classname": "huntersgates:empty",
+      "time": "0.012",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "nativetrackinglossrevokescombatwithoutmutatingsectioniteration",
+      "classname": "huntersgates:empty",
+      "time": "0.047",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "nativerepeatedtrackinglossretiresthereplacementactorsession",
+      "classname": "huntersgates:empty",
+      "time": "0.035",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "laboratoryrecordsfundedandrefinednativecommitsonce",
+      "classname": "huntersgates:empty",
+      "time": "0.542",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    }
+  ],
+  "expected_count": 11,
+  "observed_count": 11,
+  "exact_selected_names_match": true,
+  "native_filter_observations": [
+    {
+      "selected": 11,
+      "registered": 1041,
+      "filter": "^(?:laboratoryUsesNativeLearnedAbilitiesManaAndSharedEffectCleanup|laboratoryRecordsFundedAndRefinedNativeCommitsOnce|laboratoryRejectsUnpaidExecutionAndCanceledNativeAllocations|laboratoryContainsCurrentPowerOwnersWithoutDeletingAnotherCaster|nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration|nativeTrackingCleanupCannotInvalidateANewerActorSession|finalArtifactsProtectNativeHealthAndRequireLiveSummonOwnership|nullstoneOnlyDispelsReviewedTemporaryHostileBuffs|nativeRepeatedTrackingLossRetiresTheReplacementActorSession|chunkDemotionRetiresNpcEffectsAfterTraversalAndRejectsRapidReuse|nativeTournamentReturnMovesOnlyAfterSectionTraversal)$"
+    }
+  ],
+  "native_filter_count_and_expression_match": true,
+  "zero_failures_errors_skips": true,
+  "source_hashes_unchanged": true,
+  "runtime_hashes_unchanged": true,
+  "launcher_hashes_unchanged": true,
+  "source_context_after": {
+    "scope": "Unpublished local merge preview; HEAD/tree identify the base, not the merged files",
+    "base_head": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+    "base_tree": "7d05caedcfde32e04515f19fdc3d712788eb218e",
+    "merge_heads": [
+      "c165529a82719c90a8a3451d6687f5b7e06a32d6"
+    ],
+    "tracked_status_entries": 3240,
+    "tracked_status_sha256": "8a06894877791c9c4b39300ffb8bbc7c7c8e612c0ca65f8183dc5b28d707023d",
+    "unmerged_index_paths": [],
+    "identity_authority": "source-inputs.json plus runtime-inputs.json, not a clean committed tree"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:young_dragon_scale"
+    },
+    {
+      "item": "huntersgates:orichalcum_ingot"
+    },
+    {
+      "item": "huntersgates:resonance_crystal"
+    },
+    {
+      "item": "sololeveling:mana_crystal_a"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:corrupted_crystal",
+    "count": 1
+  }
+}

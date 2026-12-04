@@ -1,0 +1,142 @@
+{
+  "journeys": [
+    {
+      "name": "coastal_ferry_journey",
+      "origin": "f/5/1/island_estate/0",
+      "destination": "f/5/1/port/0",
+      "native_vehicle": "8022011106449146667",
+      "model": "oak_boat_medium_two_level",
+      "travelled_metres": 131.55656533952762,
+      "gold_before": 1000000,
+      "gold_after": 999998,
+      "paid": 2,
+      "ticket_start_tick": 466,
+      "boarding_start_tick": 852,
+      "native_arrival_tick": 1351,
+      "receipt_arrival_tick": 1476,
+      "route_preload_requests": 0,
+      "alighting": {
+        "server_tick": 1434,
+        "journey": "coastal_ferry",
+        "client_tick_after_exit": 1431,
+        "expected_platform_position": [
+          2960.5,
+          64.0,
+          -1572.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "1193420087664536761",
+        "server_vertical_velocity": -0.0784000015258789,
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          2960.5,
+          64.0,
+          -1572.5
+        ],
+        "leg": 1,
+        "native_vehicle": "8022011106449146667",
+        "server_on_ground": true,
+        "server_position": [
+          2960.5,
+          64.0,
+          -1572.5
+        ]
+      }
+    },
+    {
+      "name": "return_ferry_journey",
+      "origin": "f/5/1/port/0",
+      "destination": "f/5/1/island_estate/0",
+      "native_vehicle": "1603824298560642071",
+      "model": "oak_boat_medium_two_level",
+      "travelled_metres": 127.35025693848205,
+      "gold_before": 999998,
+      "gold_after": 999996,
+      "paid": 2,
+      "ticket_start_tick": 1595,
+      "boarding_start_tick": 3842,
+      "native_arrival_tick": 4351,
+      "receipt_arrival_tick": 4517,
+      "route_preload_requests": 0,
+      "alighting": {
+        "server_tick": 4448,
+        "journey": "return_ferry",
+        "client_tick_after_exit": 4445,
+        "expected_platform_position": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "-6038482837579323872",
+        "server_vertical_velocity": -0.0784000015258789,
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "leg": 1,
+        "native_vehicle": "1603824298560642071",
+        "server_on_ground": true,
+        "server_position": [
+          2944.5,
+          64.0,
+          -1674.5
+        ]
+      }
+    }
+  ],
+  "clock_pause": {
+    "requested_wall_millis": 24000,
+    "observed_wall_millis": 24001,
+    "world_frames": 482,
+    "server_tick_before": 4060,
+    "server_tick_after": 4060,
+    "native_millis_before": 1796318863364,
+    "native_millis_after": 1796318863364,
+    "server_position_before": [
+      2949.986578637553,
+      63.5,
+      -1585.3829649133054
+    ],
+    "server_position_after": [
+      2949.986578637553,
+      63.5,
+      -1585.3829649133054
+    ],
+    "native_head_before": [
+      2946.1064383228463,
+      63.0,
+      -1590.8670196539288
+    ],
+    "native_head_after": [
+      2946.1064383228463,
+      63.0,
+      -1590.8670196539288
+    ]
+  },
+  "reload": {
+    "wallet": 999996,
+    "identities": {
+      "construction": "a12d9164c403d98439b4c827999180ea73ca33a1824bab0e90dae36958d3bca7",
+      "facilities": "dbeb68a1fc0118464ded9518e6ffbf603c7021fc26fad3fd8e50f6e07b775c56",
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf",
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7",
+      "rail": "57166cc51102433fcdd17c4464448530a53b2480dc35f545ca92f0d864bd39f3"
+    },
+    "native_millis_delta": 3050,
+    "game_tick_delta": 61,
+    "native_fleet": [
+      "-2522158591625418392",
+      "226006181843923365",
+      "1603824298560642071",
+      "8022011106449146667"
+    ],
+    "city_terrain_resampled": false
+  },
+  "native_fleet_count_after_reload": 4,
+  "preserved_physical_plan_identity_count": 5
+}

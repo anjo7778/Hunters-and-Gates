@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T17:47:14.406184+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 193,
+  "run_id": 47160648485,
+  "job_id": 144446828576,
+  "job_name": "city-smoke / independent-city-orders (3)",
+  "job_conclusion": "success",
+  "artifact_id": 15752334988,
+  "artifact_sha256": "a4cea879018e50f53e80a59a5ab23ef9f54414ca4d4bcf358c88793235a56e6d",
+  "artifact_bytes": 2555121,
+  "actual_ci_merge": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "remote_source_head": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "source_tree_authenticated_by_merge_api_and_local_git": true,
+  "checkout_proof_from_original_job_log": [
+    [
+      "2026-12-03T17:17:27.5547431Z [command]/usr/bin/git log -1 --format=%H",
+      "2026-12-03T17:17:27.5575122Z 7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660"
+    ]
+  ],
+  "job_log_sha256": "d90b4b90bf6330ddcb9647be5fdc69de3176497a829d41de185e75e167c4ac4e",
+  "original_member_count": 9,
+  "original_member_bytes_unchanged": true,
+  "validator_module": "verify_city_terrain_audit",
+  "validator_source_files": {
+    "tools/city_physical_evidence.py": {
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    "tools/city_terrain_evidence.py": {
+      "sha256": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+      "git_blob": "8bb4be3b4167bff66d6fc28abbbe78d0cc292c83"
+    },
+    "tools/compatibility.py": {
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    "tools/packlib.py": {
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    "tools/road_topology_evidence.py": {
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    "tools/verify_city_smoke.py": {
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    "tools/verify_city_terrain_audit.py": {
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    "tools/verify_client_smoke.py": {
+      "sha256": "21b7bf3f7b1e9032a45539271c857fbee394dc120d7055e92956fe90586942b1",
+      "git_blob": "b9a0af1b8f1b93b10f5c6338732304727d1a23c3"
+    },
+    "tools/verify_interface_journeys.py": {
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    "tools/verify_tournament_enrollment.py": {
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    }
+  },
+  "verifier_script_sha256": "a54a804cf411c60cc4a8f5e881511d374efce8389ef804e01b2160f262cea940",
+  "validation_method": "Unchanged original callable verifier; no collect hooks or source/assertion modifications",
+  "independent_validation_exit_code": 0,
+  "independent_comparison_equals_hosted": null,
+  "facts": {
+    "status": "passed",
+    "seed": 3,
+    "checks": 467,
+    "captures": 6,
+    "world_frames": 5671,
+    "comparison": {
+      "request_order_reversed": true,
+      "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+      "worlds_distinct": true,
+      "native_site_order_reversed": true,
+      "explicit_full_requests": 196,
+      "feature_pipeline_equal": true,
+      "native_event_sets_complete": true,
+      "all_native_metadata_equal": true,
+      "manifest_equal": true,
+      "geometry_equal": true,
+      "all_block_hashes_equal": true,
+      "generation_policy_equal": true,
+      "matched_chunks": 98,
+      "representatives_equal": true,
+      "survey_equal": true,
+      "profile_equal": true,
+      "all_block_counts_equal": true
+    },
+    "independent_worlds": [
+      "hunters-gates-city-audit-3-forward",
+      "hunters-gates-city-audit-3-reverse"
+    ],
+    "human_visual_acceptance": "not_claimed",
+    "transport_acceptance": "not_tested",
+    "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+    "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof"
+  },
+  "human_visual_acceptance": "not_claimed",
+  "full_phase7_matrix_acceptance": false,
+  "recovery_note": "Original ZIP retained in persistent workspace; extracted data are disposable. Reproduces verification after environment reset."
+}

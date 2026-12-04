@@ -1,0 +1,9 @@
+{
+  "source_commit": "bfb596a61587cf5904994a0085a88179c16c3714",
+  "profile": "charter-catalog",
+  "started_utc": "2026-12-03T22:05:17.690867+00:00",
+  "finished_utc": "2026-12-03T22:07:35.372204+00:00",
+  "returncode": 1,
+  "diagnostic_only": true,
+  "full_acceptance": false
+}

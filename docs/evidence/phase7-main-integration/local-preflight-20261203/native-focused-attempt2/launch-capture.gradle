@@ -1,0 +1,29 @@
+import groovy.json.JsonOutput
+
+gradle.projectsEvaluated {
+    def owner = gradle.rootProject
+    owner.tasks.register('captureFocusedNativeLaunch') {
+        dependsOn owner.tasks.named('prepareGameTestEnvironment'),
+                owner.tasks.named('prepareGameTestServerRun'),
+                owner.tasks.named('verifyGameTestRuntimeIsolation')
+        doLast {
+            def nativeRun = owner.tasks.named('runGameTestServer').get()
+            // ModDev 2.0.149 RunGameTask.exec merges these providers before
+            // JavaExec.exec. Capture current values without executing the game.
+            def record = [
+                executable: nativeRun.javaLauncher.get().executablePath.asFile.toString(),
+                workingDirectory: nativeRun.gameDirectory.get().asFile.toString(),
+                allJvmArgs: nativeRun.allJvmArgs,
+                mainClass: nativeRun.mainClass.orNull,
+                mainModule: nativeRun.mainModule.orNull,
+                classpath: (nativeRun.classpath.files + nativeRun.classpathProvider.files).collect { it.toString() },
+                args: nativeRun.args,
+                argumentProviders: nativeRun.argumentProviders.collect { it.asArguments().toList() },
+                selectedEnvironment: nativeRun.environmentProperty.get()
+            ]
+            new File('/tmp/phase7-main-review-evidence-f9e565903538/native-focused-attempt2/native-launch.json').text =
+                    JsonOutput.prettyPrint(JsonOutput.toJson(record)) + '\n'
+            logger.lifecycle('Captured current native launcher without starting JavaExec.')
+        }
+    }
+}

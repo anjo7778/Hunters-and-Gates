@@ -180,6 +180,25 @@ public final class CivicState {
     public int untrackedPopulation() { return untrackedPopulation; }
     public boolean canObserve(UUID id) { return people.containsKey(id) || people.size() < MAX_PEOPLE; }
     public Registration registration(UUID id) { return people.get(id); }
+
+    /**
+     * Visible job identity derived from existing public registration and real office
+     * assignment. No allocation, rank reassessment, private data or synthetic employee.
+     * Ambiguous/stale multiple assignments are not presented as an official job.
+     */
+    public Department publicStaffDepartment(UUID id) {
+        Registration person = people.get(id);
+        if (person == null || person.player() || person.concealed()
+                || person.status() != LicenseStatus.ACTIVE) return null;
+        Department found = null;
+        for (Department department : Department.values()) {
+            Office office = offices.get(officeKey(person.country(), department));
+            if (office == null || !office.staff().contains(id)) continue;
+            if (found != null) return null;
+            found = department;
+        }
+        return found;
+    }
     public Investigation investigation(UUID id) { return cases.get(id); }
     public List<Registration> registrations() { return List.copyOf(people.values()); }
     public List<Investigation> investigations() { return List.copyOf(cases.values()); }

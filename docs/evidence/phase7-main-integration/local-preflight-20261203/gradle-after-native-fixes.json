@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-12-04T00:19:14.114633+00:00",
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2",
+    "-Dorg.gradle.parallel=false",
+    "--init-script",
+    "/tmp/phase7-main-review-evidence-f9e565903538/unit-heap.gradle",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "compileJava",
+    "compileClientTestJava",
+    "compileGameTestJava",
+    "test"
+  ],
+  "scope": "Corrected main/Phase7 development integration; source identity in compile-after-fixes-input-files.json",
+  "completed_utc": "2026-12-04T00:19:47.992477+00:00",
+  "exit_code": 0,
+  "junit_xml_files": 201,
+  "junit": {
+    "tests": 851,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failed": [],
+  "source_hashes_unchanged": true
+}

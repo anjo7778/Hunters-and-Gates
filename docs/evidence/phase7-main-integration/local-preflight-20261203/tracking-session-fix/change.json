@@ -1,0 +1,22 @@
+{
+  "scope": "Authorized tracking/session correction only; files frozen for root-coordinated compilation and native verification.",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+      "before_sha256": "384520d1362064dc5234e6759a0043ef500787a6c51482a5101f6a84f01bea73",
+      "after_sha256": "81861b35eb9860af66b4ab187cdf0d3e36e9f585895f62706e2ad520952ab1d7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java",
+      "before_sha256": "bdc560f88db1089634eca09528eb51a8c2673b27eb4f643ee6b73d47e75b647a",
+      "after_sha256": "d39c96daf7aa57eb6ed3b8abc6d9439baf2dea6cc0b5a54409bcd3f0576d7805"
+    }
+  ],
+  "central_queue_sha256": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+  "central_queue_matches_main": true,
+  "existing_tracking_assertion_messages_retained": true,
+  "new_native_test": "nativeRepeatedTrackingLossRetiresTheReplacementActorSession",
+  "new_test_timeout_ticks": 60,
+  "compilation_or_tests_run": false,
+  "patch": "/tmp/phase7-main-review-evidence-f9e565903538/tracking-session-fix/change.patch"
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "name": "airport",
+    "file": "facility-visual-review/original/airport.png",
+    "archive_member": "airport.png",
+    "bytes": 768304,
+    "sha256": "a3d298984f88e5c472bf79d6dc9c6585620af72083b910f3ea0194e9447e8417",
+    "world_frame": 3739,
+    "mechanical_readiness_passed": true,
+    "accepted_as_clear_subject": false,
+    "finding": "Foreground stone/dirt/terrain heavily occludes the original camera view. Only portions of the terminal and adjacent paved area are visible. This image does not establish a clear airport exterior, despite readiness=true."
+  },
+  {
+    "name": "bus_terminal",
+    "file": "facility-visual-review/original/bus_terminal.png",
+    "archive_member": "bus_terminal.png",
+    "bytes": 1188207,
+    "sha256": "b804d9689a25fca02737d9534d7c76630127c5a5d874c699c28374f767eed127",
+    "world_frame": 1905,
+    "mechanical_readiness_passed": true,
+    "accepted_as_clear_subject": true,
+    "finding": "Terminal roof and glazed facade are identifiable. Trees obscure part of the foreground and background rendering ends abruptly."
+  },
+  {
+    "name": "hospital",
+    "file": "facility-visual-review/original/hospital.png",
+    "archive_member": "hospital.png",
+    "bytes": 1340409,
+    "sha256": "f29c8acf23fdf366a794e37c6f22d172d6ce0b3af4d2ec19b1e887e71912137b",
+    "world_frame": 4278,
+    "mechanical_readiness_passed": true,
+    "accepted_as_clear_subject": true,
+    "finding": "Multistory glazed structure is clearly identifiable. Ground vegetation partly obscures the entrance; distant terrain is incomplete in this view."
+  },
+  {
+    "name": "parking",
+    "file": "facility-visual-review/original/parking.png",
+    "archive_member": "parking.png",
+    "bytes": 1027791,
+    "sha256": "13311e824afa06cc03262d2df1be0ad9c2c3a8ed41d0082d4fc9c692704030ab",
+    "world_frame": 5616,
+    "mechanical_readiness_passed": true,
+    "accepted_as_clear_subject": true,
+    "finding": "Paved parking area and white bay lines are visible with adjacent roads and marked crossing; distant coverage is limited."
+  },
+  {
+    "name": "penthouse",
+    "file": "facility-visual-review/original/penthouse.png",
+    "archive_member": "penthouse.png",
+    "bytes": 620924,
+    "sha256": "920ec38fe4abe25aaaad5ec6b2f32eeb999a479d170fea432cd49f9ca029c132",
+    "world_frame": 3996,
+    "mechanical_readiness_passed": true,
+    "accepted_as_clear_subject": true,
+    "finding": "Tall glazed building and roof are visible; the lowest facade is partly cut by the original framing."
+  },
+  {
+    "name": "rail_station",
+    "file": "facility-visual-review/original/rail_station.png",
+    "archive_member": "rail_station.png",
+    "bytes": 774513,
+    "sha256": "0570080bb610a58c003a721d6cb198a83554616881ac80aa3e29080f789065b7",
+    "world_frame": 1283,
+    "mechanical_readiness_passed": true,
+    "accepted_as_clear_subject": true,
+    "finding": "Native platforms, rails, station structure and supports are clearly visible; no claim of full distant-route rendering."
+  },
+  {
+    "name": "supermarket",
+    "file": "facility-visual-review/original/supermarket.png",
+    "archive_member": "supermarket.png",
+    "bytes": 1487367,
+    "sha256": "2fc7b8f665dff1d910762447d4e39c956db3683727a2a8f2e4fbcf461bbafa38",
+    "world_frame": 5522,
+    "mechanical_readiness_passed": true,
+    "accepted_as_clear_subject": true,
+    "finding": "Store facade, roof, entrance area and adjacent street are visible; a terrain arch/overhang above the building is visible and retained without cosmetic alteration."
+  },
+  {
+    "name": "training_center",
+    "file": "facility-visual-review/original/training_center.png",
+    "archive_member": "training_center.png",
+    "bytes": 722180,
+    "sha256": "f4f67da37f5aa557fe6c83e33e4285309308af448a66ac5a49762ab6ef890af9",
+    "world_frame": 4144,
+    "mechanical_readiness_passed": true,
+    "accepted_as_clear_subject": true,
+    "finding": "Two-story facade and roof are identifiable; foreground elevated railway obscures part of the lower facade."
+  }
+]

@@ -1,0 +1,8 @@
+2026-12-03T17:25:46.1938810Z [17:25:46] [Render thread/ERROR] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_FAILED at public dossier preserves native profile model and skin
+2026-12-03T17:25:46.1940653Z java.lang.IllegalStateException: Portrait drawing must preserve the actual native labels, skins and functional ranks
+2026-12-03T17:25:46.1942828Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.1/com.huntersandgates.test.client.NativePresentationClientProbe.require(NativePresentationClientProbe.java:305) ~[%23180!/:?] {re:classloading}
+2026-12-03T17:25:46.1945714Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.1/com.huntersandgates.test.client.NativePresentationClientProbe.observeDossierPortrait(NativePresentationClientProbe.java:141) ~[%23180!/:?] {re:classloading}
+2026-12-03T17:25:46.1948948Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.1/com.huntersandgates.test.client.RenderedClientSmoke.lambda$societyPlan$379(RenderedClientSmoke.java:1398) ~[%23180!/:?] {re:classloading}
+2026-12-03T17:25:46.1951542Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.1/com.huntersandgates.test.client.RenderedClientSmoke.tick(RenderedClientSmoke.java:3374) ~[%23180!/:?] {re:classloading}
+2026-12-03T17:25:46.1953814Z 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23138!/:?] {}
+2026-12-03T17:25:46.1955667Z 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23138!/:?] {}

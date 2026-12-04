@@ -1,0 +1,164 @@
+{
+  "artifacts": {
+    "phase4-native-road-terminal-green.log.gz": {
+      "bytes": 10309,
+      "sha256": "31843212f1f2821bed3d2be99e53e289f120967b7cc3043d1e1a22289249dd45"
+    },
+    "phase4-native-road-terminal-green.xml": {
+      "bytes": 430,
+      "sha256": "94a8d3709fcb85113e4c0a0515e2896982a5c869895735d83886a6e400819093"
+    },
+    "phase4-native-road-terminal-red.log.gz": {
+      "bytes": 11181,
+      "sha256": "fc3960efa207113f09b81caa990123715a0eb0f0f9779c1f71fcbdfd663a658a"
+    },
+    "phase4-native-road-terminal-red.xml": {
+      "bytes": 530,
+      "sha256": "bd1c1c802bcc21b7ba3ec286e3ccad8209351759ed47953bf497fa1701efb99b"
+    }
+  },
+  "cause": {
+    "captured_pre_endpoint_target": [
+      -864.2100790773,
+      72,
+      -343.572480230675
+    ],
+    "checked_footprint_width": 2.5,
+    "explanation": "The original target clamped to the route endpoint. Its square checked footprint crossed the intentionally finite terminal pavement, so the strict road check refused it before the real vehicle could reach its existing parking threshold. The center/side pavement samples stayed on the path, and no rigid/entity obstacle occupied the rejected target.",
+    "first_unplanned_footprint_column": [
+      -866,
+      -344
+    ],
+    "native_bus_width": 2.375,
+    "pavement_endpoint_x": -865
+  },
+  "correction": {
+    "production_paths": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadClearanceGameTests.java": {
+        "bytes": 17155,
+        "sha256": "63dadb45744752f0b15c2942f7c1465c108cc3e8da60f01e0b01c4f9c942ca6f"
+      },
+      "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": {
+        "bytes": 51819,
+        "sha256": "a02d1219b11e1e4566d3fd307486a631b50456772f5fe7482728012c6a45ca99"
+      }
+    },
+    "rendered_checkpoint_review": "The256m checkpoint text is a label. Its predicate clamps to the actual210m path, and actual ticket arrival returns true; no impossible distance assertion or render-source change was needed.",
+    "target": "Inset the maximum lookahead distance from the path endpoint by the same checked half-width, max(2.5,native width)/2; retain the normal ten-block lookahead earlier on the route.",
+    "unchanged": [
+      "Actual native physics and steering",
+      "Per-column completed-road support and obstacle checks",
+      "Entity collision clearance",
+      "Physical parking/arrival thresholds and braking",
+      "Generated terminal road boundary and reserved building entrance",
+      "Persistent route, ticket, payment and vehicle ownership"
+    ]
+  },
+  "green_native_proof": {
+    "base_commit": "508602d8943c5581a1683c0254a4a34c3813c8eb",
+    "cases": [
+      {
+        "name": "nativechauffeurcrossesgradedslabswithoutignoringroaddamageorobstacles",
+        "status": "passed",
+        "xml_seconds": "1.658"
+      },
+      {
+        "name": "nativebusreachesitsactualparkingapproachwithoutextendingroadthroughtheterminal",
+        "status": "passed",
+        "xml_seconds": "1.556"
+      }
+    ],
+    "compiled_manifest": {
+      "bytes": 288318,
+      "path": "/workspace/scratch/c8e16ef8422a/phase4-native-focused-21-compiled.json",
+      "sha256": "41461ea93993b8ddf4a854780f6c5798e99d11b2a3d9be355f1d50374232683e"
+    },
+    "compiled_outputs": 1320,
+    "existing_grade_regression": "The native taxi still climbs graded slabs, descends and brakes, with road damage/obstacle controls retained; it now consumes the same production lookahead helper.",
+    "gradle_seconds": 46,
+    "movement": "One original native bus identity, each observed displacement below2blocks, total194.55842140387014m, actual stopped progress204.52211178047548/210 within unchanged6m parking approach; no position scripting.",
+    "native_observations": [
+      "HG_TERMINAL_CLEARANCE oldTarget=(-864.2100790773, 72.0, -343.572480230675) firstUnplannedColumn=-866,-344 emptyRigidBox=true strictRoadClear=false",
+      "HG_TERMINAL_BUS tick=100 progress=35.33149739727378 position=(-689.8314973972738, 72.0, -345.500001107275) speed=0.5129006 width=2.375 target=(-699.8314973972738, 72.0, -345.5) clear=true stopping=false",
+      "HG_TERMINAL_BUS tick=200 progress=88.86349543556571 position=(-743.3634954355657, 72.0, -345.50000190685904) speed=0.5348994 width=2.375 target=(-753.3634954355657, 72.0, -345.5) clear=true stopping=false",
+      "HG_TERMINAL_BUS tick=300 progress=142.7233783863485 position=(-797.2233783863485, 72.0, -345.5000018864699) speed=0.5308983 width=2.375 target=(-807.2233783863485, 72.0, -345.5) clear=true stopping=false",
+      "HG_TERMINAL_BUS tick=400 progress=196.59806656570242 position=(-851.0980665657024, 72.0, -345.4240262315578) speed=0.52689713 width=2.375 target=(-861.0980665657024, 72.0, -344.35048335857437) clear=true stopping=false",
+      "HG_TERMINAL_ARRIVAL progress=204.52211178047548 travelled=194.55842140387014 position=(-859.0221117804755, 72.0, -344.69531452152046) parking=6.0"
+    ],
+    "native_seconds": 4.396,
+    "negative_controls": [
+      "The old target still rejects the unplanned terminal column despite empty rigid/entity collision.",
+      "A real chest obstruction still rejects the supported approach.",
+      "Missing pavement still rejects the supported approach.",
+      "The reserved terminal column remains unplanned after successful parking."
+    ],
+    "source_inputs_verified": 646,
+    "source_manifest": {
+      "bytes": 131004,
+      "path": "/workspace/scratch/c8e16ef8422a/phase4-native-focused-21-source.json",
+      "sha256": "924f135039cdd09eb8aefbf8b7ce77a07841f1142e70b875c3611b9a12a2d9da"
+    },
+    "tasks": [
+      "clientTestClasses",
+      "verifyGameTestRuntimeIsolation",
+      "runGameTestServer"
+    ]
+  },
+  "red_native_reproduction": {
+    "base_commit": "508602d8943c5581a1683c0254a4a34c3813c8eb",
+    "failure": "(3892892, -60, 7438795) Native terminal bus did not physically reach its parking approach: progress=202.25157159395974, body=(-856.7515715939597, 72.0, -345.00299808220643), travelled=192.2688084915282",
+    "meaning": "Exact captured target coordinates and unplanned-column refusal reproduced with actual production-kernel road blocks; the same native bus then remained stopped before parking through tick950. The failure is retained.",
+    "native_observations": [
+      "HG_TERMINAL_CLEARANCE oldTarget=(-864.2100790773, 72.0, -343.572480230675) firstUnplannedColumn=-866,-344 emptyRigidBox=true strictRoadClear=false",
+      "HG_TERMINAL_BUS tick=100 progress=33.28589495643973 position=(-687.7858949564397, 72.0, -345.50000101785884) speed=0.50890064 width=2.375 target=(-697.7858949564397, 72.0, -345.5) clear=true stopping=false",
+      "HG_TERMINAL_BUS tick=200 progress=86.72989770397544 position=(-741.2298977039754, 72.0, -345.50000187712317) speed=0.53089947 width=2.375 target=(-751.2298977039754, 72.0, -345.5) clear=true stopping=false",
+      "HG_TERMINAL_BUS tick=300 progress=140.60578521713614 position=(-795.1057852171361, 72.0, -345.5000018570757) speed=0.5268983 width=2.375 target=(-805.1057852171361, 72.0, -345.5) clear=true stopping=false",
+      "HG_TERMINAL_BUS tick=400 progress=194.44549850731516 position=(-848.9454985073152, 72.0, -345.487953395122) speed=0.54889715 width=2.375 target=(-858.9454985073152, 72.0, -344.8886253731712) clear=true stopping=false",
+      "HG_TERMINAL_BUS tick=500 progress=202.25157159395974 position=(-856.7515715939597, 72.0, -345.00299808220643) speed=0.0 width=2.375 target=(-864.5, 72.0, -343.5) clear=false stopping=false",
+      "HG_TERMINAL_BUS tick=600 progress=202.25157159395974 position=(-856.7515715939597, 72.0, -345.00299808220643) speed=0.0 width=2.375 target=(-864.5, 72.0, -343.5) clear=false stopping=false",
+      "HG_TERMINAL_BUS tick=700 progress=202.25157159395974 position=(-856.7515715939597, 72.0, -345.00299808220643) speed=0.0 width=2.375 target=(-864.5, 72.0, -343.5) clear=false stopping=false",
+      "HG_TERMINAL_BUS tick=800 progress=202.25157159395974 position=(-856.7515715939597, 72.0, -345.00299808220643) speed=0.0 width=2.375 target=(-864.5, 72.0, -343.5) clear=false stopping=false",
+      "HG_TERMINAL_BUS tick=900 progress=202.25157159395974 position=(-856.7515715939597, 72.0, -345.00299808220643) speed=0.0 width=2.375 target=(-864.5, 72.0, -343.5) clear=false stopping=false"
+    ],
+    "production_behavior": "Only extracted the existing target expression into the shared helper; no behavioral fix.",
+    "source_manifest": {
+      "bytes": 130841,
+      "path": "/workspace/scratch/c8e16ef8422a/phase4-native-focused-20-source.json",
+      "sha256": "f5099ff00b2e267d356b9d55e22771c7efc411bf5386a5b5966387f36fc23f83"
+    }
+  },
+  "rendered_failures": {
+    "actual_bus_stop": {
+      "clear": false,
+      "clearanceEntities": [],
+      "loadedAhead": true,
+      "observed_travel_metres": 182.4193648826153,
+      "pavementAhead": true,
+      "position": [
+        -854.5889388035363,
+        72,
+        -343.834167289203
+      ],
+      "rigidBoxBlocks": [],
+      "route_metres": 210,
+      "route_progress": 200.08893880353628,
+      "signalStop": false,
+      "target": [
+        -864.5,
+        72,
+        -343.5
+      ]
+    },
+    "candidate_sha": "d8938767617a815feea2c8b0e6a9695b8e287dea",
+    "pr_job_id": 143267326035,
+    "pr_retained_directory": "/workspace/scratch/c8e16ef8422a/phase4-evidence/ci-d893876/rendered-journeys-pr",
+    "push_artifact_id": 15578490299,
+    "push_artifact_sha256": "cb3a8908a66946f153292aceb4651afafe5fc8cc517ce3655e53de3c35d66203",
+    "push_job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46824853516/job/143267301738",
+    "push_retained_directory": "/workspace/scratch/c8e16ef8422a/phase4-evidence/ci-d893876/rendered-journeys-push",
+    "source_tree": "1297c1bda3579c6768412bd91738dfa479bff343"
+  },
+  "schema": 1,
+  "scope": "Bounded constructed native road/vehicle regression for the final-approach refusal observed in two real rendered journeys. This does not claim successful completion of the corrected generated-world rendered journey; that acceptance remains pending.",
+  "status": "focused_native_passed"
+}

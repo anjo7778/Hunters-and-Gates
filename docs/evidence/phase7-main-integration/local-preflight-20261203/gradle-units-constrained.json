@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-12-04T00:06:22.854449+00:00",
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx384m -XX:ActiveProcessorCount=2",
+    "-Dorg.gradle.parallel=false",
+    "--init-script",
+    "/tmp/phase7-main-review-evidence-f9e565903538/unit-heap.gradle",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "test"
+  ],
+  "scope": "Unpublished integrated Java unit tests; explicit one-worker memory limits; prior daemon failure retained",
+  "exit_code": 0,
+  "completed_utc": "2026-12-04T00:06:51.571808+00:00",
+  "junit": [
+    {
+      "path": "addon/build/test-results/test",
+      "xml_files": 201,
+      "tests": 851,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "path": "wukong-port-compile/build/test-results/test",
+      "xml_files": 0,
+      "tests": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed": []
+    }
+  ]
+}

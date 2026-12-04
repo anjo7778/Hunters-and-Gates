@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "run_id": 47160648485,
+  "job_id": 144446828835,
+  "actual_ci_merge": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "status": "failed",
+  "original_current_step": "wait for a real empty charter aircraft with open doors",
+  "original_error": "Disposable city fixture watchdog: total deadline exceeded",
+  "first_harness_failure": {
+    "line_number": 5895,
+    "text": "2026-12-03T18:39:06.5126973Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke total deadline; step=wait for a real empty charter aircraft with open doors; diagnostic=diagnostic-watchdog-modern-smoke.txt"
+  },
+  "original_watchdog": {
+    "reason": "total",
+    "step_sequence": 993,
+    "step_elapsed_ms": 547,
+    "total_elapsed_ms": 4500048,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 4500000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "watchdog_recorded_at": "2026-12-03T18:39:05.601089818Z",
+  "fixture_start_estimated_from_watchdog_total": "2026-12-03T17:24:05.553089Z",
+  "first_logged_modern_stage": {
+    "logged_at": "2026-12-03T17:24:20.1126907Z",
+    "name": "displaying native MTR beta warning",
+    "line_number": 1361,
+    "wall_seconds_until_next_marker_or_failure": 21.099991
+  },
+  "charter_availability": {
+    "start_log_marker": {
+      "logged_at": "2026-12-03T18:16:06.8150739Z",
+      "name": "wait for a real empty charter aircraft with open doors",
+      "line_number": 5867,
+      "wall_seconds_until_next_marker_or_failure": 1378.786016
+    },
+    "wall_seconds_until_total_failure": 1378.786016,
+    "start_seconds_after_estimated_fixture_start": 3121.261984,
+    "native_wait_scalars": {
+      "budget_ticks": 41005,
+      "schema": 1,
+      "stop_grace_millis": 10000,
+      "policy": "finite_native_air_rotation_v1",
+      "residual_millis": 307712,
+      "fixture_total_limit_millis": 2700000,
+      "rotation_millis": 1742527,
+      "budget_millis": 2050250,
+      "entry_native_millis": 1796320955632,
+      "deadline_native_millis": 1796323005882,
+      "quantum_millis": 50,
+      "stall_wall_limit_millis": 240000,
+      "component_section_count": 9,
+      "boarding_wall_elapsed_millis": 1367981,
+      "schedule_revalidations": 272,
+      "plan_fingerprint": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "destination_platform": "6605142618653644533",
+      "entry_wall_delay_millis": 1,
+      "entry_server_tick": 43923,
+      "native_transport_mode": "AIRPLANE",
+      "boarding_wall_limit_millis": 2700000,
+      "origin_platform": "-8915191503288152390",
+      "native_route": "-6821857069838878450"
+    },
+    "retained_progress_records": 272,
+    "first_progress": {
+      "server_tick": 43923,
+      "wall_elapsed_millis": 0,
+      "native_millis": 1796320955632,
+      "riding_native_vehicle": "",
+      "native_fleet": [
+        {
+          "on_route": false,
+          "siding": "-4338800664770277187",
+          "path_sections": 96,
+          "vehicle": "-5876004711984642418",
+          "models": [
+            "a320"
+          ]
+        },
+        {
+          "on_route": false,
+          "siding": "-7956345439822083000",
+          "path_sections": 50,
+          "vehicle": "-5124738303136128259",
+          "models": [
+            "a320"
+          ]
+        },
+        {
+          "on_route": true,
+          "siding": "-7956345439822083000",
+          "path_sections": 50,
+          "vehicle": "267448094426407720",
+          "models": [
+            "a320"
+          ]
+        }
+      ]
+    },
+    "last_progress": {
+      "server_tick": 71282,
+      "wall_elapsed_millis": 1367980,
+      "native_millis": 1796322323582,
+      "riding_native_vehicle": "",
+      "native_fleet": [
+        {
+          "on_route": false,
+          "siding": "-7956345439822083000",
+          "path_sections": 50,
+          "vehicle": "-5124738303136128259",
+          "models": [
+            "a320"
+          ]
+        },
+        {
+          "on_route": false,
+          "siding": "-4338800664770277187",
+          "path_sections": 96,
+          "vehicle": "4825649379971205571",
+          "models": [
+            "a320"
+          ]
+        }
+      ]
+    }
+  },
+  "timing_correction": "The 547 ms watchdog step_elapsed_ms is the age since accepted native progress, not elapsed time since original charter step entry. The original log shows 22 minutes 58.786 seconds of charter availability waiting.",
+  "components": [
+    {
+      "component": "world_creation_facilities_services",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T17:24:20.1126907Z",
+        "name": "displaying native MTR beta warning",
+        "line_number": 1361,
+        "wall_seconds_until_next_marker_or_failure": 21.099991
+      },
+      "end": {
+        "logged_at": "2026-12-03T17:31:14.9129163Z",
+        "name": "begin observed journey cost window",
+        "line_number": 2551,
+        "wall_seconds_until_next_marker_or_failure": 0.09979
+      },
+      "wall_seconds": 414.800226,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "bus",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T17:31:15.1126556Z",
+        "name": "select bus from the actual frozen road graph",
+        "line_number": 2553,
+        "wall_seconds_until_next_marker_or_failure": 0.100018
+      },
+      "end": {
+        "logged_at": "2026-12-03T17:33:14.7204712Z",
+        "name": "select border_taxi from the actual frozen road graph",
+        "line_number": 2690,
+        "wall_seconds_until_next_marker_or_failure": 0.092797
+      },
+      "wall_seconds": 119.607816,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "border_taxi",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T17:33:14.7204712Z",
+        "name": "select border_taxi from the actual frozen road graph",
+        "line_number": 2690,
+        "wall_seconds_until_next_marker_or_failure": 0.092797
+      },
+      "end": {
+        "logged_at": "2026-12-03T17:38:26.6131036Z",
+        "name": "select an actual generated dealership and public parking",
+        "line_number": 2858,
+        "wall_seconds_until_next_marker_or_failure": 0.100673
+      },
+      "wall_seconds": 311.892632,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "six_original_road_vehicles",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T17:38:26.6131036Z",
+        "name": "select an actual generated dealership and public parking",
+        "line_number": 2858,
+        "wall_seconds_until_next_marker_or_failure": 0.100673
+      },
+      "end": {
+        "logged_at": "2026-12-03T17:39:33.9126281Z",
+        "name": "require complete generated native rail connections",
+        "line_number": 3214,
+        "wall_seconds_until_next_marker_or_failure": 0.101946
+      },
+      "wall_seconds": 67.299525,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "native_network_registration",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T17:39:33.9126281Z",
+        "name": "require complete generated native rail connections",
+        "line_number": 3214,
+        "wall_seconds_until_next_marker_or_failure": 0.101946
+      },
+      "end": {
+        "logged_at": "2026-12-03T17:39:34.2126306Z",
+        "name": "select normally generated international_train stops",
+        "line_number": 3217,
+        "wall_seconds_until_next_marker_or_failure": 0.10154
+      },
+      "wall_seconds": 0.300002,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "international_train",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T17:39:34.2126306Z",
+        "name": "select normally generated international_train stops",
+        "line_number": 3217,
+        "wall_seconds_until_next_marker_or_failure": 0.10154
+      },
+      "end": {
+        "logged_at": "2026-12-03T17:45:04.9127488Z",
+        "name": "select normally generated return_train stops",
+        "line_number": 3754,
+        "wall_seconds_until_next_marker_or_failure": 0.101457
+      },
+      "wall_seconds": 330.700118,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "return_train",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T17:45:04.9127488Z",
+        "name": "select normally generated return_train stops",
+        "line_number": 3754,
+        "wall_seconds_until_next_marker_or_failure": 0.101457
+      },
+      "end": {
+        "logged_at": "2026-12-03T17:55:06.9141969Z",
+        "name": "select normally generated metro_transfer stops",
+        "line_number": 4577,
+        "wall_seconds_until_next_marker_or_failure": 0.098494
+      },
+      "wall_seconds": 602.001448,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "metro_transfer",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T17:55:06.9141969Z",
+        "name": "select normally generated metro_transfer stops",
+        "line_number": 4577,
+        "wall_seconds_until_next_marker_or_failure": 0.098494
+      },
+      "end": {
+        "logged_at": "2026-12-03T18:01:41.5132224Z",
+        "name": "select normally generated passenger_flight stops",
+        "line_number": 5400,
+        "wall_seconds_until_next_marker_or_failure": 0.101924
+      },
+      "wall_seconds": 394.599026,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "passenger_flight",
+      "started": true,
+      "completed": true,
+      "start": {
+        "logged_at": "2026-12-03T18:01:41.5132224Z",
+        "name": "select normally generated passenger_flight stops",
+        "line_number": 5400,
+        "wall_seconds_until_next_marker_or_failure": 0.101924
+      },
+      "end": {
+        "logged_at": "2026-12-03T18:15:58.9161498Z",
+        "name": "select normally generated private_charter stops",
+        "line_number": 5850,
+        "wall_seconds_until_next_marker_or_failure": 0.097028
+      },
+      "wall_seconds": 857.402927,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "private_charter",
+      "started": true,
+      "completed": false,
+      "start": {
+        "logged_at": "2026-12-03T18:15:58.9161498Z",
+        "name": "select normally generated private_charter stops",
+        "line_number": 5850,
+        "wall_seconds_until_next_marker_or_failure": 0.097028
+      },
+      "end": {
+        "logged_at": "2026-12-03T18:39:05.601089Z",
+        "name": "original total watchdog"
+      },
+      "wall_seconds": 1386.68494,
+      "scope": "Original log marker interval, including preparation/waits/rendering; not a direct vehicle movement duration."
+    },
+    {
+      "component": "three_personal_aircraft_and_two_piloted_flights",
+      "started": false,
+      "completed": false
+    },
+    {
+      "component": "common_world_save_reopen",
+      "started": false,
+      "completed": false
+    }
+  ],
+  "longest_logged_stages": [
+    {
+      "logged_at": "2026-12-03T18:16:06.8150739Z",
+      "name": "wait for a real empty charter aircraft with open doors",
+      "line_number": 5867,
+      "wall_seconds_until_next_marker_or_failure": 1378.786016
+    },
+    {
+      "logged_at": "2026-12-03T17:45:07.9126305Z",
+      "name": "walk through the actual native open doors for return_train leg 1",
+      "line_number": 3783,
+      "wall_seconds_until_next_marker_or_failure": 525.602504
+    },
+    {
+      "logged_at": "2026-12-03T17:39:37.5126075Z",
+      "name": "walk through the actual native open doors for international_train leg 1",
+      "line_number": 3248,
+      "wall_seconds_until_next_marker_or_failure": 253.300044
+    },
+    {
+      "logged_at": "2026-12-03T17:55:10.5129716Z",
+      "name": "walk through the actual native open doors for metro_transfer leg 1",
+      "line_number": 4608,
+      "wall_seconds_until_next_marker_or_failure": 249.301342
+    },
+    {
+      "logged_at": "2026-12-03T18:01:55.2126770Z",
+      "name": "walk through the actual native open doors for passenger_flight leg 1",
+      "line_number": 5432,
+      "wall_seconds_until_next_marker_or_failure": 105.599952
+    },
+    {
+      "logged_at": "2026-12-03T18:04:01.1151029Z",
+      "name": "passenger_flight leg 1 native movement checkpoint 512m",
+      "line_number": 5770,
+      "wall_seconds_until_next_marker_or_failure": 95.199417
+    },
+    {
+      "logged_at": "2026-12-03T17:27:44.1131311Z",
+      "name": "explore reserved chunks for AIRPORT",
+      "line_number": 2379,
+      "wall_seconds_until_next_marker_or_failure": 90.003237
+    },
+    {
+      "logged_at": "2026-12-03T17:24:44.4132310Z",
+      "name": "fresh world joined",
+      "line_number": 1578,
+      "wall_seconds_until_next_marker_or_failure": 79.79945
+    },
+    {
+      "logged_at": "2026-12-03T17:35:21.8151496Z",
+      "name": "border_taxi travelled checkpoint 768m",
+      "line_number": 2753,
+      "wall_seconds_until_next_marker_or_failure": 77.197455
+    },
+    {
+      "logged_at": "2026-12-03T17:59:58.9126545Z",
+      "name": "walk through the actual native open doors for metro_transfer leg 2",
+      "line_number": 5103,
+      "wall_seconds_until_next_marker_or_failure": 75.199992
+    },
+    {
+      "logged_at": "2026-12-03T18:12:41.7126096Z",
+      "name": "passenger_flight leg 1 native movement checkpoint 7168m",
+      "line_number": 5828,
+      "wall_seconds_until_next_marker_or_failure": 64.900035
+    },
+    {
+      "logged_at": "2026-12-03T17:33:30.5127538Z",
+      "name": "border_taxi travelled checkpoint 256m",
+      "line_number": 2729,
+      "wall_seconds_until_next_marker_or_failure": 63.9014
+    },
+    {
+      "logged_at": "2026-12-03T18:14:53.0143354Z",
+      "name": "passenger_flight leg 1 native movement checkpoint 7936m",
+      "line_number": 5835,
+      "wall_seconds_until_next_marker_or_failure": 53.198766
+    },
+    {
+      "logged_at": "2026-12-03T18:10:29.7229505Z",
+      "name": "passenger_flight leg 1 native movement checkpoint 5888m",
+      "line_number": 5818,
+      "wall_seconds_until_next_marker_or_failure": 52.893832
+    },
+    {
+      "logged_at": "2026-12-03T17:29:45.2129531Z",
+      "name": "explore reserved chunks for SUPERMARKET",
+      "line_number": 2430,
+      "wall_seconds_until_next_marker_or_failure": 51.400276
+    }
+  ],
+  "completed_journey_observations": [
+    {
+      "name": "bus",
+      "completed_receipt_present": true,
+      "origin": "f/0/1/bus_stop/0",
+      "destination": "f/0/1/bus_terminal/0",
+      "fare": 1,
+      "gold_before": 929936,
+      "gold_after": 929935,
+      "native_ticks": 562,
+      "observed_distance": 184.00637472130435,
+      "route_corridor_preload_requests": 0,
+      "legs": []
+    },
+    {
+      "name": "border_taxi",
+      "completed_receipt_present": true,
+      "origin": "f/0/1/bus_terminal/0",
+      "destination": "f/1/0/rail_station/0",
+      "fare": 14,
+      "gold_before": 929935,
+      "gold_after": 929921,
+      "native_ticks": 5718,
+      "observed_distance": 1707.6950452925405,
+      "route_corridor_preload_requests": 0,
+      "legs": []
+    },
+    {
+      "name": "international_train",
+      "completed_receipt_present": true,
+      "origin": "f/0/1/rail_station/0",
+      "destination": "f/1/0/rail_station/0",
+      "paid": 2,
+      "gold_before": 908321,
+      "gold_after": 908319,
+      "start_tick": 12159,
+      "arrival_tick": 18723,
+      "route_preload_requests": 0,
+      "legs": [
+        {
+          "mode": "INTERNATIONAL_RAIL",
+          "native_vehicle": "6633057196247224467",
+          "native_model": "light_rail_3r_rht",
+          "start_tick": 17243,
+          "arrival_tick": 18650,
+          "travelled_metres": 1555.625676906514,
+          "maximum_altitude": 92.97448374276864,
+          "countries": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "return_train",
+      "completed_receipt_present": true,
+      "origin": "f/1/0/rail_station/0",
+      "destination": "f/0/1/rail_station/0",
+      "paid": 2,
+      "gold_before": 908319,
+      "gold_after": 908317,
+      "start_tick": 18770,
+      "arrival_tick": 30761,
+      "route_preload_requests": 0,
+      "legs": [
+        {
+          "mode": "INTERNATIONAL_RAIL",
+          "native_vehicle": "-2685774725203464848",
+          "native_model": "light_rail_3r_rht",
+          "start_tick": 29298,
+          "arrival_tick": 30690,
+          "travelled_metres": 1561.6553388281197,
+          "maximum_altitude": 92.9749997107857,
+          "countries": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "metro_transfer",
+      "completed_receipt_present": true,
+      "origin": "f/1/0/metro_station/0",
+      "destination": "f/1/0/metro_station/1",
+      "paid": 4,
+      "gold_before": 908317,
+      "gold_after": 908313,
+      "start_tick": 30820,
+      "arrival_tick": 38654,
+      "route_preload_requests": 0,
+      "legs": [
+        {
+          "mode": "METRO",
+          "native_vehicle": "-2685774725203464848",
+          "native_model": "light_rail_3r_rht",
+          "start_tick": 35823,
+          "arrival_tick": 36521,
+          "travelled_metres": 650.4719125616909,
+          "maximum_altitude": 91.0,
+          "countries": [
+            1
+          ]
+        },
+        {
+          "mode": "METRO",
+          "native_vehicle": "-2685774725203464848",
+          "native_model": "light_rail_3r_rht",
+          "start_tick": 38108,
+          "arrival_tick": 38571,
+          "travelled_metres": 284.3319236801078,
+          "maximum_altitude": 85.96055904003761,
+          "countries": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "passenger_flight",
+      "completed_receipt_present": true,
+      "origin": "f/0/1/airport/0",
+      "destination": "f/1/0/airport/0",
+      "paid": 5,
+      "gold_before": 908313,
+      "gold_after": 908308,
+      "start_tick": 38863,
+      "arrival_tick": 43758,
+      "route_preload_requests": 0,
+      "legs": [
+        {
+          "mode": "FLIGHT",
+          "native_vehicle": "267448094426407720",
+          "native_model": "a320",
+          "start_tick": 40999,
+          "arrival_tick": 43730,
+          "travelled_metres": 9137.366925206345,
+          "maximum_altitude": 387.0,
+          "countries": [
+            0,
+            -1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "private_charter",
+      "completed_receipt_present": false
+    }
+  ],
+  "unreached": [
+    "paid private charter completion",
+    "three personal aircraft acquisitions/collections/storages",
+    "two controlled private flights",
+    "common saved-world reopen and its assertions"
+  ],
+  "original_checkpoints": 993,
+  "original_captures": 46,
+  "original_reload": {},
+  "full_normal_acceptance": false,
+  "time_scope": "Wall intervals derive from original CI log timestamps and watchdog record, which can include stdout buffering; native ticks and waits remain separately reported. No post-failure world query or timing change.",
+  "job_log_sha256": "e2c366f223ce7659f5a6b33dfaf53d00f9662f29df87cd4e01885a8bfda2f2f5",
+  "original_result_sha256": "0266e428708ae828d71f9fdd2bb3d7abc23eadb5b8ef0fdd7a95390dee3ed7d3",
+  "parser_sha256": "480062816de66f5d775ea3e75bbcdbaba095e1ad836467984e8b5c829b7d3e6d"
+}

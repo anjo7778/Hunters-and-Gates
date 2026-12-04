@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "diagnostic_only": true,
+  "full_acceptance": false,
+  "source_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+  "profile": "modern-cadence",
+  "source_tree": "605d508c72d2b47fe051305f594ad78b32a1c44d",
+  "run_id": "47204047728",
+  "run_attempt": "1",
+  "ref": "refs/heads/diagnostic/phase7-native-transition-20261203",
+  "files": [
+    {
+      "path": ".github/workflows/phase7-native-transition-diagnostic.yml",
+      "bytes": 23172,
+      "sha256": "8ef0ceb3797e2065407da0b67141d348014e1d402b92c51669403174c468171c"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 39173,
+      "sha256": "b4be4e4ee415833472206b822cf473d6495b63066c88dba5ad6d76a290ac71f4"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 6314,
+      "sha256": "e4cbd7533b9d7aebba024cc3441ae7f18a3b3279c86ac310eb1b2ef4072780d0"
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 4662,
+      "sha256": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java",
+      "bytes": 40893,
+      "sha256": "3c30bff4a293c9162f295b28306057c22f47a05ffe1a525703b80e84a2489ff0"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+      "bytes": 40520,
+      "sha256": "2bf3652983d8063df19fc024e78f649a83f88bffa7e8eced66161f91adaf445f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "bytes": 65548,
+      "sha256": "b7886444e480bbe1bc650b251b00987b21c849d86da847578fa71d5e472384e7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java",
+      "bytes": 1900,
+      "sha256": "c222a075c7f520d4e0cf12e13ea7c0d80be98a404aff435a34b9ae912cbcc38a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java",
+      "bytes": 939,
+      "sha256": "fba547e4ab6eea45e21d5cb62145617b34479c22333e06f3fd53487345ab87c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java",
+      "bytes": 1541,
+      "sha256": "027781e0208b6dd2596331e07cf2d21a3fec67a7b50bbaa60ff772cf21ec2df7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java",
+      "bytes": 1365,
+      "sha256": "bce660fb0787d95ce1b0476c332a375bb85b6ba8b51bc5da396582be3ff9218d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+      "bytes": 1799,
+      "sha256": "d16be82e2f6b152680b3c07c958cb7a69ff71c8850820307c6169bb5e5887464"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "bytes": 389,
+      "sha256": "b345eba41b1a754100d8318d06fb6c6fd62317137319a3cad65296c1a8e2ce4e"
+    },
+    {
+      "path": ".github/workflows/city-client.yml",
+      "bytes": 7184,
+      "sha256": "04cb95236104b5b8eeec65a147990ea0fb09fdde7055653763af0b977deaac27"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 4742,
+      "sha256": "c13e527fcb5d3ae51b4d89ea001f7719af151e9f00562ba780193ec91f2b69d8"
+    }
+  ],
+  "scope": "Native diagnostic profile only; not original PR193 or full acceptance."
+}

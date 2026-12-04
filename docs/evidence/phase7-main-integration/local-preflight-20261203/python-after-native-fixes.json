@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "gate": "full_python_unittest_discovery_after_native_corrections",
+  "checkout": "/tmp/phase7-main-preview-f9e565903538",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "started_at_utc": "2026-12-04T00:19:21.238822+00:00",
+  "finished_at_utc": "2026-12-04T00:21:15.572965+00:00",
+  "duration_seconds": 114.334,
+  "exit_code": 0,
+  "status": "passed",
+  "tests_run": 782,
+  "reported_duration_seconds": 114.103,
+  "summary": "OK",
+  "corrected_source_sha256": {
+    "addon/src/main/java/com/huntersandgates/power/PowerCombat.java": "81861b35eb9860af66b4ab187cdf0d3e36e9f585895f62706e2ad520952ab1d7",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java": "d39c96daf7aa57eb6ed3b8abc6d9439baf2dea6cc0b5a54409bcd3f0576d7805",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": "89841c61c1ebf53a7baafaef8cbe7795a4bee52e924fab26af0d8761dfa93621"
+  },
+  "corrected_sources_unchanged_during_run": true,
+  "log": "/tmp/phase7-main-review-evidence-f9e565903538/python-after-native-fixes.log",
+  "scope": "Unpublished local Phase 7/current-main integration after tracking/session correction and refinement-readiness fixture correction. Python gate only; not native or hosted CI acceptance."
+}

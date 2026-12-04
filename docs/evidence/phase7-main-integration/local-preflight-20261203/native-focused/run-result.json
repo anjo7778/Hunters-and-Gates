@@ -1,0 +1,113 @@
+{
+  "completed_utc": "2026-12-04T00:12:22.045315+00:00",
+  "passed": false,
+  "diagnostic_only": true,
+  "native_returncode": 2,
+  "native_log_sha256": "162fbd5181d9a7af32a9d06b4f4360ee9464253c983a70030924c2a0deea0e38",
+  "xml_present": true,
+  "xml_parse_error": null,
+  "xml_sha256": "677b1c54dd50c9b505aab4429fce3bf9c1c04e0c13da60025f9f7f7ca03b7821",
+  "testcases": [
+    {
+      "name": "nativetrackingcleanupcannotinvalidateaneweractorsession",
+      "classname": "huntersgates:empty",
+      "time": "0.774",
+      "failures": [
+        {
+          "message": "(-7138824, -60, 14207237) An independently created newer session is not cleared by stale retirement",
+          "text": null
+        }
+      ],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "laboratoryrejectsunpaidexecutionandcancelednativeallocations",
+      "classname": "huntersgates:empty",
+      "time": "0.531",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "laboratoryrecordsfundedandrefinednativecommitsonce",
+      "classname": "huntersgates:empty",
+      "time": "0.436",
+      "failures": [
+        {
+          "message": "(-7138798, -60, 14207237) The refinement's native committed allocation is observed despite its separate engine path",
+          "text": null
+        }
+      ],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "laboratoryusesnativelearnedabilitiesmanaandsharedeffectcleanup",
+      "classname": "huntersgates:empty",
+      "time": "0.285",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "laboratorycontainscurrentpowerownerswithoutdeletinganothercaster",
+      "classname": "huntersgates:empty",
+      "time": "0.514",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "finalartifactsprotectnativehealthandrequirelivesummonownership",
+      "classname": "huntersgates:empty",
+      "time": "0.05",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "nullstoneonlydispelsreviewedtemporaryhostilebuffs",
+      "classname": "huntersgates:empty",
+      "time": "0.012",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    },
+    {
+      "name": "nativetrackinglossrevokescombatwithoutmutatingsectioniteration",
+      "classname": "huntersgates:empty",
+      "time": "0.05",
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    }
+  ],
+  "expected_count": 8,
+  "observed_count": 8,
+  "exact_selected_names_match": true,
+  "native_filter_observations": [
+    {
+      "selected": 8,
+      "registered": 1040,
+      "filter": "^(?:laboratoryUsesNativeLearnedAbilitiesManaAndSharedEffectCleanup|laboratoryRecordsFundedAndRefinedNativeCommitsOnce|laboratoryRejectsUnpaidExecutionAndCanceledNativeAllocations|laboratoryContainsCurrentPowerOwnersWithoutDeletingAnotherCaster|nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration|nativeTrackingCleanupCannotInvalidateANewerActorSession|finalArtifactsProtectNativeHealthAndRequireLiveSummonOwnership|nullstoneOnlyDispelsReviewedTemporaryHostileBuffs)$"
+    }
+  ],
+  "native_filter_count_and_expression_match": true,
+  "zero_failures_errors_skips": false,
+  "source_hashes_unchanged": true,
+  "runtime_hashes_unchanged": true,
+  "launcher_hashes_unchanged": true,
+  "source_context_after": {
+    "scope": "Unpublished local merge preview; HEAD/tree identify the base, not the merged files",
+    "base_head": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+    "base_tree": "7d05caedcfde32e04515f19fdc3d712788eb218e",
+    "merge_heads": [
+      "c165529a82719c90a8a3451d6687f5b7e06a32d6"
+    ],
+    "tracked_status_entries": 3239,
+    "tracked_status_sha256": "f30d03c06d4ed3830ba48a042a0d86c7a2ab68f75bdf1fa2331406d1d25be7ae",
+    "unmerged_index_paths": [],
+    "identity_authority": "source-inputs.json plus runtime-inputs.json, not a clean committed tree"
+  }
+}

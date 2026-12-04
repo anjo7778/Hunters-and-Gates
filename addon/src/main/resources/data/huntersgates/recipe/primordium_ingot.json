@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "huntersgates:raw_primordium"
+  },
+  "result": {
+    "id": "huntersgates:primordium_ingot",
+    "count": 1
+  },
+  "experience": 2,
+  "cookingtime": 300
+}

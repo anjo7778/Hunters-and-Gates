@@ -41,6 +41,7 @@ public final class NativeSocietyServicesClientProbe {
     private static boolean originalCareers, savedCareers;
     private NativeSocietyServicesClientProbe() {}
     public static UUID auctionId() { return auction; }
+    public static String originalRarity(){return original.getRarity().name();}
     public static UUID contractId() { return contract; }
     public static Map<String, Object> evidence() { return Map.copyOf(evidence); }
 
@@ -50,8 +51,8 @@ public final class NativeSocietyServicesClientProbe {
         originalCareers = services.life().autonomousCareers();
         PlayerGuildFunds.add(player, 10_000); wallet = PlayerGuildFunds.balance(player);
         original = new ItemStack(Items.DIAMOND_SWORD); original.setDamageValue(87);
-        original.enchant(player.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
-                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS),2);
+        original.enchant(player.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS),3);
         original.set(DataComponents.CUSTOM_NAME, Component.literal("Society escrow verification"));
         CompoundTag serial = new CompoundTag(); serial.putString("fixture_serial", "one-service-original");
         original.set(DataComponents.CUSTOM_DATA, CustomData.of(serial));

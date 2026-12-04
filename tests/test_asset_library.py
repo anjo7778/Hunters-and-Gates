@@ -216,7 +216,9 @@ class FamilyAssetLibraryTests(unittest.TestCase):
             old = {item["path"]: item["sha256"] for item in original[section]}
             now = {item["path"]: item["sha256"] for item in generated[section]}
             self.assertTrue(old.items() <= now.items())
-        self.assertEqual(assets.verify(complete), len(original["assets"]) + len(original["first_party_assets"]) + 1)
+        phase6 = json.loads((complete / "asset-library/phase6-art.json").read_text(encoding="utf-8"))
+        self.assertEqual(assets.verify(complete), len(original["assets"]) + len(original["first_party_assets"])
+                         + len(phase6["assets"]) + len(phase6["generated_definitions"]) + 1)
 
 
 if __name__ == "__main__":

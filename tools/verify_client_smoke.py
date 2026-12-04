@@ -153,10 +153,49 @@ FLAT_DASHBOARDS |= NATIVE_EQUIPPED_FRAMES.keys()
 REQUIRED |= NATIVE_COMBAT_FRAMES.keys()
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
+PHASE7_PHONE_PAGES={"phase7_phone_bank":"BANK","phase7_phone_payment_confirm":"CONFIRM","phase7_phone_payment_result":"PAYMENTS","phase7_phone_market":"MARKET",
+             "phase7_phone_market_search":"MARKET_SEARCH","phase7_phone_market_empty":"MARKET","phase7_phone_market_wide":"MARKET",
+             "phase7_phone_market_original":"MARKET","phase7_phone_market_expired":"MARKET","phase7_phone_market_rarity":"MARKET",
+             "phase7_phone_news":"NEWS","phase7_phone_inbox":"INBOX","phase7_phone_people":"CONTACTS","phase7_phone_ranks":"RANKINGS",
+             "phase7_phone_alerts":"ALERTS","phase7_phone_map":"MAP","phase7_phone_homes":"ESTATE","phase7_phone_identity":"IDENTITY",
+             "phase7_phone_safety":"SAFETY","phase7_phone_travel":"TRAVEL","phase7_phone_map_detail":"MAP_DETAIL",
+             "phase7_phone_messages":"MESSAGES","phase7_phone_preferences":"PREFERENCES"}
+REQUIRED |= PHASE7_PHONE_PAGES.keys()
+FORGE_FRAMES = ("phase7_forge_raised", "phase7_forge_impact", "phase7_forge_recovery")
+REQUIRED.update(FORGE_FRAMES)
+PHASE7_PHONE_CHECKS={"open actual smartphone through native held-item packet","authenticated smartphone screen opens",
+              "phone deposit debits original native wallet","phone withdrawal restores exactly the original native wallet",
+              "restore held item and verify no money created",
+              "native market search screen opens","enter search and choose fixed-price category",
+              "filtered market contains no purchasable row","reset market search and category",
+              "market returns after resetting local filter","phone regional map opens",
+              "phone messages screen opens","phone preference screen opens",
+              "inspect phone at wide native GUI scale","restore ordinary phone GUI scale",
+              "banking invalidation disables stale auction action","fresh owned phone opens after banking",
+              "positive market search retains own auction action",
+              "verify original native rarity and enchantment preview",
+              "rarity and enchantment filter retains the original authorized row",
+              "market browsing preserves original escrow ownership and balance"}
+PHASE7_PHONE_CHECKS |= {"actual phone app "+page+" is non-pausing" for page in
+                 ("NEWS","INBOX","CONTACTS","RANKINGS","ALERTS","MAP","ESTATE","IDENTITY","SAFETY","TRAVEL")}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
              "native_tab_home", "native_tab_operations", "native_tab_emergency", "native_tab_market", "native_tab_rankings"}
+RANKED_GALLERY_TRIALS = {
+    "D": ("ore_gallery_trial", 2, 2, [15, 7, 13], {"argentite": 6}),
+    "C": ("mithril_crypt_trial", 3, 12, [19, 9, 19], {"argentite": 4, "mithril": 6}),
+    "B": ("adamantite_vault_trial", 4, 25, [23, 11, 21], {"mithril": 6, "adamantite": 8}),
+    "A": ("orichalcum_den_trial", 5, 45, [27, 15, 25], {"adamantite": 6, "orichalcum": 10}),
+    "S": ("aetherium_vault_trial", 6, 70, [29, 13, 27], {"orichalcum": 8, "aetherium": 10}),
+}
+RANKED_GALLERY_ENTITIES = {
+    "D": ("huntersgates:green_slime", "huntersgates:orc_warrior"),
+    "C": ("sololeveling:skeleton_warrior", "sololeveling:skeleton_brute"),
+    "B": ("sololeveling:mini_gem_golem", "sololeveling:gem_golem"),
+    "A": ("huntersgates:orc_warrior", "huntersgates:young_dragon"),
+    "S": ("sololeveling:demon_knight", "sololeveling:cerberus"),
+}
 
 
 PERFORMANCE_CAPACITIES={'gaster_blaster':1,'sans_quad_blasters':4,'sans_blaster_barrage':8,'sans_blaster_formation':16,
@@ -265,6 +304,352 @@ def verify_qualification_fixtures(catalog, result):
                 type(receipt[field]) is not type(value) or receipt[field] != value for field, value in expected.items()):
             raise ValueError('Client newT setup must preserve native state and distinguish rendering from earning progression: ' + key)
 
+def verify_ranked_spawn_fit(proof, rank, level):
+    """Verify adapter spawn geometry at saved markers without claiming natural waves."""
+    flags = ("native_adapter_spawn_fit", "encounters_unchanged", "spawned_entities_removed")
+    counts = {"spawned_markers": 3, "normal_spawned": 2, "boss_spawned": 1}
+    if (not isinstance(proof, dict) or any(proof.get(key) is not True for key in flags)
+            or proof.get("natural_waves") is not False
+            or any(type(proof.get(key)) is not int or proof[key] != value for key, value in counts.items())):
+        raise ValueError("Missing or inconsistent ranked gallery spawn-fit evidence: " + rank)
+    markers = proof.get("markers")
+    if not isinstance(markers, list) or len(markers) != 3:
+        raise ValueError("Ranked gallery spawn-fit requires three actual markers: " + rank)
+    seen = set()
+    roles = {"normal": 0, "boss": 0}
+    normal, boss = RANKED_GALLERY_ENTITIES[rank]
+    for marker in markers:
+        if not isinstance(marker, dict):
+            raise ValueError("Malformed ranked gallery spawn-fit marker: " + rank)
+        identity = (marker.get("encounter"), marker.get("marker"))
+        role = marker.get("role")
+        dimensions = [marker.get(key) for key in ("width", "height", "depth")]
+        if (any(not isinstance(value, str) or not value.strip() for value in identity)
+                or identity in seen or not isinstance(role, str) or role not in roles
+                or marker.get("entity") != (boss if role == "boss" else normal)
+                or type(marker.get("applied_level")) is not int or marker["applied_level"] != level
+                or marker.get("collision_free") is not True
+                or any(type(value) not in (int, float) or not math.isfinite(value) or value <= 0
+                       for value in dimensions)):
+            raise ValueError("Invalid ranked gallery spawn-fit marker identity, level or geometry: " + rank)
+        seen.add(identity)
+        roles[role] += 1
+        # These pinned entity overrides are larger than their registry dimensions.
+        expected_body = {"B": (1.5, 4.5, 1.5), "S": (9.0, 10.5, 9.0)}.get(rank)
+        if role == "boss" and expected_body is not None and any(
+                not math.isclose(actual, expected, rel_tol=0, abs_tol=.01)
+                for actual, expected in zip(dimensions, expected_body)):
+            raise ValueError("Ranked gallery spawn-fit did not measure the initialized boss body: " + rank)
+    if roles != {"normal": 2, "boss": 1}:
+        raise ValueError("Ranked gallery spawn-fit requires two normal mobs and one boss: " + rank)
+
+
+def verify_ranked_gallery_trials(result):
+    """Require every generated rank; this probe does not exercise portal entry or live combat."""
+    proof = result.get("phase6_native_ore_trial")
+    if not isinstance(proof, dict) or proof.get("all_five_ranked_trials_generated") is not True:
+        raise ValueError("Missing complete ranked gallery generation evidence.")
+    trials = proof.get("ranked_trials")
+    if not isinstance(trials, list) or len(trials) != len(RANKED_GALLERY_TRIALS):
+        raise ValueError("Ranked gallery evidence must contain exactly five trials.")
+    seen = set()
+    for trial in trials:
+        rank = trial.get("rank") if isinstance(trial, dict) else None
+        if not isinstance(rank, str) or rank not in RANKED_GALLERY_TRIALS or rank in seen:
+            raise ValueError("Ranked gallery evidence has a missing, duplicate, or unsupported rank.")
+        seen.add(rank)
+        dungeon, threat, level, size, metals = RANKED_GALLERY_TRIALS[rank]
+        expected_ores = {"huntersgates:" + metal + "_ore": count for metal, count in metals.items()}
+        counts = {"native_rank": threat, "effective_level": level, "encounters": 2, "spawn_markers": 3,
+                  "automatic_ore_blocks": sum(metals.values()), "native_loot_types_checked": len(metals)}
+        ores = trial.get("ore_counts")
+        actual_size = trial.get("structure_size")
+        if (trial.get("definition") != "huntersgates:" + dungeon
+                or trial.get("dimension") != "sololeveling:dungeon_dimension_" + rank.lower()
+                or trial.get("template") != "huntersgates:gates/" + dungeon.removesuffix("_trial")
+                or not isinstance(actual_size, list) or actual_size != size
+                or any(type(value) is not int for value in actual_size)
+                or trial.get("native_generator") is not True or trial.get("no_refill") is not True
+                or trial.get("cold_site_before_generation") is not True
+                or trial.get("explicit_level_override") is not False
+                or trial.get("actual_portal_entry") is not False
+                or any(type(trial.get(key)) is not int or trial[key] != value for key, value in counts.items())
+                or not isinstance(ores, dict) or ores != expected_ores
+                or any(type(value) is not int for value in ores.values())):
+            raise ValueError("Incomplete or inconsistent ranked gallery evidence: " + rank)
+        verify_ranked_spawn_fit(trial.get("native_spawn_fit"), rank, level)
+
+
+def verify_live_ore_trial(result):
+    """Require the existing D trial's real mining, deaths, completion and return-portal proof."""
+    proof = result.get("phase6_live_ore_trial")
+    counts = {"live_native_waves": 2, "normal_deaths": 2, "boss_deaths": 1,
+              "slime_materials": 2, "orc_materials": 1}
+    flags = ("native_generator", "actual_player_block_break", "native_completed", "native_return_portal")
+    if (not isinstance(proof, dict) or any(proof.get(key) is not True for key in flags)
+            or proof.get("actual_portal_entry") is not False
+            or any(type(proof.get(key)) is not int or proof[key] != value for key, value in counts.items())):
+        raise ValueError("Missing or inconsistent live D ore-trial acquisition evidence.")
+
+
+RANKED_LIVE_STAGES = ("begin", "native normal wave", "survival mining and normal deaths",
+                      "native terminal boss", "completion and return portal")
+RANKED_LIVE_MATERIALS = {
+    "D": {"huntersgates:slime_residue": 2, "huntersgates:orc_war_sigil": 1},
+    "C": {}, "B": {},
+    "A": {"huntersgates:orc_war_sigil": 2, "huntersgates:young_dragon_scale": 1},
+    "S": {},
+}
+
+def verify_ranked_live_trials(result):
+    """Require native wave progression and actual mining; never infer portal admission."""
+    rows = result.get("phase6_ranked_live_trials")
+    if not isinstance(rows, list) or len(rows) != len(RANKED_GALLERY_TRIALS):
+        raise ValueError("Ranked live acquisition must include all five trials.")
+    seen = set()
+    for row in rows:
+        rank = row.get("rank") if isinstance(row, dict) else None
+        if not isinstance(rank,str) or rank not in RANKED_GALLERY_TRIALS or rank in seen:
+            raise ValueError("Ranked live acquisition contains an unsupported or duplicate rank.")
+        seen.add(rank)
+        dungeon, threat, level, size, metals = RANKED_GALLERY_TRIALS[rank]
+        normal,boss = RANKED_GALLERY_ENTITIES[rank]
+        expected_maps = {
+            "raw_mined": {"huntersgates:raw_"+metal:1 for metal in metals},
+            "remaining_ores": {"huntersgates:"+metal+"_ore":count-1 for metal,count in metals.items()},
+            "species_materials": RANKED_LIVE_MATERIALS[rank],
+        }
+        if (row.get("definition") != "huntersgates:"+dungeon
+                or row.get("dimension") != "sololeveling:dungeon_dimension_"+rank.lower()
+                or row.get("normal_entity") != normal or row.get("boss_entity") != boss
+                or row.get("actual_portal_entry") is not False
+                or any(row.get(flag) is not True for flag in ("native_generator","actual_player_block_break",
+                      "native_completed","native_return_portal","controlled_combat_damage"))
+                or any(type(row.get(key)) is not int or row[key] != value for key,value in
+                      {"effective_level":level,"live_native_waves":2,"normal_deaths":2,"boss_deaths":1}.items())):
+            raise ValueError("Ranked live acquisition has incomplete or altered native behavior: "+rank)
+        for key,expected in expected_maps.items():
+            actual=row.get(key)
+            if (not isinstance(actual,dict) or actual!=expected
+                    or any(type(count) is not int for count in actual.values())):
+                raise ValueError("Ranked live acquisition has incorrect finite material evidence: "+rank+"/"+key)
+
+UPPER_EXPANSION_PILOTS = {
+    "SS": (7, "slrdungeons:demon_kingdoms_deep"),
+    "NATIONAL": (8, "slrdungeons:kamishs_ember"),
+    "GOD": (9, "slrdungeons:the_absolute_being"),
+}
+
+
+def verify_expansion_layouts(result):
+    """Require real gate/destination/planner evidence, not a placement claim."""
+    rows = result.get("phase6_expansion_layouts")
+    if not isinstance(rows, list) or len(rows) != len(UPPER_EXPANSION_PILOTS):
+        raise ValueError("Expansion layout evidence must contain all three upper ranks.")
+    observed, identities = set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Expansion layout record is missing.")
+        rank = row.get("rank")
+        if not isinstance(rank, str) or rank not in UPPER_EXPANSION_PILOTS or rank in observed:
+            raise ValueError("Expansion layout rank is unknown or duplicated.")
+        observed.add(rank)
+        threat, dungeon = UPPER_EXPANSION_PILOTS[rank]
+        if (row.get("dungeon") != dungeon or row.get("dimension") != "sololeveling:dungeon_dimension_s"
+                or type(row.get("threat")) is not int or row["threat"] != threat
+                or type(row.get("requested_seed")) is not int or row["requested_seed"] != 81273 + threat):
+            raise ValueError("Expansion layout identity, dimension or seed mismatch: " + rank)
+        identity = row.get("gate_uuid")
+        if (not isinstance(identity, str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", identity)
+                or identity in identities):
+            raise ValueError("Expansion layout missing distinct real gate identity: " + rank)
+        identities.add(identity)
+        for field in ("native_gate_binding", "destination_loaded", "native_preview", "instances_unchanged",
+                      "receipts_unchanged", "gate_removed"):
+            if row.get(field) is not True:
+                raise ValueError("Expansion layout missing required behavior: " + rank + "/" + field)
+        for field in ("actual_portal_entry", "physical_ore_placement"):
+            if row.get(field) is not False:
+                raise ValueError("Expansion layout falsely claims untested behavior: " + rank + "/" + field)
+        rooms, connections = row.get("room_count"), row.get("connection_count")
+        if (type(rooms) is not int or not 1 <= rooms <= 512
+                or type(connections) is not int or not 0 <= connections <= 1024):
+            raise ValueError("Expansion layout counts out of bounds: " + rank)
+        geometry = row.get("room_geometry")
+        if not isinstance(geometry, list) or len(geometry) != rooms:
+            raise ValueError("Expansion layout missing actual room geometry: " + rank)
+        for room in geometry:
+            if (not isinstance(room, dict) or not 1 <= len(room) <= 32
+                    or any(not isinstance(k, str) or not re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]{0,63}", k)
+                           or not isinstance(v, str) or not 1 <= len(v) <= 240 for k, v in room.items())):
+                raise ValueError("Expansion layout has invalid bounded room geometry: " + rank)
+
+        samples = row.get("template_capacity_samples")
+        quota = sum(UPPER_OUTCROP_QUOTAS[rank].values())
+        if not isinstance(samples, list) or len(samples) != 4:
+            raise ValueError("Expansion layout requires four bounded native capacity samples: " + rank)
+        for index, sample in enumerate(samples):
+            if not isinstance(sample, dict):
+                raise ValueError("Expansion layout invalid native capacity sample: " + rank)
+            counts = [sample.get(k) for k in ("seed", "rooms", "normal_rooms", "supported_rooms", "candidate_blocks", "quota")]
+            if any(type(v) is not int for v in counts):
+                raise ValueError("Expansion layout invalid capacity sample counts: " + rank)
+            seed, nrooms, normal, supported, capacity, sampled_quota = counts
+            if (seed != row["requested_seed"] + 1009 * index or not 1 <= supported <= normal <= nrooms <= 32
+                    or (index == 0 and nrooms != rooms) or sampled_quota != quota
+                    or not quota <= capacity <= supported * 8 * 4
+                    or sample.get("sufficient") is not True or sample.get("live_placement") is not False):
+                raise ValueError("Expansion layout capacity shortfall or invalid template-only evidence: " + rank)
+
+        normal_rooms = {}
+        for room in geometry:
+            if room.get("role") == "normal":
+                definition, template = room.get("definitionId"), room.get("structureId")
+                if (not isinstance(definition, str) or not re.fullmatch(r"slrdungeons:[a-z0-9_./-]+", definition)
+                        or not isinstance(template, str) or not re.fullmatch(r"slrdungeons:[a-z0-9_./-]+", template)
+                        or (definition in normal_rooms and normal_rooms[definition] != template)):
+                    raise ValueError("Expansion ore survey has inconsistent normal room identity.")
+                normal_rooms[definition] = template
+        survey = row.get("ore_face_survey")
+        if not normal_rooms or not isinstance(survey, list) or len(survey) != len(normal_rooms) or len(survey) > 64:
+            raise ValueError("Expansion ore survey must cover every distinct native normal room.")
+        surveyed = set()
+        for room in survey:
+            if not isinstance(room, dict):
+                raise ValueError("Expansion ore survey record missing.")
+            definition = room.get("definition")
+            if (not isinstance(definition, str) or definition not in normal_rooms or definition in surveyed
+                    or room.get("template") != normal_rooms[definition] or room.get("placement_approved") is not False):
+                raise ValueError("Expansion ore survey identity or authorization mismatch.")
+            surveyed.add(definition)
+            size, faces, count = room.get("size"), room.get("faces"), room.get("candidate_count")
+            if (not isinstance(size, list) or len(size) != 3 or any(type(v) is not int or v < 1 for v in size)
+                    or type(count) is not int or not 0 <= count <= 256
+                    or not isinstance(faces, list) or len(faces) != count):
+                raise ValueError("Expansion ore survey invalid bounded geometry.")
+            status = room.get("status")
+            if status != "surveyed":
+                if status not in ("unsupported_volume", "unsupported_origin_or_size", "unsupported_socket",
+                                  "unsupported_protection_count") or count != 0:
+                    raise ValueError("Expansion ore survey unsupported room cannot approve candidates.")
+                continue
+            if (any(v > 128 for v in size) or size[0] * size[1] * size[2] > 262144
+                    or type(room.get("palette_count")) is not int or not 1 <= room["palette_count"] <= 16
+                    or type(room.get("protected_count")) is not int or not 0 <= room["protected_count"] <= 2048
+                    or room.get("anchor") != [v // 2 for v in size]
+                    or any(type(v) is not int for v in room["anchor"])):
+                raise ValueError("Expansion ore survey invalid template limits.")
+            directions = {"NORTH": (0, -1), "EAST": (1, 0), "SOUTH": (0, 1), "WEST": (-1, 0)}
+            ore, supports = set(), set()
+            for face in faces:
+                if not isinstance(face, dict) or not isinstance(face.get("facing"), str) or face["facing"] not in directions:
+                    raise ValueError("Expansion ore survey invalid face direction.")
+                pos = face.get("pos")
+                if (not isinstance(pos, list) or len(pos) != 3 or any(type(v) is not int for v in pos)
+                        or any(not 0 < p < n - 1 or abs(p - a) > 32 for p, n, a in zip(pos, size, room["anchor"]))):
+                    raise ValueError("Expansion ore survey face outside bounded room interior.")
+                x, y, z = pos
+                dx, dz = directions[face["facing"]]
+                required = {(x-dx,y,z-dz), (x+dx,y,z+dz), (x+dx,y+1,z+dz), (x+dx,y-1,z+dz)}
+                if tuple(pos) in ore or any(any(not 0 <= p < n for p,n in zip(q,size)) for q in required):
+                    raise ValueError("Expansion ore survey duplicate face or out-of-bounds support.")
+                ore.add(tuple(pos)); supports.update(required)
+            if ore & supports:
+                raise ValueError("Expansion ore survey proposes mining a required support.")
+
+
+UPPER_OUTCROP_QUOTAS = {
+    "SS": {"aetherium":10,"abyssium":12},
+    "NATIONAL": {"abyssium":12,"astralite":14},
+    "GOD": {"astralite":12,"voidsteel":6,"primordium":2},
+}
+
+
+def verify_upper_outcrops(result):
+    """Actual native entry and finite survival mining, not return/rejoin."""
+    rows = result.get("phase6_upper_outcrops")
+    if not isinstance(rows, list) or len(rows) != 3:
+        raise ValueError("Upper outcrop evidence must include all three ranks.")
+    ranks, gates, instances = set(), set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Upper outcrop record missing.")
+        rank = row.get("rank")
+        if not isinstance(rank, str) or rank not in UPPER_OUTCROP_QUOTAS or rank in ranks:
+            raise ValueError("Upper outcrop rank missing or repeated.")
+        ranks.add(rank)
+        threat, dungeon = UPPER_EXPANSION_PILOTS[rank]
+        quota = UPPER_OUTCROP_QUOTAS[rank]
+        if (row.get("dungeon") != dungeon or row.get("dimension") != "sololeveling:dungeon_dimension_s"
+                or type(row.get("native_threat")) is not int or row["native_threat"] != threat
+                or type(row.get("automatic_blocks")) is not int or row["automatic_blocks"] != sum(quota.values())):
+            raise ValueError("Upper outcrop identity or quota mismatch: "+rank)
+        for key, seen in (("gate_uuid",gates),("instance_uuid",instances)):
+            value=row.get(key)
+            if not isinstance(value,str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",value) or value in seen:
+                raise ValueError("Upper outcrop native identity invalid: "+rank)
+            seen.add(value)
+        if gates & instances:
+            raise ValueError("Upper outcrop gate and instance identities conflated.")
+        for field in ("native_entry","society_solo_confirmed","physical_outcrops","one_receipt","native_completion_unchanged","survival_break","native_binding_cleared","society_raid_finished"):
+            if row.get(field) is not True:
+                raise ValueError("Upper outcrop missing behavior: "+rank+"/"+field)
+        for field in ("actual_return_portal","save_rejoin"):
+            if row.get(field) is not False:
+                raise ValueError("Upper outcrop claims untested behavior: "+rank+"/"+field)
+        expected={
+            "ore_counts":{"huntersgates:"+m+"_ore":n for m,n in quota.items()},
+            "raw_mined":{"huntersgates:raw_"+m:1 for m in quota},
+            "remaining_ores":{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()},
+        }
+        for field,wanted in expected.items():
+            actual=row.get(field)
+            if not isinstance(actual,dict) or actual!=wanted or any(type(n) is not int for n in actual.values()):
+                raise ValueError("Upper outcrop exact material mismatch: "+rank+"/"+field)
+        for step in ("begin gate entry","native Society prompt","native Solo confirmation","automatic outcrops and survival extraction","Society raid cleanup"):
+            if "upper native "+rank+" "+step not in result.get("checks",[]):
+                raise ValueError("Upper outcrop missing execution step: "+rank+"/"+step)
+
+
+def verify_upper_generated_ores(result):
+    """Independent physical generation/replay proof, never a substitute for automatic entry."""
+    rows = result.get("phase6_upper_generated_ores")
+    if not isinstance(rows, list) or len(rows) != 3:
+        raise ValueError("Upper generated ore evidence missing complete rank coverage.")
+    ranks, gates, instances = set(), set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Upper generated ore evidence record missing.")
+        rank = row.get("rank")
+        if not isinstance(rank, str) or rank not in UPPER_OUTCROP_QUOTAS or rank in ranks:
+            raise ValueError("Upper generated ore rank missing or repeated.")
+        ranks.add(rank)
+        if row.get("dungeon") != UPPER_EXPANSION_PILOTS[rank][1] or row.get("dimension") != "sololeveling:dungeon_dimension_s":
+            raise ValueError("Upper generated ore native identity mismatch.")
+        for field,seen in (("gate_uuid",gates),("instance_uuid",instances)):
+            value=row.get(field)
+            if not isinstance(value,str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",value) or value in seen:
+                raise ValueError("Upper generated ore duplicate or invalid native UUID.")
+            seen.add(value)
+        if gates & instances:
+            raise ValueError("Upper generated ore identities conflated.")
+        for field in ("native_generator","explicit_observer","one_receipt","no_refill"):
+            if row.get(field) is not True:
+                raise ValueError("Upper generated ore missing observed behavior: "+field)
+        for field in ("automatic_gate_entry","actual_survival_break"):
+            if row.get(field) is not False:
+                raise ValueError("Upper generated ore claims behavior outside direct fixture: "+field)
+        quota=UPPER_OUTCROP_QUOTAS[rank]
+        for field,expected in (("ore_counts",{"huntersgates:"+m+"_ore":n for m,n in quota.items()}),
+                               ("remaining_ores",{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()})):
+            actual=row.get(field)
+            if not isinstance(actual,dict) or actual!=expected or any(type(n) is not int for n in actual.values()):
+                raise ValueError("Upper generated ore exact quota mismatch: "+rank+"/"+field)
+        if type(row.get("native_loot_types_checked")) is not int or row["native_loot_types_checked"]!=len(quota):
+            raise ValueError("Upper generated ore native loot checks missing.")
+    if "native upper generation and explicit finite outcrop allocator replay" not in result.get("checks",[]):
+        raise ValueError("Upper generated ore execution step missing.")
+
 
 def verify_capture_diagnostics(result, screenshots):
     """Check the fixed-size diagnostic counters without replacing render gates."""
@@ -361,6 +746,37 @@ def verify_projectile_gallery(result, screenshots, diagnostics):
                 or record.get("max_source_server_age", -1) < 0
                 or record.get("source_draw_frames", 0) < 1 or record.get("source_visible_frames", 0) < 1):
             raise ValueError("Projectile capture lacks its matching live source, renderer or age evidence: " + key)
+
+
+def verify_curios_artifacts(result):
+    """Require evidence from the actual pinned equipped accessory inventory."""
+    proof=result.get("phase6_curios_artifacts")
+    if not isinstance(proof,dict) or proof.get("version")!="9.5.1+1.21.1":
+        raise ValueError("Curios artifact proof requires the actual locked release.")
+    for field,want in (("ring_slots",2),("necklace_slots",1),("ring_charges_after",5),
+                       ("second_ring_charges_after",6),("pendant_charges_after",7),
+                       ("regeneration_cooldown_ticks",1800),("guardian_cooldown_ticks",900),
+                       ("aegis_cooldown_ticks",3600),("back_slots",1),("cloak_charges_after",3),("cloak_cooldown_ticks",1800),
+                       ("catalog_slot_validated_count",55),("catalog_charges_after",7),("catalog_cooldown_ticks",900)):
+        if type(proof.get(field)) is not int or proof[field]!=want:
+            raise ValueError("Curios artifact incorrect finite inventory or cooldown: "+field)
+    for field in ("native_slot_validation","authenticated_player_command","unequipped_denied",
+                  "equipped_copy_denied","hand_copy_denied","main_hand_preserved",
+                  "aegis_equipped_activation","aegis_token_rotated","aegis_stale_copy_denied",
+                  "aegis_duplicate_mint_denied","aegis_unequipped_denied","aegis_world_cooldown_denied",
+                  "aegis_frame_only_denied","aegis_core_consumed","aegis_discovery_fixture",
+                  "cloak_equipped_activation","cloak_slot_validation","cloak_hand_copy_denied","cloak_unequipped_denied", "mana_heart_equipped_activation", "mana_heart_slot_validation",
+                     "mana_heart_full_denied", "mana_heart_unequipped_denied", "mana_heart_hand_copy_denied",
+                  "catalog_equipped_activation","catalog_unequipped_denied","catalog_variant_cooldown_denied"):
+        if proof.get(field) is not True:
+            raise ValueError("Curios artifact missing native behavior: "+field)
+    for key,value in (("mana_heart_charges_after",4),("mana_heart_cooldown_ticks",2400)):
+        if type(proof.get(key)) is not int or proof.get(key) != value:
+            raise ValueError("Curios artifact Mana Heart native charge/cooldown evidence mismatch: "+key)
+    if proof.get("actual_reconnect") is not False or proof.get("aegis_live_discovery") is not False:
+        raise ValueError("Curios artifact proof cannot claim untested reconnect or live discovery.")
+    if "actual Curios equipped artifact activation and shared cooldown" not in result.get("checks",[]):
+        raise ValueError("Curios artifact missing mandatory integrated execution step.")
 
 
 def verify_incident_operations(response, screenshots, checks):
@@ -492,6 +908,14 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     denied=verify_native_qualification_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)
     verify_performance(result)
+
+    verify_ranked_gallery_trials(result)
+    verify_live_ore_trial(result)
+    verify_ranked_live_trials(result)
+    verify_expansion_layouts(result)
+    verify_curios_artifacts(result)
+    verify_upper_generated_ores(result)
+    verify_upper_outcrops(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")
     screenshots = result.get("screenshots", {})
@@ -694,7 +1118,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
         "native NPC family and cooldown survive actual reconnect",
         "creation power draft reaches the real server", "open world settings through pause entry",
-        "implemented power settings are editable", "unapplied settings never change the server",
+        "implemented power settings are editable", "planned power settings remain locked", "unapplied settings never change the server",
         "stale settings response preserves the unsaved draft", "stale payload cannot overwrite current world settings",
         "explicit settings reload adopts current revision", "owner payload commits the displayed world settings",
         "world power settings survive actual reconnect",
@@ -770,7 +1194,15 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         "returned tablet still opens the authorized native roster",
         "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
         "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores",
+        "actual SLR generators allocate exact D-S ore budgets without refill",
+        "actual upper-rank Expansion gate binding and native layout survey",
+        "enter generated native ore-trial fixture in survival",
+        "native trigger independently spawns two slimes before boss",
+        "real survival-player ore break and native first-wave deaths",
+        "native delayed Orc wave and terminal completion",
+        "native return portal and finite mined deposit",
     }
+    required_checks.update("ranked live "+rank+" "+stage for rank in ("C","B","A","S") for stage in RANKED_LIVE_STAGES)
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
     if shader_mode=="baseline":
@@ -896,7 +1328,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
             or type(radius) not in (int, float) or not math.isfinite(radius) or not 0 < radius <= 5.5):
         raise ValueError("Native Kinetic NPC frame must show the matching live synchronized wave.")
     settings = result.get("world_settings", {})
-    flags = ("creation_handoff", "owner_authorized", "implemented_editable", "stale_rejected",
+    flags = ("creation_handoff", "owner_authorized", "implemented_editable", "planned_locked", "stale_rejected",
              "draft_preserved", "owner_packet_apply", "save_rejoin_verified",
              "selected_start_applied", "unique_owner_claim", "unique_competitor_rejected")
     revisions = [settings.get(name) for name in ("base_revision", "conflict_revision", "applied_revision", "saved_revision", "reconnected_revision")]
@@ -1020,6 +1452,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_tournaments(result.get("tournaments", {}), screenshots, result.get("checks", []))
     verify_tournament_enrollment(result, screenshots, result.get("checks", []))
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
+    verify_phase7_phone(screenshots,result.get("checks",[]))
+    verify_forge_visual(result, screenshots)
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
     return result
@@ -1091,6 +1525,93 @@ def verify_tournaments(tournaments, screenshots, checks):
             or not math.isclose(restored["effective_intelligence"], tournaments["uncapped_intelligence"], abs_tol=.001)
             or restored["speed"] <= .12):
         raise ValueError("Tournament native client and HUD limits must apply and clear without refilling spent mana.")
+
+
+def verify_forge_visual(result, screenshots):
+    """Require real same-actor, same-station mesh observations and distinct original frames."""
+    proof = result.get("phase7_forge_visual")
+    if not isinstance(proof, dict):
+        raise ValueError("Missing forge visual fixture evidence.")
+    actor, anvil, attempts = (proof.get(k) for k in ("actor_uuid", "anvil", "attempts"))
+    if (proof.get("scope") != "controlled_native_visual_only"
+            or proof.get("original_item_retained") is not True or proof.get("fixture_cleaned") is not True
+            or proof.get("original_hand_item") != "minecraft:iron_sword"
+            or anvil != [0, 81, 4] or type(attempts) is not int or not 1 <= attempts <= 30):
+        raise ValueError("Invalid forge visual fixture scope or cleanup.")
+    def valid_uuid(value):
+        try:
+            return isinstance(value, str) and str(UUID(value)) == value and UUID(value).int != 0
+        except (ValueError, AttributeError, TypeError):
+            return False
+    if not valid_uuid(actor) or not valid_uuid(proof.get("completed_strike_uuid")):
+        raise ValueError("Missing native forge actor or completed strike.")
+    hashes, last_frame = set(), -1
+    def smooth(t):
+        t = max(0, min(1, t))
+        return t*t*(3-2*t)
+    for name in FORGE_FRAMES:
+        frame = screenshots.get(name, {})
+        draw = frame.get("forge_visual")
+        if (not isinstance(draw, dict) or draw.get("mesh_submitted") is not True
+                or draw.get("actor_uuid") != actor or draw.get("anvil") != anvil
+                or not valid_uuid(draw.get("hammer_uuid")) or draw["hammer_uuid"] == actor
+                or draw["hammer_uuid"] != proof["completed_strike_uuid"]
+                or draw.get("original_held_item_retained") is not True
+                or frame.get("viewpoint") != "controlled first-person workstation view"
+                or frame.get("construct_kind") != -1):
+            raise ValueError("Missing correlated actual forge mesh: "+name)
+        attachment, joint, offset = (draw.get(k) for k in ("attachment","joint","palm_offset"))
+        joints = {"native_humanoid": {"right_arm", "left_arm"}, "epic_fight_tool_joint": {"Tool_R", "Tool_L"}}
+        if (attachment not in joints or joint not in joints[attachment]
+                or type(offset) not in (int,float) or not math.isfinite(offset) or not 0 <= offset <= .14):
+            raise ValueError("Forge tool is not attached to a current native hand: "+name)
+        age, partial, angle = (draw.get(k) for k in ("age","partial","angle"))
+        if (type(age) is not int or not 0 <= age < 10
+                or type(partial) not in (int,float) or not 0 <= partial <= 1.001
+                or type(angle) not in (int,float) or not math.isfinite(angle)):
+            raise ValueError("Invalid forge animation timing: "+name)
+        t = age+partial
+        expected = -35+80*smooth(t/4) if t <= 4 else 45-25*smooth((t-4)/2) if t <= 6 else 20-55*smooth((t-6)/4)
+        if (abs(angle-expected) > .05
+                or name.endswith("raised") and not (age <= 2 and angle <= 10)
+                or name.endswith("impact") and not (age == 4 and angle >= 30)
+                or name.endswith("recovery") and not (age >= 7 and angle < 10)):
+            raise ValueError("Forge frame does not show required keyframe: "+name)
+        index, sha = frame.get("world_frame"), frame.get("sha256")
+        if (type(index) is not int or index <= last_frame or not isinstance(sha,str)
+                or not re.fullmatch(r"[0-9a-f]{64}",sha) or sha in hashes):
+            raise ValueError("Repeated or unordered forge framebuffer evidence.")
+        last_frame=index
+        hashes.add(sha)
+    required={"prepare original native smith and supported anvil for rendered visual",
+              "watch actual synchronized forge renderer","restore original workstation and remove disposable smith"}
+    required.update(name+" screenshot saved" for name in FORGE_FRAMES)
+    if not required.issubset(result.get("checks", [])):
+        raise ValueError("Missing actual forge visual lifecycle checks.")
+
+
+def verify_phase7_phone(screenshots, checks):
+    if not PHASE7_PHONE_CHECKS.issubset(checks):
+        raise ValueError("Missing native smartphone use or gold conservation evidence.")
+    for name,page in PHASE7_PHONE_PAGES.items():
+        frame=screenshots[name]
+        if (frame.get("screen")!="huntersgates_phone" or frame.get("page")!=page
+                or frame.get("construct_kind")!=-2
+                or type(frame.get("gui_width")) is not int or type(frame.get("gui_height")) is not int
+                or frame["gui_width"]<238 or frame["gui_height"]<120):
+            raise ValueError("Missing actual rendered smartphone page: "+name)
+    if screenshots["phase7_phone_market_wide"]["gui_width"] <= screenshots["phase7_phone_market"]["gui_width"]:
+        raise ValueError("Phone wide layout must use a genuinely larger native GUI width.")
+    for name in ("phase7_phone_market_original","phase7_phone_market_rarity"):
+        frame=screenshots[name]
+        if (frame.get("market_item")!="minecraft:diamond_sword"
+                or frame.get("market_title")!="Society escrow verification"
+                or frame.get("market_native_rarity") not in {"COMMON","UNCOMMON","RARE","EPIC"}
+                or frame.get("market_preview_partial") is not False
+                or frame.get("market_enchantments")!=[{"id":"minecraft:sharpness","level":3,"stored":False}]):
+            raise ValueError("Missing actual original item rarity/enchantment preview: "+name)
+    if screenshots["phase7_phone_market_original"]["market_native_rarity"]!=screenshots["phase7_phone_market_rarity"]["market_native_rarity"]:
+        raise ValueError("Local filtering must retain the exact native item rarity.")
 
 
 def verify_gate_access(access, screenshots, checks):

@@ -60,6 +60,26 @@ class CompareCityOrderControlTests(unittest.TestCase):
         self.forward = synthetic_capture("forward")
         self.reverse = synthetic_capture("reverse")
 
+    def test_accepts_recorded_linux_and_windows_paths_on_either_verifier_host(self):
+        for prefix in ("/synthetic/", "C:\\synthetic\\", "\\\\server\\share\\synthetic\\"):
+            with self.subTest(prefix=prefix):
+                forward, reverse = deepcopy(self.forward), deepcopy(self.reverse)
+                forward["world_path"] = prefix + "city-order-control-forward"
+                reverse["world_path"] = prefix + "city-order-control-reverse"
+                result = control.compare(forward, reverse, SOURCE)
+                self.assertTrue(result["captures_validated"])
+                self.assertFalse(result["city_audit_acceptance"])
+
+    def test_rejects_relative_drive_relative_and_wrong_leaf_recorded_paths(self):
+        for path in ("city-order-control-forward", "C:city-order-control-forward",
+                     "\\synthetic\\city-order-control-forward", "/synthetic/wrong-world",
+                     "/synthetic/city-order-control-forward\0"):
+            with self.subTest(path=path):
+                forward = deepcopy(self.forward)
+                forward["world_path"] = path
+                with self.assertRaisesRegex(ValueError, "disposable save path"):
+                    control.compare(forward, self.reverse, SOURCE)
+
     def test_rejects_incomplete_lifecycle_wrong_source_and_active_city_profile(self):
         attacks = [
             (lambda report: report["lifecycle"].update(server_stopped=False), "lifecycle checkpoint"),

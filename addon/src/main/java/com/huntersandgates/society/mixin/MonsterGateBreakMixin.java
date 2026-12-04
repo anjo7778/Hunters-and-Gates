@@ -1,6 +1,7 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.monster.MonsterSocietyServer;
+import com.huntersandgates.monster.HunterRescueRequests;
 import com.huntersandgates.monster.NativeMonsterGateBridge;
 import com.huntersandgates.monster.NativeMonsterIncident;
 import com.huntersandgates.monster.NativeWithdrawalService;
@@ -20,6 +21,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 import net.solocraft.guild.GuildData;
+import net.solocraft.guild.GuildGateHelper;
 import net.solocraft.guild.GuildSavedData;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -42,10 +44,22 @@ public abstract class MonsterGateBreakMixin {
     private static void hg$recordActualEscape(Mob mob, UUID incident, int rank, String name, BlockPos origin, CallbackInfo ci) {
         NativeMonsterGateBridge.observed(mob, incident, rank, name, origin);
     }
+    @Inject(method = "isEscapedTagged", at = @At("HEAD"), cancellable = true)
+    private static void hg$excludePortalProvenance(Mob mob, CallbackInfoReturnable<Boolean> ci) {
+        // Saved portal tags are not monster provenance. Leave the native data
+        // intact while excluding portal bodies from rediscovery and targeting.
+        if (mob != null && mob.getType().is(GuildGateHelper.PORTAL_TAG)) ci.setReturnValue(false);
+    }
     @Inject(method = "escapedMobsNear", at = @At("RETURN"), cancellable = true)
-    private static void hg$includeLoadedDescendants(ServerLevel level, BlockPos origin, double radius, UUID incident,
-                                                    CallbackInfoReturnable<List<Mob>> ci) {
-        if (incident != null) ci.setReturnValue(NativeMonsterGateBridge.loadedThreats(level,incident,ci.getReturnValue()));
+    private static void hg$includeActualMonsterThreats(ServerLevel level, BlockPos origin, double radius, UUID incident,
+                                                      CallbackInfoReturnable<List<Mob>> ci) {
+        List<Mob> threats = incident == null ? ci.getReturnValue()
+                : NativeMonsterGateBridge.loadedThreats(level,incident,ci.getReturnValue());
+        // Native portals are Mob entities too. The native portal tag includes
+        // entrances and return portals; deployability deliberately excludes exits.
+        if (threats.stream().anyMatch(mob -> mob.getType().is(GuildGateHelper.PORTAL_TAG)))
+            threats = threats.stream().filter(mob -> !mob.getType().is(GuildGateHelper.PORTAL_TAG)).toList();
+        if (threats != ci.getReturnValue()) ci.setReturnValue(threats);
     }
     @WrapMethod(method = "ensureResponse")
     private static void hg$poolLawfulAid(MinecraftServer server, HunterSocietySavedData data,
@@ -79,7 +93,7 @@ public abstract class MonsterGateBreakMixin {
         NativeMonsterGateBridge.beginResponse(server,view);
         try {
             NativeMonsterGateBridge.reinforce(server,data,view);
-            original.call(server,level,data,incident,threats);
+            original.call(server,level,data,incident,HunterRescueRequests.prioritizeCombat(level,view.hg$monsterId(),threats));
             NativeMonsterGateBridge.observeDispatch(server,view);
         } finally { NativeMonsterGateBridge.endResponse(); }
     }

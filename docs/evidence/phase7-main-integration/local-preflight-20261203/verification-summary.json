@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T00:25:28.015811+00:00",
+  "scope": "Local preflight of the combined development source; complete hosted acceptance pending",
+  "parents": [
+    "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+    "c165529a82719c90a8a3451d6687f5b7e06a32d6"
+  ],
+  "initial_native_index_tree": "3de12c29c3d67b084566eca0eeeaca01dc0de958",
+  "final_source_inputs_still_match_executed_native_inputs": true,
+  "final_native_source_inputs": 3458,
+  "results": {
+    "compilation": "passed",
+    "java_unit_tests": {
+      "tests": 851,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python_tests": {
+      "tests": 782,
+      "failures": 0,
+      "errors": 0
+    },
+    "native_focused": {
+      "selected": 11,
+      "registered": 1041,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "jvm_exit": 0
+    },
+    "asset_records_and_notices": 738,
+    "family_generator": {
+      "families": 74,
+      "abilities": 322,
+      "derived_outputs": 10,
+      "changed_outputs": 0
+    }
+  },
+  "prior_attempts_preserved": [
+    "Python provenance failure",
+    "Gradle daemon disappearance before unit XML",
+    "Native six passes and two failures"
+  ],
+  "full_hosted_matrix_accepted": false,
+  "release_published": false,
+  "managed_pack_activated": false,
+  "original_pr193_run": 47220240954,
+  "original_pr193_tree": "604a44fd80db88f6a6fe1d2b35727c18167af7f1",
+  "original_pr193_acceptance_separate": true
+}

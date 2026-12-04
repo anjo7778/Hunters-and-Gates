@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slrforge:helmet_plate_pattern"
+    }
+  ],
+  "type": "slrforge:shaping",
+  "ingredients": [
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "huntersgates:adamantite_ingot"
+    }
+  ],
+  "pattern": {
+    "item": "slrforge:helmet_plate_pattern"
+  },
+  "tier": 4,
+  "mana": 320,
+  "time": 320,
+  "result": {
+    "id": "huntersgates:adamantite_helmet_blank",
+    "count": 1
+  }
+}

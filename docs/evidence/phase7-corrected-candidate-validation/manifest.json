@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source_commit": "71c206a60da3aad9977003b25ad477bd44f8ab1c",
+  "source_tree": "17b6f18274b1fca1d4ea610c63195d7b175bb4d5",
+  "python_tests": 552,
+  "elapsed_seconds": 103.086,
+  "executor_exit_code": 0,
+  "full_hosted_acceptance": false,
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 1220,
+      "sha256": "820ab38d7695f99df027570251a12addaace708256cc00f6b0e2aa73751f0fd5"
+    },
+    {
+      "file": "combined-python-before-publication-validation.json",
+      "bytes": 6349,
+      "sha256": "9a67d6f56516cdc5a6231ca3787bd54d0c3e9974c85bfc173555f798332a5875"
+    },
+    {
+      "file": "combined-python-before-publication.log",
+      "bytes": 1048,
+      "sha256": "466928fab49824903d6fb7a0e85df45da30e1f141d90e931e9d5ad112a07e66e"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "source_receipt": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/verification-failed.json",
+  "source_receipt_sha256": "164c046178c576db5c0784620a1d24cd1366b6d7285f564ed4bc09ec0d43ff5b",
+  "required_run": 47190209551,
+  "required_source": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "actual_mods": [
+    {
+      "id": "automobility",
+      "version": "0.5.0.b",
+      "display": "Automobility"
+    },
+    {
+      "id": "curios",
+      "version": "9.5.1+1.21.1",
+      "display": "Curios API"
+    },
+    {
+      "id": "epicfight",
+      "version": "21.17.3.1",
+      "display": "Epic Fight"
+    },
+    {
+      "id": "epicparcool",
+      "version": "21.0.0",
+      "display": "Epic Parcool"
+    },
+    {
+      "id": "geckolib",
+      "version": "4.9.5",
+      "display": "GeckoLib 4"
+    },
+    {
+      "id": "huntersgates",
+      "version": "0.6.0-alpha.1",
+      "display": "Hunters and Gates"
+    },
+    {
+      "id": "huntersgates_test",
+      "version": "0.6.0-alpha.1",
+      "display": "Hunters and Gates Game Tests"
+    },
+    {
+      "id": "lostcities",
+      "version": "1.21-8.4.8",
+      "display": "LostCities"
+    },
+    {
+      "id": "minecraft",
+      "version": "1.21.1",
+      "display": "Minecraft"
+    },
+    {
+      "id": "mtr",
+      "version": "4.1.0-beta.2",
+      "display": "Minecraft Transit Railway"
+    },
+    {
+      "id": "neoforge",
+      "version": "21.1.259",
+      "display": "NeoForge"
+    },
+    {
+      "id": "parcool",
+      "version": "3.4.3.3",
+      "display": "ParCool!"
+    },
+    {
+      "id": "playeranimator",
+      "version": "2.0.4+1.21.1",
+      "display": "Player Animator"
+    },
+    {
+      "id": "simpleplanes",
+      "version": "5.3.9",
+      "display": "Simple Planes"
+    },
+    {
+      "id": "sls",
+      "version": "1.2.0",
+      "display": "Solo Leveling System [ADDON]"
+    },
+    {
+      "id": "hunter_society",
+      "version": "0.17.0.14",
+      "display": "Solo Leveling: Hunter Society"
+    },
+    {
+      "id": "slrdungeons",
+      "version": "0.34.1-beta",
+      "display": "SoloCraft: Dungeon Expansion"
+    },
+    {
+      "id": "slrforge",
+      "version": "1.0.0",
+      "display": "SoloCraft: Forgeworks"
+    },
+    {
+      "id": "sololeveling",
+      "version": "1.3.3",
+      "display": "SoloCraft: Reawakening"
+    },
+    {
+      "id": "wom",
+      "version": "2.0.178",
+      "display": "Weapons of miracle"
+    }
+  ],
+  "scope": "Expected diagnostic native profile independently taken from the previously authenticated actual required modern-native runtime."
+}

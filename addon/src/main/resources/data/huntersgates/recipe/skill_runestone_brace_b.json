@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:resonance_crystal"
+    },
+    {
+      "item": "sololeveling:mana_crystal_b"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:shield"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:skill_runestone_brace_b",
+    "count": 1
+  }
+}

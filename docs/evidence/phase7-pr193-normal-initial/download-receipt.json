@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-03T18:41:04.019361+00:00",
+  "artifact_id": 15759927575,
+  "artifact_name": "huntersgates-modern-journeys-7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "original_zip": "artifact-15759927575.zip",
+  "bytes": 18304985,
+  "sha256": "29c1db5c27256a84859a98573cfd2b1e3d9179eae1cc345cdd9524343a3c4c56",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 49,
+  "uncompressed_bytes": 20609615,
+  "disposable_extraction": "/tmp/phase7-ci-193-normal-original",
+  "download_source": "Exact connector-returned short-lived signed URL; not retained"
+}

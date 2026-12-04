@@ -245,4 +245,85 @@ public final class NativeSocietyPortalGameTests {
         } finally { carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(quarantine); data.setDirty(); }
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
+    public static void fixedPricePortalUsesExactWholeLotQuoteAndOriginalEscrow(GameTestHelper helper) {
+        var server=helper.getLevel().getServer();
+        var data=SocietyServices.nativeData(server);
+        var carrier=(SocietyServicesCarrier)(Object)data;
+        var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        try(var seller=TestHunters.awakened(helper);var buyer=TestHunters.awakened(helper)){
+            var state=new SocietyServicesState();carrier.hg$setServices(state);carrier.hg$setQuarantinedServices(null);
+            seller.state().golds=500;buyer.state().golds=1000;
+            var original=new ItemStack(Items.DIAMOND_SWORD);original.setDamageValue(71);
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,original.copy());
+            var first=SocietyPortal.handle(seller.player,request(0,Page.MARKET,"read",""));
+            helper.assertTrue(first.rows().stream().anyMatch(r->r.actions().stream().anyMatch(a->a.verb().equals("fixed_price_open"))),
+                "Eligible original held equipment has a fixed-price action");
+            var opened=SocietyPortal.handle(seller.player,new SocietyNetwork.Request(2,first.revision(),Page.MARKET,0,
+                "fixed_price_open","fixed-listing","100"));
+            helper.assertTrue(opened.status().equals("applied")&&seller.player.getMainHandItem().isEmpty()
+                &&state.commerce().lots().size()==1&&seller.state().golds==500,"Listing escrows the exact original without creating gold");
+            var lot=state.commerce().lots().getFirst();String id=lot.id.toString();
+            helper.assertTrue(lot.status==CommerceState.LotStatus.FIXED_PRICE
+                &&opened.rows().stream().anyMatch(r->r.id().equals(id)&&r.actions().stream().anyMatch(a->a.verb().equals("fixed_price_cancel"))),
+                "Seller sees the native fixed-price listing and cancellation action");
+            var offer=SocietyPortal.handle(buyer.player,request(0,Page.MARKET,"read",""));
+            var row=offer.rows().stream().filter(r->r.id().equals(id)).findFirst().orElseThrow();
+            helper.assertTrue(row.lines().contains("Fixed price · 100 gold total")&&row.title().endsWith("×1")
+                &&row.actions().stream().anyMatch(a->a.verb().equals("fixed_price_buy"))
+                &&row.actions().stream().noneMatch(a->a.verb().equals("auction_bid")||a.verb().equals("fixed_price_cancel")),
+                "Buyer sees the exact whole-lot price, not an auction or a foreign cancellation");
+            helper.assertTrue(row.lines().contains("Grade: UNGRADED · Rarity: UNCLASSIFIED · Type: UNCLASSIFIED")
+                &&row.lines().contains("Durability: "+(original.getMaxDamage()-71)+"/"+original.getMaxDamage())
+                &&row.lines().size()<=5,"Actual damaged original preview does not invent a grade");
+            var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(11,offer.revision(),Page.MARKET,0,"filter","","grade:S"));
+            helper.assertTrue(filtered.rows().stream().noneMatch(r->r.id().equals(id))
+                &&filtered.rows().stream().anyMatch(r->r.id().equals("proceeds")),"Grade filter retains payment access but excludes ungraded gear");
+            var ungraded=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(12,offer.revision(),Page.MARKET,0,"filter","","grade:ungraded"));
+            helper.assertTrue(ungraded.rows().stream().anyMatch(r->r.id().equals(id)),"Ungraded filter finds actual original");
+            var cleared=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(13,offer.revision(),Page.MARKET,0,"filter","",""));
+            helper.assertTrue(cleared.rows().stream().anyMatch(r->r.id().equals(id))&&buyer.state().golds==1000
+                &&lot.status==CommerceState.LotStatus.FIXED_PRICE&&state.commerce().payments().isEmpty(),
+                "Filtering and clearing preserve original custody and funds");
+            for(var bad:java.util.List.of(
+                new SocietyNetwork.Request(3,offer.revision(),Page.MARKET,0,"fixed_price_buy",id,"99"),
+                new SocietyNetwork.Request(4,offer.revision(),Page.MARKET,0,"fixed_price_cancel",id,"100"),
+                new SocietyNetwork.Request(5,offer.revision(),Page.SERVICES,0,"fixed_price_buy",id,"100"))){
+                var denied=SocietyPortal.handle(buyer.player,bad);
+                helper.assertTrue(denied.status().equals("denied")&&buyer.state().golds==1000
+                    &&state.commerce().payments().isEmpty()&&lot.status==CommerceState.LotStatus.FIXED_PRICE,
+                    "Stale price, foreign cancellation and wrong-page purchase leave the original and money unchanged");
+            }
+            var bought=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(6,offer.revision(),Page.MARKET,0,"fixed_price_buy",id,"100"));
+            helper.assertTrue(bought.status().equals("applied")&&buyer.state().golds==900
+                &&lot.owner.equals(CommerceState.Owner.player(buyer.player.getUUID()))&&lot.status==CommerceState.LotStatus.STORED
+                &&state.commerce().payments().size()==1&&state.commerce().payments().getFirst().amount==100,
+                "Native buyer wallet funds one original item and one seller payable");
+            var replay=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(7,bought.revision(),Page.MARKET,0,"fixed_price_buy",id,"100"));
+            helper.assertTrue(replay.status().equals("denied")&&buyer.state().golds==900,"The same purchase cannot be replayed");
+            var claimed=SocietyPortal.handle(buyer.player,request(replay.revision(),Page.MARKET,"lot_claim",id));
+            helper.assertTrue(claimed.status().equals("applied")&&ItemStack.matches(original,buyer.player.getMainHandItem())
+                &&lot.status==CommerceState.LotStatus.CLAIMED,"Warehouse claim returns the exact damaged original");
+            helper.assertTrue(SocietyPortal.handle(buyer.player,request(claimed.revision(),Page.MARKET,"lot_claim",id)).status().equals("denied"),
+                "The original cannot be claimed twice");
+            var paid=SocietyPortal.handle(seller.player,request(claimed.revision(),Page.MARKET,"proceeds_claim","proceeds"));
+            helper.assertTrue(paid.status().equals("applied")&&seller.state().golds==600
+                &&state.commerce().payments().isEmpty(),"Original seller receives exactly the buyer's debit");
+
+            seller.player.setItemInHand(InteractionHand.MAIN_HAND,original.copy());
+            var again=SocietyPortal.handle(seller.player,new SocietyNetwork.Request(8,paid.revision(),Page.MARKET,0,"fixed_price_open","fixed-listing","125"));
+            helper.assertTrue(again.status().equals("applied"),"Another actual original can be listed");
+            var second=state.commerce().lots().stream().filter(l->l.status==CommerceState.LotStatus.FIXED_PRICE).findFirst().orElseThrow();
+            var wrong=SocietyPortal.handle(seller.player,new SocietyNetwork.Request(9,again.revision(),Page.MARKET,0,"fixed_price_cancel",second.id.toString(),"124"));
+            helper.assertTrue(wrong.status().equals("denied")&&second.status==CommerceState.LotStatus.FIXED_PRICE,"Cancellation requires the exact displayed price");
+            var cancel=SocietyPortal.handle(seller.player,new SocietyNetwork.Request(10,wrong.revision(),Page.MARKET,0,"fixed_price_cancel",second.id.toString(),"125"));
+            helper.assertTrue(cancel.status().equals("applied")&&second.status==CommerceState.LotStatus.STORED
+                &&state.commerce().payments().isEmpty()&&seller.state().golds==600,"Cancellation returns only the original, with no debit");
+            helper.assertTrue(SocietyPortal.handle(seller.player,request(cancel.revision(),Page.MARKET,"lot_claim",second.id.toString())).status().equals("applied")
+                &&ItemStack.matches(original,seller.player.getMainHandItem()),"Cancelled original is collectable once");
+        }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+        helper.succeed();
+    }
+
 }

@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-12-03T23:55:09.411721+00:00",
+  "completed_utc": "2026-12-03T23:56:53.164358+00:00",
+  "exit_code": 1,
+  "source": "/tmp/phase7-main-preview-f9e565903538",
+  "base": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+  "candidate": "c165529a82719c90a8a3451d6687f5b7e06a32d6",
+  "scope": "Uncommitted local integration; Python suite only",
+  "log": "/tmp/phase7-main-review-evidence-f9e565903538/python-full.log"
+}

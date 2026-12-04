@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "TCT",
+    " S "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:mithril_ingot"
+    },
+    "C": {
+      "item": "sololeveling:mana_crystal_c"
+    },
+    "T": {
+      "item": "minecraft:string"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:mithril_repeater",
+    "count": 1
+  }
+}

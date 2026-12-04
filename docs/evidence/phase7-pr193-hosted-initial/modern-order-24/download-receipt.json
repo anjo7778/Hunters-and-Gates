@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-03T17:45:30.565022+00:00",
+  "artifact_id": 15755412514,
+  "artifact_name": "huntersgates-modern-order-24-7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "original_zip": "artifact-15755412514.zip",
+  "bytes": 287726,
+  "sha256": "701cadf45105b8e17f8c151053a643e3cf93a1103fed638d334bad25543434be",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 7,
+  "uncompressed_bytes": 1611842,
+  "disposable_extraction": "/tmp/phase7-ci-193-recovery/modern-order-24/original",
+  "download_source": "Exact connector-returned short-lived signed URL; not retained"
+}

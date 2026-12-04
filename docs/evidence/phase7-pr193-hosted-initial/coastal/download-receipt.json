@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-03T17:45:30.669520+00:00",
+  "artifact_id": 15754267555,
+  "artifact_name": "huntersgates-modern-coastal-ferry-7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "original_zip": "artifact-15754267555.zip",
+  "bytes": 2989337,
+  "sha256": "d8664a0d1b91adce7bfdaf8a1df23c04db70ca7d74ff9beb9e091fd044213149",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 11,
+  "uncompressed_bytes": 3570061,
+  "disposable_extraction": "/tmp/phase7-ci-193-recovery/coastal/original",
+  "download_source": "Exact connector-returned short-lived signed URL; not retained"
+}

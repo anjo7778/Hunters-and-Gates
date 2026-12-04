@@ -1,0 +1,14 @@
+{
+  "/tmp/phase7-main-review-evidence-f9e565903538/native-focused/heap.gradle": {
+    "bytes": 292,
+    "sha256": "69406f137789194aca24269bcf7e05f3cf3433afc9657724b5ead6b71bcbd1bc"
+  },
+  "/tmp/phase7-main-review-evidence-f9e565903538/native-focused/launch-capture.gradle": {
+    "bytes": 1602,
+    "sha256": "5ba780dbf8bf5720ae5660b8d5274d4641c305ffaffa3e5d0e90d745fb1c704a"
+  },
+  "/tmp/phase7-main-review-evidence-f9e565903538/native-focused/run-focused.py": {
+    "bytes": 18945,
+    "sha256": "197ada9097eefd0fc3b14eabbff43a45c082e345a619ce3805a4135ef904a6de"
+  }
+}

@@ -1,0 +1,254 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java
+index 78755aa7d6..a45caf015b 100644
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java
+@@ -44,6 +44,9 @@ import net.minecraft.core.Direction;
+ import net.minecraft.core.HolderLookup;
+ import net.minecraft.gametest.framework.GameTest;
+ import net.minecraft.gametest.framework.GameTestHelper;
++import net.minecraft.gametest.framework.GameTestInfo;
++import net.minecraft.gametest.framework.GameTestListener;
++import net.minecraft.gametest.framework.GameTestRunner;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.nbt.Tag;
+ import net.minecraft.server.level.ServerLevel;
+@@ -319,43 +322,102 @@ public final class NativeSocietyCityLifeGameTests {
+         }helper.succeed();
+     }
+ 
+-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
++    @GameTest(template="empty",batch="huntersgates_training_native_commit",timeoutTicks=160)
+     public static void laboratoryRecordsFundedAndRefinedNativeCommitsOnce(GameTestHelper helper)throws Exception{
+-        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+-            openPowerLaboratory(helper,fixture,actor,PowerFamily.SANS);
+-            String funded="sans_battle_trance",refined="sans_bone_armor";
+-            var receipts=new ArrayList<NativeCastCommits.Receipt>();
+-            double before=net.solocraft.api.HunterMana.current(actor.player);
+-            try(var watch=NativeCastCommits.observe(actor.player,100,receipts::add).orElseThrow()){
+-                net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,PowerAbilities.byId(funded).name());
+-                var sources=fixture.level.getEntitiesOfClass(SansStanceController.class,actor.player.getBoundingBox().inflate(24),e->e.ownedBy(actor.player));
+-                helper.assertTrue(sources.size()==1&&sources.getFirst().fundedActive()&&receipts.size()==1
+-                        &&receipts.getFirst().abilityId().equals(funded)&&receipts.getFirst().paidAmount()>0
+-                        &&net.solocraft.api.HunterMana.current(actor.player)==before-receipts.getFirst().paidAmount(),
+-                        "A funded laboratory controller records one actual completed native payment");
+-                sources.getFirst().tick();helper.assertTrue(SansCombatStates.battleTrance(actor.player),"The paid controller activates its real native stance");
+-                double paid=net.solocraft.api.HunterMana.current(actor.player);
+-                net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,PowerAbilities.byId(funded).name());
+-                TrainingService.committed(actor.player,receipts.getFirst());
+-                helper.assertTrue(receipts.size()==1&&net.solocraft.api.HunterMana.current(actor.player)==paid,
+-                        "Cooldown refusal and repeated observation cannot charge or repeat the committed experiment");
+-                helper.assertTrue(SansSustainedProfiles.select(actor.player,SansSustainedProfiles.Mode.ARMOR,true),"The original root and separate refinement qualification are present");
+-                net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,PowerAbilities.byId(refined).name());
+-                var formations=fixture.level.getEntitiesOfClass(PowerFormationEntity.class,actor.player.getBoundingBox().inflate(24),e->e.ownedBy(actor.player));
+-                helper.assertTrue(formations.size()==1&&formations.getFirst().refinementMode()==SansSustainedProfiles.Mode.ARMOR
+-                        &&formations.getFirst().fundedActive()&&receipts.size()==2&&receipts.getLast().abilityId().equals(refined),
+-                        "The refinement's native committed allocation is observed despite its separate engine path");
+-                TrainingService.stop(actor.player,true,"Committed native laboratory");
+-                helper.assertTrue(sources.getFirst().isRemoved()&&formations.getFirst().isRemoved()&&!SansCombatStates.hasPaidActive(actor.player)
+-                        &&fixture.state.reports().stream().anyMatch(r->r.reason().equals("Committed native laboratory · tested "+funded+","+refined)),
+-                        "The report lists each committed ability once and shared cleanup removes both paid sources");
+-            }
+-            helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"A separate paid room reservation can begin");
+-            for(var receipt:receipts)TrainingService.committed(actor.player,receipt);
+-            TrainingService.stop(actor.player,true,"Fresh laboratory without casts");
+-            helper.assertTrue(fixture.state.reports().stream().anyMatch(r->r.reason().equals("Fresh laboratory without casts")),
+-                    "Even same-tick retained native receipts cannot be replayed into the new cast session");
+-        }helper.succeed();
++        var fixture=new Fixture(helper,true);TestHunters actor;
++        try{actor=TestHunters.awakened(helper);}catch(Exception|Error error){fixture.close();throw error;}
++        var chunks=new ArrayList<net.minecraft.world.level.ChunkPos>();
++        var ownedTickets=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] closed={false};
++        Runnable cleanup=()->{
++            if(closed[0])return;closed[0]=true;
++            try{fixture.close();}finally{try{PowerCombat.clear(actor.player);}finally{try{actor.close();}
++                finally{for(var chunk:ownedTickets)fixture.level.setChunkForced(chunk.x,chunk.z,false);}}}
++        };
++        helper.testInfo.addListener(new GameTestListener(){
++            @Override public void testStructureLoaded(GameTestInfo test){}
++            @Override public void testPassed(GameTestInfo test,GameTestRunner runner){cleanup.run();}
++            @Override public void testFailed(GameTestInfo test,GameTestRunner runner){cleanup.run();}
++            @Override public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner){cleanup.run();}
++        });
++        try{
++            fixture.buildArena();prepareLaboratoryPower(helper,fixture,actor,PowerFamily.SANS);fixture.registerPlayer(actor.player);
++            var arena=fixture.training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
++            for(int x=Math.floorDiv(arena.minX(),16);x<=Math.floorDiv(arena.maxX(),16);x++)
++                for(int z=Math.floorDiv(arena.minZ(),16);z<=Math.floorDiv(arena.maxZ(),16);z++){
++                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);chunks.add(chunk);
++                    if(!fixture.level.getForcedChunks().contains(chunk.toLong())){
++                        fixture.level.setChunkForced(x,z,true);ownedTickets.add(chunk);
++                    }
++                }
++            // This asynchronous fixture owns the temporary city state until cleanup,
++            // so its separate batch cannot overlap another city fixture's state swap.
++            helper.onEachTick(()->{
++                if(closed[0]||chunks.stream().anyMatch(chunk->!fixture.level.areEntitiesLoaded(chunk.toLong())
++                        ||!fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),arena.minY(),chunk.getMiddleBlockZ()))))return;
++                try{
++                    helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),
++                            "The original laboratory opens after actual native entity IO and ticking readiness");
++                    TrainingService.tick(fixture.level.getServer(),fixture.state);
++                    helper.assertTrue(TrainingService.active(actor.player)&&fixture.level.isPositionEntityTicking(actor.player.blockPosition()),
++                            "The participant and refinement source occupy a genuinely entity-ticking room");
++                    verifyFundedAndRefinedLaboratory(helper,fixture,actor);helper.succeed();
++                }finally{cleanup.run();}
++            });
++        }catch(Exception|Error error){cleanup.run();throw error;}
++    }
++
++    private static void verifyFundedAndRefinedLaboratory(GameTestHelper helper,Fixture fixture,TestHunters actor){
++        String funded="sans_battle_trance",refined="sans_bone_armor";
++        var receipts=new ArrayList<NativeCastCommits.Receipt>();
++        double before=net.solocraft.api.HunterMana.current(actor.player);
++        try(var watch=NativeCastCommits.observe(actor.player,100,receipts::add).orElseThrow()){
++            net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,PowerAbilities.byId(funded).name());
++            var sources=fixture.level.getEntitiesOfClass(SansStanceController.class,actor.player.getBoundingBox().inflate(24),e->e.ownedBy(actor.player));
++            helper.assertTrue(sources.size()==1&&sources.getFirst().fundedActive()&&receipts.size()==1
++                    &&receipts.getFirst().abilityId().equals(funded)&&receipts.getFirst().paidAmount()>0
++                    &&net.solocraft.api.HunterMana.current(actor.player)==before-receipts.getFirst().paidAmount(),
++                    "A funded laboratory controller records one actual completed native payment");
++            sources.getFirst().tick();helper.assertTrue(SansCombatStates.battleTrance(actor.player),"The paid controller activates its real native stance");
++            double paid=net.solocraft.api.HunterMana.current(actor.player);
++            net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,PowerAbilities.byId(funded).name());
++            TrainingService.committed(actor.player,receipts.getFirst());
++            helper.assertTrue(receipts.size()==1&&net.solocraft.api.HunterMana.current(actor.player)==paid,
++                    "Cooldown refusal and repeated observation cannot charge or repeat the committed experiment");
++            helper.assertTrue(SansSustainedProfiles.select(actor.player,SansSustainedProfiles.Mode.ARMOR,true),"The original root and separate refinement qualification are present");
++            var ability=PowerCatalog.get().abilities().get(refined);
++            helper.assertTrue(TrainingService.permits(actor.player,ability)&&com.huntersandgates.platform.PowerEvolution.canUse(actor.player,ability)
++                    &&com.huntersandgates.integration.NativeHunterAccess.hasLearned(actor.player,ability.name()),
++                    "The four-node refinement remains learned, eligible and permitted by the unchanged laboratory bounds");
++            double beforeRefinement=net.solocraft.api.HunterMana.current(actor.player);
++            int quote=NativeCastCommits.previewPlayerMana(actor.player,ability);
++            boolean returned=net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,PowerAbilities.byId(refined).name());
++            var formations=fixture.level.getEntitiesOfClass(PowerFormationEntity.class,actor.player.getBoundingBox().inflate(24),e->e.ownedBy(actor.player));
++            helper.assertTrue(formations.size()==1&&formations.getFirst().refinementMode()==SansSustainedProfiles.Mode.ARMOR
++                    &&formations.getFirst().fundedActive()&&formations.getFirst().renderAdmitted()
++                    &&receipts.size()==2&&receipts.getLast().abilityId().equals(refined),
++                    "The refinement's native committed allocation is observed despite its separate engine path; returned="+returned
++                            +", receipts="+receipts.stream().map(NativeCastCommits.Receipt::abilityId).toList()
++                            +", sources="+formations.size()+", modes="+formations.stream().map(PowerFormationEntity::refinementMode).toList()
++                            +", funded="+formations.stream().map(PowerFormationEntity::fundedActive).toList()
++                            +", ticking="+fixture.level.isPositionEntityTicking(actor.player.blockPosition())
++                            +", mana="+net.solocraft.api.HunterMana.current(actor.player)+", quote="+quote
++                            +", cooldown="+net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",refined));
++            helper.assertTrue(quote>0&&receipts.getLast().paidAmount()==quote
++                    &&net.solocraft.api.HunterMana.current(actor.player)==beforeRefinement-quote
++                    &&net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",refined),
++                    "The exact original refinement quote is paid once with its native cooldown");
++            helper.assertTrue(SansCombatStates.battleTrance(actor.player)&&sources.getFirst().fundedActive(),
++                    "Armor is not an exclusive stance and leaves the independently paid Battle Trance active");
++            TrainingService.stop(actor.player,true,"Committed native laboratory");
++            helper.assertTrue(sources.getFirst().isRemoved()&&formations.getFirst().isRemoved()&&!SansCombatStates.hasPaidActive(actor.player)
++                    &&fixture.state.reports().stream().anyMatch(r->r.reason().equals("Committed native laboratory · tested "+funded+","+refined)),
++                    "The report lists each committed ability once and shared cleanup removes both paid sources");
++        }
++        helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"A separate paid room reservation can begin");
++        for(var receipt:receipts)TrainingService.committed(actor.player,receipt);
++        TrainingService.stop(actor.player,true,"Fresh laboratory without casts");
++        helper.assertTrue(fixture.state.reports().stream().anyMatch(r->r.reason().equals("Fresh laboratory without casts")),
++                "Even same-tick retained native receipts cannot be replayed into the new cast session");
+     }
+ 
+     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java
+index bdfe2a881e..ff882cb48a 100644
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java
+@@ -1,6 +1,7 @@
+ package com.huntersandgates.test;
+ 
+ import com.huntersandgates.entity.PowerConstructEntity;
++import com.huntersandgates.platform.EntityDepartureCleanup;
+ import com.huntersandgates.platform.PowerCatalog;
+ import com.huntersandgates.platform.PowerEngine;
+ import com.huntersandgates.platform.PowerRuntime;
+@@ -194,7 +195,16 @@ public final class NativeSocietyCombatGameTests {
+         trackingLoss(helper, true);
+     }
+ 
++    @GameTest(template = "empty", batch = "huntersgates_tracking_repeated", timeoutTicks = 60)
++    public static void nativeRepeatedTrackingLossRetiresTheReplacementActorSession(GameTestHelper helper) {
++        trackingLoss(helper, true, true);
++    }
++
+     private static void trackingLoss(GameTestHelper helper, boolean replaceSession) {
++        trackingLoss(helper, replaceSession, false);
++    }
++
++    private static void trackingLoss(GameTestHelper helper, boolean replaceSession, boolean repeatDeparture) {
+         Fixture fixture = fixture(helper, PowerFamily.SANS);
+         var hunter = fixture.hunter();
+         var chunk = new net.minecraft.world.level.ChunkPos(hunter.blockPosition());
+@@ -248,6 +258,30 @@ public final class NativeSocietyCombatGameTests {
+                 PowerCombat.clear(hunter);
+                 newerSession = PowerCombat.castSession(hunter);
+             } else newerSession = null;
++            if(repeatDeparture) {
++                helper.assertTrue(newerSession != null && !newerSession.equals(session)
++                                && EntityDepartureCleanup.pending(hunter, EntityDepartureCleanup.Owner.COMBAT)
++                                && helper.getLevel().getEntity(hunter.getUUID()) == hunter,
++                        "The replacement state exists on the re-tracked native actor before the original cleanup drains");
++                RuntimeException repeatedFailure = null;
++                try {
++                    sections.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.HIDDEN);
++                    helper.assertTrue(EntityDepartureCleanup.pending(hunter, EntityDepartureCleanup.Owner.COMBAT)
++                                    && !PowerCombat.isCurrentSession(hunter, newerSession)
++                                    && !PowerCombat.eligible(hunter, PowerFamily.SANS),
++                            "A second native leave retains the pending fence for the replacement state");
++                } catch (RuntimeException failure) {
++                    repeatedFailure = failure;
++                    throw failure;
++                } finally {
++                    try {
++                        sections.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.TICKING);
++                    } catch (RuntimeException restoration) {
++                        if (repeatedFailure != null) repeatedFailure.addSuppressed(restoration);
++                        else throw restoration;
++                    }
++                }
++            }
+             helper.runAfterDelay(2, () -> {
+                 try {
+                     helper.assertTrue(bodies.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved)
+@@ -255,7 +289,10 @@ public final class NativeSocietyCombatGameTests {
+                             "The next native server tick retires the exact old combat bodies and session");
+                     helper.assertTrue(!hunter.isRemoved() && !fixture.target().isRemoved(),
+                             "Ordinary native bodies are preserved by deferred owned-body cleanup");
+-                    if(newerSession != null)helper.assertTrue(PowerCombat.isCurrentSession(hunter, newerSession),
++                    if(repeatDeparture)helper.assertTrue(!EntityDepartureCleanup.pending(hunter)
++                                    && !PowerCombat.isCurrentSession(hunter, newerSession),
++                            "The deduplicated native cleanup retires a replacement state that also departed");
++                    else if(newerSession != null)helper.assertTrue(PowerCombat.isCurrentSession(hunter, newerSession),
+                             "An independently created newer session is not cleared by stale retirement");
+                 } finally {
+                     fixture.close();
+diff --git a/addon/src/main/java/com/huntersandgates/power/PowerCombat.java b/addon/src/main/java/com/huntersandgates/power/PowerCombat.java
+index a5a44dec39..2d08966656 100644
+--- a/addon/src/main/java/com/huntersandgates/power/PowerCombat.java
++++ b/addon/src/main/java/com/huntersandgates/power/PowerCombat.java
+@@ -508,7 +508,15 @@ public final class PowerCombat {
+     @SubscribeEvent public static void npcLeaves(EntityLeaveLevelEvent event) {
+         if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter){
+             if(hunter.isAlwaysTicking())clear(hunter);
+-            else EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->clear(hunter));
++            else {
++                // Mark every departing state even when the central queue coalesces leaves.
++                // A synchronous clear may establish a newer state before this work drains.
++                STATES.computeIfAbsent(hunter,State::new).retiring=true;
++                EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->{
++                    State current=STATES.get(hunter);
++                    if(current==null||current.retiring)clear(hunter);
++                });
++            }
+         }
+     }
+ 
+@@ -636,6 +644,7 @@ public final class PowerCombat {
+         long mantleUntil;
+         long lastGuardTick = Long.MIN_VALUE;
+         boolean kineticReleasing;
++        boolean retiring;
+         State(LivingEntity actor) {
+             charge = KineticCharge.standard(actor.level().getGameTime());
+             npcFamily=actor instanceof HunterEntity hunter?NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null):null;

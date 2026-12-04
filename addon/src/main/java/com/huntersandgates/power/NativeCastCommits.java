@@ -422,7 +422,8 @@ public final class NativeCastCommits {
             if(frame.funded&&!(returned&&result&&frame.funding!=null&&frame.funding.active()&&valid(frame)
                     &&(frame.payment==PaymentKind.PLAYER_MANA?frame.spent&&frame.cooldown:frame.managedCommitted)))abort(frame);
             if(stack.peek()!=frame){stack.clear();throw new IllegalStateException("Native cast scopes closed out of order");}stack.pop();if(stack.isEmpty())CALLS.remove();}
-        if(result&&valid(frame)&&(!frame.funded||frame.funding!=null&&frame.funding.active())&&(frame.payment==PaymentKind.PLAYER_MANA
+        if(result&&valid(frame)&&(!frame.profiled||frame.profileCommitted)
+                &&(!frame.funded||frame.funding!=null&&frame.funding.active())&&(frame.payment==PaymentKind.PLAYER_MANA
                 ?frame.context!=null&&frame.executed&&frame.useful&&frame.context.executionModifierUsed()>0&&frame.spent&&frame.cooldown
                 :frame.managedCommitted)){
             if(frame.funding!=null)frame.funding.committed=true;
@@ -449,6 +450,9 @@ public final class NativeCastCommits {
         // Fix qualifications at the commit boundary, before any observer or deferred
         // callback can move a character or recursively enter another native cast.
         var qualified=frame.audience.stream().filter(w->w.live()&&w.qualifies()).toList();
+        // Laboratory evidence follows this same completed native admission, including
+        // funded controllers and refinements. Useful execution alone is not payment.
+        notify(value->com.huntersandgates.citylife.TrainingService.committed(frame.actor,value),receipt);
         for(var watch:qualified)if(valid(frame)&&watch.live()&&watch.qualifies())notify(watch.observer,receipt);
         for(var deferred:frame.deferred)if(valid(frame)&&deferred.lease().valid(frame.actor))notify(deferred.action(),receipt);
     }

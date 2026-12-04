@@ -1,0 +1,10 @@
+[
+  {
+    "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+    "before_sha256": "384520d1362064dc5234e6759a0043ef500787a6c51482a5101f6a84f01bea73"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java",
+    "before_sha256": "bdc560f88db1089634eca09528eb51a8c2673b27eb4f643ee6b73d47e75b647a"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "run_id": 47206962628,
+  "job_id": 144613678191,
+  "source": "Complete original decoded GitHub job log; UTF-8 bytes preserved losslessly",
+  "original_bytes": 179255,
+  "original_sha256": "0d7af1fb36ac641419c0757c846fdc4c6a6eec0faf10402f153aeadf689bd32e",
+  "archive": "job-original.log.gz",
+  "compressed_bytes": 34332,
+  "compressed_sha256": "30f1006db628d24e9dc417c62778bea1b3326d0974aacfcde2fce50820f0cf24"
+}

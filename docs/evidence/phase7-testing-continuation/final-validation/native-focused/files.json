@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "files": {
+    "README.md": {
+      "bytes": 5045,
+      "sha256": "40c61a6e242760e4dc40b0340e9cf1e7aa228fcf075314da59582906b048609c"
+    },
+    "RunGameTask.javap.txt": {
+      "bytes": 3276,
+      "sha256": "c93a5171b82f880faf23f60a95017b8eac5cd730b70422ed823635dc8992f435"
+    },
+    "gameTestServerLegacyClasspath.txt": {
+      "bytes": 12193,
+      "sha256": "e9fa2893c6e2b3de752a51c5b2ebff61b5abc46ad175020d1ba98df7bebd4633"
+    },
+    "gameTestServerLog4j2.xml": {
+      "bytes": 5960,
+      "sha256": "c030dc5b9a8973363bc89d49ba493f5f48b770a21bfc67a53d6ec5c98a2bc1a6"
+    },
+    "gameTestServerRunProgramArgs.txt": {
+      "bytes": 288,
+      "sha256": "3136b281bde3c971bf498b7a3df6b2a202875a799d428b5a82547b5a180dc985"
+    },
+    "gameTestServerRunVmArgs.txt": {
+      "bytes": 2578,
+      "sha256": "0b89b89aa481aefd511e14a0622d2e09f36c514f451bf2cafc3c03664f6cc118"
+    },
+    "gametest-results.xml": {
+      "bytes": 805,
+      "sha256": "0631312ab9e5a131607289579f6101b0ff449da55fee4427323c2738b93382c8"
+    },
+    "heap.gradle": {
+      "bytes": 292,
+      "sha256": "69406f137789194aca24269bcf7e05f3cf3433afc9657724b5ead6b71bcbd1bc"
+    },
+    "launch-capture.gradle": {
+      "bytes": 1435,
+      "sha256": "9a563e2eaf819572253bf83165e865194b4c5279d36535fbb97ead50c7a5a95b"
+    },
+    "native-launch.json": {
+      "bytes": 21315,
+      "sha256": "b5f492145411ac66eaa873018c2e5e3bad85d91a99ffa2fe57b7ee9470290913"
+    },
+    "native-preflight.json": {
+      "bytes": 371,
+      "sha256": "8f120df2ebd9ec7728ab788c02424861fc2595b3b1cacec0a4c98d4dc9943870"
+    },
+    "native-process.json": {
+      "bytes": 69,
+      "sha256": "e861d5ee56eeeec362b3fef6c087852d617aac03ec85c254570949768c71d881"
+    },
+    "native.log": {
+      "bytes": 83352,
+      "sha256": "ca3844a107ab5a156312f28d1f6ed0cbe3277a630e3d719558fc0633e11db8ae"
+    },
+    "observed-native-proof.json": {
+      "bytes": 3732,
+      "sha256": "36e76043c372a2934bd3e996a3cfbec785277fdfdfea2cfafac0b3200add5a10"
+    },
+    "observed-native-proof.txt": {
+      "bytes": 3169,
+      "sha256": "4956668c93c167552257f6ed5af5db76350c33d22429fad1b61452e638a7def2"
+    },
+    "prepare-input.json": {
+      "bytes": 1963,
+      "sha256": "c4170f32af0c9e7980ad333756790b91a9e81acebae20beb575d34a0436e971f"
+    },
+    "prepare-result.json": {
+      "bytes": 330,
+      "sha256": "f14e97e5fa71caa33f430765a47a61743650a5296db9ffd06da09a58e79c9bbb"
+    },
+    "prepare.log": {
+      "bytes": 1549,
+      "sha256": "bfa7775817fc407fadd2fdd3629a31ce8c880905f948e1f50291e14f55273f43"
+    },
+    "prepared-world-inputs.json": {
+      "bytes": 1482,
+      "sha256": "779a0d61c4ec84c236861afebb9228c1b97aec6df1303febb6a3f7c19af320c7"
+    },
+    "receipt.json": {
+      "bytes": 7153,
+      "sha256": "f741f220c9a94980eb9192cf70b715aeafc2cd217174329efe8474909e97c703"
+    },
+    "run-focused.py": {
+      "bytes": 13488,
+      "sha256": "4cfac50e8e649b9fa6cefa604633bea4ebe6d926fd76492197eba69f407652fd"
+    },
+    "run-input.json": {
+      "bytes": 21381,
+      "sha256": "dcc1b7246433e8522944eb428899b617289ed3fdcc139e721c0dec84c7c93c8f"
+    },
+    "run-result.json": {
+      "bytes": 1530,
+      "sha256": "243e9af00ec2310ed762ff00bbca16798b61abe714b29f0d95bc37cf3a135555"
+    },
+    "runtime-inputs.json": {
+      "bytes": 957687,
+      "sha256": "598eedea850e101ddf0814c1aee810ead7da182af405c772aab0a9472a445c77"
+    },
+    "selection.json": {
+      "bytes": 1528,
+      "sha256": "e2690e4960ee6df56c8057e3e0faeb8dd7808eeebd30a043e9d4172600d13df7"
+    },
+    "source-inputs.json": {
+      "bytes": 4804,
+      "sha256": "6a3e3e802b02d060b95ba8f510c357a557d98fbae16c83d24e5cb94506b51eee"
+    },
+    "unchanged-tests.json": {
+      "bytes": 1724,
+      "sha256": "429f58e8a6dc1365613d30b48d830f4475183b95c7fe39b320bc9fd8240f6fe1"
+    }
+  }
+}

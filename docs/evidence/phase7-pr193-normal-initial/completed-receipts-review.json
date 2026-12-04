@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "original_result_sha256": "0266e428708ae828d71f9fdd2bb3d7abc23eadb5b8ef0fdd7a95390dee3ed7d3",
+  "full_normal_status": "failed",
+  "full_strict_validation": "failed at original run status; no gate altered or bypassed",
+  "scope": "Scoped offline checks of existing receipts only; not full journey acceptance. Original fare, samples and AIR schedule/fleet subroutines remain unchanged. No final saved fleet or missing receipt synthesized.",
+  "completed_journeys": [
+    {
+      "name": "bus",
+      "ticket": "2947e50f-96c5-47cc-9c85-1a09a6c692f9",
+      "fare": 1,
+      "gold_before": 929936,
+      "gold_after": 929935,
+      "original_fare_subroutine": "passed",
+      "legs": [],
+      "original_samples_subroutine": "passed",
+      "sample_count": 7,
+      "sampled_distance_metres": 178.22320971739126,
+      "native_entity": "7a570a4a-21a6-35ac-a785-4a57f7b93dbc",
+      "native_vehicle": "0cceb3ac-fee2-373b-8684-fd270f4b9980",
+      "native_ticks": 562,
+      "route_preload_requests": 0
+    },
+    {
+      "name": "border_taxi",
+      "ticket": "59146091-d8c7-4e29-bc24-ba803eaf262f",
+      "fare": 14,
+      "gold_before": 929935,
+      "gold_after": 929921,
+      "original_fare_subroutine": "passed",
+      "legs": [],
+      "original_samples_subroutine": "passed",
+      "sample_count": 58,
+      "sampled_distance_metres": 1667.9335562392025,
+      "native_entity": "f2230280-0e57-3dab-b827-2daa96ca39f0",
+      "native_vehicle": "2d460e24-c984-365d-b08e-6e0343a9fddd",
+      "native_ticks": 5718,
+      "route_preload_requests": 0
+    },
+    {
+      "name": "international_train",
+      "ticket": "2ecbe1c1-705a-480f-b4b2-8f1ad765f193",
+      "fare": 2,
+      "gold_before": 908321,
+      "gold_after": 908319,
+      "original_fare_subroutine": "passed",
+      "legs": [
+        {
+          "leg": 1,
+          "mode": "INTERNATIONAL_RAIL",
+          "native_vehicle": "6633057196247224467",
+          "native_model": "light_rail_3r_rht",
+          "sample_count": 36,
+          "original_samples_subroutine": "passed",
+          "sampled_distance_metres": 1550.6962999877223,
+          "reported_travelled_metres": 1555.625676906514,
+          "maximum_altitude": 92.97448374276864,
+          "countries": [
+            0,
+            1
+          ],
+          "native_door": {
+            "world_target": [
+              -774.125,
+              85.05,
+              -433.0
+            ],
+            "native_platform_validation": true,
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_model": "light_rail_3r_rht",
+            "car": 0
+          },
+          "native_alighting": {
+            "server_position": [
+              426.5,
+              85.0,
+              -126.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "6633057196247224467",
+            "leg": 1,
+            "client_position_after_exit": [
+              426.5,
+              85.0,
+              -126.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "1379922096219745495",
+            "distance_squared": 0.0,
+            "expected_platform_position": [
+              426.5,
+              85.0,
+              -126.5
+            ],
+            "client_tick_after_exit": 18704,
+            "journey": "international_train",
+            "server_tick": 18704
+          },
+          "wait_observations": {
+            "scope": "Recorded native clock, schedule equality and actual boarding/alighting identity only; saved-fleet/reopen requirements not evaluated.",
+            "policy": "finite_native_train_rotation_v1",
+            "progress_samples": 126,
+            "entry_server_tick": 12180,
+            "last_server_tick": 17241,
+            "entry_native_millis": 1796319368482,
+            "last_native_millis": 1796319621532,
+            "elapsed_native_millis": 253050,
+            "last_retained_wall_millis": 252986,
+            "maximum_retained_poll_gap_millis": 2070,
+            "budget_millis": 2207100,
+            "remaining_native_millis_at_last_retained_poll": 1954050,
+            "clock_arithmetic_consistent": true,
+            "completion_observed": true
+          }
+        }
+      ],
+      "exact_transaction_ticket_and_wallet": true
+    },
+    {
+      "name": "return_train",
+      "ticket": "f097801e-071b-4288-af96-c10f67781af4",
+      "fare": 2,
+      "gold_before": 908319,
+      "gold_after": 908317,
+      "original_fare_subroutine": "passed",
+      "legs": [
+        {
+          "leg": 1,
+          "mode": "INTERNATIONAL_RAIL",
+          "native_vehicle": "-2685774725203464848",
+          "native_model": "light_rail_3r_rht",
+          "sample_count": 36,
+          "original_samples_subroutine": "passed",
+          "sampled_distance_metres": 1549.3176841395466,
+          "reported_travelled_metres": 1561.6553388281197,
+          "maximum_altitude": 92.9749997107857,
+          "countries": [
+            1,
+            0
+          ],
+          "native_door": {
+            "world_target": [
+              424.875,
+              85.05,
+              -129.0
+            ],
+            "native_platform_validation": true,
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_model": "light_rail_3r_rht",
+            "car": 0
+          },
+          "native_alighting": {
+            "server_position": [
+              -772.5,
+              85.0,
+              -430.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "-2685774725203464848",
+            "leg": 1,
+            "client_position_after_exit": [
+              -772.5,
+              85.0,
+              -430.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "-38320956944642896",
+            "distance_squared": 0.0,
+            "expected_platform_position": [
+              -772.5,
+              85.0,
+              -430.5
+            ],
+            "client_tick_after_exit": 30743,
+            "journey": "return_train",
+            "server_tick": 30744
+          },
+          "wait_observations": {
+            "scope": "Recorded native clock, schedule equality and actual boarding/alighting identity only; saved-fleet/reopen requirements not evaluated.",
+            "policy": "finite_native_train_rotation_v1",
+            "progress_samples": 260,
+            "entry_server_tick": 18785,
+            "last_server_tick": 29295,
+            "entry_native_millis": 1796319698732,
+            "last_native_millis": 1796320224232,
+            "elapsed_native_millis": 525500,
+            "last_retained_wall_millis": 525492,
+            "maximum_retained_poll_gap_millis": 2182,
+            "budget_millis": 1803300,
+            "remaining_native_millis_at_last_retained_poll": 1277800,
+            "clock_arithmetic_consistent": true,
+            "completion_observed": true
+          }
+        }
+      ],
+      "exact_transaction_ticket_and_wallet": true
+    },
+    {
+      "name": "metro_transfer",
+      "ticket": "a7f976ed-eda6-44f2-bbbb-b0ad647d814e",
+      "fare": 4,
+      "gold_before": 908317,
+      "gold_after": 908313,
+      "original_fare_subroutine": "passed",
+      "legs": [
+        {
+          "leg": 1,
+          "mode": "METRO",
+          "native_vehicle": "-2685774725203464848",
+          "native_model": "light_rail_3r_rht",
+          "sample_count": 19,
+          "original_samples_subroutine": "passed",
+          "sampled_distance_metres": 589.6841364792436,
+          "reported_travelled_metres": 650.4719125616909,
+          "maximum_altitude": 91.0,
+          "countries": [
+            1
+          ],
+          "native_door": {
+            "world_target": [
+              286.125,
+              85.05,
+              -193.0
+            ],
+            "native_platform_validation": true,
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_model": "light_rail_3r_rht",
+            "car": 0
+          },
+          "native_alighting": {
+            "server_position": [
+              426.5,
+              85.0,
+              -126.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "-2685774725203464848",
+            "leg": 1,
+            "client_position_after_exit": [
+              426.5,
+              85.0,
+              -126.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "1379922096219745495",
+            "distance_squared": 0.0,
+            "expected_platform_position": [
+              426.5,
+              85.0,
+              -126.5
+            ],
+            "client_tick_after_exit": 36582,
+            "journey": "metro_transfer",
+            "server_tick": 36583
+          },
+          "wait_observations": {
+            "scope": "Recorded native clock, schedule equality and actual boarding/alighting identity only; saved-fleet/reopen requirements not evaluated.",
+            "policy": "finite_native_train_rotation_v1",
+            "progress_samples": 124,
+            "entry_server_tick": 30837,
+            "last_server_tick": 35821,
+            "entry_native_millis": 1796320301332,
+            "last_native_millis": 1796320550532,
+            "elapsed_native_millis": 249200,
+            "last_retained_wall_millis": 249210,
+            "maximum_retained_poll_gap_millis": 2073,
+            "budget_millis": 2207100,
+            "remaining_native_millis_at_last_retained_poll": 1957900,
+            "clock_arithmetic_consistent": true,
+            "completion_observed": true
+          }
+        },
+        {
+          "leg": 2,
+          "mode": "METRO",
+          "native_vehicle": "-2685774725203464848",
+          "native_model": "light_rail_3r_rht",
+          "sample_count": 13,
+          "original_samples_subroutine": "passed",
+          "sampled_distance_metres": 275.91487386493736,
+          "reported_travelled_metres": 284.3319236801078,
+          "maximum_altitude": 85.96055904003761,
+          "countries": [
+            1
+          ],
+          "native_door": {
+            "world_target": [
+              424.875,
+              85.05,
+              -129.0
+            ],
+            "native_platform_validation": true,
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_model": "light_rail_3r_rht",
+            "car": 0
+          },
+          "native_alighting": {
+            "server_position": [
+              546.5,
+              85.0,
+              -206.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "-2685774725203464848",
+            "leg": 2,
+            "client_position_after_exit": [
+              546.5,
+              85.0,
+              -206.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "-8211032548774295867",
+            "distance_squared": 0.0,
+            "expected_platform_position": [
+              546.5,
+              85.0,
+              -206.5
+            ],
+            "client_tick_after_exit": 38635,
+            "journey": "metro_transfer",
+            "server_tick": 38637
+          },
+          "wait_observations": {
+            "scope": "Recorded native clock, schedule equality and actual boarding/alighting identity only; saved-fleet/reopen requirements not evaluated.",
+            "policy": "finite_native_train_rotation_v1",
+            "progress_samples": 38,
+            "entry_server_tick": 36605,
+            "last_server_tick": 38107,
+            "entry_native_millis": 1796320589732,
+            "last_native_millis": 1796320664832,
+            "elapsed_native_millis": 75100,
+            "last_retained_wall_millis": 75096,
+            "maximum_retained_poll_gap_millis": 2083,
+            "budget_millis": 2207100,
+            "remaining_native_millis_at_last_retained_poll": 2132000,
+            "clock_arithmetic_consistent": true,
+            "completion_observed": true
+          }
+        }
+      ],
+      "exact_transaction_ticket_and_wallet": true
+    },
+    {
+      "name": "passenger_flight",
+      "ticket": "a0a5f664-4964-4065-9b8b-5245e0d521ff",
+      "fare": 5,
+      "gold_before": 908313,
+      "gold_after": 908308,
+      "original_fare_subroutine": "passed",
+      "legs": [
+        {
+          "leg": 1,
+          "mode": "FLIGHT",
+          "native_vehicle": "267448094426407720",
+          "native_model": "a320",
+          "sample_count": 39,
+          "original_samples_subroutine": "passed",
+          "sampled_distance_metres": 9114.991820942445,
+          "reported_travelled_metres": 9137.366925206345,
+          "maximum_altitude": 387.0,
+          "countries": [
+            0,
+            -1,
+            1
+          ],
+          "native_door": {
+            "world_target": [
+              -835.31225,
+              75.05,
+              -81.65625
+            ],
+            "native_platform_validation": true,
+            "native_door_box": [
+              1.8125,
+              3.0,
+              -14.3125,
+              2.5,
+              3.0,
+              -13.3125
+            ],
+            "native_model": "a320",
+            "car": 0
+          },
+          "native_alighting": {
+            "server_position": [
+              546.5,
+              75.0,
+              237.5
+            ],
+            "server_on_ground": true,
+            "native_vehicle": "267448094426407720",
+            "leg": 1,
+            "client_position_after_exit": [
+              546.5,
+              75.0,
+              237.5
+            ],
+            "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+            "server_vertical_velocity": -0.0784000015258789,
+            "destination_platform": "-8915191503288152390",
+            "distance_squared": 0.0,
+            "expected_platform_position": [
+              546.5,
+              75.0,
+              237.5
+            ],
+            "client_tick_after_exit": 43732,
+            "journey": "passenger_flight",
+            "server_tick": 43734
+          },
+          "wait_observations": {
+            "scope": "Recorded native clock, schedule equality and actual boarding/alighting identity only; saved-fleet/reopen requirements not evaluated.",
+            "policy": "finite_native_air_rotation_v1",
+            "progress_samples": 22,
+            "entry_server_tick": 38884,
+            "last_server_tick": 40996,
+            "entry_native_millis": 1796320703682,
+            "last_native_millis": 1796320809282,
+            "elapsed_native_millis": 105600,
+            "last_retained_wall_millis": 105599,
+            "maximum_retained_poll_gap_millis": 5054,
+            "budget_millis": 2327350,
+            "remaining_native_millis_at_last_retained_poll": 2221750,
+            "clock_arithmetic_consistent": true,
+            "completion_observed": true,
+            "original_air_schedule_and_fleet_subroutines": "passed",
+            "observed_native_identities": 4,
+            "boarding_wall_elapsed_millis": 105627,
+            "wall_cap_millis": 2700000
+          }
+        }
+      ],
+      "exact_transaction_ticket_and_wallet": true
+    }
+  ],
+  "completed_fare_total": 28,
+  "private_charter_availability": {
+    "scope": "Recorded native clock, schedule equality and actual boarding/alighting identity only; saved-fleet/reopen requirements not evaluated.",
+    "policy": "finite_native_air_rotation_v1",
+    "progress_samples": 272,
+    "entry_server_tick": 43923,
+    "last_server_tick": 71282,
+    "entry_native_millis": 1796320955632,
+    "last_native_millis": 1796322323582,
+    "elapsed_native_millis": 1367950,
+    "last_retained_wall_millis": 1367980,
+    "maximum_retained_poll_gap_millis": 5112,
+    "budget_millis": 2050250,
+    "remaining_native_millis_at_last_retained_poll": 682300,
+    "clock_arithmetic_consistent": true,
+    "completion_observed": false,
+    "original_air_schedule_and_fleet_subroutines": "passed",
+    "observed_native_identities": 5,
+    "boarding_wall_elapsed_millis": 1367981,
+    "wall_cap_millis": 2700000,
+    "purchase_reached": false,
+    "boarding_reached": false,
+    "scope_note": "The fixture remained in charterOffer before refresh/buy/boarding. Individual failed offer reasons were not recorded; no cause is inferred.",
+    "available_offer_observed_in_retained_evidence": false
+  },
+  "public_flight_boarding_context": {
+    "total_decision_samples": 52,
+    "retained_decision_samples": 16,
+    "all_retained_at_original_platform_pad": true,
+    "retained_samples_span": [
+      37,
+      52
+    ],
+    "scope_note": "Public boarding succeeded after these bounded recent observations. No charter boarding was reached; the mirrored-entry edge concern from the separate upstream failed run cannot be assigned as this failure cause."
+  },
+  "source_facts": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": {
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "sha256": "a8eee11575c8a4dccf4c4a680c1c30cad4d3cff3c36caadd2a4fba20732f39ca",
+      "git_blob": "56c004e997323a4d323851d3583722ce0f102e80"
+    }
+  },
+  "watchdog_semantics": "Deadlines.nativeProgress replaces State.stepStart with observedAt only when the exact native clock advances. expire reports now-stepStart; therefore 547ms is the age since accepted native progress, not elapsed time since original step entry.",
+  "unproved_requirements": [
+    "complete charter purchase/boarding/travel",
+    "personal aircraft acquisitions and controlled flights",
+    "final saved-fleet membership and exact same-world reopen",
+    "full strict normal and visual gallery acceptance"
+  ],
+  "parser_sha256": "2d22052f84d9489fc5671740c12d191378adf46a4447013ddeab5157829e25aa"
+}

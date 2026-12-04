@@ -1,0 +1,54 @@
+name: Curios dependency audit
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/curios-dependency-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect official Curios 9.5.1 without executing it
+        shell: bash
+        run: |
+          set -euo pipefail
+          jar="$RUNNER_TEMP/curios-neoforge-9.5.1+1.21.1.jar"
+          curl --fail --location --retry 2 --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 4194304 \
+            'https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar' -o "$jar"
+          python - "$jar" <<'PY'
+          import hashlib, json, pathlib, sys, tomllib, zipfile
+          jar = pathlib.Path(sys.argv[1])
+          assert 0 < jar.stat().st_size <= 4194304
+          raw = jar.read_bytes()
+          assert len(raw) == 410690
+          assert hashlib.sha256(raw).hexdigest() == "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde"
+          with zipfile.ZipFile(jar) as archive:
+              info = archive.getinfo("META-INF/neoforge.mods.toml")
+              assert info.file_size <= 65536
+              metadata = tomllib.loads(archive.read(info).decode("utf-8"))
+              mods = [m for m in metadata["mods"] if m["modId"] == "curios"]
+              assert len(mods) == 1
+              assert mods[0]["version"] == "9.5.1+1.21.1"
+              deps = metadata["dependencies"]["curios"]
+              ranges = {d["modId"]: d["versionRange"] for d in deps}
+              assert ranges == {"neoforge":"[21.1.60,)","minecraft":"[1.21, 1.22)"}
+              for name in ("CuriosApi", "type/capability/ICuriosItemHandler", "type/inventory/ICurioStacksHandler", "type/inventory/IDynamicStackHandler"):
+                  archive.getinfo("top/theillusivec4/curios/api/" + name + ".class")
+          print("HG_CURIOS_AUDIT " + json.dumps({
+              "projectID": 309927, "fileID": 6529130,
+              "filename": jar.name, "size": len(raw),
+              "sha256": hashlib.sha256(raw).hexdigest(),
+              "sha512": hashlib.sha512(raw).hexdigest(),
+              "mod": mods[0], "dependencies": deps
+          }, sort_keys=True))
+          PY
+          # Record the exact public signatures from this release only.
+          for class in CuriosApi type.capability.ICuriosItemHandler type.inventory.ICurioStacksHandler type.inventory.IDynamicStackHandler; do
+            javap -classpath "$jar" -public "top.theillusivec4.curios.api.$class" | grep -E 'interface |getCuriosInventory\(|getStacksHandler\(|isSlotActive\(|getStacks\(|getSlots\(|getStackInSlot\(|setStackInSlot\('
+          done

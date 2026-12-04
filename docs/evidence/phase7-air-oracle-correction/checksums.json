@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "base_commit": "5e8cc6f790ff75c374fdba2b1b329b8e72457bc5",
+  "scope": "All current top-level deliverable files and exact base/candidate copies. Validation-runtime copies and preserved superseded cf5 preparation are deliberately outside this compact bundle.",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 3964,
+      "sha256": "617f5cb863437838bb061bf95702b30769bc23d4d73c14ef93a1213963574167"
+    },
+    {
+      "file": "air-historical-fleet-oracle.patch",
+      "bytes": 8423,
+      "sha256": "19aa45adc0e583de41e0c934c50dc80be516308ceefb4f79d5868295d6569ab5"
+    },
+    {
+      "file": "base/tests/test_air_timetable.py",
+      "bytes": 9958,
+      "sha256": "c264352513e408c004cc412081c75dd27f1e50582f1c9abc8ee3b8c3ca9809a8"
+    },
+    {
+      "file": "base/tests/test_modern_journeys.py",
+      "bytes": 27224,
+      "sha256": "05ff64039fd0d8a879b1b8c27e551bb2d2fbeaa347f08229d22f1912e50d0f6a"
+    },
+    {
+      "file": "base/tools/verify_air_timetable.py",
+      "bytes": 14016,
+      "sha256": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8"
+    },
+    {
+      "file": "base/tools/verify_modern_journeys.py",
+      "bytes": 31952,
+      "sha256": "0f2240295aff06b9128869992b163952f730c089e7545351a25f97f2d80b9b7b"
+    },
+    {
+      "file": "baseline-offline-validation.log",
+      "bytes": 1523,
+      "sha256": "5a43abd911cd7323e829b3b7d61d39824ba4f455b98e9f6326935865b8784539"
+    },
+    {
+      "file": "bundle-manifest.json",
+      "bytes": 2155,
+      "sha256": "26610142479e27f15f031dde6f77a358c6b913f5321bc3ec16aa1e6ea27f13da"
+    },
+    {
+      "file": "candidate/tests/test_air_timetable.py",
+      "bytes": 9902,
+      "sha256": "93cdb3e52d56b1bfbd3ec7ba3e4cf8070a86361e389f670c50812e167348af97"
+    },
+    {
+      "file": "candidate/tests/test_modern_journeys.py",
+      "bytes": 29088,
+      "sha256": "49eb54176008fc02f307c7fd7d65dbb8efac88a638e5e618e4f1e85f3fca37ff"
+    },
+    {
+      "file": "candidate/tools/verify_air_timetable.py",
+      "bytes": 14170,
+      "sha256": "5439ed06ef718a214db495da12d2bb55e1b500124760b6dc6cb7533e32719599"
+    },
+    {
+      "file": "candidate/tools/verify_modern_journeys.py",
+      "bytes": 32220,
+      "sha256": "cb422d441ce6a1bb1ba99b7f45d7ecb2f58bc121d46d6192da34c1fdc5c6e9b3"
+    },
+    {
+      "file": "candidate-offline-validation.log",
+      "bytes": 10681,
+      "sha256": "e0ef42abf303970f16c03ce1fb46e4cd9186f2a588a659790bdbd825f8ca470f"
+    },
+    {
+      "file": "offline-validation.json",
+      "bytes": 2132,
+      "sha256": "2b4dbfe5bc41441d57004bf0c7e353a3a53bdbcc2d19d1b7bc2fdc4228157022"
+    },
+    {
+      "file": "original-pr193-result.json.gz",
+      "bytes": 79587,
+      "sha256": "98522f0b91b3d4b88ba9ce9f2e46a87c6f45c23abccf2ea4d169e327cac0aa2a"
+    },
+    {
+      "file": "original-public-flight-replay.json",
+      "bytes": 1346,
+      "sha256": "c2729166141ff0b034d04c4375d82ee088934da6c2f80c142606a756a4646c33"
+    },
+    {
+      "file": "preparation.json",
+      "bytes": 1575,
+      "sha256": "a676d865d8ced43467dfa04a0141274f8f000c0667ebeef9bfd1090a15fe9b6e"
+    },
+    {
+      "file": "retirement-evidence.json",
+      "bytes": 86807,
+      "sha256": "63421dd77d45f41e5cd4ea933381c668339c127243bc7983411f402f1a81f338"
+    },
+    {
+      "file": "review.json",
+      "bytes": 4356,
+      "sha256": "220db590e04158674c0c4403799f472bde4003d34c17c10d661d9a25dd303965"
+    },
+    {
+      "file": "upstream-original-air-oracle.patch",
+      "bytes": 8783,
+      "sha256": "4ea32efd1873364f580a1409c10bf4fee889420a9b3b936da7e192575e63e3b0"
+    },
+    {
+      "file": "validation-inputs.json",
+      "bytes": 21086,
+      "sha256": "ed5ff5621da597755e41603dd33dda5746a00a4a3f2d1a5a795dec4875ad4e24"
+    }
+  ],
+  "file_count": 21,
+  "bytes": 400948
+}

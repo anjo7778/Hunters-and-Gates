@@ -508,7 +508,15 @@ public final class PowerCombat {
     @SubscribeEvent public static void npcLeaves(EntityLeaveLevelEvent event) {
         if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter){
             if(hunter.isAlwaysTicking())clear(hunter);
-            else EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->clear(hunter));
+            else {
+                // Mark every departing state even when the central queue coalesces leaves.
+                // A synchronous clear may establish a newer state before this work drains.
+                STATES.computeIfAbsent(hunter,State::new).retiring=true;
+                EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->{
+                    State current=STATES.get(hunter);
+                    if(current==null||current.retiring)clear(hunter);
+                });
+            }
         }
     }
 
@@ -636,6 +644,7 @@ public final class PowerCombat {
         long mantleUntil;
         long lastGuardTick = Long.MIN_VALUE;
         boolean kineticReleasing;
+        boolean retiring;
         State(LivingEntity actor) {
             charge = KineticCharge.standard(actor.level().getGameTime());
             npcFamily=actor instanceof HunterEntity hunter?NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null):null;

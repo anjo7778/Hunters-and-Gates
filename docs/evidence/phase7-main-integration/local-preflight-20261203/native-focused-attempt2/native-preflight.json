@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-04T00:20:55.946250+00:00",
+  "resources": {
+    "memory": {
+      "MemTotal": "10206448 kB",
+      "MemAvailable": "3707872 kB",
+      "SwapTotal": "0 kB",
+      "SwapFree": "0 kB"
+    },
+    "tmp_free_bytes": 620199936,
+    "workspace_free_bytes": 18448384,
+    "active_java_processes": [],
+    "minimum_available_memory_kib": 2621440,
+    "minimum_tmp_free_bytes": 268435456
+  }
+}

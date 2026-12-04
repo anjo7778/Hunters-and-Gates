@@ -1,0 +1,37 @@
+{
+  "base_commit": "446933e97216d56ba83556348816ecf49bae9b57",
+  "native_cases": 1,
+  "unit_cases": 3,
+  "failures": 0,
+  "native_timestamp_utc": "2026-12-03T07:50:14.478090223Z",
+  "unit_timestamp_utc": "2026-12-03T07:49:57.157Z",
+  "runtime": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "java": "21.0.13.1+2",
+    "server_heap_mib": 1536,
+    "gradle_heap_mib": 512,
+    "server_active_processors": 2
+  },
+  "command": "./gradlew --no-daemon --offline --init-script /tmp/phase7-forestry-heap.gradle -Dorg.gradle.jvmargs=-Xmx512m -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=originalCollectorWalksChopsAndListsFiniteOriginalOak test --tests com.huntersandgates.society.commerce.TimberStateTest runGameTestServer",
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java": "5f6da8ab1f46e8cf654087021ccc646406563a4fdf440d7cfbc48c2c0a8d07ce",
+    "addon/src/main/java/com/huntersandgates/citylife/TimberEvents.java": "9cc3ef969ed3b7470a17c14950c2e0db4d6f7e71b1a636baffa785fa266bbb2e",
+    "addon/src/main/java/com/huntersandgates/mixin/TimberOriginalMutationMixin.java": "df94c4480e5c1173bc413f431fd8427f3e43cb22c1d62a0c18ab6838e17c498b",
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": "998ff77c750bf9254aaf7b1bd51849fb5903823608215bbff1b9a7ec3012419c",
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceState.java": "205638331c74b55a28968d9e5b9c6c3417c9665d35b758a08309de14515a90c8",
+    "addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java": "ff0e53505882ca00169700853d891308c38254fa37f6feac79d065384eacb584",
+    "addon/src/main/java/com/huntersandgates/society/commerce/TimberState.java": "e94f23d01b0d2d1452a5ecf54e7ab5d57cc3fbd53deac81ef37bf7d5cbe1be37",
+    "addon/src/main/java/com/huntersandgates/society/mixin/CommerceEquipmentMixin.java": "556a5157f0b0d15165b9bc3fbf666bc6833e0283c7618171de98934fe4d926b4",
+    "addon/src/main/resources/huntersgates.mixins.json": "bd1219d526ceedddbe1d2d467b96b2578df8a83df2934d8a9c430910989ae505",
+    "addon/src/test/java/com/huntersandgates/society/commerce/TimberStateTest.java": "00f92d80366233ec2e90a2934b819b130abadbbe25fb734962a5ea4d35f55f0d",
+    "docs/PHASE7_TIMBER_COMMISSIONING.md": "34ad33b99bba8a239cf6f642736fc66c0af92db55e3e0cd060895adc77b614a8"
+  },
+  "evidence_sha256": {
+    "native-run.log.gz": "287d672f728da09bc1c09bcce5867de51c681ef299d121c028751499339fb247",
+    "native-game-tests.xml": "5e3db516a5f6954ce24d669e209bd3b02d0ae6b52fbcf4e7ca756fd364e52ed9",
+    "timber-unit-tests.xml": "76146b385c3ab6c023fdf9c7b8d07c3c03e4469a323758badabd8a2ab7a48b79",
+    "runtime-heap.gradle": "6ebe7fed367fdc5fc3333182abc569d45c7fdac3270f5175b7a851cc5240ae3a"
+  }
+}

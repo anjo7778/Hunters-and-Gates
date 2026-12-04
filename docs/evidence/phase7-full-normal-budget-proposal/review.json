@@ -1,0 +1,204 @@
+{
+  "schema": 2,
+  "recorded_utc": "2026-12-03T19:01:47.118879+00:00",
+  "status": "PROPOSED_UNAPPLIED_NEW_EXPLICIT_USER_APPROVAL_REQUIRED",
+  "base_commit": "f9666f7ea7dd3927037b482ed1b4278cf0e23b43",
+  "base_tree": "8c15545cc89b9d6b5b6c514cc084f48ab13d93ea",
+  "active_head_observed_after_preparation": "f9666f7ea7dd3927037b482ed1b4278cf0e23b43",
+  "base_note": "All ten original files match the pinned f966 commit. Its existing native-log collector is preserved byte-for-byte and is not part of this budget delta.",
+  "proposal": {
+    "full_normal_fixture_minutes": {
+      "current": 75,
+      "proposed": 120
+    },
+    "full_normal_process_minutes": {
+      "current": 78,
+      "proposed": 123
+    },
+    "full_normal_ci_minutes": {
+      "current": 90,
+      "proposed": 135
+    }
+  },
+  "patch": "full-normal-120-123-135.patch",
+  "patch_sha256": "57709a219c5e3a7336370a5ae41fc015f3f23df255a927d01cd35af341380ef0",
+  "affected_paths": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "before_sha256": "f0ab111fe33b0bc0ceb5b0749d209dc7355bbb46d268e5f46152a1f3952f9919",
+      "after_sha256": "ce5477a5bbc9689e1614aa97988e7dd4383aac2ec4bf9bd1852bb3b549da7ddd"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before_sha256": "b94d02c6d0aed0c8f8e50b7afaf80d18f7c888f7f7078014bc906d08e3c781f1",
+      "after_sha256": "ad00e1b51fee36ed7e297ef57c25f1b5b372d7c81b4b88bce97c1ddf273729ac"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+      "before_sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "after_sha256": "210f6e175d644b52c033711d1d3457de01a1ac10a93d333d14edcefca8724316"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "before_sha256": "7baae24332980c379b99dbc35088f6998db21a46d4f63161762073d849e3bb0f",
+      "after_sha256": "08a475df5830bdc7a4e4e43478f1764f272f948c7c27afe16d6c412b152034eb"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "before_sha256": "47db2f66b13e3a0ddb47ef52468d67c0cc98396ec710fce509d18219e71bffcd",
+      "after_sha256": "0f2240295aff06b9128869992b163952f730c089e7545351a25f97f2d80b9b7b"
+    },
+    {
+      "path": "tools/verify_native_timetable.py",
+      "before_sha256": "82e29cf021cab8ad285f0e3895300e433ffe4cd1f6cb133f8b1b8a12d7bc3ff0",
+      "after_sha256": "406bc4af27d608009215e8b7a1f05da7fb7318dad733389066d97348798eaae7"
+    },
+    {
+      "path": "tests/test_modern_evidence.py",
+      "before_sha256": "b09e12cbd4efbc3d425cafc713bd4870b539232a3bb9d95fe3b95f362c8ab869",
+      "after_sha256": "9e8d561e48902fc30f0e0af702dabdd545b3c71012f96d6cf597f5e5de74f22a"
+    },
+    {
+      "path": "tests/test_modern_journeys.py",
+      "before_sha256": "bd1212355d757800012abba2c8a39e8f9de03540fdc878af148b4b5acca9014b",
+      "after_sha256": "05ff64039fd0d8a879b1b8c27e551bb2d2fbeaa347f08229d22f1912e50d0f6a"
+    },
+    {
+      "path": "tests/test_air_timetable.py",
+      "before_sha256": "0213a404b09481459937c28903dd5d8ae067ca0243c85ce7d2a8441bb6a7d6a7",
+      "after_sha256": "c264352513e408c004cc412081c75dd27f1e50582f1c9abc8ee3b8c3ca9809a8"
+    },
+    {
+      "path": "tests/test_modern_ferry.py",
+      "before_sha256": "f1aa9ae42f1a7a5ceee34bad7238201ba5e6f9117e701d50ade20a57de96e956",
+      "after_sha256": "ff5d01f0de3477a5af0a490814c2b900cd0e819b1474e665b0a0b4603262fd44"
+    }
+  ],
+  "direct_receipt_binding": "TRAIN receipt fixture_total_limit_millis describes its enclosing full-normal fixture and changes to 7200000. TRAIN/BOAT timetable maximum and native progress/stall policy remain 2700000/240000; BOAT and AIR receipt/component limits remain 2700000.",
+  "timing_evidence": {
+    "current_pr193": {
+      "source_commit": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+      "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+      "job_log": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/job.log",
+      "job_log_sha256": "e2c366f223ce7659f5a6b33dfaf53d00f9662f29df87cd4e01885a8bfda2f2f5",
+      "watchdog": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/original-diagnostic-watchdog-modern-smoke.txt",
+      "watchdog_sha256": "9a04e5b62fdfbb601881c62dfc5a9417d387d93bbab8869c501a7b16f80fd6b7",
+      "availability_entry_log_line": 5867,
+      "availability_entry_log": "2026-12-03T18:16:06.8150739Z [18:16:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for a real empty charter aircraft with open doors",
+      "availability_entry_at_utc": "2026-12-03T18:16:06.815073+00:00",
+      "watchdog_recorded_at_utc": "2026-12-03T18:39:05.601089818Z",
+      "fixture_start_utc_derived_approximately": "2026-12-03T17:24:05.553089+00:00",
+      "availability_entry_fixture_elapsed_millis_approximately": 3121261.984,
+      "availability_to_total_timeout_wall_millis_approximately": 1378786.016,
+      "full_45_minute_wall_window_end_fixture_millis_approximately": 5821261.984,
+      "proposed_remaining_tail_if_entire_wall_cap_used_millis_approximately": 1378738.016,
+      "original_total_elapsed_millis": 4500048,
+      "original_current_step_progress_age_millis": 547,
+      "progress_age_interpretation": "step_elapsed_ms is the age since accepted native-clock progress reset stepStart; it does not measure original charter availability entry.",
+      "calculation_caveat": "Approximate wall-time reconstruction from UTC log timestamps and monotonic elapsed watchdog duration; not a native-time measurement or a future duration prediction."
+    },
+    "separate_upstream_b2": {
+      "source_commit": "13eef779f3aa977a0ea4f06c074840b50b3c6553",
+      "source_tree": "36cf25b1d1a823467de7841b65a143dad7404903",
+      "job_log": "/workspace/scratch/a74b51486894/phase7-ci-193/upstream-b2-normal-47155716742/job.log",
+      "job_log_sha256": "8fb4f9d6bb16ceb264a39d1bd44e8bd9ba14eb662460f044982d79f785bd963a",
+      "watchdog": "/workspace/scratch/a74b51486894/phase7-ci-193/upstream-b2-normal-47155716742/original-selected/diagnostic-watchdog-modern-smoke.txt",
+      "watchdog_sha256": "4ba26519536e79e4b2f4334dd5b3b67f65a2b8160dd815ed06696746656a7560",
+      "availability_entry_log_line": 5318,
+      "availability_entry_log": "2026-12-03T17:52:12.3292186Z [17:52:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for a real empty charter aircraft with open doors",
+      "availability_entry_at_utc": "2026-12-03T17:52:12.329218+00:00",
+      "watchdog_recorded_at_utc": "2026-12-03T18:10:26.118885403Z",
+      "fixture_start_utc_derived_approximately": "2026-12-03T16:55:26.062885+00:00",
+      "availability_entry_fixture_elapsed_millis_approximately": 3406266.333,
+      "availability_to_total_timeout_wall_millis_approximately": 1093789.667,
+      "full_45_minute_wall_window_end_fixture_millis_approximately": 6106266.333,
+      "proposed_remaining_tail_if_entire_wall_cap_used_millis_approximately": 1093733.667,
+      "original_total_elapsed_millis": 4500056,
+      "original_current_step_progress_age_millis": 1243,
+      "progress_age_interpretation": "step_elapsed_ms is the age since accepted native-clock progress reset stepStart; it does not measure original charter availability entry.",
+      "calculation_caveat": "Approximate wall-time reconstruction from UTC log timestamps and monotonic elapsed watchdog duration; not a native-time measurement or a future duration prediction."
+    }
+  },
+  "rationale": "Current exact PR193 charter availability begins about 52m01s into the fixture; its already-approved 45-minute AIR wall cap could end around 97m01s. A 120-minute full fixture would leave about 22m59s of finite aggregate tail allowance. Separately, upstream b2 begins about 56m46s and could reach about 101m46s, leaving about 18m14s. The selected 120 minutes is a discretionary diagnostic allowance, not a measured minimum or guarantee of completion. Existing +3-minute process and +12-minute CI margins are retained.",
+  "approval_boundary": "Existing explicit approvals authorize 75/78/90 and separately fixed AIR/component/per-wait caps. They do not authorize 120/123/135. A new explicit user approval is required before applying this patch or executing an extended run.",
+  "remaining_tail_review": [
+    "After availability: original charter menu/purchase, native wallet and ticket assertions, exact-body native open-door boarding, travel/altitude/position/rider proof, destination alighting and required captures.",
+    "Three owned aircraft exercises: hangar plane, helipad helicopter and airport plane; generated-facility/property checks, actual purchases/collection/rendering/storage, with two controlled flights and original movement/fuel/health/identity checks.",
+    "Actual shared-world save and shutdown, closed-world wait, reopen, unchanged wallet/deed/fleet/terrain assertions, no wall-time clock catchup, road/transit and aircraft reload verification, recollect/render/store the same helicopter, furnished property checks and final shutdown.",
+    "These remaining activities are unmeasured in the current failed run. Several ordinary waits retain separate 240-second caps, and their combined maxima can exceed the aggregate tail allowance. No additional AIR window or reset is created."
+  ],
+  "unchanged_contracts": [
+    "AIR immutable native deadline and maximum 45 native minutes; no deadline extension or rebasing",
+    "Independent AIR boarding/availability wall maximum 45 wall minutes from original entry, plus 45-minute AIR component receipt cap",
+    "Charter availability, purchase and boarding share the existing original entry/deadline/history",
+    "TRAIN/BOAT finite native maximum and wall-progress ceiling 45 minutes",
+    "Ordinary step and native-clock stall guards 240 seconds",
+    "Ferry-only, generation/order, all other workflow jobs, profiles, flags and failure behavior",
+    "All production code, timetables, schedules, pool capacities, admission, physics, collision, movement and payments",
+    "Original assertions, required captures, paid legs, private aircraft operations and actual same-world save/reopen",
+    "Original explicit approval documents and original failed evidence"
+  ],
+  "native_vs_wall": "The 45-minute native bound is a fixed cap recomputed from native schedule authority; it is not a forecast of real elapsed time. The separate existing 45-minute wall cap bounds polling. The proposal only enlarges the enclosing full-normal wall deadline, never either per-wait bound.",
+  "protected_paths_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "a8eee11575c8a4dccf4c4a680c1c30cad4d3cff3c36caadd2a4fba20732f39ca",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedPrivateAircraftJourneys.java": "0221ef19abe6acafcf2c3d28076689add31cd223908b2291a2a083bc21c62719",
+    "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+    "tools/verify_air_timetable.py": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8",
+    "tools/verify_modern_ferry.py": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+    "tools/compare_modern_generation_order.py": "ab57908f3e91be01eda95d94708ba3adddd2677a8a5c9dad5a65c9bbdfa72080",
+    "docs/PHASE4_NATIVE_AIR_WAIT_APPROVAL.md": "d461bbc9a475179437be0230a59dcb3644218efe6eeb22c6900f344b2442d5f1",
+    "docs/PHASE4_COMPLETE_TRAVEL_BUDGET.md": "5701715c3cb356c70af6207892950b5e098fa110d8703d4f1836f699edaee216"
+  },
+  "validation": {
+    "isolated_git_apply_check": "passed_without_applying",
+    "python_syntax": "passed",
+    "workflow_scope_equality": "Only rendered-journeys CI timeout 90 to 135 and its process timeout 78m to 123m differ",
+    "native_log_collector_unchanged": true,
+    "existing_assertion_call_counts_preserved": {
+      "tools/verify_modern_smoke.py": 63,
+      "tools/verify_modern_journeys.py": 88,
+      "tools/verify_native_timetable.py": 46,
+      "tests/test_modern_evidence.py": 25,
+      "tests/test_modern_journeys.py": 26,
+      "tests/test_air_timetable.py": 19,
+      "tests/test_modern_ferry.py": 19
+    },
+    "validator_predicates_operators_unchanged": true,
+    "focused_offline_tests": [
+      "test_modern_evidence.ModernEvidenceTests.test_complete_journey_checks_have_a_finite_fixture_specific_envelope",
+      "test_modern_journeys.NativeTrainWaitContractTests.test_mode_identity_progress_and_approved_total_bounds_are_required",
+      "test_modern_journeys.CompleteTravelBudgetTests.test_full_budget_is_exact_and_cannot_borrow_ferry_or_unbounded_allowance",
+      "test_air_timetable.NativeAirTimetableContractTest.test_native_wait_policy_mode_and_fixed_guard_cannot_be_relabeled",
+      "test_modern_ferry.NativeTimetableEvidenceContractTest.test_reported_allowances_cannot_be_raised_lowered_or_rebased"
+    ],
+    "focused_offline_tests_passed": 5,
+    "offline_validation_log_sha256": "94ba57e98fc4f44fe69b552f2edfb98e01a589adbf07f68e4998a199391da88a",
+    "old_75_and_superseded_105_and_adjacent_120_full_values_rejected": true,
+    "new_full_budget_rejected_by_air_and_ferry_caps": true,
+    "superseded_105_files_byte_identical": true,
+    "preparation_note": "The first receipt assembly used an incorrect log marker and stopped after all five offline tests had passed. The parser was corrected to the actual Modern verification marker; proposed source and test log were unchanged and tests were not rerun."
+  },
+  "supersedes_without_altering": {
+    "directory": "/workspace/scratch/a74b51486894/phase7-ci-193/proposed-full-normal-budget",
+    "patch": "full-normal-105-108-120.patch",
+    "patch_sha256": "b56e74c6b7e2b5fa10b81ab07c2d57ccb47ce7db80d99de36600ab5297602018",
+    "review_sha256": "a006de912cf7e624480eb55b5c41d52daa5817cd549263d30041bf015a6c60da",
+    "original_file_hash_manifest": "superseded-105-file-hashes.json"
+  },
+  "limitations": [
+    "Current PR193 failed its 75-minute total deadline after about 23 minutes of charter availability. This is not proof of a charter authentication, boarding, production or fixture defect.",
+    "Upstream b2 used a different source tree and reached charter boarding. Its source-tied timings are shown separately, not merged into the current PR193 observations.",
+    "The previous inference that availability started at 75 minutes from step_elapsed_ms=547 was incorrect and is not used here. A 135-minute fixture proposal was never prepared or applied.",
+    "The tail allowance is discretionary and unmeasured; completion, native availability and every remaining assertion remain unproven.",
+    "No native gameplay, Gradle build or extended run was executed. The five offline checks validate only this proposed budget contract, not runtime behavior or acceptance.",
+    "All original source-specific runtime and acceptance gates remain required after any future approval; original failed runs remain failed."
+  ],
+  "applied_to_active_checkout": false,
+  "staged": false,
+  "committed": false,
+  "remote_mutation": false,
+  "extended_test_executed": false,
+  "gameplay_executed": false
+}

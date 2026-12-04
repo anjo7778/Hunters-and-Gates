@@ -187,6 +187,46 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
                 release.inspect_jar(make_jar({name: CLASS}), VERSION)
 
+    def test_archive_accepts_only_explicit_phase6_external_paths(self):
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        allowed = ("META-INF/licenses/Polyy-CC0.txt", "META-INF/licenses/MedievalItems-CC0.txt",
+                   "META-INF/licenses/ZaddyVoxel-CC0.txt", "META-INF/licenses/QuaterniusMonsters-CC0.txt", "META-INF/licenses/Cleannrooster-MIT.txt",
+                   "data/minecraft/tags/block/mineable/pickaxe.json",
+                   "data/minecraft/tags/block/needs_iron_tool.json", "data/minecraft/tags/block/needs_diamond_tool.json")
+        release.inspect_jar(make_jar({name: (root/name).read_bytes() for name in allowed}), VERSION)
+        for name in ("META-INF/licenses/Unverified.txt", "data/minecraft/recipe/foreign.json",
+                     "data/minecraft/tags/block/other.json", "data/curios/tags/item/belt.json",
+                     "data/curios/curios/slots/ring.json", "top/theillusivec4/curios/Curios.class"):
+            with self.subTest(name=name), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar({name: b"{}"}), VERSION)
+
+    def test_only_exact_additive_curios_artifact_tags_are_allowed(self):
+        ring="data/curios/tags/item/ring.json"
+        necklace="data/curios/tags/item/necklace.json"
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        release.inspect_jar(make_jar({name:(root/name).read_bytes()
+            for name in (ring,necklace,"data/curios/tags/item/back.json")}),VERSION)
+        for data in (b'{"replace":true,"values":["huntersgates:phantom_cloak"]}',
+                     b'{"replace":false,"values":["minecraft:elytra"]}'):
+            with self.subTest(data=data),self.assertRaisesRegex(release.ReleaseError,"Curios artifact"):
+                release.inspect_jar(make_jar({"data/curios/tags/item/back.json":data}),VERSION)
+        for data in (b'{"replace":true,"values":["huntersgates:regeneration_ring"]}',
+                     b'{"replace":false,"values":["minecraft:diamond"]}',
+                     b'{"replace":false,"values":["huntersgates:regeneration_ring","huntersgates:regeneration_ring"]}',
+                     b'[]'):
+            with self.subTest(data=data),self.assertRaisesRegex(release.ReleaseError,"Curios artifact"):
+                release.inspect_jar(make_jar({ring:data}),VERSION)
+
+    def test_only_exact_additive_native_battleaxe_tag_is_allowed(self):
+        name = "data/minecraft/tags/item/axes.json"
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        actual = (root/name).read_bytes()
+        release.inspect_jar(make_jar({name:actual}), VERSION)
+        for payload in (b'{"replace":true,"values":[]}', b'{"replace":false,"values":["minecraft:iron_axe"]}',
+                        b'{"replace":false,"values":["huntersgates:argentite_battleaxe"]}'):
+            with self.subTest(payload=payload),self.assertRaisesRegex(release.ReleaseError,"battleaxe"):
+                release.inspect_jar(make_jar({name:payload}), VERSION)
+
     def test_archive_accepts_our_native_society_mixin_configuration(self):
         name = "huntersgates.society.mixins.json"
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
@@ -281,6 +321,22 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:duplicate}),metadata),VERSION)
 
+    def test_archive_accepts_exact_production_aircraft_config_without_admitting_other_root_configs(self):
+        name = "huntersgates.aircraft.mixins.json"
+        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+        payload = config.read_bytes()
+        self.jar = make_jar({name: payload})
+        (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
+        _, packaged, _ = self.packaged()
+        with zipfile.ZipFile(io.BytesIO(packaged)) as archive:
+            self.assertEqual(archive.read(name), payload)
+        for unreviewed in ("huntersgates.aircraft.test.mixins.json",
+                           "huntersgates.client_test.modern_cost.mixins.json",
+                           "huntersgates.unreviewed.mixins.json", "other.aircraft.mixins.json"):
+            with self.subTest(name=unreviewed), self.assertRaisesRegex(
+                    release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unreviewed: payload}), VERSION)
+
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)
         with self.assertRaises(release.ReleaseError):
@@ -295,6 +351,24 @@ class ReleaseTests(unittest.TestCase):
                         "META-INF/licenses/unverified.txt"):
             with self.subTest(name=unknown), self.assertRaisesRegex(release.ReleaseError, "unexpected bundled file"):
                 release.inspect_jar(make_jar({unknown: notice.read_bytes()}), VERSION)
+
+    def test_archive_accepts_exact_immersion_notice_without_widening_license_allowlist(self):
+        name = "META-INF/licenses/Immersion-Original.txt"
+        notice = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+        release.inspect_jar(make_jar({name: notice.read_bytes()}), VERSION)
+        for unknown in ("META-INF/licenses/Immersion-Unverified.txt",
+                        "META-INF/licenses/extra/Immersion-Original.txt"):
+            with self.subTest(name=unknown), self.assertRaisesRegex(
+                    release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unknown: b"unreviewed"}), VERSION)
+
+    def test_archive_accepts_both_combined_original_notices(self):
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        names = ("META-INF/licenses/Appearance-Original.txt", "META-INF/licenses/Immersion-Original.txt")
+        release.inspect_jar(make_jar({name: (root / name).read_bytes() for name in names}), VERSION)
+        for name in ("META-INF/licenses/Appearance-Unverified.txt", "META-INF/licenses/extra/Appearance-Original.txt"):
+            with self.subTest(name=name), self.assertRaisesRegex(release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({name: b"unreviewed"}), VERSION)
 
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),

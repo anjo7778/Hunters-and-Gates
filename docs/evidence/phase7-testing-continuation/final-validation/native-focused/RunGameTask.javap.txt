@@ -1,0 +1,63 @@
+Compiled from "RunGameTask.java"
+public abstract class net.neoforged.moddevgradle.internal.RunGameTask extends org.gradle.api.tasks.JavaExec {
+  public abstract org.gradle.api.file.ConfigurableFileCollection getClasspathProvider();
+
+  public abstract org.gradle.api.provider.MapProperty<java.lang.String, java.lang.String> getEnvironmentProperty();
+
+  public abstract org.gradle.api.file.DirectoryProperty getGameDirectory();
+
+  public net.neoforged.moddevgradle.internal.RunGameTask();
+    Code:
+       0: aload_0
+       1: invokespecial #22                 // Method org/gradle/api/tasks/JavaExec."<init>":()V
+       4: return
+
+  public void exec();
+    Code:
+       0: aload_0
+       1: invokevirtual #30                 // Method getGameDirectory:()Lorg/gradle/api/file/DirectoryProperty;
+       4: invokeinterface #36,  1           // InterfaceMethod org/gradle/api/file/DirectoryProperty.get:()Ljava/lang/Object;
+       9: checkcast     #38                 // class org/gradle/api/file/Directory
+      12: invokeinterface #42,  1           // InterfaceMethod org/gradle/api/file/Directory.getAsFile:()Ljava/io/File;
+      17: astore_1
+      18: aload_1
+      19: invokevirtual #48                 // Method java/io/File.toPath:()Ljava/nio/file/Path;
+      22: iconst_0
+      23: anewarray     #50                 // class java/nio/file/attribute/FileAttribute
+      26: invokestatic  #56                 // Method java/nio/file/Files.createDirectories:(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+      29: pop
+      30: goto          45
+      33: astore_2
+      34: new           #58                 // class java/io/UncheckedIOException
+      37: dup
+      38: ldc           #60                 // String Failed to create run directory
+      40: aload_2
+      41: invokespecial #63                 // Method java/io/UncheckedIOException."<init>":(Ljava/lang/String;Ljava/io/IOException;)V
+      44: athrow
+      45: aload_0
+      46: invokevirtual #67                 // Method getEnvironment:()Ljava/util/Map;
+      49: aload_0
+      50: invokevirtual #69                 // Method getEnvironmentProperty:()Lorg/gradle/api/provider/MapProperty;
+      53: invokeinterface #72,  1           // InterfaceMethod org/gradle/api/provider/MapProperty.get:()Ljava/lang/Object;
+      58: checkcast     #74                 // class java/util/Map
+      61: invokeinterface #78,  2           // InterfaceMethod java/util/Map.putAll:(Ljava/util/Map;)V
+      66: aload_0
+      67: iconst_1
+      68: anewarray     #80                 // class java/lang/Object
+      71: dup
+      72: iconst_0
+      73: aload_0
+      74: invokevirtual #82                 // Method getClasspathProvider:()Lorg/gradle/api/file/ConfigurableFileCollection;
+      77: aastore
+      78: invokevirtual #86                 // Method classpath:([Ljava/lang/Object;)Lorg/gradle/api/tasks/JavaExec;
+      81: pop
+      82: aload_0
+      83: aload_1
+      84: invokevirtual #90                 // Method setWorkingDir:(Ljava/io/File;)V
+      87: aload_0
+      88: invokespecial #92                 // Method org/gradle/api/tasks/JavaExec.exec:()V
+      91: return
+    Exception table:
+       from    to  target type
+          18    30    33   Class java/io/IOException
+}

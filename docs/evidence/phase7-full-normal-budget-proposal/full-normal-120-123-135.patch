@@ -1,0 +1,182 @@
+diff --git a/.github/workflows/modern-world.yml b/.github/workflows/modern-world.yml
+--- a/.github/workflows/modern-world.yml
++++ b/.github/workflows/modern-world.yml
+@@ -89,7 +89,7 @@
+ 
+   rendered-journeys:
+     runs-on: ubuntu-latest
+-    timeout-minutes: 90
++    timeout-minutes: 135
+     env:
+       LIBGL_ALWAYS_SOFTWARE: 'true'
+       ALSOFT_DRIVERS: 'null'
+@@ -110,7 +110,7 @@
+         run: python tools/fetch_addon_dependencies.py --full-pack
+       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
+         working-directory: addon
+-        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke
++        run: timeout --signal=TERM --kill-after=30s 123m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke
+       - name: Independently verify original frames, every paid leg and native reload evidence
+         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
+       - name: Collect bounded scrubbed client diagnostics
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java
+@@ -72,7 +72,7 @@
+     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
+     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
+             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
+-    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:4_500_000_000_000L,STEP_LIMIT=240_000_000_000L;
++    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:7_200_000_000_000L,STEP_LIMIT=240_000_000_000L;
+     private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","24"));
+     private final String generationOrder=System.getProperty("huntersgates.modernOrder","");
+     private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java b/addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java
+@@ -126,7 +126,7 @@
+                 var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);
+                 facts.put("policy",mode==TransportMode.TRAIN?NativeTimetableBound.TRAIN_POLICY:NativeTimetableBound.POLICY);
+                 facts.put("native_transport_mode",mode.name());
+-                facts.put("quantum_millis",50);facts.put("stop_grace_millis",10_000);facts.put("stall_wall_limit_millis",240_000);facts.put("fixture_total_limit_millis",mode==TransportMode.TRAIN?4_500_000:2_700_000);
++                facts.put("quantum_millis",50);facts.put("stop_grace_millis",10_000);facts.put("stall_wall_limit_millis",240_000);facts.put("fixture_total_limit_millis",mode==TransportMode.TRAIN?7_200_000:2_700_000);
+                 facts.put("origin_platform",Long.toString(origin));facts.put("destination_platform",Long.toString(destination));facts.put("native_route",Long.toString(route));
+                 facts.put("entry_server_tick",level.getGameTime());facts.put("entry_native_millis",now);facts.put("component_section_count",sectionCount);
+                 facts.put("schedules",rows.stream().map(row->{var value=new LinkedHashMap<>(row);value.put("active_at_entry",value.remove("active_at_capture"));return Map.copyOf(value);}).toList());
+diff --git a/tools/verify_modern_smoke.py b/tools/verify_modern_smoke.py
+--- a/tools/verify_modern_smoke.py
++++ b/tools/verify_modern_smoke.py
+@@ -156,12 +156,12 @@
+     checks = result.get("checks")
+     # The complete paid/public/private/reopen fixture contains 1,376 finite
+     # action receipts. Keep a separate bounded envelope for that declared
+-    # 75-minute fixture; ordinary metadata and coastal checks keep their limits.
++    # 120-minute fixture; ordinary metadata and coastal checks keep their limits.
+     complete = result.get("fixture") == "modern_complete"
+     if complete:
+         require(type(result.get("fixture_total_limit_millis")) is int
+-                and result["fixture_total_limit_millis"] == 4_500_000,
+-                "Complete modern evidence needs the approved 75-minute fixture budget.")
++                and result["fixture_total_limit_millis"] == 7_200_000,
++                "Complete modern evidence needs the 120-minute fixture budget.")
+     check_limit = 1536 if complete else 1000
+     require(type(checks) is list and len(checks) <= check_limit
+             and all(type(check) is str and len(check) <= 256 for check in checks), "Completed checks must be bounded.")
+diff --git a/tools/verify_modern_journeys.py b/tools/verify_modern_journeys.py
+--- a/tools/verify_modern_journeys.py
++++ b/tools/verify_modern_journeys.py
+@@ -244,8 +244,8 @@
+ 
+ 
+ def validate_journeys(result):
+-    require(type(result.get("fixture_total_limit_millis")) is int and result["fixture_total_limit_millis"] == 4_500_000,
+-            "Full travel evidence must declare the approved 75-minute fixture budget.")
++    require(type(result.get("fixture_total_limit_millis")) is int and result["fixture_total_limit_millis"] == 7_200_000,
++            "Full travel evidence must declare the 120-minute fixture budget.")
+     journeys = mapping(result.get("journeys"), "Native journey receipts")
+     require(len(journeys) <= 64, "Journey receipts are unbounded.")
+     tickets = set()
+diff --git a/tools/verify_native_timetable.py b/tools/verify_native_timetable.py
+--- a/tools/verify_native_timetable.py
++++ b/tools/verify_native_timetable.py
+@@ -145,7 +145,7 @@
+     wait = mapping(value, "Frozen native train wait" if expected_mode == "TRAIN" else "Frozen native ferry wait")
+     for key, expected in {
+         "schema": 1, "quantum_millis": QUANTUM, "stop_grace_millis": STOP_GRACE,
+-        "stall_wall_limit_millis": STALL_LIMIT, "fixture_total_limit_millis": 4_500_000 if expected_mode == "TRAIN" else TOTAL_LIMIT,
++        "stall_wall_limit_millis": STALL_LIMIT, "fixture_total_limit_millis": 7_200_000 if expected_mode == "TRAIN" else TOTAL_LIMIT,
+     }.items():
+         require(type(wait.get(key)) is int and wait[key] == expected, "Native wait changed its " + key + " contract.")
+     require(expected_mode in ("BOAT", "TRAIN"), "Unsupported native surface wait mode.")
+diff --git a/tests/test_modern_evidence.py b/tests/test_modern_evidence.py
+--- a/tests/test_modern_evidence.py
++++ b/tests/test_modern_evidence.py
+@@ -100,7 +100,7 @@
+ class ModernEvidenceTests(unittest.TestCase):
+     def test_complete_journey_checks_have_a_finite_fixture_specific_envelope(self):
+         report = synthetic_report()
+-        report.update(fixture="modern_complete", fixture_total_limit_millis=4_500_000)
++        report.update(fixture="modern_complete", fixture_total_limit_millis=7_200_000)
+         report["checks"].extend("bounded full fixture action " + str(i)
+                                 for i in range(1376 - len(report["checks"])))
+         self.assertEqual(modern.validate(report, SOURCE, 9)["facilities"], 8)
+@@ -108,9 +108,9 @@
+         oversized["checks"].extend("excess action " + str(i) for i in range(1537 - len(oversized["checks"])))
+         with self.assertRaisesRegex(ValueError, "Completed checks must be bounded"):
+             modern.validate(oversized, SOURCE, 9)
+-        for budget in (None, True, 4_499_999, 4_500_001):
++        for budget in (None, True, 2_700_000, 4_499_999, 4_500_000, 4_500_001, 6_299_999, 6_300_000, 6_300_001, 7_199_999, 7_200_001):
+             changed = deepcopy(report); changed["fixture_total_limit_millis"] = budget
+-            with self.assertRaisesRegex(ValueError, "approved 75-minute"):
++            with self.assertRaisesRegex(ValueError, "120-minute"):
+                 modern.validate(changed, SOURCE, 9)
+         missing = deepcopy(report); missing["checks"].remove("fresh world joined")
+         with self.assertRaisesRegex(ValueError, "missing or duplicated"):
+diff --git a/tests/test_modern_journeys.py b/tests/test_modern_journeys.py
+--- a/tests/test_modern_journeys.py
++++ b/tests/test_modern_journeys.py
+@@ -26,7 +26,7 @@
+     offsets = [*range(0, elapsed, 120_000), elapsed]
+     return {"schema": 1, "policy": "finite_native_train_rotation_v1", "native_transport_mode": "TRAIN",
+         "quantum_millis": 50, "stop_grace_millis": 10_000, "stall_wall_limit_millis": 240_000,
+-        "fixture_total_limit_millis": 4_500_000, "origin_platform": origin, "destination_platform": destination,
++        "fixture_total_limit_millis": 7_200_000, "origin_platform": origin, "destination_platform": destination,
+         "native_route": "71", "entry_server_tick": entry_tick, "entry_native_millis": entry,
+         "component_section_count": 32, "schedules": [schedule], "final_schedules": [final],
+         "rotation_millis": 1_010_050, "residual_millis": 410_050, "budget_millis": 1_420_100,
+@@ -149,7 +149,7 @@
+     journeys["reopened_private_aircraft_renderer"] = deepcopy(helicopter["renderer"])
+     journeys["reopened_private_aircraft_storage"] = {k: helicopter[k] for k in ("registration", "native_entity", "owner_uuid", "native_data_sha256")}
+     journeys["reopened_private_aircraft_storage"]["duplicate_body_count"] = 0
+-    return {"fixture_total_limit_millis": 4_500_000, "journeys": journeys, "services": {"native_fleet_saved": ["123"]}}
++    return {"fixture_total_limit_millis": 7_200_000, "journeys": journeys, "services": {"native_fleet_saved": ["123"]}}
+ 
+ 
+ class ModernJourneyGateTests(unittest.TestCase):
+@@ -348,7 +348,13 @@
+             lambda w: w.update(native_route="99"),
+             lambda w: w.update(stall_wall_limit_millis=240_001),
+             lambda w: w.update(fixture_total_limit_millis=2_700_000),
++            lambda w: w.update(fixture_total_limit_millis=4_500_000),
+             lambda w: w.update(fixture_total_limit_millis=4_500_001),
++            lambda w: w.update(fixture_total_limit_millis=6_299_999),
++            lambda w: w.update(fixture_total_limit_millis=6_300_000),
++            lambda w: w.update(fixture_total_limit_millis=6_300_001),
++            lambda w: w.update(fixture_total_limit_millis=7_199_999),
++            lambda w: w.update(fixture_total_limit_millis=7_200_001),
+             lambda w: w.update(schedule_revalidations=1),
+             lambda w: w["progress"][-1].update(native_millis=999_950),
+             lambda w: w["progress"][-1].update(native_millis=1_001_001),
+@@ -368,7 +374,7 @@
+ class CompleteTravelBudgetTests(unittest.TestCase):
+     def test_full_budget_is_exact_and_cannot_borrow_ferry_or_unbounded_allowance(self):
+         gate.validate_journeys(synthetic())
+-        for value in (None, True, 2_700_000, 4_500_001, 9_000_000):
++        for value in (None, True, 2_700_000, 4_500_000, 4_500_001, 6_299_999, 6_300_000, 6_300_001, 7_199_999, 7_200_001, 9_000_000):
+             with self.subTest(value=value):
+                 result=synthetic()
+                 result["fixture_total_limit_millis"]=value
+diff --git a/tests/test_air_timetable.py b/tests/test_air_timetable.py
+--- a/tests/test_air_timetable.py
++++ b/tests/test_air_timetable.py
+@@ -61,7 +61,7 @@
+         body=deepcopy(wait["final_fleet"][0]);body.update(vehicle="124",on_route=False);wait["final_fleet"].append(body)
+         self.assertEqual(self.check(wait,leg)["observed_native_identities"],2)
+     def test_native_wait_policy_mode_and_fixed_guard_cannot_be_relabeled(self):
+-        changes=[lambda w:w.update(policy="finite_native_train_rotation_v1"),lambda w:w.update(native_transport_mode="TRAIN"),lambda w:w.update(stall_wall_limit_millis=240001),lambda w:w.update(fixture_total_limit_millis=4500000),lambda w:w.update(plan_fingerprint="bad")]
++        changes=[lambda w:w.update(policy="finite_native_train_rotation_v1"),lambda w:w.update(native_transport_mode="TRAIN"),lambda w:w.update(stall_wall_limit_millis=240001),lambda w:w.update(fixture_total_limit_millis=4500000),lambda w:w.update(fixture_total_limit_millis=6300000),lambda w:w.update(boarding_wall_limit_millis=6300000),lambda w:w.update(fixture_total_limit_millis=7200000),lambda w:w.update(boarding_wall_limit_millis=7200000),lambda w:w.update(plan_fingerprint="bad")]
+         for change in changes:
+             with self.subTest(change=change):
+                 wait,leg=example();change(wait)
+diff --git a/tests/test_modern_ferry.py b/tests/test_modern_ferry.py
+--- a/tests/test_modern_ferry.py
++++ b/tests/test_modern_ferry.py
+@@ -239,7 +239,7 @@
+                     with self.assertRaises(ValueError): self.validate(wait)
+         for key, value in (
+             ("policy", "another_policy"), ("quantum_millis", 100), ("stop_grace_millis", 20_000),
+-            ("stall_wall_limit_millis", 600_000), ("fixture_total_limit_millis", 3_600_000), ("fixture_total_limit_millis", 4_500_000),
++            ("stall_wall_limit_millis", 600_000), ("fixture_total_limit_millis", 3_600_000), ("fixture_total_limit_millis", 4_500_000), ("fixture_total_limit_millis", 6_300_000), ("fixture_total_limit_millis", 7_200_000),
+             ("schema", True), ("entry_native_millis", 2**63 - 1),
+         ):
+             with self.subTest(key=key):

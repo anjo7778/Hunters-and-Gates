@@ -17,8 +17,11 @@ public final class CommerceRules {
     }
     public static long npcBidLimit(long available, long nativeValue, int greed) {
         if (available < 0 || nativeValue < 0) return 0;
-        long value = Math.min(MAX_PRICE / 200, nativeValue);
-        return Math.min(MAX_PRICE, Math.min(available / 4, value * (110 + Math.clamp(100 - greed, 0, 100) / 5) / 100));
+        // MAX_PRICE * 130 fits signed long; the old /200 ceiling wrongly
+        // prevented wealthy buyers bidding at an exceptional item's appraisal.
+        long value = Math.min(MAX_PRICE, nativeValue);
+        int premium=110+(100-Math.clamp(greed,0,100))/5;
+        return Math.min(MAX_PRICE, Math.min(available / 4, value * premium / 100));
     }
     public static int workDays(int specialistExperience, int rarity) {
         return Math.clamp(2 + Math.clamp(rarity, 0, 3) - Math.max(0, specialistExperience) / 20, 1, 8);

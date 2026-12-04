@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slrforge:sword_blade_pattern"
+    }
+  ],
+  "type": "slrforge:shaping",
+  "ingredients": [
+    {
+      "item": "huntersgates:voidsteel_ingot"
+    },
+    {
+      "item": "huntersgates:voidsteel_ingot"
+    },
+    {
+      "item": "huntersgates:voidsteel_ingot"
+    }
+  ],
+  "pattern": {
+    "item": "slrforge:sword_blade_pattern"
+  },
+  "tier": 6,
+  "mana": 320,
+  "time": 320,
+  "result": {
+    "id": "huntersgates:voidsteel_saber_blade",
+    "count": 1
+  }
+}

@@ -2,29 +2,38 @@
 from __future__ import annotations
 
 import argparse
+import http.client
+import ssl
+import time
+from urllib.error import URLError
 from pathlib import Path
 
 import packlib
 
 
-REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 482378})  # Native gameplay and optional Lost Cities/ParCool compile APIs.
+REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 658286, 266707, 388908, 482378})  # Native gameplay and optional city/transport/traversal compile APIs.
 
 
 def dependencies(root: Path, lock: dict) -> list[dict]:
     extra = packlib.read_json(root / "addon" / "dependencies.lock.json")
-    if extra.get("schema") != 1 or extra.get("minecraft") != lock["minecraft"]:
+    if type(extra.get("schema")) is not int or extra["schema"] != 1 or extra.get("minecraft") != lock["minecraft"]:
         raise packlib.PackError("Unsupported addon dependency lock.")
-    combined = {m["projectID"]: m for m in lock["mods"]}
-    for mod in extra.get("mods", []):
-        name = packlib.relative(mod["filename"])
-        if len(name.parts) != 1 or name.suffix != ".jar":
-            raise packlib.PackError("Invalid addon dependency filename.")
-        if (not packlib.HEX.fullmatch(mod["sha256"]) or type(mod["size"]) is not int
-                or not 0 < mod["size"] <= packlib.MAX_FILE):
-            raise packlib.PackError("Invalid addon dependency hash or size.")
-        packlib.checked_url(mod["url"])
+    combined = {m["projectID"]: m for m in lock["mods"] + lock.get("external_runtime", [])}
+    additions = extra.get("mods")
+    if not isinstance(additions, list) or len(additions) > 150:
+        raise packlib.PackError("Invalid addon dependency list.")
+    seen = set()
+    for mod in additions:
+        if isinstance(mod, dict) and "fileID" in mod:
+            packlib._curseforge(mod)
+        else:
+            packlib._external_runtime(mod)
+        if mod["projectID"] in seen:
+            raise packlib.PackError("Duplicate addon dependency project.")
+        seen.add(mod["projectID"])
         existing = combined.get(mod["projectID"])
-        if existing is not None and any(existing[key] != mod[key] for key in ("filename", "sha256", "size")):
+        identity = ("filename", "url", "sha256", "size", "side", "fileID", "runtimeGroup", "sourceArtifact", "compatibilityPatch")
+        if existing is not None and any(existing.get(key) != mod.get(key) for key in identity):
             raise packlib.PackError("Pack and addon dependency locks disagree: " + mod["name"])
         combined[mod["projectID"]] = mod
     result = list(combined.values())
@@ -33,12 +42,46 @@ def dependencies(root: Path, lock: dict) -> list[dict]:
     return result
 
 
+def _interrupted_transfer(error: BaseException) -> bool:
+    # packlib wraps transport failures; inspect typed causes, never error text.
+    # Certificate, HTTP, redirect-policy and integrity failures are not retried.
+    seen = set()
+    for _ in range(8):
+        if id(error) in seen:
+            return False
+        seen.add(id(error))
+        if isinstance(error, ssl.SSLCertVerificationError):
+            return False
+        if isinstance(error, (ConnectionResetError, ConnectionAbortedError, TimeoutError,
+                              ssl.SSLEOFError, http.client.RemoteDisconnected, http.client.IncompleteRead)):
+            return True
+        following = error.reason if isinstance(error, URLError) else error.__cause__
+        if not isinstance(following, BaseException):
+            return False
+        error = following
+    return False
+
+
+def fetch_with_retries(url: str) -> bytes:
+    """At most three identical, policy-checked transfers for a connection interruption."""
+    for attempt in range(3):
+        try:
+            return packlib.download(url)
+        except packlib.PackError as error:
+            if attempt == 2 or not _interrupted_transfer(error):
+                raise
+            print(f"Native dependency transfer interrupted; retry {attempt + 2}/3.")
+            time.sleep(attempt + 1)
+    raise AssertionError("Unreachable bounded dependency retry")
+
+
+
 def prepare(root: Path, full_pack: bool = False) -> list[Path]:
     root = Path(root).resolve()
     _, lock = packlib.validate(root)
     selected = [m for m in dependencies(root, lock) if full_pack or m["projectID"] in REQUIRED_PROJECTS]
     if not REQUIRED_PROJECTS.issubset({m["projectID"] for m in selected}):
-        raise packlib.PackError("Pinned native gameplay and optional city/traversal compile dependencies are required for development.")
+        raise packlib.PackError("Pinned native gameplay and optional city/transport/traversal compile dependencies are required for development.")
 
     destination = packlib.inside(root, root / "addon" / ".runtime-libs")
     cache = packlib.inside(root, root / "addon" / ".runtime-cache")
@@ -48,7 +91,7 @@ def prepare(root: Path, full_pack: bool = False) -> list[Path]:
         path = packlib.inside(root, destination / mod["filename"])
         if (not path.is_file() or path.stat().st_size != mod["size"]
                 or packlib.file_hash(path) != mod["sha256"]):
-            packlib.atomic(path, packlib.mod_bytes(mod, cache))
+            packlib.atomic(path, packlib.mod_bytes(mod, cache, fetch=fetch_with_retries))
         prepared.append(path)
         print(f"Verified {mod['filename']} ({mod['sha256']})")
     return prepared

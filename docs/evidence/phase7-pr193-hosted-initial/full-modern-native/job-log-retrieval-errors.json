@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-12-03T17:47:05.233275+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "attempt": 2,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "attempt": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ],
+  "gameplay_rerun": false
+}

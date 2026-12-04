@@ -43,6 +43,10 @@ public final class FamilyState {
         private int hardshipDays;
         private int lastObservedAge;
         private long spentGold;
+        // Optional fictional medical history. No new civilian entity/identity owner.
+        private long slumberOnsetCycle = -1;
+        private long slumberCureCycle = -1;
+        private UUID slumberIncident;
 
         private Dependent(UUID id, String name, UUID firstParent, UUID secondParent, long birthCycle,
                           int cyclesPerYear, int country, String nativeOrigin, boolean seeksAwakening) {
@@ -65,6 +69,12 @@ public final class FamilyState {
         public int supportedDays() { return supportedDays; }
         public int hardshipDays() { return hardshipDays; }
         public long spentGold() { return spentGold; }
+        public boolean slumberActive() { return slumberOnsetCycle >= 0 && slumberCureCycle < 0; }
+        public long slumberOnsetCycle() { return slumberOnsetCycle; }
+        public long slumberCureCycle() { return slumberCureCycle; }
+        public String medicalStatus() {
+            return slumberActive() ? "Eternal Slumber" : slumberCureCycle >= 0 ? "Recovered from Eternal Slumber" : "";
+        }
         public int age(long cycle) { return cycle < birthCycle ? 0 : (int) Math.min(100, (cycle - birthCycle) / cyclesPerYear); }
         public long adulthoodCycle() { return birthCycle + 18L * cyclesPerYear; }
         public Stage stage(long cycle) { return hunterRegistered ? Stage.HUNTER : age(cycle) >= 18 ? Stage.ADULT_CIVILIAN : Stage.CHILD; }
@@ -75,6 +85,8 @@ public final class FamilyState {
     private final LinkedHashMap<UUID, Dependent> dependents = new LinkedHashMap<>();
     private final Map<UUID, List<UUID>> childrenByParent = new LinkedHashMap<>();
     private boolean enabled = true;
+    // Disabled by default. Disabling new diagnoses never erases existing illness.
+    private long slumberEnabledWorldDay = -1;
     private int cyclesPerYear = DEFAULT_CYCLES_PER_YEAR;
     private long completedCycle = -1;
     private long workCycle = -1;
@@ -86,6 +98,44 @@ public final class FamilyState {
     public long changes() { return changes; }
     public boolean enabled() { return enabled; }
     public int cyclesPerYear() { return cyclesPerYear; }
+    public long slumberEnabledWorldDay() { return slumberEnabledWorldDay; }
+    public boolean slumberEnabled() { return slumberEnabledWorldDay >= 0; }
+    public void configureSlumber(boolean enabled, long worldDay) {
+        if (worldDay < 0) throw new IllegalArgumentException("Invalid world day");
+        if (enabled == slumberEnabled()) return;
+        slumberEnabledWorldDay = enabled ? worldDay : -1;
+        changes++;
+    }
+
+    /** Only the trusted regional exposure adapter invokes this transition. */
+    public boolean mayDevelopSlumber(UUID id, long cycle) {
+        Dependent adult = dependents.get(id);
+        return slumberEnabled() && adult != null && !adult.hunterRegistered
+                // This initial slice has no physical city body. Permanent civil
+                // records avoid racing a pending native Hunter recruitment.
+                && !adult.seeksAwakening && adult.age(cycle) >= 18
+                && adult.slumberOnsetCycle < 0
+                && com.huntersandgates.immersion.SlumberPolicy.susceptible(id);
+    }
+    public boolean observeSlumberExposure(UUID id, UUID witnessedIncident, long cycle) {
+        if (witnessedIncident == null || !mayDevelopSlumber(id,cycle)) return false;
+        Dependent adult = dependents.get(id);
+        adult.slumberOnsetCycle = cycle;
+        adult.slumberIncident = witnessedIncident;
+        changes++;
+        return true;
+    }
+
+    /** Caller owns actual specialized treatment authorization and item consumption. */
+    public boolean cureSlumber(UUID id, long cycle) {
+        Dependent adult = dependents.get(id);
+        if (adult == null || !adult.slumberActive() || cycle < adult.slumberOnsetCycle
+                || adult.hunterRegistered) return false;
+        adult.slumberCureCycle = cycle;
+        changes++;
+        return true;
+    }
+
     public Collection<Dependent> dependents() { return List.copyOf(dependents.values()); }
     public Dependent dependent(UUID id) { return dependents.get(id); }
     public void configure(boolean enabled, int cyclesPerYear) {
@@ -199,6 +249,7 @@ public final class FamilyState {
     public String toJson() {
         JsonObject root = new JsonObject(); root.addProperty("schema", 1); root.addProperty("enabled", enabled);
         root.addProperty("cyclesPerYear", cyclesPerYear); root.addProperty("workCycle", workCycle);
+        root.addProperty("slumberEnabledWorldDay", slumberEnabledWorldDay);
         root.addProperty("completedCycle", completedCycle); root.addProperty("cursor", cursor);
         root.add("pending", JSON.toJsonTree(pending)); root.add("dependents", JSON.toJsonTree(dependents.values()));
         return JSON.toJson(root);
@@ -207,6 +258,8 @@ public final class FamilyState {
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
         number(root, "schema", 1, 1); FamilyState state = new FamilyState();
         state.enabled = bool(root, "enabled"); state.cyclesPerYear = (int) number(root, "cyclesPerYear", 8, 365);
+        if (root.has("slumberEnabledWorldDay"))
+            state.slumberEnabledWorldDay = number(root,"slumberEnabledWorldDay",-1,Long.MAX_VALUE);
         state.workCycle = number(root, "workCycle", -1, Long.MAX_VALUE);
         state.completedCycle = number(root, "completedCycle", -1, state.workCycle);
         List<UUID> pending = new ArrayList<>(); Set<UUID> seen = new HashSet<>();
@@ -231,6 +284,22 @@ public final class FamilyState {
             child.lastObservedAge = (int) number(c, "lastObservedAge", 0, 100); child.spentGold = number(c, "spentGold", 0, Long.MAX_VALUE);
             if (child.spentGold != child.supportedDays || child.hunterRegistered && (child.awakeningCycle < child.adulthoodCycle() || !child.seeksAwakening)
                     || !child.hunterRegistered && child.awakeningCycle != -1) throw new IllegalArgumentException("Invalid family lifecycle checkpoint");
+            // Missing all fields is a legacy healthy record. Partial/malformed
+            // medical history is not replaced with a healthy default.
+            if (c.has("slumberOnsetCycle") || c.has("slumberCureCycle") || c.has("slumberIncident")) {
+                child.slumberOnsetCycle = number(c,"slumberOnsetCycle",-1,Long.MAX_VALUE);
+                child.slumberCureCycle = number(c,"slumberCureCycle",-1,Long.MAX_VALUE);
+                child.slumberIncident = uuid(c,"slumberIncident",true);
+                if (child.slumberOnsetCycle < 0) {
+                    if (child.slumberCureCycle != -1 || child.slumberIncident != null)
+                        throw new IllegalArgumentException("Invalid healthy family medical history");
+                } else if (child.slumberIncident == null || child.slumberOnsetCycle < child.adulthoodCycle()
+                        || child.seeksAwakening || child.hunterRegistered
+                        || child.slumberCureCycle >= 0 && child.slumberCureCycle < child.slumberOnsetCycle
+                        || !com.huntersandgates.immersion.SlumberPolicy.susceptible(id)) {
+                    throw new IllegalArgumentException("Invalid Eternal Slumber history");
+                }
+            }
             if (state.dependents.put(id, child) != null) throw new IllegalArgumentException("Duplicate family identity");
             state.indexChild(child);
             if (householdCounts.merge(first + "/" + second, 1, Integer::sum) > MAX_CHILDREN_PER_HOUSEHOLD)

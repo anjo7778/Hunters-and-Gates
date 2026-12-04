@@ -32,6 +32,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.guild.GuildData;
+import net.solocraft.guild.GuildGateHelper;
 import net.solocraft.guild.GuildSavedData;
 
 /** Connects verified native escapes and native response rosters to persistent ecology. */
@@ -52,6 +53,7 @@ public final class NativeMonsterGateBridge {
 
     private static boolean escaped(Entity entity) {
         return entity instanceof Mob && !(entity instanceof HunterEntity)
+                && !entity.getType().is(GuildGateHelper.PORTAL_TAG)
                 && entity.getPersistentData().hasUUID(INCIDENT)
                 && !entity.getPersistentData().getBoolean(RESPONDER);
     }
@@ -341,6 +343,7 @@ public final class NativeMonsterGateBridge {
         observeDispatch(server,incident);
         MonsterSocietyServer.nativeResponse(server, incident.hg$monsterId(),
                 List.copyOf(incident.hg$monsterHistoricalResponders()), resolved && incident.hg$monsterResolved());
+        HunterRescueRequests.nativeObserved(server,incident);
         if (resolved && incident.hg$monsterResolved()) {
             var retry = REINFORCEMENT.get(server); if (retry != null) retry.remove(incident.hg$monsterId());
         }
@@ -437,8 +440,14 @@ public final class NativeMonsterGateBridge {
         return safeAnchor(level, origin, index);
     }
     private static BlockPos responseOrigin(ServerLevel level, BlockPos origin, UUID incident) {
-        Mob nearest = loadedThreats(level,incident,List.of()).stream()
-                .min(Comparator.comparingDouble(m -> m.blockPosition().distSqr(origin))).orElse(null);
+        var threats=loadedThreats(level,incident,List.of());
+        Mob nearest=threats.stream().min(Comparator.comparingDouble(m -> m.blockPosition().distSqr(origin))).orElse(null);
+        Context context=CONTEXT.get().peek();
+        if(context!=null&&context.server()==level.getServer()&&incident.equals(context.incident().hg$monsterId())
+                &&context.incident().hg$monsterResponders().isEmpty()){
+            var preferred=HunterRescueRequests.preferredOrigin(level,incident,nearest,threats);
+            if(preferred!=null)return preferred;
+        }
         return nearest == null ? origin : nearest.blockPosition();
     }
     private static BlockPos safeAnchor(ServerLevel level, BlockPos origin, int index) {
@@ -463,5 +472,6 @@ public final class NativeMonsterGateBridge {
     }
     public static void stopped(MinecraftServer server) {
         WATCHED.remove(server); DEATHS.remove(server); REINFORCEMENT.remove(server); DISPATCHES.remove(server); LOADED_THREATS.remove(server); CONTEXT.remove();
+        HunterRescueRequests.stopped(server);
     }
 }

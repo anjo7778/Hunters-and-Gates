@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMC",
+    "MS "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:primordium_ingot"
+    },
+    "C": {
+      "item": "huntersgates:mana_crystal_x"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:primordium_worldsplitter",
+    "count": 1
+  }
+}

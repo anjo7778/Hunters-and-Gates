@@ -1,0 +1,203 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java b/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..b65f493b9a4b1fdbf5dda256db46dedd74c06290
+--- /dev/null
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java
+@@ -0,0 +1,160 @@
++package com.huntersandgates.test.client;
++
++import io.github.foundationgames.automobility.entity.AutomobileEntity;
++import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
++import java.lang.reflect.Field;
++import java.util.ArrayList;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.CompletableFuture;
++import net.minecraft.core.SectionPos;
++import net.minecraft.server.level.ChunkHolder;
++import net.minecraft.server.level.ChunkResult;
++import net.minecraft.server.level.ChunkTrackingView;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.server.network.ServerGamePacketListenerImpl;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.level.ChunkPos;
++import net.minecraft.world.level.entity.EntitySection;
++import net.minecraft.world.level.entity.EntityTickList;
++
++/** Read-only scheduling snapshot at the existing road diagnostic cadence.
++ * Inspects cached holders/futures only: no chunk request, tick, callback, wait,
++ * ticket, movement, control input, admission or authoritative state change. */
++final class NativeRoadTickObservation {
++    private static final int RADIUS=2,MAX_GENERATION_STATES=16,MAX_PASSENGERS=8,MAX_PARENTS=4;
++    private static final class NativeFields {
++        static final Field TICK_LIST=field(ServerLevel.class,"entityTickList");
++        static final Field ACTIVE=field(EntityTickList.class,"active");
++        static final Field ITERATED=field(EntityTickList.class,"iterated");
++        static final Field OLD_TICKET_LEVEL=field(ChunkHolder.class,"oldTicketLevel");
++        static final Field AWAITING_POSITION=field(ServerGamePacketListenerImpl.class,"awaitingPositionFromClient");
++        static final Field LEVEL_CALLBACK=field(Entity.class,"levelCallback");
++        static final Class<?> CALLBACK_TYPE=callbackType();
++        static final Field CALLBACK_SECTION_KEY=field(CALLBACK_TYPE,"currentSectionKey");
++        static final Field CALLBACK_SECTION=field(CALLBACK_TYPE,"currentSection");
++        private static Class<?> callbackType(){
++            try{return Class.forName("net.minecraft.world.level.entity.PersistentEntitySectionManager$Callback",false,ServerLevel.class.getClassLoader());}
++            catch(ClassNotFoundException failure){throw new ExceptionInInitializerError(failure);}
++        }
++        private static Field field(Class<?> owner,String name){
++            try{var field=owner.getDeclaredField(name);field.setAccessible(true);return field;}
++            catch(ReflectiveOperationException failure){throw new ExceptionInInitializerError(failure);}
++        }
++    }
++    private NativeRoadTickObservation(){}
++
++    static Map<String,Object> read(ServerPlayer player,AutomobileEntity body,AutomobileEntity boardedBody){
++        var result=new LinkedHashMap<String,Object>();result.put("schema",1);
++        result.put("recorded_at",java.time.Instant.now().toString());
++        try{
++            if(!player.server.isSameThread())throw new IllegalStateException("Road scheduling observation requires the original server thread");
++            ServerLevel level=player.serverLevel();var chunkMap=level.getChunkSource().chunkMap;
++            result.put("world_tick",level.getGameTime());result.put("dimension",level.dimension().location().toString());
++            var tickList=(EntityTickList)NativeFields.TICK_LIST.get(level);
++            var active=(Int2ObjectMap<?>)NativeFields.ACTIVE.get(tickList);
++            var iterated=(Int2ObjectMap<?>)NativeFields.ITERATED.get(tickList);
++            result.put("body",entity(body));result.put("same_body_as_boarded",body==boardedBody);
++            result.put("same_as_loaded_uuid_lookup",level.getEntity(body.getUUID())==body);
++            result.put("same_level_as_player",body.level()==level);
++            result.put("player_parent_is_body",player.getVehicle()==body);
++            result.put("tick_list_contains_id",tickList.contains(body));
++            result.put("tick_list_has_exact_body",active.get(body.getId())==body);
++            Object callback=NativeFields.LEVEL_CALLBACK.get(body);
++            result.put("body_level_callback_type",callback.getClass().getName());
++            if(NativeFields.CALLBACK_TYPE.isInstance(callback)){
++                long key=NativeFields.CALLBACK_SECTION_KEY.getLong(callback);
++                var cachedSection=(EntitySection<?>)NativeFields.CALLBACK_SECTION.get(callback);
++                result.put("body_cached_entity_section",section(SectionPos.of(key)));
++                result.put("body_cached_section_matches_position",key==SectionPos.of(body.blockPosition()).asLong());
++                result.put("body_cached_section_visibility",cachedSection.getStatus().name());
++            }
++            result.put("tick_list_iteration_in_progress",iterated!=null);
++            if(iterated!=null)result.put("iterated_list_has_exact_body",iterated.get(body.getId())==body);
++            result.put("position_entity_ticking",level.isPositionEntityTicking(body.blockPosition()));
++            result.put("entities_loaded",level.areEntitiesLoaded(body.chunkPosition().toLong()));
++            result.put("distance_entity_ticking_range",chunkMap.getDistanceManager().inEntityTickingRange(body.chunkPosition().toLong()));
++            var rate=level.tickRateManager();result.put("tick_rate_runs_normally",rate.runsNormally());
++            result.put("tick_rate_frozen",rate.isFrozen());result.put("tick_rate",rate.tickrate());
++            // Native isEntityFrozen/getRootVehicle traverse passenger/parent
++            // graphs without a bound. Record raw gates and bounded links instead.
++            result.put("player",entity(player));
++            result.put("player_current_section",section(SectionPos.of(player.blockPosition())));
++            result.put("player_cached_section",section(player.getLastSectionPos()));
++            result.put("player_tick_list_has_exact_body",active.get(player.getId())==player);
++            result.put("player_spectator",player.isSpectator());
++            var view=player.getChunkTrackingView();
++            result.put("player_tracking_view_contains_vehicle",view.contains(body.chunkPosition()));
++            if(view instanceof ChunkTrackingView.Positioned positioned){
++                result.put("player_tracking_center",List.of(positioned.center().x,positioned.center().z));
++                result.put("player_tracking_view_distance",positioned.viewDistance());
++            }
++            result.put("player_awaiting_teleport_ack",NativeFields.AWAITING_POSITION.get(player.connection)!=null);
++            var occupants=body.getPassengers();var passengers=new ArrayList<Map<String,Object>>();
++            for(int i=0;i<Math.min(MAX_PASSENGERS,occupants.size());i++){
++                Entity passenger=occupants.get(i);var row=new LinkedHashMap<>(entity(passenger));
++                row.put("same_as_original_player",passenger==player);row.put("parent_is_body",passenger.getVehicle()==body);
++                passengers.add(Map.copyOf(row));
++            }
++            result.put("passenger_count",occupants.size());result.put("passengers_truncated",occupants.size()>MAX_PASSENGERS);
++            result.put("passengers",List.copyOf(passengers));
++            var parents=new ArrayList<Map<String,Object>>();Entity parent=body.getVehicle();
++            for(int i=0;i<MAX_PARENTS&&parent!=null;i++){
++                var row=new LinkedHashMap<>(entity(parent));row.put("tick_list_has_exact_body",active.get(parent.getId())==parent);
++                parents.add(Map.copyOf(row));parent=parent.getVehicle();
++            }
++            result.put("parent_chain",List.copyOf(parents));result.put("parent_chain_truncated",parent!=null);
++            ChunkPos center=body.chunkPosition();var chunks=new ArrayList<Map<String,Object>>();
++            result.put("existing_chunk_holders",chunks);
++            // Native prepareEntityTickingChunk depends on radius-two FULL
++            // readiness. Observe those 25 existing slots; never prepare them.
++            for(int dz=-RADIUS;dz<=RADIUS;dz++)for(int dx=-RADIUS;dx<=RADIUS;dx++){
++                int x=center.x+dx,z=center.z+dz;var row=new LinkedHashMap<String,Object>();
++                row.put("chunk",List.of(x,z));row.put("body_chunk",dx==0&&dz==0);
++                ChunkHolder holder=chunkMap.getVisibleChunkIfPresent(ChunkPos.asLong(x,z));row.put("holder_present",holder!=null);
++                if(holder!=null){
++                    row.put("holder_identity_hash",System.identityHashCode(holder));row.put("ticket_level",holder.getTicketLevel());
++                    row.put("old_ticket_level",NativeFields.OLD_TICKET_LEVEL.getInt(holder));row.put("queue_level",holder.getQueueLevel());
++                    row.put("ticket_requested_full_status",holder.getFullStatus().name());
++                    row.put("full_future",future(holder.getFullChunkFuture()));
++                    row.put("block_ticking_future",future(holder.getTickingChunkFuture()));
++                    row.put("entity_ticking_future",future(holder.getEntityTickingChunkFuture()));
++                    var all=holder.getAllFutures();var generation=new LinkedHashMap<String,Object>();
++                    for(int i=0;i<Math.min(MAX_GENERATION_STATES,all.size());i++){
++                        var entry=all.get(i);generation.put(entry.getFirst().getName(),future(entry.getSecond()));
++                    }
++                    row.put("generation_futures",Map.copyOf(generation));row.put("generation_state_count",all.size());
++                    row.put("generation_states_truncated",all.size()>MAX_GENERATION_STATES);
++                }
++                chunks.add(Map.copyOf(row));
++            }
++            result.put("holder_radius",RADIUS);result.put("max_holder_reads",25);
++            result.put("identity_hash_scope","Diagnostic hashes may collide; same_body_as_boarded and exact-map membership compare object references");
++            result.put("scope","Existing cached state only; future states are point-in-time reads and may complete concurrently");
++        }catch(ReflectiveOperationException|RuntimeException|LinkageError failure){
++            String message=failure.toString();result.put("observation_error",message.substring(0,Math.min(1024,message.length())));
++        }
++        return Map.copyOf(result);
++    }
++    private static Map<String,Object> entity(Entity entity){
++        var row=new LinkedHashMap<String,Object>();row.put("uuid",entity.getUUID().toString());row.put("id",entity.getId());
++        row.put("identity_hash",System.identityHashCode(entity));row.put("type",entity.getClass().getName());
++        row.put("tick_count",entity.tickCount);row.put("position",List.of(entity.getX(),entity.getY(),entity.getZ()));
++        row.put("chunk",List.of(entity.chunkPosition().x,entity.chunkPosition().z));row.put("removed",entity.isRemoved());
++        row.put("removal_reason",entity.getRemovalReason()==null?"":entity.getRemovalReason().name());
++        row.put("added_to_level",entity.isAddedToLevel());row.put("is_passenger",entity.isPassenger());
++        return Map.copyOf(row);
++    }
++    private static List<Integer> section(SectionPos value){return List.of(value.x(),value.y(),value.z());}
++    private static String future(CompletableFuture<? extends ChunkResult<?>> future){
++        if(future==null)return "absent";
++        if(future.isCancelled())return "cancelled";
++        if(future.isCompletedExceptionally())return "exceptional";
++        if(!future.isDone())return "pending";
++        // getNow never waits or runs the producer. Native ChunkResult.isSuccess
++        // is a value read; do not invoke an error Supplier or chunk accessor.
++        var value=future.getNow(null);return value==null?"completed_null":value.isSuccess()?"success":"unloaded_or_error";
++    }
++}
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
+index e4d1ca6891a1ddb00b3666ede54fa6322ca0ac5b..d2753d80fc5b0fd5edbed412ead3dbfb427bab99 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java
+@@ -116,6 +116,7 @@ public final class RenderedModernRoadJourneys {
+         final List<Map<String,Object>> samples=new ArrayList<>();
+         final Set<Integer> countries=new LinkedHashSet<>();
+         Vec3 previousPosition;
++        AutomobileEntity originalBody;
+         long paid,goldBefore,goldAfter,startTick,lastTick,arrivalTick,lastDiagnostic;
+         int explorationBefore;
+         double progress,travelled,maxObservedStep;
+@@ -206,6 +207,7 @@ public final class RenderedModernRoadJourneys {
+             require(vehicle.model().equals(expected)&&body.getFrame().model().modelId().equals(modelId(expected)),"Passenger service used an unexpected original vehicle model");
+             ride.vehicle=vehicle.id();ride.entity=body.getUUID();ride.startTick=ride.lastTick=p.serverLevel().getGameTime();
+             ride.previousPosition=body.position();riding=ride;sample(p,ride);
++            ride.originalBody=body;
+         });
+         h.action("show the actual "+ride.name+" passenger vehicle",()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});
+         h.waitFor(ride.name+" native client passenger synchronized",()->ridingScene(ride));
+@@ -332,6 +334,8 @@ public final class RenderedModernRoadJourneys {
+             ride.lastDiagnostic=now;
+             var diagnostics=com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(p.serverLevel(),ride.vehicle);
+             LOG.info("Native road journey {}: tick={} travelled={} diagnostics={}",ride.name,now,ride.travelled,diagnostics);
++            var ticking=NativeRoadTickObservation.read(p,auto,ride.originalBody);
++            LOG.info("Native road ticking {}: observation={}",ride.name,new com.google.gson.Gson().toJson(ticking));
+             Map<String,Object> observation=new LinkedHashMap<>();
+             observation.put("kind","native_road");observation.put("observed_tick",now);observation.put("mode",ride.mode.name());
+             observation.put("player",p.getUUID().toString());observation.put("ticket",ride.ticket.toString());
+@@ -341,6 +345,7 @@ public final class RenderedModernRoadJourneys {
+             observation.put("projected_progress",ride.progress);observation.put("observed_distance",ride.travelled);observation.put("road_distance",ride.path.distance());
+             observation.put("fare",ride.paid);observation.put("gold_after_purchase",ride.goldAfter);observation.put("current_gold",PlayerGuildFunds.balance(p));
+             observation.put("diagnostics",diagnostics);h.nativeJourneyEvidence(ride.name+"_road",Map.copyOf(observation));
++            h.nativeJourneyEvidence(ride.name+"_road_ticking",ticking);
+         }
+         ride.countries.add(CountryServer.data(p.server).state().countryAt(auto.getX(),auto.getZ()));
+         if(ride.samples.isEmpty()||ride.samples.size()<256&&(now-((Number)ride.samples.getLast().get("tick")).longValue()>=100))sample(p,ride);

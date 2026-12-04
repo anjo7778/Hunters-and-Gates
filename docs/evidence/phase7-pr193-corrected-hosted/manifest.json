@@ -1,0 +1,652 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T21:54:09.948282+00:00",
+  "run_id": 47190209551,
+  "actual_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "required_status": "8 PASS / 3 FAIL",
+  "full_phase7_acceptance": false,
+  "scope": "Selected evidence; complete archives, most images, full source trees and some original payloads are omitted. Originals/receipts identified in provenance and archive catalog.",
+  "copied_original_receipts_modified": false,
+  "normal_detailed_analysis": "Original strict failure, timing, completed partial receipts and scoped facility visual review secured; production cause remains under investigation.",
+  "payload_files": 105,
+  "payload_bytes": 936648,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2789,
+      "sha256": "7817e7498d59cac7bc47ab27e88af4f3d14d758a853f6ce58b9ae465cec8ac3a",
+      "provenance": "selection-provenance.json#README.md"
+    },
+    {
+      "path": "interpretation-and-scope.json",
+      "bytes": 3173,
+      "sha256": "fcd4517dd1625fee275af5eca475d396f0158b41a5507fed1263def5e92acd46",
+      "provenance": "selection-provenance.json#interpretation-and-scope.json"
+    },
+    {
+      "path": "jobs-final.json.gz",
+      "bytes": 2248,
+      "sha256": "0ab31013c8d8c4b720467e5daacdbb1bc1bbf36f806ade679f5e1ef4d746716a",
+      "provenance": "selection-provenance.json#jobs-final.json.gz"
+    },
+    {
+      "path": "native/build/artifact.json",
+      "bytes": 818,
+      "sha256": "ea91bcb69c9cd7a3acc70c4dadaaa8401ebae915a3cd93c3b5940803b6038e90",
+      "provenance": "selection-provenance.json#native/build/artifact.json"
+    },
+    {
+      "path": "native/build/download-receipt.json",
+      "bytes": 565,
+      "sha256": "d67652a34686a7784996931ca5cde684dac9be8ab040d3f2decc5332e3a69214",
+      "provenance": "selection-provenance.json#native/build/download-receipt.json"
+    },
+    {
+      "path": "native/build/job-final.json",
+      "bytes": 3249,
+      "sha256": "048999790c35e4dbdf34d1da7b684f91977afa5b867935f0900eddefd4f25fa1",
+      "provenance": "selection-provenance.json#native/build/job-final.json"
+    },
+    {
+      "path": "native/build/job-original.log.gz",
+      "bytes": 107968,
+      "sha256": "e9715ca596a659f54c68ac06fda95b10af9143f1be40971664c0ccc7a0f66b7a",
+      "provenance": "selection-provenance.json#native/build/job-original.log.gz"
+    },
+    {
+      "path": "native/build/selected-originals/gametest-without-society/gametest-results.xml.gz",
+      "bytes": 8241,
+      "sha256": "46edb06e9d897f970af300ad9b80e4cb767511956e9dab7bcc6ebe223a52ab1a",
+      "provenance": "selection-provenance.json#native/build/selected-originals/gametest-without-society/gametest-results.xml.gz"
+    },
+    {
+      "path": "native/build/selected-originals/gametest-world/gametest-results.xml.gz",
+      "bytes": 15409,
+      "sha256": "4621a2bd7a2d550cfb5144b73e9c2f9671c2eee15d2255ab3ec02dffd35b6c34",
+      "provenance": "selection-provenance.json#native/build/selected-originals/gametest-world/gametest-results.xml.gz"
+    },
+    {
+      "path": "native/build/selected-originals/result.json.gz",
+      "bytes": 4901,
+      "sha256": "fa2361695e4618846507828f065fb0041064f38e71327a4ce6fb9b747e73322b",
+      "provenance": "selection-provenance.json#native/build/selected-originals/result.json.gz"
+    },
+    {
+      "path": "native/build/timber-passed-counterfactual.json",
+      "bytes": 4374,
+      "sha256": "bf7987a1f5bb88713ba12afdfc64f76d8a5625aa04b06e8a46314788e3947bc7",
+      "provenance": "selection-provenance.json#native/build/timber-passed-counterfactual.json"
+    },
+    {
+      "path": "native/build/verification.json",
+      "bytes": 107781,
+      "sha256": "1aee88c041431bc2e41df320f4508592f8e2b17236fa01adbf5840e99c51ffb4",
+      "provenance": "selection-provenance.json#native/build/verification.json"
+    },
+    {
+      "path": "native/modern/artifact.json",
+      "bytes": 819,
+      "sha256": "49bca8421f03ff8e985f50299537af4e0d680e40cccc70a6dcdffa595180f3d2",
+      "provenance": "selection-provenance.json#native/modern/artifact.json"
+    },
+    {
+      "path": "native/modern/download-receipt.json",
+      "bytes": 563,
+      "sha256": "665ebab9fe6e66099ffa5ab59c19b1eafd2a1b6a683f32e1cc8c7560df561a6d",
+      "provenance": "selection-provenance.json#native/modern/download-receipt.json"
+    },
+    {
+      "path": "native/modern/job-final.json",
+      "bytes": 2710,
+      "sha256": "477fa9a58788dccd7803fc8a325d0a4333bd735913696fa6c5fdaa5d3076f792",
+      "provenance": "selection-provenance.json#native/modern/job-final.json"
+    },
+    {
+      "path": "native/modern/original/full-native.xml.gz",
+      "bytes": 18343,
+      "sha256": "48bae3c0b78739b5c64a29f9a69a33cbb95c996a80c85ea1c10d5be8c26b090b",
+      "provenance": "selection-provenance.json#native/modern/original/full-native.xml.gz"
+    },
+    {
+      "path": "native/modern/original/server-logs.json",
+      "bytes": 395,
+      "sha256": "ab1af8c09c8df2814810bfda9e1d98c6a87a95cb937ab02ea0d89697cc7747b5",
+      "provenance": "selection-provenance.json#native/modern/original/server-logs.json"
+    },
+    {
+      "path": "native/modern/original/source.json",
+      "bytes": 167,
+      "sha256": "77c47142df59147f4389cbf66d5a57cc4ed25f822a27a664595f84b99383f1c8",
+      "provenance": "selection-provenance.json#native/modern/original/source.json"
+    },
+    {
+      "path": "native/modern/original-members.json",
+      "bytes": 1192,
+      "sha256": "05d3170487a9d773d97252b8988878d9cd88aeeb3b255f460fdc4957175c57ed",
+      "provenance": "selection-provenance.json#native/modern/original-members.json"
+    },
+    {
+      "path": "native/modern/verification-failed.json",
+      "bytes": 15086,
+      "sha256": "164c046178c576db5c0784620a1d24cd1366b6d7285f564ed4bc09ec0d43ff5b",
+      "provenance": "selection-provenance.json#native/modern/verification-failed.json"
+    },
+    {
+      "path": "native/preparation-receipt.json",
+      "bytes": 1062,
+      "sha256": "69390a8deab3f0c8f12e319b7b905606c50973b8b7c3eae612050620a8f7aea7",
+      "provenance": "selection-provenance.json#native/preparation-receipt.json"
+    },
+    {
+      "path": "native/release/verification.json",
+      "bytes": 4474,
+      "sha256": "3ad59f67a6db779a34ff1aaf2b067117b780c958f4f529661490c0ec9201576b",
+      "provenance": "selection-provenance.json#native/release/verification.json"
+    },
+    {
+      "path": "native/source-manifest.json",
+      "bytes": 5478,
+      "sha256": "a9e9c1d3ae6a36ef0fd7e04ac6b0fee07300f6044511e27b791039f0aa4e7548",
+      "provenance": "selection-provenance.json#native/source-manifest.json"
+    },
+    {
+      "path": "normal-journeys/artifact.json",
+      "bytes": 823,
+      "sha256": "046d61536baee71a6267c2d2972bb635273a3cdcaec433060417696ef0432437",
+      "provenance": "selection-provenance.json#normal-journeys/artifact.json"
+    },
+    {
+      "path": "normal-journeys/completed-receipts-analysis.log",
+      "bytes": 263,
+      "sha256": "56ca2434020375dc55d1ce3654f9b9feafc0056881682963b01b902e2488e627",
+      "provenance": "selection-provenance.json#normal-journeys/completed-receipts-analysis.log"
+    },
+    {
+      "path": "normal-journeys/completed-receipts-review.json",
+      "bytes": 20513,
+      "sha256": "ba9eedf6851a24f049bbce5ecc64696dfdf4c69e11e53bf1f0ddd07008c91b08",
+      "provenance": "selection-provenance.json#normal-journeys/completed-receipts-review.json"
+    },
+    {
+      "path": "normal-journeys/download-receipt.json",
+      "bytes": 695,
+      "sha256": "4911d3263746f82a53431270a1ef2dc265b3eacdcf929ec47f103fe375cf48e9",
+      "provenance": "selection-provenance.json#normal-journeys/download-receipt.json"
+    },
+    {
+      "path": "normal-journeys/facility-readiness-observations.json",
+      "bytes": 50466,
+      "sha256": "ef6c56ab00bb2f2ddc4221c2880fd4827768c14a613db26628453ebead3be018",
+      "provenance": "selection-provenance.json#normal-journeys/facility-readiness-observations.json"
+    },
+    {
+      "path": "normal-journeys/facility-visual-review/README.md",
+      "bytes": 2252,
+      "sha256": "e865f3d89d9f55ee7898809efa19a230a08993f4b8af7a296c36ebb09c20857f",
+      "provenance": "selection-provenance.json#normal-journeys/facility-visual-review/README.md"
+    },
+    {
+      "path": "normal-journeys/facility-visual-review/checksums.json",
+      "bytes": 440,
+      "sha256": "a78efe514dd30525072492979da909b8e573072686883848797cdb7bbaa006b4",
+      "provenance": "selection-provenance.json#normal-journeys/facility-visual-review/checksums.json"
+    },
+    {
+      "path": "normal-journeys/facility-visual-review/visual-review.json",
+      "bytes": 28586,
+      "sha256": "93012d50038812cfaf1b90c304d91fe1bda5c90cf1feeb6f2949de1109b9a03d",
+      "provenance": "selection-provenance.json#normal-journeys/facility-visual-review/visual-review.json"
+    },
+    {
+      "path": "normal-journeys/failure-timeline.json",
+      "bytes": 3238,
+      "sha256": "2c90f634159bb285104ab3e584743ff3be426190df0a5b24b4ac634281bcc0ee",
+      "provenance": "selection-provenance.json#normal-journeys/failure-timeline.json"
+    },
+    {
+      "path": "normal-journeys/frozen-verifier-source-files.json",
+      "bytes": 12848,
+      "sha256": "b14a7f7c8ed2246725562a541fd82f40a5c241a938d833f453c84f8f1999d3b8",
+      "provenance": "selection-provenance.json#normal-journeys/frozen-verifier-source-files.json"
+    },
+    {
+      "path": "normal-journeys/independent-verification.log",
+      "bytes": 2206,
+      "sha256": "ed61925187a6175c11cc6657b20872f4105415b7e9ee11de9367e76dd9bc4279",
+      "provenance": "selection-provenance.json#normal-journeys/independent-verification.log"
+    },
+    {
+      "path": "normal-journeys/job-final.json",
+      "bytes": 2469,
+      "sha256": "81c685fc97f40c67676bde2d60acf1ab268c16c41d9a90256172838f46d87428",
+      "provenance": "selection-provenance.json#normal-journeys/job-final.json"
+    },
+    {
+      "path": "normal-journeys/job-log-receipt.json",
+      "bytes": 491,
+      "sha256": "f3472b2ff36e3e674b5bcb5d847d416641445fe5e2ca7b0aa5b9243a462c9cf6",
+      "provenance": "selection-provenance.json#normal-journeys/job-log-receipt.json"
+    },
+    {
+      "path": "normal-journeys/original-members.json",
+      "bytes": 10370,
+      "sha256": "e641d3c3ae35b39de4bd2d7d5744c28736d22dcf57104aead68950920d0c6b70",
+      "provenance": "selection-provenance.json#normal-journeys/original-members.json"
+    },
+    {
+      "path": "normal-journeys/verification-receipt.json",
+      "bytes": 7465,
+      "sha256": "c3acd8f29a72172a3f8523b3d80a3639f20d236595fc3e96efa038ce21baa73d",
+      "provenance": "selection-provenance.json#normal-journeys/verification-receipt.json"
+    },
+    {
+      "path": "orders-ferry/audit-index.json",
+      "bytes": 15748,
+      "sha256": "7a9ef25fb61288cdbb7770aeca6c45113df1d805dc1063087b5f6c87fe850831",
+      "provenance": "selection-provenance.json#orders-ferry/audit-index.json"
+    },
+    {
+      "path": "orders-ferry/city-disabled-control/artifact.json",
+      "bytes": 832,
+      "sha256": "f57962ff9e979da195e93115682ee60eb327adb976fa89a9dd38830e66b2ed72",
+      "provenance": "selection-provenance.json#orders-ferry/city-disabled-control/artifact.json"
+    },
+    {
+      "path": "orders-ferry/city-disabled-control/download-receipt.json",
+      "bytes": 663,
+      "sha256": "5478b8964f6dcbf461a6bd030564224e8ce69ba7d9f09bd9fab93cd5704fb488",
+      "provenance": "selection-provenance.json#orders-ferry/city-disabled-control/download-receipt.json"
+    },
+    {
+      "path": "orders-ferry/city-disabled-control/job-final.json",
+      "bytes": 2315,
+      "sha256": "ffd1b5904501c8b48fb9299b5174b1ac277973b25a7a6cb37178c14ca1c30d1c",
+      "provenance": "selection-provenance.json#orders-ferry/city-disabled-control/job-final.json"
+    },
+    {
+      "path": "orders-ferry/city-disabled-control/original-json/city-order-control-comparison.json.gz",
+      "bytes": 7798,
+      "sha256": "e4b718849ebfd9b6e5c644886d00d810533811901a7aed348e413809d55d9e43",
+      "provenance": "selection-provenance.json#orders-ferry/city-disabled-control/original-json/city-order-control-comparison.json.gz"
+    },
+    {
+      "path": "orders-ferry/city-disabled-control/original-members.json",
+      "bytes": 716,
+      "sha256": "288d90f7f7d9f91dde52caba191eca36a80c68f408c77d8c281902bcdaaba939",
+      "provenance": "selection-provenance.json#orders-ferry/city-disabled-control/original-members.json"
+    },
+    {
+      "path": "orders-ferry/city-disabled-control/verification-receipt.json",
+      "bytes": 4540,
+      "sha256": "290e5abb5d91b05698ffaec16613e9dcb652f0a17437c488f91518f52da62e1e",
+      "provenance": "selection-provenance.json#orders-ferry/city-disabled-control/verification-receipt.json"
+    },
+    {
+      "path": "orders-ferry/city-order-23/artifact.json",
+      "bytes": 820,
+      "sha256": "4e05d2c7e62ad188d7dc4316bde38a0250b6665bc97d9ea154bcbad340c7092f",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-23/artifact.json"
+    },
+    {
+      "path": "orders-ferry/city-order-23/download-receipt.json",
+      "bytes": 645,
+      "sha256": "bf15ee7284012ad145e6043d8912939c2955bb6e13191f00c48cd176435c0279",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-23/download-receipt.json"
+    },
+    {
+      "path": "orders-ferry/city-order-23/job-final.json",
+      "bytes": 2576,
+      "sha256": "05c16648ebb7fb696c6f8a63059741a4fd7e67205b9b93422c233ebf9d3cc03c",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-23/job-final.json"
+    },
+    {
+      "path": "orders-ferry/city-order-23/original-members.json",
+      "bytes": 1843,
+      "sha256": "d65a238a4b239f389c4ea225e14d541921f85edbe5797e8f777645526cfd1066",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-23/original-members.json"
+    },
+    {
+      "path": "orders-ferry/city-order-23/verification-receipt.json",
+      "bytes": 5096,
+      "sha256": "ca1c0e68cce200bd0d0cb0c1372b9301918d0e63fb8091e25491b40d3dc40d13",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-23/verification-receipt.json"
+    },
+    {
+      "path": "orders-ferry/city-order-23/visual-review.json",
+      "bytes": 3383,
+      "sha256": "224e3e26930a18b93327be2404568b1c5500df495739d6642a30e1ad2b2f79e6",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-23/visual-review.json"
+    },
+    {
+      "path": "orders-ferry/city-order-3/artifact.json",
+      "bytes": 819,
+      "sha256": "8b30545568bffa1f2cf366da192d845f34ff87fa012175a9e542721022c5ccbb",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-3/artifact.json"
+    },
+    {
+      "path": "orders-ferry/city-order-3/download-receipt.json",
+      "bytes": 643,
+      "sha256": "cced39cdf19580c3bf71c4dd5c8083eea5d72e3a7d5d66f1473bd80e9dab0b87",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-3/download-receipt.json"
+    },
+    {
+      "path": "orders-ferry/city-order-3/job-final.json",
+      "bytes": 2575,
+      "sha256": "45f3abbfbdb56d313569ca758104c598b68b44669504da76207276c1d822570b",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-3/job-final.json"
+    },
+    {
+      "path": "orders-ferry/city-order-3/original-members.json",
+      "bytes": 1843,
+      "sha256": "a0cc72a0e7b2386f2098b189563c35ccf4b94cba6c8998191b8c488dc362e244",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-3/original-members.json"
+    },
+    {
+      "path": "orders-ferry/city-order-3/verification-receipt.json",
+      "bytes": 5091,
+      "sha256": "edb001d06ccc0f26ab9ea73e193f8feac5e2a868d58ec78dd658d830b46f7689",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-3/verification-receipt.json"
+    },
+    {
+      "path": "orders-ferry/city-order-3/visual-review.json",
+      "bytes": 3434,
+      "sha256": "c9dc89c60b6f8b75742da6c9b857e258a0f1833f153de04b6a3c0b99785a23d9",
+      "provenance": "selection-provenance.json#orders-ferry/city-order-3/visual-review.json"
+    },
+    {
+      "path": "orders-ferry/coastal/artifact.json",
+      "bytes": 827,
+      "sha256": "b188876a792c717d9f9c459966b339ab9c9cc71273e488176943f99c229d24a2",
+      "provenance": "selection-provenance.json#orders-ferry/coastal/artifact.json"
+    },
+    {
+      "path": "orders-ferry/coastal/download-receipt.json",
+      "bytes": 646,
+      "sha256": "9bd34f2f6a30ed47b799526fce85987c53556ca0ae946acc05968c5a278d0e4b",
+      "provenance": "selection-provenance.json#orders-ferry/coastal/download-receipt.json"
+    },
+    {
+      "path": "orders-ferry/coastal/ferry-facts.json",
+      "bytes": 7482,
+      "sha256": "7a75308e12afe22b9b72fc565c1eb783f08dd8180688b2277f69b3f130da1cce",
+      "provenance": "selection-provenance.json#orders-ferry/coastal/ferry-facts.json"
+    },
+    {
+      "path": "orders-ferry/coastal/job-final.json",
+      "bytes": 2511,
+      "sha256": "88a95f659f21ac0d144f959e0a5170e6cbef1d10dae68455b3df03dfaf3a562d",
+      "provenance": "selection-provenance.json#orders-ferry/coastal/job-final.json"
+    },
+    {
+      "path": "orders-ferry/coastal/original-json/result.json.gz",
+      "bytes": 21863,
+      "sha256": "bc60b4e3a3fd4ed3fb8ff03b5346cadb96f63face14903f0844348fab4766e19",
+      "provenance": "selection-provenance.json#orders-ferry/coastal/original-json/result.json.gz"
+    },
+    {
+      "path": "orders-ferry/coastal/original-members.json",
+      "bytes": 2290,
+      "sha256": "b2da9ee86361df4212c7d9c5ce83a8a9d45dc7548dfa975ddfec9d8a393a7680",
+      "provenance": "selection-provenance.json#orders-ferry/coastal/original-members.json"
+    },
+    {
+      "path": "orders-ferry/coastal/verification-receipt.json",
+      "bytes": 5361,
+      "sha256": "c1f625e0c0050cfeb211c61bc71984abdbbfbadcac862b9ab13c043c5cf51a56",
+      "provenance": "selection-provenance.json#orders-ferry/coastal/verification-receipt.json"
+    },
+    {
+      "path": "orders-ferry/coastal/visual-review.json",
+      "bytes": 4843,
+      "sha256": "9f19c9f1e5de18ad9d7ba6cdd143edb6763e79e154c698a5ddc6a54b16efe5b3",
+      "provenance": "selection-provenance.json#orders-ferry/coastal/visual-review.json"
+    },
+    {
+      "path": "orders-ferry/frozen-source-files.json",
+      "bytes": 15138,
+      "sha256": "e6fef0226eb6ed5851def91ad5c1a537e0dbf9f1e2dfc9e12a635b2b49d45763",
+      "provenance": "selection-provenance.json#orders-ferry/frozen-source-files.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-24/artifact.json",
+      "bytes": 821,
+      "sha256": "47baf855ac4335cbdfe6b20c11d3e093c3380fb3189d62bc0d05861685ef81ed",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-24/artifact.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-24/download-receipt.json",
+      "bytes": 647,
+      "sha256": "885eda28c65802f614cf99d8e255403203f3d39bd915418e4f218014f2b1e6f8",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-24/download-receipt.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-24/job-final.json",
+      "bytes": 2644,
+      "sha256": "7215910daecca80f669ce4dabc40708a51a4705876f6c069175ac1c3e68398ba",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-24/job-final.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-24/original-json/modern-order-24-comparison.json.gz",
+      "bytes": 1291,
+      "sha256": "66fe99bf54018d6fdea9781e5681773fe9fb1d88f193a8333afd9538e45a3653",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-24/original-json/modern-order-24-comparison.json.gz"
+    },
+    {
+      "path": "orders-ferry/modern-order-24/original-members.json",
+      "bytes": 1646,
+      "sha256": "9d181069ecdfb6f77a068e1d4737108be22ef3eb001bc5cac07f9a1daed7a246",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-24/original-members.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-24/verification-receipt.json",
+      "bytes": 6797,
+      "sha256": "2715e9c56db2ccfd1e2894f569a9cb00721e1883badeefeb031719c2900cbb6b",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-24/verification-receipt.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-24/visual-review.json",
+      "bytes": 1545,
+      "sha256": "c6edb478ffb4d6146a475f9a2b6085767a4f9b3f57d5553d11eb2ff89bf1d20b",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-24/visual-review.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-29/artifact.json",
+      "bytes": 821,
+      "sha256": "6f2ba9a67b9c15febfbafc9c4fa65f7e9216240c29e281182ec6a3840b1b3622",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-29/artifact.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-29/download-receipt.json",
+      "bytes": 647,
+      "sha256": "cc66b61b3b290495332221c1c5b25e0bc7b7797fbc4724ecd70bf80d573225f9",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-29/download-receipt.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-29/job-final.json",
+      "bytes": 2644,
+      "sha256": "8ef7a1152bee03a2192c71abd36c2a787f5d1c15cac759eb4e778252c8f2bf21",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-29/job-final.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-29/original-json/modern-order-29-comparison.json.gz",
+      "bytes": 1255,
+      "sha256": "e7c8cc436060b066973bfaa01787c5a977f48b073c12e91fe9d20fef4210bab1",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-29/original-json/modern-order-29-comparison.json.gz"
+    },
+    {
+      "path": "orders-ferry/modern-order-29/original-members.json",
+      "bytes": 1646,
+      "sha256": "e7b70237c56c2743d4e3e5f685ce026e847b5361c22d5c8e285a9a60c30ffa77",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-29/original-members.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-29/verification-receipt.json",
+      "bytes": 7236,
+      "sha256": "3cf94b7d6838d182b31e8f7c18801abd934eaaa1fe59349aac4d9d6cc53f43f4",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-29/verification-receipt.json"
+    },
+    {
+      "path": "orders-ferry/modern-order-29/visual-review.json",
+      "bytes": 1546,
+      "sha256": "bb3b2accbf95bf8e9fe9507948d12f0cecf40983def574a092b0ded0f617e499",
+      "provenance": "selection-provenance.json#orders-ferry/modern-order-29/visual-review.json"
+    },
+    {
+      "path": "orders-ferry/source-merge-object.json",
+      "bytes": 2906,
+      "sha256": "d8550755d57af74caf4adaed75850bd35835d73567f07e20809528c3b62827f8",
+      "provenance": "selection-provenance.json#orders-ferry/source-merge-object.json"
+    },
+    {
+      "path": "original-archive-catalog.json",
+      "bytes": 5190,
+      "sha256": "4038482a6dbaa5f34ae6dfaa63188206bb16a1346b4047fb5f5df54c74ff0c7b",
+      "provenance": "selection-provenance.json#original-archive-catalog.json"
+    },
+    {
+      "path": "rendered/city/artifact.json",
+      "bytes": 820,
+      "sha256": "3a2ad7f2c077200021a48f10cdd07ade3c05616065c04bc34ef4a95d73b6d67e",
+      "provenance": "selection-provenance.json#rendered/city/artifact.json"
+    },
+    {
+      "path": "rendered/city/download-receipt.json",
+      "bytes": 564,
+      "sha256": "25a4077e513afc1790a98b774e57a3420ac6d5c5fdc5bd4eff72256bf0743d08",
+      "provenance": "selection-provenance.json#rendered/city/download-receipt.json"
+    },
+    {
+      "path": "rendered/city/failure-receipt.json",
+      "bytes": 4963,
+      "sha256": "5f77ce6db726b29f8994485eab95c5085a947d8f894221e8760dcfa9e3cd786b",
+      "provenance": "selection-provenance.json#rendered/city/failure-receipt.json"
+    },
+    {
+      "path": "rendered/city/job-final.json",
+      "bytes": 2693,
+      "sha256": "00f9dea989bf4b3cc94ef1c934969fbdb0f64535ebee35d335decde65b01b93f",
+      "provenance": "selection-provenance.json#rendered/city/job-final.json"
+    },
+    {
+      "path": "rendered/city/job-original.log.gz",
+      "bytes": 62880,
+      "sha256": "38c37553333cba965e5a5bab66d8cbadfd8677a69d6d880e547d81ddfddaa574",
+      "provenance": "selection-provenance.json#rendered/city/job-original.log.gz"
+    },
+    {
+      "path": "rendered/city/native-city-tests.xml.gz",
+      "bytes": 16802,
+      "sha256": "9a9b10114291a5d76c744007ba2d11b5fcf0b6e45e076057e2b03c318242ea6a",
+      "provenance": "selection-provenance.json#rendered/city/native-city-tests.xml.gz"
+    },
+    {
+      "path": "rendered/city/original-members.json",
+      "bytes": 412,
+      "sha256": "d59fb27ed0e080de58b74ec71ddb2cc863379372b777630ccff482f8afffc1da",
+      "provenance": "selection-provenance.json#rendered/city/original-members.json"
+    },
+    {
+      "path": "rendered/city/original-timber-timeline.json",
+      "bytes": 10068,
+      "sha256": "13a4bf26235319849d562a7d39774060d5f950e825f5d39b1b68651512388348",
+      "provenance": "selection-provenance.json#rendered/city/original-timber-timeline.json"
+    },
+    {
+      "path": "rendered/city/source-comparison.json",
+      "bytes": 2681,
+      "sha256": "886e02667db3f60f62bcd746060078c73917878df3e563accee83fd07e1960b2",
+      "provenance": "selection-provenance.json#rendered/city/source-comparison.json"
+    },
+    {
+      "path": "rendered/city/verify_city_smoke.log",
+      "bytes": 890,
+      "sha256": "59dd3ef1d6901634935c11e07dd38375ae7f5473912a1ca19ac431a5e3981edd",
+      "provenance": "selection-provenance.json#rendered/city/verify_city_smoke.log"
+    },
+    {
+      "path": "rendered/client/acceptance-summary.json",
+      "bytes": 2133,
+      "sha256": "6fdda2acd9a4615821a72fa2f92174e35d9162ddee79d8fd583ce57e4ff65d58",
+      "provenance": "selection-provenance.json#rendered/client/acceptance-summary.json"
+    },
+    {
+      "path": "rendered/client/artifact.json",
+      "bytes": 823,
+      "sha256": "ee7febde74e7d8feda9f8a32eb70ea768090e9b5eb14057ff1442f7b9d9f308e",
+      "provenance": "selection-provenance.json#rendered/client/artifact.json"
+    },
+    {
+      "path": "rendered/client/download-receipt.json",
+      "bytes": 571,
+      "sha256": "96d354018a569055783b43583210bf0bced5613f146840735513ed53b64f7bf6",
+      "provenance": "selection-provenance.json#rendered/client/download-receipt.json"
+    },
+    {
+      "path": "rendered/client/job-final.json",
+      "bytes": 2553,
+      "sha256": "35e7afe7deda6f12571a6597ac7e7a41a3f9ca40406c223e7dcd05011d271e46",
+      "provenance": "selection-provenance.json#rendered/client/job-final.json"
+    },
+    {
+      "path": "rendered/client/result-original.json.gz",
+      "bytes": 102006,
+      "sha256": "05ea0ed46f2461757a7a3d798ea15c37a7f14b754743539b71c40522c576d8f7",
+      "provenance": "selection-provenance.json#rendered/client/result-original.json.gz"
+    },
+    {
+      "path": "rendered/client/validation-receipt.json",
+      "bytes": 2239,
+      "sha256": "019c13ee14c9a47db10c27ba72c8e4c6367d009d9003bf0c6b109473b0a2bc2e",
+      "provenance": "selection-provenance.json#rendered/client/validation-receipt.json"
+    },
+    {
+      "path": "rendered/client/verify_client_smoke.log",
+      "bytes": 107,
+      "sha256": "f8ea4be79597bbdcb94eeef2ad93538150ecc0c9795df529c088359542520ca6",
+      "provenance": "selection-provenance.json#rendered/client/verify_client_smoke.log"
+    },
+    {
+      "path": "rendered/client/verify_phase2_appearance.log",
+      "bytes": 263,
+      "sha256": "7aeea2c8c21b154ac962c16b81b3d42a952abc9ca9c81ac73470f15cefd6e0d0",
+      "provenance": "selection-provenance.json#rendered/client/verify_phase2_appearance.log"
+    },
+    {
+      "path": "rendered/client/visual-review.json",
+      "bytes": 29527,
+      "sha256": "c5d03d52af723680710df2947e2e093e05ac6205de63657611771629c34b30c9",
+      "provenance": "selection-provenance.json#rendered/client/visual-review.json"
+    },
+    {
+      "path": "rendered/merge-original.json",
+      "bytes": 2906,
+      "sha256": "d8550755d57af74caf4adaed75850bd35835d73567f07e20809528c3b62827f8",
+      "provenance": "selection-provenance.json#rendered/merge-original.json"
+    },
+    {
+      "path": "required-jobs-original-response.json",
+      "bytes": 36008,
+      "sha256": "a87331bb39194fa753561d9a7c6422cc0dc83c0e31d8a6442ca534195d1ce896",
+      "provenance": "selection-provenance.json#required-jobs-original-response.json"
+    },
+    {
+      "path": "required-matrix.json",
+      "bytes": 3742,
+      "sha256": "9525a9d495fb23db1e16c9c6255d3edcecb6fbc63c5605c374e9ba86b5ac8f47",
+      "provenance": "selection-provenance.json#required-matrix.json"
+    },
+    {
+      "path": "selection-provenance.json",
+      "bytes": 34444,
+      "sha256": "4429f3ca95dcdad899c9adb41f5ccd016f1c244dea955a56ee05ec05aaeeff23",
+      "provenance": "derived selection provenance inventory"
+    }
+  ],
+  "report": {
+    "relative_path": "../../PHASE7_PR193_CORRECTED_CI.md",
+    "bytes": 17415,
+    "sha256": "6527d9003606b1018ee4f9690cd470dbddb7b9f2a4441fcdf2c13d2c58dada53"
+  },
+  "self_hash": "Manifest excludes itself; its SHA256 is supplied to the integrating reviewer."
+}

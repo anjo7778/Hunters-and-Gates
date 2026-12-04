@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "scope": "Focused native fail-before/pass-after proof only; not full-suite, generation-order, or normal rendered journey acceptance.",
+  "canonical_base": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "baseline_head": "3bce3b04d00cbc215e95c5954a01936b86ff5cdd",
+  "after_head": "d349f3935c5dcd8badc464b4ba7a39372427bfdd",
+  "baseline_clean": true,
+  "after_source_status": "",
+  "production_change": "Replace the entity-ticking eligibility conjunct in RoadFurnitureServer.tick with the native block-ticking predicate, retaining areEntitiesLoaded and every other guard.",
+  "test_filter": "actualSignalHeadsRespectFullBlockAndEntityTickingWithoutMovingTheClock",
+  "test_source_and_class_unchanged": true,
+  "original_signal_test_sources_and_classes_unchanged": true,
+  "native_command_and_argfiles_identical": true,
+  "fresh_disposable_world_each_run": true,
+  "native_runtime": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "jdk": "21.0.13.1+2",
+    "full_pack": true,
+    "cities": true,
+    "transport": true,
+    "native_heap_mib": 1536,
+    "active_processors": 2,
+    "gradle_preparation_heap_mib": 512,
+    "gradle_workers": 1,
+    "linked_game_test_holders": 138,
+    "build_jvm_overlaps_native_process": false,
+    "moddev": "2.0.149",
+    "moddev_jar_sha256": "8af216fcb6f8c5975a330239d00f30ef33f13a8868981790fdebbeabb0618616",
+    "devlaunch": "1.0.2",
+    "devlaunch_jar_sha256": "366adc4e95ab9b32c8e33b9f449529c8937c6fc021ee0c6b25419ea2bb703740",
+    "configured_native_environment_overrides": {},
+    "environment_note": "Both native processes inherited the executor environment. Gradle-preparation JAVA_HOME and GRADLE_USER_HOME were not exported into the game process; the exact Java executable and full classpath were absolute captured paths. The full inherited environment was not snapshotted. No JVM-option environment override was present."
+  },
+  "native_proof": {
+    "cold_full_ticks_each": 601,
+    "cold_full_block_sha256": "c47fc071e155811efe002d2376cee570c9aff0931fadccf506163413fe149785",
+    "block_only_ticks_after": 601,
+    "block_only_original_marker_tick_count_after": 0,
+    "entity_ticking_ticks_after": 601,
+    "same_marker_native_tick_delta_after": 600,
+    "game_time_modified": false,
+    "native_entity_tick_method_called_by_test": false,
+    "production_tickets_created": false,
+    "test_only_native_ticket_levels": [
+      33,
+      32,
+      31
+    ],
+    "test_timeout_ticks_unchanged_between_pair": 6000
+  },
+  "suites": {
+    "baseline": {
+      "tests": 1,
+      "failed": 1,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "actualsignalheadsrespectfullblockandentitytickingwithoutmovingtheclock",
+          "xml_seconds": "1.583",
+          "failure": "(4117849, -60, 2355630) Block-ticking physical heads follow the unchanged native phase while entity ticking is unavailable (game_tick=840, east_west=false, expected_vehicle_green=true, expected_walk=false, vehicle=Block{minecraft:red_stained_glass}, pedestrian=Block{minecraft:black_stained_glass})"
+        }
+      ]
+    },
+    "after": {
+      "tests": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "actualsignalheadsrespectfullblockandentitytickingwithoutmovingtheclock",
+          "xml_seconds": "2.705",
+          "failure": null
+        }
+      ]
+    }
+  },
+  "observations": {
+    "baseline": [
+      "[10:10:29] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_FULL ticks=601 chunk=[106336, 106241] holder_level=33 holder_status=FULL full_future=success entities_loaded=true block_ticking=false entity_ticking=false block_sha256=c47fc071e155811efe002d2376cee570c9aff0931fadccf506163413fe149785",
+      "[10:10:30] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_BLOCK_READY game_tick=692 chunk=[106336, 106241] holder_level=32 holder_status=BLOCK_TICKING block_future=success entity_future_not_success=true entities_loaded=true marker_ticks=0"
+    ],
+    "after": [
+      "[10:13:40] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_FULL ticks=601 chunk=[106336, 106241] holder_level=33 holder_status=FULL full_future=success entities_loaded=true block_ticking=false entity_ticking=false block_sha256=c47fc071e155811efe002d2376cee570c9aff0931fadccf506163413fe149785",
+      "[10:13:40] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_BLOCK_READY game_tick=668 chunk=[106336, 106241] holder_level=32 holder_status=BLOCK_TICKING block_future=success entity_future_not_success=true entities_loaded=true marker_ticks=0",
+      "[10:13:40] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_BLOCK ticks=601 chunk=[106336, 106241] marker_ticks=0 entity_ticking=false",
+      "[10:13:41] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_ENTITY ticks=601 chunk=[106336, 106241] marker_ticks_delta=600"
+    ]
+  },
+  "upstream_compatibility": {
+    "head": "101069c6897aff00c10f09414d36ace2cd2bc4b2",
+    "updater_method_identical_to_baseline": true,
+    "updater_method_sha256": "376ee51f548d8ff408e55109086376a3a70ffc4248d0751dbed4446e7e8de3c0",
+    "shared_fixture_identical_to_baseline": true,
+    "shared_fixture_sha256": "b2054eb62be9ec9c060a1055bce6a2c2969cff0b6b647bd6e582f628db8d94b4"
+  },
+  "startup_aborts": [
+    {
+      "attempt": 1,
+      "source_head": "a6e5bdb763e73bd3bc3e1d302294c0fd438cd2bf",
+      "exit_value_reported_by_gradle": 137,
+      "fixture_observations": 0,
+      "test_xml_emitted": false,
+      "classification": "startup infrastructure abort; excluded from native regression test results",
+      "console_artifact": "startup-abort-1-gradle.log.gz"
+    },
+    {
+      "attempt": 2,
+      "source_head": "3bce3b04d00cbc215e95c5954a01936b86ff5cdd",
+      "exit_value_reported_by_gradle": 137,
+      "fixture_observations": 0,
+      "test_xml_emitted": false,
+      "classification": "startup infrastructure abort; excluded from native regression test results",
+      "console_artifact": "startup-abort-2-gradle.log.gz"
+    }
+  ],
+  "remaining_gates": [
+    "Full native suite on the combined final candidate, including the unchanged native bus/pedestrian fixture.",
+    "Independent forward/reverse generation-order comparisons on the combined candidate.",
+    "Original normal rendered travel journey on the combined candidate."
+  ],
+  "historical_limits": [
+    "The sampled long signal stop is not a body-tick freeze.",
+    "The cause of the native entity dependency future delay remains unresolved.",
+    "The old sustained bus tickCount 220 plateau was not reproduced as a multi-sample freeze."
+  ],
+  "artifacts": {
+    "baseline-gametest-results.xml": {
+      "sha256": "443fe660ad0d7e35e6fd34254559a8864a3998a2613a981e4181c02693ede2da",
+      "bytes": 619
+    },
+    "baseline-run-input.json": {
+      "sha256": "7ae57fceb2e5e2182047a184817f7480ed85e0c113b1e20d3fb2a13855becdc8",
+      "bytes": 21619
+    },
+    "baseline-run-result.json": {
+      "sha256": "65aa2b2223f7b6ea40dacdc1aada8dddacdd44df3b4faeeb280bede2a4d7bb5f",
+      "bytes": 175
+    },
+    "baseline-prepare.log": {
+      "sha256": "987e8fab075fa225b203873df3ba8ea27867950c9d34a5107bccb7940570f0ac",
+      "bytes": 1219
+    },
+    "baseline-native.log.gz": {
+      "sha256": "4172158d06b3d7333bd2577cfee0636a02d2d9067e324bb37bd77fb5a27c9633",
+      "bytes": 11322,
+      "uncompressed_sha256": "1ba6abcb8167d777d17ae068dca2a3b8bb0e086b48867d1b74467bf1375a5c13",
+      "uncompressed_bytes": 69540
+    },
+    "baseline-RoadFurnitureServer.java": {
+      "sha256": "e4a5d11522d9fb856115641f33590770bd3084150791f9d988f7b485910a882a",
+      "bytes": 11921
+    },
+    "after-gametest-results.xml": {
+      "sha256": "9460296b3673627646cff2d608a0fb909aa5ae9f5d36942867150ee6998819e2",
+      "bytes": 290
+    },
+    "after-run-input.json": {
+      "sha256": "a1e74457a388ea2a34cc9630d2fbfa4d8e38343cacba4822de7231d1e59c4463",
+      "bytes": 21619
+    },
+    "after-run-result.json": {
+      "sha256": "fba177ce2f8bf4fb766276a07dd7e6e106561e97d617e3ff918d01706b4b5f21",
+      "bytes": 175
+    },
+    "after-prepare.log": {
+      "sha256": "046e6c4058b27cebdc936ffa684b7148b1cb4d8afc0ebee407d837acc963192d",
+      "bytes": 1570
+    },
+    "after-native.log.gz": {
+      "sha256": "ea266e2013f61fcaba14bbe5497ef5c8d03c5773a0f3c29d50556c8c930b805a",
+      "bytes": 10712,
+      "uncompressed_sha256": "caee2fdaf37aafa0d94c589f3fce1bcf916a9c22bc423973246215f590b431ab",
+      "uncompressed_bytes": 70214
+    },
+    "after-RoadFurnitureServer.java": {
+      "sha256": "d9dd3d08a195d773349577ad9bdd176c75f16b62c6fcd9a88734549d6e35ad24",
+      "bytes": 11958
+    },
+    "native-launch.json": {
+      "sha256": "d18a9a5d8d037c40b0529055fbff68098b7a4663da854d9165968ac0e2b326f7",
+      "bytes": 20951
+    },
+    "native-vm.args": {
+      "sha256": "1248784157216e3b8f5bae8386d9847f0a24ad1c37ce53bcd95f1619c9901de1",
+      "bytes": 2279
+    },
+    "native-program.args": {
+      "sha256": "3136b281bde3c971bf498b7a3df6b2a202875a799d428b5a82547b5a180dc985",
+      "bytes": 288
+    },
+    "native-legacy-classpath.txt": {
+      "sha256": "33df465bdbecff8cdd85d4e44a416b34412219dbeb3068bf67aed31f229a2acb",
+      "bytes": 12180
+    },
+    "regression-source.java": {
+      "sha256": "97f08f6782c5eb98f0c067913e759a582023ce217949977a175492ea391cdfa5",
+      "bytes": 16817
+    },
+    "launch-capture.gradle": {
+      "sha256": "e502d8d1b37556a4680d4e56a645c947f90166f3faa20761c872a0d56f63aed1",
+      "bytes": 1485
+    },
+    "launch-native.py": {
+      "sha256": "bad27b380a4d427176157d8a8904e3d1d108ec1a8397bc6c239f12c3c3f70b2d",
+      "bytes": 3848
+    },
+    "RunGameTask.javap.txt": {
+      "sha256": "c93a5171b82f880faf23f60a95017b8eac5cd730b70422ed823635dc8992f435",
+      "bytes": 3276
+    },
+    "heap.gradle": {
+      "sha256": "69406f137789194aca24269bcf7e05f3cf3433afc9657724b5ead6b71bcbd1bc",
+      "bytes": 292
+    },
+    "startup-abort-1-gradle.log.gz": {
+      "sha256": "d7542a242e10d7be597f653792c5491a3e1afd6686425b33e84720b715497373",
+      "bytes": 4381,
+      "uncompressed_sha256": "ca1a9dbe2469d47be8105ae2c28c6937e597ba426079a7025c3ac9faabd30ddd",
+      "uncompressed_bytes": 14773
+    },
+    "startup-abort-1-native-latest.log.gz": {
+      "sha256": "09457ca82999861c245f31523230396d6a09ee9527379a1e431c0cb702447302",
+      "bytes": 3529,
+      "uncompressed_sha256": "b3d36c9db8d5d170c9a06522228b03353dbe46592e853d2816743192bfa5d704",
+      "uncompressed_bytes": 13509
+    },
+    "startup-abort-1-source-head.txt": {
+      "sha256": "e78a6a4994ceb9f62140f44413d861e2d4b6853f9ff1b23fc61d443eba9d9278",
+      "bytes": 41
+    },
+    "startup-abort-1-source-status.txt": {
+      "sha256": "5b534a26b345ac68edb47ca9bf36832d0b44938b29ac8f6d450689f2f84b548f",
+      "bytes": 23
+    },
+    "startup-abort-1-source-sha256.txt": {
+      "sha256": "ba3c233eb01f1c0ca3bd012d14b2f6e7473e65e4790e69c00cac694ab1533b77",
+      "bytes": 301
+    },
+    "startup-abort-2-gradle.log.gz": {
+      "sha256": "60b766fbd536c2a1d67998090811762bdbd5762a1ddd4da0ca8ef91f1fd86b8f",
+      "bytes": 9679,
+      "uncompressed_sha256": "e7ca29c98d0ad9654786304505055207bb0bf4db7a8187223e9e1274adfe2660",
+      "uncompressed_bytes": 59083
+    },
+    "startup-abort-2-native-latest.log.gz": {
+      "sha256": "a0c36081d911d3b8e8988f5c516604ff784a2d52e9d6934957b2b9c404e09d42",
+      "bytes": 9242,
+      "uncompressed_sha256": "e5365d76af2ad0f388cb3d0342f5b2ac5b9500aa4f6294ab9ba086f73044a07a",
+      "uncompressed_bytes": 62421
+    },
+    "startup-abort-2-source-head.txt": {
+      "sha256": "e47bff4ad321b33295a2abb915994670f196d3c19876fbdcf2c85a7fd7f84e51",
+      "bytes": 41
+    },
+    "startup-abort-2-source-status.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "startup-abort-2-source-sha256.txt": {
+      "sha256": "fa8992015c09b4cd515ea3b590e4fa49b794c94fd7d052690033f006c9720c84",
+      "bytes": 301
+    },
+    "startup-abort-2-run-input.json": {
+      "sha256": "9a4de1bf69de08cb12a4a0a527b5bcee56c576cfec7290973a7bc36677971542",
+      "bytes": 857
+    },
+    "README.md": {
+      "sha256": "293a4802a76cf5efe8c1ef681b7bc3eadda49fd6cd25cdcae3ddaeffcf19fc40",
+      "bytes": 8587
+    },
+    "road-observation-summary.json": {
+      "sha256": "c7afb174420b37180857825bff055ee84f0778ed609b970a8d9b868423255728",
+      "bytes": 5137
+    }
+  }
+}

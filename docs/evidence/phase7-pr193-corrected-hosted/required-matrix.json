@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 193,
+  "run_id": 47190209551,
+  "pr_head": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "actual_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "required_jobs": 11,
+  "passed": 8,
+  "failed": 3,
+  "running": 0,
+  "full_phase7_acceptance": false,
+  "jobs": [
+    {
+      "job_id": 144553303181,
+      "job_name": "build-and-test",
+      "conclusion": "success",
+      "failed_steps": [],
+      "skipped_steps": [
+        "Validate exact release branch and addon version"
+      ]
+    },
+    {
+      "job_id": 144553303769,
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "conclusion": "success",
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "job_id": 144553303950,
+      "job_name": "modern-smoke / rendered-journeys",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Exercise actual modern creation, paid journeys and same-world save/reopen"
+      ],
+      "skipped_steps": [
+        "Independently verify original frames, every paid leg and native reload evidence",
+        "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1"
+      ]
+    },
+    {
+      "job_id": 144553304008,
+      "job_name": "modern-smoke / native-modern",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Test physical roads, native engines, aircraft, ownership and civilian integration"
+      ],
+      "skipped_steps": [
+        "Reject stale transport test holders when switching to the city-only runtime",
+        "Verify optional Society absence with city and transport engines installed",
+        "Restore the full test profile without inheriting absence-run outputs",
+        "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1"
+      ]
+    },
+    {
+      "job_id": 144553304067,
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "conclusion": "success",
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "job_id": 144553304103,
+      "job_name": "city-smoke / city-disabled-order-control",
+      "conclusion": "success",
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "job_id": 144553304183,
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "conclusion": "success",
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "job_id": 144553304184,
+      "job_name": "client-smoke / rendered-client",
+      "conclusion": "success",
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "job_id": 144553304215,
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "conclusion": "success",
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "job_id": 144553304219,
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "conclusion": "success",
+      "failed_steps": [],
+      "skipped_steps": []
+    },
+    {
+      "job_id": 144553304320,
+      "job_name": "city-smoke / rendered-cities",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Verify optional city runtime and existing-world isolation"
+      ],
+      "skipped_steps": [
+        "Generate physical country cities and verify real save/rejoin",
+        "Require current successful client evidence",
+        "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1"
+      ]
+    }
+  ],
+  "excluded_nonrequired_jobs": [
+    {
+      "id": 144622553754,
+      "name": "publish-prerelease",
+      "conclusion": "skipped"
+    }
+  ],
+  "metadata_source": "required-jobs-original-response.json",
+  "diagnostic_runs_replace_required_results": false
+}

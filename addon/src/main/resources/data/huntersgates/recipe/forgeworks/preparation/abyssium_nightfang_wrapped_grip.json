@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "slrforge:handle_s"
+    },
+    {
+      "item": "huntersgates:abyssium_nightfang_wrap_focus"
+    }
+  ],
+  "tier": 6,
+  "mana": 680,
+  "time": 680,
+  "result": {
+    "id": "huntersgates:abyssium_nightfang_wrapped_grip",
+    "count": 1
+  }
+}

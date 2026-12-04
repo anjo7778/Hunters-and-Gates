@@ -1,0 +1,5409 @@
+{
+  "diagnostic_checkout_commit": "39470a45e54ddbc775f0dee30365ed2bf05c5043",
+  "diagnostic_pr_head_commit": "cc83f7577e4ddf6a40373e077a59e9db427f0df2",
+  "production_reference_commit": "e7145eadc212f66037f95d459cfdb7bb1977ca48",
+  "equivalent_base_commit": "cbc7e88d04fb9da365f45b61521d43b827b648c3",
+  "production_reference_tree": "6d4d6778e8c62e9ff651b6644859b2283e372bbd",
+  "unchanged_original_files": 3117,
+  "unchanged_original_manifest_sha256": "a1e9a1f6fc130972a60c31b95131b33ea456083945253d7d5aa429cac48e60c1",
+  "original_source_git_ids": {
+    "addon/src/main": "63933a6bc8964e3169324d4d3c1781eb5c44f257",
+    "addon/src/clientTest": "3649684f84a1ad04d23cf63b7c66a3461d3f4128",
+    "addon/src/modernClientTest": null,
+    "addon/src/gameTest": "a9c3a3cfa76ecd233a2ad9640981bd11ddb156bf",
+    "addon/build.gradle": "d22db2ed3516020a99651956bd5cecbc0a42ef7a",
+    "addon/gradle.properties": "544a58126d2965747ba0c8226eaaad0976ff20d9",
+    "pack.lock.json": "540df5302e792994743473dcf114124dd1ef289e",
+    "overrides": "9b60c6beab11499912680425177c8abd90371554",
+    ".github/workflows/modern-world.yml": "fb0e3b2165201f54ba8307ec6e762f1d0d1e3243"
+  },
+  "absent_reference_paths": [
+    "addon/src/modernClientTest"
+  ],
+  "diagnostic_additions": {
+    ".github/workflows/coastal-profile.yml": "8d5e04c5bd415c12194112a94d6b6f0884e84946e202768eaa72285ed0f20e86",
+    "tools/diagnostics/coastal_profile.gradle": "60272adf797186fcd2587a3a018e3cecb995c7e0ca58fb91e5cf8b977d2aab4e",
+    "tools/diagnostics/coastal_profile.py": "e26bd6457be6c1bc9ce59bdce8523451df29bf7c2b89ce3fc06da2a8eded8db1"
+  },
+  "fixture_source_commit": "39470a45e54ddbc775f0dee30365ed2bf05c5043",
+  "github_run_id": "47072089194",
+  "github_run_attempt": "1",
+  "started_at": "2026-12-03T09:02:48.168924+00:00",
+  "scope": "External sampled diagnostic; not canonical acceptance",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30s",
+    "35m",
+    "xvfb-run",
+    "-a",
+    "-s",
+    "-screen 0 1280x720x24",
+    "./gradlew",
+    "--no-daemon",
+    "--init-script",
+    "../tools/diagnostics/coastal_profile.gradle",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PmodernSeed=70",
+    "-PmodernCountries=8",
+    "-PmodernCountrySize=4096",
+    "-PmodernRegionals=3",
+    "-PmodernFerrySmoke=true",
+    "-PnativeClockPauseProbe=true",
+    "runModernClientSmoke"
+  ],
+  "heap_mib": 4096,
+  "fixture_step_limit_ms": 240000,
+  "fixture_total_limit_ms": 2700000,
+  "process_limit_minutes": 35,
+  "recording_maxsize_bytes": 67108864,
+  "recording_maxage_seconds": 480,
+  "jcmd_timeout_seconds": 15,
+  "planned_endpoint_dump_seconds": [
+    60,
+    140,
+    210
+  ],
+  "planned_startup_dump_seconds": [
+    30,
+    75
+  ],
+  "game_cpu_cap_added": false,
+  "steps": [
+    {
+      "name": "displaying native MTR beta warning",
+      "observed_at": "2026-12-03T09:05:47.859313+00:00",
+      "elapsed_seconds": 179.6901289
+    },
+    {
+      "name": "title screen ready",
+      "observed_at": "2026-12-03T09:06:08.969305+00:00",
+      "elapsed_seconds": 200.80015283699998
+    },
+    {
+      "name": "open ordinary new-world screen with exact native runtimes",
+      "observed_at": "2026-12-03T09:06:08.969616+00:00",
+      "elapsed_seconds": 200.80015283699998
+    },
+    {
+      "name": "native world settings ready",
+      "observed_at": "2026-12-03T09:06:12.986356+00:00",
+      "elapsed_seconds": 204.81722619599998
+    },
+    {
+      "name": "choose reproducible normal terrain and disposable observation rules",
+      "observed_at": "2026-12-03T09:06:13.489498+00:00",
+      "elapsed_seconds": 205.32032950500002
+    },
+    {
+      "name": "open Hunters and Gates creation tab",
+      "observed_at": "2026-12-03T09:06:13.491192+00:00",
+      "elapsed_seconds": 205.32032950500002
+    },
+    {
+      "name": "open creation settings",
+      "observed_at": "2026-12-03T09:06:13.491251+00:00",
+      "elapsed_seconds": 205.32032950500002
+    },
+    {
+      "name": "creation settings ready",
+      "observed_at": "2026-12-03T09:06:13.992487+00:00",
+      "elapsed_seconds": 205.82336895499998
+    },
+    {
+      "name": "open country editor",
+      "observed_at": "2026-12-03T09:06:13.992557+00:00",
+      "elapsed_seconds": 205.82336895499998
+    },
+    {
+      "name": "country editor ready",
+      "observed_at": "2026-12-03T09:06:13.992596+00:00",
+      "elapsed_seconds": 205.82336895499998
+    },
+    {
+      "name": "choose the declared countries with capitals and regional cities",
+      "observed_at": "2026-12-03T09:06:13.992652+00:00",
+      "elapsed_seconds": 205.82336895499998
+    },
+    {
+      "name": "enable the actual physical city creation option",
+      "observed_at": "2026-12-03T09:06:13.992719+00:00",
+      "elapsed_seconds": 205.82336895499998
+    },
+    {
+      "name": "apply the native creation draft",
+      "observed_at": "2026-12-03T09:06:13.992773+00:00",
+      "elapsed_seconds": 205.82336895499998
+    },
+    {
+      "name": "request creation screenshot",
+      "observed_at": "2026-12-03T09:06:13.992818+00:00",
+      "elapsed_seconds": 205.82336895499998
+    },
+    {
+      "name": "creation screenshot captured",
+      "observed_at": "2026-12-03T09:06:13.992863+00:00",
+      "elapsed_seconds": 205.82336895499998
+    },
+    {
+      "name": "return from country editor",
+      "observed_at": "2026-12-03T09:06:14.494310+00:00",
+      "elapsed_seconds": 206.32521553499998
+    },
+    {
+      "name": "return to native world creation",
+      "observed_at": "2026-12-03T09:06:14.494379+00:00",
+      "elapsed_seconds": 206.32521553499998
+    },
+    {
+      "name": "create the real modern world",
+      "observed_at": "2026-12-03T09:06:14.494431+00:00",
+      "elapsed_seconds": 206.32521553499998
+    },
+    {
+      "name": "fresh world joined",
+      "observed_at": "2026-12-03T09:06:14.494481+00:00",
+      "elapsed_seconds": 206.32521553499998
+    },
+    {
+      "name": "retain the actual customer identity",
+      "observed_at": "2026-12-03T09:09:38.759234+00:00",
+      "elapsed_seconds": 410.59005891099997
+    },
+    {
+      "name": "verify the automatic full-world activation",
+      "observed_at": "2026-12-03T09:09:38.759341+00:00",
+      "elapsed_seconds": 410.59005891099997
+    },
+    {
+      "name": "require naturally admitted connected ferry ports",
+      "observed_at": "2026-12-03T09:09:38.759419+00:00",
+      "elapsed_seconds": 410.59005891099997
+    },
+    {
+      "name": "automatic native ferry registration and depot paths ready",
+      "observed_at": "2026-12-03T09:09:39.263674+00:00",
+      "elapsed_seconds": 411.09450911100004
+    },
+    {
+      "name": "begin observed ferry journey cost window",
+      "observed_at": "2026-12-03T09:09:39.263768+00:00",
+      "elapsed_seconds": 411.09450911100004
+    },
+    {
+      "name": "protect the disposable noncombat ferry observer from mob attacks",
+      "observed_at": "2026-12-03T09:09:39.263835+00:00",
+      "elapsed_seconds": 411.09450911100004
+    },
+    {
+      "name": "select normally generated coastal_ferry stops",
+      "observed_at": "2026-12-03T09:09:39.263903+00:00",
+      "elapsed_seconds": 411.09450911100004
+    },
+    {
+      "name": "explore only coastal_ferry endpoint footprints",
+      "observed_at": "2026-12-03T09:09:39.263962+00:00",
+      "elapsed_seconds": 411.09450911100004
+    },
+    {
+      "name": "verify completed coastal_ferry endpoints",
+      "observed_at": "2026-12-03T09:13:00.888538+00:00",
+      "elapsed_seconds": 612.7193796060001
+    },
+    {
+      "name": "close the previous native menu before coastal_ferry tickets",
+      "observed_at": "2026-12-03T09:13:01.357191+00:00",
+      "elapsed_seconds": 612.7193796060001
+    },
+    {
+      "name": "approach the real coastal_ferry tickets lectern",
+      "observed_at": "2026-12-03T09:13:01.357321+00:00",
+      "elapsed_seconds": 612.7193796060001
+    },
+    {
+      "name": "coastal_ferry tickets physical lectern synchronized",
+      "observed_at": "2026-12-03T09:13:01.867867+00:00",
+      "elapsed_seconds": 613.698359859
+    },
+    {
+      "name": "coastal_ferry tickets native counter approach settled",
+      "observed_at": "2026-12-03T09:13:03.901319+00:00",
+      "elapsed_seconds": 615.732138649
+    },
+    {
+      "name": "coastal_ferry tickets actual client ray reaches its lectern",
+      "observed_at": "2026-12-03T09:13:04.412401+00:00",
+      "elapsed_seconds": 616.243239855
+    },
+    {
+      "name": "use the actual coastal_ferry tickets lectern",
+      "observed_at": "2026-12-03T09:13:04.412502+00:00",
+      "elapsed_seconds": 616.243239855
+    },
+    {
+      "name": "coastal_ferry tickets authenticated menu opened",
+      "observed_at": "2026-12-03T09:13:04.412570+00:00",
+      "elapsed_seconds": 616.243239855
+    },
+    {
+      "name": "open the native TRAVEL section for coastal_ferry tickets",
+      "observed_at": "2026-12-03T09:13:04.412635+00:00",
+      "elapsed_seconds": 616.243239855
+    },
+    {
+      "name": "coastal_ferry tickets requested section ready",
+      "observed_at": "2026-12-03T09:13:04.935701+00:00",
+      "elapsed_seconds": 616.7665364310001
+    },
+    {
+      "name": "filter actual coastal_ferry departures",
+      "observed_at": "2026-12-03T09:13:05.962593+00:00",
+      "elapsed_seconds": 617.7934383689999
+    },
+    {
+      "name": "record coastal_ferry native wallet and existing tickets",
+      "observed_at": "2026-12-03T09:14:25.118479+00:00",
+      "elapsed_seconds": 696.9493418540001
+    },
+    {
+      "name": "buy actual coastal_ferry ticket",
+      "observed_at": "2026-12-03T09:14:26.134484+00:00",
+      "elapsed_seconds": 697.965344535
+    },
+    {
+      "name": "verify one paid coastal_ferry ticket",
+      "observed_at": "2026-12-03T09:14:28.174847+00:00",
+      "elapsed_seconds": 700.0053502830001
+    },
+    {
+      "name": "request coastal_ferry_ticket screenshot",
+      "observed_at": "2026-12-03T09:14:28.685707+00:00",
+      "elapsed_seconds": 700.5165541470001
+    },
+    {
+      "name": "coastal_ferry_ticket screenshot captured",
+      "observed_at": "2026-12-03T09:14:29.193290+00:00",
+      "elapsed_seconds": 701.024113961
+    },
+    {
+      "name": "close coastal_ferry ticket menu",
+      "observed_at": "2026-12-03T09:14:31.767503+00:00",
+      "elapsed_seconds": 703.5983397980001
+    },
+    {
+      "name": "approach the generated coastal_ferry origin platform",
+      "observed_at": "2026-12-03T09:14:32.283855+00:00",
+      "elapsed_seconds": 704.1147061040001
+    },
+    {
+      "name": "coastal_ferry actual platform synchronized",
+      "observed_at": "2026-12-03T09:14:32.283954+00:00",
+      "elapsed_seconds": 704.1147061040001
+    },
+    {
+      "name": "wait for the paid coastal_ferry leg 1 departure",
+      "observed_at": "2026-12-03T09:14:32.284020+00:00",
+      "elapsed_seconds": 704.1147061040001
+    },
+    {
+      "name": "walk through the actual native open doors for coastal_ferry leg 1",
+      "observed_at": "2026-12-03T09:14:32.284092+00:00",
+      "elapsed_seconds": 704.1147061040001
+    },
+    {
+      "name": "verify authenticated native boarding for coastal_ferry leg 1",
+      "observed_at": "2026-12-03T09:17:42.382514+00:00",
+      "elapsed_seconds": 894.213344923
+    },
+    {
+      "name": "show actual native passenger view for coastal_ferry leg 1",
+      "observed_at": "2026-12-03T09:17:42.382669+00:00",
+      "elapsed_seconds": 894.213344923
+    },
+    {
+      "name": "request coastal_ferry_leg1_boarded screenshot",
+      "observed_at": "2026-12-03T09:17:42.382745+00:00",
+      "elapsed_seconds": 894.213344923
+    },
+    {
+      "name": "coastal_ferry_leg1_boarded screenshot captured",
+      "observed_at": "2026-12-03T09:17:42.382819+00:00",
+      "elapsed_seconds": 894.213344923
+    },
+    {
+      "name": "observe continuous native movement for coastal_ferry leg 1",
+      "observed_at": "2026-12-03T09:17:44.413365+00:00",
+      "elapsed_seconds": 896.244230478
+    },
+    {
+      "name": "request coastal_ferry_leg1_moving screenshot",
+      "observed_at": "2026-12-03T09:17:49.499473+00:00",
+      "elapsed_seconds": 901.330343204
+    },
+    {
+      "name": "coastal_ferry_leg1_moving screenshot captured",
+      "observed_at": "2026-12-03T09:17:50.005241+00:00",
+      "elapsed_seconds": 901.836055747
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 256m",
+      "observed_at": "2026-12-03T09:17:52.046407+00:00",
+      "elapsed_seconds": 903.877240324
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 512m",
+      "observed_at": "2026-12-03T09:19:49.879474+00:00",
+      "elapsed_seconds": 1021.7103161940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 768m",
+      "observed_at": "2026-12-03T09:19:49.879576+00:00",
+      "elapsed_seconds": 1021.7103161940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 1024m",
+      "observed_at": "2026-12-03T09:19:49.879645+00:00",
+      "elapsed_seconds": 1021.7103161940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 1280m",
+      "observed_at": "2026-12-03T09:19:49.879711+00:00",
+      "elapsed_seconds": 1021.7103161940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 1536m",
+      "observed_at": "2026-12-03T09:19:49.879776+00:00",
+      "elapsed_seconds": 1021.7103161940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 1792m",
+      "observed_at": "2026-12-03T09:19:50.393600+00:00",
+      "elapsed_seconds": 1022.224411766
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 2048m",
+      "observed_at": "2026-12-03T09:19:50.393703+00:00",
+      "elapsed_seconds": 1022.224411766
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 2304m",
+      "observed_at": "2026-12-03T09:19:50.393772+00:00",
+      "elapsed_seconds": 1022.224411766
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 2560m",
+      "observed_at": "2026-12-03T09:19:50.393838+00:00",
+      "elapsed_seconds": 1022.224411766
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 2816m",
+      "observed_at": "2026-12-03T09:19:50.905513+00:00",
+      "elapsed_seconds": 1022.736351325
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 3072m",
+      "observed_at": "2026-12-03T09:19:50.905620+00:00",
+      "elapsed_seconds": 1022.736351325
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 3328m",
+      "observed_at": "2026-12-03T09:19:50.905691+00:00",
+      "elapsed_seconds": 1022.736351325
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 3584m",
+      "observed_at": "2026-12-03T09:19:50.905757+00:00",
+      "elapsed_seconds": 1022.736351325
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 3840m",
+      "observed_at": "2026-12-03T09:19:51.412975+00:00",
+      "elapsed_seconds": 1023.2438092940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 4096m",
+      "observed_at": "2026-12-03T09:19:51.413078+00:00",
+      "elapsed_seconds": 1023.2438092940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 4352m",
+      "observed_at": "2026-12-03T09:19:51.413170+00:00",
+      "elapsed_seconds": 1023.2438092940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 4608m",
+      "observed_at": "2026-12-03T09:19:51.413240+00:00",
+      "elapsed_seconds": 1023.2438092940001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 4864m",
+      "observed_at": "2026-12-03T09:19:51.925405+00:00",
+      "elapsed_seconds": 1023.756232323
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 5120m",
+      "observed_at": "2026-12-03T09:19:51.925512+00:00",
+      "elapsed_seconds": 1023.756232323
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 5376m",
+      "observed_at": "2026-12-03T09:19:51.925587+00:00",
+      "elapsed_seconds": 1023.756232323
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 5632m",
+      "observed_at": "2026-12-03T09:19:51.925658+00:00",
+      "elapsed_seconds": 1023.756232323
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 5888m",
+      "observed_at": "2026-12-03T09:19:52.436410+00:00",
+      "elapsed_seconds": 1024.267255418
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 6144m",
+      "observed_at": "2026-12-03T09:19:52.436510+00:00",
+      "elapsed_seconds": 1024.267255418
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 6400m",
+      "observed_at": "2026-12-03T09:19:52.436577+00:00",
+      "elapsed_seconds": 1024.267255418
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 6656m",
+      "observed_at": "2026-12-03T09:19:52.436642+00:00",
+      "elapsed_seconds": 1024.267255418
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 6912m",
+      "observed_at": "2026-12-03T09:19:52.946526+00:00",
+      "elapsed_seconds": 1024.77736972
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 7168m",
+      "observed_at": "2026-12-03T09:19:52.946625+00:00",
+      "elapsed_seconds": 1024.77736972
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 7424m",
+      "observed_at": "2026-12-03T09:19:52.946695+00:00",
+      "elapsed_seconds": 1024.77736972
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 7680m",
+      "observed_at": "2026-12-03T09:19:53.461505+00:00",
+      "elapsed_seconds": 1025.2923344600001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 7936m",
+      "observed_at": "2026-12-03T09:19:53.461603+00:00",
+      "elapsed_seconds": 1025.2923344600001
+    },
+    {
+      "name": "coastal_ferry leg 1 native movement checkpoint 8192m",
+      "observed_at": "2026-12-03T09:19:53.461671+00:00",
+      "elapsed_seconds": 1025.2923344600001
+    },
+    {
+      "name": "native doors and destination alighting for coastal_ferry leg 1",
+      "observed_at": "2026-12-03T09:19:53.461738+00:00",
+      "elapsed_seconds": 1025.2923344600001
+    },
+    {
+      "name": "coastal_ferry leg 1 native client disembarked",
+      "observed_at": "2026-12-03T09:19:53.461804+00:00",
+      "elapsed_seconds": 1025.2923344600001
+    },
+    {
+      "name": "verify actual transfer platform for coastal_ferry leg 1",
+      "observed_at": "2026-12-03T09:19:53.461865+00:00",
+      "elapsed_seconds": 1025.2923344600001
+    },
+    {
+      "name": "request coastal_ferry_leg1_arrival screenshot",
+      "observed_at": "2026-12-03T09:19:53.996838+00:00",
+      "elapsed_seconds": 1025.827363098
+    },
+    {
+      "name": "coastal_ferry_leg1_arrival screenshot captured",
+      "observed_at": "2026-12-03T09:19:53.996938+00:00",
+      "elapsed_seconds": 1025.827363098
+    },
+    {
+      "name": "verify completed coastal_ferry itinerary",
+      "observed_at": "2026-12-03T09:19:56.543385+00:00",
+      "elapsed_seconds": 1028.374234624
+    },
+    {
+      "name": "restore normal camera after coastal_ferry",
+      "observed_at": "2026-12-03T09:19:56.543480+00:00",
+      "elapsed_seconds": 1028.374234624
+    },
+    {
+      "name": "select normally generated return_ferry stops",
+      "observed_at": "2026-12-03T09:19:56.543541+00:00",
+      "elapsed_seconds": 1028.374234624
+    },
+    {
+      "name": "explore only return_ferry endpoint footprints",
+      "observed_at": "2026-12-03T09:19:57.054768+00:00",
+      "elapsed_seconds": 1028.88560788
+    },
+    {
+      "name": "verify completed return_ferry endpoints",
+      "observed_at": "2026-12-03T09:19:59.118442+00:00",
+      "elapsed_seconds": 1030.948968135
+    },
+    {
+      "name": "close the previous native menu before return_ferry tickets",
+      "observed_at": "2026-12-03T09:19:59.118528+00:00",
+      "elapsed_seconds": 1030.948968135
+    },
+    {
+      "name": "approach the real return_ferry tickets lectern",
+      "observed_at": "2026-12-03T09:19:59.118595+00:00",
+      "elapsed_seconds": 1030.948968135
+    },
+    {
+      "name": "return_ferry tickets physical lectern synchronized",
+      "observed_at": "2026-12-03T09:19:59.118658+00:00",
+      "elapsed_seconds": 1030.948968135
+    },
+    {
+      "name": "return_ferry tickets native counter approach settled",
+      "observed_at": "2026-12-03T09:19:59.118721+00:00",
+      "elapsed_seconds": 1030.948968135
+    },
+    {
+      "name": "return_ferry tickets actual client ray reaches its lectern",
+      "observed_at": "2026-12-03T09:19:59.625541+00:00",
+      "elapsed_seconds": 1031.456382063
+    },
+    {
+      "name": "use the actual return_ferry tickets lectern",
+      "observed_at": "2026-12-03T09:19:59.625636+00:00",
+      "elapsed_seconds": 1031.456382063
+    },
+    {
+      "name": "return_ferry tickets authenticated menu opened",
+      "observed_at": "2026-12-03T09:19:59.625694+00:00",
+      "elapsed_seconds": 1031.456382063
+    },
+    {
+      "name": "open the native TRAVEL section for return_ferry tickets",
+      "observed_at": "2026-12-03T09:19:59.625754+00:00",
+      "elapsed_seconds": 1031.456382063
+    },
+    {
+      "name": "return_ferry tickets requested section ready",
+      "observed_at": "2026-12-03T09:20:00.137498+00:00",
+      "elapsed_seconds": 1031.968344868
+    },
+    {
+      "name": "filter actual return_ferry departures",
+      "observed_at": "2026-12-03T09:20:00.137598+00:00",
+      "elapsed_seconds": 1031.968344868
+    },
+    {
+      "name": "record return_ferry native wallet and existing tickets",
+      "observed_at": "2026-12-03T09:20:00.649498+00:00",
+      "elapsed_seconds": 1032.480343639
+    },
+    {
+      "name": "buy actual return_ferry ticket",
+      "observed_at": "2026-12-03T09:20:00.649591+00:00",
+      "elapsed_seconds": 1032.480343639
+    },
+    {
+      "name": "verify one paid return_ferry ticket",
+      "observed_at": "2026-12-03T09:20:01.665802+00:00",
+      "elapsed_seconds": 1033.496647593
+    },
+    {
+      "name": "request return_ferry_ticket screenshot",
+      "observed_at": "2026-12-03T09:20:02.180511+00:00",
+      "elapsed_seconds": 1034.011355326
+    },
+    {
+      "name": "return_ferry_ticket screenshot captured",
+      "observed_at": "2026-12-03T09:20:02.180651+00:00",
+      "elapsed_seconds": 1034.011355326
+    },
+    {
+      "name": "close return_ferry ticket menu",
+      "observed_at": "2026-12-03T09:20:02.685914+00:00",
+      "elapsed_seconds": 1034.516764259
+    },
+    {
+      "name": "approach the generated return_ferry origin platform",
+      "observed_at": "2026-12-03T09:20:02.686004+00:00",
+      "elapsed_seconds": 1034.516764259
+    },
+    {
+      "name": "return_ferry actual platform synchronized",
+      "observed_at": "2026-12-03T09:20:02.686080+00:00",
+      "elapsed_seconds": 1034.516764259
+    },
+    {
+      "name": "wait for the paid return_ferry leg 1 departure",
+      "observed_at": "2026-12-03T09:20:03.192943+00:00",
+      "elapsed_seconds": 1035.02378713
+    },
+    {
+      "name": "walk through the actual native open doors for return_ferry leg 1",
+      "observed_at": "2026-12-03T09:20:03.193024+00:00",
+      "elapsed_seconds": 1035.02378713
+    },
+    {
+      "name": "verify authenticated native boarding for return_ferry leg 1",
+      "observed_at": "2026-12-03T09:25:23.545404+00:00",
+      "elapsed_seconds": 1355.3762317790001
+    },
+    {
+      "name": "show actual native passenger view for return_ferry leg 1",
+      "observed_at": "2026-12-03T09:25:23.545514+00:00",
+      "elapsed_seconds": 1355.3762317790001
+    },
+    {
+      "name": "request return_ferry_leg1_boarded screenshot",
+      "observed_at": "2026-12-03T09:25:23.545592+00:00",
+      "elapsed_seconds": 1355.3762317790001
+    },
+    {
+      "name": "return_ferry_leg1_boarded screenshot captured",
+      "observed_at": "2026-12-03T09:25:23.545666+00:00",
+      "elapsed_seconds": 1355.3762317790001
+    },
+    {
+      "name": "observe continuous native movement for return_ferry leg 1",
+      "observed_at": "2026-12-03T09:25:25.089622+00:00",
+      "elapsed_seconds": 1356.9204779420002
+    },
+    {
+      "name": "request return_ferry_leg1_moving screenshot",
+      "observed_at": "2026-12-03T09:25:30.188419+00:00",
+      "elapsed_seconds": 1362.019235538
+    },
+    {
+      "name": "return_ferry_leg1_moving screenshot captured",
+      "observed_at": "2026-12-03T09:25:30.188523+00:00",
+      "elapsed_seconds": 1362.019235538
+    },
+    {
+      "name": "start the optional native ferry server pause",
+      "observed_at": "2026-12-03T09:25:31.712430+00:00",
+      "elapsed_seconds": 1363.543246589
+    },
+    {
+      "name": "native ferry prediction stays with the paused original vehicle",
+      "observed_at": "2026-12-03T09:25:31.712539+00:00",
+      "elapsed_seconds": 1363.543246589
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 256m",
+      "observed_at": "2026-12-03T09:25:55.634762+00:00",
+      "elapsed_seconds": 1387.465601264
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 512m",
+      "observed_at": "2026-12-03T09:26:05.356535+00:00",
+      "elapsed_seconds": 1397.187359123
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 768m",
+      "observed_at": "2026-12-03T09:26:05.356692+00:00",
+      "elapsed_seconds": 1397.187359123
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 1024m",
+      "observed_at": "2026-12-03T09:26:05.356765+00:00",
+      "elapsed_seconds": 1397.187359123
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 1280m",
+      "observed_at": "2026-12-03T09:26:05.356832+00:00",
+      "elapsed_seconds": 1397.187359123
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 1536m",
+      "observed_at": "2026-12-03T09:26:05.872635+00:00",
+      "elapsed_seconds": 1397.703488595
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 1792m",
+      "observed_at": "2026-12-03T09:26:05.872734+00:00",
+      "elapsed_seconds": 1397.703488595
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 2048m",
+      "observed_at": "2026-12-03T09:26:05.872802+00:00",
+      "elapsed_seconds": 1397.703488595
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 2304m",
+      "observed_at": "2026-12-03T09:26:05.872867+00:00",
+      "elapsed_seconds": 1397.703488595
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 2560m",
+      "observed_at": "2026-12-03T09:26:05.872931+00:00",
+      "elapsed_seconds": 1397.703488595
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 2816m",
+      "observed_at": "2026-12-03T09:26:05.872996+00:00",
+      "elapsed_seconds": 1397.703488595
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 3072m",
+      "observed_at": "2026-12-03T09:26:06.382377+00:00",
+      "elapsed_seconds": 1398.2132309820001
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 3328m",
+      "observed_at": "2026-12-03T09:26:06.382740+00:00",
+      "elapsed_seconds": 1398.2132309820001
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 3584m",
+      "observed_at": "2026-12-03T09:26:06.382817+00:00",
+      "elapsed_seconds": 1398.2132309820001
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 3840m",
+      "observed_at": "2026-12-03T09:26:06.382883+00:00",
+      "elapsed_seconds": 1398.2132309820001
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 4096m",
+      "observed_at": "2026-12-03T09:26:06.382946+00:00",
+      "elapsed_seconds": 1398.2132309820001
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 4352m",
+      "observed_at": "2026-12-03T09:26:06.890602+00:00",
+      "elapsed_seconds": 1398.721100171
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 4608m",
+      "observed_at": "2026-12-03T09:26:06.890691+00:00",
+      "elapsed_seconds": 1398.721100171
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 4864m",
+      "observed_at": "2026-12-03T09:26:06.890756+00:00",
+      "elapsed_seconds": 1398.721100171
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 5120m",
+      "observed_at": "2026-12-03T09:26:06.890817+00:00",
+      "elapsed_seconds": 1398.721100171
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 5376m",
+      "observed_at": "2026-12-03T09:26:06.890881+00:00",
+      "elapsed_seconds": 1398.721100171
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 5632m",
+      "observed_at": "2026-12-03T09:26:07.400980+00:00",
+      "elapsed_seconds": 1399.231823711
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 5888m",
+      "observed_at": "2026-12-03T09:26:07.401084+00:00",
+      "elapsed_seconds": 1399.231823711
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 6144m",
+      "observed_at": "2026-12-03T09:26:07.401177+00:00",
+      "elapsed_seconds": 1399.231823711
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 6400m",
+      "observed_at": "2026-12-03T09:26:07.401244+00:00",
+      "elapsed_seconds": 1399.231823711
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 6656m",
+      "observed_at": "2026-12-03T09:26:07.401311+00:00",
+      "elapsed_seconds": 1399.231823711
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 6912m",
+      "observed_at": "2026-12-03T09:26:07.916795+00:00",
+      "elapsed_seconds": 1399.747635161
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 7168m",
+      "observed_at": "2026-12-03T09:26:07.916899+00:00",
+      "elapsed_seconds": 1399.747635161
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 7424m",
+      "observed_at": "2026-12-03T09:26:07.916966+00:00",
+      "elapsed_seconds": 1399.747635161
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 7680m",
+      "observed_at": "2026-12-03T09:26:07.917034+00:00",
+      "elapsed_seconds": 1399.747635161
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 7936m",
+      "observed_at": "2026-12-03T09:26:07.917103+00:00",
+      "elapsed_seconds": 1399.747635161
+    },
+    {
+      "name": "return_ferry leg 1 native movement checkpoint 8192m",
+      "observed_at": "2026-12-03T09:26:08.424724+00:00",
+      "elapsed_seconds": 1400.255568258
+    },
+    {
+      "name": "native doors and destination alighting for return_ferry leg 1",
+      "observed_at": "2026-12-03T09:26:08.424823+00:00",
+      "elapsed_seconds": 1400.255568258
+    },
+    {
+      "name": "return_ferry leg 1 native client disembarked",
+      "observed_at": "2026-12-03T09:26:08.424896+00:00",
+      "elapsed_seconds": 1400.255568258
+    },
+    {
+      "name": "verify actual transfer platform for return_ferry leg 1",
+      "observed_at": "2026-12-03T09:26:08.424971+00:00",
+      "elapsed_seconds": 1400.255568258
+    },
+    {
+      "name": "request return_ferry_leg1_arrival screenshot",
+      "observed_at": "2026-12-03T09:26:08.425037+00:00",
+      "elapsed_seconds": 1400.255568258
+    },
+    {
+      "name": "return_ferry_leg1_arrival screenshot captured",
+      "observed_at": "2026-12-03T09:26:08.425080+00:00",
+      "elapsed_seconds": 1400.255568258
+    },
+    {
+      "name": "verify completed return_ferry itinerary",
+      "observed_at": "2026-12-03T09:26:09.947399+00:00",
+      "elapsed_seconds": 1401.778234351
+    },
+    {
+      "name": "restore normal camera after return_ferry",
+      "observed_at": "2026-12-03T09:26:09.947494+00:00",
+      "elapsed_seconds": 1401.778234351
+    },
+    {
+      "name": "remove the disposable ferry observer guard before the real checkpoint",
+      "observed_at": "2026-12-03T09:26:09.947571+00:00",
+      "elapsed_seconds": 1401.778234351
+    },
+    {
+      "name": "checkpoint the original ferry wallet and native fleet",
+      "observed_at": "2026-12-03T09:26:09.947653+00:00",
+      "elapsed_seconds": 1401.778234351
+    },
+    {
+      "name": "save and close the real integrated ferry world",
+      "observed_at": "2026-12-03T09:26:10.975569+00:00",
+      "elapsed_seconds": 1402.806408956
+    },
+    {
+      "name": "integrated ferry server shut down normally",
+      "observed_at": "2026-12-03T09:26:15.116428+00:00",
+      "elapsed_seconds": 1406.947229742
+    },
+    {
+      "name": "closed ferry world interval",
+      "observed_at": "2026-12-03T09:26:15.116515+00:00",
+      "elapsed_seconds": 1406.947229742
+    },
+    {
+      "name": "reopen the same saved ferry world",
+      "observed_at": "2026-12-03T09:26:19.204473+00:00",
+      "elapsed_seconds": 1411.035260237
+    },
+    {
+      "name": "saved ferry world rejoined",
+      "observed_at": "2026-12-03T09:26:37.867614+00:00",
+      "elapsed_seconds": 1429.6981643010001
+    },
+    {
+      "name": "retain rejoined ferry customer",
+      "observed_at": "2026-12-03T09:26:40.468488+00:00",
+      "elapsed_seconds": 1432.299345181
+    },
+    {
+      "name": "saved ferry operations restored without fleet regeneration",
+      "observed_at": "2026-12-03T09:26:40.468585+00:00",
+      "elapsed_seconds": 1432.299345181
+    },
+    {
+      "name": "verify original ferry customer state without observer protection after reopen",
+      "observed_at": "2026-12-03T09:26:40.468671+00:00",
+      "elapsed_seconds": 1432.299345181
+    },
+    {
+      "name": "verify frozen ferry plans wallet and fleet after actual reload",
+      "observed_at": "2026-12-03T09:26:40.993699+00:00",
+      "elapsed_seconds": 1432.8245580120001
+    },
+    {
+      "name": "verify native passenger tickets after the real world reopen",
+      "observed_at": "2026-12-03T09:26:40.993797+00:00",
+      "elapsed_seconds": 1432.8245580120001
+    },
+    {
+      "name": "finish ferry proof with normal world shutdown",
+      "observed_at": "2026-12-03T09:26:40.993860+00:00",
+      "elapsed_seconds": 1432.8245580120001
+    },
+    {
+      "name": "final native ferry shutdown completed",
+      "observed_at": "2026-12-03T09:26:43.576114+00:00",
+      "elapsed_seconds": 1435.406927684
+    }
+  ],
+  "dumps": [
+    {
+      "label": "startup-at-30s",
+      "requested_at": "2026-12-03T09:05:31.175657+00:00",
+      "elapsed_seconds": 163.006747458,
+      "phase_elapsed_seconds": 30.12100138300002,
+      "pid": 3576,
+      "exit_code": 0,
+      "stdout": "3576:\nDumped recording \"phase7coastal\", 1.8 MB written to:\n\n/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/test-results/coastal-profile-private/startup-at-30s.jfr\n",
+      "stderr": "",
+      "bytes": 1848294,
+      "raw_sha256": "f462c94e778217f758b957b34130c5b7a40b363eae90db3caf04250064b89e0f"
+    },
+    {
+      "label": "startup-at-75s",
+      "requested_at": "2026-12-03T09:06:16.520634+00:00",
+      "elapsed_seconds": 208.351725041,
+      "phase_elapsed_seconds": 75.46597868600003,
+      "pid": 3576,
+      "exit_code": 0,
+      "stdout": "3576:\nDumped recording \"phase7coastal\", 3.3 MB written to:\n\n/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/test-results/coastal-profile-private/startup-at-75s.jfr\n",
+      "stderr": "",
+      "bytes": 3508753,
+      "raw_sha256": "d5a02dccbc4c276a3b2ed86eda224308ea85b268a56d467ee6680e5614829d8d"
+    },
+    {
+      "label": "endpoint-at-60s",
+      "requested_at": "2026-12-03T09:10:39.368271+00:00",
+      "elapsed_seconds": 471.199368804,
+      "phase_elapsed_seconds": 60.10429181699999,
+      "pid": 3576,
+      "exit_code": 0,
+      "stdout": "3576:\nDumped recording \"phase7coastal\", 22.0 MB written to:\n\n/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/test-results/coastal-profile-private/endpoint-at-60s.jfr\n",
+      "stderr": "",
+      "bytes": 23118949,
+      "raw_sha256": "5402443fbc47c0c0678e3ff13b9c28516fe06ec884e9a333897c5238e22dc4d0"
+    },
+    {
+      "label": "endpoint-at-140s",
+      "requested_at": "2026-12-03T09:11:59.306333+00:00",
+      "elapsed_seconds": 551.1374314679999,
+      "phase_elapsed_seconds": 140.04235458199992,
+      "pid": 3576,
+      "exit_code": 0,
+      "stdout": "3576:\nDumped recording \"phase7coastal\", 27.0 MB written to:\n\n/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/test-results/coastal-profile-private/endpoint-at-140s.jfr\n",
+      "stderr": "",
+      "bytes": 28353209,
+      "raw_sha256": "a72ee4d70e0a2a2f45d32d56f2d87660d9c46321bf1ab18907d3eedd2f212a75"
+    },
+    {
+      "label": "endpoint-completed",
+      "requested_at": "2026-12-03T09:13:00.888623+00:00",
+      "elapsed_seconds": 612.719711464,
+      "phase_elapsed_seconds": 201.62463476799996,
+      "pid": 3576,
+      "exit_code": 0,
+      "stdout": "3576:\nDumped recording \"phase7coastal\", 30.0 MB written to:\n\n/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/test-results/coastal-profile-private/endpoint-completed.jfr\n",
+      "stderr": "",
+      "bytes": 31426000,
+      "raw_sha256": "a2204e71335d18acfed21b799eda92d07583d984e9d21f4f8cae2e036ed824da"
+    }
+  ],
+  "memory_samples": [
+    {
+      "recorded_at": "2026-12-03T09:05:01.054673+00:00",
+      "game": {
+        "VmHWM": "83892 kB",
+        "VmRSS": "83892 kB",
+        "RssAnon": "59848 kB",
+        "RssFile": "24044 kB",
+        "RssShmem": "0 kB",
+        "Threads": "19"
+      },
+      "system": {
+        "MemFree": "10305172 kB",
+        "MemAvailable": "13750168 kB",
+        "Shmem": "50120 kB"
+      },
+      "elapsed_seconds": 132.88574782799998
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:06.064493+00:00",
+      "game": {
+        "VmHWM": "461188 kB",
+        "VmRSS": "461188 kB",
+        "RssAnon": "359500 kB",
+        "RssFile": "98088 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "39"
+      },
+      "system": {
+        "MemFree": "10048580 kB",
+        "MemAvailable": "13565596 kB",
+        "Shmem": "53720 kB"
+      },
+      "elapsed_seconds": 137.895556484
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:11.095234+00:00",
+      "game": {
+        "VmHWM": "965396 kB",
+        "VmRSS": "747856 kB",
+        "RssAnon": "644408 kB",
+        "RssFile": "99848 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "43"
+      },
+      "system": {
+        "MemFree": "9681624 kB",
+        "MemAvailable": "13200408 kB",
+        "Shmem": "53720 kB"
+      },
+      "elapsed_seconds": 142.926302131
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:16.106163+00:00",
+      "game": {
+        "VmHWM": "965396 kB",
+        "VmRSS": "904764 kB",
+        "RssAnon": "800804 kB",
+        "RssFile": "100360 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "45"
+      },
+      "system": {
+        "MemFree": "9668056 kB",
+        "MemAvailable": "13190768 kB",
+        "Shmem": "53716 kB"
+      },
+      "elapsed_seconds": 147.93723427999998
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:21.123135+00:00",
+      "game": {
+        "VmHWM": "1125920 kB",
+        "VmRSS": "1125920 kB",
+        "RssAnon": "1020568 kB",
+        "RssFile": "101752 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "50"
+      },
+      "system": {
+        "MemFree": "9541600 kB",
+        "MemAvailable": "13065016 kB",
+        "Shmem": "53716 kB"
+      },
+      "elapsed_seconds": 152.95418908
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:26.136203+00:00",
+      "game": {
+        "VmHWM": "1565376 kB",
+        "VmRSS": "1565376 kB",
+        "RssAnon": "1456584 kB",
+        "RssFile": "105192 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "9082148 kB",
+        "MemAvailable": "12608576 kB",
+        "Shmem": "53724 kB"
+      },
+      "elapsed_seconds": 157.967271166
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:31.175173+00:00",
+      "game": {
+        "VmHWM": "2469268 kB",
+        "VmRSS": "2465528 kB",
+        "RssAnon": "2355904 kB",
+        "RssFile": "106024 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "8156400 kB",
+        "MemAvailable": "11686016 kB",
+        "Shmem": "53760 kB"
+      },
+      "elapsed_seconds": 163.006241907
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:36.309160+00:00",
+      "game": {
+        "VmHWM": "2845068 kB",
+        "VmRSS": "2845068 kB",
+        "RssAnon": "2734844 kB",
+        "RssFile": "106624 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "7762116 kB",
+        "MemAvailable": "11295020 kB",
+        "Shmem": "53760 kB"
+      },
+      "elapsed_seconds": 168.140229375
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:41.334275+00:00",
+      "game": {
+        "VmHWM": "3767948 kB",
+        "VmRSS": "3767948 kB",
+        "RssAnon": "3657472 kB",
+        "RssFile": "106876 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "6823860 kB",
+        "MemAvailable": "10357644 kB",
+        "Shmem": "53760 kB"
+      },
+      "elapsed_seconds": 173.165344571
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:46.354388+00:00",
+      "game": {
+        "VmHWM": "4512836 kB",
+        "VmRSS": "4512836 kB",
+        "RssAnon": "4400344 kB",
+        "RssFile": "108892 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "6098924 kB",
+        "MemAvailable": "9634516 kB",
+        "Shmem": "53760 kB"
+      },
+      "elapsed_seconds": 178.18545699599997
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:51.372256+00:00",
+      "game": {
+        "VmHWM": "4519260 kB",
+        "VmRSS": "4504500 kB",
+        "RssAnon": "4391860 kB",
+        "RssFile": "109040 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "6095584 kB",
+        "MemAvailable": "9631716 kB",
+        "Shmem": "53764 kB"
+      },
+      "elapsed_seconds": 183.20332634099998
+    },
+    {
+      "recorded_at": "2026-12-03T09:05:56.394255+00:00",
+      "game": {
+        "VmHWM": "4520216 kB",
+        "VmRSS": "4520216 kB",
+        "RssAnon": "4407576 kB",
+        "RssFile": "109040 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "6091552 kB",
+        "MemAvailable": "9627728 kB",
+        "Shmem": "53764 kB"
+      },
+      "elapsed_seconds": 188.22532335199998
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:01.418287+00:00",
+      "game": {
+        "VmHWM": "4525312 kB",
+        "VmRSS": "4525312 kB",
+        "RssAnon": "4412672 kB",
+        "RssFile": "109040 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "6118268 kB",
+        "MemAvailable": "9654408 kB",
+        "Shmem": "53764 kB"
+      },
+      "elapsed_seconds": 193.24935736599997
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:06.440266+00:00",
+      "game": {
+        "VmHWM": "4531064 kB",
+        "VmRSS": "4531064 kB",
+        "RssAnon": "4418424 kB",
+        "RssFile": "109040 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "6112016 kB",
+        "MemAvailable": "9648176 kB",
+        "Shmem": "53764 kB"
+      },
+      "elapsed_seconds": 198.27133555199998
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:11.482090+00:00",
+      "game": {
+        "VmHWM": "4660712 kB",
+        "VmRSS": "4660712 kB",
+        "RssAnon": "4548020 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "5976012 kB",
+        "MemAvailable": "9512452 kB",
+        "Shmem": "53784 kB"
+      },
+      "elapsed_seconds": 203.313158982
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:16.520159+00:00",
+      "game": {
+        "VmHWM": "4692136 kB",
+        "VmRSS": "4692136 kB",
+        "RssAnon": "4579444 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "5946848 kB",
+        "MemAvailable": "9483796 kB",
+        "Shmem": "53832 kB"
+      },
+      "elapsed_seconds": 208.35122761600002
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:21.609259+00:00",
+      "game": {
+        "VmHWM": "4769864 kB",
+        "VmRSS": "4769864 kB",
+        "RssAnon": "4657172 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "5826892 kB",
+        "MemAvailable": "9367932 kB",
+        "Shmem": "53832 kB"
+      },
+      "elapsed_seconds": 213.44032875
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:26.639605+00:00",
+      "game": {
+        "VmHWM": "4776700 kB",
+        "VmRSS": "4776700 kB",
+        "RssAnon": "4664008 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "5831968 kB",
+        "MemAvailable": "9373576 kB",
+        "Shmem": "53844 kB"
+      },
+      "elapsed_seconds": 218.47067433
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:31.667321+00:00",
+      "game": {
+        "VmHWM": "4779580 kB",
+        "VmRSS": "4779580 kB",
+        "RssAnon": "4666888 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "5837032 kB",
+        "MemAvailable": "9379180 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 223.49839055899997
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:36.699261+00:00",
+      "game": {
+        "VmHWM": "4784188 kB",
+        "VmRSS": "4775900 kB",
+        "RssAnon": "4663208 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "5849240 kB",
+        "MemAvailable": "9391892 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 228.53033004000002
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:41.723199+00:00",
+      "game": {
+        "VmHWM": "4784188 kB",
+        "VmRSS": "4777472 kB",
+        "RssAnon": "4664780 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "5848952 kB",
+        "MemAvailable": "9391968 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 233.55426716199997
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:46.752473+00:00",
+      "game": {
+        "VmHWM": "4784188 kB",
+        "VmRSS": "4778780 kB",
+        "RssAnon": "4666088 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "5847636 kB",
+        "MemAvailable": "9391056 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 238.58354079499998
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:51.792159+00:00",
+      "game": {
+        "VmHWM": "4784188 kB",
+        "VmRSS": "4780412 kB",
+        "RssAnon": "4667720 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "5846520 kB",
+        "MemAvailable": "9390516 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 243.623227747
+    },
+    {
+      "recorded_at": "2026-12-03T09:06:56.835286+00:00",
+      "game": {
+        "VmHWM": "4784188 kB",
+        "VmRSS": "4782032 kB",
+        "RssAnon": "4669340 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "5845928 kB",
+        "MemAvailable": "9390324 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 248.666354742
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:01.869283+00:00",
+      "game": {
+        "VmHWM": "4784188 kB",
+        "VmRSS": "4783432 kB",
+        "RssAnon": "4670740 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "5845020 kB",
+        "MemAvailable": "9389832 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 253.70035207
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:06.903272+00:00",
+      "game": {
+        "VmHWM": "4785100 kB",
+        "VmRSS": "4785100 kB",
+        "RssAnon": "4672408 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "5844744 kB",
+        "MemAvailable": "9389900 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 258.734341045
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:11.940178+00:00",
+      "game": {
+        "VmHWM": "4791300 kB",
+        "VmRSS": "4791300 kB",
+        "RssAnon": "4678608 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "69"
+      },
+      "system": {
+        "MemFree": "5835084 kB",
+        "MemAvailable": "9380424 kB",
+        "Shmem": "54040 kB"
+      },
+      "elapsed_seconds": 263.771247807
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:16.989160+00:00",
+      "game": {
+        "VmHWM": "4802388 kB",
+        "VmRSS": "4802388 kB",
+        "RssAnon": "4689696 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "5825388 kB",
+        "MemAvailable": "9371180 kB",
+        "Shmem": "54044 kB"
+      },
+      "elapsed_seconds": 268.820228472
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:22.017660+00:00",
+      "game": {
+        "VmHWM": "4853116 kB",
+        "VmRSS": "4846076 kB",
+        "RssAnon": "4733384 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "5771012 kB",
+        "MemAvailable": "9317388 kB",
+        "Shmem": "54048 kB"
+      },
+      "elapsed_seconds": 273.848729265
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:27.048158+00:00",
+      "game": {
+        "VmHWM": "4853116 kB",
+        "VmRSS": "4848040 kB",
+        "RssAnon": "4735348 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "5776876 kB",
+        "MemAvailable": "9323664 kB",
+        "Shmem": "54048 kB"
+      },
+      "elapsed_seconds": 278.879226835
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:32.092467+00:00",
+      "game": {
+        "VmHWM": "4929332 kB",
+        "VmRSS": "4929332 kB",
+        "RssAnon": "4816640 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "5697940 kB",
+        "MemAvailable": "9245000 kB",
+        "Shmem": "54256 kB"
+      },
+      "elapsed_seconds": 283.923536405
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:37.143162+00:00",
+      "game": {
+        "VmHWM": "4930648 kB",
+        "VmRSS": "4930648 kB",
+        "RssAnon": "4817956 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "5689624 kB",
+        "MemAvailable": "9236708 kB",
+        "Shmem": "54256 kB"
+      },
+      "elapsed_seconds": 288.974229972
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:42.180381+00:00",
+      "game": {
+        "VmHWM": "4932324 kB",
+        "VmRSS": "4932324 kB",
+        "RssAnon": "4819632 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "5688808 kB",
+        "MemAvailable": "9236076 kB",
+        "Shmem": "54260 kB"
+      },
+      "elapsed_seconds": 294.01144995
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:47.230176+00:00",
+      "game": {
+        "VmHWM": "4942660 kB",
+        "VmRSS": "4942660 kB",
+        "RssAnon": "4829968 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "5680284 kB",
+        "MemAvailable": "9227780 kB",
+        "Shmem": "54260 kB"
+      },
+      "elapsed_seconds": 299.061244856
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:52.264785+00:00",
+      "game": {
+        "VmHWM": "5061796 kB",
+        "VmRSS": "5061796 kB",
+        "RssAnon": "4949104 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "5567892 kB",
+        "MemAvailable": "9115604 kB",
+        "Shmem": "54256 kB"
+      },
+      "elapsed_seconds": 304.095854151
+    },
+    {
+      "recorded_at": "2026-12-03T09:07:57.305736+00:00",
+      "game": {
+        "VmHWM": "5071248 kB",
+        "VmRSS": "5063844 kB",
+        "RssAnon": "4951152 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "5560380 kB",
+        "MemAvailable": "9108308 kB",
+        "Shmem": "54256 kB"
+      },
+      "elapsed_seconds": 309.136804492
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:02.348918+00:00",
+      "game": {
+        "VmHWM": "5071248 kB",
+        "VmRSS": "5065908 kB",
+        "RssAnon": "4953216 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "5561560 kB",
+        "MemAvailable": "9110048 kB",
+        "Shmem": "54264 kB"
+      },
+      "elapsed_seconds": 314.179986138
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:07.390755+00:00",
+      "game": {
+        "VmHWM": "5192944 kB",
+        "VmRSS": "5192944 kB",
+        "RssAnon": "5080252 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "5429816 kB",
+        "MemAvailable": "8978880 kB",
+        "Shmem": "54264 kB"
+      },
+      "elapsed_seconds": 319.221823337
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:12.430162+00:00",
+      "game": {
+        "VmHWM": "5194164 kB",
+        "VmRSS": "5194164 kB",
+        "RssAnon": "5081472 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "5429296 kB",
+        "MemAvailable": "8979076 kB",
+        "Shmem": "54264 kB"
+      },
+      "elapsed_seconds": 324.261230996
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:17.468182+00:00",
+      "game": {
+        "VmHWM": "5194036 kB",
+        "VmRSS": "5194036 kB",
+        "RssAnon": "5081344 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "59"
+      },
+      "system": {
+        "MemFree": "5428640 kB",
+        "MemAvailable": "8979032 kB",
+        "Shmem": "54264 kB"
+      },
+      "elapsed_seconds": 329.299249985
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:22.503483+00:00",
+      "game": {
+        "VmHWM": "5194036 kB",
+        "VmRSS": "5194036 kB",
+        "RssAnon": "5081344 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "59"
+      },
+      "system": {
+        "MemFree": "5427884 kB",
+        "MemAvailable": "8978864 kB",
+        "Shmem": "54264 kB"
+      },
+      "elapsed_seconds": 334.33455276
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:27.544260+00:00",
+      "game": {
+        "VmHWM": "5194040 kB",
+        "VmRSS": "5194040 kB",
+        "RssAnon": "5081348 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "59"
+      },
+      "system": {
+        "MemFree": "5427404 kB",
+        "MemAvailable": "8978988 kB",
+        "Shmem": "54264 kB"
+      },
+      "elapsed_seconds": 339.37532904899996
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:32.583261+00:00",
+      "game": {
+        "VmHWM": "5193972 kB",
+        "VmRSS": "5193972 kB",
+        "RssAnon": "5081280 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "58"
+      },
+      "system": {
+        "MemFree": "5426684 kB",
+        "MemAvailable": "8978856 kB",
+        "Shmem": "54300 kB"
+      },
+      "elapsed_seconds": 344.41432982299995
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:37.619010+00:00",
+      "game": {
+        "VmHWM": "5194712 kB",
+        "VmRSS": "5194712 kB",
+        "RssAnon": "5082020 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "57"
+      },
+      "system": {
+        "MemFree": "5425924 kB",
+        "MemAvailable": "8978668 kB",
+        "Shmem": "54300 kB"
+      },
+      "elapsed_seconds": 349.450078895
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:42.664273+00:00",
+      "game": {
+        "VmHWM": "5195404 kB",
+        "VmRSS": "5176668 kB",
+        "RssAnon": "5063976 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "57"
+      },
+      "system": {
+        "MemFree": "5441120 kB",
+        "MemAvailable": "8994396 kB",
+        "Shmem": "54304 kB"
+      },
+      "elapsed_seconds": 354.495341513
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:47.708278+00:00",
+      "game": {
+        "VmHWM": "5195404 kB",
+        "VmRSS": "5176928 kB",
+        "RssAnon": "5064236 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "57"
+      },
+      "system": {
+        "MemFree": "5441056 kB",
+        "MemAvailable": "8994672 kB",
+        "Shmem": "54308 kB"
+      },
+      "elapsed_seconds": 359.539347267
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:52.750259+00:00",
+      "game": {
+        "VmHWM": "5195404 kB",
+        "VmRSS": "5177732 kB",
+        "RssAnon": "5065040 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "58"
+      },
+      "system": {
+        "MemFree": "5440816 kB",
+        "MemAvailable": "8994636 kB",
+        "Shmem": "54308 kB"
+      },
+      "elapsed_seconds": 364.58132614699997
+    },
+    {
+      "recorded_at": "2026-12-03T09:08:57.808158+00:00",
+      "game": {
+        "VmHWM": "5256716 kB",
+        "VmRSS": "5256716 kB",
+        "RssAnon": "5144024 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "58"
+      },
+      "system": {
+        "MemFree": "5364964 kB",
+        "MemAvailable": "8919116 kB",
+        "Shmem": "54308 kB"
+      },
+      "elapsed_seconds": 369.63922794599995
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:02.866169+00:00",
+      "game": {
+        "VmHWM": "5279372 kB",
+        "VmRSS": "5279372 kB",
+        "RssAnon": "5166680 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "58"
+      },
+      "system": {
+        "MemFree": "5317012 kB",
+        "MemAvailable": "8871460 kB",
+        "Shmem": "54308 kB"
+      },
+      "elapsed_seconds": 374.697237701
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:07.919162+00:00",
+      "game": {
+        "VmHWM": "5279916 kB",
+        "VmRSS": "5279916 kB",
+        "RssAnon": "5167224 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "59"
+      },
+      "system": {
+        "MemFree": "5330344 kB",
+        "MemAvailable": "8884940 kB",
+        "Shmem": "54308 kB"
+      },
+      "elapsed_seconds": 379.75023012599996
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:12.984279+00:00",
+      "game": {
+        "VmHWM": "5415164 kB",
+        "VmRSS": "5415164 kB",
+        "RssAnon": "5302472 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "59"
+      },
+      "system": {
+        "MemFree": "5195928 kB",
+        "MemAvailable": "8750800 kB",
+        "Shmem": "54312 kB"
+      },
+      "elapsed_seconds": 384.8153484
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:18.034486+00:00",
+      "game": {
+        "VmHWM": "5420816 kB",
+        "VmRSS": "5420816 kB",
+        "RssAnon": "5308124 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "59"
+      },
+      "system": {
+        "MemFree": "5195424 kB",
+        "MemAvailable": "8750488 kB",
+        "Shmem": "54312 kB"
+      },
+      "elapsed_seconds": 389.86555485699995
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:23.079069+00:00",
+      "game": {
+        "VmHWM": "5428092 kB",
+        "VmRSS": "5428092 kB",
+        "RssAnon": "5315400 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "59"
+      },
+      "system": {
+        "MemFree": "5191156 kB",
+        "MemAvailable": "8746536 kB",
+        "Shmem": "54312 kB"
+      },
+      "elapsed_seconds": 394.910136883
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:28.120282+00:00",
+      "game": {
+        "VmHWM": "5434420 kB",
+        "VmRSS": "5434420 kB",
+        "RssAnon": "5321728 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "59"
+      },
+      "system": {
+        "MemFree": "5186408 kB",
+        "MemAvailable": "8742120 kB",
+        "Shmem": "54380 kB"
+      },
+      "elapsed_seconds": 399.95134989599995
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:33.172583+00:00",
+      "game": {
+        "VmHWM": "5687548 kB",
+        "VmRSS": "5687548 kB",
+        "RssAnon": "5574856 kB",
+        "RssFile": "109092 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4930376 kB",
+        "MemAvailable": "8489576 kB",
+        "Shmem": "54380 kB"
+      },
+      "elapsed_seconds": 405.00365103400003
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:38.246165+00:00",
+      "game": {
+        "VmHWM": "5733360 kB",
+        "VmRSS": "5733360 kB",
+        "RssAnon": "5620328 kB",
+        "RssFile": "109432 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4887080 kB",
+        "MemAvailable": "8450412 kB",
+        "Shmem": "54380 kB"
+      },
+      "elapsed_seconds": 410.077234478
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:43.316166+00:00",
+      "game": {
+        "VmHWM": "5761424 kB",
+        "VmRSS": "5760168 kB",
+        "RssAnon": "5647136 kB",
+        "RssFile": "109432 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4843092 kB",
+        "MemAvailable": "8409152 kB",
+        "Shmem": "54388 kB"
+      },
+      "elapsed_seconds": 415.14723404600005
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:48.380307+00:00",
+      "game": {
+        "VmHWM": "5766404 kB",
+        "VmRSS": "5766404 kB",
+        "RssAnon": "5653304 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "69"
+      },
+      "system": {
+        "MemFree": "4837648 kB",
+        "MemAvailable": "8403956 kB",
+        "Shmem": "54388 kB"
+      },
+      "elapsed_seconds": 420.211376821
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:53.440283+00:00",
+      "game": {
+        "VmHWM": "6004536 kB",
+        "VmRSS": "6004536 kB",
+        "RssAnon": "5891436 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4601788 kB",
+        "MemAvailable": "8168204 kB",
+        "Shmem": "54392 kB"
+      },
+      "elapsed_seconds": 425.27135265400005
+    },
+    {
+      "recorded_at": "2026-12-03T09:09:58.489162+00:00",
+      "game": {
+        "VmHWM": "6026268 kB",
+        "VmRSS": "6026008 kB",
+        "RssAnon": "5912908 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4581908 kB",
+        "MemAvailable": "8148448 kB",
+        "Shmem": "54584 kB"
+      },
+      "elapsed_seconds": 430.32023138100004
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:03.541161+00:00",
+      "game": {
+        "VmHWM": "6040260 kB",
+        "VmRSS": "6032816 kB",
+        "RssAnon": "5919716 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4573108 kB",
+        "MemAvailable": "8139840 kB",
+        "Shmem": "54584 kB"
+      },
+      "elapsed_seconds": 435.372230398
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:08.581981+00:00",
+      "game": {
+        "VmHWM": "6194968 kB",
+        "VmRSS": "6194828 kB",
+        "RssAnon": "6081728 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4411828 kB",
+        "MemAvailable": "7978688 kB",
+        "Shmem": "54584 kB"
+      },
+      "elapsed_seconds": 440.41304944099994
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:13.632277+00:00",
+      "game": {
+        "VmHWM": "6198552 kB",
+        "VmRSS": "6198232 kB",
+        "RssAnon": "6085132 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4410652 kB",
+        "MemAvailable": "7977684 kB",
+        "Shmem": "54588 kB"
+      },
+      "elapsed_seconds": 445.46334618500003
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:18.680289+00:00",
+      "game": {
+        "VmHWM": "6202112 kB",
+        "VmRSS": "6200892 kB",
+        "RssAnon": "6087792 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4406212 kB",
+        "MemAvailable": "7973696 kB",
+        "Shmem": "54588 kB"
+      },
+      "elapsed_seconds": 450.51135781
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:23.732169+00:00",
+      "game": {
+        "VmHWM": "6202364 kB",
+        "VmRSS": "6201176 kB",
+        "RssAnon": "6088076 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4403068 kB",
+        "MemAvailable": "7971276 kB",
+        "Shmem": "54588 kB"
+      },
+      "elapsed_seconds": 455.56323672800005
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:28.782258+00:00",
+      "game": {
+        "VmHWM": "6262952 kB",
+        "VmRSS": "6261808 kB",
+        "RssAnon": "6148708 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4338112 kB",
+        "MemAvailable": "7906964 kB",
+        "Shmem": "54604 kB"
+      },
+      "elapsed_seconds": 460.613326946
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:33.824161+00:00",
+      "game": {
+        "VmHWM": "6263072 kB",
+        "VmRSS": "6261808 kB",
+        "RssAnon": "6148708 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4337848 kB",
+        "MemAvailable": "7907396 kB",
+        "Shmem": "54604 kB"
+      },
+      "elapsed_seconds": 465.65522960899995
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:38.863598+00:00",
+      "game": {
+        "VmHWM": "6263564 kB",
+        "VmRSS": "6263564 kB",
+        "RssAnon": "6150464 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4343144 kB",
+        "MemAvailable": "7913248 kB",
+        "Shmem": "54604 kB"
+      },
+      "elapsed_seconds": 470.694667694
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:43.928162+00:00",
+      "game": {
+        "VmHWM": "6263284 kB",
+        "VmRSS": "6262108 kB",
+        "RssAnon": "6149008 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4296512 kB",
+        "MemAvailable": "7890248 kB",
+        "Shmem": "54604 kB"
+      },
+      "elapsed_seconds": 475.75923085799997
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:48.970160+00:00",
+      "game": {
+        "VmHWM": "6263352 kB",
+        "VmRSS": "6262096 kB",
+        "RssAnon": "6148996 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4299068 kB",
+        "MemAvailable": "7893396 kB",
+        "Shmem": "54604 kB"
+      },
+      "elapsed_seconds": 480.801229805
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:54.016159+00:00",
+      "game": {
+        "VmHWM": "6263352 kB",
+        "VmRSS": "6262192 kB",
+        "RssAnon": "6149092 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4311916 kB",
+        "MemAvailable": "7906688 kB",
+        "Shmem": "54608 kB"
+      },
+      "elapsed_seconds": 485.847228377
+    },
+    {
+      "recorded_at": "2026-12-03T09:10:59.067811+00:00",
+      "game": {
+        "VmHWM": "6263368 kB",
+        "VmRSS": "6261992 kB",
+        "RssAnon": "6148892 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "4313712 kB",
+        "MemAvailable": "7909020 kB",
+        "Shmem": "54608 kB"
+      },
+      "elapsed_seconds": 490.89887680600003
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:04.117187+00:00",
+      "game": {
+        "VmHWM": "6270744 kB",
+        "VmRSS": "6262004 kB",
+        "RssAnon": "6148904 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4308324 kB",
+        "MemAvailable": "7903984 kB",
+        "Shmem": "54608 kB"
+      },
+      "elapsed_seconds": 495.948255525
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:09.176163+00:00",
+      "game": {
+        "VmHWM": "6270744 kB",
+        "VmRSS": "6262220 kB",
+        "RssAnon": "6149120 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4308324 kB",
+        "MemAvailable": "7904192 kB",
+        "Shmem": "54608 kB"
+      },
+      "elapsed_seconds": 501.00723147699995
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:14.228256+00:00",
+      "game": {
+        "VmHWM": "6270744 kB",
+        "VmRSS": "6262344 kB",
+        "RssAnon": "6149244 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4309532 kB",
+        "MemAvailable": "7905644 kB",
+        "Shmem": "54616 kB"
+      },
+      "elapsed_seconds": 506.05932377999994
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:19.273161+00:00",
+      "game": {
+        "VmHWM": "6270744 kB",
+        "VmRSS": "6265108 kB",
+        "RssAnon": "6152008 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4309044 kB",
+        "MemAvailable": "7905408 kB",
+        "Shmem": "54616 kB"
+      },
+      "elapsed_seconds": 511.10423077
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:24.334785+00:00",
+      "game": {
+        "VmHWM": "6270744 kB",
+        "VmRSS": "6262624 kB",
+        "RssAnon": "6149524 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4310516 kB",
+        "MemAvailable": "7907084 kB",
+        "Shmem": "54616 kB"
+      },
+      "elapsed_seconds": 516.165852271
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:29.416164+00:00",
+      "game": {
+        "VmHWM": "6270744 kB",
+        "VmRSS": "6264348 kB",
+        "RssAnon": "6151248 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4311148 kB",
+        "MemAvailable": "7907916 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 521.2472327600001
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:34.481166+00:00",
+      "game": {
+        "VmHWM": "6290292 kB",
+        "VmRSS": "6290292 kB",
+        "RssAnon": "6177192 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4289236 kB",
+        "MemAvailable": "7887280 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 526.312231465
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:39.544281+00:00",
+      "game": {
+        "VmHWM": "6305072 kB",
+        "VmRSS": "6305072 kB",
+        "RssAnon": "6191972 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4264212 kB",
+        "MemAvailable": "7866356 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 531.3753503959999
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:44.615806+00:00",
+      "game": {
+        "VmHWM": "6323368 kB",
+        "VmRSS": "6310960 kB",
+        "RssAnon": "6197860 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4245456 kB",
+        "MemAvailable": "7848628 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 536.4468707399999
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:49.676616+00:00",
+      "game": {
+        "VmHWM": "6323368 kB",
+        "VmRSS": "6309372 kB",
+        "RssAnon": "6196272 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4273312 kB",
+        "MemAvailable": "7877392 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 541.5076849469999
+    },
+    {
+      "recorded_at": "2026-12-03T09:11:54.734159+00:00",
+      "game": {
+        "VmHWM": "6323368 kB",
+        "VmRSS": "6314356 kB",
+        "RssAnon": "6201256 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4273236 kB",
+        "MemAvailable": "7877516 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 546.565227611
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:00.606537+00:00",
+      "game": {
+        "VmHWM": "6323368 kB",
+        "VmRSS": "6291736 kB",
+        "RssAnon": "6178636 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4217668 kB",
+        "MemAvailable": "7850416 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 552.437605507
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:05.659172+00:00",
+      "game": {
+        "VmHWM": "6323368 kB",
+        "VmRSS": "6300552 kB",
+        "RssAnon": "6187452 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4197508 kB",
+        "MemAvailable": "7831796 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 557.490240029
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:10.725271+00:00",
+      "game": {
+        "VmHWM": "6349300 kB",
+        "VmRSS": "6334604 kB",
+        "RssAnon": "6221504 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4171124 kB",
+        "MemAvailable": "7810384 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 562.5563396130001
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:15.776760+00:00",
+      "game": {
+        "VmHWM": "6349344 kB",
+        "VmRSS": "6321600 kB",
+        "RssAnon": "6208500 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4190536 kB",
+        "MemAvailable": "7830336 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 567.607828334
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:20.844307+00:00",
+      "game": {
+        "VmHWM": "6349344 kB",
+        "VmRSS": "6321636 kB",
+        "RssAnon": "6208536 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4213448 kB",
+        "MemAvailable": "7853544 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 572.675375351
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:25.909293+00:00",
+      "game": {
+        "VmHWM": "6349344 kB",
+        "VmRSS": "6321608 kB",
+        "RssAnon": "6208508 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4198356 kB",
+        "MemAvailable": "7838680 kB",
+        "Shmem": "54652 kB"
+      },
+      "elapsed_seconds": 577.7403613869999
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:30.981161+00:00",
+      "game": {
+        "VmHWM": "6349344 kB",
+        "VmRSS": "6321708 kB",
+        "RssAnon": "6208608 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4195824 kB",
+        "MemAvailable": "7836232 kB",
+        "Shmem": "54728 kB"
+      },
+      "elapsed_seconds": 582.812228686
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:36.049979+00:00",
+      "game": {
+        "VmHWM": "6349344 kB",
+        "VmRSS": "6322816 kB",
+        "RssAnon": "6209716 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4194464 kB",
+        "MemAvailable": "7834952 kB",
+        "Shmem": "54728 kB"
+      },
+      "elapsed_seconds": 587.881047821
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:41.113301+00:00",
+      "game": {
+        "VmHWM": "6349344 kB",
+        "VmRSS": "6333060 kB",
+        "RssAnon": "6219960 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4191536 kB",
+        "MemAvailable": "7832200 kB",
+        "Shmem": "54736 kB"
+      },
+      "elapsed_seconds": 592.944369738
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:46.182000+00:00",
+      "game": {
+        "VmHWM": "6350416 kB",
+        "VmRSS": "6335588 kB",
+        "RssAnon": "6222488 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4165928 kB",
+        "MemAvailable": "7806824 kB",
+        "Shmem": "54736 kB"
+      },
+      "elapsed_seconds": 598.013067594
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:51.246536+00:00",
+      "game": {
+        "VmHWM": "6350416 kB",
+        "VmRSS": "6333760 kB",
+        "RssAnon": "6220660 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4198412 kB",
+        "MemAvailable": "7839560 kB",
+        "Shmem": "54740 kB"
+      },
+      "elapsed_seconds": 603.0776051360001
+    },
+    {
+      "recorded_at": "2026-12-03T09:12:56.308457+00:00",
+      "game": {
+        "VmHWM": "6350416 kB",
+        "VmRSS": "6349092 kB",
+        "RssAnon": "6235992 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4196648 kB",
+        "MemAvailable": "7838072 kB",
+        "Shmem": "54740 kB"
+      },
+      "elapsed_seconds": 608.1395252909999
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:01.867291+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6351184 kB",
+        "RssAnon": "6238084 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4128764 kB",
+        "MemAvailable": "7812328 kB",
+        "Shmem": "54740 kB"
+      },
+      "elapsed_seconds": 613.698359859
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:06.980284+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6321276 kB",
+        "RssAnon": "6208176 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4148660 kB",
+        "MemAvailable": "7835960 kB",
+        "Shmem": "54740 kB"
+      },
+      "elapsed_seconds": 618.8113540100001
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:12.045474+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6324352 kB",
+        "RssAnon": "6211252 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4146704 kB",
+        "MemAvailable": "7834544 kB",
+        "Shmem": "54740 kB"
+      },
+      "elapsed_seconds": 623.8765420279999
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:17.096584+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6324432 kB",
+        "RssAnon": "6211332 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4146124 kB",
+        "MemAvailable": "7834516 kB",
+        "Shmem": "54740 kB"
+      },
+      "elapsed_seconds": 628.9276520369999
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:22.155162+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6324808 kB",
+        "RssAnon": "6211708 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4150960 kB",
+        "MemAvailable": "7839876 kB",
+        "Shmem": "54740 kB"
+      },
+      "elapsed_seconds": 633.986230364
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:27.219275+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6324932 kB",
+        "RssAnon": "6211832 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4150356 kB",
+        "MemAvailable": "7839904 kB",
+        "Shmem": "54740 kB"
+      },
+      "elapsed_seconds": 639.0503432789999
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:32.295269+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6324992 kB",
+        "RssAnon": "6211892 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4149700 kB",
+        "MemAvailable": "7839760 kB",
+        "Shmem": "54760 kB"
+      },
+      "elapsed_seconds": 644.1263378020001
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:37.365948+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325000 kB",
+        "RssAnon": "6211900 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4149508 kB",
+        "MemAvailable": "7840068 kB",
+        "Shmem": "54760 kB"
+      },
+      "elapsed_seconds": 649.197016397
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:42.444164+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325036 kB",
+        "RssAnon": "6211936 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4149092 kB",
+        "MemAvailable": "7840180 kB",
+        "Shmem": "54760 kB"
+      },
+      "elapsed_seconds": 654.2752328910001
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:47.513967+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325080 kB",
+        "RssAnon": "6211980 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4148740 kB",
+        "MemAvailable": "7840308 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 659.3450349330001
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:52.575914+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325100 kB",
+        "RssAnon": "6212000 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4148200 kB",
+        "MemAvailable": "7840060 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 664.406982384
+    },
+    {
+      "recorded_at": "2026-12-03T09:13:57.662759+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325200 kB",
+        "RssAnon": "6212100 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4148200 kB",
+        "MemAvailable": "7840316 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 669.493826876
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:02.749414+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325948 kB",
+        "RssAnon": "6212848 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "68"
+      },
+      "system": {
+        "MemFree": "4147960 kB",
+        "MemAvailable": "7840228 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 674.580483708
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:07.838159+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325876 kB",
+        "RssAnon": "6212776 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4147472 kB",
+        "MemAvailable": "7840012 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 679.6692286550001
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:12.899161+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325956 kB",
+        "RssAnon": "6212856 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4147472 kB",
+        "MemAvailable": "7840176 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 684.7302293099999
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:17.986554+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6325988 kB",
+        "RssAnon": "6212888 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4147248 kB",
+        "MemAvailable": "7840172 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 689.8176224639999
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:23.080829+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6326116 kB",
+        "RssAnon": "6213016 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4147248 kB",
+        "MemAvailable": "7840324 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 694.911898775
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:28.174282+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6337676 kB",
+        "RssAnon": "6224576 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4136928 kB",
+        "MemAvailable": "7835412 kB",
+        "Shmem": "54772 kB"
+      },
+      "elapsed_seconds": 700.0053502830001
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:33.313167+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6342708 kB",
+        "RssAnon": "6229608 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4133852 kB",
+        "MemAvailable": "7834652 kB",
+        "Shmem": "54788 kB"
+      },
+      "elapsed_seconds": 705.144235561
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:38.402004+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6356704 kB",
+        "RssAnon": "6243604 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4133852 kB",
+        "MemAvailable": "7836364 kB",
+        "Shmem": "54788 kB"
+      },
+      "elapsed_seconds": 710.233072325
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:43.501253+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6341288 kB",
+        "RssAnon": "6228188 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4139664 kB",
+        "MemAvailable": "7846708 kB",
+        "Shmem": "54788 kB"
+      },
+      "elapsed_seconds": 715.3323231070001
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:48.592249+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6355032 kB",
+        "RssAnon": "6241932 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4125836 kB",
+        "MemAvailable": "7833836 kB",
+        "Shmem": "54788 kB"
+      },
+      "elapsed_seconds": 720.423316316
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:53.689281+00:00",
+      "game": {
+        "VmHWM": "6364336 kB",
+        "VmRSS": "6363348 kB",
+        "RssAnon": "6250248 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4124764 kB",
+        "MemAvailable": "7832924 kB",
+        "Shmem": "54788 kB"
+      },
+      "elapsed_seconds": 725.52034953
+    },
+    {
+      "recorded_at": "2026-12-03T09:14:58.782170+00:00",
+      "game": {
+        "VmHWM": "6378348 kB",
+        "VmRSS": "6378348 kB",
+        "RssAnon": "6265248 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4099312 kB",
+        "MemAvailable": "7808240 kB",
+        "Shmem": "54820 kB"
+      },
+      "elapsed_seconds": 730.613237837
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:03.871159+00:00",
+      "game": {
+        "VmHWM": "6395668 kB",
+        "VmRSS": "6395668 kB",
+        "RssAnon": "6282568 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4073864 kB",
+        "MemAvailable": "7783456 kB",
+        "Shmem": "54820 kB"
+      },
+      "elapsed_seconds": 735.702228543
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:08.941180+00:00",
+      "game": {
+        "VmHWM": "6402948 kB",
+        "VmRSS": "6395796 kB",
+        "RssAnon": "6282696 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4054324 kB",
+        "MemAvailable": "7767896 kB",
+        "Shmem": "54820 kB"
+      },
+      "elapsed_seconds": 740.7722486780001
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:14.022163+00:00",
+      "game": {
+        "VmHWM": "6403580 kB",
+        "VmRSS": "6396492 kB",
+        "RssAnon": "6283392 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4062556 kB",
+        "MemAvailable": "7776608 kB",
+        "Shmem": "54820 kB"
+      },
+      "elapsed_seconds": 745.853231091
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:19.099287+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6383984 kB",
+        "RssAnon": "6270884 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4074840 kB",
+        "MemAvailable": "7786036 kB",
+        "Shmem": "54820 kB"
+      },
+      "elapsed_seconds": 750.9303554630001
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:24.183584+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6384180 kB",
+        "RssAnon": "6271080 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4074840 kB",
+        "MemAvailable": "7786476 kB",
+        "Shmem": "54820 kB"
+      },
+      "elapsed_seconds": 756.014651896
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:29.260161+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6384588 kB",
+        "RssAnon": "6271488 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4070304 kB",
+        "MemAvailable": "7782496 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 761.0912293670001
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:34.359288+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6384736 kB",
+        "RssAnon": "6271636 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4081652 kB",
+        "MemAvailable": "7794376 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 766.19035798
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:39.425162+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6384756 kB",
+        "RssAnon": "6271656 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4080780 kB",
+        "MemAvailable": "7794032 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 771.256230517
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:44.482350+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6384692 kB",
+        "RssAnon": "6271592 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4071416 kB",
+        "MemAvailable": "7785172 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 776.3134176880001
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:49.559794+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6392380 kB",
+        "RssAnon": "6279280 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4069972 kB",
+        "MemAvailable": "7784052 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 781.390862131
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:54.698279+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6382320 kB",
+        "RssAnon": "6269220 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4069972 kB",
+        "MemAvailable": "7784140 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 786.529348135
+    },
+    {
+      "recorded_at": "2026-12-03T09:15:59.773170+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6384828 kB",
+        "RssAnon": "6271728 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4059316 kB",
+        "MemAvailable": "7773588 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 791.6042364689999
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:04.872163+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6384616 kB",
+        "RssAnon": "6271516 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4054296 kB",
+        "MemAvailable": "7768756 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 796.703232844
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:09.966172+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6384812 kB",
+        "RssAnon": "6271712 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4075556 kB",
+        "MemAvailable": "7790152 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 801.797239774
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:15.041161+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6390160 kB",
+        "RssAnon": "6277060 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4065740 kB",
+        "MemAvailable": "7780676 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 806.8722300229999
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:20.133272+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6392332 kB",
+        "RssAnon": "6279232 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4068008 kB",
+        "MemAvailable": "7783212 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 811.964340519
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:25.214622+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6390324 kB",
+        "RssAnon": "6277224 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4065132 kB",
+        "MemAvailable": "7780684 kB",
+        "Shmem": "54852 kB"
+      },
+      "elapsed_seconds": 817.0456914050001
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:30.311162+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6398020 kB",
+        "RssAnon": "6284920 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4058744 kB",
+        "MemAvailable": "7774860 kB",
+        "Shmem": "54864 kB"
+      },
+      "elapsed_seconds": 822.142231087
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:35.385175+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6390592 kB",
+        "RssAnon": "6277492 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4061436 kB",
+        "MemAvailable": "7778100 kB",
+        "Shmem": "54864 kB"
+      },
+      "elapsed_seconds": 827.216243755
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:40.471597+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6390616 kB",
+        "RssAnon": "6277516 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4074320 kB",
+        "MemAvailable": "7791200 kB",
+        "Shmem": "54864 kB"
+      },
+      "elapsed_seconds": 832.3026658639999
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:45.547746+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6390592 kB",
+        "RssAnon": "6277492 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4066268 kB",
+        "MemAvailable": "7783300 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 837.378813584
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:50.642262+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6398512 kB",
+        "RssAnon": "6285412 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4066044 kB",
+        "MemAvailable": "7783360 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 842.4733312410001
+    },
+    {
+      "recorded_at": "2026-12-03T09:16:55.745114+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6390852 kB",
+        "RssAnon": "6277752 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4080100 kB",
+        "MemAvailable": "7797604 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 847.5761824460001
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:00.843144+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6391860 kB",
+        "RssAnon": "6278760 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4063412 kB",
+        "MemAvailable": "7788044 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 852.674212486
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:05.899160+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6400860 kB",
+        "RssAnon": "6287760 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4056624 kB",
+        "MemAvailable": "7789944 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 857.7302299820001
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:10.957724+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6400952 kB",
+        "RssAnon": "6287852 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4056624 kB",
+        "MemAvailable": "7790068 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 862.788793899
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:16.019291+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6401108 kB",
+        "RssAnon": "6288008 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4056376 kB",
+        "MemAvailable": "7789924 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 867.8503563080001
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:21.082177+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6401220 kB",
+        "RssAnon": "6288120 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4056128 kB",
+        "MemAvailable": "7789780 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 872.9132471350001
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:26.137153+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6401312 kB",
+        "RssAnon": "6288212 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4056128 kB",
+        "MemAvailable": "7789868 kB",
+        "Shmem": "54868 kB"
+      },
+      "elapsed_seconds": 877.9682213150002
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:31.206116+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6401540 kB",
+        "RssAnon": "6288440 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4052348 kB",
+        "MemAvailable": "7786384 kB",
+        "Shmem": "54984 kB"
+      },
+      "elapsed_seconds": 883.0371845110001
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:36.279744+00:00",
+      "game": {
+        "VmHWM": "6403772 kB",
+        "VmRSS": "6401680 kB",
+        "RssAnon": "6288580 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4051756 kB",
+        "MemAvailable": "7786316 kB",
+        "Shmem": "54984 kB"
+      },
+      "elapsed_seconds": 888.1108126200002
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:41.364165+00:00",
+      "game": {
+        "VmHWM": "6411716 kB",
+        "VmRSS": "6411716 kB",
+        "RssAnon": "6298616 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4041388 kB",
+        "MemAvailable": "7776432 kB",
+        "Shmem": "54984 kB"
+      },
+      "elapsed_seconds": 893.1952347870001
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:46.440161+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6404932 kB",
+        "RssAnon": "6291832 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4036032 kB",
+        "MemAvailable": "7772076 kB",
+        "Shmem": "54988 kB"
+      },
+      "elapsed_seconds": 898.271229381
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:51.531275+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6418196 kB",
+        "RssAnon": "6305096 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4013828 kB",
+        "MemAvailable": "7742372 kB",
+        "Shmem": "54988 kB"
+      },
+      "elapsed_seconds": 903.362343499
+    },
+    {
+      "recorded_at": "2026-12-03T09:17:56.631170+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6419388 kB",
+        "RssAnon": "6306288 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4012852 kB",
+        "MemAvailable": "7743064 kB",
+        "Shmem": "54988 kB"
+      },
+      "elapsed_seconds": 908.4622362150001
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:01.736934+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417328 kB",
+        "RssAnon": "6304228 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4008544 kB",
+        "MemAvailable": "7739484 kB",
+        "Shmem": "54992 kB"
+      },
+      "elapsed_seconds": 913.5680051940001
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:06.816297+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6420552 kB",
+        "RssAnon": "6307452 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4008352 kB",
+        "MemAvailable": "7739884 kB",
+        "Shmem": "54992 kB"
+      },
+      "elapsed_seconds": 918.6473667320001
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:11.902276+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6414452 kB",
+        "RssAnon": "6301352 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4019872 kB",
+        "MemAvailable": "7751820 kB",
+        "Shmem": "54992 kB"
+      },
+      "elapsed_seconds": 923.7333456440001
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:17.004277+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6414460 kB",
+        "RssAnon": "6301360 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4019744 kB",
+        "MemAvailable": "7752152 kB",
+        "Shmem": "54992 kB"
+      },
+      "elapsed_seconds": 928.8353457980002
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:22.113438+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417616 kB",
+        "RssAnon": "6304516 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4015964 kB",
+        "MemAvailable": "7748508 kB",
+        "Shmem": "54992 kB"
+      },
+      "elapsed_seconds": 933.944506517
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:27.211397+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417620 kB",
+        "RssAnon": "6304520 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4015964 kB",
+        "MemAvailable": "7748600 kB",
+        "Shmem": "54992 kB"
+      },
+      "elapsed_seconds": 939.04246592
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:32.318338+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417704 kB",
+        "RssAnon": "6304604 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4015716 kB",
+        "MemAvailable": "7748532 kB",
+        "Shmem": "55328 kB"
+      },
+      "elapsed_seconds": 944.14940454
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:37.408169+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417720 kB",
+        "RssAnon": "6304620 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4015588 kB",
+        "MemAvailable": "7748872 kB",
+        "Shmem": "55328 kB"
+      },
+      "elapsed_seconds": 949.239238225
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:42.507935+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417664 kB",
+        "RssAnon": "6304564 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4015588 kB",
+        "MemAvailable": "7748968 kB",
+        "Shmem": "55328 kB"
+      },
+      "elapsed_seconds": 954.339003779
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:47.583275+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417668 kB",
+        "RssAnon": "6304568 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4015348 kB",
+        "MemAvailable": "7748964 kB",
+        "Shmem": "55588 kB"
+      },
+      "elapsed_seconds": 959.4143435810001
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:52.696295+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417676 kB",
+        "RssAnon": "6304576 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4015100 kB",
+        "MemAvailable": "7748860 kB",
+        "Shmem": "55588 kB"
+      },
+      "elapsed_seconds": 964.527363289
+    },
+    {
+      "recorded_at": "2026-12-03T09:18:57.785160+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6406000 kB",
+        "RssAnon": "6292900 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4022448 kB",
+        "MemAvailable": "7756500 kB",
+        "Shmem": "55588 kB"
+      },
+      "elapsed_seconds": 969.6162293130001
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:02.909247+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6406012 kB",
+        "RssAnon": "6292912 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4022448 kB",
+        "MemAvailable": "7756704 kB",
+        "Shmem": "55588 kB"
+      },
+      "elapsed_seconds": 974.740315858
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:08.005161+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6406012 kB",
+        "RssAnon": "6292912 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4022448 kB",
+        "MemAvailable": "7756876 kB",
+        "Shmem": "55588 kB"
+      },
+      "elapsed_seconds": 979.8362302120001
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:13.116260+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6405928 kB",
+        "RssAnon": "6292828 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4022448 kB",
+        "MemAvailable": "7757064 kB",
+        "Shmem": "55588 kB"
+      },
+      "elapsed_seconds": 984.947327842
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:18.211943+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6405936 kB",
+        "RssAnon": "6292836 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4022052 kB",
+        "MemAvailable": "7756880 kB",
+        "Shmem": "55588 kB"
+      },
+      "elapsed_seconds": 990.0430118950001
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:23.312248+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6405948 kB",
+        "RssAnon": "6292848 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4021700 kB",
+        "MemAvailable": "7756700 kB",
+        "Shmem": "55588 kB"
+      },
+      "elapsed_seconds": 995.143316524
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:28.403266+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6405952 kB",
+        "RssAnon": "6292852 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4021700 kB",
+        "MemAvailable": "7756892 kB",
+        "Shmem": "55592 kB"
+      },
+      "elapsed_seconds": 1000.2343332780001
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:33.533162+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6406012 kB",
+        "RssAnon": "6292912 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4021208 kB",
+        "MemAvailable": "7756556 kB",
+        "Shmem": "55592 kB"
+      },
+      "elapsed_seconds": 1005.364230766
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:38.634161+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6406028 kB",
+        "RssAnon": "6292928 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4021208 kB",
+        "MemAvailable": "7756764 kB",
+        "Shmem": "55592 kB"
+      },
+      "elapsed_seconds": 1010.465230107
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:43.736469+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6407556 kB",
+        "RssAnon": "6294456 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4018948 kB",
+        "MemAvailable": "7761788 kB",
+        "Shmem": "55592 kB"
+      },
+      "elapsed_seconds": 1015.5675379740001
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:48.851164+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6413056 kB",
+        "RssAnon": "6299956 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4010388 kB",
+        "MemAvailable": "7758460 kB",
+        "Shmem": "55592 kB"
+      },
+      "elapsed_seconds": 1020.682233754
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:53.996294+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6421380 kB",
+        "RssAnon": "6308280 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4002328 kB",
+        "MemAvailable": "7750688 kB",
+        "Shmem": "55592 kB"
+      },
+      "elapsed_seconds": 1025.827363098
+    },
+    {
+      "recorded_at": "2026-12-03T09:19:59.117901+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6412928 kB",
+        "RssAnon": "6299828 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4001912 kB",
+        "MemAvailable": "7752268 kB",
+        "Shmem": "55640 kB"
+      },
+      "elapsed_seconds": 1030.948968135
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:04.207548+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6412688 kB",
+        "RssAnon": "6299588 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4000104 kB",
+        "MemAvailable": "7751200 kB",
+        "Shmem": "55640 kB"
+      },
+      "elapsed_seconds": 1036.038617571
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:09.282880+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6412760 kB",
+        "RssAnon": "6299660 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "3988956 kB",
+        "MemAvailable": "7740152 kB",
+        "Shmem": "55640 kB"
+      },
+      "elapsed_seconds": 1041.113949005
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:14.371250+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6412776 kB",
+        "RssAnon": "6299676 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "3999604 kB",
+        "MemAvailable": "7751152 kB",
+        "Shmem": "55640 kB"
+      },
+      "elapsed_seconds": 1046.202318226
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:19.470498+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6400940 kB",
+        "RssAnon": "6287840 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4001136 kB",
+        "MemAvailable": "7753248 kB",
+        "Shmem": "55640 kB"
+      },
+      "elapsed_seconds": 1051.3015661480001
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:24.591427+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6401072 kB",
+        "RssAnon": "6287972 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4008240 kB",
+        "MemAvailable": "7760644 kB",
+        "Shmem": "55640 kB"
+      },
+      "elapsed_seconds": 1056.4224957610002
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:29.729294+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6401148 kB",
+        "RssAnon": "6288048 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "3992112 kB",
+        "MemAvailable": "7744728 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1061.560361223
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:34.848562+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6401352 kB",
+        "RssAnon": "6288252 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "3990100 kB",
+        "MemAvailable": "7742928 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1066.679629851
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:39.964799+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6406812 kB",
+        "RssAnon": "6293712 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "3990100 kB",
+        "MemAvailable": "7743040 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1071.7958683020001
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:45.066161+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6401496 kB",
+        "RssAnon": "6288396 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4005616 kB",
+        "MemAvailable": "7743152 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1076.897229898
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:50.210284+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6401504 kB",
+        "RssAnon": "6288404 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4005616 kB",
+        "MemAvailable": "7743328 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1082.041353086
+    },
+    {
+      "recorded_at": "2026-12-03T09:20:55.305159+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6401508 kB",
+        "RssAnon": "6288408 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4005616 kB",
+        "MemAvailable": "7743584 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1087.1362292170002
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:00.397658+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6401508 kB",
+        "RssAnon": "6288408 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4005616 kB",
+        "MemAvailable": "7743772 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1092.228726949
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:05.510678+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403248 kB",
+        "RssAnon": "6290148 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4005392 kB",
+        "MemAvailable": "7743740 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1097.341746115
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:10.603161+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403248 kB",
+        "RssAnon": "6290148 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4005168 kB",
+        "MemAvailable": "7743732 kB",
+        "Shmem": "55644 kB"
+      },
+      "elapsed_seconds": 1102.434229201
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:15.735163+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403252 kB",
+        "RssAnon": "6290152 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "67"
+      },
+      "system": {
+        "MemFree": "4005168 kB",
+        "MemAvailable": "7743968 kB",
+        "Shmem": "55648 kB"
+      },
+      "elapsed_seconds": 1107.566230615
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:20.845684+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403184 kB",
+        "RssAnon": "6290084 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "4004920 kB",
+        "MemAvailable": "7743960 kB",
+        "Shmem": "55648 kB"
+      },
+      "elapsed_seconds": 1112.6767523800002
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:25.951850+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6402980 kB",
+        "RssAnon": "6289880 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "63"
+      },
+      "system": {
+        "MemFree": "4004920 kB",
+        "MemAvailable": "7744076 kB",
+        "Shmem": "55648 kB"
+      },
+      "elapsed_seconds": 1117.782918842
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:31.064469+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403100 kB",
+        "RssAnon": "6290000 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4004920 kB",
+        "MemAvailable": "7744332 kB",
+        "Shmem": "55648 kB"
+      },
+      "elapsed_seconds": 1122.895538596
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:36.165266+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403100 kB",
+        "RssAnon": "6290000 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4004792 kB",
+        "MemAvailable": "7744732 kB",
+        "Shmem": "55648 kB"
+      },
+      "elapsed_seconds": 1127.9963350750002
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:41.258200+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403100 kB",
+        "RssAnon": "6290000 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4004348 kB",
+        "MemAvailable": "7744852 kB",
+        "Shmem": "55648 kB"
+      },
+      "elapsed_seconds": 1133.08926962
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:46.352245+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403100 kB",
+        "RssAnon": "6290000 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4004156 kB",
+        "MemAvailable": "7745216 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1138.183313808
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:51.436346+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403100 kB",
+        "RssAnon": "6290000 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4004028 kB",
+        "MemAvailable": "7745616 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1143.26741457
+    },
+    {
+      "recorded_at": "2026-12-03T09:21:56.523178+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403136 kB",
+        "RssAnon": "6290036 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4003596 kB",
+        "MemAvailable": "7745740 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1148.354247345
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:01.642164+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403356 kB",
+        "RssAnon": "6290256 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4003156 kB",
+        "MemAvailable": "7745836 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1153.473231035
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:06.732268+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403412 kB",
+        "RssAnon": "6290312 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4002964 kB",
+        "MemAvailable": "7746256 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1158.563336656
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:11.857279+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6403500 kB",
+        "RssAnon": "6290400 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4002964 kB",
+        "MemAvailable": "7749592 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1163.6883473130001
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:16.964275+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6408944 kB",
+        "RssAnon": "6295844 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "4000948 kB",
+        "MemAvailable": "7753832 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1168.7953436120001
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:22.033294+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6409056 kB",
+        "RssAnon": "6295956 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3998464 kB",
+        "MemAvailable": "7758740 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1173.864363421
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:27.100325+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6409072 kB",
+        "RssAnon": "6295972 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3998464 kB",
+        "MemAvailable": "7758864 kB",
+        "Shmem": "55656 kB"
+      },
+      "elapsed_seconds": 1178.931394245
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:32.175163+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6409144 kB",
+        "RssAnon": "6296044 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3996700 kB",
+        "MemAvailable": "7757220 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1184.006231137
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:37.270822+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6417396 kB",
+        "RssAnon": "6304296 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3985904 kB",
+        "MemAvailable": "7746540 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1189.1018904940001
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:42.365266+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6409756 kB",
+        "RssAnon": "6296656 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3988948 kB",
+        "MemAvailable": "7749772 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1194.196334396
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:47.501172+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6410168 kB",
+        "RssAnon": "6297068 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3974052 kB",
+        "MemAvailable": "7735040 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1199.332240484
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:52.632273+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6410252 kB",
+        "RssAnon": "6297152 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3981640 kB",
+        "MemAvailable": "7742756 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1204.463342706
+    },
+    {
+      "recorded_at": "2026-12-03T09:22:57.756166+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6410272 kB",
+        "RssAnon": "6297172 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3999996 kB",
+        "MemAvailable": "7761212 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1209.587234578
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:02.859164+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6410312 kB",
+        "RssAnon": "6297212 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3987960 kB",
+        "MemAvailable": "7749268 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1214.69023178
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:08.008698+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6410452 kB",
+        "RssAnon": "6297352 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3992116 kB",
+        "MemAvailable": "7753672 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1219.8397670900001
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:13.121294+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6410552 kB",
+        "RssAnon": "6297452 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3979748 kB",
+        "MemAvailable": "7741788 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1224.952364176
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:18.223003+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6410580 kB",
+        "RssAnon": "6297480 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3979684 kB",
+        "MemAvailable": "7742176 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1230.054072391
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:23.318750+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6409696 kB",
+        "RssAnon": "6296596 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3991476 kB",
+        "MemAvailable": "7743160 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1235.149818289
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:28.459160+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6409716 kB",
+        "RssAnon": "6296616 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "4004100 kB",
+        "MemAvailable": "7756088 kB",
+        "Shmem": "55676 kB"
+      },
+      "elapsed_seconds": 1240.2902289380002
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:33.548170+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6409744 kB",
+        "RssAnon": "6296644 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3996512 kB",
+        "MemAvailable": "7748856 kB",
+        "Shmem": "55684 kB"
+      },
+      "elapsed_seconds": 1245.379240141
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:38.638366+00:00",
+      "game": {
+        "VmHWM": "6425348 kB",
+        "VmRSS": "6409744 kB",
+        "RssAnon": "6296644 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3985468 kB",
+        "MemAvailable": "7738384 kB",
+        "Shmem": "55684 kB"
+      },
+      "elapsed_seconds": 1250.4694356080001
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:43.729164+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6419336 kB",
+        "RssAnon": "6306236 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3966948 kB",
+        "MemAvailable": "7720452 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1255.5602326160001
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:48.836621+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408160 kB",
+        "RssAnon": "6295060 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3989232 kB",
+        "MemAvailable": "7743280 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1260.667691408
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:53.952715+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408188 kB",
+        "RssAnon": "6295088 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3995472 kB",
+        "MemAvailable": "7750072 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1265.783783668
+    },
+    {
+      "recorded_at": "2026-12-03T09:23:59.062167+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408220 kB",
+        "RssAnon": "6295120 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3979496 kB",
+        "MemAvailable": "7734688 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1270.8932357820001
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:04.166264+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408224 kB",
+        "RssAnon": "6295124 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3987956 kB",
+        "MemAvailable": "7743604 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1275.9973324100001
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:09.309930+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408224 kB",
+        "RssAnon": "6295124 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3971648 kB",
+        "MemAvailable": "7727884 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1281.140998847
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:14.414719+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408172 kB",
+        "RssAnon": "6295072 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "3992752 kB",
+        "MemAvailable": "7749344 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1286.245787902
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:19.530173+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408328 kB",
+        "RssAnon": "6295228 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "61"
+      },
+      "system": {
+        "MemFree": "3986056 kB",
+        "MemAvailable": "7743032 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1291.361241807
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:24.671820+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408436 kB",
+        "RssAnon": "6295336 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3981728 kB",
+        "MemAvailable": "7738944 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1296.502887155
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:29.800718+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408488 kB",
+        "RssAnon": "6295388 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3987804 kB",
+        "MemAvailable": "7745380 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1301.631780033
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:34.942259+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408500 kB",
+        "RssAnon": "6295400 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3973568 kB",
+        "MemAvailable": "7731380 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1306.773327439
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:40.060518+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6416108 kB",
+        "RssAnon": "6303008 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "62"
+      },
+      "system": {
+        "MemFree": "3982912 kB",
+        "MemAvailable": "7740948 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1311.891586352
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:45.227708+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6417084 kB",
+        "RssAnon": "6303984 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3992068 kB",
+        "MemAvailable": "7752708 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1317.058776888
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:50.365189+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6408944 kB",
+        "RssAnon": "6295844 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3973900 kB",
+        "MemAvailable": "7743676 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1322.196258383
+    },
+    {
+      "recorded_at": "2026-12-03T09:24:55.478623+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6409004 kB",
+        "RssAnon": "6295904 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3976200 kB",
+        "MemAvailable": "7748996 kB",
+        "Shmem": "55688 kB"
+      },
+      "elapsed_seconds": 1327.309690751
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:00.558283+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6409124 kB",
+        "RssAnon": "6296024 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3962936 kB",
+        "MemAvailable": "7735852 kB",
+        "Shmem": "55692 kB"
+      },
+      "elapsed_seconds": 1332.389353788
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:05.638163+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6409208 kB",
+        "RssAnon": "6296108 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3974324 kB",
+        "MemAvailable": "7747404 kB",
+        "Shmem": "55692 kB"
+      },
+      "elapsed_seconds": 1337.469232296
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:10.731694+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6414976 kB",
+        "RssAnon": "6301876 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3965472 kB",
+        "MemAvailable": "7738708 kB",
+        "Shmem": "55692 kB"
+      },
+      "elapsed_seconds": 1342.562762303
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:15.853308+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6413184 kB",
+        "RssAnon": "6300084 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3963212 kB",
+        "MemAvailable": "7736624 kB",
+        "Shmem": "55692 kB"
+      },
+      "elapsed_seconds": 1347.684376615
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:20.973284+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6413408 kB",
+        "RssAnon": "6300308 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3958508 kB",
+        "MemAvailable": "7732028 kB",
+        "Shmem": "55700 kB"
+      },
+      "elapsed_seconds": 1352.804353002
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:26.108162+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6417688 kB",
+        "RssAnon": "6304588 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3949428 kB",
+        "MemAvailable": "7727428 kB",
+        "Shmem": "55700 kB"
+      },
+      "elapsed_seconds": 1357.939229824
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:31.206267+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6417220 kB",
+        "RssAnon": "6304120 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "3936400 kB",
+        "MemAvailable": "7715444 kB",
+        "Shmem": "55704 kB"
+      },
+      "elapsed_seconds": 1363.037336388
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:36.294569+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6413592 kB",
+        "RssAnon": "6300492 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3951220 kB",
+        "MemAvailable": "7730144 kB",
+        "Shmem": "55704 kB"
+      },
+      "elapsed_seconds": 1368.125638513
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:41.375224+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6413540 kB",
+        "RssAnon": "6300440 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3949440 kB",
+        "MemAvailable": "7728384 kB",
+        "Shmem": "55704 kB"
+      },
+      "elapsed_seconds": 1373.2062928310002
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:46.461183+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6411704 kB",
+        "RssAnon": "6298604 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3969760 kB",
+        "MemAvailable": "7748724 kB",
+        "Shmem": "55724 kB"
+      },
+      "elapsed_seconds": 1378.2922505640001
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:51.563622+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6413688 kB",
+        "RssAnon": "6300588 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3959360 kB",
+        "MemAvailable": "7738348 kB",
+        "Shmem": "55724 kB"
+      },
+      "elapsed_seconds": 1383.394692568
+    },
+    {
+      "recorded_at": "2026-12-03T09:25:56.669910+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6419480 kB",
+        "RssAnon": "6306380 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3944472 kB",
+        "MemAvailable": "7723952 kB",
+        "Shmem": "55724 kB"
+      },
+      "elapsed_seconds": 1388.500978853
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:01.783166+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6415620 kB",
+        "RssAnon": "6302520 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3958660 kB",
+        "MemAvailable": "7738344 kB",
+        "Shmem": "55724 kB"
+      },
+      "elapsed_seconds": 1393.614236288
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:06.890033+00:00",
+      "game": {
+        "VmHWM": "6427500 kB",
+        "VmRSS": "6416592 kB",
+        "RssAnon": "6303492 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "64"
+      },
+      "system": {
+        "MemFree": "3950600 kB",
+        "MemAvailable": "7730564 kB",
+        "Shmem": "55724 kB"
+      },
+      "elapsed_seconds": 1398.721100171
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:12.011288+00:00",
+      "game": {
+        "VmHWM": "6430996 kB",
+        "VmRSS": "6430996 kB",
+        "RssAnon": "6317896 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "3926288 kB",
+        "MemAvailable": "7709448 kB",
+        "Shmem": "55724 kB"
+      },
+      "elapsed_seconds": 1403.84235628
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:17.157546+00:00",
+      "game": {
+        "VmHWM": "6430960 kB",
+        "VmRSS": "6420516 kB",
+        "RssAnon": "6307416 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "65"
+      },
+      "system": {
+        "MemFree": "3939168 kB",
+        "MemAvailable": "7731412 kB",
+        "Shmem": "55724 kB"
+      },
+      "elapsed_seconds": 1408.988613475
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:22.272792+00:00",
+      "game": {
+        "VmHWM": "6430960 kB",
+        "VmRSS": "6428356 kB",
+        "RssAnon": "6315256 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "3941532 kB",
+        "MemAvailable": "7734160 kB",
+        "Shmem": "55724 kB"
+      },
+      "elapsed_seconds": 1414.1038606030002
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:27.502765+00:00",
+      "game": {
+        "VmHWM": "6430960 kB",
+        "VmRSS": "6430548 kB",
+        "RssAnon": "6317448 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "3942564 kB",
+        "MemAvailable": "7727200 kB",
+        "Shmem": "55732 kB"
+      },
+      "elapsed_seconds": 1419.3338332130002
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:32.681259+00:00",
+      "game": {
+        "VmHWM": "6430960 kB",
+        "VmRSS": "6417592 kB",
+        "RssAnon": "6304492 kB",
+        "RssFile": "109500 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "66"
+      },
+      "system": {
+        "MemFree": "3950376 kB",
+        "MemAvailable": "7735012 kB",
+        "Shmem": "55732 kB"
+      },
+      "elapsed_seconds": 1424.512329246
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:37.867096+00:00",
+      "game": {
+        "VmHWM": "6430960 kB",
+        "VmRSS": "6429540 kB",
+        "RssAnon": "6316376 kB",
+        "RssFile": "109564 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "71"
+      },
+      "system": {
+        "MemFree": "3932496 kB",
+        "MemAvailable": "7718640 kB",
+        "Shmem": "55732 kB"
+      },
+      "elapsed_seconds": 1429.6981643010001
+    },
+    {
+      "recorded_at": "2026-12-03T09:26:43.059294+00:00",
+      "game": {
+        "VmHWM": "6433136 kB",
+        "VmRSS": "6433136 kB",
+        "RssAnon": "6319972 kB",
+        "RssFile": "109564 kB",
+        "RssShmem": "3600 kB",
+        "Threads": "72"
+      },
+      "system": {
+        "MemFree": "3933996 kB",
+        "MemAvailable": "7721580 kB",
+        "Shmem": "55732 kB"
+      },
+      "elapsed_seconds": 1434.890364042
+    }
+  ],
+  "launcher_pid": 3053,
+  "game_pid": 3576,
+  "exit_code": 0,
+  "finished_at": "2026-12-03T09:26:45.098263+00:00",
+  "elapsed_seconds": 1436.9293488140002
+}

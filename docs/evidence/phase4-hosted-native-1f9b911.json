@@ -1,0 +1,883 @@
+{
+  "schema": 1,
+  "scope": "Hosted build-and-test and modern native acceptance for both the published candidate and the equal-tree PR merge. Original artifact ZIPs and complete GitHub job logs are retained. Rendered journeys, generation-order checks, release and activation are outside this receipt.",
+  "source_identity": {
+    "published": {
+      "sha": "1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "tree": "ffd5e4742fa1e42e40e696a42cfc5b91045186ee",
+      "parents": [
+        "f266c8c4a32d1e9b2afd256e5b782368ef237ef0"
+      ],
+      "message": "Complete Phase 4 native continuity, navigation, gate and property acceptance corrections"
+    },
+    "prMerge": {
+      "sha": "8a3179da4dc5c51a333881abea503f87f615e079",
+      "tree": "ffd5e4742fa1e42e40e696a42cfc5b91045186ee",
+      "parents": [
+        "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+        "1f9b9114d3ffc38682be0a6b2aadcd5064e204d3"
+      ],
+      "message": "Merge 1f9b9114d3ffc38682be0a6b2aadcd5064e204d3 into 0ee7d04ae382e763f98d4ac86c9cdd319c1bb141"
+    }
+  },
+  "runs": {
+    "push": {
+      "run_id": 46905261225,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225",
+      "jobs": [
+        {
+          "id": 143545589645,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46905261225,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Validate exact release branch and addon version",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Validate pack definition",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Prepare verified native dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify asset permissions, source hashes and required notices",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Build addon and run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Test native System integration in a disposable game world",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Verify player powers with optional Hunter Society absent",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Collect scrubbed test evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Package verified first-party addon and checksums",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Upload addon",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Upload test results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31
+            }
+          ]
+        },
+        {
+          "id": 143545590920,
+          "name": "modern-smoke / native-modern",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46905261225,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify pinned complete native city and transport dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Reject stale transport test holders when switching to the city-only runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify optional Society absence with city and transport engines installed",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Restore the full test profile without inheriting absence-run outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Preserve exact-source native acceptance records",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        }
+      ],
+      "build": {
+        "run_id": 46905261225,
+        "job_id": 143545589645,
+        "job_conclusion": "success",
+        "source_commit": "1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+        "artifact_id": 15619111015,
+        "artifact_sha256": "dc11299c5f63e296c3828365a7ea3925a0376040ff89cb5f7719f5d80d95f816",
+        "unit_tests": {
+          "status": "pass",
+          "tests": 381,
+          "failed": 0,
+          "skipped": 0
+        },
+        "profiles": {
+          "fullPack": {
+            "tests": 486,
+            "nonpassing": [],
+            "xml_sha256": "b300da28c11a392f0cc3e7d738bdcc64f63cf3ec62126b3e84ffc991452b3c09",
+            "observed_required_cases": [
+              "nativeexpiryexcludesadjacentyounggateandreturnportalbodies",
+              "retreatkeepsnativecoverpositionwhileallowingrangedpower",
+              "nativecampwriterskeepdeedsleasesandcampfirefood",
+              "phaseexpiryescapeswallandrestorescollision",
+              "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath"
+            ]
+          },
+          "withoutSociety": {
+            "tests": 310,
+            "nonpassing": [],
+            "xml_sha256": "dcffa8ee62a2d4ec0642feda358e0f810dcaf1fcb8730e660977e1b93f5f0227",
+            "observed_required_cases": [
+              "phaseexpiryescapeswallandrestorescollision"
+            ]
+          }
+        }
+      },
+      "modern_native": {
+        "run_id": 46905261225,
+        "job_id": 143545590920,
+        "job_conclusion": "success",
+        "source": {
+          "source_commit": "1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+          "scope": "Native tests only; rendered passenger and independent generation gates remain separate"
+        },
+        "source_tree": "ffd5e4742fa1e42e40e696a42cfc5b91045186ee",
+        "artifact_id": 15616949502,
+        "artifact_sha256": "ea868a126a0a881c6cb8a2a8636551b38e503807227be4d72310c40a985d9500",
+        "profiles": {
+          "full-native.xml": {
+            "tests": 565,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "xml_sha256": "80fb8ff2d19ad4ebb556a05e5820319df455b82c2c9029ea2b503f589aeb98d1"
+          },
+          "without-society.xml": {
+            "tests": 376,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "xml_sha256": "47cf51c1b5b690a907a7121e589d5167044a5fe0a77d4887f1ceb72bd292c8d9"
+          }
+        },
+        "isolation_steps": "All actual full, city-only link, no-Society and restored-full link steps passed",
+        "required_regression_cases": {
+          "savednativedeadlineexpiresonnativeticksandspawnsonerealbreak": "pass",
+          "nativeexpiryexcludesadjacentyounggateandreturnportalbodies": "pass",
+          "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath": "pass",
+          "retreatkeepsnativecoverpositionwhileallowingrangedpower": "pass",
+          "nativecampwriterskeepdeedsleasesandcampfirefood": "pass",
+          "nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler": "pass",
+          "nativevehiclesnapshotclocksurvivestheactualupdateandclientcopypath": "pass"
+        }
+      },
+      "independently_counted_java": {
+        "tests": 381,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "planning_costs": {
+        "full": {
+          "policy": "stratified_nearest_graph_v1",
+          "cases": [
+            {
+              "countries": 8,
+              "countrySize": 4096,
+              "cities": 32,
+              "facilities": 976,
+              "accesses": 976,
+              "vertices": 5681,
+              "spans": 5745,
+              "sourceCoordinates": 203,
+              "nativeLocalStreets": 515,
+              "signs": 1124,
+              "signals": 128,
+              "sourceHeightCalls": 406,
+              "nativeNanos": 1146588301,
+              "creationNanos": 4983884793,
+              "cellSize": 512
+            },
+            {
+              "countries": 32,
+              "countrySize": 65536,
+              "cities": 288,
+              "facilities": 8064,
+              "accesses": 8064,
+              "vertices": 111307,
+              "spans": 111794,
+              "sourceCoordinates": 2015,
+              "nativeLocalStreets": 4243,
+              "signs": 9347,
+              "signals": 1179,
+              "sourceHeightCalls": 4030,
+              "nativeNanos": 11122312725,
+              "creationNanos": 151326258671,
+              "cellSize": 4096
+            }
+          ],
+          "seed": 23,
+          "scope": "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately",
+          "schema": 1
+        },
+        "without-society": {
+          "policy": "stratified_nearest_graph_v1",
+          "schema": 1,
+          "scope": "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately",
+          "seed": 23,
+          "cases": [
+            {
+              "countries": 8,
+              "countrySize": 4096,
+              "cities": 32,
+              "facilities": 976,
+              "accesses": 976,
+              "vertices": 5681,
+              "spans": 5745,
+              "sourceCoordinates": 203,
+              "nativeLocalStreets": 515,
+              "signs": 1124,
+              "signals": 128,
+              "sourceHeightCalls": 406,
+              "nativeNanos": 1274309275,
+              "creationNanos": 4329440733,
+              "cellSize": 512
+            },
+            {
+              "countries": 32,
+              "countrySize": 65536,
+              "cities": 288,
+              "facilities": 8064,
+              "accesses": 8064,
+              "vertices": 111307,
+              "spans": 111794,
+              "sourceCoordinates": 2015,
+              "nativeLocalStreets": 4243,
+              "signs": 9347,
+              "signals": 1179,
+              "sourceHeightCalls": 4030,
+              "nativeNanos": 12332057190,
+              "creationNanos": 149423809388,
+              "cellSize": 4096
+            }
+          ]
+        }
+      }
+    },
+    "pr": {
+      "run_id": 46905279725,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905279725",
+      "jobs": [
+        {
+          "id": 143545648297,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46905279725,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Validate exact release branch and addon version",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Validate pack definition",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Prepare verified native dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify asset permissions, source hashes and required notices",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Build addon and run unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Test native System integration in a disposable game world",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Verify player powers with optional Hunter Society absent",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Collect scrubbed test evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Package verified first-party addon and checksums",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Upload addon",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Upload test results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31
+            }
+          ]
+        },
+        {
+          "id": 143545649242,
+          "name": "modern-smoke / native-modern",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46905279725,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify pinned complete native city and transport dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Reject stale transport test holders when switching to the city-only runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify optional Society absence with city and transport engines installed",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Restore the full test profile without inheriting absence-run outputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Preserve exact-source native acceptance records",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        }
+      ],
+      "build": {
+        "run_id": 46905279725,
+        "job_id": 143545648297,
+        "job_conclusion": "success",
+        "source_commit": "8a3179da4dc5c51a333881abea503f87f615e079",
+        "artifact_id": 15616793418,
+        "artifact_sha256": "ac6863a39a8cfb4862fe0ba419f035b196f6e79662000ea00b3b1913f7cbcc6e",
+        "unit_tests": {
+          "status": "pass",
+          "tests": 381,
+          "failed": 0,
+          "skipped": 0
+        },
+        "profiles": {
+          "fullPack": {
+            "tests": 486,
+            "nonpassing": [],
+            "xml_sha256": "e6291da0ce490c77f89638b2405e56a4b2d2b74de59679d9f16c9d72c9f226f7"
+          },
+          "withoutSociety": {
+            "tests": 310,
+            "nonpassing": [],
+            "xml_sha256": "0a89ec803549fc05f377f2fe4a9d8609ec30d991cccdf656151d8e3952e97f10"
+          }
+        },
+        "independently_counted_java": {
+          "tests": 381,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "modern_native": {
+        "run_id": 46905279725,
+        "job_id": 143545649242,
+        "job_conclusion": "success",
+        "source": {
+          "source_commit": "8a3179da4dc5c51a333881abea503f87f615e079",
+          "scope": "Native tests only; rendered passenger and independent generation gates remain separate"
+        },
+        "source_tree": "ffd5e4742fa1e42e40e696a42cfc5b91045186ee",
+        "artifact_id": 15618517785,
+        "artifact_sha256": "ed39c511b578e06e22b8af1584d270d198769493d421c7a995f8d4bef35e5177",
+        "profiles": {
+          "full-native.xml": {
+            "tests": 565,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "xml_sha256": "2412998eacf59fad9ab51bb7e1383b210b69b8790266f2cf607a2e0c6506447a",
+            "observed_required_cases": [
+              "nativevehiclesnapshotclocksurvivestheactualupdateandclientcopypath",
+              "nativeexpiryexcludesadjacentyounggateandreturnportalbodies",
+              "retreatkeepsnativecoverpositionwhileallowingrangedpower",
+              "nativecampwriterskeepdeedsleasesandcampfirefood",
+              "nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler",
+              "nativebusreachesitsactualparkingapproachwithoutextendingroadthroughtheterminal",
+              "alltrainingroomsfitsmallacademyandentranceshaveseparatepublicterminals",
+              "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath"
+            ]
+          },
+          "without-society.xml": {
+            "tests": 376,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "xml_sha256": "9aadcdcb0eec7313679493063ba4f715b97662ceed61596cad422c71d7056d2d",
+            "observed_required_cases": [
+              "nativevehiclesnapshotclocksurvivestheactualupdateandclientcopypath",
+              "nativebusreachesitsactualparkingapproachwithoutextendingroadthroughtheterminal",
+              "alltrainingroomsfitsmallacademyandentranceshaveseparatepublicterminals"
+            ]
+          }
+        },
+        "isolation_steps": "All actual full, city-only link, no-Society and restored-full link steps passed",
+        "required_regression_cases": {
+          "savednativedeadlineexpiresonnativeticksandspawnsonerealbreak": "pass",
+          "nativeexpiryexcludesadjacentyounggateandreturnportalbodies": "pass",
+          "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath": "pass",
+          "retreatkeepsnativecoverpositionwhileallowingrangedpower": "pass",
+          "nativecampwriterskeepdeedsleasesandcampfirefood": "pass",
+          "nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler": "pass",
+          "nativevehiclesnapshotclocksurvivestheactualupdateandclientcopypath": "pass"
+        }
+      },
+      "independently_counted_java": {
+        "tests": 381,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "planning_costs": {
+        "full": {
+          "policy": "stratified_nearest_graph_v1",
+          "schema": 1,
+          "scope": "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately",
+          "seed": 23,
+          "cases": [
+            {
+              "countries": 8,
+              "countrySize": 4096,
+              "cities": 32,
+              "facilities": 976,
+              "accesses": 976,
+              "vertices": 5681,
+              "spans": 5745,
+              "sourceCoordinates": 203,
+              "nativeLocalStreets": 515,
+              "signs": 1124,
+              "signals": 128,
+              "sourceHeightCalls": 406,
+              "nativeNanos": 1089132293,
+              "creationNanos": 3620080320,
+              "cellSize": 512
+            },
+            {
+              "countries": 32,
+              "countrySize": 65536,
+              "cities": 288,
+              "facilities": 8064,
+              "accesses": 8064,
+              "vertices": 111307,
+              "spans": 111794,
+              "sourceCoordinates": 2015,
+              "nativeLocalStreets": 4243,
+              "signs": 9347,
+              "signals": 1179,
+              "sourceHeightCalls": 4030,
+              "nativeNanos": 10929173804,
+              "creationNanos": 92386927453,
+              "cellSize": 4096
+            }
+          ]
+        },
+        "without-society": {
+          "cases": [
+            {
+              "countries": 8,
+              "countrySize": 4096,
+              "cities": 32,
+              "facilities": 976,
+              "accesses": 976,
+              "vertices": 5681,
+              "spans": 5745,
+              "sourceCoordinates": 203,
+              "nativeLocalStreets": 515,
+              "signs": 1124,
+              "signals": 128,
+              "sourceHeightCalls": 406,
+              "nativeNanos": 882369875,
+              "creationNanos": 4099667110,
+              "cellSize": 512
+            },
+            {
+              "countries": 32,
+              "countrySize": 65536,
+              "cities": 288,
+              "facilities": 8064,
+              "accesses": 8064,
+              "vertices": 111307,
+              "spans": 111794,
+              "sourceCoordinates": 2015,
+              "nativeLocalStreets": 4243,
+              "signs": 9347,
+              "signals": 1179,
+              "sourceHeightCalls": 4030,
+              "nativeNanos": 8771506915,
+              "creationNanos": 95515813902,
+              "cellSize": 4096
+            }
+          ],
+          "seed": 23,
+          "scope": "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately",
+          "schema": 1,
+          "policy": "stratified_nearest_graph_v1"
+        }
+      }
+    }
+  },
+  "planning_cost_scope": "Native NoiseBasedChunkGenerator sampling and registered streets over admitted synthetic city surveys. The default and maximum configurations do not claim full288-city startup.",
+  "retained_files": {
+    "docs/evidence/phase4-hosted-native-1f9b911-push-powers-tests.zip": {
+      "sha256": "dc11299c5f63e296c3828365a7ea3925a0376040ff89cb5f7719f5d80d95f816",
+      "bytes": 125999,
+      "original_github_artifact_id": 15619111015,
+      "original_github_artifact_name": "huntersgates-test-results-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "original_github_digest": "sha256:dc11299c5f63e296c3828365a7ea3925a0376040ff89cb5f7719f5d80d95f816"
+    },
+    "docs/evidence/phase4-hosted-native-1f9b911-push-modern-native.zip": {
+      "sha256": "ea868a126a0a881c6cb8a2a8636551b38e503807227be4d72310c40a985d9500",
+      "bytes": 23716,
+      "original_github_artifact_id": 15616949502,
+      "original_github_artifact_name": "huntersgates-modern-native-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "original_github_digest": "sha256:ea868a126a0a881c6cb8a2a8636551b38e503807227be4d72310c40a985d9500"
+    },
+    "docs/evidence/phase4-hosted-native-1f9b911-push-build-and-test.log.gz": {
+      "sha256": "b419d14655b8adb71b9cb66600e1958f52d9e077fc1236b27c098be4c5fced2a",
+      "bytes": 62754,
+      "uncompressed_sha256": "13ca6f5f2e34c13879e796dc8326697aad68008e68e3a58f4c13f7b4266bc9cc",
+      "uncompressed_bytes": 642184
+    },
+    "docs/evidence/phase4-hosted-native-1f9b911-push-native-modern.log.gz": {
+      "sha256": "81d96d5240e3ddb9756810dbc8f6f4ab59289b96242feb24c49dd8c05b01f93b",
+      "bytes": 83302,
+      "uncompressed_sha256": "070da7a7a8565eda18cb637e1c77493c2f795f2131cd28c2409881b1580777ac",
+      "uncompressed_bytes": 1813434
+    },
+    "docs/evidence/phase4-hosted-native-1f9b911-pr-powers-tests.zip": {
+      "sha256": "ac6863a39a8cfb4862fe0ba419f035b196f6e79662000ea00b3b1913f7cbcc6e",
+      "bytes": 127648,
+      "original_github_artifact_id": 15616793418,
+      "original_github_artifact_name": "huntersgates-test-results-8a3179da4dc5c51a333881abea503f87f615e079",
+      "original_github_digest": "sha256:ac6863a39a8cfb4862fe0ba419f035b196f6e79662000ea00b3b1913f7cbcc6e"
+    },
+    "docs/evidence/phase4-hosted-native-1f9b911-pr-modern-native.zip": {
+      "sha256": "ed39c511b578e06e22b8af1584d270d198769493d421c7a995f8d4bef35e5177",
+      "bytes": 23574,
+      "original_github_artifact_id": 15618517785,
+      "original_github_artifact_name": "huntersgates-modern-native-8a3179da4dc5c51a333881abea503f87f615e079",
+      "original_github_digest": "sha256:ed39c511b578e06e22b8af1584d270d198769493d421c7a995f8d4bef35e5177"
+    },
+    "docs/evidence/phase4-hosted-native-1f9b911-pr-build-and-test.log.gz": {
+      "sha256": "c71069270c5fb918695688c878796c5695c0acc997c1ed241f0de3b46eb1b71b",
+      "bytes": 63993,
+      "uncompressed_sha256": "9c7760f8befcb8d878b3af0a6954237e390234efa79341c946761c6919721454",
+      "uncompressed_bytes": 648289
+    },
+    "docs/evidence/phase4-hosted-native-1f9b911-pr-native-modern.log.gz": {
+      "sha256": "177c01483b270146e8d8c4485c40f58601473eba019fd8386b5f650a70b8d347",
+      "bytes": 86330,
+      "uncompressed_sha256": "fbdc393657ff0a20967a0b990f760a959f6a27711058ba0db7ad95ac4c11b347",
+      "uncompressed_bytes": 2045795
+    }
+  }
+}

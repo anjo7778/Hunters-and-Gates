@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-03T20:06:43.858747+00:00",
+  "artifact_id": 15768881492,
+  "artifact_name": "huntersgates-rendered-cities-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "original_zip": "artifact-15768881492.zip",
+  "bytes": 25706,
+  "sha256": "8496ffac24f4dd97bd82526e9574970846bc0281c4f98650c8837e5138c4a160",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 2,
+  "uncompressed_bytes": 215824,
+  "download_source": "Exact short-lived URL returned by GitHub download_workflow_artifact; URL not retained"
+}

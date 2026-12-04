@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "scope": "Complete stable attempt3 frozen source, original artifact/logs, identity/runtime audit and independent before/after semantic review; excludes only this top-level index",
+  "run_id": 47206962628,
+  "job_id": 144613678191,
+  "workflow_conclusion": "success",
+  "source_commit": "b6e6f4ad310f4e974103332e2e4f6de11f3d6aa8",
+  "source_tree": "ee998b046f2dee9bbb6837682ac7e20a34d6373d",
+  "diagnostic_only": true,
+  "full_phase7_acceptance": false,
+  "native_outcome": "2PASS;0failure/error/skip;native0",
+  "prior_attempts_1_2_unchanged": true,
+  "payload_files": 56,
+  "payload_bytes": 529175,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4161,
+      "sha256": "50a141616ba82c3a0bc48fa3928d488cd4ad8c295f89e3650508d8d716172f03"
+    },
+    {
+      "path": "audit-index.json",
+      "bytes": 1333,
+      "sha256": "0b562b84e19e35b78b248f8245a3a8f8828ac6a8b12aaab5bff392fe3e074358"
+    },
+    {
+      "path": "audit-preparation.json",
+      "bytes": 1202,
+      "sha256": "f0b3d47fee1afc9ca6d8f02626b6bea823663e24249e86c255639d11404596f7"
+    },
+    {
+      "path": "audit-profile.py",
+      "bytes": 15423,
+      "sha256": "15d85504a98861f066b4fb810986f62be38c514a6611682a59a1fbac94db6f64"
+    },
+    {
+      "path": "commit-original.json",
+      "bytes": 34844,
+      "sha256": "6aee4634a3dfafef4c6c866f0193c1a8923770371f9026b8444cecba4e62f011"
+    },
+    {
+      "path": "frozen-source/.github/workflows/city-client.yml",
+      "bytes": 7184,
+      "sha256": "04cb95236104b5b8eeec65a147990ea0fb09fdde7055653763af0b977deaac27"
+    },
+    {
+      "path": "frozen-source/.github/workflows/phase7-native-transition-diagnostic.yml",
+      "bytes": 23161,
+      "sha256": "e1fa678b41709ac836044c3e7c39253e8fd475df9934c4f7c86d48b83b90e145"
+    },
+    {
+      "path": "frozen-source/addon/build.gradle",
+      "bytes": 39173,
+      "sha256": "b4be4e4ee415833472206b822cf473d6495b63066c88dba5ad6d76a290ac71f4"
+    },
+    {
+      "path": "frozen-source/addon/dependencies.lock.json",
+      "bytes": 4662,
+      "sha256": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1"
+    },
+    {
+      "path": "frozen-source/addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+    },
+    {
+      "path": "frozen-source/addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java",
+      "bytes": 1900,
+      "sha256": "c222a075c7f520d4e0cf12e13ea7c0d80be98a404aff435a34b9ae912cbcc38a"
+    },
+    {
+      "path": "frozen-source/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "bytes": 68069,
+      "sha256": "91affa56b30becad6b427fdd9cfa699f05a1e903e261189e7dfbdd0b73a7f8af"
+    },
+    {
+      "path": "frozen-source/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+      "bytes": 40520,
+      "sha256": "2bf3652983d8063df19fc024e78f649a83f88bffa7e8eced66161f91adaf445f"
+    },
+    {
+      "path": "frozen-source/addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+      "bytes": 1799,
+      "sha256": "d16be82e2f6b152680b3c07c958cb7a69ff71c8850820307c6169bb5e5887464"
+    },
+    {
+      "path": "frozen-source/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java",
+      "bytes": 1541,
+      "sha256": "027781e0208b6dd2596331e07cf2d21a3fec67a7b50bbaa60ff772cf21ec2df7"
+    },
+    {
+      "path": "frozen-source/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java",
+      "bytes": 939,
+      "sha256": "fba547e4ab6eea45e21d5cb62145617b34479c22333e06f3fd53487345ab87c2"
+    },
+    {
+      "path": "frozen-source/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java",
+      "bytes": 1365,
+      "sha256": "bce660fb0787d95ce1b0476c332a375bb85b6ba8b51bc5da396582be3ff9218d"
+    },
+    {
+      "path": "frozen-source/addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "bytes": 389,
+      "sha256": "b345eba41b1a754100d8318d06fb6c6fd62317137319a3cad65296c1a8e2ce4e"
+    },
+    {
+      "path": "frozen-source/addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java",
+      "bytes": 40893,
+      "sha256": "3c30bff4a293c9162f295b28306057c22f47a05ffe1a525703b80e84a2489ff0"
+    },
+    {
+      "path": "frozen-source/pack.lock.json",
+      "bytes": 6314,
+      "sha256": "e4cbd7533b9d7aebba024cc3441ae7f18a3b3279c86ac310eb1b2ef4072780d0"
+    },
+    {
+      "path": "frozen-source/tools/fetch_addon_dependencies.py",
+      "bytes": 4742,
+      "sha256": "c13e527fcb5d3ae51b4d89ea001f7719af151e9f00562ba780193ec91f2b69d8"
+    },
+    {
+      "path": "jobs-first.json",
+      "bytes": 2768,
+      "sha256": "6b7e0eda5fcb88760b67fea2c7c426f30f8b883296171e735c99054e2fdbc8f3"
+    },
+    {
+      "path": "jobs-second.json",
+      "bytes": 2967,
+      "sha256": "8056157045462b26df62b25e729636fde3131ca1cf6cf84f8aa4314de6551869"
+    },
+    {
+      "path": "modern-cadence/artifact-15774746945.zip",
+      "bytes": 47473,
+      "sha256": "46154e8e28db2d80590327b34f172eab99f9f1fb45c76aa28099099f42e6a43c"
+    },
+    {
+      "path": "modern-cadence/artifact.json",
+      "bytes": 833,
+      "sha256": "e350c3d9f548709774b59c231431074dfa2cedf116d4dcbb0d5442ddf55d2118"
+    },
+    {
+      "path": "modern-cadence/artifacts-original.json",
+      "bytes": 1113,
+      "sha256": "cf5f9c14762bb9ada47f5fe965798cf5e147e6c281eabf6b4dd0d0fca9a6f4ef"
+    },
+    {
+      "path": "modern-cadence/audit-exit.json",
+      "bytes": 559,
+      "sha256": "a6237254b679a3cced6d34d8e42785f982cc681f1a8004e71ee1fcf077f976f9"
+    },
+    {
+      "path": "modern-cadence/checksums.json",
+      "bytes": 5077,
+      "sha256": "77835c1f00dc3755fc26f556347fe4204d59f299faa9d59b4af7d86630888baf"
+    },
+    {
+      "path": "modern-cadence/download-receipt.json",
+      "bytes": 575,
+      "sha256": "13c77376eb6431e95cc8bebd9d0ed0fb6ae73928a1bcc4645749e064712bfa77"
+    },
+    {
+      "path": "modern-cadence/gate-independent-semantic-review.json",
+      "bytes": 24582,
+      "sha256": "548701d338ee3d7b2e141dd09fe9cf8c4a80e8e0968a9f3be6df5fb83ef5116d"
+    },
+    {
+      "path": "modern-cadence/gate-independent-witnesses.json.gz",
+      "bytes": 6288,
+      "sha256": "436deba4800ed405999fa6909b2bd26e4c52e63b52df57e2f2dac69b57255afd"
+    },
+    {
+      "path": "modern-cadence/job-final.json",
+      "bytes": 2278,
+      "sha256": "8fd0ca076b06ce4f93ec3d6f988edd1950a3cdcf52de3b0c7855124c99f863d2"
+    },
+    {
+      "path": "modern-cadence/job-log-receipt.json",
+      "bytes": 417,
+      "sha256": "b5d53e4d146f9f4fc881529a8099c3b726c4112dd540159ed2863a4aedb8ff64"
+    },
+    {
+      "path": "modern-cadence/job-original.log.gz",
+      "bytes": 34332,
+      "sha256": "30f1006db628d24e9dc417c62778bea1b3326d0974aacfcde2fce50820f0cf24"
+    },
+    {
+      "path": "modern-cadence/original/command.json",
+      "bytes": 695,
+      "sha256": "54ed7e213c8e219e70bdaf6bb88b71964571bf42f5595e3a47ef297bf5ef16a7"
+    },
+    {
+      "path": "modern-cadence/original/dependencies-stdout.log.gz",
+      "bytes": 889,
+      "sha256": "27271bf28e4c96da8b4fe4eab743f628381ee2e764ef56c0110d6b3731726549"
+    },
+    {
+      "path": "modern-cadence/original/diagnostic-init.gradle",
+      "bytes": 1062,
+      "sha256": "83b02e496eb704dece2df3b53535c499957be8468ccaedaa5ed910c9da170c87"
+    },
+    {
+      "path": "modern-cadence/original/gameTestServerLegacyClasspath.txt",
+      "bytes": 10155,
+      "sha256": "d35c3d84b4596c0be886d69a668769050f6c469c39ec8388af430107e1bde881"
+    },
+    {
+      "path": "modern-cadence/original/gameTestServerLog4j2.xml",
+      "bytes": 5960,
+      "sha256": "c030dc5b9a8973363bc89d49ba493f5f48b770a21bfc67a53d6ec5c98a2bc1a6"
+    },
+    {
+      "path": "modern-cadence/original/gameTestServerRunProgramArgs.txt",
+      "bytes": 288,
+      "sha256": "3136b281bde3c971bf498b7a3df6b2a202875a799d428b5a82547b5a180dc985"
+    },
+    {
+      "path": "modern-cadence/original/gameTestServerRunVmArgs.txt",
+      "bytes": 2145,
+      "sha256": "cdb6f8998d9b895ac49e4d8c51b0d9c9e84ab0d50a6873ba3e80cee4b7496905"
+    },
+    {
+      "path": "modern-cadence/original/native-exit.json",
+      "bytes": 278,
+      "sha256": "9b2e080c1a61a75342414164db19b83d39cd150ff68f5a10d89e776d9573f6e5"
+    },
+    {
+      "path": "modern-cadence/original/native-identities.json",
+      "bytes": 492,
+      "sha256": "20be373b2ecbfc2b04af8b77ca482226dadafed22de0d695fe0e208fc35ff70c"
+    },
+    {
+      "path": "modern-cadence/original/native-java-launch.json",
+      "bytes": 18621,
+      "sha256": "94afd9536fb44cd4aec6fce6050462cb86c6437feefaaf643a08fd9d73822d42"
+    },
+    {
+      "path": "modern-cadence/original/native-latest.log.gz",
+      "bytes": 13173,
+      "sha256": "7a8b7ba76148c1c1eaea28038c4cd538adcb02e43c4b53f4fc66082fc57f6f0a"
+    },
+    {
+      "path": "modern-cadence/original/native-stdout.log.gz",
+      "bytes": 14997,
+      "sha256": "073239eda2d3e3e35040930cfd89d0e44d8aed397eb529166228517d6a9df073"
+    },
+    {
+      "path": "modern-cadence/original/native.xml",
+      "bytes": 416,
+      "sha256": "ba6439a9de71576991aeb1bc585a4264e91988b42f4be976723f07b4b1509d11"
+    },
+    {
+      "path": "modern-cadence/original/originals.json",
+      "bytes": 2433,
+      "sha256": "29b1209dd08d11312e2b4418942f7312d9976adcb619e4ad08b032c1c00d39a8"
+    },
+    {
+      "path": "modern-cadence/original/result.json",
+      "bytes": 4067,
+      "sha256": "4f17e1c9264f42975ea3728ecb2f8a7adf68138331b8876edbcee56c2e21c66c"
+    },
+    {
+      "path": "modern-cadence/original/selection.json",
+      "bytes": 1651,
+      "sha256": "9d44241508f97583e410117f84891ae02e8bcb935d60e15863e0f72f46e3bec6"
+    },
+    {
+      "path": "modern-cadence/original/source.json",
+      "bytes": 3609,
+      "sha256": "16cb4356d50645661d8c44b6822eba9e594644d58e49db666a8e3bf8ab648b3c"
+    },
+    {
+      "path": "modern-cadence/original-members.json",
+      "bytes": 3390,
+      "sha256": "24e07d36ac87e77130a233e8897af7938cb2c126301ec6656f836a784b8b582f"
+    },
+    {
+      "path": "modern-cadence/verification.json",
+      "bytes": 11081,
+      "sha256": "7e361a9cde0032ac8c2a0e7d6a9ae1e3a57cd75e9500d9e5d68b32645d4c3c5a"
+    },
+    {
+      "path": "runs-final.json",
+      "bytes": 609,
+      "sha256": "d48c2cd379e8f5e25a70ebcbd757c2ecf9e01ba3901ceea38529d7e0cc3e958a"
+    },
+    {
+      "path": "runs-first.json",
+      "bytes": 606,
+      "sha256": "f2f1a515195cd5d9901cbb9cabf442ac5cd5f0572aefb590d8afd872b0bd5dcf"
+    },
+    {
+      "path": "source-preflight.json",
+      "bytes": 3430,
+      "sha256": "d73643e0080089f0d97b1ed8db1de6e4f9866de8bf8d1d12d5f4c45830fb5e9e"
+    }
+  ]
+}

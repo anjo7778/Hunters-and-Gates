@@ -77,7 +77,7 @@ class FamilyResearchTests(unittest.TestCase):
         self.assertEqual({item['family'] for item in value['families']},set(research.load(ROOT/'powers/baseline.json')['families']))
         self.assertEqual(before, {path: path.read_bytes() for path in paths})
 
-    def test_only_main_recorded_project_original_assets_keep_existing_research_provenance(self):
+    def test_only_reviewed_project_original_assets_keep_existing_research_provenance(self):
         manifest = research.load(ROOT / "asset-library/manifest.json")
         index = research.asset_index(manifest)
         originals = [key for key, (_, record) in index.items() if record.get("license") == "PROJECT-ORIGINAL"]
@@ -86,7 +86,31 @@ class FamilyResearchTests(unittest.TestCase):
             "assets:huntersgates/gui/civic_panorama.png",
             "assets:huntersgates/gui/civic_theme.png",
             "assets:huntersgates/lang/en_us.json",
+            "assets:huntersgates/modern/city_car.json",
+            "assets:huntersgates/modern/city_taxi.json",
+            "assets:huntersgates/modern/city_bus.json",
+            "assets:huntersgates/modern/ambulance.json",
+            "assets:huntersgates/modern/delivery_van.json",
+            "assets:huntersgates/modern/freight_truck.json",
+            "assets:huntersgates/modern/city_palette.png",
+            "assets:huntersgates/modern/ambulance_siren.ogg",
             "assets:huntersgates/phone/smartphone.json",
+            "assets:huntersgates/phone/hunter_license.json",
+            "assets:huntersgates/phone/passport.json",
+            "assets:huntersgates/phone/bank_card.json",
+            "assets:huntersgates/phone/vehicle_key.json",
+            "assets:huntersgates/phone/smartwatch.json",
+            "assets:huntersgates/phone/hunter_scanner.json",
+            "assets:huntersgates/phone/gate_detector.json",
+            "assets:huntersgates/phone/device_palette.png",
+            "assets:huntersgates/immersion/textures/item/hunter_license.png",
+            "assets:huntersgates/immersion/models/item/gate_scanner.json",
+            "assets:huntersgates/immersion/textures/item/gate_scanner.png",
+            "assets:huntersgates/immersion/models/item/slumber_elixir.json",
+            "assets:huntersgates/immersion/textures/item/slumber_elixir.png",
+            "assets:huntersgates/immersion/models/item/advanced_gate_scanner.json",
+            "assets:huntersgates/immersion/textures/item/advanced_gate_scanner.png",
+            "assets:huntersgates/immersion/sounds/emergency/gate_warning.ogg",
             "assets:typography/inter/provider",
             "assets:typography/orbitron/provider",
             "assets:typography/rajdhani/provider",

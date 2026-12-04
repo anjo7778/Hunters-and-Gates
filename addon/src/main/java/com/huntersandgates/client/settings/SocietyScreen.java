@@ -23,6 +23,9 @@ public final class SocietyScreen extends Screen {
     private static final int DESCRIPTION_TOP = 33;
     private static final int ACTION_HEIGHT = 18;
     private final Screen parent;
+    private final String facility;
+    private final String facilityTitle;
+    private final List<Page> availablePages;
     private Page page = Page.OVERVIEW;
     private int offset;
     private long revision;
@@ -48,8 +51,13 @@ public final class SocietyScreen extends Screen {
 
     public SocietyScreen(Screen parent) { this(parent, Page.OVERVIEW); }
     public SocietyScreen(Screen parent, Page initialPage) {
-        super(Component.literal("Hunter society")); this.parent=parent; this.page=initialPage;
+        this(parent,initialPage,"","",List.of(Page.values()));
     }
+    public SocietyScreen(Screen parent,Page initialPage,String facility,String title,List<Page> pages) {
+        super(Component.literal(facility.isEmpty()?"Hunter society":title));this.parent=parent;this.page=initialPage;
+        this.facility=facility;this.facilityTitle=title;this.availablePages=List.copyOf(pages);
+    }
+    public String facility(){return facility;}
     public Page page() { return page; }
     public int offset() { return offset; }
     public long revision() { return revision; }
@@ -61,9 +69,10 @@ public final class SocietyScreen extends Screen {
         font=CivicTypography.body();
         layout = new CivicLayout(width,height,true,79,16,true);
         int contentWidth=layout.width,left=layout.left;
-        navigation=new SocietyNavigation(layout,Page.values().length);
-        for (Page choice : Page.values()) {
-            int navX=navigation.x(choice.ordinal()),navY=navigation.y(choice.ordinal()),navW=navigation.width(choice.ordinal());
+        navigation=new SocietyNavigation(layout,availablePages.size());
+        for (int index=0;index<availablePages.size();index++) {
+            Page choice=availablePages.get(index);
+            int navX=navigation.x(index),navY=navigation.y(index),navW=navigation.width(index);
             var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()), ignored -> {
                 page=choice;offset=0;snapshot=null;query="";appliedQuery="";section=Section.ALL;inspected=null;rebuildWidgets();browse();
             }).bounds(navX,navY,navW,CivicTabs.HEIGHT).icon(layout.wide?SocietyPageProfile.of(choice).icon():-1).selected(choice==page).tab().build());
@@ -122,6 +131,9 @@ public final class SocietyScreen extends Screen {
                     .bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(3).build());
             auction.setTooltip(Tooltip.create(Component.literal("Open the auction form and enter a starting price.")));
             auction.active=!pending&&snapshot!=null&&snapshot.healthy();
+        } else if(!facility.isEmpty()) {
+            addRenderableWidget(CivicTheme.button(Component.literal("Back to terminal"),ignored->onClose())
+                    .bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(0).build());
         } else {
             var help=addRenderableWidget(CivicTheme.button(Component.literal(directory.searchInBody?"Native Society Hub":"Native Hub"),ignored->{
                 if(minecraft!=null&&minecraft.player!=null&&net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
@@ -207,7 +219,7 @@ public final class SocietyScreen extends Screen {
         CivicTheme.background(graphics,width,height);
         String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  "+section.label()+"  •  Society day "+snapshot.cycle()
                 +"  •  "+(snapshot.healthy()?"Connected":"Unavailable");
-        CivicTheme.header(graphics,font,layout.left,4,layout.width,"HUNTER SOCIETY • HUNTERS & GATES",subtitle);
+        CivicTheme.header(graphics,font,layout.left,4,layout.width,facility.isEmpty()?"HUNTER SOCIETY · HUNTERS & GATES":facilityTitle,subtitle);
         if(layout.wide) CivicTheme.panel(graphics,layout.left,40,layout.railWidth,layout.bottom-40,false);
         else CivicTheme.tabBar(graphics,navigation.tabs);
         int top=navigation.bodyTop();

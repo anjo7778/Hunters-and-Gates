@@ -1,0 +1,89 @@
+{
+  "diagnostic_only": true,
+  "expected_count": 8,
+  "filter": "^(?:laboratoryUsesNativeLearnedAbilitiesManaAndSharedEffectCleanup|laboratoryRecordsFundedAndRefinedNativeCommitsOnce|laboratoryRejectsUnpaidExecutionAndCanceledNativeAllocations|laboratoryContainsCurrentPowerOwnersWithoutDeletingAnotherCaster|nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration|nativeTrackingCleanupCannotInvalidateANewerActorSession|finalArtifactsProtectNativeHealthAndRequireLiveSummonOwnership|nullstoneOnlyDispelsReviewedTemporaryHostileBuffs)$",
+  "cases": [
+    {
+      "holder": "NativeSocietyCityLifeGameTests",
+      "name": "laboratoryUsesNativeLearnedAbilitiesManaAndSharedEffectCleanup",
+      "source": "/tmp/phase7-main-preview-f9e565903538/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source_sha256": "14ed543116e0a6ca68a5d61ee70c3375436ee857a137931d4de80f94072c25cc",
+      "timeout_ticks": 160,
+      "explicit_batch": "huntersgates_citylife",
+      "annotation": "template=\"empty\",batch=BATCH,timeoutTicks=160",
+      "batch_policy": "Original annotation/default unchanged"
+    },
+    {
+      "holder": "NativeSocietyCityLifeGameTests",
+      "name": "laboratoryRecordsFundedAndRefinedNativeCommitsOnce",
+      "source": "/tmp/phase7-main-preview-f9e565903538/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source_sha256": "14ed543116e0a6ca68a5d61ee70c3375436ee857a137931d4de80f94072c25cc",
+      "timeout_ticks": 160,
+      "explicit_batch": "huntersgates_citylife",
+      "annotation": "template=\"empty\",batch=BATCH,timeoutTicks=160",
+      "batch_policy": "Original annotation/default unchanged"
+    },
+    {
+      "holder": "NativeSocietyCityLifeGameTests",
+      "name": "laboratoryRejectsUnpaidExecutionAndCanceledNativeAllocations",
+      "source": "/tmp/phase7-main-preview-f9e565903538/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source_sha256": "14ed543116e0a6ca68a5d61ee70c3375436ee857a137931d4de80f94072c25cc",
+      "timeout_ticks": 160,
+      "explicit_batch": "huntersgates_citylife",
+      "annotation": "template=\"empty\",batch=BATCH,timeoutTicks=160",
+      "batch_policy": "Original annotation/default unchanged"
+    },
+    {
+      "holder": "NativeSocietyCityLifeGameTests",
+      "name": "laboratoryContainsCurrentPowerOwnersWithoutDeletingAnotherCaster",
+      "source": "/tmp/phase7-main-preview-f9e565903538/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source_sha256": "14ed543116e0a6ca68a5d61ee70c3375436ee857a137931d4de80f94072c25cc",
+      "timeout_ticks": 240,
+      "explicit_batch": "huntersgates_citylife",
+      "annotation": "template=\"empty\",batch=BATCH,timeoutTicks=240",
+      "batch_policy": "Original annotation/default unchanged"
+    },
+    {
+      "holder": "NativeSocietyCombatGameTests",
+      "name": "nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration",
+      "source": "/tmp/phase7-main-preview-f9e565903538/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java",
+      "source_sha256": "bdc560f88db1089634eca09528eb51a8c2673b27eb4f643ee6b73d47e75b647a",
+      "timeout_ticks": 60,
+      "explicit_batch": "huntersgates_tracking_loss",
+      "annotation": "template = \"empty\", batch = \"huntersgates_tracking_loss\", timeoutTicks = 60",
+      "batch_policy": "Original annotation/default unchanged"
+    },
+    {
+      "holder": "NativeSocietyCombatGameTests",
+      "name": "nativeTrackingCleanupCannotInvalidateANewerActorSession",
+      "source": "/tmp/phase7-main-preview-f9e565903538/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java",
+      "source_sha256": "bdc560f88db1089634eca09528eb51a8c2673b27eb4f643ee6b73d47e75b647a",
+      "timeout_ticks": 60,
+      "explicit_batch": "huntersgates_tracking_reentry",
+      "annotation": "template = \"empty\", batch = \"huntersgates_tracking_reentry\", timeoutTicks = 60",
+      "batch_policy": "Original annotation/default unchanged"
+    },
+    {
+      "holder": "FamilySafetyGameTests",
+      "name": "finalArtifactsProtectNativeHealthAndRequireLiveSummonOwnership",
+      "source": "/tmp/phase7-main-preview-f9e565903538/addon/src/gameTest/java/com/huntersandgates/test/FamilySafetyGameTests.java",
+      "source_sha256": "1fd1dcd40f61cc752381eebfe6e2b6546452c8067393a516fb48288d0d98b605",
+      "timeout_ticks": 50,
+      "explicit_batch": null,
+      "annotation": "template=\"empty\",timeoutTicks=50",
+      "batch_policy": "Original annotation/default unchanged"
+    },
+    {
+      "holder": "FamilySafetyGameTests",
+      "name": "nullstoneOnlyDispelsReviewedTemporaryHostileBuffs",
+      "source": "/tmp/phase7-main-preview-f9e565903538/addon/src/gameTest/java/com/huntersandgates/test/FamilySafetyGameTests.java",
+      "source_sha256": "1fd1dcd40f61cc752381eebfe6e2b6546452c8067393a516fb48288d0d98b605",
+      "timeout_ticks": 50,
+      "explicit_batch": null,
+      "annotation": "template=\"empty\",timeoutTicks=50",
+      "batch_policy": "Original annotation/default unchanged"
+    }
+  ],
+  "native_batches_clocks_fixtures_deadlines": "unchanged",
+  "acceptance_scope": "Focused combined integration only; full native/rendered gates remain separate"
+}

@@ -1,0 +1,428 @@
+{
+  "scope": "Native static SidingPathFinder reconstruction from AirportGeometry and captured siding endpoints; no gameplay or clock",
+  "trials": [
+    {
+      "runway_direction": 0,
+      "native_inbound_ends": 2,
+      "native_outbound_ends": 2,
+      "outbound": {
+        "done": true,
+        "failed": false,
+        "sections": 23,
+        "pathfinder_calls": 2
+      },
+      "inbound": {
+        "done": true,
+        "failed": false,
+        "sections": 23,
+        "pathfinder_calls": 1
+      },
+      "opposing_shared_sections": [
+        {
+          "ordered_position_1": [
+            -837,
+            72,
+            -80
+          ],
+          "ordered_position_2": [
+            -805,
+            72,
+            -80
+          ],
+          "length": 32.0,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": true
+        },
+        {
+          "ordered_position_1": [
+            -953,
+            72,
+            -80
+          ],
+          "ordered_position_2": [
+            -837,
+            72,
+            -80
+          ],
+          "length": 116.0,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": true
+        },
+        {
+          "ordered_position_1": [
+            -2201,
+            384,
+            -80
+          ],
+          "ordered_position_2": [
+            -953,
+            72,
+            -80
+          ],
+          "length": 1248.0,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2327,
+            384,
+            -55
+          ],
+          "ordered_position_2": [
+            -2201,
+            384,
+            -80
+          ],
+          "length": 129.28940727521615,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2433,
+            384,
+            16
+          ],
+          "ordered_position_2": [
+            -2327,
+            384,
+            -55
+          ],
+          "length": 128.414246787857,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2504,
+            384,
+            122
+          ],
+          "ordered_position_2": [
+            -2433,
+            384,
+            16
+          ],
+          "length": 128.41424709369448,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2529,
+            384,
+            248
+          ],
+          "ordered_position_2": [
+            -2504,
+            384,
+            122
+          ],
+          "length": 129.2894059901949,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2529,
+            384,
+            248
+          ],
+          "ordered_position_2": [
+            -2504,
+            384,
+            374
+          ],
+          "length": 129.2894059901949,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2504,
+            384,
+            374
+          ],
+          "ordered_position_2": [
+            -2433,
+            384,
+            480
+          ],
+          "length": 128.41424709369448,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2433,
+            384,
+            480
+          ],
+          "ordered_position_2": [
+            -2327,
+            384,
+            551
+          ],
+          "length": 128.414246787857,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2327,
+            384,
+            551
+          ],
+          "ordered_position_2": [
+            -2201,
+            384,
+            576
+          ],
+          "length": 129.28940727521615,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            -2201,
+            384,
+            576
+          ],
+          "ordered_position_2": [
+            1912,
+            384,
+            -416
+          ],
+          "length": 4270.6937750849775,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            1912,
+            384,
+            -416
+          ],
+          "ordered_position_2": [
+            2038,
+            384,
+            -391
+          ],
+          "length": 129.2894074563846,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            2038,
+            384,
+            -391
+          ],
+          "ordered_position_2": [
+            2144,
+            384,
+            -320
+          ],
+          "length": 128.414246328164,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            2144,
+            384,
+            -320
+          ],
+          "ordered_position_2": [
+            2215,
+            384,
+            -214
+          ],
+          "length": 128.41424824396762,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            2215,
+            384,
+            -214
+          ],
+          "ordered_position_2": [
+            2240,
+            384,
+            -88
+          ],
+          "length": 129.2894075058092,
+          "out_reverse": false,
+          "in_reverse": true,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            2215,
+            384,
+            38
+          ],
+          "ordered_position_2": [
+            2240,
+            384,
+            -88
+          ],
+          "length": 129.2894075058092,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            2144,
+            384,
+            144
+          ],
+          "ordered_position_2": [
+            2215,
+            384,
+            38
+          ],
+          "length": 128.41424824396762,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            2038,
+            384,
+            215
+          ],
+          "ordered_position_2": [
+            2144,
+            384,
+            144
+          ],
+          "length": 128.414246328164,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            1912,
+            384,
+            240
+          ],
+          "ordered_position_2": [
+            2038,
+            384,
+            215
+          ],
+          "length": 129.2894074563846,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            664,
+            72,
+            240
+          ],
+          "ordered_position_2": [
+            1912,
+            384,
+            240
+          ],
+          "length": 1248.0,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": false
+        },
+        {
+          "ordered_position_1": [
+            548,
+            72,
+            240
+          ],
+          "ordered_position_2": [
+            664,
+            72,
+            240
+          ],
+          "length": 116.0,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": true
+        },
+        {
+          "ordered_position_1": [
+            516,
+            72,
+            240
+          ],
+          "ordered_position_2": [
+            548,
+            72,
+            240
+          ],
+          "length": 32.0,
+          "out_reverse": true,
+          "in_reverse": false,
+          "in_ground_graph": true
+        }
+      ]
+    },
+    {
+      "runway_direction": 1,
+      "native_inbound_ends": 0,
+      "native_outbound_ends": 2,
+      "outbound": {
+        "done": false,
+        "failed": true,
+        "sections": 0,
+        "pathfinder_calls": 1
+      },
+      "inbound": {
+        "done": false,
+        "failed": true,
+        "sections": 0,
+        "pathfinder_calls": 1
+      },
+      "opposing_shared_sections": []
+    },
+    {
+      "runway_direction": -1,
+      "native_inbound_ends": 2,
+      "native_outbound_ends": 0,
+      "outbound": {
+        "done": false,
+        "failed": true,
+        "sections": 0,
+        "pathfinder_calls": 1
+      },
+      "inbound": {
+        "done": false,
+        "failed": true,
+        "sections": 0,
+        "pathfinder_calls": 1
+      },
+      "opposing_shared_sections": []
+    }
+  ]
+}

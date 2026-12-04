@@ -1,0 +1,9 @@
+{
+  "source_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+  "profile": "modern-cadence",
+  "started_utc": "2026-12-03T21:12:15.052166+00:00",
+  "finished_utc": "2026-12-03T21:15:40.284150+00:00",
+  "returncode": 1,
+  "diagnostic_only": true,
+  "full_acceptance": false
+}

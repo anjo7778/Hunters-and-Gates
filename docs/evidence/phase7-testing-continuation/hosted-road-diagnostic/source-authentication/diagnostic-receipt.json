@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "frozen_source": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "frozen_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "original_ci_merge": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "diagnostic_commit": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+  "diagnostic_head": "6b5745366d889acde621fe042265ec2802fbad38",
+  "diagnostic_base": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "run_id": "47119723152",
+  "run_attempt": "1",
+  "github_job": "full-normal-road-observation",
+  "diagnostic_kind": "normal",
+  "active_patch": ".github/diagnostics/phase7-road-tick-observation.patch",
+  "scope": "Original full normal seed-24 journey with bounded read-only road observations; diagnostic only, not canonical acceptance",
+  "command": "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke",
+  "job_timeout_minutes": 60,
+  "process_timeout_minutes": 48,
+  "fixture_wall_seconds": 2700,
+  "ordinary_step_wall_seconds": 240,
+  "fixture_timeout_ticks": null,
+  "internal_timeout_ticks": null,
+  "retired_permission_replay_ticks": null,
+  "filter": null,
+  "heap_override": null,
+  "canonical_acceptance": false,
+  "stdout": "Original direct GitHub job stream; no tee or extra Gradle-output copy",
+  "full_job_log_retention": "Fetch completed original full job log through GitHub API after this job finishes",
+  "outcomes": {
+    "authenticate": "success",
+    "collect": "success",
+    "dependencies": "success",
+    "verify": "skipped",
+    "display": "success",
+    "command": "failure"
+  },
+  "retained_files": {
+    "original-modern-evidence/airport.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/airport.png",
+      "original_bytes": 618160,
+      "original_sha256": "ed77965a034eb3e93d42561c24e059c074a6b4eccce79d7ea1db4ba9372e0c9e",
+      "retained_bytes": 618160,
+      "retained_sha256": "ed77965a034eb3e93d42561c24e059c074a6b4eccce79d7ea1db4ba9372e0c9e",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/border_taxi_boarded.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/border_taxi_boarded.png",
+      "original_bytes": 540257,
+      "original_sha256": "dc7d54522c4f397a196aafd7f2eee69acfaf710c5a2680dd4e83cfc119dbb7cc",
+      "retained_bytes": 540257,
+      "retained_sha256": "dc7d54522c4f397a196aafd7f2eee69acfaf710c5a2680dd4e83cfc119dbb7cc",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/border_taxi_moving.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/border_taxi_moving.png",
+      "original_bytes": 552650,
+      "original_sha256": "7ba340a5ac582af4ffe0bc8de097ee2a544bf5f28593a3972abc016b4774579f",
+      "retained_bytes": 552650,
+      "retained_sha256": "7ba340a5ac582af4ffe0bc8de097ee2a544bf5f28593a3972abc016b4774579f",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/border_taxi_paid_ticket.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/border_taxi_paid_ticket.png",
+      "original_bytes": 112699,
+      "original_sha256": "4be450b7c4c8f01ef611281f29ae2922f58139bb6c4b1c4036cc8d81c13fbaf7",
+      "retained_bytes": 112699,
+      "retained_sha256": "4be450b7c4c8f01ef611281f29ae2922f58139bb6c4b1c4036cc8d81c13fbaf7",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/bus_boarded.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/bus_boarded.png",
+      "original_bytes": 575875,
+      "original_sha256": "5b11be01b5952b42f0abeef84e62ff22ac650934b20aa65db3e39cf309c0d81e",
+      "retained_bytes": 575875,
+      "retained_sha256": "5b11be01b5952b42f0abeef84e62ff22ac650934b20aa65db3e39cf309c0d81e",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/bus_moving.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/bus_moving.png",
+      "original_bytes": 330121,
+      "original_sha256": "d2314c0b90ff3965339de0db1517fdb7dbe35930029eba3f9a3b21a25d918363",
+      "retained_bytes": 330121,
+      "retained_sha256": "d2314c0b90ff3965339de0db1517fdb7dbe35930029eba3f9a3b21a25d918363",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/bus_paid_ticket.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/bus_paid_ticket.png",
+      "original_bytes": 127987,
+      "original_sha256": "a9e3a10702e44d87c8359ebb3da5b08d3d5048e6d57f95bb9ec112978bc653e6",
+      "retained_bytes": 127987,
+      "retained_sha256": "a9e3a10702e44d87c8359ebb3da5b08d3d5048e6d57f95bb9ec112978bc653e6",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/bus_terminal.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/bus_terminal.png",
+      "original_bytes": 83974,
+      "original_sha256": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a",
+      "retained_bytes": 83974,
+      "retained_sha256": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/creation.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/creation.png",
+      "original_bytes": 44984,
+      "original_sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+      "retained_bytes": 44984,
+      "retained_sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/diagnostic-latest.log.txt": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/diagnostic-latest.log.txt",
+      "original_bytes": 261280,
+      "original_sha256": "c5189be44e83316d1e61ac322e76cf236957f95cf1867b4c01a9c8920ce91a2f",
+      "retained_bytes": 261280,
+      "retained_sha256": "c5189be44e83316d1e61ac322e76cf236957f95cf1867b4c01a9c8920ce91a2f",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/diagnostic-watchdog-modern-smoke.txt": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/diagnostic-watchdog-modern-smoke.txt",
+      "original_bytes": 30064,
+      "original_sha256": "56a901e3a5d53121d007383aaab4b2f009d0a8fac1b4042989deaab3ff1d1155",
+      "retained_bytes": 30064,
+      "retained_sha256": "56a901e3a5d53121d007383aaab4b2f009d0a8fac1b4042989deaab3ff1d1155",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/hospital.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/hospital.png",
+      "original_bytes": 1157912,
+      "original_sha256": "ed512cb5eba35cea596d468c5672196983326fca009db9afe733ed28a0b3746e",
+      "retained_bytes": 1157912,
+      "retained_sha256": "ed512cb5eba35cea596d468c5672196983326fca009db9afe733ed28a0b3746e",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/hospital_treatment.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/hospital_treatment.png",
+      "original_bytes": 85247,
+      "original_sha256": "902727fa3691283cf29358c2f099a8a271be49f8ab425739825a2bd0b3c44502",
+      "retained_bytes": 85247,
+      "retained_sha256": "902727fa3691283cf29358c2f099a8a271be49f8ab425739825a2bd0b3c44502",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/international_train_leg1_arrival.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/international_train_leg1_arrival.png",
+      "original_bytes": 194338,
+      "original_sha256": "d084c657ed9e58ef9ded996b04c8d2db4e503667a85550f063029b6cdc25170c",
+      "retained_bytes": 194338,
+      "retained_sha256": "d084c657ed9e58ef9ded996b04c8d2db4e503667a85550f063029b6cdc25170c",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/international_train_leg1_boarded.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/international_train_leg1_boarded.png",
+      "original_bytes": 269322,
+      "original_sha256": "1bfdb5443e742fecc41544a2033e58272a8ce5340b4b4b37ad844e1922bfe335",
+      "retained_bytes": 269322,
+      "retained_sha256": "1bfdb5443e742fecc41544a2033e58272a8ce5340b4b4b37ad844e1922bfe335",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/international_train_leg1_moving.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/international_train_leg1_moving.png",
+      "original_bytes": 322409,
+      "original_sha256": "a43923a1eb7f29f773e7ba745fc06e3527fe79ce8fc92a4930642eadcd5a7472",
+      "retained_bytes": 322409,
+      "retained_sha256": "a43923a1eb7f29f773e7ba745fc06e3527fe79ce8fc92a4930642eadcd5a7472",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/international_train_ticket.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/international_train_ticket.png",
+      "original_bytes": 121737,
+      "original_sha256": "a999f638d9432d19462f1cc81fcc970c09336d7f1d61942a8fe2cd1791966846",
+      "retained_bytes": 121737,
+      "retained_sha256": "a999f638d9432d19462f1cc81fcc970c09336d7f1d61942a8fe2cd1791966846",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/metro_transfer_leg1_arrival.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/metro_transfer_leg1_arrival.png",
+      "original_bytes": 520600,
+      "original_sha256": "9c79edf625b957b5809682a3f668614525d167c7873309284aa26a08935c3eb5",
+      "retained_bytes": 520600,
+      "retained_sha256": "9c79edf625b957b5809682a3f668614525d167c7873309284aa26a08935c3eb5",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/metro_transfer_leg1_boarded.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/metro_transfer_leg1_boarded.png",
+      "original_bytes": 242803,
+      "original_sha256": "14672033b4f163928ea01ae1549ecc07a371f122400f48bb30132dba0cb00701",
+      "retained_bytes": 242803,
+      "retained_sha256": "14672033b4f163928ea01ae1549ecc07a371f122400f48bb30132dba0cb00701",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/metro_transfer_leg1_moving.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/metro_transfer_leg1_moving.png",
+      "original_bytes": 351920,
+      "original_sha256": "f26f0cd4bf0869897656161917a999f8060434edb2f3de2309d074dfab652bea",
+      "retained_bytes": 351920,
+      "retained_sha256": "f26f0cd4bf0869897656161917a999f8060434edb2f3de2309d074dfab652bea",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/metro_transfer_leg2_arrival.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/metro_transfer_leg2_arrival.png",
+      "original_bytes": 246493,
+      "original_sha256": "c5d4967185273466d9db6d3ed151da84ad9dd6d81c5278a0dd80f9c7494e6872",
+      "retained_bytes": 246493,
+      "retained_sha256": "c5d4967185273466d9db6d3ed151da84ad9dd6d81c5278a0dd80f9c7494e6872",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/metro_transfer_leg2_boarded.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/metro_transfer_leg2_boarded.png",
+      "original_bytes": 246900,
+      "original_sha256": "6cc4198d1ebe1e94023f71e5fac0995b145da857db5fd8d61abf8be98c862e6e",
+      "retained_bytes": 246900,
+      "retained_sha256": "6cc4198d1ebe1e94023f71e5fac0995b145da857db5fd8d61abf8be98c862e6e",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/metro_transfer_leg2_moving.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/metro_transfer_leg2_moving.png",
+      "original_bytes": 401737,
+      "original_sha256": "1d9aed2a1bff69355d9eb317cbfbf6b886a39e852a94eab0143f990d8f434d9e",
+      "retained_bytes": 401737,
+      "retained_sha256": "1d9aed2a1bff69355d9eb317cbfbf6b886a39e852a94eab0143f990d8f434d9e",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/metro_transfer_ticket.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/metro_transfer_ticket.png",
+      "original_bytes": 111463,
+      "original_sha256": "9cb07f4c819b7f259888135b63c5a4c06fa648fba36e68ad03b17598bf6b7ffe",
+      "retained_bytes": 111463,
+      "retained_sha256": "9cb07f4c819b7f259888135b63c5a4c06fa648fba36e68ad03b17598bf6b7ffe",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/parking.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/parking.png",
+      "original_bytes": 1021435,
+      "original_sha256": "9ef435e2e368f27ee9c1208dec7452b41b6596e429e8eb9bd5799d97309af500",
+      "retained_bytes": 1021435,
+      "retained_sha256": "9ef435e2e368f27ee9c1208dec7452b41b6596e429e8eb9bd5799d97309af500",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/passenger_flight_ticket.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/passenger_flight_ticket.png",
+      "original_bytes": 95696,
+      "original_sha256": "20a86a19a30db9e8cfe231f3fa5cdab0f499566fbfdc4c2d335fbbda227617de",
+      "retained_bytes": 95696,
+      "retained_sha256": "20a86a19a30db9e8cfe231f3fa5cdab0f499566fbfdc4c2d335fbbda227617de",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/penthouse.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/penthouse.png",
+      "original_bytes": 295472,
+      "original_sha256": "d302197365ef6c5f742c2e97c582ddf7618a12d207c24f06791c0334972e5d41",
+      "retained_bytes": 295472,
+      "retained_sha256": "d302197365ef6c5f742c2e97c582ddf7618a12d207c24f06791c0334972e5d41",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/property_offer.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/property_offer.png",
+      "original_bytes": 123276,
+      "original_sha256": "dd2f6e737a911907b781511b5243a77afe5b07565210c76ad8659e6a1ec49e39",
+      "retained_bytes": 123276,
+      "retained_sha256": "dd2f6e737a911907b781511b5243a77afe5b07565210c76ad8659e6a1ec49e39",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/property_owned.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/property_owned.png",
+      "original_bytes": 102203,
+      "original_sha256": "4ea0c92a62a7848474c0c8c5624f956256e8157c9ddbc24d537233d53a883f1c",
+      "retained_bytes": 102203,
+      "retained_sha256": "4ea0c92a62a7848474c0c8c5624f956256e8157c9ddbc24d537233d53a883f1c",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/rail_station.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/rail_station.png",
+      "original_bytes": 200517,
+      "original_sha256": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629",
+      "retained_bytes": 200517,
+      "retained_sha256": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/result.json": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/result.json",
+      "original_bytes": 729913,
+      "original_sha256": "a34b5cacecafc3dffb525c2651d8f4c29d352cd034706ec91ef524050ead1983",
+      "retained_bytes": 729913,
+      "retained_sha256": "a34b5cacecafc3dffb525c2651d8f4c29d352cd034706ec91ef524050ead1983",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/return_train_leg1_arrival.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/return_train_leg1_arrival.png",
+      "original_bytes": 235964,
+      "original_sha256": "aa828baa05b216a52887f624539e93a86af394b603227af6bcd862807663551b",
+      "retained_bytes": 235964,
+      "retained_sha256": "aa828baa05b216a52887f624539e93a86af394b603227af6bcd862807663551b",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/return_train_leg1_boarded.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/return_train_leg1_boarded.png",
+      "original_bytes": 248208,
+      "original_sha256": "6d66781fc2fc336e5f52c78acce91188d19ccc3e5db5f608deec806c5898b762",
+      "retained_bytes": 248208,
+      "retained_sha256": "6d66781fc2fc336e5f52c78acce91188d19ccc3e5db5f608deec806c5898b762",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/return_train_leg1_moving.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/return_train_leg1_moving.png",
+      "original_bytes": 371607,
+      "original_sha256": "d4ca82f94cd9bfd6f3537a34361a1aacb9379c490840d506fbeeb23b413759a2",
+      "retained_bytes": 371607,
+      "retained_sha256": "d4ca82f94cd9bfd6f3537a34361a1aacb9379c490840d506fbeeb23b413759a2",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/return_train_ticket.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/return_train_ticket.png",
+      "original_bytes": 117790,
+      "original_sha256": "d5995d9194e604a1001ad5887b178c9ebc4a3d76bc11f0e12037a07f450ce85f",
+      "retained_bytes": 117790,
+      "retained_sha256": "d5995d9194e604a1001ad5887b178c9ebc4a3d76bc11f0e12037a07f450ce85f",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/road_directions_active.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/road_directions_active.png",
+      "original_bytes": 128829,
+      "original_sha256": "79b7a414f0e4c4850618f9326e394e90185ff7ee2f14442b6de46e44cfb55c74",
+      "retained_bytes": 128829,
+      "retained_sha256": "79b7a414f0e4c4850618f9326e394e90185ff7ee2f14442b6de46e44cfb55c74",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/shop_purchase.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/shop_purchase.png",
+      "original_bytes": 83506,
+      "original_sha256": "a3d82c4ee08f9edc86a9c3c375b04cb5364a60f50678f75ee6f7d02e22dc004a",
+      "retained_bytes": 83506,
+      "retained_sha256": "a3d82c4ee08f9edc86a9c3c375b04cb5364a60f50678f75ee6f7d02e22dc004a",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/supermarket.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/supermarket.png",
+      "original_bytes": 182269,
+      "original_sha256": "682ff5fcd9ecc9dd8e13ff31e058dea5352622bad02233f7f04672013db8e5e3",
+      "retained_bytes": 182269,
+      "retained_sha256": "682ff5fcd9ecc9dd8e13ff31e058dea5352622bad02233f7f04672013db8e5e3",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/training_center.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/training_center.png",
+      "original_bytes": 377111,
+      "original_sha256": "b6d65816341a3d1f02d80afdfb53be31b2c5c5bb51fbfc92ec87fc2cc5adb2db",
+      "retained_bytes": 377111,
+      "retained_sha256": "b6d65816341a3d1f02d80afdfb53be31b2c5c5bb51fbfc92ec87fc2cc5adb2db",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/training_systems.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/training_systems.png",
+      "original_bytes": 74136,
+      "original_sha256": "46bd5afccb334ae922587405efedfef0437076274f1c510ef8d560fc0ada2288",
+      "retained_bytes": 74136,
+      "retained_sha256": "46bd5afccb334ae922587405efedfef0437076274f1c510ef8d560fc0ada2288",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/vehicle_ambulance.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/vehicle_ambulance.png",
+      "original_bytes": 618053,
+      "original_sha256": "b2a201b16304318dc3b54192eb81d4e64b4408885823b6b8a61cc99329a1d1ea",
+      "retained_bytes": 618053,
+      "retained_sha256": "b2a201b16304318dc3b54192eb81d4e64b4408885823b6b8a61cc99329a1d1ea",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/vehicle_city_bus.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/vehicle_city_bus.png",
+      "original_bytes": 611624,
+      "original_sha256": "ac330f078f018623c774eb5eac3196de942b3bc420d4f21c72340540362a78d2",
+      "retained_bytes": 611624,
+      "retained_sha256": "ac330f078f018623c774eb5eac3196de942b3bc420d4f21c72340540362a78d2",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/vehicle_city_car.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/vehicle_city_car.png",
+      "original_bytes": 620765,
+      "original_sha256": "4e2a9ae7b5c6026d14d9f5a8f169d14cde4b76ca8707bfe705f92fd0d073e75b",
+      "retained_bytes": 620765,
+      "retained_sha256": "4e2a9ae7b5c6026d14d9f5a8f169d14cde4b76ca8707bfe705f92fd0d073e75b",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/vehicle_city_taxi.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/vehicle_city_taxi.png",
+      "original_bytes": 620760,
+      "original_sha256": "ebaff0288aca0140bf39020e31572d2fef48cbd5a7edea2c41a082d9af511b06",
+      "retained_bytes": 620760,
+      "retained_sha256": "ebaff0288aca0140bf39020e31572d2fef48cbd5a7edea2c41a082d9af511b06",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/vehicle_delivery_van.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/vehicle_delivery_van.png",
+      "original_bytes": 616186,
+      "original_sha256": "f7fd90e04e89d971496accc3ff2a785f0e267c6861f3c1a340bf9fdee29fcbbb",
+      "retained_bytes": 616186,
+      "retained_sha256": "f7fd90e04e89d971496accc3ff2a785f0e267c6861f3c1a340bf9fdee29fcbbb",
+      "compression": "unchanged original bytes"
+    },
+    "original-modern-evidence/vehicle_freight_truck.png": {
+      "original_path": "addon/build/modern-test-world/modern-evidence/vehicle_freight_truck.png",
+      "original_bytes": 616726,
+      "original_sha256": "5c74dedab4ac05b5ae8d348c0425e03ffa1b62880c00e02245d1835ef36acc13",
+      "retained_bytes": 616726,
+      "retained_sha256": "5c74dedab4ac05b5ae8d348c0425e03ffa1b62880c00e02245d1835ef36acc13",
+      "compression": "unchanged original bytes"
+    },
+    "original-runtime-logs/logs/debug.log.gz": {
+      "original_path": "addon/build/modern-test-world/logs/debug.log",
+      "original_bytes": 4241810,
+      "original_sha256": "04e7ec7980461b64deae29490193aaeb6273d3686e7d7d3a6d23a31a1e61f413",
+      "retained_bytes": 174325,
+      "retained_sha256": "a70a9b686854e5ac1131e3ad4396e28f0ec3921be9ac3a3ac7820c26f8c22112",
+      "compression": "gzip; complete original bytes"
+    },
+    "original-runtime-logs/logs/latest.log.gz": {
+      "original_path": "addon/build/modern-test-world/logs/latest.log",
+      "original_bytes": 4241810,
+      "original_sha256": "04e7ec7980461b64deae29490193aaeb6273d3686e7d7d3a6d23a31a1e61f413",
+      "retained_bytes": 174325,
+      "retained_sha256": "a70a9b686854e5ac1131e3ad4396e28f0ec3921be9ac3a3ac7820c26f8c22112",
+      "compression": "gzip; complete original bytes"
+    },
+    "original-runtime-logs/modern-gc.log.gz": {
+      "original_path": "addon/build/modern-test-world/modern-gc.log",
+      "original_bytes": 201057,
+      "original_sha256": "d356061e59435c615dabc2d544cc489f452ab621cf4e50e5fd04954353f74358",
+      "retained_bytes": 33207,
+      "retained_sha256": "e9d82ac4f0fdc221e1f6a081d671fc585c489ec9e9122c3a84cd6193f2b6cd10",
+      "compression": "gzip; complete original bytes"
+    },
+    "source-after-run/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": {
+      "original_path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java",
+      "original_bytes": 11780,
+      "original_sha256": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+      "retained_bytes": 11780,
+      "retained_sha256": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+      "compression": "unchanged original bytes"
+    },
+    "source-after-run/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+      "original_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "original_bytes": 52676,
+      "original_sha256": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10",
+      "retained_bytes": 52676,
+      "retained_sha256": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10",
+      "compression": "unchanged original bytes"
+    },
+    "reviewed-observation.patch": {
+      "original_path": ".github/diagnostics/phase7-road-tick-observation.patch",
+      "original_bytes": 15771,
+      "original_sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+      "retained_bytes": 15771,
+      "retained_sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+      "compression": "unchanged original bytes"
+    }
+  },
+  "missing_files": [],
+  "command_exit_code": 1,
+  "verifier_exit_code": null,
+  "original_report": {
+    "status": "failed",
+    "source_commit": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+    "current_step": "walk through the actual native open doors for passenger_flight leg 1",
+    "error": "Disposable city fixture watchdog: total deadline exceeded",
+    "recorded_at": "2026-12-03T14:37:20.514602244Z",
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 900,
+      "step_elapsed_ms": 3306,
+      "total_elapsed_ms": 2700010,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 2700000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    }
+  },
+  "original_check_count": 900,
+  "original_screenshot_count": 43,
+  "original_png_count": 43,
+  "target_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10"
+  },
+  "patch_sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+  "tracked_worktree_diff": [
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java"
+  ],
+  "untracked_worktree_files": [
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java"
+  ],
+  "unchanged_tracked_files_reverified": 3188,
+  "collection_status": "complete",
+  "artifact_file_sha256": {
+    "applied-tracked-source.diff": "af6c239ce55099baf3c5464877a04fcb3947dc4faa229114d0b030bfd02927f2",
+    "authenticated-files.json.gz": "6e542eb79a9b69deb85f39e5ff7a4fb878231fabb47f796b5a0e0f23d6522900",
+    "command-exit-code.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "original-modern-evidence/airport.png": "ed77965a034eb3e93d42561c24e059c074a6b4eccce79d7ea1db4ba9372e0c9e",
+    "original-modern-evidence/border_taxi_boarded.png": "dc7d54522c4f397a196aafd7f2eee69acfaf710c5a2680dd4e83cfc119dbb7cc",
+    "original-modern-evidence/border_taxi_moving.png": "7ba340a5ac582af4ffe0bc8de097ee2a544bf5f28593a3972abc016b4774579f",
+    "original-modern-evidence/border_taxi_paid_ticket.png": "4be450b7c4c8f01ef611281f29ae2922f58139bb6c4b1c4036cc8d81c13fbaf7",
+    "original-modern-evidence/bus_boarded.png": "5b11be01b5952b42f0abeef84e62ff22ac650934b20aa65db3e39cf309c0d81e",
+    "original-modern-evidence/bus_moving.png": "d2314c0b90ff3965339de0db1517fdb7dbe35930029eba3f9a3b21a25d918363",
+    "original-modern-evidence/bus_paid_ticket.png": "a9e3a10702e44d87c8359ebb3da5b08d3d5048e6d57f95bb9ec112978bc653e6",
+    "original-modern-evidence/bus_terminal.png": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a",
+    "original-modern-evidence/creation.png": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+    "original-modern-evidence/diagnostic-latest.log.txt": "c5189be44e83316d1e61ac322e76cf236957f95cf1867b4c01a9c8920ce91a2f",
+    "original-modern-evidence/diagnostic-watchdog-modern-smoke.txt": "56a901e3a5d53121d007383aaab4b2f009d0a8fac1b4042989deaab3ff1d1155",
+    "original-modern-evidence/hospital.png": "ed512cb5eba35cea596d468c5672196983326fca009db9afe733ed28a0b3746e",
+    "original-modern-evidence/hospital_treatment.png": "902727fa3691283cf29358c2f099a8a271be49f8ab425739825a2bd0b3c44502",
+    "original-modern-evidence/international_train_leg1_arrival.png": "d084c657ed9e58ef9ded996b04c8d2db4e503667a85550f063029b6cdc25170c",
+    "original-modern-evidence/international_train_leg1_boarded.png": "1bfdb5443e742fecc41544a2033e58272a8ce5340b4b4b37ad844e1922bfe335",
+    "original-modern-evidence/international_train_leg1_moving.png": "a43923a1eb7f29f773e7ba745fc06e3527fe79ce8fc92a4930642eadcd5a7472",
+    "original-modern-evidence/international_train_ticket.png": "a999f638d9432d19462f1cc81fcc970c09336d7f1d61942a8fe2cd1791966846",
+    "original-modern-evidence/metro_transfer_leg1_arrival.png": "9c79edf625b957b5809682a3f668614525d167c7873309284aa26a08935c3eb5",
+    "original-modern-evidence/metro_transfer_leg1_boarded.png": "14672033b4f163928ea01ae1549ecc07a371f122400f48bb30132dba0cb00701",
+    "original-modern-evidence/metro_transfer_leg1_moving.png": "f26f0cd4bf0869897656161917a999f8060434edb2f3de2309d074dfab652bea",
+    "original-modern-evidence/metro_transfer_leg2_arrival.png": "c5d4967185273466d9db6d3ed151da84ad9dd6d81c5278a0dd80f9c7494e6872",
+    "original-modern-evidence/metro_transfer_leg2_boarded.png": "6cc4198d1ebe1e94023f71e5fac0995b145da857db5fd8d61abf8be98c862e6e",
+    "original-modern-evidence/metro_transfer_leg2_moving.png": "1d9aed2a1bff69355d9eb317cbfbf6b886a39e852a94eab0143f990d8f434d9e",
+    "original-modern-evidence/metro_transfer_ticket.png": "9cb07f4c819b7f259888135b63c5a4c06fa648fba36e68ad03b17598bf6b7ffe",
+    "original-modern-evidence/parking.png": "9ef435e2e368f27ee9c1208dec7452b41b6596e429e8eb9bd5799d97309af500",
+    "original-modern-evidence/passenger_flight_ticket.png": "20a86a19a30db9e8cfe231f3fa5cdab0f499566fbfdc4c2d335fbbda227617de",
+    "original-modern-evidence/penthouse.png": "d302197365ef6c5f742c2e97c582ddf7618a12d207c24f06791c0334972e5d41",
+    "original-modern-evidence/property_offer.png": "dd2f6e737a911907b781511b5243a77afe5b07565210c76ad8659e6a1ec49e39",
+    "original-modern-evidence/property_owned.png": "4ea0c92a62a7848474c0c8c5624f956256e8157c9ddbc24d537233d53a883f1c",
+    "original-modern-evidence/rail_station.png": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629",
+    "original-modern-evidence/result.json": "a34b5cacecafc3dffb525c2651d8f4c29d352cd034706ec91ef524050ead1983",
+    "original-modern-evidence/return_train_leg1_arrival.png": "aa828baa05b216a52887f624539e93a86af394b603227af6bcd862807663551b",
+    "original-modern-evidence/return_train_leg1_boarded.png": "6d66781fc2fc336e5f52c78acce91188d19ccc3e5db5f608deec806c5898b762",
+    "original-modern-evidence/return_train_leg1_moving.png": "d4ca82f94cd9bfd6f3537a34361a1aacb9379c490840d506fbeeb23b413759a2",
+    "original-modern-evidence/return_train_ticket.png": "d5995d9194e604a1001ad5887b178c9ebc4a3d76bc11f0e12037a07f450ce85f",
+    "original-modern-evidence/road_directions_active.png": "79b7a414f0e4c4850618f9326e394e90185ff7ee2f14442b6de46e44cfb55c74",
+    "original-modern-evidence/shop_purchase.png": "a3d82c4ee08f9edc86a9c3c375b04cb5364a60f50678f75ee6f7d02e22dc004a",
+    "original-modern-evidence/supermarket.png": "682ff5fcd9ecc9dd8e13ff31e058dea5352622bad02233f7f04672013db8e5e3",
+    "original-modern-evidence/training_center.png": "b6d65816341a3d1f02d80afdfb53be31b2c5c5bb51fbfc92ec87fc2cc5adb2db",
+    "original-modern-evidence/training_systems.png": "46bd5afccb334ae922587405efedfef0437076274f1c510ef8d560fc0ada2288",
+    "original-modern-evidence/vehicle_ambulance.png": "b2a201b16304318dc3b54192eb81d4e64b4408885823b6b8a61cc99329a1d1ea",
+    "original-modern-evidence/vehicle_city_bus.png": "ac330f078f018623c774eb5eac3196de942b3bc420d4f21c72340540362a78d2",
+    "original-modern-evidence/vehicle_city_car.png": "4e2a9ae7b5c6026d14d9f5a8f169d14cde4b76ca8707bfe705f92fd0d073e75b",
+    "original-modern-evidence/vehicle_city_taxi.png": "ebaff0288aca0140bf39020e31572d2fef48cbd5a7edea2c41a082d9af511b06",
+    "original-modern-evidence/vehicle_delivery_van.png": "f7fd90e04e89d971496accc3ff2a785f0e267c6861f3c1a340bf9fdee29fcbbb",
+    "original-modern-evidence/vehicle_freight_truck.png": "5c74dedab4ac05b5ae8d348c0425e03ffa1b62880c00e02245d1835ef36acc13",
+    "original-runtime-logs/logs/debug.log.gz": "a70a9b686854e5ac1131e3ad4396e28f0ec3921be9ac3a3ac7820c26f8c22112",
+    "original-runtime-logs/logs/latest.log.gz": "a70a9b686854e5ac1131e3ad4396e28f0ec3921be9ac3a3ac7820c26f8c22112",
+    "original-runtime-logs/modern-gc.log.gz": "e9d82ac4f0fdc221e1f6a081d671fc585c489ec9e9122c3a84cd6193f2b6cd10",
+    "reviewed-observation.patch": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+    "source-after-run/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+    "source-after-run/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10",
+    "source-authentication.json": "0232a0d4becffb179162c282a02298032f3457a397f761c885310caa22d20b3a",
+    "source-before-run/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+    "source-before-run/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10"
+  }
+}

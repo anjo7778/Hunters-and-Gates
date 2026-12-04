@@ -1,0 +1,1044 @@
+[
+  {
+    "name": "airport",
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/facility-visual-review/original/airport.png",
+    "archive_member": "airport.png",
+    "bytes": 768304,
+    "sha256": "a3d298984f88e5c472bf79d6dc9c6585620af72083b910f3ea0194e9447e8417",
+    "world_frame": 3739,
+    "facility": "f/1/0/airport/0",
+    "readiness": {
+      "logged_transitions": 10,
+      "facility": "f/1/0/airport/0",
+      "ready": true,
+      "camera": {
+        "roll": 0.0,
+        "requested_feet": [
+          575.5,
+          95.0,
+          150.0
+        ],
+        "matches": true,
+        "detached": false,
+        "yaw": 0.0,
+        "initialized": true,
+        "actual_eye": [
+          575.5,
+          96.61999988555908,
+          150.0
+        ],
+        "pitch": 28.0,
+        "same_player": true,
+        "requested_eye": [
+          575.5,
+          96.62000000476837,
+          150.0
+        ]
+      },
+      "dimension": "minecraft:overworld",
+      "player_position": [
+        575.5,
+        95.0,
+        150.0
+      ],
+      "visible_section_count": 163,
+      "samples": [
+        {
+          "role": "terminal",
+          "actual": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            578,
+            72,
+            176
+          ],
+          "expected": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]"
+        },
+        {
+          "role": "headroom",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            575,
+            73,
+            176
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "entrance",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            575,
+            72,
+            176
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "foundation",
+          "actual": "Block{minecraft:gray_concrete}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            575,
+            71,
+            176
+          ],
+          "expected": "Block{minecraft:gray_concrete}"
+        }
+      ],
+      "reason": "ready",
+      "sections": [
+        {
+          "requested_origin": [
+            576,
+            64,
+            176
+          ],
+          "actual_origin": [
+            576,
+            64,
+            176
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        },
+        {
+          "requested_origin": [
+            560,
+            64,
+            176
+          ],
+          "actual_origin": [
+            560,
+            64,
+            176
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        }
+      ],
+      "policy": "native_facility_capture_readiness_v1",
+      "player_eye_height": 1.6200000047683716,
+      "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+      "camera_type": "FIRST_PERSON",
+      "view_section_count": 2904,
+      "log_limit": 32
+    }
+  },
+  {
+    "name": "bus_terminal",
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/facility-visual-review/original/bus_terminal.png",
+    "archive_member": "bus_terminal.png",
+    "bytes": 1188207,
+    "sha256": "b804d9689a25fca02737d9534d7c76630127c5a5d874c699c28374f767eed127",
+    "world_frame": 1905,
+    "facility": "f/1/0/bus_terminal/0",
+    "readiness": {
+      "logged_transitions": 7,
+      "facility": "f/1/0/bus_terminal/0",
+      "ready": true,
+      "camera": {
+        "roll": 0.0,
+        "requested_feet": [
+          543.5,
+          95.0,
+          -58.0
+        ],
+        "matches": true,
+        "detached": false,
+        "yaw": 0.0,
+        "initialized": true,
+        "actual_eye": [
+          543.5,
+          96.61999988555908,
+          -58.0
+        ],
+        "pitch": 28.0,
+        "same_player": true,
+        "requested_eye": [
+          543.5,
+          96.62000000476837,
+          -58.0
+        ]
+      },
+      "dimension": "minecraft:overworld",
+      "player_position": [
+        543.5,
+        95.0,
+        -58.0
+      ],
+      "visible_section_count": 187,
+      "samples": [
+        {
+          "role": "foundation",
+          "actual": "Block{minecraft:smooth_stone}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            528,
+            71,
+            -8
+          ],
+          "expected": "Block{minecraft:smooth_stone}"
+        },
+        {
+          "role": "terminal",
+          "actual": "Block{minecraft:lectern}[facing=west,has_book=false,powered=false]",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            528,
+            72,
+            -5
+          ],
+          "expected": "Block{minecraft:lectern}[facing=west,has_book=false,powered=false]"
+        },
+        {
+          "role": "headroom",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            528,
+            73,
+            -8
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "entrance",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            528,
+            72,
+            -8
+          ],
+          "expected": "Block{minecraft:air}"
+        }
+      ],
+      "reason": "ready",
+      "sections": [
+        {
+          "requested_origin": [
+            528,
+            64,
+            -16
+          ],
+          "actual_origin": [
+            528,
+            64,
+            -16
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        }
+      ],
+      "policy": "native_facility_capture_readiness_v1",
+      "player_eye_height": 1.6200000047683716,
+      "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+      "camera_type": "FIRST_PERSON",
+      "view_section_count": 2904,
+      "log_limit": 32
+    }
+  },
+  {
+    "name": "hospital",
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/facility-visual-review/original/hospital.png",
+    "archive_member": "hospital.png",
+    "bytes": 1340409,
+    "sha256": "f29c8acf23fdf366a794e37c6f22d172d6ce0b3af4d2ec19b1e887e71912137b",
+    "world_frame": 4278,
+    "facility": "f/1/0/hospital/0",
+    "readiness": {
+      "logged_transitions": 19,
+      "facility": "f/1/0/hospital/0",
+      "ready": true,
+      "camera": {
+        "roll": 0.0,
+        "requested_feet": [
+          303.5,
+          98.0,
+          -106.0
+        ],
+        "matches": true,
+        "detached": false,
+        "yaw": 0.0,
+        "initialized": true,
+        "actual_eye": [
+          303.5,
+          99.61999988555908,
+          -106.0
+        ],
+        "pitch": 28.0,
+        "same_player": true,
+        "requested_eye": [
+          303.5,
+          99.62000000476837,
+          -106.0
+        ]
+      },
+      "dimension": "minecraft:overworld",
+      "player_position": [
+        303.5,
+        98.0,
+        -106.0
+      ],
+      "visible_section_count": 265,
+      "samples": [
+        {
+          "role": "terminal",
+          "actual": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            319,
+            72,
+            -53
+          ],
+          "expected": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]"
+        },
+        {
+          "role": "headroom",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            319,
+            73,
+            -56
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "entrance",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            319,
+            72,
+            -56
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "foundation",
+          "actual": "Block{minecraft:smooth_stone}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            319,
+            71,
+            -56
+          ],
+          "expected": "Block{minecraft:smooth_stone}"
+        }
+      ],
+      "reason": "ready",
+      "sections": [
+        {
+          "requested_origin": [
+            304,
+            64,
+            -64
+          ],
+          "actual_origin": [
+            304,
+            64,
+            -64
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        }
+      ],
+      "policy": "native_facility_capture_readiness_v1",
+      "player_eye_height": 1.6200000047683716,
+      "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+      "camera_type": "FIRST_PERSON",
+      "view_section_count": 2904,
+      "log_limit": 32
+    }
+  },
+  {
+    "name": "parking",
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/facility-visual-review/original/parking.png",
+    "archive_member": "parking.png",
+    "bytes": 1027791,
+    "sha256": "13311e824afa06cc03262d2df1be0ad9c2c3a8ed41d0082d4fc9c692704030ab",
+    "world_frame": 5616,
+    "facility": "f/1/0/parking/0",
+    "readiness": {
+      "logged_transitions": 26,
+      "facility": "f/1/0/parking/0",
+      "ready": true,
+      "camera": {
+        "roll": 0.0,
+        "requested_feet": [
+          271.5,
+          95.0,
+          -170.0
+        ],
+        "matches": true,
+        "detached": false,
+        "yaw": 0.0,
+        "initialized": true,
+        "actual_eye": [
+          271.5,
+          96.61999988555908,
+          -170.0
+        ],
+        "pitch": 28.0,
+        "same_player": true,
+        "requested_eye": [
+          271.5,
+          96.62000000476837,
+          -170.0
+        ]
+      },
+      "dimension": "minecraft:overworld",
+      "player_position": [
+        271.5,
+        95.0,
+        -170.0
+      ],
+      "visible_section_count": 232,
+      "samples": [
+        {
+          "role": "terminal",
+          "actual": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            287,
+            72,
+            -125
+          ],
+          "expected": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]"
+        },
+        {
+          "role": "headroom",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            287,
+            73,
+            -128
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "entrance",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            287,
+            72,
+            -128
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "foundation",
+          "actual": "Block{minecraft:gray_concrete}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            287,
+            71,
+            -128
+          ],
+          "expected": "Block{minecraft:gray_concrete}"
+        }
+      ],
+      "reason": "ready",
+      "sections": [
+        {
+          "requested_origin": [
+            272,
+            64,
+            -128
+          ],
+          "actual_origin": [
+            272,
+            64,
+            -128
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        }
+      ],
+      "policy": "native_facility_capture_readiness_v1",
+      "player_eye_height": 1.6200000047683716,
+      "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+      "camera_type": "FIRST_PERSON",
+      "view_section_count": 2904,
+      "log_limit": 32
+    }
+  },
+  {
+    "name": "penthouse",
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/facility-visual-review/original/penthouse.png",
+    "archive_member": "penthouse.png",
+    "bytes": 620924,
+    "sha256": "920ec38fe4abe25aaaad5ec6b2f32eeb999a479d170fea432cd49f9ca029c132",
+    "world_frame": 3996,
+    "facility": "f/1/0/penthouse/0",
+    "readiness": {
+      "logged_transitions": 13,
+      "facility": "f/1/0/penthouse/0",
+      "ready": true,
+      "camera": {
+        "roll": 0.0,
+        "requested_feet": [
+          207.5,
+          133.0,
+          -138.0
+        ],
+        "matches": true,
+        "detached": false,
+        "yaw": 0.0,
+        "initialized": true,
+        "actual_eye": [
+          207.5,
+          134.61999988555908,
+          -138.0
+        ],
+        "pitch": 28.0,
+        "same_player": true,
+        "requested_eye": [
+          207.5,
+          134.62000000476837,
+          -138.0
+        ]
+      },
+      "dimension": "minecraft:overworld",
+      "player_position": [
+        207.5,
+        133.0,
+        -138.0
+      ],
+      "visible_section_count": 282,
+      "samples": [
+        {
+          "role": "terminal",
+          "actual": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            223,
+            72,
+            -93
+          ],
+          "expected": "Block{minecraft:lectern}[facing=east,has_book=false,powered=false]"
+        },
+        {
+          "role": "headroom",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            223,
+            73,
+            -96
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "entrance",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            223,
+            72,
+            -96
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "foundation",
+          "actual": "Block{minecraft:smooth_stone}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            223,
+            71,
+            -96
+          ],
+          "expected": "Block{minecraft:smooth_stone}"
+        }
+      ],
+      "reason": "ready",
+      "sections": [
+        {
+          "requested_origin": [
+            208,
+            64,
+            -96
+          ],
+          "actual_origin": [
+            208,
+            64,
+            -96
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        }
+      ],
+      "policy": "native_facility_capture_readiness_v1",
+      "player_eye_height": 1.6200000047683716,
+      "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+      "camera_type": "FIRST_PERSON",
+      "view_section_count": 2904,
+      "log_limit": 32
+    }
+  },
+  {
+    "name": "rail_station",
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/facility-visual-review/original/rail_station.png",
+    "archive_member": "rail_station.png",
+    "bytes": 774513,
+    "sha256": "0570080bb610a58c003a721d6cb198a83554616881ac80aa3e29080f789065b7",
+    "world_frame": 1283,
+    "facility": "f/1/0/rail_station/0",
+    "readiness": {
+      "logged_transitions": 4,
+      "facility": "f/1/0/rail_station/0",
+      "ready": true,
+      "camera": {
+        "roll": 0.0,
+        "requested_feet": [
+          423.5,
+          95.0,
+          -170.0
+        ],
+        "matches": true,
+        "detached": false,
+        "yaw": 0.0,
+        "initialized": true,
+        "actual_eye": [
+          423.5,
+          96.61999988555908,
+          -170.0
+        ],
+        "pitch": 28.0,
+        "same_player": true,
+        "requested_eye": [
+          423.5,
+          96.62000000476837,
+          -170.0
+        ]
+      },
+      "dimension": "minecraft:overworld",
+      "player_position": [
+        423.5,
+        95.0,
+        -170.0
+      ],
+      "visible_section_count": 100,
+      "samples": [
+        {
+          "role": "terminal",
+          "actual": "Block{minecraft:lectern}[facing=south,has_book=false,powered=false]",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            426,
+            72,
+            -113
+          ],
+          "expected": "Block{minecraft:lectern}[facing=south,has_book=false,powered=false]"
+        },
+        {
+          "role": "headroom",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            423,
+            73,
+            -113
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "entrance",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            423,
+            72,
+            -113
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "foundation",
+          "actual": "Block{minecraft:smooth_stone}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            423,
+            71,
+            -113
+          ],
+          "expected": "Block{minecraft:smooth_stone}"
+        }
+      ],
+      "reason": "ready",
+      "sections": [
+        {
+          "requested_origin": [
+            416,
+            64,
+            -128
+          ],
+          "actual_origin": [
+            416,
+            64,
+            -128
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        }
+      ],
+      "policy": "native_facility_capture_readiness_v1",
+      "player_eye_height": 1.6200000047683716,
+      "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+      "camera_type": "FIRST_PERSON",
+      "view_section_count": 2904,
+      "log_limit": 32
+    }
+  },
+  {
+    "name": "supermarket",
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/facility-visual-review/original/supermarket.png",
+    "archive_member": "supermarket.png",
+    "bytes": 1487367,
+    "sha256": "2fc7b8f665dff1d910762447d4e39c956db3683727a2a8f2e4fbcf461bbafa38",
+    "world_frame": 5522,
+    "facility": "f/1/0/supermarket/0",
+    "readiness": {
+      "logged_transitions": 23,
+      "facility": "f/1/0/supermarket/0",
+      "ready": true,
+      "camera": {
+        "roll": 0.0,
+        "requested_feet": [
+          367.5,
+          95.0,
+          70.0
+        ],
+        "matches": true,
+        "detached": false,
+        "yaw": 0.0,
+        "initialized": true,
+        "actual_eye": [
+          367.5,
+          96.61999988555908,
+          70.0
+        ],
+        "pitch": 28.0,
+        "same_player": true,
+        "requested_eye": [
+          367.5,
+          96.62000000476837,
+          70.0
+        ]
+      },
+      "dimension": "minecraft:overworld",
+      "player_position": [
+        367.5,
+        95.0,
+        70.0
+      ],
+      "visible_section_count": 110,
+      "samples": [
+        {
+          "role": "terminal",
+          "actual": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            370,
+            72,
+            96
+          ],
+          "expected": "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]"
+        },
+        {
+          "role": "headroom",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            367,
+            73,
+            96
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "entrance",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            367,
+            72,
+            96
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "foundation",
+          "actual": "Block{minecraft:smooth_stone}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            367,
+            71,
+            96
+          ],
+          "expected": "Block{minecraft:smooth_stone}"
+        }
+      ],
+      "reason": "ready",
+      "sections": [
+        {
+          "requested_origin": [
+            368,
+            64,
+            96
+          ],
+          "actual_origin": [
+            368,
+            64,
+            96
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        },
+        {
+          "requested_origin": [
+            352,
+            64,
+            96
+          ],
+          "actual_origin": [
+            352,
+            64,
+            96
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        }
+      ],
+      "policy": "native_facility_capture_readiness_v1",
+      "player_eye_height": 1.6200000047683716,
+      "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+      "camera_type": "FIRST_PERSON",
+      "view_section_count": 2904,
+      "log_limit": 32
+    }
+  },
+  {
+    "name": "training_center",
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/normal-journeys/facility-visual-review/original/training_center.png",
+    "archive_member": "training_center.png",
+    "bytes": 722180,
+    "sha256": "f4f67da37f5aa557fe6c83e33e4285309308af448a66ac5a49762ab6ef890af9",
+    "world_frame": 4144,
+    "facility": "f/1/0/training_center/0",
+    "readiness": {
+      "logged_transitions": 16,
+      "facility": "f/1/0/training_center/0",
+      "ready": true,
+      "camera": {
+        "roll": 0.0,
+        "requested_feet": [
+          503.5,
+          95.0,
+          -186.0
+        ],
+        "matches": true,
+        "detached": false,
+        "yaw": 0.0,
+        "initialized": true,
+        "actual_eye": [
+          503.5,
+          96.61999988555908,
+          -186.0
+        ],
+        "pitch": 28.0,
+        "same_player": true,
+        "requested_eye": [
+          503.5,
+          96.62000000476837,
+          -186.0
+        ]
+      },
+      "dimension": "minecraft:overworld",
+      "player_position": [
+        503.5,
+        95.0,
+        -186.0
+      ],
+      "visible_section_count": 273,
+      "samples": [
+        {
+          "role": "terminal",
+          "actual": "Block{minecraft:lectern}[facing=south,has_book=false,powered=false]",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            506,
+            72,
+            -113
+          ],
+          "expected": "Block{minecraft:lectern}[facing=south,has_book=false,powered=false]"
+        },
+        {
+          "role": "headroom",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            503,
+            73,
+            -113
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "entrance",
+          "actual": "Block{minecraft:air}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            503,
+            72,
+            -113
+          ],
+          "expected": "Block{minecraft:air}"
+        },
+        {
+          "role": "foundation",
+          "actual": "Block{minecraft:smooth_stone}",
+          "matches": true,
+          "cached_full": true,
+          "position": [
+            503,
+            71,
+            -113
+          ],
+          "expected": "Block{minecraft:smooth_stone}"
+        }
+      ],
+      "reason": "ready",
+      "sections": [
+        {
+          "requested_origin": [
+            496,
+            64,
+            -128
+          ],
+          "actual_origin": [
+            496,
+            64,
+            -128
+          ],
+          "exact_origin": true,
+          "nonempty_compiled": true,
+          "dirty": false,
+          "visible": true,
+          "original_completion_observed": true,
+          "native_task_completed": true,
+          "native_task_result": "SUCCESSFUL",
+          "same_latest_task": true,
+          "same_compiled_mesh": true
+        }
+      ],
+      "policy": "native_facility_capture_readiness_v1",
+      "player_eye_height": 1.6200000047683716,
+      "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+      "camera_type": "FIRST_PERSON",
+      "view_section_count": 2904,
+      "log_limit": 32
+    }
+  }
+]

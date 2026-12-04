@@ -1,0 +1,137 @@
+{
+  "artifacts": {
+    "phase4-native-focused-13-compiled.json": {
+      "bytes": 316315,
+      "sha256": "19c731ecb10d48bf94fd84bdff5718f902ae9a79f8e234ff1a2c25d95e7aa09a"
+    },
+    "phase4-native-focused-13-dirty-source.tar.gz": {
+      "bytes": 15121,
+      "sha256": "4b4199efebddbb77d22a56df22d4ef75b13190654d8cbc1673c25ab5d07e5e86"
+    },
+    "phase4-native-focused-13-source.json": {
+      "bytes": 112773,
+      "sha256": "78f58f2ff66456f14a754898e7eca952e73c8099342f7900c36614195a3829d2"
+    },
+    "phase4-native-focused-13-tracked.patch": {
+      "bytes": 25760,
+      "sha256": "32b48a03c970d10f5eebbafc232fe378c28f4bfe024a4fa3c32cd3d15f708d3f"
+    },
+    "phase4-native-focused-13.log": {
+      "bytes": 102977,
+      "sha256": "5371e316ddc21763321efce9b3206bbab205855ba751fa4eee7202df4ed3b2cc"
+    },
+    "phase4-native-focused-13.log.gz": {
+      "bytes": 12250,
+      "sha256": "fdb6af0c2572c3ba790c5b5d749a9c98c2c7ca736b782c857334ec939b207fae"
+    },
+    "phase4-native-focused-13.xml": {
+      "bytes": 897,
+      "sha256": "fe09eea94a663957a602292ef902b6aadd999ec12690fa9018418744bdb88407"
+    }
+  },
+  "checked_in_result_files": {
+    "phase4-native-spacing-focused-13.log.gz": {
+      "bytes": 12250,
+      "sha256": "fdb6af0c2572c3ba790c5b5d749a9c98c2c7ca736b782c857334ec939b207fae"
+    },
+    "phase4-native-spacing-focused-13.xml": {
+      "bytes": 897,
+      "sha256": "fe09eea94a663957a602292ef902b6aadd999ec12690fa9018418744bdb88407"
+    }
+  },
+  "fixture_change": {
+    "diagnostics": "Bounded actual pose, lane error, native collision counter, movement, yaw, native ticks, entity IO/ticking readiness and controller stop-reason trace.",
+    "drive_limit_ticks": 580,
+    "native_readiness": "Before publication, all bounded existing scene chunks must report both areEntitiesLoaded and isPositionEntityTicking. Both original native cars are then created and published together.",
+    "outer_limit_ticks": 4600,
+    "production_code_changed": false,
+    "setup_limit_ticks": 4000,
+    "setup_wall_limit_seconds": 30,
+    "unchanged": [
+      "Original native vehicle engine and controller",
+      "Original geometry, lane centers and destinations",
+      "Real motion and identity assertions",
+      "0.25m lateral lane limit",
+      "Occupied-lane obstacle control",
+      "580 driving-tick bound"
+    ]
+  },
+  "pending": "A subsequent exact candidate must pass the complete native suite and remaining rendered/order gates. Client compilation here does not prove the passenger-exit visual fix.",
+  "result": {
+    "client_compilation": "passed",
+    "exit_code": 0,
+    "failed": 0,
+    "gradle_elapsed": "45s",
+    "native_console_elapsed": "7.690s",
+    "observed_ferry": {
+      "derived_schedule_budget_ms": 503654,
+      "first_departure_tick": 1692,
+      "first_return_tick": 3362,
+      "native_circuit_ms": [
+        84436,
+        149218
+      ],
+      "original_ids_preserved": true,
+      "second_departure_tick": 5692,
+      "second_return_tick": 8658
+    },
+    "observed_taxi": {
+      "actual_native_collision_counter_each": 0,
+      "both_native_entity_loaded_and_ticking_before_publication": true,
+      "lane_error_each_m": -3.207474946975708e-06,
+      "native_ticks_each": 173,
+      "occupied_lane_setup_elapsed_ms": 471,
+      "occupied_lane_setup_ticks": 1,
+      "opposing_drive_pass_tick": 174,
+      "opposing_setup_elapsed_ms": 460,
+      "opposing_setup_ticks": 22
+    },
+    "status": "passed",
+    "test_names": [
+      "nativefeaturebaselinerejectsmissingmismatchedandcorruptsavedoriginals",
+      "nativefeatureouterreadskeeporiginalcarversaftermutationandattachmentreload",
+      "nativefeatureboundsfollowchunkreceiversandpreservelocalheightmapaccess",
+      "nativedriverstillstopsbehindanoccupiedlane",
+      "opposingtaxispassintheirownfourmetrelanes",
+      "twonativeferrydepotsshareonerouteandeachreturnswithoutopposingtraffic"
+    ],
+    "tests": 6,
+    "unit_tests": "not invoked by this focused diagnostic"
+  },
+  "schema": 1,
+  "scope": "Six selected real-native GameTests and client/main compilation. This is not complete native-suite, clean-commit CI, rendered journey, or independent world-order acceptance.",
+  "source": {
+    "base_commit": "627b88fe537a6cb35ce6d23f72934fd9704bd715",
+    "base_tree": "f93de6c3bf3fe006f738401873bb2fea1dc7bf7f",
+    "dirty_files": {
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+        "bytes": 30447,
+        "sha256": "41222cce1d9e1e2194c003f27f5bd49f8451b9efbe7704c3c474bfcee573aa03"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportDispatchGameTests.java": {
+        "bytes": 14691,
+        "sha256": "d1f2b721dfc87d35ac1c39e3ee0051ace3c9f09fa8bab53be8feffcd0cddf2d5"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java": {
+        "bytes": 6891,
+        "sha256": "b74583828cc2b74b7ca63bb818dc894338a6cad322eae9180a0bec88c56a4f18"
+      },
+      "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java": {
+        "bytes": 1663,
+        "sha256": "d8783e64c82f00f90b8b8539215d3f48994819750cfc02d42ef3fe3f2f7bbaff"
+      }
+    },
+    "fixture": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+    "fixture_bytes_match_tested_snapshot": true,
+    "fixture_sha256": "b74583828cc2b74b7ca63bb818dc894338a6cad322eae9180a0bec88c56a4f18"
+  },
+  "trigger": {
+    "ferry_failure": "The earlier 6400-tick bound expired with the second original ferry physically moving on its 149218ms circuit. Focused12 measured departures1688/5688, first return3358, and the second still on route at6400.",
+    "focused_12_observation": "At first drive tick both original cars reported native entity IO not loaded; the opposing car also was not entity-ticking. The passing diagnostic later had 181 vs 173 native ticks. This confirms a missing fixture loading precondition; it does not retrospectively establish the old remote vehicle poses.",
+    "push_native_failures": 2,
+    "push_native_tests": 507,
+    "push_run": 46814400475,
+    "remote_candidate": "10b651879c8214ca2a36457981e4989610bbcec9",
+    "taxi_failure": "The final unchanged 0.25m lateral-lane assertion failed in the push full suite; the corresponding PR full suite passed this case. The old failure message did not record poses or loading state."
+  }
+}

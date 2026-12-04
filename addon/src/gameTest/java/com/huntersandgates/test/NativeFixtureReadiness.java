@@ -38,10 +38,11 @@ final class NativeFixtureReadiness {
             if (helper.testInfo.isDone()) return;
             try {
                 if (gameplayStarted[0] < 0) {
+                    helper.assertTrue(preparationTicks[0] < SETUP_TICK_BACKSTOP
+                                    && System.nanoTime() - preparationStarted < SETUP_NANOS,
+                            "Native fixture preparation exceeded its 30-second bound: " + name + "/" + diagnostic.get());
                     if (!ready.getAsBoolean()) {
-                        helper.assertTrue(++preparationTicks[0] < SETUP_TICK_BACKSTOP
-                                        && System.nanoTime() - preparationStarted < SETUP_NANOS,
-                                "Native fixture preparation exceeded its 30-second bound: " + name + "/" + diagnostic.get());
+                        preparationTicks[0]++;
                         return;
                     }
                     gameplayStarted[0] = helper.getTick();
@@ -55,6 +56,11 @@ final class NativeFixtureReadiness {
                 helper.testInfo.fail(failure);
             }
         }).thenFail(() -> new GameTestAssertException("Native fixture sequence backstop exceeded: " + name));
+    }
+
+    static boolean ready(ServerLevel level, Collection<Long> chunks, int y) {
+        return chunks.stream().allMatch(k -> level.areEntitiesLoaded(k)
+                && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(k) * 16 + 8, y, ChunkPos.getZ(k) * 16 + 8)));
     }
 
     static String describe(ServerLevel level, Collection<Long> chunks, int y, long started) {

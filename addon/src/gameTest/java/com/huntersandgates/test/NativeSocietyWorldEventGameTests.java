@@ -195,7 +195,7 @@ public final class NativeSocietyWorldEventGameTests {
             hunter.close(); fixture.close();
             for (long key : chunks) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false);
         };
-        NativeFixtureReadiness.run(helper, "native_hidden_annex", () -> chunks.stream().allMatch(level::areEntitiesLoaded) && level.isPositionEntityTicking(origin), 750, () -> {
+        NativeFixtureReadiness.run(helper, "native_hidden_annex", () -> NativeFixtureReadiness.ready(level, chunks, origin.getY()), 750, () -> {
             if (done[0]) return;
             try {
                 if (++ticks[0] > 750) helper.fail("Native hidden combat annex did not finish; stage=" + stage[0] + "/instance=" + id[0] + "/player_ticks=" + hunter.player.tickCount + "/" + NativeFixtureReadiness.describe(level, chunks, origin.getY(), readinessStarted));

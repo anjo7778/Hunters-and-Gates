@@ -12,3 +12,6 @@ type="required"
 versionRange="[7.3.1],[7.3.1+hg.terrain.1]"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="huntersgates.city-preview-test.mixins.json"

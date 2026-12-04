@@ -61,7 +61,7 @@ public final class CityProviderPreview {
     private long betaWarningSeen;
     private String phase="native title screen", capture;
     private String lastScreen="";
-    private boolean finished;
+    private boolean finished,inputGuardChecked;
     private CompletableFuture<?> operation;
     private BlockPos city;
     private record CityView(BlockPos center,LotInfo road){}
@@ -93,6 +93,10 @@ public final class CityProviderPreview {
     private void tick(ClientTickEvent.Post event){
         if(finished)return;
         try {
+            if(Boolean.getBoolean("huntersgates.cityPreviewOffscreen")&&!inputGuardChecked){
+                if(!((Object)mc.mouseHandler instanceof OffscreenInputGuard))throw new IllegalStateException("Required isolated pointer guard is absent");
+                inputGuardChecked=true;checks.add(Map.of("step","verified isolated local pointer guard"));
+            }
             String screenClass=mc.screen==null?"none":mc.screen.getClass().getName();
             if(!lastScreen.equals(screenClass)){lastScreen=screenClass;LogUtils.getLogger().info("HG CITY PREVIEW screen {}",screenClass);}
             if(asynchronousFailure!=null)throw new IllegalStateException("Native server observation failed",asynchronousFailure);
@@ -329,7 +333,7 @@ public final class CityProviderPreview {
     }
     private synchronized void report(String status,Throwable error){
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
-            data.put("schema",2);data.put("status",status);data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
+            data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());if(mc.player!=null)data.put("actual_player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));if(viewTarget!=null)data.put("requested_player_position",List.of(viewTarget.x,viewTarget.y,viewTarget.z));data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
             Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));

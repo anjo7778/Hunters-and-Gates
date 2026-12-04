@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "read_only_original6db_arsenal_failure_source_review",
+  "status": "original_failure_preserved_cause_not_attributed",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47242255457,
+  "job_id": 144786832413,
+  "artifact_id": 15810916701,
+  "archive_provenance": {
+    "bytes": 32012,
+    "sha256": "bbd3e7488999b6b493cb424eb579def73cf3dd9d69b751fc7dbd5b301f7a4a7b",
+    "git_blob": "254f7877c743ce37d22ccdfe712991cbf38facb5",
+    "scope": "CI peer verified original archive and six member CRCs; this reviewer used those existing local original files and did not retrieve the job log."
+  },
+  "original_xml": {
+    "member": "full-native.xml",
+    "bytes": 133841,
+    "sha256": "21fc8d75a02edaededba9127bad6eefa12ebd648d49522676af4f7499376ef02",
+    "cases": 1111,
+    "failures": 4,
+    "scope": "Only the Arsenal failure is analyzed here; the three readiness failures remain separate."
+  },
+  "original_case": {
+    "classname": "huntersgates:formation_arena",
+    "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+    "xml_time_seconds": "7.549",
+    "message": "(5682653, -60, -13698769) Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome=8 mana=11000.0 -> 11000.0 cost=440 position=(5682661.5, -58.0, -1.36987605E7) mastery=ADVANCED constructs=0"
+  },
+  "verified_sources": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "git_blob": "5b352c64254a49ffde51794030844b29ea31002a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/FamilyTestFixture.java",
+      "git_blob": "06a5b4a9773fc951f9728ee04911bb6c7dc28c1a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/FormationGameTests.java",
+      "git_blob": "6809fb05ce96a81bfd60a1447e8fea18f91f1e68"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerAbilities.java",
+      "git_blob": "418e50d7a28acbadabc757c9e5efa652a7ba9c4c"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerEngine.java",
+      "git_blob": "c82910035fbdbc2218504c15c373f6eaa48e9203"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/spirit_arsenal/PowerArmamentEntity.java",
+      "git_blob": "5801f48f11591ddb2d9b246c32ef7dcdbd5fd778"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+      "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/integration/NativeActionCastGate.java",
+      "git_blob": "5bceeda24754103e69e67779d6dfa5f124161330"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java",
+      "git_blob": "77fcddc2e8499f57aa9a72cb50a92b7bda9e7862"
+    }
+  ],
+  "all_source_git_blob_hashes_independently_verified": true,
+  "definitive_findings": [
+    "outcome=8 is the local Trial.outcomes counter, not an error code or native cast result.",
+    "Trial.verifyOutcome increments that counter, checks expected earned-stage ordinal and completed-milestone count, clears the prior owned combat state and witness, then schedules the next encounter.",
+    "Eight earlier verifyOutcome callbacks therefore reached and passed their stage/milestone assertions. Several counts share the same stage threshold, so the counter is not itself an individual useful-hit receipt.",
+    "Pinning lances is selected for outcomes7..12. The prior cast at7 passed its payment/cooldown assertion; the following cast at8 failed the combined post-cast assertion.",
+    "The original preceding assertion already passed its learned-native-skill and expired skill-cooldown checks.",
+    "The original terminal fields report unchanged end mana11000, expected initial cost440, earned masteryADVANCED and tracked own constructs0. They do not expose the post-cast cooldown truth, registry/executor entry, live target state or a refusal reason.",
+    "The playthrough retains its authored110-tick observation plus590-tick quiet scheduling and25000-tick test limit. These are source facts, not independently captured timestamps in this XML."
+  ],
+  "source_paths_and_limits": [
+    "PowerAbilities delegates an actual registered native cast to NativeCastCommits and PowerEngine; unsuccessful useful execution calls the native noEffect context. Earlier registry/admission gates can also refuse before that point.",
+    "PowerEngine and its current step lease check native ownership/admission, mastery, suppression and capacity. None of their actual branch values is recorded by this failure message.",
+    "The FORMATION armament path can also refuse for invalid ability/step/mastery, unsupported capacity or existing formations, failed lease, no loaded-clear slot origins, or failed final native join/validity.",
+    "PowerArmamentEntity uses actual loaded-terrain availability and collision/ray checks for slot origins. This is a possible rejection path, not proof that it happened or that the three independent readiness failures share a cause.",
+    "The terminal tracked-construct count is not a complete world-entity inventory and does not prove that no temporary object was ever created."
+  ],
+  "decision": "No production or fixture behavior correction, retry, resource change, native prerequisite bypass or acceptance relaxation is supported by this original XML alone.",
+  "actions": {
+    "source_edits": false,
+    "index_or_ref_changes": false,
+    "native_rerun": false,
+    "local_jvm_or_gradle_or_javap": false,
+    "job_log_retrieval": false
+  },
+  "npc_correction_scope": "The separately reviewed final NPC query correction6eee99cf remains unchanged and is unrelated to this unresolved original Arsenal admission/cast failure."
+}

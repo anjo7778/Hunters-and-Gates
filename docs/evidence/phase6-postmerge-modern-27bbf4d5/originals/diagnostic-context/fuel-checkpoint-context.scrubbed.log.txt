@@ -1,0 +1,53 @@
+HG_NATIVE_FUEL_PRE_ADVANCE
+{
+  "schema": 1,
+  "kind": "pre_original_fuel_advance",
+  "game_tick": 332814,
+  "test_tick": 25,
+  "server_tick": 332814,
+  "native_mana_already_observed": 320,
+  "receipt_present": true,
+  "phase": "INSERTED",
+  "receipt_started_game_tick": 332789,
+  "lot_id": "[UUID]",
+  "lot_present": true,
+  "lot_status": "WORKSHOP_FUEL",
+  "count_is_int": true,
+  "count": 2
+}
+[03:03:30] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_kinetic_presence:0' (2 tests)...
+[03:03:30] [Server thread/INFO] [minecraft/PlayerList]: HG_Test[embedded] logged in with entity id 4163 at (-5336466.5, -59.0, -1.41818525E7)
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test joined the game
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Hunter Awakening]
+[03:03:30] [Server thread/INFO] [minecraft/PlayerList]: HG_Test[embedded] logged in with entity id 4167 at (-5336605.5, -59.0, -1.41818145E7)
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test joined the game
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Hunter Awakening]
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: A portal appeared at X: "-5336573" Y:" -60" Z:" -14181799 "It will Disappear in 1 DAY!
+[03:03:30] [Server thread/WARN] [co.al.pa.ParCool/]: Limitation entry is not loaded for UUID:[UUID]. Skipped.
+[03:03:30] [Server thread/WARN] [co.al.pa.ParCool/]: Limitation entry is not loaded for UUID:[UUID]. Skipped.
+[03:03:30] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_tournament_restart:0' (1 tests)...
+[03:03:30] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Independent raid party formed: 2 Hunters -> E-Rank Gate [UUID] | Power 1322/1100
+[03:03:30] [Server thread/INFO] [co.hu.te.NativeSocietyTournamentGameTests/]: TOURNAMENT_NATIVE_PREPARATION completed 42 FULL dependencies for 6 forced arena chunks; elapsedTicks=0
+[03:03:30] [Server thread/INFO] [co.hu.te.NativeSocietyTournamentGameTests/]: TOURNAMENT_NATIVE_PREPARATION actual readiness=6/6; FULL=42; elapsedTicks=2
+[03:03:30] [Server thread/INFO] [minecraft/PlayerList]: HG_Test[embedded] logged in with entity id 4172 at (-5336592.5, -59.0, -1.41818145E7)
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test joined the game
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Hunter Awakening]
+[03:03:30] [Server thread/INFO] [minecraft/PlayerList]: HG_Test[embedded] logged in with entity id 4175 at (-5336592.5, -59.0, -1.41818145E7)
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test joined the game
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Hunter Awakening]
+[03:03:30] [Server thread/INFO] [minecraft/PlayerList]: HG_Test[embedded] logged in with entity id 4178 at (-5336592.5, -59.0, -1.41818145E7)
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test joined the game
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Hunter Awakening]
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]
+[03:03:30] [Server thread/WARN] [co.al.pa.ParCool/]: Limitation entry is not loaded for UUID:[UUID]. Skipped.
+[03:03:30] [Server thread/WARN] [co.al.pa.ParCool/]: Limitation entry is not loaded for UUID:[UUID]. Skipped.
+[03:03:30] [Server thread/WARN] [co.al.pa.ParCool/]: Limitation entry is not loaded for UUID:[UUID]. Skipped.
+[03:03:30] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_road_diagnostics:0' (1 tests)...
+HG_ROAD_DIAGNOSTIC_NO_LOAD_PASSED loaded=[93100, 93100] absent=[93101, 93100] repeated=3 loaded_control={rigidBoxBlocksAvailable=true, rigidBoxUnloadedChunks=[], rigidBoxBlocks=[1489615, 200, 1489608=Block{minecraft:stone}]}
+[03:03:30] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'elemental_ice_journey:0' (1 tests)...
+[03:03:30] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]

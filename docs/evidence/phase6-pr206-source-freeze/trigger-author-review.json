@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "base_commit": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+  "base_tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+  "added_path": "docs/evidence/phase6-native-closeout-source-review/**",
+  "files": [
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "before": {
+        "bytes": 2705,
+        "git_blob": "728bdde891ecb7134dec5a4e8b0e50af63e705b8",
+        "sha256": "4bfaff6b5cd2f8364fb6ea3d716010005d2a2e66cfc75bdc6bfdd528df2ec0f2"
+      },
+      "after": {
+        "bytes": 2769,
+        "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+        "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239"
+      },
+      "jobs_body_byte_identical": true,
+      "yaml_only_difference": "One added existing pull_request path entry",
+      "whole_source_recovered_by_removing_one_added_line": true
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "before": {
+        "bytes": 1528,
+        "git_blob": "50732b140a4454f4486a760c7544a43dc264f596",
+        "sha256": "79c26a6ee11e442d486d8e56cbd84507a155a4a7dff049190d1c25f02172eacb"
+      },
+      "after": {
+        "bytes": 1592,
+        "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+        "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c"
+      },
+      "jobs_body_byte_identical": true,
+      "yaml_only_difference": "One added existing pull_request path entry",
+      "whole_source_recovered_by_removing_one_added_line": true
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "before": {
+        "bytes": 6903,
+        "git_blob": "8715c220c439d0c15a6533cbf9955f5d7ce89484",
+        "sha256": "3e9783ef34168c9fbbcda6150c71b03ebb67489cbf2b357b2ae6269453db2e2b"
+      },
+      "after": {
+        "bytes": 6967,
+        "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+        "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b"
+      },
+      "jobs_body_byte_identical": true,
+      "yaml_only_difference": "One added existing pull_request path entry",
+      "whole_source_recovered_by_removing_one_added_line": true
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "before": {
+        "bytes": 3229,
+        "git_blob": "17cd57260d2b41c787c7b08f3b62055754a46549",
+        "sha256": "eb3954b7c2aae1b2bf1f0ce40a13650100dc2b5e8a62e2d9f8a86ff666980af5"
+      },
+      "after": {
+        "bytes": 3293,
+        "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+        "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f"
+      },
+      "jobs_body_byte_identical": true,
+      "yaml_only_difference": "One added existing pull_request path entry",
+      "whole_source_recovered_by_removing_one_added_line": true
+    }
+  ],
+  "validation": {
+    "yaml_before_and_after_parsed": true,
+    "remove_added_filter_restores_entire_parsed_workflow": true,
+    "jobs_byte_identical": true,
+    "push_path_lists_present": 0,
+    "existing_push_branches_unchanged": true,
+    "jobs_commands_permissions_timeouts_action_versions_unchanged": true
+  },
+  "limits": [
+    "Static syntax and exact-byte review only; no Actions/native/Gradle/JVM execution.",
+    "No ref, commit or shared-index mutation.",
+    "Initial ad4 registration checkpoint remains separate from any future synchronized source."
+  ]
+}

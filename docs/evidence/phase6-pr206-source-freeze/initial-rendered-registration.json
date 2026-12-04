@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "pre_execution_source_and_job_binding",
+  "recorded_utc": "2026-12-04T05:21:00Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 206,
+  "head": {
+    "ref": "integration/phase6-native-closeout-20261204",
+    "commit": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+    "tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+    "parents": [
+      "6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+    ]
+  },
+  "generated_merge": {
+    "commit": "b28398bd03933aaa7d4a57c46d25062d0f810a8a",
+    "tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+    "parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0"
+    ],
+    "same_tree_as_head": true
+  },
+  "powers_run": {
+    "id": 47273057696,
+    "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+    "run_attempt": 1,
+    "event": "pull_request",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-04T05:19:49Z",
+    "path": ".github/workflows/powers.yml"
+  },
+  "all_power_jobs": [
+    {
+      "id": 144840087752,
+      "name": "build-and-test",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840087993,
+      "name": "client-smoke / rendered-client",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088016,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088027,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088047,
+      "name": "modern-smoke / rendered-journeys",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088049,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088060,
+      "name": "modern-smoke / native-modern",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088068,
+      "name": "city-smoke / independent-city-orders (3)",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088111,
+      "name": "city-smoke / rendered-cities",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088130,
+      "name": "city-smoke / independent-city-orders (23)",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088298,
+      "name": "native-staff / native-staff-candidate",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    },
+    {
+      "id": 144840088373,
+      "name": "city-smoke / city-disabled-order-control",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47273057696
+    }
+  ],
+  "reviewer_owned_rendered_jobs": [
+    144840087993,
+    144840088111,
+    144840088047,
+    144840088049
+  ],
+  "separately_frozen_rail": {
+    "source_commit": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+    "tree": "a621372cc8cb033540ede2186a84996bc0b64ad2",
+    "run_id": 47267521775,
+    "job_id": 144821698281,
+    "last_status": "queued",
+    "last_observed_utc": "2026-12-04T05:17:02Z"
+  },
+  "limits": [
+    "API objects only: these initial queued states establish no compile, native execution, rendered acceptance or executed checkout.",
+    "Actual checkout/source receipts and original artifact verification will be bound separately when terminal originals exist.",
+    "No source, workflow, index, ref or job mutation."
+  ]
+}

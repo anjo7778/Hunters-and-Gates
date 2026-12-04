@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "kind": "original27_npc_phase0_observation_review",
+  "status": "original_native_failure_preserved",
+  "native_acceptance_granted": false,
+  "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "source_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "run_id": 47253572949,
+  "job_id": 144775143748,
+  "artifact_id": 15804756950,
+  "zip": {
+    "bytes": 816463,
+    "sha256": "9280ff14a145b1a1e752b56fff130d7eda98f96797b7ffd5e914a0e74e0513d9",
+    "identity_independently_verified": true,
+    "crc_and_extraction": "Verified by root before this review; not repeated here."
+  },
+  "original_members": {
+    "native.xml": {
+      "bytes": 831,
+      "sha256": "998c4c7c69cf5d1918db75b15dc9b455cfe00b62340fee75ba6f1f8837acf4ea"
+    },
+    "latest.scrubbed.log": {
+      "bytes": 147432,
+      "sha256": "c23850f6b568da3ce148eb94fb07880674d94acc0c819e1b44602409d8e45912"
+    },
+    "source-manifest.json": {
+      "bytes": 1034462,
+      "sha256": "c61ff1a75508b95656247bd363da5d6f88d8f8aa519b7599260e7e849c21b6e0"
+    },
+    "diagnostics.json": {
+      "bytes": 1239,
+      "sha256": "eda73d54fd8b42f8cb93c91b4a1f68809a0e8bff44ae8425e83334b61897f808"
+    }
+  },
+  "original_failure": {
+    "testcase": {
+      "classname": "huntersgates:empty",
+      "name": "huntersgates:npc_aegis_native_acquisition",
+      "time": "22.569"
+    },
+    "message": "(-4014015, -60, -10709744) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=4516f6c9-74af-4f66-9665-bc03e35c3629 boss=0.0/5672.8 attacks=106 hits=88 damage=4992.063720703125 attackEvents=0 canceledAttacks=0 incomingEvents=122 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=4840b53b-b2d8-419c-ab8e-3f957134b35a health=615.5669 removed=null nativeBodyLoaded=true"
+  },
+  "measured_phase0": {
+    "schema": 1,
+    "status": "diagnostic_only_original_guard_failed",
+    "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+    "trigger": "post_discovery_deadline",
+    "frozen_guard_pass": false,
+    "original_bound_native_ticks": 4000,
+    "post_discovery_bound_evaluated_this_call": true,
+    "stage_tick": 2686,
+    "npc_phase": 0,
+    "home_game_time_at_failed_bound": 6686,
+    "elapsed_native_ticks": 4000,
+    "original_body": "[UUID]",
+    "original_drop": "[UUID]",
+    "core_pickup_tick": 2713,
+    "last_scoped_portal_count": 0,
+    "last_navigation_tick": 2585,
+    "navigation_steps": 226,
+    "waits": [
+      {
+        "first": {
+          "homeGameTime": 2687,
+          "raidBodyTick": 2594,
+          "bodyX": 3912.8815263844094,
+          "bodyY": 98.4768,
+          "bodyZ": 4096.100134383041,
+          "playerX": 3910.4975658504686,
+          "playerY": 98.0,
+          "playerZ": 4093.8709812068937,
+          "originalDropX": 3912.8815263844094,
+          "originalDropY": 98.4768,
+          "originalDropZ": 4096.100134383041,
+          "scopedPortalCount": -1,
+          "corePickupTick": 0
+        },
+        "observations": 26,
+        "last": {
+          "homeGameTime": 2712,
+          "raidBodyTick": 2619,
+          "bodyX": 3913.595787563471,
+          "bodyY": 97.0,
+          "bodyZ": 4095.922394839056,
+          "playerX": 3910.4975658504686,
+          "playerY": 98.0,
+          "playerZ": 4093.8709812068937,
+          "originalDropX": 3913.595787563471,
+          "originalDropY": 97.0,
+          "originalDropZ": 4095.922394839056,
+          "scopedPortalCount": -1,
+          "corePickupTick": 0
+        },
+        "branch": "missing_core_lot"
+      },
+      {
+        "first": {
+          "homeGameTime": 2713,
+          "raidBodyTick": 2620,
+          "bodyX": 3913.595787563471,
+          "bodyY": 97.0,
+          "bodyZ": 4095.922394839056,
+          "playerX": 3910.4975658504686,
+          "playerY": 98.0,
+          "playerZ": 4093.8709812068937,
+          "originalDropX": 3913.595787563471,
+          "originalDropY": 97.0,
+          "originalDropZ": 4095.922394839056,
+          "scopedPortalCount": 0,
+          "corePickupTick": 2713
+        },
+        "observations": 3973,
+        "last": {
+          "homeGameTime": 6685,
+          "raidBodyTick": 6592,
+          "bodyX": 3913.595787563471,
+          "bodyY": 97.0,
+          "bodyZ": 4095.922394839056,
+          "playerX": 3910.4975658504686,
+          "playerY": 98.0,
+          "playerZ": 4093.8709812068937,
+          "originalDropX": 3913.595787563471,
+          "originalDropY": 97.0,
+          "originalDropZ": 4095.922394839056,
+          "scopedPortalCount": 0,
+          "corePickupTick": 2713
+        },
+        "branch": "empty_scoped_portal_query"
+      },
+      {
+        "first": {},
+        "observations": 0,
+        "last": {},
+        "branch": "bounded_party_movement_pending"
+      }
+    ]
+  },
+  "derived_facts": {
+    "phase0_observations_before_bound": 3999,
+    "core_escrow_first_observed_home_tick": 2713,
+    "ticks_after_stage_entry_to_core_observation": 27,
+    "missing_core_observations": 26,
+    "empty_scoped_portal_observations": 3973,
+    "movement_pending_observations": 0,
+    "empty_portal_helper_tick_progress": 3972,
+    "empty_portal_home_tick_progress": 3972,
+    "empty_portal_first_and_last_player_positions_equal": true,
+    "keepalive_native_handler_calls_reported": 1
+  },
+  "keepalive_original_line": "[04Dec2026 03:14:38.385] [Server thread/INFO] [com.huntersandgates.test.TestHunters/]: HG_TEST_NATIVE_KEEPALIVE_REPLIES handled=1 source=actual_successful_outbound_packets",
+  "source_bindings": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "6c7d01a89c89ab7be16187a519c2a74f92101517",
+      "sha256": "9aeae0879eeef869ed3b87ee01640d3cacb22ab12ecab06e4735c5da705b581f",
+      "original_source_manifest_match": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "original_source_manifest_match": true
+    }
+  ],
+  "conclusion": "The recorded long phase0 wait was the empty player-centered scoped Portal12 query after successful original NPC core escrow collection. The native helper continued ticking and the terminal entrant was active, alive and loaded.",
+  "limits": [
+    "The original snapshot does not record instance.exit coordinates, portal identity/position, native completion/suppression or entry entity visibility; the reason that the query was empty is not directly observed.",
+    "The original scoped query is bounded around the current player AABB inflated192 and filters the original instance UUID. No portal absence outside that box is established.",
+    "Keepalive evidence counts actual native handler calls only; it is not an independent pending-state-clear assertion.",
+    "UUIDs in the original scrubbed log remain redacted. The original XML retains its unmodified native instance/body IDs.",
+    "No extra authority query, collection call, body replacement, resource modification, movement, deadline change or native test was performed by this review."
+  ]
+}

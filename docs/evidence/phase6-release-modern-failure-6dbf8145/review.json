@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "original_failed_release_native_component_review",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47242255457,
+  "job_id": 144786832413,
+  "job_conclusion": "failure",
+  "artifact_id": 15810916701,
+  "archive": {
+    "bytes": 32012,
+    "sha256": "bbd3e7488999b6b493cb424eb579def73cf3dd9d69b751fc7dbd5b301f7a4a7b",
+    "git_blob": "254f7877c743ce37d22ccdfe712991cbf38facb5",
+    "members": 6,
+    "all_crcs_verified": true
+  },
+  "xml": {
+    "records": 1111,
+    "unique_pairs": 1102,
+    "passed_records": 1107,
+    "failures": 4,
+    "errors": 0,
+    "skips": 0,
+    "status_values": [
+      "run"
+    ],
+    "failed_cases": [
+      {
+        "classname": "huntersgates:formation_arena",
+        "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+        "time": "7.549",
+        "kind": "failure",
+        "message": "(5682653, -60, -13698769) Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome=8 mana=11000.0 -> 11000.0 cost=440 position=(5682661.5, -58.0, -1.36987605E7) mastery=ADVANCED constructs=0",
+        "text": ""
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+        "time": "2.438",
+        "kind": "failure",
+        "message": "(5682677, -60, -13695527) Native fire fixture did not obtain ticking entity sections",
+        "text": ""
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+        "time": "1.693",
+        "kind": "failure",
+        "message": "(5682664, -60, -13695461) Native recovery fixture entity chunks did not become ready",
+        "text": ""
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+        "time": "2.114",
+        "kind": "failure",
+        "message": "(5682651, -60, -13695423) net.minecraft.gametest.framework.GameTestAssertException: The explicit residence fixture must finish native entity IO and enter ticking status",
+        "text": ""
+      }
+    ]
+  },
+  "subsequent_steps": {
+    "city_only_isolation": "skipped",
+    "without_society_native": "skipped",
+    "restored_full_isolation": "skipped",
+    "original_collection": "success",
+    "original_upload": "success"
+  },
+  "readiness_boundaries": [
+    {
+      "case": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+      "source": "NativeSocietyWorldEventGameTests.java",
+      "bounds": {
+        "annotation_timeout_ticks": 350,
+        "readiness_counter_failure_condition": ">300"
+      },
+      "readiness": "Every requested fire-neighborhood chunk must have loaded entities and the fire position must be entity ticking. The guard increments before reading readiness on the failing callback.",
+      "scope": "Failure occurs before this test creates and processes the public/private fire blocks; setup property and workforce actions already occurred."
+    },
+    {
+      "case": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+      "source": "NativeTransportRecoveryGameTests.java",
+      "bounds": {
+        "annotation_timeout_ticks": 2200,
+        "failed_readiness_observations": 180
+      },
+      "readiness": "Every explicitly prepared route/garage chunk must have loaded entities and an entity-ticking center.",
+      "scope": "Failure occurs before publish() creates and registers the native cargo vehicle and before the recovery transaction assertions."
+    },
+    {
+      "case": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+      "source": "NativeSocietyCityLifeGameTests.java",
+      "bounds": {
+        "annotation_timeout_ticks": 260,
+        "failed_readiness_observations": 240
+      },
+      "readiness": "Every newly forced expanded residence-neighborhood chunk must have loaded entities and an entity-ticking center.",
+      "scope": "Failure occurs before the hidden-section/UUID-conservation assertions."
+    }
+  ],
+  "comparison": "All four exact classname/name pairs separately passed in the original27 full MODERN XML. Three readiness fixture source blobs are byte-identical6db to27; the whole source trees and runtime observations differ. Neither comparison overrides this original failure.",
+  "funds_retention": {
+    "original_lines": 21,
+    "omitted_matched_lines": 0,
+    "entire_full_log_scanned": true,
+    "without_society_source_present": false
+  },
+  "missing_evidence": [
+    "Original archive has no readiness-holder/future/individual-IO-status snapshots.",
+    "One original terminal job-log request returned Transport closed; no log bytes or retry.",
+    "No original absent-Society XML exists because that step was skipped.",
+    "No exact failure-stage chronology or player-timeout/keepalive facts can be derived from the unavailable full log."
+  ],
+  "limits": [
+    "The four original failures remain failures; no rerun was requested.",
+    "XML testcase times are retained as measurements, not a causal wall-clock or native tick pacing conclusion.",
+    "The arsenal outcome=8 field is a fixture progress counter, not a decoded native refusal status; the failed compound cast-cost predicate needs separate source attribution.",
+    "No production correction, timing allowance, final combined acceptance, release or activation is established."
+  ],
+  "arsenal_source_interpretation": {
+    "independent_review_git_blob": "3cacf45053a0e73d9a7b63ca5eb7a042c33f8eea",
+    "counter_8": "Eight completed scheduled verifyOutcome callbacks passed their stage and completed-milestone-count assertions. Several counts share a stage threshold, so this is not an independent useful-hit or per-attack receipt.",
+    "prior_cast": "The prior pinning-lances cast at counter7 passed its initial payment and cooldown assertions; the next cast at counter8 failed its compound cooldown-and-exact-initial-mana assertion.",
+    "schedule": "110+590 ordinary ticks is the authored source scheduling between callbacks, not independently recorded XML timestamps.",
+    "actual_failure_observations": "XML records mana11000 to11000, expected cost440 and tracked own constructs0. It does not record the postcast cooldown truth, actual selected registry entry, executor invocation or native refusal predicate.",
+    "unresolved": "The source permits multiple refusal paths, so neither a unique cast refusal nor a causal relation to the three readiness failures is established."
+  },
+  "independent_readiness_review_git_blob": "84cfa2f4df64703e5e03e508cbe72204b503b362"
+}

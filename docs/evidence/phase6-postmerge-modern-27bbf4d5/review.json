@@ -1,0 +1,672 @@
+{
+  "schema": 1,
+  "kind": "independent_postmerge_modern_original_review_v1",
+  "scope": "Exact27bb native component proof; the same diagnostic run's separate CORE NPC case failed. No final combined or release acceptance.",
+  "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "source_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "run_id": 47253572949,
+  "job_id": 144775144027,
+  "artifact_id": 15805802381,
+  "original_archive": {
+    "bytes": 96635,
+    "sha256": "a9a31e93b6bdcbcc61f460a53c502c95227708ab94b0637559bad9dfaf9215dd",
+    "git_blob": "a4986210625610e63d7f45b098d25d4003973937",
+    "crc_verified_members": 14
+  },
+  "source_binding": {
+    "original_source_json": {
+      "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+      "scope": "Native tests only; rendered passenger and independent generation gates remain separate"
+    },
+    "original_collector_checkout_head": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "original_collector_tracked_status": "",
+    "workflow": {
+      "path": ".github/workflows/phase6-postmerge-diagnostic.yml",
+      "blob": "2453e563ebfe48fa096f80c74cfa4bfe6c5e8ed4",
+      "bytes": 17484
+    }
+  },
+  "xml": {
+    "diagnostic-context/native.xml": {
+      "records": 1111,
+      "unique_pairs": 1102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "bad_cases": [],
+      "suite_declarations": [
+        {},
+        {
+          "time": "897.786",
+          "timestamp": "2026-12-04T02:50:31.698265652Z"
+        }
+      ],
+      "case_statuses": [
+        "run"
+      ]
+    },
+    "full-native.xml": {
+      "records": 1111,
+      "unique_pairs": 1102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "bad_cases": [],
+      "suite_declarations": [
+        {},
+        {
+          "time": "897.786",
+          "timestamp": "2026-12-04T02:50:31.698265652Z"
+        }
+      ],
+      "case_statuses": [
+        "run"
+      ]
+    },
+    "without-society.xml": {
+      "records": 681,
+      "unique_pairs": 672,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "bad_cases": [],
+      "suite_declarations": [
+        {},
+        {
+          "time": "638.197",
+          "timestamp": "2026-12-04T03:06:27.348640408Z"
+        }
+      ],
+      "case_statuses": [
+        "run"
+      ]
+    }
+  },
+  "selected_native_case_records": {
+    "full-native.xml": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativetankerusespaidwornwarhammerwithoutrankgrant",
+        "time": "0.134"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "sanctuarydimensiondefinitionplotidentityandreturncheckpointarebounded",
+        "time": "0.013"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "diagonalrayandlineofsightcannotgenerateskippedcornerchunk",
+        "time": "0.135"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "diagonalnativebodiespassoutsidetheactualforwardsweep",
+        "time": "2.801"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+        "time": "2.937"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation",
+        "time": "2.613"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "time": "0.46"
+      }
+    ],
+    "without-society.xml": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "sanctuarydimensiondefinitionplotidentityandreturncheckpointarebounded",
+        "time": "0.011"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation",
+        "time": "2.919"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "time": "0.274"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "diagonalrayandlineofsightcannotgenerateskippedcornerchunk",
+        "time": "0.103"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "diagonalnativebodiespassoutsidetheactualforwardsweep",
+        "time": "1.157"
+      }
+    ]
+  },
+  "profile_steps": [
+    {
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Reject stale transport test holders when switching to the city-only runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Verify optional Society absence with city and transport engines installed",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Restore the full test profile without inheriting absence-run outputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    }
+  ],
+  "profile_commands": [
+    {
+      "profile": "full",
+      "command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer",
+      "evidence": "Original full-native.xml plus terminal step6 success; original full stdout was tee-retained and bounded by the reviewed collector."
+    },
+    {
+      "profile": "city-only isolation",
+      "command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation",
+      "evidence": "Exact immutable workflow command and terminal step7 success; no separate isolation stdout original is included."
+    },
+    {
+      "profile": "without Society",
+      "command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer",
+      "evidence": "Original without-society.xml plus terminal step8 success."
+    },
+    {
+      "profile": "full restored isolation",
+      "command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation",
+      "evidence": "Exact immutable workflow command and terminal step9 success; no separate isolation stdout original is included."
+    }
+  ],
+  "fuel": {
+    "original_observation": {
+      "schema": 1,
+      "kind": "pre_original_fuel_advance",
+      "game_tick": 332814,
+      "test_tick": 25,
+      "server_tick": 332814,
+      "native_mana_already_observed": 320,
+      "receipt_present": true,
+      "phase": "INSERTED",
+      "receipt_started_game_tick": 332789,
+      "lot_id": "[UUID]",
+      "lot_present": true,
+      "lot_status": "WORKSHOP_FUEL",
+      "count_is_int": true,
+      "count": 2
+    },
+    "actually_observed_branch": "INSERTED: the original manual advance remains necessary",
+    "already_settled_branch_observed": false,
+    "original_scrub_limit": "The lot UUID is scrubbed in this original; no identity is reconstructed from the marker."
+  },
+  "funds": {
+    "retained_original_records": 21,
+    "samples": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "stages": [
+      "before_purchase",
+      "after_purchase",
+      "before_initial_native_draw",
+      "after_initial_native_draw",
+      "native_ticks_begin",
+      "before_native_sheath",
+      "after_native_sheath",
+      "before_deserialization",
+      "after_deserialization_before_install",
+      "after_restored_state_install",
+      "before_restored_native_draw",
+      "after_restored_native_draw",
+      "before_native_break",
+      "after_native_break",
+      "before_broken_native_sheath",
+      "after_broken_native_sheath",
+      "before_broken_native_redraw",
+      "after_broken_native_redraw",
+      "before_native_claim",
+      "first_wallet_or_payment_change",
+      "after_native_claim"
+    ],
+    "selected_original_money_records": [
+      {
+        "stage": "before_purchase",
+        "money": {
+          "fixture_profile_gold": 1000,
+          "canonical_profile_present": true,
+          "seller_native_gold": "0.0",
+          "fixture_payables": {
+            "total_amount": "0",
+            "matching_count": 0,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [],
+            "truncated": false
+          },
+          "live_payables": {
+            "total_amount": "0",
+            "matching_count": 0,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [],
+            "truncated": false
+          },
+          "selected_payables": {
+            "total_amount": "0",
+            "matching_count": 0,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [],
+            "truncated": false
+          },
+          "seller_native_gold_hex": "0x0.0p0",
+          "canonical_profile_gold": 1000
+        },
+        "detail": {}
+      },
+      {
+        "stage": "after_purchase",
+        "money": {
+          "fixture_profile_gold": 980,
+          "canonical_profile_present": true,
+          "seller_native_gold": "0.0",
+          "fixture_payables": {
+            "total_amount": "20",
+            "matching_count": 1,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [
+              {
+                "owner_id": "d07c4592-716a-4d30-9b68-eb44db75ee1b",
+                "amount": 20,
+                "id": "2827c2c9-4483-46d8-90ee-62736b3f4e3b",
+                "owner_kind": "PLAYER",
+                "reason": "Auction sale: Paid worn argentite_mace"
+              }
+            ],
+            "truncated": false
+          },
+          "live_payables": {
+            "total_amount": "20",
+            "matching_count": 1,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [
+              {
+                "owner_id": "d07c4592-716a-4d30-9b68-eb44db75ee1b",
+                "amount": 20,
+                "id": "2827c2c9-4483-46d8-90ee-62736b3f4e3b",
+                "owner_kind": "PLAYER",
+                "reason": "Auction sale: Paid worn argentite_mace"
+              }
+            ],
+            "truncated": false
+          },
+          "selected_payables": {
+            "total_amount": "20",
+            "matching_count": 1,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [
+              {
+                "owner_id": "d07c4592-716a-4d30-9b68-eb44db75ee1b",
+                "amount": 20,
+                "id": "2827c2c9-4483-46d8-90ee-62736b3f4e3b",
+                "owner_kind": "PLAYER",
+                "reason": "Auction sale: Paid worn argentite_mace"
+              }
+            ],
+            "truncated": false
+          },
+          "seller_native_gold_hex": "0x0.0p0",
+          "canonical_profile_gold": 980
+        },
+        "detail": {}
+      },
+      {
+        "stage": "before_native_claim",
+        "money": {
+          "fixture_profile_gold": 980,
+          "canonical_profile_present": true,
+          "seller_native_gold": "0.0",
+          "fixture_payables": {
+            "total_amount": "20",
+            "matching_count": 1,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [
+              {
+                "owner_id": "d07c4592-716a-4d30-9b68-eb44db75ee1b",
+                "amount": 20,
+                "id": "2827c2c9-4483-46d8-90ee-62736b3f4e3b",
+                "owner_kind": "PLAYER",
+                "reason": "Auction sale: Paid worn argentite_mace"
+              }
+            ],
+            "truncated": false
+          },
+          "live_payables": {
+            "total_amount": "20",
+            "matching_count": 1,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [
+              {
+                "owner_id": "d07c4592-716a-4d30-9b68-eb44db75ee1b",
+                "amount": 20,
+                "id": "2827c2c9-4483-46d8-90ee-62736b3f4e3b",
+                "owner_kind": "PLAYER",
+                "reason": "Auction sale: Paid worn argentite_mace"
+              }
+            ],
+            "truncated": false
+          },
+          "selected_payables": {
+            "total_amount": "20",
+            "matching_count": 1,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [
+              {
+                "owner_id": "d07c4592-716a-4d30-9b68-eb44db75ee1b",
+                "amount": 20,
+                "id": "2827c2c9-4483-46d8-90ee-62736b3f4e3b",
+                "owner_kind": "PLAYER",
+                "reason": "Auction sale: Paid worn argentite_mace"
+              }
+            ],
+            "truncated": false
+          },
+          "seller_native_gold_hex": "0x0.0p0",
+          "canonical_profile_gold": 980
+        },
+        "detail": {}
+      },
+      {
+        "stage": "after_native_claim",
+        "money": {
+          "fixture_profile_gold": 980,
+          "canonical_profile_present": true,
+          "seller_native_gold": "20.0",
+          "fixture_payables": {
+            "total_amount": "20",
+            "matching_count": 1,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [
+              {
+                "owner_id": "d07c4592-716a-4d30-9b68-eb44db75ee1b",
+                "amount": 20,
+                "id": "2827c2c9-4483-46d8-90ee-62736b3f4e3b",
+                "owner_kind": "PLAYER",
+                "reason": "Auction sale: Paid worn argentite_mace"
+              }
+            ],
+            "truncated": false
+          },
+          "live_payables": {
+            "total_amount": "0",
+            "matching_count": 0,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [],
+            "truncated": false
+          },
+          "selected_payables": {
+            "total_amount": "0",
+            "matching_count": 0,
+            "state_present": true,
+            "row_limit": 16,
+            "rows": [],
+            "truncated": false
+          },
+          "seller_native_gold_hex": "0x1.4p4",
+          "canonical_profile_gold": 980
+        },
+        "detail": {
+          "claim_ok": true,
+          "claim_message": "Received 20 gold in your native wallet."
+        }
+      }
+    ],
+    "state_scope": "After restored-state installation, selected/live services are authoritative. The retired fixture state's retained payable20 does not represent an additional live claim.",
+    "retention": {
+      "kind": "bounded_native_weapon_funds_log_retention_v1",
+      "scope": "Observability only; native test, ownership and gold assertions remain authoritative",
+      "profiles": {
+        "full": {
+          "source": "addon/build/gametest-world/logs/latest.log",
+          "source_present": true,
+          "limits": {
+            "scan_bytes": 134217728,
+            "line_bytes": 32768,
+            "retained_bytes": 262144,
+            "retained_lines": 64
+          },
+          "source_bytes": 26668987,
+          "scanned_bytes": 26668987,
+          "matched_lines": 21,
+          "retained_lines": 21,
+          "retained_bytes": 65229,
+          "oversized_matches_dropped": 0,
+          "capacity_matches_dropped": 0,
+          "partial_line_dropped": false,
+          "scan_limit_reached": false
+        },
+        "without-society": {
+          "source": "addon/build/gametest-without-society/logs/latest.log",
+          "source_present": true,
+          "limits": {
+            "scan_bytes": 134217728,
+            "line_bytes": 32768,
+            "retained_bytes": 262144,
+            "retained_lines": 64
+          },
+          "source_bytes": 13989937,
+          "scanned_bytes": 13989937,
+          "matched_lines": 0,
+          "retained_lines": 0,
+          "retained_bytes": 0,
+          "oversized_matches_dropped": 0,
+          "capacity_matches_dropped": 0,
+          "partial_line_dropped": false,
+          "scan_limit_reached": false
+        }
+      }
+    }
+  },
+  "diagnostic_retention": {
+    "kind": "bounded_postmerge_native_diagnostic_v1",
+    "status": "diagnostic_only_no_acceptance_granted",
+    "profile": "modern",
+    "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "checkout_head": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "tracked_status": "",
+    "original_files": {
+      "native.xml": {
+        "status": "original_bytes",
+        "source": "addon/build/gametest-world/gametest-results.xml",
+        "bytes": 133162,
+        "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636"
+      },
+      "terrain-calibration.json": {
+        "status": "original_bytes",
+        "source": "addon/build/gametest-world/terrain-evidence/terrain-calibration.json",
+        "bytes": 133149,
+        "sha256": "73bf0d075949ac638c58bce6213dcbc281c6f4ce1bd524b8fa0c6e76453f1b2f"
+      }
+    },
+    "stdout": {
+      "status": "scrubbed_diagnostic_only",
+      "scan_bound_bytes": 134217728,
+      "tail_bound_bytes": 2097152,
+      "context_bound_bytes": 65536,
+      "context_bound_blocks": 4,
+      "context_lines_after_marker": 64,
+      "line_bound_bytes": 1024,
+      "matched_markers": 1,
+      "retained_blocks": 1,
+      "omitted_long_context_lines": 12,
+      "context_capacity_dropped_lines": 0,
+      "context_blocks_meaning": "admitted marker windows; not a completeness claim",
+      "scanned_bytes": 25876153,
+      "source_bytes": 25876153,
+      "original_tail": {
+        "bytes": 2097152,
+        "sha256": "de7e7e1afb41a3b6d91896529acbe82d2a65862f9ba11ff79c07ad38bdea1f43"
+      },
+      "scrubbed_tail": {
+        "bytes": 197554,
+        "sha256": "69f8608991374996e11715d8e6ff405e277c39687751ac00bb55088beb703de8"
+      },
+      "tail_scrub": {
+        "omitted_overlong_lines": 1716,
+        "final_bound_applied": false
+      },
+      "original_context": {
+        "bytes": 5034,
+        "sha256": "829834a3c9ab0d7233063409e99f09ca74296e9382cb50a2b59ea8eafbfda222"
+      },
+      "scrubbed_context": {
+        "bytes": 4824,
+        "sha256": "81738fbd485991f4bb549d8409b7b642469197c030e16a960561a6095a88d6a5"
+      },
+      "context_scrub": {
+        "omitted_overlong_lines": 0,
+        "final_bound_applied": false
+      },
+      "scan_limit_reached": false
+    }
+  },
+  "original_member_mapping": [
+    {
+      "archive_member": "diagnostic-context/fuel-checkpoint-context.scrubbed.log",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/diagnostic-context/fuel-checkpoint-context.scrubbed.log.txt",
+      "bytes": 4824,
+      "sha256": "81738fbd485991f4bb549d8409b7b642469197c030e16a960561a6095a88d6a5"
+    },
+    {
+      "archive_member": "diagnostic-context/native-stdout-tail.scrubbed.log",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/diagnostic-context/native-stdout-tail.scrubbed.log.txt",
+      "bytes": 197554,
+      "sha256": "69f8608991374996e11715d8e6ff405e277c39687751ac00bb55088beb703de8"
+    },
+    {
+      "archive_member": "diagnostic-context/native.xml",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/diagnostic-context/native.xml",
+      "bytes": 133162,
+      "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636"
+    },
+    {
+      "archive_member": "diagnostic-context/retention.json",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/diagnostic-context/retention.json",
+      "bytes": 2126,
+      "sha256": "657802432a0f6716de09501bd6e33345c9ba140a688118e2ef2a426a84d04419"
+    },
+    {
+      "archive_member": "diagnostic-context/terrain-calibration.json",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/diagnostic-context/terrain-calibration.json",
+      "bytes": 133149,
+      "sha256": "73bf0d075949ac638c58bce6213dcbc281c6f4ce1bd524b8fa0c6e76453f1b2f"
+    },
+    {
+      "archive_member": "full-coarse-survey-cost.json",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/full-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "580da149f195aa9b128b1dc37cd922ff17d0b1ff3b0c6a51d4aa35837e08a7d7"
+    },
+    {
+      "archive_member": "full-native.xml",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/full-native.xml",
+      "bytes": 133162,
+      "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636"
+    },
+    {
+      "archive_member": "full-terrain-cost.json",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "97d61d58c5e03d97658df626fc799fa3af969851f09d7c31cd092a1650cda28b"
+    },
+    {
+      "archive_member": "full-weapon-funds-observations.log",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/full-weapon-funds-observations.log.txt",
+      "bytes": 65229,
+      "sha256": "b9b4daf92b60e16e71ea2598e70456d50aac9a7f3917b69240b47b4b15e4ed15"
+    },
+    {
+      "archive_member": "source.json",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/source.json",
+      "bytes": 167,
+      "sha256": "3cfa6650d517553e919d15ed8caa5d60840653eca740e8e1b607fc3378726cbc"
+    },
+    {
+      "archive_member": "weapon-funds-retention.json",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/weapon-funds-retention.json",
+      "bytes": 1318,
+      "sha256": "abd15d6992064a2f639dd3cfd191d250c644119d251a87285fb8b824ed91664c"
+    },
+    {
+      "archive_member": "without-society-coarse-survey-cost.json",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/without-society-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "158bfa3866c0deb71dac4e9eb867787066aa1cd459baaa93c6f0b66fa92ff6f5"
+    },
+    {
+      "archive_member": "without-society-terrain-cost.json",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/without-society-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "e27d4974b56b6ca8201812fbbef6469bca0b66aec3e9a774230c18ec270dff35"
+    },
+    {
+      "archive_member": "without-society.xml",
+      "path": "docs/evidence/phase6-postmerge-modern-27bbf4d5/originals/without-society.xml",
+      "bytes": 82584,
+      "sha256": "8746d593728267df620487e3fac370a63f834773f0f7910ae52a86685a9b7dea"
+    }
+  ],
+  "limits": [
+    "Record counts are not unique identity counts; pre-existing repeated classname/name pairs remain explicit.",
+    "No unit XML is retained in this artifact; no independent unit-record count is asserted.",
+    "Bounded scrubbed stdout/context contains explicit overlong-line omissions. The admitted fuel marker block is complete; surrounding context is not claimed complete.",
+    "Both native profiles passed the unchanged landmark/diagonal/Sanctuary controls in this execution. This does not establish the cause of any earlier old-source failure.",
+    "This source-specific native run does not qualify the later rail controller, rendered journeys, final main source, publication, or pack activation.",
+    "No local JVM/Gradle/native rerun was performed during this independent inspection."
+  ]
+}

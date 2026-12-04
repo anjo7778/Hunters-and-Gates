@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "kind": "new_head_job_allocation_metadata",
+  "recorded_utc": "2026-12-04T05:37:50Z",
+  "run_id": 47274969211,
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "all_jobs": [
+    {
+      "id": 144846976477,
+      "name": "build-and-test",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846976873,
+      "name": "city-smoke / independent-city-orders (23)",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846976876,
+      "name": "client-smoke / rendered-client",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846976878,
+      "name": "modern-smoke / native-modern",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846976921,
+      "name": "city-smoke / city-disabled-order-control",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846976945,
+      "name": "modern-smoke / rendered-journeys",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846976956,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846977002,
+      "name": "city-smoke / independent-city-orders (3)",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846977005,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846977013,
+      "name": "city-smoke / rendered-cities",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846977038,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144846977066,
+      "name": "native-staff / native-staff-candidate",
+      "run_id": 47274969211,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "reviewer_owned": {
+    "client": 144846976876,
+    "city": 144846977013,
+    "journeys": 144846976945,
+    "ferry": 144846977005
+  },
+  "limitations": [
+    "All jobs are queued in this snapshot. No native or rendered execution/acceptance is claimed.",
+    "Initialad4 run47273057696 and separatefa2d run47267521775 remain separate sources.",
+    "Actual step timestamps and executed checkout will be recorded from later original terminal metadata/evidence."
+  ]
+}

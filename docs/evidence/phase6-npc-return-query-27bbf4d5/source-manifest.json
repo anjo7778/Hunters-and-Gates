@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "base_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "base_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "original": {
+    "bytes": 83870,
+    "sha256": "9aeae0879eeef869ed3b87ee01640d3cacb22ab12ecab06e4735c5da705b581f",
+    "git_blob": "6c7d01a89c89ab7be16187a519c2a74f92101517"
+  },
+  "anchor_only_draft": {
+    "bytes": 84431,
+    "sha256": "56e9dcc8e09cec58f28b5dc57c0bb06981297864878bb258b6bd4e21b47d2ec5",
+    "git_blob": "d1d09763bd60ba84e8c0cce24426d7df1dff4639"
+  },
+  "candidate": {
+    "bytes": 85115,
+    "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+    "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0"
+  },
+  "patch": {
+    "bytes": 4301,
+    "sha256": "c45bb7693de7e65e8f1b6e6c0c7115cb33ce4027d5cbba9e18c69938322a2d32",
+    "git_blob": "d99e617aba70065a8647128312690b5fdc37619a"
+  },
+  "cached_observation_only_patch": {
+    "bytes": 3685,
+    "sha256": "3192b07e686b4b6b6e5977dcf6b4b813a5765dfd722f8948c718d4a9accc9a15",
+    "git_blob": "217342b246971743a8fb4a7bea0c2832fd3728f0"
+  },
+  "scope": "Final isolated query-anchor correction plus cached query bounds in existing failure-only observations; no native execution or original cause claim."
+}

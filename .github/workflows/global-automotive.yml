@@ -1,0 +1,50 @@
+name: Automotive candidate qualification
+on:
+  push:
+    branches: [feature/global-automotive-traffic]
+    paths:
+      - 'profiles/global-automotive/**'
+      - 'tools/stage_global_automotive.py'
+      - 'tests/test_global_automotive.py'
+      - '.github/workflows/global-automotive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cohort: [core, all]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Offline candidate regression tests
+        run: python -m unittest discover -s tests -p test_global_automotive.py -v
+      - name: Acquire exact files and build disposable definition
+        run: python tools/stage_global_automotive.py --cohort ${{ matrix.cohort }} --output "$RUNNER_TEMP/hg-automotive"
+      - name: Dedicated server smoke test
+        run: python tools/compatibility.py --source "$RUNNER_TEMP/hg-automotive" --output "$RUNNER_TEMP/hg-automotive-results" --accept-eula
+      - name: Retain candidate definition and scrubbed smoke evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: automotive-${{ matrix.cohort }}-evidence
+          path: |
+            ${{ runner.temp }}/hg-automotive/manifest.json
+            ${{ runner.temp }}/hg-automotive/pack.lock.json
+            ${{ runner.temp }}/hg-automotive/automotive-receipt.json
+            ${{ runner.temp }}/hg-automotive-results/**/*.json
+            ${{ runner.temp }}/hg-automotive-results/**/*.xml
+            ${{ runner.temp }}/hg-automotive-results/**/*.log
+            ${{ runner.temp }}/hg-automotive-results/crash-reports/*.txt
+          if-no-files-found: warn
+          retention-days: 7

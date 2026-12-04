@@ -25,13 +25,13 @@ jobs:
           java-version: '21'
       - name: Prepare unchanged pinned native runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Observe four distinct fresh original native return journeys
+      - name: Observe eight distinct fresh original native return journeys
         shell: python {0}
         run: |
           from pathlib import Path
           import subprocess,xml.etree.ElementTree as ET,json
           records=[]
-          for iteration in range(1,5):
+          for iteration in range(1,9):
               native=subprocess.run(['./gradlew','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-PfullPackRuntime=true',':runNpcAegisAcquisitionGameTest'],cwd='addon',timeout=1200)
               from pathlib import Path
               import json, os, shutil, hashlib, sys, subprocess
@@ -46,9 +46,9 @@ jobs:
                   log=root/'logs/latest.log'
                   if log.is_file():
                       with log.open('rb') as f:f.seek(max(0,log.stat().st_size-4*1024*1024));raw=f.read(4*1024*1024)
-                      text=scrub(raw.decode('utf-8',errors='replace'));(out/'native-bounded-scrubbed.log').write_text(text,encoding='utf-8');record['observations']=[line for line in text.splitlines() if 'HG_RETURN_PORTAL_OBSERVATION' in line]
+                      text=scrub(raw.decode('utf-8',errors='replace'));(out/'native-bounded-scrubbed.log').write_text(text,encoding='utf-8');record['observations']=[line for line in text.splitlines() if 'HG_RETURN_PORTAL_OBSERVATION' in line or 'HG_NATIVE_GOD_INITIAL_STATE' in line]
               record['changed_paths']=subprocess.check_output(['git','diff','--name-only','38c860df285979206fb953d67541f03864ba1b80','HEAD'],text=True).splitlines()
-              assert set(record['changed_paths'])=={'.github/workflows/phase4-native-return-observation.yml','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java'}
+              assert set(record['changed_paths'])=={'.github/workflows/phase4-native-return-observation.yml','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java'}
               (out/'diagnostic.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
               report=root/'gametest-results.xml'
               record['exit_code']=native.returncode
@@ -61,9 +61,9 @@ jobs:
               records.append(record)
               print(json.dumps(record,indent=2))
           markers=[r['fresh_marker'] for r in records]
-          summary={'scope':'OBSERVATION_ONLY_NO_RELEASE_ACCEPTANCE','records':len(records),'all_native_pass':len(records)==4 and all(r['native_pass'] for r in records),'distinct_fresh_markers':len(set(markers)),'null_markers':markers.count(None)}
+          summary={'scope':'OBSERVATION_ONLY_NO_RELEASE_ACCEPTANCE','records':len(records),'all_native_pass':len(records)==8 and all(r['native_pass'] for r in records),'distinct_fresh_markers':len(set(markers)),'null_markers':markers.count(None)}
           Path('test-results/native-return-observation/summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
-          assert summary['distinct_fresh_markers']==4 and summary['null_markers']==0,'Every repeated native journey requires an actual distinct fresh world'
+          assert summary['distinct_fresh_markers']==8 and summary['null_markers']==0,'Every repeated native journey requires an actual distinct fresh world'
           assert summary['all_native_pass'],'Original native failure retained; see per-world observations'
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()

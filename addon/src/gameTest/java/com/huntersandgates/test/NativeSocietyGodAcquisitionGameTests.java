@@ -439,13 +439,21 @@ public final class NativeSocietyGodAcquisitionGameTests {
                         "The original native God mob pool spawns That Which Made Them");
                 boss = (LivingEntity) body;
                 var tag = boss.getPersistentData();
+                String nativeInitial="original="+originalNativeBosses.contains(boss)
+                    +" runtime="+tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                    +" instance="+tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
+                    +" encounter="+tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
+                    +" marker="+tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
+                    +" inside="+lair.bounds().contains(boss.blockPosition())+" alive="+boss.isAlive()
+                    +" hp="+boss.getHealth()+" max="+boss.getMaxHealth()+" position="+boss.position()+" ticks="+boss.tickCount;
+                LogUtils.getLogger().info("HG_NATIVE_GOD_INITIAL_STATE {}",nativeInitial);
                 helper.assertTrue(originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
                                 && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
                                 && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
                                 && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
                                 && lair.bounds().contains(boss.blockPosition()) && boss.isAlive()
                                 && boss.getHealth() == boss.getMaxHealth(),
-                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health");
+                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health: "+nativeInitial);
                 initialBossHealth = boss.getHealth(); initialBossMaxHealth = boss.getMaxHealth();
                 helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
                                 && ExceptionalCrystalLedger.get(server).available(instance.id())

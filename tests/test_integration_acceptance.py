@@ -52,6 +52,23 @@ class AcceptanceTests(unittest.TestCase):
         pages[0]["jobs"][0]["steps"][-1]["conclusion"] = "skipped"
         self.assertTrue(self.check(pages, needs))
 
+    def test_green_street_only_leaf_cannot_omit_paid_parking_or_independent_receipts(self):
+        name = "native-city-smoke / native-street-navigation"
+        paid = ("Exercise paid native parking and original parcel custody across two server processes",
+                "Independently verify paid native parking, original custody and time continuity")
+        self.assertEqual(len(REQUIRED), 23)
+        self.assertTrue(all(step in REQUIRED[name] for step in paid))
+        for omitted in paid:
+            for defect in ("missing", "skipped", "failure", "pending"):
+                with self.subTest(step=omitted, defect=defect):
+                    pages, needs = fixture()
+                    job = next(row for row in pages[0]["jobs"] if row["name"] == name)
+                    step = next(row for row in job["steps"] if row["name"] == omitted)
+                    if defect == "missing": job["steps"].remove(step)
+                    elif defect == "pending": step.update(status="in_progress", conclusion=None)
+                    else: step["conclusion"] = defect
+                    self.assertTrue(self.check(pages, needs))
+
     def test_wrong_source_attempt_or_run_cannot_pass(self):
         for field, value in (("head_sha", "b" * 40), ("run_attempt", 2), ("run_id", 99)):
             pages, needs = fixture()

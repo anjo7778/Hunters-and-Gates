@@ -113,6 +113,8 @@ REQUIRED = {
         "Exercise discovered streets, original vehicle motion and live obstruction",
         "Reopen the same stopped native world and restore exact route references",
         "Independently verify exact-source native street navigation and restart",
+        "Exercise paid native parking and original parcel custody across two server processes",
+        "Independently verify paid native parking, original custody and time continuity",
     ),
     "workshop-preflight / exact-workshop-preflight": (
         "Verify exact checkout and diagnostic test gate",

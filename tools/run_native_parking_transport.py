@@ -1,0 +1,98 @@
+"""Run a fresh paid-native world and its strict reopen in two dedicated JVMs.
+
+This host only launches the existing Gradle-owned profiles. It never creates a
+gameplay receipt, edits a native owner or reuses a failed disposable world.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import time
+import uuid
+
+from verify_native_parking_transport import ROOT, digest, exact_source, proof_directory, read, require, verify_files
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def write(path: Path, data: dict) -> None:
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def launch(command: list[str], environment: dict, log: Path, timeout: int) -> dict:
+    began = time.monotonic()
+    row = {"command": command, "started_utc": now(), "timed_out": False}
+    options = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    with log.open("x", encoding="utf-8") as output:
+        process = subprocess.Popen(command, cwd=ROOT / "addon", env=environment, stdout=output, stderr=subprocess.STDOUT, **options)
+        row["gradle_process_id"] = process.pid
+        try:
+            process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            row["timed_out"] = True
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            else:
+                os.killpg(process.pid, signal.SIGTERM)
+                try: process.wait(timeout=10)
+                except subprocess.TimeoutExpired: os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
+    row.update(exit_code=process.returncode, wall_seconds=round(time.monotonic()-began, 3), finished_utc=now(), log_sha256=digest(log))
+    return row
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--run-label", default="paid-" + uuid.uuid4().hex[:12])
+    parser.add_argument("--gradle", type=Path, default=ROOT / "addon" / ("gradlew.bat" if os.name == "nt" else "gradlew"))
+    args = parser.parse_args()
+    source_tree = exact_source(args.source)
+    directory = proof_directory(ROOT / "addon/build" / ("city-parking-native-" + args.run_label))
+    require(not directory.exists(), "Preserve every previous paid proof directory; choose a new run label")
+    require(args.gradle.is_file() and not args.gradle.is_symlink(), "Use the actual pinned Gradle launcher")
+    directory.mkdir(parents=True)
+    host = {"schema": 1, "status": "running", "source": args.source, "source_tree": source_tree,
+            "started_utc": now(), "run_label": args.run_label, "processes": [],
+            "scope": "Separate actual dedicated-server paid parking processes; original native owners are retained"}
+    report = directory / "city-parking-host.json"; write(report, host)
+    environment = dict(os.environ); environment["GITHUB_SHA"] = args.source
+    common = [str(args.gradle.resolve()), "--no-daemon", "--console=plain", "--max-workers=2",
+              "-PfullPackRuntime=true", "-PcityRuntime=true", "-PtransportRuntime=true", "-PcityProviderPreview=true",
+              "-PcityPreviewRun=" + args.run_label]
+    try:
+        for phase, task in (("fresh", ":runCityParkingNative"), ("reopen", ":runCityParkingNativeReopen")):
+            require(exact_source(args.source) == source_tree, "Current source tree changed between native paid processes")
+            print(f"{phase}: launching exact native paid parking profile; retaining the original world", flush=True)
+            row = {"phase": phase, **launch(common + [task], environment, directory / ("host-" + phase + ".log"), 1200)}
+            host["processes"].append(row); write(report, host)
+            require(row["exit_code"] == 0 and not row["timed_out"], phase + " Gradle/native process did not finish successfully")
+            native = read(directory / ("city-parking-" + phase + ".json"))
+            stopped = read(directory / ("city-parking-" + phase + "-stopped.json"))
+            require(native.get("status") == stopped.get("status") == "passed", phase + " actual native run/stop did not pass")
+            row["native_process_id"] = native.get("process_id"); row["native_session"] = native.get("session")
+            row["run_id"] = native.get("run_id"); row["stopped_report_sha256"] = digest(directory / ("city-parking-" + phase + "-stopped.json"))
+            write(report, host)
+        result = verify_files(directory, args.source)
+        write(directory / "city-parking-verified.json", result)
+        require(result["status"] == "passed", "; ".join(result["errors"]))
+        host["status"] = "passed"
+    except BaseException as failure:
+        host["status"] = "failed"; host["failure"] = str(failure)
+        raise
+    finally:
+        host["finished_utc"] = now(); write(report, host)
+        print("Original native parking evidence: " + str(directory), flush=True)
+
+
+if __name__ == "__main__":
+    main()

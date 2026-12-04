@@ -121,7 +121,7 @@ public final class TestHunters implements AutoCloseable {
                 Class<?> type = next.getClass();
                 if (type.isSynthetic() && type.isHidden()
                         && type.getNestHost().getName().equals("net.minecraft.network.UnconfiguredPipelineHandler")
-                        && type.getName().startsWith("net.minecraft.network.UnconfiguredPipelineHandler$Lambda/")) {
+                        && type.getName().startsWith("net.minecraft.network.UnconfiguredPipelineHandler$$Lambda/")) {
                     com.mojang.logging.LogUtils.getLogger().info("HG_MOCK_NATIVE_PIPELINE_TRANSITION {}", type.getName());
                     continue;
                 }

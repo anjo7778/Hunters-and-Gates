@@ -215,6 +215,11 @@ public final class NativeSocietyFactionEvolutionGameTests {
                             && !HunterThreatRules.isHostile(actor, bystander)
                             && f.civic.investigations().isEmpty(),
                     "Only the actual admitted pair enters native hostility; intentions alone create no assault, evidence or bystander permission");
+            actor.baseTick(); target.baseTick();
+            helper.assertTrue(actor.getTarget() == target && target.getTarget() == actor
+                            && NativeFactionConflicts.opponents(actor, target)
+                            && HunterPresenceManager.isManagedPresence(actor) && HunterPresenceManager.isManagedPresence(target),
+                    "Both original native identity-restoration ticks retain only the live admitted pair and preserve managed identity");
             float untouched = bystander.getHealth();
             bystander.hurt(actor.damageSources().mobAttack(actor), 4);
             helper.assertTrue(bystander.getHealth() == untouched, "The complete native damage handler still protects third parties");
@@ -230,6 +235,8 @@ public final class NativeSocietyFactionEvolutionGameTests {
                     "A cancelled actual hit does not generate a crime receipt, personality penalty or fabricated injury");
             UUID sharedGroup = UUID.randomUUID(); villain.presenceGroupId = sharedGroup; victim.presenceGroupId = sharedGroup;
             helper.assertTrue(!NativeFactionConflicts.opponents(actor, target), "New native squad membership immediately withdraws hostile authority");
+            actor.baseTick();
+            helper.assertTrue(actor.getTarget() == null, "The next original native tick still clears a newly protected ally target");
             target.hurt(actor.damageSources().mobAttack(actor), 4);
             helper.assertTrue(target.getHealth() == before, "A previously admitted pair cannot bypass a subsequently applicable ally protection");
             villain.presenceGroupId = UUID.randomUUID(); victim.presenceGroupId = UUID.randomUUID();
@@ -278,6 +285,7 @@ public final class NativeSocietyFactionEvolutionGameTests {
             actor.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
             actor.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, f.level.getGameTime() - 20);
             HunterCombatAIManager.tickEntity(actor);
+            logNativeEncounter(f, leader, victim, actor, target, 0);
             observeNativeDeath(helper, f, leader, victim, actor, target, criminalGuild, victimGuild, 0);
         } catch (Throwable failure) { f.close(); throw failure; }
     }
@@ -288,6 +296,7 @@ public final class NativeSocietyFactionEvolutionGameTests {
         helper.runAfterDelay(1, () -> {
             try {
                 if (victim.status != HunterLifeStatus.DEAD || target.isAlive()) {
+                    if (elapsed % 40 == 0) logNativeEncounter(f, killer, victim, actor, target, elapsed + 1);
                     helper.assertTrue(elapsed < 400, "The real native AI must produce the lethal hit within its bounded encounter; target="
                             + (actor.getTarget() == target) + ", hostile=" + HunterThreatRules.isHostile(actor, target)
                             + ", actualDamage=" + f.observedNativeDamage + ", victimHealth=" + target.getHealth());
@@ -321,6 +330,20 @@ public final class NativeSocietyFactionEvolutionGameTests {
                 });
             } catch (Throwable failure) { f.close(); throw failure; }
         });
+    }
+
+    private static void logNativeEncounter(Fixture f, SocietyHunterProfile actorProfile,
+                                           SocietyHunterProfile victimProfile, HunterEntity actor,
+                                           HunterEntity target, int elapsed) {
+        com.mojang.logging.LogUtils.getLogger().info(
+                "HG_NATIVE_FACTION_ENCOUNTER elapsed={} targets={}/{} opponents={} hostile={} actorAlive={} victimAlive={} actorStatus={} victimStatus={} actorHealth={} victimHealth={} actorPos={} victimPos={} actorPresent={} victimPresent={} actorOperation={} victimOperation={} actorTick={} victimTick={} fatigue={} skill={} cells={}",
+                elapsed, actor.getTarget() == target, target.getTarget() == actor,
+                NativeFactionConflicts.opponents(actor, target), HunterThreatRules.isHostile(actor, target),
+                actor.isAlive(), target.isAlive(), actorProfile.status, victimProfile.status,
+                actor.getHealth(), target.getHealth(), actor.position(), target.position(),
+                actor.getUUID().equals(actorProfile.presenceEntityId), target.getUUID().equals(victimProfile.presenceEntityId),
+                actorProfile.operationalState, victimProfile.operationalState, actor.tickCount, target.tickCount,
+                actorProfile.combatFatigue, actor.getPersistentData().getString("hs_ai_last_skill"), f.civic.underground().cells());
     }
 
     /** Select one deterministic fixture opportunity before execution, without retrying a failed native operation. */

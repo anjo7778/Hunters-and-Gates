@@ -193,6 +193,12 @@ public final class NativeSocietyEvolutionGameTests {
         // blocking, damage admission and all fatal-hit handlers still run.
         float previousAbsorption = target.getAbsorptionAmount();
         target.setAbsorptionAmount(0);
+        // Both synchronous durability samples begin in the same native reaction
+        // recovery window. Independent random Fighter dodges are not comparable
+        // health-damage samples. The original incoming-damage handler still runs
+        // and observes its ordinary one-tick cooldown; no handler is bypassed.
+        if (target instanceof HunterEntity)
+            target.getPersistentData().putInt("slr_hunter_defense_cd", 1);
         target.invulnerableTime = 0;
         target.hurtTime = 0;
         float before = target.getHealth();

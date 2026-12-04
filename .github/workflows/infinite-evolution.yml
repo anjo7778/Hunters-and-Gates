@@ -10,8 +10,11 @@ on:
       - 'tools/verify_asset_library.py'
       - 'tools/verify_infinite_evolution.py'
       - 'tools/verify_npc_authority_acquisition.py'
+      - 'tools/run_offline_calendar_restart.py'
+      - 'tools/verify_offline_calendar_restart.py'
       - 'tests/test_infinite_evolution_evidence.py'
       - 'tests/test_npc_authority_acquisition_evidence.py'
+      - 'tests/test_offline_calendar_restart_evidence.py'
       - '.github/workflows/infinite-evolution.yml'
   workflow_dispatch:
 
@@ -45,6 +48,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_infinite_evolution_evidence.py -v
           python -m unittest discover -s tests -p test_npc_authority_acquisition_evidence.py -v
+          python -m unittest discover -s tests -p test_offline_calendar_restart_evidence.py -v
           python tools/family_content.py generate --check
           python tools/verify_asset_library.py
       - name: Obtain the existing hash-pinned runtime
@@ -128,3 +132,56 @@ jobs:
             addon/build/gametest-npc-authority-acquisition/npc-authority-acquisition-source.json
             addon/build/gametest-npc-authority-acquisition/fresh-world.marker
             addon/build/gametest-npc-authority-acquisition/logs/latest.log
+
+  offline-audit-restart:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify independent native evidence rejection controls
+        run: python -m unittest discover -s tests -p test_offline_calendar_restart_evidence.py -v
+      - name: Obtain the existing hash-pinned runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile and verify offline units and original native launcher
+        working-directory: addon
+        run: >-
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
+          '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
+          -PfullPackRuntime=true :test --tests '*OfflineCalendar*'
+          :prepareOfflineCalendarRestartEnvironment
+      - name: Execute original native shutdown, abrupt seal and reopen sequence
+        run: >-
+          python tools/run_offline_calendar_restart.py --source "$EXACT_SOURCE"
+          --output test-results/offline-calendar-restart
+      - name: Retain original native receipts, world metadata and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: infinite-evolution-offline-restart-${{ matrix.os }}-${{ github.sha }}
+          if-no-files-found: warn
+          path: |
+            test-results/offline-calendar-restart/
+            addon/build/test-results/test/
+            addon/build/offline-calendar-restart/run-*/host-report.json
+            addon/build/offline-calendar-restart/run-*/case/*-console.log
+            addon/build/offline-calendar-restart/run-*/case/*-result.json

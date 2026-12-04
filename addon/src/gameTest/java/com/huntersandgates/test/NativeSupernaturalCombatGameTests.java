@@ -179,13 +179,18 @@ public final class NativeSupernaturalCombatGameTests {
                 first.acknowledgeNativeTeleports();second.acknowledgeNativeTeleports();
                 h.runAfterDelay(65,()->{try{
                     h.assertTrue(NativeHunterAccess.isValidTarget(first.player,second.player)&&NativeHunterAccess.isValidTarget(second.player,first.player),"Real logged-in opposing Hunters pass actual native PvP protection after spawn grace");
-                    firstWatch=NativeCastCommits.observe(first.player,190,firstReceipts::add).orElseThrow();
-                    secondWatch=NativeCastCommits.observe(second.player,190,secondReceipts::add).orElseThrow();beginScenario();
+                    beginScenario();
                 }catch(RuntimeException|Error error){close();throw error;}});
             }catch(RuntimeException|Error error){close();throw error;}
         }
         void beginScenario(){
             reset();scope.enabled(scenario!=1);
+            // reset() retires the previous native cast session. Observe the new
+            // session before its actual casts; an old subscription cannot borrow
+            // receipts from the replacement session.
+            if(firstWatch!=null)firstWatch.close();if(secondWatch!=null)secondWatch.close();
+            firstWatch=NativeCastCommits.observe(first.player,190,firstReceipts::add).orElseThrow();
+            secondWatch=NativeCastCommits.observe(second.player,190,secondReceipts::add).orElseThrow();
             if(scenario==3)second.player.setYRot(0);
             if(scenario==4){first.state().party="hg_clash_allies";second.state().party="hg_clash_allies";}
             if(scenario==5)earlierVictim=hostile(h,first.player,8,8,1000);

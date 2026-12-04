@@ -271,6 +271,16 @@ neoForge {
             systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_authority_native_acquisition$'
             gameDirectory = layout.buildDirectory.dir('gametest-npc-authority-acquisition').get().asFile
         }
+        offlineCalendarRestart {
+            // Normal dedicated startup/shutdown events own the audit journal.
+            // The test observer never calls those production callbacks itself.
+            server()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            programArgument '--nogui'
+            gameDirectory = layout.buildDirectory.dir('offline-calendar-restart/unused-direct-launch').get().asFile
+            systemProperty 'huntersgates.offlineCalendarRestart', 'true'
+        }
         workshopRestart {
             // Normal dedicated Main reopens saved level.dat. GameTestServer
             // creates new PrimaryLevelData and cannot prove process recovery.
@@ -692,6 +702,87 @@ def prepareNpcAuthorityAcquisitionEnvironment = tasks.register('prepareNpcAuthor
 
 tasks.named('runNpcAuthorityAcquisitionGameTest').configure {
     dependsOn prepareNpcAuthorityAcquisitionEnvironment
+}
+
+tasks.register('prepareOfflineCalendarRestartEnvironment') {
+    group = 'verification'
+    description = 'Prepares exact-source inputs for five native audit lifecycle JVMs; retains all prior disposable worlds.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes'),
+              tasks.named('prepareOfflineCalendarRestartRun')
+    doLast {
+        if (!fullPackRuntime || cityRuntime || transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Offline audit restart requires the pinned full Society profile without city/transport candidates.')
+        def directory = layout.buildDirectory.dir('offline-calendar-restart').get().asFile
+        def template = new File(directory, 'template')
+        // Refresh only reproducible launcher inputs. The host always creates a
+        // new run UUID and reopens its original native world without rebuilding it.
+        delete template
+        template.mkdirs()
+        new File(template, 'eula.txt').text = 'eula=true\n'
+        new File(template, 'server.properties').text =
+                'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
+                'level-name=native-world\nlevel-seed=606\nlevel-type=minecraft:flat\n' +
+                'generate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-tick-time=-1\n' +
+                'spawn-monsters=false\nspawn-animals=true\nspawn-npcs=true\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = template.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(template.toPath())) throw new GradleException('Pack override escapes audit restart template.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        def root = projectDir.parentFile.toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> inputs ->
+            def result = new TreeMap<String, String>()
+            inputs.findAll { it.isFile() }.each { input ->
+                def path = input.toPath().toAbsolutePath().normalize()
+                if (!path.startsWith(root)) throw new GradleException('Audit restart manifest input escaped repository.')
+                result[root.relativize(path).toString().replace('\\', '/')] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            result
+        }
+        def sources = new LinkedHashSet<File>()
+        sources.addAll(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
+                       file('../tools/run_offline_calendar_restart.py'), file('../tools/verify_offline_calendar_restart.py'),
+                       file('../tests/test_offline_calendar_restart_evidence.py')])
+        def compiled = new LinkedHashSet<File>()
+        [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
+            output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
+        }
+        def natives = runtimeMods.collect { mod ->
+            def path = file(".runtime-libs/${mod.filename}")
+            if (!path.isFile()) throw new GradleException("Missing pinned audit dependency: ${mod.filename}")
+            def digest = MessageDigest.getInstance('SHA-256').digest(path.bytes).encodeHex().toString()
+            if (digest != mod.sha256) throw new GradleException("Changed pinned audit dependency: ${mod.filename}")
+            [name: mod.filename, sha256: digest]
+        }
+        def nativeRun = tasks.named('runOfflineCalendarRestart').get()
+        def runClasspath = new LinkedHashSet<File>(nativeRun.classpath.files)
+        runClasspath.addAll(nativeRun.classpathProvider.files)
+        def providerArguments = nativeRun.jvmArgumentProviders.collectMany { provider -> provider.asArguments().toList() }
+        def modFolders = providerArguments.findAll { it.startsWith('-Dfml.modFolders=') }
+        if (modFolders.size() != 1 || runClasspath.isEmpty())
+            throw new GradleException('ModDev did not expose one exact native audit classpath/mod-folder authority.')
+        def nativeVm = layout.buildDirectory.file('moddev/offlineCalendarRestartRunVmArgs.txt').get().asFile
+        def nativeProgram = layout.buildDirectory.file('moddev/offlineCalendarRestartRunProgramArgs.txt').get().asFile
+        def launch = [main_class: nativeRun.mainClass.get(),
+                      classpath: runClasspath.collect { it.toPath().toAbsolutePath().normalize().toString() },
+                      jvm_provider_arguments: providerArguments,
+                      mod_classes: modFolders.first().substring('-Dfml.modFolders='.length()),
+                      vm_file: nativeVm.toPath().toAbsolutePath().normalize().toString(),
+                      program_file: nativeProgram.toPath().toAbsolutePath().normalize().toString(),
+                      argument_files_sha256: hashes([nativeVm, nativeProgram])]
+        def manifest = [schema: 1, runtime_profile: gameTestProfile, runtime_mods: natives,
+                        source_files: hashes(sources), compiled_files: hashes(compiled), launch: launch]
+        new File(directory, 'prepared-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
 }
 
 tasks.register('prepareWorkshopRestartEnvironment') {
@@ -1129,6 +1220,11 @@ tasks.withType(ProcessResources).configureEach {
 
 tasks.named('test', Test) {
     useJUnitPlatform()
+    doFirst {
+        // Real child-JVM interruption/reopen cases use the same pinned mapped
+        // runtime as their parent JUnit process, without a guessed classpath.
+        systemProperty 'huntersgates.offlineBatchTestClasspath', sourceSets.test.runtimeClasspath.asPath
+    }
     testLogging { events 'failed', 'skipped' }
 }
 

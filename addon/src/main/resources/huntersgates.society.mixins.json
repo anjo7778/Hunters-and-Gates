@@ -2,6 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.huntersandgates.society.mixin",
+  "plugin": "com.huntersandgates.society.mixin.FactionNativeCompatibilityPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SocietyHunterProfileMixin",
@@ -72,6 +73,8 @@
     "TournamentNpcSkillsMixin",
     "FactionThreatMixin",
     "FactionNativeAiMixin",
+    "FactionHunterIdentityMixin",
+    "FactionNativeMovementMixin",
     "FactionSocietyEventsMixin",
     "MonsterGateIncidentAccessor",
     "MonsterGateBreakMixin"

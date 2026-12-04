@@ -177,6 +177,68 @@ Nine additional focused cases cover in-memory save/load, repeated first-return o
 
 ## Offline server lifecycle — disabled-policy audit only
 
-Registered the existing clock event owner for native server startup/stopping/stopped events. The new owner-only `/hunterclock offline audit enable`, `/hunterclock offline audit disable` and `/hunterclock offline status` commands are diagnostic controls, not offline simulation activation. No file is created for an untouched world, and turning capture on does not backfill absence. Only an observed clean native stop writes a departure; the first subsequent server startup seals it before the session can record another. An unclean crash in a running session does not invent another departure. A rollback or unreadable/foreign checkpoint blocks or rejects accounting; a failed checkpoint blocks the rest of that session. All runtime receipts use the disabled policy, even if the world clock is enabled. Prior records with enabled offline gameplay are rejected, not adopted. No player login/logout hook, game-time or solar mutation, XP, item transfer, or campaign update is introduced.
+Registered the existing clock event owner for native server startup/stopping/stopped events. The new owner-only `/hunterclock offline audit enable`, `/hunterclock offline audit disable` and `/hunterclock offline status` commands are diagnostic controls, not offline simulation activation. No file is created for an untouched world, and turning capture on does not backfill absence. The native stopping callback writes a departure; the first subsequent server startup seals it before the session can record another. This callback precedes the final native world save, so the receipt alone is not proof that every shutdown save completed. An abrupt termination before that callback does not invent another departure. A rollback or unreadable/foreign checkpoint blocks or rejects accounting; a failed checkpoint blocks the rest of that session. All runtime receipts use the disabled policy, even if the world clock is enabled. Prior records with enabled offline gameplay are rejected, not adopted. No player login/logout hook, game-time or solar mutation, XP, item transfer, or campaign update is introduced.
 
 This checkpoint chooses a single dedicated per-world audit file, `data/huntersgates_offline_calendar_audit.nbt`, with the existing strict NBT journal codec (not an automatically saved second native ledger). The disk owner compares the previous record, writes a bounded sibling temporary NBT, forces the file, requires an atomic replacement, and verifies the readback. It refuses unsupported replacement rather than falling back to an in-place write. This is a process-reopen accounting candidate, not a proven power-loss-safe or cross-owner transaction. Seven additional tests exercise the real filesystem codec/reopen, exclusion replay, disabled capture, stale/foreign write rejection, invalid records, unsupported policy and clock rollback; the existing `*Calendar*` filter selects them. Actual native server stop/reopen, Windows filesystem acceptance, durable multi-domain work cursors, campaign protection integration and outcome application remain unverified or unimplemented. No existing native assertions were changed.
+
+## Offline batch recovery and native restart qualification
+
+This source checkpoint adds the bounded processing and recovery components below.
+They do **not** register an offline gameplay service or change the selected
+disabled default. The existing audit commands still exclude all absent time.
+
+| Component | Implemented behavior | Integration boundary |
+| --- | --- | --- |
+| Durable batch cursor | Frozen admitted journal, exact owner roster, original owner snapshots, detached after-images, revision checks and per-owner acknowledgements | A production caller must supply the complete selected owner set and an exclusive world lease |
+| Prepared transaction | Forces the complete intent before installation; verifies every original owner; persists each acknowledgement; advances the cursor only after every after-image verifies | Native adapters must force and verify their original save paths; marking several records dirty is insufficient |
+| Interruption recovery | Recognizes a durable after-image when the process died before its acknowledgement; divergent owner data blocks recovery and retains the intent | The world must remain unavailable while a prepared transaction is unresolved |
+| Pause and cancellation | Retains the last committed prefix and the original excluded tail; uncommitted planning can be abandoned | A partly installed transaction must finish reconciliation before pause or cancellation |
+| Work and memory limits | At most 16 owners, 32 work units per update, bounded batch interval and 32 MiB journal; aggregate snapshots are checked before live writes | The owner's calendar cap remains separate from computational budgets |
+| Saved-player protection | Inspects embedded `level.dat` player data and every separate primary/backup; checks private objectives, dungeon dependencies, item custody, dimension and vehicles | This is one prerequisite, not a substitute for native world-domain protection |
+| Player revalidation | Bounded compressed/decoded bytes and nesting; content hashes detect same-size edits even with restored timestamps; unsupported or unreadable records block | A production caller must recheck before each prepared transaction and exclude other writers |
+| Native ecology planning | Runs the existing `MonsterSocietyState` finite-resource kernel on a detached copy, at most 32 native visits; retains its partial-day cursor and exact native payload | No physical actor recovery, unsupported crisis resolution or PASSIVE-mode reuse is permitted |
+| Ecology bridge | Binds the admitted interval, seed, selected domain, growth option and original civil-midnight ecology anchor into the frozen owner identity | Its `NativeSnapshotOwner` remains an injected interface; no production SavedData backend is registered |
+
+The process test launches 15 separate JVMs across five actual interruption
+barriers: prepared intent, first fixture-owner file replacement before its
+acknowledgement, first acknowledgement, second replacement before acknowledgement,
+and committed cursor. Each case resumes from the original files and repeats a
+completed reopen; the verifier checks original resource debits/credits and file
+bytes. These fixture file owners prove the generic recovery protocol, not the
+durability of every gameplay SavedData owner. The ecology connection cases use
+the original native codec/kernel and compare final native bytes against direct
+execution, including interruption after replacement but before acknowledgement.
+
+`prepareOfflineCalendarRestartEnvironment` and
+`tools/run_offline_calendar_restart.py` add a separate five-process **ordinary
+dedicated-server** sequence. It enables future audit capture through the actual
+owner command, observes normal shutdown, abruptly terminates after the next
+startup has sealed the receipt, reopens the same native world, disables capture,
+and verifies that a deliberately corrupt disposable audit stays read-only.
+Observers surround the registered production events; they never invoke those
+callbacks themselves. Original `level.dat`, compressed audit NBT, process IDs,
+source/class/runtime hashes and logs are retained. The independent verifier
+redecodes the original bytes; twelve negative controls cover forged or missing
+evidence, including rewritten summaries around altered native world metadata.
+
+The workflow runs this sequence on Linux and Windows, with the same original
+runtime pins and explicit source commit. A configured job is not a passing
+verdict. Native execution results and their exact source are recorded in the
+qualification follow-up below when available.
+
+The force-and-atomic-replace protocol is qualified for **process interruption**.
+It does not claim a verified directory durability barrier or host power-loss
+recovery on either operating system. The native audit observes completed normal
+shutdown/reopen cycles and a crash after a verified startup seal; it does not
+prove a crash during the final native world save safe.
+
+### Remaining gameplay activation requirements
+
+Production integration still needs the real native persistence backends, an
+exclusive processing gate, complete selected domain/campaign contracts, original
+calendar installation after dependent owners commit, terminal interval
+consumption and owner-facing policy/cap controls. Full mode cannot use an ecology
+adapter as evidence for Society, hunters, guilds, economy, transport or protected
+campaign availability. The full 25-group expansion and rendered acceptance remain
+tracked above. Neither these components nor the audit command make it offline
+playable, merged, released or installed in the live pack.

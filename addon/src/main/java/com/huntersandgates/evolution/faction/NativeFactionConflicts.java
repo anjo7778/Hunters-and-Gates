@@ -154,6 +154,15 @@ public final class NativeFactionConflicts {
                 && atHome(encounter.countries, pb.hunterId, cell, b);
     }
 
+    /**
+     * The pinned native identity-restoration handler has a separate managed-peer
+     * veto after its normal hostility check. Its exact call site uses this seam;
+     * the native identity predicate itself and every other caller are unchanged.
+     */
+    public static boolean nativeIdentityRejectsPeer(Entity target, HunterEntity actor) {
+        return HunterPresenceManager.isSocietyCombatant(target) && !opponents(actor, target);
+    }
+
     /** The source must identify the actual participant or its actual owned projectile. */
     public static boolean authorizedDamage(DamageSource source, LivingEntity target) {
         HunterEntity owner = sourceOwner(source);
